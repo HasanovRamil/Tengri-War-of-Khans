@@ -844,6 +844,8 @@
   "Təsdiq məktubu göndərilmədi — bir az sonra yenidən cəhd et": "We couldn't send the verification email. Please try again later.",
   "{who} ittifaqı pozdu — müharibə 3 tur sonra başlayacaq.": "{who} broke the alliance — war begins in 3 turns.",
   "{who} ilə müharibə 3 tur sonra başlayacaq.": "War with {who} begins in 3 turns.",
+  "{who} sülh/ittifaqı pozdu — müharibə {n} tur sonra başlayacaq.": "{who} broke the peace/alliance — war begins in {n} turns.",
+  "{who} ilə müharibə {n} tur sonra başlayacaq.": "War with {who} begins in {n} turns.",
   "Müharibəyə {n} tur qalıb": "War begins in {n} turns",
   "Müharibə möhləti bitənədək qarşı tərəfin ərazisinə girmək olmaz": "You cannot enter the other nation's territory until the war grace period ends."
  },
