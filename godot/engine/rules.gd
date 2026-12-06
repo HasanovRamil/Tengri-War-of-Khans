@@ -647,10 +647,10 @@ static func free_port(s: Dictionary, city: Dictionary, level := 1):
 	return null
 
 
-static static var _buildable_unlock_cache: Dictionary = {}
+static var _buildable_unlock_cache: Dictionary = {}
 
 
-func buildable_here(s: Dictionary, p: Dictionary, t: Dictionary) -> Array:
+static func buildable_here(s: Dictionary, p: Dictionary, t: Dictionary) -> Array:
 	Data.ensure()
 	if t.get("owner") != p.id:
 		return []
