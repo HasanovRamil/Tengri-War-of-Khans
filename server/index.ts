@@ -1101,7 +1101,7 @@ app.get('/api/friends', auth, (req, res) => {
   const u = (req as AuthedRequest).user;
   const invites = (u.invites ?? [])
     .map((iv) => {
-      const g = games.get(iv.gameId);
+      const g = getGame(iv.gameId);
       if (!g || g.status !== 'lobby' || g.seats.some((s) => s.userId === u.id)) return undefined;
       return { gameId: g.id, code: g.code, from: users.get(iv.from)?.name ?? '?', at: iv.at, seats: g.seats.length, maxHumans: g.settings.maxHumans };
     })
@@ -1276,7 +1276,7 @@ app.post('/api/games/join', auth, (req, res) => {
 // lobby: change my state and ruler without leaving the room
 app.post('/api/games/:id/seat', auth, (req, res) => {
   const u = (req as AuthedRequest).user;
-  const g = games.get(String(req.params.id));
+  const g = getGame(String(req.params.id));
   if (!g) return bad(res, 'Oyun tapılmadı', 404);
   if (g.status !== 'lobby') return bad(res, 'Oyun artıq başlayıb');
   const seat = g.seats.find((x) => x.userId === u.id);
@@ -1296,7 +1296,7 @@ app.post('/api/games/:id/seat', auth, (req, res) => {
 // lobby: the host changes the room's settings
 app.post('/api/games/:id/settings', auth, (req, res) => {
   const u = (req as AuthedRequest).user;
-  const g = games.get(String(req.params.id));
+  const g = getGame(String(req.params.id));
   if (!g) return bad(res, 'Oyun tapılmadı', 404);
   if (g.status !== 'lobby') return bad(res, 'Oyun artıq başlayıb');
   if (g.hostId !== u.id) return bad(res, 'Ayarları yalnız otağı quran dəyişə bilər', 403);
@@ -1313,7 +1313,7 @@ app.post('/api/games/:id/settings', auth, (req, res) => {
 // lobby: leave the room (a host leaving hands the room to the next player, or closes it)
 app.post('/api/games/:id/leave', auth, (req, res) => {
   const u = (req as AuthedRequest).user;
-  const g = games.get(String(req.params.id));
+  const g = getGame(String(req.params.id));
   if (!g) return bad(res, 'Oyun tapılmadı', 404);
   if (g.status !== 'lobby') return bad(res, 'Oyun artıq başlayıb');
   const i = g.seats.findIndex((x) => x.userId === u.id);
@@ -1333,7 +1333,7 @@ app.post('/api/games/:id/leave', auth, (req, res) => {
 // team mode lobby: join an alliance, or step back to "deal me in at random" (team: null)
 app.post('/api/games/:id/team', auth, (req, res) => {
   const u = (req as AuthedRequest).user;
-  const g = games.get(String(req.params.id));
+  const g = getGame(String(req.params.id));
   if (!g || !g.seats.some((s) => s.userId === u.id)) return bad(res, 'Oyun tapılmadı', 404);
   if (g.status !== 'lobby') return bad(res, 'Oyun artıq başlayıb');
   if (!g.settings.teamSize) return bad(res, 'Bu oyunda ittifaq modu yoxdur');
@@ -1374,14 +1374,14 @@ app.get('/api/lobby', auth, (req, res) => {
 
 app.get('/api/games/:id', auth, (req, res) => {
   const u = (req as AuthedRequest).user;
-  const g = games.get(String(req.params.id));
+  const g = getGame(String(req.params.id));
   if (!g || !g.seats.some((s) => s.userId === u.id)) return bad(res, 'Oyun tapılmadı', 404);
   res.json(summary(g, u.id));
 });
 
 app.post('/api/games/:id/start', auth, (req, res) => {
   const u = (req as AuthedRequest).user;
-  const g = games.get(String(req.params.id));
+  const g = getGame(String(req.params.id));
   if (!g) return bad(res, 'Oyun tapılmadı', 404);
   if (g.hostId !== u.id) return bad(res, 'Oyunu ancaq yaradan başlada bilər', 403);
   if (g.status !== 'lobby') return bad(res, 'Oyun artıq başlayıb');
@@ -1394,7 +1394,7 @@ app.post('/api/games/:id/start', auth, (req, res) => {
 
 app.get('/api/games/:id/state', auth, (req, res) => {
   const u = (req as AuthedRequest).user;
-  const g = games.get(String(req.params.id));
+  const g = getGame(String(req.params.id));
   const pid = g ? pidOf(g, u.id) : undefined;
   if (!g || !pid) return bad(res, 'Oyun tapılmadı', 404);
   if (!g.state) return bad(res, 'Oyun hələ başlamayıb');
@@ -1421,7 +1421,7 @@ app.get('/api/games/:id/state', auth, (req, res) => {
 
 app.post('/api/games/:id/orders', auth, (req, res) => {
   const u = (req as AuthedRequest).user;
-  const g = games.get(String(req.params.id));
+  const g = getGame(String(req.params.id));
   const pid = g ? pidOf(g, u.id) : undefined;
   if (!g || !pid || !g.state) return bad(res, 'Oyun tapılmadı', 404);
   if (g.status !== 'playing') return bad(res, 'Oyun bitib');
@@ -1441,7 +1441,7 @@ app.post('/api/games/:id/orders', auth, (req, res) => {
 // Gives back what was sent so the client can show it again; refused once the round has been played.
 app.post('/api/games/:id/orders/withdraw', auth, (req, res) => {
   const u = (req as AuthedRequest).user;
-  const g = games.get(String(req.params.id));
+  const g = getGame(String(req.params.id));
   const pid = g ? pidOf(g, u.id) : undefined;
   if (!g || !pid || !g.state) return bad(res, 'Oyun tapılmadı', 404);
   if (g.status !== 'playing') return bad(res, 'Oyun bitib');
@@ -1459,7 +1459,7 @@ app.post('/api/games/:id/orders/withdraw', auth, (req, res) => {
 // Auto-save draft orders as the player builds/moves (does NOT submit the turn)
 app.post('/api/games/:id/orders/draft', auth, (req, res) => {
   const u = (req as AuthedRequest).user;
-  const g = games.get(String(req.params.id));
+  const g = getGame(String(req.params.id));
   const pid = g ? pidOf(g, u.id) : undefined;
   if (!g || !pid || !g.state) return bad(res, 'Oyun tapılmadı', 404);
   if (g.status !== 'playing') return bad(res, 'Oyun bitib');
@@ -1477,7 +1477,7 @@ app.post('/api/games/:id/orders/draft', auth, (req, res) => {
 // Anyone still playing in the game may do it, but only for a seat that looks gone (silent rounds or no connection).
 app.post('/api/games/:id/replace-with-bot', auth, (req, res) => {
   const u = (req as AuthedRequest).user;
-  const g = games.get(String(req.params.id));
+  const g = getGame(String(req.params.id));
   const pid = g ? pidOf(g, u.id) : undefined;
   if (!g || !pid || !g.state) return bad(res, 'Oyun tapılmadı', 404);
   if (g.status !== 'playing') return bad(res, 'Oyun bitib');
@@ -1500,7 +1500,7 @@ app.post('/api/games/:id/replace-with-bot', auth, (req, res) => {
 // back in the game: take your empire back from the computer (from the next orders on)
 app.post('/api/games/:id/take-back', auth, (req, res) => {
   const u = (req as AuthedRequest).user;
-  const g = games.get(String(req.params.id));
+  const g = getGame(String(req.params.id));
   const pid = g ? pidOf(g, u.id) : undefined;
   if (!g || !pid || !g.state) return bad(res, 'Oyun tapılmadı', 404);
   if (g.status !== 'playing') return bad(res, 'Oyun bitib');
@@ -1765,7 +1765,7 @@ app.get('/api/admin/games', adminAuth, (_req, res) => {
 });
 
 app.get('/api/admin/games/:id', adminAuth, (req, res) => {
-  const g = games.get(String(req.params.id));
+  const g = getGame(String(req.params.id));
   if (!g) return bad(res, 'Tapılmadı', 404);
   const st = g.state;
   res.json({
@@ -1796,7 +1796,7 @@ app.get('/api/admin/games/:id', adminAuth, (req, res) => {
 });
 
 app.post('/api/admin/games/:id/delete', adminAuth, (req, res) => {
-  const g = games.get(String(req.params.id));
+  const g = getGame(String(req.params.id));
   if (!g) return bad(res, 'Tapılmadı', 404);
   games.delete(g.id);
   fs.rmSync(path.join(DATA_DIR, 'games', `${g.id}.json`), { force: true });
