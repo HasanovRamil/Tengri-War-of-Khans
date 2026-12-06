@@ -18,7 +18,7 @@ const EYE_POINTS := [
 	Vector2(-4.0451, -0.3557), Vector2(-4.7553, -1.1334), Vector2(-5.0, -2.0), Vector2(-4.7553, -2.8666),
 	Vector2(-4.0451, -3.6443), Vector2(-2.9389, -4.2663), Vector2(-1.5451, -4.6631), Vector2(0.0, -4.8),
 	Vector2(1.5451, -4.6631), Vector2(2.9389, -4.2663), Vector2(4.0451, -3.6443), Vector2(4.7553, -2.8666)
-])
+]
 
 const TERRAIN := {
 	"field": Color("a5cf5e"),
