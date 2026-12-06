@@ -117,6 +117,10 @@ interface Game {
   hostId: string;
   status: 'lobby' | 'playing' | 'over';
   createdAt: number;
+  /** monotonic version for lightweight client polling */
+  rev: number;
+  /** last time this game was accessed or changed */
+  lastActiveAt?: number;
   settings: {
     sizeId: string;
     aiCount: number;
@@ -180,6 +184,8 @@ function load() {
       // games from before the fixed turn order: make it once from the player list
       ensureTurnOrder(g.state);
     }
+    g.rev ??= 0;
+    g.lastActiveAt ??= g.createdAt;
     games.set(g.id, g);
   }
   console.log(`loaded ${users.size} users, ${games.size} games`);
@@ -198,9 +204,79 @@ function touch(u: User) {
 }
 setInterval(() => usersDirty && saveUsers(), 60_000);
 
-function saveGame(g: Game) {
-  fs.writeFileSync(path.join(DATA_DIR, 'games', `${g.id}.json`), JSON.stringify(g));
+const gameWriteQueues = new Map<string, Promise<void>>();
+const draftSaveTimers = new Map<string, ReturnType<typeof setTimeout>>();
+
+function saveGame(g: Game): Promise<void> {
+  g.rev = (g.rev ?? 0) + 1;
+  g.lastActiveAt = Date.now();
+  const file = path.join(DATA_DIR, 'games', `${g.id}.json`);
+  const temp = `${file}.tmp`;
+  const snapshot = JSON.stringify(g);
+  const previous = gameWriteQueues.get(g.id) ?? Promise.resolve();
+  const next = previous.catch(() => undefined).then(async () => {
+    await fs.promises.writeFile(temp, snapshot, 'utf8');
+    await fs.promises.rename(temp, file);
+  });
+  gameWriteQueues.set(g.id, next);
+  void next.finally(() => {
+    if (gameWriteQueues.get(g.id) === next) gameWriteQueues.delete(g.id);
+  }).catch((error) => console.error('game save error', g.id, error));
+  return next;
 }
+
+function scheduleDraftSave(g: Game) {
+  g.lastActiveAt = Date.now();
+  const old = draftSaveTimers.get(g.id);
+  if (old) clearTimeout(old);
+  draftSaveTimers.set(g.id, setTimeout(() => {
+    draftSaveTimers.delete(g.id);
+    void saveGame(g);
+  }, 1000));
+}
+
+function flushDraftSave(g: Game) {
+  const timer = draftSaveTimers.get(g.id);
+  if (timer) clearTimeout(timer);
+  draftSaveTimers.delete(g.id);
+  return saveGame(g);
+}
+
+/** Load an evicted game only when it is requested again. */
+function getGame(id: string): Game | undefined {
+  let g = games.get(id);
+  if (!g) {
+    const file = path.join(DATA_DIR, 'games', `${id}.json`);
+    if (!fs.existsSync(file)) return undefined;
+    try {
+      g = JSON.parse(fs.readFileSync(file, 'utf8')) as Game;
+      g.rev ??= 0;
+      g.lastActiveAt ??= g.createdAt;
+      games.set(id, g);
+    } catch (error) {
+      console.error('game load error', id, error);
+      return undefined;
+    }
+  }
+  g.lastActiveAt = Date.now();
+  return g;
+}
+
+function evictIdleGames() {
+  const cutoff = Date.now() - 2 * 60 * 60_000;
+  for (const g of games.values()) {
+    if (g.status === 'over' || (g.lastActiveAt ?? g.createdAt) < cutoff) {
+      const timer = draftSaveTimers.get(g.id);
+      if (timer) {
+        clearTimeout(timer);
+        draftSaveTimers.delete(g.id);
+        void saveGame(g);
+      }
+      games.delete(g.id);
+    }
+  }
+}
+setInterval(evictIdleGames, 10 * 60_000);
 
 const newId = () => crypto.randomBytes(9).toString('base64url');
 const newCode = () => {
@@ -1094,7 +1170,7 @@ app.post('/api/friends/remove', auth, (req, res) => {
 
 app.post('/api/games/:id/invite', auth, (req, res) => {
   const u = (req as AuthedRequest).user;
-  const g = games.get(String(req.params.id));
+  const g = getGame(String(req.params.id));
   if (!g || !g.seats.some((s) => s.userId === u.id)) return bad(res, 'Oyun tapılmadı', 404);
   if (g.status !== 'lobby') return bad(res, 'Oyun artıq başlayıb');
   const o = users.get(String(req.body?.friendId ?? ''));
@@ -1163,6 +1239,8 @@ app.post('/api/games', auth, (req, res) => {
     hostId: u.id,
     status: 'lobby',
     createdAt: Date.now(),
+    rev: 0,
+    lastActiveAt: Date.now(),
     settings,
     seats: [{ userId: u.id, name: u.name, civId, ruler }],
     orders: {},
@@ -1319,6 +1397,7 @@ app.get('/api/games/:id/state', auth, (req, res) => {
   if (!g.state) return bad(res, 'Oyun hələ başlamayıb');
   const sinceRound = Number(req.query.since ?? 0);
   res.json({
+    rev: g.rev ?? 0,
     me: pid,
     view: viewFor(g.state, pid, g.memory?.[pid]),
     status: g.status,
@@ -1349,7 +1428,7 @@ app.post('/api/games/:id/orders', auth, (req, res) => {
   g.orders[pid] = orders;
   if (g.drafts) delete g.drafts[pid];
   g.seats[Number(pid.slice(1))].missed = 0;
-  saveGame(g);
+  flushDraftSave(g);
   maybeResolve(g);
   if (g.status === 'playing' && g.state.round === Number(req.body?.round)) ping(g);
   res.json({ ok: true, round: g.state.round });
@@ -1369,7 +1448,7 @@ app.post('/api/games/:id/orders/withdraw', auth, (req, res) => {
   delete g.orders[pid];
   g.drafts ??= {};
   g.drafts[pid] = orders;
-  saveGame(g);
+  flushDraftSave(g);
   ping(g);
   res.json({ ok: true, orders });
 });
@@ -1387,7 +1466,7 @@ app.post('/api/games/:id/orders/draft', auth, (req, res) => {
   const orders = Array.isArray(req.body?.orders) ? (req.body.orders as Order[]).slice(0, 300) : [];
   g.drafts ??= {};
   g.drafts[pid] = orders;
-  saveGame(g);
+  scheduleDraftSave(g);
   res.json({ ok: true, round: g.state.round });
 });
 
