@@ -67,6 +67,8 @@ var _screen: Control
 var _screen_kind := ""
 var _thread: Thread
 var _replay: Array = [] ## frames still to show
+var _replay_idx := 0
+var _save_timer: Timer
 var _replay_t := 0.0
 var _replay_final: Dictionary
 var _skip: Button
@@ -87,6 +89,11 @@ var _shown_over := false
 
 func _ready() -> void:
 	Data.ensure()
+	_save_timer = Timer.new()
+	_save_timer.one_shot = true
+	_save_timer.wait_time = 1.5
+	_save_timer.timeout.connect(_save)
+	add_child(_save_timer)
 	_world()
 	map = GameMap2D.new()
 	add_child(map)
@@ -167,6 +174,17 @@ func _humans(s: Dictionary) -> Array:
 	return out
 
 
+func _flush_save() -> void:
+	if _save_timer != null:
+		_save_timer.stop()
+	_save()
+
+
+func _save_debounced() -> void:
+	if mode != "online" and _save_timer != null:
+		_save_timer.start(1.5)
+
+
 func _save() -> void:
 	if mode == "online":
 		return # the server keeps online games
@@ -182,6 +200,7 @@ func _world() -> void:
 
 
 func _exit_tree() -> void:
+	_flush_save()
 	RenderingServer.set_default_clear_color(UiKit.BG)
 
 
@@ -225,7 +244,7 @@ func order(o: Dictionary) -> bool:
 			_refresh()
 			return false
 	orders.append(o)
-	_save()
+	_save_debounced()
 	if mode == "online":
 		_sync_draft()
 	for e in ev:
@@ -550,6 +569,7 @@ func _show_reach(r: Dictionary) -> void:
 
 
 func end_turn() -> void:
+	_flush_save()
 	unload_pick = {}
 	if busy or state.over:
 		return
@@ -692,6 +712,7 @@ func _after_round(res: Array) -> void:
 func _start_replay(next: Dictionary, frames: Array) -> void:
 	_replay_final = next
 	_replay = frames
+	_replay_idx = 0
 	_replay_t = 0.0
 	_skip.visible = true
 	Sfx.play("turn", 0.8)
@@ -702,8 +723,9 @@ func _start_replay(next: Dictionary, frames: Array) -> void:
 func _replay_step() -> void:
 	var evs: Array = _replay_final.lastEvents
 	var prev := plan
-	while _replay.size():
-		var f: Dictionary = _replay.pop_front()
+	while _replay_idx < _replay.size():
+		var f: Dictionary = _replay[_replay_idx]
+		_replay_idx += 1
 		var fs: Dictionary = f.state
 		var e = evs[f.events - 1] if f.events > 0 and f.events <= evs.size() else null
 		if e == null:
@@ -712,13 +734,14 @@ func _replay_step() -> void:
 		if e.kind == "move":
 			var batch := [e]
 			var last_frame: Dictionary = f
-			while _replay.size():
-				var next_frame: Dictionary = _replay[0]
+			while _replay_idx < _replay.size():
+				var next_frame: Dictionary = _replay[_replay_idx]
 				var next_index: int = int(next_frame.events) - 1
 				var next_event = evs[next_index] if next_index >= 0 and next_index < evs.size() else null
 				if next_event == null or next_event.kind != "move":
 					break
-				last_frame = _replay.pop_front()
+				last_frame = next_frame
+				_replay_idx += 1
 				batch.append(next_event)
 			fs = last_frame.state
 			var batch_vis := Rules.visible_tiles(fs, ME)
@@ -773,7 +796,7 @@ func _event_seen(fs: Dictionary, e: Dictionary, vis: Dictionary) -> bool:
 
 
 func skip_replay() -> void:
-	_replay.clear()
+	_replay_idx = _replay.size()
 	_finish_replay()
 
 
@@ -782,6 +805,8 @@ func _finish_replay() -> void:
 		return
 	state = _replay_final
 	_replay_final = {}
+	_replay.clear()
+	_replay_idx = 0
 	_skip.visible = false
 	busy = false
 	if mode == "online":
@@ -1908,11 +1933,11 @@ func load_online() -> void:
 	net.waitingFor = d.get("waitingFor", [])
 	net.deadline = d.get("deadline")
 	net.away = d.get("away", [])
-	var sig := JSON.stringify(view)
+	var rev := int(d.get("rev", -1))
 	if state.is_empty():
 		ME = d.me
 		_seen_round = int(view.round) - 1
-		_view_sig = sig
+		_view_sig = str(rev)
 		if _wait != null:
 			_wait_layer.queue_free()
 			_wait = null
@@ -1928,10 +1953,10 @@ func load_online() -> void:
 	if _replay_final.size():
 		_refresh_hud()
 		return # the round's replay is still playing; the next poll catches up
-	if sig == _view_sig:
+	if rev >= 0 and str(rev) == _view_sig:
 		_refresh_hud()
 		return
-	_view_sig = sig
+	_view_sig = str(rev) if rev >= 0 else JSON.stringify(view)
 	if int(view.round) > int(state.round):
 		var rp = d.get("replay")
 		if rp is Dictionary and int(rp.round) > _seen_round:
