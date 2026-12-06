@@ -208,6 +208,9 @@ const gameWriteQueues = new Map<string, Promise<void>>();
 const draftSaveTimers = new Map<string, ReturnType<typeof setTimeout>>();
 
 function saveGame(g: Game): Promise<void> {
+  const pendingDraft = draftSaveTimers.get(g.id);
+  if (pendingDraft) clearTimeout(pendingDraft);
+  draftSaveTimers.delete(g.id);
   g.rev = (g.rev ?? 0) + 1;
   g.lastActiveAt = Date.now();
   const file = path.join(DATA_DIR, 'games', `${g.id}.json`);
@@ -1849,3 +1852,20 @@ setInterval(() => wss.clients.forEach((c) => c.readyState === WebSocket.OPEN && 
 server.listen(PORT, () =>
   console.log(`Tengri server on :${PORT}, data in ${DATA_DIR}, admins: ${ADMIN_EMAILS.size}, e-mail login: ${EMAIL_AUTH ? MAIL_FROM : DEV_SHOW_CODE ? 'dev codes' : 'OFF — nobody can register until RESEND_API_KEY / MAIL_FROM are set'}`),
 );
+
+let shuttingDown = false;
+async function shutdown(signal: string) {
+  if (shuttingDown) return;
+  shuttingDown = true;
+  console.log(`Tengri server received ${signal}; flushing game saves`);
+  server.close();
+  await Promise.all([...games.values()].map((g) => saveGame(g).catch((error) => {
+    console.error('shutdown save error', g.id, error);
+  })));
+  await Promise.all([...gameWriteQueues.values()].map((write) => write.catch((error) => {
+    console.error('pending game write error', error);
+  })));
+  process.exit(0);
+}
+process.once('SIGINT', () => void shutdown('SIGINT'));
+process.once('SIGTERM', () => void shutdown('SIGTERM'));
