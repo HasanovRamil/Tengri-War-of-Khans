@@ -639,7 +639,7 @@ static func _apply_inner(s: Dictionary, p: Dictionary, o: Dictionary, ev: Array)
 					s["diplomacy"] = {"relations": {}, "since": {}, "offers": []}
 				if not s.diplomacy.has("warGrace"):
 					s.diplomacy["warGrace"] = {}
-				s.diplomacy["warGrace"][Diplomacy.key(p.id, t.id)] = int(s.round) + 3
+				s.diplomacy["warGrace"][Diplomacy.key(p.id, t.id)] = int(s.round) + Diplomacy.WAR_GRACE_ROUNDS
 				ev.append({"kind": "notice", "playerId": t.id, "text": "{who} ittifaqı pozdu — müharibə 3 tur sonra başlayacaq.", "params": {"who": p.name}})
 				ev.append({"kind": "notice", "playerId": p.id, "text": "{who} ilə müharibə 3 tur sonra başlayacaq.", "params": {"who": t.name}})
 				_expel_war_units(s, p, t, ev)
