@@ -186,6 +186,8 @@ func _save_debounced() -> void:
 
 
 func _save() -> void:
+	if state.is_empty():
+		return
 	if mode == "online":
 		return # the server keeps online games
 	if state.over:
