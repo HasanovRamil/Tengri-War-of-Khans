@@ -253,6 +253,11 @@ function getGame(id: string): Game | undefined {
     if (!fs.existsSync(file)) return undefined;
     try {
       g = JSON.parse(fs.readFileSync(file, 'utf8')) as Game;
+      if (g.state) {
+        distinctColors(g.state.players);
+        refloatShips(g.state);
+        ensureTurnOrder(g.state);
+      }
       g.rev ??= 0;
       g.lastActiveAt ??= g.createdAt;
       games.set(id, g);
