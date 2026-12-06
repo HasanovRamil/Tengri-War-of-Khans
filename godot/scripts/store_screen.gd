@@ -539,7 +539,7 @@ static func _portrait(civ: String, lvl: int) -> Texture2D:
 
 
 static func _flag(civ: String) -> Texture2D:
-	for ext in ["png", "webp"]:
+	for ext in ["webp", "png"]:
 		var p := "res://art/flags/%s.%s" % [civ, ext]
 		if ResourceLoader.exists(p):
 			return load(p)
