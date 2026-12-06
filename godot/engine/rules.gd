@@ -664,7 +664,7 @@ static func buildable_here(s: Dictionary, p: Dictionary, t: Dictionary) -> Array
 			if tech != null:
 				for b in tech.get("unlocksBuildings", []):
 					unlocked[b] = true
-			_buildable_unlock_cache[tech_key] = unlocked
+		_buildable_unlock_cache[tech_key] = unlocked
 	if t.get("cityId"):
 		var c: Dictionary = s.cities[t.cityId]
 		if unlocked.has("walls") and not c.walls:
