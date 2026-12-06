@@ -10,6 +10,15 @@ extends Node2D
 const TW := MapArt.TW
 const TH := MapArt.TH
 const T := TH
+const ROAD_DIRS := [Vector2i(1, 0), Vector2i(0, 1), Vector2i(-1, 0), Vector2i(0, -1)]
+const BORDER_DIRS := [Vector2i(0, -1), Vector2i(1, 0), Vector2i(0, 1), Vector2i(-1, 0)]
+const EYE_POINTS := PackedVector2Array([
+	Vector2(5.0, -2.0), Vector2(4.7553, -1.1334), Vector2(4.0451, -0.3557), Vector2(2.9389, 0.2663),
+	Vector2(1.5451, 0.6631), Vector2(0.0, 0.8), Vector2(-1.5451, 0.6631), Vector2(-2.9389, 0.2663),
+	Vector2(-4.0451, -0.3557), Vector2(-4.7553, -1.1334), Vector2(-5.0, -2.0), Vector2(-4.7553, -2.8666),
+	Vector2(-4.0451, -3.6443), Vector2(-2.9389, -4.2663), Vector2(-1.5451, -4.6631), Vector2(0.0, -4.8),
+	Vector2(1.5451, -4.6631), Vector2(2.9389, -4.2663), Vector2(4.0451, -3.6443), Vector2(4.7553, -2.8666)
+])
 
 const TERRAIN := {
 	"field": Color("a5cf5e"),
@@ -165,22 +174,43 @@ func _capital_links() -> Dictionary:
 	return out
 
 
+func _visible_local_rect() -> Rect2:
+	var inv := get_global_transform_with_canvas().affine_inverse()
+	var vr := get_viewport_rect()
+	var a := inv * vr.position
+	var b := inv * Vector2(vr.end.x, vr.position.y)
+	var c := inv * vr.end
+	var d := inv * Vector2(vr.position.x, vr.end.y)
+	var lo := Vector2(minf(minf(a.x, b.x), minf(c.x, d.x)), minf(minf(a.y, b.y), minf(c.y, d.y)))
+	var hi := Vector2(maxf(maxf(a.x, b.x), maxf(c.x, d.x)), maxf(maxf(a.y, b.y), maxf(c.y, d.y)))
+	return Rect2(lo, hi - lo).grow(maxf(TW * 2.0, TH * 2.0))
+
+
+func _tile_visible(t: Dictionary, visible: Rect2) -> bool:
+	var p := to_px(Vector2i(int(t.x), int(t.y)))
+	return visible.has_point(p) or visible.intersects(Rect2(p - Vector2(TW, TH + MapArt.DEPTH), Vector2(TW * 2.0, TH * 2.0 + MapArt.DEPTH)))
+
+
 func _draw() -> void:
 	if grid == null:
 		return
 	var r := world_rect()
 	draw_rect(r.grow(TW * 40), SEA)
+	var visible := _visible_local_rect()
 	for i in _order:
-		_cell(tiles[i])
+		var t: Dictionary = tiles[i]
+		if _tile_visible(t, visible):
+			_cell(t)
 	# bridges after the ground, so a span that reaches onto both banks is not cut by the bank in front
 	for i in _order:
 		var bt: Dictionary = tiles[i]
-		if bt.get("road", false) and bt.terrain == "water":
+		if _tile_visible(bt, visible) and bt.get("road", false) and bt.terrain == "water":
 			_bridge(Vector2i(int(bt.x), int(bt.y)))
 	for t in tiles:
-		_borders(t)
+		if _tile_visible(t, visible):
+			_borders(t)
 	for t in tiles:
-		if t.get("intel", false) and t.terrain != "fog":
+		if _tile_visible(t, visible) and t.get("intel", false) and t.terrain != "fog":
 			_eye(to_px(Vector2i(int(t.x), int(t.y))))
 
 
@@ -192,7 +222,7 @@ func _cell(t: Dictionary) -> void:
 		return
 	_block(t, p)
 	if (t.get("road", false) or t.get("city")) and t.terrain != "water" and t.terrain != "ocean":
-		for d in [Vector2i(1, 0), Vector2i(0, 1), Vector2i(-1, 0), Vector2i(0, -1)]:
+		for d in ROAD_DIRS:
 			var n := _tile(c + d)
 			if n.is_empty() or n.terrain == "fog" or not (n.get("road", false) or n.get("city")) or not (t.get("road", false) or n.get("road", false)):
 				continue
@@ -474,10 +504,10 @@ func _borders(t: Dictionary) -> void:
 	var hw := TW * 0.5
 	var hh := TH * 0.5
 	var sides := [
-		[Vector2i(0, -1), p + Vector2(0, -hh), p + Vector2(hw, 0)],
-		[Vector2i(1, 0), p + Vector2(hw, 0), p + Vector2(0, hh)],
-		[Vector2i(0, 1), p + Vector2(0, hh), p + Vector2(-hw, 0)],
-		[Vector2i(-1, 0), p + Vector2(-hw, 0), p + Vector2(0, -hh)],
+		[BORDER_DIRS[0], p + Vector2(0, -hh), p + Vector2(hw, 0)],
+		[BORDER_DIRS[1], p + Vector2(hw, 0), p + Vector2(0, hh)],
+		[BORDER_DIRS[2], p + Vector2(0, hh), p + Vector2(-hw, 0)],
+		[BORDER_DIRS[3], p + Vector2(-hw, 0), p + Vector2(0, -hh)],
 	]
 	for s in sides:
 		var n := _tile(c + s[0])
@@ -501,11 +531,11 @@ func _borders(t: Dictionary) -> void:
 
 func _eye(p: Vector2) -> void:
 	var pts := PackedVector2Array()
-	for i in 20:
-		var a := TAU * i / 20.0
-		pts.append(p + Vector2(cos(a) * 5.0, sin(a) * 2.8 - 2.0))
+	pts.resize(EYE_POINTS.size())
+	for i in EYE_POINTS.size():
+		pts[i] = p + EYE_POINTS[i]
 	draw_colored_polygon(pts, Color(0.953, 0.918, 0.847, 0.75))
-	draw_polyline(_closed(pts.duplicate()), Color(0.357, 0.173, 0.435, 0.75), 0.8, true)
+	draw_polyline(_closed(pts), Color(0.357, 0.173, 0.435, 0.75), 0.8, true)
 	draw_circle(p + Vector2(0, -2), 1.5, Color(0.357, 0.173, 0.435, 0.75))
 
 
