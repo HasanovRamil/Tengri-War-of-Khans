@@ -69,6 +69,14 @@ static func plan(state: Dictionary, pid: String) -> Array:
 	if not original_player.alive or int(original_player.get("rebellion", 0)) > 0:
 		return []
 	var s := Turn.clone(state)
+	var owned_tiles: Array = []
+	var tiles_by_city: Dictionary = {}
+	for tile in s.tiles:
+		if tile.get("owner") == pid:
+			owned_tiles.append(tile)
+		var city_id = tile.get("ownerCity")
+		if city_id != null:
+			tiles_by_city.setdefault(city_id, []).append(tile)
 	for id in s.units:
 		var u0: Dictionary = s.units[id]
 		u0.startX = u0.x
@@ -130,7 +138,7 @@ static func plan(state: Dictionary, pid: String) -> Array:
 			if Rules.city_barracks_level(s, c.id) > 0:
 				continue
 			var spot = null
-			for t in s.tiles:
+			for t in tiles_by_city.get(c.id, []):
 				if t.get("ownerCity") == c.id and Rules.buildable_here(s, p, t).has("barracks"):
 					spot = t
 					break
@@ -149,9 +157,7 @@ static func plan(state: Dictionary, pid: String) -> Array:
 				break
 
 	# economy on own tiles
-	for t in s.tiles:
-		if t.get("owner") != pid:
-			continue
+	for t in owned_tiles:
 		for b in Rules.buildable_here(s, p, t):
 			if b == "road" or b == "walls" or b == "port" or b == "barracks":
 				continue
@@ -216,9 +222,9 @@ static func plan(state: Dictionary, pid: String) -> Array:
 
 	# 2b. villagers
 	var idle_count := 0
-	for t in s.tiles:
+	for t in owned_tiles:
 		var b = t.get("building")
-		if t.get("owner") == pid and b != null and not b.worked and Rules.is_workplace(b.type):
+		if b != null and not b.worked and Rules.is_workplace(b.type):
 			idle_count += 1
 	var reserve := 3 if Rules.army_count(s, pid) < 2 and p.villagers > 0 else 0
 	var cs0 := Rules.cities_of(s, pid)
@@ -229,9 +235,9 @@ static func plan(state: Dictionary, pid: String) -> Array:
 			break
 		try_order.call({"kind": "trainVillager", "cityId": home.id})
 		i += 1
-	for t in s.tiles:
+	for t in owned_tiles:
 		var b = t.get("building")
-		if t.get("owner") != pid or b == null or b.worked or not Rules.is_workplace(b.type):
+		if b == null or b.worked or not Rules.is_workplace(b.type):
 			continue
 		if Rules.free_villagers(s, pid) <= 0:
 			break
@@ -299,9 +305,9 @@ static func plan(state: Dictionary, pid: String) -> Array:
 		if best != null:
 			try_order.call({"kind": "move", "unitId": u.id, "x": best[0], "y": best[1]})
 
-	for t in s.tiles:
+	for t in owned_tiles:
 		var b = t.get("building")
-		if t.get("owner") == pid and b != null and b.get("hp") != null:
+		if b != null and b.get("hp") != null:
 			try_order.call({"kind": "repair", "x": t.x, "y": t.y})
 
 	var raid := func(u: Dictionary) -> bool:
