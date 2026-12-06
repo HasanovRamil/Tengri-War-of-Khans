@@ -15,7 +15,14 @@ const PREF_LATE := ["samurai", "teppo", "grenadier", "conquistador", "keshik", "
 const RES := ["food", "wood", "stone", "gold"]
 
 
+static var _islands_cache_key := ""
+static var _islands_cache := PackedInt32Array()
+
+
 static func islands(s: Dictionary) -> PackedInt32Array:
+	var key := "%s:%d:%d:%d" % [str(s.get("seed", "")), int(s.width), int(s.height), s.tiles.size()]
+	if key == _islands_cache_key and _islands_cache.size() == s.tiles.size():
+		return _islands_cache
 	var n: int = s.tiles.size()
 	var w: int = s.width
 	var id := PackedInt32Array()
@@ -36,6 +43,8 @@ static func islands(s: Dictionary) -> PackedInt32Array:
 					id[k] = nxt
 					stack.append(k)
 		nxt += 1
+	_islands_cache_key = key
+	_islands_cache = id
 	return id
 
 
@@ -55,6 +64,10 @@ static func fork_skip(p: Dictionary, tech_id: String) -> bool:
 
 ## The computer's orders for one player this round
 static func plan(state: Dictionary, pid: String) -> Array:
+	# Skip inactive or rebelling players before cloning the complete game state.
+	var original_player := Rules.player(state, pid)
+	if not original_player.alive or int(original_player.get("rebellion", 0)) > 0:
+		return []
 	var s := Turn.clone(state)
 	for id in s.units:
 		var u0: Dictionary = s.units[id]
@@ -63,8 +76,6 @@ static func plan(state: Dictionary, pid: String) -> Array:
 		u0.moved = false
 		u0.attacked = false
 	var p := Rules.player(s, pid)
-	if not p.alive or p.rebellion > 0:
-		return []
 	var w: int = s.width
 	var orders := []
 	var try_order := func(o: Dictionary) -> bool:
