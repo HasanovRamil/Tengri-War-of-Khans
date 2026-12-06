@@ -76,7 +76,9 @@ static func plan(state: Dictionary, pid: String) -> Array:
 			owned_tiles.append(tile)
 		var city_id = tile.get("ownerCity")
 		if city_id != null:
-			tiles_by_city.setdefault(city_id, []).append(tile)
+			if not tiles_by_city.has(city_id):
+				tiles_by_city[city_id] = []
+			tiles_by_city[city_id].append(tile)
 	for id in s.units:
 		var u0: Dictionary = s.units[id]
 		u0.startX = u0.x
