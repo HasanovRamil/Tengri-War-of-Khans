@@ -844,6 +844,8 @@
   "Təsdiq məktubu göndərilmədi — bir az sonra yenidən cəhd et": "Не удалось отправить письмо с подтверждением. Попробуйте позже.",
   "{who} ittifaqı pozdu — müharibə 3 tur sonra başlayacaq.": "{who} разорвал союз — война начнётся через 3 хода.",
   "{who} ilə müharibə 3 tur sonra başlayacaq.": "Война с {who} начнётся через 3 хода.",
+  "{who} sülh/ittifaqı pozdu — müharibə {n} tur sonra başlayacaq.": "{who} нарушил мир/союз — война начнётся через {n} хода.",
+  "{who} ilə müharibə {n} tur sonra başlayacaq.": "Война с {who} начнётся через {n} хода.",
   "Müharibəyə {n} tur qalıb": "До начала войны: {n} хода",
   "Müharibə möhləti bitənədək qarşı tərəfin ərazisinə girmək olmaz": "Нельзя входить на территорию другой державы до окончания перемирия."
  },
