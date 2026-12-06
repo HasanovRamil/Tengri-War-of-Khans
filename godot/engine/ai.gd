@@ -20,7 +20,7 @@ static var _islands_cache := PackedInt32Array()
 
 
 static func islands(s: Dictionary) -> PackedInt32Array:
-	var key := "%s:%d:%d:%d" % [str(s.get("seed", "")), int(s.width), int(s.height), s.tiles.size()]
+	var key := "%s:%d:%d:%d" % [str(s.get("seed", "")) + ":" + str(s.get("mapType", "")), int(s.width), int(s.height), s.tiles.size()]
 	if key == _islands_cache_key and _islands_cache.size() == s.tiles.size():
 		return _islands_cache
 	var n: int = s.tiles.size()
