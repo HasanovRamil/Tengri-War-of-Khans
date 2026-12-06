@@ -616,8 +616,8 @@ function applyOrderInner(s: GameState, p: Player, o: Order, ev: GameEvent[]): vo
         d.warGrace ??= {};
         const k = p.id < t.id ? `${p.id}|${t.id}` : `${t.id}|${p.id}`;
         d.warGrace[k] = s.round + WAR_GRACE_ROUNDS;
-        ev.push({ kind: 'notice', playerId: t.id, text: '{who} ittifaqı pozdu — müharibə 3 tur sonra başlayacaq.', params: { who: p.name } });
-        ev.push({ kind: 'notice', playerId: p.id, text: '{who} ilə müharibə 3 tur sonra başlayacaq.', params: { who: t.name } });
+        ev.push({ kind: 'notice', playerId: t.id, text: '{who} sülh/ittifaqı pozdu — müharibə {n} tur sonra başlayacaq.', params: { who: p.name, n: WAR_GRACE_ROUNDS } });
+        ev.push({ kind: 'notice', playerId: p.id, text: '{who} ilə müharibə {n} tur sonra başlayacaq.', params: { who: t.name, n: WAR_GRACE_ROUNDS } });
         expelWarUnits(s, p, t, ev);
       }
       const d = dip(s);
