@@ -151,7 +151,7 @@ static func plan(state: Dictionary, pid: String) -> Array:
 	if Rules.can_afford(p.resources, Rules.building_cost(p, "market")):
 		for c in Rules.cities_of(s, pid):
 			var spot = null
-			for t in s.tiles:
+			for t in tiles_by_city.get(c.id, []):
 				if t.get("ownerCity") == c.id and Rules.buildable_here(s, p, t).has("market"):
 					spot = t
 					break
@@ -246,26 +246,26 @@ static func plan(state: Dictionary, pid: String) -> Array:
 		try_order.call({"kind": "assign", "x": t.x, "y": t.y, "on": true})
 
 	# 2c. raise worked buildings
-	for t in s.tiles:
+	for t in owned_tiles:
 		var b = t.get("building")
-		if t.get("owner") != pid or b == null or not b.worked or Rules.upgrade_blocker(p, t) != null:
+		if b == null or not b.worked or Rules.upgrade_blocker(p, t) != null:
 			continue
 		var cost = Rules.upgrade_cost(p, t)
 		if cost != null and Rules.can_afford(p.resources, cost):
 			try_order.call({"kind": "upgrade", "x": t.x, "y": t.y})
 	# 2c. barracks upgrade
-	for t in s.tiles:
+	for t in owned_tiles:
 		var b = t.get("building")
-		if t.get("owner") != pid or b == null or b.type != "barracks" or Rules.upgrade_blocker(p, t) != null:
+		if b == null or b.type != "barracks" or Rules.upgrade_blocker(p, t) != null:
 			continue
 		var cost = Rules.upgrade_cost(p, t)
 		if cost != null and Rules.can_afford(p.resources, cost):
 			try_order.call({"kind": "upgrade", "x": t.x, "y": t.y})
 
 	# 2d. ports
-	for t in s.tiles:
+	for t in owned_tiles:
 		var b = t.get("building")
-		if t.get("owner") != pid or b == null or b.type != "port" or Rules.upgrade_blocker(p, t) != null:
+		if b == null or b.type != "port" or Rules.upgrade_blocker(p, t) != null:
 			continue
 		var cost = Rules.upgrade_cost(p, t)
 		if cost != null:
