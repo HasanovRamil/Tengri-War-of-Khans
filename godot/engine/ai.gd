@@ -20,7 +20,7 @@ static var _islands_cache := PackedInt32Array()
 
 
 static func islands(s: Dictionary) -> PackedInt32Array:
-	var key := "%s:%d:%d:%d" % [str(s.get("seed", "")) + ":" + str(s.get("mapType", "")), int(s.width), int(s.height), s.tiles.size()]
+	var key := "%s:%d:%d:%d:%s" % [str(s.get("seed", "")), int(s.width), int(s.height), s.tiles.size(), str(s.get("mapType", ""))]
 	if key == _islands_cache_key and _islands_cache.size() == s.tiles.size():
 		return _islands_cache
 	var n: int = s.tiles.size()
@@ -64,21 +64,10 @@ static func fork_skip(p: Dictionary, tech_id: String) -> bool:
 
 ## The computer's orders for one player this round
 static func plan(state: Dictionary, pid: String) -> Array:
-	# Skip inactive or rebelling players before cloning the complete game state.
 	var original_player := Rules.player(state, pid)
-	if not original_player.alive or int(original_player.get("rebellion", 0)) > 0:
+	if not original_player.alive or original_player.rebellion > 0:
 		return []
 	var s := Turn.clone(state)
-	var owned_tiles: Array = []
-	var tiles_by_city: Dictionary = {}
-	for tile in s.tiles:
-		if tile.get("owner") == pid:
-			owned_tiles.append(tile)
-		var city_id = tile.get("ownerCity")
-		if city_id != null:
-			if not tiles_by_city.has(city_id):
-				tiles_by_city[city_id] = []
-			tiles_by_city[city_id].append(tile)
 	for id in s.units:
 		var u0: Dictionary = s.units[id]
 		u0.startX = u0.x
@@ -86,6 +75,8 @@ static func plan(state: Dictionary, pid: String) -> Array:
 		u0.moved = false
 		u0.attacked = false
 	var p := Rules.player(s, pid)
+	if not p.alive or p.rebellion > 0:
+		return []
 	var w: int = s.width
 	var orders := []
 	var try_order := func(o: Dictionary) -> bool:
@@ -140,7 +131,7 @@ static func plan(state: Dictionary, pid: String) -> Array:
 			if Rules.city_barracks_level(s, c.id) > 0:
 				continue
 			var spot = null
-			for t in tiles_by_city.get(c.id, []):
+			for t in s.tiles:
 				if t.get("ownerCity") == c.id and Rules.buildable_here(s, p, t).has("barracks"):
 					spot = t
 					break
@@ -151,7 +142,7 @@ static func plan(state: Dictionary, pid: String) -> Array:
 	if Rules.can_afford(p.resources, Rules.building_cost(p, "market")):
 		for c in Rules.cities_of(s, pid):
 			var spot = null
-			for t in tiles_by_city.get(c.id, []):
+			for t in s.tiles:
 				if t.get("ownerCity") == c.id and Rules.buildable_here(s, p, t).has("market"):
 					spot = t
 					break
@@ -159,7 +150,9 @@ static func plan(state: Dictionary, pid: String) -> Array:
 				break
 
 	# economy on own tiles
-	for t in owned_tiles:
+	for t in s.tiles:
+		if t.get("owner") != pid:
+			continue
 		for b in Rules.buildable_here(s, p, t):
 			if b == "road" or b == "walls" or b == "port" or b == "barracks":
 				continue
@@ -224,9 +217,9 @@ static func plan(state: Dictionary, pid: String) -> Array:
 
 	# 2b. villagers
 	var idle_count := 0
-	for t in owned_tiles:
+	for t in s.tiles:
 		var b = t.get("building")
-		if b != null and not b.worked and Rules.is_workplace(b.type):
+		if t.get("owner") == pid and b != null and not b.worked and Rules.is_workplace(b.type):
 			idle_count += 1
 	var reserve := 3 if Rules.army_count(s, pid) < 2 and p.villagers > 0 else 0
 	var cs0 := Rules.cities_of(s, pid)
@@ -237,35 +230,35 @@ static func plan(state: Dictionary, pid: String) -> Array:
 			break
 		try_order.call({"kind": "trainVillager", "cityId": home.id})
 		i += 1
-	for t in owned_tiles:
+	for t in s.tiles:
 		var b = t.get("building")
-		if b == null or b.worked or not Rules.is_workplace(b.type):
+		if t.get("owner") != pid or b == null or b.worked or not Rules.is_workplace(b.type):
 			continue
 		if Rules.free_villagers(s, pid) <= 0:
 			break
 		try_order.call({"kind": "assign", "x": t.x, "y": t.y, "on": true})
 
 	# 2c. raise worked buildings
-	for t in owned_tiles:
+	for t in s.tiles:
 		var b = t.get("building")
-		if b == null or not b.worked or Rules.upgrade_blocker(p, t) != null:
+		if t.get("owner") != pid or b == null or not b.worked or Rules.upgrade_blocker(p, t) != null:
 			continue
 		var cost = Rules.upgrade_cost(p, t)
 		if cost != null and Rules.can_afford(p.resources, cost):
 			try_order.call({"kind": "upgrade", "x": t.x, "y": t.y})
 	# 2c. barracks upgrade
-	for t in owned_tiles:
+	for t in s.tiles:
 		var b = t.get("building")
-		if b == null or b.type != "barracks" or Rules.upgrade_blocker(p, t) != null:
+		if t.get("owner") != pid or b == null or b.type != "barracks" or Rules.upgrade_blocker(p, t) != null:
 			continue
 		var cost = Rules.upgrade_cost(p, t)
 		if cost != null and Rules.can_afford(p.resources, cost):
 			try_order.call({"kind": "upgrade", "x": t.x, "y": t.y})
 
 	# 2d. ports
-	for t in owned_tiles:
+	for t in s.tiles:
 		var b = t.get("building")
-		if b == null or b.type != "port" or Rules.upgrade_blocker(p, t) != null:
+		if t.get("owner") != pid or b == null or b.type != "port" or Rules.upgrade_blocker(p, t) != null:
 			continue
 		var cost = Rules.upgrade_cost(p, t)
 		if cost != null:
@@ -307,9 +300,9 @@ static func plan(state: Dictionary, pid: String) -> Array:
 		if best != null:
 			try_order.call({"kind": "move", "unitId": u.id, "x": best[0], "y": best[1]})
 
-	for t in owned_tiles:
+	for t in s.tiles:
 		var b = t.get("building")
-		if b != null and b.get("hp") != null:
+		if t.get("owner") == pid and b != null and b.get("hp") != null:
 			try_order.call({"kind": "repair", "x": t.x, "y": t.y})
 
 	var raid := func(u: Dictionary) -> bool:
