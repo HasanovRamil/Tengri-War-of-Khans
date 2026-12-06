@@ -532,10 +532,10 @@ func _flag_picture(civ_id: String) -> Texture2D:
 	if not _flag_tex.has(civ_id):
 		var p_png := "res://art/flags/%s.png" % civ_id
 		var p_webp := "res://art/flags/%s.webp" % civ_id
-		if ResourceLoader.exists(p_png):
-			_flag_tex[civ_id] = load(p_png)
-		elif ResourceLoader.exists(p_webp):
+		if ResourceLoader.exists(p_webp):
 			_flag_tex[civ_id] = load(p_webp)
+		elif ResourceLoader.exists(p_png):
+			_flag_tex[civ_id] = load(p_png)
 		else:
 			_flag_tex[civ_id] = null
 	return _flag_tex[civ_id]
