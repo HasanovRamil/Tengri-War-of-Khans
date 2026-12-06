@@ -1,7 +1,7 @@
 import { CIVS } from './civs';
 import { RULERS } from './rulers';
 import { difficultyOf } from './mapgen';
-import { aiAccepts, dealBlocker, dealEmpty, dealText, dip, executeOffer, expireOffers, hasOfferRoom, hostile, inWarGrace, relation, removeOffer, setRelation, refundOffer, power, DEMAND_RATIO, hand } from './diplomacy';
+import { aiAccepts, dealBlocker, dealEmpty, dealText, dip, executeOffer, expireOffers, hasOfferRoom, hostile, inWarGrace, WAR_GRACE_ROUNDS, relation, removeOffer, setRelation, refundOffer, power, DEMAND_RATIO, hand } from './diplomacy';
 import { lockedBy, ALL_TECHS, hasTech, techCost } from './techs';
 import {COMMANDER_LEVEL,
   FARM_GROW_TURNS,
@@ -612,12 +612,12 @@ function applyOrderInner(s: GameState, p: Player, o: Order, ev: GameEvent[]): vo
       const _wasPeace = relation(s, p.id, t.id) !== 'war';
       setRelation(s, p.id, t.id, 'war');
       if (_wasPeace) {
-        const _dip: any = (s.diplomacy ??= { relations: {}, since: {}, offers: [] } as any);
-        _dip.warGrace = _dip.warGrace ?? {};
-        const _k = p.id < t.id ? `${p.id}|${t.id}` : `${t.id}|${p.id}`;
-        _dip.warGrace[_k] = s.round + 3;
-        ev.push({ kind: 'notice', playerId: t.id, text: '{who} ittifaqı pozdu — müharibə 3 tur sonra başlayacaq.', params: { who: p.name } });
-        ev.push({ kind: 'notice', playerId: p.id, text: '{who} ilə müharibə 3 tur sonra başlayacaq.', params: { who: t.name } });
+        const d = dip(s);
+        d.warGrace ??= {};
+        const k = p.id < t.id ? `${p.id}|${t.id}` : `${t.id}|${p.id}`;
+        d.warGrace[k] = s.round + WAR_GRACE_ROUNDS;
+        ev.push({ kind: 'notice', playerId: t.id, text: '{who} sülh/ittifaqı pozdu — müharibə {n} tur sonra başlayacaq.', params: { who: p.name, n: WAR_GRACE_ROUNDS } });
+        ev.push({ kind: 'notice', playerId: p.id, text: '{who} ilə müharibə {n} tur sonra başlayacaq.', params: { who: t.name, n: WAR_GRACE_ROUNDS } });
         expelWarUnits(s, p, t, ev);
       }
       const d = dip(s);

@@ -7,6 +7,8 @@ const RES: (keyof Resources)[] = ['food', 'wood', 'stone', 'gold'];
 export const RES_ICON: Record<keyof Resources, string> = { food: '🍖', wood: '🪵', stone: '🪨', gold: '🪙' };
 /** An unanswered offer disappears after this many rounds */
 export const OFFER_ROUNDS = game.numbers.offerRounds;
+/** Number of full rounds protected after breaking peace or an alliance. */
+export const WAR_GRACE_ROUNDS = 3;
 
 export function dip(s: GameState): Diplomacy {
   return (s.diplomacy ??= { relations: {}, since: {}, offers: [] });
@@ -36,7 +38,7 @@ export function treatyAge(s: GameState, a: string, b: string): number {
 /** Remaining protected rounds before the declared war becomes active. */
 export function warGraceRemaining(s: GameState, a: string, b: string): number {
   if (relation(s, a, b) !== 'war') return 0;
-  const until = (s.diplomacy as any)?.warGrace?.[key(a, b)];
+  const until = s.diplomacy?.warGrace?.[key(a, b)];
   return until == null ? 0 : Math.max(0, Number(until) - s.round);
 }
 
@@ -48,7 +50,7 @@ export function inWarGrace(s: GameState, a: string, b: string | null | undefined
 /** Can a and b fight? (null = neutral villages: always) */
 export function hostile(s: GameState, a: string, b: string | null | undefined): boolean {
   if (!b) return true;
-  const _wg = (s.diplomacy as any)?.warGrace?.[key(a, b)];
+  const _wg = s.diplomacy?.warGrace?.[key(a, b)];
   if (_wg != null && s.round < _wg) return false;
   return a !== b && relation(s, a, b) === 'war';
 }

@@ -198,6 +198,8 @@ export interface Diplomacy {
   since: Record<string, number>;
   /** waiting for an answer */
   offers: Offer[];
+  /** Exclusive round when the temporary non-aggression period expires, keyed by sorted player IDs. */
+  warGrace?: Record<string, number>;
   /** last round a player sent an offer to another (key "from>to") — keeps the computer from spamming */
   lastOffer?: Record<string, number>;
 }

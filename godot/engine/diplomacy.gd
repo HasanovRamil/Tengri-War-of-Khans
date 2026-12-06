@@ -4,6 +4,7 @@ extends RefCounted
 
 const RES := ["food", "wood", "stone", "gold"]
 const RES_ICON := {"food": "🍖", "wood": "🪵", "stone": "🪨", "gold": "🪙"}
+const WAR_GRACE_ROUNDS := 3
 
 
 static func dip(s: Dictionary) -> Dictionary:
