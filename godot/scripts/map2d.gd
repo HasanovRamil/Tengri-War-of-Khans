@@ -12,7 +12,7 @@ const TH := MapArt.TH
 const T := TH
 const ROAD_DIRS := [Vector2i(1, 0), Vector2i(0, 1), Vector2i(-1, 0), Vector2i(0, -1)]
 const BORDER_DIRS := [Vector2i(0, -1), Vector2i(1, 0), Vector2i(0, 1), Vector2i(-1, 0)]
-const EYE_POINTS := PackedVector2Array([
+const EYE_POINTS := [
 	Vector2(5.0, -2.0), Vector2(4.7553, -1.1334), Vector2(4.0451, -0.3557), Vector2(2.9389, 0.2663),
 	Vector2(1.5451, 0.6631), Vector2(0.0, 0.8), Vector2(-1.5451, 0.6631), Vector2(-2.9389, 0.2663),
 	Vector2(-4.0451, -0.3557), Vector2(-4.7553, -1.1334), Vector2(-5.0, -2.0), Vector2(-4.7553, -2.8666),
