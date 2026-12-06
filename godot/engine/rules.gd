@@ -647,24 +647,17 @@ static func free_port(s: Dictionary, city: Dictionary, level := 1):
 	return null
 
 
-static var _buildable_unlock_cache: Dictionary = {}
-
-
 static func buildable_here(s: Dictionary, p: Dictionary, t: Dictionary) -> Array:
 	Data.ensure()
 	if t.get("owner") != p.id:
 		return []
 	var out := []
-	var tech_key := str(p.get("civId", "")) + "|" + ",".join(PackedStringArray(p.techs))
-	var unlocked: Dictionary = _buildable_unlock_cache.get(tech_key, {})
-	if unlocked.is_empty():
-		unlocked = {"hunter": true, "gatherer": true}
-		for id in p.techs:
-			var tech = Data.all_techs.get(id)
-			if tech != null:
-				for b in tech.get("unlocksBuildings", []):
-					unlocked[b] = true
-		_buildable_unlock_cache[tech_key] = unlocked
+	var unlocked := {"hunter": true, "gatherer": true}
+	for id in p.techs:
+		var tech = Data.all_techs.get(id)
+		if tech != null:
+			for b in tech.get("unlocksBuildings", []):
+				unlocked[b] = true
 	if t.get("cityId"):
 		var c: Dictionary = s.cities[t.cityId]
 		if unlocked.has("walls") and not c.walls:
