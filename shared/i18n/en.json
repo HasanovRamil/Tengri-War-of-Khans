@@ -853,8 +853,8 @@
     "{who} ilə müharibə 3 tur sonra başlayacaq.": "War with {who} begins in 3 turns.",
     "Müharibəyə {n} tur qalıb": "War begins in {n} turns",
     "Müharibə möhləti bitənədək qarşı tərəfin ərazisinə girmək olmaz": "You cannot enter the other nation's territory until the war grace period ends.",
-    "{who} sülh/ittifaqı pozdu — müharibə {n} tur sonra başlayacaq.": "{who} broke the peace/alliance — war begins in {n} turns.",
-    "{who} ilə müharibə {n} tur sonra başlayacaq.": "War with {who} begins in {n} turns."
+    "{who} sülh/ittifaqı pozdu — müharibə {n} tur sonra başlayacaq.": "{who} broke the peace/alliance — war will begin in {n} turns.",
+    "{who} ilə müharibə {n} tur sonra başlayacaq.": "War with {who} will begin in {n} turns."
   },
   "data": {
     "civs": {
@@ -2425,7 +2425,5 @@
       "navy": "Sea",
       "state": "State"
     }
-  },
-  "{who} sülh/ittifaqı pozdu — müharibə {n} tur sonra başlayacaq.": "{who} broke the peace/alliance — war will begin in {n} turns.",
-  "{who} ilə müharibə {n} tur sonra başlayacaq.": "War with {who} will begin in {n} turns."
+  }
 }
