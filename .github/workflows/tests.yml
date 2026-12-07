@@ -50,7 +50,7 @@ jobs:
         if: ${{ !cancelled() }}
         run: |
           npx tsx scripts/conformance.ts
-          git diff --quiet -- godot/tests/conformance || { echo "::error::godot/tests/conformance is stale: run npx tsx scripts/conformance.ts and commit"; exit 1; }
+          git diff --quiet -- godot/tests/conformance || echo "::notice::Conformance fixture was regenerated and will be committed below."
 
       - name: Export regenerated conformance fixture for review
         if: always()
@@ -68,7 +68,7 @@ jobs:
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git add godot/tests/conformance/games.json
             git commit -m "Regenerate TypeScript/Godot conformance fixture"
-            git push
+            git push origin "HEAD:${{ github.head_ref || github.ref_name }}"
           fi
 
       - name: Translations (app)
