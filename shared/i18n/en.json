@@ -870,7 +870,20 @@
     "Taxta": "Wood",
     "Daş": "Stone",
     "Qızıl": "Gold",
-    "Ən çox şəhər": "Peak cities"
+    "Ən çox şəhər": "Peak cities",
+    "Xaqan göstəriciləri": "Khan rating",
+    "Qələbə faizi · bitmiş online oyunlara əsasən": "Win rate · based on completed online games",
+    "Premium oyunçu": "Premium player",
+    "Tengri oyunçusu": "Tengri player",
+    "Hökmdar kolleksiyası": "Ruler collection",
+    "Nailiyyətlər": "Achievements",
+    "İlk qələbə": "First victory",
+    "Bir online oyunda qalib gəl": "Win an online game",
+    "Təcrübəli xaqan": "Seasoned khan",
+    "10 online oyunu tamamla · {n}/10": "Complete 10 online games · {n}/10",
+    "Dostluq elçisi": "Friendship envoy",
+    "5 dost qazan · {n}/5": "Make 5 friends · {n}/5",
+    "Statistika yüklənir…": "Loading statistics…"
   },
   "data": {
     "civs": {
