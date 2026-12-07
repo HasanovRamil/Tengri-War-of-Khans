@@ -86,7 +86,7 @@ func _build() -> void:
 		var face: Texture2D = UiKit.art("phone") if saved.get("mode") == "hotseat" or human == null else _portrait(human)
 		col.add_child(UiKit.menu_button(face, I18n.t("Davam et"), App.continue_game, false, I18n.t("Tur {n}", {"n": st.round})))
 	col.add_child(UiKit.menu_button(UiKit.art("phone"), I18n.t(Layout.one_device()), func(): _setup("hotseat")))
-	col.add_child(UiKit.menu_button(UiKit.art("m_compass"), I18n.t("Təlim"), App.start_tutorial))
+	col.add_child(UiKit.menu_button(UiKit.art("m_compass"), I18n.t("Təlim"), func(): App.go("academy")))
 	# rulers are bought where they are picked: the state and ruler choice of a new game
 	col.add_child(UiKit.menu_button(UiKit.art("m_crown"), I18n.t("Xaqanlar mağazası"), func(): App.go("store")))
 	col.add_child(UiKit.menu_button(UiKit.art("m_profile"), I18n.t("Profil"), func(): App.go("profile" if Net.logged_in() else "account")))
