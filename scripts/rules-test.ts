@@ -161,6 +161,21 @@ const withBarracks = (s: GameState, city: City, level = 3) => {
   check(!clash.lastEvents.some(e => e.kind === 'phase'), 'simultaneous movement replay has no player-by-player phase announcements');
   check(!clash.units[left.id] || !clash.units[right.id] || clash.units[left.id].x !== clash.units[right.id].x || clash.units[left.id].y !== clash.units[right.id].y, 'a contested tile never leaves two surviving units stacked on one tile');
 
+  // The same contested movement must resolve identically if player-array and draw order are reversed.
+  const reversedInput = JSON.parse(JSON.stringify(g)) as GameState;
+  reversedInput.players.reverse();
+  reversedInput.turnOrder = [...(reversedInput.turnOrder ?? [])].reverse();
+  const reverseClash = round(reversedInput, {
+    [a.id]: [{ kind: 'move', unitId: left.id, x: 6, y: 6 }],
+    [b.id]: [{ kind: 'move', unitId: right.id, x: 6, y: 6 }],
+  });
+  const movementSummary = (state: GameState) => ({
+    events: state.lastEvents,
+    units: Object.values(state.units).sort((x, y) => x.id < y.id ? -1 : x.id > y.id ? 1 : 0)
+      .map((u) => ({ id: u.id, owner: u.owner, x: u.x, y: u.y, hp: u.hp, moved: u.moved, attacked: u.attacked })),
+  });
+  check(JSON.stringify(movementSummary(clash)) === JSON.stringify(movementSummary(reverseClash)), 'simultaneous movement collision is independent of player-array and drawn turn order');
+
   const duplicateOrder = fresh();
   for (const id of Object.keys(duplicateOrder.units)) delete duplicateOrder.units[id];
   for (let y = 4; y <= 8; y++) for (let x = 4; x <= 8; x++) {
