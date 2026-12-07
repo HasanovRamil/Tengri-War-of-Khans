@@ -874,6 +874,12 @@ const withBarracks = (s: GameState, city: City, level = 3) => {
   check(isBot(h.players[1]) && !isBot(h.players[0]), 'controlledBy "bot" makes a person\'s seat computer-played');
   const plan = planAI(h, 'p1');
   check(Array.isArray(plan), `the computer plans for the handed-over seat (${plan.length} orders)`);
+  const eliminated = newGame({ seed: 6, size: 14, players: [{ civId: 'ottoman', isAI: true }, { civId: 'rome', isAI: true }] });
+  eliminated.players[1].alive = false;
+  check(planAI(eliminated, 'p1').length === 0, 'eliminated AI returns before planning');
+  const rebelling = newGame({ seed: 7, size: 14, players: [{ civId: 'ottoman', isAI: true }, { civId: 'rome', isAI: true }] });
+  rebelling.players[1].rebellion = 2;
+  check(planAI(rebelling, 'p1').length === 0, 'rebelling AI returns before planning');
 }
 
 
