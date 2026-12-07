@@ -1,7 +1,11 @@
+class_name AccountScreen
 extends Control
 ## Accounts for online play: log in with a username or e-mail + password; sign up with
 ## username + e-mail + password, confirmed by a 6-digit code mailed to the address; a forgotten
 ## password is reset the same way. Same server and accounts as the phone app.
+
+static var return_to_scene := "online"
+static var login_notice := ""
 
 var mode := "login" ## login, signup, signupCode, reset, resetCode
 var f := {"login": "", "username": "", "email": "", "password": "", "password2": "", "code": ""}
@@ -11,7 +15,15 @@ var busy := false
 var _inputs := {}
 
 
+static func open_for_store() -> void:
+	return_to_scene = "store"
+	login_notice = "Xan almaq üçün əvvəlcə hesaba daxil ol"
+	App.go("account")
+
+
 func _ready() -> void:
+	info = login_notice
+	login_notice = ""
 	Data.ensure()
 	theme = UiKit.theme()
 	set_anchors_preset(Control.PRESET_FULL_RECT)
@@ -92,7 +104,9 @@ func _back() -> void:
 		"reset", "resetCode":
 			_go("login")
 		_:
-			App.go("home")
+			var destination := return_to_scene
+			return_to_scene = "online"
+			App.go(destination)
 
 
 func _submit() -> void:
@@ -106,7 +120,7 @@ func _submit() -> void:
 			if f.login.strip_edges() == "" or f.password == "":
 				return _err(I18n.t("Adı və şifrəni yaz"))
 			if await _run(func(): return await Net.login(f.login.strip_edges(), f.password)):
-				App.go("online")
+				await _authenticated()
 		"signup":
 			if f.password != f.password2:
 				return _err(I18n.t("Şifrələr eyni deyil"))
@@ -118,7 +132,7 @@ func _submit() -> void:
 				_build()
 		"signupCode":
 			if await _run(func(): return await Net.finish_signup(email, f.code.strip_edges())):
-				App.go("online")
+				await _authenticated()
 		"reset":
 			var r = await _run(func(): return await Net.start_reset(email))
 			if r:
@@ -132,7 +146,14 @@ func _submit() -> void:
 			if f.password != f.password2:
 				return _err(I18n.t("Şifrələr eyni deyil"))
 			if await _run(func(): return await Net.finish_reset(email, f.code.strip_edges(), f.password)):
-				App.go("online")
+				await _authenticated()
+
+
+func _authenticated() -> void:
+	var destination := return_to_scene
+	await Store.sync_account()
+	return_to_scene = "online"
+	App.go(destination)
 
 
 ## Awaits a Net call with the button showing "Gözlə…"; returns its data, or null after an error
