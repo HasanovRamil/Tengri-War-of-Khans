@@ -8,7 +8,6 @@
     "Gözləyir": "Ожидает",
     "Qəbul": "Принять",
     "Almaq üçün hesaba daxil ol": "Войдите, чтобы купить",
-    "Xan almaq üçün əvvəlcə hesaba daxil ol": "Войдите в аккаунт, чтобы купить хана",
     "itch.io-da ödə, sonra oyuna qayıt — hökmdar özü açılacaq": "Оплатите на itch.io и вернитесь — правитель откроется сам",
     "itch.io satışı hələ qurulmayıb": "Продажи на itch.io ещё не настроены",
     "Güclü tərəflər": "Сильные стороны",
@@ -953,7 +952,8 @@
     "Axtarışa uyğun dövlət tapılmadı.": "По вашему запросу держав не найдено.",
     "Seçilmiş hökmdar": "Выбранный правитель",
     "Səviyyə {n}": "Уровень {n}",
-    "Amerika": "Америка"
+    "Amerika": "Америка",
+    "Xan almaq üçün əvvəlcə hesaba daxil ol": "Войдите в аккаунт, чтобы купить хана"
   },
   "data": {
     "civs": {
