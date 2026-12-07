@@ -469,7 +469,7 @@ static func game_statistics(state: Dictionary) -> Control:
 	var players: Array = state.players.duplicate()
 	players.sort_custom(func(a, b): return Rules.score(state, b.id) > Rules.score(state, a.id))
 	var winners: Array = state.get("winners", [])
-	var max_values := {"score": 0, "techs": 0, "cities": 0, "buildings": 0, "trained": 0, "killed": 0, "lost": 0}
+	var max_values := {"score": 0, "techs": 0, "cities": 0, "peakCities": 0, "buildings": 0, "trained": 0, "killed": 0, "lost": 0}
 	var max_earned := {"food": 0, "wood": 0, "stone": 0, "gold": 0}
 	var max_spent := {"food": 0, "wood": 0, "stone": 0, "gold": 0}
 	for p in players:
@@ -477,6 +477,7 @@ static func game_statistics(state: Dictionary) -> Control:
 		max_values.score = maxi(max_values.score, Rules.score(state, p.id))
 		max_values.techs = maxi(max_values.techs, int(st.get("techsCount", p.get("techs", []).size())))
 		max_values.cities = maxi(max_values.cities, int(st.get("citiesCaptured", 0)))
+		max_values.peakCities = maxi(max_values.peakCities, int(st.get("peakCities", 0)))
 		max_values.buildings = maxi(max_values.buildings, int(st.get("buildingsBuilt", 0)))
 		max_values.trained = maxi(max_values.trained, int(st.get("unitsTrained", 0)))
 		max_values.killed = maxi(max_values.killed, int(st.get("unitsKilled", 0)))
@@ -520,6 +521,7 @@ static func game_statistics(state: Dictionary) -> Control:
 					[I18n.t("Xal"), Rules.score(state, p.id), max_values.score],
 					[I18n.t("Araşdırma"), "%d / %d" % [int(st.get("techsCount", p.get("techs", []).size())), Data.tree_for(p.civId).size()], max_values.techs],
 					[I18n.t("Tutulan şəhər"), int(st.get("citiesCaptured", 0)), max_values.cities],
+					[I18n.t("Ən çox şəhər"), int(st.get("peakCities", 0)), max_values.peakCities],
 					[I18n.t("Tikilən bina"), int(st.get("buildingsBuilt", 0)), max_values.buildings],
 				]
 				for item in values:
