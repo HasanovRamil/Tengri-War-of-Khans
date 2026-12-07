@@ -136,6 +136,7 @@ func _build() -> void:
 	header.add_child(heading)
 
 	var scroll := ScrollContainer.new()
+	scroll.name = "ProfileScroll"
 	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	main.add_child(scroll)
@@ -175,9 +176,9 @@ func _build_sidebar(root: HBoxContainer) -> void:
 	gap.custom_minimum_size.y = 22
 	v.add_child(gap)
 	v.add_child(_nav_button("♟", "Profil", func(): _scroll_to_top(), true))
-	v.add_child(_nav_button("🏆", "Nailiyyətlər", func(): _scroll_to_section("Nailiyyətlər")))
-	v.add_child(_nav_button("♛", "Kolleksiya", func(): App.go("store")))
-	v.add_child(_nav_button("▥", "Statistika", func(): _scroll_to_section("Online statistika")))
+	v.add_child(_nav_button("🏆", "Nailiyyətlər", func(): _scroll_to_section("AchievementsSection")))
+	v.add_child(_nav_button("♛", "Kolleksiya", func(): _scroll_to_section("RulerCollectionSection")))
+	v.add_child(_nav_button("▥", "Statistika", func(): _scroll_to_section("OnlineStatsSection")))
 	v.add_child(_nav_button("⚙", "Parametrlər", func(): UiKit.open_settings(self, func(): App.go("profile"))))
 	var spacer := Control.new()
 	spacer.size_flags_vertical = Control.SIZE_EXPAND_FILL
@@ -186,16 +187,16 @@ func _build_sidebar(root: HBoxContainer) -> void:
 
 
 func _scroll_to_top() -> void:
-	var sc := find_child("*", true, false)
-	while sc != null and not sc is ScrollContainer:
-		sc = sc.get_parent()
-	if sc is ScrollContainer:
+	var sc := find_child("ProfileScroll", true, false) as ScrollContainer
+	if sc != null:
 		sc.scroll_vertical = 0
 
 
-func _scroll_to_section(_section: String) -> void:
-	# The page is a continuous dashboard; navigation remains usable on all desktop widths.
-	_scroll_to_top()
+func _scroll_to_section(section_name: String) -> void:
+	var sc := find_child("ProfileScroll", true, false) as ScrollContainer
+	var target := find_child(section_name, true, false) as Control
+	if sc != null and target != null:
+		sc.scroll_vertical = maxi(0, int(target.position.y))
 
 
 func _build_content() -> void:
@@ -246,6 +247,7 @@ func _build_content() -> void:
 
 	# Main stats row
 	var stats_grid := GridContainer.new()
+	stats_grid.name = "OnlineStatsSection"
 	stats_grid.columns = 5 if _wide else 2
 	stats_grid.add_theme_constant_override("h_separation", 9)
 	stats_grid.add_theme_constant_override("v_separation", 9)
@@ -261,6 +263,7 @@ func _build_content() -> void:
 	columns.add_theme_constant_override("separation", 14)
 	_body.add_child(columns)
 	var achievements := _panel(Color("151d35"), UiKit.LINE, 17)
+	achievements.name = "AchievementsSection"
 	achievements.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	columns.add_child(achievements)
 	var av := VBoxContainer.new()
@@ -278,6 +281,7 @@ func _build_content() -> void:
 	av.add_child(ach_grid)
 
 	var collection := _panel(Color("151d35"), UiKit.LINE, 17)
+	collection.name = "RulerCollectionSection"
 	collection.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	columns.add_child(collection)
 	var cv := VBoxContainer.new()
