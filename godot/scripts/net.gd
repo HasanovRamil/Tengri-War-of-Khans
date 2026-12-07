@@ -81,7 +81,9 @@ func call_api(method: String, path: String, body = null) -> Dictionary:
 	var data = JSON.parse_string(text) if text != "" else {}
 	if data == null:
 		data = {}
-	data = JS.ints(data)
+	# Small API replies (and especially revision-only polling replies) do not need a recursive walk.
+	if not (data is Dictionary and data.get("unchanged", false)) and (text.length() >= 2048 or path.contains("/state")):
+		data = JS.ints(data)
 	if code < 200 or code >= 300:
 		# 401 = the saved login is gone; a wrong password (login, deleting the account) is not that
 		if code == 401 and not path in ["/api/auth/login", "/api/me/delete"]:

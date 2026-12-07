@@ -10,6 +10,9 @@ extends Node2D
 const TW := MapArt.TW
 const TH := MapArt.TH
 const T := TH
+const ROAD_DIRS := [Vector2i(1, 0), Vector2i(0, 1), Vector2i(-1, 0), Vector2i(0, -1)]
+const BORDER_DIRS := [Vector2i(0, -1), Vector2i(1, 0), Vector2i(0, 1), Vector2i(-1, 0)]
+static var _eye_shape := PackedVector2Array()
 
 const TERRAIN := {
 	"field": Color("a5cf5e"),
@@ -165,21 +168,58 @@ func _capital_links() -> Dictionary:
 	return out
 
 
+func _visible_draw_order() -> Array[int]:
+	var viewport := get_viewport_rect()
+	var inverse := get_global_transform_with_canvas().affine_inverse()
+	var corners := [
+		inverse * viewport.position,
+		inverse * Vector2(viewport.end.x, viewport.position.y),
+		inverse * viewport.end,
+		inverse * Vector2(viewport.position.x, viewport.end.y),
+	]
+	var min_tile := Vector2i(grid.width, grid.height)
+	var max_tile := Vector2i(-1, -1)
+	for point in corners:
+		var c := tile_at(point)
+		min_tile.x = mini(min_tile.x, c.x)
+		min_tile.y = mini(min_tile.y, c.y)
+		max_tile.x = maxi(max_tile.x, c.x)
+		max_tile.y = maxi(max_tile.y, c.y)
+	# Two cells of padding preserve tall buildings, flags, borders and bridge ends at screen edges.
+	min_tile -= Vector2i(2, 2)
+	max_tile += Vector2i(2, 2)
+	min_tile.x = clampi(min_tile.x, 0, grid.width - 1)
+	min_tile.y = clampi(min_tile.y, 0, grid.height - 1)
+	max_tile.x = clampi(max_tile.x, 0, grid.width - 1)
+	max_tile.y = clampi(max_tile.y, 0, grid.height - 1)
+	var visible: Array[int] = []
+	if max_tile.x < min_tile.x or max_tile.y < min_tile.y:
+		return visible
+	# Keep the same back-to-front diagonal painter's order, but visit only visible rows.
+	for diagonal in range(min_tile.x + min_tile.y, max_tile.x + max_tile.y + 1):
+		for x in range(min_tile.x, max_tile.x + 1):
+			var y := diagonal - x
+			if y >= min_tile.y and y <= max_tile.y:
+				visible.append(y * grid.width + x)
+	return visible
+
+
 func _draw() -> void:
 	if grid == null:
 		return
 	var r := world_rect()
 	draw_rect(r.grow(TW * 40), SEA)
-	for i in _order:
+	var visible_order := _visible_draw_order()
+	for i in visible_order:
 		_cell(tiles[i])
-	# bridges after the ground, so a span that reaches onto both banks is not cut by the bank in front
-	for i in _order:
+	# Bridges after the ground, so spans reaching both banks are not cut by the bank in front.
+	for i in visible_order:
 		var bt: Dictionary = tiles[i]
 		if bt.get("road", false) and bt.terrain == "water":
 			_bridge(Vector2i(int(bt.x), int(bt.y)))
-	for t in tiles:
+	for i in visible_order:
+		var t: Dictionary = tiles[i]
 		_borders(t)
-	for t in tiles:
 		if t.get("intel", false) and t.terrain != "fog":
 			_eye(to_px(Vector2i(int(t.x), int(t.y))))
 
@@ -192,7 +232,7 @@ func _cell(t: Dictionary) -> void:
 		return
 	_block(t, p)
 	if (t.get("road", false) or t.get("city")) and t.terrain != "water" and t.terrain != "ocean":
-		for d in [Vector2i(1, 0), Vector2i(0, 1), Vector2i(-1, 0), Vector2i(0, -1)]:
+		for d in ROAD_DIRS:
 			var n := _tile(c + d)
 			if n.is_empty() or n.terrain == "fog" or not (n.get("road", false) or n.get("city")) or not (t.get("road", false) or n.get("road", false)):
 				continue
@@ -473,37 +513,46 @@ func _borders(t: Dictionary) -> void:
 	var is_me := (str(own) == viewer_id) if viewer_id != "" else (str(own) == str(data.get("viewer", data.get("me", "p0"))))
 	var hw := TW * 0.5
 	var hh := TH * 0.5
-	var sides := [
-		[Vector2i(0, -1), p + Vector2(0, -hh), p + Vector2(hw, 0)],
-		[Vector2i(1, 0), p + Vector2(hw, 0), p + Vector2(0, hh)],
-		[Vector2i(0, 1), p + Vector2(0, hh), p + Vector2(-hw, 0)],
-		[Vector2i(-1, 0), p + Vector2(-hw, 0), p + Vector2(0, -hh)],
-	]
-	for s in sides:
-		var n := _tile(c + s[0])
+	for d in BORDER_DIRS:
+		var a: Vector2
+		var b: Vector2
+		match d:
+			Vector2i(0, -1):
+				a = p + Vector2(0, -hh)
+				b = p + Vector2(hw, 0)
+			Vector2i(1, 0):
+				a = p + Vector2(hw, 0)
+				b = p + Vector2(0, hh)
+			Vector2i(0, 1):
+				a = p + Vector2(0, hh)
+				b = p + Vector2(-hw, 0)
+			_:
+				a = p + Vector2(-hw, 0)
+				b = p + Vector2(0, -hh)
+		var n := _tile(c + d)
 		if not n.is_empty() and n.get("owner") == own:
 			continue
 		if is_me:
 			var sh := Color(0.06, 0.08, 0.10, 0.50)
 			var wcol := Color(0.99, 0.99, 0.96, 0.96)
-			draw_line(s[1], s[2], sh, 4.6, true)
-			draw_line(s[1], s[2], wcol, 2.6, true)
-			draw_circle(s[1], 1.4, wcol)
-			draw_circle(s[2], 1.4, wcol)
+			draw_line(a, b, sh, 4.6, true)
+			draw_line(a, b, wcol, 2.6, true)
+			draw_circle(a, 1.4, wcol)
+			draw_circle(b, 1.4, wcol)
 		else:
 			var ocol := Color(0.95, 0.90, 0.72, 0.62)
-			var _p1: Vector2 = s[1].lerp(s[2], 0.08)
-			var _p2: Vector2 = s[1].lerp(s[2], 0.44)
-			var _p3: Vector2 = s[1].lerp(s[2], 0.56)
-			var _p4: Vector2 = s[1].lerp(s[2], 0.92)
-			draw_line(_p1, _p2, ocol, 1.8, false)
-			draw_line(_p3, _p4, ocol, 1.8, false)
+			draw_line(a.lerp(b, 0.08), a.lerp(b, 0.44), ocol, 1.8, false)
+			draw_line(a.lerp(b, 0.56), a.lerp(b, 0.92), ocol, 1.8, false)
+
 
 func _eye(p: Vector2) -> void:
-	var pts := PackedVector2Array()
-	for i in 20:
-		var a := TAU * i / 20.0
-		pts.append(p + Vector2(cos(a) * 5.0, sin(a) * 2.8 - 2.0))
+	if _eye_shape.is_empty():
+		for i in 20:
+			var a := TAU * i / 20.0
+			_eye_shape.append(Vector2(cos(a) * 5.0, sin(a) * 2.8 - 2.0))
+	var pts := _eye_shape.duplicate()
+	for i in pts.size():
+		pts[i] += p
 	draw_colored_polygon(pts, Color(0.953, 0.918, 0.847, 0.75))
 	draw_polyline(_closed(pts.duplicate()), Color(0.357, 0.173, 0.435, 0.75), 0.8, true)
 	draw_circle(p + Vector2(0, -2), 1.5, Color(0.357, 0.173, 0.435, 0.75))
