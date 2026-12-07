@@ -670,6 +670,38 @@ const withBarracks = (s: GameState, city: City, level = 3) => {
   check(JSON.stringify(orderSummary(orderA)) === JSON.stringify(orderSummary(orderB)), 'resolution is independent of turnOrder and players-array order');
   check(orderA.turnOrder?.join() === orderBase.turnOrder?.join() && orderB.turnOrder?.join() === orderReversed.turnOrder?.join(), 'drawn turn order remains stored but does not control resolution');
 
+  // Combat event order also ignores the drawn order; only stable IDs determine the replay stream.
+  {
+    const g = fresh();
+    const [a, b] = g.players;
+    setRelation(g, a.id, b.id, 'war');
+    for (const id of Object.keys(g.units)) delete g.units[id];
+    const aTile = freeLand(g, 6, 6)!;
+    const bTile = g.tiles.find((t) => t !== aTile && Math.abs(t.x - aTile.x) + Math.abs(t.y - aTile.y) === 1 && !t.cityId && t.terrain !== 'water' && t.terrain !== 'ocean' && !unitAt(g, t.x, t.y))!;
+    aTile.terrain = 'field'; aTile.building = undefined;
+    bTile.terrain = 'field'; bTile.building = undefined;
+    const ua = spawnUnit(g, a, 'warrior', aTile.x, aTile.y);
+    const ub = spawnUnit(g, b, 'warrior', bTile.x, bTile.y);
+    ua.fresh = ub.fresh = false;
+    ua.moved = ub.moved = false;
+    ua.attacked = ub.attacked = false;
+    const reversed = JSON.parse(JSON.stringify(g)) as GameState;
+    reversed.players.reverse();
+    reversed.turnOrder = [...(reversed.turnOrder ?? [])].reverse();
+    const attacks: Record<string, Order[]> = {
+      [a.id]: [{ kind: 'attack', unitId: ua.id, targetId: ub.id }],
+      [b.id]: [{ kind: 'attack', unitId: ub.id, targetId: ua.id }],
+    };
+    const forward = round(g, attacks);
+    const backward = round(reversed, attacks);
+    const combatSummary = (state: GameState) => ({
+      events: state.lastEvents,
+      units: Object.values(state.units).sort((x, y) => x.id < y.id ? -1 : x.id > y.id ? 1 : 0)
+        .map((u) => ({ id: u.id, hp: u.hp, x: u.x, y: u.y, moved: u.moved, attacked: u.attacked })),
+    });
+    check(forward.lastEvents.some((e) => e.kind === 'attack') && JSON.stringify(combatSummary(forward)) === JSON.stringify(combatSummary(backward)), 'combat resolution is independent of drawn turn order and player-array order');
+  }
+
   // Capture is phase 4: a unit that attacks this round cannot capture afterward.
   {
     const g = fresh();
