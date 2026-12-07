@@ -43,10 +43,25 @@ const DATA_DIR = process.env.DATA_DIR ?? path.join(process.cwd(), 'data');
 fs.mkdirSync(path.join(DATA_DIR, 'games'), { recursive: true });
 
 // ---------- e-mail (verification codes) ----------
-// Resend uses HTTPS (443), avoiding SMTP ports blocked by some VPS providers.
-const RESEND_API_KEY = process.env.RESEND_API_KEY ?? '';
-const MAIL_FROM = process.env.MAIL_FROM ?? '';
-const EMAIL_AUTH = !!(RESEND_API_KEY && MAIL_FROM);
+// Gmail SMTP: port 587 uses STARTTLS; port 465 uses implicit TLS.
+import nodemailer from 'nodemailer';
+
+const SMTP_HOST = process.env.SMTP_HOST ?? 'smtp.gmail.com';
+const SMTP_PORT = Number(process.env.SMTP_PORT ?? 587);
+const SMTP_SECURE = process.env.SMTP_SECURE === 'true' || SMTP_PORT === 465;
+const SMTP_USER = process.env.SMTP_USER ?? '';
+const SMTP_PASS = process.env.SMTP_PASS ?? '';
+const MAIL_FROM = process.env.MAIL_FROM ?? SMTP_USER;
+const EMAIL_AUTH = !!(SMTP_HOST && SMTP_PORT > 0 && SMTP_USER && SMTP_PASS && MAIL_FROM);
+const mailer = EMAIL_AUTH ? nodemailer.createTransport({
+  host: SMTP_HOST,
+  port: SMTP_PORT,
+  secure: SMTP_SECURE,
+  auth: { user: SMTP_USER, pass: SMTP_PASS },
+  connectionTimeout: 10_000,
+  greetingTimeout: 10_000,
+  socketTimeout: 15_000,
+}) : null;
 /** Only for local tests: return the code in the API response instead of mailing it */
 const DEV_SHOW_CODE = process.env.DEV_SHOW_CODE === '1';
 
@@ -603,25 +618,13 @@ async function sendCode(purpose: Purpose, email: string): Promise<{ error?: stri
   if (DEV_SHOW_CODE) return { devCode: code };
   const what = purpose === 'register' ? 'Qeydiyyat kodun' : 'Şifrəni yeniləmək üçün kodun';
   try {
-    const response = await fetch('https://api.resend.com/emails', {
-      method: 'POST',
-      headers: {
-        Authorization: `Bearer ${RESEND_API_KEY}`,
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify({
-        from: MAIL_FROM,
-        to: [email],
-        subject: `Tengri təsdiq kodu: ${code}`,
-        text: `Salam!\\n\\n${what}: ${code}\\n\\nKod 10 dəqiqə etibarlıdır. Bunu sən istəməmisənsə, məktubu sadəcə sil.`,
-        html: `<div style="font-family:sans-serif;max-width:420px;margin:auto;text-align:center">
-          <h2 style="color:#b8860b">🐺 Tengri: War of Khans</h2>
-          <p>${what}:</p>
-          <p style="font-size:36px;font-weight:900;letter-spacing:8px">${code}</p>
-          <p style="color:#777">Kod 10 dəqiqə etibarlıdır. Bunu sən istəməmisənsə, məktubu sadəcə sil.</p></div>`,
-      }),
-      signal: AbortSignal.timeout(12_000),
-    });
+    await mailer!.sendMail({
+    from: MAIL_FROM,
+    to: email,
+    subject: `Tengri təsdiq kodu: ${code}`,
+    text: `Tengri hesabını təsdiqləmək üçün kodun: ${code}. Kod 10 dəqiqə ərzində etibarlıdır.`,
+    html: `<p>Tengri hesabını təsdiqləmək üçün kodun:</p><p style="font-size:28px;font-weight:bold;letter-spacing:6px">${code}</p><p>Kod 10 dəqiqə ərzində etibarlıdır.</p>`,
+  });
     if (!response.ok) {
       const details = await response.text();
       throw new Error(`Resend API ${response.status}: ${details.slice(0, 500)}`);
@@ -1863,7 +1866,7 @@ wss.on('connection', (ws, req) => {
 setInterval(() => wss.clients.forEach((c) => c.readyState === WebSocket.OPEN && c.ping()), 25000);
 
 server.listen(PORT, () =>
-  console.log(`Tengri server on :${PORT}, data in ${DATA_DIR}, admins: ${ADMIN_EMAILS.size}, e-mail login: ${EMAIL_AUTH ? MAIL_FROM : DEV_SHOW_CODE ? 'dev codes' : 'OFF — nobody can register until RESEND_API_KEY / MAIL_FROM are set'}`),
+  console.log(`Tengri server on :${PORT}, data in ${DATA_DIR}, admins: ${ADMIN_EMAILS.size}, e-mail login: ${EMAIL_AUTH ? `SMTP (${SMTP_HOST}:${SMTP_PORT})` : DEV_SHOW_CODE ? 'dev codes' : 'OFF — configure SMTP_HOST / SMTP_USER / SMTP_PASS / MAIL_FROM'}`),
 );
 
 // Finished games keep their last-round replay in RAM briefly; cold active games stay on disk.
