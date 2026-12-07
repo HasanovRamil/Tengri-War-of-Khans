@@ -24,7 +24,7 @@ func _ready() -> void:
 	store._filter = "all"
 	store._build()
 	await _frames(4)
-	if not _check_grid(store, 3):
+	if not _check_grid(store, 2):
 		return
 	await _shot("desktop")
 
