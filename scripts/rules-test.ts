@@ -68,6 +68,34 @@ const withBarracks = (s: GameState, city: City, level = 3) => {
     'a fallen king is not counted as a soldier kill');
 }
 
+// --- fallen commanders do not count as soldier kills ---
+{
+  const g = fresh();
+  const [attacker, defender] = g.players;
+  setRelation(g, attacker.id, defender.id, 'war');
+  for (const id of Object.keys(g.units)) delete g.units[id];
+  const commanderTile = freeLand(g, 6, 6);
+  const targetTile = g.tiles.find(t =>
+    t !== commanderTile && Math.max(Math.abs(t.x - commanderTile.x), Math.abs(t.y - commanderTile.y)) === 1 &&
+    t.terrain !== 'water' && t.terrain !== 'ocean' && !t.cityId && !unitAt(g, t.x, t.y)
+  )!;
+  for (const t of [commanderTile, targetTile]) {
+    t.terrain = 'field';
+    t.cityId = undefined;
+    t.building = undefined;
+  }
+  const commander = spawnUnit(g, attacker, 'commander', commanderTile.x, commanderTile.y);
+  const soldier = spawnUnit(g, defender, 'warrior', targetTile.x, targetTile.y);
+  commander.fresh = soldier.fresh = false;
+  commander.hp = 1;
+  soldier.hp = 100;
+  const after = round(g, { [attacker.id]: [{ kind: 'attack', unitId: commander.id, targetId: soldier.id }] });
+  check(after.lastEvents.some(e => e.kind === 'attack' && e.attackerDied) &&
+    !after.units[commander.id] && !!after.units[soldier.id], 'commander dies to retaliation');
+  check(after.players.find(p => p.id === defender.id)?.stats?.unitsKilled === 0,
+    'a fallen commander is not counted as a soldier kill');
+}
+
 // --- peace stops fighting ---
 {
   let s = fresh();
