@@ -358,8 +358,12 @@ export type GameEvent =
   | { kind: 'notice'; playerId: string; text: string; params?: Record<string, string | number> }
   | { kind: 'fail'; playerId: string; text: string; params?: Record<string, string | number> };
 
+export interface WorldRelation { a: string; b: string; treaty: Treaty; warGrace: number; embassy: boolean; }
+
 export interface GameState {
-  seed: number;
+  /** View-only relations between peoples the viewer has met. */
+  worldRelations?: WorldRelation[];
+  seed: 
   rngState: number;
   width: number;
   height: number;
