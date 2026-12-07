@@ -525,7 +525,7 @@ static func game_statistics(state: Dictionary) -> Control:
 					[I18n.t("Tikilən bina"), int(st.get("buildingsBuilt", 0)), max_values.buildings],
 				]
 				for item in values:
-					var top := int(item[1]) == int(item[2]) and int(item[2]) > 0
+					var top: bool = int(item[1]) == int(item[2]) and int(item[2]) > 0
 					line.add_child(UiKit.label("%s: %s" % [item[0], str(item[1])], 16, UiKit.GOLD if top else UiKit.TEXT, top))
 			elif section == "Ordu":
 				var army := [
@@ -547,8 +547,8 @@ static func game_statistics(state: Dictionary) -> Control:
 				for key in ["food", "wood", "stone", "gold"]:
 					var earned := int(st.get("earned", {}).get(key, 0))
 					var spent := int(st.get("spent", {}).get(key, 0))
-					var label := {"food": I18n.t("Ət"), "wood": I18n.t("Taxta"), "stone": I18n.t("Daş"), "gold": I18n.t("Qızıl")}[key]
-					var top := (earned == max_earned[key] and earned > 0) or (spent == max_spent[key] and spent > 0)
+					var label: String = {"food": I18n.t("Ət"), "wood": I18n.t("Taxta"), "stone": I18n.t("Daş"), "gold": I18n.t("Qızıl")}[key]
+					var top: bool = (earned == max_earned[key] and earned > 0) or (spent == max_spent[key] and spent > 0)
 					line.add_child(UiKit.label("%s +%d / -%d" % [label, earned, spent], 16, UiKit.GOLD if top else UiKit.TEXT, top))
 			list.add_child(card)
 	return tabs
