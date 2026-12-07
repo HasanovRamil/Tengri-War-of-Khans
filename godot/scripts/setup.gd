@@ -689,7 +689,10 @@ func _online_settings() -> void:
 		b.custom_minimum_size = Vector2(64, 56)
 		b.mouse_filter = Control.MOUSE_FILTER_PASS
 		f.add_child(b)
-	_body.add_child(f)
+	if _active_group != null:
+		_active_group.add_child(f)
+	else:
+		_body.add_child(f)
 	if _team_ok(team_size):
 		var k := ceili(float(humans) / team_size)
 		_note(I18n.t("{k} ittifaq, hər biri {n} nəfər. Gözləmə otağında hər kəs istədiyi ittifaqa keçir, qalanları oyun təsadüfi bölür. Sonda qalan ittifaq birlikdə qalib olur.", {"k": k, "n": team_size}) if k > 1 else I18n.t("Hamınız bir ittifaqsınız: birlikdə kompüterə qarşı."))
