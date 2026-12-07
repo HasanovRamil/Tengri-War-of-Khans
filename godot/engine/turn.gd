@@ -307,7 +307,7 @@ static func _ensure_stats(s: Dictionary, pid: String) -> Dictionary:
 
 
 static func _spend_resources(p: Dictionary, cost: Dictionary) -> void:
-	_spend_resources(p, cost)
+	Rules.pay(p.resources, cost)
 	if not p.has("stats"):
 		p.stats = {"earned": {"food": 0, "wood": 0, "stone": 0, "gold": 0}, "spent": {"food": 0, "wood": 0, "stone": 0, "gold": 0}, "trainedByType": {}, "unitsTrained": 0, "unitsKilled": 0, "unitsLost": 0, "buildingsBuilt": 0, "citiesCaptured": 0, "peakCities": 0, "techsCount": 0}
 	for key in ["food", "wood", "stone", "gold"]:
@@ -684,7 +684,8 @@ static func _apply_inner(s: Dictionary, p: Dictionary, o: Dictionary, ev: Array)
 			for k in ["food", "wood", "stone", "gold"]:
 				var amount: int = int(give.get(k, 0))
 				p.resources[k] -= amount
-				_ensure_stats(s, p.id).spent[k] = int(p.stats.spent.get(k, 0)) + amount
+				var stats := _ensure_stats(s, p.id)
+				stats.spent[k] = int(stats.spent.get(k, 0)) + amount
 			var offer := {"id": offer_id, "from": p.id, "to": to.id, "give": give, "want": want, "round": s.round, "paid": true}
 			if treaty != null:
 				offer.treaty = treaty
