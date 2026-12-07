@@ -71,7 +71,7 @@ func _build() -> void:
 	var fr := UiKit.button("👥 " + I18n.t("Dostlar") + (" (%d)" % alerts if alerts else ""), func(): App.go("friends"), "main" if alerts else "second")
 	fr.custom_minimum_size = Vector2(0, 52)
 	row.add_child(fr)
-	var pr := UiKit.button("👤", func(): App.go("profile"))
+	var pr := UiKit.button("👤", func(): Profile.return_to_scene = "online"; App.go("profile"))
 	pr.custom_minimum_size = Vector2(60, 52)
 	row.add_child(pr)
 	body.add_child(row)
