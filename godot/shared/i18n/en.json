@@ -2445,5 +2445,6 @@
   "Qızıl": "Gold",
   "Gözləyir": "Pending",
   "Qəbul": "Accept",
-  "Dost": "Friend"
+  "Dost": "Friend",
+  "Dövlət: {name}": "State: {name}"
 }
