@@ -918,7 +918,26 @@
     "Paytaxtın üzərindəki qızıl halqalı xanaya toxun və Qışla seç.": "Нажмите на клетку с золотым кольцом в столице и выберите казармы.",
     "Hazırda hazırlana bilən əsgər yoxdur. Qışla və uyğun resurs/texnologiya tələb oluna bilər.": "Сейчас нельзя обучить ни одного отряда. Возможно, нужны казармы, ресурсы или соответствующая технология.",
     "TƏCRÜBƏ 5/5 — Əsgər hazırla": "ПРАКТИКА 5/5 — Обучите отряд",
-    "Paytaxtı seç və açıq olan qoşun növlərindən birini hazırla.": "Выберите столицу и обучите один из доступных типов войск."
+    "Paytaxtı seç və açıq olan qoşun növlərindən birini hazırla.": "Выберите столицу и обучите один из доступных типов войск.",
+    "Xaqan göstəriciləri": "Показатели кагана",
+    "Qələbə faizi · bitmiş online oyunlara əsasən": "Процент побед · по завершённым онлайн-играм",
+    "Premium oyunçu": "Премиум-игрок",
+    "Tengri oyunçusu": "Игрок Tengri",
+    "Hökmdar kolleksiyası": "Коллекция правителей",
+    "Nailiyyətlər": "Достижения",
+    "İlk qələbə": "Первая победа",
+    "Bir online oyunda qalib gəl": "Победить в онлайн-игре",
+    "Təcrübəli xaqan": "Опытный каган",
+    "10 online oyunu tamamla · {n}/10": "Завершить 10 онлайн-игр · {n}/10",
+    "Dostluq elçisi": "Посол дружбы",
+    "5 dost qazan · {n}/5": "Найти 5 друзей · {n}/5",
+    "Statistika yüklənir…": "Загрузка статистики…",
+    "Standart oyunçu": "Обычный игрок",
+    "Premium": "Премиум",
+    "Premium üçün yüksəlt": "Улучшить до Premium",
+    "{n} / 3 açılıb": "{n} / 3 открыто",
+    "Qələbə qazan": "Одержи победу",
+    "Hələ hökmdar almamısan": "Вы ещё не приобрели правителя"
   },
   "data": {
     "civs": {
