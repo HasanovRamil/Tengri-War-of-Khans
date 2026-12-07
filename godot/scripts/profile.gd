@@ -22,6 +22,7 @@ func _ready() -> void:
 		App.go.call_deferred("account")
 		return
 	_wide = get_viewport_rect().size.x >= 1050.0
+	Store.changed.connect(_on_store_changed)
 	_build()
 	var r: Dictionary = await Net.call_api("GET", "/api/me")
 	if not is_inside_tree():
@@ -33,6 +34,11 @@ func _ready() -> void:
 		error = r.error
 	_build()
 	resized.connect(_on_resized)
+
+
+func _on_store_changed() -> void:
+	if is_inside_tree():
+		_build()
 
 
 func _on_resized() -> void:
@@ -294,10 +300,9 @@ func _build_content() -> void:
 	ch.add_child(ct)
 	ch.add_child(UiKit.button("›", func(): StoreScreen.return_to_scene = "profile"; App.go("store")))
 	var owned_civs: Array[String] = []
-	for entry in Store.owned:
-		var parts := str(entry).split(":")
-		if parts.size() == 2 and Data.civs.has(parts[0]) and not owned_civs.has(parts[0]):
-			owned_civs.append(parts[0])
+	for civ in Data.civ_ids:
+		if Store.best_ruler(civ) >= 0:
+			owned_civs.append(civ)
 	var count_label := UiKit.label("%d / %d" % [owned_civs.size(), Data.civ_ids.size()], 14, UiKit.DIM)
 	cv.add_child(count_label)
 	var portraits := HFlowContainer.new()
