@@ -2425,5 +2425,23 @@
       "navy": "Sea",
       "state": "State"
     }
-  }
+  },
+  "Qalib": "Winner",
+  "Məğlub": "Defeated",
+  "Ümumi": "Overview",
+  "Ordu": "Army",
+  "İqtisadiyyat": "Economy",
+  "Araşdırma": "Research",
+  "Tutulan şəhər": "Cities captured",
+  "Tikilən bina": "Buildings built",
+  "Çıxarılan əsgər": "Units trained",
+  "Öldürülən": "Enemies killed",
+  "İtirilən": "Units lost",
+  "Hələ əsgər çıxarılmayıb": "No units trained yet",
+  "Ət": "Food",
+  "Taxta": "Wood",
+  "Daş": "Stone",
+  "Qızıl": "Gold",
+  "Dövlət: {name}": "State: {name}",
+  "Ən çox şəhər": "Peak cities"
 }
