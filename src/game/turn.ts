@@ -58,7 +58,7 @@ import {COMMANDER_LEVEL,
   unitStats,
   unitsOf,
   updateExplored, cityBarracksLevel, unitBarracksLevel, freeBarracks } from './rules';
-import { dropFromOrder, ensureTurnOrder, isBot, turnOrder } from './order';
+import { dropFromOrder, ensureTurnOrder, isBot } from './order';
 import type { City, GameEvent, GameState, Order, Player, ResourceKind, Resources, Tile, Unit } from './types';
 
 
@@ -133,11 +133,13 @@ export function resolveRound(prev: GameState, orders: Record<string, Order[]>, f
     }
   }
 
-  const baseOrder = turnOrder(s);
-  const rot = baseOrder.length > 0 ? (((s.round - 1) % baseOrder.length) + baseOrder.length) % baseOrder.length : 0;
-  const ordered = [...baseOrder.slice(rot), ...baseOrder.slice(0, rot)];
+  // The drawn turn order remains metadata for old saves/UI; it never grants resolution priority.
+  // Stable ID ordering is only a deterministic tie-break for identical TS/Godot event streams.
+  const ordered = [...s.players].sort((a, b) => a.id < b.id ? -1 : a.id > b.id ? 1 : 0);
   const ACTION_KINDS = new Set(['move', 'attack', 'raid', 'embark', 'disembark']);
   const deferred: Record<string, Order[]> = {};
+  const captures: { p: Player; o: Order }[] = [];
+  const warDeclarations: { p: Player; o: Order }[] = [];
 
   for (const p of ordered) {
     if (!p.alive) continue;
@@ -153,6 +155,8 @@ export function resolveRound(prev: GameState, orders: Record<string, Order[]>, f
     for (const o of orders[p.id] ?? []) {
       if (p.rebellion > 0) break;
       if (ACTION_KINDS.has(o.kind)) continue;
+      if (o.kind === 'capture') { captures.push({ p, o }); continue; }
+      if (o.kind === 'declareWar') { warDeclarations.push({ p, o }); continue; }
       const before = ev.length;
       applyOrder(s, p, o, ev);
       if (ev.length > before && ev[ev.length - 1].kind === 'fail' && o.kind === 'train') {
@@ -162,6 +166,27 @@ export function resolveRound(prev: GameState, orders: Record<string, Order[]>, f
         snap();
       }
     }
+  }
+
+  // War declarations are simultaneous: reciprocal declarations for one pair resolve once,
+  // with a canonical initiator so event streams and unit expulsion match in every input order.
+  const warGroups = new Map<string, { p: Player; o: Order }[]>();
+  for (const item of warDeclarations) {
+    if (item.o.kind !== 'declareWar') continue;
+    const a = item.p.id < item.o.target ? item.p.id : item.o.target;
+    const b = item.p.id < item.o.target ? item.o.target : item.p.id;
+    const key = `${a}|${b}`;
+    const group = warGroups.get(key) ?? [];
+    group.push(item);
+    warGroups.set(key, group);
+  }
+  for (const key of [...warGroups.keys()].sort()) {
+    const group = warGroups.get(key)!;
+    group.sort((a, b) => a.p.id < b.p.id ? -1 : a.p.id > b.p.id ? 1 : 0);
+    const selected = group.length > 1 ? group[0] : group[0];
+    const before = ev.length;
+    applyOrder(s, selected.p, selected.o, ev);
+    if (ev.length > before && ev[ev.length - 1].kind !== 'fail') snap();
   }
 
   // Faza 2: əvvəl bütün hərəkət niyyətləri eyni başlanğıc vəziyyətindən toplanır.
@@ -236,7 +261,7 @@ export function resolveRound(prev: GameState, orders: Record<string, Order[]>, f
   for (const [key, group] of groups) {
     if (group.length > 1) {
       // Keep event ordering identical across TypeScript and Godot, even when every contender fails.
-      const orderedGroup = [...group].sort((a, b) => a.unit.id.localeCompare(b.unit.id));
+      const orderedGroup = [...group].sort((a, b) => a.unit.id < b.unit.id ? -1 : a.unit.id > b.unit.id ? 1 : 0);
       const owners = [...new Set(orderedGroup.map(x => x.p.id))];
       const allAllied = owners.every(id => owners.every(other => id === other || !hostile(s, id, other)));
       if (allAllied) {
@@ -305,6 +330,14 @@ export function resolveRound(prev: GameState, orders: Record<string, Order[]>, f
 
   // Qalan hücum/qarət/minmə əmrləri hərəkət toqquşmaları həll olunandan sonra işləyir.
   for (const { p, o } of laterActions) {
+    if (!p.alive || p.rebellion > 0) continue;
+    const before = ev.length;
+    applyOrder(s, p, o, ev);
+    if (ev.length > before && ev[ev.length - 1].kind !== 'fail') snap();
+  }
+
+  // Phase 4: capture is checked only after every movement and combat action has resolved.
+  for (const { p, o } of captures) {
     if (!p.alive || p.rebellion > 0) continue;
     const before = ev.length;
     applyOrder(s, p, o, ev);
@@ -472,7 +505,7 @@ function applyOrderInner(s: GameState, p: Player, o: Order, ev: GameEvent[]): vo
     }
     case 'capture': {
       const u = s.units[o.unitId];
-      if (!u || u.owner !== p.id || u.attacked) return fail(ev, p, 'Tutmaq mümkün deyil');
+      if (!u || u.owner !== p.id || u.moved || u.attacked) return fail(ev, p, 'Tutmaq mümkün deyil');
       const t = tileAt(s, u.x, u.y)!;
       const c = t.cityId ? s.cities[t.cityId] : undefined;
       if (!c || c.owner === p.id) return fail(ev, p, 'Burada tutulacaq kənd yoxdur');

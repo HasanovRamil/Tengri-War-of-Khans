@@ -161,6 +161,21 @@ const withBarracks = (s: GameState, city: City, level = 3) => {
   check(!clash.lastEvents.some(e => e.kind === 'phase'), 'simultaneous movement replay has no player-by-player phase announcements');
   check(!clash.units[left.id] || !clash.units[right.id] || clash.units[left.id].x !== clash.units[right.id].x || clash.units[left.id].y !== clash.units[right.id].y, 'a contested tile never leaves two surviving units stacked on one tile');
 
+  // The same contested movement must resolve identically if player-array and draw order are reversed.
+  const reversedInput = JSON.parse(JSON.stringify(g)) as GameState;
+  reversedInput.players.reverse();
+  reversedInput.turnOrder = [...(reversedInput.turnOrder ?? [])].reverse();
+  const reverseClash = round(reversedInput, {
+    [a.id]: [{ kind: 'move', unitId: left.id, x: 6, y: 6 }],
+    [b.id]: [{ kind: 'move', unitId: right.id, x: 6, y: 6 }],
+  });
+  const movementSummary = (state: GameState) => ({
+    events: state.lastEvents,
+    units: Object.values(state.units).sort((x, y) => x.id < y.id ? -1 : x.id > y.id ? 1 : 0)
+      .map((u) => ({ id: u.id, owner: u.owner, x: u.x, y: u.y, hp: u.hp, moved: u.moved, attacked: u.attacked })),
+  });
+  check(JSON.stringify(movementSummary(clash)) === JSON.stringify(movementSummary(reverseClash)), 'simultaneous movement collision is independent of player-array and drawn turn order');
+
   const duplicateOrder = fresh();
   for (const id of Object.keys(duplicateOrder.units)) delete duplicateOrder.units[id];
   for (let y = 4; y <= 8; y++) for (let x = 4; x <= 8; x++) {
@@ -649,6 +664,153 @@ const withBarracks = (s: GameState, city: City, level = 3) => {
   const after = round(old, wave(old));
   check(after.turnOrder!.join() === old.players.map((p) => p.id).join(), 'old save: order made from the player list');
   check(!after.lastEvents.some((e) => e.kind === 'phase'), 'old save: no player-by-player movement phase');
+
+  // Resolution ignores both the drawn turn order and the players-array order.
+  const orderBase = fresh();
+  orderBase.players.forEach((p) => { p.villagers = 0; });
+  const orderReversed = JSON.parse(JSON.stringify(orderBase)) as GameState;
+  orderReversed.players.reverse();
+  orderReversed.turnOrder = [...(orderReversed.turnOrder ?? [])].reverse();
+  const economyOrders: Record<string, Order[]> = Object.fromEntries(orderBase.players.map((p) => [
+    p.id, [{ kind: 'trainVillager', cityId: citiesOf(orderBase, p.id)[0].id }],
+  ]));
+  const orderA = round(orderBase, economyOrders);
+  const orderB = round(orderReversed, economyOrders);
+  const orderSummary = (state: GameState) => ({
+    events: state.lastEvents,
+    players: [...state.players].sort((a, b) => a.id < b.id ? -1 : a.id > b.id ? 1 : 0)
+      .map((p) => ({ id: p.id, villagers: p.villagers, resources: p.resources })),
+  });
+  check(orderA.lastEvents.filter((e) => e.kind === 'trainVillager').length === 2, 'order-independence scenario executes both players’ phase-1 orders');
+  check(JSON.stringify(orderSummary(orderA)) === JSON.stringify(orderSummary(orderB)), 'resolution is independent of turnOrder and players-array order');
+  check(orderA.turnOrder?.join() === orderBase.turnOrder?.join() && orderB.turnOrder?.join() === orderReversed.turnOrder?.join(), 'drawn turn order remains stored but does not control resolution');
+
+  // Combat event order also ignores the drawn order; only stable IDs determine the replay stream.
+  {
+    const g = fresh();
+    const [a, b] = g.players;
+    setRelation(g, a.id, b.id, 'war');
+    for (const id of Object.keys(g.units)) delete g.units[id];
+    const aTile = freeLand(g, 6, 6)!;
+    const bTile = g.tiles.find((t) => t !== aTile && Math.abs(t.x - aTile.x) + Math.abs(t.y - aTile.y) === 1 && !t.cityId && t.terrain !== 'water' && t.terrain !== 'ocean' && !unitAt(g, t.x, t.y))!;
+    aTile.terrain = 'field'; aTile.building = undefined;
+    bTile.terrain = 'field'; bTile.building = undefined;
+    const ua = spawnUnit(g, a, 'warrior', aTile.x, aTile.y);
+    const ub = spawnUnit(g, b, 'warrior', bTile.x, bTile.y);
+    ua.fresh = ub.fresh = false;
+    ua.moved = ub.moved = false;
+    ua.attacked = ub.attacked = false;
+    const reversed = JSON.parse(JSON.stringify(g)) as GameState;
+    reversed.players.reverse();
+    reversed.turnOrder = [...(reversed.turnOrder ?? [])].reverse();
+    const attacks: Record<string, Order[]> = {
+      [a.id]: [{ kind: 'attack', unitId: ua.id, targetId: ub.id }],
+      [b.id]: [{ kind: 'attack', unitId: ub.id, targetId: ua.id }],
+    };
+    const forward = round(g, attacks);
+    const backward = round(reversed, attacks);
+    const combatSummary = (state: GameState) => ({
+      events: state.lastEvents,
+      units: Object.values(state.units).sort((x, y) => x.id < y.id ? -1 : x.id > y.id ? 1 : 0)
+        .map((u) => ({ id: u.id, hp: u.hp, x: u.x, y: u.y, moved: u.moved, attacked: u.attacked })),
+    });
+    check(forward.lastEvents.some((e) => e.kind === 'attack') && JSON.stringify(combatSummary(forward)) === JSON.stringify(combatSummary(backward)), 'combat resolution is independent of drawn turn order and player-array order');
+  }
+
+  // Capture is phase 4: a unit that attacks this round cannot capture afterward.
+  {
+    const g = fresh();
+    const [capturer, defender] = g.players;
+    setRelation(g, capturer.id, defender.id, 'war');
+    for (const id of Object.keys(g.units)) delete g.units[id];
+    const city = citiesOf(g, defender.id)[0];
+    const adjacent = g.tiles.find((t) => Math.abs(t.x - city.x) + Math.abs(t.y - city.y) === 1 && !t.cityId && t.terrain !== 'water' && t.terrain !== 'ocean')!;
+    adjacent.terrain = 'field'; adjacent.building = undefined;
+    const claimant = spawnUnit(g, capturer, 'warrior', city.x, city.y);
+    claimant.fresh = false; claimant.moved = false; claimant.attacked = false;
+    const target = spawnUnit(g, defender, 'warrior', adjacent.x, adjacent.y);
+    target.fresh = false; target.moved = false; target.attacked = false;
+    const after = round(g, {
+      [capturer.id]: [
+        { kind: 'capture', unitId: claimant.id },
+        { kind: 'attack', unitId: claimant.id, targetId: target.id },
+      ],
+    });
+    const attackAt = after.lastEvents.findIndex((e) => e.kind === 'attack' && e.unitId === claimant.id);
+    const captureFailAt = after.lastEvents.findIndex((e) => e.kind === 'fail' && e.playerId === capturer.id);
+    check(attackAt >= 0 && captureFailAt > attackAt && !after.lastEvents.some((e) => e.kind === 'capture'), 'an attacking unit cannot capture; capture is checked after combat');
+    check(after.cities[city.id].owner === defender.id, 'an attacking unit cannot take the city in the same round');
+  }
+
+  // A unit killed by an enemy attack before phase 4 cannot capture.
+  {
+    const g = fresh();
+    const [capturer, defender] = g.players;
+    setRelation(g, capturer.id, defender.id, 'war');
+    for (const id of Object.keys(g.units)) delete g.units[id];
+    const city = citiesOf(g, defender.id)[0];
+    const adjacent = g.tiles.find((t) => Math.abs(t.x - city.x) + Math.abs(t.y - city.y) === 1 && !t.cityId && t.terrain !== 'water' && t.terrain !== 'ocean')!;
+    adjacent.terrain = 'field'; adjacent.building = undefined;
+    const claimant = spawnUnit(g, capturer, 'warrior', city.x, city.y);
+    claimant.fresh = false; claimant.moved = false; claimant.attacked = false; claimant.hp = 1;
+    const enemy = spawnUnit(g, defender, 'warrior', adjacent.x, adjacent.y);
+    enemy.fresh = false; enemy.moved = false; enemy.attacked = false;
+    const after = round(g, {
+      [capturer.id]: [{ kind: 'capture', unitId: claimant.id }],
+      [defender.id]: [{ kind: 'attack', unitId: enemy.id, targetId: claimant.id }],
+    });
+    const attackAt = after.lastEvents.findIndex((e) => e.kind === 'attack' && e.targetId === claimant.id && e.killed);
+    const captureFailAt = after.lastEvents.findIndex((e) => e.kind === 'fail' && e.playerId === capturer.id);
+    check(attackAt >= 0 && captureFailAt > attackAt && !after.units[claimant.id] && !after.lastEvents.some((e) => e.kind === 'capture'), 'a killed unit cannot capture after combat');
+    check(after.cities[city.id].owner === defender.id, 'a dead claimant leaves the city with its owner');
+  }
+
+  // A unit that moves onto an enemy city this round still has to wait before capture.
+  {
+    const g = fresh();
+    const [capturer, defender] = g.players;
+    setRelation(g, capturer.id, defender.id, 'war');
+    for (const id of Object.keys(g.units)) delete g.units[id];
+    const city = citiesOf(g, defender.id)[0];
+    const adjacent = g.tiles.find((t) => Math.abs(t.x - city.x) + Math.abs(t.y - city.y) === 1 && !t.cityId && t.terrain !== 'water' && t.terrain !== 'ocean')!;
+    adjacent.terrain = 'field'; adjacent.building = undefined;
+    const mover = spawnUnit(g, capturer, 'warrior', adjacent.x, adjacent.y);
+    mover.fresh = false; mover.moved = false; mover.attacked = false;
+    const after = round(g, {
+      [capturer.id]: [
+        { kind: 'capture', unitId: mover.id },
+        { kind: 'move', unitId: mover.id, x: city.x, y: city.y },
+      ],
+    });
+    const moveAt = after.lastEvents.findIndex((e) => e.kind === 'move' && e.unitId === mover.id);
+    const captureFailAt = after.lastEvents.findIndex((e) => e.kind === 'fail' && e.playerId === capturer.id);
+    check(moveAt >= 0 && captureFailAt > moveAt && !after.lastEvents.some((e) => e.kind === 'capture'), 'a unit that moved this round cannot capture a city');
+  }
+
+  // A blocked train retries after movement if the unit vacates its barracks in phase 2.
+  {
+    const g = fresh();
+    const [owner] = g.players;
+    for (const id of Object.keys(g.units)) delete g.units[id];
+    const city = withBarracks(g, citiesOf(g, owner.id)[0]);
+    const barracks = g.tiles.find((t) => t.ownerCity === city.id && t.building?.type === 'barracks')!;
+    const destination = g.tiles.find((t) => Math.abs(t.x - barracks.x) + Math.abs(t.y - barracks.y) === 1 && !t.cityId && !t.building && t.terrain !== 'water' && t.terrain !== 'ocean' && !unitAt(g, t.x, t.y))!;
+    destination.terrain = 'field';
+    const blocker = spawnUnit(g, owner, 'warrior', barracks.x, barracks.y);
+    blocker.fresh = false; blocker.moved = false; blocker.attacked = false;
+    const after = round(g, {
+      [owner.id]: [
+        { kind: 'train', cityId: city.id, unitType: 'warrior' },
+        { kind: 'move', unitId: blocker.id, x: destination.x, y: destination.y },
+      ],
+    });
+    const moveAt = after.lastEvents.findIndex((e) => e.kind === 'move' && e.unitId === blocker.id);
+    const trainAt = after.lastEvents.findIndex((e) => e.kind === 'train');
+    const trainEvent = after.lastEvents.find((e) => e.kind === 'train');
+    const trained = trainEvent?.kind === 'train' ? after.units[trainEvent.unitId] : undefined;
+    check(moveAt >= 0 && trainAt > moveAt && !!trained && trained.x === barracks.x && trained.y === barracks.y, 'deferred train executes in phase 3 after the barracks is vacated');
+
+  }
 
   // a seat handed to the computer: the computer plans it and answers its offers
   const h = newGame({ seed: 5, size: 14, players: [{ civId: 'ottoman', isAI: false }, { civId: 'rome', isAI: false }] });
@@ -1310,6 +1472,35 @@ const withBarracks = (s: GameState, city: City, level = 3) => {
   r.x = 6; r.hp = 10;
   const near = previewCombat(g, r, z);
   check(near.damage < far.damage && unitStats(g, z).range === 2, 'Dəvə qorxusu: a rider next to the Zənburək hits softer');
+}
+
+// --- simultaneous diplomacy: reciprocal war declarations resolve once and ignore player-array order ---
+{
+  const base = fresh();
+  const [a, b] = base.players;
+  setRelation(base, a.id, b.id, 'peace');
+  delete a.team;
+  delete b.team;
+  const orders: Record<string, Order[]> = {
+    [a.id]: [{ kind: 'declareWar', target: b.id }],
+    [b.id]: [{ kind: 'declareWar', target: a.id }],
+  };
+  const forward = round(base, orders);
+  const reversedInput = JSON.parse(JSON.stringify(base)) as GameState;
+  reversedInput.players.reverse();
+  reversedInput.turnOrder = [...(reversedInput.turnOrder ?? [])].reverse();
+  const reverse = round(reversedInput, orders);
+  const summary = (state: GameState) => ({
+    events: state.lastEvents,
+    relation: relation(state, a.id, b.id),
+    warGrace: state.diplomacy?.warGrace ?? {},
+    units: Object.values(state.units).sort((x, y) => x.id < y.id ? -1 : x.id > y.id ? 1 : 0)
+      .map((u) => ({ id: u.id, owner: u.owner, x: u.x, y: u.y, hp: u.hp })),
+  });
+  check(relation(forward, a.id, b.id) === 'war', 'simultaneous diplomacy: reciprocal declarations establish war');
+  check(forward.lastEvents.filter((e) => e.kind === 'war').length === 1, 'simultaneous diplomacy: reciprocal declarations emit one war event');
+  check(!forward.lastEvents.some((e) => e.kind === 'fail'), 'simultaneous diplomacy: reciprocal declarations do not fail as duplicate orders');
+  check(JSON.stringify(summary(forward)) === JSON.stringify(summary(reverse)), 'simultaneous diplomacy: reciprocal declarations ignore player-array and drawn turn order');
 }
 
 console.log(failed ? `${failed} FAILED` : 'all rules ok');

@@ -51,14 +51,14 @@ static func resolve_round(prev: Dictionary, orders: Dictionary, frames = null) -
 			x.startY = u.y
 			x.moved = false
 			x.attacked = false
-	var base_order: Array = TurnOrder.turn_order(s)
-	var n: int = base_order.size()
-	var rot: int = (((int(s.round) - 1) % n) + n) % n if n > 0 else 0
-	var ordered: Array = []
-	for i in n:
-		ordered.append(base_order[(rot + i) % n])
+	# Püşk/turnOrder yalnız UI və köhnə save-lər üçündür; raund həllində üstünlük vermir.
+	# Sabit ID sırası yalnız TS/Godot event ardıcıllığını deterministik saxlayır.
+	var ordered: Array = s.players.duplicate()
+	ordered.sort_custom(func(a, b): return str(a.id) < str(b.id))
 	var action_kinds: Array = ["move", "attack", "raid", "embark", "disembark"]
 	var deferred: Dictionary = {}
+	var captures: Array = []
+	var war_declarations: Array = []
 
 	for p in ordered:
 		if not p.alive:
@@ -76,6 +76,12 @@ static func resolve_round(prev: Dictionary, orders: Dictionary, frames = null) -
 				break
 			if action_kinds.has(o.kind):
 				continue
+			if o.kind == "capture":
+				captures.append({"p": p, "o": o})
+				continue
+			if o.kind == "declareWar":
+				war_declarations.append({"p": p, "o": o})
+				continue
 			var before: int = ev.size()
 			apply_order(s, p, o, ev)
 			if ev.size() > before and ev[ev.size() - 1].kind == "fail" and o.kind == "train":
@@ -85,6 +91,29 @@ static func resolve_round(prev: Dictionary, orders: Dictionary, frames = null) -
 				deferred[p.id].append(o)
 			elif ev.size() > before and ev[ev.size() - 1].kind != "fail":
 				snap.call()
+
+	# Müharibə elanları eyni vaxtda həll olunur: qarşılıqlı elan bir dəfə işlənir.
+	# The conformance fixture also includes reciprocal declarations to guard this parity.
+	# Kanonik təşəbbüskar TS/Godot hadisə ardıcıllığını giriş sırasından asılı etmir.
+	var war_groups := {}
+	for item in war_declarations:
+		var target_id: String = str(item.o.target)
+		var a: String = str(item.p.id) if str(item.p.id) < target_id else target_id
+		var b: String = target_id if str(item.p.id) < target_id else str(item.p.id)
+		var key := a + "|" + b
+		if not war_groups.has(key):
+			war_groups[key] = []
+		war_groups[key].append(item)
+	var war_keys: Array = war_groups.keys()
+	war_keys.sort()
+	for key in war_keys:
+		var group: Array = war_groups[key]
+		group.sort_custom(func(x, y): return str(x.p.id) < str(y.p.id))
+		var selected: Dictionary = group[0]
+		var before: int = ev.size()
+		apply_order(s, selected.p, selected.o, ev)
+		if ev.size() > before and ev[ev.size() - 1].kind != "fail":
+			snap.call()
 
 	# Faza 2: butun hereket niyyetleri eyni baslangic snapshot-undan toplanir.
 	# Hucum/qarət/gəmiyə minmə əmrləri toqquşmalar həll olunandan sonra icra edilir.
@@ -288,6 +317,16 @@ static func resolve_round(prev: Dictionary, orders: Dictionary, frames = null) -
 		apply_order(s, p, item.o, ev)
 		if ev.size() > before and ev[ev.size() - 1].kind != "fail":
 			snap.call()
+
+	# Faza 4: zəbt əmrləri bütün hərəkət və döyüşlər bitdikdən sonra yoxlanılır.
+	for item in captures:
+		var p: Dictionary = item.p
+		if not p.alive or p.rebellion > 0:
+			continue
+		var before: int = ev.size()
+		apply_order(s, p, item.o, ev)
+		if ev.size() > before and ev[ev.size() - 1].kind != "fail":
+			snap.call()
 	_end_of_round(s, ev)
 	for pl in s.players:
 		Rules.update_explored(s, pl.id)
@@ -446,7 +485,7 @@ static func _apply_inner(s: Dictionary, p: Dictionary, o: Dictionary, ev: Array)
 			_do_attack(s, p, u, target, ev, true)
 		"capture":
 			var u = s.units.get(o.unitId)
-			if u == null or u.owner != p.id or u.attacked:
+			if u == null or u.owner != p.id or u.get("moved", false) or u.get("attacked", false):
 				return _fail(ev, p, "Tutmaq mümkün deyil")
 			var t: Dictionary = Rules.tile_at(s, u.x, u.y)
 			var c = s.cities[t.cityId] if t.get("cityId") else null
