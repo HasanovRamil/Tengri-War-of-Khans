@@ -161,10 +161,19 @@ function rememberAll(g: Game) {
 const users = new Map<string, User>();
 const byToken = new Map<string, User>();
 const games = new Map<string, Game>();
+const gameIdsByUser = new Map<string, Set<string>>();
 const byEmail = new Map<string, User>();
 const byUsername = new Map<string, User>(); // lower-case username -> user
 
 const USERS_FILE = path.join(DATA_DIR, 'users.json');
+
+function indexGame(g: Game) {
+  for (const seat of g.seats) {
+    const ids = gameIdsByUser.get(seat.userId) ?? new Set<string>();
+    ids.add(g.id);
+    gameIdsByUser.set(seat.userId, ids);
+  }
+}
 
 function load() {
   if (fs.existsSync(USERS_FILE)) {
@@ -178,6 +187,7 @@ function load() {
   for (const f of fs.readdirSync(path.join(DATA_DIR, 'games'))) {
     if (!f.endsWith('.json')) continue;
     const g = JSON.parse(fs.readFileSync(path.join(DATA_DIR, 'games', f), 'utf8')) as Game;
+    indexGame(g);
     // Cold and finished games remain on disk and are loaded only when requested.
     if (g.status === 'over' || Date.now() - (g.lastActivityAt ?? g.createdAt) > 2 * 60 * 60_000) continue;
     if (g.state) {
@@ -232,7 +242,9 @@ setInterval(() => { if (usersDirty) void saveUsers(); }, 60_000);
 const gameSaveTimers = new Map<string, ReturnType<typeof setTimeout>>();
 function gameSnapshot(g: Game): string {
   // Replay frames are transient, enormous and rebuilt by the next resolved round.
-  const { lastFrames: _lastFrames, memoryBefore: _memoryBefore, ...persisted } = g;
+  const persisted: Game = { ...g };
+  delete persisted.lastFrames;
+  delete persisted.memoryBefore;
   return JSON.stringify(persisted);
 }
 function writeGame(g: Game): Promise<void> {
@@ -244,6 +256,7 @@ function markGameChanged(g: Game) {
 }
 function saveGame(g: Game): Promise<void> {
   markGameChanged(g);
+  indexGame(g);
   const timer = gameSaveTimers.get(g.id);
   if (timer) clearTimeout(timer);
   gameSaveTimers.delete(g.id);
@@ -251,6 +264,7 @@ function saveGame(g: Game): Promise<void> {
 }
 function scheduleSaveGame(g: Game) {
   markGameChanged(g);
+  indexGame(g);
   const timer = gameSaveTimers.get(g.id);
   if (timer) clearTimeout(timer);
   gameSaveTimers.set(g.id, setTimeout(() => {
@@ -270,6 +284,7 @@ function getGame(id: string): Game | undefined {
     g.rev ??= 1; g.lastActivityAt = Date.now();
     if (g.state) { distinctColors(g.state.players); refloatShips(g.state); ensureTurnOrder(g.state); }
     games.set(g.id, g);
+    indexGame(g);
     return g;
   } catch (error) { console.error('could not load game', id, error); return undefined; }
 }
@@ -1551,22 +1566,22 @@ function adminAuth(req: Request, res: Response, next: NextFunction) {
 const online = (id: string) => [...(sockets.get(id) ?? [])].some((w) => w.readyState === WebSocket.OPEN);
 const gamesOf = (id: string) => [...games.values()].filter((g) => g.seats.some((s) => s.userId === id));
 async function gamesForUser(userId: string): Promise<Game[]> {
-  const found = new Map<string, Game>();
-  for (const g of games.values()) if (g.seats.some((seat) => seat.userId === userId)) found.set(g.id, g);
-  const dir = path.join(DATA_DIR, 'games');
-  for (const name of await fs.promises.readdir(dir)) {
-    if (!name.endsWith('.json')) continue;
-    const id = name.slice(0, -5);
-    if (found.has(id)) continue;
+  const found: Game[] = [];
+  for (const id of gameIdsByUser.get(userId) ?? []) {
+    const cached = games.get(id);
+    if (cached) { cached.lastActivityAt = Date.now(); found.push(cached); continue; }
     try {
-      const g = JSON.parse(await fs.promises.readFile(path.join(dir, name), 'utf8')) as Game;
-      if (!g.seats.some((seat) => seat.userId === userId)) continue;
+      const g = JSON.parse(await fs.promises.readFile(path.join(DATA_DIR, 'games', id + '.json'), 'utf8')) as Game;
       g.rev ??= 1;
-      if (g.status !== 'over') { g.lastActivityAt = Date.now(); games.set(g.id, g); }
-      found.set(g.id, g);
-    } catch (error) { console.error('could not read game index entry', name, error); }
+      if (g.status !== 'over') {
+        g.lastActivityAt = Date.now();
+        if (g.state) { distinctColors(g.state.players); refloatShips(g.state); ensureTurnOrder(g.state); }
+        games.set(g.id, g);
+      }
+      found.push(g);
+    } catch (error) { console.error('could not read game index entry', id, error); }
   }
-  return [...found.values()].sort((a, b) => b.createdAt - a.createdAt).slice(0, 30);
+  return found.sort((a, b) => b.createdAt - a.createdAt).slice(0, 30);
 }
 
 

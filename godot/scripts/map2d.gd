@@ -516,19 +516,18 @@ func _borders(t: Dictionary) -> void:
 	for d in BORDER_DIRS:
 		var a: Vector2
 		var b: Vector2
-		match d:
-			Vector2i(0, -1):
-				a = p + Vector2(0, -hh)
-				b = p + Vector2(hw, 0)
-			Vector2i(1, 0):
-				a = p + Vector2(hw, 0)
-				b = p + Vector2(0, hh)
-			Vector2i(0, 1):
-				a = p + Vector2(0, hh)
-				b = p + Vector2(-hw, 0)
-			_:
-				a = p + Vector2(-hw, 0)
-				b = p + Vector2(0, -hh)
+		if d == BORDER_DIRS[0]:
+			a = p + Vector2(0, -hh)
+			b = p + Vector2(hw, 0)
+		elif d == BORDER_DIRS[1]:
+			a = p + Vector2(hw, 0)
+			b = p + Vector2(0, hh)
+		elif d == BORDER_DIRS[2]:
+			a = p + Vector2(0, hh)
+			b = p + Vector2(-hw, 0)
+		else:
+			a = p + Vector2(-hw, 0)
+			b = p + Vector2(0, -hh)
 		var n := _tile(c + d)
 		if not n.is_empty() and n.get("owner") == own:
 			continue
