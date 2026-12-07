@@ -16,6 +16,11 @@ const STEPS := [
 	{"id": "villager"},
 	{"id": "research"},
 	{"id": "end"},
+	{"id": "practice_lumber"},
+	{"id": "practice_assign"},
+	{"id": "practice_upgrade"},
+	{"id": "practice_barracks"},
+	{"id": "practice_train"},
 	{"id": "outro", "manual": true},
 ]
 
@@ -121,6 +126,44 @@ func _build_spot():
 	return best
 
 
+
+
+## Find an owned tile that supports a specific real in-game action
+func _practice_tile(building: String, mode: String = "build"):
+	for t in g.plan.tiles:
+		if t.get("owner") != g.ME or t.get("cityId") != null:
+			continue
+		var b = t.get("building")
+		if mode == "build":
+			if b != null:
+				continue
+			if building in Rules.buildable_here(g.plan, _me(), t) and Rules.can_afford(_me().resources, Rules.building_cost(_me(), building)):
+				return t
+		elif mode == "assign":
+			if b != null and b.get("type") == building and not b.get("worked", false) and Rules.free_villagers(g.plan, g.ME) > 0:
+				return t
+		elif mode == "upgrade":
+			if b != null and b.get("type") == building and int(b.get("level", 1)) < Rules.max_level():
+				var blocker = Rules.upgrade_blocker_info(_me(), t)
+				if blocker == null and Rules.can_afford(_me().resources, Rules.upgrade_cost(_me(), t)):
+					return t
+	return null
+
+
+func _practice_barracks_tile():
+	var cap = _capital()
+	if cap == null:
+		return null
+	var t = Rules.tile_at(g.plan, cap.x, cap.y)
+	if t == null:
+		return null
+	if t.get("building") != null:
+		return null
+	if "barracks" in Rules.buildable_here(g.plan, _me(), t) and Rules.can_afford(_me().resources, Rules.building_cost(_me(), "barracks")):
+		return t
+	return null
+
+
 ## "👉 what to do" on the first line, then one short line why
 func _say(todo: String, why := "") -> void:
 	_text.text = "👉 " + todo + ("\n" + why if why != "" else "")
@@ -212,6 +255,41 @@ func _show() -> void:
 		"end":
 			_say(I18n.t("Parlayan \"Turu bitir\" düyməsinə bas."), I18n.t("Hamı eyni anda oynayır; tur bitəndə nəticəni görəcəksən."))
 			_glow_button(g._btn_end)
+		"practice_lumber":
+			var lumber = _practice_tile("lumber")
+			if lumber == null:
+				_skip_soon(I18n.t("Odunçu tikmək üçün uyğun boş xana və ya kifayət qədər taxta yoxdur."))
+				return
+			_say(I18n.t("TƏCRÜBƏ 1/5 — Odunçu tik"), I18n.t("Qızıl halqalı xanaya toxun və Odunçu binasını seç. Tikinti əmrini verdikdə bu dərs tamamlanacaq."))
+			_point(Vector2i(lumber.x, lumber.y))
+		"practice_assign":
+			var workplace = _practice_tile("lumber", "assign")
+			if workplace == null:
+				_skip_soon(I18n.t("İşləməyən odunçu və ya boş kəndli yoxdur."))
+				return
+			_say(I18n.t("TƏCRÜBƏ 2/5 — Kəndlini odunçuya göndər"), I18n.t("Odunçu binasını seç və Kəndli göndər düyməsinə bas."))
+			_point(Vector2i(workplace.x, workplace.y))
+		"practice_upgrade":
+			var workplace = _practice_tile("lumber", "upgrade")
+			if workplace == null:
+				_skip_soon(I18n.t("Təkmilləşdirilə bilən odunçu yoxdur."))
+				return
+			_say(I18n.t("TƏCRÜBƏ 3/5 — Odunçunu təkmilləşdir"), I18n.t("Odunçu binasını seç və Yüksəlt düyməsinə bas."))
+			_point(Vector2i(workplace.x, workplace.y))
+		"practice_barracks":
+			var barracks_tile = _practice_barracks_tile()
+			if barracks_tile == null:
+				_skip_soon(I18n.t("Paytaxtda qışla tikmək üçün uyğun xana və resurs yoxdur."))
+				return
+			_say(I18n.t("TƏCRÜBƏ 4/5 — Qışla tik"), I18n.t("Paytaxtın üzərindəki qızıl halqalı xanaya toxun və Qışla seç."))
+			_point(Vector2i(barracks_tile.x, barracks_tile.y))
+		"practice_train":
+			var cap = _capital()
+			if cap == null or Rules.trainable_units(g.plan, _me(), cap).is_empty():
+				_skip_soon(I18n.t("Hazırda hazırlana bilən əsgər yoxdur. Qışla və uyğun resurs/texnologiya tələb oluna bilər."))
+				return
+			_say(I18n.t("TƏCRÜBƏ 5/5 — Əsgər hazırla"), I18n.t("Paytaxtı seç və açıq olan qoşun növlərindən birini hazırla."))
+			_point(Vector2i(cap.x, cap.y))
 		"outro":
 			_text.text = I18n.t("Afərin! Hər tur resurs gəlir (yuxarıda). Ordu üçün şəhər torpağında Qışla tik. Onu böyütmək üçün araşdırma lazımdır: 2-ci səviyyəyə Dəmirçilik və Atçılıq, 3-cüyə Ox atma və Mühasirə. Şəhərlər böyüdükcə daha çox kəndli və əsgər yeri verir. Kəndləri tut, yol çək, diplomatiya qur. Bol uğurlar!")
 
@@ -266,6 +344,21 @@ func _on_order(o: Dictionary) -> void:
 				next_step()
 		"villager":
 			if o.kind == "trainVillager" or o.kind == "train":
+				next_step()
+		"practice_lumber":
+			if o.kind == "build" and o.get("building") == "lumber":
+				next_step()
+		"practice_assign":
+			if o.kind == "assign" and o.get("on", false):
+				next_step()
+		"practice_upgrade":
+			if o.kind == "upgrade":
+				next_step()
+		"practice_barracks":
+			if o.kind == "build" and o.get("building") == "barracks":
+				next_step()
+		"practice_train":
+			if o.kind == "train":
 				next_step()
 		"research":
 			if o.kind == "research":
