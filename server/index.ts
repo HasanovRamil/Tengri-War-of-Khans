@@ -310,7 +310,7 @@ function evictInactiveGames() {
     games.delete(g.id);
   }
 }
-setInterval(evictInactiveGames, 10 * 60_000);
+setInterval(evictInactiveGames, 60_000);
 
 const newId = () => crypto.randomBytes(9).toString('base64url');
 const newCode = () => {
@@ -555,6 +555,7 @@ function friendState(viewer: string | undefined, other: string): 'yes' | 'sent' 
 }
 
 function summary(g: Game, userId?: string) {
+  g.lastActivityAt = Date.now();
   return {
     id: g.id,
     createdAt: g.createdAt,
