@@ -55,6 +55,10 @@ static func fork_skip(p: Dictionary, tech_id: String) -> bool:
 
 ## The computer's orders for one player this round
 static func plan(state: Dictionary, pid: String) -> Array:
+	# Avoid cloning the full game state for eliminated or rebelling AI players.
+	var original_player := Rules.player(state, pid)
+	if not original_player.alive or original_player.rebellion > 0:
+		return []
 	var s := Turn.clone(state)
 	for id in s.units:
 		var u0: Dictionary = s.units[id]
