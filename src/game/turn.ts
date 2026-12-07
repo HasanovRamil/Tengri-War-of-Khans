@@ -378,7 +378,8 @@ function recordRoundStats(before: GameState, after: GameState, events: GameEvent
         stats.trainedByType[unit.type] = (stats.trainedByType[unit.type] ?? 0) + 1;
       }
     } else if (event.kind === 'attack') {
-      if (event.killed) {
+      const target = oldUnits.get(event.targetId);
+      if (event.killed && target && target.type !== 'king' && target.type !== 'commander') {
         const stats = statsFor(event.playerId);
         if (stats) stats.unitsKilled++;
       }
