@@ -117,6 +117,37 @@ jobs:
           path: /tmp/godot_*/
           if-no-files-found: ignore
 
+      - name: Godot parser, rules and conformance
+        if: ${{ !cancelled() }}
+        run: |
+          mkdir -p ~/godot
+          curl -fsSL -o ~/godot/godot.zip "https://github.com/godotengine/godot/releases/download/4.7-stable/Godot_v4.7-stable_linux.x86_64.zip"
+          unzip -qo ~/godot/godot.zip -d ~/godot
+          GODOT=~/godot/Godot_v4.7-stable_linux.x86_64
+          $GODOT --headless --path godot --import > /dev/null 2>&1 || true
+          timeout 300 $GODOT --headless --path godot -s res://tests/parse_check.gd
+          timeout 300 $GODOT --headless --path godot -s res://tests/run_tests.gd
+          timeout 300 $GODOT --headless --path godot -s res://tests/conformance.gd
+
+      - name: Godot game scene smoke and screenshots
+        if: ${{ !cancelled() }}
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq xvfb > /dev/null
+          GODOT=~/godot/Godot_v4.7-stable_linux.x86_64
+          for scene in tutorial_shots map_shots store_shots game_shots research_shots menu_shots; do
+            echo "Running ${scene}"
+            timeout 240 xvfb-run -a $GODOT --path godot --rendering-driver opengl3 "res://tests/${scene}.tscn"
+          done
+
+      - name: Upload Godot visual review screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: godot-visual-review
+          path: /tmp/godot_*/
+          if-no-files-found: ignore
+
       - name: Translations (app)
         if: ${{ !cancelled() }}
         run: npx tsx scripts/i18n-check.ts

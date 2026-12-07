@@ -59,6 +59,23 @@ func _ready() -> void:
 	g.rig.fit_all()
 	await _frames(40)
 	await _shot("8_overview")
+
+	# End-game statistics: open the real game-over screen and verify all three sections.
+	g.state.over = true
+	g.state.winner = g.ME
+	g.state.winners = [g.ME]
+	g._game_over()
+	await _frames(6)
+	if g._screen_kind != "over" or g._screen == null:
+		push_error("GAME_STATS_SMOKE_FAILED: game-over screen did not open")
+		get_tree().quit(1)
+		return
+	var stats_tabs := _find_tabs(g._screen)
+	if stats_tabs == null or stats_tabs.get_tab_count() != 3:
+		push_error("GAME_STATS_SMOKE_FAILED: expected general, army and economy tabs")
+		get_tree().quit(1)
+		return
+	await _shot("9_endgame_statistics")
 	get_tree().quit()
 
 
@@ -115,3 +132,13 @@ func _shot(name: String) -> void:
 	await RenderingServer.frame_post_draw
 	get_viewport().get_texture().get_image().save_png(OUT + name + ".png")
 	print("shot ", name)
+
+
+func _find_tabs(node: Node) -> TabContainer:
+	if node is TabContainer:
+		return node
+	for child in node.get_children():
+		var found := _find_tabs(child)
+		if found != null:
+			return found
+	return null
