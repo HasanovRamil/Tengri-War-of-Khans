@@ -12,6 +12,7 @@ import http from 'node:http';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+import compression from 'compression';
 import express, { type NextFunction, type Request, type Response } from 'express';
 import { WebSocket, WebSocketServer } from 'ws';
 
@@ -144,6 +145,8 @@ interface Game {
   memory?: Record<string, FogMemory>;
   /** the same, as it was before the last round (for the replay's first frame) */
   memoryBefore?: Record<string, FogMemory>;
+  rev: number;
+  lastActivity: number;
 }
 
 /** Update every player's fog memory with what they see now */
@@ -156,6 +159,63 @@ function rememberAll(g: Game) {
 const users = new Map<string, User>();
 const byToken = new Map<string, User>();
 const games = new Map<string, Game>();
+
+function loadGameFromDisk(id: string): Game | undefined {
+  const cached = games.get(id);
+  if (cached) { cached.lastActivity = Date.now(); return cached; }
+  const file = path.join(DATA_DIR, 'games', id + '.json');
+  try {
+    const g = JSON.parse(fs.readFileSync(file, 'utf8')) as Game;
+    g.rev ??= 0;
+    g.lastActivity = Date.now();
+    if (g.state) { distinctColors(g.state.players); refloatShips(g.state); ensureTurnOrder(g.state); }
+    games.set(g.id, g);
+    return g;
+  } catch { return undefined; }
+}
+
+const lobbyGameScan = { at: 0 };
+async function restoreLobbyGames(): Promise<void> {
+  const now = Date.now();
+  if (now - lobbyGameScan.at < 60_000) return;
+  lobbyGameScan.at = now;
+  try {
+    const files = await fs.promises.readdir(path.join(DATA_DIR, 'games'));
+    await Promise.all(files.filter((name) => name.endsWith('.json')).map(async (name) => {
+      const id = name.slice(0, -5);
+      if (games.has(id)) return;
+      try {
+        const g = JSON.parse(await fs.promises.readFile(path.join(DATA_DIR, 'games', name), 'utf8')) as Game;
+        if (g.status !== 'lobby') return;
+        g.rev ??= 0;
+        g.lastActivity = Date.now();
+        games.set(g.id, g);
+      } catch (error) { console.error('Could not restore lobby file', name, error); }
+    }));
+  } catch (error) { console.error('Could not scan lobby games', error); }
+}
+
+const userGameScans = new Map<string, number>();
+async function restoreGamesForUser(userId: string): Promise<void> {
+  const now = Date.now();
+  if (now - (userGameScans.get(userId) ?? 0) < 60_000) return;
+  userGameScans.set(userId, now);
+  try {
+    const files = await fs.promises.readdir(path.join(DATA_DIR, 'games'));
+    await Promise.all(files.filter((name) => name.endsWith('.json')).map(async (name) => {
+      const id = name.slice(0, -5);
+      if (games.has(id)) return;
+      try {
+        const g = JSON.parse(await fs.promises.readFile(path.join(DATA_DIR, 'games', name), 'utf8')) as Game;
+        if (!g.seats?.some((seat) => seat.userId === userId)) return;
+        g.rev ??= 0;
+        g.lastActivity = Date.now();
+        if (g.state) { distinctColors(g.state.players); refloatShips(g.state); ensureTurnOrder(g.state); }
+        games.set(g.id, g);
+      } catch (error) { console.error('Could not restore game file', name, error); }
+    }));
+  } catch (error) { console.error('Could not scan saved games', error); }
+}
 const byEmail = new Map<string, User>();
 const byUsername = new Map<string, User>(); // lower-case username -> user
 
@@ -172,7 +232,10 @@ function load() {
   }
   for (const f of fs.readdirSync(path.join(DATA_DIR, 'games'))) {
     if (!f.endsWith('.json')) continue;
-    const g = JSON.parse(fs.readFileSync(path.join(DATA_DIR, 'games', f), 'utf8')) as Game;
+    const gameFile = path.join(DATA_DIR, 'games', f);
+    try { if (Date.now() - fs.statSync(gameFile).mtimeMs > 2 * 60 * 60_000) continue; }
+    catch { continue; }
+    const g = JSON.parse(fs.readFileSync(gameFile, 'utf8')) as Game;
     // older games: rivals with look-alike colours get clearly different ones, stranded ships go back to sea
     if (g.state) {
       distinctColors(g.state.players);
@@ -180,26 +243,86 @@ function load() {
       // games from before the fixed turn order: make it once from the player list
       ensureTurnOrder(g.state);
     }
+    g.rev ??= 0;
+    g.lastActivity ??= g.createdAt;
     games.set(g.id, g);
   }
   console.log(`loaded ${users.size} users, ${games.size} games`);
 }
 
-function saveUsers() {
-  fs.writeFileSync(USERS_FILE, JSON.stringify([...users.values()]));
-  usersDirty = false;
+// Per-file writes are serialized and atomically replaced; slow disks never block the request loop.
+const writeQueues = new Map<string, Promise<void>>();
+async function atomicWrite(file: string, contents: string): Promise<void> {
+  const previous = writeQueues.get(file) ?? Promise.resolve();
+  const next = previous.catch(() => undefined).then(async () => {
+    const temp = file + '.' + process.pid + '.' + crypto.randomBytes(5).toString('hex') + '.tmp';
+    try {
+      await fs.promises.writeFile(temp, contents, 'utf8');
+      await fs.promises.rename(temp, file);
+    } catch (error) {
+      await fs.promises.rm(temp, { force: true }).catch(() => undefined);
+      throw error;
+    }
+  });
+  writeQueues.set(file, next);
+  try { await next; }
+  finally { if (writeQueues.get(file) === next) writeQueues.delete(file); }
 }
 
-// "last seen" changes on every request: keep it in memory, write at most once a minute
 let usersDirty = false;
+let usersRevision = 0;
 function touch(u: User) {
   u.lastSeen = Date.now();
   usersDirty = true;
+  usersRevision++;
 }
-setInterval(() => usersDirty && saveUsers(), 60_000);
+async function saveUsers(): Promise<void> {
+  usersDirty = true;
+  const revision = ++usersRevision;
+  const snapshot = JSON.stringify([...users.values()]);
+  try {
+    await atomicWrite(USERS_FILE, snapshot);
+    if (revision === usersRevision) usersDirty = false;
+  } catch (error) { console.error('saveUsers failed', error); }
+}
+setInterval(() => { if (usersDirty) void saveUsers(); }, 60_000);
 
-function saveGame(g: Game) {
-  fs.writeFileSync(path.join(DATA_DIR, 'games', `${g.id}.json`), JSON.stringify(g));
+// Finished and cold games stay on disk but do not occupy RAM. They are rehydrated on demand.
+const GAME_IDLE_MS = 2 * 60 * 60_000;
+function evictColdGames(): void {
+  const now = Date.now();
+  for (const [id, g] of games) {
+    if (g.status !== 'over' && now - (g.lastActivity ?? g.createdAt) < GAME_IDLE_MS) continue;
+    const timer = gameSaveTimers.get(id);
+    if (timer) {
+      clearTimeout(timer);
+      gameSaveTimers.delete(id);
+      void flushGame(g).finally(() => games.delete(id));
+    } else games.delete(id);
+  }
+}
+setInterval(evictColdGames, 10 * 60_000);
+
+
+
+const gameSaveTimers = new Map<string, NodeJS.Timeout>();
+async function flushGame(g: Game): Promise<void> {
+  const file = path.join(DATA_DIR, 'games', `${g.id}.json`);
+  const snapshot = JSON.stringify({ ...g, lastFrames: undefined, memoryBefore: undefined });
+  try { await atomicWrite(file, snapshot); }
+  catch (error) { console.error(`saveGame ${g.id} failed`, error); }
+}
+function saveGame(g: Game, immediate = false): void {
+  g.rev = (g.rev ?? 0) + 1;
+  g.lastActivity = Date.now();
+  const old = gameSaveTimers.get(g.id);
+  if (old) clearTimeout(old);
+  gameSaveTimers.delete(g.id);
+  if (immediate) { void flushGame(g); return; }
+  gameSaveTimers.set(g.id, setTimeout(() => {
+    gameSaveTimers.delete(g.id);
+    void flushGame(g);
+  }, 1000));
 }
 
 const newId = () => crypto.randomBytes(9).toString('base64url');
@@ -355,7 +478,7 @@ function closeAbandoned(g: Game): boolean {
   g.deadline = undefined;
   g.orders = {};
   g.drafts = {};
-  saveGame(g);
+  saveGame(g, true);
   ping(g);
   return true;
 }
@@ -411,7 +534,7 @@ function resolve(g: Game) {
     g.status = 'over';
     g.deadline = undefined;
   } else armDeadline(g);
-  saveGame(g);
+  saveGame(g, true);
   if (closeAbandoned(g)) return;
   ping(g);
   // every human is in rebellion (or gone): nobody can send orders, keep the game moving
@@ -468,6 +591,7 @@ const BASE_PATH = (process.env.BASE_PATH ?? '/ramilisaugur').replace(/\/+$/, '')
 const stripBase = (url: string) => (BASE_PATH && (url === BASE_PATH || url.startsWith(BASE_PATH + '/') || url.startsWith(BASE_PATH + '?')) ? url.slice(BASE_PATH.length) || '/' : url);
 
 const app = express();
+app.use(compression());
 app.use((req, _res, next) => {
   req.url = stripBase(req.url);
   next();
@@ -1022,7 +1146,7 @@ app.get('/api/friends', auth, (req, res) => {
   const u = (req as AuthedRequest).user;
   const invites = (u.invites ?? [])
     .map((iv) => {
-      const g = games.get(iv.gameId);
+      const g = loadGameFromDisk(iv.gameId);
       if (!g || g.status !== 'lobby' || g.seats.some((s) => s.userId === u.id)) return undefined;
       return { gameId: g.id, code: g.code, from: users.get(iv.from)?.name ?? '?', at: iv.at, seats: g.seats.length, maxHumans: g.settings.maxHumans };
     })
@@ -1094,7 +1218,7 @@ app.post('/api/friends/remove', auth, (req, res) => {
 
 app.post('/api/games/:id/invite', auth, (req, res) => {
   const u = (req as AuthedRequest).user;
-  const g = games.get(String(req.params.id));
+  const g = loadGameFromDisk(String(req.params.id));
   if (!g || !g.seats.some((s) => s.userId === u.id)) return bad(res, 'Oyun tapılmadı', 404);
   if (g.status !== 'lobby') return bad(res, 'Oyun artıq başlayıb');
   const o = users.get(String(req.body?.friendId ?? ''));
@@ -1148,7 +1272,8 @@ function settingsFrom(body: any, minHumans = 2): Game['settings'] | string {
   };
 }
 
-app.post('/api/games', auth, (req, res) => {
+app.post('/api/games', auth, async (req, res) => {
+  await restoreLobbyGames();
   const u = (req as AuthedRequest).user;
   const { civId } = req.body ?? {};
   if (!canPlayOnline(u)) return bad(res, ONLINE_LOCKED, 402);
@@ -1163,16 +1288,19 @@ app.post('/api/games', auth, (req, res) => {
     hostId: u.id,
     status: 'lobby',
     createdAt: Date.now(),
+    lastActivity: Date.now(),
+    rev: 0,
     settings,
     seats: [{ userId: u.id, name: u.name, civId, ruler }],
     orders: {},
   };
   games.set(g.id, g);
-  saveGame(g);
+  saveGame(g, true);
   res.json(summary(g, u.id));
 });
 
-app.post('/api/games/join', auth, (req, res) => {
+app.post('/api/games/join', auth, async (req, res) => {
+  await restoreLobbyGames();
   const u = (req as AuthedRequest).user;
   const code = String(req.body?.code ?? '').trim();
   const civId = req.body?.civId as CivId;
@@ -1195,7 +1323,7 @@ app.post('/api/games/join', auth, (req, res) => {
 // lobby: change my state and ruler without leaving the room
 app.post('/api/games/:id/seat', auth, (req, res) => {
   const u = (req as AuthedRequest).user;
-  const g = games.get(String(req.params.id));
+  const g = loadGameFromDisk(String(req.params.id));
   if (!g) return bad(res, 'Oyun tapılmadı', 404);
   if (g.status !== 'lobby') return bad(res, 'Oyun artıq başlayıb');
   const seat = g.seats.find((x) => x.userId === u.id);
@@ -1215,7 +1343,7 @@ app.post('/api/games/:id/seat', auth, (req, res) => {
 // lobby: the host changes the room's settings
 app.post('/api/games/:id/settings', auth, (req, res) => {
   const u = (req as AuthedRequest).user;
-  const g = games.get(String(req.params.id));
+  const g = loadGameFromDisk(String(req.params.id));
   if (!g) return bad(res, 'Oyun tapılmadı', 404);
   if (g.status !== 'lobby') return bad(res, 'Oyun artıq başlayıb');
   if (g.hostId !== u.id) return bad(res, 'Ayarları yalnız otağı quran dəyişə bilər', 403);
@@ -1232,7 +1360,7 @@ app.post('/api/games/:id/settings', auth, (req, res) => {
 // lobby: leave the room (a host leaving hands the room to the next player, or closes it)
 app.post('/api/games/:id/leave', auth, (req, res) => {
   const u = (req as AuthedRequest).user;
-  const g = games.get(String(req.params.id));
+  const g = loadGameFromDisk(String(req.params.id));
   if (!g) return bad(res, 'Oyun tapılmadı', 404);
   if (g.status !== 'lobby') return bad(res, 'Oyun artıq başlayıb');
   const i = g.seats.findIndex((x) => x.userId === u.id);
@@ -1252,7 +1380,7 @@ app.post('/api/games/:id/leave', auth, (req, res) => {
 // team mode lobby: join an alliance, or step back to "deal me in at random" (team: null)
 app.post('/api/games/:id/team', auth, (req, res) => {
   const u = (req as AuthedRequest).user;
-  const g = games.get(String(req.params.id));
+  const g = loadGameFromDisk(String(req.params.id));
   if (!g || !g.seats.some((s) => s.userId === u.id)) return bad(res, 'Oyun tapılmadı', 404);
   if (g.status !== 'lobby') return bad(res, 'Oyun artıq başlayıb');
   if (!g.settings.teamSize) return bad(res, 'Bu oyunda ittifaq modu yoxdur');
@@ -1270,8 +1398,9 @@ app.post('/api/games/:id/team', auth, (req, res) => {
   res.json(summary(g, u.id));
 });
 
-app.get('/api/games', auth, (req, res) => {
+app.get('/api/games', auth, async (req, res) => {
   const u = (req as AuthedRequest).user;
+  await restoreGamesForUser(u.id);
   const mine = [...games.values()]
     .filter((g) => g.seats.some((s) => s.userId === u.id))
     .sort((a, b) => b.createdAt - a.createdAt)
@@ -1281,7 +1410,8 @@ app.get('/api/games', auth, (req, res) => {
 });
 
 // the open lobby: public games still waiting for players, with a free seat, that I am not in yet
-app.get('/api/lobby', auth, (req, res) => {
+app.get('/api/lobby', auth, async (req, res) => {
+  await restoreLobbyGames();
   const u = (req as AuthedRequest).user;
   const open = [...games.values()]
     .filter((g) => g.status === 'lobby' && g.settings.visibility === 'public' && g.seats.length < g.settings.maxHumans && !g.seats.some((s) => s.userId === u.id))
@@ -1293,32 +1423,39 @@ app.get('/api/lobby', auth, (req, res) => {
 
 app.get('/api/games/:id', auth, (req, res) => {
   const u = (req as AuthedRequest).user;
-  const g = games.get(String(req.params.id));
+  const g = loadGameFromDisk(String(req.params.id));
   if (!g || !g.seats.some((s) => s.userId === u.id)) return bad(res, 'Oyun tapılmadı', 404);
   res.json(summary(g, u.id));
 });
 
 app.post('/api/games/:id/start', auth, (req, res) => {
   const u = (req as AuthedRequest).user;
-  const g = games.get(String(req.params.id));
+  const g = loadGameFromDisk(String(req.params.id));
   if (!g) return bad(res, 'Oyun tapılmadı', 404);
   if (g.hostId !== u.id) return bad(res, 'Oyunu ancaq yaradan başlada bilər', 403);
   if (g.status !== 'lobby') return bad(res, 'Oyun artıq başlayıb');
   if (g.seats.length + g.settings.aiCount < 2) return bad(res, 'Ən azı 2 oyunçu lazımdır');
   startGame(g);
-  saveGame(g);
+  saveGame(g, true);
   ping(g);
   res.json(summary(g, u.id));
 });
 
 app.get('/api/games/:id/state', auth, (req, res) => {
   const u = (req as AuthedRequest).user;
-  const g = games.get(String(req.params.id));
+  const g = loadGameFromDisk(String(req.params.id));
   const pid = g ? pidOf(g, u.id) : undefined;
   if (!g || !pid) return bad(res, 'Oyun tapılmadı', 404);
   if (!g.state) return bad(res, 'Oyun hələ başlamayıb');
+  g.lastActivity = Date.now();
+  const clientRev = Number(req.query.rev);
+  if (Number.isFinite(clientRev) && clientRev >= 0 && (g.rev ?? 0) === clientRev) {
+    res.json({ unchanged: true, rev: g.rev ?? 0 });
+    return;
+  }
   const sinceRound = Number(req.query.since ?? 0);
   res.json({
+    rev: g.rev ?? 0,
     me: pid,
     view: viewFor(g.state, pid, g.memory?.[pid]),
     status: g.status,
@@ -1331,7 +1468,7 @@ app.get('/api/games/:id/state', auth, (req, res) => {
     host: g.hostId === u.id,
     // replay of the last round, only if the client hasn't seen it yet
     replay:
-      g.lastFrames && g.lastRound && g.lastRound >= sinceRound
+      g.lastFrames && g.lastRound && g.lastRound > sinceRound
         ? { round: g.lastRound, frames: compactFrames(g.lastFrames, pid, g.memoryBefore?.[pid]), before: viewFor(g.lastFrames[0].state, pid, g.memoryBefore?.[pid]) }
         : undefined,
   });
@@ -1339,7 +1476,7 @@ app.get('/api/games/:id/state', auth, (req, res) => {
 
 app.post('/api/games/:id/orders', auth, (req, res) => {
   const u = (req as AuthedRequest).user;
-  const g = games.get(String(req.params.id));
+  const g = loadGameFromDisk(String(req.params.id));
   const pid = g ? pidOf(g, u.id) : undefined;
   if (!g || !pid || !g.state) return bad(res, 'Oyun tapılmadı', 404);
   if (g.status !== 'playing') return bad(res, 'Oyun bitib');
@@ -1359,7 +1496,7 @@ app.post('/api/games/:id/orders', auth, (req, res) => {
 // Gives back what was sent so the client can show it again; refused once the round has been played.
 app.post('/api/games/:id/orders/withdraw', auth, (req, res) => {
   const u = (req as AuthedRequest).user;
-  const g = games.get(String(req.params.id));
+  const g = loadGameFromDisk(String(req.params.id));
   const pid = g ? pidOf(g, u.id) : undefined;
   if (!g || !pid || !g.state) return bad(res, 'Oyun tapılmadı', 404);
   if (g.status !== 'playing') return bad(res, 'Oyun bitib');
@@ -1377,7 +1514,7 @@ app.post('/api/games/:id/orders/withdraw', auth, (req, res) => {
 // Auto-save draft orders as the player builds/moves (does NOT submit the turn)
 app.post('/api/games/:id/orders/draft', auth, (req, res) => {
   const u = (req as AuthedRequest).user;
-  const g = games.get(String(req.params.id));
+  const g = loadGameFromDisk(String(req.params.id));
   const pid = g ? pidOf(g, u.id) : undefined;
   if (!g || !pid || !g.state) return bad(res, 'Oyun tapılmadı', 404);
   if (g.status !== 'playing') return bad(res, 'Oyun bitib');
@@ -1395,7 +1532,7 @@ app.post('/api/games/:id/orders/draft', auth, (req, res) => {
 // Anyone still playing in the game may do it, but only for a seat that looks gone (silent rounds or no connection).
 app.post('/api/games/:id/replace-with-bot', auth, (req, res) => {
   const u = (req as AuthedRequest).user;
-  const g = games.get(String(req.params.id));
+  const g = loadGameFromDisk(String(req.params.id));
   const pid = g ? pidOf(g, u.id) : undefined;
   if (!g || !pid || !g.state) return bad(res, 'Oyun tapılmadı', 404);
   if (g.status !== 'playing') return bad(res, 'Oyun bitib');
@@ -1418,7 +1555,7 @@ app.post('/api/games/:id/replace-with-bot', auth, (req, res) => {
 // back in the game: take your empire back from the computer (from the next orders on)
 app.post('/api/games/:id/take-back', auth, (req, res) => {
   const u = (req as AuthedRequest).user;
-  const g = games.get(String(req.params.id));
+  const g = loadGameFromDisk(String(req.params.id));
   const pid = g ? pidOf(g, u.id) : undefined;
   if (!g || !pid || !g.state) return bad(res, 'Oyun tapılmadı', 404);
   if (g.status !== 'playing') return bad(res, 'Oyun bitib');
@@ -1441,6 +1578,7 @@ load();
 // games left only to the computer before this rule existed, and old empty lobbies
 for (const g of games.values()) closeAbandoned(g);
 dropStaleLobbies();
+evictColdGames();
 
 // ---------- admin panel: /admin (page) and /api/admin/* ----------
 // Admins are normal accounts whose e-mail is listed in ADMIN_EMAILS (server/.env).
@@ -1683,7 +1821,7 @@ app.get('/api/admin/games', adminAuth, (_req, res) => {
 });
 
 app.get('/api/admin/games/:id', adminAuth, (req, res) => {
-  const g = games.get(String(req.params.id));
+  const g = loadGameFromDisk(String(req.params.id));
   if (!g) return bad(res, 'Tapılmadı', 404);
   const st = g.state;
   res.json({
@@ -1714,7 +1852,7 @@ app.get('/api/admin/games/:id', adminAuth, (req, res) => {
 });
 
 app.post('/api/admin/games/:id/delete', adminAuth, (req, res) => {
-  const g = games.get(String(req.params.id));
+  const g = loadGameFromDisk(String(req.params.id));
   if (!g) return bad(res, 'Tapılmadı', 404);
   games.delete(g.id);
   fs.rmSync(path.join(DATA_DIR, 'games', `${g.id}.json`), { force: true });
@@ -1736,7 +1874,9 @@ wss.on('connection', (ws, req) => {
     for (let i = 0; i < g.seats.length; i++) {
       const seat = g.seats[i];
       if (seat.userId !== u.id) continue;
+      const wasAway = seat.awaySince !== undefined;
       delete seat.awaySince;
+      if (wasAway) changed = true;
       const player = g.state?.players[i];
       if (g.status === 'playing' && player?.alive && player.controlledBy === 'bot') {
         player.controlledBy = 'human';
@@ -1759,7 +1899,10 @@ wss.on('connection', (ws, req) => {
     for (const g of gamesOf(u.id)) {
       if (g.status !== 'playing') continue;
       for (const seat of g.seats) if (seat.userId === u.id) seat.awaySince = Date.now();
-      setTimeout(() => awayPlayers(g).length && ping(g), AWAY_MS + 1000);
+      saveGame(g);
+      setTimeout(() => {
+        if (awayPlayers(g).length) { saveGame(g); ping(g); }
+      }, AWAY_MS + 1000);
     }
   });
   ws.send(JSON.stringify({ type: 'hello', name: u.name }));
@@ -1770,3 +1913,23 @@ setInterval(() => wss.clients.forEach((c) => c.readyState === WebSocket.OPEN && 
 server.listen(PORT, () =>
   console.log(`Tengri server on :${PORT}, data in ${DATA_DIR}, admins: ${ADMIN_EMAILS.size}, e-mail login: ${EMAIL_AUTH ? MAIL_FROM : DEV_SHOW_CODE ? 'dev codes' : 'OFF — nobody can register until RESEND_API_KEY / MAIL_FROM are set'}`),
 );
+
+async function shutdown(signal: string): Promise<void> {
+  console.log(`Received ${signal}; flushing pending data writes...`);
+  const pending: Promise<void>[] = [];
+  for (const [id, timer] of gameSaveTimers) {
+    clearTimeout(timer);
+    gameSaveTimers.delete(id);
+    const g = games.get(id);
+    if (g) pending.push(flushGame(g));
+  }
+  if (usersDirty) pending.push(saveUsers());
+  await Promise.all(pending);
+  await Promise.all([...writeQueues.values()]);
+  for (const ws of wss.clients) ws.close(1001, 'server shutdown');
+  wss.close();
+  server.close(() => process.exit(0));
+  setTimeout(() => process.exit(1), 10_000).unref();
+}
+process.once('SIGINT', () => { void shutdown('SIGINT'); });
+process.once('SIGTERM', () => { void shutdown('SIGTERM'); });

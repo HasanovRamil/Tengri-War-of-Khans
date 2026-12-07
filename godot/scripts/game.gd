@@ -74,7 +74,10 @@ var _skip: Button
 var game_id := ""
 var net := {"submitted": false, "waitingFor": [], "deadline": null, "away": [], "error": ""}
 var _seen_round := 0
+var _server_rev := -1
 var _view_sig := ""
+var _save_delay := 0.0
+var _replay_idx := 0
 var _poll := 0.0
 var _loading := false
 var _away_closed: Array = []
@@ -168,6 +171,7 @@ func _humans(s: Dictionary) -> Array:
 
 
 func _save() -> void:
+	_save_delay = 0.0
 	if mode == "online":
 		return # the server keeps online games
 	if state.over:
@@ -225,7 +229,7 @@ func order(o: Dictionary) -> bool:
 			_refresh()
 			return false
 	orders.append(o)
-	_save()
+	_save_delay = 1.5
 	if mode == "online":
 		_sync_draft()
 	for e in ev:
@@ -553,6 +557,8 @@ func end_turn() -> void:
 	unload_pick = {}
 	if busy or state.over:
 		return
+	_save_delay = 0.0
+	_save()
 	if mode == "online":
 		_send_orders()
 		return
@@ -600,6 +606,11 @@ func end_turn() -> void:
 
 
 func _process(delta: float) -> void:
+	if _save_delay > 0.0:
+		_save_delay -= delta
+		if _save_delay <= 0.0:
+			_save_delay = 0.0
+			_save()
 	if mode == "online" and game_id != "":
 		_poll -= delta
 		if _poll <= 0.0:
@@ -692,6 +703,7 @@ func _after_round(res: Array) -> void:
 func _start_replay(next: Dictionary, frames: Array) -> void:
 	_replay_final = next
 	_replay = frames
+	_replay_idx = 0
 	_replay_t = 0.0
 	_skip.visible = true
 	Sfx.play("turn", 0.8)
@@ -702,8 +714,9 @@ func _start_replay(next: Dictionary, frames: Array) -> void:
 func _replay_step() -> void:
 	var evs: Array = _replay_final.lastEvents
 	var prev := plan
-	while _replay.size():
-		var f: Dictionary = _replay.pop_front()
+	while _replay_idx < _replay.size():
+		var f: Dictionary = _replay[_replay_idx]
+		_replay_idx += 1
 		var fs: Dictionary = f.state
 		var e = evs[f.events - 1] if f.events > 0 and f.events <= evs.size() else null
 		if e == null:
@@ -712,13 +725,14 @@ func _replay_step() -> void:
 		if e.kind == "move":
 			var batch := [e]
 			var last_frame: Dictionary = f
-			while _replay.size():
-				var next_frame: Dictionary = _replay[0]
+			while _replay_idx < _replay.size():
+				var next_frame: Dictionary = _replay[_replay_idx]
 				var next_index: int = int(next_frame.events) - 1
 				var next_event = evs[next_index] if next_index >= 0 and next_index < evs.size() else null
 				if next_event == null or next_event.kind != "move":
 					break
-				last_frame = _replay.pop_front()
+				last_frame = _replay[_replay_idx]
+				_replay_idx += 1
 				batch.append(next_event)
 			fs = last_frame.state
 			var batch_vis := Rules.visible_tiles(fs, ME)
@@ -773,7 +787,7 @@ func _event_seen(fs: Dictionary, e: Dictionary, vis: Dictionary) -> bool:
 
 
 func skip_replay() -> void:
-	_replay.clear()
+	_replay_idx = _replay.size()
 	_finish_replay()
 
 
@@ -782,6 +796,8 @@ func _finish_replay() -> void:
 		return
 	state = _replay_final
 	_replay_final = {}
+	_replay.clear()
+	_replay_idx = 0
 	_skip.visible = false
 	busy = false
 	if mode == "online":
@@ -1887,7 +1903,10 @@ func load_online() -> void:
 		return
 	_loading = true
 	_poll = 15.0
-	var r: Dictionary = await Net.call_api("GET", "/api/games/%s/state?since=%d" % [game_id, _seen_round + 1])
+	var state_path := "/api/games/%s/state?since=%d" % [game_id, _seen_round]
+	if _server_rev >= 0:
+		state_path += "&rev=%d" % _server_rev
+	var r: Dictionary = await Net.call_api("GET", state_path)
 	_loading = false
 	if not is_inside_tree():
 		return
@@ -1902,6 +1921,12 @@ func load_online() -> void:
 			say(r.error)
 		return
 	var d: Dictionary = r.data
+	if d.get("unchanged", false):
+		_server_rev = int(d.get("rev", _server_rev))
+		net.error = ""
+		_refresh_hud()
+		return
+	_server_rev = int(d.get("rev", _server_rev))
 	var view: Dictionary = d.view
 	net.error = ""
 	net.submitted = d.get("submitted", false)

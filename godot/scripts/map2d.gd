@@ -31,6 +31,9 @@ const CITY_ART_LEVELS := 12
 const CITY_TILE_FIT := 1.00 ## saray eni / xana eni (TW)
 const CITY_Y_ANCHOR := 0.42 ## sarayin alt oturusu (TH nisbeti)
 const TILE_VARIANTS := 6
+const ROAD_DIRS := [Vector2i(1, 0), Vector2i(0, 1), Vector2i(-1, 0), Vector2i(0, -1)]
+const BORDER_DIRS := [Vector2i(0, -1), Vector2i(1, 0), Vector2i(0, 1), Vector2i(-1, 0)]
+const EYE_SHAPE := [Vector2(-5.0, -2.0), Vector2(-4.76, -1.13), Vector2(-4.05, -0.36), Vector2(-2.94, 0.12), Vector2(-1.55, 0.66), Vector2(0.0, 0.8), Vector2(1.55, 0.66), Vector2(2.94, 0.12), Vector2(4.05, -0.36), Vector2(4.76, -1.13), Vector2(5.0, -2.0), Vector2(4.76, -2.87), Vector2(4.05, -3.64), Vector2(2.94, -4.12), Vector2(1.55, -4.66), Vector2(0.0, -4.8), Vector2(-1.55, -4.66), Vector2(-2.94, -4.12), Vector2(-4.05, -3.64), Vector2(-4.76, -2.87)]
 
 var grid: TileGrid
 var data: Dictionary
@@ -168,20 +171,40 @@ func _capital_links() -> Dictionary:
 func _draw() -> void:
 	if grid == null:
 		return
-	var r := world_rect()
-	draw_rect(r.grow(TW * 40), SEA)
+	var world := world_rect()
+	draw_rect(world.grow(TW * 40), SEA)
+	# Convert the viewport to this map's local coordinates (includes the active Camera2D),
+	# then add a two-tile safety margin for tall terrain art and city flags.
+	var inv := get_global_transform_with_canvas().affine_inverse()
+	var vp := get_viewport_rect()
+	var a := inv * vp.position
+	var b := inv * Vector2(vp.end.x, vp.position.y)
+	var c := inv * vp.end
+	var d := inv * Vector2(vp.position.x, vp.end.y)
+	var visible := Rect2(a, Vector2.ZERO)
+	visible = visible.expand(b).expand(c).expand(d).grow_individual(TW * 2.0, TH * 4.0, TW * 2.0, TH * 3.0)
+	var visible_order: Array[int] = []
 	for i in _order:
+		if _tile_in_view(tiles[i], visible):
+			visible_order.append(i)
+	for i in visible_order:
 		_cell(tiles[i])
-	# bridges after the ground, so a span that reaches onto both banks is not cut by the bank in front
-	for i in _order:
+	# Bridges after the ground, so a span that reaches onto both banks is not cut by the bank in front.
+	for i in visible_order:
 		var bt: Dictionary = tiles[i]
 		if bt.get("road", false) and bt.terrain == "water":
 			_bridge(Vector2i(int(bt.x), int(bt.y)))
-	for t in tiles:
+	for i in visible_order:
+		var t: Dictionary = tiles[i]
 		_borders(t)
-	for t in tiles:
 		if t.get("intel", false) and t.terrain != "fog":
 			_eye(to_px(Vector2i(int(t.x), int(t.y))))
+
+
+func _tile_in_view(t: Dictionary, view: Rect2) -> bool:
+	var p := to_px(Vector2i(int(t.x), int(t.y)))
+	# Include the height of mountain/building/city artwork above the tile centre.
+	return view.intersects(Rect2(p + Vector2(-TW, -TH * 3.0), Vector2(TW * 2.0, TH * 4.0 + MapArt.DEPTH)))
 
 
 func _cell(t: Dictionary) -> void:
@@ -192,7 +215,7 @@ func _cell(t: Dictionary) -> void:
 		return
 	_block(t, p)
 	if (t.get("road", false) or t.get("city")) and t.terrain != "water" and t.terrain != "ocean":
-		for d in [Vector2i(1, 0), Vector2i(0, 1), Vector2i(-1, 0), Vector2i(0, -1)]:
+		for d in ROAD_DIRS:
 			var n := _tile(c + d)
 			if n.is_empty() or n.terrain == "fog" or not (n.get("road", false) or n.get("city")) or not (t.get("road", false) or n.get("road", false)):
 				continue
@@ -473,37 +496,41 @@ func _borders(t: Dictionary) -> void:
 	var is_me := (str(own) == viewer_id) if viewer_id != "" else (str(own) == str(data.get("viewer", data.get("me", "p0"))))
 	var hw := TW * 0.5
 	var hh := TH * 0.5
-	var sides := [
-		[Vector2i(0, -1), p + Vector2(0, -hh), p + Vector2(hw, 0)],
-		[Vector2i(1, 0), p + Vector2(hw, 0), p + Vector2(0, hh)],
-		[Vector2i(0, 1), p + Vector2(0, hh), p + Vector2(-hw, 0)],
-		[Vector2i(-1, 0), p + Vector2(-hw, 0), p + Vector2(0, -hh)],
-	]
-	for s in sides:
-		var n := _tile(c + s[0])
+	for i in 4:
+		var n := _tile(c + BORDER_DIRS[i])
 		if not n.is_empty() and n.get("owner") == own:
 			continue
+		var p1: Vector2
+		var p2: Vector2
+		match i:
+			0:
+				p1 = p + Vector2(0, -hh)
+				p2 = p + Vector2(hw, 0)
+			1:
+				p1 = p + Vector2(hw, 0)
+				p2 = p + Vector2(0, hh)
+			2:
+				p1 = p + Vector2(0, hh)
+				p2 = p + Vector2(-hw, 0)
+			3:
+				p1 = p + Vector2(-hw, 0)
+				p2 = p + Vector2(0, -hh)
 		if is_me:
 			var sh := Color(0.06, 0.08, 0.10, 0.50)
 			var wcol := Color(0.99, 0.99, 0.96, 0.96)
-			draw_line(s[1], s[2], sh, 4.6, true)
-			draw_line(s[1], s[2], wcol, 2.6, true)
-			draw_circle(s[1], 1.4, wcol)
-			draw_circle(s[2], 1.4, wcol)
+			draw_line(p1, p2, sh, 4.6, true)
+			draw_line(p1, p2, wcol, 2.6, true)
+			draw_circle(p1, 1.4, wcol)
+			draw_circle(p2, 1.4, wcol)
 		else:
 			var ocol := Color(0.95, 0.90, 0.72, 0.62)
-			var _p1: Vector2 = s[1].lerp(s[2], 0.08)
-			var _p2: Vector2 = s[1].lerp(s[2], 0.44)
-			var _p3: Vector2 = s[1].lerp(s[2], 0.56)
-			var _p4: Vector2 = s[1].lerp(s[2], 0.92)
-			draw_line(_p1, _p2, ocol, 1.8, false)
-			draw_line(_p3, _p4, ocol, 1.8, false)
+			draw_line(p1.lerp(p2, 0.08), p1.lerp(p2, 0.44), ocol, 1.8, false)
+			draw_line(p1.lerp(p2, 0.56), p1.lerp(p2, 0.92), ocol, 1.8, false)
 
 func _eye(p: Vector2) -> void:
 	var pts := PackedVector2Array()
-	for i in 20:
-		var a := TAU * i / 20.0
-		pts.append(p + Vector2(cos(a) * 5.0, sin(a) * 2.8 - 2.0))
+	for offset in EYE_SHAPE:
+		pts.append(p + offset)
 	draw_colored_polygon(pts, Color(0.953, 0.918, 0.847, 0.75))
 	draw_polyline(_closed(pts.duplicate()), Color(0.357, 0.173, 0.435, 0.75), 0.8, true)
 	draw_circle(p + Vector2(0, -2), 1.5, Color(0.357, 0.173, 0.435, 0.75))
