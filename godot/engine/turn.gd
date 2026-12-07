@@ -93,6 +93,7 @@ static func resolve_round(prev: Dictionary, orders: Dictionary, frames = null) -
 				snap.call()
 
 	# Müharibə elanları eyni vaxtda həll olunur: qarşılıqlı elan bir dəfə işlənir.
+	# The conformance fixture also includes reciprocal declarations to guard this parity.
 	# Kanonik təşəbbüskar TS/Godot hadisə ardıcıllığını giriş sırasından asılı etmir.
 	var war_groups := {}
 	for item in war_declarations:
