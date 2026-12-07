@@ -13,6 +13,8 @@ static func clone(s: Dictionary) -> Dictionary:
 ## frames: optional Array that receives {state, events} replay steps
 static func resolve_round(prev: Dictionary, orders: Dictionary, frames = null) -> Dictionary:
 	var s := clone(prev)
+	for p in s.players:
+		_ensure_stats(s, p.id)
 	var ev := []
 	var snap := func() -> void:
 		if frames == null:
@@ -284,6 +286,15 @@ static func _ensure_stats(s: Dictionary, pid: String) -> Dictionary:
 	return p.stats
 
 
+static func _spend_resources(p: Dictionary, cost: Dictionary) -> void:
+	# resolve_round initializes stats before processing any orders
+	Rules.pay(p.resources, cost)
+	if not p.has("stats"):
+		p.stats = {"earned": {"food": 0, "wood": 0, "stone": 0, "gold": 0}, "spent": {"food": 0, "wood": 0, "stone": 0, "gold": 0}, "trainedByType": {}, "unitsTrained": 0, "unitsKilled": 0, "unitsLost": 0, "buildingsBuilt": 0, "citiesCaptured": 0, "peakCities": 0, "techsCount": 0}
+	for key in ["food", "wood", "stone", "gold"]:
+		p.stats.spent[key] = int(p.stats.spent.get(key, 0)) + int(cost.get(key, 0))
+
+
 static func _record_round_stats(before: Dictionary, after: Dictionary, events: Array) -> void:
 	var old_units := {}
 	var new_units := {}
@@ -300,11 +311,10 @@ static func _record_round_stats(before: Dictionary, after: Dictionary, events: A
 		var old = Rules.find_player(before, p.id)
 		if old != null:
 			for key in ["food", "wood", "stone", "gold"]:
+				var spent_before: int = int(old.get("stats", {}).get("spent", {}).get(key, 0))
+				var spent_this_round: int = int(stats.spent.get(key, 0)) - spent_before
 				var delta: int = int(p.resources.get(key, 0)) - int(old.resources.get(key, 0))
-				if delta > 0:
-					stats.earned[key] = int(stats.earned.get(key, 0)) + delta
-				elif delta < 0:
-					stats.spent[key] = int(stats.spent.get(key, 0)) - delta
+				stats.earned[key] = int(stats.earned.get(key, 0)) + maxi(0, delta + spent_this_round)
 		var city_count := 0
 		for c in after.cities.values():
 			if c.owner == p.id:
@@ -464,7 +474,7 @@ static func _apply_inner(s: Dictionary, p: Dictionary, o: Dictionary, ev: Array)
 			var cost := Rules.unit_cost(p, o.unitType)
 			if not Rules.can_afford(p.resources, cost):
 				return _fail(ev, p, "Resurs çatmır")
-			Rules.pay(p.resources, cost)
+			_spend_resources(p, cost)
 			var sx: int = port.x if port != null else (bar.x if bar != null else c.x)
 			var sy: int = port.y if port != null else (bar.y if bar != null else c.y)
 			var u: Dictionary = spawn_unit(s, p, o.unitType, sx, sy)
@@ -480,7 +490,7 @@ static func _apply_inner(s: Dictionary, p: Dictionary, o: Dictionary, ev: Array)
 			var vc: Dictionary = Data.units.villagerCost
 			if not Rules.can_afford(p.resources, vc):
 				return _fail(ev, p, "Ət çatmır")
-			Rules.pay(p.resources, vc)
+			_spend_resources(p, vc)
 			p.villagers += 1
 			ev.append({"kind": "trainVillager", "playerId": p.id, "cityId": c.id})
 		"build":
@@ -490,7 +500,7 @@ static func _apply_inner(s: Dictionary, p: Dictionary, o: Dictionary, ev: Array)
 			var cost := Rules.building_cost(p, o.building)
 			if not Rules.can_afford(p.resources, cost):
 				return _fail(ev, p, "Resurs çatmır")
-			Rules.pay(p.resources, cost)
+			_spend_resources(p, cost)
 			if o.building == "road":
 				t.road = true
 			elif o.building == "walls":
@@ -522,7 +532,7 @@ static func _apply_inner(s: Dictionary, p: Dictionary, o: Dictionary, ev: Array)
 			var cost: Dictionary = Rules.upgrade_cost(p, t)
 			if not Rules.can_afford(p.resources, cost):
 				return _fail(ev, p, "Resurs çatmır")
-			Rules.pay(p.resources, cost)
+			_spend_resources(p, cost)
 			var b: Dictionary = t.building
 			b.level = b.get("level", 1) + 1
 			# TENGRI_UPGRADE_HP_BUMP
@@ -547,7 +557,7 @@ static func _apply_inner(s: Dictionary, p: Dictionary, o: Dictionary, ev: Array)
 				return _fail(ev, p, info.text, info.get("params"))
 			if not Rules.can_afford(p.resources, info.cost):
 				return _fail(ev, p, "Resurs çatmır")
-			Rules.pay(p.resources, info.cost)
+			_spend_resources(p, info.cost)
 			var share := float(u.hp) / float(Rules.unit_stats(s, u).hp)
 			u.type = info.to
 			var mx: int = Rules.unit_stats(s, u).hp
@@ -653,7 +663,7 @@ static func _apply_inner(s: Dictionary, p: Dictionary, o: Dictionary, ev: Array)
 			var d := Diplomacy.dip(s)
 			# what is offered is set aside now, so the other side can always accept (returned if it fails)
 			for k in ["food", "wood", "stone", "gold"]:
-				p.resources[k] -= int(give.get(k, 0))
+			_spend_resources(p, give)
 			var offer := {"id": offer_id, "from": p.id, "to": to.id, "give": give, "want": want, "round": s.round, "paid": true}
 			if treaty != null:
 				offer.treaty = treaty
@@ -775,7 +785,7 @@ static func _apply_inner(s: Dictionary, p: Dictionary, o: Dictionary, ev: Array)
 			var rate := Rules.exchange_rate(p)
 			if p.resources[give_k] < rate:
 				return _fail(ev, p, "Resurs çatmır")
-			p.resources[give_k] -= rate
+			_spend_resources(p, {give_k: rate})
 			p.resources[get_k] += 1
 		"repair":
 			var t = Rules.tile_at(s, o.x, o.y)
@@ -790,7 +800,7 @@ static func _apply_inner(s: Dictionary, p: Dictionary, o: Dictionary, ev: Array)
 				return _fail(ev, p, "Düşmən binanın üstündədir — əvvəl onu qov")
 			if not Rules.can_afford(p.resources, cost):
 				return _fail(ev, p, "Resurs çatmır")
-			Rules.pay(p.resources, cost)
+			_spend_resources(p, cost)
 			b.erase("hp")
 		"demolish":
 			var t = Rules.tile_at(s, o.x, o.y)
@@ -816,7 +826,7 @@ static func _apply_inner(s: Dictionary, p: Dictionary, o: Dictionary, ev: Array)
 			var cost := Data.tech_cost(Data.all_techs[o.techId], Rules.cities_of(s, p.id).size(), p.civId, p.techs)
 			if p.resources.gold < cost:
 				return _fail(ev, p, "Qızıl çatmır")
-			p.resources.gold -= cost
+			_spend_resources(p, {"gold": cost})
 			p.techs.append(o.techId)
 			ev.append({"kind": "research", "playerId": p.id, "techId": o.techId})
 
