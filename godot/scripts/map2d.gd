@@ -200,18 +200,18 @@ func _visible_tile_bounds() -> Rect2i:
 		inv * vr.end,
 		inv * Vector2(vr.position.x, vr.end.y),
 	]
-	var min_px := corners[0]
-	var max_px := corners[0]
-	for p in corners:
+	var min_px: Vector2 = corners[0]
+	var max_px: Vector2 = corners[0]
+	for p: Vector2 in corners:
 		min_px = min_px.min(p)
 		max_px = max_px.max(p)
 	var coords := [
 		tile_at(min_px), tile_at(Vector2(max_px.x, min_px.y)),
 		tile_at(max_px), tile_at(Vector2(min_px.x, max_px.y)),
 	]
-	var lo := coords[0]
-	var hi := coords[0]
-	for c in coords:
+	var lo: Vector2i = coords[0]
+	var hi: Vector2i = coords[0]
+	for c: Vector2i in coords:
 		lo = Vector2i(mini(lo.x, c.x), mini(lo.y, c.y))
 		hi = Vector2i(maxi(hi.x, c.x), maxi(hi.y, c.y))
 	lo = Vector2i(maxi(0, lo.x - 2), maxi(0, lo.y - 2))
