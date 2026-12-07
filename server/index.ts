@@ -1862,12 +1862,13 @@ app.post('/api/admin/games/:id/delete', adminAuth, (req, res) => {
 
 const server = http.createServer(app);
 const wss = new WebSocketServer({ server, verifyClient: ({ req }) => new URL(stripBase(req.url ?? '/'), 'http://x').pathname === '/ws' });
-wss.on('connection', (ws, req) => {
+wss.on('connection', async (ws, req) => {
   const token = new URL(req.url ?? '', 'http://x').searchParams.get('token') ?? '';
   const u = byToken.get(token);
   if (!u || !u.email || u.banned) return ws.close(4001, 'auth');
   if (!sockets.has(u.id)) sockets.set(u.id, new Set());
   sockets.get(u.id)!.add(ws);
+  await restoreGamesForUser(u.id);
   // Reconnecting players automatically reclaim any empire currently controlled by the bot.
   for (const g of gamesOf(u.id)) {
     let changed = false;
