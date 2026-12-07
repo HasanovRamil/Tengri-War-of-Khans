@@ -846,7 +846,7 @@
     "{who} ilə müharibə 3 tur sonra başlayacaq.": "War with {who} begins in 3 turns.",
     "Müharibəyə {n} tur qalıb": "War begins in {n} turns",
     "Müharibə möhləti bitənədək qarşı tərəfin ərazisinə girmək olmaz": "You cannot enter the other nation's territory until the war grace period ends.",
-    "{who} ilə müharibə {n} tur sonra başlayacaq.": "War with {who} starts in {n} rounds."
+    "{who} sülh/ittifaqı pozdu — müharibə {n} tur sonra başlayacaq.": "{who} broke the peace/alliance — war starts in {n} rounds."
   },
   "data": {
     "civs": {

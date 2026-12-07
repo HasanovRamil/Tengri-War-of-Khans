@@ -846,7 +846,7 @@
     "{who} ilə müharibə 3 tur sonra başlayacaq.": "{who} ile savaş 3 tur sonra başlayacak.",
     "Müharibəyə {n} tur qalıb": "Savaşın başlamasına {n} tur kaldı",
     "Müharibə möhləti bitənədək qarşı tərəfin ərazisinə girmək olmaz": "Savaş erteleme süresi bitene kadar karşı tarafın topraklarına girilemez.",
-    "{who} ilə müharibə {n} tur sonra başlayacaq.": "{who} ile savaş {n} tur sonra başlayacak."
+    "{who} sülh/ittifaqı pozdu — müharibə {n} tur sonra başlayacaq.": "{who} barışı/ittifakı bozdu — savaş {n} tur sonra başlayacak."
   },
   "data": {
     "civs": {
