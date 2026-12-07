@@ -870,7 +870,20 @@
     "Taxta": "Odun",
     "Daş": "Taş",
     "Qızıl": "Altın",
-    "Ən çox şəhər": "En fazla şehir"
+    "Ən çox şəhər": "En fazla şehir",
+    "Xaqan göstəriciləri": "Kağan göstergeleri",
+    "Qələbə faizi · bitmiş online oyunlara əsasən": "Galibiyet oranı · tamamlanan çevrimiçi oyunlara göre",
+    "Premium oyunçu": "Premium oyuncu",
+    "Tengri oyunçusu": "Tengri oyuncusu",
+    "Hökmdar kolleksiyası": "Hükümdar koleksiyonu",
+    "Nailiyyətlər": "Başarımlar",
+    "İlk qələbə": "İlk zafer",
+    "Bir online oyunda qalib gəl": "Çevrimiçi bir oyun kazan",
+    "Təcrübəli xaqan": "Tecrübeli kağan",
+    "10 online oyunu tamamla · {n}/10": "10 çevrimiçi oyunu tamamla · {n}/10",
+    "Dostluq elçisi": "Dostluk elçisi",
+    "5 dost qazan · {n}/5": "5 arkadaş edin · {n}/5",
+    "Statistika yüklənir…": "İstatistikler yükleniyor…"
   },
   "data": {
     "civs": {
