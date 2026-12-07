@@ -90,7 +90,11 @@ export function dealBlocker(s: GameState, pid: string, d: Deal, resourcesPaid = 
 export function hand(s: GameState, from: Player, to: Player, d: Deal, setOwner: (cityId: string, owner: string) => void, resourcesPaid = false) {
   for (const k of RES) {
     const n = d[k] ?? 0;
-    if (!resourcesPaid) from.resources[k] -= n;
+    if (!resourcesPaid) {
+      from.resources[k] -= n;
+      from.stats ??= { earned: { food: 0, wood: 0, stone: 0, gold: 0 }, spent: { food: 0, wood: 0, stone: 0, gold: 0 }, trainedByType: {}, unitsTrained: 0, unitsKilled: 0, unitsLost: 0, buildingsBuilt: 0, citiesCaptured: 0, peakCities: 0, techsCount: 0 };
+      from.stats.spent[k] += n;
+    }
     to.resources[k] += n;
   }
   for (const id of d.cities ?? []) setOwner(id, to.id);
@@ -125,7 +129,11 @@ export function refundOffer(s: GameState, o: Offer) {
   if (!o.paid) return;
   const from = s.players.find((p) => p.id === o.from);
   if (!from?.alive) return;
-  for (const k of RES) from.resources[k] += o.give[k] ?? 0;
+  for (const k of RES) {
+    const amount = o.give[k] ?? 0;
+    from.resources[k] += amount;
+    if (from.stats) from.stats.spent[k] = Math.max(0, from.stats.spent[k] - amount);
+  }
   o.paid = false;
 }
 
