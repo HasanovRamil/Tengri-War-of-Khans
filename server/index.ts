@@ -271,10 +271,13 @@ async function atomicWrite(file: string, contents: string): Promise<void> {
 
 let usersDirty = false;
 let usersRevision = 0;
-function touch(u: User) {
-  u.lastSeen = Date.now();
+function markUsersDirty(): void {
   usersDirty = true;
   usersRevision++;
+}
+function touch(u: User) {
+  u.lastSeen = Date.now();
+  markUsersDirty();
 }
 async function saveUsers(): Promise<void> {
   usersDirty = true;
@@ -297,8 +300,14 @@ function evictColdGames(): void {
     if (timer) {
       clearTimeout(timer);
       gameSaveTimers.delete(id);
-      void flushGame(g).finally(() => games.delete(id));
-    } else games.delete(id);
+    }
+    // Do not drop a game if a request touched or changed it while the async disk write ran.
+    const revision = g.rev;
+    void flushGame(g).then((saved) => {
+      if (!saved || games.get(id) !== g || g.rev !== revision) return;
+      const stillCold = g.status === 'over' || Date.now() - (g.lastActivity ?? g.createdAt) >= GAME_IDLE_MS;
+      if (stillCold) games.delete(id);
+    });
   }
 }
 setInterval(evictColdGames, 10 * 60_000);
@@ -306,11 +315,16 @@ setInterval(evictColdGames, 10 * 60_000);
 
 
 const gameSaveTimers = new Map<string, NodeJS.Timeout>();
-async function flushGame(g: Game): Promise<void> {
+async function flushGame(g: Game): Promise<boolean> {
   const file = path.join(DATA_DIR, 'games', `${g.id}.json`);
   const snapshot = JSON.stringify({ ...g, lastFrames: undefined, memoryBefore: undefined });
-  try { await atomicWrite(file, snapshot); }
-  catch (error) { console.error(`saveGame ${g.id} failed`, error); }
+  try {
+    await atomicWrite(file, snapshot);
+    return true;
+  } catch (error) {
+    console.error(`saveGame ${g.id} failed`, error);
+    return false;
+  }
 }
 function saveGame(g: Game, immediate = false): void {
   g.rev = (g.rev ?? 0) + 1;
@@ -942,7 +956,7 @@ app.post('/api/me/session', auth, (req, res) => {
   const g = (u.usage ??= {});
   g.sessions = (g.sessions ?? 0) + 1;
   g.lastSession = Date.now();
-  usersDirty = true;
+  markUsersDirty();
   res.json({ ok: true });
 });
 
@@ -951,14 +965,14 @@ app.post('/api/me/ping', auth, (req, res) => {
   const u = (req as AuthedRequest).user;
   const sec = Math.max(0, Math.min(120, Math.floor(Number(req.body?.seconds) || 0)));
   (u.usage ??= {}).seconds = (u.usage.seconds ?? 0) + sec;
-  usersDirty = true;
+  markUsersDirty();
   res.json({ ok: true });
 });
 
 app.post('/api/me/offline-game', auth, (req, res) => {
   const u = (req as AuthedRequest).user;
   (u.usage ??= {}).offlineGames = (u.usage.offlineGames ?? 0) + 1;
-  usersDirty = true;
+  markUsersDirty();
   res.json({ ok: true });
 });
 
@@ -1931,7 +1945,7 @@ async function shutdown(signal: string): Promise<void> {
     clearTimeout(timer);
     gameSaveTimers.delete(id);
     const g = games.get(id);
-    if (g) pending.push(flushGame(g));
+    if (g) pending.push(flushGame(g).then(() => undefined));
   }
   if (usersDirty) pending.push(saveUsers());
   await Promise.all(pending);
