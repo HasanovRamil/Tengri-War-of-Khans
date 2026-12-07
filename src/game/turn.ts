@@ -648,7 +648,7 @@ function applyOrderInner(s: GameState, p: Player, o: Order, ev: GameEvent[]): vo
       if (!hasOfferRoom(s, p.id, to.id)) return fail(ev, p, 'Bu oyunçuya artıq təklif göndərmisən — cavab gözlə');
       const offerId = newId(s, 'o');
       // what is offered is set aside now, so the other side can always accept (returned if it fails)
-      spendResources(p, give);
+      spendResources(p, { food: give.food, wood: give.wood, stone: give.stone, gold: give.gold });
       dip(s).offers.push({ id: offerId, from: p.id, to: to.id, give, want, treaty: o.treaty, round: s.round, paid: true, ...(o.demand ? { demand: true } : {}) });
       (dip(s).lastOffer ??= {})[`${p.id}>${to.id}`] = s.round;
       ev.push({ kind: 'offer', playerId: p.id, to: to.id, offerId });
