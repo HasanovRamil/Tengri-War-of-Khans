@@ -201,7 +201,7 @@ func _friend_action(s: Dictionary, action: String, right: Control) -> void:
 		endpoint = "/api/friends/remove"
 		payload = {"id": String(s.get("friendId", ""))}
 	var r: Dictionary = await Net.call_api("POST", endpoint, payload)
-	if not is_inside_tree() or _gone: return
+	if not is_inside_tree() or _gone or not is_instance_valid(right) or not right.is_inside_tree(): return
 	if not r.ok:
 		error = r.error
 		return
