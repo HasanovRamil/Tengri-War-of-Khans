@@ -33,7 +33,8 @@ var _detail_dock: Control
 const REGION_IDS := {
 	"asia": ["greatHuns", "ottoman", "safavid", "gokturk", "seljuk", "timurid", "goldenHorde", "massagetae", "persia", "mughal", "china", "mongols", "japan", "akkoyunlu", "karakoyunlu", "afshar", "ghaznavid", "khazar", "uyghur", "karakhanid", "khwarazm", "hephthalite", "eldiguzid", "maratha", "sassanid", "babylon", "assyria", "hittite", "georgia"],
 	"europe": ["europeanHuns", "macedon", "rome", "france", "russia", "spain", "prussia", "england", "poland", "hungary", "byzantium", "austria", "sweden", "portugal", "netherlands", "sparta", "vikings"],
-	"africa": ["egypt", "ayyubid", "mamluk", "mali", "zulu"]
+	"africa": ["egypt", "ayyubid", "mamluk", "mali", "zulu"],
+	"america": ["inca", "aztec"]
 }
 
 
@@ -203,7 +204,7 @@ func _build() -> void:
 	filters.add_theme_constant_override("h_separation", 7)
 	filters.add_theme_constant_override("v_separation", 5)
 	tv.add_child(filters)
-	for spec in [["all", "Hamısı"], ["asia", "Asiya"], ["europe", "Avropa"], ["africa", "Afrika"], ["turk", "Türk xalqları"]]:
+	for spec in [["all", "Hamısı"], ["asia", "Asiya"], ["europe", "Avropa"], ["africa", "Afrika"], ["america", "Amerika"], ["turk", "Türk xalqları"]]:
 		var key: String = spec[0]
 		var fb := UiKit.button(I18n.t(spec[1]), func(): _set_filter(key), "main" if _filter == key else "second")
 		fb.custom_minimum_size = Vector2(0, 42)
@@ -282,7 +283,7 @@ func _filtered_civs() -> Array:
 			continue
 		if _filter == "turk" and Data.civs[id].group != "turk":
 			continue
-		if _filter in ["asia", "europe", "africa"] and not (REGION_IDS[_filter] as Array).has(id):
+		if _filter in ["asia", "europe", "africa", "america"] and not (REGION_IDS[_filter] as Array).has(id):
 			continue
 		out.append(id)
 	return out
