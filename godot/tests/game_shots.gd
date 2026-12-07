@@ -70,11 +70,7 @@ func _ready() -> void:
 		push_error("GAME_STATS_SMOKE_FAILED: game-over screen did not open")
 		get_tree().quit(1)
 		return
-	var stats_tabs: TabContainer = null
-	for child in g._screen.get_children():
-		if child is TabContainer:
-			stats_tabs = child
-			break
+	var stats_tabs := _find_tabs(g._screen)
 	if stats_tabs == null or stats_tabs.get_tab_count() != 3:
 		push_error("GAME_STATS_SMOKE_FAILED: expected general, army and economy tabs")
 		get_tree().quit(1)
@@ -136,3 +132,13 @@ func _shot(name: String) -> void:
 	await RenderingServer.frame_post_draw
 	get_viewport().get_texture().get_image().save_png(OUT + name + ".png")
 	print("shot ", name)
+
+
+func _find_tabs(node: Node) -> TabContainer:
+	if node is TabContainer:
+		return node
+	for child in node.get_children():
+		var found := _find_tabs(child)
+		if found != null:
+			return found
+	return null
