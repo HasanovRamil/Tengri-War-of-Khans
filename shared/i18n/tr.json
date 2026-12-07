@@ -2425,5 +2425,23 @@
       "navy": "Deniz",
       "state": "Devlet"
     }
-  }
+  },
+  "Qalib": "Kazanan",
+  "Məğlub": "Mağlup",
+  "Ümumi": "Genel",
+  "Ordu": "Ordu",
+  "İqtisadiyyat": "Ekonomi",
+  "Araşdırma": "Araştırma",
+  "Tutulan şəhər": "Ele geçirilen şehir",
+  "Tikilən bina": "İnşa edilen bina",
+  "Çıxarılan əsgər": "Eğitilen asker",
+  "Öldürülən": "Öldürülen düşman",
+  "İtirilən": "Kaybedilen asker",
+  "Hələ əsgər çıxarılmayıb": "Henüz asker eğitilmedi",
+  "Ət": "Yiyecek",
+  "Taxta": "Odun",
+  "Daş": "Taş",
+  "Qızıl": "Altın",
+  "Dövlət: {name}": "Devlet: {name}",
+  "Ən çox şəhər": "En fazla şehir"
 }
