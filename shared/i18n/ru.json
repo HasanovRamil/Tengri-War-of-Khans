@@ -853,8 +853,8 @@
     "{who} ilə müharibə 3 tur sonra başlayacaq.": "Война с {who} начнётся через 3 хода.",
     "Müharibəyə {n} tur qalıb": "До начала войны: {n} хода",
     "Müharibə möhləti bitənədək qarşı tərəfin ərazisinə girmək olmaz": "Нельзя входить на территорию другой державы до окончания перемирия.",
-    "{who} sülh/ittifaqı pozdu — müharibə {n} tur sonra başlayacaq.": "{who} нарушил мир/союз — война начнётся через {n} ходов.",
-    "{who} ilə müharibə {n} tur sonra başlayacaq.": "Война с {who} начнётся через {n} ходов."
+    "{who} sülh/ittifaqı pozdu — müharibə {n} tur sonra başlayacaq.": "{who} нарушил(а) мир/союз — война начнётся через {n} ход(а).",
+    "{who} ilə müharibə {n} tur sonra başlayacaq.": "Война с {who} начнётся через {n} ход(а)."
   },
   "data": {
     "civs": {
@@ -2425,7 +2425,5 @@
       "navy": "Море",
       "state": "Государство"
     }
-  },
-  "{who} sülh/ittifaqı pozdu — müharibə {n} tur sonra başlayacaq.": "{who} нарушил(а) мир/союз — война начнётся через {n} ход(а).",
-  "{who} ilə müharibə {n} tur sonra başlayacaq.": "Война с {who} начнётся через {n} ход(а)."
+  }
 }
