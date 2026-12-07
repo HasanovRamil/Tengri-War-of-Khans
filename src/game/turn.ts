@@ -58,7 +58,7 @@ import {COMMANDER_LEVEL,
   unitStats,
   unitsOf,
   updateExplored, cityBarracksLevel, unitBarracksLevel, freeBarracks } from './rules';
-import { dropFromOrder, ensureTurnOrder, isBot, turnOrder } from './order';
+import { dropFromOrder, isBot } from './order';
 import type { City, GameEvent, GameState, Order, Player, ResourceKind, Tile, Unit } from './types';
 
 
@@ -121,7 +121,6 @@ export function resolveRound(prev: GameState, orders: Record<string, Order[]>, f
     });
   };
 
-  ensureTurnOrder(s);
   refloatShips(s);
   for (const u of Object.values(s.units)) {
     for (const x of [u, ...(u.cargo ?? [])]) {
@@ -132,11 +131,12 @@ export function resolveRound(prev: GameState, orders: Record<string, Order[]>, f
     }
   }
 
-  const baseOrder = turnOrder(s);
-  const rot = baseOrder.length > 0 ? (((s.round - 1) % baseOrder.length) + baseOrder.length) % baseOrder.length : 0;
-  const ordered = [...baseOrder.slice(rot), ...baseOrder.slice(0, rot)];
+  // Player initiative/lot order must never affect resolution. A stable ID order is
+  // used only to make event/replay output deterministic across TS and Godot.
+  const ordered = [...s.players].sort((a, b) => a.id < b.id ? -1 : a.id > b.id ? 1 : 0);
   const ACTION_KINDS = new Set(['move', 'attack', 'raid', 'embark', 'disembark']);
   const deferred: Record<string, Order[]> = {};
+  const captures: { p: Player; o: Order }[] = [];
 
   for (const p of ordered) {
     if (!p.alive) continue;
@@ -152,6 +152,7 @@ export function resolveRound(prev: GameState, orders: Record<string, Order[]>, f
     for (const o of orders[p.id] ?? []) {
       if (p.rebellion > 0) break;
       if (ACTION_KINDS.has(o.kind)) continue;
+      if (o.kind === 'capture') { captures.push({ p, o }); continue; }
       const before = ev.length;
       applyOrder(s, p, o, ev);
       if (ev.length > before && ev[ev.length - 1].kind === 'fail' && o.kind === 'train') {
@@ -309,6 +310,14 @@ export function resolveRound(prev: GameState, orders: Record<string, Order[]>, f
     applyOrder(s, p, o, ev);
     if (ev.length > before && ev[ev.length - 1].kind !== 'fail') snap();
   }
+  // Faza 4: capture yalnız döyüşlər bitəndən sonra yoxlanılır. Ölən və ya
+  // bu tur hərəkət/hücum edən vahid artıq şəhəri zəbt edə bilməz.
+  for (const { p, o } of captures) {
+    if (!p.alive || p.rebellion > 0) continue;
+    const before = ev.length;
+    applyOrder(s, p, o, ev);
+    if (ev.length > before && ev[ev.length - 1].kind !== 'fail') snap();
+  }
   endOfRound(s, ev);
   for (const pl of s.players) updateExplored(s, pl.id);
   s.lastEvents = ev;
@@ -391,7 +400,7 @@ function applyOrderInner(s: GameState, p: Player, o: Order, ev: GameEvent[]): vo
     }
     case 'capture': {
       const u = s.units[o.unitId];
-      if (!u || u.owner !== p.id || u.attacked) return fail(ev, p, 'Tutmaq mümkün deyil');
+      if (!u || u.owner !== p.id || u.moved || u.attacked) return fail(ev, p, 'Tutmaq mümkün deyil');
       const t = tileAt(s, u.x, u.y)!;
       const c = t.cityId ? s.cities[t.cityId] : undefined;
       if (!c || c.owner === p.id) return fail(ev, p, 'Burada tutulacaq kənd yoxdur');

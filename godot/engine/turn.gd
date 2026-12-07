@@ -18,7 +18,6 @@ static func resolve_round(prev: Dictionary, orders: Dictionary, frames = null) -
 		if frames == null:
 			return
 		frames.append({"state": s.duplicate(true), "events": ev.size()})
-	TurnOrder.ensure(s)
 	refloat_ships(s)
 	for id in s.units:
 		var u: Dictionary = s.units[id]
@@ -29,14 +28,13 @@ static func resolve_round(prev: Dictionary, orders: Dictionary, frames = null) -
 			x.startY = u.y
 			x.moved = false
 			x.attacked = false
-	var base_order: Array = TurnOrder.turn_order(s)
-	var n: int = base_order.size()
-	var rot: int = (((int(s.round) - 1) % n) + n) % n if n > 0 else 0
-	var ordered: Array = []
-	for i in n:
-		ordered.append(base_order[(rot + i) % n])
+	# Püşk/turnOrder yalnız UI üçündür; raund həlli sabit ID sırası ilə aparılır.
+	# Bu sıra oyunçuya üstünlük vermir, yalnız TS/Godot event sırasını eyniləşdirir.
+	var ordered: Array = s.players.duplicate()
+	ordered.sort_custom(func(a, b): return str(a.id) < str(b.id))
 	var action_kinds: Array = ["move", "attack", "raid", "embark", "disembark"]
 	var deferred: Dictionary = {}
+	var captures: Array = []
 
 	for p in ordered:
 		if not p.alive:
@@ -53,6 +51,9 @@ static func resolve_round(prev: Dictionary, orders: Dictionary, frames = null) -
 			if p.rebellion > 0:
 				break
 			if action_kinds.has(o.kind):
+				continue
+			if o.kind == "capture":
+				captures.append({"p": p, "o": o})
 				continue
 			var before: int = ev.size()
 			apply_order(s, p, o, ev)
@@ -266,6 +267,15 @@ static func resolve_round(prev: Dictionary, orders: Dictionary, frames = null) -
 		apply_order(s, p, item.o, ev)
 		if ev.size() > before and ev[ev.size() - 1].kind != "fail":
 			snap.call()
+	# Faza 4: zəbt əmrləri yalnız bütün hücumlar bitdikdən sonra yoxlanılır.
+	for item in captures:
+		var p: Dictionary = item.p
+		if not p.alive or p.rebellion > 0:
+			continue
+		var before: int = ev.size()
+		apply_order(s, p, item.o, ev)
+		if ev.size() > before and ev[ev.size() - 1].kind != "fail":
+			snap.call()
 	_end_of_round(s, ev)
 	for pl in s.players:
 		Rules.update_explored(s, pl.id)
@@ -351,7 +361,7 @@ static func _apply_inner(s: Dictionary, p: Dictionary, o: Dictionary, ev: Array)
 			_do_attack(s, p, u, target, ev, true)
 		"capture":
 			var u = s.units.get(o.unitId)
-			if u == null or u.owner != p.id or u.attacked:
+			if u == null or u.owner != p.id or u.moved or u.attacked:
 				return _fail(ev, p, "Tutmaq mümkün deyil")
 			var t: Dictionary = Rules.tile_at(s, u.x, u.y)
 			var c = s.cities[t.cityId] if t.get("cityId") else null
