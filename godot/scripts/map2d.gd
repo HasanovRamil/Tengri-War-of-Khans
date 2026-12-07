@@ -78,7 +78,6 @@ func _ready() -> void:
 
 func load_data(d: Dictionary) -> void:
 	data = d
-	var size_changed := grid == null or grid.width != int(d.width) or grid.height != int(d.height)
 	grid = TileGrid.new(int(d.width), int(d.height))
 	tiles.resize(grid.width * grid.height)
 	for t in d.tiles:
@@ -90,13 +89,6 @@ func load_data(d: Dictionary) -> void:
 	for c in d.get("cities", []):
 		cities["%d,%d" % [int(c.x), int(c.y)]] = c
 	linked = _capital_links()
-	if size_changed:
-		_order = []
-		for s in grid.width + grid.height - 1:
-			for x in grid.width:
-				var y := s - x
-				if y >= 0 and y < grid.height:
-					_order.append(y * grid.width + x)
 	queue_redraw()
 	if labels != null:
 		labels.queue_redraw()
