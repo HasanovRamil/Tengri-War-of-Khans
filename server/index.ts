@@ -277,7 +277,26 @@ async function getGame(id: string): Promise<Game | undefined> {
       ensureTurnOrder(g.state);
     }
     unarchiveGameSummary(g);
+    // A dormant game may have been evicted while its owner was offline. If the player has
+    // reconnected before opening it, restore their seat before returning the state.
+    let reclaimed = false;
+    for (let i = 0; i < g.seats.length; i++) {
+      const seat = g.seats[i];
+      const connected = [...(sockets.get(seat.userId) ?? [])].some((ws) => ws.readyState === WebSocket.OPEN);
+      if (!connected) continue;
+      if (seat.awaySince) { delete seat.awaySince; reclaimed = true; }
+      const player = g.state?.players[i];
+      if (g.status === 'playing' && player?.alive && player.controlledBy === 'bot') {
+        player.controlledBy = 'human';
+        seat.missed = 0;
+        delete g.orders[player.id];
+        if (g.drafts) delete g.drafts[player.id];
+        pingBot(g, player.id, false, player.name);
+        reclaimed = true;
+      }
+    }
     games.set(g.id, g);
+    if (reclaimed) { saveGame(g); ping(g); }
     return g;
   } catch { return undefined; }
 }
@@ -564,7 +583,7 @@ app.use((req, _res, next) => {
   req.url = stripBase(req.url);
   next();
 });
-app.use(compression());
+app.use(compression({ threshold: 0 }));
 app.use(express.json({ limit: '1mb' }));
 app.use((req, res, next) => {
   res.setHeader('Access-Control-Allow-Origin', '*');
@@ -1848,7 +1867,10 @@ wss.on('connection', (ws, req) => {
     for (let i = 0; i < g.seats.length; i++) {
       const seat = g.seats[i];
       if (seat.userId !== u.id) continue;
-      delete seat.awaySince;
+      if (seat.awaySince) {
+        delete seat.awaySince;
+        changed = true;
+      }
       const player = g.state?.players[i];
       if (g.status === 'playing' && player?.alive && player.controlledBy === 'bot') {
         player.controlledBy = 'human';
@@ -1871,7 +1893,12 @@ wss.on('connection', (ws, req) => {
     for (const g of gamesOf(u.id)) {
       if (g.status !== 'playing') continue;
       for (const seat of g.seats) if (seat.userId === u.id) seat.awaySince = Date.now();
-      setTimeout(() => awayPlayers(g).length && ping(g), AWAY_MS + 1000);
+      saveGame(g); // bump rev so clients refresh the away-player metadata
+      setTimeout(() => {
+        if (!awayPlayers(g).length) return;
+        saveGame(g);
+        ping(g);
+      }, AWAY_MS + 1000);
     }
   });
   ws.send(JSON.stringify({ type: 'hello', name: u.name }));
