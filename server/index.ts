@@ -1868,7 +1868,29 @@ wss.on('connection', async (ws, req) => {
   if (!u || !u.email || u.banned) return ws.close(4001, 'auth');
   if (!sockets.has(u.id)) sockets.set(u.id, new Set());
   sockets.get(u.id)!.add(ws);
+  let closed = false;
+  const markAway = () => {
+    if (online(u.id)) return;
+    // The last connection is gone: note the time, then notify once the seat may be handed over.
+    for (const g of gamesOf(u.id)) {
+      if (g.status !== 'playing') continue;
+      for (const seat of g.seats) if (seat.userId === u.id) seat.awaySince = Date.now();
+      saveGame(g);
+      setTimeout(() => {
+        if (awayPlayers(g).length) { saveGame(g); ping(g); }
+      }, AWAY_MS + 1000);
+    }
+  };
+  ws.on('close', () => {
+    closed = true;
+    sockets.get(u.id)?.delete(ws);
+    markAway();
+  });
   await restoreGamesForUser(u.id);
+  if (closed || ws.readyState !== WebSocket.OPEN) {
+    markAway();
+    return;
+  }
   // Reconnecting players automatically reclaim any empire currently controlled by the bot.
   for (const g of gamesOf(u.id)) {
     let changed = false;
@@ -1893,19 +1915,6 @@ wss.on('connection', async (ws, req) => {
       ping(g);
     }
   }
-  ws.on('close', () => {
-    sockets.get(u.id)?.delete(ws);
-    if (online(u.id)) return;
-    // the last connection is gone: note the time, and tell the others once they may hand the seat over
-    for (const g of gamesOf(u.id)) {
-      if (g.status !== 'playing') continue;
-      for (const seat of g.seats) if (seat.userId === u.id) seat.awaySince = Date.now();
-      saveGame(g);
-      setTimeout(() => {
-        if (awayPlayers(g).length) { saveGame(g); ping(g); }
-      }, AWAY_MS + 1000);
-    }
-  });
   ws.send(JSON.stringify({ type: 'hello', name: u.name }));
 });
 // keep connections alive through proxies
