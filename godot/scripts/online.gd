@@ -213,61 +213,77 @@ func _status(g: Dictionary) -> String:
 
 
 func _game_row(g: Dictionary) -> Control:
-	var b := Button.new()
-	b.focus_mode = Control.FOCUS_NONE
-	b.custom_minimum_size = Vector2(0, 92)
-	var sb := UiKit.box(UiKit.PANEL, 16, UiKit.GOLD if g.yourTurn else Color(0, 0, 0, 0))
-	if g.yourTurn:
-		sb.set_border_width_all(2)
-	for st in ["normal", "hover", "pressed"]:
-		b.add_theme_stylebox_override(st, sb)
-	var h := HBoxContainer.new()
-	h.set_anchors_preset(Control.PRESET_FULL_RECT)
-	h.offset_left = 12
-	h.offset_right = -12
-	h.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	h.add_theme_constant_override("separation", 12)
-	b.add_child(h)
-	for s in g.seats:
-		if s.isYou:
-			var fl := Home._flag(s.civId, 64)
-			fl.mouse_filter = Control.MOUSE_FILTER_IGNORE
-			h.add_child(fl)
-	var v := VBoxContainer.new()
-	v.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	v.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	h.add_child(v)
+	var settings: Dictionary = g.get("settings", {})
+	var labels := _map_labels(settings)
+	var card := PanelContainer.new()
+	card.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	var is_turn := bool(g.get("yourTurn", false))
+	card.add_theme_stylebox_override("panel", UiKit.box(Color("18213f"), 15, UiKit.GOLD if is_turn else UiKit.LINE))
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 12)
+	card.add_child(row)
+
+	# State badge
+	var badge: Control = null
+	for seat in g.get("seats", []):
+		if seat.get("isYou", false):
+			badge = Home._flag(str(seat.get("civId", "gokturk")), 58)
+			break
+	if badge == null:
+		badge = TextureRect.new()
+		badge.custom_minimum_size = Vector2(58, 58)
+		badge.texture = UiKit.art("m_swords")
+	row.add_child(badge)
+
+	var details := VBoxContainer.new()
+	details.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	details.add_theme_constant_override("separation", 3)
+	row.add_child(details)
 	var names := PackedStringArray()
-	for s in g.seats:
-		names.append(s.name)
-	for l in [UiKit.label(", ".join(names), 21, UiKit.TEXT, true), UiKit.label(_status(g), 18, UiKit.GOLD if g.yourTurn else UiKit.DIM, g.yourTurn)]:
-		l.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		l.autowrap_mode = TextServer.AUTOWRAP_OFF
-		l.clip_text = true
-		v.add_child(l)
-	var c := UiKit.label("#" + str(g.code), 18, UiKit.DIM)
-	c.autowrap_mode = TextServer.AUTOWRAP_OFF
-	c.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	h.add_child(c)
-	b.pressed.connect(func(): open_game(g))
-	return b
+	for seat in g.get("seats", []):
+		names.append(str(seat.get("name", "")))
+	var game_title := ", ".join(names) if not names.is_empty() else I18n.t("Adsız oyun")
+	details.add_child(UiKit.label(game_title, 19, UiKit.TEXT, true))
+	var map_line := " · ".join(PackedStringArray([str(labels[0]), str(labels[1])].filter(func(x): return x != "")))
+	details.add_child(UiKit.label(map_line, 14, UiKit.DIM))
+	var status_row := HFlowContainer.new()
+	status_row.add_theme_constant_override("h_separation", 10)
+	status_row.add_theme_constant_override("v_separation", 3)
+	details.add_child(status_row)
+	status_row.add_child(UiKit.label("♟ %d/%d" % [g.get("seats", []).size(), int(settings.get("maxHumans", 0))], 14, UiKit.TEXT))
+	status_row.add_child(UiKit.label("⌛ " + _status(g), 14, UiKit.GOLD if is_turn else UiKit.DIM, is_turn))
+
+	var action_text := "Nəticələr" if g.get("status") == "over" else ("Davam et" if g.get("status") != "lobby" else "Otağa daxil ol")
+	var action := UiKit.button("▶  " + I18n.t(action_text), func(): open_game(g), "main" if is_turn or g.get("status") == "lobby" else "second")
+	action.custom_minimum_size = Vector2(138, 52)
+	row.add_child(action)
+	return card
 
 
-## A public game in the open lobby: host, seats, map; tapping it goes to choosing a state, then joins
+## A public game in the open lobby: show the map setup and occupancy, then join with one tap.
 func _open_row(g: Dictionary) -> Control:
-	var st: Dictionary = g.settings
-	var sz := ""
-	for m in Data.game.mapSizes:
-		if m.id == st.sizeId:
-			sz = I18n.t(m.name)
-	var line := "%s · %d/%d · %s" % [str(g.host), g.seats.size(), int(st.maxHumans), sz]
-	var sub := Net.turn_time_label(int(st.turnSeconds))
-	if int(st.aiCount) > 0:
-		sub += " · " + I18n.t("{n} kompüter", {"n": st.aiCount})
-	var b := UiKit.button("%s\\n%s" % [line, sub], func(): _join_code(str(g.code)))
-	b.custom_minimum_size = Vector2(0, 80)
-	b.clip_text = true
-	return b
+	var settings: Dictionary = g.get("settings", {})
+	var labels := _map_labels(settings)
+	var card := PanelContainer.new()
+	card.add_theme_stylebox_override("panel", UiKit.box(UiKit.PANEL2, 12, UiKit.LINE))
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 8)
+	card.add_child(row)
+	var icon := TextureRect.new()
+	icon.texture = UiKit.art("m_globe")
+	icon.custom_minimum_size = Vector2(36, 36)
+	icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	row.add_child(icon)
+	var info := VBoxContainer.new()
+	info.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	info.add_child(UiKit.label(str(g.get("host", "")), 16, UiKit.TEXT, true))
+	info.add_child(UiKit.label("%s · %s · %d/%d" % [labels[0], labels[1], g.get("seats", []).size(), int(settings.get("maxHumans", 0))], 13, UiKit.DIM))
+	row.add_child(info)
+	var join := UiKit.button(I18n.t("Qoşul"), func(): _join_code(str(g.get("code", ""))), "main")
+	join.custom_minimum_size = Vector2(90, 46)
+	row.add_child(join)
+	return card
 
 
 func open_game(g: Dictionary) -> void:
