@@ -663,7 +663,10 @@ static func _apply_inner(s: Dictionary, p: Dictionary, o: Dictionary, ev: Array)
 			var d := Diplomacy.dip(s)
 			# what is offered is set aside now, so the other side can always accept (returned if it fails)
 			for k in ["food", "wood", "stone", "gold"]:
-			_spend_resources(p, give)
+			var resource_give := {}
+			for key in ["food", "wood", "stone", "gold"]:
+				resource_give[key] = int(give.get(key, 0))
+			_spend_resources(p, resource_give)
 			var offer := {"id": offer_id, "from": p.id, "to": to.id, "give": give, "want": want, "round": s.round, "paid": true}
 			if treaty != null:
 				offer.treaty = treaty
@@ -785,7 +788,9 @@ static func _apply_inner(s: Dictionary, p: Dictionary, o: Dictionary, ev: Array)
 			var rate := Rules.exchange_rate(p)
 			if p.resources[give_k] < rate:
 				return _fail(ev, p, "Resurs çatmır")
-			_spend_resources(p, {give_k: rate})
+			var resource_cost := {}
+			resource_cost[give_k] = rate
+			_spend_resources(p, resource_cost)
 			p.resources[get_k] += 1
 		"repair":
 			var t = Rules.tile_at(s, o.x, o.y)
