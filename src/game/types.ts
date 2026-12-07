@@ -132,6 +132,19 @@ export interface Unit {
   cargo?: Unit[];
 }
 
+export interface PlayerStats {
+  earned: Resources;
+  spent: Resources;
+  trainedByType: Partial<Record<UnitType, number>>;
+  unitsTrained: number;
+  unitsKilled: number;
+  unitsLost: number;
+  buildingsBuilt: number;
+  citiesCaptured: number;
+  peakCities: number;
+  techsCount: number;
+}
+
 export interface Player {
   id: string;
   civId: CivId;
@@ -162,6 +175,8 @@ export interface Player {
   controlledBy?: 'human' | 'bot';
   /** Which of the civ's three rulers leads (0, 1, 2 = rulers.ts order). Missing = the civ's default king. */
   ruler?: number;
+  /** Cumulative match statistics; only revealed after the game ends. */
+  stats?: PlayerStats;
 }
 
 /** war = default; peace = no fighting; alliance = no fighting + shared sight + shared victory */
