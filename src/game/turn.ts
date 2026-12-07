@@ -385,7 +385,7 @@ function recordRoundStats(before: GameState, after: GameState, events: GameEvent
       }
       if (event.attackerDied && event.targetOwner) {
         const attacker = oldUnits.get(event.unitId);
-        // A ruler's death starts rebellion, but it is not a soldier kill.
+        // Kings and commanders are heroes, not soldier kills.
         if (attacker && attacker.type !== 'king' && attacker.type !== 'commander') {
           const stats = statsFor(event.targetOwner);
           if (stats) stats.unitsKilled++;
