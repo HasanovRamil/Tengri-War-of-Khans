@@ -870,7 +870,11 @@
     "Taxta": "Wood",
     "Daş": "Stone",
     "Qızıl": "Gold",
-    "Ən çox şəhər": "Peak cities"
+    "Ən çox şəhər": "Peak cities",
+    "Dövlət axtar…": "Search civilizations…",
+    "Axtarışa uyğun dövlət tapılmadı.": "No civilizations match your search.",
+    "Seçilmiş hökmdar": "Selected ruler",
+    "Səviyyə {n}": "Level {n}"
   },
   "data": {
     "civs": {
