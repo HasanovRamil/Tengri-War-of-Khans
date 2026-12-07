@@ -582,7 +582,7 @@ func _draw_building_upgrade_details(bt: String, lv: int, p: Vector2, owner: Vari
 			"market":
 				for i in 3:
 					var x := -20 + i * 19
-					var c := [Color("b94735"), Color("2d9b83"), Color("d4a83f")][i]
+					var c: Color = [Color("b94735"), Color("2d9b83"), Color("d4a83f")][i]
 					draw_colored_polygon(PackedVector2Array([p + Vector2(x - 7, 3) * s, p + Vector2(x, -14) * s, p + Vector2(x + 8, 3) * s]), c)
 					draw_line(p + Vector2(x, -14) * s, p + Vector2(x, -22) * s, wood, 1.6 * s, true)
 
