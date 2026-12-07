@@ -236,7 +236,7 @@ export function resolveRound(prev: GameState, orders: Record<string, Order[]>, f
   for (const [key, group] of groups) {
     if (group.length > 1) {
       // Keep event ordering identical across TypeScript and Godot, even when every contender fails.
-      const orderedGroup = [...group].sort((a, b) => a.unit.id.localeCompare(b.unit.id));
+      const orderedGroup = [...group].sort((a, b) => a.unit.id < b.unit.id ? -1 : a.unit.id > b.unit.id ? 1 : 0);
       const owners = [...new Set(orderedGroup.map(x => x.p.id))];
       const allAllied = owners.every(id => owners.every(other => id === other || !hostile(s, id, other)));
       if (allAllied) {
