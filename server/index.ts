@@ -231,6 +231,7 @@ setInterval(() => { if (usersDirty) void saveUsers(); }, 60_000);
 
 const gameSaveTimers = new Map<string, NodeJS.Timeout>();
 const gameSaveQueues = new Map<string, Promise<void>>();
+const pendingGameObjects = new Map<string, Game>();
 async function flushGame(g: Game): Promise<void> {
   const timer = gameSaveTimers.get(g.id);
   if (timer) clearTimeout(timer);
@@ -242,9 +243,13 @@ async function flushGame(g: Game): Promise<void> {
     await atomicWrite(file, JSON.stringify(persisted));
   });
   gameSaveQueues.set(g.id, next);
-  try { await next; } finally { if (gameSaveQueues.get(g.id) === next) gameSaveQueues.delete(g.id); }
+  try { await next; } finally {
+    if (gameSaveQueues.get(g.id) === next) gameSaveQueues.delete(g.id);
+    if (!gameSaveTimers.has(g.id) && pendingGameObjects.get(g.id) === g) pendingGameObjects.delete(g.id);
+  }
 }
 function saveGame(g: Game, immediate = false): void {
+  pendingGameObjects.set(g.id, g);
   g.rev = (g.rev ?? 0) + 1;
   g.lastActivity = Date.now();
   const old = gameSaveTimers.get(g.id);
@@ -261,7 +266,9 @@ function saveGame(g: Game, immediate = false): void {
 }
 async function flushAllSaves(): Promise<void> {
   for (const timer of gameSaveTimers.values()) clearTimeout(timer);
-  for (const g of games.values()) await flushGame(g);
+  const pending = new Map<string, Game>(games);
+  for (const [id, g] of pendingGameObjects) pending.set(id, g);
+  for (const g of pending.values()) await flushGame(g);
   await flushUsers();
 }
 
