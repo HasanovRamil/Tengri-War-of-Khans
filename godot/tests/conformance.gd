@@ -30,6 +30,14 @@ func _init() -> void:
 				if not Rules.player(s, pid).isAI:
 					continue  # a person's orders come from the fixture as they are
 				var mine := AI.plan(s, pid)
+				# Mirror the deterministic reciprocal-war probe injected by scripts/conformance.ts.
+				if int(s.round) % 13 == 0:
+					var alive_players: Array = s.players.filter(func(candidate): return candidate.alive)
+					if alive_players.size() >= 2 and Diplomacy.relation(s, alive_players[0].id, alive_players[1].id) != "war":
+						if pid == alive_players[0].id:
+							mine.append({"kind": "declareWar", "target": alive_players[1].id})
+						elif pid == alive_players[1].id:
+							mine.append({"kind": "declareWar", "target": alive_players[0].id})
 				if Canon.text(mine) != Canon.text(want.orders[pid]):
 					print("FAIL game %d round %d: orders of %s differ\n  godot: %s\n  ts:    %s" % [gi, r + 1, pid, Canon.text(mine).left(600), Canon.text(want.orders[pid]).left(600)])
 					_dump(s, gi, r)
