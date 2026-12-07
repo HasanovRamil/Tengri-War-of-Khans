@@ -42,6 +42,7 @@ var _stars: Array = []
 var _cam := Vector2.ZERO
 var _zoom := 1.0
 var _portrait: Texture2D
+static var _tech_icon_cache: Dictionary = {}
 var _ptr := {} # pointer index -> position
 var _start := {}
 var _moved := false
@@ -339,26 +340,24 @@ func _draw_node(n: Dictionary, font: Font) -> void:
 	var ex = t.get("excludes")
 	var forked: bool = not done and ex != null and known.has(ex)
 	# Bright, crisp readability even on locked nodes (no muddy 0.45 fade)
-	var ring_alpha := 1.0 if done or open else 0.78
-	var icon_alpha := 1.0 if done or open else 0.86
-	var text_alpha := 1.0 if done or open else 0.84
+	var ring_alpha := 1.0 if done or open else 0.52
+	var icon_alpha := 1.0 if done or open else 0.55
+	var text_alpha := 1.0 if done or open else 0.62
 	if t.id == picked:
 		r *= 1.08
 	if open:
 		# a warm gold glow around what can be learned now
 		draw_circle(p, r + 9 * z, Color(UiKit.GOLD, 0.42))
-	draw_circle(p, r, col if done else Color(UiKit.PANEL2 if open else UiKit.PANEL, 0.96))
-	var ring := Color.WHITE if t.id == picked else Color(col, ring_alpha)
-	draw_arc(p, r, 0, TAU, 48, ring, (6.0 if open else 4.0) * z, true)
+	draw_circle(p, r, UiKit.GOLD if done else Color(UiKit.PANEL2 if open else UiKit.PANEL, 0.96))
+	var ring := Color.WHITE if t.id == picked else (UiKit.GOLD if open else Color(col, ring_alpha))
+	draw_arc(p, r, 0, TAU, 48, ring, (7.0 if open or done else 3.5) * z, true)
 	var text_col := Color(UiKit.TEXT, text_alpha)
-	# Full-color custom PNG icon instead of dull monochrome NotoEmoji
-	var icon_name: String = "star" if t.get("unique", false) else BRANCH_ICON_NAME.get(t.branch, "star")
-	var icon_tex := MapArt.icon(icon_name)
+	var icon_tex := _tech_icon(t.id)
 	var fs_name := int(14 * z)
 	var w := r * 1.8
 	if icon_tex != null and r >= 16.0:
-		var isz := r * 0.62
-		draw_texture_rect(icon_tex, Rect2(p + Vector2(-isz * 0.5, -r * 0.74), Vector2(isz, isz)), false, Color(1, 1, 1, icon_alpha))
+		var isz := r * 0.78
+		draw_texture_rect(icon_tex, Rect2(p + Vector2(-isz * 0.5, -r * 0.76), Vector2(isz, isz)), false, Color(1, 1, 1, icon_alpha))
 	if fs_name >= 6:
 		# a long word ("Horsemanship") shrinks until it fits the circle instead of being cut
 		var name := I18n.tech_name(t.id)
@@ -388,6 +387,24 @@ func _draw_node(n: Dictionary, font: Font) -> void:
 		if otex != null:
 			var bsz := 20.0 * z
 			draw_texture_rect(otex, Rect2(p + Vector2(r * 0.42, -r * 0.85), Vector2(bsz, bsz)), false)
+
+
+func _tech_icon(id: String) -> Texture2D:
+	if _tech_icon_cache.has(id):
+		return _tech_icon_cache[id]
+	var path := "res://art/icons/tech/%s.svg" % id
+	var tex: Texture2D
+	if ResourceLoader.exists(path):
+		tex = load(path) as Texture2D
+	if tex == null:
+		var fallback := String(BRANCH_ICON_NAME.get("state", "star"))
+		for n in tree:
+			if n.id == id:
+				fallback = String(BRANCH_ICON_NAME.get(n.branch, "star"))
+				break
+		tex = MapArt.icon(fallback)
+	_tech_icon_cache[id] = tex
+	return tex
 
 
 ## a texture cut into a circle (a textured polygon)
