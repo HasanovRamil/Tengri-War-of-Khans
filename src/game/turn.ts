@@ -139,6 +139,7 @@ export function resolveRound(prev: GameState, orders: Record<string, Order[]>, f
   const ACTION_KINDS = new Set(['move', 'attack', 'raid', 'embark', 'disembark']);
   const deferred: Record<string, Order[]> = {};
   const captures: { p: Player; o: Order }[] = [];
+  const warDeclarations: { p: Player; o: Order }[] = [];
 
   for (const p of ordered) {
     if (!p.alive) continue;
@@ -155,6 +156,7 @@ export function resolveRound(prev: GameState, orders: Record<string, Order[]>, f
       if (p.rebellion > 0) break;
       if (ACTION_KINDS.has(o.kind)) continue;
       if (o.kind === 'capture') { captures.push({ p, o }); continue; }
+      if (o.kind === 'declareWar') { warDeclarations.push({ p, o }); continue; }
       const before = ev.length;
       applyOrder(s, p, o, ev);
       if (ev.length > before && ev[ev.length - 1].kind === 'fail' && o.kind === 'train') {
@@ -164,6 +166,27 @@ export function resolveRound(prev: GameState, orders: Record<string, Order[]>, f
         snap();
       }
     }
+  }
+
+  // War declarations are simultaneous: reciprocal declarations for one pair resolve once,
+  // with a canonical initiator so event streams and unit expulsion match in every input order.
+  const warGroups = new Map<string, { p: Player; o: Order }[]>();
+  for (const item of warDeclarations) {
+    if (item.o.kind !== 'declareWar') continue;
+    const a = item.p.id < item.o.target ? item.p.id : item.o.target;
+    const b = item.p.id < item.o.target ? item.o.target : item.p.id;
+    const key = `${a}|${b}`;
+    const group = warGroups.get(key) ?? [];
+    group.push(item);
+    warGroups.set(key, group);
+  }
+  for (const key of [...warGroups.keys()].sort()) {
+    const group = warGroups.get(key)!;
+    group.sort((a, b) => a.p.id < b.p.id ? -1 : a.p.id > b.p.id ? 1 : 0);
+    const selected = group.length > 1 ? group[0] : group[0];
+    const before = ev.length;
+    applyOrder(s, selected.p, selected.o, ev);
+    if (ev.length > before && ev[ev.length - 1].kind !== 'fail') snap();
   }
 
   // Faza 2: əvvəl bütün hərəkət niyyətləri eyni başlanğıc vəziyyətindən toplanır.
