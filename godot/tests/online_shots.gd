@@ -145,6 +145,13 @@ func _run() -> void:
 	await _scene().refresh()
 	await _frames(4)
 	check(_scene().g.seats.size() == 2, "lobby shows 2 seats")
+	var friend_seat: Dictionary = _scene().g.seats[1]
+	check(friend_seat.get("friend", "none") == "yes", "lobby API marks the accepted friend")
+	var friend_holder := CenterContainer.new()
+	_scene()._friend_control(friend_seat, friend_holder)
+	var friend_pill := friend_holder.get_child(0) as Label if friend_holder.get_child_count() == 1 else null
+	check(friend_pill != null and friend_pill.text.contains(I18n.t("Dost")), "lobby renders the friend status pill")
+	friend_holder.free()
 	await _shot("7_lobby_two")
 
 	# ---- A starts: the game opens
