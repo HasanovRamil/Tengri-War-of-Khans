@@ -13,6 +13,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 import express, { type NextFunction, type Request, type Response } from 'express';
+import compression from 'compression';
 import { WebSocket, WebSocketServer } from 'ws';
 
 import { planAI } from '../src/game/ai';
@@ -117,6 +118,8 @@ interface Game {
   hostId: string;
   status: 'lobby' | 'playing' | 'over';
   createdAt: number;
+  rev: number;
+  lastActivityAt?: number;
   settings: {
     sizeId: string;
     aiCount: number;
@@ -156,6 +159,8 @@ function rememberAll(g: Game) {
 const users = new Map<string, User>();
 const byToken = new Map<string, User>();
 const games = new Map<string, Game>();
+// Compact per-user history survives eviction of large completed / dormant Game objects.
+const archivedSummaries = new Map<string, Array<Record<string, any>>>();
 const byEmail = new Map<string, User>();
 const byUsername = new Map<string, User>(); // lower-case username -> user
 
@@ -180,27 +185,113 @@ function load() {
       // games from before the fixed turn order: make it once from the player list
       ensureTurnOrder(g.state);
     }
+    g.rev ??= 1;
+    g.lastActivityAt ??= g.createdAt;
     games.set(g.id, g);
   }
   console.log(`loaded ${users.size} users, ${games.size} games`);
 }
 
-function saveUsers() {
-  fs.writeFileSync(USERS_FILE, JSON.stringify([...users.values()]));
-  usersDirty = false;
+// Atomic asynchronous persistence. Per-file queues prevent older snapshots overwriting newer ones.
+const writeQueues = new Map<string, Promise<void>>();
+function atomicWrite(file: string, data: string): Promise<void> {
+  const previous = writeQueues.get(file) ?? Promise.resolve();
+  const next = previous.catch(() => undefined).then(async () => {
+    await fs.promises.mkdir(path.dirname(file), { recursive: true });
+    const temp = `${file}.${process.pid}.${crypto.randomBytes(5).toString('hex')}.tmp`;
+    await fs.promises.writeFile(temp, data, 'utf8');
+    await fs.promises.rename(temp, file);
+  });
+  writeQueues.set(file, next);
+  void next.finally(() => { if (writeQueues.get(file) === next) writeQueues.delete(file); }).catch(() => undefined);
+  return next;
 }
 
 // "last seen" changes on every request: keep it in memory, write at most once a minute
 let usersDirty = false;
+let usersWrite: Promise<void> = Promise.resolve();
+async function saveUsers(): Promise<void> {
+  usersDirty = false;
+  usersWrite = atomicWrite(USERS_FILE, JSON.stringify([...users.values()])).catch((error) => {
+    usersDirty = true;
+    console.error('saveUsers failed:', error);
+  });
+  return usersWrite;
+}
 function touch(u: User) {
   u.lastSeen = Date.now();
   usersDirty = true;
 }
-setInterval(() => usersDirty && saveUsers(), 60_000);
+setInterval(() => { if (usersDirty) void saveUsers(); }, 60_000);
 
-function saveGame(g: Game) {
-  fs.writeFileSync(path.join(DATA_DIR, 'games', `${g.id}.json`), JSON.stringify(g));
+const gameSaveTimers = new Map<string, ReturnType<typeof setTimeout>>();
+const GAME_SAVE_DEBOUNCE_MS = 1000;
+function flushGameSave(g: Game): Promise<void> {
+  const timer = gameSaveTimers.get(g.id);
+  if (timer) clearTimeout(timer);
+  gameSaveTimers.delete(g.id);
+  const snapshot = { ...g, lastFrames: undefined, memoryBefore: undefined };
+  return atomicWrite(path.join(DATA_DIR, 'games', `${g.id}.json`), JSON.stringify(snapshot));
 }
+function saveGame(g: Game, immediate = false): void {
+  g.rev = (g.rev ?? 0) + 1;
+  g.lastActivityAt = Date.now();
+  const old = gameSaveTimers.get(g.id);
+  if (old) clearTimeout(old);
+  if (immediate) {
+    void flushGameSave(g).catch((error) => console.error(`saveGame ${g.id} failed:`, error));
+    return;
+  }
+  gameSaveTimers.set(g.id, setTimeout(() => {
+    void flushGameSave(g).catch((error) => console.error(`saveGame ${g.id} failed:`, error));
+  }, GAME_SAVE_DEBOUNCE_MS));
+}
+
+function archiveGameSummary(g: Game) {
+  for (const seat of g.seats) {
+    const rows = archivedSummaries.get(seat.userId) ?? [];
+    if (!rows.some((row) => row.id === g.id)) rows.push(summary(g, seat.userId));
+    archivedSummaries.set(seat.userId, rows);
+  }
+}
+function unarchiveGameSummary(g: Game) {
+  for (const seat of g.seats) {
+    const rows = archivedSummaries.get(seat.userId);
+    if (!rows) continue;
+    const next = rows.filter((row) => row.id !== g.id);
+    if (next.length) archivedSummaries.set(seat.userId, next);
+    else archivedSummaries.delete(seat.userId);
+  }
+}
+
+async function getGame(id: string): Promise<Game | undefined> {
+  const cached = games.get(id);
+  if (cached) { cached.lastActivityAt = Date.now(); return cached; }
+  try {
+    const g = JSON.parse(await fs.promises.readFile(path.join(DATA_DIR, 'games', `${id}.json`), 'utf8')) as Game;
+    g.rev ??= 1;
+    g.lastActivityAt = Date.now();
+    if (g.state) {
+      distinctColors(g.state.players);
+      refloatShips(g.state);
+      ensureTurnOrder(g.state);
+    }
+    unarchiveGameSummary(g);
+    games.set(g.id, g);
+    return g;
+  } catch { return undefined; }
+}
+
+const GAME_IDLE_EVICT_MS = 2 * 60 * 60 * 1000;
+function evictInactiveGames() {
+  const now = Date.now();
+  for (const g of games.values()) {
+    if (g.status !== 'over' && now - (g.lastActivityAt ?? g.createdAt) <= GAME_IDLE_EVICT_MS) continue;
+    archiveGameSummary(g);
+    games.delete(g.id);
+  }
+}
+setInterval(evictInactiveGames, 10 * 60_000);
 
 const newId = () => crypto.randomBytes(9).toString('base64url');
 const newCode = () => {
@@ -355,7 +446,7 @@ function closeAbandoned(g: Game): boolean {
   g.deadline = undefined;
   g.orders = {};
   g.drafts = {};
-  saveGame(g);
+  saveGame(g, true);
   ping(g);
   return true;
 }
@@ -411,7 +502,7 @@ function resolve(g: Game) {
     g.status = 'over';
     g.deadline = undefined;
   } else armDeadline(g);
-  saveGame(g);
+  saveGame(g, true);
   if (closeAbandoned(g)) return;
   ping(g);
   // every human is in rebellion (or gone): nobody can send orders, keep the game moving
@@ -447,6 +538,7 @@ function friendState(viewer: string | undefined, other: string): 'yes' | 'sent' 
 function summary(g: Game, userId?: string) {
   return {
     id: g.id,
+    createdAt: g.createdAt,
     code: g.code,
     status: g.status,
     hostId: g.hostId,
@@ -472,6 +564,7 @@ app.use((req, _res, next) => {
   req.url = stripBase(req.url);
   next();
 });
+app.use(compression());
 app.use(express.json({ limit: '1mb' }));
 app.use((req, res, next) => {
   res.setHeader('Access-Control-Allow-Origin', '*');
@@ -1166,9 +1259,11 @@ app.post('/api/games', auth, (req, res) => {
     settings,
     seats: [{ userId: u.id, name: u.name, civId, ruler }],
     orders: {},
+    rev: 0,
+    lastActivityAt: Date.now(),
   };
   games.set(g.id, g);
-  saveGame(g);
+  saveGame(g, true);
   res.json(summary(g, u.id));
 });
 
@@ -1272,11 +1367,12 @@ app.post('/api/games/:id/team', auth, (req, res) => {
 
 app.get('/api/games', auth, (req, res) => {
   const u = (req as AuthedRequest).user;
-  const mine = [...games.values()]
+  const live = [...games.values()]
     .filter((g) => g.seats.some((s) => s.userId === u.id))
-    .sort((a, b) => b.createdAt - a.createdAt)
-    .slice(0, 30)
     .map((g) => summary(g, u.id));
+  const mine = [...(archivedSummaries.get(u.id) ?? []), ...live]
+    .sort((a, b) => Number(b.createdAt) - Number(a.createdAt))
+    .slice(0, 30);
   res.json(mine);
 });
 
@@ -1291,9 +1387,9 @@ app.get('/api/lobby', auth, (req, res) => {
   res.json(open);
 });
 
-app.get('/api/games/:id', auth, (req, res) => {
+app.get('/api/games/:id', auth, async (req, res) => {
   const u = (req as AuthedRequest).user;
-  const g = games.get(String(req.params.id));
+  const g = await getGame(String(req.params.id));
   if (!g || !g.seats.some((s) => s.userId === u.id)) return bad(res, 'Oyun tapılmadı', 404);
   res.json(summary(g, u.id));
 });
@@ -1306,19 +1402,23 @@ app.post('/api/games/:id/start', auth, (req, res) => {
   if (g.status !== 'lobby') return bad(res, 'Oyun artıq başlayıb');
   if (g.seats.length + g.settings.aiCount < 2) return bad(res, 'Ən azı 2 oyunçu lazımdır');
   startGame(g);
-  saveGame(g);
+  saveGame(g, true);
   ping(g);
   res.json(summary(g, u.id));
 });
 
-app.get('/api/games/:id/state', auth, (req, res) => {
+app.get('/api/games/:id/state', auth, async (req, res) => {
   const u = (req as AuthedRequest).user;
-  const g = games.get(String(req.params.id));
+  const g = await getGame(String(req.params.id));
   const pid = g ? pidOf(g, u.id) : undefined;
   if (!g || !pid) return bad(res, 'Oyun tapılmadı', 404);
   if (!g.state) return bad(res, 'Oyun hələ başlamayıb');
+  const requestedRev = Number(req.query.rev);
+  if (Number.isSafeInteger(requestedRev) && requestedRev >= 0 && requestedRev === (g.rev ?? 1))
+    return void res.json({ unchanged: true, rev: g.rev ?? 1 });
   const sinceRound = Number(req.query.since ?? 0);
   res.json({
+    rev: g.rev ?? 1,
     me: pid,
     view: viewFor(g.state, pid, g.memory?.[pid]),
     status: g.status,
@@ -1331,7 +1431,7 @@ app.get('/api/games/:id/state', auth, (req, res) => {
     host: g.hostId === u.id,
     // replay of the last round, only if the client hasn't seen it yet
     replay:
-      g.lastFrames && g.lastRound && g.lastRound >= sinceRound
+      g.lastFrames && g.lastRound && g.lastRound > sinceRound
         ? { round: g.lastRound, frames: compactFrames(g.lastFrames, pid, g.memoryBefore?.[pid]), before: viewFor(g.lastFrames[0].state, pid, g.memoryBefore?.[pid]) }
         : undefined,
   });
@@ -1721,6 +1821,18 @@ app.post('/api/admin/games/:id/delete', adminAuth, (req, res) => {
   ping(g);
   res.json({ ok: true });
 });
+
+async function shutdown(signal: string) {
+  console.log(`Tengri server shutting down (${signal}); flushing pending saves…`);
+  for (const g of games.values()) {
+    try { await flushGameSave(g); } catch (error) { console.error(`shutdown save ${g.id} failed:`, error); }
+  }
+  await saveUsers();
+  await Promise.allSettled([...writeQueues.values()]);
+  process.exit(0);
+}
+process.once('SIGINT', () => { void shutdown('SIGINT'); });
+process.once('SIGTERM', () => { void shutdown('SIGTERM'); });
 
 const server = http.createServer(app);
 const wss = new WebSocketServer({ server, verifyClient: ({ req }) => new URL(stripBase(req.url ?? '/'), 'http://x').pathname === '/ws' });

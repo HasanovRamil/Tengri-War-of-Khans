@@ -10,12 +10,14 @@
     "test": "tsx smoke.ts"
   },
   "dependencies": {
+    "compression": "^1.8.1",
     "express": "^4.21.2",
     "nodemailer": "^6.10.1",
     "tsx": "^4.19.2",
     "ws": "^8.18.0"
   },
   "devDependencies": {
+    "@types/compression": "^1.8.1",
     "@types/express": "^5.0.0",
     "@types/node": "^22.10.0",
     "@types/nodemailer": "^8.0.2",
