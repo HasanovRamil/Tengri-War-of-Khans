@@ -59,7 +59,7 @@ import {COMMANDER_LEVEL,
   unitsOf,
   updateExplored, cityBarracksLevel, unitBarracksLevel, freeBarracks } from './rules';
 import { dropFromOrder, ensureTurnOrder, isBot, turnOrder } from './order';
-import type { City, GameEvent, GameState, Order, Player, ResourceKind, Tile, Unit } from './types';
+import type { City, GameEvent, GameState, Order, Player, ResourceKind, Resources, Tile, Unit } from './types';
 
 
 const _CITY_PREFIXES = ['Yeni ', 'Şərqi ', 'Qərbi ', 'Yuxarı ', 'Aşağı ', 'Böyük ', 'Kiçik ', 'Qala '];
@@ -98,6 +98,7 @@ const TILE_EVENTS = new Set<GameEvent['kind']>(['build', 'upgrade', 'capture', '
 
 export function resolveRound(prev: GameState, orders: Record<string, Order[]>, frames?: Frame[]): GameState {
   const s = clone(prev);
+  for (const p of s.players) ensurePlayerStats(p);
   const ev: GameEvent[] = [];
   // Replay frames are light: units, cities and players are copied, tiles only when something was built.
   // (A full copy of the whole state for every step froze phones for many seconds.)
@@ -311,9 +312,89 @@ export function resolveRound(prev: GameState, orders: Record<string, Order[]>, f
   }
   endOfRound(s, ev);
   for (const pl of s.players) updateExplored(s, pl.id);
+  recordRoundStats(prev, s, ev);
   s.lastEvents = ev;
   snap();
   return s;
+}
+
+
+function ensurePlayerStats(p: Player): void {
+  p.stats ??= {
+    earned: { food: 0, wood: 0, stone: 0, gold: 0 },
+    spent: { food: 0, wood: 0, stone: 0, gold: 0 },
+    trainedByType: {}, unitsTrained: 0, unitsKilled: 0, unitsLost: 0,
+    buildingsBuilt: 0, citiesCaptured: 0, peakCities: 0, techsCount: 0,
+  };
+}
+
+function spendResources(p: Player, cost: Partial<Resources>): void {
+  pay(p.resources, cost);
+  ensurePlayerStats(p);
+  for (const key of ['food', 'wood', 'stone', 'gold'] as const) p.stats!.spent[key] += cost[key] ?? 0;
+}
+
+function recordRoundStats(before: GameState, after: GameState, events: GameEvent[]): void {
+  const allUnits = (state: GameState) => {
+    const out = new Map<string, Unit>();
+    for (const u of Object.values(state.units)) {
+      out.set(u.id, u);
+      for (const cargo of u.cargo ?? []) out.set(cargo.id, cargo);
+    }
+    return out;
+  };
+  const oldUnits = allUnits(before), newUnits = allUnits(after);
+  const statsFor = (pid: string) => {
+    const p = after.players.find((x) => x.id === pid);
+    if (!p) return undefined;
+    ensurePlayerStats(p);
+    return p.stats!;
+  };
+  const keys = ['food', 'wood', 'stone', 'gold'] as const;
+  for (const p of after.players) {
+    const stats = statsFor(p.id)!;
+    const old = before.players.find((x) => x.id === p.id);
+    if (old) for (const key of keys) {
+      const spentBefore = old.stats?.spent[key] ?? 0;
+      const spentThisRound = stats.spent[key] - spentBefore;
+      stats.earned[key] += Math.max(0, p.resources[key] - old.resources[key] + spentThisRound);
+    }
+    const cityCount = Object.values(after.cities).filter((c) => c.owner === p.id).length;
+    stats.peakCities = Math.max(stats.peakCities, cityCount);
+    stats.techsCount = p.techs.length;
+  }
+  for (const [id, unit] of oldUnits) {
+    if (!newUnits.has(id) && unit.type !== 'king' && unit.type !== 'commander') {
+      const stats = statsFor(unit.owner);
+      if (stats) stats.unitsLost++;
+    }
+  }
+  for (const event of events) {
+    if (event.kind === 'train') {
+      const unit = newUnits.get(event.unitId);
+      if (unit) {
+        const stats = statsFor(event.playerId)!;
+        stats.unitsTrained++;
+        stats.trainedByType[unit.type] = (stats.trainedByType[unit.type] ?? 0) + 1;
+      }
+    } else if (event.kind === 'attack') {
+      const target = oldUnits.get(event.targetId);
+      if (event.killed && target && target.type !== 'king' && target.type !== 'commander') {
+        const stats = statsFor(event.playerId);
+        if (stats) stats.unitsKilled++;
+      }
+      if (event.attackerDied && event.targetOwner) {
+        const stats = statsFor(event.targetOwner);
+        if (stats) stats.unitsKilled++;
+      }
+    } else if (event.kind === 'capture') {
+      const stats = statsFor(event.playerId);
+      if (stats) stats.citiesCaptured++;
+    } else if (event.kind === 'build' || event.kind === 'upgrade') {
+      const stats = statsFor(event.playerId);
+      if (stats) stats.buildingsBuilt++;
+    }
+  }
 }
 
 /**
@@ -428,7 +509,7 @@ function applyOrderInner(s: GameState, p: Player, o: Order, ev: GameEvent[]): vo
         return fail(ev, p, naval ? 'Gəmi limiti doludur — limanın səviyyəsi qədər gəmi yeri var' : 'Əsgər limiti doludur — şəhərləri böyüt və ya kənd tut');
       const cost = unitCost(p, o.unitType);
       if (!canAfford(p.resources, cost)) return fail(ev, p, 'Resurs çatmır');
-      pay(p.resources, cost);
+      spendResources(p, cost);
       const spot = port ?? bar ?? c; // ships appear in the port, soldiers in a free barracks, militia in the city
       const u = spawnUnit(s, p, o.unitType, spot.x, spot.y);
       // Prussiya drill: foot soldiers are ready to act the round they are trained
@@ -441,7 +522,7 @@ function applyOrderInner(s: GameState, p: Player, o: Order, ev: GameEvent[]): vo
       if (!c || c.owner !== p.id) return fail(ev, p, 'Şəhər sənin deyil');
       if (!canTrainVillager(s, p.id)) return fail(ev, p, 'Kəndli limiti doludur — şəhərləri böyüt və ya kənd tut');
       if (!canAfford(p.resources, VILLAGER_COST)) return fail(ev, p, 'Ət çatmır');
-      pay(p.resources, VILLAGER_COST);
+      spendResources(p, VILLAGER_COST);
       p.villagers += 1;
       ev.push({ kind: 'trainVillager', playerId: p.id, cityId: c.id });
       return;
@@ -451,7 +532,7 @@ function applyOrderInner(s: GameState, p: Player, o: Order, ev: GameEvent[]): vo
       if (!t || !buildableHere(s, p, t).includes(o.building)) return fail(ev, p, 'Burada tikmək olmaz');
       const cost = buildingCost(p, o.building);
       if (!canAfford(p.resources, cost)) return fail(ev, p, 'Resurs çatmır');
-      pay(p.resources, cost);
+      spendResources(p, cost);
       if (o.building === 'road') t.road = true;
       else if (o.building === 'walls') s.cities[t.cityId!].walls = true;
       else {
@@ -480,7 +561,7 @@ function applyOrderInner(s: GameState, p: Player, o: Order, ev: GameEvent[]): vo
       if (why) return fail(ev, p, why.text, why.params);
       const cost = upgradeCost(p, t)!;
       if (!canAfford(p.resources, cost)) return fail(ev, p, 'Resurs çatmır');
-      pay(p.resources, cost);
+      spendResources(p, cost);
       const b = t.building!;
       b.level = (b.level ?? 1) + 1;
       // TENGRI_UPGRADE_HP_BUMP
@@ -502,7 +583,7 @@ function applyOrderInner(s: GameState, p: Player, o: Order, ev: GameEvent[]): vo
       const info = shipUpgradeInfo(s, u);
       if ('text' in info) return fail(ev, p, info.text, info.params);
       if (!canAfford(p.resources, info.cost)) return fail(ev, p, 'Resurs çatmır');
-      pay(p.resources, info.cost);
+      spendResources(p, info.cost);
       // the same ship, bigger: health keeps its share (Rusiya: full), cargo stays, no new ship place
       const share = u.hp / unitStats(s, u).hp;
       u.type = info.to;
@@ -578,7 +659,12 @@ function applyOrderInner(s: GameState, p: Player, o: Order, ev: GameEvent[]): vo
       if (!hasOfferRoom(s, p.id, to.id)) return fail(ev, p, 'Bu oyunçuya artıq təklif göndərmisən — cavab gözlə');
       const offerId = newId(s, 'o');
       // what is offered is set aside now, so the other side can always accept (returned if it fails)
-      for (const k of ['food', 'wood', 'stone', 'gold'] as const) p.resources[k] -= give[k] ?? 0;
+      for (const k of ['food', 'wood', 'stone', 'gold'] as const) {
+        const amount = give[k] ?? 0;
+        p.resources[k] -= amount;
+        ensurePlayerStats(p);
+        p.stats!.spent[k] += amount;
+      }
       dip(s).offers.push({ id: offerId, from: p.id, to: to.id, give, want, treaty: o.treaty, round: s.round, paid: true, ...(o.demand ? { demand: true } : {}) });
       (dip(s).lastOffer ??= {})[`${p.id}>${to.id}`] = s.round;
       ev.push({ kind: 'offer', playerId: p.id, to: to.id, offerId });
@@ -677,7 +763,10 @@ function applyOrderInner(s: GameState, p: Player, o: Order, ev: GameEvent[]): vo
       const RES: ResourceKind[] = ['food', 'wood', 'stone', 'gold'];
       if (!RES.includes(o.give) || !RES.includes(o.get) || o.give === o.get) return fail(ev, p, 'Belə mübadilə olmaz');
       if (p.resources[o.give] < exchangeRate(p)) return fail(ev, p, 'Resurs çatmır');
-      p.resources[o.give] -= exchangeRate(p);
+      const cost = exchangeRate(p);
+      p.resources[o.give] -= cost;
+      ensurePlayerStats(p);
+      p.stats!.spent[o.give] += cost;
       p.resources[o.get] += 1;
       return;
     }
@@ -690,7 +779,7 @@ function applyOrderInner(s: GameState, p: Player, o: Order, ev: GameEvent[]): vo
       const occ = unitAt(s, t.x, t.y);
       if (occ && occ.owner !== p.id && hostile(s, occ.owner, p.id)) return fail(ev, p, 'Düşmən binanın üstündədir — əvvəl onu qov');
       if (!canAfford(p.resources, cost)) return fail(ev, p, 'Resurs çatmır');
-      pay(p.resources, cost);
+      spendResources(p, cost);
       delete b.hp;
       return;
     }
@@ -716,6 +805,8 @@ function applyOrderInner(s: GameState, p: Player, o: Order, ev: GameEvent[]): vo
       const cost = techCost(ALL_TECHS[o.techId], citiesOf(s, p.id).length, p.civId, p.techs);
       if (p.resources.gold < cost) return fail(ev, p, 'Qızıl çatmır');
       p.resources.gold -= cost;
+      ensurePlayerStats(p);
+      p.stats!.spent.gold += cost;
       p.techs.push(o.techId);
       ev.push({ kind: 'research', playerId: p.id, techId: o.techId });
       return;

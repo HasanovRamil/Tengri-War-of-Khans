@@ -854,7 +854,23 @@
     "Müharibəyə {n} tur qalıb": "Savaşın başlamasına {n} tur kaldı",
     "Müharibə möhləti bitənədək qarşı tərəfin ərazisinə girmək olmaz": "Savaş erteleme süresi bitene kadar karşı tarafın topraklarına girilemez.",
     "{who} sülh/ittifaqı pozdu — müharibə {n} tur sonra başlayacaq.": "{who} barışı/ittifakı bozdu — savaş {n} tur sonra başlayacak.",
-    "{who} ilə müharibə {n} tur sonra başlayacaq.": "{who} ile savaş {n} tur sonra başlayacak."
+    "{who} ilə müharibə {n} tur sonra başlayacaq.": "{who} ile savaş {n} tur sonra başlayacak.",
+    "Qalib": "Kazanan",
+    "Məğlub": "Mağlup",
+    "Ümumi": "Genel",
+    "Ordu": "Ordu",
+    "İqtisadiyyat": "Ekonomi",
+    "Tutulan şəhər": "Ele geçirilen şehir",
+    "Tikilən bina": "İnşa edilen bina",
+    "Çıxarılan əsgər": "Eğitilen asker",
+    "Öldürülən": "Öldürülen düşman",
+    "İtirilən": "Kaybedilen asker",
+    "Hələ əsgər çıxarılmayıb": "Henüz asker eğitilmedi",
+    "Ət": "Yiyecek",
+    "Taxta": "Odun",
+    "Daş": "Taş",
+    "Qızıl": "Altın",
+    "Ən çox şəhər": "En fazla şehir"
   },
   "data": {
     "civs": {
@@ -2425,5 +2441,8 @@
       "navy": "Deniz",
       "state": "Devlet"
     }
-  }
+  },
+  "Dövlət: {name}": "Devlet: {name}",
+  "{who} sülh/ittifaqı pozdu — müharibə {n} tur sonra başlayacaq.": "{who} barışı/ittifakı bozdu — savaş {n} tur sonra başlayacak.",
+  "{who} ilə müharibə {n} tur sonra başlayacaq.": "{who} ile savaş {n} tur sonra başlayacak."
 }

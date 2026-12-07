@@ -854,7 +854,23 @@
     "Müharibəyə {n} tur qalıb": "War begins in {n} turns",
     "Müharibə möhləti bitənədək qarşı tərəfin ərazisinə girmək olmaz": "You cannot enter the other nation's territory until the war grace period ends.",
     "{who} sülh/ittifaqı pozdu — müharibə {n} tur sonra başlayacaq.": "{who} broke the peace/alliance — war begins in {n} turns.",
-    "{who} ilə müharibə {n} tur sonra başlayacaq.": "War with {who} begins in {n} turns."
+    "{who} ilə müharibə {n} tur sonra başlayacaq.": "War with {who} begins in {n} turns.",
+    "Qalib": "Winner",
+    "Məğlub": "Defeated",
+    "Ümumi": "Overview",
+    "Ordu": "Army",
+    "İqtisadiyyat": "Economy",
+    "Tutulan şəhər": "Cities captured",
+    "Tikilən bina": "Buildings built",
+    "Çıxarılan əsgər": "Units trained",
+    "Öldürülən": "Enemies killed",
+    "İtirilən": "Units lost",
+    "Hələ əsgər çıxarılmayıb": "No units trained yet",
+    "Ət": "Food",
+    "Taxta": "Wood",
+    "Daş": "Stone",
+    "Qızıl": "Gold",
+    "Ən çox şəhər": "Peak cities"
   },
   "data": {
     "civs": {
@@ -2425,5 +2441,6 @@
       "navy": "Sea",
       "state": "State"
     }
-  }
+  },
+  "Dövlət: {name}": "State: {name}"
 }
