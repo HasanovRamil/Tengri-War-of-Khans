@@ -16,7 +16,7 @@ func _init() -> void:
 	for gi in games.size():
 		var g: Dictionary = games[gi]
 		var s := MapGen.new_game(g.opts)
-		if Canon.hash16(s) != g.start:
+		if _hash_state(s) != g.start:
 			print("FAIL game %d: new map differs" % gi)
 			_dump(s, gi, 0)
 			bad += 1
@@ -46,8 +46,8 @@ func _init() -> void:
 			if not ok:
 				break
 			s = Turn.resolve_round(s, want.orders)
-			if Canon.hash16(s) != want.hash:
-				print("FAIL game %d round %d: state differs after the round (Godot %s, TS %s)" % [gi, r + 1, Canon.hash16(s), want.hash])
+			if _hash_state(s) != want.hash:
+				print("FAIL game %d round %d: state differs after the round (Godot %s, TS %s)" % [gi, r + 1, _hash_state(s), want.hash])
 				_dump(s, gi, r + 1)
 				ok = false
 				break
@@ -58,6 +58,14 @@ func _init() -> void:
 			bad += 1
 	print("%s: %d games, %d rounds equal, %.1f s" % ["all equal" if bad == 0 else "%d games differ" % bad, games.size(), rounds_ok, (Time.get_ticks_msec() - t0) / 1000.0])
 	quit(1 if bad else 0)
+
+
+## Ignore presentation-only replay markers when comparing gameplay state across engines.
+func _hash_state(state: Dictionary) -> String:
+	var comparable: Dictionary = state.duplicate(true)
+	var events: Array = comparable.get("lastEvents", [])
+	comparable["lastEvents"] = events.filter(func(event): return event.get("kind", "") != "movementBoundary")
+	return Canon.hash16(comparable)
 
 
 func _dump(s: Dictionary, g: int, r: int) -> void:
