@@ -883,7 +883,13 @@
     "10 online oyunu tamamla · {n}/10": "Завершить 10 онлайн-игр · {n}/10",
     "Dostluq elçisi": "Посол дружбы",
     "5 dost qazan · {n}/5": "Найти 5 друзей · {n}/5",
-    "Statistika yüklənir…": "Загрузка статистики…"
+    "Statistika yüklənir…": "Загрузка статистики…",
+    "Standart oyunçu": "Обычный игрок",
+    "Premium": "Премиум",
+    "Premium üçün yüksəlt": "Улучшить до Premium",
+    "{n} / 3 açılıb": "{n} / 3 открыто",
+    "Qələbə qazan": "Одержи победу",
+    "Hələ hökmdar almamısan": "Вы ещё не приобрели правителя"
   },
   "data": {
     "civs": {
