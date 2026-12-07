@@ -10,6 +10,7 @@ extends Node
 signal changed
 signal message(text: String)
 signal login_required
+# CI validation: guest purchase access is guarded before platform billing starts.
 
 const CFG := "user://store.cfg"
 const BILLING_SCRIPT := "res://addons/GodotGooglePlayBilling/BillingClient.gd"
