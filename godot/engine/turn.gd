@@ -86,6 +86,10 @@ static func resolve_round(prev: Dictionary, orders: Dictionary, frames = null) -
 			elif ev.size() > before and ev[ev.size() - 1].kind != "fail":
 				snap.call()
 
+	# Replay markers delimit the whole simultaneous movement phase, including interleaved combat events.
+	ev.append({"kind": "movementBoundary", "playerId": "", "boundary": "start"})
+	snap.call()
+
 	# Faza 2: butun hereket niyyetleri eyni baslangic snapshot-undan toplanir.
 	# Hucum/qarət/gəmiyə minmə əmrləri toqquşmalar həll olunandan sonra icra edilir.
 	var phase_occupancy := {}
@@ -278,6 +282,9 @@ static func resolve_round(prev: Dictionary, orders: Dictionary, frames = null) -
 		else:
 			_move_unit(s, intent.p, intent.unit, intent.to[0], intent.to[1], ev)
 		snap.call()
+
+	ev.append({"kind": "movementBoundary", "playerId": "", "boundary": "end"})
+	snap.call()
 
 	# Qalan hücum/qarət/minmə əmrləri hərəkət toqquşmalarından sonra icra olunur.
 	for item in later_actions:
