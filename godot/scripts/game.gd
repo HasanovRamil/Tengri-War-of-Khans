@@ -607,7 +607,8 @@ func end_turn() -> void:
 		for p in start_state.players:
 			if p.alive and p.isAI:
 				all[p.id] = AI.plan(start_state, p.id)
-		var frames := []
+		# Seed replay frames with the immutable pre-round state; an empty array disables snapshots.
+		var frames := [{"state": start_state, "events": 0}]
 		var next := Turn.resolve_round(start_state, all, frames)
 		return [next, frames]
 	if OS.has_feature("web"):
