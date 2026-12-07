@@ -879,7 +879,8 @@
     "Bu bölmədə hələ oyun yoxdur.": "В этом разделе пока нет игр.",
     "Adsız oyun": "Игра без названия",
     "Yeni onlayn oyun": "Новая онлайн-игра",
-    "Xəritəni və oyun qaydalarını seç. Növbəti addımda dövlətini və hökmdarını təyin edəcəksən.": "Выберите карту и правила игры. На следующем шаге вы выберете державу и правителя."
+    "Xəritəni və oyun qaydalarını seç. Növbəti addımda dövlətini və hökmdarını təyin edəcəksən.": "Выберите карту и правила игры. На следующем шаге вы выберете державу и правителя.",
+    "Açıq oyun sayı: {n}": "Открытых игр: {n}"
   },
   "data": {
     "civs": {
