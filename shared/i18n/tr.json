@@ -883,7 +883,13 @@
     "10 online oyunu tamamla · {n}/10": "10 çevrimiçi oyunu tamamla · {n}/10",
     "Dostluq elçisi": "Dostluk elçisi",
     "5 dost qazan · {n}/5": "5 arkadaş edin · {n}/5",
-    "Statistika yüklənir…": "İstatistikler yükleniyor…"
+    "Statistika yüklənir…": "İstatistikler yükleniyor…",
+    "Standart oyunçu": "Standart oyuncu",
+    "Premium": "Premium",
+    "Premium üçün yüksəlt": "Premium'a yükselt",
+    "{n} / 3 açılıb": "{n} / 3 açıldı",
+    "Qələbə qazan": "Zafer kazan",
+    "Hələ hökmdar almamısan": "Henüz hükümdar satın almadın"
   },
   "data": {
     "civs": {
