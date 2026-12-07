@@ -947,7 +947,12 @@
     "Adsız oyun": "İsimsiz oyun",
     "Yeni onlayn oyun": "Yeni çevrimiçi oyun",
     "Xəritəni və oyun qaydalarını seç. Növbəti addımda dövlətini və hökmdarını təyin edəcəksən.": "Haritayı ve oyun kurallarını seç. Bir sonraki adımda devletini ve hükümdarını belirleyeceksin.",
-    "Açıq oyun sayı: {n}": "Açık oyun sayısı: {n}"
+    "Açıq oyun sayı: {n}": "Açık oyun sayısı: {n}",
+    "Dövlət axtar…": "Devlet ara…",
+    "Axtarışa uyğun dövlət tapılmadı.": "Aramanızla eşleşen devlet bulunamadı.",
+    "Seçilmiş hökmdar": "Seçilen hükümdar",
+    "Səviyyə {n}": "Seviye {n}",
+    "Amerika": "Amerika"
   },
   "data": {
     "civs": {
