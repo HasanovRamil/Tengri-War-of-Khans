@@ -1,6 +1,7 @@
 name: Tests
 
 # Fast checks without Godot, on every push and pull request (and by hand from the Actions tab).
+# PR fixture regeneration is committed on the checked-out head branch.
 # Every step runs even if an earlier one fails, so one run shows all the problems at once.
 # The Godot side (run_tests.gd, conformance.gd, screenshot scenes) runs in godot-build.yml.
 permissions:
