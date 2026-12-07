@@ -273,10 +273,14 @@ static func _world_relations(g, body: VBoxContainer) -> void:
 		var row_head := HBoxContainer.new()
 		row_head.custom_minimum_size = Vector2(72, 56)
 		row_head.add_child(Home._flag(a.civId, 30))
-		var row_name := UiKit.label(I18n.civ_short(a.civId), 13, UiKit.TEXT, true)
-		row_name.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		row_name.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
-		row_head.add_child(row_name)
+		var row_pick := Button.new()
+		row_pick.text = I18n.civ_short(a.civId)
+		row_pick.custom_minimum_size.x = 40
+		row_pick.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		row_pick.add_theme_font_size_override("font_size", 13)
+		row_pick.add_theme_color_override("font_color", UiKit.TEXT)
+		row_pick.pressed.connect(func(): selected.text = I18n.player_name(a))
+		row_head.add_child(row_pick)
 		grid.add_child(row_head)
 		for b in peoples:
 			if a.id == b.id:
@@ -305,6 +309,14 @@ static func _world_relations(g, body: VBoxContainer) -> void:
 			cell.add_theme_color_override("font_hover_color", Color.WHITE)
 			cell.add_theme_stylebox_override("normal", UiKit.box(UiKit.PANEL2, 8, color))
 			cell.add_theme_stylebox_override("hover", UiKit.box(UiKit.PANEL, 8, Color.WHITE))
+			if embassy:
+				var embassy_mark := Label.new()
+				embassy_mark.text = "●"
+				embassy_mark.add_theme_color_override("font_color", Color("b77aff"))
+				embassy_mark.add_theme_font_size_override("font_size", 12)
+				embassy_mark.set_anchors_preset(Control.PRESET_TOP_RIGHT)
+				embassy_mark.position = Vector2(-17, 2)
+				cell.add_child(embassy_mark)
 			cell.pressed.connect(func():
 				var treaty_name := I18n.t({"war": "Müharibə", "peace": "Sülh", "alliance": "İttifaq"}.get(treaty, treaty))
 				var detail := "%s ↔ %s: %s" % [I18n.player_name(a), I18n.player_name(b), treaty_name]
