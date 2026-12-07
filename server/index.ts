@@ -619,20 +619,16 @@ async function sendCode(purpose: Purpose, email: string): Promise<{ error?: stri
   const what = purpose === 'register' ? 'Qeydiyyat kodun' : 'Şifrəni yeniləmək üçün kodun';
   try {
     await mailer!.sendMail({
-    from: MAIL_FROM,
-    to: email,
-    subject: `Tengri təsdiq kodu: ${code}`,
-    text: `Tengri hesabını təsdiqləmək üçün kodun: ${code}. Kod 10 dəqiqə ərzində etibarlıdır.`,
-    html: `<p>Tengri hesabını təsdiqləmək üçün kodun:</p><p style="font-size:28px;font-weight:bold;letter-spacing:6px">${code}</p><p>Kod 10 dəqiqə ərzində etibarlıdır.</p>`,
-  });
-    if (!response.ok) {
-      const details = await response.text();
-      throw new Error(`Resend API ${response.status}: ${details.slice(0, 500)}`);
-    }
+      from: MAIL_FROM,
+      to: email,
+      subject: `Tengri — ${what}: ${code}`,
+      text: `${what}: ${code}. Kod 10 dəqiqə ərzində etibarlıdır.`,
+      html: `<p>${what}:</p><p style="font-size:28px;font-weight:bold;letter-spacing:6px">${code}</p><p>Kod 10 dəqiqə ərzində etibarlıdır.</p>`,
+    });
     return {};
   } catch (e) {
     codes.delete(key);
-    console.error('email delivery error', e);
+    console.error('SMTP delivery error', e);
     return { error: 'Təsdiq məktubu göndərilmədi — bir az sonra yenidən cəhd et', status: 502 };
   }
 }
