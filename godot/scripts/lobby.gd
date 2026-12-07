@@ -191,41 +191,92 @@ func _leave() -> void:
 
 
 ## add another player in the room as a friend (a request; if they asked first, you are friends at once)
-func _befriend(s: Dictionary) -> void:
-	var r: Dictionary = await Net.call_api("POST", "/api/friends/request", {"name": String(s.name)})
+func _friend_action(s: Dictionary, action: String, right: Control) -> void:
+	var endpoint := "/api/friends/request"
+	var payload: Dictionary = {"name": String(s.name)}
+	if action == "accept":
+		endpoint = "/api/friends/accept"
+		payload = {"id": String(s.get("friendId", ""))}
+	elif action == "decline":
+		endpoint = "/api/friends/remove"
+		payload = {"id": String(s.get("friendId", ""))}
+	var r: Dictionary = await Net.call_api("POST", endpoint, payload)
 	if not is_inside_tree():
 		return
-	error = "" if r.ok else r.error
-	refresh()
+	if not r.ok:
+		error = r.error
+		return
+	error = ""
+	s.friend = "yes" if action == "accept" or (action == "request" and s.get("friend") == "in") else ("sent" if action == "request" else "none")
+	UiKit.clear(right)
+	_friend_control(s, right)
+
+
+func _friend_control(s: Dictionary, right: Control) -> void:
+	var fr: String = String(s.get("friend", "none"))
+	if fr == "yes":
+		var pill := UiKit.label("✓ " + I18n.t("Dost"), 16, UiKit.OK, true)
+		pill.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		pill.custom_minimum_size = Vector2(124, 42)
+		right.add_child(pill)
+	elif fr == "sent":
+		var pill := UiKit.label(I18n.t("Gözləyir"), 15, UiKit.DIM, true)
+		pill.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		pill.custom_minimum_size = Vector2(124, 42)
+		right.add_child(pill)
+	elif fr == "in":
+		var actions := HBoxContainer.new()
+		actions.add_theme_constant_override("separation", 4)
+		actions.custom_minimum_size = Vector2(124, 42)
+		right.add_child(actions)
+		var accept := UiKit.button(I18n.t("Qəbul"), func(): _friend_action(s, "accept", right), "main")
+		accept.custom_minimum_size = Vector2(82, 42)
+		actions.add_child(accept)
+		var decline := UiKit.button("✕", func(): _friend_action(s, "decline", right), "danger")
+		decline.custom_minimum_size = Vector2(38, 42)
+		actions.add_child(decline)
+	else:
+		var add := UiKit.button("+ " + I18n.t("Dost"), func(): _friend_action(s, "request", right), "second")
+		add.custom_minimum_size = Vector2(124, 42)
+		right.add_child(add)
 
 
 func _seat(s: Dictionary, host: bool) -> Control:
-	var p := PanelContainer.new()
-	p.add_theme_stylebox_override("panel", UiKit.box(UiKit.PANEL, 14))
-	var h := HBoxContainer.new()
-	h.add_theme_constant_override("separation", 12)
-	p.add_child(h)
-	h.add_child(Home._flag(s.civId, 56))
-	var v := VBoxContainer.new()
-	v.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	h.add_child(v)
-	v.add_child(UiKit.label("%s%s%s" % [s.name, " (" + I18n.t("sən") + ")" if s.isYou else "", " 👑" if host else ""], 21, UiKit.TEXT, true))
+	var panel := PanelContainer.new()
+	panel.custom_minimum_size.y = 78
+	panel.add_theme_stylebox_override("panel", UiKit.box(UiKit.PANEL, 12))
+	var row := HBoxContainer.new()
+	row.custom_minimum_size = Vector2(0, 74)
+	row.add_theme_constant_override("separation", 8)
+	panel.add_child(row)
+	var flag := Home._flag(s.civId, 48)
+	flag.custom_minimum_size = Vector2(48, 48)
+	row.add_child(flag)
+	var info := VBoxContainer.new()
+	info.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	info.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	row.add_child(info)
+	var display_name := "%s%s%s" % [s.name, " (" + I18n.t("sən") + ")" if s.isYou else "", " 👑" if host else ""]
+	var name_label := UiKit.label(display_name, 19, UiKit.TEXT, true)
+	name_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	name_label.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	name_label.clip_text = true
+	name_label.autowrap_mode = TextServer.AUTOWRAP_OFF
+	info.add_child(name_label)
 	var names: Array = Data.rulers[s.civId].get(I18n.lang, Data.rulers[s.civId].az)
 	var ruler := int(s.get("ruler", Setup.default_ruler(s.civId)))
 	var rt := I18n.ruler_title(s.civId, clampi(ruler, 0, 2))
-	v.add_child(UiKit.label("%s%s · %s" % [names[clampi(ruler, 0, 2)], " (" + rt + ")" if rt != "" else "", I18n.civ_short(s.civId)], 18, Color(Data.civs[s.civId].color).lightened(0.35)))
+	var detail := UiKit.label("%s%s · %s" % [names[clampi(ruler, 0, 2)], " (" + rt + ")" if rt != "" else "", I18n.civ_short(s.civId)], 15, Color(Data.civs[s.civId].color).lightened(0.35))
+	detail.autowrap_mode = TextServer.AUTOWRAP_OFF
+	detail.clip_text = true
+	info.add_child(detail)
 	if not s.get("isYou", false):
-		var fr = s.get("friend")
-		if fr == "yes":
-			h.add_child(UiKit.label("🤝 " + I18n.t("Dost"), 18, UiKit.OK))
-		elif fr == "sent":
-			h.add_child(UiKit.label(I18n.t("İstək göndərilib"), 16, UiKit.DIM))
-		else:
-			var fb := UiKit.button(("✔ " + I18n.t("Dostluğu qəbul et")) if fr == "in" else ("➕ " + I18n.t("Dost əlavə et")), func(): _befriend(s), "main" if fr == "in" else "second")
-			fb.custom_minimum_size = Vector2(0, 48)
-			fb.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-			h.add_child(fb)
-	return p
+		var right := Control.new()
+		right.custom_minimum_size = Vector2(124, 46)
+		right.size_flags_horizontal = Control.SIZE_SHRINK_END
+		row.add_child(right)
+		_friend_control(s, right)
+	return panel
 
 
 func _team(team) -> void:
