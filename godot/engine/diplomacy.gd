@@ -110,6 +110,9 @@ static func _hand(s: Dictionary, from: Dictionary, to: Dictionary, d: Dictionary
 		var n: int = d.get(k, 0)
 		if not resources_paid:
 			from.resources[k] -= n
+			if not from.has("stats"):
+				from.stats = {"earned": {"food": 0, "wood": 0, "stone": 0, "gold": 0}, "spent": {"food": 0, "wood": 0, "stone": 0, "gold": 0}, "trainedByType": {}, "unitsTrained": 0, "unitsKilled": 0, "unitsLost": 0, "buildingsBuilt": 0, "citiesCaptured": 0, "peakCities": 0, "techsCount": 0}
+			from.stats.spent[k] = int(from.stats.spent.get(k, 0)) + n
 		to.resources[k] += n
 	for id in d.get("cities", []):
 		Rules.set_city_owner(s, s.cities[id], to.id)
@@ -159,7 +162,10 @@ static func refund_offer(s: Dictionary, o: Dictionary) -> void:
 	if from == null or not from.alive:
 		return
 	for k in RES:
-		from.resources[k] += int(o.give.get(k, 0))
+		var amount: int = int(o.give.get(k, 0))
+		from.resources[k] += amount
+		if from.has("stats"):
+			from.stats.spent[k] = maxi(0, int(from.stats.spent.get(k, 0)) - amount)
 	o.paid = false
 
 
