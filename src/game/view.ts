@@ -1,6 +1,7 @@
 import { mappedTiles, visibleTiles } from './rules';
 import type { Frame } from './turn';
 import type { City, GameState, Tile, Unit } from './types';
+import { hasTech } from './techs';
 
 /** What one player last saw of tiles and cities now out of sight (kept by the server) */
 export interface FogMemory {
@@ -38,6 +39,22 @@ export function viewFor(s: GameState, pid: string, mem?: FogMemory): GameState {
   if (v.diplomacy) {
     v.diplomacy.offers = v.diplomacy.offers.filter((o) => o.from === pid || o.to === pid);
     v.diplomacy.lastOffer = undefined;
+  }
+  // Share the diplomatic graph only among peoples this player has already met.
+  const known = new Set([pid, ...(me?.met ?? [])]);
+  const knownPlayers = v.players.filter((p) => known.has(p.id));
+  v.worldRelations = [];
+  for (let i = 0; i < knownPlayers.length; i++) {
+    for (let j = i + 1; j < knownPlayers.length; j++) {
+      const a = knownPlayers[i], b = knownPlayers[j];
+      const key = a.id < b.id ? `${a.id}|${b.id}` : `${b.id}|${a.id}`;
+      const until = s.diplomacy?.warGrace?.[key];
+      v.worldRelations.push({ a: a.id, b: b.id,
+        treaty: s.diplomacy?.relations?.[key] ?? 'war',
+        warGrace: until == null ? 0 : Math.max(0, until - s.round),
+        embassy: hasTech(a.techs, a.civId, 'embassy') && hasTech(b.techs, b.civId, 'embassy'),
+      });
+    }
   }
   for (const p of v.players) {
     // soldiers on rivals' ships are hidden
