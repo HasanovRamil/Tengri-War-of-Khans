@@ -16,6 +16,22 @@ const STEPS := [
 	{"id": "villager"},
 	{"id": "research"},
 	{"id": "end"},
+	{"id": "academy_economy", "manual": true},
+	{"id": "academy_workplaces", "manual": true},
+	{"id": "academy_buildings", "manual": true},
+	{"id": "academy_city", "manual": true},
+	{"id": "academy_barracks", "manual": true},
+	{"id": "academy_army", "manual": true},
+	{"id": "academy_commander", "manual": true},
+	{"id": "academy_technology", "manual": true},
+	{"id": "academy_movement", "manual": true},
+	{"id": "academy_combat", "manual": true},
+	{"id": "academy_capture", "manual": true},
+	{"id": "academy_navy", "manual": true},
+	{"id": "academy_market", "manual": true},
+	{"id": "academy_diplomacy", "manual": true},
+	{"id": "academy_raids", "manual": true},
+	{"id": "academy_victory", "manual": true},
 	{"id": "outro", "manual": true},
 ]
 
@@ -212,8 +228,40 @@ func _show() -> void:
 		"end":
 			_say(I18n.t("Parlayan \"Turu bitir\" düyməsinə bas."), I18n.t("Hamı eyni anda oynayır; tur bitəndə nəticəni görəcəksən."))
 			_glow_button(g._btn_end)
+		"academy_economy":
+			_say(I18n.t("İQTİSADİYYAT — əsas resurslar"), I18n.t("Ət kəndli və ordu hazırlamaq, taxta və daş tikinti, qızıl isə araşdırma və bəzi əməliyyatlar üçün lazımdır. Resurs ehtiyatını yuxarı paneldən, tur gəlirini isə gəlir göstəricilərindən izlə."))
+		"academy_workplaces":
+			_say(I18n.t("İŞ YERLƏRİ — kəndliləri düzgün yerləşdir"), I18n.t("Odunçu taxta, daş ocağı daş, qızıl mədəni qızıl, tarla və meyvə bağı ərzaq, ovçu daxması ərzaq, balıqçılıq binası balıq/ərzaq gəliri verir. İş yeri kəndlisiz işləməz: binaya toxun, kəndlini təyin et və ya geri götür."))
+		"academy_buildings":
+			_say(I18n.t("BİNALAR — tikinti və təkmilləşdirmə"), I18n.t("Boş, sənə məxsus və uyğun xanada tikinti et. Odunçu, tarla, meyvə bağı, ovçu, daş ocağı, qızıl mədəni, balıqçılıq və liman iqtisadiyyat yaradır. Yol hərəkət və əlaqə, divar müdafiə, bazar ticarət, qışla isə əsgər hazırlamaq üçündür. Mövcud binanı seçərək mümkün olduqda təkmilləşdir, təmir et və ya sök."))
+		"academy_city":
+			_say(I18n.t("ŞƏHƏR — böyümə və əhali"), I18n.t("Şəhərin inkişaf göstəricisi dolduqca səviyyəsi yüksəlir. Şəhər səviyyəsi və əhali kəndli/əsgər hazırlamaq imkanlarına təsir edir. Paytaxtı qorumaq vacibdir; yeni neytral kəndə daxil olub bir tur dayanmaqla onu özünə birləşdirə bilərsən."))
+		"academy_barracks":
+			_say(I18n.t("QİŞLA — ordunun istehsal mərkəzi"), I18n.t("Əsgər hazırlamaq üçün şəhər ərazisində qışla tik. Qışlanın səviyyəsi hansı qoşun növlərinin hazırlana biləcəyini müəyyən edir. Qışlanı təkmilləşdirmək üçün tələb olunan texnologiyaları araşdır; boş yer yoxdursa, mövcud qışladan əsgəri çıxar və ya əlavə qışla tik."))
+		"academy_army":
+			_say(I18n.t("ORDU — qoşun növləri"), I18n.t("Şəhər panelində açıq olan qoşunları görəcəksən: piyada, nizəçi, oxçu, süvari, uzaqmənzilli və mühasirə dəstələri, həmçinin xalqına məxsus xüsusi birliklər. Hər birinin qiymətini və göstəricilərini yoxla. Bəzi qoşunlar yüksək səviyyəli qışla və araşdırma tələb edir."))
+		"academy_commander":
+			_say(I18n.t("SƏRKƏRDƏ — necə əldə edilir"), I18n.t("Sərkərdə adi əsgər kimi düymədən hazırlan mır. Şəhər 4-cü səviyyəyə çatanda oyun onu avtomatik verir. Sərkərdəni ordunun yanında saxla, hərəkət və döyüş imkanlarından düzgün istifadə et; sərkərdə itirilərsə yenidən dirilmir."))
+		"academy_technology":
+			_say(I18n.t("TEXNOLOGİYA — inkişaf ağacı"), I18n.t("Araşdırma ekranını açaraq mövcud texnologiyalara bax. İqtisadiyyat və torpaq, atçılıq, meşəçilik, mədənçilik, donanma və dövlət istiqamətləri fərqli üstünlüklər açır. Texnologiyalar yeni binaları, qoşunları, qışla səviyyələrini və diplomatik imkanları aça bilər."))
+		"academy_movement":
+			_say(I18n.t("HƏRƏKƏT — xəritəni idarə et"), I18n.t("Öz bölməni seçdikdə işıqlanan xanalar gedə biləcəyi yerlərdir. Dağlıq ərazi hərəkəti məhdudlaşdıra bilər; yollar və keçidlərdən yararlan. Düşmən ərazisinə girməzdən əvvəl münasibətləri və mümkün döyüş nəticəsini yoxla."))
+		"academy_combat":
+			_say(I18n.t("DÖYÜŞ — hücum və müdafiə"), I18n.t("Düşmən bölməsini seçilmiş öz qoşununla hədəflə. Hücumdan əvvəl paneldə təxmini vuracağın və alacağın zərəri yoxla. Can, hücum, müdafiə, hərəkət və məsafə göstəriciləri qoşunların rolunu müəyyən edir. Şəhər və ərazi müdafiəsini nəzərə al."))
+		"academy_capture":
+			_say(I18n.t("ŞƏHƏRİ TUT — zəbt qaydası"), I18n.t("Düşmən şəhərinə daxil olmaq kifayət deyil: uyğun qoşun şəhərdə bir tur yerində qalmalı və həmin tur hücum etməməlidir. Şərt ödənəndə şəhəri tut əmri görünür. Zəbt edilmiş şəhər iqtisadiyyatını və müdafiəsini bərpa et."))
+		"academy_navy":
+			_say(I18n.t("DONANMA — liman və gəmilər"), I18n.t("Dəniz xəritəsində liman və uyğun texnologiyalar donanma qurmağa kömək edir. Gəminin yük tutumunu yoxla; quru qoşununu yaxın gəmi ilə mindir, sahilə yaxınlaş və uyğun xanada endir. Gəmini təkmilləşdirmək mümkündürsə, gəmi panelində həmin əmri seç."))
+		"academy_market":
+			_say(I18n.t("BAZAR — resurs mübadiləsi"), I18n.t("Bazar tikildikdən sonra onun panelində resursları bir-biri ilə dəyişə bilərsən. Mübadilə məzənnəsini panel göstərir. Bazarın digər bazar və şəhərlərlə yol/şəhər əlaqələri də vacibdir; şəbəkəni genişləndir."))
+		"academy_diplomacy":
+			_say(I18n.t("DİPLOMATİYA — xalqlarla münasibətlər"), I18n.t("Diplomatiya ekranında tanıdığın xalqları və münasibətləri gör. Elçilik texnologiyası təkliflərə, Müqavilə/ittifaq texnologiyası ittifaqa imkan aça bilər. Sülh, ittifaq, ticarət təklifi, hədiyyə, tələb/ultimatum və müharibə elan etmə seçimləri mövcuddur. Təkliflər qarşı tərəfin cavabını gözləyir."))
+		"academy_raids":
+			_say(I18n.t("BASQIN — kəndli və binalara zərbə"), I18n.t("Uyğun mövqedə olan qoşunla düşmən kəndlisinə hücum edə, binanı yandıra və ya dağıda bilərsən. Basqın hədəfləri qoşunun mövqeyindən, məsafədən və binanın xüsusiyyətindən asılıdır. Bu əmrləri verməzdən əvvəl nəticəni və geri çəkilmə yolunu düşün."))
+		"academy_victory":
+			_say(I18n.t("QƏLƏBƏ — oyunun sonu"), I18n.t("Qələbə şərti seçilmiş oyun rejimindən asılıdır: xal hədəfi və ya fəth. Xal, şəhər, texnologiya, ordu və iqtisadiyyat göstəricilərini statistika ekranından izlə. Eyni vaxtlı əmrlərdə hamı planını verir, tur həll olunanda nəticələr birlikdə tətbiq edilir."))
 		"outro":
-			_text.text = I18n.t("Afərin! Hər tur resurs gəlir (yuxarıda). Ordu üçün şəhər torpağında Qışla tik. Onu böyütmək üçün araşdırma lazımdır: 2-ci səviyyəyə Dəmirçilik və Atçılıq, 3-cüyə Ox atma və Mühasirə. Şəhərlər böyüdükcə daha çox kəndli və əsgər yeri verir. Kəndləri tut, yol çək, diplomatiya qur. Bol uğurlar!")
+			_text.text = I18n.t("Afərin! Təlimin əsas mərhələsini bitirdin. Bu Akademiya oyundakı iqtisadiyyat, tikinti, ordu, texnologiya, döyüş, diplomatiya və qələbə sistemlərini izah edir. İstənilən mövzunu yenidən oxumaq üçün Təlimi yenidən aç. Uğurlar!")
 
 
 func _point(c: Vector2i) -> void:
