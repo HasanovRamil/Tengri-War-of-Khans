@@ -903,7 +903,22 @@
     "Uyğun mövqedə olan qoşunla düşmən kəndlisinə hücum edə, binanı yandıra və ya dağıda bilərsən. Basqın hədəfləri qoşunun mövqeyindən, məsafədən və binanın xüsusiyyətindən asılıdır. Bu əmrləri verməzdən əvvəl nəticəni və geri çəkilmə yolunu düşün.": "Находясь в подходящей позиции, вы можете атаковать вражеского крестьянина, поджечь или разрушить здание. Доступные цели налёта зависят от позиции и дальности отряда, а также свойств здания. Перед приказом оцените последствия и путь отхода.",
     "QƏLƏBƏ — oyunun sonu": "ПОБЕДА — завершение игры",
     "Qələbə şərti seçilmiş oyun rejimindən asılıdır: xal hədəfi və ya fəth. Xal, şəhər, texnologiya, ordu və iqtisadiyyat göstəricilərini statistika ekranından izlə. Eyni vaxtlı əmrlərdə hamı planını verir, tur həll olunanda nəticələr birlikdə tətbiq edilir.": "Условие победы зависит от выбранного режима: набрать нужное количество очков или завоевать соперников. Следите за очками, городами, технологиями, армией и экономикой на экране статистики. При одновременных приказах все отправляют свои планы, а результаты применяются вместе после завершения хода.",
-    "Afərin! Təlimin əsas mərhələsini bitirdin. Bu Akademiya oyundakı iqtisadiyyat, tikinti, ordu, texnologiya, döyüş, diplomatiya və qələbə sistemlərini izah edir. İstənilən mövzunu yenidən oxumaq üçün Təlimi yenidən aç. Uğurlar!": "Отлично! Вы завершили основную часть обучения. Эта академия объясняет экономику, строительство, армию, технологии, бои, дипломатию и условия победы. Вновь откройте обучение, чтобы повторить любую тему. Удачи!"
+    "Afərin! Təlimin əsas mərhələsini bitirdin. Bu Akademiya oyundakı iqtisadiyyat, tikinti, ordu, texnologiya, döyüş, diplomatiya və qələbə sistemlərini izah edir. İstənilən mövzunu yenidən oxumaq üçün Təlimi yenidən aç. Uğurlar!": "Отлично! Вы завершили основную часть обучения. Эта академия объясняет экономику, строительство, армию, технологии, бои, дипломатию и условия победы. Вновь откройте обучение, чтобы повторить любую тему. Удачи!",
+    "Odunçu tikmək üçün uyğun boş xana və ya kifayət qədər taxta yoxdur.": "Нет подходящей свободной клетки или недостаточно дерева для строительства лесопилки.",
+    "TƏCRÜBƏ 1/5 — Odunçu tik": "ПРАКТИКА 1/5 — Постройте лесопилку",
+    "Qızıl halqalı xanaya toxun və Odunçu binasını seç. Tikinti əmrini verdikdə bu dərs tamamlanacaq.": "Нажмите на клетку с золотым кольцом и выберите лесопилку. Урок завершится после отправки приказа на строительство.",
+    "İşləməyən odunçu və ya boş kəndli yoxdur.": "Нет неработающей лесопилки или свободного крестьянина.",
+    "TƏCRÜBƏ 2/5 — Kəndlini odunçuya göndər": "ПРАКТИКА 2/5 — Назначьте крестьянина на лесопилку",
+    "Odunçu binasını seç və Kəndli göndər düyməsinə bas.": "Выберите лесопилку и нажмите «Назначить крестьянина».",
+    "Təkmilləşdirilə bilən odunçu yoxdur.": "Нет лесопилки, которую можно улучшить.",
+    "TƏCRÜBƏ 3/5 — Odunçunu təkmilləşdir": "ПРАКТИКА 3/5 — Улучшите лесопилку",
+    "Odunçu binasını seç və Yüksəlt düyməsinə bas.": "Выберите лесопилку и нажмите «Улучшить».",
+    "Paytaxtda qışla tikmək üçün uyğun xana və resurs yoxdur.": "В столице нет подходящей клетки или ресурсов для строительства казарм.",
+    "TƏCRÜBƏ 4/5 — Qışla tik": "ПРАКТИКА 4/5 — Постройте казармы",
+    "Paytaxtın üzərindəki qızıl halqalı xanaya toxun və Qışla seç.": "Нажмите на клетку с золотым кольцом в столице и выберите казармы.",
+    "Hazırda hazırlana bilən əsgər yoxdur. Qışla və uyğun resurs/texnologiya tələb oluna bilər.": "Сейчас нельзя обучить ни одного отряда. Возможно, нужны казармы, ресурсы или соответствующая технология.",
+    "TƏCRÜBƏ 5/5 — Əsgər hazırla": "ПРАКТИКА 5/5 — Обучите отряд",
+    "Paytaxtı seç və açıq olan qoşun növlərindən birini hazırla.": "Выберите столицу и обучите один из доступных типов войск."
   },
   "data": {
     "civs": {
