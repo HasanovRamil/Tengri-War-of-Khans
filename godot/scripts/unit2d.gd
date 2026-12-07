@@ -171,10 +171,10 @@ func _load_unit_flag(cid: String) -> Texture2D:
 	if not _unit_flag_cache.has(cid):
 		var p_png := "res://art/flags/%s.png" % cid
 		var p_webp := "res://art/flags/%s.webp" % cid
-		if ResourceLoader.exists(p_png):
-			_unit_flag_cache[cid] = load(p_png)
-		elif ResourceLoader.exists(p_webp):
+		if ResourceLoader.exists(p_webp):
 			_unit_flag_cache[cid] = load(p_webp)
+		elif ResourceLoader.exists(p_png):
+			_unit_flag_cache[cid] = load(p_png)
 		else:
 			_unit_flag_cache[cid] = null
 	return _unit_flag_cache[cid]
