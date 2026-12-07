@@ -463,7 +463,7 @@ static func composer(g, p: Dictionary, mode: String) -> void:
 
 static func game_statistics(state: Dictionary) -> Control:
 	var tabs := TabContainer.new()
-	tabs.custom_minimum_size.y = 390
+	tabs.custom_minimum_size.y = 430
 	tabs.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	tabs.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	var players: Array = state.players.duplicate()
@@ -494,16 +494,19 @@ static func game_statistics(state: Dictionary) -> Control:
 		tabs.add_child(sc)
 		var list := VBoxContainer.new()
 		list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		list.add_theme_constant_override("separation", 8)
+		list.add_theme_constant_override("separation", 10)
 		sc.add_child(list)
 		for p in players:
 			var st: Dictionary = p.get("stats", {})
 			var card := PanelContainer.new()
+			card.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 			card.add_theme_stylebox_override("panel", UiKit.box(UiKit.PANEL, 12, UiKit.LINE))
 			var v := VBoxContainer.new()
-			v.add_theme_constant_override("separation", 5)
+			v.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+			v.add_theme_constant_override("separation", 7)
 			card.add_child(v)
 			var head := HBoxContainer.new()
+			head.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 			head.add_child(Home._flag(p.civId, 38))
 			var who := VBoxContainer.new()
 			who.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -512,44 +515,51 @@ static func game_statistics(state: Dictionary) -> Control:
 			who.add_child(UiKit.label(I18n.civ_short(p.civId) + " · " + str(Rules.score(state, p.id)) + " " + I18n.t("Xal"), 15, UiKit.DIM))
 			head.add_child(who)
 			v.add_child(head)
-			var line := HFlowContainer.new()
-			line.add_theme_constant_override("h_separation", 12)
-			line.add_theme_constant_override("v_separation", 4)
-			v.add_child(line)
+
+			var rows: Array = []
 			if section == "Ümumi":
-				var values := [
-					[I18n.t("Xal"), Rules.score(state, p.id), max_values.score],
+				rows = [
+					[I18n.t("Xal"), str(Rules.score(state, p.id)), max_values.score],
 					[I18n.t("Araşdırma"), "%d / %d" % [int(st.get("techsCount", p.get("techs", []).size())), Data.tree_for(p.civId).size()], max_values.techs],
-					[I18n.t("Tutulan şəhər"), int(st.get("citiesCaptured", 0)), max_values.cities],
-					[I18n.t("Ən çox şəhər"), int(st.get("peakCities", 0)), max_values.peakCities],
-					[I18n.t("Tikilən bina"), int(st.get("buildingsBuilt", 0)), max_values.buildings],
+					[I18n.t("Tutulan şəhər"), str(int(st.get("citiesCaptured", 0))), max_values.cities],
+					[I18n.t("Ən çox şəhər"), str(int(st.get("peakCities", 0))), max_values.peakCities],
+					[I18n.t("Tikilən bina"), str(int(st.get("buildingsBuilt", 0))), max_values.buildings],
 				]
-				for item in values:
-					var top: bool = int(item[1]) == int(item[2]) and int(item[2]) > 0
-					line.add_child(UiKit.label("%s: %s" % [item[0], str(item[1])], 16, UiKit.GOLD if top else UiKit.TEXT, top))
 			elif section == "Ordu":
-				var army := [
-					[I18n.t("Çıxarılan əsgər"), int(st.get("unitsTrained", 0)), max_values.trained],
-					[I18n.t("Öldürülən"), int(st.get("unitsKilled", 0)), max_values.killed],
-					[I18n.t("İtirilən"), int(st.get("unitsLost", 0)), max_values.lost],
+				rows = [
+					[I18n.t("Çıxarılan əsgər"), str(int(st.get("unitsTrained", 0))), max_values.trained],
+					[I18n.t("Öldürülən"), str(int(st.get("unitsKilled", 0))), max_values.killed],
+					[I18n.t("İtirilən"), str(int(st.get("unitsLost", 0))), max_values.lost],
 				]
-				for item in army:
-					var top: bool = int(item[1]) == int(item[2]) and int(item[2]) > 0
-					line.add_child(UiKit.label("%s: %d" % [item[0], item[1]], 16, UiKit.GOLD if top else UiKit.TEXT, top))
-				var types: Dictionary = st.get("trainedByType", {})
-				var breakdown := PackedStringArray()
-				for unit_type in types:
-					breakdown.append("%s %d" % [I18n.unit_name(String(unit_type), p.civId), int(types[unit_type])])
-				var detail := UiKit.label(" · ".join(breakdown) if not breakdown.is_empty() else I18n.t("Hələ əsgər çıxarılmayıb"), 15, UiKit.DIM)
-				detail.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-				v.add_child(detail)
 			else:
 				for key in ["food", "wood", "stone", "gold"]:
 					var earned := int(st.get("earned", {}).get(key, 0))
 					var spent := int(st.get("spent", {}).get(key, 0))
 					var label: String = {"food": I18n.t("Ət"), "wood": I18n.t("Taxta"), "stone": I18n.t("Daş"), "gold": I18n.t("Qızıl")}[key]
-					var top: bool = (earned == max_earned[key] and earned > 0) or (spent == max_spent[key] and spent > 0)
-					line.add_child(UiKit.label("%s +%d / -%d" % [label, earned, spent], 16, UiKit.GOLD if top else UiKit.TEXT, top))
+					rows.append([label, "+%d / -%d" % [earned, spent], max(max_earned[key], max_spent[key])])
+
+			for item in rows:
+				var row := HBoxContainer.new()
+				row.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+				row.add_theme_constant_override("separation", 8)
+				var label := UiKit.label(String(item[0]), 15, UiKit.DIM)
+				label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+				label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+				var value := UiKit.label(String(item[1]), 16, UiKit.GOLD if String(item[1]).is_valid_int() and int(item[1]) == int(item[2]) and int(item[2]) > 0 else UiKit.TEXT, true)
+				value.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+				value.custom_minimum_size.x = 74
+				row.add_child(label)
+				row.add_child(value)
+				v.add_child(row)
+
+			if section == "Ordu":
+				var types: Dictionary = st.get("trainedByType", {})
+				var breakdown := PackedStringArray()
+				for unit_type in types:
+					breakdown.append("%s %d" % [I18n.unit_name(String(unit_type), p.civId), int(types[unit_type])])
+				var detail := UiKit.label(" · ".join(breakdown) if not breakdown.is_empty() else I18n.t("Hələ əsgər çıxarılmayıb"), 14, UiKit.DIM)
+				detail.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+				detail.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+				v.add_child(detail)
 			list.add_child(card)
 	return tabs
-
