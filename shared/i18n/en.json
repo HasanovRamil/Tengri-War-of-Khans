@@ -883,7 +883,13 @@
     "10 online oyunu tamamla · {n}/10": "Complete 10 online games · {n}/10",
     "Dostluq elçisi": "Friendship envoy",
     "5 dost qazan · {n}/5": "Make 5 friends · {n}/5",
-    "Statistika yüklənir…": "Loading statistics…"
+    "Statistika yüklənir…": "Loading statistics…",
+    "Standart oyunçu": "Standard player",
+    "Premium": "Premium",
+    "Premium üçün yüksəlt": "Upgrade to Premium",
+    "{n} / 3 açılıb": "{n} / 3 unlocked",
+    "Qələbə qazan": "Win a game",
+    "Hələ hökmdar almamısan": "You haven't bought a ruler yet"
   },
   "data": {
     "civs": {
