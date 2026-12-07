@@ -870,7 +870,16 @@
     "Taxta": "Дерево",
     "Daş": "Камень",
     "Qızıl": "Золото",
-    "Ən çox şəhər": "Максимум городов"
+    "Ən çox şəhər": "Максимум городов",
+    "Onlayn": "В сети",
+    "{n} oyunçu gözləyir": "Ожидают игроков: {n}",
+    "İndi açıq oyun yoxdur — öz oyununu yarat və dostlarını dəvət et.": "Сейчас нет открытых игр — создайте свою и пригласите друзей.",
+    "və daha {n} oyun…": "и ещё игр: {n}…",
+    "Dostunun göndərdiyi 6 rəqəmli kodu daxil et.": "Введите 6-значный код, который отправил вам друг.",
+    "Bu bölmədə hələ oyun yoxdur.": "В этом разделе пока нет игр.",
+    "Adsız oyun": "Игра без названия",
+    "Yeni onlayn oyun": "Новая онлайн-игра",
+    "Xəritəni və oyun qaydalarını seç. Növbəti addımda dövlətini və hökmdarını təyin edəcəksən.": "Выберите карту и правила игры. На следующем шаге вы выберете державу и правителя."
   },
   "data": {
     "civs": {
