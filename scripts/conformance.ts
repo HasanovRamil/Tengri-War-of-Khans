@@ -11,6 +11,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 import { planAI } from '../src/game/ai';
+import { relation } from '../src/game/diplomacy';
 import { CIV_LIST } from '../src/game/civs';
 import { newGame, type NewGameOptions } from '../src/game/mapgen';
 import { resolveRound } from '../src/game/turn';
@@ -83,6 +84,14 @@ function play(opts: NewGameOptions, rounds: number, upTo?: number) {
   for (let r = 0; r < rounds && !s.over; r++) {
     const orders: Record<string, Order[]> = {};
     for (const p of s.players) if (p.alive) orders[p.id] = p.isAI ? planAI(s, p.id) : personOrders(s, p.id);
+    // Exercise reciprocal declarations in the cross-engine fixture, not only one-sided war.
+    if (s.round % 13 === 0) {
+      const pair = s.players.filter((p) => p.alive).slice(0, 2);
+      if (pair.length === 2 && relation(s, pair[0].id, pair[1].id) !== 'war') {
+        (orders[pair[0].id] ??= []).push({ kind: 'declareWar', target: pair[1].id });
+        (orders[pair[1].id] ??= []).push({ kind: 'declareWar', target: pair[0].id });
+      }
+    }
     s = resolveRound(s, orders);
     log.push({ orders, hash: hash(s) });
     if (upTo !== undefined && r + 1 >= upTo) break;
