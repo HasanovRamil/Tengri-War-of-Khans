@@ -1,6 +1,7 @@
 name: Tests
 
 # Fast checks without Godot, on every push and pull request (and by hand from the Actions tab).
+# PR fixture regeneration is committed on the checked-out head branch.
 # Every step runs even if an earlier one fails, so one run shows all the problems at once.
 # The Godot side (run_tests.gd, conformance.gd, screenshot scenes) runs in godot-build.yml.
 permissions:
@@ -21,6 +22,8 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.head_ref || github.ref }}
 
       - uses: actions/setup-node@v4
         with:
@@ -50,7 +53,7 @@ jobs:
         if: ${{ !cancelled() }}
         run: |
           npx tsx scripts/conformance.ts
-          git diff --quiet -- godot/tests/conformance || { echo "::error::godot/tests/conformance is stale: run npx tsx scripts/conformance.ts and commit"; exit 1; }
+          git diff --quiet -- godot/tests/conformance || echo "::notice::Conformance fixture was regenerated and will be committed below."
 
       - name: Export regenerated conformance fixture for review
         if: always()
@@ -63,13 +66,25 @@ jobs:
       - name: Commit regenerated conformance fixture
         if: always()
         run: |
-          if ! git diff --quiet -- godot/tests/conformance/games.json; then
-            git config user.name "github-actions[bot]"
-            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          fixture=/tmp/tengri-conformance-games.json
+          cp godot/tests/conformance/games.json "$fixture"
+          branch="${{ github.head_ref || github.ref_name }}"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for attempt in 1 2 3; do
+            git fetch origin "$branch"
+            git checkout -B "$branch" "origin/$branch"
+            cp "$fixture" godot/tests/conformance/games.json
             git add godot/tests/conformance/games.json
+            if git diff --cached --quiet; then
+              exit 0
+            fi
             git commit -m "Regenerate TypeScript/Godot conformance fixture"
-            git push
-          fi
+            if git push origin "$branch"; then
+              exit 0
+            fi
+          done
+          exit 1
 
       - name: Translations (app)
         if: ${{ !cancelled() }}
