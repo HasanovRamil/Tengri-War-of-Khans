@@ -300,6 +300,97 @@ static func _world_relations(g, body: VBoxContainer) -> void:
 	return parts[0]
 
 
+static func game_statistics(state: Dictionary) -> Control:
+	var tabs := TabContainer.new()
+	tabs.custom_minimum_size.y = 390
+	tabs.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	tabs.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	var players: Array = state.players.duplicate()
+	players.sort_custom(func(a, b): return Rules.score(state, b.id) > Rules.score(state, a.id))
+	var winners: Array = state.get("winners", [])
+	var max_values := {"score": 0, "techs": 0, "cities": 0, "buildings": 0, "trained": 0, "killed": 0, "lost": 0}
+	var max_earned := {"food": 0, "wood": 0, "stone": 0, "gold": 0}
+	var max_spent := {"food": 0, "wood": 0, "stone": 0, "gold": 0}
+	for p in players:
+		var st: Dictionary = p.get("stats", {})
+		max_values.score = maxi(max_values.score, Rules.score(state, p.id))
+		max_values.techs = maxi(max_values.techs, int(st.get("techsCount", p.get("techs", []).size())))
+		max_values.cities = maxi(max_values.cities, int(st.get("citiesCaptured", 0)))
+		max_values.buildings = maxi(max_values.buildings, int(st.get("buildingsBuilt", 0)))
+		max_values.trained = maxi(max_values.trained, int(st.get("unitsTrained", 0)))
+		max_values.killed = maxi(max_values.killed, int(st.get("unitsKilled", 0)))
+		max_values.lost = maxi(max_values.lost, int(st.get("unitsLost", 0)))
+		for key in ["food", "wood", "stone", "gold"]:
+			max_earned[key] = maxi(max_earned[key], int(st.get("earned", {}).get(key, 0)))
+			max_spent[key] = maxi(max_spent[key], int(st.get("spent", {}).get(key, 0)))
+	for section in ["Ümumi", "Ordu", "İqtisadiyyat"]:
+		var sc := ScrollContainer.new()
+		sc.name = I18n.t(section)
+		sc.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		sc.size_flags_vertical = Control.SIZE_EXPAND_FILL
+		sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+		tabs.add_child(sc)
+		var list := VBoxContainer.new()
+		list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		list.add_theme_constant_override("separation", 8)
+		sc.add_child(list)
+		for p in players:
+			var st: Dictionary = p.get("stats", {})
+			var card := PanelContainer.new()
+			card.add_theme_stylebox_override("panel", UiKit.box(UiKit.PANEL, 12, UiKit.LINE))
+			var v := VBoxContainer.new()
+			v.add_theme_constant_override("separation", 5)
+			card.add_child(v)
+			var head := HBoxContainer.new()
+			head.add_child(Home._flag(p.civId, 38))
+			var who := VBoxContainer.new()
+			who.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+			var result := I18n.t("Qalib") if winners.has(p.id) else I18n.t("Məğlub")
+			who.add_child(UiKit.label(I18n.player_name(p) + " · " + result, 19, UiKit.TEXT, true))
+			who.add_child(UiKit.label(I18n.civ_short(p.civId) + " · " + str(Rules.score(state, p.id)) + " " + I18n.t("Xal"), 15, UiKit.DIM))
+			head.add_child(who)
+			v.add_child(head)
+			var line := HFlowContainer.new()
+			line.add_theme_constant_override("h_separation", 12)
+			line.add_theme_constant_override("v_separation", 4)
+			v.add_child(line)
+			if section == "Ümumi":
+				var values := [
+					[I18n.t("Xal"), Rules.score(state, p.id), max_values.score],
+					[I18n.t("Araşdırma"), "%d / %d" % [int(st.get("techsCount", p.get("techs", []).size())), Data.tree_for(p.civId).size()], max_values.techs],
+					[I18n.t("Tutulan şəhər"), int(st.get("citiesCaptured", 0)), max_values.cities],
+					[I18n.t("Tikilən bina"), int(st.get("buildingsBuilt", 0)), max_values.buildings],
+				]
+				for item in values:
+					var top := int(item[1]) == int(item[2]) and int(item[2]) > 0
+					line.add_child(UiKit.label("%s: %s" % [item[0], str(item[1])], 16, UiKit.GOLD if top else UiKit.TEXT, top))
+			elif section == "Ordu":
+				var army := [
+					[I18n.t("Çıxarılan əsgər"), int(st.get("unitsTrained", 0)), max_values.trained],
+					[I18n.t("Öldürülən"), int(st.get("unitsKilled", 0)), max_values.killed],
+					[I18n.t("İtirilən"), int(st.get("unitsLost", 0)), max_values.lost],
+				]
+				for item in army:
+					var top := int(item[1]) == int(item[2]) and int(item[2]) > 0
+					line.add_child(UiKit.label("%s: %d" % [item[0], item[1]], 16, UiKit.GOLD if top else UiKit.TEXT, top))
+				var types: Dictionary = st.get("trainedByType", {})
+				var breakdown := PackedStringArray()
+				for unit_type in types:
+					breakdown.append("%s %d" % [I18n.unit_name(String(unit_type), p.civId), int(types[unit_type])])
+				var detail := UiKit.label(" · ".join(breakdown) if not breakdown.is_empty() else I18n.t("Hələ əsgər çıxarılmayıb"), 15, UiKit.DIM)
+				detail.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+				v.add_child(detail)
+			else:
+				for key in ["food", "wood", "stone", "gold"]:
+					var earned := int(st.get("earned", {}).get(key, 0))
+					var spent := int(st.get("spent", {}).get(key, 0))
+					var label := {"food": I18n.t("Ət"), "wood": I18n.t("Taxta"), "stone": I18n.t("Daş"), "gold": I18n.t("Qızıl")}[key]
+					var top := earned == max_earned[key] and earned > 0
+					line.add_child(UiKit.label("%s +%d / -%d" % [label, earned, spent], 16, UiKit.GOLD if top else UiKit.TEXT, top))
+			list.add_child(card)
+	return tabs
+
+
 ## Offer builder: "trade" (give ⇄ want), "demand" (want only — a refusal is war), "gift" (to an ally, at once)
 static func composer(g, p: Dictionary, mode: String) -> void:
 	var s: Dictionary = g.plan
