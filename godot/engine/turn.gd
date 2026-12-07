@@ -405,8 +405,11 @@ static func _record_round_stats(before: Dictionary, after: Dictionary, events: A
 					var killer := _ensure_stats(after, e.playerId)
 					killer.unitsKilled = int(killer.get("unitsKilled", 0)) + 1
 				if e.get("attackerDied", false):
-					var defender := _ensure_stats(after, String(e.get("targetOwner", target.owner if target != null else "")))
-					defender.unitsKilled = int(defender.get("unitsKilled", 0)) + 1
+					var attacker = old_units.get(e.unitId)
+					# Kings and commanders are heroes, not soldier kills.
+					if attacker != null and attacker.type != "king" and attacker.type != "commander":
+						var defender := _ensure_stats(after, String(e.get("targetOwner", target.owner if target != null else "")))
+						defender.unitsKilled = int(defender.get("unitsKilled", 0)) + 1
 			"capture":
 				var capture_stats := _ensure_stats(after, e.playerId)
 				capture_stats.citiesCaptured = int(capture_stats.get("citiesCaptured", 0)) + 1
