@@ -211,7 +211,7 @@ func _build() -> void:
 		filters.add_child(fb)
 
 	# Wide screens use a side-by-side catalogue + fixed ruler detail dock.
-	var content := HBoxContainer.new() if _wide_layout else VBoxContainer.new()
+	var content: BoxContainer = HBoxContainer.new() if _wide_layout else VBoxContainer.new()
 	content.add_theme_constant_override("separation", 10)
 	content.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	root.add_child(content)
@@ -622,6 +622,9 @@ func _detail_wide() -> Control:
 		back_btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		body.add_child(back_btn)
 		return wrap
+	return wrap
+
+
 func _detail_mobile() -> Control:
 	var wrap := VBoxContainer.new()
 	wrap.add_theme_constant_override("separation", 0)
