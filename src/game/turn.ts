@@ -384,8 +384,12 @@ function recordRoundStats(before: GameState, after: GameState, events: GameEvent
         if (stats) stats.unitsKilled++;
       }
       if (event.attackerDied && event.targetOwner) {
-        const stats = statsFor(event.targetOwner);
-        if (stats) stats.unitsKilled++;
+        const attacker = oldUnits.get(event.unitId);
+        // A ruler's death starts rebellion, but it is not a soldier kill.
+        if (attacker && attacker.type !== 'king' && attacker.type !== 'commander') {
+          const stats = statsFor(event.targetOwner);
+          if (stats) stats.unitsKilled++;
+        }
       }
     } else if (event.kind === 'capture') {
       const stats = statsFor(event.playerId);
