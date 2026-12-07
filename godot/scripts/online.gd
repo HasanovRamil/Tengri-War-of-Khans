@@ -75,13 +75,13 @@ func _build() -> void:
 	var ph := HBoxContainer.new()
 	ph.add_theme_constant_override("separation", 12)
 	profile.add_child(ph)
-	var portrait := MapArt.portrait("gokturk")
+	var portrait := UiKit.art("m_profile")
 	if portrait != null:
 		var face := TextureRect.new()
 		face.texture = portrait
 		face.custom_minimum_size = Vector2(58, 58)
 		face.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-		face.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+		face.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 		ph.add_child(face)
 	var who := VBoxContainer.new()
 	who.size_flags_horizontal = Control.SIZE_EXPAND_FILL
