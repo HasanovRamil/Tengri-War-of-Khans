@@ -326,25 +326,25 @@ static func _record_round_stats(before: Dictionary, after: Dictionary, events: A
 		for cargo in u.get("cargo", []):
 			new_units[cargo.id] = cargo
 	for p in after.players:
-		var stats := _ensure_stats(after, p.id)
+		var player_stats := _ensure_stats(after, p.id)
 		var old = Rules.find_player(before, p.id)
 		if old != null:
 			for key in ["food", "wood", "stone", "gold"]:
 				var spent_before: int = int(old.get("stats", {}).get("spent", {}).get(key, 0))
-				var spent_this_round: int = int(stats.spent.get(key, 0)) - spent_before
+				var spent_this_round: int = int(player_stats.spent.get(key, 0)) - spent_before
 				var delta: int = int(p.resources.get(key, 0)) - int(old.resources.get(key, 0))
-				stats.earned[key] = int(stats.earned.get(key, 0)) + maxi(0, delta + spent_this_round)
+				player_stats.earned[key] = int(player_stats.earned.get(key, 0)) + maxi(0, delta + spent_this_round)
 		var city_count := 0
 		for c in after.cities.values():
 			if c.owner == p.id:
 				city_count += 1
-		stats.peakCities = maxi(int(stats.get("peakCities", 0)), city_count)
-		stats.techsCount = p.techs.size()
+		player_stats.peakCities = maxi(int(player_stats.get("peakCities", 0)), city_count)
+		player_stats.techsCount = p.techs.size()
 	for id in old_units:
 		var u: Dictionary = old_units[id]
 		if not new_units.has(id) and u.type != "king" and u.type != "commander":
-			var stats := _ensure_stats(after, u.owner)
-			stats.unitsLost = int(stats.get("unitsLost", 0)) + 1
+			var loss_stats := _ensure_stats(after, u.owner)
+			loss_stats.unitsLost = int(loss_stats.get("unitsLost", 0)) + 1
 	for e in events:
 		match e.kind:
 			"train":
@@ -363,11 +363,11 @@ static func _record_round_stats(before: Dictionary, after: Dictionary, events: A
 						var defender := _ensure_stats(after, target.owner)
 						defender.unitsKilled = int(defender.get("unitsKilled", 0)) + 1
 			"capture":
-				var stats := _ensure_stats(after, e.playerId)
-				stats.citiesCaptured = int(stats.get("citiesCaptured", 0)) + 1
+				var capture_stats := _ensure_stats(after, e.playerId)
+				capture_stats.citiesCaptured = int(capture_stats.get("citiesCaptured", 0)) + 1
 			"build", "upgrade":
-				var stats := _ensure_stats(after, e.playerId)
-				stats.buildingsBuilt = int(stats.get("buildingsBuilt", 0)) + 1
+				var build_stats := _ensure_stats(after, e.playerId)
+				build_stats.buildingsBuilt = int(build_stats.get("buildingsBuilt", 0)) + 1
 
 
 static func refloat_ships(s: Dictionary) -> void:
