@@ -149,7 +149,8 @@ func _run() -> void:
 	check(friend_seat.get("friend", "none") == "yes", "lobby API marks the accepted friend")
 	var friend_holder := CenterContainer.new()
 	_scene()._friend_control(friend_seat, friend_holder)
-	check(friend_holder.get_child_count() == 1 and friend_holder.get_child(0) is Label and String(friend_holder.get_child(0).text).contains(I18n.t("Dost")), "lobby renders the friend status pill")
+	var friend_pill := friend_holder.get_child(0) as Label if friend_holder.get_child_count() == 1 else null
+	check(friend_pill != null and friend_pill.text.contains(I18n.t("Dost")), "lobby renders the friend status pill")
 	friend_holder.free()
 	await _shot("7_lobby_two")
 
