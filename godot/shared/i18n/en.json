@@ -903,7 +903,22 @@
     "Uyğun mövqedə olan qoşunla düşmən kəndlisinə hücum edə, binanı yandıra və ya dağıda bilərsən. Basqın hədəfləri qoşunun mövqeyindən, məsafədən və binanın xüsusiyyətindən asılıdır. Bu əmrləri verməzdən əvvəl nəticəni və geri çəkilmə yolunu düşün.": "With a unit in a suitable position, you can attack an enemy villager, burn a building or demolish it. Available raid targets depend on your unit’s position, range and the building’s properties. Consider the consequences and your retreat route before issuing these orders.",
     "QƏLƏBƏ — oyunun sonu": "VICTORY — ending the game",
     "Qələbə şərti seçilmiş oyun rejimindən asılıdır: xal hədəfi və ya fəth. Xal, şəhər, texnologiya, ordu və iqtisadiyyat göstəricilərini statistika ekranından izlə. Eyni vaxtlı əmrlərdə hamı planını verir, tur həll olunanda nəticələr birlikdə tətbiq edilir.": "The victory condition depends on the selected mode: reach the score target or conquer your rivals. Track score, cities, technology, army and economy in the statistics screen. With simultaneous orders, everyone submits a plan and all results are applied together when the turn resolves.",
-    "Afərin! Təlimin əsas mərhələsini bitirdin. Bu Akademiya oyundakı iqtisadiyyat, tikinti, ordu, texnologiya, döyüş, diplomatiya və qələbə sistemlərini izah edir. İstənilən mövzunu yenidən oxumaq üçün Təlimi yenidən aç. Uğurlar!": "Well done! You have completed the main tutorial. This Academy explains the game’s economy, construction, army, technology, combat, diplomacy and victory systems. Open the Tutorial again whenever you want to revisit a topic. Good luck!"
+    "Afərin! Təlimin əsas mərhələsini bitirdin. Bu Akademiya oyundakı iqtisadiyyat, tikinti, ordu, texnologiya, döyüş, diplomatiya və qələbə sistemlərini izah edir. İstənilən mövzunu yenidən oxumaq üçün Təlimi yenidən aç. Uğurlar!": "Well done! You have completed the main tutorial. This Academy explains the game’s economy, construction, army, technology, combat, diplomacy and victory systems. Open the Tutorial again whenever you want to revisit a topic. Good luck!",
+    "Odunçu tikmək üçün uyğun boş xana və ya kifayət qədər taxta yoxdur.": "No suitable empty tile or enough wood is available to build a lumber camp.",
+    "TƏCRÜBƏ 1/5 — Odunçu tik": "PRACTICE 1/5 — Build a lumber camp",
+    "Qızıl halqalı xanaya toxun və Odunçu binasını seç. Tikinti əmrini verdikdə bu dərs tamamlanacaq.": "Tap the tile marked with the gold ring and choose the Lumber Camp. This lesson completes when you issue the build order.",
+    "İşləməyən odunçu və ya boş kəndli yoxdur.": "There is no idle lumber camp or available villager.",
+    "TƏCRÜBƏ 2/5 — Kəndlini odunçuya göndər": "PRACTICE 2/5 — Assign a villager to the lumber camp",
+    "Odunçu binasını seç və Kəndli göndər düyməsinə bas.": "Select the Lumber Camp and press Assign Villager.",
+    "Təkmilləşdirilə bilən odunçu yoxdur.": "There is no lumber camp available to upgrade.",
+    "TƏCRÜBƏ 3/5 — Odunçunu təkmilləşdir": "PRACTICE 3/5 — Upgrade the lumber camp",
+    "Odunçu binasını seç və Yüksəlt düyməsinə bas.": "Select the Lumber Camp and press Upgrade.",
+    "Paytaxtda qışla tikmək üçün uyğun xana və resurs yoxdur.": "There is no suitable tile or enough resources to build barracks in the capital.",
+    "TƏCRÜBƏ 4/5 — Qışla tik": "PRACTICE 4/5 — Build barracks",
+    "Paytaxtın üzərindəki qızıl halqalı xanaya toxun və Qışla seç.": "Tap the gold-ringed tile on your capital and choose Barracks.",
+    "Hazırda hazırlana bilən əsgər yoxdur. Qışla və uyğun resurs/texnologiya tələb oluna bilər.": "No troops can be trained right now. Barracks, resources or the required technology may be needed.",
+    "TƏCRÜBƏ 5/5 — Əsgər hazırla": "PRACTICE 5/5 — Train a unit",
+    "Paytaxtı seç və açıq olan qoşun növlərindən birini hazırla.": "Select the capital and train one of the available unit types."
   },
   "data": {
     "civs": {
