@@ -2418,5 +2418,32 @@
       "navy": "Deniz",
       "state": "Devlet"
     }
-  }
+  },
+  "Münasibətlər cədvəli": "İlişkiler tablosu",
+  "Müharibə": "Savaş",
+  "Sülh": "Barış",
+  "İttifaq": "İttifak",
+  "Müharibə möhləti": "Savaş ertelemesi",
+  "Elçilik açıqdır": "Elçilik açık",
+  "Cədvəldə iki xalq seç": "Tabloda iki devlet seçin",
+  "Möhlət: {n} tur": "Erteleme: {n} tur",
+  "Qalib": "Kazanan",
+  "Məğlub": "Mağlup",
+  "Ümumi": "Genel",
+  "Ordu": "Ordu",
+  "İqtisadiyyat": "Ekonomi",
+  "Araşdırma": "Araştırma",
+  "Tutulan şəhər": "Ele geçirilen şehir",
+  "Tikilən bina": "İnşa edilen bina",
+  "Çıxarılan əsgər": "Eğitilen asker",
+  "Öldürülən": "Öldürülen düşman",
+  "İtirilən": "Kaybedilen asker",
+  "Hələ əsgər çıxarılmayıb": "Henüz asker eğitilmedi",
+  "Ət": "Yiyecek",
+  "Taxta": "Odun",
+  "Daş": "Taş",
+  "Qızıl": "Altın",
+  "Gözləyir": "Bekliyor",
+  "Qəbul": "Kabul",
+  "Dost": "Arkadaş"
 }
