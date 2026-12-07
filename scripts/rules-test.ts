@@ -1474,5 +1474,31 @@ const withBarracks = (s: GameState, city: City, level = 3) => {
   check(near.damage < far.damage && unitStats(g, z).range === 2, 'Dəvə qorxusu: a rider next to the Zənburək hits softer');
 }
 
+// --- simultaneous diplomacy: reciprocal war declarations resolve once and ignore player-array order ---
+{
+  const base = fresh();
+  const [a, b] = base.players;
+  const orders: Record<string, Order[]> = {
+    [a.id]: [{ kind: 'declareWar', target: b.id }],
+    [b.id]: [{ kind: 'declareWar', target: a.id }],
+  };
+  const forward = round(base, orders);
+  const reversedInput = JSON.parse(JSON.stringify(base)) as GameState;
+  reversedInput.players.reverse();
+  reversedInput.turnOrder = [...(reversedInput.turnOrder ?? [])].reverse();
+  const reverse = round(reversedInput, orders);
+  const summary = (state: GameState) => ({
+    events: state.lastEvents,
+    relation: relation(state, a.id, b.id),
+    warGrace: state.diplomacy?.warGrace ?? {},
+    units: Object.values(state.units).sort((x, y) => x.id < y.id ? -1 : x.id > y.id ? 1 : 0)
+      .map((u) => ({ id: u.id, owner: u.owner, x: u.x, y: u.y, hp: u.hp })),
+  });
+  check(relation(forward, a.id, b.id) === 'war', 'simultaneous diplomacy: reciprocal declarations establish war');
+  check(forward.lastEvents.filter((e) => e.kind === 'war').length === 1, 'simultaneous diplomacy: reciprocal declarations emit one war event');
+  check(!forward.lastEvents.some((e) => e.kind === 'fail'), 'simultaneous diplomacy: reciprocal declarations do not fail as duplicate orders');
+  check(JSON.stringify(summary(forward)) === JSON.stringify(summary(reverse)), 'simultaneous diplomacy: reciprocal declarations ignore player-array and drawn turn order');
+}
+
 console.log(failed ? `${failed} FAILED` : 'all rules ok');
 process.exit(failed ? 1 : 0);
