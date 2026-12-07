@@ -282,7 +282,7 @@ func _refresh_grid() -> void:
 	var ids := _filtered_civs()
 	var grid := GridContainer.new()
 	grid.mouse_filter = Control.MOUSE_FILTER_PASS
-	var available := _scroll.size.x if _scroll != null else size.x
+	var available := maxf(_scroll.size.x, size.x - (360.0 if _wide_layout else 0.0)) if _scroll != null else size.x
 	grid.columns = 3 if available >= 1080.0 else 2
 	grid.add_theme_constant_override("h_separation", 9)
 	grid.add_theme_constant_override("v_separation", 9)
@@ -316,4 +316,78 @@ func _make_detail_dock() -> Control:
 	sc.add_child(_detail_holder)
 	_detail_holder.add_child(_detail())
 	return panel
+	if not pack.is_empty():
+		var bar := PanelContainer.new()
+		var bs := UiKit.box(Color("2a1f12"), 10, UiKit.GOLD)
+		bar.add_theme_stylebox_override("panel", bs)
+		wrap.add_child(bar)
+		var pv := VBoxContainer.new()
+		pv.add_theme_constant_override("separation", 5)
+		bar.add_child(pv)
+		pv.add_child(UiKit.title(I18n.t("Paket −25%"), 20, UiKit.GOLD))
+		var what: String = I18n.t("{civ} – 3 hökmdar (Sv 1, 2, 3)", {"civ": I18n.civ_name(sel_civ)}) if pack.levels.size() == 3 else I18n.t("{civ} – 2 hökmdar (Sv 2, 3)", {"civ": I18n.civ_name(sel_civ)})
+		pv.add_child(UiKit.label(what, 14, UiKit.TEXT))
+		pv.add_child(UiKit.label(Store.price_text(pack), 20, UiKit.GOLD, true))
+		var pack_btn := _plate_btn(I18n.t("Paketi al"), func(): Store.buy(pack), "plate_gold", 220.0 if _wide_layout else 170.0)
+		pack_btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		pv.add_child(pack_btn)
 
+	if _wide_layout:
+		var wide_panel := PanelContainer.new()
+		var wide_style := UiKit.box(Color("0f1430"), 10, UiKit.GOLD)
+		wide_style.content_margin_left = 10
+		wide_style.content_margin_right = 10
+		wide_style.content_margin_top = 10
+		wide_style.content_margin_bottom = 10
+		wide_panel.add_theme_stylebox_override("panel", wide_style)
+		wrap.add_child(wide_panel)
+		var body := VBoxContainer.new()
+		body.add_theme_constant_override("separation", 7)
+		wide_panel.add_child(body)
+		var names: Array = Data.rulers[sel_civ].get(I18n.lang, Data.rulers[sel_civ].az)
+		var mine: bool = Store.owns(sel_civ, sel_lvl)
+		var p := Store.parse(Store.product_id("king", sel_civ, str(sel_lvl)))
+		var why: String = "" if mine else Store.buy_blocker(p)
+		body.add_child(UiKit.title(I18n.t("Seçilmiş hökmdar"), 20, UiKit.GOLD))
+		var portrait_frame := PanelContainer.new()
+		var pfs := UiKit.box(Color("0c1230"), 8, UiKit.GOLD)
+		pfs.set_border_width_all(2)
+		pfs.content_margin_left = 2
+		pfs.content_margin_right = 2
+		pfs.content_margin_top = 2
+		pfs.content_margin_bottom = 2
+		portrait_frame.add_theme_stylebox_override("panel", pfs)
+		portrait_frame.custom_minimum_size = Vector2(0, 190)
+		portrait_frame.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		portrait_frame.clip_contents = true
+		body.add_child(portrait_frame)
+		var portrait := TextureRect.new()
+		portrait.texture = _portrait(sel_civ, sel_lvl)
+		portrait.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		portrait.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+		portrait_frame.add_child(portrait)
+		var ruler_name := UiKit.title(String(names[sel_lvl - 1]), 25, UiKit.TEXT)
+		ruler_name.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		body.add_child(ruler_name)
+		var civ_name := UiKit.label(I18n.civ_name(sel_civ), 16, UiKit.TURQ, true)
+		civ_name.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		body.add_child(civ_name)
+		var level_text := UiKit.label(I18n.t("Səviyyə {n}", {"n": sel_lvl}), 17, UiKit.TEXT, true)
+		level_text.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		body.add_child(level_text)
+		var status := (I18n.t("Pulsuz") if Store.is_free(sel_civ, sel_lvl) else I18n.t("Səndə")) if mine else Store.price_text(p)
+		var status_label := UiKit.label(status, 23, UiKit.TURQ if mine else UiKit.GOLD, true)
+		status_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		body.add_child(status_label)
+		if note != "" or why != "":
+			var msg := UiKit.label(note if note != "" else I18n.t(why), 13, UiKit.DIM)
+			msg.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+			body.add_child(msg)
+		var buy := _plate_btn(I18n.t("Al"), func(): Store.buy(p), "plate_gold", 220.0)
+		buy.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		buy.disabled = mine or why != ""
+		body.add_child(buy)
+		var back_btn := _plate_btn(I18n.t("Geri"), func(): _back(), "plate_navy", 220.0)
+		back_btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		body.add_child(back_btn)
+		return wrap
