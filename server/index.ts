@@ -1841,7 +1841,12 @@ wss.on('connection', (ws, req) => {
     for (const g of gamesOf(u.id)) {
       if (g.status !== 'playing') continue;
       for (const seat of g.seats) if (seat.userId === u.id) seat.awaySince = Date.now();
-      setTimeout(() => awayPlayers(g).length && ping(g), AWAY_MS + 1000);
+      setTimeout(() => {
+        if (awayPlayers(g).length) {
+          saveGame(g);
+          ping(g);
+        }
+      }, AWAY_MS + 1000);
     }
   });
   ws.send(JSON.stringify({ type: 'hello', name: u.name }));

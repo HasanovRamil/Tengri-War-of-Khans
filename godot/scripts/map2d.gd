@@ -216,6 +216,8 @@ func _visible_tile_bounds() -> Rect2i:
 		hi = Vector2i(maxi(hi.x, c.x), maxi(hi.y, c.y))
 	lo = Vector2i(maxi(0, lo.x - 2), maxi(0, lo.y - 2))
 	hi = Vector2i(mini(grid.width - 1, hi.x + 2), mini(grid.height - 1, hi.y + 2))
+	if hi.x < lo.x or hi.y < lo.y:
+		return Rect2i()
 	return Rect2i(lo, hi - lo + Vector2i.ONE)
 
 
@@ -256,7 +258,7 @@ func _cell(t: Dictionary) -> void:
 		return
 	_block(t, p)
 	if (t.get("road", false) or t.get("city")) and t.terrain != "water" and t.terrain != "ocean":
-		for d in CARDINALS
+		for d in CARDINALS:
 			var n := _tile(c + d)
 			if n.is_empty() or n.terrain == "fog" or not (n.get("road", false) or n.get("city")) or not (t.get("road", false) or n.get("road", false)):
 				continue

@@ -1912,7 +1912,7 @@ func load_online() -> void:
 		return
 	_loading = true
 	_poll = 15.0
-	var query := "since=%d&rev=%d" % [_seen_round + 1, _server_rev]
+	var query := "since=%d&rev=%d" % [_seen_round, _server_rev]
 	var r: Dictionary = await Net.call_api("GET", "/api/games/%s/state?%s" % [game_id, query])
 	_loading = false
 	if not is_inside_tree():
@@ -1949,6 +1949,9 @@ func load_online() -> void:
 			_wait = null
 		start(view)
 		say(_round_summary())
+		# the opening draw: once per online game, in its first round
+		if int(view.round) == 1 and view.get("turnDraw") != null and not App.seen_once("lot_" + game_id):
+			_show_draw(ME)
 		if view.over and not _shown_over:
 			_shown_over = true
 			_game_over()
