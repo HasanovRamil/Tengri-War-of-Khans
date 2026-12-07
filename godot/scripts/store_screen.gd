@@ -296,7 +296,7 @@ func _refresh_grid() -> void:
 	var ids := _filtered_civs()
 	var grid := GridContainer.new()
 	grid.mouse_filter = Control.MOUSE_FILTER_PASS
-	var available := maxf(_scroll.size.x, size.x - (360.0 if _wide_layout else 0.0)) if _scroll != null else size.x
+	var available := size.x
 	grid.columns = 3 if available >= 1080.0 else 2
 	grid.add_theme_constant_override("h_separation", 9)
 	grid.add_theme_constant_override("v_separation", 9)
