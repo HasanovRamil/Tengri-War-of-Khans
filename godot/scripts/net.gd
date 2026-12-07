@@ -81,7 +81,11 @@ func call_api(method: String, path: String, body = null) -> Dictionary:
 	var data = JSON.parse_string(text) if text != "" else {}
 	if data == null:
 		data = {}
-	data = JS.ints(data)
+	var needs_int_conversion := text.length() >= 16384
+	if data is Dictionary:
+		needs_int_conversion = needs_int_conversion or data.has("view") or data.has("round") or data.has("orders")
+	if needs_int_conversion and not (data is Dictionary and data.get("unchanged", false)):
+		data = JS.ints(data)
 	if code < 200 or code >= 300:
 		# 401 = the saved login is gone; a wrong password (login, deleting the account) is not that
 		if code == 401 and not path in ["/api/auth/login", "/api/me/delete"]:

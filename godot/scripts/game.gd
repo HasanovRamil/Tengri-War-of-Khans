@@ -67,6 +67,7 @@ var _screen: Control
 var _screen_kind := ""
 var _thread: Thread
 var _replay: Array = [] ## frames still to show
+var _replay_idx := 0 ## next replay frame; avoid O(n) pop_front shifts
 var _replay_t := 0.0
 var _replay_final: Dictionary
 var _skip: Button
@@ -83,10 +84,17 @@ var _banner: PanelContainer
 var _wait: Label
 var _wait_layer: CanvasLayer
 var _shown_over := false
+var _server_rev := -1
+var _save_timer: Timer
 
 
 func _ready() -> void:
 	Data.ensure()
+	_save_timer = Timer.new()
+	_save_timer.one_shot = true
+	_save_timer.wait_time = 1.5
+	_save_timer.timeout.connect(_save)
+	add_child(_save_timer)
 	_world()
 	map = GameMap2D.new()
 	add_child(map)
@@ -173,6 +181,8 @@ func _save() -> void:
 	if state.over:
 		App.clear_save()
 		return
+	if _save_timer != null:
+		_save_timer.stop()
 	App.save_game({"mode": mode, "state": state, "orders": orders, "me": ME, "pending": pending_orders})
 
 
@@ -209,6 +219,11 @@ func _new_round() -> void:
 
 
 ## Try an order on my plan; keep it only if it works. Returns true when it was kept.
+func _schedule_save() -> void:
+	if mode != "online" and _save_timer != null:
+		_save_timer.start(1.5)
+
+
 func order(o: Dictionary) -> bool:
 	if busy:
 		return false
@@ -225,7 +240,7 @@ func order(o: Dictionary) -> bool:
 			_refresh()
 			return false
 	orders.append(o)
-	_save()
+	_schedule_save()
 	if mode == "online":
 		_sync_draft()
 	for e in ev:
@@ -553,6 +568,8 @@ func end_turn() -> void:
 	unload_pick = {}
 	if busy or state.over:
 		return
+	if mode != "online":
+		_save()
 	if mode == "online":
 		_send_orders()
 		return
@@ -692,6 +709,10 @@ func _after_round(res: Array) -> void:
 func _start_replay(next: Dictionary, frames: Array) -> void:
 	_replay_final = next
 	_replay = frames
+	_replay_idx = 0
+	if frames.is_empty():
+		_finish_replay()
+		return
 	_replay_t = 0.0
 	_skip.visible = true
 	Sfx.play("turn", 0.8)
@@ -702,8 +723,9 @@ func _start_replay(next: Dictionary, frames: Array) -> void:
 func _replay_step() -> void:
 	var evs: Array = _replay_final.lastEvents
 	var prev := plan
-	while _replay.size():
-		var f: Dictionary = _replay.pop_front()
+	while _replay_idx < _replay.size():
+		var f: Dictionary = _replay[_replay_idx]
+		_replay_idx += 1
 		var fs: Dictionary = f.state
 		var e = evs[f.events - 1] if f.events > 0 and f.events <= evs.size() else null
 		if e == null:
@@ -712,13 +734,14 @@ func _replay_step() -> void:
 		if e.kind == "move":
 			var batch := [e]
 			var last_frame: Dictionary = f
-			while _replay.size():
-				var next_frame: Dictionary = _replay[0]
+			while _replay_idx < _replay.size():
+				var next_frame: Dictionary = _replay[_replay_idx]
 				var next_index: int = int(next_frame.events) - 1
 				var next_event = evs[next_index] if next_index >= 0 and next_index < evs.size() else null
 				if next_event == null or next_event.kind != "move":
 					break
-				last_frame = _replay.pop_front()
+				last_frame = _replay[_replay_idx]
+				_replay_idx += 1
 				batch.append(next_event)
 			fs = last_frame.state
 			var batch_vis := Rules.visible_tiles(fs, ME)
@@ -773,7 +796,7 @@ func _event_seen(fs: Dictionary, e: Dictionary, vis: Dictionary) -> bool:
 
 
 func skip_replay() -> void:
-	_replay.clear()
+	_replay_idx = _replay.size()
 	_finish_replay()
 
 
@@ -781,6 +804,8 @@ func _finish_replay() -> void:
 	if _replay_final.is_empty():
 		return
 	state = _replay_final
+	_replay.clear()
+	_replay_idx = 0
 	_replay_final = {}
 	_skip.visible = false
 	busy = false
@@ -1887,7 +1912,8 @@ func load_online() -> void:
 		return
 	_loading = true
 	_poll = 15.0
-	var r: Dictionary = await Net.call_api("GET", "/api/games/%s/state?since=%d" % [game_id, _seen_round + 1])
+	var query := "since=%d&rev=%d" % [_seen_round, _server_rev]
+	var r: Dictionary = await Net.call_api("GET", "/api/games/%s/state?%s" % [game_id, query])
 	_loading = false
 	if not is_inside_tree():
 		return
@@ -1902,6 +1928,11 @@ func load_online() -> void:
 			say(r.error)
 		return
 	var d: Dictionary = r.data
+	if d.get("unchanged", false):
+		_server_rev = int(d.get("rev", _server_rev))
+		_refresh_hud()
+		return
+	_server_rev = int(d.get("rev", _server_rev))
 	var view: Dictionary = d.view
 	net.error = ""
 	net.submitted = d.get("submitted", false)
