@@ -1569,9 +1569,19 @@ async function gamesForUser(userId: string): Promise<Game[]> {
   const found: Game[] = [];
   for (const id of gameIdsByUser.get(userId) ?? []) {
     const cached = games.get(id);
-    if (cached) { cached.lastActivityAt = Date.now(); found.push(cached); continue; }
+    if (cached) {
+      if (cached.seats.some((seat) => seat.userId === userId)) {
+        cached.lastActivityAt = Date.now();
+        found.push(cached);
+      } else gameIdsByUser.get(userId)?.delete(id);
+      continue;
+    }
     try {
       const g = JSON.parse(await fs.promises.readFile(path.join(DATA_DIR, 'games', id + '.json'), 'utf8')) as Game;
+      if (!g.seats.some((seat) => seat.userId === userId)) {
+        gameIdsByUser.get(userId)?.delete(id);
+        continue;
+      }
       g.rev ??= 1;
       if (g.status !== 'over') {
         g.lastActivityAt = Date.now();
