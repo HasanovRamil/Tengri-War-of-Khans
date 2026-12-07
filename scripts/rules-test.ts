@@ -1478,6 +1478,9 @@ const withBarracks = (s: GameState, city: City, level = 3) => {
 {
   const base = fresh();
   const [a, b] = base.players;
+  setRelation(base, a.id, b.id, 'peace');
+  delete a.team;
+  delete b.team;
   const orders: Record<string, Order[]> = {
     [a.id]: [{ kind: 'declareWar', target: b.id }],
     [b.id]: [{ kind: 'declareWar', target: a.id }],
