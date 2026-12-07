@@ -13,6 +13,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 import express, { type NextFunction, type Request, type Response } from 'express';
+import compression from 'compression';
 import { WebSocket, WebSocketServer } from 'ws';
 
 import { planAI } from '../src/game/ai';
@@ -117,6 +118,10 @@ interface Game {
   hostId: string;
   status: 'lobby' | 'playing' | 'over';
   createdAt: number;
+  /** Monotonic version for cheap state polling. */
+  rev?: number;
+  /** Last meaningful access; used to evict cold games from memory. */
+  lastActivityAt?: number;
   settings: {
     sizeId: string;
     aiCount: number;
@@ -180,26 +185,77 @@ function load() {
       // games from before the fixed turn order: make it once from the player list
       ensureTurnOrder(g.state);
     }
+    g.rev ??= 1;
+    g.lastActivityAt ??= g.createdAt;
     games.set(g.id, g);
   }
   console.log(`loaded ${users.size} users, ${games.size} games`);
 }
 
-function saveUsers() {
-  fs.writeFileSync(USERS_FILE, JSON.stringify([...users.values()]));
-  usersDirty = false;
+// Atomic async writes are serialized per file so a slower old snapshot can never
+// overwrite a newer one. The temp file lives beside its target for atomic rename.
+const writeQueues = new Map<string, Promise<void>>();
+function atomicWrite(file: string, data: string): Promise<void> {
+  const previous = writeQueues.get(file) ?? Promise.resolve();
+  const next = previous.catch(() => undefined).then(async () => {
+    const temp = file + '.' + process.pid + '.' + crypto.randomBytes(4).toString('hex') + '.tmp';
+    try {
+      await fs.promises.writeFile(temp, data, 'utf8');
+      await fs.promises.rename(temp, file);
+    } catch (error) {
+      await fs.promises.rm(temp, { force: true }).catch(() => undefined);
+      throw error;
+    }
+  });
+  writeQueues.set(file, next);
+  void next.finally(() => { if (writeQueues.get(file) === next) writeQueues.delete(file); }).catch((error) => console.error('save error', file, error));
+  return next;
 }
 
-// "last seen" changes on every request: keep it in memory, write at most once a minute
+// "last seen" changes on every request: keep it in memory, write at most once a minute.
 let usersDirty = false;
+let usersRevision = 0;
 function touch(u: User) {
   u.lastSeen = Date.now();
   usersDirty = true;
+  usersRevision++;
 }
-setInterval(() => usersDirty && saveUsers(), 60_000);
+async function saveUsers() {
+  const revision = usersRevision;
+  const snapshot = JSON.stringify([...users.values()]);
+  await atomicWrite(USERS_FILE, snapshot);
+  if (usersRevision === revision) usersDirty = false;
+}
+setInterval(() => { if (usersDirty) void saveUsers(); }, 60_000);
 
-function saveGame(g: Game) {
-  fs.writeFileSync(path.join(DATA_DIR, 'games', `${g.id}.json`), JSON.stringify(g));
+const gameSaveTimers = new Map<string, ReturnType<typeof setTimeout>>();
+function gameSnapshot(g: Game): string {
+  // Replay frames are transient, enormous and rebuilt by the next resolved round.
+  const { lastFrames: _lastFrames, memoryBefore: _memoryBefore, ...persisted } = g;
+  return JSON.stringify(persisted);
+}
+function writeGame(g: Game): Promise<void> {
+  return atomicWrite(path.join(DATA_DIR, 'games', g.id + '.json'), gameSnapshot(g));
+}
+function markGameChanged(g: Game) {
+  g.rev = (g.rev ?? 0) + 1;
+  g.lastActivityAt = Date.now();
+}
+function saveGame(g: Game): Promise<void> {
+  markGameChanged(g);
+  const timer = gameSaveTimers.get(g.id);
+  if (timer) clearTimeout(timer);
+  gameSaveTimers.delete(g.id);
+  return writeGame(g);
+}
+function scheduleSaveGame(g: Game) {
+  markGameChanged(g);
+  const timer = gameSaveTimers.get(g.id);
+  if (timer) clearTimeout(timer);
+  gameSaveTimers.set(g.id, setTimeout(() => {
+    gameSaveTimers.delete(g.id);
+    void writeGame(g);
+  }, 1000));
 }
 
 const newId = () => crypto.randomBytes(9).toString('base64url');
@@ -472,6 +528,7 @@ app.use((req, _res, next) => {
   req.url = stripBase(req.url);
   next();
 });
+app.use(compression());
 app.use(express.json({ limit: '1mb' }));
 app.use((req, res, next) => {
   res.setHeader('Access-Control-Allow-Origin', '*');
@@ -1317,8 +1374,14 @@ app.get('/api/games/:id/state', auth, (req, res) => {
   const pid = g ? pidOf(g, u.id) : undefined;
   if (!g || !pid) return bad(res, 'Oyun tapılmadı', 404);
   if (!g.state) return bad(res, 'Oyun hələ başlamayıb');
+  g.lastActivityAt = Date.now();
+  const requestedRev = req.query.rev === undefined ? undefined : Number(req.query.rev);
+  if (requestedRev !== undefined && Number.isFinite(requestedRev) && requestedRev === (g.rev ?? 1)) {
+    return void res.json({ unchanged: true, rev: g.rev ?? 1 });
+  }
   const sinceRound = Number(req.query.since ?? 0);
   res.json({
+    rev: g.rev ?? 1,
     me: pid,
     view: viewFor(g.state, pid, g.memory?.[pid]),
     status: g.status,
@@ -1331,7 +1394,7 @@ app.get('/api/games/:id/state', auth, (req, res) => {
     host: g.hostId === u.id,
     // replay of the last round, only if the client hasn't seen it yet
     replay:
-      g.lastFrames && g.lastRound && g.lastRound >= sinceRound
+      g.lastFrames && g.lastRound && g.lastRound > sinceRound
         ? { round: g.lastRound, frames: compactFrames(g.lastFrames, pid, g.memoryBefore?.[pid]), before: viewFor(g.lastFrames[0].state, pid, g.memoryBefore?.[pid]) }
         : undefined,
   });
@@ -1387,7 +1450,7 @@ app.post('/api/games/:id/orders/draft', auth, (req, res) => {
   const orders = Array.isArray(req.body?.orders) ? (req.body.orders as Order[]).slice(0, 300) : [];
   g.drafts ??= {};
   g.drafts[pid] = orders;
-  saveGame(g);
+  scheduleSaveGame(g);
   res.json({ ok: true, round: g.state.round });
 });
 
