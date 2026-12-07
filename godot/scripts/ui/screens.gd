@@ -410,7 +410,7 @@ static func game_statistics(state: Dictionary) -> Control:
 					var earned := int(st.get("earned", {}).get(key, 0))
 					var spent := int(st.get("spent", {}).get(key, 0))
 					var label := {"food": I18n.t("Ət"), "wood": I18n.t("Taxta"), "stone": I18n.t("Daş"), "gold": I18n.t("Qızıl")}[key]
-					var top := earned == max_earned[key] and earned > 0
+					var top := (earned == max_earned[key] and earned > 0) or (spent == max_spent[key] and spent > 0)
 					line.add_child(UiKit.label("%s +%d / -%d" % [label, earned, spent], 16, UiKit.GOLD if top else UiKit.TEXT, top))
 			list.add_child(card)
 	return tabs
