@@ -1114,41 +1114,82 @@ func _hud() -> void:
 	_skip = UiKit.button(I18n.t("Keç") + " ⏩", skip_replay)
 	_skip.visible = false
 	bottom.add_child(_skip)
-	# the dock, as on the phone: one panel along the bottom with what is selected, then the actions
+	# Desktop / landscape tablet: keep the map visible and split the bottom dock into
+	# a city-information panel on the left and compact actions on the right. Portrait stays unchanged.
+	var wide_layout := get_viewport_rect().size.x > get_viewport_rect().size.y
 	var dock := PanelContainer.new()
-	var dk := UiKit.box(Color("0f1430"), 0)
-	dk.border_color = UiKit.GOLD
-	dk.border_width_top = 2
-	dk.border_width_left = 2
-	dk.border_width_right = 2
-	dk.corner_radius_top_left = 18
-	dk.corner_radius_top_right = 18
-	dk.content_margin_left = 22
-	dk.content_margin_right = 22
-	dk.content_margin_top = 16
-	dk.content_margin_bottom = 12
-	dock.add_theme_stylebox_override("panel", dk)
+	if wide_layout:
+		dock.add_theme_stylebox_override("panel", StyleBoxEmpty.new())
+	else:
+		var dk := UiKit.box(Color("0f1430"), 0)
+		dk.border_color = UiKit.GOLD
+		dk.border_width_top = 2
+		dk.border_width_left = 2
+		dk.border_width_right = 2
+		dk.corner_radius_top_left = 18
+		dk.corner_radius_top_right = 18
+		dk.content_margin_left = 22
+		dk.content_margin_right = 22
+		dk.content_margin_top = 16
+		dk.content_margin_bottom = 12
+		dock.add_theme_stylebox_override("panel", dk)
 	bottom.add_child(dock)
-	# the panel's frame as in the mock-up: a gold rim, a thin inner line, small diamonds at the top corners
-	dock.draw.connect(func():
-		var w := dock.size.x
-		var hh := dock.size.y
-		var inner := Rect2(Vector2(7, 7), Vector2(w - 14, hh - 7))
-		dock.draw_rect(inner, Color(UiKit.GOLD, 0.28), false, 1.0)
-		for side in [1.0, -1.0]:
-			var x0 := 4.0 if side > 0 else w - 4.0
-			var tip := Vector2(x0 + side * 46.0, 8.0)
-			dock.draw_colored_polygon(PackedVector2Array([tip + Vector2(0, -3), tip + Vector2(4, 0), tip + Vector2(0, 3), tip + Vector2(-4, 0)]), UiKit.GOLD))
-	var dv := VBoxContainer.new()
-	dv.add_theme_constant_override("separation", 6)
-	dock.add_child(dv)
+	if not wide_layout:
+		# The original full-width gold frame is retained for phone portrait.
+		dock.draw.connect(func():
+			var w := dock.size.x
+			var hh := dock.size.y
+			var inner := Rect2(Vector2(7, 7), Vector2(w - 14, hh - 7))
+			dock.draw_rect(inner, Color(UiKit.GOLD, 0.28), false, 1.0)
+			for side in [1.0, -1.0]:
+				var x0 := 4.0 if side > 0 else w - 4.0
+				var tip := Vector2(x0 + side * 46.0, 8.0)
+				dock.draw_colored_polygon(PackedVector2Array([tip + Vector2(0, -3), tip + Vector2(4, 0), tip + Vector2(0, 3), tip + Vector2(-4, 0)]), UiKit.GOLD))
+	var dv: BoxContainer
+	var content_host: VBoxContainer
+	var action_host: Control
+	if wide_layout:
+		dv = HBoxContainer.new()
+		dv.add_theme_constant_override("separation", 12)
+		dock.add_child(dv)
+		var info_panel := PanelContainer.new()
+		var info_style := UiKit.box(Color("0f1430"), 18, UiKit.GOLD)
+		info_style.set_border_width_all(2)
+		info_style.content_margin_left = 16
+		info_style.content_margin_right = 16
+		info_style.content_margin_top = 8
+		info_style.content_margin_bottom = 8
+		info_panel.add_theme_stylebox_override("panel", info_style)
+		info_panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		dv.add_child(info_panel)
+		content_host = VBoxContainer.new()
+		content_host.add_theme_constant_override("separation", 3)
+		info_panel.add_child(content_host)
+		var actions_panel := PanelContainer.new()
+		var actions_style := UiKit.box(Color("0f1430"), 18, UiKit.GOLD)
+		actions_style.set_border_width_all(2)
+		actions_style.content_margin_left = 10
+		actions_style.content_margin_right = 10
+		actions_style.content_margin_top = 4
+		actions_style.content_margin_bottom = 4
+		actions_panel.add_theme_stylebox_override("panel", actions_style)
+		actions_panel.custom_minimum_size.x = 560
+		dv.add_child(actions_panel)
+		action_host = actions_panel
+	else:
+		dv = VBoxContainer.new()
+		dv.add_theme_constant_override("separation", 6)
+		dock.add_child(dv)
+		content_host = dv
+		action_host = dv
 	_hint = UiKit.label(I18n.t("Vahidə və ya şəhərə toxun. Xəritəni barmaqla sürüşdür."), 17, UiKit.DIM)
-	dv.add_child(_hint)
+	content_host.add_child(_hint)
 	_sheet = PanelContainer.new()
 	_sheet.add_theme_stylebox_override("panel", StyleBoxEmpty.new())
 	_sheet.visible = false
 	_sheet.mouse_filter = Control.MOUSE_FILTER_STOP
-	dv.add_child(_sheet)
+	_sheet.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	content_host.add_child(_sheet)
 	var sc := ScrollContainer.new()
 	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	_sheet.add_child(sc)
@@ -1157,12 +1198,11 @@ func _hud() -> void:
 	_sheet_body.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
 	sc.add_child(_sheet_body)
 
-	# ---- the action row (game-screen mock-up): research, diplomacy and undo as round gold-rimmed
-	# buttons, the army / villager / ship limits, and the gold "end turn" ----
+	# ---- actions: research, diplomacy, undo and the gold end-turn button ----
 	var row := HBoxContainer.new()
-	row.alignment = BoxContainer.ALIGNMENT_CENTER
+	row.alignment = BoxContainer.ALIGNMENT_END if wide_layout else BoxContainer.ALIGNMENT_CENTER
 	row.add_theme_constant_override("separation", 4)
-	dv.add_child(row)
+	action_host.add_child(row)
 	_btn_tech = _ring_btn("b_book", I18n.t("Araşdırma"), func(): open_screen("research"))
 	_btn_dip = _ring_btn("b_scroll", I18n.t("Diplomatiya"), func(): open_screen("diplomacy"))
 	_btn_undo = _ring_btn("g-undo", I18n.t("Geri"), undo)
@@ -1851,7 +1891,8 @@ func _refresh_sheet() -> void:
 	var sc: ScrollContainer = _sheet.get_child(0)
 	var vp := get_viewport().get_visible_rect().size
 	var wide := vp.x > vp.y
-	var most := minf(vp.y * 0.22, 190.0) if wide else vp.y * 0.36
+	# Keep the desktop/landscape city sheet shallow so the map remains the primary surface.
+	var most := minf(vp.y * 0.14, 128.0) if wide else vp.y * 0.36
 	sc.scroll_vertical = 0
 	await get_tree().process_frame
 	if is_instance_valid(content) and content.get_parent() == _sheet_body:
