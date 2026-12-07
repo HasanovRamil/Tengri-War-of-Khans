@@ -329,7 +329,7 @@ function ensurePlayerStats(p: Player): void {
 }
 
 function spendResources(p: Player, cost: Partial<Resources>): void {
-  spendResources(p, cost);
+  pay(p.resources, cost);
   ensurePlayerStats(p);
   for (const key of ['food', 'wood', 'stone', 'gold'] as const) p.stats!.spent[key] += cost[key] ?? 0;
 }
