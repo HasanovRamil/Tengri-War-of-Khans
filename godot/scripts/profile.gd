@@ -4,6 +4,18 @@ extends Control
 
 static var return_to_scene := "home"
 
+## Compact avatar used by friends and other social lists.
+static func avatar(player_name: String, size: int = 52) -> Control:
+	var panel := PanelContainer.new()
+	panel.custom_minimum_size = Vector2(size, size)
+	panel.add_theme_stylebox_override("panel", UiKit.box(UiKit.PANEL2, maxi(8, floori(float(size) / 2.0)), UiKit.GOLD))
+	var initial := UiKit.title(player_name.substr(0, 1).to_upper() if player_name != "" else "?", maxi(18, roundi(float(size) * 0.48)), UiKit.GOLD)
+	initial.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	initial.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	panel.add_child(initial)
+	return panel
+
+
 var me := {}
 var error := ""
 var deleting := false

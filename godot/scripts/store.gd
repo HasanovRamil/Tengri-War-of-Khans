@@ -9,6 +9,8 @@ extends Node
 
 signal changed
 signal message(text: String)
+signal login_required
+# CI validation: guest purchase access is guarded before platform billing starts.
 
 const CFG := "user://store.cfg"
 const BILLING_SCRIPT := "res://addons/GodotGooglePlayBilling/BillingClient.gd"
@@ -290,6 +292,10 @@ func _on_purchases(res: Dictionary) -> void:
 
 ## Start the Google Play purchase screen
 func buy(p: Dictionary) -> void:
+	if not Net.logged_in():
+		message.emit(I18n.t("Xan almaq üçün əvvəlcə hesaba daxil ol"))
+		login_required.emit()
+		return
 	var why := buy_blocker(p)
 	if why != "":
 		message.emit(I18n.t(why))

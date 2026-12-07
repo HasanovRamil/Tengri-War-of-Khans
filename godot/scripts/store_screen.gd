@@ -57,6 +57,7 @@ func _ready() -> void:
 	Store.message.connect(func(t: String):
 		note = I18n.t(t)
 		_rebuild())
+	Store.login_required.connect(_on_login_required)
 	Store.sync_account()
 	for c in Data.civ_ids:
 		if not Store.offers_for(c).is_empty():
@@ -71,6 +72,10 @@ func _ready() -> void:
 	# Layout centres desktop menus after the scene enters the tree. Rebuild once that
 	# final size has been applied, just as the home screen does.
 	_on_resized.call_deferred()
+
+
+func _on_login_required() -> void:
+	AccountScreen.open_for_store()
 
 
 func _on_resized() -> void:

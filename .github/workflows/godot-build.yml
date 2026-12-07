@@ -1,4 +1,5 @@
 name: Godot build (Android APK/AAB, Windows, Web)
+# CI trigger refresh: validate the complete store sign-in change on this branch.
 
 # Runs on every push that touches the Godot client (including generated conformance fixtures).
 # CI rerun after war-grace conformance fixture regeneration.

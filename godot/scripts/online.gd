@@ -111,7 +111,7 @@ func _build() -> void:
 		body.add_child(lock)
 
 	# Open lobby and private room join
-	var access := HBoxContainer.new() if wide else VBoxContainer.new()
+	var access: BoxContainer = HBoxContainer.new() if wide else VBoxContainer.new()
 	access.add_theme_constant_override("separation", 12)
 	body.add_child(access)
 	var open_card := _section_card("🌍  " + I18n.t("Açıq oyunlar"))
