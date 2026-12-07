@@ -947,7 +947,12 @@
     "Adsız oyun": "Untitled game",
     "Yeni onlayn oyun": "New online game",
     "Xəritəni və oyun qaydalarını seç. Növbəti addımda dövlətini və hökmdarını təyin edəcəksən.": "Choose the map and game rules. In the next step, you’ll select your civilization and ruler.",
-    "Açıq oyun sayı: {n}": "Open games: {n}"
+    "Açıq oyun sayı: {n}": "Open games: {n}",
+    "Dövlət axtar…": "Search civilizations…",
+    "Axtarışa uyğun dövlət tapılmadı.": "No civilizations match your search.",
+    "Seçilmiş hökmdar": "Selected ruler",
+    "Səviyyə {n}": "Level {n}",
+    "Amerika": "Americas"
   },
   "data": {
     "civs": {
