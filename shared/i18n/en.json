@@ -2418,5 +2418,32 @@
       "navy": "Sea",
       "state": "State"
     }
-  }
+  },
+  "Münasibətlər cədvəli": "Relations matrix",
+  "Müharibə": "War",
+  "Sülh": "Peace",
+  "İttifaq": "Alliance",
+  "Müharibə möhləti": "War grace",
+  "Elçilik açıqdır": "Embassy open",
+  "Cədvəldə iki xalq seç": "Select two peoples in the table",
+  "Möhlət: {n} tur": "Grace period: {n} turns",
+  "Qalib": "Winner",
+  "Məğlub": "Defeated",
+  "Ümumi": "Overview",
+  "Ordu": "Army",
+  "İqtisadiyyat": "Economy",
+  "Araşdırma": "Research",
+  "Tutulan şəhər": "Cities captured",
+  "Tikilən bina": "Buildings built",
+  "Çıxarılan əsgər": "Units trained",
+  "Öldürülən": "Enemies killed",
+  "İtirilən": "Units lost",
+  "Hələ əsgər çıxarılmayıb": "No units trained yet",
+  "Ət": "Food",
+  "Taxta": "Wood",
+  "Daş": "Stone",
+  "Qızıl": "Gold",
+  "Gözləyir": "Pending",
+  "Qəbul": "Accept",
+  "Dost": "Friend"
 }
