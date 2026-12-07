@@ -117,7 +117,7 @@ func _build() -> void:
 	var open_card := _section_card("🌍  " + I18n.t("Açıq oyunlar"))
 	open_card.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	var ov: VBoxContainer = open_card.get_meta("content")
-	ov.add_child(UiKit.label(I18n.t("{n} oyunçu gözləyir", {"n": open_games.size()}), 15, UiKit.DIM))
+	ov.add_child(UiKit.label(I18n.t("Açıq oyun sayı: {n}", {"n": open_games.size()}), 15, UiKit.DIM))
 	if open_games.is_empty():
 		ov.add_child(UiKit.label(I18n.t("İndi açıq oyun yoxdur — öz oyununu yarat və dostlarını dəvət et."), 16, UiKit.DIM))
 	else:
