@@ -2443,5 +2443,7 @@
   "Daş": "Taş",
   "Qızıl": "Altın",
   "Dövlət: {name}": "Devlet: {name}",
-  "Ən çox şəhər": "En fazla şehir"
+  "Ən çox şəhər": "En fazla şehir",
+  "{who} sülh/ittifaqı pozdu — müharibə {n} tur sonra başlayacaq.": "{who} barışı/ittifakı bozdu — savaş {n} tur sonra başlayacak.",
+  "{who} ilə müharibə {n} tur sonra başlayacaq.": "{who} ile savaş {n} tur sonra başlayacak."
 }
