@@ -311,9 +311,65 @@ export function resolveRound(prev: GameState, orders: Record<string, Order[]>, f
   }
   endOfRound(s, ev);
   for (const pl of s.players) updateExplored(s, pl.id);
+  recordRoundStats(prev, s, ev);
   s.lastEvents = ev;
   snap();
   return s;
+}
+
+function recordRoundStats(before: GameState, after: GameState, events: GameEvent[]): void {
+  const allUnits = (state: GameState) => {
+    const out = new Map<string, Unit>();
+    for (const u of Object.values(state.units)) {
+      out.set(u.id, u);
+      for (const c of u.cargo ?? []) out.set(c.id, c);
+    }
+    return out;
+  };
+  const oldUnits = allUnits(before), newUnits = allUnits(after);
+  const statsFor = (pid: string) => {
+    const p = after.players.find((x) => x.id === pid);
+    if (!p) return undefined;
+    p.stats ??= { earned: { food: 0, wood: 0, stone: 0, gold: 0 }, spent: { food: 0, wood: 0, stone: 0, gold: 0 }, trainedByType: {}, unitsTrained: 0, unitsKilled: 0, unitsLost: 0, buildingsBuilt: 0, citiesCaptured: 0, peakCities: 0, techsCount: 0 };
+    return p.stats;
+  };
+  const resourceKeys = ['food', 'wood', 'stone', 'gold'] as const;
+  for (const p of after.players) {
+    const stats = statsFor(p.id)!;
+    const old = before.players.find((x) => x.id === p.id);
+    if (old) for (const key of resourceKeys) {
+      const delta = p.resources[key] - old.resources[key];
+      if (delta > 0) stats.earned[key] += delta;
+      else if (delta < 0) stats.spent[key] += -delta;
+    }
+    const cityCount = Object.values(after.cities).filter((c) => c.owner === p.id).length;
+    stats.peakCities = Math.max(stats.peakCities, cityCount);
+    stats.techsCount = p.techs.length;
+  }
+  for (const [id, unit] of oldUnits) {
+    if (!newUnits.has(id) && unit.type !== 'king' && unit.type !== 'commander') {
+      const stats = statsFor(unit.owner);
+      if (stats) stats.unitsLost++;
+    }
+  }
+  for (const event of events) {
+    if (event.kind === 'train') {
+      const unit = newUnits.get(event.unitId);
+      if (unit) {
+        const stats = statsFor(event.playerId)!;
+        stats.unitsTrained++;
+        stats.trainedByType[unit.type] = (stats.trainedByType[unit.type] ?? 0) + 1;
+      }
+    } else if (event.kind === 'attack') {
+      const target = oldUnits.get(event.targetId);
+      if (event.killed && target && target.type !== 'king' && target.type !== 'commander') statsFor(event.playerId)!.unitsKilled++;
+      if (event.attackerDied && target && target.type !== 'king' && target.type !== 'commander') statsFor(target.owner)!.unitsKilled++;
+    } else if (event.kind === 'capture') {
+      statsFor(event.playerId)!.citiesCaptured++;
+    } else if (event.kind === 'build' || event.kind === 'upgrade') {
+      statsFor(event.playerId)!.buildingsBuilt++;
+    }
+  }
 }
 
 /**
