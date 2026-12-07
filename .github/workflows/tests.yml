@@ -108,6 +108,8 @@ jobs:
             echo "Running ${scene}"
             timeout 240 xvfb-run -a $GODOT --path godot --rendering-driver opengl3 "res://tests/${scene}.tscn"
           done
+          echo "Running game_shots in 1280x800 landscape"
+          SHOT_W=1280 SHOT_H=800 timeout 240 xvfb-run -a $GODOT --path godot --rendering-driver opengl3 res://tests/game_shots.tscn
 
       - name: Upload Godot visual review screenshots
         if: always()
