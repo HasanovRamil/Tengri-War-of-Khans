@@ -534,7 +534,7 @@ static func game_statistics(state: Dictionary) -> Control:
 					[I18n.t("İtirilən"), int(st.get("unitsLost", 0)), max_values.lost],
 				]
 				for item in army:
-					var top := int(item[1]) == int(item[2]) and int(item[2]) > 0
+					var top: bool = int(item[1]) == int(item[2]) and int(item[2]) > 0
 					line.add_child(UiKit.label("%s: %d" % [item[0], item[1]], 16, UiKit.GOLD if top else UiKit.TEXT, top))
 				var types: Dictionary = st.get("trainedByType", {})
 				var breakdown := PackedStringArray()
