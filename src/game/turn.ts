@@ -58,7 +58,7 @@ import {COMMANDER_LEVEL,
   unitStats,
   unitsOf,
   updateExplored, cityBarracksLevel, unitBarracksLevel, freeBarracks } from './rules';
-import { dropFromOrder, isBot } from './order';
+import { dropFromOrder, ensureTurnOrder, isBot } from './order';
 import type { City, GameEvent, GameState, Order, Player, ResourceKind, Tile, Unit } from './types';
 
 
@@ -121,6 +121,8 @@ export function resolveRound(prev: GameState, orders: Record<string, Order[]>, f
     });
   };
 
+  // Preserve the drawn order for UI/old-save compatibility only; resolution ignores it.
+  ensureTurnOrder(s);
   refloatShips(s);
   for (const u of Object.values(s.units)) {
     for (const x of [u, ...(u.cargo ?? [])]) {

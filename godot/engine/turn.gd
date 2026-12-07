@@ -18,6 +18,8 @@ static func resolve_round(prev: Dictionary, orders: Dictionary, frames = null) -
 		if frames == null:
 			return
 		frames.append({"state": s.duplicate(true), "events": ev.size()})
+	# Preserve turnOrder metadata for UI/old saves; it never controls resolution.
+	TurnOrder.ensure(s)
 	refloat_ships(s)
 	for id in s.units:
 		var u: Dictionary = s.units[id]
