@@ -59,7 +59,7 @@ import {COMMANDER_LEVEL,
   unitsOf,
   updateExplored, cityBarracksLevel, unitBarracksLevel, freeBarracks } from './rules';
 import { dropFromOrder, ensureTurnOrder, isBot, turnOrder } from './order';
-import type { City, GameEvent, GameState, Order, Player, ResourceKind, Tile, Unit } from './types';
+import type { City, GameEvent, GameState, Order, Player, ResourceKind, Resources, Tile, Unit } from './types';
 
 
 const _CITY_PREFIXES = ['Yeni ', 'Şərqi ', 'Qərbi ', 'Yuxarı ', 'Aşağı ', 'Böyük ', 'Kiçik ', 'Qala '];
@@ -804,6 +804,8 @@ function applyOrderInner(s: GameState, p: Player, o: Order, ev: GameEvent[]): vo
       const cost = techCost(ALL_TECHS[o.techId], citiesOf(s, p.id).length, p.civId, p.techs);
       if (p.resources.gold < cost) return fail(ev, p, 'Qızıl çatmır');
       p.resources.gold -= cost;
+      ensurePlayerStats(p);
+      p.stats!.spent.gold += cost;
       p.techs.push(o.techId);
       ev.push({ kind: 'research', playerId: p.id, techId: o.techId });
       return;
