@@ -31,6 +31,7 @@ var busy := false
 var error := ""
 var _body: VBoxContainer
 var _bottom: VBoxContainer
+var _active_group: VBoxContainer
 
 
 func _ready() -> void:
@@ -174,6 +175,15 @@ func _build() -> void:
 	_bottom = VBoxContainer.new()
 	_bottom.add_theme_constant_override("separation", 8)
 	v.add_child(_bottom)
+	if mode == "create" and step == 0:
+		var intro := PanelContainer.new()
+		intro.add_theme_stylebox_override("panel", UiKit.box(Color("151d3a"), 15, UiKit.GOLD))
+		var iv := VBoxContainer.new()
+		iv.add_theme_constant_override("separation", 3)
+		intro.add_child(iv)
+		iv.add_child(UiKit.title("⚔  " + I18n.t("Yeni onlayn oyun"), 24, UiKit.GOLD))
+		iv.add_child(UiKit.label(I18n.t("Xəritəni və oyun qaydalarını seç. Növbəti addımda dövlətini və hökmdarını təyin edəcəksən."), 15, UiKit.DIM))
+		_body.add_child(intro)
 	if step == 0:
 		_settings()
 	else:
@@ -191,7 +201,18 @@ func _back() -> void:
 
 
 func _section(text: String) -> void:
-	_body.add_child(UiKit.title(text, 26, UiKit.TEXT))
+	var card := PanelContainer.new()
+	card.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	card.add_theme_stylebox_override("panel", UiKit.box(Color("171f3c"), 15, UiKit.LINE))
+	var margin := MarginContainer.new()
+	for edge in ["left", "right", "top", "bottom"]:
+		margin.add_theme_constant_override("margin_" + edge, 12)
+	card.add_child(margin)
+	_active_group = VBoxContainer.new()
+	_active_group.add_theme_constant_override("separation", 9)
+	margin.add_child(_active_group)
+	_active_group.add_child(UiKit.title(text, 23, UiKit.TEXT))
+	_body.add_child(card)
 
 
 func _pills(items: Array, current, cb: Callable) -> void:
@@ -201,14 +222,22 @@ func _pills(items: Array, current, cb: Callable) -> void:
 	f.mouse_filter = Control.MOUSE_FILTER_PASS
 	for it in items:
 		var b := UiKit.button(it[1], func(): cb.call(it[0]); _build(), "main" if it[0] == current else "second")
-		b.custom_minimum_size = Vector2(64, 56)
+		b.custom_minimum_size = Vector2(76, 52)
 		b.mouse_filter = Control.MOUSE_FILTER_PASS
 		f.add_child(b)
-	_body.add_child(f)
+	if _active_group != null:
+		_active_group.add_child(f)
+	else:
+		_body.add_child(f)
 
 
 func _note(text: String) -> void:
-	_body.add_child(UiKit.label(text, 19, UiKit.DIM))
+	var note := UiKit.label(text, 16, UiKit.DIM)
+	note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	if _active_group != null:
+		_active_group.add_child(note)
+	else:
+		_body.add_child(note)
 
 
 func _settings() -> void:
@@ -660,7 +689,10 @@ func _online_settings() -> void:
 		b.custom_minimum_size = Vector2(64, 56)
 		b.mouse_filter = Control.MOUSE_FILTER_PASS
 		f.add_child(b)
-	_body.add_child(f)
+	if _active_group != null:
+		_active_group.add_child(f)
+	else:
+		_body.add_child(f)
 	if _team_ok(team_size):
 		var k := ceili(float(humans) / team_size)
 		_note(I18n.t("{k} ittifaq, hər biri {n} nəfər. Gözləmə otağında hər kəs istədiyi ittifaqa keçir, qalanları oyun təsadüfi bölür. Sonda qalan ittifaq birlikdə qalib olur.", {"k": k, "n": team_size}) if k > 1 else I18n.t("Hamınız bir ittifaqsınız: birlikdə kompüterə qarşı."))
