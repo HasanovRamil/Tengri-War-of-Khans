@@ -130,7 +130,7 @@ static func diplomacy(g) -> Control:
 	var me := Rules.player(s, g.ME)
 	var parts := sheet(g, I18n.t("Diplomatiya"))
 	var body: VBoxContainer = parts[1]
-	var can_talk := s.get("teamMode", false) or Data.has_tech(me.techs, me.civId, "embassy")
+	var can_talk: bool = bool(s.get("teamMode", false)) or Data.has_tech(me.techs, me.civId, "embassy")
 	var can_ally := Data.has_tech(me.techs, me.civId, "covenant")
 	if not can_talk:
 		body.add_child(UiKit.label(I18n.t('Təklif göndərmək üçün "{tech}" araşdırması lazımdır', {"tech": "@tech_civ:" + me.civId + ":embassy"}), 20, UiKit.GOLD))
