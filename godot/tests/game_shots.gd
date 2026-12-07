@@ -1,13 +1,20 @@
 extends Node
 ## Plays the real game screen through its own panel and buttons and saves screenshots:
 ## xvfb-run -a godot --path godot --rendering-driver opengl3 res://tests/game_shots.tscn
-const OUT := "/tmp/godot_game/"
+var OUT := "/tmp/godot_game/"
 var g: Node
 
 
 func _ready() -> void:
+	var shot_w := OS.get_environment("SHOT_W")
+	var shot_h := OS.get_environment("SHOT_H")
+	var wide := shot_w != "" and shot_h != ""
+	if wide:
+		OUT = "/tmp/godot_game_wide/"
+		get_window().size = Vector2i(int(shot_w), int(shot_h))
+	else:
+		get_window().size = Vector2i(540, 1170)
 	DirAccess.make_dir_recursive_absolute(OUT)
-	get_window().size = Vector2i(540, 1170)
 	g = load("res://scenes/game.tscn").instantiate()
 	add_child(g)
 	await _frames(20)
@@ -130,8 +137,13 @@ func _frames(n: int) -> void:
 
 func _shot(name: String) -> void:
 	await RenderingServer.frame_post_draw
-	get_viewport().get_texture().get_image().save_png(OUT + name + ".png")
-	print("shot ", name)
+	var path := OUT + name + ".png"
+	var err := get_viewport().get_texture().get_image().save_png(path)
+	if err != OK:
+		push_error("Could not save visual review screenshot: %s (error %d)" % [path, err])
+		get_tree().quit(1)
+		return
+	print("shot ", path)
 
 
 func _find_tabs(node: Node) -> TabContainer:
