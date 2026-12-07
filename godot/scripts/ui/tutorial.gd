@@ -241,7 +241,7 @@ func _show() -> void:
 		"academy_army":
 			_say(I18n.t("ORDU — qoşun növləri"), I18n.t("Şəhər panelində açıq olan qoşunları görəcəksən: piyada, nizəçi, oxçu, süvari, uzaqmənzilli və mühasirə dəstələri, həmçinin xalqına məxsus xüsusi birliklər. Hər birinin qiymətini və göstəricilərini yoxla. Bəzi qoşunlar yüksək səviyyəli qışla və araşdırma tələb edir."))
 		"academy_commander":
-			_say(I18n.t("SƏRKƏRDƏ — necə əldə edilir"), I18n.t("Sərkərdə adi əsgər kimi düymədən hazırlan mır. Şəhər 4-cü səviyyəyə çatanda oyun onu avtomatik verir. Sərkərdəni ordunun yanında saxla, hərəkət və döyüş imkanlarından düzgün istifadə et; sərkərdə itirilərsə yenidən dirilmir."))
+			_say(I18n.t("SƏRKƏRDƏ — necə əldə edilir"), I18n.t("Sərkərdə adi əsgər kimi düymədən hazırlanmır. Şəhər 4-cü səviyyəyə çatanda oyun onu avtomatik verir. Sərkərdəni ordunun yanında saxla, hərəkət və döyüş imkanlarından düzgün istifadə et; sərkərdə itirilərsə yenidən dirilmir."))
 		"academy_technology":
 			_say(I18n.t("TEXNOLOGİYA — inkişaf ağacı"), I18n.t("Araşdırma ekranını açaraq mövcud texnologiyalara bax. İqtisadiyyat və torpaq, atçılıq, meşəçilik, mədənçilik, donanma və dövlət istiqamətləri fərqli üstünlüklər açır. Texnologiyalar yeni binaları, qoşunları, qışla səviyyələrini və diplomatik imkanları aça bilər."))
 		"academy_movement":
