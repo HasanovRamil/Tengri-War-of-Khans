@@ -315,6 +315,7 @@ export type Order =
   | { kind: 'demolish'; x: number; y: number };
 
 export type GameEvent =
+  | { kind: 'movementBoundary'; playerId: string; boundary: 'start' | 'end' }
   | { kind: 'phase'; playerId: string; text: string }
   | { kind: 'move'; playerId: string; unitId: string; from: [number, number]; to: [number, number] }
   | {
