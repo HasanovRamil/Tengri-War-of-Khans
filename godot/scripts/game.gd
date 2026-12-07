@@ -694,11 +694,7 @@ func _game_over() -> void:
 	if w != null:
 		var wp := Rules.player(state, w)
 		body.add_child(UiKit.label(I18n.t("Oyun bitdi: {p} qalib gəldi", {"p": I18n.player_name(wp)}), 26, UiKit.GOLD, true))
-	var rank: Array = state.players.duplicate()
-	JS.stable_sort(rank, func(a, b): return Rules.score(state, b.id) - Rules.score(state, a.id))
-	for i in rank.size():
-		var p: Dictionary = rank[i]
-		body.add_child(UiKit.label("%d. %s – %d" % [i + 1, I18n.player_name(p), Rules.score(state, p.id) if p.alive else 0], 22, Color(p.color).lightened(0.3)))
+	body.add_child(Screens.game_statistics(state))
 	body.add_child(UiKit.button(I18n.t("Ana ekran"), func(): App.go("home"), "main"))
 	_screen = parts[0]
 	_screen_kind = "over"
