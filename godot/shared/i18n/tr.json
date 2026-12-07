@@ -903,7 +903,22 @@
     "Uyğun mövqedə olan qoşunla düşmən kəndlisinə hücum edə, binanı yandıra və ya dağıda bilərsən. Basqın hədəfləri qoşunun mövqeyindən, məsafədən və binanın xüsusiyyətindən asılıdır. Bu əmrləri verməzdən əvvəl nəticəni və geri çəkilmə yolunu düşün.": "Uygun konumdaki bir birlikle düşman köylüsüne saldırabilir, binayı yakabilir veya yıkabilirsiniz. Baskın hedefleri birliğinizin konumuna, menziline ve binanın özelliklerine bağlıdır. Bu emirleri vermeden önce sonuçları ve geri çekilme yolunu düşünün.",
     "QƏLƏBƏ — oyunun sonu": "ZAFER — oyunun sonu",
     "Qələbə şərti seçilmiş oyun rejimindən asılıdır: xal hədəfi və ya fəth. Xal, şəhər, texnologiya, ordu və iqtisadiyyat göstəricilərini statistika ekranından izlə. Eyni vaxtlı əmrlərdə hamı planını verir, tur həll olunanda nəticələr birlikdə tətbiq edilir.": "Zafer koşulu seçilen moda bağlıdır: hedef puana ulaşmak veya rakiplerinizi fethetmek. Puan, şehir, teknoloji, ordu ve ekonomi değerlerini istatistik ekranından takip edin. Eşzamanlı emirlerde herkes planını gönderir ve tur çözümlendiğinde tüm sonuçlar birlikte uygulanır.",
-    "Afərin! Təlimin əsas mərhələsini bitirdin. Bu Akademiya oyundakı iqtisadiyyat, tikinti, ordu, texnologiya, döyüş, diplomatiya və qələbə sistemlərini izah edir. İstənilən mövzunu yenidən oxumaq üçün Təlimi yenidən aç. Uğurlar!": "Tebrikler! Ana eğitimi tamamladınız. Bu Akademi oyunun ekonomi, inşaat, ordu, teknoloji, savaş, diplomasi ve zafer sistemlerini açıklar. Bir konuyu yeniden incelemek istediğinizde Eğitimi tekrar açın. Başarılar!"
+    "Afərin! Təlimin əsas mərhələsini bitirdin. Bu Akademiya oyundakı iqtisadiyyat, tikinti, ordu, texnologiya, döyüş, diplomatiya və qələbə sistemlərini izah edir. İstənilən mövzunu yenidən oxumaq üçün Təlimi yenidən aç. Uğurlar!": "Tebrikler! Ana eğitimi tamamladınız. Bu Akademi oyunun ekonomi, inşaat, ordu, teknoloji, savaş, diplomasi ve zafer sistemlerini açıklar. Bir konuyu yeniden incelemek istediğinizde Eğitimi tekrar açın. Başarılar!",
+    "Odunçu tikmək üçün uyğun boş xana və ya kifayət qədər taxta yoxdur.": "Kereste kampı kurmak için uygun boş kare veya yeterli odun yok.",
+    "TƏCRÜBƏ 1/5 — Odunçu tik": "UYGULAMA 1/5 — Kereste kampı kur",
+    "Qızıl halqalı xanaya toxun və Odunçu binasını seç. Tikinti əmrini verdikdə bu dərs tamamlanacaq.": "Altın halkayla işaretli kareye dokun ve Kereste Kampı'nı seç. İnşa emrini verdiğinizde bu ders tamamlanır.",
+    "İşləməyən odunçu və ya boş kəndli yoxdur.": "Boşta bir kereste kampı veya müsait köylü yok.",
+    "TƏCRÜBƏ 2/5 — Kəndlini odunçuya göndər": "UYGULAMA 2/5 — Kereste kampına köylü ata",
+    "Odunçu binasını seç və Kəndli göndər düyməsinə bas.": "Kereste Kampı'nı seç ve Köylü Ata düğmesine bas.",
+    "Təkmilləşdirilə bilən odunçu yoxdur.": "Geliştirilebilecek bir kereste kampı yok.",
+    "TƏCRÜBƏ 3/5 — Odunçunu təkmilləşdir": "UYGULAMA 3/5 — Kereste kampını geliştir",
+    "Odunçu binasını seç və Yüksəlt düyməsinə bas.": "Kereste Kampı'nı seç ve Yükselt düğmesine bas.",
+    "Paytaxtda qışla tikmək üçün uyğun xana və resurs yoxdur.": "Başkentte kışla kurmak için uygun kare veya yeterli kaynak yok.",
+    "TƏCRÜBƏ 4/5 — Qışla tik": "UYGULAMA 4/5 — Kışla kur",
+    "Paytaxtın üzərindəki qızıl halqalı xanaya toxun və Qışla seç.": "Başkentinizdeki altın halkalı kareye dokun ve Kışla'yı seç.",
+    "Hazırda hazırlana bilən əsgər yoxdur. Qışla və uyğun resurs/texnologiya tələb oluna bilər.": "Şu anda eğitilebilecek asker yok. Kışla, kaynak veya gerekli teknoloji gerekebilir.",
+    "TƏCRÜBƏ 5/5 — Əsgər hazırla": "UYGULAMA 5/5 — Birlik eğit",
+    "Paytaxtı seç və açıq olan qoşun növlərindən birini hazırla.": "Başkenti seç ve mevcut birlik türlerinden birini eğit."
   },
   "data": {
     "civs": {
