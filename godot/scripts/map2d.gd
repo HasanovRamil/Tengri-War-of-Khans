@@ -100,7 +100,8 @@ func _ready() -> void:
 func load_data(d: Dictionary) -> void:
 	data = d
 	var size_changed := grid == null or grid.width != int(d.width) or grid.height != int(d.height)
-	grid = TileGrid.new(int(d.width), int(d.height))
+	if size_changed:
+		grid = TileGrid.new(int(d.width), int(d.height))
 	tiles.resize(grid.width * grid.height)
 	for t in d.tiles:
 		tiles[grid.index(Vector2i(int(t.x), int(t.y)))] = t
@@ -109,7 +110,7 @@ func load_data(d: Dictionary) -> void:
 		players[p.id] = p
 	cities.clear()
 	for c in d.get("cities", []):
-		cities["%d,%d" % [int(c.x), int(c.y)]] = c
+		cities[Vector2i(int(c.x), int(c.y))] = c
 	linked = _capital_links()
 	if size_changed:
 		_order = []
@@ -175,7 +176,7 @@ func _capital_links() -> Dictionary:
 		while qi < q.size():
 			var c := q[qi]
 			qi += 1
-			var here = cities.get("%d,%d" % [c.x, c.y])
+			var here = cities.get(c)
 			if here != null and here.id != cap.id:
 				out[here.id] = true
 			for n in grid.neighbors(c):
@@ -233,21 +234,30 @@ func _draw() -> void:
 	var r := world_rect()
 	draw_rect(r.grow(TW * 40), SEA)
 	var visible := _visible_tile_bounds()
-	for i in _order:
-		var t: Dictionary = tiles[i]
-		if _in_visible_bounds(t, visible):
-			_cell(t)
-	# bridges after the ground, so a span that reaches onto both banks is not cut by the bank in front
-	for i in _order:
+	if visible.size.x <= 0 or visible.size.y <= 0:
+		return
+	# Visit only visible cells, in the same x+y diagonal order as the full-map
+	# render order. Reuse this compact index list for each visual pass.
+	var lo := visible.position
+	var hi := visible.end - Vector2i.ONE
+	var visible_indices := PackedInt32Array()
+	for diagonal in range(lo.x + lo.y, hi.x + hi.y + 1):
+		for x in range(maxi(lo.x, diagonal - hi.y), mini(hi.x, diagonal - lo.y) + 1):
+			var y := diagonal - x
+			visible_indices.append(grid.index(Vector2i(x, y)))
+	for i in visible_indices:
+		_cell(tiles[i])
+	# Bridges are drawn after the ground so spans onto both banks remain visible.
+	for i in visible_indices:
 		var bt: Dictionary = tiles[i]
-		if _in_visible_bounds(bt, visible) and bt.get("road", false) and bt.terrain == "water":
+		if bt.get("road", false) and bt.terrain == "water":
 			_bridge(Vector2i(int(bt.x), int(bt.y)))
-	for t in tiles:
-		if _in_visible_bounds(t, visible):
-			_borders(t)
-	for t in tiles:
-		if _in_visible_bounds(t, visible) and t.get("intel", false) and t.terrain != "fog":
-			_eye(to_px(Vector2i(int(t.x), int(t.y))))
+	for i in visible_indices:
+		_borders(tiles[i])
+	for i in visible_indices:
+		var tile: Dictionary = tiles[i]
+		if tile.get("intel", false) and tile.terrain != "fog":
+			_eye(to_px(Vector2i(int(tile.x), int(tile.y))))
 
 
 func _cell(t: Dictionary) -> void:
@@ -268,7 +278,7 @@ func _cell(t: Dictionary) -> void:
 			draw_circle(m, 3.0, Color("c7a46d"))
 	if t.get("dim", false):
 		draw_colored_polygon(diamond(p), Color(0.078, 0.059, 0.039, 0.28))
-	var city = cities.get("%d,%d" % [c.x, c.y])
+	var city = cities.get(c)
 	if city != null:
 		_town(city, p)
 	else:

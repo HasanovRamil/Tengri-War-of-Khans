@@ -14,10 +14,30 @@ static func clone(s: Dictionary) -> Dictionary:
 static func resolve_round(prev: Dictionary, orders: Dictionary, frames = null) -> Dictionary:
 	var s := clone(prev)
 	var ev := []
+	# Replay is opt-in: AI planning and tests that pass no pre-seeded frame array
+	# avoid all snapshot work. Keep a stable tile snapshot and refresh it only
+	# after events known to alter map visuals.
+	var replay_enabled: bool = frames is Array and not frames.is_empty()
+	var tile_snapshot: Array = s.tiles.duplicate(true) if replay_enabled else []
+	var snap_event_cursor := 0
 	var snap := func() -> void:
-		if frames == null:
+		if not replay_enabled:
 			return
-		frames.append({"state": s.duplicate(true), "events": ev.size()})
+		var tile_changed := false
+		for event_index in range(snap_event_cursor, ev.size()):
+			if TILE_EVENTS.has(str(ev[event_index].get("kind", ""))):
+				tile_changed = true
+				break
+		snap_event_cursor = ev.size()
+		if tile_changed:
+			tile_snapshot = s.tiles.duplicate(true)
+		var snapshot := s.duplicate(false)
+		for key in s:
+			if key == "tiles":
+				snapshot[key] = tile_snapshot
+			elif s[key] is Dictionary or s[key] is Array:
+				snapshot[key] = s[key].duplicate(true)
+		frames.append({"state": snapshot, "events": ev.size()})
 	TurnOrder.ensure(s)
 	refloat_ships(s)
 	for id in s.units:

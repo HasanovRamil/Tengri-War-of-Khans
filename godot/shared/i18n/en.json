@@ -1,5 +1,12 @@
 {
   "ui": {
+    "Münasibətlər cədvəli": "World relations",
+    "Cədvəldə iki xalq seç": "Select two peoples in the table",
+    "Müharibə möhləti": "War grace",
+    "Elçilik açıqdır": "Embassy established",
+    "Möhlət: {n} tur": "Grace period: {n} turns",
+    "Gözləyir": "Pending",
+    "Qəbul": "Accept",
     "Almaq üçün hesaba daxil ol": "Sign in to buy",
     "itch.io-da ödə, sonra oyuna qayıt — hökmdar özü açılacaq": "Pay on itch.io, then come back — the ruler unlocks by itself",
     "itch.io satışı hələ qurulmayıb": "itch.io sales are not set up yet",

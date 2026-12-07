@@ -85,10 +85,13 @@ var _wait: Label
 var _wait_layer: CanvasLayer
 var _shown_over := false
 var _server_rev := -1
+var _server_rev_game_id := ""
 var _save_timer: Timer
 
 
 func _ready() -> void:
+	_server_rev = -1
+	_server_rev_game_id = ""
 	Data.ensure()
 	_save_timer = Timer.new()
 	_save_timer.one_shot = true
@@ -103,6 +106,8 @@ func _ready() -> void:
 	if p.has("online"):
 		mode = "online"
 		game_id = p.online
+		_server_rev = -1
+		_server_rev_game_id = game_id
 		_wait_screen(I18n.t("Yüklənir..."))
 		Net.game_changed.connect(func(id): if id == game_id: load_online())
 		Net.bot_note.connect(_on_bot_note)
@@ -602,7 +607,8 @@ func end_turn() -> void:
 		for p in start_state.players:
 			if p.alive and p.isAI:
 				all[p.id] = AI.plan(start_state, p.id)
-		var frames := []
+		# Seed replay frames with the immutable pre-round state; an empty array disables snapshots.
+		var frames := [{"state": start_state, "events": 0}]
 		var next := Turn.resolve_round(start_state, all, frames)
 		return [next, frames]
 	if OS.has_feature("web"):
@@ -1910,6 +1916,9 @@ func _wait_screen(text: String) -> void:
 func load_online() -> void:
 	if _loading:
 		return
+	if _server_rev_game_id != game_id:
+		_server_rev = -1
+		_server_rev_game_id = game_id
 	_loading = true
 	_poll = 15.0
 	var query := "since=%d&rev=%d" % [_seen_round, _server_rev]
@@ -1918,6 +1927,9 @@ func load_online() -> void:
 	if not is_inside_tree():
 		return
 	if not r.ok:
+		# A failed request may mean the socket/network reconnected or the server restarted.
+		# Force a full state fetch next time instead of trusting a stale revision.
+		_server_rev = -1
 		if r.status == 401:
 			App.go("account")
 			return

@@ -358,7 +358,19 @@ export type GameEvent =
   | { kind: 'notice'; playerId: string; text: string; params?: Record<string, string | number> }
   | { kind: 'fail'; playerId: string; text: string; params?: Record<string, string | number> };
 
+export interface WorldRelation {
+  a: string;
+  b: string;
+  treaty: Treaty;
+  /** Remaining non-aggression rounds after war was declared. */
+  warGrace: number;
+  /** Both peoples have researched Embassy. */
+  embassy: boolean;
+}
+
 export interface GameState {
+  /** View-only diplomatic matrix for peoples this viewer has met. */
+  worldRelations?: WorldRelation[];
   seed: number;
   rngState: number;
   width: number;

@@ -42,6 +42,7 @@ var _stars: Array = []
 var _cam := Vector2.ZERO
 var _zoom := 1.0
 var _portrait: Texture2D
+var _tech_icons: Dictionary = {} # tech id -> individual SVG Texture2D
 var _ptr := {} # pointer index -> position
 var _start := {}
 var _moved := false
@@ -62,6 +63,11 @@ func setup(tree_: Array, known_: Array, available_: Array, civ_: String, cost_: 
 		if ResourceLoader.exists(p):
 			_portrait = load(p)
 			break
+	_tech_icons.clear()
+	for t in tree:
+		var icon_path := "res://art/techs/%s.svg" % String(t.id)
+		if ResourceLoader.exists(icon_path):
+			_tech_icons[t.id] = load(icon_path)
 	_layout()
 	_make_stars()
 	resized.connect(_on_resized)
@@ -352,8 +358,10 @@ func _draw_node(n: Dictionary, font: Font) -> void:
 	draw_arc(p, r, 0, TAU, 48, ring, (6.0 if open else 4.0) * z, true)
 	var text_col := Color(UiKit.TEXT, text_alpha)
 	# Full-color custom PNG icon instead of dull monochrome NotoEmoji
-	var icon_name: String = "star" if t.get("unique", false) else BRANCH_ICON_NAME.get(t.branch, "star")
-	var icon_tex := MapArt.icon(icon_name)
+	var icon_tex: Texture2D = _tech_icons.get(t.id)
+	if icon_tex == null:
+		var fallback_name: String = "star" if t.get("unique", false) else BRANCH_ICON_NAME.get(t.branch, "star")
+		icon_tex = MapArt.icon(fallback_name)
 	var fs_name := int(14 * z)
 	var w := r * 1.8
 	if icon_tex != null and r >= 16.0:
