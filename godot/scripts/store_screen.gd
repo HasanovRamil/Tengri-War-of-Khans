@@ -23,6 +23,19 @@ var _touch_scroll_y := 0.0
 var _touch_scroll_start := 0
 var _built_for := Vector2.ZERO
 var _resize_queued := false
+var _wide_layout := false
+var _filter := "all"
+var _search_text := ""
+var _search: LineEdit
+var _grid_holder: VBoxContainer
+var _detail_dock: Control
+
+const REGION_IDS := {
+	"asia": ["greatHuns", "ottoman", "safavid", "gokturk", "seljuk", "timurid", "goldenHorde", "massagetae", "persia", "mughal", "china", "mongols", "japan", "akkoyunlu", "karakoyunlu", "afshar", "ghaznavid", "khazar", "uyghur", "karakhanid", "khwarazm", "hephthalite", "eldiguzid", "maratha", "sassanid", "babylon", "assyria", "hittite", "georgia"],
+	"europe": ["europeanHuns", "macedon", "rome", "france", "russia", "spain", "prussia", "england", "poland", "hungary", "byzantium", "austria", "sweden", "portugal", "netherlands", "sparta", "vikings"],
+	"africa": ["egypt", "ayyubid", "mamluk", "mali", "zulu"],
+	"america": ["inca", "aztec"]
+}
 
 
 func _back() -> void:
@@ -115,9 +128,16 @@ func _rebuild() -> void:
 func _build() -> void:
 	if _scroll != null and is_instance_valid(_scroll):
 		_scroll_pos = _scroll.scroll_vertical
+	if _search != null and is_instance_valid(_search):
+		_search_text = _search.text
+	_wide_layout = get_viewport_rect().size.x > get_viewport_rect().size.y and get_viewport_rect().size.x >= 1000.0
 	UiKit.clear(self)
 	_card_rims.clear()
 	_slot_rims.clear()
+	_search = null
+	_grid_holder = null
+	_detail_dock = null
+
 	var back := ColorRect.new()
 	back.color = Color8(10, 16, 36)
 	back.set_anchors_preset(Control.PRESET_FULL_RECT)
@@ -127,70 +147,168 @@ func _build() -> void:
 	root.add_theme_constant_override("separation", 0)
 	add_child(root)
 
-	# --- header: back, the title on a plate, the motto, the runic band ---
+	# Header: compact title plate and motto
 	var head := MarginContainer.new()
 	for k in ["left", "right"]:
-		head.add_theme_constant_override("margin_" + k, 14)
-	head.add_theme_constant_override("margin_top", 16)
+		head.add_theme_constant_override("margin_" + k, 16)
+	head.add_theme_constant_override("margin_top", 12)
 	head.add_theme_constant_override("margin_bottom", 6)
 	root.add_child(head)
 	var hv := VBoxContainer.new()
-	hv.add_theme_constant_override("separation", 4)
+	hv.add_theme_constant_override("separation", 3)
 	head.add_child(hv)
 	var hrow := HBoxContainer.new()
 	hrow.add_theme_constant_override("separation", 10)
 	hv.add_child(hrow)
-	hrow.add_child(UiKit.round_icon_button(MapArt.icon("g-back"), func(): _back(), 58.0, UiKit.GOLD))
+	hrow.add_child(UiKit.round_icon_button(MapArt.icon("g-back"), func(): _back(), 54.0, UiKit.GOLD))
 	var plate := Control.new()
-	plate.custom_minimum_size = Vector2(0, 58)
+	plate.custom_minimum_size = Vector2(0, 54)
 	plate.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	var parts := UiKit.plate_parts("plate_navy")
 	plate.draw.connect(func(): UiKit.draw_plate(plate, parts, Rect2(Vector2.ZERO, plate.size)))
-	var t := UiKit.title(I18n.t("Xaqanlar mağazası").to_upper(), 28)
+	var t := UiKit.title(I18n.t("Xaqanlar mağazası").to_upper(), 27)
 	t.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	t.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	t.set_anchors_preset(Control.PRESET_FULL_RECT)
 	plate.add_child(t)
 	hrow.add_child(plate)
 	var spacer := Control.new()
-	spacer.custom_minimum_size.x = 58
+	spacer.custom_minimum_size.x = 54
 	hrow.add_child(spacer)
-	var motto := UiKit.label(I18n.t("Dövlətini seç. Taleyinə hökm et."), 17, UiKit.TEXT)
+	var motto := UiKit.label(I18n.t("Dövlətini seç. Taleyinə hökm et."), 15, UiKit.TEXT)
 	motto.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	hv.add_child(motto)
 	var band := TextureRect.new()
 	band.texture = UiKit.art("rune_band")
 	band.stretch_mode = TextureRect.STRETCH_TILE
 	band.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	band.custom_minimum_size.y = 20
+	band.custom_minimum_size.y = 16
 	root.add_child(band)
 
-	# --- the states, two cards a row ---
+	# Search by civilization name, plus continent / Turkic filters
+	var tools := MarginContainer.new()
+	for k in ["left", "right"]:
+		tools.add_theme_constant_override("margin_" + k, 14)
+	tools.add_theme_constant_override("margin_top", 8)
+	tools.add_theme_constant_override("margin_bottom", 8)
+	root.add_child(tools)
+	var tv := VBoxContainer.new()
+	tv.add_theme_constant_override("separation", 7)
+	tools.add_child(tv)
+	_search = UiKit.input(I18n.t("Dövlət axtar…"), _search_text)
+	_search.custom_minimum_size.y = 48
+	_search.add_theme_font_size_override("font_size", 18)
+	_search.text_changed.connect(_on_search_changed)
+	tv.add_child(_search)
+	var filters := HFlowContainer.new()
+	filters.add_theme_constant_override("h_separation", 7)
+	filters.add_theme_constant_override("v_separation", 5)
+	tv.add_child(filters)
+	for spec in [["all", "Hamısı"], ["asia", "Asiya"], ["europe", "Avropa"], ["africa", "Afrika"], ["america", "Amerika"], ["turk", "Türk xalqları"]]:
+		var key: String = spec[0]
+		var fb := UiKit.button(I18n.t(spec[1]), func(): _set_filter(key), "main" if _filter == key else "second")
+		fb.custom_minimum_size = Vector2(0, 42)
+		fb.add_theme_font_size_override("font_size", 17)
+		filters.add_child(fb)
+
+	# Wide screens use a side-by-side catalogue + fixed ruler detail dock.
+	var content: BoxContainer = HBoxContainer.new() if _wide_layout else VBoxContainer.new()
+	content.add_theme_constant_override("separation", 10)
+	content.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	root.add_child(content)
+
 	_scroll = ScrollContainer.new()
 	_scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	_scroll.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	root.add_child(_scroll)
+	content.add_child(_scroll)
 	var sm := MarginContainer.new()
 	sm.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	sm.mouse_filter = Control.MOUSE_FILTER_PASS
 	for k in ["left", "right", "top", "bottom"]:
-		sm.add_theme_constant_override("margin_" + k, 10)
+		sm.add_theme_constant_override("margin_" + k, 10 if not _wide_layout else 8)
 	_scroll.add_child(sm)
-	var grid := GridContainer.new()
-	grid.mouse_filter = Control.MOUSE_FILTER_PASS
-	grid.columns = 2 if get_viewport_rect().size.x < 1100.0 else 3
-	grid.add_theme_constant_override("h_separation", 10)
-	grid.add_theme_constant_override("v_separation", 10)
-	sm.add_child(grid)
-	for c in Data.civ_ids:
-		grid.add_child(_card(c))
+	var visible_ids := _filtered_civs()
+	if not visible_ids.is_empty() and not visible_ids.has(sel_civ):
+		sel_civ = String(visible_ids[0])
+		sel_lvl = _first_locked(sel_civ)
+	_grid_holder = VBoxContainer.new()
+	_grid_holder.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_grid_holder.add_theme_constant_override("separation", 8)
+	sm.add_child(_grid_holder)
+	_refresh_grid()
 	_scroll.set_deferred("scroll_vertical", _scroll_pos)
 
-	# --- the chosen ruler, the pack, buy / back ---
-	_detail_holder = VBoxContainer.new()
-	_detail_holder.add_theme_constant_override("separation", 0)
-	root.add_child(_detail_holder)
-	_detail_holder.add_child(_detail())
+	if _wide_layout:
+		_detail_dock = _make_detail_dock()
+		_detail_dock.custom_minimum_size.x = clampf(get_viewport_rect().size.x * 0.25, 290.0, 360.0)
+		_detail_dock.size_flags_vertical = Control.SIZE_EXPAND_FILL
+		content.add_child(_detail_dock)
+	else:
+		_detail_holder = VBoxContainer.new()
+		_detail_holder.add_theme_constant_override("separation", 0)
+		root.add_child(_detail_holder)
+		_detail_holder.add_child(_detail())
+
+
+func _on_search_changed(value: String) -> void:
+	_search_text = value
+	_scroll_pos = 0
+	var ids := _filtered_civs()
+	if not ids.is_empty() and not ids.has(sel_civ):
+		sel_civ = String(ids[0])
+		sel_lvl = _first_locked(sel_civ)
+		_refresh_grid()
+		if _detail_holder != null and is_instance_valid(_detail_holder):
+			UiKit.clear(_detail_holder)
+			_detail_holder.add_child(_detail())
+	else:
+		_refresh_grid()
+
+
+func _set_filter(value: String) -> void:
+	_filter = value
+	_scroll_pos = 0
+	_build()
+
+
+func _filtered_civs() -> Array:
+	var out: Array = []
+	var query := _search_text.strip_edges().to_lower()
+	for civ in Data.civ_ids:
+		var id := String(civ)
+		var name := I18n.civ_name(id).to_lower()
+		var short_name := I18n.civ_short(id).to_lower()
+		if query != "" and not name.contains(query) and not short_name.contains(query) and not id.to_lower().contains(query):
+			continue
+		if _filter == "turk" and Data.civs[id].group != "turk":
+			continue
+		if _filter in ["asia", "europe", "africa", "america"] and not (REGION_IDS[_filter] as Array).has(id):
+			continue
+		out.append(id)
+	return out
+
+
+func _refresh_grid() -> void:
+	if _grid_holder == null or not is_instance_valid(_grid_holder):
+		return
+	UiKit.clear(_grid_holder)
+	var ids := _filtered_civs()
+	var grid := GridContainer.new()
+	grid.mouse_filter = Control.MOUSE_FILTER_PASS
+	var available := size.x
+	grid.columns = 3 if available >= 1080.0 else 2
+	grid.add_theme_constant_override("h_separation", 9)
+	grid.add_theme_constant_override("v_separation", 9)
+	grid.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_grid_holder.add_child(grid)
+	for civ in ids:
+		grid.add_child(_card(String(civ)))
+	if ids.is_empty():
+		var empty := PanelContainer.new()
+		empty.add_theme_stylebox_override("panel", UiKit.box(UiKit.PANEL, 14, UiKit.LINE))
+		empty.add_child(UiKit.label(I18n.t("Axtarışa uyğun dövlət tapılmadı."), 18, UiKit.DIM))
+		_grid_holder.add_child(empty)
 
 
 ## Choose a ruler: only the two frames and the bottom panel change, the list is not rebuilt
@@ -400,8 +518,115 @@ static func _chip(text: String, c: Color) -> Control:
 	return p
 
 
-## The bottom panel: the chosen ruler big, its level and price, buy and back; the state's pack above it
+func _make_detail_dock() -> Control:
+	var panel := PanelContainer.new()
+	var ps := UiKit.box(Color("0f1430"), 14, UiKit.GOLD)
+	ps.set_border_width_all(2)
+	ps.content_margin_left = 12
+	ps.content_margin_right = 12
+	ps.content_margin_top = 12
+	ps.content_margin_bottom = 12
+	panel.add_theme_stylebox_override("panel", ps)
+	var sc := ScrollContainer.new()
+	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	sc.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	panel.add_child(sc)
+	_detail_holder = VBoxContainer.new()
+	_detail_holder.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_detail_holder.add_theme_constant_override("separation", 0)
+	sc.add_child(_detail_holder)
+	_detail_holder.add_child(_detail())
+	return panel
 func _detail() -> Control:
+	return _detail_wide() if _wide_layout else _detail_mobile()
+
+
+func _detail_wide() -> Control:
+	var wrap := VBoxContainer.new()
+	wrap.add_theme_constant_override("separation", 8)
+	var pack := {}
+	for offer in Store.offers_for(sel_civ):
+		if offer.levels.size() > 1 and Store.buy_blocker(offer) == "":
+			pack = offer
+	if not pack.is_empty():
+		var bar := PanelContainer.new()
+		var bs := UiKit.box(Color("2a1f12"), 10, UiKit.GOLD)
+		bar.add_theme_stylebox_override("panel", bs)
+		wrap.add_child(bar)
+		var pv := VBoxContainer.new()
+		pv.add_theme_constant_override("separation", 5)
+		bar.add_child(pv)
+		pv.add_child(UiKit.title(I18n.t("Paket −25%"), 20, UiKit.GOLD))
+		var what: String = I18n.t("{civ} – 3 hökmdar (Sv 1, 2, 3)", {"civ": I18n.civ_name(sel_civ)}) if pack.levels.size() == 3 else I18n.t("{civ} – 2 hökmdar (Sv 2, 3)", {"civ": I18n.civ_name(sel_civ)})
+		pv.add_child(UiKit.label(what, 14, UiKit.TEXT))
+		pv.add_child(UiKit.label(Store.price_text(pack), 20, UiKit.GOLD, true))
+		var pack_btn := _plate_btn(I18n.t("Paketi al"), func(): Store.buy(pack), "plate_gold", 220.0 if _wide_layout else 170.0)
+		pack_btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		pv.add_child(pack_btn)
+
+	if _wide_layout:
+		var wide_panel := PanelContainer.new()
+		var wide_style := UiKit.box(Color("0f1430"), 10, UiKit.GOLD)
+		wide_style.content_margin_left = 10
+		wide_style.content_margin_right = 10
+		wide_style.content_margin_top = 10
+		wide_style.content_margin_bottom = 10
+		wide_panel.add_theme_stylebox_override("panel", wide_style)
+		wrap.add_child(wide_panel)
+		var body := VBoxContainer.new()
+		body.add_theme_constant_override("separation", 7)
+		wide_panel.add_child(body)
+		var names: Array = Data.rulers[sel_civ].get(I18n.lang, Data.rulers[sel_civ].az)
+		var mine: bool = Store.owns(sel_civ, sel_lvl)
+		var p := Store.parse(Store.product_id("king", sel_civ, str(sel_lvl)))
+		var why: String = "" if mine else Store.buy_blocker(p)
+		body.add_child(UiKit.title(I18n.t("Seçilmiş hökmdar"), 20, UiKit.GOLD))
+		var portrait_frame := PanelContainer.new()
+		var pfs := UiKit.box(Color("0c1230"), 8, UiKit.GOLD)
+		pfs.set_border_width_all(2)
+		pfs.content_margin_left = 2
+		pfs.content_margin_right = 2
+		pfs.content_margin_top = 2
+		pfs.content_margin_bottom = 2
+		portrait_frame.add_theme_stylebox_override("panel", pfs)
+		portrait_frame.custom_minimum_size = Vector2(0, 190)
+		portrait_frame.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		portrait_frame.clip_contents = true
+		body.add_child(portrait_frame)
+		var portrait := TextureRect.new()
+		portrait.texture = _portrait(sel_civ, sel_lvl)
+		portrait.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		portrait.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+		portrait_frame.add_child(portrait)
+		var ruler_name := UiKit.title(String(names[sel_lvl - 1]), 25, UiKit.TEXT)
+		ruler_name.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		body.add_child(ruler_name)
+		var civ_name := UiKit.label(I18n.civ_name(sel_civ), 16, UiKit.TURQ, true)
+		civ_name.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		body.add_child(civ_name)
+		var level_text := UiKit.label(I18n.t("Səviyyə {n}", {"n": sel_lvl}), 17, UiKit.TEXT, true)
+		level_text.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		body.add_child(level_text)
+		var status := (I18n.t("Pulsuz") if Store.is_free(sel_civ, sel_lvl) else I18n.t("Səndə")) if mine else Store.price_text(p)
+		var status_label := UiKit.label(status, 23, UiKit.TURQ if mine else UiKit.GOLD, true)
+		status_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		body.add_child(status_label)
+		if note != "" or why != "":
+			var msg := UiKit.label(note if note != "" else I18n.t(why), 13, UiKit.DIM)
+			msg.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+			body.add_child(msg)
+		var buy := _plate_btn(I18n.t("Al"), func(): Store.buy(p), "plate_gold", 220.0)
+		buy.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		buy.disabled = mine or why != ""
+		body.add_child(buy)
+		var back_btn := _plate_btn(I18n.t("Geri"), func(): _back(), "plate_navy", 220.0)
+		back_btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		body.add_child(back_btn)
+		return wrap
+	return wrap
+
+
+func _detail_mobile() -> Control:
 	var wrap := VBoxContainer.new()
 	wrap.add_theme_constant_override("separation", 0)
 	var pack := {}
