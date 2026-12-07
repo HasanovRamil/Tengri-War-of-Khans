@@ -121,6 +121,15 @@ jobs:
           for i in $(seq 1 40); do curl -sf http://127.0.0.1:3998/api/health && break; sleep 0.5; done
           TENGRI_SERVER=http://127.0.0.1:3998 timeout 120 xvfb-run -a $GODOT --path godot --rendering-driver opengl3 res://tests/online_shots.tscn
 
+      - name: Upload online flow screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: godot-online-visual-review
+          path: /tmp/godot_online/
+          if-no-files-found: ignore
+
+
       - name: Android SDK and debug key for Godot
         run: |
           keytool -keyalg RSA -genkeypair -alias androiddebugkey -keypass android -keystore ~/debug.keystore \
