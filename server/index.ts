@@ -14,6 +14,7 @@ import { fileURLToPath } from 'node:url';
 
 import express, { type NextFunction, type Request, type Response } from 'express';
 import compression from 'compression';
+import nodemailer from 'nodemailer';
 import { WebSocket, WebSocketServer } from 'ws';
 
 import { planAI } from '../src/game/ai';
@@ -44,7 +45,6 @@ fs.mkdirSync(path.join(DATA_DIR, 'games'), { recursive: true });
 
 // ---------- e-mail (verification codes) ----------
 // Gmail SMTP: port 587 uses STARTTLS; port 465 uses implicit TLS.
-import nodemailer from 'nodemailer';
 
 const SMTP_HOST = process.env.SMTP_HOST ?? 'smtp.gmail.com';
 const SMTP_PORT = Number(process.env.SMTP_PORT ?? 587);
