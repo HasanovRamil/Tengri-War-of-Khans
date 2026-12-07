@@ -187,7 +187,7 @@ function load() {
     }
     g.rev ??= 0;
     g.lastActivity ??= g.createdAt;
-    games.set(g.id, g);
+    if (g.status !== 'over') games.set(g.id, g);
   }
   console.log(`loaded ${users.size} users, ${games.size} games`);
 }
@@ -250,7 +250,9 @@ function saveGame(g: Game, immediate = false): void {
   const old = gameSaveTimers.get(g.id);
   if (old) clearTimeout(old);
   if (immediate) {
-    void flushGame(g).catch((e) => console.error(`save game ${g.id} failed`, e));
+    void flushGame(g).then(() => {
+      if (g.status === 'over') games.delete(g.id);
+    }).catch((e) => console.error(`save game ${g.id} failed`, e));
   } else {
     gameSaveTimers.set(g.id, setTimeout(() => {
       void flushGame(g).catch((e) => console.error(`save game ${g.id} failed`, e));
@@ -1870,7 +1872,7 @@ function getGame(id: string): Game | undefined {
       }
       g.rev ??= 0;
       g.lastActivity ??= g.createdAt;
-      games.set(id, g);
+      if (g.status !== 'over') games.set(id, g);
     } catch (e) { console.error('load game failed', id, e); return undefined; }
   }
   g.lastActivity = Date.now();
