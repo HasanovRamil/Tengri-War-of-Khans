@@ -870,7 +870,16 @@
     "Taxta": "Odun",
     "Daş": "Taş",
     "Qızıl": "Altın",
-    "Ən çox şəhər": "En fazla şehir"
+    "Ən çox şəhər": "En fazla şehir",
+    "Onlayn": "Çevrimiçi",
+    "{n} oyunçu gözləyir": "{n} oyuncu bekliyor",
+    "İndi açıq oyun yoxdur — öz oyununu yarat və dostlarını dəvət et.": "Şu anda açık oyun yok — kendi oyununu oluştur ve arkadaşlarını davet et.",
+    "və daha {n} oyun…": "ve {n} oyun daha…",
+    "Dostunun göndərdiyi 6 rəqəmli kodu daxil et.": "Arkadaşının gönderdiği 6 haneli kodu gir.",
+    "Bu bölmədə hələ oyun yoxdur.": "Bu bölümde henüz oyun yok.",
+    "Adsız oyun": "İsimsiz oyun",
+    "Yeni onlayn oyun": "Yeni çevrimiçi oyun",
+    "Xəritəni və oyun qaydalarını seç. Növbəti addımda dövlətini və hökmdarını təyin edəcəksən.": "Haritayı ve oyun kurallarını seç. Bir sonraki adımda devletini ve hükümdarını belirleyeceksin."
   },
   "data": {
     "civs": {
