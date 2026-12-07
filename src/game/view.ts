@@ -57,6 +57,8 @@ export function viewFor(s: GameState, pid: string, mem?: FogMemory): GameState {
     }
   }
   for (const p of v.players) {
+    // Statistics are public only after the game has ended.
+    if (!s.over) delete p.stats;
     // soldiers on rivals' ships are hidden
     if (p.id === pid) continue;
     p.resources = { food: 0, wood: 0, stone: 0, gold: 0 };
