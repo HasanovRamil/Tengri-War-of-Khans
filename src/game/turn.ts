@@ -138,7 +138,7 @@ export function resolveRound(prev: GameState, orders: Record<string, Order[]>, f
   const ordered = [...s.players].sort((a, b) => a.id < b.id ? -1 : a.id > b.id ? 1 : 0);
   const ACTION_KINDS = new Set(['move', 'attack', 'raid', 'embark', 'disembark']);
   const deferred: Record<string, Order[]> = {};
-  const captures: { p: Player; o: Order }[] = {};
+  const captures: { p: Player; o: Order }[] = [];
 
   for (const p of ordered) {
     if (!p.alive) continue;
