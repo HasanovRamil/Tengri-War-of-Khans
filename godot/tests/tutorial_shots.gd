@@ -92,11 +92,29 @@ func _run() -> void:
 			g.skip_replay()
 		await _frames(1)
 	await _frames(3)
-	check(t._id() == "outro", "the round played moves on")
-	await _shot("8_outro")
+	check(t._id() == "practice_lumber", "the guided practice starts after the first round")
+	await _shot("8_practice_lumber")
+	for expected in ["practice_assign", "practice_upgrade", "practice_barracks", "practice_train", "outro"]:
+		t.next_step()
+		await _frames(3)
+		check(t._id() == expected, "guided lesson: %s" % expected)
+		if expected == "outro":
+			await _shot("9_outro")
 	t.next_step()
 	await _frames(3)
-	check(_tut(g) == null, "the lesson closes")
+	check(_tut(g) == null, "the guided lesson closes")
+
+	# The reference academy is a separate screen and can be opened without entering a game.
+	var academy = load("res://scenes/academy.tscn").instantiate()
+	get_tree().root.add_child(academy)
+	await _frames(4)
+	check(academy is AcademyScreen, "the lesson library opens")
+	academy._selected = 0
+	academy._build()
+	await _frames(3)
+	check(academy.get_child_count() > 0, "a lesson detail can be displayed")
+	await _shot("10_academy")
+	academy.queue_free()
 	print("DONE fails=%d" % fails)
 	get_tree().quit(1 if fails else 0)
 
