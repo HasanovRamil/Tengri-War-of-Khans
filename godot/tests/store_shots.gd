@@ -36,6 +36,15 @@ func _ready() -> void:
 		_fail("store did not adapt to portrait size")
 		return
 	await _shot("portrait")
+
+	# Check a common narrow phone viewport as well as a large portrait tablet.
+	get_window().size = Vector2i(390, 844)
+	await _frames(15)
+	store = get_tree().current_scene
+	if not store is StoreScreen or not _check_grid(store, 2):
+		_fail("store did not adapt to narrow phone size")
+		return
+	await _shot("phone")
 	print("STORE_SMOKE_OK")
 	get_tree().quit()
 

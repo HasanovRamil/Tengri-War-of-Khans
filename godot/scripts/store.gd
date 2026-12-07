@@ -122,26 +122,32 @@ func buy_blocker(p: Dictionary) -> String:
 			return I18n.t("Əvvəl {n}-ci səviyyəni al", {"n": l - 1})
 		return ""
 	if levels.has(1):
-		# Krallıq təklifi 1-ci və 2-ci hökmdarlar birlikdə alınana qədər görünür.
-		return "Krallıq təklifi artıq əlçatan deyil" if (owns(civ, 1) and owns(civ, 2)) else ""
+		# Full kingdom pack is offered only when none of its three rulers is owned.
+		for level in levels:
+			if owns(civ, int(level)):
+				return "Krallıq təklifi artıq əlçatan deyil"
+		return ""
 	if not owns(civ, 1):
 		return "Əvvəl 1-ci səviyyəni al"
-	# Krallıq paketi 2-ci hökmdar alınmayıbsa, 3-cü artıq olsa belə təklif edilir.
-	if owns(civ, 2):
+	# The 2-ruler kingdom pack is available only while both levels 2 and 3 are unowned.
+	if owns(civ, 2) or owns(civ, 3):
 		return "Qalan səviyyəni ayrıca al"
 	return ""
 
 
-## The products worth showing for a state: single levels and the pack that fits what is owned
+## Products shown for a state: individual rulers plus exactly one eligible 25% kingdom bundle.
 func offers_for(civ: String) -> Array:
 	var out := []
 	for l in [1, 2, 3]:
 		if not owns(civ, l):
 			out.append(parse(product_id("king", civ, str(l))))
-	for part in ["all", "23"]:
-		var p := parse(product_id("pack", civ, part))
-		if not p.is_empty() and buy_blocker(p) == "":
-			out.append(p)
+	var bundle := {}
+	if not owns(civ, 1) and not data.get("freeLevel1", []).has(civ):
+		bundle = parse(product_id("pack", civ, "all"))
+	elif owns(civ, 1) and not owns(civ, 2) and not owns(civ, 3):
+		bundle = parse(product_id("pack", civ, "23"))
+	if not bundle.is_empty() and buy_blocker(bundle) == "":
+		out.append(bundle)
 	return out
 
 

@@ -515,7 +515,7 @@ static func _chip(text: String, c: Color) -> Control:
 	s.content_margin_bottom = 1
 	p.add_theme_stylebox_override("panel", s)
 	p.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var l := UiKit.label(text, 12, c, true)
+	var l := UiKit.label(text, 13, c, true)
 	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	l.autowrap_mode = TextServer.AUTOWRAP_OFF
 	l.clip_text = true
@@ -546,13 +546,39 @@ func _detail() -> Control:
 	return _detail_wide() if _wide_layout else _detail_mobile()
 
 
+func _available_bundle() -> Dictionary:
+	for offer in Store.offers_for(sel_civ):
+		if offer.levels.size() > 1 and Store.buy_blocker(offer) == "":
+			return offer
+	return {}
+
+
+func _ruler_traits() -> Control:
+	var traits := VBoxContainer.new()
+	traits.add_theme_constant_override("separation", 4)
+	var civ_data: Dictionary = Data.civs.get(sel_civ, {})
+	var levels: Array = civ_data.get("levels", [])
+	if sel_lvl > 0 and sel_lvl <= levels.size():
+		var level_data: Dictionary = levels[sel_lvl - 1]
+		var trait_title := UiKit.label(String(level_data.get("title", "")), 15, UiKit.GOLD, true)
+		traits.add_child(trait_title)
+		var trait_text := UiKit.label(String(level_data.get("text", "")), 13, UiKit.TEXT)
+		trait_text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		traits.add_child(trait_text)
+	var strengths: Array = civ_data.get("strengths", [])
+	if not strengths.is_empty():
+		traits.add_child(UiKit.label(I18n.t("Dövlət üstünlükləri"), 13, UiKit.TURQ, true))
+		for strength in strengths:
+			var item := UiKit.label("• " + String(strength), 12, UiKit.DIM)
+			item.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+			traits.add_child(item)
+	return traits
+
+
 func _detail_wide() -> Control:
 	var wrap := VBoxContainer.new()
 	wrap.add_theme_constant_override("separation", 8)
-	var pack := {}
-	for offer in Store.offers_for(sel_civ):
-		if offer.levels.size() > 1 and Store.buy_blocker(offer) == "":
-			pack = offer
+	var pack := _available_bundle()
 	if not pack.is_empty():
 		var bar := PanelContainer.new()
 		var bs := UiKit.box(Color("2a1f12"), 10, UiKit.GOLD)
@@ -561,10 +587,11 @@ func _detail_wide() -> Control:
 		var pv := VBoxContainer.new()
 		pv.add_theme_constant_override("separation", 5)
 		bar.add_child(pv)
-		pv.add_child(UiKit.title(I18n.t("Paket −25%"), 20, UiKit.GOLD))
+		pv.add_child(UiKit.title(I18n.t("Krallıq paketi · 25% endirim"), 20, UiKit.GOLD))
 		var what: String = I18n.t("{civ} – 3 hökmdar (Sv 1, 2, 3)", {"civ": I18n.civ_name(sel_civ)}) if pack.levels.size() == 3 else I18n.t("{civ} – 2 hökmdar (Sv 2, 3)", {"civ": I18n.civ_name(sel_civ)})
 		pv.add_child(UiKit.label(what, 14, UiKit.TEXT))
-		pv.add_child(UiKit.label(Store.price_text(pack), 20, UiKit.GOLD, true))
+		pv.add_child(UiKit.label(I18n.t("25% endirim tətbiq olunub"), 13, UiKit.TURQ, true))
+		pv.add_child(UiKit.label(Store.price_text(pack), 22, UiKit.GOLD, true))
 		var pack_btn := _plate_btn(I18n.t("Paketi al"), func(): Store.buy(pack), "plate_gold", 220.0 if _wide_layout else 170.0)
 		pack_btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		pv.add_child(pack_btn)
@@ -612,6 +639,7 @@ func _detail_wide() -> Control:
 		var level_text := UiKit.label(I18n.t("Səviyyə {n}", {"n": sel_lvl}), 17, UiKit.TEXT, true)
 		level_text.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		body.add_child(level_text)
+		body.add_child(_ruler_traits())
 		var status := (I18n.t("Pulsuz") if Store.is_free(sel_civ, sel_lvl) else I18n.t("Səndə")) if mine else Store.price_text(p)
 		var status_label := UiKit.label(status, 23, UiKit.TURQ if mine else UiKit.GOLD, true)
 		status_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -634,10 +662,7 @@ func _detail_wide() -> Control:
 func _detail_mobile() -> Control:
 	var wrap := VBoxContainer.new()
 	wrap.add_theme_constant_override("separation", 0)
-	var pack := {}
-	for p in Store.offers_for(sel_civ):
-		if p.levels.size() > 1 and Store.buy_blocker(p) == "":
-			pack = p
+	var pack := _available_bundle()
 	if not pack.is_empty():
 		var bar := PanelContainer.new()
 		var bs := UiKit.box(Color("2a1f12"), 0, UiKit.GOLD)
@@ -648,22 +673,20 @@ func _detail_mobile() -> Control:
 		bs.content_margin_bottom = 8
 		bar.add_theme_stylebox_override("panel", bs)
 		wrap.add_child(bar)
-		var h := HBoxContainer.new()
-		h.add_theme_constant_override("separation", 12)
-		bar.add_child(h)
-		var tag := UiKit.title(I18n.t("Paket −25%"), 22, UiKit.GOLD)
-		tag.autowrap_mode = TextServer.AUTOWRAP_OFF
-		tag.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-		h.add_child(tag)
-		var pv := VBoxContainer.new()
-		pv.add_theme_constant_override("separation", -2)
-		pv.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		h.add_child(pv)
+		var bundle_content := VBoxContainer.new()
+		bundle_content.add_theme_constant_override("separation", 5)
+		bar.add_child(bundle_content)
+		var tag := UiKit.title(I18n.t("Krallıq paketi · 25% endirim"), 20, UiKit.GOLD)
+		tag.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		bundle_content.add_child(tag)
 		var what: String = I18n.t("{civ} – 3 hökmdar (Sv 1, 2, 3)", {"civ": I18n.civ_name(sel_civ)}) if pack.levels.size() == 3 else I18n.t("{civ} – 2 hökmdar (Sv 2, 3)", {"civ": I18n.civ_name(sel_civ)})
-		pv.add_child(UiKit.label(what, 15, UiKit.TEXT))
+		bundle_content.add_child(UiKit.label(what, 15, UiKit.TEXT))
+		bundle_content.add_child(UiKit.label(I18n.t("25% endirim tətbiq olunub"), 12, UiKit.TURQ, true))
 		var price := UiKit.label(Store.price_text(pack), 22, UiKit.GOLD, true)
-		pv.add_child(price)
-		h.add_child(_plate_btn(I18n.t("Paketi al"), func(): Store.buy(pack), "plate_gold", 170.0))
+		bundle_content.add_child(price)
+		var bundle_buy := _plate_btn(I18n.t("Paketi al"), func(): Store.buy(pack), "plate_gold", 170.0)
+		bundle_buy.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		bundle_content.add_child(bundle_buy)
 
 	var panel := PanelContainer.new()
 	var ps := UiKit.box(Color("0f1430"), 0, UiKit.GOLD)
@@ -674,9 +697,12 @@ func _detail_mobile() -> Control:
 	ps.content_margin_bottom = 16
 	panel.add_theme_stylebox_override("panel", ps)
 	wrap.add_child(panel)
+	var panel_content := VBoxContainer.new()
+	panel_content.add_theme_constant_override("separation", 10)
+	panel.add_child(panel_content)
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override("separation", 14)
-	panel.add_child(row)
+	panel_content.add_child(row)
 	var frame := PanelContainer.new()
 	var fs := UiKit.box(Color("0c1230"), 8, UiKit.GOLD)
 	fs.set_border_width_all(2)
@@ -721,14 +747,17 @@ func _detail_mobile() -> Control:
 	if note != "" or why != "":
 		var nl := UiKit.label(note if note != "" else I18n.t(why), 13, UiKit.DIM)
 		info.add_child(nl)
-	var btns := VBoxContainer.new()
-	btns.add_theme_constant_override("separation", 10)
-	btns.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	row.add_child(btns)
+	var actions := HBoxContainer.new()
+	actions.add_theme_constant_override("separation", 10)
+	panel_content.add_child(actions)
 	var buy := _plate_btn(I18n.t("Al"), func(): Store.buy(p), "plate_gold", 150.0)
+	buy.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	buy.disabled = mine or why != ""
-	btns.add_child(buy)
-	btns.add_child(_plate_btn(I18n.t("Geri"), func(): _back(), "plate_navy", 150.0))
+	actions.add_child(buy)
+	var back_btn := _plate_btn(I18n.t("Geri"), func(): _back(), "plate_navy", 150.0)
+	back_btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	actions.add_child(back_btn)
+	panel_content.add_child(_ruler_traits())
 	return wrap
 
 
