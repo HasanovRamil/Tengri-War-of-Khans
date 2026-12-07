@@ -122,6 +122,8 @@ interface Game {
   rev?: number;
   /** Last API activity, used to evict cold games from RAM. */
   lastActivity?: number;
+  /** When the game ended; retain its in-memory replay for a short grace period. */
+  endedAt?: number;
   settings: {
     sizeId: string;
     aiCount: number;
@@ -252,12 +254,11 @@ function saveGame(g: Game, immediate = false): void {
   pendingGameObjects.set(g.id, g);
   g.rev = (g.rev ?? 0) + 1;
   g.lastActivity = Date.now();
+  if (g.status === 'over') g.endedAt ??= g.lastActivity;
   const old = gameSaveTimers.get(g.id);
   if (old) clearTimeout(old);
   if (immediate) {
-    void flushGame(g).then(() => {
-      if (g.status === 'over') games.delete(g.id);
-    }).catch((e) => console.error(`save game ${g.id} failed`, e));
+    void flushGame(g).catch((e) => console.error(`save game ${g.id} failed`, e));
   } else {
     gameSaveTimers.set(g.id, setTimeout(() => {
       void flushGame(g).catch((e) => console.error(`save game ${g.id} failed`, e));
@@ -1823,7 +1824,9 @@ wss.on('connection', (ws, req) => {
     for (let i = 0; i < g.seats.length; i++) {
       const seat = g.seats[i];
       if (seat.userId !== u.id) continue;
+      const wasAway = seat.awaySince !== undefined;
       delete seat.awaySince;
+      if (wasAway) changed = true;
       const player = g.state?.players[i];
       if (g.status === 'playing' && player?.alive && player.controlledBy === 'bot') {
         player.controlledBy = 'human';
@@ -1863,8 +1866,9 @@ server.listen(PORT, () =>
   console.log(`Tengri server on :${PORT}, data in ${DATA_DIR}, admins: ${ADMIN_EMAILS.size}, e-mail login: ${EMAIL_AUTH ? MAIL_FROM : DEV_SHOW_CODE ? 'dev codes' : 'OFF — nobody can register until RESEND_API_KEY / MAIL_FROM are set'}`),
 );
 
-// Finished games and games with no activity for two hours stay on disk, not in RAM.
+// Finished games keep their last-round replay in RAM briefly; cold active games stay on disk.
 const GAME_IDLE_MS = 2 * 60 * 60_000;
+const GAME_OVER_GRACE_MS = 10 * 60_000;
 function getGame(id: string): Game | undefined {
   let g = games.get(id);
   if (!g) {
@@ -1891,7 +1895,12 @@ setInterval(() => {
     // Lobby rooms have a separate 24-hour lifetime; do not evict them after 2 hours.
     // dropStaleLobbies() removes them from RAM and disk when that lifetime expires.
     if (g.status === 'lobby') continue;
-    if (g.status === 'over' || now - (g.lastActivity ?? g.createdAt) > GAME_IDLE_MS) games.delete(id);
+    if (g.status === 'over') {
+      const endedAt = g.endedAt ?? g.lastActivity ?? g.createdAt;
+      if (now - endedAt > GAME_OVER_GRACE_MS) games.delete(id);
+      continue;
+    }
+    if (now - (g.lastActivity ?? g.createdAt) > GAME_IDLE_MS) games.delete(id);
   }
 }, 5 * 60_000);
 
