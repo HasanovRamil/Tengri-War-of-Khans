@@ -1888,6 +1888,9 @@ function getGame(id: string): Game | undefined {
 setInterval(() => {
   const now = Date.now();
   for (const [id, g] of games) {
+    // Lobby rooms have a separate 24-hour lifetime; do not evict them after 2 hours.
+    // dropStaleLobbies() removes them from RAM and disk when that lifetime expires.
+    if (g.status === 'lobby') continue;
     if (g.status === 'over' || now - (g.lastActivity ?? g.createdAt) > GAME_IDLE_MS) games.delete(id);
   }
 }, 5 * 60_000);
