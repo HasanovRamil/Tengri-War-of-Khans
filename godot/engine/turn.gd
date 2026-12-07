@@ -808,7 +808,8 @@ static func _apply_inner(s: Dictionary, p: Dictionary, o: Dictionary, ev: Array)
 			if p.resources[give_k] < rate:
 				return _fail(ev, p, "Resurs çatmır")
 			p.resources[give_k] -= rate
-			_ensure_stats(s, p.id).spent[give_k] = int(p.stats.spent.get(give_k, 0)) + rate
+			var stats := _ensure_stats(s, p.id)
+			stats.spent[give_k] = int(stats.spent.get(give_k, 0)) + rate
 			p.resources[get_k] += 1
 		"repair":
 			var t = Rules.tile_at(s, o.x, o.y)
@@ -850,7 +851,8 @@ static func _apply_inner(s: Dictionary, p: Dictionary, o: Dictionary, ev: Array)
 			if p.resources.gold < cost:
 				return _fail(ev, p, "Qızıl çatmır")
 			p.resources.gold -= cost
-			_ensure_stats(s, p.id).spent.gold = int(p.stats.spent.get("gold", 0)) + cost
+			var stats := _ensure_stats(s, p.id)
+			stats.spent.gold = int(stats.spent.get("gold", 0)) + cost
 			p.techs.append(o.techId)
 			ev.append({"kind": "research", "playerId": p.id, "techId": o.techId})
 
