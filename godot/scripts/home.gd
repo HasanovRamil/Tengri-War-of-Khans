@@ -89,7 +89,7 @@ func _build() -> void:
 	col.add_child(UiKit.menu_button(UiKit.art("m_compass"), I18n.t("Təlim"), func(): App.go("academy")))
 	# rulers are bought where they are picked: the state and ruler choice of a new game
 	col.add_child(UiKit.menu_button(UiKit.art("m_crown"), I18n.t("Xaqanlar mağazası"), func(): App.go("store")))
-	col.add_child(UiKit.menu_button(UiKit.art("m_profile"), I18n.t("Profil"), func(): App.go("profile" if Net.logged_in() else "account")))
+	col.add_child(UiKit.menu_button(UiKit.art("m_profile"), I18n.t("Profil"), func(): Profile.return_to_scene = "home"; App.go("profile" if Net.logged_in() else "account")))
 	if short:
 		for c in col.get_children():
 			c.custom_minimum_size.y = 54
