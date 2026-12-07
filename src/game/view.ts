@@ -51,6 +51,8 @@ export function viewFor(s: GameState, pid: string, mem?: FogMemory): GameState {
     v.worldRelations.push({ a: a.id, b: b.id, treaty: s.diplomacy?.relations?.[key] ?? 'war', warGrace: until == null ? 0 : Math.max(0, until - s.round), embassy: hasTech(a.techs, a.civId, 'embassy') && hasTech(b.techs, b.civId, 'embassy') });
   }
   for (const p of v.players) {
+    // Match statistics are public only after the match has ended.
+    if (!s.over) delete p.stats;
     // soldiers on rivals' ships are hidden
     if (p.id === pid) continue;
     p.resources = { food: 0, wood: 0, stone: 0, gold: 0 };
