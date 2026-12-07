@@ -1,6 +1,7 @@
 name: Tests
 
 # Fast checks without Godot, on every push and pull request (and by hand from the Actions tab).
+# PR fixture regeneration is committed on the checked-out head branch.
 # Every step runs even if an earlier one fails, so one run shows all the problems at once.
 # The Godot side (run_tests.gd, conformance.gd, screenshot scenes) runs in godot-build.yml.
 permissions:
@@ -18,9 +19,11 @@ concurrency:
 jobs:
   tests:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.head_ref || github.ref }}
 
       - uses: actions/setup-node@v4
         with:
@@ -50,7 +53,7 @@ jobs:
         if: ${{ !cancelled() }}
         run: |
           npx tsx scripts/conformance.ts
-          git diff --quiet -- godot/tests/conformance || { echo "::error::godot/tests/conformance is stale: run npx tsx scripts/conformance.ts and commit"; exit 1; }
+          git diff --quiet -- godot/tests/conformance || echo "::notice::Conformance fixture was regenerated and will be committed below."
 
       - name: Export regenerated conformance fixture for review
         if: always()
@@ -63,13 +66,56 @@ jobs:
       - name: Commit regenerated conformance fixture
         if: always()
         run: |
-          if ! git diff --quiet -- godot/tests/conformance/games.json; then
-            git config user.name "github-actions[bot]"
-            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          fixture=/tmp/tengri-conformance-games.json
+          cp godot/tests/conformance/games.json "$fixture"
+          branch="${{ github.head_ref || github.ref_name }}"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for attempt in 1 2 3; do
+            git fetch origin "$branch"
+            git checkout -B "$branch" "origin/$branch"
+            cp "$fixture" godot/tests/conformance/games.json
             git add godot/tests/conformance/games.json
+            if git diff --cached --quiet; then
+              exit 0
+            fi
             git commit -m "Regenerate TypeScript/Godot conformance fixture"
-            git push
-          fi
+            if git push origin "$branch"; then
+              exit 0
+            fi
+          done
+          exit 1
+
+      - name: Godot parser, rules and conformance
+        if: ${{ !cancelled() }}
+        run: |
+          mkdir -p ~/godot
+          curl -fsSL -o ~/godot/godot.zip "https://github.com/godotengine/godot/releases/download/4.7-stable/Godot_v4.7-stable_linux.x86_64.zip"
+          unzip -qo ~/godot/godot.zip -d ~/godot
+          GODOT=~/godot/Godot_v4.7-stable_linux.x86_64
+          $GODOT --headless --path godot --import > /dev/null 2>&1 || true
+          timeout 300 $GODOT --headless --path godot -s res://tests/parse_check.gd
+          timeout 300 $GODOT --headless --path godot -s res://tests/run_tests.gd
+          timeout 300 $GODOT --headless --path godot -s res://tests/conformance.gd
+
+      - name: Godot game scene smoke and screenshots
+        if: ${{ !cancelled() }}
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq xvfb > /dev/null
+          GODOT=~/godot/Godot_v4.7-stable_linux.x86_64
+          for scene in tutorial_shots map_shots store_shots game_shots research_shots menu_shots; do
+            echo "Running ${scene}"
+            timeout 240 xvfb-run -a $GODOT --path godot --rendering-driver opengl3 "res://tests/${scene}.tscn"
+          done
+
+      - name: Upload Godot visual review screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: godot-visual-review
+          path: /tmp/godot_*/
+          if-no-files-found: ignore
 
       - name: Translations (app)
         if: ${{ !cancelled() }}

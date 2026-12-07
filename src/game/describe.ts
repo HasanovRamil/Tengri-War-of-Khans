@@ -27,6 +27,8 @@ export function describeEvent(e: GameEvent, before: GameState, after: GameState)
   };
   const p = pname(e.playerId);
   switch (e.kind) {
+    case 'movementBoundary':
+      return '';
     case 'phase':
       return `▶ ${t('{name} hərəkət edir', { name: p })}`;
     case 'move':

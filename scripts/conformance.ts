@@ -27,7 +27,11 @@ export function canon(v: unknown): string {
   const keys = Object.keys(o).filter((k) => o[k] !== null && o[k] !== undefined).sort();
   return '{' + keys.map((k) => JSON.stringify(k) + ':' + canon(o[k])).join(',') + '}';
 }
-const hash = (v: unknown) => crypto.createHash('sha256').update(canon(v)).digest('hex').slice(0, 16);
+// Replay boundary events are presentation metadata, not gameplay state for conformance hashes.
+const hash = (v: GameState) => crypto.createHash('sha256').update(canon({
+  ...v,
+  lastEvents: v.lastEvents.filter((event) => event.kind !== 'movementBoundary'),
+})).digest('hex').slice(0, 16);
 
 const TYPES: MapType[] = ['pangea', 'continents', 'archipelago', 'lakes', 'drylands', 'waterWorld'];
 const DIFFS: Difficulty[] = ['easy', 'normal', 'hard', 'khagan'];
