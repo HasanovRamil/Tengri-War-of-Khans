@@ -269,9 +269,76 @@ static func resolve_round(prev: Dictionary, orders: Dictionary, frames = null) -
 	_end_of_round(s, ev)
 	for pl in s.players:
 		Rules.update_explored(s, pl.id)
+	_record_round_stats(prev, s, ev)
 	s.lastEvents = ev
 	snap.call()
 	return s
+
+
+static func _ensure_stats(s: Dictionary, pid: String) -> Dictionary:
+	var p = Rules.find_player(s, pid)
+	if p == null:
+		return {}
+	if not p.has("stats"):
+		p.stats = {"earned": {"food": 0, "wood": 0, "stone": 0, "gold": 0}, "spent": {"food": 0, "wood": 0, "stone": 0, "gold": 0}, "trainedByType": {}, "unitsTrained": 0, "unitsKilled": 0, "unitsLost": 0, "buildingsBuilt": 0, "citiesCaptured": 0, "peakCities": 0, "techsCount": 0}
+	return p.stats
+
+
+static func _record_round_stats(before: Dictionary, after: Dictionary, events: Array) -> void:
+	var old_units := {}
+	var new_units := {}
+	for u in before.units.values():
+		old_units[u.id] = u
+		for cargo in u.get("cargo", []):
+			old_units[cargo.id] = cargo
+	for u in after.units.values():
+		new_units[u.id] = u
+		for cargo in u.get("cargo", []):
+			new_units[cargo.id] = cargo
+	for p in after.players:
+		var stats := _ensure_stats(after, p.id)
+		var old = Rules.find_player(before, p.id)
+		if old != null:
+			for key in ["food", "wood", "stone", "gold"]:
+				var delta: int = int(p.resources.get(key, 0)) - int(old.resources.get(key, 0))
+				if delta > 0:
+					stats.earned[key] = int(stats.earned.get(key, 0)) + delta
+				elif delta < 0:
+					stats.spent[key] = int(stats.spent.get(key, 0)) - delta
+		var city_count := 0
+		for c in after.cities.values():
+			if c.owner == p.id:
+				city_count += 1
+		stats.peakCities = maxi(int(stats.get("peakCities", 0)), city_count)
+		stats.techsCount = p.techs.size()
+	for id in old_units:
+		var u: Dictionary = old_units[id]
+		if not new_units.has(id) and u.type != "king" and u.type != "commander":
+			var stats := _ensure_stats(after, u.owner)
+			stats.unitsLost = int(stats.get("unitsLost", 0)) + 1
+	for e in events:
+		match e.kind:
+			"train":
+				var unit = new_units.get(e.unitId)
+				if unit != null:
+					var stats := _ensure_stats(after, e.playerId)
+					stats.unitsTrained = int(stats.get("unitsTrained", 0)) + 1
+					stats.trainedByType[unit.type] = int(stats.trainedByType.get(unit.type, 0)) + 1
+			"attack":
+				var target = old_units.get(e.targetId)
+				if target != null and target.type != "king" and target.type != "commander":
+					if e.get("killed", false):
+						var killer := _ensure_stats(after, e.playerId)
+						killer.unitsKilled = int(killer.get("unitsKilled", 0)) + 1
+					if e.get("attackerDied", false):
+						var defender := _ensure_stats(after, target.owner)
+						defender.unitsKilled = int(defender.get("unitsKilled", 0)) + 1
+			"capture":
+				var stats := _ensure_stats(after, e.playerId)
+				stats.citiesCaptured = int(stats.get("citiesCaptured", 0)) + 1
+			"build", "upgrade":
+				var stats := _ensure_stats(after, e.playerId)
+				stats.buildingsBuilt = int(stats.get("buildingsBuilt", 0)) + 1
 
 
 static func refloat_ships(s: Dictionary) -> void:
