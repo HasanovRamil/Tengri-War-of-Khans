@@ -208,30 +208,26 @@ async function atomicWrite(file: string, content: string): Promise<void> {
 
 // "last seen" changes on every request: keep it in memory, write at most once a minute.
 let usersDirty = false;
-let usersSaveTimer: NodeJS.Timeout | undefined;
 let usersSaveQueue: Promise<void> = Promise.resolve();
 function touch(u: User) {
   u.lastSeen = Date.now();
   usersDirty = true;
 }
-async function flushUsers(): Promise<void> {
-  if (!usersDirty) return usersSaveQueue;
-  if (usersSaveTimer) clearTimeout(usersSaveTimer);
-  usersSaveTimer = undefined;
-  usersDirty = false;
+async function saveUsers(): Promise<void> {
   const snapshot = JSON.stringify([...users.values()]);
-  usersSaveQueue = usersSaveQueue.catch(() => undefined).then(async () => {
-    try { await atomicWrite(USERS_FILE, snapshot); }
-    catch (e) { usersDirty = true; throw e; }
-  });
-  return usersSaveQueue;
+  usersDirty = false;
+  usersSaveQueue = usersSaveQueue.catch(() => undefined).then(() => atomicWrite(USERS_FILE, snapshot));
+  try { await usersSaveQueue; }
+  catch (e) {
+    usersDirty = true;
+    console.error('save users failed', e);
+  }
 }
-function saveUsers(): void {
-  usersDirty = true;
-  if (usersSaveTimer) clearTimeout(usersSaveTimer);
-  usersSaveTimer = setTimeout(() => { void flushUsers().catch((e) => console.error('save users failed', e)); }, 1000);
+async function flushUsers(): Promise<void> {
+  if (usersDirty) await saveUsers();
+  else await usersSaveQueue;
 }
-setInterval(() => usersDirty && void flushUsers().catch((e) => console.error('save users failed', e)), 60_000);
+setInterval(() => { if (usersDirty) void saveUsers(); }, 60_000);
 
 const gameSaveTimers = new Map<string, NodeJS.Timeout>();
 const gameSaveQueues = new Map<string, Promise<void>>();
