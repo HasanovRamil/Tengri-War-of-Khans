@@ -162,12 +162,14 @@ const users = new Map<string, User>();
 const byToken = new Map<string, User>();
 const games = new Map<string, Game>();
 const gameIdsByUser = new Map<string, Set<string>>();
+const gameIdsByCode = new Map<string, string>();
 const byEmail = new Map<string, User>();
 const byUsername = new Map<string, User>(); // lower-case username -> user
 
 const USERS_FILE = path.join(DATA_DIR, 'users.json');
 
 function indexGame(g: Game) {
+  if (g.code) gameIdsByCode.set(g.code, g.id);
   for (const seat of g.seats) {
     const ids = gameIdsByUser.get(seat.userId) ?? new Set<string>();
     ids.add(g.id);
@@ -288,6 +290,11 @@ function getGame(id: string): Game | undefined {
     return g;
   } catch (error) { console.error('could not load game', id, error); return undefined; }
 }
+function getGameByCode(code: string): Game | undefined {
+  const id = gameIdsByCode.get(code);
+  if (id) return getGame(id);
+  return [...games.values()].find((g) => g.code === code);
+}
 function evictColdGames() {
   const now = Date.now();
   for (const [id, g] of games) {
@@ -304,7 +311,7 @@ const newId = () => crypto.randomBytes(9).toString('base64url');
 const newCode = () => {
   let c: string;
   do c = String(crypto.randomInt(100000, 1000000));
-  while ([...games.values()].some((g) => g.code === c && g.status === 'lobby'));
+  while (gameIdsByCode.has(c));
   return c;
 };
 
@@ -1121,7 +1128,7 @@ app.get('/api/friends', auth, (req, res) => {
   const u = (req as AuthedRequest).user;
   const invites = (u.invites ?? [])
     .map((iv) => {
-      const g = games.get(iv.gameId);
+      const g = getGame(iv.gameId);
       if (!g || g.status !== 'lobby' || g.seats.some((s) => s.userId === u.id)) return undefined;
       return { gameId: g.id, code: g.code, from: users.get(iv.from)?.name ?? '?', at: iv.at, seats: g.seats.length, maxHumans: g.settings.maxHumans };
     })
@@ -1275,7 +1282,7 @@ app.post('/api/games/join', auth, (req, res) => {
   const u = (req as AuthedRequest).user;
   const code = String(req.body?.code ?? '').trim();
   const civId = req.body?.civId as CivId;
-  const g = [...games.values()].find((x) => x.code === code && x.status === 'lobby');
+  const g = getGameByCode(code);
   if (!g) return bad(res, 'Bu kodla gözləyən oyun tapılmadı', 404);
   if (g.seats.some((s) => s.userId === u.id)) return void res.json(summary(g, u.id));
   if (!canPlayOnline(u)) return bad(res, ONLINE_LOCKED, 402);
