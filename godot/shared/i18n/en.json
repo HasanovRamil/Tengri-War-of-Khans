@@ -918,7 +918,26 @@
     "Paytaxtın üzərindəki qızıl halqalı xanaya toxun və Qışla seç.": "Tap the gold-ringed tile on your capital and choose Barracks.",
     "Hazırda hazırlana bilən əsgər yoxdur. Qışla və uyğun resurs/texnologiya tələb oluna bilər.": "No troops can be trained right now. Barracks, resources or the required technology may be needed.",
     "TƏCRÜBƏ 5/5 — Əsgər hazırla": "PRACTICE 5/5 — Train a unit",
-    "Paytaxtı seç və açıq olan qoşun növlərindən birini hazırla.": "Select the capital and train one of the available unit types."
+    "Paytaxtı seç və açıq olan qoşun növlərindən birini hazırla.": "Select the capital and train one of the available unit types.",
+    "Xaqan göstəriciləri": "Khan rating",
+    "Qələbə faizi · bitmiş online oyunlara əsasən": "Win rate · based on completed online games",
+    "Premium oyunçu": "Premium player",
+    "Tengri oyunçusu": "Tengri player",
+    "Hökmdar kolleksiyası": "Ruler collection",
+    "Nailiyyətlər": "Achievements",
+    "İlk qələbə": "First victory",
+    "Bir online oyunda qalib gəl": "Win an online game",
+    "Təcrübəli xaqan": "Seasoned khan",
+    "10 online oyunu tamamla · {n}/10": "Complete 10 online games · {n}/10",
+    "Dostluq elçisi": "Friendship envoy",
+    "5 dost qazan · {n}/5": "Make 5 friends · {n}/5",
+    "Statistika yüklənir…": "Loading statistics…",
+    "Standart oyunçu": "Standard player",
+    "Premium": "Premium",
+    "Premium üçün yüksəlt": "Upgrade to Premium",
+    "{n} / 3 açılıb": "{n} / 3 unlocked",
+    "Qələbə qazan": "Win a game",
+    "Hələ hökmdar almamısan": "You haven't bought a ruler yet"
   },
   "data": {
     "civs": {
