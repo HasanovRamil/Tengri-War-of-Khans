@@ -16,7 +16,15 @@ func _ready() -> void:
 	if not store is StoreScreen:
 		_fail("store scene did not open")
 		return
-	if not _check_grid(store, 3):
+	store._filter = "america"
+	var americas: Array = store._filtered_civs()
+	if americas.size() != 2 or not americas.has("inca") or not americas.has("aztec"):
+		_fail("Americas filter must include Inca and Aztec")
+		return
+	store._filter = "all"
+	store._build()
+	await _frames(4)
+	if not _check_grid(store, 2):
 		return
 	await _shot("desktop")
 
@@ -41,11 +49,15 @@ func _check_grid(store: StoreScreen, expected_columns: int) -> bool:
 		return false
 	var margin := store._scroll.get_child(0) as MarginContainer
 	if margin == null or margin.get_child_count() == 0:
-		_fail("store card grid is missing")
+		_fail("store card holder is missing")
 		return false
-	var grid := margin.get_child(0) as GridContainer
-	if grid == null or grid.get_child_count() != Data.civ_ids.size():
-		_fail("not all state cards were created")
+	var holder := margin.get_child(0) as VBoxContainer
+	if holder == null or holder.get_child_count() == 0:
+		_fail("store card grid holder is empty")
+		return false
+	var grid := holder.get_child(0) as GridContainer
+	if grid == null or grid.get_child_count() != store._filtered_civs().size():
+		_fail("filtered civilization cards do not match the selected filter")
 		return false
 	if grid.columns != expected_columns:
 		_fail("unexpected card columns: %d" % grid.columns)
