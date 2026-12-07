@@ -86,6 +86,8 @@ function forkSkip(p: Player, techId: string): boolean {
 }
 
 export function planAI(state: GameState, pid: string): Order[] {
+  const originalPlayer = player(state, pid);
+  if (!originalPlayer.alive || originalPlayer.rebellion > 0) return [];
   const s = clone(state);
   for (const u of Object.values(s.units)) {
     u.startX = u.x;
