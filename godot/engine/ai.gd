@@ -67,10 +67,6 @@ static func plan(state: Dictionary, pid: String) -> Array:
 	var original_player := Rules.player(state, pid)
 	if not original_player.alive or original_player.rebellion > 0:
 		return []
-	# Eliminated or rebelling players cannot issue orders; avoid copying the full state.
-	var original_player := Rules.player(state, pid)
-	if not original_player.alive or original_player.rebellion > 0:
-		return []
 	var s := Turn.clone(state)
 	for id in s.units:
 		var u0: Dictionary = s.units[id]
