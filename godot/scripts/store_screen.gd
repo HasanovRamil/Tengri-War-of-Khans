@@ -673,23 +673,20 @@ func _detail_mobile() -> Control:
 		bs.content_margin_bottom = 8
 		bar.add_theme_stylebox_override("panel", bs)
 		wrap.add_child(bar)
-		var h := HBoxContainer.new()
-		h.add_theme_constant_override("separation", 12)
-		bar.add_child(h)
+		var bundle_content := VBoxContainer.new()
+		bundle_content.add_theme_constant_override("separation", 5)
+		bar.add_child(bundle_content)
 		var tag := UiKit.title(I18n.t("Krallıq paketi · 25% endirim"), 20, UiKit.GOLD)
-		tag.autowrap_mode = TextServer.AUTOWRAP_OFF
-		tag.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-		h.add_child(tag)
-		var pv := VBoxContainer.new()
-		pv.add_theme_constant_override("separation", -2)
-		pv.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		h.add_child(pv)
+		tag.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		bundle_content.add_child(tag)
 		var what: String = I18n.t("{civ} – 3 hökmdar (Sv 1, 2, 3)", {"civ": I18n.civ_name(sel_civ)}) if pack.levels.size() == 3 else I18n.t("{civ} – 2 hökmdar (Sv 2, 3)", {"civ": I18n.civ_name(sel_civ)})
-		pv.add_child(UiKit.label(what, 15, UiKit.TEXT))
-		pv.add_child(UiKit.label(I18n.t("25% endirim tətbiq olunub"), 12, UiKit.TURQ, true))
+		bundle_content.add_child(UiKit.label(what, 15, UiKit.TEXT))
+		bundle_content.add_child(UiKit.label(I18n.t("25% endirim tətbiq olunub"), 12, UiKit.TURQ, true))
 		var price := UiKit.label(Store.price_text(pack), 22, UiKit.GOLD, true)
-		pv.add_child(price)
-		h.add_child(_plate_btn(I18n.t("Paketi al"), func(): Store.buy(pack), "plate_gold", 170.0))
+		bundle_content.add_child(price)
+		var bundle_buy := _plate_btn(I18n.t("Paketi al"), func(): Store.buy(pack), "plate_gold", 170.0)
+		bundle_buy.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		bundle_content.add_child(bundle_buy)
 
 	var panel := PanelContainer.new()
 	var ps := UiKit.box(Color("0f1430"), 0, UiKit.GOLD)
@@ -750,14 +747,16 @@ func _detail_mobile() -> Control:
 	if note != "" or why != "":
 		var nl := UiKit.label(note if note != "" else I18n.t(why), 13, UiKit.DIM)
 		info.add_child(nl)
-	var btns := VBoxContainer.new()
-	btns.add_theme_constant_override("separation", 10)
-	btns.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	row.add_child(btns)
+	var actions := HBoxContainer.new()
+	actions.add_theme_constant_override("separation", 10)
+	panel_content.add_child(actions)
 	var buy := _plate_btn(I18n.t("Al"), func(): Store.buy(p), "plate_gold", 150.0)
+	buy.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	buy.disabled = mine or why != ""
-	btns.add_child(buy)
-	btns.add_child(_plate_btn(I18n.t("Geri"), func(): _back(), "plate_navy", 150.0))
+	actions.add_child(buy)
+	var back_btn := _plate_btn(I18n.t("Geri"), func(): _back(), "plate_navy", 150.0)
+	back_btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	actions.add_child(back_btn)
 	panel_content.add_child(_ruler_traits())
 	return wrap
 
