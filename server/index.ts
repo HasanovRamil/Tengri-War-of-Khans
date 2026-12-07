@@ -1856,7 +1856,10 @@ wss.on('connection', (ws, req) => {
     for (let i = 0; i < g.seats.length; i++) {
       const seat = g.seats[i];
       if (seat.userId !== u.id) continue;
-      delete seat.awaySince;
+      if (seat.awaySince) {
+        delete seat.awaySince;
+        changed = true;
+      }
       const player = g.state?.players[i];
       if (g.status === 'playing' && player?.alive && player.controlledBy === 'bot') {
         player.controlledBy = 'human';
@@ -1879,6 +1882,7 @@ wss.on('connection', (ws, req) => {
     for (const g of gamesOf(u.id)) {
       if (g.status !== 'playing') continue;
       for (const seat of g.seats) if (seat.userId === u.id) seat.awaySince = Date.now();
+      saveGame(g); // awayPlayers is part of the state response and therefore advances rev.
       setTimeout(() => awayPlayers(g).length && ping(g), AWAY_MS + 1000);
     }
   });
