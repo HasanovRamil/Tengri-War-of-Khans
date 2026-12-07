@@ -159,8 +159,10 @@ func _practice_tile(building: String, mode: String = "build"):
 			if b != null and b.get("type") == building and not b.get("worked", false) and Rules.free_villagers(g.plan, g.ME) > 0:
 				return t
 		elif mode == "upgrade":
-			if b != null and b.get("type") == building and int(b.get("level", 1)) < 3:
-				return t
+			if b != null and b.get("type") == building and int(b.get("level", 1)) < Rules.max_level():
+				var blocker = Rules.upgrade_blocker_info(_me(), t)
+				if blocker == null and Rules.can_afford(_me().resources, Rules.upgrade_cost(_me(), t)):
+					return t
 	return null
 
 
