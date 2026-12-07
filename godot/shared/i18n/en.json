@@ -870,7 +870,16 @@
     "Taxta": "Wood",
     "Daş": "Stone",
     "Qızıl": "Gold",
-    "Ən çox şəhər": "Peak cities"
+    "Ən çox şəhər": "Peak cities",
+    "Onlayn": "Online",
+    "{n} oyunçu gözləyir": "{n} players waiting",
+    "İndi açıq oyun yoxdur — öz oyununu yarat və dostlarını dəvət et.": "No public games are open right now — create your own and invite friends.",
+    "və daha {n} oyun…": "and {n} more game(s)…",
+    "Dostunun göndərdiyi 6 rəqəmli kodu daxil et.": "Enter the 6-digit code your friend sent you.",
+    "Bu bölmədə hələ oyun yoxdur.": "There are no games in this section yet.",
+    "Adsız oyun": "Untitled game",
+    "Yeni onlayn oyun": "New online game",
+    "Xəritəni və oyun qaydalarını seç. Növbəti addımda dövlətini və hökmdarını təyin edəcəksən.": "Choose the map and game rules. In the next step, you’ll select your civilization and ruler."
   },
   "data": {
     "civs": {
