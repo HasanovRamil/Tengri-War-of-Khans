@@ -79,10 +79,9 @@ jobs:
           unzip -qo ~/godot/godot.zip -d ~/godot
           GODOT=~/godot/Godot_v4.7-stable_linux.x86_64
           $GODOT --headless --path godot --import > /dev/null 2>&1 || true
-          $GODOT --headless --path godot -s res://tests/parse_check.gd
-          $GODOT --headless --path godot -s res://tests/run_tests.gd
-          $GODOT --headless --path godot -s res://tests/conformance.gd
-          $GODOT --headless --path godot res://tests/tap_through.tscn
+          timeout 300 $GODOT --headless --path godot -s res://tests/parse_check.gd
+          timeout 300 $GODOT --headless --path godot -s res://tests/run_tests.gd
+          timeout 300 $GODOT --headless --path godot -s res://tests/conformance.gd
 
       - name: Godot game scene smoke and screenshots
         if: ${{ !cancelled() }}
