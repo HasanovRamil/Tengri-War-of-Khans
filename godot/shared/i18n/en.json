@@ -2425,5 +2425,7 @@
       "navy": "Sea",
       "state": "State"
     }
-  }
+  },
+  "{who} sülh/ittifaqı pozdu — müharibə {n} tur sonra başlayacaq.": "{who} broke the peace/alliance — war will begin in {n} turns.",
+  "{who} ilə müharibə {n} tur sonra başlayacaq.": "War with {who} will begin in {n} turns."
 }
