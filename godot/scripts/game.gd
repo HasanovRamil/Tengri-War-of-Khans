@@ -1175,6 +1175,10 @@ func _hud() -> void:
 	var dock := PanelContainer.new()
 	if wide_layout:
 		dock.add_theme_stylebox_override("panel", StyleBoxEmpty.new())
+		# the two panels float a little above the edges, as in the mock-up
+		bottom.offset_left = 12
+		bottom.offset_right = -12
+		bottom.offset_bottom = -12
 	else:
 		var dk := UiKit.box(Color("0f1430"), 0)
 		dk.border_color = UiKit.GOLD
@@ -1208,12 +1212,14 @@ func _hud() -> void:
 		dv.add_theme_constant_override("separation", 12)
 		dock.add_child(dv)
 		var info_panel := PanelContainer.new()
-		var info_style := UiKit.box(Color("0f1430"), 18, UiKit.GOLD)
+		var info_style := UiKit.box(Color(0.059, 0.078, 0.188, 0.96), 24, UiKit.GOLD)
 		info_style.set_border_width_all(2)
-		info_style.content_margin_left = 16
-		info_style.content_margin_right = 16
-		info_style.content_margin_top = 8
-		info_style.content_margin_bottom = 8
+		info_style.content_margin_left = 18
+		info_style.content_margin_right = 18
+		info_style.content_margin_top = 10
+		info_style.content_margin_bottom = 10
+		info_style.shadow_color = Color(0, 0, 0, 0.45)
+		info_style.shadow_size = 10
 		info_panel.add_theme_stylebox_override("panel", info_style)
 		info_panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		dv.add_child(info_panel)
@@ -1221,8 +1227,10 @@ func _hud() -> void:
 		content_host.add_theme_constant_override("separation", 3)
 		info_panel.add_child(content_host)
 		var actions_panel := PanelContainer.new()
-		var actions_style := UiKit.box(Color("0f1430"), 18, UiKit.GOLD)
+		var actions_style := UiKit.box(Color(0.059, 0.078, 0.188, 0.96), 24, UiKit.GOLD)
 		actions_style.set_border_width_all(2)
+		actions_style.shadow_color = Color(0, 0, 0, 0.45)
+		actions_style.shadow_size = 10
 		actions_style.content_margin_left = 10
 		actions_style.content_margin_right = 10
 		actions_style.content_margin_top = 4

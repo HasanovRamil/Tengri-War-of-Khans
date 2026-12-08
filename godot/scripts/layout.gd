@@ -82,7 +82,8 @@ func _fit() -> void:
 	var w := root.get_visible_rect().size.x
 	# The home screen has a full-bleed background image. Keep its root full-screen
 	# on PC while its buttons remain centred by Home's own layout.
-	var full_width_menu := s.scene_file_path.ends_with("/home.tscn")
+	# The menu-frame screens (UiKit.nav_frame: side menu + content) mark themselves "full_width".
+	var full_width_menu := s.scene_file_path.ends_with("/home.tscn") or c.has_meta("full_width")
 	if wide and w > COLUMN and not full_width_menu:
 		c.set_anchors_preset(Control.PRESET_CENTER_TOP)
 		c.anchor_bottom = 1.0

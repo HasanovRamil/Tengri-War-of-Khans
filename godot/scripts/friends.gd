@@ -81,7 +81,7 @@ func _build() -> void:
 	if _name_edit != null and is_instance_valid(_name_edit):
 		_name = _name_edit.text
 	_name_edit = null
-	var parts := UiKit.page(self, I18n.t("Dostu oyuna dəvət et") if invite_game != "" else I18n.t("Dostlar"), _back)
+	var parts := UiKit.nav_page(self, "online", I18n.t("Dostu oyuna dəvət et") if invite_game != "" else I18n.t("Dostlar"), _back)
 	var body: VBoxContainer = parts[0]
 	if invite_game == "":
 		body.add_child(UiKit.title(I18n.t("Dost əlavə et"), 24, UiKit.TEXT))
