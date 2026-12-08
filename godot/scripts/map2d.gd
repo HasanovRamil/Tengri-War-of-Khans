@@ -65,6 +65,7 @@ var linked := {}
 var labels: Node2D
 var _order: Array = []
 var _city_tex := {}
+var _drawn_bounds := Rect2i(0, 0, -1, -1) ## the cells the last _draw covered (only those are drawn)
 
 static var _tile_tex := {}
 
@@ -95,6 +96,17 @@ func _ready() -> void:
 	texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 	labels = MapLabels.new(self)
 	add_child(labels)
+
+
+## Only the cells in view are drawn, so draw again when the camera has brought other cells into
+## view: at the start the camera flies to the capital after the first draw, and panning or zooming
+## would otherwise leave the rest of the map as bare sea until something else redraws it.
+func _process(_delta: float) -> void:
+	if grid == null:
+		return
+	var now := _visible_tile_bounds()
+	if now != _drawn_bounds:
+		queue_redraw()
 
 
 func load_data(d: Dictionary) -> void:
@@ -234,6 +246,7 @@ func _draw() -> void:
 	var r := world_rect()
 	draw_rect(r.grow(TW * 40), SEA)
 	var visible := _visible_tile_bounds()
+	_drawn_bounds = visible
 	if visible.size.x <= 0 or visible.size.y <= 0:
 		return
 	# Visit only visible cells, in the same x+y diagonal order as the full-map
