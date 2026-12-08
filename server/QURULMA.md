@@ -184,6 +184,7 @@ Oyun alış linkini serverdən alır, alıcı itch.io-da ödəyir, itch onu serv
    - Paketlər (`pack_…_all`, `pack_…_23`) də 3 dəfə, 25% endirimlə.
    - **External ID** = `external_id` sütunu — dəqiq eyni yazılmalıdır, yoxsa server məhsulu tanımır. **Name** və **Price** = `name` və `price_usd`.
    Server alıcının ölkəsini IP-dən tapır (serverin öz GeoLite2 bazası, kənara heç nə göndərilmir) və o ölkənin sub-product linkini verir. Kimsə linki dəyişib ucuz versiyanı alsa, hökmdar verilmir, səhifədə "bizə yaz" çıxır — itch-də pulu geri qaytar (Dashboard → Payments → Refund).
+   Ödənişdən sonra (itch alıcını redeem səhifəsinə qaytaranda) server ölkəni IP-dən **yenidən** yoxlayır: ucuz qiymət (məs. `_az`) başqa ölkədən təsdiqlənirsə, hökmdar açılmır və "VPN-i söndür, səhifəni yenilə" yazılır. VPN-i söndürüb yeniləyən real alıcıya hökmdar açılır. Ölkə tapılmasa, alış keçir. Loglarda `itch redeem: country changed`.
 4. Serverdə `nano server/.env`:
    ```
    ITCH_SECRET=<itch-in göstərdiyi secret>

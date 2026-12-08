@@ -1108,6 +1108,14 @@ app.get('/api/store/itch-redeem', (req, res) => {
     console.error('itch redeem: wrong sub-product', { purchase: p.purchase_id, bought: p.external_id, due: meta?.ext, uid: u.id });
     return void res.status(400).send(itchPage('Xəta', 'Bu alış sənin hesabın üçün verilən linklə uyğun gəlmir. Bizə yaz: ramilhasanov2000@gmail.com'));
   }
+  // itch sends the buyer's browser here right after paying: check the country again, so a cheaper
+  // market's link opened from another country (shared link, VPN only for the link) is not granted.
+  // Unknown country (no IP match) is let through rather than blocking a real buyer.
+  const nowCountry = countryOf(req);
+  if (nowCountry && !itchPaidEnough(bought.market, marketOf(nowCountry))) {
+    console.error('itch redeem: country changed', { purchase: p.purchase_id, bought: p.external_id, country: nowCountry, uid: u.id });
+    return void res.status(400).send(itchPage('Xəta', `Bu qiymət sənin ölkən (${nowCountry}) üçün deyil, ona görə hökmdar açılmadı. VPN istifadə edirsənsə, söndür və bu səhifəni yenilə. Kömək lazımdırsa, bizə yaz: ramilhasanov2000@gmail.com`));
+  }
   const token = `itch:${p.purchase_id}`;
   // each itch payment is claimed once
   if ([...users.values()].some((o) => (o.purchases ?? []).some((x) => x.token === token))) {
