@@ -83,7 +83,7 @@ echo "== Yoxlanılır (server açılana qədər 30 saniyəyə qədər gözləyir
 OK=0
 for _ in $(seq 1 15); do
   sleep 2
-  if curl -fsS "http://localhost:$PORT/api/health" >/tmp/tengri-health 2>/dev/null; then OK=1; break; fi
+  if curl -fsS -m 3 "http://127.0.0.1:$PORT/api/health" >/tmp/tengri-health 2>/dev/null; then OK=1; break; fi
 done
 if [ "$OK" = 1 ]; then
   cat /tmp/tengri-health
