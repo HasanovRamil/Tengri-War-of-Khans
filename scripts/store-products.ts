@@ -14,8 +14,9 @@ import en from '../shared/i18n/en.json';
 const enShort = (id: string) => ((en as any).data.civs[id]?.[1] as string) ?? id;
 
 const q = (s: string) => `"${s.replace(/"/g, '""')}"`;
-// itch.io sub-products: itch has no per-country prices, so each product three times, one per market
-// (the server sends the buyer to the one of their country)
+// itch.io sub-products: itch has no per-country prices, so each product twice, world and high
+// (the server sends the buyer to the one of their country). itch's minimum price is $1.00, so there is
+// no Azerbaijan row: on itch Azerbaijan pays the standard price.
 const itch = ['external_id,name,price_usd,market'];
 const rows = ['product_id,title_az,title_en,levels,price_usd_world,price_usd_az,price_usd_high'];
 for (const p of allProducts()) {
@@ -25,7 +26,7 @@ for (const p of allProducts()) {
   const titleAz = p.levels.length === 1 ? `${civ.short}: ${az[p.levels[0] - 1]}` : p.levels.length === 3 ? `${civ.short}: bütün hökmdarlar` : `${civ.short}: 2-ci və 3-cü hökmdar`;
   const titleEn = p.levels.length === 1 ? `${enShort(p.civId)}: ${enR[p.levels[0] - 1]}` : p.levels.length === 3 ? `${enShort(p.civId)}: all rulers` : `${enShort(p.civId)}: rulers 2 and 3`;
   rows.push([p.id, q(titleAz), q(titleEn), p.levels.join('+'), listPrice(p, 'world').toFixed(2), listPrice(p, 'az').toFixed(2), listPrice(p, 'high').toFixed(2)].join(','));
-  for (const m of ['world', 'az', 'high'] as Market[]) itch.push([itchExternalId(p.id, m), q(titleEn), listPrice(p, m).toFixed(2), m].join(','));
+  for (const m of ['world', 'high'] as Market[]) itch.push([itchExternalId(p.id, m), q(titleEn), listPrice(p, m).toFixed(2), m].join(','));
 }
 fs.mkdirSync('store', { recursive: true });
 fs.writeFileSync('store/play-products.csv', rows.join('\n') + '\n');

@@ -23,7 +23,7 @@ import { CIV_LIST, CIVS } from '../src/game/civs';
 import { DIFFICULTIES, MAP_SIZES, MAP_TYPES, SCORE_LIMITS, WIN_MODES, distinctColors, newGame } from '../src/game/mapgen';
 import { score } from '../src/game/rules';
 import { RULERS, validRuler } from '../src/game/rulers';
-import { FREE_LEVEL1, bestOwnedRuler, buyBlocker, grant, itchExternalId, itchPaidEnough, marketOf, ownsLevel, parseItchExternalId, parseProduct } from '../src/game/store';
+import { FREE_LEVEL1, bestOwnedRuler, buyBlocker, grant, itchExternalId, itchMarketOf, itchPaidEnough, ownsLevel, parseItchExternalId, parseProduct } from '../src/game/store';
 import { ensureTurnOrder, isBot } from '../src/game/order';
 import { refloatShips, resolveRound, type Frame } from '../src/game/turn';
 import type { CivId, Difficulty, DiplomacyMode, GameState, MapType, Order, WinMode } from '../src/game/types';
@@ -1066,7 +1066,7 @@ function countryOf(req: Request): string {
 // itch price market for the Windows / web store: the game shows these prices
 app.get('/api/store/market', (req, res) => {
   const country = countryOf(req);
-  res.json({ country, market: marketOf(country) });
+  res.json({ country, market: itchMarketOf(country) });
 });
 
 // The game asks for a purchase link for the buyer's market; the account id and the External ID
@@ -1078,7 +1078,7 @@ app.post('/api/store/itch-url', auth, (req, res) => {
   if (!p) return bad(res, 'Məhsul tapılmadı');
   const why = buyBlocker(u, p);
   if (why) return bad(res, why);
-  const market = marketOf(countryOf(req));
+  const market = itchMarketOf(countryOf(req));
   const ext = itchExternalId(p.id, market);
   const metadata = signJwt({ uid: u.id, ext }, ITCH_SECRET);
   res.json({ market, url: `${ITCH_GAME_URL}/purchase?external_product_id=${encodeURIComponent(ext)}&metadata=${encodeURIComponent(metadata)}` });
@@ -1115,7 +1115,7 @@ app.get('/api/store/itch-redeem', (req, res) => {
   // market's link opened from another country (shared link, VPN only for the link) is not granted.
   // Unknown country (no IP match) is let through rather than blocking a real buyer.
   const nowCountry = countryOf(req);
-  if (nowCountry && !itchPaidEnough(bought.market, marketOf(nowCountry))) {
+  if (nowCountry && !itchPaidEnough(bought.market, itchMarketOf(nowCountry))) {
     console.error('itch redeem: country changed', { purchase: p.purchase_id, bought: p.external_id, country: nowCountry, uid: u.id });
     return void res.status(400).send(itchPage('Xəta', `Bu qiymət sənin ölkən (${nowCountry}) üçün deyil, ona görə hökmdar açılmadı. VPN istifadə edirsənsə, söndür və bu səhifəni yenilə. Kömək lazımdırsa, bizə yaz: ramilhasanov2000@gmail.com`));
   }

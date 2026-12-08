@@ -97,9 +97,17 @@ export function listPrice(p: Product, market: Market = 'world'): number {
   return p.levels.length > 1 ? Math.round(sum * (1 - BUNDLE_DISCOUNT) * 100) / 100 : sum;
 }
 
-// itch.io has no per-country prices, so every product is a sub-product three times, one per market:
-//   <product id> (world) · <product id>_az · <product id>_high   (the "External ID" on itch)
+// itch.io has no per-country prices, so every product is a sub-product twice, one per market:
+//   <product id> (world) · <product id>_high   (the "External ID" on itch)
+// itch refuses prices under $1.00, so the Azerbaijan prices (0.50 / 0.75 $) cannot exist there:
+// on itch (Windows / web) Azerbaijan pays the standard price; Google Play keeps the AZ discount.
 const ITCH_MARKETS: Market[] = ['az', 'world', 'high'];
+
+/** The itch market of a country: like marketOf, but Azerbaijan pays the standard price */
+export function itchMarketOf(country: string): Market {
+  const m = marketOf(country);
+  return m === 'az' ? 'world' : m;
+}
 
 export const itchExternalId = (id: string, market: Market) => (market === 'world' ? id : `${id}_${market}`);
 
