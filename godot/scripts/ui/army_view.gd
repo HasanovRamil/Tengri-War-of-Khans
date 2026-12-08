@@ -1,0 +1,138 @@
+class_name ArmyView
+extends RefCounted
+## A ruler's army (Ordu 10 / 11 / 12): "N fərqli əsgər", the 9 common soldiers under the state's own names
+## and the ruler's own soldiers (gold), each with its numbers and trait. Used by the store and by "Oyunu qur".
+
+const COMMON := ["warrior", "spearman", "archer", "rider", "horseArcher", "catapult", "boat", "ship", "bigShip"]
+const TRAITS := {
+	"openField": "Açıq çöldəki düşmənə +1 hücum",
+	"forest": "Meşədəki düşmənə +1 hücum",
+	"vsCity": "Şəhərdəki düşmənə +1 hücum",
+	"vsCav": "Atlılara qarşı +1 hücum",
+	"vsFoot": "Piyadaya qarşı +1 hücum",
+	"enemyLand": "Düşmən torpağında +1 hücum",
+	"pierce": "Vurduğu düşmənin müdafiəsi -1",
+	"vsElephant": "Fillərə qarşı 2 qat zərər",
+	"cityDef": "Öz şəhərində +1 müdafiə",
+	"mountainDef": "Dağda +1 müdafiə",
+}
+
+
+## The soldiers a ruler (level 0…2) leads: the 9 common ones and army[0…level]
+static func units_of(civ: String, level: int) -> Array:
+	var out := COMMON.duplicate()
+	var army: Array = Rules.army_of(civ)
+	for i in mini(level + 1, army.size()):
+		out.append(army[i])
+	return out
+
+
+## "10 fərqli əsgər" for ruler level 0
+static func count_text(civ: String, level: int) -> String:
+	return I18n.t("{n} fərqli əsgər", {"n": units_of(civ, level).size()})
+
+
+## The trait sentence of a soldier ("" = none)
+static func trait_text(type: String) -> String:
+	var tr := Rules.unit_trait(type)
+	return I18n.t(TRAITS[tr]) if TRAITS.has(tr) else ""
+
+
+## The army as a block of cards. `columns`: 1 on a phone, 2–3 in a wide window; `compact` = the short form
+static func build(civ: String, level: int, columns := 2, compact := false) -> VBoxContainer:
+	var v := VBoxContainer.new()
+	v.add_theme_constant_override("separation", 8)
+	var army: Array = Rules.army_of(civ)
+	var head := HBoxContainer.new()
+	head.add_theme_constant_override("separation", 10)
+	v.add_child(head)
+	var t := UiKit.title("⚔  " + count_text(civ, level), 22, UiKit.GOLD)
+	t.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	head.add_child(t)
+	# the three rulers side by side: 10 · 11 · 12, the chosen one lit
+	for i in 3:
+		var pill := PanelContainer.new()
+		var ps := UiKit.box(UiKit.GOLD if i == level else UiKit.PANEL2, 12)
+		ps.content_margin_left = 10
+		ps.content_margin_right = 10
+		ps.content_margin_top = 2
+		ps.content_margin_bottom = 2
+		pill.add_theme_stylebox_override("panel", ps)
+		var pl := UiKit.label(str(10 + i), 15, UiKit.ON_GOLD if i == level else UiKit.DIM, true)
+		pl.autowrap_mode = TextServer.AUTOWRAP_OFF
+		pill.add_child(pl)
+		pill.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		head.add_child(pill)
+	# the state's own techs count: the cards show the real numbers
+	var own_ids := []
+	for x in Data.tree_for(civ):
+		if x.get("unique", false):
+			own_ids.append(x.id)
+	var card_s := {"players": [{"id": "_card", "civId": civ, "techs": own_ids, "ruler": level}]}
+	var grid := GridContainer.new()
+	grid.columns = maxi(1, columns)
+	grid.add_theme_constant_override("h_separation", 8)
+	grid.add_theme_constant_override("v_separation", 8)
+	v.add_child(grid)
+	var list := units_of(civ, level)
+	# the ruler's own soldiers first
+	var ordered := []
+	for i in range(army.size() - 1, -1, -1):
+		if list.has(army[i]):
+			ordered.append(army[i])
+	if not compact:
+		for ut in COMMON:
+			ordered.append(ut)
+	for ut in ordered:
+		var own := army.has(ut)
+		var newest := own and army.find(ut) == level
+		grid.add_child(_card(civ, ut, card_s, own, newest, army.find(ut)))
+	if compact:
+		var rest := UiKit.label(I18n.t("+ 9 əsas əsgər: piyada, nizəçi, oxçu, atlı, atlı oxçu, mühasirə, 3 gəmi"), 14, UiKit.DIM)
+		v.add_child(rest)
+	return v
+
+
+static func _card(civ: String, ut: String, card_s: Dictionary, own: bool, newest: bool, slot: int) -> Control:
+	var card := PanelContainer.new()
+	card.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	var sb := UiKit.box(Color("1e2447") if own else UiKit.PANEL, 12, UiKit.GOLD if own else UiKit.LINE)
+	if newest:
+		sb.set_border_width_all(2)
+	sb.content_margin_left = 12
+	sb.content_margin_right = 12
+	sb.content_margin_top = 8
+	sb.content_margin_bottom = 8
+	card.add_theme_stylebox_override("panel", sb)
+	var cv := VBoxContainer.new()
+	cv.add_theme_constant_override("separation", 4)
+	card.add_child(cv)
+	var top := HBoxContainer.new()
+	top.add_theme_constant_override("separation", 6)
+	cv.add_child(top)
+	if own:
+		var badge := UiKit.label(str(10 + slot), 13, UiKit.ON_GOLD, true)
+		badge.autowrap_mode = TextServer.AUTOWRAP_OFF
+		var bs := UiKit.box(UiKit.GOLD, 8)
+		bs.content_margin_left = 6
+		bs.content_margin_right = 6
+		bs.content_margin_top = 0
+		bs.content_margin_bottom = 0
+		badge.add_theme_stylebox_override("normal", bs)
+		badge.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		top.add_child(badge)
+	var nm := UiKit.label(I18n.unit_name(ut, civ), 16, UiKit.GOLD if own else UiKit.TEXT, true)
+	nm.autowrap_mode = TextServer.AUTOWRAP_OFF
+	nm.clip_text = true
+	nm.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	nm.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	top.add_child(nm)
+	var st: Dictionary = Rules.unit_stats(card_s, {"type": ut, "owner": "_card"})
+	var line := "❤ %d   ⚔ %d   🛡 %d   ➜ %d   🏹 %d" % [int(st.hp), int(st.attack), int(st.defense), int(st.move), int(st.range)]
+	var sl := UiKit.label(line, 14, UiKit.TEXT)
+	sl.autowrap_mode = TextServer.AUTOWRAP_OFF
+	cv.add_child(sl)
+	var tt := trait_text(ut)
+	if tt != "":
+		cv.add_child(UiKit.label("✦ " + tt, 13, UiKit.TURQ))
+	return card

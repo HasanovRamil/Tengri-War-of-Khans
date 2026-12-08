@@ -1186,5 +1186,27 @@
       "Harald Hardrada",
       "Büyük Knut"
     ]
+  },
+  "saka": {
+    "az": [
+      "Skunxa",
+      "Madiy",
+      "Alp Ər Tonqa"
+    ],
+    "en": [
+      "Skunkha",
+      "Madyes",
+      "Alp Er Tunga"
+    ],
+    "ru": [
+      "Скунха",
+      "Мадий",
+      "Алп Эр Тонга"
+    ],
+    "tr": [
+      "Skunha",
+      "Madyes",
+      "Alp Er Tunga"
+    ]
   }
 }

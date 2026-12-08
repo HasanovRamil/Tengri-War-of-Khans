@@ -446,6 +446,24 @@ export function unitMaxHp(s: GameState, u: Unit): number {
 
 /** Unit types this player may train now */
 
+/** The state's own soldiers: [10th, 11th, 12th] */
+export function armyOf(civId: string): UnitType[] {
+  return ((CIVS as any)[civId]?.army ?? []) as UnitType[];
+}
+
+/** The leading ruler's level, 0…2 (a player without one — the computer, old saves — leads with the 3rd) */
+export function rulerLevel(p: Pick<Player, 'ruler'>): number {
+  return p.ruler === 0 || p.ruler === 1 || p.ruler === 2 ? p.ruler : 2;
+}
+
+/** The state's own tech (or start tech) that opens this soldier, if any */
+function unlockingTech(civId: string, ut: UnitType): string | undefined {
+  const civ = (CIVS as any)[civId];
+  if (!civ) return undefined;
+  const own = [...Object.values(civ.uniqueTechs ?? {}), civ.startTech].filter(Boolean) as string[];
+  return own.find((id) => (ALL_TECHS[id]?.unlocksUnits ?? []).includes(ut));
+}
+
 function startTechUnlocksUnit(civId: string, ut: UnitType): boolean {
   const st = (CIVS as any)[civId]?.startTech;
   if (!st) return false;
@@ -460,7 +478,17 @@ export function trainableUnits(s: GameState, p: Player, city: City): UnitType[] 
       if (!list.includes(ut)) list.push(ut);
     }
   }
+  // the ruler's army: ruler 1 → army[0], ruler 2 → + army[1], ruler 3 → + army[2] (shared/civs.json)
+  const army = armyOf(p.civId);
+  const lead = rulerLevel(p);
+  for (let i = 0; i < army.length; i++) {
+    if (i > lead || list.includes(army[i])) continue;
+    // a soldier the state's own tech opens (Yeniçəri ocağı, Tanegaşima…) still needs that tech; the rest come with the barracks
+    if (unlockingTech(p.civId, army[i])) continue;
+    list.push(army[i]);
+  }
   const banned: UnitType[] = p.civId === 'persia' ? ['horseArcher'] : [];
+  for (let i = lead + 1; i < army.length; i++) banned.push(army[i]);
   return list.filter((ut) => {
     if (banned.includes(ut)) return false;
     if (isNaval(ut)) return !!freePort(s, city, SHIP_PORT_LEVEL[ut] ?? 1);
@@ -834,10 +862,41 @@ export function chargeBonus(s: GameState, a: Unit, d: Unit): number {
   const t = tileAt(s, d.x, d.y);
   return t && t.terrain === 'field' && !t.cityId ? 1.5 : 1;
 }
-const FOOT: UnitType[] = ['warrior', 'spearman', 'janissary', 'legionary', 'phalanx', 'guard', 'grenadier', 'samurai', 'teppo'];
+const FOOT = (units as any).foot as UnitType[];
 export const FOOT_TYPES = FOOT;
-const ARCHERS: UnitType[] = ['archer', 'horseArcher', 'sakaArcher', 'immortal', 'longbowman', 'chukonu', 'keshik'];
-const PIKES: UnitType[] = ['spearman', 'janissary', 'phalanx', 'guard'];
+const ARCHERS = (units as any).archers as UnitType[];
+const PIKES = (units as any).pikes as UnitType[];
+
+/** A soldier's own trait (shared/units.json → traits), see traitAttack / traitDefense */
+export const UNIT_TRAITS = (units as any).traits as Partial<Record<UnitType, string>>;
+
+/**
+ * Attack from the attacker's trait: openField / forest / vsCity — where the target stands; vsCav / vsFoot —
+ * what it is; enemyLand — the target stands on an enemy's land; vsElephant is a multiplier (typeBonusAt).
+ */
+export function traitAttack(s: GameState, a: Unit, d: Unit): number {
+  const tr = UNIT_TRAITS[a.type];
+  if (!tr) return 0;
+  const t = tileAt(s, d.x, d.y);
+  if (tr === 'openField') return t && t.terrain === 'field' && !t.cityId ? 1 : 0;
+  if (tr === 'forest') return t?.terrain === 'forest' ? 1 : 0;
+  if (tr === 'vsCity') return t?.cityId ? 1 : 0;
+  if (tr === 'vsCav') return CAVALRY.includes(d.type) ? 1 : 0;
+  if (tr === 'vsFoot') return FOOT.includes(d.type) ? 1 : 0;
+  if (tr === 'enemyLand') return !!t?.owner && t.owner !== a.owner ? 1 : 0;
+  return 0;
+}
+
+/** Defence from the defender's trait (cityDef: in its own city, mountainDef: on a mountain); pierce: the attacker lowers it */
+export function traitDefense(s: GameState, d: Unit, a: Unit): number {
+  const t = tileAt(s, d.x, d.y);
+  const tr = UNIT_TRAITS[d.type];
+  let b = 0;
+  if (tr === 'cityDef' && t?.cityId && s.cities[t.cityId]?.owner === d.owner) b += 1;
+  if (tr === 'mountainDef' && t?.terrain === 'mountain') b += 1;
+  if (UNIT_TRAITS[a.type] === 'pierce') b -= 1;
+  return b;
+}
 
 /** Nizə sırası: a pikeman with another friendly pikeman next to it stands as a line */
 export function inPikeRow(s: GameState, u: Unit): boolean {
@@ -853,6 +912,7 @@ export function inPikeRow(s: GameState, u: Unit): boolean {
  */
 function typeBonusAt(s: GameState, att: Unit, def: Unit, attacking: boolean): number {
   if (PIKES.includes(att.type) && def.type === 'elephant') return inPikeRow(s, att) ? 2 : 1.5;
+  if (attacking && def.type === 'elephant' && UNIT_TRAITS[att.type] === 'vsElephant') return 2;
   // archers over foot and riders over archers work only when they strike, not when they are struck
   if (!attacking && ((MELEE_CAVALRY.includes(att.type) && ARCHERS.includes(def.type)) || (ARCHERS.includes(att.type) && FOOT.includes(def.type)))) return 1;
   return typeBonus(att.type, def.type);
@@ -978,11 +1038,11 @@ export function previewCombat(s: GameState, a: Unit, d: Unit): CombatResult {
   const kingHunt = CIVS[player(s, a.owner).civId].kingHunter && d.type === 'king' ? 2 : 0;
   // Nizəli atlı fil ilə döyüşəndə +1 hücum
   const lancerVsElephant = d.type === 'elephant' && isLancer(s, a) ? 1 : 0;
-  const aAtk = (as.attack + decimalBonus(s, a) + malazgird + kingHunt + cannonBonus(s, a) + situationalAttack(s, a, d) + lancerVsElephant) * Math.max(typeBonusAt(s, a, d, true), chargeBonus(s, a, d));
+  const aAtk = (as.attack + decimalBonus(s, a) + malazgird + kingHunt + cannonBonus(s, a) + situationalAttack(s, a, d) + lancerVsElephant + traitAttack(s, a, d)) * Math.max(typeBonusAt(s, a, d, true), chargeBonus(s, a, d));
   // Tanrıçılıq: +0.5 defence anywhere on your own land
   const holy = dTile?.owner === d.owner && player(s, d.owner).techs.includes('tengri') ? 0.5 : 0;
   const dDoc = doctrineDefense(s, d, dTile);
-  const dDef = Math.max(0.5, ds.defense + decimalBonus(s, d) + holy + dDoc) * typeBonusAt(s, d, a, false);
+  const dDef = Math.max(0.5, ds.defense + decimalBonus(s, d) + holy + dDoc + traitDefense(s, d, a)) * typeBonusAt(s, d, a, false);
   const aForce = aAtk * (a.hp / as.hp);
   const dForce = dDef * (d.hp / ds.hp) * defenseBonus(s, d, a);
   const total = aForce + dForce || 1;

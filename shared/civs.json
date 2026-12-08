@@ -71,6 +71,11 @@
         "hero": "Atilla",
         "text": "Xərac sarayı, German müttəfiq piyadası"
       }
+    ],
+    "army": [
+      "lassoRider",
+      "germanAlly",
+      "logadGuard"
     ]
   },
   "greatHuns": {
@@ -139,6 +144,11 @@
         "hero": "Mete Xan",
         "text": "Ordu tez hazırlanır, Xaqan mühafizəsi"
       }
+    ],
+    "army": [
+      "whistlingArcher",
+      "chanyuGuard",
+      "hunArmored"
     ]
   },
   "ottoman": {
@@ -208,7 +218,56 @@
         "hero": "Qanuni Sultan Süleyman",
         "text": "Süleymaniyə və ya Barbaros donanması"
       }
-    ]
+    ],
+    "army": [
+      "janissary",
+      "deli",
+      "sipahi"
+    ],
+    "unitNames": {
+      "warrior": {
+        "az": "Azab",
+        "en": "Azab",
+        "ru": "Азап",
+        "tr": "Azap"
+      },
+      "spearman": {
+        "az": "Mızraqlı azab",
+        "en": "Azab spearman",
+        "ru": "Азап-копейщик",
+        "tr": "Mızraklı azap"
+      },
+      "rider": {
+        "az": "Timarlı sipahi",
+        "en": "Timariot sipahi",
+        "ru": "Тимариот-сипахи",
+        "tr": "Tımarlı sipahi"
+      },
+      "horseArcher": {
+        "az": "Akıncı",
+        "en": "Akinji",
+        "ru": "Акынджи",
+        "tr": "Akıncı"
+      },
+      "catapult": {
+        "az": "Şahi topu",
+        "en": "Şahi cannon",
+        "ru": "Пушка шахи",
+        "tr": "Şahi topu"
+      },
+      "boat": {
+        "az": "Kayık",
+        "en": "Kayık",
+        "ru": "Каюк",
+        "tr": "Kayık"
+      },
+      "bigShip": {
+        "az": "Baştarda",
+        "en": "Bastarda",
+        "ru": "Баштарда",
+        "tr": "Baştarda"
+      }
+    }
   },
   "safavid": {
     "id": "safavid",
@@ -278,6 +337,11 @@
         "hero": "Şah Abbas",
         "text": "Tüfəngçi və topçu ordusu, İsfahan"
       }
+    ],
+    "army": [
+      "qizilbash",
+      "tufangchi",
+      "qorchu"
     ]
   },
   "gokturk": {
@@ -344,6 +408,11 @@
         "hero": "Mugan Xaqan",
         "text": "Xaqanlığın ən geniş sərhədləri, Eftalitlərin sonu"
       }
+    ],
+    "army": [
+      "boru",
+      "tarkhanArcher",
+      "ironFoot"
     ]
   },
   "seljuk": {
@@ -410,6 +479,11 @@
         "hero": "Məlikşah",
         "text": "Mədrəsələr: araşdırma sürətlənir"
       }
+    ],
+    "army": [
+      "ghulam",
+      "turkmenRaider",
+      "malazgirdArcher"
     ]
   },
   "timurid": {
@@ -473,6 +547,11 @@
         "hero": "Əmir Teymur",
         "text": "Ankara döyüşü, mühasirə və fəth"
       }
+    ],
+    "army": [
+      "elephant",
+      "fireCamel",
+      "tavachi"
     ]
   },
   "goldenHorde": {
@@ -542,12 +621,25 @@
         "hero": "Batu xan",
         "text": "Böyük yürüş, sürətli ordu"
       }
-    ]
+    ],
+    "army": [
+      "kipchak",
+      "bahadur",
+      "steppeArcher"
+    ],
+    "unitNames": {
+      "steppeArcher": {
+        "az": "Ordu atlı oxçusu",
+        "en": "Horde horse archer",
+        "ru": "Ордынский конный лучник",
+        "tr": "Ordu atlı okçusu"
+      }
+    }
   },
   "massagetae": {
     "id": "massagetae",
     "group": "turk",
-    "name": "Massagetlər (Saka-Turan)",
+    "name": "Massagetlər",
     "short": "Massaget",
     "color": "#a04000",
     "king": "Tomris",
@@ -612,6 +704,80 @@
         "hero": "Tomris",
         "text": "Kirin ordusuna qarşı qələbə, dövlətin zirvəsi"
       }
+    ],
+    "army": [
+      "sakaArcher",
+      "sagaris",
+      "sakaArmored"
+    ]
+  },
+  "saka": {
+    "id": "saka",
+    "group": "turk",
+    "name": "Saka Xaqanlığı",
+    "short": "Sakalar",
+    "color": "#c79a2e",
+    "king": "Alp Ər Tonqa",
+    "title": "Xaqan",
+    "startTech": "archery",
+    "style": "military",
+    "uniqueTechs": {
+      "archery": "compositeBow",
+      "armor": "goldenArmor"
+    },
+    "units": {
+      "archer": {
+        "attack": 3
+      },
+      "horseArcher": {
+        "hp": 11
+      },
+      "ship": {
+        "hp": 8
+      }
+    },
+    "shipName": "Saka qayığı",
+    "strengths": [
+      "Oxçular güclü (hücum 3)",
+      "Qızıl zireh: atlılar dözümlü",
+      "Kəndlərdən +3 qızıl"
+    ],
+    "weakness": "Zəif donanma",
+    "villageReward": 3,
+    "cityNames": [
+      "Kəng",
+      "İssık",
+      "Fərqanə",
+      "Şaş",
+      "Xotən",
+      "Almalıq",
+      "Tarbaqatay",
+      "Sırdərya"
+    ],
+    "levels": [
+      {
+        "level": 1,
+        "title": "Skunxa",
+        "hero": "Skunxa",
+        "text": "Sivri börklü sakaların başçısı, Daraya qarşı"
+      },
+      {
+        "level": 2,
+        "title": "Madiy",
+        "hero": "Madiy",
+        "text": "Midiyaya yürüş, Ön Asiyada 28 il"
+      },
+      {
+        "level": 3,
+        "title": "Alp Ər Tonqa",
+        "hero": "Alp Ər Tonqa",
+        "text": "Dastanların Turan xaqanı"
+      }
+    ],
+    "army": [
+      "tigraxauda",
+      "sakaLancer",
+      "goldenWarrior"
     ]
   },
   "persia": {
@@ -681,6 +847,11 @@
         "hero": "II Kir",
         "text": "İmperiyanın qurucusu, kəndlər tez tutulur"
       }
+    ],
+    "army": [
+      "immortal",
+      "camelArcher",
+      "achChariot"
     ]
   },
   "macedon": {
@@ -744,6 +915,11 @@
         "hero": "Böyük İsgəndər",
         "text": "Hetayr atlıları ilə sürətli fəth"
       }
+    ],
+    "army": [
+      "phalanx",
+      "hetairoi",
+      "hypaspist"
     ]
   },
   "rome": {
@@ -814,6 +990,11 @@
         "hero": "Trayan",
         "text": "İmperiyanın ən geniş sərhədləri, Dakiya fəthi"
       }
+    ],
+    "army": [
+      "legionary",
+      "praetorian",
+      "ballista"
     ]
   },
   "france": {
@@ -884,6 +1065,11 @@
         "hero": "Napoleon",
         "text": "İqtisadiyyat və idarəetmə"
       }
+    ],
+    "army": [
+      "guard",
+      "cuirassier",
+      "horseArtillery"
     ]
   },
   "mughal": {
@@ -944,6 +1130,11 @@
         "hero": "Əkbər",
         "text": "Mənsəbdarlıq sistemi, güclü iqtisadiyyat"
       }
+    ],
+    "army": [
+      "elephant",
+      "barqandaz",
+      "mansabdarCav"
     ]
   },
   "maratha": {
@@ -1005,6 +1196,11 @@
         "hero": "I Baji Rao",
         "text": "Sürətli atlı yürüşləri"
       }
+    ],
+    "army": [
+      "bargir",
+      "mavala",
+      "peshwaGuard"
     ]
   },
   "russia": {
@@ -1068,6 +1264,11 @@
         "hero": "I Pyotr",
         "text": "Donanma və islahatlar"
       }
+    ],
+    "army": [
+      "cossack",
+      "strelets",
+      "preobrazhensky"
     ]
   },
   "spain": {
@@ -1128,6 +1329,11 @@
         "hero": "V Karl",
         "text": "Günəş batmayan imperiya"
       }
+    ],
+    "army": [
+      "conquistador",
+      "arquebusier",
+      "tercio"
     ]
   },
   "prussia": {
@@ -1188,6 +1394,11 @@
         "hero": "Böyük Fridrix",
         "text": "Nizami ordunun qurucusu"
       }
+    ],
+    "army": [
+      "grenadier",
+      "deathHussar",
+      "prussianCuirassier"
     ]
   },
   "england": {
@@ -1248,6 +1459,11 @@
         "hero": "Viktoriya",
         "text": "Dünya imperiyası, ticarət"
       }
+    ],
+    "army": [
+      "longbowman",
+      "redcoat",
+      "highlander"
     ]
   },
   "china": {
@@ -1308,6 +1524,11 @@
         "hero": "Kansi",
         "text": "Qing dövrünün zirvəsi, uzun hakimiyyət"
       }
+    ],
+    "army": [
+      "chukonu",
+      "fireLance",
+      "fireArrowCart"
     ]
   },
   "mongols": {
@@ -1372,6 +1593,11 @@
         "hero": "Çingiz Xan",
         "text": "Böyük Yasa, keşik mühafizəsi"
       }
+    ],
+    "army": [
+      "keshik",
+      "mingghan",
+      "baatur"
     ]
   },
   "japan": {
@@ -1432,6 +1658,11 @@
         "hero": "Tokuqava İeyasu",
         "text": "Edo dövrü: sülh və iqtisadiyyat"
       }
+    ],
+    "army": [
+      "samurai",
+      "teppo",
+      "sohei"
     ]
   },
   "akkoyunlu": {
@@ -1492,6 +1723,11 @@
         "hero": "Uzun Həsən",
         "text": "Ağqoyunlu ən geniş sərhədlərdə"
       }
+    ],
+    "army": [
+      "turkmenRider",
+      "beyOglanlari",
+      "akkoyunluArmored"
     ]
   },
   "karakoyunlu": {
@@ -1549,7 +1785,20 @@
         "hero": "Cahan şah",
         "text": "Göy məscid, Həqiqi şeirləri, ticarət"
       }
-    ]
+    ],
+    "army": [
+      "kipchak",
+      "karakoyunluArcher",
+      "turkmenBeyRider"
+    ],
+    "unitNames": {
+      "kipchak": {
+        "az": "Türkmən basqınçısı",
+        "en": "Turkmen raider",
+        "ru": "Туркменский налётчик",
+        "tr": "Türkmen akıncısı"
+      }
+    }
   },
   "afshar": {
     "id": "afshar",
@@ -1609,6 +1858,11 @@
         "hero": "Nadir şah",
         "text": "Hindistan yürüşü, Dehli xəzinəsi"
       }
+    ],
+    "army": [
+      "zamburak",
+      "jazayerchi",
+      "nasaqchi"
     ]
   },
   "ghaznavid": {
@@ -1667,6 +1921,11 @@
         "hero": "Qəznəli Mahmud",
         "text": "17 Hind yürüşü, filli ordu"
       }
+    ],
+    "army": [
+      "elephant",
+      "ghulam",
+      "hindRegiment"
     ]
   },
   "khazar": {
@@ -1724,7 +1983,26 @@
         "hero": "Barjik Xaqan",
         "text": "Ərəblərə qarşı Qafqaz yürüşü"
       }
-    ]
+    ],
+    "army": [
+      "kipchak",
+      "khaganGuard",
+      "steppeArcher"
+    ],
+    "unitNames": {
+      "kipchak": {
+        "az": "Arsiya ağır atlısı",
+        "en": "Arsiya heavy rider",
+        "ru": "Тяжёлый всадник арсии",
+        "tr": "Arsiya ağır atlısı"
+      },
+      "steppeArcher": {
+        "az": "Xəzər atlı oxçusu",
+        "en": "Khazar horse archer",
+        "ru": "Хазарский конный лучник",
+        "tr": "Hazar atlı okçusu"
+      }
+    }
   },
   "uyghur": {
     "id": "uyghur",
@@ -1781,6 +2059,11 @@
         "hero": "Bögü Xaqan",
         "text": "Ticarət və yazı mədəniyyəti"
       }
+    ],
+    "army": [
+      "uyghurArmored",
+      "khaganArchers",
+      "sogdianGuard"
     ]
   },
   "karakhanid": {
@@ -1838,7 +2121,26 @@
         "hero": "Yusif Qədir xan",
         "text": "Xotənin alınması, Divanü Lüğat-it-Türk dövrü"
       }
-    ]
+    ],
+    "army": [
+      "ghulam",
+      "bughraGuard",
+      "steppeArcher"
+    ],
+    "unitNames": {
+      "ghulam": {
+        "az": "Qaraxani qulamı",
+        "en": "Karakhanid ghulam",
+        "ru": "Караханидский гулям",
+        "tr": "Karahanlı gulamı"
+      },
+      "steppeArcher": {
+        "az": "Qaraxani atlı oxçusu",
+        "en": "Karakhanid horse archer",
+        "ru": "Караханидский конный лучник",
+        "tr": "Karahanlı atlı okçusu"
+      }
+    }
   },
   "khwarazm": {
     "id": "khwarazm",
@@ -1896,7 +2198,26 @@
         "hero": "Əlaəddin Təkiş",
         "text": "Səlcuqlulardan sonra ən güclü dövlət"
       }
-    ]
+    ],
+    "army": [
+      "kipchak",
+      "ghulam",
+      "steppeArcher"
+    ],
+    "unitNames": {
+      "kipchak": {
+        "az": "Qanqlı-Qıpçaq atlısı",
+        "en": "Kangly-Kipchak rider",
+        "ru": "Канглы-кыпчакский всадник",
+        "tr": "Kanglı-Kıpçak atlısı"
+      },
+      "steppeArcher": {
+        "az": "Türkmən atlı oxçusu",
+        "en": "Turkmen horse archer",
+        "ru": "Туркменский конный лучник",
+        "tr": "Türkmen atlı okçusu"
+      }
+    }
   },
   "mamluk": {
     "id": "mamluk",
@@ -1954,7 +2275,20 @@
         "hero": "Sultan Baybars",
         "text": "Qıpçaq sultanı, səlib qalaları alınır"
       }
-    ]
+    ],
+    "army": [
+      "ghulam",
+      "naffat",
+      "bahriMamluk"
+    ],
+    "unitNames": {
+      "ghulam": {
+        "az": "Məmlük saray atlısı",
+        "en": "Mamluk palace rider",
+        "ru": "Дворцовый мамлюк",
+        "tr": "Memlük saray atlısı"
+      }
+    }
   },
   "hephthalite": {
     "id": "hephthalite",
@@ -2012,7 +2346,20 @@
         "hero": "Axşunvar",
         "text": "Sasani şahı Firuz məğlub edilir"
       }
-    ]
+    ],
+    "army": [
+      "sakaArcher",
+      "hephHeavy",
+      "elephant"
+    ],
+    "unitNames": {
+      "sakaArcher": {
+        "az": "Eftalit atlı oxçusu",
+        "en": "Hephthalite horse archer",
+        "ru": "Эфталитский конный лучник",
+        "tr": "Eftalit atlı okçusu"
+      }
+    }
   },
   "eldiguzid": {
     "id": "eldiguzid",
@@ -2072,7 +2419,20 @@
         "hero": "Məhəmməd Cahan Pəhləvan",
         "text": "Ən güclü atabəy, sabitlik"
       }
-    ]
+    ],
+    "army": [
+      "atabegGhulam",
+      "nakhchivanDef",
+      "steppeArcher"
+    ],
+    "unitNames": {
+      "steppeArcher": {
+        "az": "Eldəniz atlı oxçusu",
+        "en": "Eldiguzid horse archer",
+        "ru": "Конный лучник Ильдегизидов",
+        "tr": "İldeniz atlı okçusu"
+      }
+    }
   },
   "egypt": {
     "id": "egypt",
@@ -2129,7 +2489,26 @@
         "hero": "III Tutmos",
         "text": "Megiddo, ən böyük sərhədlər"
       }
-    ]
+    ],
+    "army": [
+      "medjay",
+      "pharaohChariot",
+      "nubianArcher"
+    ],
+    "unitNames": {
+      "rider": {
+        "az": "Döyüş arabası",
+        "en": "Chariot",
+        "ru": "Колесница",
+        "tr": "Savaş arabası"
+      },
+      "horseArcher": {
+        "az": "Araba oxçusu",
+        "en": "Chariot archer",
+        "ru": "Колесничий лучник",
+        "tr": "Araba okçusu"
+      }
+    }
   },
   "poland": {
     "id": "poland",
@@ -2189,6 +2568,11 @@
         "hero": "II Vladislav Yagello",
         "text": "Qrünvald: Tevton ordeni məğlub edildi"
       }
+    ],
+    "army": [
+      "cossack",
+      "wingedHussar",
+      "pancerni"
     ]
   },
   "hungary": {
@@ -2246,6 +2630,11 @@
         "hero": "Matyaş Korvin",
         "text": "Qara ordu, Buda kitabxanası"
       }
+    ],
+    "army": [
+      "hungarianHussar",
+      "blackArmyArq",
+      "blackArmyHeavy"
     ]
   },
   "ayyubid": {
@@ -2304,6 +2693,11 @@
         "hero": "Səlahəddin",
         "text": "Hittin, Qüdsün alınması"
       }
+    ],
+    "army": [
+      "mamlukCav",
+      "kurdishRider",
+      "trebuchet"
     ]
   },
   "byzantium": {
@@ -2361,6 +2755,11 @@
         "hero": "I Yustinian",
         "text": "Ayasofya, qanunlar"
       }
+    ],
+    "army": [
+      "varangian",
+      "klibanophoros",
+      "dromon"
     ]
   },
   "sassanid": {
@@ -2419,7 +2818,20 @@
         "hero": "I Xosrov Ənuşirəvan",
         "text": "Ədalətli şah, islahatlar"
       }
-    ]
+    ],
+    "army": [
+      "immortal",
+      "elephant",
+      "clibanarii"
+    ],
+    "unitNames": {
+      "immortal": {
+        "az": "Ölümsüzlər (Zhayedan)",
+        "en": "Immortals (Zhayedan)",
+        "ru": "Бессмертные (Жайедан)",
+        "tr": "Ölümsüzler (Zhayedan)"
+      }
+    }
   },
   "babylon": {
     "id": "babylon",
@@ -2476,7 +2888,26 @@
         "hero": "II Navuxodonosor",
         "text": "İştar qapısı, asma bağlar"
       }
-    ]
+    ],
+    "army": [
+      "babylonGuard",
+      "slinger",
+      "babylonChariot"
+    ],
+    "unitNames": {
+      "rider": {
+        "az": "Döyüş arabası",
+        "en": "Chariot",
+        "ru": "Колесница",
+        "tr": "Savaş arabası"
+      },
+      "horseArcher": {
+        "az": "Araba oxçusu",
+        "en": "Chariot archer",
+        "ru": "Колесничий лучник",
+        "tr": "Araba okçusu"
+      }
+    }
   },
   "assyria": {
     "id": "assyria",
@@ -2536,6 +2967,11 @@
         "hero": "Aşşurbanipal",
         "text": "Nineviya kitabxanası"
       }
+    ],
+    "army": [
+      "assyrianChariot",
+      "shieldArchers",
+      "assyrianRam"
     ]
   },
   "hittite": {
@@ -2593,7 +3029,32 @@
         "hero": "I Şuppiluliuma",
         "text": "Mitanni məğlub, böyük krallıq"
       }
-    ]
+    ],
+    "army": [
+      "boru",
+      "ironSword",
+      "hittiteSpear"
+    ],
+    "unitNames": {
+      "rider": {
+        "az": "Döyüş arabası",
+        "en": "Chariot",
+        "ru": "Колесница",
+        "tr": "Savaş arabası"
+      },
+      "horseArcher": {
+        "az": "Araba oxçusu",
+        "en": "Chariot archer",
+        "ru": "Колесничий лучник",
+        "tr": "Araba okçusu"
+      },
+      "boru": {
+        "az": "Ağır döyüş arabası",
+        "en": "Heavy chariot",
+        "ru": "Тяжёлая колесница",
+        "tr": "Ağır savaş arabası"
+      }
+    }
   },
   "austria": {
     "id": "austria",
@@ -2650,6 +3111,11 @@
         "hero": "Mariya Tereza",
         "text": "İslahatlar, güclü ordu"
       }
+    ],
+    "army": [
+      "grenadier",
+      "pandur",
+      "habsburgCuirassier"
     ]
   },
   "sweden": {
@@ -2707,6 +3173,11 @@
         "hero": "Qustav Adolf",
         "text": "Hərb sənətinin atası, yüngül toplar"
       }
+    ],
+    "army": [
+      "carolean",
+      "hakkapeliitta",
+      "regimentalGun"
     ]
   },
   "portugal": {
@@ -2764,6 +3235,11 @@
         "hero": "I Manuel",
         "text": "Hindistan yolu, qızıl dövr"
       }
+    ],
+    "army": [
+      "arquebusier",
+      "fidalgo",
+      "carrack"
     ]
   },
   "netherlands": {
@@ -2821,6 +3297,11 @@
         "hero": "III Vilhelm",
         "text": "Həm ştathalter, həm İngiltərə kralı"
       }
+    ],
+    "army": [
+      "marine",
+      "geuzen",
+      "mauriceFoot"
     ]
   },
   "georgia": {
@@ -2878,7 +3359,20 @@
         "hero": "Kraliça Tamara",
         "text": "Qızıl dövr, Vardziya"
       }
-    ]
+    ],
+    "army": [
+      "monaspa",
+      "kipchak",
+      "georgianArcher"
+    ],
+    "unitNames": {
+      "kipchak": {
+        "az": "Qıpçaq müttəfiq atlısı",
+        "en": "Kipchak allied rider",
+        "ru": "Кыпчакский союзный всадник",
+        "tr": "Kıpçak müttefik atlısı"
+      }
+    }
   },
   "zulu": {
     "id": "zulu",
@@ -2939,7 +3433,32 @@
         "hero": "Şaka Zulu",
         "text": "İmpi alayları, qısa nizə"
       }
-    ]
+    ],
+    "army": [
+      "phalanx",
+      "whiteShield",
+      "uthulwana"
+    ],
+    "unitNames": {
+      "rider": {
+        "az": "Qaçan döyüşçü",
+        "en": "Runner",
+        "ru": "Бегущий воин",
+        "tr": "Koşucu savaşçı"
+      },
+      "horseArcher": {
+        "az": "Qaçan nizə atan",
+        "en": "Running javelin thrower",
+        "ru": "Бегущий метатель дротиков",
+        "tr": "Koşan cirit atıcı"
+      },
+      "phalanx": {
+        "az": "İmpi",
+        "en": "Impi",
+        "ru": "Импи",
+        "tr": "İmpi"
+      }
+    }
   },
   "mali": {
     "id": "mali",
@@ -2997,6 +3516,11 @@
         "hero": "Mansa Musa",
         "text": "Tarixin ən varlı hökmdarı, Timbuktu"
       }
+    ],
+    "army": [
+      "tontigi",
+      "desertCamel",
+      "poisonArcher"
     ]
   },
   "inca": {
@@ -3054,7 +3578,26 @@
         "hero": "Tupak İnka Yupanki",
         "text": "Ən geniş sərhədlər"
       }
-    ]
+    ],
+    "army": [
+      "incaVeteran",
+      "antisuyu",
+      "huaraca"
+    ],
+    "unitNames": {
+      "rider": {
+        "az": "Qaçan döyüşçü",
+        "en": "Runner",
+        "ru": "Бегущий воин",
+        "tr": "Koşucu savaşçı"
+      },
+      "horseArcher": {
+        "az": "Bola atan",
+        "en": "Bola thrower",
+        "ru": "Метатель бола",
+        "tr": "Bola atıcı"
+      }
+    }
   },
   "aztec": {
     "id": "aztec",
@@ -3112,7 +3655,26 @@
         "hero": "Ahuitsotl",
         "text": "Ən geniş sərhədlər, Böyük məbədin genişlənməsi"
       }
-    ]
+    ],
+    "army": [
+      "jaguar",
+      "eagleWarrior",
+      "otomi"
+    ],
+    "unitNames": {
+      "rider": {
+        "az": "Qaçan döyüşçü",
+        "en": "Runner",
+        "ru": "Бегущий воин",
+        "tr": "Koşucu savaşçı"
+      },
+      "horseArcher": {
+        "az": "Qaçan nizə atan",
+        "en": "Running javelin thrower",
+        "ru": "Бегущий метатель дротиков",
+        "tr": "Koşan cirit atıcı"
+      }
+    }
   },
   "sparta": {
     "id": "sparta",
@@ -3184,6 +3746,11 @@
         "hero": "II Agesilay",
         "text": "Kiçik Asiya yürüşü, uzun hakimiyyət"
       }
+    ],
+    "army": [
+      "spartan",
+      "skirit",
+      "hippeis"
     ]
   },
   "vikings": {
@@ -3255,6 +3822,11 @@
         "hero": "Böyük Knud",
         "text": "İngiltərə, Danimarka və Norveç tacı"
       }
+    ],
+    "army": [
+      "berserker",
+      "huskarl",
+      "ulfhednar"
     ]
   }
 }

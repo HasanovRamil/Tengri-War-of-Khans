@@ -254,6 +254,821 @@
       "defense": 0,
       "move": 2,
       "range": 2
+    },
+    "deli": {
+      "hp": 11,
+      "attack": 3,
+      "defense": 1,
+      "move": 3,
+      "range": 1
+    },
+    "sipahi": {
+      "hp": 13,
+      "attack": 3,
+      "defense": 3,
+      "move": 2,
+      "range": 1
+    },
+    "turkmenRaider": {
+      "hp": 10,
+      "attack": 2,
+      "defense": 1,
+      "move": 3,
+      "range": 1
+    },
+    "malazgirdArcher": {
+      "hp": 12,
+      "attack": 3,
+      "defense": 2,
+      "move": 2,
+      "range": 2
+    },
+    "tufangchi": {
+      "hp": 10,
+      "attack": 3,
+      "defense": 1,
+      "move": 1,
+      "range": 2
+    },
+    "qorchu": {
+      "hp": 13,
+      "attack": 3,
+      "defense": 3,
+      "move": 2,
+      "range": 1
+    },
+    "tarkhanArcher": {
+      "hp": 11,
+      "attack": 3,
+      "defense": 2,
+      "move": 2,
+      "range": 2
+    },
+    "ironFoot": {
+      "hp": 13,
+      "attack": 3,
+      "defense": 3,
+      "move": 1,
+      "range": 1
+    },
+    "whistlingArcher": {
+      "hp": 10,
+      "attack": 2,
+      "defense": 1,
+      "move": 2,
+      "range": 2
+    },
+    "chanyuGuard": {
+      "hp": 13,
+      "attack": 3,
+      "defense": 2,
+      "move": 2,
+      "range": 1
+    },
+    "hunArmored": {
+      "hp": 14,
+      "attack": 3,
+      "defense": 3,
+      "move": 2,
+      "range": 1
+    },
+    "lassoRider": {
+      "hp": 10,
+      "attack": 2,
+      "defense": 1,
+      "move": 2,
+      "range": 1
+    },
+    "germanAlly": {
+      "hp": 12,
+      "attack": 2,
+      "defense": 3,
+      "move": 1,
+      "range": 1
+    },
+    "logadGuard": {
+      "hp": 13,
+      "attack": 3,
+      "defense": 3,
+      "move": 2,
+      "range": 1
+    },
+    "fireCamel": {
+      "hp": 8,
+      "attack": 4,
+      "defense": 0,
+      "move": 2,
+      "range": 1
+    },
+    "tavachi": {
+      "hp": 13,
+      "attack": 3,
+      "defense": 3,
+      "move": 2,
+      "range": 1
+    },
+    "bahadur": {
+      "hp": 13,
+      "attack": 3,
+      "defense": 2,
+      "move": 2,
+      "range": 1
+    },
+    "steppeArcher": {
+      "hp": 11,
+      "attack": 3,
+      "defense": 1,
+      "move": 2,
+      "range": 2
+    },
+    "mingghan": {
+      "hp": 13,
+      "attack": 3,
+      "defense": 3,
+      "move": 2,
+      "range": 1
+    },
+    "baatur": {
+      "hp": 14,
+      "attack": 4,
+      "defense": 3,
+      "move": 1,
+      "range": 1
+    },
+    "barqandaz": {
+      "hp": 10,
+      "attack": 3,
+      "defense": 1,
+      "move": 1,
+      "range": 2
+    },
+    "mansabdarCav": {
+      "hp": 13,
+      "attack": 3,
+      "defense": 3,
+      "move": 2,
+      "range": 1
+    },
+    "turkmenRider": {
+      "hp": 11,
+      "attack": 3,
+      "defense": 2,
+      "move": 2,
+      "range": 1
+    },
+    "beyOglanlari": {
+      "hp": 12,
+      "attack": 3,
+      "defense": 2,
+      "move": 1,
+      "range": 1
+    },
+    "akkoyunluArmored": {
+      "hp": 13,
+      "attack": 3,
+      "defense": 3,
+      "move": 2,
+      "range": 1
+    },
+    "karakoyunluArcher": {
+      "hp": 10,
+      "attack": 3,
+      "defense": 1,
+      "move": 1,
+      "range": 2
+    },
+    "turkmenBeyRider": {
+      "hp": 13,
+      "attack": 3,
+      "defense": 2,
+      "move": 2,
+      "range": 1
+    },
+    "hindRegiment": {
+      "hp": 12,
+      "attack": 3,
+      "defense": 2,
+      "move": 1,
+      "range": 1
+    },
+    "khaganGuard": {
+      "hp": 13,
+      "attack": 3,
+      "defense": 3,
+      "move": 1,
+      "range": 1
+    },
+    "uyghurArmored": {
+      "hp": 13,
+      "attack": 3,
+      "defense": 2,
+      "move": 2,
+      "range": 1
+    },
+    "khaganArchers": {
+      "hp": 11,
+      "attack": 3,
+      "defense": 1,
+      "move": 1,
+      "range": 2
+    },
+    "sogdianGuard": {
+      "hp": 12,
+      "attack": 3,
+      "defense": 2,
+      "move": 2,
+      "range": 1
+    },
+    "bughraGuard": {
+      "hp": 12,
+      "attack": 3,
+      "defense": 2,
+      "move": 1,
+      "range": 1
+    },
+    "naffat": {
+      "hp": 9,
+      "attack": 3,
+      "defense": 0,
+      "move": 1,
+      "range": 2
+    },
+    "bahriMamluk": {
+      "hp": 12,
+      "attack": 3,
+      "defense": 2,
+      "move": 2,
+      "range": 2
+    },
+    "jazayerchi": {
+      "hp": 11,
+      "attack": 3,
+      "defense": 1,
+      "move": 1,
+      "range": 2
+    },
+    "nasaqchi": {
+      "hp": 13,
+      "attack": 3,
+      "defense": 3,
+      "move": 2,
+      "range": 1
+    },
+    "hephHeavy": {
+      "hp": 13,
+      "attack": 3,
+      "defense": 2,
+      "move": 2,
+      "range": 1
+    },
+    "atabegGhulam": {
+      "hp": 13,
+      "attack": 3,
+      "defense": 3,
+      "move": 2,
+      "range": 1
+    },
+    "nakhchivanDef": {
+      "hp": 12,
+      "attack": 2,
+      "defense": 3,
+      "move": 1,
+      "range": 1
+    },
+    "praetorian": {
+      "hp": 13,
+      "attack": 3,
+      "defense": 3,
+      "move": 1,
+      "range": 1
+    },
+    "ballista": {
+      "hp": 8,
+      "attack": 4,
+      "defense": 0,
+      "move": 1,
+      "range": 3
+    },
+    "hetairoi": {
+      "hp": 12,
+      "attack": 3,
+      "defense": 2,
+      "move": 2,
+      "range": 1
+    },
+    "hypaspist": {
+      "hp": 12,
+      "attack": 3,
+      "defense": 3,
+      "move": 1,
+      "range": 1
+    },
+    "camelArcher": {
+      "hp": 10,
+      "attack": 2,
+      "defense": 1,
+      "move": 2,
+      "range": 2
+    },
+    "achChariot": {
+      "hp": 13,
+      "attack": 3,
+      "defense": 2,
+      "move": 2,
+      "range": 1
+    },
+    "sagaris": {
+      "hp": 12,
+      "attack": 3,
+      "defense": 1,
+      "move": 1,
+      "range": 1
+    },
+    "sakaArmored": {
+      "hp": 13,
+      "attack": 3,
+      "defense": 3,
+      "move": 2,
+      "range": 1
+    },
+    "cuirassier": {
+      "hp": 13,
+      "attack": 3,
+      "defense": 2,
+      "move": 2,
+      "range": 1
+    },
+    "horseArtillery": {
+      "hp": 9,
+      "attack": 3,
+      "defense": 0,
+      "move": 2,
+      "range": 2
+    },
+    "redcoat": {
+      "hp": 11,
+      "attack": 3,
+      "defense": 2,
+      "move": 1,
+      "range": 2
+    },
+    "highlander": {
+      "hp": 12,
+      "attack": 4,
+      "defense": 2,
+      "move": 1,
+      "range": 1
+    },
+    "strelets": {
+      "hp": 11,
+      "attack": 3,
+      "defense": 2,
+      "move": 1,
+      "range": 2
+    },
+    "preobrazhensky": {
+      "hp": 13,
+      "attack": 3,
+      "defense": 3,
+      "move": 1,
+      "range": 2
+    },
+    "arquebusier": {
+      "hp": 10,
+      "attack": 3,
+      "defense": 1,
+      "move": 1,
+      "range": 2
+    },
+    "tercio": {
+      "hp": 12,
+      "attack": 2,
+      "defense": 3,
+      "move": 1,
+      "range": 1
+    },
+    "deathHussar": {
+      "hp": 11,
+      "attack": 3,
+      "defense": 1,
+      "move": 3,
+      "range": 1
+    },
+    "prussianCuirassier": {
+      "hp": 13,
+      "attack": 3,
+      "defense": 2,
+      "move": 2,
+      "range": 1
+    },
+    "fireLance": {
+      "hp": 10,
+      "attack": 4,
+      "defense": 1,
+      "move": 1,
+      "range": 1
+    },
+    "fireArrowCart": {
+      "hp": 8,
+      "attack": 4,
+      "defense": 0,
+      "move": 1,
+      "range": 3
+    },
+    "sohei": {
+      "hp": 12,
+      "attack": 3,
+      "defense": 2,
+      "move": 1,
+      "range": 1
+    },
+    "mavala": {
+      "hp": 10,
+      "attack": 2,
+      "defense": 2,
+      "move": 2,
+      "range": 1
+    },
+    "peshwaGuard": {
+      "hp": 13,
+      "attack": 3,
+      "defense": 3,
+      "move": 2,
+      "range": 1
+    },
+    "medjay": {
+      "hp": 10,
+      "attack": 3,
+      "defense": 1,
+      "move": 1,
+      "range": 2
+    },
+    "pharaohChariot": {
+      "hp": 13,
+      "attack": 3,
+      "defense": 2,
+      "move": 2,
+      "range": 1
+    },
+    "nubianArcher": {
+      "hp": 11,
+      "attack": 3,
+      "defense": 1,
+      "move": 1,
+      "range": 2
+    },
+    "wingedHussar": {
+      "hp": 12,
+      "attack": 3,
+      "defense": 2,
+      "move": 2,
+      "range": 1
+    },
+    "pancerni": {
+      "hp": 13,
+      "attack": 3,
+      "defense": 3,
+      "move": 2,
+      "range": 1
+    },
+    "hungarianHussar": {
+      "hp": 12,
+      "attack": 3,
+      "defense": 1,
+      "move": 3,
+      "range": 1
+    },
+    "blackArmyArq": {
+      "hp": 11,
+      "attack": 3,
+      "defense": 2,
+      "move": 1,
+      "range": 2
+    },
+    "blackArmyHeavy": {
+      "hp": 13,
+      "attack": 3,
+      "defense": 3,
+      "move": 2,
+      "range": 1
+    },
+    "mamlukCav": {
+      "hp": 13,
+      "attack": 3,
+      "defense": 3,
+      "move": 2,
+      "range": 1
+    },
+    "kurdishRider": {
+      "hp": 11,
+      "attack": 3,
+      "defense": 1,
+      "move": 2,
+      "range": 1
+    },
+    "trebuchet": {
+      "hp": 8,
+      "attack": 5,
+      "defense": 0,
+      "move": 1,
+      "range": 3
+    },
+    "ironSword": {
+      "hp": 12,
+      "attack": 3,
+      "defense": 2,
+      "move": 1,
+      "range": 1
+    },
+    "hittiteSpear": {
+      "hp": 12,
+      "attack": 2,
+      "defense": 3,
+      "move": 1,
+      "range": 1
+    },
+    "fidalgo": {
+      "hp": 13,
+      "attack": 3,
+      "defense": 2,
+      "move": 2,
+      "range": 1
+    },
+    "carrack": {
+      "hp": 14,
+      "attack": 3,
+      "defense": 2,
+      "move": 2,
+      "range": 2,
+      "naval": true
+    },
+    "marine": {
+      "hp": 11,
+      "attack": 3,
+      "defense": 2,
+      "move": 1,
+      "range": 2
+    },
+    "geuzen": {
+      "hp": 9,
+      "attack": 3,
+      "defense": 1,
+      "move": 3,
+      "range": 2,
+      "naval": true
+    },
+    "mauriceFoot": {
+      "hp": 12,
+      "attack": 3,
+      "defense": 3,
+      "move": 1,
+      "range": 1
+    },
+    "monaspa": {
+      "hp": 13,
+      "attack": 3,
+      "defense": 3,
+      "move": 2,
+      "range": 1
+    },
+    "georgianArcher": {
+      "hp": 10,
+      "attack": 3,
+      "defense": 1,
+      "move": 1,
+      "range": 2
+    },
+    "whiteShield": {
+      "hp": 12,
+      "attack": 3,
+      "defense": 2,
+      "move": 1,
+      "range": 1
+    },
+    "uthulwana": {
+      "hp": 12,
+      "attack": 4,
+      "defense": 2,
+      "move": 2,
+      "range": 1
+    },
+    "varangian": {
+      "hp": 13,
+      "attack": 4,
+      "defense": 2,
+      "move": 1,
+      "range": 1
+    },
+    "klibanophoros": {
+      "hp": 15,
+      "attack": 3,
+      "defense": 3,
+      "move": 1,
+      "range": 1
+    },
+    "dromon": {
+      "hp": 12,
+      "attack": 4,
+      "defense": 2,
+      "move": 2,
+      "range": 2,
+      "naval": true
+    },
+    "clibanarii": {
+      "hp": 14,
+      "attack": 3,
+      "defense": 3,
+      "move": 2,
+      "range": 1
+    },
+    "babylonGuard": {
+      "hp": 12,
+      "attack": 2,
+      "defense": 3,
+      "move": 1,
+      "range": 1
+    },
+    "slinger": {
+      "hp": 10,
+      "attack": 2,
+      "defense": 1,
+      "move": 1,
+      "range": 2
+    },
+    "babylonChariot": {
+      "hp": 13,
+      "attack": 3,
+      "defense": 2,
+      "move": 2,
+      "range": 1
+    },
+    "assyrianChariot": {
+      "hp": 14,
+      "attack": 3,
+      "defense": 2,
+      "move": 2,
+      "range": 1
+    },
+    "shieldArchers": {
+      "hp": 12,
+      "attack": 2,
+      "defense": 2,
+      "move": 1,
+      "range": 2
+    },
+    "assyrianRam": {
+      "hp": 12,
+      "attack": 5,
+      "defense": 1,
+      "move": 1,
+      "range": 1
+    },
+    "pandur": {
+      "hp": 9,
+      "attack": 2,
+      "defense": 1,
+      "move": 2,
+      "range": 2
+    },
+    "habsburgCuirassier": {
+      "hp": 13,
+      "attack": 3,
+      "defense": 2,
+      "move": 2,
+      "range": 1
+    },
+    "carolean": {
+      "hp": 12,
+      "attack": 3,
+      "defense": 2,
+      "move": 1,
+      "range": 1
+    },
+    "hakkapeliitta": {
+      "hp": 11,
+      "attack": 3,
+      "defense": 1,
+      "move": 2,
+      "range": 1
+    },
+    "regimentalGun": {
+      "hp": 8,
+      "attack": 3,
+      "defense": 0,
+      "move": 2,
+      "range": 2
+    },
+    "tontigi": {
+      "hp": 12,
+      "attack": 3,
+      "defense": 2,
+      "move": 2,
+      "range": 1
+    },
+    "desertCamel": {
+      "hp": 11,
+      "attack": 2,
+      "defense": 1,
+      "move": 2,
+      "range": 1
+    },
+    "poisonArcher": {
+      "hp": 10,
+      "attack": 3,
+      "defense": 1,
+      "move": 1,
+      "range": 2
+    },
+    "incaVeteran": {
+      "hp": 12,
+      "attack": 3,
+      "defense": 2,
+      "move": 1,
+      "range": 1
+    },
+    "antisuyu": {
+      "hp": 10,
+      "attack": 2,
+      "defense": 1,
+      "move": 1,
+      "range": 2
+    },
+    "huaraca": {
+      "hp": 10,
+      "attack": 3,
+      "defense": 1,
+      "move": 1,
+      "range": 2
+    },
+    "jaguar": {
+      "hp": 12,
+      "attack": 3,
+      "defense": 2,
+      "move": 2,
+      "range": 1
+    },
+    "eagleWarrior": {
+      "hp": 11,
+      "attack": 3,
+      "defense": 1,
+      "move": 2,
+      "range": 2
+    },
+    "otomi": {
+      "hp": 12,
+      "attack": 3,
+      "defense": 3,
+      "move": 1,
+      "range": 1
+    },
+    "skirit": {
+      "hp": 11,
+      "attack": 3,
+      "defense": 1,
+      "move": 2,
+      "range": 1
+    },
+    "hippeis": {
+      "hp": 13,
+      "attack": 3,
+      "defense": 3,
+      "move": 1,
+      "range": 1
+    },
+    "huskarl": {
+      "hp": 13,
+      "attack": 3,
+      "defense": 3,
+      "move": 1,
+      "range": 1
+    },
+    "ulfhednar": {
+      "hp": 12,
+      "attack": 4,
+      "defense": 1,
+      "move": 2,
+      "range": 1
+    },
+    "tigraxauda": {
+      "hp": 10,
+      "attack": 3,
+      "defense": 1,
+      "move": 1,
+      "range": 2
+    },
+    "sakaLancer": {
+      "hp": 12,
+      "attack": 3,
+      "defense": 2,
+      "move": 2,
+      "range": 1
+    },
+    "goldenWarrior": {
+      "hp": 13,
+      "attack": 3,
+      "defense": 3,
+      "move": 2,
+      "range": 1
     }
   },
   "names": {
@@ -292,7 +1107,123 @@
     "militia": "Mühafizəçi",
     "spartan": "Spartalı Hoplit",
     "berserker": "Bersekr",
-    "zamburak": "Zənburək (dəvə topu)"
+    "zamburak": "Zənburək (dəvə topu)",
+    "deli": "Dəli",
+    "sipahi": "Sipahi",
+    "turkmenRaider": "Türkmən axıncısı",
+    "malazgirdArcher": "Malazgird atlı oxçusu",
+    "tufangchi": "Tüfəngçi",
+    "qorchu": "Qorçu mühafizəçisi",
+    "tarkhanArcher": "Tarxan atlı oxçusu",
+    "ironFoot": "Dəmirçi piyadası",
+    "whistlingArcher": "Fit oxlu atlı oxçu",
+    "chanyuGuard": "Şanyü mühafizəçisi",
+    "hunArmored": "Hun zirehli atlısı",
+    "lassoRider": "Kəməndçi atlı",
+    "germanAlly": "German müttəfiq piyadası",
+    "logadGuard": "Loqad mühafizəsi",
+    "fireCamel": "Od dəvəsi",
+    "tavachi": "Tavaçi qvardiyası",
+    "bahadur": "Bahadur",
+    "steppeArcher": "Çöl atlı oxçusu",
+    "mingghan": "Minqan ağır atlısı",
+    "baatur": "Monqol Baaturları",
+    "barqandaz": "Bərqəndaz tüfəngçi",
+    "mansabdarCav": "Mənsəbdar zirehli atlısı",
+    "turkmenRider": "Türkmən atlısı",
+    "beyOglanlari": "Bəy oğlanları",
+    "akkoyunluArmored": "Ağqoyunlu zirehli atlısı",
+    "karakoyunluArcher": "Qaraqoyunlu oxçusu",
+    "turkmenBeyRider": "Türkmən bəy atlısı",
+    "hindRegiment": "Hind alayı",
+    "khaganGuard": "Xaqan qvardiyası",
+    "uyghurArmored": "Uyğur zirehli atlısı",
+    "khaganArchers": "Xaqan oxçu qvardiyası",
+    "sogdianGuard": "Soğdi karvan mühafizəçisi",
+    "bughraGuard": "Buğra xan mühafizəçisi",
+    "naffat": "Nəffat (naft atan)",
+    "bahriMamluk": "Bəhri məmlükü",
+    "jazayerchi": "Cəzayirçi",
+    "nasaqchi": "Nəsəqçi qvardiyası",
+    "hephHeavy": "Eftalit ağır atlısı",
+    "atabegGhulam": "Atabəy qulamı",
+    "nakhchivanDef": "Naxçıvan qala müdafiəçisi",
+    "praetorian": "Pretorian",
+    "ballista": "Ballista",
+    "hetairoi": "Hetayr atlısı",
+    "hypaspist": "Hipaspist",
+    "camelArcher": "Dəvəli oxçu",
+    "achChariot": "Əhəməni döyüş arabası",
+    "sagaris": "Saqaris baltaçısı",
+    "sakaArmored": "Saka zirehli atlısı",
+    "cuirassier": "Kirasir",
+    "horseArtillery": "Atlı topçu",
+    "redcoat": "Qırmızı mundirli",
+    "highlander": "Şotland dağlısı",
+    "strelets": "Strelets",
+    "preobrazhensky": "Preobrajenski qvardiyası",
+    "arquebusier": "Arkebuzçu",
+    "tercio": "Tersio pikineri",
+    "deathHussar": "Ölü başı husarı",
+    "prussianCuirassier": "Prussiya kirasiri",
+    "fireLance": "Od nizəsi",
+    "fireArrowCart": "Od oxu arabası",
+    "sohei": "Sohei rahib döyüşçü",
+    "mavala": "Mavala dağ piyadası",
+    "peshwaGuard": "Peşva qvardiyası",
+    "medjay": "Medjay",
+    "pharaohChariot": "Fironun ağır arabası",
+    "nubianArcher": "Nubiya oxçusu",
+    "wingedHussar": "Qanadlı husar",
+    "pancerni": "Pansirni atlısı",
+    "hungarianHussar": "Macar husarı",
+    "blackArmyArq": "Qara ordu arkebuzçusu",
+    "blackArmyHeavy": "Qara ordu ağır atlısı",
+    "mamlukCav": "Məmlük atlısı",
+    "kurdishRider": "Kürd atlısı",
+    "trebuchet": "Trebuşet ustası",
+    "ironSword": "Dəmir qılınclı piyada",
+    "hittiteSpear": "Hitt nizəçisi",
+    "fidalgo": "Fidalqo cəngavəri",
+    "carrack": "Karaka",
+    "marine": "Dəniz piyadası",
+    "geuzen": "Geuzen gəmisi",
+    "mauriceFoot": "Moris nizami piyadası",
+    "monaspa": "Monaspa",
+    "georgianArcher": "Gürcü dağ oxçusu",
+    "whiteShield": "Ağ qalxanlı veteran alay",
+    "uthulwana": "Uthulwana alayı",
+    "varangian": "Varyaq qvardiyası",
+    "klibanophoros": "Klibanofor",
+    "dromon": "Dromon (Yunan atəşi)",
+    "clibanarii": "Klibanari",
+    "babylonGuard": "Babil kral mühafizəçisi",
+    "slinger": "Sapandçı",
+    "babylonChariot": "Babil döyüş arabası",
+    "assyrianChariot": "Assur ağır arabası",
+    "shieldArchers": "Qalxanlı oxçu cütü",
+    "assyrianRam": "Assur taranı",
+    "pandur": "Pandur",
+    "habsburgCuirassier": "Habsburq kirasiri",
+    "carolean": "Karolin",
+    "hakkapeliitta": "Hakkapelitta",
+    "regimentalGun": "Yüngül alay topu",
+    "tontigi": "Tontiqi",
+    "desertCamel": "Səhra dəvəlisi",
+    "poisonArcher": "Mali zəhərli ox oxçusu",
+    "incaVeteran": "Inka veteranı",
+    "antisuyu": "Antisuyu oxçusu",
+    "huaraca": "Huaraca sapandçısı",
+    "jaguar": "Yaquar döyüşçüsü",
+    "eagleWarrior": "Qartal döyüşçüsü",
+    "otomi": "Otomi döyüşçüsü",
+    "skirit": "Skirit",
+    "hippeis": "Hippeis kral mühafizəsi",
+    "huskarl": "Huskarl",
+    "ulfhednar": "Ulfhednar",
+    "tigraxauda": "Tiqraxauda oxçusu",
+    "sakaLancer": "Saka nizəli atlısı",
+    "goldenWarrior": "Qızıl döyüşçü"
   },
   "cost": {
     "warrior": {
@@ -437,6 +1368,508 @@
       "food": 3,
       "wood": 1,
       "gold": 2
+    },
+    "deli": {
+      "food": 3,
+      "gold": 2
+    },
+    "sipahi": {
+      "food": 3,
+      "gold": 3
+    },
+    "turkmenRaider": {
+      "food": 3,
+      "gold": 2
+    },
+    "malazgirdArcher": {
+      "food": 3,
+      "wood": 1,
+      "gold": 2
+    },
+    "tufangchi": {
+      "food": 2,
+      "wood": 1,
+      "gold": 2
+    },
+    "qorchu": {
+      "food": 3,
+      "gold": 3
+    },
+    "tarkhanArcher": {
+      "food": 3,
+      "wood": 1,
+      "gold": 2
+    },
+    "ironFoot": {
+      "food": 2,
+      "gold": 2
+    },
+    "whistlingArcher": {
+      "food": 3,
+      "wood": 1,
+      "gold": 2
+    },
+    "chanyuGuard": {
+      "food": 3,
+      "gold": 2
+    },
+    "hunArmored": {
+      "food": 3,
+      "gold": 3
+    },
+    "lassoRider": {
+      "food": 3,
+      "gold": 2
+    },
+    "germanAlly": {
+      "food": 2,
+      "gold": 2
+    },
+    "logadGuard": {
+      "food": 3,
+      "gold": 3
+    },
+    "fireCamel": {
+      "food": 3,
+      "gold": 2
+    },
+    "tavachi": {
+      "food": 3,
+      "gold": 3
+    },
+    "bahadur": {
+      "food": 3,
+      "gold": 2
+    },
+    "steppeArcher": {
+      "food": 3,
+      "wood": 1,
+      "gold": 2
+    },
+    "mingghan": {
+      "food": 3,
+      "gold": 3
+    },
+    "baatur": {
+      "food": 2,
+      "gold": 2
+    },
+    "barqandaz": {
+      "food": 2,
+      "wood": 1,
+      "gold": 2
+    },
+    "mansabdarCav": {
+      "food": 3,
+      "gold": 3
+    },
+    "turkmenRider": {
+      "food": 3,
+      "gold": 2
+    },
+    "beyOglanlari": {
+      "food": 2,
+      "gold": 2
+    },
+    "akkoyunluArmored": {
+      "food": 3,
+      "gold": 3
+    },
+    "karakoyunluArcher": {
+      "food": 2,
+      "wood": 1,
+      "gold": 2
+    },
+    "turkmenBeyRider": {
+      "food": 3,
+      "gold": 2
+    },
+    "hindRegiment": {
+      "food": 2,
+      "gold": 2
+    },
+    "khaganGuard": {
+      "food": 2,
+      "gold": 2
+    },
+    "uyghurArmored": {
+      "food": 3,
+      "gold": 2
+    },
+    "khaganArchers": {
+      "food": 2,
+      "wood": 1,
+      "gold": 2
+    },
+    "sogdianGuard": {
+      "food": 3,
+      "gold": 2
+    },
+    "bughraGuard": {
+      "food": 2,
+      "gold": 2
+    },
+    "naffat": {
+      "food": 2,
+      "wood": 1,
+      "gold": 2
+    },
+    "bahriMamluk": {
+      "food": 3,
+      "wood": 1,
+      "gold": 2
+    },
+    "jazayerchi": {
+      "food": 2,
+      "wood": 1,
+      "gold": 2
+    },
+    "nasaqchi": {
+      "food": 3,
+      "gold": 3
+    },
+    "hephHeavy": {
+      "food": 3,
+      "gold": 2
+    },
+    "atabegGhulam": {
+      "food": 3,
+      "gold": 3
+    },
+    "nakhchivanDef": {
+      "food": 2,
+      "gold": 2
+    },
+    "praetorian": {
+      "food": 2,
+      "gold": 2
+    },
+    "ballista": {
+      "wood": 3,
+      "stone": 1,
+      "gold": 2
+    },
+    "hetairoi": {
+      "food": 3,
+      "gold": 3
+    },
+    "hypaspist": {
+      "food": 2,
+      "gold": 2
+    },
+    "camelArcher": {
+      "food": 3,
+      "wood": 1,
+      "gold": 2
+    },
+    "achChariot": {
+      "food": 3,
+      "gold": 2
+    },
+    "sagaris": {
+      "food": 2,
+      "gold": 2
+    },
+    "sakaArmored": {
+      "food": 3,
+      "gold": 3
+    },
+    "cuirassier": {
+      "food": 3,
+      "gold": 2
+    },
+    "horseArtillery": {
+      "wood": 3,
+      "stone": 1,
+      "gold": 2
+    },
+    "redcoat": {
+      "food": 2,
+      "wood": 1,
+      "gold": 2
+    },
+    "highlander": {
+      "food": 2,
+      "gold": 2
+    },
+    "strelets": {
+      "food": 2,
+      "wood": 1,
+      "gold": 2
+    },
+    "preobrazhensky": {
+      "food": 2,
+      "wood": 1,
+      "gold": 2
+    },
+    "arquebusier": {
+      "food": 2,
+      "wood": 1,
+      "gold": 2
+    },
+    "tercio": {
+      "food": 2,
+      "wood": 1,
+      "gold": 1
+    },
+    "deathHussar": {
+      "food": 3,
+      "gold": 2
+    },
+    "prussianCuirassier": {
+      "food": 3,
+      "gold": 2
+    },
+    "fireLance": {
+      "food": 2,
+      "gold": 2
+    },
+    "fireArrowCart": {
+      "wood": 3,
+      "stone": 1,
+      "gold": 2
+    },
+    "sohei": {
+      "food": 2,
+      "gold": 2
+    },
+    "mavala": {
+      "food": 2,
+      "gold": 2
+    },
+    "peshwaGuard": {
+      "food": 3,
+      "gold": 3
+    },
+    "medjay": {
+      "food": 2,
+      "wood": 1,
+      "gold": 2
+    },
+    "pharaohChariot": {
+      "food": 3,
+      "gold": 2
+    },
+    "nubianArcher": {
+      "food": 2,
+      "wood": 1,
+      "gold": 2
+    },
+    "wingedHussar": {
+      "food": 3,
+      "gold": 3
+    },
+    "pancerni": {
+      "food": 3,
+      "gold": 2
+    },
+    "hungarianHussar": {
+      "food": 3,
+      "gold": 2
+    },
+    "blackArmyArq": {
+      "food": 2,
+      "wood": 1,
+      "gold": 2
+    },
+    "blackArmyHeavy": {
+      "food": 3,
+      "gold": 3
+    },
+    "mamlukCav": {
+      "food": 3,
+      "gold": 3
+    },
+    "kurdishRider": {
+      "food": 3,
+      "gold": 2
+    },
+    "trebuchet": {
+      "wood": 3,
+      "stone": 1,
+      "gold": 2
+    },
+    "ironSword": {
+      "food": 2,
+      "gold": 2
+    },
+    "hittiteSpear": {
+      "food": 2,
+      "wood": 1,
+      "gold": 1
+    },
+    "fidalgo": {
+      "food": 3,
+      "gold": 3
+    },
+    "carrack": {
+      "wood": 5,
+      "gold": 2
+    },
+    "marine": {
+      "food": 2,
+      "wood": 1,
+      "gold": 2
+    },
+    "geuzen": {
+      "wood": 5,
+      "gold": 2
+    },
+    "mauriceFoot": {
+      "food": 2,
+      "wood": 1,
+      "gold": 1
+    },
+    "monaspa": {
+      "food": 3,
+      "gold": 3
+    },
+    "georgianArcher": {
+      "food": 2,
+      "wood": 1,
+      "gold": 2
+    },
+    "whiteShield": {
+      "food": 2,
+      "gold": 2
+    },
+    "uthulwana": {
+      "food": 2,
+      "gold": 2
+    },
+    "varangian": {
+      "food": 2,
+      "gold": 2
+    },
+    "klibanophoros": {
+      "food": 3,
+      "gold": 3
+    },
+    "dromon": {
+      "wood": 5,
+      "gold": 2
+    },
+    "clibanarii": {
+      "food": 3,
+      "gold": 3
+    },
+    "babylonGuard": {
+      "food": 2,
+      "gold": 2
+    },
+    "slinger": {
+      "food": 2,
+      "wood": 1,
+      "gold": 2
+    },
+    "babylonChariot": {
+      "food": 3,
+      "gold": 2
+    },
+    "assyrianChariot": {
+      "food": 3,
+      "gold": 2
+    },
+    "shieldArchers": {
+      "food": 2,
+      "wood": 1,
+      "gold": 2
+    },
+    "assyrianRam": {
+      "wood": 3,
+      "stone": 1,
+      "gold": 2
+    },
+    "pandur": {
+      "food": 2,
+      "wood": 1,
+      "gold": 2
+    },
+    "habsburgCuirassier": {
+      "food": 3,
+      "gold": 2
+    },
+    "carolean": {
+      "food": 2,
+      "gold": 2
+    },
+    "hakkapeliitta": {
+      "food": 3,
+      "gold": 2
+    },
+    "regimentalGun": {
+      "wood": 3,
+      "stone": 1,
+      "gold": 2
+    },
+    "tontigi": {
+      "food": 3,
+      "gold": 2
+    },
+    "desertCamel": {
+      "food": 3,
+      "gold": 2
+    },
+    "poisonArcher": {
+      "food": 2,
+      "wood": 1,
+      "gold": 2
+    },
+    "incaVeteran": {
+      "food": 2,
+      "gold": 2
+    },
+    "antisuyu": {
+      "food": 2,
+      "wood": 1,
+      "gold": 2
+    },
+    "huaraca": {
+      "food": 2,
+      "wood": 1,
+      "gold": 2
+    },
+    "jaguar": {
+      "food": 2,
+      "gold": 2
+    },
+    "eagleWarrior": {
+      "food": 2,
+      "wood": 1,
+      "gold": 2
+    },
+    "otomi": {
+      "food": 2,
+      "gold": 2
+    },
+    "skirit": {
+      "food": 2,
+      "gold": 2
+    },
+    "hippeis": {
+      "food": 2,
+      "gold": 2
+    },
+    "huskarl": {
+      "food": 2,
+      "gold": 2
+    },
+    "ulfhednar": {
+      "food": 2,
+      "gold": 2
+    },
+    "tigraxauda": {
+      "food": 2,
+      "wood": 1,
+      "gold": 2
+    },
+    "sakaLancer": {
+      "food": 3,
+      "gold": 3
+    },
+    "goldenWarrior": {
+      "food": 3,
+      "gold": 2
     }
   },
   "cavalry": [
@@ -452,7 +1885,60 @@
     "conquistador",
     "bargir",
     "keshik",
-    "lancer"
+    "lancer",
+    "deli",
+    "sipahi",
+    "turkmenRaider",
+    "malazgirdArcher",
+    "qorchu",
+    "tarkhanArcher",
+    "whistlingArcher",
+    "chanyuGuard",
+    "hunArmored",
+    "lassoRider",
+    "logadGuard",
+    "fireCamel",
+    "tavachi",
+    "bahadur",
+    "steppeArcher",
+    "mingghan",
+    "mansabdarCav",
+    "turkmenRider",
+    "akkoyunluArmored",
+    "turkmenBeyRider",
+    "uyghurArmored",
+    "sogdianGuard",
+    "bahriMamluk",
+    "nasaqchi",
+    "hephHeavy",
+    "atabegGhulam",
+    "hetairoi",
+    "camelArcher",
+    "achChariot",
+    "sakaArmored",
+    "cuirassier",
+    "deathHussar",
+    "prussianCuirassier",
+    "peshwaGuard",
+    "pharaohChariot",
+    "wingedHussar",
+    "pancerni",
+    "hungarianHussar",
+    "blackArmyHeavy",
+    "mamlukCav",
+    "kurdishRider",
+    "fidalgo",
+    "monaspa",
+    "klibanophoros",
+    "clibanarii",
+    "babylonChariot",
+    "assyrianChariot",
+    "habsburgCuirassier",
+    "hakkapeliitta",
+    "tontigi",
+    "desertCamel",
+    "sakaLancer",
+    "goldenWarrior"
   ],
   "meleeCavalry": [
     "rider",
@@ -463,7 +1949,54 @@
     "cossack",
     "conquistador",
     "bargir",
-    "lancer"
+    "lancer",
+    "deli",
+    "sipahi",
+    "turkmenRaider",
+    "qorchu",
+    "chanyuGuard",
+    "hunArmored",
+    "lassoRider",
+    "logadGuard",
+    "fireCamel",
+    "tavachi",
+    "bahadur",
+    "mingghan",
+    "mansabdarCav",
+    "turkmenRider",
+    "akkoyunluArmored",
+    "turkmenBeyRider",
+    "uyghurArmored",
+    "sogdianGuard",
+    "nasaqchi",
+    "hephHeavy",
+    "atabegGhulam",
+    "hetairoi",
+    "achChariot",
+    "sakaArmored",
+    "cuirassier",
+    "deathHussar",
+    "prussianCuirassier",
+    "peshwaGuard",
+    "pharaohChariot",
+    "wingedHussar",
+    "pancerni",
+    "hungarianHussar",
+    "blackArmyHeavy",
+    "mamlukCav",
+    "kurdishRider",
+    "fidalgo",
+    "monaspa",
+    "klibanophoros",
+    "clibanarii",
+    "babylonChariot",
+    "assyrianChariot",
+    "habsburgCuirassier",
+    "hakkapeliitta",
+    "tontigi",
+    "desertCamel",
+    "sakaLancer",
+    "goldenWarrior"
   ],
   "lancers": [
     "lancer",
@@ -471,17 +2004,44 @@
     "qizilbash",
     "ghulam",
     "cossack",
-    "conquistador"
+    "conquistador",
+    "sipahi",
+    "qorchu",
+    "hunArmored",
+    "logadGuard",
+    "tavachi",
+    "mingghan",
+    "mansabdarCav",
+    "akkoyunluArmored",
+    "nasaqchi",
+    "atabegGhulam",
+    "hetairoi",
+    "sakaArmored",
+    "peshwaGuard",
+    "wingedHussar",
+    "blackArmyHeavy",
+    "mamlukCav",
+    "fidalgo",
+    "monaspa",
+    "klibanophoros",
+    "clibanarii",
+    "sakaLancer"
   ],
   "cargo": {
     "boat": 1,
     "ship": 2,
-    "bigShip": 3
+    "bigShip": 3,
+    "carrack": 2,
+    "geuzen": 2,
+    "dromon": 2
   },
   "shipPortLevel": {
     "boat": 1,
     "ship": 2,
-    "bigShip": 3
+    "bigShip": 3,
+    "carrack": 2,
+    "geuzen": 2,
+    "dromon": 2
   },
   "shipUpgrade": {
     "boat": {
@@ -516,6 +2076,402 @@
     "catapult": 3,
     "grenadier": 3,
     "elephant": 3,
-    "zamburak": 2
-  }
+    "zamburak": 2,
+    "deli": 2,
+    "sipahi": 2,
+    "turkmenRaider": 2,
+    "malazgirdArcher": 2,
+    "tufangchi": 2,
+    "qorchu": 2,
+    "tarkhanArcher": 2,
+    "ironFoot": 2,
+    "whistlingArcher": 2,
+    "chanyuGuard": 2,
+    "hunArmored": 2,
+    "lassoRider": 2,
+    "germanAlly": 2,
+    "logadGuard": 2,
+    "fireCamel": 2,
+    "tavachi": 2,
+    "bahadur": 2,
+    "steppeArcher": 2,
+    "mingghan": 2,
+    "baatur": 2,
+    "barqandaz": 2,
+    "mansabdarCav": 2,
+    "turkmenRider": 2,
+    "beyOglanlari": 2,
+    "akkoyunluArmored": 2,
+    "karakoyunluArcher": 2,
+    "turkmenBeyRider": 2,
+    "hindRegiment": 2,
+    "khaganGuard": 2,
+    "uyghurArmored": 2,
+    "khaganArchers": 2,
+    "sogdianGuard": 2,
+    "bughraGuard": 2,
+    "naffat": 2,
+    "bahriMamluk": 2,
+    "jazayerchi": 2,
+    "nasaqchi": 2,
+    "hephHeavy": 2,
+    "atabegGhulam": 2,
+    "nakhchivanDef": 2,
+    "praetorian": 2,
+    "ballista": 2,
+    "hetairoi": 2,
+    "hypaspist": 2,
+    "camelArcher": 2,
+    "achChariot": 2,
+    "sagaris": 2,
+    "sakaArmored": 2,
+    "cuirassier": 2,
+    "horseArtillery": 2,
+    "redcoat": 2,
+    "highlander": 2,
+    "strelets": 2,
+    "preobrazhensky": 2,
+    "arquebusier": 2,
+    "tercio": 2,
+    "deathHussar": 2,
+    "prussianCuirassier": 2,
+    "fireLance": 2,
+    "fireArrowCart": 2,
+    "sohei": 2,
+    "mavala": 2,
+    "peshwaGuard": 2,
+    "medjay": 2,
+    "pharaohChariot": 2,
+    "nubianArcher": 2,
+    "wingedHussar": 2,
+    "pancerni": 2,
+    "hungarianHussar": 2,
+    "blackArmyArq": 2,
+    "blackArmyHeavy": 2,
+    "mamlukCav": 2,
+    "kurdishRider": 2,
+    "trebuchet": 2,
+    "ironSword": 2,
+    "hittiteSpear": 2,
+    "fidalgo": 2,
+    "carrack": 2,
+    "marine": 2,
+    "geuzen": 2,
+    "mauriceFoot": 2,
+    "monaspa": 2,
+    "georgianArcher": 2,
+    "whiteShield": 2,
+    "uthulwana": 2,
+    "varangian": 2,
+    "klibanophoros": 2,
+    "dromon": 2,
+    "clibanarii": 2,
+    "babylonGuard": 2,
+    "slinger": 2,
+    "babylonChariot": 2,
+    "assyrianChariot": 2,
+    "shieldArchers": 2,
+    "assyrianRam": 2,
+    "pandur": 2,
+    "habsburgCuirassier": 2,
+    "carolean": 2,
+    "hakkapeliitta": 2,
+    "regimentalGun": 2,
+    "tontigi": 2,
+    "desertCamel": 2,
+    "poisonArcher": 2,
+    "incaVeteran": 2,
+    "antisuyu": 2,
+    "huaraca": 2,
+    "jaguar": 2,
+    "eagleWarrior": 2,
+    "otomi": 2,
+    "skirit": 2,
+    "hippeis": 2,
+    "huskarl": 2,
+    "ulfhednar": 2,
+    "tigraxauda": 2,
+    "sakaLancer": 2,
+    "goldenWarrior": 2
+  },
+  "foot": [
+    "warrior",
+    "spearman",
+    "janissary",
+    "legionary",
+    "phalanx",
+    "guard",
+    "grenadier",
+    "samurai",
+    "teppo",
+    "ironFoot",
+    "germanAlly",
+    "baatur",
+    "beyOglanlari",
+    "hindRegiment",
+    "khaganGuard",
+    "bughraGuard",
+    "nakhchivanDef",
+    "praetorian",
+    "hypaspist",
+    "sagaris",
+    "highlander",
+    "tercio",
+    "fireLance",
+    "sohei",
+    "mavala",
+    "ironSword",
+    "hittiteSpear",
+    "mauriceFoot",
+    "whiteShield",
+    "uthulwana",
+    "varangian",
+    "babylonGuard",
+    "carolean",
+    "incaVeteran",
+    "jaguar",
+    "otomi",
+    "skirit",
+    "hippeis",
+    "huskarl",
+    "ulfhednar"
+  ],
+  "archers": [
+    "archer",
+    "horseArcher",
+    "sakaArcher",
+    "immortal",
+    "longbowman",
+    "chukonu",
+    "keshik",
+    "malazgirdArcher",
+    "tufangchi",
+    "tarkhanArcher",
+    "whistlingArcher",
+    "steppeArcher",
+    "barqandaz",
+    "karakoyunluArcher",
+    "khaganArchers",
+    "naffat",
+    "bahriMamluk",
+    "jazayerchi",
+    "camelArcher",
+    "redcoat",
+    "strelets",
+    "preobrazhensky",
+    "arquebusier",
+    "medjay",
+    "nubianArcher",
+    "blackArmyArq",
+    "marine",
+    "georgianArcher",
+    "slinger",
+    "shieldArchers",
+    "pandur",
+    "poisonArcher",
+    "antisuyu",
+    "huaraca",
+    "eagleWarrior",
+    "tigraxauda"
+  ],
+  "pikes": [
+    "spearman",
+    "janissary",
+    "phalanx",
+    "guard",
+    "tercio",
+    "hittiteSpear",
+    "mauriceFoot"
+  ],
+  "traits": {
+    "deli": "enemyLand",
+    "sipahi": "openField",
+    "turkmenRaider": "enemyLand",
+    "malazgirdArcher": "openField",
+    "qorchu": "cityDef",
+    "ironFoot": "pierce",
+    "whistlingArcher": "openField",
+    "chanyuGuard": "cityDef",
+    "lassoRider": "pierce",
+    "germanAlly": "vsCav",
+    "logadGuard": "openField",
+    "fireCamel": "vsElephant",
+    "bahadur": "openField",
+    "steppeArcher": "openField",
+    "baatur": "pierce",
+    "turkmenRider": "openField",
+    "beyOglanlari": "cityDef",
+    "karakoyunluArcher": "cityDef",
+    "turkmenBeyRider": "openField",
+    "hindRegiment": "vsCav",
+    "khaganGuard": "cityDef",
+    "khaganArchers": "cityDef",
+    "sogdianGuard": "openField",
+    "bughraGuard": "cityDef",
+    "naffat": "vsCity",
+    "jazayerchi": "vsCity",
+    "nakhchivanDef": "cityDef",
+    "praetorian": "cityDef",
+    "ballista": "vsCity",
+    "hypaspist": "vsCav",
+    "camelArcher": "vsCav",
+    "achChariot": "openField",
+    "sagaris": "pierce",
+    "cuirassier": "vsFoot",
+    "horseArtillery": "vsCity",
+    "redcoat": "cityDef",
+    "highlander": "mountainDef",
+    "deathHussar": "enemyLand",
+    "prussianCuirassier": "vsFoot",
+    "fireArrowCart": "vsFoot",
+    "sohei": "vsCav",
+    "mavala": "mountainDef",
+    "peshwaGuard": "cityDef",
+    "medjay": "openField",
+    "pharaohChariot": "openField",
+    "nubianArcher": "forest",
+    "kurdishRider": "openField",
+    "trebuchet": "vsCity",
+    "ironSword": "pierce",
+    "georgianArcher": "mountainDef",
+    "whiteShield": "vsCav",
+    "varangian": "pierce",
+    "babylonGuard": "cityDef",
+    "babylonChariot": "openField",
+    "assyrianChariot": "openField",
+    "assyrianRam": "vsCity",
+    "pandur": "forest",
+    "habsburgCuirassier": "vsFoot",
+    "hakkapeliitta": "openField",
+    "regimentalGun": "vsCity",
+    "desertCamel": "openField",
+    "poisonArcher": "pierce",
+    "incaVeteran": "mountainDef",
+    "antisuyu": "forest",
+    "jaguar": "forest",
+    "skirit": "forest",
+    "hippeis": "cityDef",
+    "ulfhednar": "pierce",
+    "tigraxauda": "openField",
+    "goldenWarrior": "openField"
+  },
+  "looks": {
+    "deli": "kipchak",
+    "sipahi": "ghulam",
+    "turkmenRaider": "kipchak",
+    "malazgirdArcher": "keshik",
+    "tufangchi": "teppo",
+    "qorchu": "ghulam",
+    "tarkhanArcher": "keshik",
+    "ironFoot": "legionary",
+    "whistlingArcher": "horseArcher",
+    "chanyuGuard": "ghulam",
+    "hunArmored": "boru",
+    "lassoRider": "kipchak",
+    "germanAlly": "warrior",
+    "logadGuard": "ghulam",
+    "fireCamel": "kipchak",
+    "tavachi": "ghulam",
+    "bahadur": "boru",
+    "steppeArcher": "horseArcher",
+    "mingghan": "boru",
+    "baatur": "warrior",
+    "barqandaz": "teppo",
+    "mansabdarCav": "ghulam",
+    "turkmenRider": "kipchak",
+    "beyOglanlari": "warrior",
+    "akkoyunluArmored": "ghulam",
+    "karakoyunluArcher": "archer",
+    "turkmenBeyRider": "boru",
+    "hindRegiment": "warrior",
+    "khaganGuard": "legionary",
+    "uyghurArmored": "boru",
+    "khaganArchers": "archer",
+    "sogdianGuard": "kipchak",
+    "bughraGuard": "janissary",
+    "naffat": "archer",
+    "bahriMamluk": "keshik",
+    "jazayerchi": "teppo",
+    "nasaqchi": "qizilbash",
+    "hephHeavy": "boru",
+    "atabegGhulam": "ghulam",
+    "nakhchivanDef": "legionary",
+    "praetorian": "legionary",
+    "ballista": "catapult",
+    "hetairoi": "lancer",
+    "hypaspist": "phalanx",
+    "camelArcher": "horseArcher",
+    "achChariot": "rider",
+    "sagaris": "warrior",
+    "sakaArmored": "boru",
+    "cuirassier": "conquistador",
+    "horseArtillery": "catapult",
+    "redcoat": "grenadier",
+    "highlander": "warrior",
+    "strelets": "teppo",
+    "preobrazhensky": "guard",
+    "arquebusier": "teppo",
+    "tercio": "spearman",
+    "deathHussar": "cossack",
+    "prussianCuirassier": "conquistador",
+    "fireLance": "warrior",
+    "fireArrowCart": "catapult",
+    "sohei": "samurai",
+    "mavala": "warrior",
+    "peshwaGuard": "ghulam",
+    "medjay": "archer",
+    "pharaohChariot": "rider",
+    "nubianArcher": "archer",
+    "wingedHussar": "lancer",
+    "pancerni": "ghulam",
+    "hungarianHussar": "cossack",
+    "blackArmyArq": "teppo",
+    "blackArmyHeavy": "conquistador",
+    "mamlukCav": "ghulam",
+    "kurdishRider": "kipchak",
+    "trebuchet": "catapult",
+    "ironSword": "warrior",
+    "hittiteSpear": "spearman",
+    "fidalgo": "conquistador",
+    "carrack": "ship",
+    "marine": "grenadier",
+    "geuzen": "ship",
+    "mauriceFoot": "spearman",
+    "monaspa": "ghulam",
+    "georgianArcher": "archer",
+    "whiteShield": "warrior",
+    "uthulwana": "warrior",
+    "varangian": "warrior",
+    "klibanophoros": "boru",
+    "dromon": "ship",
+    "clibanarii": "boru",
+    "babylonGuard": "legionary",
+    "slinger": "archer",
+    "babylonChariot": "rider",
+    "assyrianChariot": "rider",
+    "shieldArchers": "archer",
+    "assyrianRam": "catapult",
+    "pandur": "archer",
+    "habsburgCuirassier": "conquistador",
+    "carolean": "grenadier",
+    "hakkapeliitta": "cossack",
+    "regimentalGun": "catapult",
+    "tontigi": "rider",
+    "desertCamel": "kipchak",
+    "poisonArcher": "archer",
+    "incaVeteran": "warrior",
+    "antisuyu": "archer",
+    "huaraca": "archer",
+    "jaguar": "warrior",
+    "eagleWarrior": "archer",
+    "otomi": "warrior",
+    "skirit": "warrior",
+    "hippeis": "phalanx",
+    "huskarl": "warrior",
+    "ulfhednar": "warrior",
+    "tigraxauda": "archer",
+    "sakaLancer": "kipchak",
+    "goldenWarrior": "boru"
+  },
+  "naval": []
 }

@@ -435,7 +435,16 @@ static func plan(state: Dictionary, pid: String) -> Array:
 			if c.get("owner") == null and p.explored[int(c.y) * w + int(c.x)]:
 				expanding = true
 				break
-	var pref: Array = PREF_EXPAND if expanding else PREF_LATE
+	var pref: Array = PREF_EXPAND
+	if not expanding:
+		# later: the ruler's own soldiers first (12th, 11th, 10th), then the old list (ai.ts)
+		pref = []
+		var own: Array = Rules.army_of(p.civId).slice(0, Rules.ruler_level(p) + 1)
+		own.reverse()
+		for t in own:
+			if not Rules.is_naval(t):
+				pref.append(t)
+		pref.append_array(PREF_LATE)
 	var fleet_room := 0
 	for u in Rules.units_of(s, pid):
 		if Rules.is_naval(u.type):

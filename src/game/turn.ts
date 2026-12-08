@@ -307,7 +307,7 @@ export function resolveRound(prev: GameState, orders: Record<string, Order[]>, f
         ev.push({ kind: 'disembark', playerId: first.p.id, unitId: attacker.id, shipId: first.ship.id, x: first.to[0], y: first.to[1] });
       if (defender.ship && targetAlive && !(attackerAlive && targetAlive))
         ev.push({ kind: 'disembark', playerId: defender.p.id, unitId: target.id, shipId: defender.ship.id, x: defender.to[0], y: defender.to[1] });
-      for (const extra of group) if (extra !== first && extra !== defender) fail(ev, extra.p, 'Bu xanada artıq döyüş baş verib');
+      for (const extra of orderedGroup) if (extra !== first && extra !== defender) fail(ev, extra.p, 'Bu xanada artıq döyüş baş verib');
       snap();
       continue;
     }

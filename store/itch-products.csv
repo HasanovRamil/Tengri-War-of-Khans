@@ -134,6 +134,21 @@ pack_massagetae_all_high,"Massagetae: all rulers",5.06,high
 pack_massagetae_23,"Massagetae: rulers 2 and 3",2.63,world
 pack_massagetae_23_az,"Massagetae: rulers 2 and 3",1.31,az
 pack_massagetae_23_high,"Massagetae: rulers 2 and 3",3.94,high
+king_saka_1,"Saka: Skunkha",1.00,world
+king_saka_1_az,"Saka: Skunkha",0.50,az
+king_saka_1_high,"Saka: Skunkha",1.50,high
+king_saka_2,"Saka: Madyes",1.50,world
+king_saka_2_az,"Saka: Madyes",0.75,az
+king_saka_2_high,"Saka: Madyes",2.25,high
+king_saka_3,"Saka: Alp Er Tunga",2.00,world
+king_saka_3_az,"Saka: Alp Er Tunga",1.00,az
+king_saka_3_high,"Saka: Alp Er Tunga",3.00,high
+pack_saka_all,"Saka: all rulers",3.38,world
+pack_saka_all_az,"Saka: all rulers",1.69,az
+pack_saka_all_high,"Saka: all rulers",5.06,high
+pack_saka_23,"Saka: rulers 2 and 3",2.63,world
+pack_saka_23_az,"Saka: rulers 2 and 3",1.31,az
+pack_saka_23_high,"Saka: rulers 2 and 3",3.94,high
 king_persia_1,"Persia: Xerxes",1.00,world
 king_persia_1_az,"Persia: Xerxes",0.50,az
 king_persia_1_high,"Persia: Xerxes",1.50,high
