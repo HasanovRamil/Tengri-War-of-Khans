@@ -110,11 +110,15 @@ try {
     if ((await fetch(base + '/api/store/itch-redeem?jwt=' + encodeURIComponent(forged))).status !== 400) throw new Error('forged itch JWT accepted');
     console.log('ok: itch.io purchase link, redeem once, forged rejected');
     // country prices: the market comes from the country, a cheaper sub-product than the link's gets nothing
-    // itch's minimum price is $1, so Azerbaijan gets the standard (world) sub-products there
+    // on itch the Turkic states (Azerbaijan included) pay the standard price, every other country +50%
     const mk = await (await fetch(base + '/api/store/market', { headers: { 'cf-ipcountry': 'AZ' } })).json();
     if (mk.market !== 'world') throw new Error('itch market for AZ is not the standard one');
     const hi = await (await fetch(base + '/api/store/market', { headers: { 'cf-ipcountry': 'US' } })).json();
     if (hi.market !== 'high') throw new Error('itch market not from country');
+    for (const [c, want] of [['TR', 'world'], ['KZ', 'world'], ['BR', 'high'], ['DE', 'high']]) {
+      const m = await (await fetch(base + '/api/store/market', { headers: { 'cf-ipcountry': c } })).json();
+      if (m.market !== want) throw new Error(`itch market for ${c}: ${m.market}, want ${want}`);
+    }
     const us = await (await fetch(base + '/api/store/itch-url', { method: 'POST', headers: { 'content-type': 'application/json', authorization: `Bearer ${b.token}`, 'cf-ipcountry': 'US' }, body: JSON.stringify({ productId: 'king_byzantium_2' }) })).json();
     if (!us.url.includes('external_product_id=king_byzantium_2_high')) throw new Error('itch link not for the high market');
     const usMeta = JSON.parse(Buffer.from(decodeURIComponent(new URL(us.url).searchParams.get('metadata')!).split('.')[1], 'base64url').toString());

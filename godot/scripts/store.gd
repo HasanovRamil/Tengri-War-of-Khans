@@ -154,8 +154,9 @@ func offers_for(civ: String) -> Array:
 	return out
 
 
-## Price market from the phone's country: AZ 50%, high-wage developed countries +50%, the rest
-## (Turkic states included) standard. Google Play shows the real price anyway once it has loaded.
+## Price market. Android (Google Play), from the phone's country: AZ 50%, high-wage developed countries
+## +50%, the rest standard; Play shows its real price once loaded. Computer / web (itch.io), from the
+## server: the Turkic states (Azerbaijan included) standard, every other country +50%.
 func market() -> String:
 	# itch.io (Windows / web): the server picks the market from the IP and sells that sub-product
 	if OS.get_name() != "Android":
@@ -342,9 +343,12 @@ func buy(p: Dictionary) -> void:
 ## The same market the purchase link will use, so the store shows the price itch will ask
 func _load_itch_market() -> void:
 	var r: Dictionary = await Net.call_api("GET", "/api/store/market")
-	if r.ok and str(r.data.get("market", "")) in ["az", "world", "high"] and str(r.data.market) != _itch_market:
-		_itch_market = str(r.data.market)
-		changed.emit()
+	if r.ok and str(r.data.get("market", "")) in ["az", "world", "high"]:
+		# itch has no price under $1: never show the Azerbaijan (Play) price on a computer
+		var m := "world" if str(r.data.market) == "az" else str(r.data.market)
+		if m != _itch_market:
+			_itch_market = m
+			changed.emit()
 
 
 var _itch_urls: Dictionary = {} ## product id -> purchase link (a second tap opens it at once)
@@ -367,8 +371,10 @@ func _buy_itch(p: Dictionary) -> void:
 			return
 		url = str(r.data.url)
 		_itch_urls[p.id] = url
-		if str(r.data.get("market", _itch_market)) != _itch_market:
-			_itch_market = str(r.data.market)
+		var lm := str(r.data.get("market", _itch_market))
+		lm = "world" if lm == "az" else lm
+		if lm != _itch_market:
+			_itch_market = lm
 			changed.emit()
 	if not _open_url(url):
 		message.emit(I18n.t("Brauzer yeni pəncərəni blokladı — düyməni bir də bas"))
