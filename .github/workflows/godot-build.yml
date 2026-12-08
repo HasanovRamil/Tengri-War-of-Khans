@@ -289,6 +289,11 @@ jobs:
             --set-version-string ProductName "Tengri: War of Khans" --set-version-string FileDescription "Tengri: War of Khans" `
             --set-version-string CompanyName "Ocaq" --set-version-string LegalCopyright "© Ocaq"
           Get-ChildItem build\godot\windows
+      # the game folder with the icon on Tengri.exe: what itch.io gets (the itch app installs and patches it)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tengri-windows-itch
+          path: build/godot/windows
       - name: Build Tengri-Setup.exe
         shell: pwsh
         run: |
@@ -348,9 +353,11 @@ jobs:
           git add .
           git commit -q -m "Windows/macOS build $N (${GITHUB_SHA::7})"
           git push -q --force "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" godot-dist
-  # main only: the same builds on itch.io (butler). Channels named windows / mac / html5 get their
-  # platform tags from itch automatically; html5 is the build played on the page. Needs the
-  # BUTLER_API_KEY secret (itch.io → Settings → API keys); without it this job only says so.
+  # main only: the same builds on itch.io (butler), each with a version number. Windows goes as the
+  # game folder (Tengri.exe + Tengri.pck), not the installer: the itch app installs it once and then
+  # downloads only what changed in each new version — no setup to run again. Channels named
+  # windows / mac / html5 get their platform tags from itch automatically; html5 is the build played
+  # on the page. Needs the BUTLER_API_KEY secret (itch.io → Settings → API keys).
   itch:
     if: github.ref == 'refs/heads/main'
     needs: [build, installer]
@@ -372,7 +379,7 @@ jobs:
       - uses: actions/download-artifact@v4
         if: steps.key.outputs.ok == 'true'
         with:
-          name: Tengri-Setup
+          name: tengri-windows-itch
           path: itch/windows
       - uses: actions/download-artifact@v4
         if: steps.key.outputs.ok == 'true'
@@ -390,6 +397,9 @@ jobs:
           curl -sSL -o butler.zip https://broth.itch.zone/butler/linux-amd64/LATEST/archive/default
           unzip -q butler.zip -d butler && chmod +x butler/butler
           V="1.0.${{ github.run_number }}"
-          ./butler/butler push itch/windows/Tengri-Setup.exe "$ITCH_TARGET:windows" --userversion "$V"
+          # the itch app starts Tengri.exe (manifest), and the game keeps its own packs up to date too
+          printf '[[actions]]\nname = "play"\npath = "Tengri.exe"\n' > itch/windows/.itch.toml
+          ls -la itch/windows
+          ./butler/butler push itch/windows "$ITCH_TARGET:windows" --userversion "$V"
           ./butler/butler push itch/mac/Tengri-macOS.zip "$ITCH_TARGET:mac" --userversion "$V"
           ./butler/butler push itch/html5 "$ITCH_TARGET:html5" --userversion "$V"
