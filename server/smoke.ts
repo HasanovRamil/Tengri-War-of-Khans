@@ -221,6 +221,15 @@ try {
   const humansIds = ts.view.players.filter((p: any) => !p.isAI).map((p: any) => p.id).sort();
   if (rels[humansIds.join('|')] !== 'alliance') throw new Error('teammates not allied: ' + JSON.stringify(rels));
   console.log('ok: team mode');
+  // diplomacy modes: İttifaqsız drops teams; İttifaq starts with Elçilik and Andlaşma
+  const ng = await call('POST', '/api/games', a.token, { civId: 'ottoman', sizeId: 'small', aiCount: 1, maxHumans: 2, turnSeconds: 0, teamSize: 2, diplomacyMode: 'noAlliance' });
+  if (ng.settings.diplomacyMode !== 'noAlliance' || ng.settings.teamSize) throw new Error('İttifaqsız: mode not set or teams kept');
+  const ag = await call('POST', '/api/games', a.token, { civId: 'ottoman', sizeId: 'small', aiCount: 1, maxHumans: 2, turnSeconds: 0, diplomacyMode: 'alliance' });
+  await call('POST', '/api/games/join', b.token, { code: ag.code, civId: 'safavid' });
+  await call('POST', `/api/games/${ag.id}/start`, a.token);
+  const av = (await call('GET', `/api/games/${ag.id}/state`, a.token)).view;
+  if (av.diplomacyMode !== 'alliance' || !av.players.find((p: any) => !p.isAI).techs?.includes('covenant')) throw new Error('İttifaq: alliance techs not open');
+  console.log('ok: diplomacy modes');
   // turn order rolled by the server, the same for everyone, fixed all game
   const og = await call('POST', '/api/games', a.token, { civId: 'rome', sizeId: 'small', aiCount: 1, maxHumans: 2, turnSeconds: 0 });
   await call('POST', '/api/games/join', b.token, { code: og.code, civId: 'china' });

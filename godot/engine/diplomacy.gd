@@ -283,7 +283,8 @@ static func ai_diplomacy(s: Dictionary, pid: String, rnd: Callable) -> Array:
 				return false
 		return true
 	var mine := power(s, pid)
-	var can_talk := Data.has_tech(me.techs, me.civId, "embassy")
+	# İttifaqsız mode: war only, no offers of any kind
+	var can_talk: bool = Data.has_tech(me.techs, me.civId, "embassy") and s.get("diplomacyMode") != "noAlliance"
 	var can_ally: bool = can_talk and Data.has_tech(me.techs, me.civId, "covenant") and not s.get("teamMode", false)
 	var losses := {}
 	for e in s.lastEvents:

@@ -26,7 +26,7 @@ import { RULERS, validRuler } from '../src/game/rulers';
 import { FREE_LEVEL1, bestOwnedRuler, buyBlocker, grant, itchExternalId, itchPaidEnough, marketOf, ownsLevel, parseItchExternalId, parseProduct } from '../src/game/store';
 import { ensureTurnOrder, isBot } from '../src/game/order';
 import { refloatShips, resolveRound, type Frame } from '../src/game/turn';
-import type { CivId, Difficulty, GameState, MapType, Order, WinMode } from '../src/game/types';
+import type { CivId, Difficulty, DiplomacyMode, GameState, MapType, Order, WinMode } from '../src/game/types';
 import { compactFrames, remember, viewFor, type FogMemory } from '../src/game/view';
 
 // Load server/.env when running without Docker (Docker passes it via env_file).
@@ -151,6 +151,8 @@ interface Game {
     difficulty?: Difficulty;
     /** team mode: players per alliance (2-4); missing = everyone for themselves */
     teamSize?: number;
+    /** Sadə (missing) / İttifaq / İttifaqsız — see DiplomacyMode */
+    diplomacyMode?: DiplomacyMode;
     /** public = listed in the open lobby for anyone to join; private (or missing, older games) = join by code only */
     visibility?: 'public' | 'private';
   };
@@ -361,6 +363,7 @@ function startGame(g: Game) {
     scoreLimit: g.settings.scoreLimit,
     difficulty: g.settings.difficulty,
     teamMode: !!g.settings.teamSize,
+    diplomacyMode: g.settings.diplomacyMode,
     players: [
       ...g.seats.map((s) => ({ civId: s.civId, isAI: false, name: s.name, ruler: s.ruler, team: g.settings.teamSize ? s.team : undefined })),
       ...aiCivs.map((c) => ({ civId: c.id, isAI: true, ruler: Math.floor(Math.random() * 3) })), // the computer leads with any of the 3 rulers
@@ -1246,7 +1249,8 @@ function pickRuler(u: User, civId: string, asked: unknown): number | undefined {
 
 /** Game settings from a request body (create, or the host changing them in the lobby); a string = what is wrong */
 function settingsFrom(body: any, minHumans = 2): Game['settings'] | string {
-  const { sizeId, aiCount, maxHumans, turnSeconds, mapType, winMode, scoreLimit, difficulty, teamSize, visibility } = body ?? {};
+  const { sizeId, aiCount, maxHumans, turnSeconds, mapType, winMode, scoreLimit, difficulty, teamSize, visibility, diplomacyMode } = body ?? {};
+  const mode: DiplomacyMode | undefined = diplomacyMode === 'alliance' || diplomacyMode === 'noAlliance' ? diplomacyMode : undefined;
   const size = MAP_SIZES.find((m) => m.id === sizeId);
   if (!size) return 'Xəritə ölçüsü səhvdir';
   const humans = Math.max(2, minHumans, Math.min(8, Number(maxHumans) || 2));
@@ -1261,9 +1265,10 @@ function settingsFrom(body: any, minHumans = 2): Game['settings'] | string {
     winMode: WIN_MODES.some((m) => m.id === winMode) ? winMode : 'score',
     scoreLimit: SCORE_LIMITS.includes(Number(scoreLimit)) ? Number(scoreLimit) : 5000,
     difficulty: DIFFICULTIES.some((d) => d.id === difficulty) ? difficulty : 'normal',
-    // alliances of 2-4; a single alliance only makes sense against the computer
-    teamSize: [2, 3, 4].includes(Number(teamSize)) && Number(teamSize) <= humans && (Math.ceil(humans / Number(teamSize)) > 1 || ai > 0) ? Number(teamSize) : undefined,
+    // alliances of 2-4 (none in İttifaqsız mode); a single alliance only makes sense against the computer
+    teamSize: mode !== 'noAlliance' && [2, 3, 4].includes(Number(teamSize)) && Number(teamSize) <= humans && (Math.ceil(humans / Number(teamSize)) > 1 || ai > 0) ? Number(teamSize) : undefined,
     visibility: visibility === 'public' ? 'public' : 'private',
+    ...(mode ? { diplomacyMode: mode } : {}),
   };
 }
 

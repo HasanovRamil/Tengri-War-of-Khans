@@ -681,6 +681,7 @@ function applyOrderInner(s: GameState, p: Player, o: Order, ev: GameEvent[]): vo
       const to = s.players.find((pp) => pp.id === o.to);
       if (!to || !to.alive || to.id === p.id) return fail(ev, p, 'Bu oyunçuya təklif göndərmək olmaz');
       if (!(p.met ?? []).includes(to.id)) return fail(ev, p, 'Bu xalqla hələ qarşılaşmamısan');
+      if (s.diplomacyMode === 'noAlliance') return fail(ev, p, 'İttifaqsız modda təklif göndərmək olmur');
       // diplomacy is learned: Elçilik for trade and peace, Andlaşma for alliances
       if (!hasTech(p.techs, p.civId, 'embassy')) return fail(ev, p, 'Təklif göndərmək üçün "Elçilik" araşdırması lazımdır');
       if (o.treaty === 'alliance' && !hasTech(p.techs, p.civId, 'covenant')) return fail(ev, p, 'İttifaq təklifi üçün "Andlaşma" araşdırması lazımdır');
@@ -843,10 +844,10 @@ function applyOrderInner(s: GameState, p: Player, o: Order, ev: GameEvent[]): vo
       return;
     }
     case 'research': {
-      const fork = lockedBy(p.techs, p.civId, o.techId);
+      const fork = lockedBy(p.techs, p.civId, o.techId, s.diplomacyMode);
       if (fork) return fail(ev, p, 'Bu yol bağlanıb — seçimin: "{tech}"', { tech: `@tech:${fork}` });
-      if (!availableTechs(p).includes(o.techId)) return fail(ev, p, 'Bu araşdırma açıq deyil');
-      const cost = techCost(ALL_TECHS[o.techId], citiesOf(s, p.id).length, p.civId, p.techs);
+      if (!availableTechs(p, s.diplomacyMode).includes(o.techId)) return fail(ev, p, 'Bu araşdırma açıq deyil');
+      const cost = techCost(ALL_TECHS[o.techId], citiesOf(s, p.id).length, p.civId, p.techs, s.diplomacyMode);
       if (p.resources.gold < cost) return fail(ev, p, 'Qızıl çatmır');
       p.resources.gold -= cost;
       ensurePlayerStats(p);

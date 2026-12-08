@@ -913,17 +913,12 @@ const withBarracks = (s: GameState, city: City, level = 3) => {
     const c = spawnUnit(g, p, 'catapult', fx + 2, fy); // next to the mountain (catapults move 1)
     check(canGo(g, r, m.x, m.y), 'with Dağçılıq: riders climb too, no road needed');
     check(canGo(g, c, m.x, m.y), 'with Dağçılıq: catapults climb too');
-    check(!buildableHere(g, p, { ...m, owner: p.id }).includes('road'), 'no mountain road before Dağ keçidi');
-    p.techs.push('mountainPass');
-    check(buildableHere(g, p, { ...m, owner: p.id }).includes('road'), 'Dağ keçidi: a road can be laid on the mountain (no Yol needed)');
-    // defence: mountain ×1.5, ×1.75 with the tower; forest stays ×1.25
+    // no roads on mountains at all (like Polytopia), even with Yol
+    p.techs.push('horsemanship', 'roads');
+    check(!buildableHere(g, p, { ...m, owner: p.id }).includes('road'), 'no road on a mountain, even with Yol');
+    check(buildableHere(g, p, { ...tileAt(g, fx, fy - 2)!, owner: p.id }).includes('road'), 'Yol still lays roads on open land');
+    // defence: mountain ×1.5; forest stays ×1.25
     check(mountainDefense(g, p.id) === 1.5, 'mountain defence ×1.5');
-    p.techs.push('watchtower');
-    check(mountainDefense(g, p.id) === 1.75, 'Gözətçi qülləsi: mountain defence ×1.75');
-    // the tower: a unit on a mountain sees 3 tiles
-    w.x = m.x; w.y = m.y;
-    const far = tileAt(g, m.x, m.y + 3) ?? tileAt(g, m.x, m.y - 3);
-    check(!!far && visibleTiles(g, p.id).has(far.y * g.width + far.x), 'Gözətçi qülləsi: 3 tiles of sight from a mountain');
     // Dağ sərvəti
     const q1 = buildingYield(p, 'quarry', 1).stone ?? 0;
     const g1 = buildingYield(p, 'goldmine', 2).gold ?? 0;
@@ -941,8 +936,6 @@ const withBarracks = (s: GameState, city: City, level = 3) => {
   {
     const { g, p } = mk('maratha');
     check(mountainDefense(g, p.id) === 1.75, 'Maratha: mountain defence ×1.75');
-    p.techs.push('watchtower');
-    check(mountainDefense(g, p.id) === 2, 'Maratha with the tower: ×2');
     const full = techCost(ALL_TECHS.mountaineering, 1, 'ottoman', []);
     check(techCost(ALL_TECHS.mountaineering, 1, 'maratha', []) === Math.max(1, Math.round(full / 2)), 'Maratha: Dağçılıq at half price');
   }
@@ -950,7 +943,8 @@ const withBarracks = (s: GameState, city: City, level = 3) => {
   const tree = techTreeFor('ottoman');
   check(tree.find((t) => t.id === 'mining')?.requires === 'mountaineering', 'Mədənçilik now needs Dağçılıq');
   check(techCost(ALL_TECHS.mining, 1, 'ottoman', []) === techCost({ ...ALL_TECHS.mining, tier: 1 }, 1, 'ottoman', []), 'Mədənçilik keeps its tier-1 price');
-  check(['mountaineering', 'mountainPass', 'watchtower', 'mountainWealth'].every((id) => tree.some((t) => t.id === id)), 'the four new mountain techs are in the tree');
+  check(!tree.some((t) => t.id === 'mountainPass' || t.id === 'watchtower'), 'Dağ keçidi and Gözətçi qülləsi are gone');
+  check(tree.find((t) => t.id === 'mountainWealth')?.requires === 'mining', 'Dağ sərvəti grows from Mədənçilik');
   void previewCombat;
 }
 
@@ -1605,6 +1599,46 @@ const withBarracks = (s: GameState, city: City, level = 3) => {
   check(forward.lastEvents.filter((e) => e.kind === 'war').length === 1, 'simultaneous diplomacy: reciprocal declarations emit one war event');
   check(!forward.lastEvents.some((e) => e.kind === 'fail'), 'simultaneous diplomacy: reciprocal declarations do not fail as duplicate orders');
   check(JSON.stringify(summary(forward)) === JSON.stringify(summary(reverse)), 'simultaneous diplomacy: reciprocal declarations ignore player-array and drawn turn order');
+}
+
+// --- diplomacy modes (2026-12-08): Sadə / İttifaq / İttifaqsız ---
+{
+  const players = [{ civId: 'ottoman' as CivId, isAI: false }, { civId: 'rome' as CivId, isAI: true }];
+  // Sadə: the tree as it is, nothing stored
+  const simple = newGame({ seed: 61, size: 14, players });
+  check(simple.diplomacyMode === undefined, 'Sadə: no mode stored (older saves read the same)');
+  check(!simple.players[0].techs.includes('embassy'), 'Sadə: Elçilik is researched as usual');
+  // İttifaq: Elçilik, Andlaşma, İttifaq ticarəti open from the start; they do not raise prices
+  const ally = newGame({ seed: 61, size: 14, players, diplomacyMode: 'alliance' });
+  const ap = ally.players[0];
+  check(ally.diplomacyMode === 'alliance', 'İttifaq: mode stored');
+  check(['embassy', 'covenant', 'allianceTrade'].every((id) => ap.techs.includes(id)), 'İttifaq: Elçilik, Andlaşma and İttifaq ticarəti are open from the start');
+  check(ally.players[1].techs.includes('covenant'), 'İttifaq: the computer gets them too');
+  check(techCost(ALL_TECHS.writing, 1, ap.civId, ap.techs, 'alliance') === techCost(ALL_TECHS.writing, 1, 'ottoman', simple.players[0].techs), 'İttifaq: the free techs do not make research dearer');
+  check(availableTechs(ap, 'alliance').includes('spies'), 'İttifaq: Casuslar can be researched at once');
+  check(!ap.techs.includes('spies'), 'İttifaq: Casuslar is not free');
+  // İttifaqsız: the alliance techs are gone, Casuslar grows from Törə, no offers at all
+  const war = newGame({ seed: 61, size: 14, players, diplomacyMode: 'noAlliance', teamMode: true });
+  const [wa, wb] = war.players;
+  const wtree = techTreeFor('ottoman', 'noAlliance');
+  check(war.diplomacyMode === 'noAlliance' && !war.teamMode, 'İttifaqsız: mode stored, no team mode');
+  check(!wtree.some((t) => ['embassy', 'covenant', 'allianceTrade'].includes(t.id)), 'İttifaqsız: Elçilik, Andlaşma, İttifaq ticarəti are not in the tree');
+  check(wtree.find((t) => t.id === 'spies')?.requires === 'tore', 'İttifaqsız: Casuslar grows from Törə');
+  check(['informers', 'greatMap', 'spyNetwork'].every((id) => wtree.some((t) => t.id === id)), 'İttifaqsız: the whole intelligence branch is there');
+  wa.techs.push('tore');
+  check(availableTechs(wa, 'noAlliance').includes('spies') && !availableTechs(wa, 'noAlliance').includes('embassy'), 'İttifaqsız: Törə opens Casuslar, Elçilik cannot be researched');
+  let ev: GameEvent[] = [];
+  applyOrder(war, wa, { kind: 'research', techId: 'embassy' }, ev);
+  check(!wa.techs.includes('embassy') && ev.some((e) => e.kind === 'fail'), 'İttifaqsız: a research order for Elçilik fails');
+  wa.met = [wb.id]; wb.met = [wa.id];
+  wa.techs.push('embassy'); // even an old save with Elçilik cannot talk
+  wa.resources.gold = 20;
+  applyOrder(war, wa, { kind: 'offer', to: wb.id, give: {}, want: {}, treaty: 'peace' }, (ev = []));
+  check(ev.some((e) => e.kind === 'fail') && (war.diplomacy?.offers.length ?? 0) === 0, 'İttifaqsız: no peace offer');
+  applyOrder(war, wa, { kind: 'offer', to: wb.id, give: { gold: 5 }, want: {} }, (ev = []));
+  check(ev.some((e) => e.kind === 'fail') && wa.resources.gold === 20, 'İttifaqsız: no trade offer');
+  wb.techs.push('tore', 'embassy', 'covenant');
+  check(!planAI(war, wb.id).some((o) => o.kind === 'offer'), 'İttifaqsız: the computer sends no offers');
 }
 
 console.log(failed ? `${failed} FAILED` : 'all rules ok');

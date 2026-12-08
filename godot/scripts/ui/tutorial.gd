@@ -194,8 +194,8 @@ func _can_villager() -> bool:
 func _can_research() -> bool:
 	var me := _me()
 	var n := Rules.cities_of(g.plan, g.ME).size()
-	for id in Rules.available_techs(me):
-		if Data.all_techs.has(id) and me.resources.gold >= Data.tech_cost(Data.all_techs[id], n, me.civId, me.techs):
+	for id in Rules.available_techs(me, g.plan.get("diplomacyMode", "")):
+		if Data.all_techs.has(id) and me.resources.gold >= Data.tech_cost(Data.all_techs[id], n, me.civId, me.techs, g.plan.get("diplomacyMode", "")):
 			return true
 	return false
 
@@ -385,8 +385,8 @@ func _on_screen(kind: String) -> void:
 		var me := _me()
 		var any := false
 		var n := Rules.cities_of(g.plan, g.ME).size()
-		for id in Rules.available_techs(me):
-			if Data.all_techs.has(id) and me.resources.gold >= Data.tech_cost(Data.all_techs[id], n, me.civId, me.techs):
+		for id in Rules.available_techs(me, g.plan.get("diplomacyMode", "")):
+			if Data.all_techs.has(id) and me.resources.gold >= Data.tech_cost(Data.all_techs[id], n, me.civId, me.techs, g.plan.get("diplomacyMode", "")):
 				any = true
 		if not any:
 			_research_empty = true

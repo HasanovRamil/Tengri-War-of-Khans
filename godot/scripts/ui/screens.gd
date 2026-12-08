@@ -58,14 +58,15 @@ static func research(g) -> Control:
 	gold.autowrap_mode = TextServer.AUTOWRAP_OFF
 	head.add_child(gold)
 
-	var tech_cost := func(t: Dictionary) -> int: return Data.tech_cost(t, cities, me.civId, me.techs)
+	var mode = s.get("diplomacyMode", "")
+	var tech_cost := func(t: Dictionary) -> int: return Data.tech_cost(t, cities, me.civId, me.techs, mode)
 	var holder := Control.new()
 	holder.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	holder.clip_contents = true
 	v.add_child(holder)
 	var tree := TechTree.new()
 	tree.set_anchors_preset(Control.PRESET_FULL_RECT)
-	tree.setup(Data.tree_for(me.civId), me.techs, Rules.available_techs(me), me.civId, tech_cost, "%s:%s" % [g.ME, str(s.get("seed", ""))])
+	tree.setup(Data.tree_for(me.civId, mode), me.techs, Rules.available_techs(me, mode), me.civId, tech_cost, "%s:%s" % [g.ME, str(s.get("seed", ""))])
 	holder.add_child(tree)
 	# zoom buttons over the tree
 	var cam := VBoxContainer.new()
@@ -93,7 +94,7 @@ static func research(g) -> Control:
 			box.add_child(UiKit.label(I18n.t("Qiymət şəhər sayı və araşdırmalarla artır"), 18, UiKit.DIM))
 			return
 		var tech: Dictionary = {}
-		for t in Data.tree_for(me.civId):
+		for t in Data.tree_for(me.civId, mode):
 			if t.id == id:
 				tech = t
 		var title := UiKit.title(("★ " if tech.get("unique", false) else "") + I18n.tech_name(id), 28)
@@ -108,7 +109,7 @@ static func research(g) -> Control:
 			box.add_child(UiKit.label("🔒 " + I18n.t('Bu yol bağlanıb — seçimin: "{tech}"', {"tech": "@tech:" + ex}), 18, UiKit.DANGER))
 		elif done:
 			box.add_child(UiKit.label("✅ " + I18n.t("Öyrənilib"), 20, UiKit.OK))
-		elif Rules.available_techs(me).has(id):
+		elif Rules.available_techs(me, mode).has(id):
 			var c: int = tech_cost.call(tech)
 			var learn := UiKit.button("%s · 🪙%d" % [I18n.t("Öyrən"), c], func(): g.order({"kind": "research", "techId": id}), "main", me.resources.gold >= c)
 			learn.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
@@ -143,9 +144,13 @@ static func diplomacy(g) -> Control:
 	action_body.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	action_body.add_theme_constant_override("separation", 10)
 	actions.add_child(action_body)
-	var can_talk := Data.has_tech(me.techs, me.civId, "embassy")
+	# İttifaqsız mode: no offers of any kind, war only
+	var no_ally: bool = s.get("diplomacyMode") == "noAlliance"
+	var can_talk := Data.has_tech(me.techs, me.civId, "embassy") and not no_ally
 	var can_ally := Data.has_tech(me.techs, me.civId, "covenant")
-	if not can_talk:
+	if no_ally:
+		action_body.add_child(UiKit.label(I18n.t("İttifaqsız mod: təklif göndərmək olmur, yalnız müharibə."), 20, UiKit.GOLD))
+	elif not can_talk:
 		action_body.add_child(UiKit.label(I18n.t('Təklif göndərmək üçün "Elçilik" araşdırması lazımdır'), 20, UiKit.GOLD))
 	# offers waiting for my answer
 	var d = s.get("diplomacy")
@@ -195,7 +200,7 @@ static func diplomacy(g) -> Control:
 		if not p.alive:
 			status = I18n.t("məğlub olub")
 		v.add_child(UiKit.label("%s   ·   %s %d   ·   %s %d" % [status, I18n.t("Xal"), Rules.score(s, p.id), I18n.t("Güc"), Diplomacy.power(s, p.id)], 20, rel_col))
-		if p.alive:
+		if p.alive and not no_ally:
 			var row := HFlowContainer.new()
 			row.add_theme_constant_override("h_separation", 8)
 			v.add_child(row)

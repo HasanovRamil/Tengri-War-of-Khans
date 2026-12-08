@@ -252,27 +252,11 @@
       "text": "Bütün quru qoşun dağa çıxa bilər: piyada, oxçu, atlı, fil, mancanaq, kral və sərkərdə"
     },
     {
-      "id": "mountainPass",
-      "name": "Dağ keçidi",
-      "branch": "mining",
-      "tier": 2,
-      "requires": "mountaineering",
-      "text": "Dağa yol çəkmək olar (Yol araşdırması lazım deyil)"
-    },
-    {
-      "id": "watchtower",
-      "name": "Gözətçi qülləsi",
-      "branch": "mining",
-      "tier": 3,
-      "requires": "mountainPass",
-      "text": "Dağda dayanan vahid +1 görür, dağda müdafiə ×1.75"
-    },
-    {
       "id": "mountainWealth",
       "name": "Dağ sərvəti",
       "branch": "mining",
-      "tier": 4,
-      "requires": "watchtower",
+      "tier": 3,
+      "requires": "mining",
       "text": "Hər işləyən daş ocağı +1 daş, hər işləyən qızıl mədəni +1 qızıl"
     },
     {

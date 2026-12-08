@@ -37,6 +37,9 @@ const TYPES: MapType[] = ['pangea', 'continents', 'archipelago', 'lakes', 'dryla
 const DIFFS: Difficulty[] = ['easy', 'normal', 'hard', 'khagan'];
 const ids = CIV_LIST.map((c) => c.id as CivId);
 
+/** Diplomacy modes over the set: Sadə, İttifaq, İttifaqsız in turn */
+const MODE = (g: number): Partial<NewGameOptions> => (g % 3 === 1 ? { diplomacyMode: 'alliance' } : g % 3 === 2 ? { diplomacyMode: 'noAlliance' } : {});
+
 /** The fixed games: every map type, difficulty and (over the set) every state */
 function games(): { opts: NewGameOptions; rounds: number }[] {
   const out: { opts: NewGameOptions; rounds: number }[] = [];
@@ -44,14 +47,14 @@ function games(): { opts: NewGameOptions; rounds: number }[] {
     const n = 3 + (g % 6);
     const players = Array.from({ length: n }, (_, i) => ({ civId: ids[(g * 4 + i) % ids.length], isAI: true, ruler: (g + i) % 3 }));
     out.push({
-      opts: { seed: 7000 + g * 31, size: 12 + (g % 3) * 4, mapType: TYPES[g % TYPES.length], difficulty: DIFFS[g % DIFFS.length], winMode: g % 5 === 4 ? 'conquest' : 'score', players },
+      opts: { seed: 7000 + g * 31, size: 12 + (g % 3) * 4, mapType: TYPES[g % TYPES.length], difficulty: DIFFS[g % DIFFS.length], winMode: g % 5 === 4 ? 'conquest' : 'score', players, ...MODE(g) },
       rounds: 40,
     });
   }
   // longer games on bigger maps (late game: gunpowder, big ships), with a scripted person in seat 0
   for (let g = 0; g < 4; g++) {
     const players = Array.from({ length: 5 + g * 2 }, (_, i) => ({ civId: ids[(g * 13 + i * 3) % ids.length], isAI: i !== 0, ruler: (g + i) % 3 }));
-    out.push({ opts: { seed: 9100 + g * 17, size: 20 + (g % 2) * 6, mapType: TYPES[(g * 2 + 1) % TYPES.length], difficulty: DIFFS[(g + 1) % DIFFS.length], players }, rounds: 70 });
+    out.push({ opts: { seed: 9100 + g * 17, size: 20 + (g % 2) * 6, mapType: TYPES[(g * 2 + 1) % TYPES.length], difficulty: DIFFS[(g + 1) % DIFFS.length], players, ...MODE(g) }, rounds: 70 });
   }
   return out;
 }

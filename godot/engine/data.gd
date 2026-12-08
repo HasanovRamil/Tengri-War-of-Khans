@@ -47,14 +47,28 @@ static func num(key: String) -> int:
 	return game.numbers[key]
 
 
-## The research tree a civ sees: common techs with its unique ones swapped in (techTreeFor)
-static func tree_for(civ_id: String) -> Array:
+## Elçilik, Andlaşma, İttifaq ticarəti: open from the start in İttifaq mode, gone in İttifaqsız mode (ALLIANCE_TECHS)
+const ALLIANCE_TECHS := ["embassy", "covenant", "allianceTrade"]
+
+
+## The research tree a civ sees: common techs with its unique ones swapped in (techTreeFor).
+## mode = the state's diplomacyMode ("" = simple): İttifaqsız drops the alliance techs, Casuslar grows from Törə
+static func tree_for(civ_id: String, mode = "") -> Array:
 	ensure()
-	if _trees.has(civ_id):
-		return _trees[civ_id]
+	var no_alliance: bool = mode == "noAlliance"
+	var key := civ_id + ("|noAlliance" if no_alliance else "")
+	if _trees.has(key):
+		return _trees[key]
 	var c: Dictionary = civs[civ_id]
 	var out := []
-	for t in common:
+	for t0 in common:
+		var t: Dictionary = t0
+		if no_alliance:
+			if ALLIANCE_TECHS.has(t.id):
+				continue
+			if t.get("requires") == "embassy":
+				t = t.duplicate()
+				t.requires = "tore"
 		var requires = civ_tech_id(civ_id, t.requires) if t.get("requires") else null
 		var requires2 = civ_tech_id(civ_id, t.requires2) if t.get("requires2") else null
 		var excludes = civ_tech_id(civ_id, t.excludes) if t.get("excludes") else null
@@ -70,7 +84,7 @@ static func tree_for(civ_id: String) -> Array:
 		_set_or_erase(x, "requires2", requires2)
 		_set_or_erase(x, "excludes", excludes)
 		out.append(x)
-	_trees[civ_id] = out
+	_trees[key] = out
 	return out
 
 
@@ -90,11 +104,14 @@ static func has_tech(techs_list: Array, civ_id: String, common_id: String) -> bo
 	return techs_list.has(civ_tech_id(civ_id, common_id)) or techs_list.has(common_id)
 
 
-static func starting_techs(civ_id: String) -> Array:
+static func starting_techs(civ_id: String, mode = "") -> Array:
 	ensure()
 	var c: Dictionary = civs[civ_id]
 	var start_id := civ_tech_id(civ_id, c.startTech)
 	var out: Array = [start_id]
+	if mode == "alliance":
+		for id in ALLIANCE_TECHS:
+			out.append(civ_tech_id(civ_id, id))
 	var start_units := {}
 	var st = all_techs.get(start_id)
 	if st != null:
@@ -107,7 +124,7 @@ static func starting_techs(civ_id: String) -> Array:
 				start_units[u] = true
 	if start_units.is_empty():
 		return out
-	for t in tree_for(civ_id):
+	for t in tree_for(civ_id, mode):
 		if t.get("unique", false):
 			continue
 		var uu: Array = t.get("unlocksUnits", [])
@@ -124,8 +141,8 @@ static func starting_techs(civ_id: String) -> Array:
 	return out
 
 
-static func researched_count(techs_list: Array, civ_id: String) -> int:
-	var free := starting_techs(civ_id)
+static func researched_count(techs_list: Array, civ_id: String, mode = "") -> int:
+	var free := starting_techs(civ_id, mode)
 	var n := 0
 	for t in techs_list:
 		if not free.has(t):
@@ -136,9 +153,9 @@ static func researched_count(techs_list: Array, civ_id: String) -> int:
 const DIPLOMACY_TECHS := ["embassy", "covenant", "spies", "informers", "greatMap", "spyNetwork"]
 
 
-static func tech_cost(tech: Dictionary, city_count: int, civ_id: String, techs_list: Array) -> int:
+static func tech_cost(tech: Dictionary, city_count: int, civ_id: String, techs_list: Array, mode = "") -> int:
 	var tier: int = tech.get("costTier", tech.tier)
-	var base: int = tier * 2 + maxi(0, city_count - 1) + floori(researched_count(techs_list, civ_id) / 2.0)
+	var base: int = tier * 2 + maxi(0, city_count - 1) + floori(researched_count(techs_list, civ_id, mode) / 2.0)
 	var discount := (0.1 if techs_list.has("writing") else 0.0) + (0.15 if techs_list.has("madrasa") else 0.0)
 	var civ_mult := 1.0
 	if civ_id == "maratha" and tech.id == "mountaineering":
@@ -152,8 +169,8 @@ static func tech_cost(tech: Dictionary, city_count: int, civ_id: String, techs_l
 	return maxi(1, JS.jround(base * (1 - discount) * civ_mult * float(tech.get("costMult", 1))))
 
 
-static func locked_by(techs_list: Array, civ_id: String, tech_id: String):
-	for t in tree_for(civ_id):
+static func locked_by(techs_list: Array, civ_id: String, tech_id: String, mode = ""):
+	for t in tree_for(civ_id, mode):
 		if t.id == tech_id:
 			var ex = t.get("excludes")
 			return ex if ex != null and techs_list.has(ex) else null

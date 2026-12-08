@@ -125,12 +125,12 @@ export function planAI(state: GameState, pid: string): Order[] {
   const aiTier = (t: { id: string; tier: number }) => t.tier - (barracksIds.includes(t.id) ? 1 : 0);
   // at war and losing: learn diplomacy first, so peace can be offered
   const atWar = s.players.some((o) => o.alive && o.id !== pid && (p.met ?? []).includes(o.id) && relation(s, pid, o.id) === 'war');
-  const techs = availableTechs(p)
+  const techs = availableTechs(p, s.diplomacyMode)
     .filter((id) => !forkSkip(p, id))
     .map((id) => ALL_TECHS[id])
     .sort((a, b) => (atWar && a.id === 'embassy' ? -1 : atWar && b.id === 'embassy' ? 1 : aiTier(a) - aiTier(b)));
   for (const t of techs) {
-    if (p.resources.gold - 2 >= techCost(t, citiesOf(s, pid).length, p.civId, p.techs)) {
+    if (p.resources.gold - 2 >= techCost(t, citiesOf(s, pid).length, p.civId, p.techs, s.diplomacyMode)) {
       if (!lazy()) tryOrder({ kind: 'research', techId: t.id });
       break;
     }

@@ -37,7 +37,7 @@ Tengri: Xaqanların Savaşı — türk xaqanlıqları və dünya imperiyaları h
 
 • 22 xalq və tarixi hökmdar: Atilla, Mete Xan, Fatih Sultan Mehmet, Şah İsmayıl, Bilgə Xaqan, Alp Arslan, Əmir Teymur, Tomris, İsgəndər, Sezar, Napoleon və başqaları
 • Hər xalqın öz xüsusi əsgəri: Yeniçəri, Qızılbaş, Börü atlısı, Legioner, Samuray...
-• 6 qollu, 63 araşdırmalı ağac: Torpaq, At, Meşə, Dağ, Dəniz, Dövlət — casuslarla düşməni izlə
+• 6 qollu, 62 araşdırmalı ağac: Torpaq, At, Meşə, Dağ, Dəniz, Dövlət — casuslarla düşməni izlə
 • İqtisadiyyat: tarla, ovçu daxması, odunçu, daş ocağı, qızıl mədəni — binaları və limanları 3 səviyyəyə yüksəlt, gəmiləri böyüt, kəndliləri işə göndər
 • Hamı eyni anda planlaşdırır, tur sonunda hər şey canlı oynanır
 • Müharibə dumanı, sərkərdələr, kral ölümü və üsyan
@@ -48,7 +48,7 @@ Tengri: War of Khans is a turn-based strategy game about the Turkic khaganates a
 
 • 22 civilizations with historical rulers — Attila, Modu Chanyu, Mehmed the Conqueror, Shah Ismail, Bilge Khagan, Alp Arslan, Timur, Tomyris, Alexander, Caesar, Napoleon and more
 • Unique units for every nation: Janissary, Qizilbash, Legionary, Samurai…
-• A 63-tech research tree in six branches — follow your rivals with spies
+• A 62-tech research tree in six branches — follow your rivals with spies
 • Build farms, hunting lodges, lumber camps, quarries and gold mines, upgrade them and your ports to level 3, upgrade your ships and put your villagers to work
 • Everyone plans at the same time; each round plays out live
 • Fog of war, generals, and rebellion when your king falls

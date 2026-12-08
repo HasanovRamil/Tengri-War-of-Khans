@@ -596,7 +596,7 @@ func end_turn() -> void:
 	say(I18n.t("Rəqiblər düşünür…"))
 	_refresh_hud()
 	for p in state.players:
-		Data.tree_for(p.civId) # filled here: the cache is not written from the worker thread
+		Data.tree_for(p.civId, state.get("diplomacyMode", "")) # filled here: the cache is not written from the worker thread
 	var mine := pending_orders.duplicate(true)
 	mine[ME] = orders.duplicate(true)
 	pending_orders = {}

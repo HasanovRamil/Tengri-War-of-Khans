@@ -105,7 +105,7 @@ static func plan(state: Dictionary, pid: String) -> Array:
 			at_war = true
 			break
 	var techs := []
-	for id in Rules.available_techs(p):
+	for id in Rules.available_techs(p, s.get("diplomacyMode", "")):
 		if not fork_skip(p, id):
 			techs.append(Data.all_techs[id])
 	# the barracks techs (Dəmirçilik, Atçılıq, Ox atma, Mühasirə) count one tier cheaper
@@ -120,7 +120,7 @@ static func plan(state: Dictionary, pid: String) -> Array:
 			return 1
 		return (int(a.tier) - (1 if barracks_ids.has(a.id) else 0)) - (int(b.tier) - (1 if barracks_ids.has(b.id) else 0)))
 	for t in techs:
-		if p.resources.gold - 2 >= Data.tech_cost(t, Rules.cities_of(s, pid).size(), p.civId, p.techs):
+		if p.resources.gold - 2 >= Data.tech_cost(t, Rules.cities_of(s, pid).size(), p.civId, p.techs, s.get("diplomacyMode", "")):
 			if not lazy.call():
 				try_order.call({"kind": "research", "techId": t.id})
 			break

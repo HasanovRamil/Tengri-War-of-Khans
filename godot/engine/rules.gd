@@ -389,12 +389,11 @@ static func visible_tiles(s: Dictionary, pid: String, with_intel := true) -> Dic
 	for id in ids:
 		var me = find_player(s, id)
 		var extra := 1 if me != null and me.techs.has("courier") else 0
-		var tower := 1 if me != null and Data.has_tech(me.techs, me.civId, "watchtower") else 0
 		var royal := 1 if me != null and me.techs.has("royalRoad") else 0
 		for u in units_of(s, id):
 			var ut = tile_at(s, u.x, u.y)
 			var navy := 1 if me != null and me.civId == "england" and unit_stats(s, u).get("naval", false) else 0
-			var base := (2 + tower) if ut != null and ut.terrain == "mountain" else 1
+			var base := 2 if ut != null and ut.terrain == "mountain" else 1
 			var road := royal if ut != null and ut.get("road", false) else 0
 			reveal.call(u.x, u.y, base + extra + road + navy)
 		for c in cities_of(s, id):
@@ -762,7 +761,8 @@ static func buildable_here(s: Dictionary, p: Dictionary, t: Dictionary) -> Array
 			out.append("walls")
 		return out
 	var road: bool = t.get("road", false)
-	if is_land(t) and not road and (Data.has_tech(p.techs, p.civId, "mountainPass") if t.terrain == "mountain" else unlocked.has("road")):
+	# roads with Yol; never on mountains (like Polytopia)
+	if is_land(t) and not road and t.terrain != "mountain" and unlocked.has("road"):
 		out.append("road")
 	# Körpü: a road over one tile of shallow water with land on both opposite sides (straight or diagonal)
 	if t.terrain == "water" and not road and t.get("building") == null and unlocked.has("road") and Data.has_tech(p.techs, p.civId, "bridge") and bridge_span(s, t) != Vector2i.ZERO:
@@ -796,9 +796,9 @@ static func buildable_here(s: Dictionary, p: Dictionary, t: Dictionary) -> Array
 	return out
 
 
-static func available_techs(p: Dictionary) -> Array:
+static func available_techs(p: Dictionary, mode = "") -> Array:
 	var out := []
-	for t in Data.tree_for(p.civId):
+	for t in Data.tree_for(p.civId, mode):
 		if p.techs.has(t.id):
 			continue
 		var r = t.get("requires")
@@ -1091,12 +1091,9 @@ static func defense_bonus(s: Dictionary, d: Dictionary, attacker: Dictionary) ->
 	return maxf(b, 0.5)
 
 
+## Mountain defence: ×1.5. Maratha hold hills best: ×1.75.
 static func mountain_defense(s: Dictionary, owner: String) -> float:
-	var p := player(s, owner)
-	var tower := Data.has_tech(p.techs, p.civId, "watchtower")
-	if p.civId == "maratha":
-		return 2.0 if tower else 1.75
-	return 1.75 if tower else 1.5
+	return 1.75 if player(s, owner).civId == "maratha" else 1.5
 
 
 static func cannon_bonus(s: Dictionary, u: Dictionary) -> int:
