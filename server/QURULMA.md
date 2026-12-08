@@ -172,3 +172,24 @@ oyunlar (oyunçular, xal, şəhər, qoşun, ehtiyat, kim gözlənilir, silmə), 
 - `GOOGLE_PLAY_PACKAGE=net.ocaq.tengri` və `GOOGLE_SERVICE_ACCOUNT_FILE=/data/play-service-account.json` — alış kodlarını Google ilə yoxlamaq üçün (ətraflı: `store/PLAY_STORE.md`). Olmasa alışlar "yoxlanmayıb" kimi qəbul olunur.
 - Admin paneldə istifadəçiyə klikləyəndə: **Premium et** (bütün hökmdarlar pulsuz), **Hədiyyə et** (bir hökmdar və ya bütün krallıq), **Geri al**; həmçinin girişlər, tətbiqi açma sayı, tətbiqdə vaxt, onlayn və oflayn oyun sayı.
 
+
+## itch.io satışları (Windows / veb versiya)
+Oyun alış linkini serverdən alır, alıcı itch.io-da ödəyir, itch onu serverə qaytarır və hökmdar hesaba yazılır. Bunun işləməsi üçün üç şey lazımdır:
+
+1. **itch dashboard → oyun → Edit game → "Sub-products & DLC"** (bu tab yoxdursa, itch bu funksiyanı hesabında hələ açmayıb — itch dəstəyinə yaz: support@itch.io).
+2. Səhifənin altında **Redeem URL**: `https://api.ocaq.net/ramilisaugur/api/store/itch-redeem` → Save. itch bir **secret** göstərəcək.
+3. Hər sətir üçün bir sub-product yarat: siyahı `store/itch-products.csv`-dədir (759 sətir, `npx tsx scripts/store-products.ts` yenidən yaradır).
+   itch-də ölkəyə görə qiymət yoxdur, ona görə hər məhsul 3 dəfədir — telefondakı kimi:
+   - `king_byzantium_1` — standart qiymət ($1.00), `king_byzantium_1_az` — Azərbaycan 50% ($0.50), `king_byzantium_1_high` — yüksək maaşlı ölkələr +50% ($1.50).
+   - Paketlər (`pack_…_all`, `pack_…_23`) də 3 dəfə, 25% endirimlə.
+   - **External ID** = `external_id` sütunu — dəqiq eyni yazılmalıdır, yoxsa server məhsulu tanımır. **Name** və **Price** = `name` və `price_usd`.
+   Server alıcının ölkəsini IP-dən tapır (serverin öz GeoLite2 bazası, kənara heç nə göndərilmir) və o ölkənin sub-product linkini verir. Kimsə linki dəyişib ucuz versiyanı alsa, hökmdar verilmir, səhifədə "bizə yaz" çıxır — itch-də pulu geri qaytar (Dashboard → Payments → Refund).
+4. Serverdə `nano server/.env`:
+   ```
+   ITCH_SECRET=<itch-in göstərdiyi secret>
+   ITCH_GAME_URL=https://ramilhasanov00.itch.io/tengri-war-of-khans
+   ```
+   `ITCH_GAME_URL` oyunun itch səhifəsinin tam ünvanıdır (sonunda `/` olmadan). Sonra `bash server/deploy.sh`.
+5. Yoxla: `https://api.ocaq.net/ramilisaugur/api/health` cavabında `"itch":true` olmalıdır.
+   `https://api.ocaq.net/ramilisaugur/api/store/market` brauzerdə öz ölkəni göstərməlidir (`"country":"AZ","market":"az"`). Başqa ölkə və ya boş göstərirsə, proksi alıcının IP-sini ötürmür (X-Forwarded-For) — onda hamı serverin/proksinin ölkəsinin qiymətini görər, ocaq.net proksisini yoxlamaq lazımdır. Sonra oyunda bir hökmdar al — ödənişdən sonra brauzerdə "Təşəkkürlər!" səhifəsi çıxmalı, oyunda hökmdar 10 saniyə ərzində açılmalıdır.
+   Xəta olsa loglarda `itch redeem:` sətrinə bax.

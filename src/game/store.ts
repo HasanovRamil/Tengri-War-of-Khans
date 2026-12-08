@@ -97,6 +97,22 @@ export function listPrice(p: Product, market: Market = 'world'): number {
   return p.levels.length > 1 ? Math.round(sum * (1 - BUNDLE_DISCOUNT) * 100) / 100 : sum;
 }
 
+// itch.io has no per-country prices, so every product is a sub-product three times, one per market:
+//   <product id> (world) · <product id>_az · <product id>_high   (the "External ID" on itch)
+const ITCH_MARKETS: Market[] = ['az', 'world', 'high'];
+
+export const itchExternalId = (id: string, market: Market) => (market === 'world' ? id : `${id}_${market}`);
+
+/** The product and the market an itch External ID stands for */
+export function parseItchExternalId(ext: string): { product: Product; market: Market } | undefined {
+  const m = /^(.+?)(?:_(az|high))?$/.exec(String(ext));
+  const product = m ? parseProduct(m[1]) : undefined;
+  return product ? { product, market: (m![2] as Market | undefined) ?? 'world' } : undefined;
+}
+
+/** True when a price paid in market `paid` is at least the one of market `due` (az < world < high) */
+export const itchPaidEnough = (paid: Market, due: Market) => ITCH_MARKETS.indexOf(paid) >= ITCH_MARKETS.indexOf(due);
+
 /** Every product to create in Google Play Console */
 export function allProducts(): Product[] {
   const out: Product[] = [];

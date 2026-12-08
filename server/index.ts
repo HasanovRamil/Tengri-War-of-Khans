@@ -15,6 +15,7 @@ import { fileURLToPath } from 'node:url';
 import express, { type NextFunction, type Request, type Response } from 'express';
 import compression from 'compression';
 import nodemailer from 'nodemailer';
+import geoip from 'geoip-country';
 import { WebSocket, WebSocketServer } from 'ws';
 
 import { planAI } from '../src/game/ai';
@@ -22,7 +23,7 @@ import { CIV_LIST, CIVS } from '../src/game/civs';
 import { DIFFICULTIES, MAP_SIZES, MAP_TYPES, SCORE_LIMITS, WIN_MODES, distinctColors, newGame } from '../src/game/mapgen';
 import { score } from '../src/game/rules';
 import { RULERS, validRuler } from '../src/game/rulers';
-import { FREE_LEVEL1, bestOwnedRuler, buyBlocker, grant, ownsLevel, parseProduct } from '../src/game/store';
+import { FREE_LEVEL1, bestOwnedRuler, buyBlocker, grant, itchExternalId, itchPaidEnough, marketOf, ownsLevel, parseItchExternalId, parseProduct } from '../src/game/store';
 import { ensureTurnOrder, isBot } from '../src/game/order';
 import { refloatShips, resolveRound, type Frame } from '../src/game/turn';
 import type { CivId, Difficulty, GameState, MapType, Order, WinMode } from '../src/game/types';
@@ -554,6 +555,8 @@ const BASE_PATH = (process.env.BASE_PATH ?? '/ramilisaugur').replace(/\/+$/, '')
 const stripBase = (url: string) => (BASE_PATH && (url === BASE_PATH || url.startsWith(BASE_PATH + '/') || url.startsWith(BASE_PATH + '?')) ? url.slice(BASE_PATH.length) || '/' : url);
 
 const app = express();
+// behind the ocaq.net HTTPS proxy: req.ip is the client from the last X-Forwarded-For hop
+app.set('trust proxy', 1);
 app.use(compression());
 app.use((req, _res, next) => {
   req.url = stripBase(req.url);
@@ -583,7 +586,7 @@ function auth(req: Request, res: Response, next: NextFunction) {
 
 const bad = (res: Response, msg: string, code = 400) => void res.status(code).json({ error: msg });
 
-app.get('/api/health', (_req, res) => void res.json({ ok: true, name: 'Tengri: War of Khans', games: games.size, emailAuth: EMAIL_AUTH || DEV_SHOW_CODE }));
+app.get('/api/health', (_req, res) => void res.json({ ok: true, name: 'Tengri: War of Khans', games: games.size, emailAuth: EMAIL_AUTH || DEV_SHOW_CODE, itch: Boolean(process.env.ITCH_SECRET && process.env.ITCH_GAME_URL) }));
 
 // ---------- accounts: username + e-mail + password, e-mail confirmed by a code ----------
 
@@ -851,15 +854,15 @@ app.get('/privacy', (_req, res) => {
   res.type('html').send(
     PAGE(
       'Məxfilik siyasəti — Tengri: War of Khans',
-      `<h1>Məxfilik siyasəti</h1><p>Son yenilənmə: 1 dekabr 2026</p>
+      `<h1>Məxfilik siyasəti</h1><p>Son yenilənmə: 8 dekabr 2026</p>
 <h2>Hansı məlumatları toplayırıq</h2><p>Kompüterə qarşı və bir telefonda oynanan oyunun özü cihazında qalır. Hesaba daxil olmusansa, oyunu yaxşılaşdırmaq üçün yalnız saylar saxlanılır: tətbiqi neçə dəfə açdığın, tətbiqdə keçirdiyin vaxt və neçə oflayn oyuna başladığın. Online oyun üçün hesab yaradanda istifadəçi adı, e-poçt ünvanı və şifrə (yalnız şifrələnmiş heş kimi) saxlanılır. Online oyunların vəziyyəti və göndərdiyin əmrlər serverdə saxlanılır.</p>
-<h2>Ödənişlər</h2><p>Hökmdarlar Google Play vasitəsilə alınır. Kart məlumatlarını biz görmürük; serverdə yalnız alınan məhsul, Google Play-in alış kodu (token) və tarix saxlanılır ki, aldığın hökmdarlar başqa cihazda da açılsın.</p>
+<h2>Ödənişlər</h2><p>Hökmdarlar Google Play vasitəsilə alınır. Kart məlumatlarını biz görmürük; serverdə yalnız alınan məhsul, Google Play-in alış kodu (token) və tarix saxlanılır ki, aldığın hökmdarlar başqa cihazda da açılsın. Windows və veb versiyada ödəniş itch.io-da olur; serverdə itch-in alış nömrəsi saxlanılır. Ölkəyə görə qiymət üçün ölkən IP ünvanından serverin öz bazası ilə təyin olunur; IP və ölkə saxlanılmır və heç kimə göndərilmir. Bu məhsul MaxMind-in GeoLite2 məlumatlarını istifadə edir (<a href="https://www.maxmind.com">maxmind.com</a>).</p>
 <h2>Nə üçün istifadə edirik</h2><p>E-poçt yalnız hesabı təsdiqləmək və şifrəni bərpa etmək üçün kod göndərməyə istifadə olunur. Məlumatlar satılmır, reklam üçün istifadə olunmur və üçüncü tərəflərə verilmir.</p>
 <h2>Saxlama və silmə</h2><p>Məlumatlar hesab silinənə qədər saxlanılır. Hesabı tətbiqdə (Əsas ekran → Hesabı sil) və ya <a href="delete-account">bu səhifədə</a> silə bilərsən. Silinəndə istifadəçi adı, e-poçt və şifrə dərhal silinir.</p>
 <h2>Təhlükəsizlik</h2><p>Bütün əlaqə HTTPS ilə şifrələnir, şifrələr scrypt ilə heşlənir.</p>
 <h2>Uşaqlar</h2><p>Oyun 13 yaşdan kiçik uşaqlardan bilərəkdən məlumat toplamır.</p>
 <h2>Əlaqə</h2><p>Suallar üçün: ${CONTACT_EMAIL}</p>
-<hr><h2>Privacy policy (English)</h2><p>Offline games stay on your device; if you are signed in we keep only counts (app opens, time in the app, offline games started). Purchases go through Google Play: we never see card details and store only the product, Google's purchase token and the date, so your rulers open on other devices. For online play we store your username, e-mail and a hashed password, plus the state of your online games. E-mail is used only to send confirmation and password-reset codes. Data is never sold, used for ads or shared. You can delete your account in the app or on <a href="delete-account">this page</a>; your login data is erased immediately. All traffic uses HTTPS.</p>`,
+<hr><h2>Privacy policy (English)</h2><p>Offline games stay on your device; if you are signed in we keep only counts (app opens, time in the app, offline games started). Purchases go through Google Play (or itch.io on Windows and the web): we never see card details and store only the product, the store's purchase token or id and the date, so your rulers open on other devices. For country prices your country is looked up from your IP address in the server's own database; neither the IP nor the country is stored or sent anywhere. This product includes GeoLite2 data created by MaxMind, available from <a href="https://www.maxmind.com">maxmind.com</a>. For online play we store your username, e-mail and a hashed password, plus the state of your online games. E-mail is used only to send confirmation and password-reset codes. Data is never sold, used for ads or shared. You can delete your account in the app or on <a href="delete-account">this page</a>; your login data is erased immediately. All traffic uses HTTPS.</p>`,
     ),
   );
 });
@@ -1030,10 +1033,18 @@ function verifyJwt(token: string, secret: string): Record<string, any> | undefin
   const [head, body, sig] = String(token).split('.');
   if (!head || !body || !sig || !secret) return undefined;
   try {
-    if (JSON.parse(Buffer.from(head, 'base64url').toString()).alg !== 'HS256') return undefined;
-    const want = crypto.createHmac('sha256', secret).update(`${head}.${body}`).digest();
+    const alg = JSON.parse(Buffer.from(head, 'base64url').toString()).alg;
+    const hash = ({ HS256: 'sha256', HS384: 'sha384', HS512: 'sha512' } as Record<string, string>)[alg];
+    if (!hash) return undefined;
     const got = Buffer.from(sig, 'base64url');
-    if (got.length !== want.length || !crypto.timingSafeEqual(got, want)) return undefined;
+    // itch's docs don't say whether the secret is used as text or base64-decoded: accept either
+    const keys: Buffer[] = [Buffer.from(secret)];
+    if (/^[A-Za-z0-9+/_-]+={0,2}$/.test(secret)) keys.push(Buffer.from(secret, 'base64'));
+    const ok = keys.some((k) => {
+      const want = crypto.createHmac(hash, k).update(`${head}.${body}`).digest();
+      return got.length === want.length && crypto.timingSafeEqual(got, want);
+    });
+    if (!ok) return undefined;
     const p = JSON.parse(Buffer.from(body, 'base64url').toString());
     if (typeof p.exp === 'number' && p.exp < Date.now() / 1000) return undefined;
     return p;
@@ -1042,7 +1053,21 @@ function verifyJwt(token: string, secret: string): Record<string, any> | undefin
   }
 }
 
-// The game asks for a purchase link; the account id travels inside signed metadata
+// The buyer's country from the IP (local GeoLite2 database, nothing is sent out); '' when unknown
+function countryOf(req: Request): string {
+  const cf = String(req.headers['cf-ipcountry'] ?? '').toUpperCase();
+  if (/^[A-Z]{2}$/.test(cf) && cf !== 'XX' && cf !== 'T1') return cf;
+  return geoip.lookup(String(req.ip ?? '').replace(/^::ffff:/, ''))?.country ?? '';
+}
+
+// itch price market for the Windows / web store: the game shows these prices
+app.get('/api/store/market', (req, res) => {
+  const country = countryOf(req);
+  res.json({ country, market: marketOf(country) });
+});
+
+// The game asks for a purchase link for the buyer's market; the account id and the External ID
+// it was given travel inside signed metadata, so a link edited to a cheaper market is caught
 app.post('/api/store/itch-url', auth, (req, res) => {
   const u = (req as AuthedRequest).user;
   if (!ITCH_SECRET || !ITCH_GAME_URL) return bad(res, 'itch.io satışı hələ qurulmayıb', 503);
@@ -1050,8 +1075,10 @@ app.post('/api/store/itch-url', auth, (req, res) => {
   if (!p) return bad(res, 'Məhsul tapılmadı');
   const why = buyBlocker(u, p);
   if (why) return bad(res, why);
-  const metadata = signJwt({ uid: u.id }, ITCH_SECRET);
-  res.json({ url: `${ITCH_GAME_URL}/purchase?external_product_id=${encodeURIComponent(p.id)}&metadata=${encodeURIComponent(metadata)}` });
+  const market = marketOf(countryOf(req));
+  const ext = itchExternalId(p.id, market);
+  const metadata = signJwt({ uid: u.id, ext }, ITCH_SECRET);
+  res.json({ market, url: `${ITCH_GAME_URL}/purchase?external_product_id=${encodeURIComponent(ext)}&metadata=${encodeURIComponent(metadata)}` });
 });
 
 const itchPage = (title: string, text: string) =>
@@ -1062,12 +1089,25 @@ const itchPage = (title: string, text: string) =>
 // itch sends the buyer here after paying (GET ?jwt=...)
 app.get('/api/store/itch-redeem', (req, res) => {
   const p = verifyJwt(String(req.query.jwt ?? ''), ITCH_SECRET);
-  if (!p || !p.purchase_id) return void res.status(400).send(itchPage('Xəta', 'Alış təsdiqlənmədi.'));
+  if (!p || !p.purchase_id) {
+    console.error('itch redeem: JWT rejected', ITCH_SECRET ? '(check ITCH_SECRET)' : '(ITCH_SECRET is empty)');
+    return void res.status(400).send(itchPage('Xəta', 'Alış təsdiqlənmədi. Bizə yaz: ramilhasanov2000@gmail.com'));
+  }
   let meta = p.metadata;
   if (typeof meta === 'string') meta = verifyJwt(meta, ITCH_SECRET);
   const u = meta?.uid ? users.get(String(meta.uid)) : undefined;
-  const prod = parseProduct(String(p.external_id ?? ''));
-  if (!u || !prod) return void res.status(400).send(itchPage('Xəta', 'Hesab və ya məhsul tapılmadı. Bizə yaz: ramilhasanov2000@gmail.com'));
+  const bought = parseItchExternalId(String(p.external_id ?? ''));
+  const prod = bought?.product;
+  if (!u || !prod) {
+    console.error('itch redeem: no account or product', { purchase: p.purchase_id, external_id: p.external_id, uid: meta?.uid });
+    return void res.status(400).send(itchPage('Xəta', 'Hesab və ya məhsul tapılmadı. Bizə yaz: ramilhasanov2000@gmail.com'));
+  }
+  // the link was made for one market; a cheaper sub-product bought instead (edited link) gets nothing
+  const due = parseItchExternalId(String(meta?.ext ?? ''));
+  if (!due || due.product.id !== prod.id || !itchPaidEnough(bought.market, due.market)) {
+    console.error('itch redeem: wrong sub-product', { purchase: p.purchase_id, bought: p.external_id, due: meta?.ext, uid: u.id });
+    return void res.status(400).send(itchPage('Xəta', 'Bu alış sənin hesabın üçün verilən linklə uyğun gəlmir. Bizə yaz: ramilhasanov2000@gmail.com'));
+  }
   const token = `itch:${p.purchase_id}`;
   // each itch payment is claimed once
   if ([...users.values()].some((o) => (o.purchases ?? []).some((x) => x.token === token))) {

@@ -109,6 +109,19 @@ try {
     const forged = jwt.slice(0, -4) + 'AAAA';
     if ((await fetch(base + '/api/store/itch-redeem?jwt=' + encodeURIComponent(forged))).status !== 400) throw new Error('forged itch JWT accepted');
     console.log('ok: itch.io purchase link, redeem once, forged rejected');
+    // country prices: the market comes from the country, a cheaper sub-product than the link's gets nothing
+    const mk = await (await fetch(base + '/api/store/market', { headers: { 'cf-ipcountry': 'AZ' } })).json();
+    if (mk.market !== 'az') throw new Error('itch market not from country');
+    const us = await (await fetch(base + '/api/store/itch-url', { method: 'POST', headers: { 'content-type': 'application/json', authorization: `Bearer ${b.token}`, 'cf-ipcountry': 'US' }, body: JSON.stringify({ productId: 'king_byzantium_2' }) })).json();
+    if (!us.url.includes('external_product_id=king_byzantium_2_high')) throw new Error('itch link not for the high market');
+    const usMeta = JSON.parse(Buffer.from(decodeURIComponent(new URL(us.url).searchParams.get('metadata')!).split('.')[1], 'base64url').toString());
+    const cheap = sign({ purchase_id: 78, external_id: 'king_byzantium_2_az', metadata: usMeta, exp: Math.floor(Date.now() / 1000) + 600 });
+    if ((await fetch(base + '/api/store/itch-redeem?jwt=' + encodeURIComponent(cheap))).status !== 400) throw new Error('cheaper itch sub-product accepted');
+    if ((await call('GET', '/api/me', b.token)).owned.includes('byzantium:2')) throw new Error('cheaper itch sub-product granted');
+    const fair = sign({ purchase_id: 79, external_id: 'king_byzantium_2_high', metadata: usMeta, exp: Math.floor(Date.now() / 1000) + 600 });
+    const r3 = await fetch(base + '/api/store/itch-redeem?jwt=' + encodeURIComponent(fair));
+    if (!r3.ok || !(await call('GET', '/api/me', b.token)).owned.includes('byzantium:2')) throw new Error('itch high-market purchase not granted');
+    console.log('ok: itch.io country prices, cheaper sub-product rejected');
   }
   const meB = await call('GET', '/api/me', b.token);
   await call('POST', `/api/admin/users/${meB.id}/gift`, a.token, { civId: 'mongols', level: 'all' });

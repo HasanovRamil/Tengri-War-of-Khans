@@ -26,6 +26,7 @@ var prices: Dictionary = {} ## product id -> price text from Google Play
 
 var _billing: Node = null
 var _usage_left := 60.0
+var _itch_market := "world" ## Windows / web: the price market the server found from the IP
 
 
 func _ready() -> void:
@@ -36,6 +37,8 @@ func _ready() -> void:
 		owned = cfg.get_value("store", "owned", [])
 		premium = cfg.get_value("store", "premium", false)
 	_start_billing()
+	if OS.get_name() != "Android":
+		_load_itch_market()
 	# usage: one app open, then the seconds while the app is open
 	if Net.logged_in():
 		Net.call_api("POST", "/api/me/session")
@@ -154,9 +157,9 @@ func offers_for(civ: String) -> Array:
 ## Price market from the phone's country: AZ 50%, high-wage developed countries +50%, the rest
 ## (Turkic states included) standard. Google Play shows the real price anyway once it has loaded.
 func market() -> String:
-	# itch.io (Windows / web) sells every sub-product at one USD price: the standard one
+	# itch.io (Windows / web): the server picks the market from the IP and sells that sub-product
 	if OS.get_name() != "Android":
-		return "world"
+		return _itch_market
 	var loc := OS.get_locale()
 	var country := loc.get_slice("_", 1).to_upper() if loc.contains("_") else ""
 	if country == "" and OS.get_locale_language() == "az":
@@ -324,6 +327,14 @@ func buy(p: Dictionary) -> void:
 # ---------- itch.io (Windows / web): the server gives a purchase link, itch pays, the server grants ----------
 
 
+## The same market the purchase link will use, so the store shows the price itch will ask
+func _load_itch_market() -> void:
+	var r: Dictionary = await Net.call_api("GET", "/api/store/market")
+	if r.ok and str(r.data.get("market", "")) in ["az", "world", "high"]:
+		_itch_market = str(r.data.market)
+		changed.emit()
+
+
 var _itch_urls: Dictionary = {} ## product id -> purchase link (a second tap opens it at once)
 var _itch_wait_until := 0.0
 
@@ -344,6 +355,9 @@ func _buy_itch(p: Dictionary) -> void:
 			return
 		url = str(r.data.url)
 		_itch_urls[p.id] = url
+		if str(r.data.get("market", _itch_market)) != _itch_market:
+			_itch_market = str(r.data.market)
+			changed.emit()
 	if not _open_url(url):
 		message.emit(I18n.t("Brauzer yeni pəncərəni blokladı — düyməni bir də bas"))
 		return
