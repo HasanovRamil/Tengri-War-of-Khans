@@ -132,13 +132,14 @@ func _ready() -> void:
 		ME = _humans(st)[0]
 		start(st)
 		_save()
-		# who plays first is drawn by lot: shown once, at the start
+		# the turn order is still drawn by lot, but no draw screen is shown
 		if mode == "hotseat":
-			_show_draw("", func(): _show_cover())
+			_show_cover()
 		else:
 			# the lesson: asked for ("Təlim" on the home screen) or the very first game against the computer
 			var teach: bool = p.get("tutorial", false) or not App.seen_once("first_ai_game")
-			_show_draw(ME, start_tutorial if teach else Callable())
+			if teach:
+				start_tutorial()
 		return
 	var opts := {
 		"seed": randi() % 100000000,
@@ -2112,9 +2113,6 @@ func load_online() -> void:
 			_wait = null
 		start(view)
 		say(_round_summary())
-		# the opening draw: once per online game, in its first round
-		if int(view.round) == 1 and view.get("turnDraw") != null and not App.seen_once("lot_" + game_id):
-			_show_draw(ME)
 		if view.over and not _shown_over:
 			_shown_over = true
 			_game_over()

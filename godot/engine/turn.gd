@@ -58,6 +58,7 @@ static func resolve_round(prev: Dictionary, orders: Dictionary, frames = null) -
 	var action_kinds: Array = ["move", "attack", "raid", "embark", "disembark"]
 	var deferred: Dictionary = {}
 	var captures: Array = []
+	var after_capture: Array = []
 	var war_declarations: Array = []
 
 	for p in ordered:
@@ -89,6 +90,10 @@ static func resolve_round(prev: Dictionary, orders: Dictionary, frames = null) -
 				if not deferred.has(p.id):
 					deferred[p.id] = []
 				deferred[p.id].append(o)
+			elif ev.size() > before and ev[ev.size() - 1].kind == "fail":
+				# May need a city taken this round (tikinti zəbt olunan şəhərdə): tried again after the captures
+				ev.resize(before)
+				after_capture.append({"p": p, "o": o})
 			elif ev.size() > before and ev[ev.size() - 1].kind != "fail":
 				snap.call()
 
@@ -355,11 +360,24 @@ static func resolve_round(prev: Dictionary, orders: Dictionary, frames = null) -
 			continue
 		var before: int = ev.size()
 		apply_order(s, p, item.o, ev)
-		if ev.size() > before and ev[ev.size() - 1].kind != "fail":
+		if ev.size() > before and ev[ev.size() - 1].kind == "fail" and item.o.kind == "train":
+			ev.resize(before)
+			after_capture.append(item)
+		elif ev.size() > before and ev[ev.size() - 1].kind != "fail":
 			snap.call()
 
 	# Faza 4: zəbt əmrləri bütün hərəkət və döyüşlər bitdikdən sonra yoxlanılır.
 	for item in captures:
+		var p: Dictionary = item.p
+		if not p.alive or p.rebellion > 0:
+			continue
+		var before: int = ev.size()
+		apply_order(s, p, item.o, ev)
+		if ev.size() > before and ev[ev.size() - 1].kind != "fail":
+			snap.call()
+
+	# Faza 5: alınmayan tikinti/hazırlıq əmrləri zəbtdən sonra bir də sınanır (yeni şəhərdə tikmək üçün).
+	for item in after_capture:
 		var p: Dictionary = item.p
 		if not p.alive or p.rebellion > 0:
 			continue

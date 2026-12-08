@@ -369,28 +369,32 @@ static func _market_panel(g, box: VBoxContainer, me: Dictionary, t: Dictionary) 
 		box.add_child(UiKit.label(I18n.t("Şəhərlər: {list}", {"list": ", ".join(links.city_names)}), 14, UiKit.DIM))
 
 	var rate := Rules.exchange_rate(me)
-	box.add_child(UiKit.label(I18n.t("Takas ({n} ver → 1 al · hər şeyi hər şeylə dəyiş)", {"n": rate}), 16, UiKit.TEXT, true))
-	for give_k in RES:
-		var can_give: bool = int(me.resources.get(give_k, 0)) >= rate
-		var row := HBoxContainer.new()
-		row.add_theme_constant_override("separation", 6)
-		box.add_child(row)
-		var lead := HBoxContainer.new()
-		lead.add_theme_constant_override("separation", 4)
-		lead.custom_minimum_size = Vector2(68, 0)
-		lead.add_child(_icon(give_k, 20))
-		var gl := UiKit.label("%d →" % rate, 15, UiKit.TEXT if can_give else UiKit.DIM, true)
-		gl.autowrap_mode = TextServer.AUTOWRAP_OFF
-		lead.add_child(gl)
-		row.add_child(lead)
-		var rf := _flow(row)
-		rf.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		for get_k in RES:
-			if get_k == give_k:
-				continue
-			var gk: String = give_k
-			var tk: String = get_k
-			rf.add_child(_action_btn(tk, "+1", {}, func(): g.order({"kind": "exchange", "give": gk, "get": tk}), "second", can_give))
+	box.add_child(UiKit.label(I18n.t("Takas ({n} ver → 1 al)", {"n": rate}), 16, UiKit.TEXT, true))
+	# Row 1: what to give (one is picked); row 2: what to take for it
+	var give_k: String = String(g.get_meta("market_give", ""))
+	if not RES.has(give_k):
+		give_k = RES[0]
+		for k in RES:
+			if int(me.resources.get(k, 0)) >= rate:
+				give_k = k
+				break
+	box.add_child(UiKit.label(I18n.t("Ver:"), 14, UiKit.DIM))
+	var give_row := _flow(box)
+	for k in RES:
+		var gk: String = k
+		var have_enough: bool = int(me.resources.get(k, 0)) >= rate
+		give_row.add_child(_action_btn(gk, "%d" % rate, {}, func():
+			g.set_meta("market_give", gk)
+			g._refresh_sheet(), "main" if gk == give_k else "second", have_enough or gk == give_k))
+	var can_give: bool = int(me.resources.get(give_k, 0)) >= rate
+	box.add_child(UiKit.label(I18n.t("Al:"), 14, UiKit.DIM))
+	var get_row := _flow(box)
+	for get_k in RES:
+		if get_k == give_k:
+			continue
+		var gk2: String = give_k
+		var tk: String = get_k
+		get_row.add_child(_action_btn(tk, "+1", {}, func(): g.order({"kind": "exchange", "give": gk2, "get": tk}), "second", can_give))
 
 
 static func _land(g, box: VBoxContainer, t: Dictionary) -> void:

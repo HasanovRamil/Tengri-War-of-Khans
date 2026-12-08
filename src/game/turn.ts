@@ -139,6 +139,7 @@ export function resolveRound(prev: GameState, orders: Record<string, Order[]>, f
   const ACTION_KINDS = new Set(['move', 'attack', 'raid', 'embark', 'disembark']);
   const deferred: Record<string, Order[]> = {};
   const captures: { p: Player; o: Order }[] = [];
+  const afterCapture: { p: Player; o: Order }[] = [];
   const warDeclarations: { p: Player; o: Order }[] = [];
 
   for (const p of ordered) {
@@ -162,6 +163,10 @@ export function resolveRound(prev: GameState, orders: Record<string, Order[]>, f
       if (ev.length > before && ev[ev.length - 1].kind === 'fail' && o.kind === 'train') {
         ev.length = before;
         (deferred[p.id] ??= []).push(o);
+      } else if (ev.length > before && ev[ev.length - 1].kind === 'fail') {
+        // May need a city taken this round (tikinti zəbt olunan şəhərdə): tried again after the captures
+        ev.length = before;
+        afterCapture.push({ p, o });
       } else if (ev.length > before && ev[ev.length - 1].kind !== 'fail') {
         snap();
       }
@@ -368,11 +373,22 @@ export function resolveRound(prev: GameState, orders: Record<string, Order[]>, f
     if (!p.alive || p.rebellion > 0) continue;
     const before = ev.length;
     applyOrder(s, p, o, ev);
-    if (ev.length > before && ev[ev.length - 1].kind !== 'fail') snap();
+    if (ev.length > before && ev[ev.length - 1].kind === 'fail' && o.kind === 'train') {
+      ev.length = before;
+      afterCapture.push({ p, o });
+    } else if (ev.length > before && ev[ev.length - 1].kind !== 'fail') snap();
   }
 
   // Phase 4: capture is checked only after every movement and combat action has resolved.
   for (const { p, o } of captures) {
+    if (!p.alive || p.rebellion > 0) continue;
+    const before = ev.length;
+    applyOrder(s, p, o, ev);
+    if (ev.length > before && ev[ev.length - 1].kind !== 'fail') snap();
+  }
+
+  // Faza 5: alınmayan tikinti/hazırlıq əmrləri zəbtdən sonra bir də sınanır (yeni şəhərdə tikmək üçün).
+  for (const { p, o } of afterCapture) {
     if (!p.alive || p.rebellion > 0) continue;
     const before = ev.length;
     applyOrder(s, p, o, ev);
