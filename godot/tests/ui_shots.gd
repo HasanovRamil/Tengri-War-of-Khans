@@ -40,7 +40,19 @@ func _run() -> void:
 	var me := "Ramil" + stamp
 	var tok_me := await _signup(me, "ramil%s@example.com" % stamp)
 	var tok_friend := await _signup("Bagir" + stamp, "bagir%s@example.com" % stamp)
-	await _signup("CiAdmin", "ci-admin@example.com")
+	var tok_admin := await _signup("CiAdmin", "ci-admin@example.com")
+	# logged out: the account screen
+	Net.token = ""
+	for size in [["wide", Vector2i(1280, 800)], ["phone", Vector2i(540, 1170)]]:
+		get_window().size = size[1]
+		await _frames(4)
+		App.go("account")
+		await _frames(10)
+		await _shot(size[0] + "_account")
+		App.go("home")
+		await _frames(10)
+		await _shot(size[0] + "_home")
+	Net.token = tok_admin
 	var r: Dictionary = await Net.call_api("GET", "/api/admin/users")
 	check(r.ok, "admin: user list")
 	for u in (r.data if r.ok else []):
@@ -53,12 +65,15 @@ func _run() -> void:
 	# my own games
 	Net.token = tok_me
 	Net.user_name = me
+	var first_game := ""
 	for spec in [["small", "pangea"], ["medium", "continents"], ["large", "lakes"]]:
 		r = await Net.call_api("POST", "/api/games", {"civId": "gokturk", "sizeId": spec[0], "aiCount": 1, "maxHumans": 3, "mapType": spec[1]})
 		check(r.ok, "own game " + spec[0])
+		if r.ok and first_game == "":
+			first_game = str(r.data.id)
 	await Store.sync_account()
 
-	for size in [["wide", Vector2i(1672, 940)], ["phone", Vector2i(540, 1170)]]:
+	for size in [["wide", Vector2i(1280, 800)], ["phone", Vector2i(540, 1170)]]:
 		get_window().size = size[1]
 		await _frames(4)
 		App.go("online")
@@ -76,6 +91,19 @@ func _run() -> void:
 		App.go("friends")
 		await _frames(20)
 		await _shot(size[0] + "_friends")
+		Lobby.game_id = first_game
+		App.go("lobby")
+		await _frames(40)
+		await _shot(size[0] + "_lobby")
+		Setup.mode = "create"
+		App.go("setup")
+		await _frames(15)
+		await _shot(size[0] + "_setup1")
+		var st = get_tree().current_scene
+		st.step = 1
+		st._build()
+		await _frames(10)
+		await _shot(size[0] + "_setup2")
 	print("fails: ", fails)
 	get_tree().quit(1 if fails else 0)
 

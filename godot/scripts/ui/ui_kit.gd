@@ -27,6 +27,10 @@ static func font(name: String) -> FontFile:
 		# emoji and symbols come from bundled fonts: the web build has no system fonts
 		if not name.begins_with("Noto"):
 			f.fallbacks = [font("NotoEmoji"), font("NotoSansSymbols2"), font("NotoSansMath")]
+		# Alegreya draws old-style figures by default ("0" like a small "o", "(0)" → "(o)"): use lining figures
+		if name.begins_with("Alegreya"):
+			var ts := TextServerManager.get_primary_interface()
+			f.opentype_feature_overrides = {ts.name_to_tag("lnum"): 1, ts.name_to_tag("onum"): 0}
 		_fonts[name] = f
 	return _fonts[name]
 
@@ -641,6 +645,20 @@ static func _tab_bar(root: Control, active: String) -> Control:
 	return bar
 
 
+## Which side-menu item a screen belongs to (lobby, setup, account → Online; setting up a game
+## against the computer or on one device → Ana menyu)
+static func nav_section(root: Control) -> String:
+	var here := root.scene_file_path.get_file().get_basename()
+	if here in ["online", "profile", "store", "home"]:
+		return here
+	if here == "setup":
+		var m = root.get("mode")
+		return "online" if m in ["create", "join", "seat", "room"] else "home"
+	if here == "academy":
+		return "home"
+	return "online"
+
+
 ## The round "←" of the mock-ups (gold rim on navy)
 static func back_button(cb: Callable, size := 60.0) -> Button:
 	var b := Button.new()
@@ -708,6 +726,10 @@ static func nav_page(root: Control, active: String, title_text: String, back: Ca
 ## A full screen: background, header with "‹" and a title, a scrolling body and a bottom bar.
 ## Returns [body: VBoxContainer, bottom: VBoxContainer]
 static func page(root: Control, title_text: String, back: Callable) -> Array:
+	# a PC / tablet window: the same side menu as the main screens, the screen takes the whole window
+	if is_wide(root):
+		var parts := nav_page(root, nav_section(root), title_text, back)
+		return [parts[0], parts[1]]
 	clear(root)
 	var bg := ColorRect.new()
 	bg.color = BG
