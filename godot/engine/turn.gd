@@ -137,6 +137,15 @@ static func resolve_round(prev: Dictionary, orders: Dictionary, frames = null) -
 		var retry: Array = deferred.get(p.id, [])
 		if acts.is_empty() and retry.is_empty():
 			continue
+		# Tiles of own units that set out this round count as free for planning a path (zəncirli hərəkət):
+		# whether a unit may really step in is decided below, after the leaver has gone.
+		var leaving := {}
+		for o in acts:
+			if o.kind != "move":
+				continue
+			var lu = s.units.get(o.unitId)
+			if lu != null and lu.owner == p.id and not lu.get("fresh", false) and not lu.get("moved", false):
+				leaving[int(lu.y) * int(s.width) + int(lu.x)] = true
 		for o in acts:
 			if o.kind == "move":
 				var u = s.units.get(o.unitId)
@@ -144,22 +153,15 @@ static func resolve_round(prev: Dictionary, orders: Dictionary, frames = null) -
 					_fail(ev, p, "Vahid hərəkət edə bilmir")
 					continue
 				if planned_unit_ids.has(u.id):
-					_fail(ev, p, "Bu vahid üçün artıq hərəkət əmri verilib")
+					_fail_unit(ev, p, "Bu vahid üçün artıq hərəkət əmri verilib", u.id)
 					continue
-				var reach := Rules.reachable(s, u)
+				var reach := Rules.reachable(s, u, leaving)
 				var requested_tile = Rules.tile_at(s, o.x, o.y)
 				var blocked_by_war_grace: bool = requested_tile != null and requested_tile.get("owner") != null and Diplomacy.in_war_grace(s, p.id, requested_tile.owner)
 				var dest = [o.x, o.y] if not blocked_by_war_grace and (reach.has("%d,%d" % [o.x, o.y]) or (phase_occupancy.has("%d,%d" % [o.x, o.y]) and Rules.idist(u.x, u.y, o.x, o.y) <= int(Rules.unit_stats(s, u).range))) else null
+				# No silent detour to another tile: the unit stays and the player is told why.
 				if dest == null:
-					var bd := Rules.idist(u.x, u.y, o.x, o.y)
-					for k in reach:
-						var xy := _xy(k)
-						var d := Rules.idist(xy[0], xy[1], o.x, o.y)
-						if d < bd:
-							bd = d
-							dest = xy
-				if dest == null:
-					_fail(ev, p, "Yol bağlıdır")
+					_fail_unit(ev, p, "Yol bağlıdır", u.id)
 					continue
 				planned_unit_ids[u.id] = true
 				movement_intents.append({"p": p, "o": o, "unit": u, "from": [u.x, u.y], "to": dest})
@@ -208,11 +210,54 @@ static func resolve_round(prev: Dictionary, orders: Dictionary, frames = null) -
 			group_keys.append(key)
 		groups[key].append(intent)
 
+	# A move into a tile whose unit also moves this round waits until that unit has gone.
+	var intent_of := {}
+	for intent in movement_intents:
+		intent_of[intent.unit.id] = intent
+	var resolved_ids := {}
+	var waiting: Array = []
+	var still_on := func(u: Dictionary, key: String) -> bool:
+		var now = s.units.get(u.id)
+		return now != null and "%d,%d" % [now.x, now.y] == key
+	var resolve_single := func(key: String, intent: Dictionary) -> void:
+		resolved_ids[intent.unit.id] = true
+		var occ = phase_occupancy.get(key)
+		var occupant = occ if occ != null and occ.id != intent.unit.id and still_on.call(occ, key) else null
+		if occupant != null:
+			if not intent.has("ship") and Diplomacy.hostile(s, intent.p.id, occupant.owner):
+				intent.unit.moved = true
+				_do_attack(s, intent.p, intent.unit, occupant, ev, false)
+			else:
+				_fail_unit(ev, intent.p, "Sahildəki xana doludur" if intent.has("ship") else "Xana başqa vahid tərəfindən tutulub", intent.unit.id)
+			snap.call()
+			return
+		if intent.has("ship"):
+			var ship: Dictionary = intent.ship
+			var cargo: Array = ship.get("cargo", [])
+			for i in range(cargo.size() - 1, -1, -1):
+				if cargo[i].id == intent.unit.id:
+					cargo.remove_at(i)
+			if cargo.is_empty():
+				ship.erase("cargo")
+			intent.unit.x = intent.to[0]
+			intent.unit.y = intent.to[1]
+			intent.unit.startX = intent.unit.x
+			intent.unit.startY = intent.unit.y
+			intent.unit.moved = true
+			intent.unit.attacked = true
+			s.units[intent.unit.id] = intent.unit
+			ev.append({"kind": "disembark", "playerId": intent.p.id, "unitId": intent.unit.id, "shipId": ship.id, "x": intent.unit.x, "y": intent.unit.y})
+		else:
+			_move_unit(s, intent.p, intent.unit, intent.to[0], intent.to[1], ev)
+		snap.call()
+
 	# Match TypeScript Map insertion order exactly; Dictionary iteration order is
 	# not a safe cross-engine ordering contract for replay events.
 	for key in group_keys:
 		var group: Array = groups[key]
 		if group.size() > 1:
+			for x in group:
+				resolved_ids[x.unit.id] = true
 			# Stable unit ordering keeps failure events identical to TypeScript.
 			group.sort_custom(func(a, b): return str(a.unit.id) < str(b.unit.id))
 			var all_allied := true
@@ -222,7 +267,7 @@ static func resolve_round(prev: Dictionary, orders: Dictionary, frames = null) -
 						all_allied = false
 			if all_allied:
 				for intent in group:
-					_fail(ev, intent.p, "Müttəfiq vahidlər eyni xanaya hərəkət edə bilməz")
+					_fail_unit(ev, intent.p, "Müttəfiq vahidlər eyni xanaya hərəkət edə bilməz", intent.unit.id)
 				continue
 			var first: Dictionary = group[0]
 			var opponent = null
@@ -232,7 +277,7 @@ static func resolve_round(prev: Dictionary, orders: Dictionary, frames = null) -
 					break
 			if opponent == null:
 				for intent in group:
-					_fail(ev, intent.p, "Bu xanaya hərəkət etmək mümkün deyil")
+					_fail_unit(ev, intent.p, "Bu xanaya hərəkət etmək mümkün deyil", intent.unit.id)
 				continue
 			var attacker: Dictionary = first.unit
 			var target: Dictionary = opponent.unit
@@ -278,39 +323,27 @@ static func resolve_round(prev: Dictionary, orders: Dictionary, frames = null) -
 						ev.append({"kind": "disembark", "playerId": intent.p.id, "unitId": intent.unit.id, "shipId": intent.ship.id, "x": intent.to[0], "y": intent.to[1]})
 			for extra in group:
 				if extra != first and extra != opponent:
-					_fail(ev, extra.p, "Bu xanada artıq döyüş baş verib")
+					_fail_unit(ev, extra.p, "Bu xanada artıq döyüş baş verib", extra.unit.id)
 			snap.call()
 			continue
 
 		var intent: Dictionary = group[0]
-		var occupant = phase_occupancy.get(key)
-		if occupant != null and occupant.id != intent.unit.id:
-			if not intent.has("ship") and Diplomacy.hostile(s, intent.p.id, occupant.owner):
-				intent.unit.moved = true
-				_do_attack(s, intent.p, intent.unit, occupant, ev, false)
-			else:
-				_fail(ev, intent.p, "Sahildəki xana doludur" if intent.has("ship") else "Xana başqa vahid tərəfindən tutulub")
-			snap.call()
+		var occ = phase_occupancy.get(key)
+		if occ != null and occ.id != intent.unit.id and intent_of.has(occ.id) and not resolved_ids.has(occ.id):
+			waiting.append({"key": key, "intent": intent})
 			continue
-		if intent.has("ship"):
-			var ship: Dictionary = intent.ship
-			var cargo: Array = ship.get("cargo", [])
-			for i in range(cargo.size() - 1, -1, -1):
-				if cargo[i].id == intent.unit.id:
-					cargo.remove_at(i)
-			if cargo.is_empty():
-				ship.erase("cargo")
-			intent.unit.x = intent.to[0]
-			intent.unit.y = intent.to[1]
-			intent.unit.startX = intent.unit.x
-			intent.unit.startY = intent.unit.y
-			intent.unit.moved = true
-			intent.unit.attacked = true
-			s.units[intent.unit.id] = intent.unit
-			ev.append({"kind": "disembark", "playerId": intent.p.id, "unitId": intent.unit.id, "shipId": ship.id, "x": intent.unit.x, "y": intent.unit.y})
-		else:
-			_move_unit(s, intent.p, intent.unit, intent.to[0], intent.to[1], ev)
-		snap.call()
+		resolve_single.call(key, intent)
+	# Waiting moves go once the unit in their way has moved (or failed to). A ring of units that
+	# all wait for each other is broken at the first one, which finds its tile still taken.
+	while not waiting.is_empty():
+		var at := 0
+		for i in waiting.size():
+			if resolved_ids.has(phase_occupancy[waiting[i].key].id):
+				at = i
+				break
+		var w: Dictionary = waiting[at]
+		waiting.remove_at(at)
+		resolve_single.call(w.key, w.intent)
 
 	ev.append({"kind": "movementBoundary", "playerId": "", "boundary": "end"})
 	snap.call()
@@ -449,6 +482,11 @@ static func _fail(ev: Array, p: Dictionary, text: String, params = null) -> void
 		ev.append({"kind": "fail", "playerId": p.id, "text": text, "params": params})
 	else:
 		ev.append({"kind": "fail", "playerId": p.id, "text": text})
+
+
+## A failed order of one unit: the screen marks that unit after the round
+static func _fail_unit(ev: Array, p: Dictionary, text: String, unit_id: String) -> void:
+	ev.append({"kind": "fail", "playerId": p.id, "text": text, "unitId": unit_id})
 
 
 static func apply_order(s: Dictionary, p: Dictionary, o: Dictionary, ev: Array) -> void:

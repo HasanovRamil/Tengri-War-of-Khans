@@ -88,6 +88,7 @@ var _shown_over := false
 var _server_rev := -1
 var _server_rev_game_id := ""
 var _save_timer: Timer
+var _failed := {} ## unit id -> why its order of the last round was not carried out (a red "!" over it)
 
 
 func _ready() -> void:
@@ -246,12 +247,24 @@ func order(o: Dictionary) -> bool:
 			_refresh()
 			return false
 	orders.append(o)
+	var oid: String = str(o.get("unitId", ""))
+	if _failed.has(oid):
+		# a new order for a unit marked "!" last round: the mark has done its job
+		if units.has(oid) and units[oid].has_node("FailMark"):
+			units[oid].get_node("FailMark").queue_free()
+		_failed.erase(oid)
 	_schedule_save()
 	if mode == "online":
 		_sync_draft()
 	for e in ev:
 		Sfx.event(e, plan)
 		say(_event_line(ev))
+	if o.kind == "move":
+		var foe = Rules.unit_at(state, int(o.x), int(o.y))
+		if foe != null and foe.owner != ME and Diplomacy.hostile(state, ME, foe.owner):
+			# the plan shows the tile empty because an attack of mine killed the enemy there, but
+			# at the end of the round every army moves first and attacks come after
+			say(I18n.t("Diqqət: tur sonunda əvvəl hərəkət, sonra hücum olur. Bu xanadakı düşmən o vaxt hələ yerində olacaq."))
 	ordered.emit(o)
 	_redraw()
 	if o.kind == "move" or o.kind == "attack":
@@ -536,6 +549,8 @@ func select_tile(c: Vector2i) -> void:
 	if map.grid.in_bounds(c):
 		selected.emit(c)
 	_refresh()
+	if selected_id != "" and _failed.has(selected_id):
+		say(I18n.t("Keçən turun əmri icra olunmadı: {why}", {"why": _failed[selected_id]}))
 	_ring.visible = map.grid.in_bounds(c)
 	if _ring.visible:
 		_ring.position = map.to_px(c)
@@ -875,10 +890,46 @@ func _finish_replay() -> void:
 	_new_round()
 	_save()
 	say(_round_summary())
+	_show_failed_orders()
 	round_done.emit()
 	if state.over and not _shown_over:
 		_shown_over = true
 		_game_over()
+
+
+## After the round: which of my orders were not carried out, and a red "!" over those units
+func _show_failed_orders() -> void:
+	for id in _failed:
+		if units.has(id) and units[id].has_node("FailMark"):
+			units[id].get_node("FailMark").queue_free()
+	_failed = {}
+	var fails: Array = []
+	for e in state.get("lastEvents", []):
+		if e.kind == "fail" and e.get("playerId") == ME:
+			fails.append(e)
+	if fails.is_empty():
+		return
+	for e in fails:
+		var id: String = str(e.get("unitId", ""))
+		if id == "" or not units.has(id) or _failed.has(id):
+			continue
+		_failed[id] = I18n.t(e.text, e.get("params", {}))
+		var mark := Label.new()
+		mark.name = "FailMark"
+		mark.text = "!"
+		mark.add_theme_font_override("font", UiKit.font("Commissioner_700Bold"))
+		mark.add_theme_font_size_override("font_size", 24)
+		mark.add_theme_constant_override("outline_size", 7)
+		mark.add_theme_color_override("font_outline_color", Color("3b1a16"))
+		mark.add_theme_color_override("font_color", Color("ff5a4e"))
+		mark.position = Vector2(9, -66)
+		mark.z_index = 6
+		units[id].add_child(mark)
+	var first := I18n.t(fails[0].text, fails[0].get("params", {}))
+	if fails.size() == 1:
+		say(I18n.t("1 əmr icra olunmadı: {why}", {"why": first}))
+	else:
+		say(I18n.t("{n} əmr icra olunmadı. Qırmızı \"!\" olan əsgərə toxun, səbəbini görərsən.", {"n": fails.size()}))
 
 
 ## Walk the units of these move events (start excluded); s = the state before the moves

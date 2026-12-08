@@ -998,7 +998,15 @@
     "Elçilik, Andlaşma və İttifaq ticarəti əvvəldən açıqdır. Casusluq adi qaydada araşdırılır.": "Embassy, Covenant and Alliance Trade are open from the start. Spying is researched as usual.",
     "Elçilik və ittifaq yoxdur, təklif göndərmək olmur: yalnız müharibə. Casusluq Törədən açılır.": "No Embassy, no alliances, no offers: war only. Spying opens from Töre.",
     "Araşdırma ağacı olduğu kimi: Elçilik və Andlaşma araşdırılır.": "The research tree as it is: Embassy and Covenant are researched.",
-    "İttifaqsız mod: təklif göndərmək olmur, yalnız müharibə.": "No-alliance mode: no offers, war only."
+    "İttifaqsız mod: təklif göndərmək olmur, yalnız müharibə.": "No-alliance mode: no offers, war only.",
+    "Diqqət: tur sonunda əvvəl hərəkət, sonra hücum olur. Bu xanadakı düşmən o vaxt hələ yerində olacaq.": "Careful: at the end of the round armies move first and attack after. The enemy on this tile will still be there then.",
+    "Keçən turun əmri icra olunmadı: {why}": "Last round's order was not carried out: {why}",
+    "1 əmr icra olunmadı: {why}": "1 order was not carried out: {why}",
+    "{n} əmr icra olunmadı. Qırmızı \"!\" olan əsgərə toxun, səbəbini görərsən.": "{n} orders were not carried out. Tap a soldier with a red \"!\" to see why.",
+    "Xana başqa vahid tərəfindən tutulub": "The tile is taken by another unit",
+    "Müttəfiq vahidlər eyni xanaya hərəkət edə bilməz": "Allied units cannot move to the same tile",
+    "Bu xanaya hərəkət etmək mümkün deyil": "Cannot move to this tile",
+    "Bu xanada artıq döyüş baş verib": "A battle has already taken place on this tile"
   },
   "data": {
     "civs": {
