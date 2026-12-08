@@ -29,6 +29,31 @@ var _t := 0.0
 var _font: Font
 
 static var _king_art := {}
+static var _soldier_art := {}
+
+## Painted soldiers: res://art/units/<folder>/T<level>/<civ>_<type>_L<level>.webp, level = the ruler
+## the player picked (ruler 0/1/2 -> L1/L2/L3). A type a level has no picture for (Dəli has no L1)
+## falls back to the nearest level that has one; with none at all the little figure is drawn.
+const SOLDIER_ART_FOLDER := {"ottoman": "ottoman", "europeanHuns": "european_huns"}
+const SOLDIER_ART_H := 50.0 ## drawn size of a painted soldier (square picture; a tile is 72 wide)
+
+
+static func soldier_art(civ_id: String, type: String, level: int) -> Texture2D:
+	if not SOLDIER_ART_FOLDER.has(civ_id) or type == "king" or type == "commander":
+		return null
+	var key := "%s|%s|%d" % [civ_id, type, level]
+	if not _soldier_art.has(key):
+		var tex: Texture2D = null
+		var order := [level, level + 1, level - 1, level + 2, level - 2]
+		for l in order:
+			if l < 1 or l > 3:
+				continue
+			var p := "res://art/units/%s/T%d/%s_%s_L%d.webp" % [SOLDIER_ART_FOLDER[civ_id], l, civ_id, type, l]
+			if ResourceLoader.exists(p):
+				tex = load(p)
+				break
+		_soldier_art[key] = tex
+	return _soldier_art[key]
 
 
 ## The painted king of a nation, or null when there is none
@@ -116,6 +141,21 @@ func _draw_king_art(tex: Texture2D) -> void:
 	draw_texture_rect(tex, Rect2(Vector2(-w * 0.5, 8.0 - h), Vector2(w, h)), false)
 
 
+## A painted soldier: the same owner-coloured ring as a painted king, then the picture standing on it
+## (the picture brings its own flag)
+func _draw_soldier_art(tex: Texture2D) -> void:
+	var s := SOLDIER_ART_H
+	var ring := PackedVector2Array()
+	for i in 24:
+		var a := TAU * i / 24.0
+		ring.append(Vector2(cos(a) * 16.0, 7.0 + sin(a) * 7.0))
+	draw_colored_polygon(ring, Color(color.r, color.g, color.b, 0.55))
+	var edge := ring.duplicate()
+	edge.append(ring[0])
+	draw_polyline(edge, Color(color.r, color.g, color.b, 0.95), 1.5, true)
+	draw_texture_rect(tex, Rect2(Vector2(-s * 0.5, 12.0 - s), Vector2(s, s)), false)
+
+
 func _draw() -> void:
 	if str(unit_type) == "king":
 		var _ktex := _load_3d_king(str(civ), int(get_meta("ruler", 2)))
@@ -123,7 +163,13 @@ func _draw() -> void:
 			draw_texture_rect(_ktex, Rect2(Vector2(-30.0, -58.0), Vector2(60.0, 60.0)), false)
 			return
 	var art: Texture2D = king_art(civ) if unit_type == "king" else null
-	if art != null:
+	var soldier: Texture2D = null
+	if art == null:
+		soldier = soldier_art(str(civ), str(unit_type), int(get_meta("ruler", 2)) + 1)
+		art = soldier
+	if soldier != null:
+		_draw_soldier_art(soldier)
+	elif art != null:
 		_draw_king_art(art)
 	else:
 		MapArt.unit(self, unit_type, civ, Vector2.ZERO, color)
