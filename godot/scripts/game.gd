@@ -280,6 +280,8 @@ func ask_demolish(t: Dictionary) -> void:
 	var lvl: int = int(b.get("level", 1))
 	var c = plan.cities.get(t.ownerCity) if t.get("ownerCity") != null else null
 	var body := I18n.t("{b} dağıdılacaq.", {"b": I18n.building_name(b.type)})
+	if t.get("resource") != null:
+		body += " " + I18n.t("Yer boş qalacaq.")
 	if c != null and c.owner == ME:
 		body += "\n" + I18n.t("{city} şəhəri -{n} inkişaf itirəcək.", {"city": c.name, "n": lvl})
 	confirm(I18n.t("Əminsən?"), body, "🔨 " + I18n.t("Bəli, dağıt"), func(): order({"kind": "demolish", "x": t.x, "y": t.y}))

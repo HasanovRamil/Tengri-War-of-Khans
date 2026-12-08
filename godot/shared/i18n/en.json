@@ -817,6 +817,7 @@
     "Bağlı şəhərlər: {c}  ·  Bağlı bazarlar: {m}": "Linked cities: {c}  ·  Linked markets: {m}",
     "Şəhərlər: {list}": "Cities: {list}",
     "Takas ({n} ver → 1 al)": "Barter (give {n} → get 1)",
+    "Yer boş qalacaq.": "The land will be left empty.",
     "Ver:": "Give:",
     "Al:": "Get:",
     "Əsas ordu açıqdır": "Basic army unlocked",

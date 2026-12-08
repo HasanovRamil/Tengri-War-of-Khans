@@ -939,6 +939,8 @@ static func _apply_inner(s: Dictionary, p: Dictionary, o: Dictionary, ev: Array)
 				return _fail(ev, p, "Burada sənin binan yoxdur")
 			# like a burned building: the villager goes back to the pool; the city loses 1 growth per level
 			t.erase("building")
+			# the land is left bare: whatever lay under the building (meyvə, heyvan, filiz…) is gone too
+			t.erase("resource")
 			var c = s.cities.get(t.ownerCity) if t.get("ownerCity") != null else null
 			var e := {"kind": "demolish", "playerId": p.id, "x": t.x, "y": t.y, "building": b.type}
 			if c != null and c.owner == p.id:

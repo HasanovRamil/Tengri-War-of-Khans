@@ -884,6 +884,8 @@ function applyOrderInner(s: GameState, p: Player, o: Order, ev: GameEvent[]): vo
       // like a burned building: the villager goes back to the free pool, and the city loses the
       // growth the building gave it (1 per level) but never a level — growth may go below zero
       delete t.building;
+      // the land is left bare: whatever lay under the building (meyvə, heyvan, filiz…) is gone too
+      delete t.resource;
       const c = t.ownerCity ? s.cities[t.ownerCity] : undefined;
       if (c && c.owner === p.id) {
         const growthLost = b.level ?? 1;
