@@ -196,10 +196,14 @@ func all_product_ids() -> Array:
 
 
 func _grant(p: Dictionary) -> void:
+	var added := false
 	for l in p.levels:
 		var key := "%s:%d" % [p.civ, l]
 		if not owned.has(key):
 			owned.append(key)
+			added = true
+	if not added:
+		return
 	_save()
 	changed.emit()
 
@@ -214,10 +218,18 @@ func sync_account() -> void:
 	var r: Dictionary = await Net.call_api("GET", "/api/me")
 	if not r.ok:
 		return
+	# screens redraw on `changed` (closing open windows, scrolling to the top), and this runs
+	# every 10 s while an itch purchase is open and whenever the window gets focus: only say so
+	# when the account really holds something new
+	var was_premium := premium
+	var added := false
 	premium = bool(r.data.get("premium", false))
 	for k in r.data.get("owned", []):
 		if not owned.has(k):
 			owned.append(k)
+			added = true
+	if not added and premium == was_premium:
+		return
 	_save()
 	changed.emit()
 
@@ -330,7 +342,7 @@ func buy(p: Dictionary) -> void:
 ## The same market the purchase link will use, so the store shows the price itch will ask
 func _load_itch_market() -> void:
 	var r: Dictionary = await Net.call_api("GET", "/api/store/market")
-	if r.ok and str(r.data.get("market", "")) in ["az", "world", "high"]:
+	if r.ok and str(r.data.get("market", "")) in ["az", "world", "high"] and str(r.data.market) != _itch_market:
 		_itch_market = str(r.data.market)
 		changed.emit()
 
