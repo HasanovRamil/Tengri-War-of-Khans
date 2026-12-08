@@ -136,6 +136,35 @@ func _on_store_message(t: String) -> void:
 
 
 func _build() -> void:
+	var titles := {"ai": "Oyunu qur", "hotseat": Layout.one_device(), "create": "Oyun yarat", "join": "Oyuna qoşul", "seat": "Dövlətimi / hökmdarımı dəyiş", "room": "Otaq ayarlarını dəyiş"}
+	if UiKit.is_wide(self):
+		# PC / tablet: the side menu and the whole window
+		var parts := UiKit.nav_page(self, UiKit.nav_section(self), I18n.t(titles[mode]), _back)
+		_body = parts[0]
+		_body.mouse_filter = Control.MOUSE_FILTER_PASS
+		_bottom = parts[1]
+		var psc := find_child("PageScroll", true, false) as ScrollContainer
+		if psc != null:
+			psc.scroll_deadzone = 12
+	else:
+		_build_frame(I18n.t(titles[mode]))
+	if mode == "create" and step == 0:
+		var intro := PanelContainer.new()
+		intro.add_theme_stylebox_override("panel", UiKit.box(Color("151d3a"), 15, UiKit.GOLD))
+		var iv := VBoxContainer.new()
+		iv.add_theme_constant_override("separation", 3)
+		intro.add_child(iv)
+		iv.add_child(UiKit.title("⚔  " + I18n.t("Yeni onlayn oyun"), 24, UiKit.GOLD))
+		iv.add_child(UiKit.label(I18n.t("Xəritəni və oyun qaydalarını seç. Növbəti addımda dövlətini və hökmdarını təyin edəcəksən."), 15, UiKit.DIM))
+		_body.add_child(intro)
+	if step == 0:
+		_settings()
+	else:
+		_states()
+
+
+## The phone frame: "‹", the title, a scrolling body and the bottom buttons
+func _build_frame(title_text: String) -> void:
 	UiKit.clear(self)
 	var bg := ColorRect.new()
 	bg.color = UiKit.BG
@@ -156,8 +185,7 @@ func _build() -> void:
 	var back := UiKit.button("‹", _back)
 	back.custom_minimum_size = Vector2(64, 64)
 	head.add_child(back)
-	var titles := {"ai": "Oyunu qur", "hotseat": Layout.one_device(), "create": "Oyun yarat", "join": "Oyuna qoşul", "seat": "Dövlətimi / hökmdarımı dəyiş", "room": "Otaq ayarlarını dəyiş"}
-	var tl := UiKit.title(I18n.t(titles[mode]), 36)
+	var tl := UiKit.title(title_text, 36)
 	tl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	tl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	head.add_child(tl)
@@ -175,19 +203,6 @@ func _build() -> void:
 	_bottom = VBoxContainer.new()
 	_bottom.add_theme_constant_override("separation", 8)
 	v.add_child(_bottom)
-	if mode == "create" and step == 0:
-		var intro := PanelContainer.new()
-		intro.add_theme_stylebox_override("panel", UiKit.box(Color("151d3a"), 15, UiKit.GOLD))
-		var iv := VBoxContainer.new()
-		iv.add_theme_constant_override("separation", 3)
-		intro.add_child(iv)
-		iv.add_child(UiKit.title("⚔  " + I18n.t("Yeni onlayn oyun"), 24, UiKit.GOLD))
-		iv.add_child(UiKit.label(I18n.t("Xəritəni və oyun qaydalarını seç. Növbəti addımda dövlətini və hökmdarını təyin edəcəksən."), 15, UiKit.DIM))
-		_body.add_child(intro)
-	if step == 0:
-		_settings()
-	else:
-		_states()
 
 
 func _back() -> void:
@@ -285,7 +300,7 @@ func _settings() -> void:
 func _states() -> void:
 	_section(I18n.t("Oyunçuların dövlətlərinə ardıcıllıqla toxun") if mode == "hotseat" else I18n.t("Dövlətini seç"))
 	var vp := get_viewport().get_visible_rect().size
-	var cols := 5 if vp.x > vp.y else 4
+	var cols := (8 if UiKit.is_wide(self) else 5) if vp.x > vp.y else 4
 	for group in [["turk", I18n.t("Türk xaqanlıqları")], ["world", I18n.t("Dünya imperiyaları")]]:
 		_body.add_child(UiKit.label(group[1], 20, UiKit.DIM, true))
 		var grid := GridContainer.new()
