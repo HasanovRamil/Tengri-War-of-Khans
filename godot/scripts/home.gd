@@ -135,7 +135,12 @@ func _build() -> void:
 	snd.add_child(gear)
 	v.add_child(snd)
 	var note_text := "{n} xalq · kompüterə qarşı, bir kompüterdə və ya online" if Layout.is_pc() else "{n} xalq · kompüter, bir telefonda və ya online"
-	var note := UiKit.label(I18n.t(note_text, {"n": Data.civ_ids.size()}), 15, Color(UiKit.GOLD, 0.85))
+	var note_line := I18n.t(note_text, {"n": Data.civ_ids.size()})
+	# the version the player runs (the build number, also after a background update); 0 = editor
+	var boot := get_node_or_null("/root/Boot")
+	if boot != null and int(boot.build) > 0:
+		note_line += "  ·  v1.0.%d" % int(boot.build)
+	var note := UiKit.label(note_line, 15, Color(UiKit.GOLD, 0.85))
 	note.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	v.add_child(note)
 
