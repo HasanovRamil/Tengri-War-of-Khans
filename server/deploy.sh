@@ -41,7 +41,9 @@ fi
 PORT="$(grep -E '^PORT=' server/.env | cut -d= -f2 | tr -d '[:space:]')"
 PORT="${PORT:-1313}"
 
+USE_DOCKER=0
 if docker ps >/dev/null 2>&1; then
+  USE_DOCKER=1
   echo "== Docker tapıldı, konteyner qurulur"
   docker compose -f server/docker-compose.yml up -d --build
 else
@@ -84,6 +86,8 @@ OK=0
 for _ in $(seq 1 15); do
   sleep 2
   if curl -fsS -m 3 "http://127.0.0.1:$PORT/api/health" >/tmp/tengri-health 2>/dev/null; then OK=1; break; fi
+  # rootless Docker: the published port may not answer from the host itself — ask inside the container
+  if [ "$USE_DOCKER" = 1 ] && docker compose -f server/docker-compose.yml exec -T tengri wget -qO- -T 3 "http://127.0.0.1:$PORT/api/health" >/tmp/tengri-health 2>/dev/null; then OK=1; break; fi
 done
 if [ "$OK" = 1 ]; then
   cat /tmp/tengri-health
