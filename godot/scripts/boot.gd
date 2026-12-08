@@ -1,7 +1,7 @@
 extends Node
 ## Autoload "Boot" — must stay FIRST in the autoload list.
 ##
-## Windows (and Linux) self-update. The installed game is Tengri.exe + Tengri.pck. CI publishes
+## Windows, macOS (and Linux) self-update. The installed game is Tengri.exe + Tengri.pck (on a Mac the .app). CI publishes
 ## every main build on the server (/desktop/godot/version.json + tengri-<build>.pck). A newer
 ## build is downloaded in the background into user://update/, checked (sha256) and loaded on
 ## the next start: _init() runs before every other autoload, so the whole game — scripts, scenes,
@@ -70,7 +70,10 @@ func _check() -> void:
 		return
 	if str(v.get("base", "")) != base:
 		# the engine or the game's skeleton changed: only a new installer brings it
-		_offer = {"kind": "installer", "url": server() + "/" + str(v.get("installer", "Tengri-Setup.exe"))}
+		var file := str(v.get("mac", "")) if OS.get_name() == "macOS" else str(v.get("installer", "Tengri-Setup.exe"))
+		if file == "":
+			return
+		_offer = {"kind": "installer", "url": file if file.begins_with("https://") else server() + "/" + file}
 		_show()
 		return
 	var ok := await _download(v)

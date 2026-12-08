@@ -1,4 +1,4 @@
-name: Godot build (Android APK/AAB, Windows, Web)
+name: Godot build (Android APK/AAB, Windows, macOS, Web)
 # CI trigger refresh: validate the complete store sign-in change on this branch.
 
 # Runs on every push that touches the Godot client (including generated conformance fixtures).
@@ -13,7 +13,9 @@ name: Godot build (Android APK/AAB, Windows, Web)
 # Windows: on main the build is also published on the godot-dist branch — the installer
 # (Tengri-Setup.exe), the game pack of this build and version.json. `bash server/deploy.sh`
 # puts them on the server (/desktop/godot/...); installed games download the new pack and
-# offer "Yenidən başlat" (scripts/boot.gd). When the build's "base" changes (engine version,
+# offer "Yenidən başlat" (scripts/boot.gd). macOS: Tengri-macOS.zip (universal .app, ad-hoc signed,
+# not notarized) is too big for a git branch (>100 MB), so it is a GitHub release asset (tag mac-latest);
+# …/mac on the server points there. Installed Macs update from the same packs as Windows. When the build's "base" changes (engine version,
 # project.godot or the global classes) a pack is not enough: the game offers the installer.
 on:
   workflow_dispatch:
@@ -157,15 +159,19 @@ jobs:
           sed -i "s/^application\/file_version=.*/application\/file_version=\"1.0.${N}.0\"/; s/^application\/product_version=.*/application\/product_version=\"1.0.${N}.0\"/" godot/export_presets.cfg
           sed -i "s/^version\/code=.*/version\/code=${N}/; s/^version\/name=.*/version\/name=\"1.0.${N}\"/" godot/export_presets.cfg
 
-      - name: Export APK, Windows, Web
+      - name: Export APK, Windows, macOS, Web
         run: |
           GODOT=~/godot/Godot_v${GODOT_VERSION}-stable_linux.x86_64
           N=${{ github.run_number }}
-          mkdir -p build/godot/web build/godot/windows build/godot/dist
+          mkdir -p build/godot/web build/godot/windows build/godot/macos build/godot/dist
+          sed -i "s/^application\/short_version=.*/application\/short_version=\"1.0.${N}\"/; s/^application\/version=.*/application\/version=\"1.0.${N}\"/" godot/export_presets.cfg
           $GODOT --headless --path godot --export-debug "Android" ../build/godot/tengri.apk
           $GODOT --headless --path godot --export-release "Windows" ../build/godot/windows/Tengri.exe
           $GODOT --headless --path godot --export-pack "Windows" ../build/godot/dist/tengri-$N.pck
           $GODOT --headless --path godot --export-release "Web" ../build/godot/web/index.html
+          # universal .app in a zip, ad-hoc signed by Godot's built-in signer (Apple Silicon refuses unsigned apps)
+          $GODOT --headless --path godot --export-release "macOS" ../build/godot/macos/Tengri-macOS.zip
+          unzip -p build/godot/macos/Tengri-macOS.zip '*/Contents/Resources/*.pck' > build/godot/macos-pack.pck
           ls -la build/godot build/godot/*
 
       - name: Audit the exported builds (no dev files or secrets ship)
@@ -174,7 +180,8 @@ jobs:
           npx -y tsx scripts/check-pack.ts \
             build/godot/tengri.apk \
             build/godot/windows/Tengri.exe \
-            build/godot/dist/tengri-$N.pck
+            build/godot/dist/tengri-$N.pck \
+            build/godot/macos-pack.pck
 
       - name: Export Android AAB (Google Play release)
         id: aab
@@ -248,6 +255,11 @@ jobs:
           path: build/godot/windows
       - uses: actions/upload-artifact@v4
         with:
+          name: tengri-macos
+          path: build/godot/macos/Tengri-macOS.zip
+          compression-level: 0
+      - uses: actions/upload-artifact@v4
+        with:
           name: tengri-web
           path: build/godot/web
       - uses: actions/upload-artifact@v4
@@ -304,6 +316,19 @@ jobs:
           path: dist
       - uses: actions/download-artifact@v4
         with:
+          name: tengri-macos
+          path: mac
+      - name: macOS zip → release mac-latest
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          R=${{ github.repository }}
+          gh release view mac-latest -R "$R" > /dev/null 2>&1 || \
+            gh release create mac-latest -R "$R" --title "Tengri: War of Khans — macOS" --latest=false \
+              --notes "Mac versiyası (Apple Silicon və Intel). Zip-i aç, oyunu Applications qovluğuna at; ilk dəfə sağ klik → Open."
+          gh release upload mac-latest mac/Tengri-macOS.zip -R "$R" --clobber
+      - uses: actions/download-artifact@v4
+        with:
           name: tengri-web
           path: dist/web
       - name: Publish on godot-dist
@@ -313,13 +338,13 @@ jobs:
           BASE=$(jq -r .base pack/godot/build.json)
           SHA=$(sha256sum dist/tengri-$N.pck | cut -d' ' -f1)
           jq -n --argjson build $N --arg base "$BASE" --arg pck "tengri-$N.pck" --arg sha "$SHA" \
-            --arg commit "${GITHUB_SHA::7}" --arg date "$(date -u +%FT%TZ)" \
-            '{build: $build, base: $base, pck: $pck, sha256: $sha, installer: "Tengri-Setup.exe", commit: $commit, date: $date}' > dist/version.json
+            --arg mac "https://github.com/${{ github.repository }}/releases/download/mac-latest/Tengri-macOS.zip" --arg commit "${GITHUB_SHA::7}" --arg date "$(date -u +%FT%TZ)" \
+            '{build: $build, base: $base, pck: $pck, sha256: $sha, installer: "Tengri-Setup.exe", mac: $mac, commit: $commit, date: $date}' > dist/version.json
           cat dist/version.json
           cd dist
           git init -q -b godot-dist
           git config user.name "github-actions"
           git config user.email "github-actions@users.noreply.github.com"
           git add .
-          git commit -q -m "Windows build $N (${GITHUB_SHA::7})"
+          git commit -q -m "Windows/macOS build $N (${GITHUB_SHA::7})"
           git push -q --force "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" godot-dist

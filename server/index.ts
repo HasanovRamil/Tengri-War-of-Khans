@@ -852,6 +852,8 @@ app.use(
 
 // a short link to the Windows installer: …/windows
 app.get('/windows', (_req, res) => res.redirect(302, 'desktop/godot/Tengri-Setup.exe'));
+// …/mac: the macOS game (a zipped .app over 100 MB, so a GitHub release asset made by CI; not notarized, so the first start is right-click → Open)
+app.get('/mac', (_req, res) => res.redirect(302, 'https://github.com/HRamil/tengri-rise-of-khans/releases/download/mac-latest/Tengri-macOS.zip'));
 
 app.get('/privacy', (_req, res) => {
   res.type('html').send(
