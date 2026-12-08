@@ -998,7 +998,15 @@
     "Elçilik, Andlaşma və İttifaq ticarəti əvvəldən açıqdır. Casusluq adi qaydada araşdırılır.": "Elçilik, Antlaşma ve İttifak Ticareti baştan açık. Casusluk her zamanki gibi araştırılır.",
     "Elçilik və ittifaq yoxdur, təklif göndərmək olmur: yalnız müharibə. Casusluq Törədən açılır.": "Elçilik ve ittifak yok, teklif gönderilemez: sadece savaş. Casusluk Töre'den açılır.",
     "Araşdırma ağacı olduğu kimi: Elçilik və Andlaşma araşdırılır.": "Araştırma ağacı olduğu gibi: Elçilik ve Antlaşma araştırılır.",
-    "İttifaqsız mod: təklif göndərmək olmur, yalnız müharibə.": "İttifaksız mod: teklif yok, sadece savaş."
+    "İttifaqsız mod: təklif göndərmək olmur, yalnız müharibə.": "İttifaksız mod: teklif yok, sadece savaş.",
+    "Diqqət: tur sonunda əvvəl hərəkət, sonra hücum olur. Bu xanadakı düşmən o vaxt hələ yerində olacaq.": "Dikkat: tur sonunda önce hareket, sonra saldırı olur. Bu karedeki düşman o sırada hâlâ yerinde olacak.",
+    "Keçən turun əmri icra olunmadı: {why}": "Geçen turun emri yerine getirilmedi: {why}",
+    "1 əmr icra olunmadı: {why}": "1 emir yerine getirilmedi: {why}",
+    "{n} əmr icra olunmadı. Qırmızı \"!\" olan əsgərə toxun, səbəbini görərsən.": "{n} emir yerine getirilmedi. Nedenini görmek için kırmızı \"!\" olan askere dokun.",
+    "Xana başqa vahid tərəfindən tutulub": "Kare başka bir birlik tarafından tutuluyor",
+    "Müttəfiq vahidlər eyni xanaya hərəkət edə bilməz": "Müttefik birlikler aynı kareye gidemez",
+    "Bu xanaya hərəkət etmək mümkün deyil": "Bu kareye gidilemez",
+    "Bu xanada artıq döyüş baş verib": "Bu karede zaten savaş oldu"
   },
   "data": {
     "civs": {

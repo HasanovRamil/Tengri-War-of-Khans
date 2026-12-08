@@ -1641,5 +1641,50 @@ const withBarracks = (s: GameState, city: City, level = 3) => {
   check(!planAI(war, wb.id).some((o) => o.kind === 'offer'), 'İttifaqsız: the computer sends no offers');
 }
 
+// --- zəncirli hərəkət: a unit may step into a tile its own neighbour leaves this round ---
+{
+  const g = fresh();
+  const [a, b] = g.players;
+  setRelation(g, a.id, b.id, 'war');
+  for (const id of Object.keys(g.units)) delete g.units[id];
+  for (let y = 3; y <= 9; y++) for (let x = 3; x <= 9; x++) {
+    const t = tileAt(g, x, y)!; t.terrain = 'field'; t.cityId = undefined; t.building = undefined; t.resource = undefined; t.owner = undefined; t.road = undefined;
+  }
+  const put = (owner: typeof a, x: number, y: number) => {
+    const u = spawnUnit(g, owner, 'warrior', x, y);
+    u.fresh = false; u.moved = false; u.attacked = false;
+    return u;
+  };
+  const front = put(a, 5, 5);
+  const back = put(a, 4, 5);
+  // the order the player gave them does not matter: back first, then front
+  for (const list of [
+    [{ kind: 'move', unitId: front.id, x: 6, y: 5 }, { kind: 'move', unitId: back.id, x: 5, y: 5 }],
+    [{ kind: 'move', unitId: back.id, x: 5, y: 5 }, { kind: 'move', unitId: front.id, x: 6, y: 5 }],
+  ] as Order[][]) {
+    const r = round(g, { [a.id]: list });
+    check(r.units[front.id].x === 6 && r.units[back.id].x === 5 && !r.lastEvents.some((e) => e.kind === 'fail'), 'chain move: a unit steps into the tile its neighbour leaves');
+  }
+  // two units swapping tiles wait for each other: neither moves, both are told
+  const swap = round(g, { [a.id]: [{ kind: 'move', unitId: front.id, x: 4, y: 5 }, { kind: 'move', unitId: back.id, x: 5, y: 5 }] });
+  check(swap.units[front.id].x === 5 && swap.units[back.id].x === 4, 'chain move: a swap of two own units leaves both in place');
+  check(swap.lastEvents.filter((e) => e.kind === 'fail' && e.unitId).length === 2, 'chain move: both swapped units get a failure with their unit id');
+  // the leaver is stopped (its tile is taken by an enemy who also moves there): the follower stays
+  const blocker = put(b, 7, 5);
+  const stuck = round(g, {
+    [a.id]: [{ kind: 'move', unitId: front.id, x: 6, y: 5 }, { kind: 'move', unitId: back.id, x: 5, y: 5 }],
+    [b.id]: [{ kind: 'move', unitId: blocker.id, x: 6, y: 5 }],
+  });
+  const fr = stuck.units[front.id];
+  if (fr && fr.x === 5 && fr.y === 5) check(stuck.units[back.id]?.x === 4, 'chain move: when the leaver stays, the follower stays too');
+  const tiles = Object.values(stuck.units).map((u) => `${u.x},${u.y}`);
+  check(new Set(tiles).size === tiles.length, 'chain move: never two units on one tile');
+  delete g.units[blocker.id];
+  // an unreachable destination: no silent detour to another tile
+  const far = round(g, { [a.id]: [{ kind: 'move', unitId: front.id, x: 9, y: 9 }] });
+  check(far.units[front.id].x === 5 && far.units[front.id].y === 5, 'no detour: a unit that cannot reach its tile stays where it was');
+  check(far.lastEvents.some((e) => e.kind === 'fail' && e.text === 'Yol bağlıdır' && e.unitId === front.id), 'no detour: the player is told the road is closed');
+}
+
 console.log(failed ? `${failed} FAILED` : 'all rules ok');
 process.exit(failed ? 1 : 0);

@@ -787,7 +787,8 @@ function occupancy(s: GameState): Map<number, string> {
  * Reachable tiles (Polytopia-like): 8 directions, forest/mountain stop movement,
  * roads cost half, entering a tile next to an enemy stops (zone of control).
  */
-export function reachable(s: GameState, u: Unit): Map<string, number> {
+/** free: tile indices (y*width+x) to treat as empty — own units that leave this round */
+export function reachable(s: GameState, u: Unit, free?: Set<number>): Map<string, number> {
   const st = unitStats(s, u);
   const occ = occupancy(s);
   // zone of control: only units we are at war with stop us
@@ -825,7 +826,7 @@ export function reachable(s: GameState, u: Unit): Map<string, number> {
     for (const t of neighbors(s, x, y)) {
       if (!canEnter(s, u, t, st)) continue;
       if (t.owner && inWarGrace(s, u.owner, t.owner)) continue;
-      if (occ.has(t.y * s.width + t.x)) continue;
+      if (occ.has(t.y * s.width + t.x) && !free?.has(t.y * s.width + t.x)) continue;
       const roadish = (tt: Tile) => tt.road || !!tt.cityId || (nomad && tt.terrain === 'field' && !st.naval && (u.type === 'rider' || u.type === 'horseArcher'));
       let cost = roadish(from) && roadish(t) ? 0.5 : 1;
       let remain = left - cost;

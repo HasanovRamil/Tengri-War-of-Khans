@@ -998,7 +998,15 @@
     "Elçilik, Andlaşma və İttifaq ticarəti əvvəldən açıqdır. Casusluq adi qaydada araşdırılır.": "Посольство, Договор и Союзная торговля открыты с начала. Шпионаж изучается как обычно.",
     "Elçilik və ittifaq yoxdur, təklif göndərmək olmur: yalnız müharibə. Casusluq Törədən açılır.": "Нет Посольства и союзов, предложения недоступны: только война. Шпионаж открывается от Тёре.",
     "Araşdırma ağacı olduğu kimi: Elçilik və Andlaşma araşdırılır.": "Дерево исследований как есть: Посольство и Договор нужно изучить.",
-    "İttifaqsız mod: təklif göndərmək olmur, yalnız müharibə.": "Режим «Без союзов»: предложений нет, только война."
+    "İttifaqsız mod: təklif göndərmək olmur, yalnız müharibə.": "Режим «Без союзов»: предложений нет, только война.",
+    "Diqqət: tur sonunda əvvəl hərəkət, sonra hücum olur. Bu xanadakı düşmən o vaxt hələ yerində olacaq.": "Внимание: в конце хода сначала все передвигаются, а потом атакуют. Враг на этой клетке тогда ещё будет на месте.",
+    "Keçən turun əmri icra olunmadı: {why}": "Приказ прошлого хода не выполнен: {why}",
+    "1 əmr icra olunmadı: {why}": "1 приказ не выполнен: {why}",
+    "{n} əmr icra olunmadı. Qırmızı \"!\" olan əsgərə toxun, səbəbini görərsən.": "{n} приказов не выполнено. Нажми на воина с красным «!», чтобы узнать причину.",
+    "Xana başqa vahid tərəfindən tutulub": "Клетка занята другим отрядом",
+    "Müttəfiq vahidlər eyni xanaya hərəkət edə bilməz": "Союзные отряды не могут идти на одну клетку",
+    "Bu xanaya hərəkət etmək mümkün deyil": "На эту клетку пройти нельзя",
+    "Bu xanada artıq döyüş baş verib": "На этой клетке уже был бой"
   },
   "data": {
     "civs": {

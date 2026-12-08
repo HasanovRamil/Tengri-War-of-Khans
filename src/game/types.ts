@@ -490,7 +490,7 @@ export type GameEvent =
   | { kind: 'demolish'; playerId: string; x: number; y: number; building: BuildingType; cityId?: string; growthLost?: number }
   /** text = Azerbaijani template ("{city}: …"); the app translates it and fills in params */
   | { kind: 'notice'; playerId: string; text: string; params?: Record<string, string | number> }
-  | { kind: 'fail'; playerId: string; text: string; params?: Record<string, string | number> };
+  | { kind: 'fail'; playerId: string; text: string; params?: Record<string, string | number>; unitId?: string };
 
 export interface WorldRelation {
   a: string;

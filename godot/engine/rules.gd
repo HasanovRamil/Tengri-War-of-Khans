@@ -953,7 +953,8 @@ static func occupancy(s: Dictionary) -> Dictionary:
 
 
 ## Reachable tiles: "x,y" -> moves left (insertion order kept, like the JS Map)
-static func reachable(s: Dictionary, u: Dictionary) -> Dictionary:
+## free: tile indices (y*width+x) to treat as empty — own units that leave this round
+static func reachable(s: Dictionary, u: Dictionary, free := {}) -> Dictionary:
 	var st := unit_stats(s, u)
 	var occ := occupancy(s)
 	var w: int = s.width
@@ -1000,7 +1001,7 @@ static func reachable(s: Dictionary, u: Dictionary) -> Dictionary:
 				continue
 			if t.get("owner") != null and Diplomacy.in_war_grace(s, u.owner, t.owner):
 				continue
-			if occ.has(int(t.y) * w + int(t.x)):
+			if occ.has(int(t.y) * w + int(t.x)) and not free.has(int(t.y) * w + int(t.x)):
 				continue
 			var cost := 0.5 if roadish.call(from) and roadish.call(t) else 1.0
 			var remain := left - cost
