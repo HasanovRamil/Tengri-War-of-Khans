@@ -302,7 +302,7 @@ func _on_purchases(res: Dictionary) -> void:
 ## Start the Google Play purchase screen
 func buy(p: Dictionary) -> void:
 	if not Net.logged_in():
-		message.emit(I18n.t("Xan almaq üçün əvvəlcə hesaba daxil ol"))
+		message.emit(I18n.t("Hökmdar almaq üçün əvvəlcə hesab aç. Hesabın varsa, «Daxil ol»-a keç."))
 		login_required.emit()
 		return
 	var why := buy_blocker(p)

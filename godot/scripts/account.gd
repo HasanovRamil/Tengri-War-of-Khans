@@ -20,7 +20,8 @@ var _inputs := {}
 
 static func open_for_store() -> void:
 	return_to_scene = "store"
-	login_notice = "Xan almaq üçün əvvəlcə hesaba daxil ol"
+	login_notice = "Hökmdar almaq üçün əvvəlcə hesab aç. Hesabın varsa, «Daxil ol»-a keç."
+	start_mode = "signup"
 	App.go("account")
 
 
@@ -98,7 +99,7 @@ func _build() -> void:
 	if _inputs.has("email"):
 		_inputs.email.virtual_keyboard_type = LineEdit.KEYBOARD_TYPE_EMAIL_ADDRESS
 	if info != "":
-		body.add_child(UiKit.label(info, 19, UiKit.TURQ))
+		body.add_child(UiKit.label(info, 21, UiKit.GOLD, true))
 	if error != "":
 		body.add_child(UiKit.label(error, 20, Color("ff8a80"), true))
 	var texts := {"login": "Daxil ol", "signup": "Kodu göndər", "signupCode": "Təsdiqlə", "reset": "Kodu göndər", "resetCode": "Şifrəni yenilə"}
@@ -114,6 +115,9 @@ func _back() -> void:
 		_:
 			var destination := return_to_scene
 			return_to_scene = "online"
+			# the online screen sends a signed-out player straight back here: go home instead
+			if destination == "online" and not Net.logged_in():
+				destination = "home"
 			App.go(destination)
 
 
