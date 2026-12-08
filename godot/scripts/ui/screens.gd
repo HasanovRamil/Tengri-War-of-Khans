@@ -130,11 +130,16 @@ static func diplomacy(g) -> Control:
 	var s: Dictionary = g.plan
 	var me := Rules.player(s, g.ME)
 	var parts := sheet(g, I18n.t("Diplomatiya"))
-	var body: VBoxContainer = parts[1]
+	# The tabs take the sheet's own scroll area: inside a ScrollContainer they only got their
+	# minimum height, so the first tab (a ScrollContainer itself) was 0 px tall and looked empty.
+	var sheet_scroll: ScrollContainer = parts[1].get_parent()
+	var sheet_box: Control = sheet_scroll.get_parent()
+	sheet_box.remove_child(sheet_scroll)
+	sheet_scroll.queue_free()
 	var tabs := TabContainer.new()
 	tabs.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	tabs.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	body.add_child(tabs)
+	sheet_box.add_child(tabs)
 	var actions := ScrollContainer.new()
 	actions.name = I18n.t("Diplomatiya")
 	actions.size_flags_vertical = Control.SIZE_EXPAND_FILL
@@ -246,7 +251,10 @@ static func _world_relations(g, body: VBoxContainer) -> void:
 	legend.add_theme_constant_override("v_separation", 4)
 	body.add_child(legend)
 	for item in [["⚔", "Müharibə", UiKit.DANGER], ["🕊", "Sülh", UiKit.TURQ], ["🤝", "İttifaq", UiKit.GOLD], ["⏳", "Müharibə möhləti", Color("ff9b42")], ["●", "Elçilik açıqdır", Color("b77aff")]]:
-		legend.add_child(UiKit.label(item[0] + " " + I18n.t(item[1]), 14, item[2]))
+		var key := UiKit.label(item[0] + " " + I18n.t(item[1]), 16, item[2])
+		# a wrapping label in a flow row has no width of its own: it fell to one letter per line
+		key.autowrap_mode = TextServer.AUTOWRAP_OFF
+		legend.add_child(key)
 	var sc := ScrollContainer.new()
 	sc.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	sc.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -269,6 +277,9 @@ static func _world_relations(g, body: VBoxContainer) -> void:
 		var nm := UiKit.label(I18n.civ_short(p.civId), 13, UiKit.TEXT, true)
 		nm.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		nm.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+		nm.autowrap_mode = TextServer.AUTOWRAP_OFF
+		nm.clip_text = true
+		nm.custom_minimum_size.x = 72
 		head.add_child(nm)
 		grid.add_child(head)
 	var selected := UiKit.label(I18n.t("Cədvəldə iki xalq seç"), 17, UiKit.GOLD, true)
