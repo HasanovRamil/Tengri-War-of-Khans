@@ -99,7 +99,7 @@ func start_tutorial() -> void:
 	var others: Array = Data.civ_ids.filter(func(c): return c != "gokturk")
 	new_game({
 		"seed": 20261125, "size": 12, "mapType": "pangea", "winMode": "score", "scoreLimit": 3000, "difficulty": "easy",
-		"players": [{"civId": "gokturk", "isAI": false, "name": "Sən", "ruler": 2}, {"civId": others[randi() % others.size()], "isAI": true}],
+		"players": [{"civId": "gokturk", "isAI": false, "name": "Sən", "ruler": 2}, {"civId": others[randi() % others.size()], "isAI": true, "ruler": 0}],
 	}, "ai", true)
 
 

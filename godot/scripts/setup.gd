@@ -356,6 +356,15 @@ func _states() -> void:
 		b.clip_text = true
 		row.add_child(b)
 	bv.add_child(row)
+	# the chosen ruler's army: how many soldiers and which are his own
+	var lvl := _ruler(sel)
+	var own: Array = Rules.army_of(sel).slice(0, lvl + 1)
+	var own_names := PackedStringArray()
+	for ut in own:
+		own_names.append(I18n.unit_name(String(ut), sel))
+	var al := UiKit.label("⚔ " + ArmyView.count_text(sel, lvl) + (" · " + ", ".join(own_names) if own_names.size() else ""), 15, UiKit.GOLD, true)
+	al.name = "ArmyLine"
+	bv.add_child(al)
 	# the shop for this state: single levels in order, or the pack (25% off)
 	var offers: Array = Store.offers_for(sel)
 	if not offers.is_empty():
@@ -533,77 +542,9 @@ func _show_civ_details(id: String) -> void:
 		bv.add_child(_icon_line("ok", I18n.t(String(doc[0])), 17, Color("7ddc7d")))
 		bv.add_child(_icon_line("no", I18n.t(String(doc[1])), 17, Color("ff8a80")))
 
-	# 4. Full Army comparison (unique units + all standard units, green/red stat highlights)
+	# 4. The chosen ruler's army (Ordu 10 / 11 / 12): the 9 common soldiers + his own, with numbers and traits
 	var tree := Data.tree_for(id)
-	var unique_units := []
-	for x in tree:
-		if x.get("unique", false):
-			for uu in x.get("unlocksUnits", []):
-				if not unique_units.has(uu):
-					unique_units.append(uu)
-	var all_units := unique_units.duplicate()
-	for ut in SHOWN_UNITS:
-		if not all_units.has(ut):
-			all_units.append(ut)
-	var unit_overrides: Dictionary = civ.get("units", {})
-	var base_units: Dictionary = Data.units.get("base", Data.units)
-	bv.add_child(UiKit.title(I18n.t("Ordu (normal ilə müqayisə)"), 22, UiKit.GOLD))
-	bv.add_child(UiKit.label(I18n.t("Rəqəmlər bu dövlətin öz araşdırmaları ilə birlikdə göstərilir"), 14, UiKit.DIM))
-	# a pretend player who knows all of this state's own techs: the card shows the real numbers
-	# (e.g. Monqol topu 4 + Mühasirə mühəndisləri 2 = 6), not only the base table
-	var own_ids := []
-	for x in tree:
-		if x.get("unique", false):
-			own_ids.append(x.id)
-	var card_s := {"players": [{"id": "_card", "civId": id, "techs": own_ids}]}
-	var ugrid := GridContainer.new()
-	ugrid.columns = 2 if wide else 1
-	ugrid.add_theme_constant_override("h_separation", 8)
-	ugrid.add_theme_constant_override("v_separation", 6)
-	bv.add_child(ugrid)
-	for ut in all_units:
-		var base_st: Dictionary = base_units.get(ut, {})
-		var over: Dictionary = unit_overrides.get(ut, {})
-		if base_st.is_empty() and over.is_empty():
-			continue
-		var card := PanelContainer.new()
-		card.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		var csb := UiKit.box(UiKit.PANEL, 12, UiKit.GOLD if unique_units.has(ut) else UiKit.LINE)
-		csb.content_margin_left = 12
-		csb.content_margin_right = 12
-		csb.content_margin_top = 8
-		csb.content_margin_bottom = 8
-		card.add_theme_stylebox_override("panel", csb)
-		var cv := VBoxContainer.new()
-		cv.add_theme_constant_override("separation", 6)
-		card.add_child(cv)
-		var uh := HBoxContainer.new()
-		uh.add_theme_constant_override("separation", 6)
-		if unique_units.has(ut):
-			uh.add_child(_icon("star", 18))
-		var un_lbl := UiKit.label(I18n.unit_name(String(ut), id), 16, UiKit.GOLD if unique_units.has(ut) else UiKit.TEXT, true)
-		un_lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		un_lbl.autowrap_mode = TextServer.AUTOWRAP_OFF
-		uh.add_child(un_lbl)
-		cv.add_child(uh)
-		var sh := HFlowContainer.new()
-		sh.add_theme_constant_override("h_separation", 10)
-		sh.add_theme_constant_override("v_separation", 4)
-		cv.add_child(sh)
-		for stat_pair in [["hp", "heart", "Can"], ["attack", "swords", "Hücum"], ["defense", "shield", "Müdafiə"], ["move", "move", "Hərəkət"], ["range", "bow", "Məsafə"]]:
-			var k: String = stat_pair[0]
-			var bv_val := int(base_st.get(k, 0))
-			var full_st: Dictionary = Rules.unit_stats(card_s, {"type": ut, "owner": "_card"}) if Data.units.base.has(ut) else over
-			var v_val := int(full_st.get(k, over.get(k, bv_val)))
-			var scol := Color("7ddc7d") if v_val > bv_val else (Color("ff8a80") if v_val < bv_val else UiKit.DIM)
-			var cell := HBoxContainer.new()
-			cell.add_theme_constant_override("separation", 3)
-			cell.add_child(_icon(stat_pair[1], 15))
-			var sl := UiKit.label("%s %d" % [I18n.t(stat_pair[2]), v_val], 14, scol, v_val != bv_val)
-			sl.autowrap_mode = TextServer.AUTOWRAP_OFF
-			cell.add_child(sl)
-			sh.add_child(cell)
-		ugrid.add_child(card)
+	bv.add_child(ArmyView.build(id, _ruler(id), 2 if wide else 1))
 
 	# 5. Full Research tree grouped by all 6 branches
 	bv.add_child(UiKit.title(I18n.t("Araşdırma ağacı"), 22, UiKit.GOLD))
@@ -795,7 +736,7 @@ func _start() -> void:
 	var others: Array = Data.civ_ids.filter(func(c): return not people.has(c))
 	others.shuffle()
 	for i in rivals:
-		players.append({"civId": others[i], "isAI": true})
+		players.append({"civId": others[i], "isAI": true, "ruler": randi() % 3})  # the computer leads with any of the 3 rulers
 	App.new_game({
 		"seed": randi() % 1000000000,
 		"size": int(_size().size),

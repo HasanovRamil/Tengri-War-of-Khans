@@ -44,6 +44,11 @@ king_massagetae_2,"Massaget: Tomris","Massagetae: Tomyris",2,1.50,0.75,2.25
 king_massagetae_3,"Massaget: Tomris","Massagetae: Tomyris",3,2.00,1.00,3.00
 pack_massagetae_all,"Massaget: bütün hökmdarlar","Massagetae: all rulers",1+2+3,3.38,1.69,5.06
 pack_massagetae_23,"Massaget: 2-ci və 3-cü hökmdar","Massagetae: rulers 2 and 3",2+3,2.63,1.31,3.94
+king_saka_1,"Sakalar: Skunxa","Saka: Skunkha",1,1.00,0.50,1.50
+king_saka_2,"Sakalar: Madiy","Saka: Madyes",2,1.50,0.75,2.25
+king_saka_3,"Sakalar: Alp Ər Tonqa","Saka: Alp Er Tunga",3,2.00,1.00,3.00
+pack_saka_all,"Sakalar: bütün hökmdarlar","Saka: all rulers",1+2+3,3.38,1.69,5.06
+pack_saka_23,"Sakalar: 2-ci və 3-cü hökmdar","Saka: rulers 2 and 3",2+3,2.63,1.31,3.94
 king_persia_1,"Persiya: Kserks","Persia: Xerxes",1,1.00,0.50,1.50
 king_persia_2,"Persiya: I Dara","Persia: Darius I",2,1.50,0.75,2.25
 king_persia_3,"Persiya: II Kir","Persia: Cyrus the Great",3,2.00,1.00,3.00

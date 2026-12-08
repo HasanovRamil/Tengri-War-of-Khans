@@ -4,9 +4,6 @@ extends RefCounted
 ## in TypeScript (tiles, cities, units, players…), so online states and saves load as they are.
 ## Keep this file in step with rules.ts; tests/conformance.gd catches any difference.
 
-const FOOT := ["warrior", "spearman", "janissary", "legionary", "phalanx", "guard", "grenadier", "samurai", "teppo"]
-const ARCHERS := ["archer", "horseArcher", "sakaArcher", "immortal", "longbowman", "chukonu", "keshik"]
-const PIKES := ["spearman", "janissary", "phalanx", "guard"]
 const FLAMMABLE := ["farm", "gatherer", "hunter", "lumber"]
 const WHISTLING := ["archer", "horseArcher"]
 const RES := ["food", "wood", "stone", "gold"]
@@ -15,6 +12,95 @@ const RES := ["food", "wood", "stone", "gold"]
 static func cavalry() -> Array:
 	Data.ensure()
 	return Data.units.cavalry
+
+
+## Foot soldiers, archers and pikemen (shared/units.json, the same lists as rules.ts)
+static func foot() -> Array:
+	Data.ensure()
+	return Data.units.foot
+
+
+static func archers() -> Array:
+	Data.ensure()
+	return Data.units.archers
+
+
+static func pikes() -> Array:
+	Data.ensure()
+	return Data.units.pikes
+
+
+## A soldier's own trait ("" = none), see trait_attack / trait_defense
+static func unit_trait(type: String) -> String:
+	Data.ensure()
+	return String(Data.units.get("traits", {}).get(type, ""))
+
+
+## Attack from the attacker's trait (rules.ts traitAttack)
+static func trait_attack(s: Dictionary, a: Dictionary, d: Dictionary) -> int:
+	var tr := unit_trait(a.type)
+	if tr == "":
+		return 0
+	var t = tile_at(s, d.x, d.y)
+	match tr:
+		"openField":
+			return 1 if t != null and t.terrain == "field" and not t.get("cityId") else 0
+		"forest":
+			return 1 if t != null and t.terrain == "forest" else 0
+		"vsCity":
+			return 1 if t != null and t.get("cityId") else 0
+		"vsCav":
+			return 1 if cavalry().has(d.type) else 0
+		"vsFoot":
+			return 1 if foot().has(d.type) else 0
+		"enemyLand":
+			return 1 if t != null and t.get("owner") and t.owner != a.owner else 0
+	return 0
+
+
+## Defence from the defender's trait; pierce: the attacker lowers it (rules.ts traitDefense)
+static func trait_defense(s: Dictionary, d: Dictionary, a: Dictionary) -> int:
+	var t = tile_at(s, d.x, d.y)
+	var tr := unit_trait(d.type)
+	var b := 0
+	if tr == "cityDef" and t != null and t.get("cityId") and s.cities.has(t.cityId) and s.cities[t.cityId].get("owner") == d.owner:
+		b += 1
+	if tr == "mountainDef" and t != null and t.terrain == "mountain":
+		b += 1
+	if unit_trait(a.type) == "pierce":
+		b -= 1
+	return b
+
+
+## The state's own soldiers: [10th, 11th, 12th]
+static func army_of(civ_id: String) -> Array:
+	Data.ensure()
+	return Data.civs.get(civ_id, {}).get("army", [])
+
+
+## The leading ruler's level 0…2 (none — the computer, old saves — leads with the 3rd)
+static func ruler_level(p: Dictionary) -> int:
+	var r = p.get("ruler")
+	if r == null:
+		return 2
+	var n := int(r)
+	return n if n >= 0 and n <= 2 and float(r) == float(n) else 2
+
+
+## The state's own tech (or start tech) that opens this soldier ("" = none)
+static func unlocking_tech(civ_id: String, ut: String) -> String:
+	Data.ensure()
+	var civ = Data.civs.get(civ_id)
+	if civ == null:
+		return ""
+	var own: Array = civ.get("uniqueTechs", {}).values()
+	if civ.get("startTech"):
+		own.append(civ.startTech)
+	for id in own:
+		var tech = Data.all_techs.get(id)
+		if tech != null and tech.get("unlocksUnits", []).has(ut):
+			return id
+	return ""
 
 
 static func max_level() -> int:
@@ -68,7 +154,7 @@ static func unit_cost(p: Dictionary, type: String) -> Dictionary:
 	var c: Dictionary = Data.units.cost[type]
 	var civ: String = p.civId
 	var cav := cavalry()
-	if FOOT.has(type) and civ == "greatHuns":
+	if foot().has(type) and civ == "greatHuns":
 		c = _add(c, "food", 1)
 	if cav.has(type) and type != "elephant" and (civ == "ottoman" or civ == "england"):
 		c = _add(c, "food", 1)
@@ -78,7 +164,7 @@ static func unit_cost(p: Dictionary, type: String) -> Dictionary:
 		c = _add(c, "food", 2)
 	if is_naval(type) and civ == "france":
 		c = _add(c, "wood", 1)
-	if (FOOT.has(type) or cav.has(type)) and armor_on(p):
+	if (foot().has(type) or cav.has(type)) and armor_on(p):
 		c = _add(c, "stone", 1)
 	if type == "bigShip" and p.civId == "spain" and c.get("wood", 0):
 		c = c.duplicate()
@@ -475,7 +561,7 @@ static func unit_stats(s: Dictionary, u: Dictionary) -> Dictionary:
 		st.attack += 1
 	if cav.has(type) and type != "elephant" and t.has("barding"):
 		st.hp += 3
-	if FOOT.has(type) and t.has("steel"):
+	if foot().has(type) and t.has("steel"):
 		st.attack += 1
 	if type == "commander" and t.has("yasa"):
 		st.hp += 2
@@ -504,7 +590,19 @@ static func trainable_units(s: Dictionary, p: Dictionary, city: Dictionary) -> A
 		for ut in tech.get("unlocksUnits", []):
 			if not list.has(ut):
 				list.append(ut)
+	# the ruler's army: ruler 1 → army[0], ruler 2 → + army[1], ruler 3 → + army[2]
+	var army := army_of(p.civId)
+	var lead := ruler_level(p)
+	for i in army.size():
+		if i > lead or list.has(army[i]):
+			continue
+		# a soldier the state's own tech opens still needs that tech; the rest come with the barracks
+		if unlocking_tech(p.civId, army[i]) != "":
+			continue
+		list.append(army[i])
 	var banned := ["horseArcher"] if p.civId == "persia" else []
+	for i in range(lead + 1, army.size()):
+		banned.append(army[i])
 	var out := []
 	for ut in list:
 		if banned.has(ut):
@@ -940,18 +1038,20 @@ static func charge_bonus(s: Dictionary, a: Dictionary, d: Dictionary) -> float:
 static func in_pike_row(s: Dictionary, u: Dictionary) -> bool:
 	for t in neighbors(s, u.x, u.y):
 		var o = unit_at(s, t.x, t.y)
-		if o != null and o.id != u.id and o.owner == u.owner and PIKES.has(o.type):
+		if o != null and o.id != u.id and o.owner == u.owner and pikes().has(o.type):
 			return true
 	return false
 
 
 ## Nizəçi ⟷ fil: a lone pikeman ×1.5, a pike row ×2. Other pairs: type_bonus
 static func type_bonus_at(s: Dictionary, att: Dictionary, def: Dictionary, attacking: bool) -> float:
-	if PIKES.has(att.type) and def.type == "elephant":
+	if pikes().has(att.type) and def.type == "elephant":
 		return 2.0 if in_pike_row(s, att) else 1.5
+	if attacking and def.type == "elephant" and unit_trait(att.type) == "vsElephant":
+		return 2.0
 	# archers over foot and riders over archers work only when they strike, not when they are struck
 	var melee: Array = Data.units.meleeCavalry
-	if not attacking and ((melee.has(att.type) and ARCHERS.has(def.type)) or (ARCHERS.has(att.type) and FOOT.has(def.type))):
+	if not attacking and ((melee.has(att.type) and archers().has(def.type)) or (archers().has(att.type) and foot().has(def.type))):
 		return 1.0
 	return type_bonus(att.type, def.type)
 
@@ -959,13 +1059,13 @@ static func type_bonus_at(s: Dictionary, att: Dictionary, def: Dictionary, attac
 static func type_bonus(att: String, def: String) -> float:
 	var cav := cavalry()
 	var melee: Array = Data.units.meleeCavalry
-	if PIKES.has(att) and cav.has(def):
+	if pikes().has(att) and cav.has(def):
 		return 2.0
 	if att == "elephant" and melee.has(def):
 		return 1.5
-	if melee.has(att) and ARCHERS.has(def):
+	if melee.has(att) and archers().has(def):
 		return 1.5
-	if ARCHERS.has(att) and FOOT.has(def):
+	if archers().has(att) and foot().has(def):
 		return 1.0 if def == "legionary" else 1.5
 	return 1.0
 
@@ -1025,7 +1125,7 @@ static func doctrine_defense(s: Dictionary, d: Dictionary, t) -> int:
 	var civ: String = player(s, d.owner).civId
 	if civ == "massagetae" and cavalry().has(d.type) and t != null and t.get("owner") == d.owner:
 		return 1
-	if civ == "maratha" and FOOT.has(d.type) and t != null and t.terrain == "field" and not t.get("cityId"):
+	if civ == "maratha" and foot().has(d.type) and t != null and t.terrain == "field" and not t.get("cityId"):
 		return -1
 	return 0
 
@@ -1036,7 +1136,7 @@ static func situational_attack(s: Dictionary, a: Dictionary, d: Dictionary) -> i
 	var b := 0
 	if cavalry().has(a.type) and a.type != "elephant" and Data.has_tech(p.techs, p.civId, "stirrup") and t != null and t.terrain == "field" and not t.get("cityId"):
 		b += 1
-	if FOOT.has(a.type) and p.techs.has("steel") and t != null and t.get("cityId"):
+	if foot().has(a.type) and p.techs.has("steel") and t != null and t.get("cityId"):
 		b += 1
 	if a.type == "samurai" and p.civId == "japan" and a.hp < 3:
 		b += 2
@@ -1088,10 +1188,10 @@ static func preview_combat(s: Dictionary, a: Dictionary, d: Dictionary) -> Dicti
 	var king_hunt := 2 if acv.get("kingHunter", false) and d.type == "king" else 0
 	# Nizəli atlı fil ilə döyüşəndə +1 hücum
 	var lancer_vs_elephant := 1 if d.type == "elephant" and is_lancer(s, a) else 0
-	var a_atk: float = (ast.attack + decimal_bonus(s, a) + malazgird + king_hunt + cannon_bonus(s, a) + situational_attack(s, a, d) + lancer_vs_elephant) * maxf(type_bonus_at(s, a, d, true), charge_bonus(s, a, d))
+	var a_atk: float = (ast.attack + decimal_bonus(s, a) + malazgird + king_hunt + cannon_bonus(s, a) + situational_attack(s, a, d) + lancer_vs_elephant + trait_attack(s, a, d)) * maxf(type_bonus_at(s, a, d, true), charge_bonus(s, a, d))
 	var holy := 0.5 if d_tile != null and d_tile.get("owner") == d.owner and player(s, d.owner).techs.has("tengri") else 0.0
 	var d_doc := doctrine_defense(s, d, d_tile)
-	var d_def: float = maxf(0.5, dst.defense + decimal_bonus(s, d) + holy + d_doc) * type_bonus_at(s, d, a, false)
+	var d_def: float = maxf(0.5, dst.defense + decimal_bonus(s, d) + holy + d_doc + trait_defense(s, d, a)) * type_bonus_at(s, d, a, false)
 	var a_force: float = a_atk * (float(a.hp) / float(ast.hp))
 	var d_force: float = d_def * (float(d.hp) / float(dst.hp)) * defense_bonus(s, d, a)
 	var total := a_force + d_force

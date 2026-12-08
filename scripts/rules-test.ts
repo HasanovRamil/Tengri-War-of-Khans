@@ -1536,6 +1536,48 @@ const withBarracks = (s: GameState, city: City, level = 3) => {
   check(near.damage < far.damage && unitStats(g, z).range === 2, 'Dəvə qorxusu: a rider next to the Zənburək hits softer');
 }
 
+// --- Ordu 10 / 11 / 12: ruler 1 → the 10th soldier, ruler 2 → +11th, ruler 3 → +12th; traits ---
+{
+  const mk = (ruler: number) => {
+    const g = newGame({ seed: 91, size: 14, mapType: 'drylands', players: [{ civId: 'mongols', isAI: false, ruler }, { civId: 'rome', isAI: false }] });
+    const p = g.players[0];
+    p.techs.push(...Object.keys(ALL_TECHS));
+    const city = withBarracks(g, citiesOf(g, p.id)[0], 3);
+    return trainableUnits(g, p, city);
+  };
+  const r1 = mk(0), r2 = mk(1), r3 = mk(2);
+  check(r1.includes('keshik') && !r1.includes('mingghan') && !r1.includes('baatur'), 'Ordu: Ögedey leads the 10th soldier (Keşik) only');
+  check(r2.includes('mingghan') && !r2.includes('baatur'), 'Ordu: Xubilay adds the 11th (Minqan ağır atlısı)');
+  check(r3.includes('keshik') && r3.includes('mingghan') && r3.includes('baatur'), 'Ordu: Çingiz Xan leads all three (Baatur is the 12th)');
+  check(!Object.values(CIVS).some((c: any) => (c.army ?? []).some((u: string) => /engineer|muhendis/i.test(u))), 'Ordu: no support units (no engineer squad)');
+  check(Object.values(CIVS).every((c: any) => (c.army ?? []).length === 3), 'Ordu: every state has three soldiers of its own');
+  // a computer player without a ruler leads with the 3rd
+  const g = newGame({ seed: 92, size: 14, mapType: 'drylands', players: [{ civId: 'ottoman', isAI: true }, { civId: 'rome', isAI: true }] });
+  const o = g.players[0];
+  o.techs.push(...Object.keys(ALL_TECHS));
+  check(trainableUnits(g, o, withBarracks(g, citiesOf(g, o.id)[0], 3)).includes('sipahi'), 'Ordu: no ruler = the 3rd (Osmanlı Sipahi)');
+  // traits: Saqaris baltaçısı pierces (−1 defence), Od dəvəsi hits elephants twice as hard
+  const t = newGame({ seed: 93, size: 14, mapType: 'drylands', players: [{ civId: 'massagetae', isAI: false, ruler: 2 }, { civId: 'timurid', isAI: false }] });
+  for (const id of Object.keys(t.units)) if (t.units[id].type !== 'king') delete t.units[id];
+  for (const x of t.tiles) { x.terrain = 'field'; x.cityId = undefined; x.building = undefined; x.owner = undefined; }
+  const [m, ti] = t.players;
+  setRelation(t, m.id, ti.id, 'war');
+  const axe = { id: 'a1', type: 'sagaris', owner: m.id, x: 5, y: 5, hp: 12, moved: false, attacked: false } as any;
+  const foot = { id: 'a2', type: 'warrior', owner: m.id, x: 5, y: 7, hp: 10, moved: false, attacked: false } as any;
+  const def = { id: 'd1', type: 'legionary', owner: ti.id, x: 6, y: 5, hp: 12, moved: false, attacked: false } as any;
+  t.units.a1 = axe; t.units.a2 = foot; t.units.d1 = def;
+  const withPierce = previewCombat(t, axe, def);
+  axe.type = 'warrior'; axe.hp = 10;
+  const without = previewCombat(t, axe, def);
+  check(withPierce.damage > without.damage, 'Saqaris baltaçısı: the enemy it strikes has −1 defence');
+  const camel = { id: 'c1', type: 'fireCamel', owner: ti.id, x: 6, y: 6, hp: 8, moved: false, attacked: false } as any;
+  const eleph = { id: 'e1', type: 'elephant', owner: m.id, x: 7, y: 6, hp: 18, moved: false, attacked: false } as any;
+  t.units.c1 = camel; t.units.e1 = eleph;
+  const hot = previewCombat(t, camel, eleph);
+  camel.type = 'rider'; camel.hp = 10;
+  check(hot.damage > previewCombat(t, camel, eleph).damage, 'Od dəvəsi: double damage against elephants');
+}
+
 // --- simultaneous diplomacy: reciprocal war declarations resolve once and ignore player-array order ---
 {
   const base = fresh();

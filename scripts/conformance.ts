@@ -42,7 +42,7 @@ function games(): { opts: NewGameOptions; rounds: number }[] {
   const out: { opts: NewGameOptions; rounds: number }[] = [];
   for (let g = 0; g < 14; g++) {
     const n = 3 + (g % 6);
-    const players = Array.from({ length: n }, (_, i) => ({ civId: ids[(g * 4 + i) % ids.length], isAI: true }));
+    const players = Array.from({ length: n }, (_, i) => ({ civId: ids[(g * 4 + i) % ids.length], isAI: true, ruler: (g + i) % 3 }));
     out.push({
       opts: { seed: 7000 + g * 31, size: 12 + (g % 3) * 4, mapType: TYPES[g % TYPES.length], difficulty: DIFFS[g % DIFFS.length], winMode: g % 5 === 4 ? 'conquest' : 'score', players },
       rounds: 40,
@@ -50,7 +50,7 @@ function games(): { opts: NewGameOptions; rounds: number }[] {
   }
   // longer games on bigger maps (late game: gunpowder, big ships), with a scripted person in seat 0
   for (let g = 0; g < 4; g++) {
-    const players = Array.from({ length: 5 + g * 2 }, (_, i) => ({ civId: ids[(g * 13 + i * 3) % ids.length], isAI: i !== 0 }));
+    const players = Array.from({ length: 5 + g * 2 }, (_, i) => ({ civId: ids[(g * 13 + i * 3) % ids.length], isAI: i !== 0, ruler: (g + i) % 3 }));
     out.push({ opts: { seed: 9100 + g * 17, size: 20 + (g % 2) * 6, mapType: TYPES[(g * 2 + 1) % TYPES.length], difficulty: DIFFS[(g + 1) % DIFFS.length], players }, rounds: 70 });
   }
   return out;

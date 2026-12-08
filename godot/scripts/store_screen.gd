@@ -31,7 +31,7 @@ var _grid_holder: VBoxContainer
 var _detail_dock: Control
 
 const REGION_IDS := {
-	"asia": ["greatHuns", "ottoman", "safavid", "gokturk", "seljuk", "timurid", "goldenHorde", "massagetae", "persia", "mughal", "china", "mongols", "japan", "akkoyunlu", "karakoyunlu", "afshar", "ghaznavid", "khazar", "uyghur", "karakhanid", "khwarazm", "hephthalite", "eldiguzid", "maratha", "sassanid", "babylon", "assyria", "hittite", "georgia"],
+	"asia": ["greatHuns", "ottoman", "safavid", "gokturk", "seljuk", "timurid", "goldenHorde", "massagetae", "saka", "persia", "mughal", "china", "mongols", "japan", "akkoyunlu", "karakoyunlu", "afshar", "ghaznavid", "khazar", "uyghur", "karakhanid", "khwarazm", "hephthalite", "eldiguzid", "maratha", "sassanid", "babylon", "assyria", "hittite", "georgia"],
 	"europe": ["europeanHuns", "macedon", "rome", "france", "russia", "spain", "prussia", "england", "poland", "hungary", "byzantium", "austria", "sweden", "portugal", "netherlands", "sparta", "vikings"],
 	"africa": ["egypt", "ayyubid", "mamluk", "mali", "zulu"],
 	"america": ["inca", "aztec"]
@@ -488,7 +488,9 @@ func _slot(civ: String, lvl: int) -> Control:
 		lock.size_flags_vertical = Control.SIZE_SHRINK_END
 		lock.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		frame.add_child(lock)
-	var lv := UiKit.label(I18n.t("Sv {n}", {"n": lvl}), 12, UiKit.TEXT, true)
+	# "Sv 2 · 11 ⚔": the level and how many soldiers that ruler leads
+	var lv := UiKit.label(I18n.t("Sv {n}", {"n": lvl}) + " · %d ⚔" % ArmyView.units_of(civ, lvl - 1).size(), 12, UiKit.TEXT, true)
+	lv.autowrap_mode = TextServer.AUTOWRAP_OFF
 	lv.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	lv.add_theme_color_override("font_outline_color", Color("0b1222"))
 	lv.add_theme_constant_override("outline_size", 4)
@@ -568,6 +570,8 @@ func _ruler_traits() -> Control:
 		var trait_text := UiKit.label(String(level_data.get("text", "")), 13, UiKit.TEXT)
 		trait_text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		traits.add_child(trait_text)
+		# this ruler's army: "11 fərqli əsgər" and his own soldiers with numbers and traits
+		traits.add_child(ArmyView.build(sel_civ, sel_lvl - 1, 1, true))
 	var strengths: Array = civ_data.get("strengths", [])
 	if not strengths.is_empty():
 		traits.add_child(UiKit.label(I18n.t("Dövlət üstünlükləri"), 13, UiKit.TURQ, true))

@@ -363,7 +363,7 @@ function startGame(g: Game) {
     teamMode: !!g.settings.teamSize,
     players: [
       ...g.seats.map((s) => ({ civId: s.civId, isAI: false, name: s.name, ruler: s.ruler, team: g.settings.teamSize ? s.team : undefined })),
-      ...aiCivs.map((c) => ({ civId: c.id, isAI: true })),
+      ...aiCivs.map((c) => ({ civId: c.id, isAI: true, ruler: Math.floor(Math.random() * 3) })), // the computer leads with any of the 3 rulers
     ],
     // the turn order is drawn here, on the server, so nobody can pick their own number
     pick: (n) => crypto.randomInt(0, n),

@@ -545,7 +545,7 @@ static func _apply_inner(s: Dictionary, p: Dictionary, o: Dictionary, ev: Array)
 			var sx: int = port.x if port != null else (bar.x if bar != null else c.x)
 			var sy: int = port.y if port != null else (bar.y if bar != null else c.y)
 			var u: Dictionary = spawn_unit(s, p, o.unitType, sx, sy)
-			if p.civId == "prussia" and Rules.FOOT.has(o.unitType):
+			if p.civId == "prussia" and Rules.foot().has(o.unitType):
 				u.fresh = false
 			ev.append({"kind": "train", "playerId": p.id, "unitId": u.id, "cityId": c.id})
 		"trainVillager":

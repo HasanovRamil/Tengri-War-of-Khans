@@ -18,8 +18,12 @@ static func _icon(name: String, sz := 20.0) -> TextureRect:
 
 
 static func _unit_icon_name(ut: String) -> String:
-	if ut in ["boat", "ship", "bigShip"]:
+	if ut in ["boat", "ship", "bigShip"] or (Data.units.base.has(ut) and Rules.is_naval(ut)):
 		return "ship"
+	# the rulers' own soldiers: by the picture they borrow (shared/units.json "looks")
+	var look = Data.units.get("looks", {}).get(ut)
+	if look != null:
+		ut = String(look)
 	if ut in ["archer", "longbowman", "chukonu", "sakaArcher", "janissary", "teppo"]:
 		return "bow"
 	if ut in ["rider", "horseArcher", "keshik", "cossack", "conquistador", "kipchak", "elephant", "qizilbash", "bargir"]:

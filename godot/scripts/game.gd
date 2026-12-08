@@ -150,7 +150,7 @@ func _ready() -> void:
 	others.erase("ottoman")
 	others.shuffle()
 	for i in 3:
-		opts.players.append({"civId": others[i], "isAI": true})
+		opts.players.append({"civId": others[i], "isAI": true, "ruler": randi() % 3})
 	start(MapGen.new_game(opts))
 
 

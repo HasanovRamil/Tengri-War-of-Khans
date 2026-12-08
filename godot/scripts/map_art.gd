@@ -97,8 +97,13 @@ static func team(ci: CanvasItem, name: String, at: Vector2, color: Color, s := 1
 ## A unit standing with its feet at `at`: body, the ruler's face, then hat, weapon and mount
 static func unit(ci: CanvasItem, type: String, civ: String, at: Vector2, color: Color) -> void:
 	_load()
-	# a unit without its own picture yet borrows the nearest one (Zənburək → top)
-	var t := type if has("u_%s_a" % type) else ("catapult" if type == "zamburak" else "warrior")
+	# a unit without its own picture yet borrows the nearest one (Zənburək → top, the rulers' own soldiers →
+	# shared/units.json "looks": Dəli → Qıpçaq atlısı, Baatur → piyada…)
+	var t := type
+	if not has("u_%s_a" % t):
+		Data.ensure()
+		var look = Data.units.get("looks", {}).get(type)
+		t = String(look) if look != null and has("u_%s_a" % String(look)) else ("catapult" if type == "zamburak" else "warrior")
 	team(ci, "u_%s_a" % t, at, color)
 	var spot = _spots.get(t)
 	if spot != null and _faces.has(civ):
