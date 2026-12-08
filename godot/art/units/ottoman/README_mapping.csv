@@ -1,0 +1,35 @@
+folder,filename,zip_filename
+T1,ottoman_archer_L1.webp,ottoman_rider_L1.webp
+T2,ottoman_archer_L2.webp,ottoman_rider_L2.webp
+T3,ottoman_archer_L3.webp,ottoman_rider_L3.webp
+T1,ottoman_bigShip_L1.webp,ottoman_janissary_L1.webp
+T2,ottoman_bigShip_L2.webp,ottoman_janissary_L2.webp
+T3,ottoman_bigShip_L3.webp,ottoman_deli_L2.webp
+T1,ottoman_boat_L1.webp,ottoman_ship_L1.webp
+T2,ottoman_boat_L2.webp,ottoman_ship_L2.webp
+T3,ottoman_boat_L3.webp,ottoman_ship_L3.webp
+T1,ottoman_catapult_L1.webp,ottoman_boat_L1.webp
+T2,ottoman_catapult_L2.webp,ottoman_boat_L2.webp
+T3,ottoman_catapult_L3.webp,ottoman_boat_L3.webp
+T2,ottoman_deli_L2.webp,ottoman_janissary_L3.webp
+T3,ottoman_deli_L3.webp,ottoman_sipahi_L3.webp
+T1,ottoman_horseArcher_L1.webp,ottoman_catapult_L1.webp
+T2,ottoman_horseArcher_L2.webp,ottoman_catapult_L2.webp
+T3,ottoman_horseArcher_L3.webp,ottoman_catapult_L3.webp
+T1,ottoman_janissary_L1.webp,ottoman_warrior_L2.webp
+T2,ottoman_janissary_L2.webp,ottoman_warrior_L3.webp
+T3,ottoman_janissary_L3.webp,ottoman_deli_L3.webp
+T1,ottoman_rider_L1.webp,ottoman_horseArcher_L1.webp
+T2,ottoman_rider_L2.webp,ottoman_horseArcher_L2.webp
+T1,ottoman_ship_L1.webp,ottoman_bigShip_L1.webp
+T2,ottoman_ship_L2.webp,ottoman_bigShip_L2.webp
+T3,ottoman_ship_L3.webp,ottoman_bigShip_L3.webp
+T1,ottoman_spearman_L1.webp,ottoman_archer_L1.webp
+T2,ottoman_spearman_L2.webp,ottoman_archer_L2.webp
+T3,ottoman_spearman_L3.webp,ottoman_archer_L3.webp
+T1,ottoman_warrior_L1.webp,ottoman_spearman_L1.webp
+T2,ottoman_warrior_L2.webp,ottoman_spearman_L2.webp
+T3,ottoman_warrior_L3.webp,ottoman_spearman_L3.webp
+T3,ottoman_rider_L3.webp,(yoxdur - zip-də ottoman_horseArcher_L3.webp boş idi)
+T3,ottoman_sipahi_L3.webp,(yoxdur)
+-,-,ottoman_warrior_L1.webp (əsgər yox, mətn ekran görüntüsü idi - atıldı)
