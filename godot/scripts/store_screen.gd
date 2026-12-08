@@ -136,21 +136,19 @@ func _build() -> void:
 	if _search != null and is_instance_valid(_search):
 		_search_text = _search.text
 	_wide_layout = get_viewport_rect().size.x > get_viewport_rect().size.y and get_viewport_rect().size.x >= 1000.0
-	UiKit.clear(self)
 	_card_rims.clear()
 	_slot_rims.clear()
 	_search = null
 	_grid_holder = null
 	_detail_dock = null
 
-	var back := ColorRect.new()
-	back.color = Color8(10, 16, 36)
-	back.set_anchors_preset(Control.PRESET_FULL_RECT)
-	add_child(back)
+	# the menu frame: side menu (wide) or bottom tabs (phone); the store fills the rest
+	var holder := UiKit.nav_frame(self, "store")
+	holder.draw.connect(func(): holder.draw_rect(Rect2(Vector2.ZERO, holder.size), Color8(10, 16, 36)))
 	var root := VBoxContainer.new()
-	root.set_anchors_preset(Control.PRESET_FULL_RECT)
+	root.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	root.add_theme_constant_override("separation", 0)
-	add_child(root)
+	holder.add_child(root)
 
 	# Header: compact title plate and motto
 	var head := MarginContainer.new()
@@ -301,7 +299,12 @@ func _refresh_grid() -> void:
 	var ids := _filtered_civs()
 	var grid := GridContainer.new()
 	grid.mouse_filter = Control.MOUSE_FILTER_PASS
+	# the width left for the cards: minus the side menu and the selected-ruler dock
 	var available := size.x
+	if UiKit.is_wide(self):
+		available -= 262.0
+	if _wide_layout:
+		available -= clampf(get_viewport_rect().size.x * 0.25, 290.0, 360.0)
 	grid.columns = 3 if available >= 1080.0 else 2
 	grid.add_theme_constant_override("h_separation", 9)
 	grid.add_theme_constant_override("v_separation", 9)

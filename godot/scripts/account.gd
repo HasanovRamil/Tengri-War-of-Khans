@@ -6,6 +6,9 @@ extends Control
 
 static var return_to_scene := "online"
 static var login_notice := ""
+## open straight at this step ("reset" from Profil → "Şifrəni dəyiş"), with this e-mail filled in
+static var start_mode := ""
+static var start_email := ""
 
 var mode := "login" ## login, signup, signupCode, reset, resetCode
 var f := {"login": "", "username": "", "email": "", "password": "", "password2": "", "code": ""}
@@ -24,6 +27,11 @@ static func open_for_store() -> void:
 func _ready() -> void:
 	info = login_notice
 	login_notice = ""
+	if start_mode != "":
+		mode = start_mode
+		f.email = start_email
+		start_mode = ""
+		start_email = ""
 	Data.ensure()
 	theme = UiKit.theme()
 	set_anchors_preset(Control.PRESET_FULL_RECT)
