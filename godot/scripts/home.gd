@@ -13,9 +13,15 @@ func _ready() -> void:
 	resized.connect(func():
 		if absf(size.x - _built_for.x) > 1.0 or absf(size.y - _built_for.y) > 1.0:
 			_build())
+	Layout.fullscreen_changed.connect(_on_fullscreen_changed)
 
 
 var _built_for := Vector2.ZERO
+
+
+func _on_fullscreen_changed() -> void:
+	if is_inside_tree():
+		_build()
 
 
 func _build() -> void:
@@ -90,6 +96,8 @@ func _build() -> void:
 	# rulers are bought where they are picked: the state and ruler choice of a new game
 	col.add_child(UiKit.menu_button(UiKit.art("m_crown"), I18n.t("Xaqanlar mağazası"), func(): App.go("store")))
 	col.add_child(UiKit.menu_button(UiKit.art("m_profile"), I18n.t("Profil"), func(): Profile.return_to_scene = "home"; App.go("profile" if Net.logged_in() else "account")))
+	if Layout.is_pc():
+		col.add_child(UiKit.menu_button(UiKit.art("m_exit"), I18n.t("Oyundan çıx"), Layout.quit_game))
 	if short:
 		for c in col.get_children():
 			c.custom_minimum_size.y = 54
@@ -117,6 +125,11 @@ func _build() -> void:
 			slash.draw.connect(func(): slash.draw_line(Vector2(10, 10), slash.size - Vector2(10, 10), UiKit.DANGER, 3.0, true))
 			b.add_child(slash)
 		snd.add_child(b)
+	if Layout.is_pc():
+		var fs := Layout.is_fullscreen()
+		var fs_btn := UiKit.round_icon_button(UiKit.art("windowed" if fs else "fullscreen"), Layout.toggle_fullscreen, 48.0)
+		fs_btn.tooltip_text = I18n.t("Pəncərə rejimi (Esc)") if fs else I18n.t("Tam ekran (F11)")
+		snd.add_child(fs_btn)
 	var gear := UiKit.picture_button("gear", func(): UiKit.open_settings(self, func(): App.go("home")), Vector2(52, 52))
 	gear.tooltip_text = I18n.t("Ayarlar")
 	snd.add_child(gear)
