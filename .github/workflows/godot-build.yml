@@ -311,19 +311,31 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
+      # two main builds can run at once; publish only if this commit is still the newest on main,
+      # so an older build finishing late never overwrites a newer one
+      - name: Newest on main?
+        id: newest
+        run: |
+          HEAD=$(git ls-remote "https://github.com/${{ github.repository }}.git" refs/heads/main | cut -f1)
+          if [ "$HEAD" = "${{ github.sha }}" ]; then echo "ok=true" >> "$GITHUB_OUTPUT"; else
+            echo "::warning::main moved on ($HEAD) — not publishing this older build"; echo "ok=false" >> "$GITHUB_OUTPUT"; fi
       - uses: actions/download-artifact@v4
+        if: steps.newest.outputs.ok == 'true'
         with:
           name: tengri-update-pack
           path: pack
       - uses: actions/download-artifact@v4
+        if: steps.newest.outputs.ok == 'true'
         with:
           name: Tengri-Setup
           path: dist
       - uses: actions/download-artifact@v4
+        if: steps.newest.outputs.ok == 'true'
         with:
           name: tengri-macos
           path: mac
       - name: macOS zip → release mac-latest
+        if: steps.newest.outputs.ok == 'true'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
@@ -333,10 +345,12 @@ jobs:
               --notes "Mac versiyası (Apple Silicon və Intel). Zip-i aç, oyunu Applications qovluğuna at; ilk dəfə sağ klik → Open."
           gh release upload mac-latest mac/Tengri-macOS.zip -R "$R" --clobber
       - uses: actions/download-artifact@v4
+        if: steps.newest.outputs.ok == 'true'
         with:
           name: tengri-web
           path: dist/web
       - name: Publish on godot-dist
+        if: steps.newest.outputs.ok == 'true'
         run: |
           N=${{ github.run_number }}
           mv pack/build/godot/dist/tengri-$N.pck dist/
@@ -367,6 +381,14 @@ jobs:
       BUTLER_API_KEY: ${{ secrets.BUTLER_API_KEY }}
       ITCH_TARGET: ramilhasanov00/tengri-war-of-khans
     steps:
+      # two main builds can run at once; publish only if this commit is still the newest on main,
+      # so an older build finishing late never overwrites a newer one
+      - name: Newest on main?
+        id: newest
+        run: |
+          HEAD=$(git ls-remote "https://github.com/${{ github.repository }}.git" refs/heads/main | cut -f1)
+          if [ "$HEAD" = "${{ github.sha }}" ]; then echo "ok=true" >> "$GITHUB_OUTPUT"; else
+            echo "::warning::main moved on ($HEAD) — not publishing this older build"; echo "ok=false" >> "$GITHUB_OUTPUT"; fi
       - name: Key check
         id: key
         run: |
@@ -377,22 +399,22 @@ jobs:
             echo "ok=true" >> "$GITHUB_OUTPUT"
           fi
       - uses: actions/download-artifact@v4
-        if: steps.key.outputs.ok == 'true'
+        if: steps.key.outputs.ok == 'true' && steps.newest.outputs.ok == 'true'
         with:
           name: tengri-windows-itch
           path: itch/windows
       - uses: actions/download-artifact@v4
-        if: steps.key.outputs.ok == 'true'
+        if: steps.key.outputs.ok == 'true' && steps.newest.outputs.ok == 'true'
         with:
           name: tengri-macos
           path: itch/mac
       - uses: actions/download-artifact@v4
-        if: steps.key.outputs.ok == 'true'
+        if: steps.key.outputs.ok == 'true' && steps.newest.outputs.ok == 'true'
         with:
           name: tengri-web
           path: itch/html5
       - name: Push to itch.io
-        if: steps.key.outputs.ok == 'true'
+        if: steps.key.outputs.ok == 'true' && steps.newest.outputs.ok == 'true'
         run: |
           curl -sSL -o butler.zip https://broth.itch.zone/butler/linux-amd64/LATEST/archive/default
           unzip -q butler.zip -d butler && chmod +x butler/butler
