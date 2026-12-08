@@ -94,10 +94,14 @@ static func _land_mask(s: Dictionary, size: int, type: String, players: int) -> 
 	return _smooth(land, size, 3, 5)
 
 
-## opts: {seed, size, maxRounds, mapType, winMode, scoreLimit, difficulty, players: [{civId, isAI, name, team, ruler}], teamMode}
+## opts: {seed, size, maxRounds, mapType, winMode, scoreLimit, difficulty, players: [{civId, isAI, name, team, ruler}], teamMode, diplomacyMode}
 static func new_game(opts: Dictionary, pick = null) -> Dictionary:
 	Data.ensure()
 	var size: int = opts.get("size", 14)
+	# "simple" is the default and is not stored (older saves have no mode)
+	var mode = opts.get("diplomacyMode")
+	if mode != "alliance" and mode != "noAlliance":
+		mode = ""
 	var seed: int = opts.get("seed", randi() % 1000000000)
 	var win_mode: String = opts.get("winMode", "score")
 	var s := {
@@ -196,7 +200,7 @@ static func new_game(opts: Dictionary, pick = null) -> Dictionary:
 			"color": civ.color,
 			"isAI": po.isAI,
 			"resources": {"food": 6, "wood": 4, "stone": 2, "gold": 4},
-			"techs": Data.starting_techs(po.civId),
+			"techs": Data.starting_techs(po.civId, mode),
 			"rebellion": 0,
 			"alive": true,
 			"commandersUsed": 0,
@@ -249,7 +253,10 @@ static func new_game(opts: Dictionary, pick = null) -> Dictionary:
 		s.cities[id] = {"id": id, "name": "Kənd %d" % village_no, "x": t.x, "y": t.y, "owner": null, "level": 1, "pop": 0, "isCapital": false, "commanderGiven": false, "walls": false}
 		village_no += 1
 		t.cityId = id
-	if opts.get("teamMode", false):
+	if mode != "":
+		s.diplomacyMode = mode
+	# team mode: no alliances at all in İttifaqsız mode
+	if opts.get("teamMode", false) and mode != "noAlliance":
 		s.teamMode = true
 		for i in players.size():
 			if players[i].get("team") != null:

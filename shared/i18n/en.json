@@ -984,7 +984,18 @@
     "Vurduğu düşmənin müdafiəsi -1": "The enemy it strikes has -1 defence",
     "Fillərə qarşı 2 qat zərər": "Double damage against elephants",
     "Öz şəhərində +1 müdafiə": "+1 defence in its own city",
-    "Dağda +1 müdafiə": "+1 defence on a mountain"
+    "Dağda +1 müdafiə": "+1 defence on a mountain",
+    "İttifaqsız modda təklif göndərmək olmur": "Offers are off in No-alliance mode",
+    "Diplomatiya: {name}": "Diplomacy: {name}",
+    "İttifaqsız": "No alliances",
+    "Sadə": "Simple",
+    "Diplomatiya modu": "Diplomacy mode",
+    "Komandalar": "Teams",
+    "İttifaqsız modda komanda olmur: hər kəs özü üçün oynayır.": "No teams in No-alliance mode: everyone plays for themselves.",
+    "Elçilik, Andlaşma və İttifaq ticarəti əvvəldən açıqdır. Casusluq adi qaydada araşdırılır.": "Embassy, Covenant and Alliance Trade are open from the start. Spying is researched as usual.",
+    "Elçilik və ittifaq yoxdur, təklif göndərmək olmur: yalnız müharibə. Casusluq Törədən açılır.": "No Embassy, no alliances, no offers: war only. Spying opens from Töre.",
+    "Araşdırma ağacı olduğu kimi: Elçilik və Andlaşma araşdırılır.": "The research tree as it is: Embassy and Covenant are researched.",
+    "İttifaqsız mod: təklif göndərmək olmur, yalnız müharibə.": "No-alliance mode: no offers, war only."
   },
   "data": {
     "civs": {
@@ -2185,14 +2196,6 @@
       "mountaineering": [
         "Mountaineering",
         "Every land unit can climb mountains: foot, archers, riders, elephants, catapults, the king and commanders"
-      ],
-      "mountainPass": [
-        "Mountain pass",
-        "Roads on mountains (no Roads research needed)"
-      ],
-      "watchtower": [
-        "Watchtower",
-        "Units on a mountain see 1 tile farther, mountain defence ×1.75"
       ],
       "mountainWealth": [
         "Mountain wealth",

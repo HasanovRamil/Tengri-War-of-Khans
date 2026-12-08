@@ -4,7 +4,7 @@ import { setRelation } from './diplomacy';
 import { CIVS } from './civs';
 import { drawTurnOrder, seededPick, type LotPick } from './order';
 import { claimTerritory, dist, hyp, rand, shuffle, tileAt, updateExplored } from './rules';
-import type { CivId, Difficulty, GameState, MapType, Player, Tile, WinMode } from './types';
+import type { CivId, Difficulty, DiplomacyMode, GameState, MapType, Player, Tile, WinMode } from './types';
 import game from '../../shared/game.json';
 
 export interface MapSize {
@@ -46,6 +46,8 @@ export interface NewGameOptions {
   players: { civId: CivId; isAI: boolean; name?: string; team?: number; ruler?: number }[];
   /** online team mode: players with the same team start (and stay) allied */
   teamMode?: boolean;
+  /** simple (default) / alliance / noAlliance — see DiplomacyMode */
+  diplomacyMode?: DiplomacyMode;
   /** random whole number 0…n-1 for drawing the turn order. The online server passes its own; missing = from the seed */
   pick?: LotPick;
 }
@@ -128,6 +130,8 @@ function landMask(s: GameState, size: number, type: MapType, players: number): b
 export function newGame(opts: NewGameOptions): GameState {
   const size = opts.size ?? 14;
   const seed = opts.seed ?? Math.floor(Math.random() * 1e9);
+  // 'simple' is the default and is not stored (older saves have no mode)
+  const mode: DiplomacyMode | undefined = opts.diplomacyMode === 'alliance' || opts.diplomacyMode === 'noAlliance' ? opts.diplomacyMode : undefined;
   const s: GameState = {
     seed,
     rngState: seed,
@@ -210,7 +214,7 @@ export function newGame(opts: NewGameOptions): GameState {
       color: civ.color,
       isAI: po.isAI,
       resources: { food: 6, wood: 4, stone: 2, gold: 4 },
-      techs: startingTechs(po.civId),
+      techs: startingTechs(po.civId, mode),
       rebellion: 0,
       alive: true,
       commandersUsed: 0,
@@ -284,7 +288,9 @@ export function newGame(opts: NewGameOptions): GameState {
     t.cityId = id;
   }
   // team mode: teammates know each other and are allies from the first round
-  if (opts.teamMode) {
+  if (mode) s.diplomacyMode = mode;
+  // team mode: no alliances at all in İttifaqsız mode
+  if (opts.teamMode && mode !== 'noAlliance') {
     s.teamMode = true;
     opts.players.forEach((po, i) => {
       if (po.team !== undefined) s.players[i].team = po.team;

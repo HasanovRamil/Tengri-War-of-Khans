@@ -984,7 +984,18 @@
     "Vurduğu düşmənin müdafiəsi -1": "Vurduğu düşmanın savunması -1",
     "Fillərə qarşı 2 qat zərər": "Fillere karşı 2 kat hasar",
     "Öz şəhərində +1 müdafiə": "Kendi şehrinde +1 savunma",
-    "Dağda +1 müdafiə": "Dağda +1 savunma"
+    "Dağda +1 müdafiə": "Dağda +1 savunma",
+    "İttifaqsız modda təklif göndərmək olmur": "İttifaksız modda teklif gönderilemez",
+    "Diplomatiya: {name}": "Diplomasi: {name}",
+    "İttifaqsız": "İttifaksız",
+    "Sadə": "Basit",
+    "Diplomatiya modu": "Diplomasi modu",
+    "Komandalar": "Takımlar",
+    "İttifaqsız modda komanda olmur: hər kəs özü üçün oynayır.": "İttifaksız modda takım yok: herkes kendisi için oynar.",
+    "Elçilik, Andlaşma və İttifaq ticarəti əvvəldən açıqdır. Casusluq adi qaydada araşdırılır.": "Elçilik, Antlaşma ve İttifak Ticareti baştan açık. Casusluk her zamanki gibi araştırılır.",
+    "Elçilik və ittifaq yoxdur, təklif göndərmək olmur: yalnız müharibə. Casusluq Törədən açılır.": "Elçilik ve ittifak yok, teklif gönderilemez: sadece savaş. Casusluk Töre'den açılır.",
+    "Araşdırma ağacı olduğu kimi: Elçilik və Andlaşma araşdırılır.": "Araştırma ağacı olduğu gibi: Elçilik ve Antlaşma araştırılır.",
+    "İttifaqsız mod: təklif göndərmək olmur, yalnız müharibə.": "İttifaksız mod: teklif yok, sadece savaş."
   },
   "data": {
     "civs": {
@@ -2185,14 +2196,6 @@
       "mountaineering": [
         "Dağcılık",
         "Bütün kara birlikleri dağa çıkabilir: piyade, okçu, atlı, fil, mancınık, kral ve komutan"
-      ],
-      "mountainPass": [
-        "Dağ geçidi",
-        "Dağa yol yapılabilir (Yol araştırması gerekmez)"
-      ],
-      "watchtower": [
-        "Gözcü kulesi",
-        "Dağdaki birlikler 1 kare uzağı görür, dağda savunma ×1.75"
       ],
       "mountainWealth": [
         "Dağ zenginliği",

@@ -238,7 +238,8 @@ export function aiDiplomacy(s: GameState, pid: string, rnd: () => number): impor
   const canOffer = (to: string, gap: number) => s.round - (last[`${pid}>${to}`] ?? -99) >= gap && !d.offers.some((o) => o.from === pid && o.to === to);
   const mine = power(s, pid);
   // offers must be learned: Elçilik for trade and peace, Andlaşma for alliances
-  const canTalk = hasTech(me.techs, me.civId, 'embassy');
+  // İttifaqsız mode: war only, no offers of any kind
+  const canTalk = hasTech(me.techs, me.civId, 'embassy') && s.diplomacyMode !== 'noAlliance';
   const canAlly = canTalk && hasTech(me.techs, me.civId, 'covenant') && !s.teamMode;
 
   // what happened to us last round

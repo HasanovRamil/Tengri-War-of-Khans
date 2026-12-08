@@ -691,6 +691,8 @@ static func _apply_inner(s: Dictionary, p: Dictionary, o: Dictionary, ev: Array)
 				return _fail(ev, p, "Bu oyunçuya təklif göndərmək olmaz")
 			if not p.get("met", []).has(to.id):
 				return _fail(ev, p, "Bu xalqla hələ qarşılaşmamısan")
+			if s.get("diplomacyMode") == "noAlliance":
+				return _fail(ev, p, "İttifaqsız modda təklif göndərmək olmur")
 			if not Data.has_tech(p.techs, p.civId, "embassy"):
 				return _fail(ev, p, 'Təklif göndərmək üçün "Elçilik" araşdırması lazımdır')
 			var treaty = o.get("treaty")
@@ -890,12 +892,13 @@ static func _apply_inner(s: Dictionary, p: Dictionary, o: Dictionary, ev: Array)
 				e.growthLost = lost
 			ev.append(e)
 		"research":
-			var fork = Data.locked_by(p.techs, p.civId, o.techId)
+			var mode = s.get("diplomacyMode", "")
+			var fork = Data.locked_by(p.techs, p.civId, o.techId, mode)
 			if fork != null:
 				return _fail(ev, p, 'Bu yol bağlanıb — seçimin: "{tech}"', {"tech": "@tech:" + fork})
-			if not Rules.available_techs(p).has(o.techId):
+			if not Rules.available_techs(p, mode).has(o.techId):
 				return _fail(ev, p, "Bu araşdırma açıq deyil")
-			var cost := Data.tech_cost(Data.all_techs[o.techId], Rules.cities_of(s, p.id).size(), p.civId, p.techs)
+			var cost := Data.tech_cost(Data.all_techs[o.techId], Rules.cities_of(s, p.id).size(), p.civId, p.techs, mode)
 			if p.resources.gold < cost:
 				return _fail(ev, p, "Qızıl çatmır")
 			p.resources.gold -= cost

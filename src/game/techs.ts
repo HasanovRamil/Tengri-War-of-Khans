@@ -1,5 +1,5 @@
 import { CIVS } from './civs';
-import type { BuildingType, CivId, UnitType } from './types';
+import type { BuildingType, CivId, DiplomacyMode, UnitType } from './types';
 import techsJson from '../../shared/techs.json';
 
 export type Branch = 'economy' | 'riding' | 'forest' | 'mining' | 'navy' | 'state';
@@ -42,10 +42,19 @@ const UNIQUE = techsJson.unique as Tech[];
 
 export const ALL_TECHS: Record<string, Tech> = Object.fromEntries([...COMMON, ...UNIQUE].map((t) => [t.id, t]));
 
-/** The research tree a civ sees: common techs with its unique ones swapped in. */
-export function techTreeFor(civId: CivId): Tech[] {
+/** Elçilik, Andlaşma, İttifaq ticarəti: open from the start in İttifaq mode, gone in İttifaqsız mode */
+export const ALLIANCE_TECHS = ['embassy', 'covenant', 'allianceTrade'];
+
+/** İttifaqsız mode: the alliance techs leave the tree and the intelligence branch grows from Törə */
+function commonFor(mode: DiplomacyMode | undefined): Tech[] {
+  if (mode !== 'noAlliance') return COMMON;
+  return COMMON.filter((t) => !ALLIANCE_TECHS.includes(t.id)).map((t) => (t.requires === 'embassy' ? { ...t, requires: 'tore' } : t));
+}
+
+/** The research tree a civ sees: common techs with its unique ones swapped in (and the diplomacy mode applied). */
+export function techTreeFor(civId: CivId, mode?: DiplomacyMode): Tech[] {
   const civ = CIVS[civId];
-  return COMMON.map((t) => {
+  return commonFor(mode).map((t) => {
     const requires = t.requires ? civTechId(civId, t.requires) : undefined;
     const requires2 = t.requires2 ? civTechId(civId, t.requires2) : undefined;
     const excludes = t.excludes ? civTechId(civId, t.excludes) : undefined;
@@ -56,17 +65,18 @@ export function techTreeFor(civId: CivId): Tech[] {
   });
 }
 
-/** Starting techs for a civ: its startTech + any common unit-only tech already unlocked on Turn 1. */
-export function startingTechs(civId: CivId): string[] {
+/** Starting techs for a civ: its startTech + any common unit-only tech already unlocked on Turn 1 (+ the alliance techs in İttifaq mode). */
+export function startingTechs(civId: CivId, mode?: DiplomacyMode): string[] {
   const civ = CIVS[civId];
   const startId = civTechId(civId, civ.startTech);
   const out: string[] = [startId];
+  if (mode === 'alliance') for (const id of ALLIANCE_TECHS) out.push(civTechId(civId, id));
   const startUnits = new Set<UnitType>(ALL_TECHS[startId]?.unlocksUnits ?? []);
   if (startId !== civ.startTech) {
     for (const u of ALL_TECHS[civ.startTech]?.unlocksUnits ?? []) startUnits.add(u);
   }
   if (startUnits.size === 0) return out;
-  for (const t of techTreeFor(civId)) {
+  for (const t of techTreeFor(civId, mode)) {
     if (t.unique) continue;
     if (!t.unlocksUnits?.length || t.unlocksBuildings?.length) continue;
     if (t.unlocksUnits.every((u) => startUnits.has(u)) && !out.includes(t.id)) {
@@ -77,8 +87,8 @@ export function startingTechs(civId: CivId): string[] {
 }
 
 /** How many techs a player has researched (the free starting techs do not count). */
-export function researchedCount(techs: string[], civId: CivId): number {
-  const free = new Set(startingTechs(civId));
+export function researchedCount(techs: string[], civId: CivId, mode?: DiplomacyMode): number {
+  const free = new Set(startingTechs(civId, mode));
   return techs.filter((t) => !free.has(t)).length;
 }
 
@@ -87,8 +97,8 @@ export function researchedCount(techs: string[], civId: CivId): number {
  * two techs already researched make the next one 1 gold dearer, and
  * Yazı / Mədrəsə give a discount.
  */
-export function techCost(tech: Tech, cityCount: number, civId: CivId, techs: string[]): number {
-  const base = (tech.costTier ?? tech.tier) * 2 + Math.max(0, cityCount - 1) + Math.floor(researchedCount(techs, civId) / 2);
+export function techCost(tech: Tech, cityCount: number, civId: CivId, techs: string[], mode?: DiplomacyMode): number {
+  const base = (tech.costTier ?? tech.tier) * 2 + Math.max(0, cityCount - 1) + Math.floor(researchedCount(techs, civId, mode) / 2);
   const discount = (techs.includes('writing') ? 0.1 : 0) + (techs.includes('madrasa') ? 0.15 : 0);
   const civMult = civId === 'maratha' && tech.id === 'mountaineering' ? 0.5 : doctrineTechMult(civId, tech);
   return Math.max(1, Math.round(base * (1 - discount) * civMult * (tech.costMult ?? 1)));
@@ -109,8 +119,8 @@ export function civTechId(civId: CivId, commonId: string): string {
 }
 
 /** The fork partner this civ has locked by its choice (undefined = still open) */
-export function lockedBy(techs: string[], civId: CivId, techId: string): string | undefined {
-  const t = techTreeFor(civId).find((x) => x.id === techId);
+export function lockedBy(techs: string[], civId: CivId, techId: string, mode?: DiplomacyMode): string | undefined {
+  const t = techTreeFor(civId, mode).find((x) => x.id === techId);
   return t?.excludes && techs.includes(t.excludes) ? t.excludes : undefined;
 }
 

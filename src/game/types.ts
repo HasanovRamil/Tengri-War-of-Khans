@@ -502,6 +502,13 @@ export interface WorldRelation {
   embassy: boolean;
 }
 
+/**
+ * simple — Elçilik and Andlaşma are researched as usual;
+ * alliance — Elçilik, Andlaşma and İttifaq ticarəti are open from the start;
+ * noAlliance — no offers at all (war only): the alliance techs leave the tree, Casuslar grows from Törə.
+ */
+export type DiplomacyMode = 'simple' | 'alliance' | 'noAlliance';
+
 export interface GameState {
   /** View-only diplomatic matrix for peoples this viewer has met. */
   worldRelations?: WorldRelation[];
@@ -529,6 +536,8 @@ export interface GameState {
   difficulty?: Difficulty;
   /** Online team mode: alliances are fixed by team for the whole game */
   teamMode?: boolean;
+  /** Diplomacy mode; missing = 'simple' (the tree as it is) */
+  diplomacyMode?: DiplomacyMode;
   diplomacy?: Diplomacy;
   /**
    * Who acts first, second… Drawn by lot (numbers 1…N) when the game starts and never changed;

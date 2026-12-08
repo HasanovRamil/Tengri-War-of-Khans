@@ -100,6 +100,8 @@ func _build() -> void:
 		I18n.t("{size} xəritə ({n}×{n}) · tur vaxtı: {time} · {ai} kompüter rəqib", {"size": I18n.t(sz.name), "n": sz.size, "time": Net.turn_time_label(int(st.turnSeconds)), "ai": st.aiCount}),
 		_name_of(Data.game.mapTypes, st.get("mapType", "pangea")) + " · " + (I18n.t("Qələbə: fəth") if st.get("winMode") == "conquest" else I18n.t("Qələbə: 🏆 {n} xal", {"n": st.get("scoreLimit", 5000)})),
 	]
+	var dm = st.get("diplomacyMode")
+	lines.append(I18n.t("Diplomatiya: {name}", {"name": I18n.t("İttifaq") if dm == "alliance" else (I18n.t("İttifaqsız") if dm == "noAlliance" else I18n.t("Sadə"))}))
 	if int(st.aiCount) > 0:
 		lines.append(I18n.t("Çətinlik: {name}", {"name": _name_of(Data.game.difficulties, st.get("difficulty", "normal"))}))
 	for t in lines:

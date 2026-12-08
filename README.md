@@ -18,6 +18,7 @@ npm run typecheck
 
 ## Oyun rejimləri
 
+- **Diplomatiya modu** (oyun quranda): **Sadə** — ağac olduğu kimi; **İttifaq** — Elçilik, Andlaşma və İttifaq ticarəti əvvəldən açıq; **İttifaqsız** — təklif yoxdur, yalnız müharibə, Elçilik və ittifaq ağacdan çıxır, Casuslar Törədən açılır
 - **Kompüterə qarşı**
 - **Bir telefonda (hotseat):** 2-8 oyunçu bir telefonda; hər oyunçu öz növbəsində telefonu götürür, ancaq öz dumanını və öz tur nəticəsini görür
 - **Online:** öz serverində (bax [`server/`](server/README.md)) — oyun yarat, 6 rəqəmli kodu dostlarına göndər, tur vaxtı (1 dəq … 24 saat, limitsiz), turu server həll edir, hər kəs ancaq gördüyünü alır
@@ -33,7 +34,7 @@ npm run typecheck
 - **Kəndlər:** boş kəndə əsgər apar, növbəti tur "Tut" bas (Hunlar gəldiyi turda tutur)
 - **Limitlər:** hər şəhər `səviyyə + 1` kəndli və ayrıca `səviyyə + 1` əsgər yeri verir (bütün şəhərlər toplanır). Kəndli binalardan az olur, hansı binada işləyəcəyini sən seçirsən. Kral və sərkərdələr sayılmır
 - **Resurslar:** 🍖 ət, 🪵 taxta, 🪨 daş, 🪙 qızıl. Heyvan və meyvə öz-özünə heç nə vermir: öz ərazində bina tikirsən (ovçu daxması, meyvə bağı, tarla, odunçu, daş ocağı, qızıl mədəni, balıqçılıq) və binaya **kəndli göndərirsən**. Kəndlisiz bina qazanc vermir. Kəndlilər bütün imperiyanın ortaq hovuzudur: şəhərdə hazırlanır və istənilən boş kəndli öz torpağındakı istənilən binaya göndərilə bilər. Tarla 2 turda yetişir
-- **Araşdırma** qızılla: 6 qol (Torpaq, At, Meşə, Dağ, Dəniz, Dövlət), 63 araşdırma, hökmdarın ətrafında dairəvi ağac. Dağa çıxmaq Dağçılıq tələb edir; limanlar 3 səviyyəli, gəmilər böyüdülür; Kəşfiyyat qolu (Casuslar → Xəfiyyə → Böyük xəritə → Casus şəbəkəsi) düşməni göstərir. Qiymət: səviyyə × 2 + (şəhər − 1) + hər 2 araşdırmaya +1; Yazı və Mədrəsə ucuzlaşdırır
+- **Araşdırma** qızılla: 6 qol (Torpaq, At, Meşə, Dağ, Dəniz, Dövlət), 62 araşdırma, hökmdarın ətrafında dairəvi ağac. Dağa çıxmaq Dağçılıq tələb edir, dağa yol çəkmək olmur; limanlar 3 səviyyəli, gəmilər böyüdülür; Kəşfiyyat qolu (Casuslar → Xəfiyyə → Böyük xəritə → Casus şəbəkəsi) düşməni göstərir. Qiymət: səviyyə × 2 + (şəhər − 1) + hər 2 araşdırmaya +1; Yazı və Mədrəsə ucuzlaşdırır
 - **Bina səviyyələri:** hər iqtisadi bina 3 səviyyəlidir; araşdırma səviyyəni açır, hər binanı ayrıca resursla yüksəldirsən (tarla 2→3→5 ət, qızıl mədəni 3→4→6 qızıl...) Hər səviyyənin öz görünüşü var (ulduz yoxdur): tarla → hasar + ot tayası → böyük sahə + yel dəyirmanı; bağ → meyvə ağacı → hasarlı bağ + anbar; ovçu → dəri qurutma → gözətçi qülləsi + ov iti; odunçu → odun yığını → mişar tövləsi; daş ocağı → bloklar → kran; qızıl mədəni → vaqon → şaxta qülləsi; balıqçılıq → tor → liman daxması + 2 qayıq
 - **Şəkillər:** 20 hökmdarın rəsm portreti və xəritədə bina/heyvan şəkilləri (`assets/portraits`, `assets/map`); şəkli olmayanlar vektorla çəkilir
 - **Hesab silmə** tətbiqdə və serverin `/delete-account` səhifəsində, məxfilik siyasəti `/privacy`-də

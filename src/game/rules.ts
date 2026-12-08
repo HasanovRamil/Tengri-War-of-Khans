@@ -9,6 +9,7 @@ import type {
   Player,
   Resources,
   Tile,
+  DiplomacyMode,
   Unit,
   UnitStats,
   UnitType,
@@ -294,13 +295,12 @@ export function visibleTiles(s: GameState, pid: string, withIntel = true): Set<n
   for (const id of [pid, ...allies(s, pid)]) {
     const me = s.players.find((p) => p.id === id);
     const extra = me?.techs.includes('courier') ? 1 : 0;
-    // Gözətçi qülləsi: units on a mountain see one tile farther; Şah yolu: units on a road too
-    const tower = me && hasTech(me.techs, me.civId, 'watchtower') ? 1 : 0;
+    // Şah yolu: units on a road see one tile farther
     const royal = me?.techs.includes('royalRoad') ? 1 : 0;
     for (const u of unitsOf(s, id)) {
       const ut = tileAt(s, u.x, u.y);
       const navy = me?.civId === 'england' && unitStats(s, u).naval ? 1 : 0; // İngiltərə: ships see farther
-      reveal(u.x, u.y, (ut?.terrain === 'mountain' ? 2 + tower : 1) + extra + (ut?.road ? royal : 0) + navy);
+      reveal(u.x, u.y, (ut?.terrain === 'mountain' ? 2 : 1) + extra + (ut?.road ? royal : 0) + navy);
     }
     for (const c of citiesOf(s, id)) reveal(c.x, c.y, (c.level >= 3 ? 3 : 2) + extra);
     if (me && withIntel) for (const i of intelSight(s, me)) vis.add(i);
@@ -626,8 +626,8 @@ export function buildableHere(s: GameState, p: Player, t: Tile): BuildingType[] 
     if (unlocked.has('walls') && !c.walls) out.push('walls');
     return out;
   }
-  // roads on mountains come with Dağ keçidi (no Yol needed); elsewhere with Yol
-  if (isLand(t) && !t.road && (t.terrain === 'mountain' ? hasTech(p.techs, p.civId, 'mountainPass') : unlocked.has('road'))) out.push('road');
+  // roads with Yol; never on mountains (like Polytopia)
+  if (isLand(t) && !t.road && t.terrain !== 'mountain' && unlocked.has('road')) out.push('road');
   // Körpü: a road over one tile of shallow water with land on both opposite sides (straight or diagonal)
   if (t.terrain === 'water' && !t.road && !t.building && unlocked.has('road') && hasTech(p.techs, p.civId, 'bridge') && bridgeSpan(s, t)) out.push('road');
   if (t.building) return out;
@@ -646,8 +646,8 @@ export function buildableHere(s: GameState, p: Player, t: Tile): BuildingType[] 
   return out;
 }
 
-export function availableTechs(p: Player): string[] {
-  return techTreeFor(p.civId)
+export function availableTechs(p: Player, mode?: DiplomacyMode): string[] {
+  return techTreeFor(p.civId, mode)
     .filter((t) => !p.techs.includes(t.id))
     .filter((t) => !t.requires || p.techs.includes(t.requires) || hasTech(p.techs, p.civId, t.requires))
     .filter((t) => !t.requires2 || hasTech(p.techs, p.civId, t.requires2))
@@ -946,12 +946,9 @@ function defenseBonus(s: GameState, d: Unit, attacker: Unit): number {
   return Math.max(b, 0.5);
 }
 
-/** Mountain defence: ×1.5, ×1.75 with Gözətçi qülləsi. Maratha hold hills best: ×1.75, ×2 with the tower. */
+/** Mountain defence: ×1.5. Maratha hold hills best: ×1.75. */
 export function mountainDefense(s: GameState, owner: string): number {
-  const p = player(s, owner);
-  const tower = hasTech(p.techs, p.civId, 'watchtower');
-  if (p.civId === 'maratha') return tower ? 2 : 1.75;
-  return tower ? 1.75 : 1.5;
+  return player(s, owner).civId === 'maratha' ? 1.75 : 1.5;
 }
 
 /**

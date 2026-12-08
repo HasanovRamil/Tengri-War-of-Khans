@@ -25,6 +25,7 @@ var picked: Array = ["europeanHuns"]
 var ruler_pick := {} ## civ -> 0..2
 var humans := 2 ## online: people in the game
 var team_size := 0 ## online: people per alliance, 0 = everyone for themselves
+var dip_mode := "simple" ## diplomacy: "simple" / "alliance" (Elçilik, Andlaşma open) / "noAlliance" (war only)
 var turn_seconds := 180
 var visibility := "public" ## online: "public" = in the open lobby, "private" = join by code only
 var busy := false
@@ -101,6 +102,7 @@ func _load_room() -> void:
 	rivals = int(st.get("aiCount", 0))
 	humans = int(st.get("maxHumans", humans))
 	team_size = int(st.get("teamSize", 0)) if st.get("teamSize") != null else 0
+	dip_mode = String(st.get("diplomacyMode", "simple")) if st.get("diplomacyMode") != null else "simple"
 	turn_seconds = int(st.get("turnSeconds", turn_seconds))
 	visibility = String(st.get("visibility", visibility))
 	for x in room.get("seats", []):
@@ -273,7 +275,10 @@ func _settings() -> void:
 		_pills(Data.game.scoreLimits.map(func(n): return [n, str(n)]), score_limit, func(n): score_limit = n)
 	for wm in Data.game.winModes:
 		if wm.id == win_mode:
-			_note(I18n.t(wm.text) + ". " + I18n.t("Müttəfiqlər birlikdə qalib gəlir."))
+			_note(I18n.t(wm.text) + (". " + I18n.t("Müttəfiqlər birlikdə qalib gəlir.") if dip_mode != "noAlliance" else "."))
+	_section(I18n.t("Diplomatiya modu"))
+	_pills([["simple", I18n.t("Sadə")], ["alliance", I18n.t("İttifaq")], ["noAlliance", I18n.t("İttifaqsız")]], dip_mode, func(id): dip_mode = id)
+	_note(_dip_note(dip_mode))
 	if mode == "create" or mode == "room":
 		_online_settings()
 	_section(I18n.t("Rəqiblər") if mode == "ai" else I18n.t("Kompüter rəqiblər"))
@@ -634,7 +639,12 @@ func _online_settings() -> void:
 	_pills(nums, humans, func(n):
 		humans = n
 		rivals = mini(rivals, _max_ai()))
-	_section(I18n.t("İttifaq modu"))
+	_section(I18n.t("Komandalar"))
+	if dip_mode == "noAlliance":
+		_note(I18n.t("İttifaqsız modda komanda olmur: hər kəs özü üçün oynayır."))
+		_section(I18n.t("Tur vaxtı"))
+		_pills(Net.TURN_TIMES.map(func(t): return [t[0], I18n.t(t[1])]), turn_seconds, func(n): turn_seconds = n)
+		return
 	var f := HFlowContainer.new()
 	f.add_theme_constant_override("h_separation", 8)
 	f.add_theme_constant_override("v_separation", 8)
@@ -658,9 +668,23 @@ func _online_settings() -> void:
 	_pills(Net.TURN_TIMES.map(func(t): return [t[0], I18n.t(t[1])]), turn_seconds, func(n): turn_seconds = n)
 
 
-## an alliance size works if it fits the players, and one single alliance needs computer rivals
+static func _dip_note(id: String) -> String:
+	match id:
+		"alliance":
+			return I18n.t("Elçilik, Andlaşma və İttifaq ticarəti əvvəldən açıqdır. Casusluq adi qaydada araşdırılır.")
+		"noAlliance":
+			return I18n.t("Elçilik və ittifaq yoxdur, təklif göndərmək olmur: yalnız müharibə. Casusluq Törədən açılır.")
+	return I18n.t("Araşdırma ağacı olduğu kimi: Elçilik və Andlaşma araşdırılır.")
+
+
+## the mode to send: "simple" is the default and is not sent
+func _dip_value():
+	return dip_mode if dip_mode == "alliance" or dip_mode == "noAlliance" else null
+
+
+## an alliance size works if it fits the players, and one single alliance needs computer rivals (none in İttifaqsız mode)
 func _team_ok(n: int) -> bool:
-	return n >= 2 and n <= humans and (ceili(float(humans) / n) > 1 or rivals > 0)
+	return dip_mode != "noAlliance" and n >= 2 and n <= humans and (ceili(float(humans) / n) > 1 or rivals > 0)
 
 
 func _start_online() -> void:
@@ -673,7 +697,7 @@ func _start_online() -> void:
 			"civId": sel, "ruler": _ruler(sel), "sizeId": size_id, "aiCount": rivals, "maxHumans": humans,
 			"turnSeconds": turn_seconds, "mapType": map_type, "winMode": win_mode, "scoreLimit": score_limit,
 			"difficulty": difficulty, "teamSize": team_size if _team_ok(team_size) else null,
-			"visibility": visibility,
+			"visibility": visibility, "diplomacyMode": _dip_value(),
 		})
 	else:
 		r = await Net.call_api("POST", "/api/games/join", {"code": join_code, "civId": sel, "ruler": _ruler(sel)})
@@ -694,6 +718,7 @@ func _save_room() -> void:
 		"sizeId": size_id, "aiCount": rivals, "maxHumans": humans, "turnSeconds": turn_seconds, "mapType": map_type,
 		"winMode": win_mode, "scoreLimit": score_limit, "difficulty": difficulty,
 		"teamSize": team_size if _team_ok(team_size) else null, "visibility": visibility,
+		"diplomacyMode": dip_mode,
 	})
 	busy = false
 	if not is_inside_tree():
@@ -744,6 +769,7 @@ func _start() -> void:
 		"winMode": win_mode,
 		"scoreLimit": score_limit,
 		"difficulty": difficulty,
+		"diplomacyMode": dip_mode,
 		"players": players,
 	}, mode)
 
