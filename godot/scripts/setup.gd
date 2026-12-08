@@ -128,13 +128,30 @@ func _ruler(id: String) -> int:
 
 func _on_store_changed() -> void:
 	if is_inside_tree() and not busy:
-		_build()
+		_rebuild_keep_scroll()
+
+
+## Redraw in place: keep the page where the player scrolled it
+func _rebuild_keep_scroll() -> void:
+	var psc := find_child("PageScroll", true, false) as ScrollContainer
+	var y := psc.scroll_vertical if psc != null else 0
+	_build()
+	if y > 0:
+		_restore_scroll(y)
+
+
+func _restore_scroll(y: int) -> void:
+	# after the new page has its size, or the scroll range would clamp y to 0
+	await get_tree().process_frame
+	var psc := find_child("PageScroll", true, false) as ScrollContainer
+	if psc != null:
+		psc.scroll_vertical = y
 
 
 func _on_store_message(t: String) -> void:
 	error = t
 	if is_inside_tree():
-		_build()
+		_rebuild_keep_scroll()
 
 
 func _build() -> void:
@@ -192,6 +209,7 @@ func _build_frame(title_text: String) -> void:
 	tl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	head.add_child(tl)
 	var sc := ScrollContainer.new()
+	sc.name = "PageScroll"
 	sc.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	# Smooth vertical touch scrolling on Android/iOS even when starting drag over a button
