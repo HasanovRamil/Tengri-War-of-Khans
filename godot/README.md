@@ -178,6 +178,17 @@ Since 2026-11-25 Windows gets the Godot game; the old Electron app (`desktop/`) 
   A pack can only replace files: when the engine version, `project.godot` or the `class_name` list changes,
   the build's `base` changes and the game offers the new installer ("Yüklə") instead.
   Local test: `TENGRI_UPDATE_TEST=1 TENGRI_UPDATE_BASE=http://127.0.0.1:8811` with a `build.json` in `godot/`.
+
+## macOS
+
+- Every push exports `Tengri-macOS.zip` (preset "macOS": universal .app for Apple Silicon and Intel, macOS 10.13+/11+).
+  It is **ad-hoc signed** by Godot's built-in signer (Apple Silicon refuses unsigned apps) but **not notarized**
+  (that needs a paid Apple Developer account, $99/year). So the first start needs: right-click → **Open**, or, on
+  macOS 15+, System Settings → Privacy & Security → **Open Anyway**.
+- The zip is over GitHub's 100 MB file limit, so `main` builds upload it to the release **`mac-latest`** instead of
+  `godot-dist`; **`…/ramilisaugur/mac`** redirects there. Installed Macs update from the same packs as Windows;
+  when the `base` changes, "Yüklə" opens the new zip (`version.json` → `mac`).
+- Payment on a Mac is the itch.io flow, the same as Windows.
 - **PC screen (`scripts/layout.gd`, autoload `Layout`):** wide windows use a 1280×800 base size (readable text),
   menus are a centred column, the window opens at 1280×800 and remembers its size and place.
   "Bir telefonda" reads "Bir kompüterdə" on a PC.
