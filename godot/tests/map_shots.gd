@@ -1,7 +1,7 @@
 extends Node
 ## The map close up, as on the phone (Teymurilər, a nation with its own faces and town pictures):
 ## xvfb-run -a godot --path godot --rendering-driver opengl3 res://tests/map_shots.tscn
-const OUT := "/tmp/godot_map/"
+var OUT := _tmp_dir("godot_map")
 var g: Node
 
 
@@ -87,3 +87,9 @@ func _shot(name: String) -> void:
 	await RenderingServer.frame_post_draw
 	get_viewport().get_texture().get_image().save_png(OUT + name + ".png")
 	print("shot ", name)
+
+
+## Where screenshots go: /tmp/<name>/ (CI uploads those), the user temp folder on Windows
+static func _tmp_dir(name: String) -> String:
+	var root := OS.get_environment("TEMP") if OS.get_name() == "Windows" else "/tmp"
+	return root.replace("\\", "/").path_join(name) + "/"

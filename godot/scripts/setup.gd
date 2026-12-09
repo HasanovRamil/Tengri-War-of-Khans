@@ -200,10 +200,9 @@ func _build_frame(title_text: String) -> void:
 	v.add_theme_constant_override("separation", 10)
 	m.add_child(v)
 	var head := HBoxContainer.new()
+	head.add_theme_constant_override("separation", 14)
 	v.add_child(head)
-	var back := UiKit.button("‹", _back)
-	back.custom_minimum_size = Vector2(64, 64)
-	head.add_child(back)
+	head.add_child(UiKit.back_button(_back, 56.0))
 	var tl := UiKit.title(title_text, 36)
 	tl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	tl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -256,7 +255,7 @@ func _pills(items: Array, current, cb: Callable) -> void:
 	f.add_theme_constant_override("v_separation", 8)
 	f.mouse_filter = Control.MOUSE_FILTER_PASS
 	for it in items:
-		var b := UiKit.button(it[1], func(): cb.call(it[0]); _build(), "main" if it[0] == current else "second")
+		var b := UiKit.button(it[1], func(): cb.call(it[0]); _build(), "tab_on" if it[0] == current else "second")
 		b.custom_minimum_size = Vector2(76, 52)
 		b.mouse_filter = Control.MOUSE_FILTER_PASS
 		f.add_child(b)
@@ -374,7 +373,7 @@ func _states() -> void:
 		var lbl: String = names[i] + ("\n" + title if title != "" else "")
 		if not mine:
 			lbl = "🔒 " + names[i] + "\n" + Store.price_text(Store.parse(Store.product_id("king", sel, str(i + 1))))
-		var b := UiKit.button(lbl, func(): ruler_pick[sel] = i; _build(), "main" if i == _ruler(sel) else "second")
+		var b := UiKit.button(lbl, func(): ruler_pick[sel] = i; _build(), "tab_on" if i == _ruler(sel) else "second")
 		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		b.clip_text = true
 		row.add_child(b)
@@ -399,7 +398,15 @@ func _states() -> void:
 			var pp: Dictionary = p
 			var why: String = Store.buy_blocker(pp)
 			var what: String = I18n.t("{civ} – 3 hökmdar (Sv 1, 2, 3) −25%", {"civ": I18n.civ_name(sel)}) if pp.levels.size() == 3 else (I18n.t("{civ} – 2 hökmdar (Sv 2, 3) −25%", {"civ": I18n.civ_name(sel)}) if pp.levels.size() == 2 else I18n.t("{n}-ci hökmdar", {"n": pp.levels[0]}))
-			shop.add_child(UiKit.button("🛒 %s · %s" % [what, Store.price_text(pp)], func(): Store.buy(pp), "main" if pp.levels.size() > 1 else "second", why == ""))
+			# the pack is lit (not gold: gold is the start button); long offers wrap instead of
+			# widening the panel past the edge of a phone screen
+			var sb := UiKit.button("🛒 %s · %s" % [what, Store.price_text(pp)], func(): Store.buy(pp), "tab_on" if pp.levels.size() > 1 else "second", why == "")
+			sb.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+			sb.custom_minimum_size = Vector2(160, 52)
+			sb.add_theme_font_size_override("font_size", 18)
+			if pp.levels.size() > 1:
+				sb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+			shop.add_child(sb)
 	_bottom.add_child(box)
 	var ok := (mode != "hotseat" or picked.size() >= 2) and not busy
 	# every human player must sit with a ruler they own
@@ -669,7 +676,7 @@ func _online_settings() -> void:
 	f.mouse_filter = Control.MOUSE_FILTER_PASS
 	var cur := team_size if _team_ok(team_size) else 0
 	for n in [0, 2, 3, 4]:
-		var b := UiKit.button(I18n.t("{n} nəfərlik", {"n": n}) if n else I18n.t("Yox"), func(): team_size = n; _build(), "main" if n == cur else "second", n == 0 or _team_ok(n))
+		var b := UiKit.button(I18n.t("{n} nəfərlik", {"n": n}) if n else I18n.t("Yox"), func(): team_size = n; _build(), "tab_on" if n == cur else "second", n == 0 or _team_ok(n))
 		b.custom_minimum_size = Vector2(64, 56)
 		b.mouse_filter = Control.MOUSE_FILTER_PASS
 		f.add_child(b)

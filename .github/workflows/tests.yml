@@ -110,6 +110,10 @@ jobs:
           done
           echo "Running game_shots in 1280x800 landscape"
           SHOT_W=1280 SHOT_H=800 timeout 240 xvfb-run -a $GODOT --path godot --rendering-driver opengl3 res://tests/game_shots.tscn
+          echo "Running tap_through (a tap on a town button must not reach the map)"
+          timeout 240 xvfb-run -a $GODOT --path godot --rendering-driver opengl3 res://tests/tap_through.tscn
+          echo "Running soak_play (4 games played like a restless person; fails on any script error)"
+          SOAK_ROUNDS=10 timeout 600 xvfb-run -a $GODOT --path godot --rendering-driver opengl3 res://tests/soak_play.tscn
 
       - name: Upload Godot visual review screenshots
         if: always()

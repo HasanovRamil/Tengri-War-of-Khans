@@ -5,7 +5,7 @@ extends Node
 ## Two people: A signs up through the account screen, B through Net. A creates a game (setup screen),
 ## B joins with the code, A starts it in the waiting room, both send orders, the round is played
 ## and A's screen shows the replay and round 2. Then "↶" after "Göndər" takes the orders back.
-const OUT := "/tmp/godot_online/"
+var OUT := _tmp_dir("godot_online")
 
 var fails := 0
 
@@ -239,3 +239,9 @@ func _shot(name: String) -> void:
 	await RenderingServer.frame_post_draw
 	get_viewport().get_texture().get_image().save_png(OUT + name + ".png")
 	print("shot ", name)
+
+
+## Where screenshots go: /tmp/<name>/ (CI uploads those), the user temp folder on Windows
+static func _tmp_dir(name: String) -> String:
+	var root := OS.get_environment("TEMP") if OS.get_name() == "Windows" else "/tmp"
+	return root.replace("\\", "/").path_join(name) + "/"

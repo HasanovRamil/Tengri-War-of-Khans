@@ -69,5 +69,5 @@ func _hash_state(state: Dictionary) -> String:
 
 
 func _dump(s: Dictionary, g: int, r: int) -> void:
-	var f := FileAccess.open("/tmp/godot_conf_%d_%d.json" % [g, r], FileAccess.WRITE)
+	var f := FileAccess.open((OS.get_environment("TEMP").replace("\\", "/") if OS.get_name() == "Windows" else "/tmp").path_join("godot_conf_%d_%d.json" % [g, r]), FileAccess.WRITE)
 	f.store_string(Canon.text(s))

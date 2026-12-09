@@ -1,7 +1,7 @@
 extends Node
 ## Plays the real game screen through its own panel and buttons and saves screenshots:
 ## xvfb-run -a godot --path godot --rendering-driver opengl3 res://tests/game_shots.tscn
-var OUT := "/tmp/godot_game/"
+var OUT := _tmp_dir("godot_game")
 var g: Node
 
 
@@ -10,7 +10,7 @@ func _ready() -> void:
 	var shot_h := OS.get_environment("SHOT_H")
 	var wide := shot_w != "" and shot_h != ""
 	if wide:
-		OUT = "/tmp/godot_game_wide/"
+		OUT = _tmp_dir("godot_game_wide")
 		get_window().size = Vector2i(int(shot_w), int(shot_h))
 	else:
 		get_window().size = Vector2i(540, 1170)
@@ -154,3 +154,9 @@ func _find_tabs(node: Node) -> TabContainer:
 		if found != null:
 			return found
 	return null
+
+
+## Where screenshots go: /tmp/<name>/ (CI uploads those), the user temp folder on Windows
+static func _tmp_dir(name: String) -> String:
+	var root := OS.get_environment("TEMP") if OS.get_name() == "Windows" else "/tmp"
+	return root.replace("\\", "/").path_join(name) + "/"

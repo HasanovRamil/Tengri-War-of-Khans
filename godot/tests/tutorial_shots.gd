@@ -1,7 +1,7 @@
 extends Node
 ## The lesson, played through like a person: xvfb-run -a godot --path godot --rendering-driver opengl3 res://tests/tutorial_shots.tscn
 ## Home → "Təlim" → the draw → each step done the way the card asks; screenshots to /tmp/godot_tutorial.
-const OUT := "/tmp/godot_tutorial/"
+var OUT := _tmp_dir("godot_tutorial")
 var fails := 0
 
 
@@ -104,19 +104,41 @@ func _run() -> void:
 	await _frames(3)
 	check(_tut(g) == null, "the guided lesson closes")
 
-	# The reference academy is a separate screen and can be opened without entering a game.
+	# "Təlim" from the home screen: only the guided game on the way in, no list of the guide's chapters
+	g.queue_free()
+	await _frames(2)
 	var academy = load("res://scenes/academy.tscn").instantiate()
 	get_tree().root.add_child(academy)
 	await _frames(4)
-	check(academy is AcademyScreen, "the lesson library opens")
+	check(academy is AcademyScreen, "the Təlim screen opens")
+	var shown := _all_texts(academy)
+	var listed := 0
+	for lesson in AcademyScreen.LESSONS:
+		var chapter: String = I18n.t(lesson[0]).split(" — ")[0]
+		for txt in shown:
+			if chapter in txt:
+				listed += 1
+	check(listed == 0, "no guide chapters on the way in (%d shown)" % listed)
+	check(I18n.t("Başlayaq!") in shown, "the start card has Başlayaq!")
+	await _shot("10_academy")
+	# the guide is read chapter by chapter
 	academy._selected = 0
 	academy._build()
 	await _frames(3)
-	check(academy.get_child_count() > 0, "a lesson detail can be displayed")
-	await _shot("10_academy")
+	check(I18n.t("Növbəti") in _all_texts(academy), "a guide chapter can be read")
+	await _shot("11_guide")
 	academy.queue_free()
 	print("DONE fails=%d" % fails)
 	get_tree().quit(1 if fails else 0)
+
+
+func _all_texts(n: Node) -> Array:
+	var out := []
+	for c in n.get_children():
+		if c is Label or c is Button:
+			out.append(c.text)
+		out.append_array(_all_texts(c))
+	return out
 
 
 func _frames(n: int) -> void:
@@ -127,3 +149,9 @@ func _frames(n: int) -> void:
 func _shot(name: String) -> void:
 	await RenderingServer.frame_post_draw
 	get_viewport().get_texture().get_image().save_png(OUT + name + ".png")
+
+
+## Where screenshots go: /tmp/<name>/ (CI uploads those), the user temp folder on Windows
+static func _tmp_dir(name: String) -> String:
+	var root := OS.get_environment("TEMP") if OS.get_name() == "Windows" else "/tmp"
+	return root.replace("\\", "/").path_join(name) + "/"

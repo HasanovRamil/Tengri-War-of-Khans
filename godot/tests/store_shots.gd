@@ -1,7 +1,7 @@
 extends Node
 ## Desktop + portrait smoke test for the khans store.
 ## xvfb-run -a godot --path godot --rendering-driver opengl3 res://tests/store_shots.tscn
-const OUT := "/tmp/godot_store/"
+var OUT := _tmp_dir("godot_store")
 
 
 func _ready() -> void:
@@ -87,3 +87,9 @@ func _shot(name: String) -> void:
 func _fail(reason: String) -> void:
 	push_error("STORE_SMOKE_FAILED: " + reason)
 	get_tree().quit(1)
+
+
+## Where screenshots go: /tmp/<name>/ (CI uploads those), the user temp folder on Windows
+static func _tmp_dir(name: String) -> String:
+	var root := OS.get_environment("TEMP") if OS.get_name() == "Windows" else "/tmp"
+	return root.replace("\\", "/").path_join(name) + "/"

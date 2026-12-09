@@ -114,6 +114,40 @@ func _stat_card(value: String, caption: String, symbol: String, accent: Color = 
 	return p
 
 
+## The record on a phone: one panel, five columns (icon, number, caption) split by thin lines
+func _stat_strip(items: Array) -> PanelContainer:
+	var p := _panel(UiKit.PANEL, Color(0.4, 0.45, 0.65, 0.45), 15)
+	p.name = "OnlineStatsSection"
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 0)
+	p.add_child(row)
+	for i in items.size():
+		if i > 0:
+			var line := ColorRect.new()
+			line.color = Color(UiKit.LINE, 0.25)
+			line.custom_minimum_size = Vector2(1, 0)
+			row.add_child(line)
+		var it: Array = items[i]
+		var v := VBoxContainer.new()
+		v.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		v.alignment = BoxContainer.ALIGNMENT_CENTER
+		v.add_theme_constant_override("separation", 2)
+		row.add_child(v)
+		var ico := UiKit.title(it[2], 24, it[3])
+		ico.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		v.add_child(ico)
+		var val := UiKit.label(it[0], 28, UiKit.TEXT, true)
+		val.autowrap_mode = TextServer.AUTOWRAP_OFF
+		val.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		v.add_child(val)
+		var cap := UiKit.label(I18n.t(it[1]), 13, UiKit.DIM)
+		cap.autowrap_mode = TextServer.AUTOWRAP_OFF
+		cap.clip_text = true
+		cap.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		v.add_child(cap)
+	return p
+
+
 func _build() -> void:
 	var parts := UiKit.nav_page(self, "profile", I18n.t("Profil"), func(): App.go(return_to_scene))
 	_body = parts[0]
@@ -194,7 +228,12 @@ func _build_content() -> void:
 	stats_grid.add_child(_stat_card(str(playing), "Davam edən", "⌛", UiKit.TURQ))
 	stats_grid.add_child(_stat_card(str(friends), "Dost", "👥"))
 	stats_grid.add_child(_stat_card("%d%%" % win_rate, "Qələbə faizi", "❦", UiKit.GOLD, true))
-	_body.add_child(stats_grid)
+	if _wide:
+		_body.add_child(stats_grid)
+	else:
+		# a phone: the five numbers in one strip (a 2-column grid left the fifth card on its own)
+		stats_grid.free()
+		_body.add_child(_stat_strip([[str(played), "Bitən oyun", "⚔", UiKit.GOLD], [str(won), "Qələbə", "🏆", UiKit.GOLD], [str(playing), "Davam edən", "⌛", UiKit.TURQ], [str(friends), "Dost", "👥", UiKit.GOLD], ["%d%%" % win_rate, "Qələbə faizi", "❦", UiKit.GOLD]]))
 
 	# The ruler collection (opens the store)
 	var collection := _panel(Color("151d35"), UiKit.LINE, 17)
@@ -261,7 +300,7 @@ func _build_content() -> void:
 	langs.add_theme_constant_override("v_separation", 8)
 	lv.add_child(langs)
 	for lang in App.LANGS:
-		var b := UiKit.button(lang[1], func(): App.set_lang(lang[0]); _build(), "main" if I18n.lang == lang[0] else "second")
+		var b := UiKit.button(lang[1], func(): App.set_lang(lang[0]); _build(), "tab_on" if I18n.lang == lang[0] else "second")
 		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		b.custom_minimum_size.y = 52
 		b.add_theme_font_size_override("font_size", 19)
