@@ -3,7 +3,12 @@
 // had not moved" and "we sent a villager to the captured village, it did not go".
 // For many AI games, every round: p0's orders are previewed, then the round is resolved with ONLY p0's
 // orders, and the two boards are compared (units alive / hp / place, worked buildings, city owners).
+// It also counts "lost orders": orders that work in the preview but fail in the round (there is no rival
+// to blame, so there must be no reason). Goal: 0.
 // Usage: npx tsx scripts/preview-vs-round.ts [games=30]
+//   V=n EV=1   print the first n differing rounds (EV=1: with the round's events)
+//   ONLY=text  only differences whose line contains text;  FOE=1: only other players' units
+//   WHY=text N=n  print the orders and events of the first n rounds that lost an order failing with text
 import { planAI } from '../src/game/ai';
 import { CIV_LIST } from '../src/game/civs';
 import { MAP_TYPES, newGame } from '../src/game/mapgen';
@@ -55,6 +60,9 @@ function diff(before: GameState, pre: GameState, real: GameState, me: string): s
 }
 
 const kinds: Record<string, number> = {};
+const lostWhy: Record<string, number> = {};
+let lost = 0;
+let shown = 0;
 let rounds = 0;
 let bad = 0;
 for (let g = 1; g <= GAMES; g++) {
@@ -67,8 +75,23 @@ for (let g = 1; g <= GAMES; g++) {
     const me = s.players[0].id;
     if (s.players[0].alive && orders[me].length) {
       rounds++;
-      const pre = planPreview(s, me, orders[me]).state;
+      const pv = planPreview(s, me, orders[me]);
+      const pre = pv.state;
       const real = resolveRound(s, { [me]: orders[me] });
+      // orders that work in the preview but fail in the real round (no rival acted, so no reason)
+      const preFails = pv.failed.length;
+      const realFails = real.lastEvents.filter((e) => e.kind === 'fail' && e.playerId === me);
+      if (realFails.length > preFails) {
+        lost += realFails.length - preFails;
+        for (const e of realFails) if (e.kind === 'fail') lostWhy[e.text] = (lostWhy[e.text] ?? 0) + 1;
+        const why = process.env.WHY;
+        if (why && realFails.some((e) => e.kind === 'fail' && e.text.includes(why)) && shown++ < Number(process.env.N ?? 3)) {
+          console.log(`
+== WHY game ${g} round ${s.round}`);
+          orders[me].forEach((o, i) => console.log(`  ${i}${pv.failed.includes(i) ? ' (preview fail)' : ''} ` + JSON.stringify(o)));
+          for (const e of real.lastEvents) if (e.kind !== 'movementBoundary' && 'playerId' in e && e.playerId === me && !['research', 'build', 'trainVillager', 'assign', 'upgrade', 'grow', 'income'].includes(e.kind)) console.log('    ev ' + JSON.stringify(e));
+        }
+      }
       // the round itself grows, pays and heals: compare the preview with the board before endOfRound
       // effects by looking only at what the orders decide (see diff)
       // hp is left out: the end of the round heals units, the preview does not
@@ -90,5 +113,6 @@ for (let g = 1; g <= GAMES; g++) {
     s = resolveRound(s, orders);
   }
 }
-console.log(`${rounds} rounds compared, ${bad} with a difference`);
+console.log(`${rounds} rounds compared, ${bad} with a difference, ${lost} orders lost (fail in the round, not in the preview)`);
+for (const [k, n] of Object.entries(lostWhy).sort((a, b) => b[1] - a[1]).slice(0, 12)) console.log('   fail ' + String(n).padStart(5), k);
 for (const [k, n] of Object.entries(kinds).sort((a, b) => b[1] - a[1]).slice(0, 25)) console.log(String(n).padStart(5), k);

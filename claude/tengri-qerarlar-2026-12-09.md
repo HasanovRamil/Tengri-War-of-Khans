@@ -38,3 +38,19 @@ Yeni şəkil çəkilmədən bütün menyu ekranları eyni dizayn qaydasına sal�
 - **Nəticə:** planda öldürülüb real turda sağ qalan halların sayı 68-dən 28-ə düşdü. Qalanlarının demək olar hamısında hədəf həqiqətən qaçıb.
 - **Kəndli (ikinci şikayət):** tutulan kəndə eyni turda kəndli göndərmək köhnə kodda işləmirdi ("Burada kəndli işləyə bilməz"). #95 (1b5d571) bunu artıq düzəldib; dostlar onda #95-dən əvvəlki versiyada oynayırdılar. Online oyunda işləməsi üçün server deploy lazımdır.
 - **Test:** `scripts/preview-vs-round.ts` planı (önizləməni) real turla müqayisə edir.
+
+## İkinci cəhd: planda işləyən əmr itmir (branch `fix/eyni-anda-doyus`)
+- **Problem:** Ramilin istəyi: "səbəb yoxdursa hamısı icra olsun, səbəb varsa olmasın". Turda əvvəl bütün hərəkətlər, sonra hücumlar işləyir; planda isə əmrlər oyunçunun yazdığı sırayla gedir. Ona görə planda işləyən əmrlər real turda itirdi. Rəqib heç nə etməsə belə, 20 süni intellekt oyununda 237 belə əmr itdi. Ən çox rast gələn hallar:
+  - hücum edib irəli keçən əsgərin boşaltdığı xanaya öz əsgərini göndərmək (121);
+  - yol bağlıdır (34);
+  - boş qışla yoxdur (27);
+  - qarət (19);
+  - gəmiyə min, sonra üz (18).
+- **Qayda:** öz başqa əmrinə görə alınmayan hərəkət, yerə enmə, qarət və gəmiyə minmə döyüşdən sonra oyunçunun sırası ilə bir də sınanır. Heç nə alınmayanadək təkrarlanır, zəbtdən sonra bir dəfə də.
+  - İkinci cəhd yalnız oyunçunun öz planında (planPreview) işləmiş əmrlərə verilir. Planda da alınmayan əmr dərhal öz səbəbi ilə rədd olunur.
+  - Səbəb rəqibdirsə (sahildə rəqib əsgəri, müttəfiq vahid), əmr ikinci cəhd almır.
+  - İki fərqli oyunçu ikinci cəhddə eyni xanaya getmək istəsə, heç biri getmir.
+  - İkinci cəhddəki hərəkət yalnız boş xanaya, boş yolla gedir: dolama yol da, döyüş də yoxdur. Bu turda hazırlanan və siyahıda sonra hərəkət edən öz əsgərlərin yolu bağlamır.
+  - Gəmiyə minəndən sonra yazılan gəmi hərəkəti minmədən sonra işləyir.
+  - Kod: `src/game/turn.ts` (`retries`, `retryMove`, `failsInPlan`) və `godot/engine/turn.gd` (`_retry_move`, `_fails_in_plan`). Conformance: 672 tur eynidir.
+- **Nəticə:** itən əmrlər 237-dən 0-a düşdü (`scripts/preview-vs-round.ts 20`). rules-test-ə 5 yoxlama əlavə olundu.
