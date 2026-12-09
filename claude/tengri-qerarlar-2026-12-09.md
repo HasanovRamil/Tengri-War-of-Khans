@@ -31,3 +31,10 @@ Yeni şəkil çəkilmədən bütün menyu ekranları eyni dizayn qaydasına sal�
 - **Boş torpaqda** "Burada tik" kartları hər turda nə qədər gəlir verəcəyini də göstərir. "Kəndli göndər" işləmirsə səbəbi yazılır.
 - **Panelin hündürlüyü:** PC-də ən çox 380 px (əvvəl 128 idi, əmrlərdən yalnız bir sıra görünürdü), telefonda ekranın 46%-i. Qısa panel qısa qalır. PC-də sağdakı düymə paneli uzanmır.
 - **Test:** `tests/game_shots.gd` gec oyunda şəhərin (`7b_city_late`) və "Tik" kartının apardığı xananın (`7c_land_spot`) şəklini çəkir.
+
+## Eyni anda döyüş (branch `fix/eyni-anda-doyus`)
+- **Problem:** dostların dediyi "turda rəqib kralını öldürdük, tur keçəndə sağ idi, yerindən də tərpənməmişdi". Turun həllində hücumlar oyunçu nömrəsi ilə gedirdi: p0-ın bütün hücumları birinci işləyirdi. Rəqib sənin hücum edəcək əsgərini qabaqcadan öldürür və ya yaralayırdı, planda öldürdüyün kral sağ qalırdı. Süni intellekt oyunlarında belə halların 68-dən 64-ü sonra gələn oyunçuda idi.
+- **Qayda:** döyüş başlayanda sahədə olan hər vahid öz zərbəsini döyüşün əvvəlindəki gücü ilə vurur, həmin fazada düşmən zərbəsi onu yaralasa və ya öldürsə belə. Ölmüş vahid yaxınlaşa bilmir, cavab zərbəsi almır, boşalan xanaya keçmir. Hadisədə `fallen: true` olur. Kralı bu fazada ölən oyunçunun qalan hücumları da işləyir. `src/game/turn.ts` (`strike`) və `godot/engine/turn.gd` (`_strike`) birlikdə dəyişdi; conformance: 682 tur eynidir (onlarda 138 belə zərbə var).
+- **Nəticə:** planda öldürülüb real turda sağ qalan halların sayı 68-dən 28-ə düşdü. Qalanlarının demək olar hamısında hədəf həqiqətən qaçıb.
+- **Kəndli (ikinci şikayət):** tutulan kəndə eyni turda kəndli göndərmək köhnə kodda işləmirdi ("Burada kəndli işləyə bilməz"). #95 (1b5d571) bunu artıq düzəldib; dostlar onda #95-dən əvvəlki versiyada oynayırdılar. Online oyunda işləməsi üçün server deploy lazımdır.
+- **Test:** `scripts/preview-vs-round.ts` planı (önizləməni) real turla müqayisə edir.

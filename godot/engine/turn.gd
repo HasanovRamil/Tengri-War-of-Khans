@@ -354,12 +354,26 @@ static func resolve_round(prev: Dictionary, orders: Dictionary, frames = null) -
 	snap.call()
 
 	# Qalan hücum/qarət/minmə əmrləri hərəkət toqquşmalarından sonra icra olunur.
+	# Döyüş eyni anda gedir: döyüş başlayanda sahədə olan hər vahid öz zərbəsini döyüşün əvvəlindəki
+	# gücü ilə vurur – bu fazada düşmən zərbəsi onu qabaqcadan yaralasa və ya öldürsə belə. Kralı bu
+	# fazada ölən oyunçunun əmrləri də dayanmır (src/game/turn.ts ilə eyni).
+	var fight_start := {}
+	for uid in s.units:
+		fight_start[uid] = {"unit": s.units[uid], "hp": s.units[uid].hp}
+	var fighting := {}
+	for pl in s.players:
+		if pl.alive and pl.rebellion == 0:
+			fighting[pl.id] = true
 	for item in later_actions:
 		var p: Dictionary = item.p
-		if not p.alive or p.rebellion > 0:
+		if not fighting.has(p.id):
 			continue
 		var before: int = ev.size()
-		apply_order(s, p, item.o, ev)
+		if item.o.kind == "attack":
+			_strike(s, p, item.o, fight_start, ev)
+			Rules.update_explored(s, p.id)
+		else:
+			apply_order(s, p, item.o, ev)
 		if ev.size() > before and ev[ev.size() - 1].kind == "fail" and item.o.kind == "train":
 			ev.resize(before)
 			after_capture.append(item)
@@ -1065,14 +1079,31 @@ static func _move_unit(s: Dictionary, p: Dictionary, u: Dictionary, x: int, y: i
 	u.moved = true
 
 
-static func _do_attack(s: Dictionary, p: Dictionary, u: Dictionary, target: Dictionary, ev: Array, allow_approach: bool) -> void:
+## An attack order in the simultaneous fight (see resolve_round): a unit that stood when the fight
+## began strikes with the strength it had then, even if it has fallen since.
+static func _strike(s: Dictionary, p: Dictionary, o: Dictionary, start: Dictionary, ev: Array) -> void:
+	var was = start.get(o.unitId)
+	var live = s.units.get(o.unitId)
+	var u = live
+	if u == null and was != null and was.unit.owner == p.id:
+		u = was.unit
+	if u == null or u.owner != p.id or u.fresh or u.attacked:
+		return _fail(ev, p, "Hücum mümkün deyil")
+	var target = s.units.get(o.targetId)
+	if target == null:
+		return _fail(ev, p, "Hədəf artıq yoxdur")
+	_do_attack(s, p, u, target, ev, true, {"hp": was.hp, "fallen": live == null} if was != null else {})
+
+
+static func _do_attack(s: Dictionary, p: Dictionary, u: Dictionary, target: Dictionary, ev: Array, allow_approach: bool, strength := {}) -> void:
+	var fallen: bool = strength.get("fallen", false)
 	if target.owner == p.id:
 		return _fail(ev, p, "Öz vahidinə hücum olmaz")
 	if not Diplomacy.hostile(s, p.id, target.owner):
 		return _fail(ev, p, "Bu xalqla sülh/ittifaq var — əvvəl müharibə elan et")
 	var rng: int = Rules.unit_stats(s, u).range
 	if Rules.idist(u.x, u.y, target.x, target.y) > rng:
-		if not allow_approach or u.moved:
+		if not allow_approach or u.moved or fallen:
 			return _fail(ev, p, "Hədəf uzaqdadır")
 		var best = null
 		var bd := 1 << 30
@@ -1089,7 +1120,12 @@ static func _do_attack(s: Dictionary, p: Dictionary, u: Dictionary, target: Dict
 			return
 	if u.type == "teppo" and u.moved:
 		return _fail(ev, p, "Teppo hərəkət etdiyi tur atəş aça bilmir")
+	# the strength from the start of the fight (a blow taken since does not weaken this one)
+	var own_hp = u.hp
+	if strength.has("hp"):
+		u.hp = strength.hp
 	var c := Rules.preview_combat(s, u, target)
+	u.hp = own_hp
 	var damage: int = c.damage
 	var retaliation: int = c.retaliation
 	# Böyük Hun horse archer and Əfşar Zənburək (vur-qaç): not moved yet → may still move after shooting
@@ -1099,18 +1135,21 @@ static func _do_attack(s: Dictionary, p: Dictionary, u: Dictionary, target: Dict
 		target.slowedRound = s.round + 1
 	var killed: bool = target.hp <= 0
 	var attacker_died := false
-	if not killed:
+	if not killed and not fallen:
 		u.hp -= retaliation
 		attacker_died = u.hp <= 0
 	u.attacked = true
 	if not skirmish:
 		u.moved = true
-	ev.append({"kind": "attack", "playerId": p.id, "unitId": u.id, "targetId": target.id, "damage": damage, "retaliation": 0 if killed else retaliation, "killed": killed, "attackerDied": attacker_died, "targetOwner": target.owner})
+	var hit := {"kind": "attack", "playerId": p.id, "unitId": u.id, "targetId": target.id, "damage": damage, "retaliation": 0 if killed or fallen else retaliation, "killed": killed, "attackerDied": attacker_died, "targetOwner": target.owner}
+	if fallen:
+		hit["fallen"] = true
+	ev.append(hit)
 	if killed:
 		var tx: int = target.x
 		var ty: int = target.y
 		_kill_unit(s, target, ev)
-		if rng == 1 and Rules.unit_at(s, tx, ty) == null and Rules.tile_at(s, tx, ty) != null and _reachable_or_adjacent(s, u, tx, ty):
+		if rng == 1 and not fallen and Rules.unit_at(s, tx, ty) == null and Rules.tile_at(s, tx, ty) != null and _reachable_or_adjacent(s, u, tx, ty):
 			_move_unit(s, p, u, tx, ty, ev)
 	if attacker_died:
 		_kill_unit(s, u, ev)

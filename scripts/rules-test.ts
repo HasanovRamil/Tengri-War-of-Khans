@@ -1686,5 +1686,48 @@ const withBarracks = (s: GameState, city: City, level = 3) => {
   check(far.lastEvents.some((e) => e.kind === 'fail' && e.text === 'Yol bağlıdır' && e.unitId === front.id), 'no detour: the player is told the road is closed');
 }
 
+// --- fighting is simultaneous: p0's strikes do not go first (players: "we killed their king, after
+// 'Turu bitir' he was alive and had not moved") ---
+{
+  const g = fresh();
+  const [a, b] = g.players;
+  setRelation(g, a.id, b.id, 'war');
+  for (const id of Object.keys(g.units)) delete g.units[id];
+  // b's archer stands two tiles from a's king; a's archer is next to b's archer and can kill it.
+  const kt = freeLand(g, 6, 6);
+  for (const t of g.tiles) if (Math.max(Math.abs(t.x - kt.x), Math.abs(t.y - kt.y)) <= 2) { t.terrain = 'field'; t.cityId = undefined; t.building = undefined; t.resource = undefined; }
+  const aKing = spawnUnit(g, a, 'king', kt.x, kt.y);
+  const bArcher = spawnUnit(g, b, 'archer', kt.x + 2, kt.y);
+  const aArcher = spawnUnit(g, a, 'archer', kt.x + 2, kt.y + 2);
+  for (const u of [aKing, bArcher, aArcher]) u.fresh = false;
+  aKing.hp = 1;
+  bArcher.hp = 1;
+  // p0 (a) kills b's archer; b's archer had aimed at a's king in the same round
+  const after = round(g, {
+    [a.id]: [{ kind: 'attack', unitId: aArcher.id, targetId: bArcher.id }],
+    [b.id]: [{ kind: 'attack', unitId: bArcher.id, targetId: aKing.id }],
+  });
+  check(!after.units[bArcher.id], 'simultaneous fight: the archer p0 shot is dead');
+  check(!after.units[aKing.id], 'simultaneous fight: it still loosed its arrow and killed the king (p0 does not strike first)');
+  check(after.lastEvents.some((e) => e.kind === 'attack' && e.unitId === bArcher.id && e.fallen && e.killed), 'the fallen archer strike is in the events (fallen: true)');
+  // and the other way round (b is not favoured either)
+  const g2 = fresh();
+  const [a2, b2] = g2.players;
+  setRelation(g2, a2.id, b2.id, 'war');
+  for (const id of Object.keys(g2.units)) delete g2.units[id];
+  for (const t of g2.tiles) if (Math.max(Math.abs(t.x - kt.x), Math.abs(t.y - kt.y)) <= 2) { t.terrain = 'field'; t.cityId = undefined; t.building = undefined; t.resource = undefined; }
+  const bKing = spawnUnit(g2, b2, 'king', kt.x, kt.y);
+  const aArch2 = spawnUnit(g2, a2, 'archer', kt.x + 2, kt.y);
+  const bArch2 = spawnUnit(g2, b2, 'archer', kt.x + 2, kt.y + 2);
+  for (const u of [bKing, aArch2, bArch2]) u.fresh = false;
+  bKing.hp = 1;
+  aArch2.hp = 1;
+  const after2 = round(g2, {
+    [a2.id]: [{ kind: 'attack', unitId: aArch2.id, targetId: bKing.id }],
+    [b2.id]: [{ kind: 'attack', unitId: bArch2.id, targetId: aArch2.id }],
+  });
+  check(!after2.units[bKing.id] && !after2.units[aArch2.id], 'simultaneous fight: both blows land whichever player id is lower');
+}
+
 console.log(failed ? `${failed} FAILED` : 'all rules ok');
 process.exit(failed ? 1 : 0);

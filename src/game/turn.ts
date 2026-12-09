@@ -369,10 +369,20 @@ export function resolveRound(prev: GameState, orders: Record<string, Order[]>, f
   snap();
 
   // Qalan hücum/qarət/minmə əmrləri hərəkət toqquşmaları həll olunandan sonra işləyir.
+  // Döyüş eyni anda gedir: döyüş başlayanda sahədə olan hər vahid öz zərbəsini döyüşün əvvəlindəki
+  // gücü ilə vurur – bu fazada düşmən zərbəsi onu qabaqcadan yaralasa və ya öldürsə belə. Kralı bu
+  // fazada ölən oyunçunun əmrləri də dayanmır. (Əvvəl hücumlar oyunçu nömrəsi ilə gedirdi: p0 həmişə
+  // birinci vururdu və p1-in planda öldürdüyü kral sağ qalırdı.)
+  const fightStart = new Map<string, { unit: Unit; hp: number }>();
+  for (const u of Object.values(s.units)) fightStart.set(u.id, { unit: u, hp: u.hp });
+  const fighting = new Set(s.players.filter((pl) => pl.alive && pl.rebellion === 0).map((pl) => pl.id));
   for (const { p, o } of laterActions) {
-    if (!p.alive || p.rebellion > 0) continue;
+    if (!fighting.has(p.id)) continue;
     const before = ev.length;
-    applyOrder(s, p, o, ev);
+    if (o.kind === 'attack') {
+      strike(s, p, o, fightStart, ev);
+      updateExplored(s, p.id);
+    } else applyOrder(s, p, o, ev);
     if (ev.length > before && ev[ev.length - 1].kind === 'fail' && o.kind === 'train') {
       ev.length = before;
       afterCapture.push({ p, o });
@@ -968,12 +978,25 @@ function moveUnit(s: GameState, p: Player, u: Unit, x: number, y: number, ev: Ga
   u.moved = true;
 }
 
-function doAttack(s: GameState, p: Player, u: Unit, target: Unit, ev: GameEvent[], allowApproach: boolean) {
+/** An attack order in the simultaneous fight (see resolveRound): a unit that stood when the fight began
+ *  strikes with the strength it had then, even if it has fallen since. */
+function strike(s: GameState, p: Player, o: Extract<Order, { kind: 'attack' }>, start: Map<string, { unit: Unit; hp: number }>, ev: GameEvent[]) {
+  const was = start.get(o.unitId);
+  const live = s.units[o.unitId];
+  const u = live ?? (was && was.unit.owner === p.id ? was.unit : undefined);
+  if (!u || u.owner !== p.id || u.fresh || u.attacked) return fail(ev, p, 'Hücum mümkün deyil');
+  const target = s.units[o.targetId];
+  if (!target) return fail(ev, p, 'Hədəf artıq yoxdur');
+  return doAttack(s, p, u, target, ev, true, was ? { hp: was.hp, fallen: !live } : undefined);
+}
+
+function doAttack(s: GameState, p: Player, u: Unit, target: Unit, ev: GameEvent[], allowApproach: boolean, strength?: { hp: number; fallen: boolean }) {
+  const fallen = !!strength?.fallen;
   if (target.owner === p.id) return fail(ev, p, 'Öz vahidinə hücum olmaz');
   if (!hostile(s, p.id, target.owner)) return fail(ev, p, 'Bu xalqla sülh/ittifaq var — əvvəl müharibə elan et');
   const range = unitStats(s, u).range;
   if (dist(u.x, u.y, target.x, target.y) > range) {
-    if (!allowApproach || u.moved) return fail(ev, p, 'Hədəf uzaqdadır');
+    if (!allowApproach || u.moved || fallen) return fail(ev, p, 'Hədəf uzaqdadır');
     // move to the reachable tile closest to the target, then strike if in range
     let best: [number, number] | undefined;
     let bd = Infinity;
@@ -991,7 +1014,11 @@ function doAttack(s: GameState, p: Player, u: Unit, target: Unit, ev: GameEvent[
   }
   // Teppo: the musket needs a standing shot — no firing in a turn it moved
   if (u.type === 'teppo' && u.moved) return fail(ev, p, 'Teppo hərəkət etdiyi tur atəş aça bilmir');
+  // the strength from the start of the fight (a blow taken since does not weaken this one)
+  const ownHp = u.hp;
+  if (strength) u.hp = strength.hp;
   const { damage, retaliation } = previewCombat(s, u, target);
+  u.hp = ownHp;
   // Böyük Hun horse archer and Əfşar Zənburək (vur-qaç): not moved yet → may still move after shooting
   const skirmish = ((u.type === 'horseArcher' && p.civId === 'greatHuns') || u.type === 'zamburak') && !u.moved;
   target.hp -= damage;
@@ -999,7 +1026,7 @@ function doAttack(s: GameState, p: Player, u: Unit, target: Unit, ev: GameEvent[
   if (WHISTLING.includes(u.type) && p.techs.includes('whistlingArrow')) target.slowedRound = s.round + 1;
   const killed = target.hp <= 0;
   let attackerDied = false;
-  if (!killed) {
+  if (!killed && !fallen) {
     u.hp -= retaliation;
     attackerDied = u.hp <= 0;
   }
@@ -1011,17 +1038,18 @@ function doAttack(s: GameState, p: Player, u: Unit, target: Unit, ev: GameEvent[
     unitId: u.id,
     targetId: target.id,
     damage,
-    retaliation: killed ? 0 : retaliation,
+    retaliation: killed || fallen ? 0 : retaliation,
     killed,
     attackerDied,
     targetOwner: target.owner,
+    ...(fallen ? { fallen: true } : {}),
   });
   if (killed) {
     const tx = target.x;
     const ty = target.y;
     killUnit(s, target, ev);
     // melee units step into the tile they cleared (Polytopia)
-    if (range === 1 && !unitAt(s, tx, ty) && tileAt(s, tx, ty) && reachableOrAdjacent(s, u, tx, ty)) {
+    if (range === 1 && !fallen && !unitAt(s, tx, ty) && tileAt(s, tx, ty) && reachableOrAdjacent(s, u, tx, ty)) {
       moveUnit(s, p, u, tx, ty, ev);
     }
   }
