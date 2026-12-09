@@ -19,9 +19,16 @@ static func _table() -> Dictionary:
 
 
 ## t("{city}: şəhər xanası doludur", params); "@tech:id" and "@t:text" in params are translated
+## Tests set this to collect texts asked for in another language that have no translation
+## (texts taken from a list, e.g. I18n.t(spec[1]), are not seen by scripts/godot-i18n-check.ts)
+static var missing = null
+
+
 static func t(az: String, params := {}) -> String:
 	var tb := _table()
 	var out: String = tb.get("ui", {}).get(az, az) if tb.size() else az
+	if missing != null and tb.size() and not tb.get("ui", {}).has(az) and az.strip_edges() != "":
+		missing[az] = true
 	for _pass in 2:
 		for k in params:
 			out = out.replace("{" + String(k) + "}", _ref(str(params[k])))

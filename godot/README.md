@@ -136,6 +136,7 @@ templates installed): `godot --headless --path godot --export-release "Web" ../b
 godot --path godot                      # play (tap/click a unit, then a lit tile)
 godot --headless --path godot -s res://tests/run_tests.gd   # 25 checks: grid, paths, camera limits, walking, effect caps
 xvfb-run -a godot --path godot --rendering-driver opengl3 res://tests/soak_play.tscn   # 4 whole games played like a restless person; every error with its round (SOAK_ROUNDS=n)
+xvfb-run -a godot --path godot --rendering-driver opengl3 res://tests/nav_crawl.tscn   # presses every button of every menu screen and reports where it goes (NAV_WIDE=1, NAV_LANG=en, NAV_SHOTS_ONLY=1, TENGRI_SERVER for the online screens)
 ```
 
 ## Next stages

@@ -78,10 +78,10 @@ func _build() -> void:
 	col.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	col.custom_minimum_size.x = minf(vs.x * 0.76, 560.0)
 	v.add_child(col)
+	# one gold button for the main thing to do (go on with the saved game, or a new one), the other
+	# ways to play as navy plates, and the rest as three small tiles in a row
 	var saved = App.load_save()
-	var first := UiKit.menu_button(UiKit.art("m_swords"), I18n.t("Kompüterə qarşı"), func(): _setup("ai"), true)
-	col.add_child(first)
-	col.add_child(UiKit.menu_button(UiKit.art("m_people"), I18n.t("Online"), func(): App.go("online" if Net.logged_in() else "account")))
+	var first: Button
 	if saved != null:
 		var st: Dictionary = saved.state
 		var human = null
@@ -90,17 +90,26 @@ func _build() -> void:
 				human = p
 				break
 		var face: Texture2D = UiKit.art("phone") if saved.get("mode") == "hotseat" or human == null else _portrait(human)
-		col.add_child(UiKit.menu_button(face, I18n.t("Davam et"), App.continue_game, false, I18n.t("Tur {n}", {"n": st.round})))
+		first = UiKit.menu_button(face, I18n.t("Davam et"), App.continue_game, true, I18n.t("Tur {n}", {"n": st.round}))
+		col.add_child(first)
+		col.add_child(UiKit.menu_button(UiKit.art("m_swords"), I18n.t("Kompüterə qarşı"), func(): _setup("ai")))
+	else:
+		first = UiKit.menu_button(UiKit.art("m_swords"), I18n.t("Kompüterə qarşı"), func(): _setup("ai"), true)
+		col.add_child(first)
+	col.add_child(UiKit.menu_button(UiKit.art("m_people"), I18n.t("Online"), func(): App.go("online" if Net.logged_in() else "account")))
 	col.add_child(UiKit.menu_button(UiKit.art("phone"), I18n.t(Layout.one_device()), func(): _setup("hotseat")))
-	col.add_child(UiKit.menu_button(UiKit.art("m_compass"), I18n.t("Təlim"), func(): App.go("academy")))
-	# rulers are bought where they are picked: the state and ruler choice of a new game
-	col.add_child(UiKit.menu_button(UiKit.art("m_crown"), I18n.t("Mağaza"), func(): App.go("store")))
-	col.add_child(UiKit.menu_button(UiKit.art("m_profile"), I18n.t("Profil"), func(): Profile.return_to_scene = "home"; App.go("profile" if Net.logged_in() else "account")))
-	if Layout.is_pc():
-		col.add_child(UiKit.menu_button(UiKit.art("m_exit"), I18n.t("Oyundan çıx"), Layout.quit_game))
 	if short:
 		for c in col.get_children():
 			c.custom_minimum_size.y = 54
+	var tiles := HBoxContainer.new()
+	tiles.add_theme_constant_override("separation", 10 if short else 12)
+	col.add_child(tiles)
+	tiles.add_child(UiKit.tile_button(UiKit.art("m_compass"), I18n.t("Təlim"), func(): App.go("academy")))
+	tiles.add_child(UiKit.tile_button(UiKit.art("m_crown"), I18n.t("Mağaza"), func(): StoreScreen.return_to_scene = "home"; App.go("store")))
+	tiles.add_child(UiKit.tile_button(UiKit.art("m_profile"), I18n.t("Profil"), func(): Profile.return_to_scene = "home"; App.go("profile" if Net.logged_in() else "account")))
+	if short:
+		for c in tiles.get_children():
+			c.custom_minimum_size.y = 84
 	# the yurts stand just above the first button whatever the screen's height
 	var fit := func():
 		var top := first.global_position.y - global_position.y - 8.0 - pic_h * 885.0 / 1844.0
@@ -133,6 +142,11 @@ func _build() -> void:
 	var gear := UiKit.picture_button("gear", func(): UiKit.open_settings(self, func(): App.go("home")), Vector2(52, 52))
 	gear.tooltip_text = I18n.t("Ayarlar")
 	snd.add_child(gear)
+	if Layout.is_pc():
+		var quit := UiKit.round_icon_button(UiKit.art("m_exit"), Layout.quit_game, 48.0)
+		quit.name = "Quit"
+		quit.tooltip_text = I18n.t("Oyundan çıx")
+		snd.add_child(quit)
 	v.add_child(snd)
 	var note_text := "{n} xalq · kompüterə qarşı, bir kompüterdə və ya online" if Layout.is_pc() else "{n} xalq · kompüter, bir telefonda və ya online"
 	var note_line := I18n.t(note_text, {"n": Data.civ_ids.size()})
@@ -212,7 +226,7 @@ func _open_langs() -> void:
 	m.add_child(list)
 	list.add_child(UiKit.title(I18n.t("Dil"), 26))
 	for l in App.LANGS:
-		var b := UiKit.button(l[1], func(): App.set_lang(l[0]); _build(), "main" if I18n.lang == l[0] else "second")
+		var b := UiKit.button(l[1], func(): App.set_lang(l[0]); _build(), "tab_on" if I18n.lang == l[0] else "second")
 		b.custom_minimum_size = Vector2(280, 56)
 		list.add_child(b)
 

@@ -215,7 +215,8 @@ func _buttons(n: Node, out: Array) -> void:
 	if n is CanvasItem and not n.is_visible_in_tree():
 		return
 	if n is BaseButton and not n.disabled:
-		var t: String = n.text if n is Button else ""
+		# icon buttons ("Oyundan çıx" on the home screen) carry their name in the tooltip
+		var t: String = (n.text if n is Button else "") + " " + n.tooltip_text
 		var bad := false
 		for a in AVOID:
 			# the texts are in the player's language

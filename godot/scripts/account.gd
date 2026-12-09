@@ -66,21 +66,30 @@ func _build() -> void:
 	_inputs = {}
 	var titles := {"login": "Daxil ol", "signup": "Qeydiyyat", "signupCode": "E-poçtu təsdiqlə", "reset": "Şifrəni yenilə", "resetCode": "Şifrəni yenilə"}
 	var parts := UiKit.page(self, I18n.t(titles[mode]), _back)
-	var body: VBoxContainer = parts[0]
-	var bottom: VBoxContainer = parts[1]
+	# one centred card: what the account is for, the fields and, right under them, the main button
+	var outer: VBoxContainer = parts[0]
+	var center := CenterContainer.new()
+	center.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	outer.add_child(center)
+	var card := PanelContainer.new()
+	var cs := UiKit.box(UiKit.PANEL, 18, UiKit.LINE)
+	cs.set_content_margin_all(22)
+	card.add_theme_stylebox_override("panel", cs)
+	card.custom_minimum_size.x = minf(get_viewport_rect().size.x - 40.0, 560.0)
+	center.add_child(card)
+	var body := VBoxContainer.new()
+	body.add_theme_constant_override("separation", 10)
+	card.add_child(body)
+	var bottom := body
+	var leads := {"login": "Online oynamaq, dostlarla oyun qurmaq və alışlarını hər cihazda saxlamaq üçün hesabına daxil ol.", "signup": "Hesab pulsuzdur. E-poçtuna 6 rəqəmli təsdiq kodu göndəririk.", "signupCode": "E-poçtuna göndərdiyimiz 6 rəqəmli kodu yaz.", "reset": "Hesabının e-poçtunu yaz, şifrəni yeniləmək üçün kod göndərək.", "resetCode": "E-poçtuna gələn kodu və yeni şifrəni yaz."}
+	var lead := UiKit.label(I18n.t(leads[mode]), 18, UiKit.DIM)
+	body.add_child(lead)
 	if mode == "login" or mode == "signup":
-		var tabs := HBoxContainer.new()
-		tabs.add_theme_constant_override("separation", 8)
-		for t in [["login", "Daxil ol"], ["signup", "Qeydiyyat"]]:
-			var b := UiKit.button(I18n.t(t[1]), func(): _go(t[0]), "main" if mode == t[0] else "second")
-			b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-			tabs.add_child(b)
-		body.add_child(tabs)
+		body.add_child(UiKit.segmented([["login", I18n.t("Daxil ol")], ["signup", I18n.t("Qeydiyyat")]], mode, func(id): _go(id)))
 	match mode:
 		"login":
 			_field(body, "login", I18n.t("İstifadəçi adı və ya e-poçt"), I18n.t("xaqan və ya ad@gmail.com"))
 			_field(body, "password", I18n.t("Şifrə"), "", true)
-			body.add_child(UiKit.button(I18n.t("Şifrəni unutmusan?"), func(): _go("reset")))
 		"signup":
 			_field(body, "username", I18n.t("İstifadəçi adı"), "xaqan")
 			_field(body, "email", I18n.t("E-poçt"), "ad@gmail.com")
@@ -93,7 +102,6 @@ func _build() -> void:
 			if mode == "resetCode":
 				_field(body, "password", I18n.t("Yeni şifrə"), "", true)
 				_field(body, "password2", I18n.t("Şifrəni təkrarla"), "", true)
-			body.add_child(UiKit.button(I18n.t("Kodu yenidən göndər"), _resend))
 		"reset":
 			_field(body, "email", I18n.t("E-poçt"), "ad@gmail.com")
 	if _inputs.has("email"):
@@ -103,7 +111,14 @@ func _build() -> void:
 	if error != "":
 		body.add_child(UiKit.label(error, 20, Color("ff8a80"), true))
 	var texts := {"login": "Daxil ol", "signup": "Kodu göndər", "signupCode": "Təsdiqlə", "reset": "Kodu göndər", "resetCode": "Şifrəni yenilə"}
+	var gap := Control.new()
+	gap.custom_minimum_size.y = 6
+	bottom.add_child(gap)
 	bottom.add_child(UiKit.button(I18n.t("Gözlə…") if busy else I18n.t(texts[mode]), _submit, "main", not busy))
+	if mode == "login":
+		bottom.add_child(UiKit.button(I18n.t("Şifrəni unutmusan?"), func(): _go("reset"), "link"))
+	elif mode in ["signupCode", "resetCode"]:
+		bottom.add_child(UiKit.button(I18n.t("Kodu yenidən göndər"), _resend, "link"))
 
 
 func _back() -> void:

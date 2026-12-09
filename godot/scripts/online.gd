@@ -122,7 +122,7 @@ func _build() -> void:
 	_code_edit.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_code_edit.add_theme_font_size_override("font_size", 21)
 	jr.add_child(_code_edit)
-	var join := UiKit.button("⇥  " + I18n.t("Qoşul"), _join, "main")
+	var join := UiKit.button("⇥  " + I18n.t("Qoşul"), _join)
 	join.custom_minimum_size.x = 150
 	jr.add_child(join)
 	_code_edit.text_submitted.connect(func(_t): _join())
@@ -224,7 +224,7 @@ func _bell() -> Control:
 
 ## A rounded filter tab (gold when on)
 func _pill(text: String, on: bool, cb: Callable) -> Button:
-	var b := UiKit.button(text, cb, "main" if on else "second")
+	var b := UiKit.button(text, cb, "tab_on" if on else "second")
 	b.custom_minimum_size = Vector2(0, 48)
 	b.add_theme_font_size_override("font_size", 18)
 	for st in ["normal", "hover", "pressed", "disabled"]:

@@ -1018,7 +1018,17 @@
     "{n} addım · istənilən an dayandıra bilərsən": "{n} adım · istediğin an bırakabilirsin",
     "Əvvəlki": "Önceki",
     "Növbəti": "Sonraki",
-    "Bitir": "Bitir"
+    "Bitir": "Bitir",
+    "Asiya": "Asya",
+    "Avropa": "Avrupa",
+    "Afrika": "Afrika",
+    "Türk xalqları": "Türk halkları",
+    "Online oynamaq, dostlarla oyun qurmaq və alışlarını hər cihazda saxlamaq üçün hesabına daxil ol.": "Çevrim içi oynamak, arkadaşlarınla oyun kurmak ve satın aldıklarını her cihazda saklamak için hesabına giriş yap.",
+    "Hesab pulsuzdur. E-poçtuna 6 rəqəmli təsdiq kodu göndəririk.": "Hesap ücretsizdir. E-postana 6 haneli bir onay kodu göndeririz.",
+    "E-poçtuna göndərdiyimiz 6 rəqəmli kodu yaz.": "E-postana gönderdiğimiz 6 haneli kodu yaz.",
+    "Hesabının e-poçtunu yaz, şifrəni yeniləmək üçün kod göndərək.": "Hesabının e-postasını yaz, şifreni yenilemek için kod gönderelim.",
+    "E-poçtuna gələn kodu və yeni şifrəni yaz.": "E-postana gelen kodu ve yeni şifreni yaz.",
+    "{n} / {all} hökmdar": "{n} / {all} hükümdar"
   },
   "data": {
     "civs": {

@@ -62,14 +62,13 @@ func _build() -> void:
 	var header := HBoxContainer.new()
 	header.add_theme_constant_override("separation", 10)
 	page.add_child(header)
-	var back := UiKit.button("‹", func():
+	header.add_theme_constant_override("separation", 14)
+	header.add_child(UiKit.back_button(func():
 		if _selected < 0:
 			App.go("home")
 		else:
 			_selected = -1
-			_build(), "second")
-	back.custom_minimum_size = Vector2(58, 54)
-	header.add_child(back)
+			_build(), 56.0))
 	var title := UiKit.title(I18n.t("Oyun bələdçisi") if _selected >= 0 else I18n.t("Təlim"), 30, UiKit.TEXT)
 	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	title.vertical_alignment = VERTICAL_ALIGNMENT_CENTER

@@ -109,14 +109,42 @@ static func title(text: String, size := 30, color := GOLD) -> Label:
 	return l
 
 
-## kind: "main" (gold), "second" (navy), "danger"
+## kind: "main" (gold), "second" (navy), "danger", "link" (turquoise text, no plate),
+## "tab" / "tab_on" (one part of a segmented switch: the chosen one is navy with gold text and rim)
 static func button(text: String, cb: Callable, kind := "second", enabled := true) -> Button:
 	var b := Button.new()
 	b.text = text
 	b.focus_mode = Control.FOCUS_NONE
 	b.custom_minimum_size = Vector2(0, 64)
+	b.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 	b.add_theme_font_override("font", font("Commissioner_700Bold"))
 	b.add_theme_font_size_override("font_size", 22)
+	if kind in ["link", "tab", "tab_on"]:
+		var on := kind == "tab_on"
+		var fill := Color(0, 0, 0, 0) if kind == "link" else (PANEL2.lerp(GOLD, 0.16) if on else Color(0, 0, 0, 0))
+		var rim := GOLD if on else Color(0, 0, 0, 0)
+		for st in ["normal", "hover", "pressed", "disabled"]:
+			var f := fill
+			if st == "hover" and not on:
+				f = Color(PANEL2, 0.6)
+			elif st == "pressed":
+				f = Color(PANEL2, 0.8) if not on else fill
+			var sb := box(f, 12, rim if st != "disabled" else Color(0, 0, 0, 0))
+			if on:
+				sb.set_border_width_all(2)
+			b.add_theme_stylebox_override(st, sb)
+		var col := TURQ if kind == "link" else (GOLD if on else DIM)
+		for st in ["font_color", "font_pressed_color", "font_focus_color"]:
+			b.add_theme_color_override(st, col)
+		b.add_theme_color_override("font_hover_color", col.lightened(0.15) if kind == "link" else TEXT if not on else GOLD)
+		b.add_theme_color_override("font_disabled_color", col.darkened(0.45))
+		if kind == "link":
+			b.custom_minimum_size = Vector2(0, 44)
+			b.add_theme_font_size_override("font_size", 19)
+		b.disabled = not enabled
+		b.pressed.connect(_click)
+		b.pressed.connect(cb)
+		return b
 	var bg := GOLD if kind == "main" else (DANGER if kind == "danger" else PANEL2)
 	var fg := ON_GOLD if kind == "main" else TEXT
 	var bottom := 4 if kind == "main" else 0
@@ -195,6 +223,59 @@ static func menu_button(icon: Texture2D, text: String, cb: Callable, main := fal
 		pad.custom_minimum_size.x = 60 + 16
 		pad.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		h.add_child(pad)
+	return b
+
+
+## A segmented switch: [[id, text], ...] in a dark rounded tray, the chosen one lit
+static func segmented(items: Array, chosen: String, cb: Callable) -> PanelContainer:
+	var tray := PanelContainer.new()
+	var ts := box(Color(0, 0, 0, 0.28), 14, LINE)
+	ts.set_content_margin_all(4)
+	tray.add_theme_stylebox_override("panel", ts)
+	var h := HBoxContainer.new()
+	h.add_theme_constant_override("separation", 4)
+	tray.add_child(h)
+	for it in items:
+		var id: String = it[0]
+		var b := button(it[1], func(): cb.call(id), "tab_on" if id == chosen else "tab")
+		b.custom_minimum_size = Vector2(0, 52)
+		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		h.add_child(b)
+	return tray
+
+
+## A compact square-ish tile (icon over a short label) for the less used menu items, three in a row
+static func tile_button(icon: Texture2D, text: String, cb: Callable) -> Button:
+	var b := Button.new()
+	b.focus_mode = Control.FOCUS_NONE
+	b.custom_minimum_size = Vector2(0, 96)
+	b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	b.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	b.add_theme_stylebox_override("normal", box(Color(PANEL, 0.88), 16, Color(GOLD, 0.45), 3))
+	b.add_theme_stylebox_override("hover", box(Color(PANEL2, 0.95), 16, Color(GOLD, 0.8), 3))
+	b.add_theme_stylebox_override("pressed", box(Color(PANEL2, 0.95), 16, GOLD, 1))
+	b.add_theme_stylebox_override("focus", StyleBoxEmpty.new())
+	b.pressed.connect(_click)
+	b.pressed.connect(cb)
+	var v := VBoxContainer.new()
+	v.set_anchors_preset(Control.PRESET_FULL_RECT)
+	v.alignment = BoxContainer.ALIGNMENT_CENTER
+	v.add_theme_constant_override("separation", 6)
+	v.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	b.add_child(v)
+	var ic := TextureRect.new()
+	ic.texture = icon
+	ic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	ic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	ic.custom_minimum_size = Vector2(0, 40)
+	ic.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	v.add_child(ic)
+	var l := title(text, 19, TEXT)
+	l.name = "Text"
+	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	l.clip_text = true
+	l.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	v.add_child(l)
 	return b
 
 
@@ -424,8 +505,8 @@ const NAV := [
 	["home", "Ana menyu", "m_home"],
 	["online", "Online", "l_swords"],
 	["profile", "Profil", "m_profile"],
-	["store", "Kolleksiya", "m_crown"],
-	["settings", "Parametrlər", "gear"],
+	["store", "Mağaza", "m_crown"],
+	["settings", "Ayarlar", "gear"],
 ]
 const SIDE_BG := Color("0d1330")
 
@@ -760,10 +841,9 @@ static func page(root: Control, title_text: String, back: Callable) -> Array:
 	v.add_theme_constant_override("separation", 10)
 	m.add_child(v)
 	var head := HBoxContainer.new()
+	head.add_theme_constant_override("separation", 14)
 	v.add_child(head)
-	var b := button("‹", back)
-	b.custom_minimum_size = Vector2(64, 64)
-	head.add_child(b)
+	head.add_child(back_button(back, 56.0))
 	var tl := title(title_text, 36)
 	tl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	tl.size_flags_horizontal = Control.SIZE_EXPAND_FILL

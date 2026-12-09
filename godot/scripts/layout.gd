@@ -5,7 +5,7 @@ extends Node
 ## that made everything tiny and stretched the menus across the whole width. Here:
 ## - landscape windows use a 1600x1000 base size, so text and HUD stay crisp and compact on PC;
 ## - the PC home screen uses the full monitor width; other menu screens stay in a centred column;
-## - on a PC the home screen has "Oyundan çıx" under the menu and a fullscreen switch beside the sound
+## - on a PC the home screen has an "Oyundan çıx" icon and a fullscreen switch beside the sound
 ##   icons; F11 / Alt+Enter toggle fullscreen and Esc leaves it;
 ## - on Windows the window opens at 1280x800 (or where the player left it) and is remembered.
 

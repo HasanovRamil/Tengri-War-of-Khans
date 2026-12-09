@@ -154,8 +154,8 @@ func _build() -> void:
 	var head := MarginContainer.new()
 	for k in ["left", "right"]:
 		head.add_theme_constant_override("margin_" + k, 16)
-	head.add_theme_constant_override("margin_top", 12)
-	head.add_theme_constant_override("margin_bottom", 6)
+	head.add_theme_constant_override("margin_top", 18)
+	head.add_theme_constant_override("margin_bottom", 12)
 	root.add_child(head)
 	var hv := VBoxContainer.new()
 	hv.add_theme_constant_override("separation", 3)
@@ -163,29 +163,37 @@ func _build() -> void:
 	var hrow := HBoxContainer.new()
 	hrow.add_theme_constant_override("separation", 10)
 	hv.add_child(hrow)
-	hrow.add_child(UiKit.round_icon_button(MapArt.icon("g-back"), func(): _back(), 54.0, UiKit.GOLD))
-	var plate := Control.new()
-	plate.custom_minimum_size = Vector2(0, 54)
-	plate.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	var parts := UiKit.plate_parts("plate_navy")
-	plate.draw.connect(func(): UiKit.draw_plate(plate, parts, Rect2(Vector2.ZERO, plate.size)))
-	var t := UiKit.title(I18n.t("Mağaza").to_upper(), 27)
-	t.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	t.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	t.set_anchors_preset(Control.PRESET_FULL_RECT)
-	plate.add_child(t)
-	hrow.add_child(plate)
-	var spacer := Control.new()
-	spacer.custom_minimum_size.x = 54
-	hrow.add_child(spacer)
-	var motto := UiKit.label(I18n.t("Dövlətini seç. Taleyinə hökm et."), 15, UiKit.TEXT)
-	motto.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	hv.add_child(motto)
-	var band := TextureRect.new()
-	band.texture = UiKit.art("rune_band")
-	band.stretch_mode = TextureRect.STRETCH_TILE
-	band.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	band.custom_minimum_size.y = 16
+	# the same header as every other screen: round "←", the title, and how much of the collection is yours
+	hrow.add_child(UiKit.back_button(func(): _back(), 56.0))
+	var tcol := VBoxContainer.new()
+	tcol.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	tcol.alignment = BoxContainer.ALIGNMENT_CENTER
+	tcol.add_theme_constant_override("separation", 0)
+	hrow.add_child(tcol)
+	tcol.add_child(UiKit.title(I18n.t("Mağaza"), 38))
+	var motto := UiKit.label(I18n.t("Dövlətini seç. Taleyinə hökm et."), 15, UiKit.DIM)
+	tcol.add_child(motto)
+	var owned := 0
+	var total := 0
+	for civ in Data.civ_ids:
+		for lvl in 3:
+			total += 1
+			if Store.owns(civ, lvl + 1):
+				owned += 1
+	var count := PanelContainer.new()
+	count.name = "OwnedCount"
+	var cs := UiKit.box(Color(UiKit.TURQ, 0.12), 12, Color(UiKit.TURQ, 0.5))
+	cs.content_margin_top = 6
+	cs.content_margin_bottom = 6
+	count.add_theme_stylebox_override("panel", cs)
+	count.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	var cl := UiKit.label(I18n.t("{n} / {all} hökmdar", {"n": owned, "all": total}), 16, UiKit.TURQ, true)
+	cl.autowrap_mode = TextServer.AUTOWRAP_OFF
+	count.add_child(cl)
+	hrow.add_child(count)
+	var band := ColorRect.new()
+	band.color = Color(UiKit.LINE, 0.5)
+	band.custom_minimum_size.y = 1
 	root.add_child(band)
 
 	# Search by civilization name, plus continent / Turkic filters
@@ -209,7 +217,7 @@ func _build() -> void:
 	tv.add_child(filters)
 	for spec in [["all", "Hamısı"], ["asia", "Asiya"], ["europe", "Avropa"], ["africa", "Afrika"], ["america", "Amerika"], ["turk", "Türk xalqları"]]:
 		var key: String = spec[0]
-		var fb := UiKit.button(I18n.t(spec[1]), func(): _set_filter(key), "main" if _filter == key else "second")
+		var fb := UiKit.button(I18n.t(spec[1]), func(): _set_filter(key), "tab_on" if _filter == key else "second")
 		fb.custom_minimum_size = Vector2(0, 42)
 		fb.add_theme_font_size_override("font_size", 17)
 		filters.add_child(fb)
@@ -248,9 +256,18 @@ func _build() -> void:
 		_detail_dock.size_flags_vertical = Control.SIZE_EXPAND_FILL
 		content.add_child(_detail_dock)
 	else:
+		# a phone: the chosen ruler is a sheet under the grid that scrolls on its own and never takes
+		# more than ~45% of the screen, so the rulers stay visible (it used to fill the whole screen)
+		var sheet := ScrollContainer.new()
+		sheet.name = "DetailSheet"
+		sheet.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+		sheet.scroll_deadzone = 12
+		sheet.custom_minimum_size.y = clampf(get_viewport_rect().size.y * 0.45, 300.0, 620.0)
+		root.add_child(sheet)
 		_detail_holder = VBoxContainer.new()
+		_detail_holder.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		_detail_holder.add_theme_constant_override("separation", 0)
-		root.add_child(_detail_holder)
+		sheet.add_child(_detail_holder)
 		_detail_holder.add_child(_detail())
 
 
@@ -655,13 +672,12 @@ func _detail_wide() -> Control:
 			var msg := UiKit.label(note if note != "" else I18n.t(why), 13, UiKit.DIM)
 			msg.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 			body.add_child(msg)
-		var buy := _plate_btn(I18n.t("Al"), func(): Store.buy(p), "plate_gold", 220.0)
-		buy.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		buy.disabled = mine or why != ""
-		body.add_child(buy)
-		var back_btn := _plate_btn(I18n.t("Geri"), func(): _back(), "plate_navy", 220.0)
-		back_btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		body.add_child(back_btn)
+		# the store is left with "←" at the top; this panel only buys (its "Geri" used to leave the store)
+		if not mine:
+			var buy := _plate_btn(I18n.t("Al"), func(): Store.buy(p), "plate_gold", 220.0)
+			buy.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+			buy.disabled = why != ""
+			body.add_child(buy)
 		return wrap
 	return wrap
 
@@ -670,8 +686,9 @@ func _detail_mobile() -> Control:
 	var wrap := VBoxContainer.new()
 	wrap.add_theme_constant_override("separation", 0)
 	var pack := _available_bundle()
+	var bar: PanelContainer = null
 	if not pack.is_empty():
-		var bar := PanelContainer.new()
+		bar = PanelContainer.new()
 		var bs := UiKit.box(Color("2a1f12"), 0, UiKit.GOLD)
 		bs.border_width_top = 2
 		bs.content_margin_left = 14
@@ -757,14 +774,15 @@ func _detail_mobile() -> Control:
 	var actions := HBoxContainer.new()
 	actions.add_theme_constant_override("separation", 10)
 	panel_content.add_child(actions)
-	var buy := _plate_btn(I18n.t("Al"), func(): Store.buy(p), "plate_gold", 150.0)
-	buy.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	buy.disabled = mine or why != ""
-	actions.add_child(buy)
-	var back_btn := _plate_btn(I18n.t("Geri"), func(): _back(), "plate_navy", 150.0)
-	back_btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	actions.add_child(back_btn)
+	if not mine:
+		var buy := _plate_btn(I18n.t("Al"), func(): Store.buy(p), "plate_gold", 150.0)
+		buy.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		buy.disabled = why != ""
+		actions.add_child(buy)
 	panel_content.add_child(_ruler_traits())
+	# the chosen ruler first; the bundle offer under it (it used to push the ruler off a phone screen)
+	if bar != null:
+		wrap.move_child(bar, -1)
 	return wrap
 
 
