@@ -790,7 +790,7 @@ const withBarracks = (s: GameState, city: City, level = 3) => {
     const forward = round(g, attacks);
     const backward = round(reversed, attacks);
     const combatSummary = (state: GameState) => ({
-      events: state.lastEvents,
+      events: state.lastEvents.filter((e) => e.kind !== 'movementBoundary'),
       units: Object.values(state.units).sort((x, y) => x.id < y.id ? -1 : x.id > y.id ? 1 : 0)
         .map((u) => ({ id: u.id, hp: u.hp, x: u.x, y: u.y, moved: u.moved, attacked: u.attacked })),
     });
@@ -1615,7 +1615,7 @@ const withBarracks = (s: GameState, city: City, level = 3) => {
   reversedInput.turnOrder = [...(reversedInput.turnOrder ?? [])].reverse();
   const reverse = round(reversedInput, orders);
   const summary = (state: GameState) => ({
-    events: state.lastEvents,
+    events: state.lastEvents.filter((e) => e.kind !== 'movementBoundary'),
     relation: relation(state, a.id, b.id),
     warGrace: state.diplomacy?.warGrace ?? {},
     units: Object.values(state.units).sort((x, y) => x.id < y.id ? -1 : x.id > y.id ? 1 : 0)
