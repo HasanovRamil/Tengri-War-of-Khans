@@ -480,7 +480,7 @@ export function resolveRound(prev: GameState, orders: Record<string, Order[]>, f
     };
     runRetries();
   
-    // Phase 4: capture is checked only after every movement and combat action has resolved.
+    // Phase 4: this ruler's capture orders run after this ruler's movement and combat.
     for (const { p, o } of captures) {
       if (p.id !== activePlayer.id || !p.alive || p.rebellion > 0) continue;
       const before = ev.length;
@@ -491,9 +491,9 @@ export function resolveRound(prev: GameState, orders: Record<string, Order[]>, f
     // the city taken may have opened the way (its defender is gone): the retries go once more
     runRetries();
     for (const r of pending) if (r.fail && r.p.alive && r.p.rebellion === 0) ev.push(r.fail);
-    }
     ev.push({ kind: 'movementBoundary', playerId: activePlayer.id, boundary: 'end' });
     snap(); // end this ruler's movement, combat and capture sequence
+  }
 
   // Faza 5: alınmayan tikinti/hazırlıq əmrləri zəbtdən sonra bir də sınanır (yeni şəhərdə tikmək üçün).
   for (const { p, o } of afterCapture) {
@@ -1076,7 +1076,7 @@ function moveUnit(s: GameState, p: Player, u: Unit, x: number, y: number, ev: Ga
   u.moved = true;
 }
 
-/** An attack order in the simultaneous fight (see resolveRound): a unit that stood when the fight began
+/** An attack order in this ruler's combat phase (see resolveRound): a unit that stood when the fight began
  *  strikes with the strength it had then, even if it has fallen since. */
 /** Indexes of the orders that fail in the player's own plan (what planPreview shows them) */
 function failsInPlan(prev: GameState, pid: string, list: Order[]): Set<number> {

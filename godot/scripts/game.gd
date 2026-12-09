@@ -757,7 +757,7 @@ func _replay_step() -> void:
 		if e == null:
 			continue
 
-				# Each ruler's phase marker spans that ruler's movement/combat/capture sequence.
+		# Each ruler's phase marker spans that ruler's movement/combat/capture sequence.
 		# Combat and failure events can be interleaved between successful move events.
 		if e.kind == "movementBoundary":
 			if e.get("boundary", "") != "start":

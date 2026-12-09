@@ -1203,7 +1203,7 @@ static func _move_unit(s: Dictionary, p: Dictionary, u: Dictionary, x: int, y: i
 	u.moved = true
 
 
-## An attack order in the simultaneous fight (see resolve_round): a unit that stood when the fight
+## An attack order in this ruler's combat phase (see resolve_round): a unit that stood when the fight
 ## began strikes with the strength it had then, even if it has fallen since.
 ## Indexes of the orders that fail in the player's own plan (what the plan on screen shows them)
 static func _fails_in_plan(prev: Dictionary, pid: String, list: Array) -> Dictionary:
