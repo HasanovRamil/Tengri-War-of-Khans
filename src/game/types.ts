@@ -447,6 +447,8 @@ export type GameEvent =
       attackerDied: boolean;
       /** owner of the unit that was hit */
       targetOwner?: string;
+      /** the attacker fell earlier in this round's fight and still struck (fighting is simultaneous) */
+      fallen?: boolean;
     }
   | { kind: 'capture'; playerId: string; cityId: string; from: string | null }
   | { kind: 'train'; playerId: string; unitId: string; cityId: string }
