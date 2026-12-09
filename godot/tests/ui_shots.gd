@@ -3,7 +3,7 @@ extends Node
 ##   PORT=3998 DATA_DIR=$(mktemp -d) DEV_SHOW_CODE=1 ADMIN_EMAILS=ci-admin@example.com npx tsx server/index.ts &
 ##   TENGRI_SERVER=http://127.0.0.1:3998 xvfb-run -a godot --path godot --rendering-driver opengl3 res://tests/ui_shots.tscn
 ## One account with premium, a friend's public game in the open lobby and three own games.
-const OUT := "/tmp/godot_ui/"
+var OUT := _tmp_dir("godot_ui")
 
 var fails := 0
 
@@ -125,3 +125,9 @@ func _shot(name: String) -> void:
 	await RenderingServer.frame_post_draw
 	get_viewport().get_texture().get_image().save_png(OUT + name + ".png")
 	print("shot ", name)
+
+
+## Where screenshots go: /tmp/<name>/ (CI uploads those), the user temp folder on Windows
+static func _tmp_dir(name: String) -> String:
+	var root := OS.get_environment("TEMP") if OS.get_name() == "Windows" else "/tmp"
+	return root.replace("\\", "/").path_join(name) + "/"

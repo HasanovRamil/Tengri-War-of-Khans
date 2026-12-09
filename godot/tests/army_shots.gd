@@ -1,7 +1,7 @@
 extends Node
 ## Ordu 10 / 11 / 12 on screen: "Oyunu qur" (ruler buttons + army line, the state card) and the store's ruler panel.
 ##   xvfb-run -a godot --path godot --rendering-driver opengl3 res://tests/army_shots.tscn
-const OUT := "/tmp/godot_army/"
+var OUT := _tmp_dir("godot_army")
 
 
 func _ready() -> void:
@@ -44,3 +44,9 @@ func _shot(name: String) -> void:
 	await RenderingServer.frame_post_draw
 	get_viewport().get_texture().get_image().save_png(OUT + name + ".png")
 	print("shot ", name)
+
+
+## Where screenshots go: /tmp/<name>/ (CI uploads those), the user temp folder on Windows
+static func _tmp_dir(name: String) -> String:
+	var root := OS.get_environment("TEMP") if OS.get_name() == "Windows" else "/tmp"
+	return root.replace("\\", "/").path_join(name) + "/"

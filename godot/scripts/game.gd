@@ -82,6 +82,7 @@ var _loading := false
 var _away_closed: Array = []
 var _net_label: Label
 var _banner: PanelContainer
+var _banner_sig := "-" ## what the banner shows now (it is built again only when this changes)
 var _wait: Label
 var _wait_layer: CanvasLayer
 var _shown_over := false
@@ -1217,6 +1218,7 @@ func _hud() -> void:
 	_toast.visible = false
 	bottom.add_child(_toast)
 	_banner = PanelContainer.new()
+	_banner_sig = "-"
 	_banner.add_theme_stylebox_override("panel", UiKit.box(UiKit.PANEL2, 16, UiKit.GOLD))
 	_banner.visible = false
 	bottom.add_child(_banner)
@@ -2256,10 +2258,21 @@ func _refresh_net() -> void:
 			line = clock if line == "" else line + "  ·  " + clock
 	_net_label.text = line
 	_net_label.visible = line != ""
-	# the computer plays my empire / someone seems to have left
+	# the computer plays my empire / someone seems to have left. This runs twice a second while a
+	# round has a clock: the banner is built again only when what it says changes, or a finger
+	# going down on its button would lose the button before it is lifted.
+	var away_open := []
+	for pid in net.away:
+		var ap = Rules.find_player(plan, pid)
+		if not _away_closed.has(pid) and ap != null and ap.alive:
+			away_open.append(pid)
+	var sig := "" if busy or state.over or _replay_final.size() else ("bot" if _bot_me() else ",".join(PackedStringArray(away_open.slice(0, 1))))
+	if sig == _banner_sig:
+		return
+	_banner_sig = sig
 	UiKit.clear(_banner)
 	_banner.visible = false
-	if busy or state.over or _replay_final.size():
+	if sig == "":
 		return
 	var v := VBoxContainer.new()
 	_banner.add_child(v)
@@ -2268,12 +2281,8 @@ func _refresh_net() -> void:
 		v.add_child(UiKit.button(I18n.t("İdarəni geri al"), _take_back, "main"))
 		_banner.visible = true
 		return
-	for pid in net.away:
-		if _away_closed.has(pid):
-			continue
+	for pid in away_open.slice(0, 1):
 		var p = Rules.find_player(plan, pid)
-		if p == null or not p.alive:
-			continue
 		var h := HBoxContainer.new()
 		var l := UiKit.label("🚪 " + I18n.t("{name} oyundan çıxıb", {"name": I18n.player_name(p)}), 20, UiKit.TEXT, true)
 		l.size_flags_horizontal = Control.SIZE_EXPAND_FILL

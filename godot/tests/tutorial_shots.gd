@@ -1,7 +1,7 @@
 extends Node
 ## The lesson, played through like a person: xvfb-run -a godot --path godot --rendering-driver opengl3 res://tests/tutorial_shots.tscn
 ## Home → "Təlim" → the draw → each step done the way the card asks; screenshots to /tmp/godot_tutorial.
-const OUT := "/tmp/godot_tutorial/"
+var OUT := _tmp_dir("godot_tutorial")
 var fails := 0
 
 
@@ -149,3 +149,9 @@ func _frames(n: int) -> void:
 func _shot(name: String) -> void:
 	await RenderingServer.frame_post_draw
 	get_viewport().get_texture().get_image().save_png(OUT + name + ".png")
+
+
+## Where screenshots go: /tmp/<name>/ (CI uploads those), the user temp folder on Windows
+static func _tmp_dir(name: String) -> String:
+	var root := OS.get_environment("TEMP") if OS.get_name() == "Windows" else "/tmp"
+	return root.replace("\\", "/").path_join(name) + "/"

@@ -134,7 +134,9 @@ func _restore_window() -> void:
 	win.min_size = Vector2i(640, 480)
 	win.size = size
 	var pos = cfg.get_value("window", "position") if cfg.has_section_key("window", "position") else null
-	if pos is Vector2i and Rect2i(area).grow(-40).has_point(pos + Vector2i(40, 40)):
+	# a screen smaller than the 40 px margins (or none at all, when run without a window) has no room for a saved place
+	var inner := Rect2i(area).grow(-40)
+	if pos is Vector2i and inner.size.x > 0 and inner.size.y > 0 and inner.has_point(pos + Vector2i(40, 40)):
 		win.position = pos
 	else:
 		win.position = area.position + (area.size - size) / 2
