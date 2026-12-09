@@ -702,6 +702,13 @@ const withBarracks = (s: GameState, city: City, level = 3) => {
   });
   const expectedRotations = Array.from({ length: 4 }, (_, k) => [...start.slice(k), ...start.slice(0, k)].join());
   check(rotated.join('|') === expectedRotations.join('|'), 'the starting draw rotates left by one player every round');
+  const eliminated = JSON.parse(JSON.stringify(s)) as GameState;
+  eliminated.round = 3;
+  eliminated.players.find((p) => p.id === start[0])!.alive = false;
+  const survivors = start.slice(1);
+  const survivorOffset = (eliminated.round - 1) % survivors.length;
+  const expectedSurvivors = [...survivors.slice(survivorOffset), ...survivors.slice(0, survivorOffset)];
+  check(turnOrder(eliminated).map((p) => p.id).join() === expectedSurvivors.join(), 'eliminated rulers are removed before the round rotation is calculated');
   // Movement and combat now resolve one ruler at a time; phase 1 remains shared.
   const wave = (st: GameState) => Object.fromEntries(st.players.filter((p) => p.alive).map((p) => {
     const u = Object.values(st.units).find((x) => x.owner === p.id)!;
@@ -1681,14 +1688,14 @@ const withBarracks = (s: GameState, city: City, level = 3) => {
   const swap = round(g, { [a.id]: [{ kind: 'move', unitId: front.id, x: 4, y: 5 }, { kind: 'move', unitId: back.id, x: 5, y: 5 }] });
   check(swap.units[front.id].x === 5 && swap.units[back.id].x === 4, 'chain move: a swap of two own units leaves both in place');
   check(swap.lastEvents.filter((e) => e.kind === 'fail' && e.unitId).length === 2, 'chain move: both swapped units get a failure with their unit id');
-  // the leaver is stopped (its tile is taken by an enemy who also moves there): the follower stays
+  // An enemy that acts first occupies the destination; the later mover resolves against it.
   const blocker = put(b, 7, 5);
+  g.turnOrder = [b.id, a.id];
   const stuck = round(g, {
     [a.id]: [{ kind: 'move', unitId: front.id, x: 6, y: 5 }, { kind: 'move', unitId: back.id, x: 5, y: 5 }],
     [b.id]: [{ kind: 'move', unitId: blocker.id, x: 6, y: 5 }],
   });
-  const fr = stuck.units[front.id];
-  if (fr && fr.x === 5 && fr.y === 5) check(stuck.units[back.id]?.x === 4, 'chain move: when the leaver stays, the follower stays too');
+  check(stuck.lastEvents.some((e) => e.kind === 'attack'), 'chain move: later player attacks the enemy occupying the planned destination');
   const tiles = Object.values(stuck.units).map((u) => `${u.x},${u.y}`);
   check(new Set(tiles).size === tiles.length, 'chain move: never two units on one tile');
   delete g.units[blocker.id];
@@ -1698,14 +1705,12 @@ const withBarracks = (s: GameState, city: City, level = 3) => {
   check(far.lastEvents.some((e) => e.kind === 'fail' && e.text === 'Yol bağlıdır' && e.unitId === front.id), 'no detour: the player is told the road is closed');
 }
 
-// --- fighting is simultaneous: p0's strikes do not go first (players: "we killed their king, after
-// 'Turu bitir' he was alive and had not moved") ---
+// --- a unit killed in an earlier ruler's combat phase cannot execute its later order ---
 {
   const g = fresh();
   const [a, b] = g.players;
   setRelation(g, a.id, b.id, 'war');
   for (const id of Object.keys(g.units)) delete g.units[id];
-  // b's archer stands two tiles from a's king; a's archer is next to b's archer and can kill it.
   const kt = freeLand(g, 6, 6);
   for (const t of g.tiles) if (Math.max(Math.abs(t.x - kt.x), Math.abs(t.y - kt.y)) <= 2) { t.terrain = 'field'; t.cityId = undefined; t.building = undefined; t.resource = undefined; }
   const aKing = spawnUnit(g, a, 'king', kt.x, kt.y);
@@ -1714,15 +1719,15 @@ const withBarracks = (s: GameState, city: City, level = 3) => {
   for (const u of [aKing, bArcher, aArcher]) u.fresh = false;
   aKing.hp = 1;
   bArcher.hp = 1;
-  // p0 (a) kills b's archer; b's archer had aimed at a's king in the same round
+  g.turnOrder = [a.id, b.id];
   const after = round(g, {
     [a.id]: [{ kind: 'attack', unitId: aArcher.id, targetId: bArcher.id }],
     [b.id]: [{ kind: 'attack', unitId: bArcher.id, targetId: aKing.id }],
   });
-  check(!after.units[bArcher.id], 'simultaneous fight: the archer p0 shot is dead');
-  check(!after.units[aKing.id], 'simultaneous fight: it still loosed its arrow and killed the king (p0 does not strike first)');
-  check(after.lastEvents.some((e) => e.kind === 'attack' && e.unitId === bArcher.id && e.fallen && e.killed), 'the fallen archer strike is in the events (fallen: true)');
-  // and the other way round (b is not favoured either)
+  check(!after.units[bArcher.id], 'the first ruler kills the enemy archer');
+  check(!!after.units[aKing.id], 'the later ruler cannot kill the king with an archer that died earlier');
+  check(!after.lastEvents.some((e) => e.kind === 'attack' && e.unitId === bArcher.id), 'a unit killed before its phase does not execute its attack order');
+
   const g2 = fresh();
   const [a2, b2] = g2.players;
   setRelation(g2, a2.id, b2.id, 'war');
@@ -1734,11 +1739,67 @@ const withBarracks = (s: GameState, city: City, level = 3) => {
   for (const u of [bKing, aArch2, bArch2]) u.fresh = false;
   bKing.hp = 1;
   aArch2.hp = 1;
+  g2.turnOrder = [b2.id, a2.id];
   const after2 = round(g2, {
     [a2.id]: [{ kind: 'attack', unitId: aArch2.id, targetId: bKing.id }],
     [b2.id]: [{ kind: 'attack', unitId: bArch2.id, targetId: aArch2.id }],
   });
-  check(!after2.units[bKing.id] && !after2.units[aArch2.id], 'simultaneous fight: both blows land whichever player id is lower');
+  check(!after2.units[aArch2.id] && !!after2.units[bKing.id], 'reversing the turn order reverses which ruler acts before the killed unit');
+}
+
+// --- earlier movement changes a later attack target's position ---
+{
+  const g = fresh();
+  const [defender, attacker] = g.players;
+  setRelation(g, defender.id, attacker.id, 'war');
+  for (const id of Object.keys(g.units)) delete g.units[id];
+  const center = freeLand(g, 6, 6);
+  for (const t of g.tiles) if (Math.max(Math.abs(t.x - center.x), Math.abs(t.y - center.y)) <= 3) { t.terrain = 'field'; t.cityId = undefined; t.building = undefined; t.resource = undefined; }
+  const target = spawnUnit(g, defender, 'warrior', center.x, center.y);
+  const striker = spawnUnit(g, attacker, 'warrior', center.x + 1, center.y);
+  target.fresh = striker.fresh = false;
+  g.turnOrder = [defender.id, attacker.id];
+  const after = round(g, {
+    [defender.id]: [{ kind: 'move', unitId: target.id, x: center.x - 1, y: center.y }],
+    [attacker.id]: [{ kind: 'attack', unitId: striker.id, targetId: target.id }],
+  });
+  check(after.units[target.id]?.x === center.x - 1, 'the first ruler moves its unit away before the later attack phase');
+  check(!after.lastEvents.some((e) => e.kind === 'attack' && e.targetId === target.id), 'a later attack cannot hit a target that already left its tile and range');
+}
+
+// --- a city capture is resolved before the next ruler's movement/combat ---
+{
+  const makeRace = () => {
+    const g = fresh();
+    const [capturer, challenger] = g.players;
+    setRelation(g, capturer.id, challenger.id, 'war');
+    for (const id of Object.keys(g.units)) delete g.units[id];
+    const city = citiesOf(g, challenger.id)[0];
+    const approach = g.tiles.find((t) => Math.abs(t.x - city.x) + Math.abs(t.y - city.y) === 1 && !t.cityId && t.terrain !== 'water' && t.terrain !== 'ocean')!;
+    approach.terrain = 'field'; approach.building = undefined;
+    const claimant = spawnUnit(g, capturer, 'warrior', city.x, city.y);
+    const raider = spawnUnit(g, challenger, 'warrior', approach.x, approach.y);
+    claimant.fresh = raider.fresh = false;
+    claimant.hp = 1;
+    return { g, capturer, challenger, city, claimant, raider };
+  };
+  const first = makeRace();
+  first.g.turnOrder = [first.capturer.id, first.challenger.id];
+  const capturedFirst = round(first.g, {
+    [first.capturer.id]: [{ kind: 'capture', unitId: first.claimant.id }],
+    [first.challenger.id]: [{ kind: 'move', unitId: first.raider.id, x: first.city.x, y: first.city.y }],
+  });
+  const captureAt = capturedFirst.lastEvents.findIndex((e) => e.kind === 'capture' && e.cityId === first.city.id);
+  const attackAt = capturedFirst.lastEvents.findIndex((e) => e.kind === 'attack' && e.targetId === first.claimant.id);
+  check(capturedFirst.cities[first.city.id].owner === first.capturer.id && captureAt >= 0 && attackAt > captureAt, 'the first ruler captures the city before the next ruler attacks its garrison');
+
+  const second = makeRace();
+  second.g.turnOrder = [second.challenger.id, second.capturer.id];
+  const raidedFirst = round(second.g, {
+    [second.capturer.id]: [{ kind: 'capture', unitId: second.claimant.id }],
+    [second.challenger.id]: [{ kind: 'move', unitId: second.raider.id, x: second.city.x, y: second.city.y }],
+  });
+  check(raidedFirst.cities[second.city.id].owner === second.challenger.id && !raidedFirst.lastEvents.some((e) => e.kind === 'capture' && e.cityId === second.city.id), 'if the challenger acts first, the claimant is removed before its capture phase');
 }
 
 // --- an order that works in the player's own plan is not lost to the order of the phases (players: "the
