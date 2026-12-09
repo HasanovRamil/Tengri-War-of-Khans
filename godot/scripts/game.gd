@@ -1293,6 +1293,8 @@ func _hud() -> void:
 		actions_style.content_margin_bottom = 4
 		actions_panel.add_theme_stylebox_override("panel", actions_style)
 		actions_panel.custom_minimum_size.x = 560
+		# a tall city sheet must not stretch the round buttons and "Turu bitir" apart
+		actions_panel.size_flags_vertical = Control.SIZE_SHRINK_END
 		dv.add_child(actions_panel)
 		action_host = actions_panel
 	else:
@@ -2010,8 +2012,9 @@ func _refresh_sheet() -> void:
 	var sc: ScrollContainer = _sheet.get_child(0)
 	var vp := get_viewport().get_visible_rect().size
 	var wide := vp.x > vp.y
-	# Keep the desktop/landscape city sheet shallow so the map remains the primary surface.
-	var most := minf(vp.y * 0.14, 128.0) if wide else vp.y * 0.36
+	# The map stays the main surface, but a city's cards must fit without scrolling a tiny strip
+	# (128 px on a PC showed one row of orders at a time). Short sheets stay short.
+	var most := minf(vp.y * 0.36, 380.0) if wide else vp.y * 0.46
 	sc.scroll_vertical = 0
 	await get_tree().process_frame
 	if is_instance_valid(content) and content.get_parent() == _sheet_body:

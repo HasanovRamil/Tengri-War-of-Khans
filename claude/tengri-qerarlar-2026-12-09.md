@@ -24,3 +24,10 @@ Yeni şəkil çəkilmədən bütün menyu ekranları eyni dizayn qaydasına sal�
 - **Profil (telefon):** 5 statistika bir zolaqdadır (2 sütunda 5-ci kart tək qalırdı). **Online:** "Qoşul" ikinci dərəcəli düymədir.
 - **Oyunu qur → Dövlətini seç (telefon):** uzun mağaza təklifi paneli ekrandan kənara itələyirdi. İndi mətn sətirə bölünür.
 - **Test:** `godot/tests/nav_crawl.tscn` hər ekrandakı hər düyməyə basır və hara getdiyini yazır. `NAV_WIDE=1` kompüter pəncərəsi, `NAV_LANG=en` tərcüməsi olmayan mətnləri göstərir, `NAV_SHOTS_ONLY=1` yalnız şəkil çəkir; `TENGRI_SERVER` ilə daxil olub online ekranlarını da gəzir. `I18n.missing` testlər üçündür.
+
+## Şəhər paneli (branch `feat/seher-paneli`)
+- **Şəhərə toxunanda** iki bölmə görünür: "Hazırla" (kəndli, əsgər, gəmi) və "Tik". Hər əmr bir kartdır: ikon, ad, qiymət. Çatmayan resurs qırmızı yazılır. Kart işləmirsə səbəbi altında yazılır: "Ordu limiti dolub", "Boş qışla yoxdur", "Əvvəlcə Qışla tik", "Kəndli yeri dolub – şəhəri böyüt", "Şəhər xanası doludur", "Resurs çatmır" (`TilePanel._card_btn`).
+- **Şəhərin torpağında tikilə bilən binalar** (tarla, meyvə bağı, ovçu daxması, qışla, liman…) şəhər panelində "Tik" bölməsindədir, yanında neçə uyğun yer olduğu yazılır. Karta toxunanda kamera ilk uyğun xanaya gedir və onu seçir; təkrar toxunuş növbəti yerə aparır. Orada "Burada tik" kartı ilə tikilir. Əvvəl tarla tikmək üçün xananı özün tapmalı idin.
+- **Boş torpaqda** "Burada tik" kartları hər turda nə qədər gəlir verəcəyini də göstərir. "Kəndli göndər" işləmirsə səbəbi yazılır.
+- **Panelin hündürlüyü:** PC-də ən çox 380 px (əvvəl 128 idi, əmrlərdən yalnız bir sıra görünürdü), telefonda ekranın 46%-i. Qısa panel qısa qalır. PC-də sağdakı düymə paneli uzanmır.
+- **Test:** `tests/game_shots.gd` gec oyunda şəhərin (`7b_city_late`) və "Tik" kartının apardığı xananın (`7c_land_spot`) şəklini çəkir.
