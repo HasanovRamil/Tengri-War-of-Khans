@@ -51,10 +51,10 @@ static func resolve_round(prev: Dictionary, orders: Dictionary, frames = null) -
 			x.startY = u.y
 			x.moved = false
 			x.attacked = false
-	# Püşk/turnOrder yalnız UI və köhnə save-lər üçündür; raund həllində üstünlük vermir.
-	# Sabit ID sırası yalnız TS/Godot event ardıcıllığını deterministik saxlayır.
+	# Phases 1–2 retain their existing shared-round behavior.
 	var ordered: Array = s.players.duplicate()
 	ordered.sort_custom(func(a, b): return str(a.id) < str(b.id))
+	var resolution_order: Array = TurnOrder.turn_order(s)
 	var action_kinds: Array = ["move", "attack", "raid", "embark", "disembark"]
 	var deferred: Dictionary = {}
 	var captures: Array = []
@@ -124,397 +124,399 @@ static func resolve_round(prev: Dictionary, orders: Dictionary, frames = null) -
 	ev.append({"kind": "movementBoundary", "playerId": "", "boundary": "start"})
 	snap.call()
 
-	# Faza 2: butun hereket niyyetleri eyni baslangic snapshot-undan toplanir.
-	# Hucum/qarət/gəmiyə minmə əmrləri toqquşmalar həll olunandan sonra icra edilir.
-	var phase_occupancy := {}
-	for u in s.units.values():
-		phase_occupancy["%d,%d" % [u.x, u.y]] = u
-	var movement_intents: Array = []
-	var planned_unit_ids := {}
-	var later_actions: Array = []
-	# İkinci cəhd: oyunçunun öz digər əmrindən asılı olduğu üçün indi alınmayan əmrlər döyüşdən sonra
-	# oyunçunun yazdığı sıra ilə bir də sınanır (src/game/turn.ts ilə eyni). "i" – əmrin siyahıdakı yeri.
-	var retries: Array = []
-	var pend := func(p: Dictionary, o: Dictionary, i: int, text: String, unit_id: String) -> void:
-		var tmp: Array = []
-		if unit_id != "":
-			_fail_unit(tmp, p, text, unit_id)
-		else:
-			_fail(tmp, p, text)
-		retries.append({"p": p, "o": o, "i": i, "fail": tmp[0]})
-	for p in ordered:
-		if not p.alive or p.rebellion > 0:
-			continue
-		var acts: Array = []
-		for o in orders.get(p.id, []):
-			if action_kinds.has(o.kind):
-				acts.append(o)
-		var retry: Array = deferred.get(p.id, [])
-		if acts.is_empty() and retry.is_empty():
-			continue
-		# Tiles of own units that set out this round count as free for planning a path (zəncirli hərəkət):
-		# whether a unit may really step in is decided below, after the leaver has gone.
-		var leaving := {}
-		for o in acts:
-			if o.kind != "move":
+	for active_player in resolution_order:
+		if not active_player.alive or active_player.rebellion > 0:
 				continue
-			var lu = s.units.get(o.unitId)
-			if lu != null and lu.owner == p.id and not lu.get("fresh", false) and not lu.get("moved", false):
-				leaving[int(lu.y) * int(s.width) + int(lu.x)] = true
-		var list: Array = orders.get(p.id, [])
-		for i in list.size():
-			var o: Dictionary = list[i]
-			if not action_kinds.has(o.kind):
+			# Faza 2: this player's movement uses the state left by all earlier rulers.
+		# Hucum/qarət/gəmiyə minmə əmrləri toqquşmalar həll olunandan sonra icra edilir.
+		var phase_occupancy := {}
+		for u in s.units.values():
+			phase_occupancy["%d,%d" % [u.x, u.y]] = u
+		var movement_intents: Array = []
+		var planned_unit_ids := {}
+		var later_actions: Array = []
+		# İkinci cəhd: oyunçunun öz digər əmrindən asılı olduğu üçün indi alınmayan əmrlər döyüşdən sonra
+		# oyunçunun yazdığı sıra ilə bir də sınanır (src/game/turn.ts ilə eyni). "i" – əmrin siyahıdakı yeri.
+		var retries: Array = []
+		var pend := func(p: Dictionary, o: Dictionary, i: int, text: String, unit_id: String) -> void:
+			var tmp: Array = []
+			if unit_id != "":
+				_fail_unit(tmp, p, text, unit_id)
+			else:
+				_fail(tmp, p, text)
+			retries.append({"p": p, "o": o, "i": i, "fail": tmp[0]})
+		for p in [active_player]:
+			if not p.alive or p.rebellion > 0:
 				continue
-			if o.kind == "move":
-				var u = s.units.get(o.unitId)
-				if u == null or u.owner != p.id or u.get("fresh", false) or u.get("moved", false):
-					_fail(ev, p, "Vahid hərəkət edə bilmir")
+			var acts: Array = []
+			for o in orders.get(p.id, []):
+				if action_kinds.has(o.kind):
+					acts.append(o)
+			var retry: Array = deferred.get(p.id, [])
+			# Tiles of own units that set out this round count as free for planning a path (zəncirli hərəkət):
+			# whether a unit may really step in is decided below, after the leaver has gone.
+			var leaving := {}
+			for o in acts:
+				if o.kind != "move":
 					continue
-				if planned_unit_ids.has(u.id):
-					_fail_unit(ev, p, "Bu vahid üçün artıq hərəkət əmri verilib", u.id)
+				var lu = s.units.get(o.unitId)
+				if lu != null and lu.owner == p.id and not lu.get("fresh", false) and not lu.get("moved", false):
+					leaving[int(lu.y) * int(s.width) + int(lu.x)] = true
+			var list: Array = orders.get(p.id, [])
+			for i in list.size():
+				var o: Dictionary = list[i]
+				if not action_kinds.has(o.kind):
 					continue
-				# A ship told to sail after someone boards it sails once they are aboard (gəmiyə min, sonra üz)
-				if Rules.is_naval(u.type):
-					var boarded := false
-					for j in i:
-						if list[j].kind == "embark" and list[j].shipId == u.id:
-							boarded = true
-							break
-					if boarded:
-						planned_unit_ids[u.id] = true
-						retries.append({"p": p, "o": o, "i": i})
+				if o.kind == "move":
+					var u = s.units.get(o.unitId)
+					if u == null or u.owner != p.id or u.get("fresh", false) or u.get("moved", false):
+						_fail(ev, p, "Vahid hərəkət edə bilmir")
 						continue
-				var reach := Rules.reachable(s, u, leaving)
-				var requested_tile = Rules.tile_at(s, o.x, o.y)
-				var blocked_by_war_grace: bool = requested_tile != null and requested_tile.get("owner") != null and Diplomacy.in_war_grace(s, p.id, requested_tile.owner)
-				var dest = [o.x, o.y] if not blocked_by_war_grace and (reach.has("%d,%d" % [o.x, o.y]) or (phase_occupancy.has("%d,%d" % [o.x, o.y]) and Rules.idist(u.x, u.y, o.x, o.y) <= int(Rules.unit_stats(s, u).range))) else null
-				# No silent detour to another tile: the unit stays and the player is told why.
-				if dest == null:
-					if blocked_by_war_grace:
-						_fail_unit(ev, p, "Yol bağlıdır", u.id)
-					else:
-						pend.call(p, o, i, "Yol bağlıdır", u.id)
-					continue
-				planned_unit_ids[u.id] = true
-				movement_intents.append({"p": p, "o": o, "i": i, "unit": u, "from": [u.x, u.y], "to": dest})
-			elif o.kind == "disembark":
-				var ship = s.units.get(o.shipId)
-				if ship == null or ship.owner != p.id:
-					_fail(ev, p, "Gəmi yoxdur")
-					continue
+					if planned_unit_ids.has(u.id):
+						_fail_unit(ev, p, "Bu vahid üçün artıq hərəkət əmri verilib", u.id)
+						continue
+					# A ship told to sail after someone boards it sails once they are aboard (gəmiyə min, sonra üz)
+					if Rules.is_naval(u.type):
+						var boarded := false
+						for j in i:
+							if list[j].kind == "embark" and list[j].shipId == u.id:
+								boarded = true
+								break
+						if boarded:
+							planned_unit_ids[u.id] = true
+							retries.append({"p": p, "o": o, "i": i})
+							continue
+					var reach := Rules.reachable(s, u, leaving)
+					var requested_tile = Rules.tile_at(s, o.x, o.y)
+					var blocked_by_war_grace: bool = requested_tile != null and requested_tile.get("owner") != null and Diplomacy.in_war_grace(s, p.id, requested_tile.owner)
+					var dest = [o.x, o.y] if not blocked_by_war_grace and (reach.has("%d,%d" % [o.x, o.y]) or (phase_occupancy.has("%d,%d" % [o.x, o.y]) and Rules.idist(u.x, u.y, o.x, o.y) <= int(Rules.unit_stats(s, u).range))) else null
+					# No silent detour to another tile: the unit stays and the player is told why.
+					if dest == null:
+						if blocked_by_war_grace:
+							_fail_unit(ev, p, "Yol bağlıdır", u.id)
+						else:
+							pend.call(p, o, i, "Yol bağlıdır", u.id)
+						continue
+					planned_unit_ids[u.id] = true
+					movement_intents.append({"p": p, "o": o, "i": i, "unit": u, "from": [u.x, u.y], "to": dest})
+				elif o.kind == "disembark":
+					var ship = s.units.get(o.shipId)
+					if ship == null or ship.owner != p.id:
+						_fail(ev, p, "Gəmi yoxdur")
+						continue
+					var cargo: Array = ship.get("cargo", [])
+					var cargo_index := -1
+					for ci in cargo.size():
+						if cargo[ci].id == o.unitId:
+							cargo_index = ci
+							break
+					if cargo_index < 0:
+						pend.call(p, o, i, "Bu əsgər gəmidə deyil", "")
+						continue
+					var unit: Dictionary = cargo[cargo_index]
+					var tile = Rules.tile_at(s, o.x, o.y)
+					if tile == null or Rules.idist(ship.x, ship.y, o.x, o.y) != 1 or not Rules.can_enter(s, unit, tile):
+						pend.call(p, o, i, "Əsgər yalnız gəminin yanındakı quruya düşə bilər", "")
+						continue
+					if tile.get("owner") != null and Diplomacy.in_war_grace(s, p.id, tile.owner):
+						_fail(ev, p, "Müharibə möhləti bitənədək qarşı tərəfin ərazisinə girmək olmaz")
+						continue
+					if planned_unit_ids.has(unit.id):
+						_fail(ev, p, "Bu vahid üçün artıq hərəkət əmri verilib")
+						continue
+					var key := "%d,%d" % [o.x, o.y]
+					if phase_occupancy.has(key):
+						if phase_occupancy[key].owner == p.id:
+							pend.call(p, o, i, "Sahildəki xana doludur", "")
+						else:
+							_fail(ev, p, "Sahildəki xana doludur")
+						continue
+					planned_unit_ids[unit.id] = true
+					movement_intents.append({"p": p, "o": o, "i": i, "unit": unit, "from": [ship.x, ship.y], "to": [o.x, o.y], "ship": ship})
+				else:
+					later_actions.append({"p": p, "o": o, "i": i})
+			for o in retry:
+				later_actions.append({"p": p, "o": o, "i": -1})
+	
+		var groups := {}
+		var group_keys: Array[String] = []
+		for intent in movement_intents:
+			var key := "%d,%d" % [intent.to[0], intent.to[1]]
+			if not groups.has(key):
+				groups[key] = []
+				group_keys.append(key)
+			groups[key].append(intent)
+	
+		# A move into a tile whose unit also moves this round waits until that unit has gone.
+		var intent_of := {}
+		for intent in movement_intents:
+			intent_of[intent.unit.id] = intent
+		var resolved_ids := {}
+		var waiting: Array = []
+		var still_on := func(u: Dictionary, key: String) -> bool:
+			var now = s.units.get(u.id)
+			return now != null and "%d,%d" % [now.x, now.y] == key
+		var resolve_single := func(key: String, intent: Dictionary) -> void:
+			resolved_ids[intent.unit.id] = true
+			var occ = phase_occupancy.get(key)
+			var occupant = occ if occ != null and occ.id != intent.unit.id and still_on.call(occ, key) else null
+			if occupant != null:
+				if not intent.has("ship") and Diplomacy.hostile(s, intent.p.id, occupant.owner):
+					intent.unit.moved = true
+					_do_attack(s, intent.p, intent.unit, occupant, ev, false)
+				elif occupant.owner != intent.p.id:
+					_fail_unit(ev, intent.p, "Sahildəki xana doludur" if intent.has("ship") else "Xana başqa vahid tərəfindən tutulub", intent.unit.id)
+				elif intent.has("ship"):
+					pend.call(intent.p, intent.o, intent.i, "Sahildəki xana doludur", "")
+				else:
+					pend.call(intent.p, intent.o, intent.i, "Xana başqa vahid tərəfindən tutulub", intent.unit.id)
+				snap.call()
+				return
+			if intent.has("ship"):
+				var ship: Dictionary = intent.ship
 				var cargo: Array = ship.get("cargo", [])
-				var cargo_index := -1
-				for ci in cargo.size():
-					if cargo[ci].id == o.unitId:
-						cargo_index = ci
-						break
-				if cargo_index < 0:
-					pend.call(p, o, i, "Bu əsgər gəmidə deyil", "")
-					continue
-				var unit: Dictionary = cargo[cargo_index]
-				var tile = Rules.tile_at(s, o.x, o.y)
-				if tile == null or Rules.idist(ship.x, ship.y, o.x, o.y) != 1 or not Rules.can_enter(s, unit, tile):
-					pend.call(p, o, i, "Əsgər yalnız gəminin yanındakı quruya düşə bilər", "")
-					continue
-				if tile.get("owner") != null and Diplomacy.in_war_grace(s, p.id, tile.owner):
-					_fail(ev, p, "Müharibə möhləti bitənədək qarşı tərəfin ərazisinə girmək olmaz")
-					continue
-				if planned_unit_ids.has(unit.id):
-					_fail(ev, p, "Bu vahid üçün artıq hərəkət əmri verilib")
-					continue
-				var key := "%d,%d" % [o.x, o.y]
-				if phase_occupancy.has(key):
-					if phase_occupancy[key].owner == p.id:
-						pend.call(p, o, i, "Sahildəki xana doludur", "")
-					else:
-						_fail(ev, p, "Sahildəki xana doludur")
-					continue
-				planned_unit_ids[unit.id] = true
-				movement_intents.append({"p": p, "o": o, "i": i, "unit": unit, "from": [ship.x, ship.y], "to": [o.x, o.y], "ship": ship})
-			else:
-				later_actions.append({"p": p, "o": o, "i": i})
-		for o in retry:
-			later_actions.append({"p": p, "o": o, "i": -1})
-
-	var groups := {}
-	var group_keys: Array[String] = []
-	for intent in movement_intents:
-		var key := "%d,%d" % [intent.to[0], intent.to[1]]
-		if not groups.has(key):
-			groups[key] = []
-			group_keys.append(key)
-		groups[key].append(intent)
-
-	# A move into a tile whose unit also moves this round waits until that unit has gone.
-	var intent_of := {}
-	for intent in movement_intents:
-		intent_of[intent.unit.id] = intent
-	var resolved_ids := {}
-	var waiting: Array = []
-	var still_on := func(u: Dictionary, key: String) -> bool:
-		var now = s.units.get(u.id)
-		return now != null and "%d,%d" % [now.x, now.y] == key
-	var resolve_single := func(key: String, intent: Dictionary) -> void:
-		resolved_ids[intent.unit.id] = true
-		var occ = phase_occupancy.get(key)
-		var occupant = occ if occ != null and occ.id != intent.unit.id and still_on.call(occ, key) else null
-		if occupant != null:
-			if not intent.has("ship") and Diplomacy.hostile(s, intent.p.id, occupant.owner):
+				for i in range(cargo.size() - 1, -1, -1):
+					if cargo[i].id == intent.unit.id:
+						cargo.remove_at(i)
+				if cargo.is_empty():
+					ship.erase("cargo")
+				intent.unit.x = intent.to[0]
+				intent.unit.y = intent.to[1]
+				intent.unit.startX = intent.unit.x
+				intent.unit.startY = intent.unit.y
 				intent.unit.moved = true
-				_do_attack(s, intent.p, intent.unit, occupant, ev, false)
-			elif occupant.owner != intent.p.id:
-				_fail_unit(ev, intent.p, "Sahildəki xana doludur" if intent.has("ship") else "Xana başqa vahid tərəfindən tutulub", intent.unit.id)
-			elif intent.has("ship"):
-				pend.call(intent.p, intent.o, intent.i, "Sahildəki xana doludur", "")
+				intent.unit.attacked = true
+				s.units[intent.unit.id] = intent.unit
+				ev.append({"kind": "disembark", "playerId": intent.p.id, "unitId": intent.unit.id, "shipId": ship.id, "x": intent.unit.x, "y": intent.unit.y})
 			else:
-				pend.call(intent.p, intent.o, intent.i, "Xana başqa vahid tərəfindən tutulub", intent.unit.id)
+				_move_unit(s, intent.p, intent.unit, intent.to[0], intent.to[1], ev)
 			snap.call()
-			return
-		if intent.has("ship"):
-			var ship: Dictionary = intent.ship
-			var cargo: Array = ship.get("cargo", [])
-			for i in range(cargo.size() - 1, -1, -1):
-				if cargo[i].id == intent.unit.id:
-					cargo.remove_at(i)
-			if cargo.is_empty():
-				ship.erase("cargo")
-			intent.unit.x = intent.to[0]
-			intent.unit.y = intent.to[1]
-			intent.unit.startX = intent.unit.x
-			intent.unit.startY = intent.unit.y
-			intent.unit.moved = true
-			intent.unit.attacked = true
-			s.units[intent.unit.id] = intent.unit
-			ev.append({"kind": "disembark", "playerId": intent.p.id, "unitId": intent.unit.id, "shipId": ship.id, "x": intent.unit.x, "y": intent.unit.y})
-		else:
-			_move_unit(s, intent.p, intent.unit, intent.to[0], intent.to[1], ev)
-		snap.call()
-
-	# Match TypeScript Map insertion order exactly; Dictionary iteration order is
-	# not a safe cross-engine ordering contract for replay events.
-	for key in group_keys:
-		var group: Array = groups[key]
-		if group.size() > 1:
-			for x in group:
-				resolved_ids[x.unit.id] = true
-			# Stable unit ordering keeps failure events identical to TypeScript.
-			group.sort_custom(func(a, b): return str(a.unit.id) < str(b.unit.id))
-			var all_allied := true
-			for a in group:
-				for b in group:
-					if a.p.id != b.p.id and Diplomacy.hostile(s, a.p.id, b.p.id):
-						all_allied = false
-			if all_allied:
-				for intent in group:
-					_fail_unit(ev, intent.p, "Müttəfiq vahidlər eyni xanaya hərəkət edə bilməz", intent.unit.id)
+	
+		# Match TypeScript Map insertion order exactly; Dictionary iteration order is
+		# not a safe cross-engine ordering contract for replay events.
+		for key in group_keys:
+			var group: Array = groups[key]
+			if group.size() > 1:
+				for x in group:
+					resolved_ids[x.unit.id] = true
+				# Stable unit ordering keeps failure events identical to TypeScript.
+				group.sort_custom(func(a, b): return str(a.unit.id) < str(b.unit.id))
+				var all_allied := true
+				for a in group:
+					for b in group:
+						if a.p.id != b.p.id and Diplomacy.hostile(s, a.p.id, b.p.id):
+							all_allied = false
+				if all_allied:
+					for intent in group:
+						_fail_unit(ev, intent.p, "Müttəfiq vahidlər eyni xanaya hərəkət edə bilməz", intent.unit.id)
+					continue
+				var first: Dictionary = group[0]
+				var opponent = null
+				for candidate in group:
+					if Diplomacy.hostile(s, first.p.id, candidate.p.id):
+						opponent = candidate
+						break
+				if opponent == null:
+					for intent in group:
+						_fail_unit(ev, intent.p, "Bu xanaya hərəkət etmək mümkün deyil", intent.unit.id)
+					continue
+				var attacker: Dictionary = first.unit
+				var target: Dictionary = opponent.unit
+				for intent in [first, opponent]:
+					if intent.has("ship"):
+						var cargo: Array = intent.ship.get("cargo", [])
+						for i in range(cargo.size() - 1, -1, -1):
+							if cargo[i].id == intent.unit.id:
+								cargo.remove_at(i)
+						if cargo.is_empty():
+							intent.ship.erase("cargo")
+						intent.unit.x = intent.from[0]
+						intent.unit.y = intent.from[1]
+						s.units[intent.unit.id] = intent.unit
+				# Resolve combat on the contested tile, even if both units marched several tiles.
+				attacker.x = first.to[0]
+				attacker.y = first.to[1]
+				target.x = opponent.to[0]
+				target.y = opponent.to[1]
+				attacker.moved = true
+				target.moved = true
+				target.attacked = true
+				_do_attack(s, first.p, attacker, target, ev, false)
+				var attacker_alive: bool = s.units.has(attacker.id)
+				var target_alive: bool = s.units.has(target.id)
+				# If both survive, neither wins the contested tile: both return to their origins.
+				if attacker_alive and target_alive:
+					attacker.x = first.from[0]
+					attacker.y = first.from[1]
+					target.x = opponent.from[0]
+					target.y = opponent.from[1]
+					for intent in [first, opponent]:
+						if intent.has("ship") and s.units.has(intent.unit.id):
+							s.units.erase(intent.unit.id)
+							intent.unit.x = intent.ship.x
+							intent.unit.y = intent.ship.y
+							if not intent.ship.has("cargo"):
+								intent.ship.cargo = []
+							intent.ship.cargo.append(intent.unit)
+				else:
+					for intent in [first, opponent]:
+						if intent.has("ship") and s.units.has(intent.unit.id):
+							ev.append({"kind": "disembark", "playerId": intent.p.id, "unitId": intent.unit.id, "shipId": intent.ship.id, "x": intent.to[0], "y": intent.to[1]})
+				for extra in group:
+					if extra != first and extra != opponent:
+						_fail_unit(ev, extra.p, "Bu xanada artıq döyüş baş verib", extra.unit.id)
+				snap.call()
 				continue
-			var first: Dictionary = group[0]
-			var opponent = null
-			for candidate in group:
-				if Diplomacy.hostile(s, first.p.id, candidate.p.id):
-					opponent = candidate
+	
+			var intent: Dictionary = group[0]
+			var occ = phase_occupancy.get(key)
+			if occ != null and occ.id != intent.unit.id and intent_of.has(occ.id) and not resolved_ids.has(occ.id):
+				waiting.append({"key": key, "intent": intent})
+				continue
+			resolve_single.call(key, intent)
+		# Waiting moves go once the unit in their way has moved (or failed to). A ring of units that
+		# all wait for each other is broken at the first one, which finds its tile still taken.
+		while not waiting.is_empty():
+			var at := 0
+			for i in waiting.size():
+				if resolved_ids.has(phase_occupancy[waiting[i].key].id):
+					at = i
 					break
-			if opponent == null:
-				for intent in group:
-					_fail_unit(ev, intent.p, "Bu xanaya hərəkət etmək mümkün deyil", intent.unit.id)
+			var w: Dictionary = waiting[at]
+			waiting.remove_at(at)
+			resolve_single.call(w.key, w.intent)
+	
+		# Qalan hücum/qarət/minmə əmrləri bu oyunçunun hərəkətindən sonra icra olunur.
+		# Döyüş eyni anda gedir: döyüş başlayanda sahədə olan hər vahid öz zərbəsini döyüşün əvvəlindəki
+		# gücü ilə vurur – bu fazada düşmən zərbəsi onu qabaqcadan yaralasa və ya öldürsə belə. Kralı bu
+		# fazada ölən oyunçunun əmrləri də dayanmır (src/game/turn.ts ilə eyni).
+		var fight_start := {}
+		for uid in s.units:
+			fight_start[uid] = {"unit": s.units[uid], "hp": s.units[uid].hp}
+		var fighting := {}
+		for pl in s.players:
+			if pl.alive and pl.rebellion == 0:
+				fighting[pl.id] = true
+		for item in later_actions:
+			var p: Dictionary = item.p
+			if not fighting.has(p.id):
 				continue
-			var attacker: Dictionary = first.unit
-			var target: Dictionary = opponent.unit
-			for intent in [first, opponent]:
-				if intent.has("ship"):
-					var cargo: Array = intent.ship.get("cargo", [])
-					for i in range(cargo.size() - 1, -1, -1):
-						if cargo[i].id == intent.unit.id:
-							cargo.remove_at(i)
-					if cargo.is_empty():
-						intent.ship.erase("cargo")
-					intent.unit.x = intent.from[0]
-					intent.unit.y = intent.from[1]
-					s.units[intent.unit.id] = intent.unit
-			# Resolve combat on the contested tile, even if both units marched several tiles.
-			attacker.x = first.to[0]
-			attacker.y = first.to[1]
-			target.x = opponent.to[0]
-			target.y = opponent.to[1]
-			attacker.moved = true
-			target.moved = true
-			target.attacked = true
-			_do_attack(s, first.p, attacker, target, ev, false)
-			var attacker_alive: bool = s.units.has(attacker.id)
-			var target_alive: bool = s.units.has(target.id)
-			# If both survive, neither wins the contested tile: both return to their origins.
-			if attacker_alive and target_alive:
-				attacker.x = first.from[0]
-				attacker.y = first.from[1]
-				target.x = opponent.from[0]
-				target.y = opponent.from[1]
-				for intent in [first, opponent]:
-					if intent.has("ship") and s.units.has(intent.unit.id):
-						s.units.erase(intent.unit.id)
-						intent.unit.x = intent.ship.x
-						intent.unit.y = intent.ship.y
-						if not intent.ship.has("cargo"):
-							intent.ship.cargo = []
-						intent.ship.cargo.append(intent.unit)
+			var before: int = ev.size()
+			if item.o.kind == "attack":
+				_strike(s, p, item.o, fight_start, ev)
+				Rules.update_explored(s, p.id)
 			else:
-				for intent in [first, opponent]:
-					if intent.has("ship") and s.units.has(intent.unit.id):
-						ev.append({"kind": "disembark", "playerId": intent.p.id, "unitId": intent.unit.id, "shipId": intent.ship.id, "x": intent.to[0], "y": intent.to[1]})
-			for extra in group:
-				if extra != first and extra != opponent:
-					_fail_unit(ev, extra.p, "Bu xanada artıq döyüş baş verib", extra.unit.id)
-			snap.call()
-			continue
-
-		var intent: Dictionary = group[0]
-		var occ = phase_occupancy.get(key)
-		if occ != null and occ.id != intent.unit.id and intent_of.has(occ.id) and not resolved_ids.has(occ.id):
-			waiting.append({"key": key, "intent": intent})
-			continue
-		resolve_single.call(key, intent)
-	# Waiting moves go once the unit in their way has moved (or failed to). A ring of units that
-	# all wait for each other is broken at the first one, which finds its tile still taken.
-	while not waiting.is_empty():
-		var at := 0
-		for i in waiting.size():
-			if resolved_ids.has(phase_occupancy[waiting[i].key].id):
-				at = i
-				break
-		var w: Dictionary = waiting[at]
-		waiting.remove_at(at)
-		resolve_single.call(w.key, w.intent)
+				apply_order(s, p, item.o, ev)
+			if ev.size() > before and ev[ev.size() - 1].kind == "fail" and item.o.kind == "train":
+				ev.resize(before)
+				after_capture.append(item)
+			elif ev.size() > before and ev[ev.size() - 1].kind == "fail" and item.o.kind != "attack":
+				# raid / embark may wait for one of the player's own moves (see retries)
+				var f: Dictionary = ev[ev.size() - 1]
+				ev.resize(before)
+				retries.append({"p": p, "o": item.o, "i": item.i, "fail": f})
+			elif ev.size() > before and ev[ev.size() - 1].kind != "fail":
+				snap.call()
+	
+		# İkinci cəhd: oyunçu sırası, sonra oyunçunun öz əmr sırası ilə; bir keçiddə heç nə alınmayanadək
+		# təkrarlanır. Fərqli oyunçular eyni xanaya getmək istəyirsə, heç biri getmir.
+		var rank := {}
+		for k in ordered.size():
+			rank[ordered[k].id] = k
+		var pending: Array = retries.duplicate()
+		pending.sort_custom(func(a, b): return int(rank[a.p.id]) * 100000 + int(a.i) < int(rank[b.p.id]) * 100000 + int(b.i))
+		# Only what worked in the player's own plan gets a second try; an order that failed there too fails now.
+		var planned_fails := {}
+		var in_plan: Array = []
+		for r in pending:
+			if not r.has("fail"):
+				in_plan.append(r)
+				continue
+			if not planned_fails.has(r.p.id):
+				planned_fails[r.p.id] = _fails_in_plan(prev, r.p.id, orders.get(r.p.id, []))
+			if not planned_fails[r.p.id].has(int(r.i)):
+				in_plan.append(r)
+			else:
+				ev.append(r.fail)
+		pending = in_plan
+		var goers := {}
+		for r in pending:
+			if r.o.kind == "move" or r.o.kind == "disembark":
+				var d := "%d,%d" % [r.o.x, r.o.y]
+				if not goers.has(d):
+					goers[d] = {}
+				goers[d][r.p.id] = true
+		var kept: Array = []
+		for r in pending:
+			if (r.o.kind == "move" or r.o.kind == "disembark") and goers["%d,%d" % [r.o.x, r.o.y]].size() >= 2:
+				_fail_unit(ev, r.p, "Bu xanaya hərəkət etmək mümkün deyil", r.o.unitId)
+			else:
+				kept.append(r)
+		pending.clear()
+		pending.append_array(kept)
+		var run_retries := func() -> void:
+			var progress := true
+			while progress and not pending.is_empty():
+				progress = false
+				var next: Array = []
+				for r in pending:
+					if not r.p.alive or r.p.rebellion > 0:
+						continue
+					var tmp: Array = []
+					if r.o.kind == "move":
+						# own units whose move comes later in the list, and units trained this round, were not
+						# in the way when the player planned this one
+						var list: Array = orders.get(r.p.id, [])
+						var later := {}
+						for v in s.units.values():
+							if v.owner == r.p.id and v.get("fresh", false):
+								later[int(v.y) * int(s.width) + int(v.x)] = true
+						for j in range(int(r.i) + 1, list.size()):
+							var e: Dictionary = list[j]
+							if e.kind != "move":
+								continue
+							var v = s.units.get(e.unitId)
+							if v != null and v.owner == r.p.id and int(v.x) == int(e.x) and int(v.y) == int(e.y):
+								later[int(v.y) * int(s.width) + int(v.x)] = true
+						_retry_move(s, r.p, r.o, tmp, later)
+					else:
+						apply_order(s, r.p, r.o, tmp)
+					var f = null
+					for e in tmp:
+						if e.kind == "fail":
+							f = e
+							break
+					if f != null:
+						var again: Dictionary = r.duplicate()
+						again["fail"] = f
+						next.append(again)
+					else:
+						ev.append_array(tmp)
+						snap.call()
+						progress = true
+				pending.clear()
+				pending.append_array(next)
+		run_retries.call()
+	
+		# Faza 4: zəbt əmrləri bütün hərəkət və döyüşlər bitdikdən sonra yoxlanılır.
+		for item in captures:
+			var p: Dictionary = item.p
+			if p.id != active_player.id or not p.alive or p.rebellion > 0:
+				continue
+			var before: int = ev.size()
+			apply_order(s, p, item.o, ev)
+			if ev.size() > before and ev[ev.size() - 1].kind != "fail":
+				snap.call()
+	
+		# the city taken may have opened the way (its defender is gone): the retries go once more
+		run_retries.call()
+		for r in pending:
+			if r.has("fail") and r.p.alive and r.p.rebellion == 0:
+				ev.append(r.fail)
+		# end this ruler's movement, combat and capture sequence
 
 	ev.append({"kind": "movementBoundary", "playerId": "", "boundary": "end"})
 	snap.call()
-
-	# Qalan hücum/qarət/minmə əmrləri hərəkət toqquşmalarından sonra icra olunur.
-	# Döyüş eyni anda gedir: döyüş başlayanda sahədə olan hər vahid öz zərbəsini döyüşün əvvəlindəki
-	# gücü ilə vurur – bu fazada düşmən zərbəsi onu qabaqcadan yaralasa və ya öldürsə belə. Kralı bu
-	# fazada ölən oyunçunun əmrləri də dayanmır (src/game/turn.ts ilə eyni).
-	var fight_start := {}
-	for uid in s.units:
-		fight_start[uid] = {"unit": s.units[uid], "hp": s.units[uid].hp}
-	var fighting := {}
-	for pl in s.players:
-		if pl.alive and pl.rebellion == 0:
-			fighting[pl.id] = true
-	for item in later_actions:
-		var p: Dictionary = item.p
-		if not fighting.has(p.id):
-			continue
-		var before: int = ev.size()
-		if item.o.kind == "attack":
-			_strike(s, p, item.o, fight_start, ev)
-			Rules.update_explored(s, p.id)
-		else:
-			apply_order(s, p, item.o, ev)
-		if ev.size() > before and ev[ev.size() - 1].kind == "fail" and item.o.kind == "train":
-			ev.resize(before)
-			after_capture.append(item)
-		elif ev.size() > before and ev[ev.size() - 1].kind == "fail" and item.o.kind != "attack":
-			# raid / embark may wait for one of the player's own moves (see retries)
-			var f: Dictionary = ev[ev.size() - 1]
-			ev.resize(before)
-			retries.append({"p": p, "o": item.o, "i": item.i, "fail": f})
-		elif ev.size() > before and ev[ev.size() - 1].kind != "fail":
-			snap.call()
-
-	# İkinci cəhd: oyunçu sırası, sonra oyunçunun öz əmr sırası ilə; bir keçiddə heç nə alınmayanadək
-	# təkrarlanır. Fərqli oyunçular eyni xanaya getmək istəyirsə, heç biri getmir.
-	var rank := {}
-	for k in ordered.size():
-		rank[ordered[k].id] = k
-	var pending: Array = retries.duplicate()
-	pending.sort_custom(func(a, b): return int(rank[a.p.id]) * 100000 + int(a.i) < int(rank[b.p.id]) * 100000 + int(b.i))
-	# Only what worked in the player's own plan gets a second try; an order that failed there too fails now.
-	var planned_fails := {}
-	var in_plan: Array = []
-	for r in pending:
-		if not r.has("fail"):
-			in_plan.append(r)
-			continue
-		if not planned_fails.has(r.p.id):
-			planned_fails[r.p.id] = _fails_in_plan(prev, r.p.id, orders.get(r.p.id, []))
-		if not planned_fails[r.p.id].has(int(r.i)):
-			in_plan.append(r)
-		else:
-			ev.append(r.fail)
-	pending = in_plan
-	var goers := {}
-	for r in pending:
-		if r.o.kind == "move" or r.o.kind == "disembark":
-			var d := "%d,%d" % [r.o.x, r.o.y]
-			if not goers.has(d):
-				goers[d] = {}
-			goers[d][r.p.id] = true
-	var kept: Array = []
-	for r in pending:
-		if (r.o.kind == "move" or r.o.kind == "disembark") and goers["%d,%d" % [r.o.x, r.o.y]].size() >= 2:
-			_fail_unit(ev, r.p, "Bu xanaya hərəkət etmək mümkün deyil", r.o.unitId)
-		else:
-			kept.append(r)
-	pending.clear()
-	pending.append_array(kept)
-	var run_retries := func() -> void:
-		var progress := true
-		while progress and not pending.is_empty():
-			progress = false
-			var next: Array = []
-			for r in pending:
-				if not r.p.alive or r.p.rebellion > 0:
-					continue
-				var tmp: Array = []
-				if r.o.kind == "move":
-					# own units whose move comes later in the list, and units trained this round, were not
-					# in the way when the player planned this one
-					var list: Array = orders.get(r.p.id, [])
-					var later := {}
-					for v in s.units.values():
-						if v.owner == r.p.id and v.get("fresh", false):
-							later[int(v.y) * int(s.width) + int(v.x)] = true
-					for j in range(int(r.i) + 1, list.size()):
-						var e: Dictionary = list[j]
-						if e.kind != "move":
-							continue
-						var v = s.units.get(e.unitId)
-						if v != null and v.owner == r.p.id and int(v.x) == int(e.x) and int(v.y) == int(e.y):
-							later[int(v.y) * int(s.width) + int(v.x)] = true
-					_retry_move(s, r.p, r.o, tmp, later)
-				else:
-					apply_order(s, r.p, r.o, tmp)
-				var f = null
-				for e in tmp:
-					if e.kind == "fail":
-						f = e
-						break
-				if f != null:
-					var again: Dictionary = r.duplicate()
-					again["fail"] = f
-					next.append(again)
-				else:
-					ev.append_array(tmp)
-					snap.call()
-					progress = true
-			pending.clear()
-			pending.append_array(next)
-	run_retries.call()
-
-	# Faza 4: zəbt əmrləri bütün hərəkət və döyüşlər bitdikdən sonra yoxlanılır.
-	for item in captures:
-		var p: Dictionary = item.p
-		if not p.alive or p.rebellion > 0:
-			continue
-		var before: int = ev.size()
-		apply_order(s, p, item.o, ev)
-		if ev.size() > before and ev[ev.size() - 1].kind != "fail":
-			snap.call()
-
-	# the city taken may have opened the way (its defender is gone): the retries go once more
-	run_retries.call()
-	for r in pending:
-		if r.has("fail") and r.p.alive and r.p.rebellion == 0:
-			ev.append(r.fail)
 
 	# Faza 5: alınmayan tikinti/hazırlıq əmrləri zəbtdən sonra bir də sınanır (yeni şəhərdə tikmək üçün).
 	for item in after_capture:
