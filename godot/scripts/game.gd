@@ -1066,7 +1066,7 @@ func _open_turn_order() -> void:
 	var close_b := UiKit.button("✕", func(): overlay.queue_free(), "second")
 	close_b.custom_minimum_size = Vector2(44, 44)
 	head.add_child(close_b)
-	v.add_child(UiKit.label(I18n.t("Sıra oyunun əvvəlində püşklə (1-{n}) təyin olundu və oyunun sonuna qədər dəyişmir.", {"n": plan.players.size()}), 14, UiKit.DIM))
+	v.add_child(UiKit.label("Başlanğıc püşk sırası hər raundda bir oyunçu irəli sürüşür.", 14, UiKit.DIM))
 	var sc := ScrollContainer.new()
 	sc.custom_minimum_size = Vector2(420, minf(plan.players.size() * 44.0 + 12.0, 420.0))
 	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
@@ -1075,10 +1075,9 @@ func _open_turn_order() -> void:
 	lv.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	lv.add_theme_constant_override("separation", 6)
 	sc.add_child(lv)
-	var order_ids: Array = plan.get("turnOrder", [])
-	if order_ids.is_empty():
-		for pl in plan.players:
-			order_ids.append(pl.id)
+	var order_ids: Array = []
+	for pl in TurnOrder.turn_order(plan):
+		order_ids.append(pl.id)
 	var place := 0
 	for id in order_ids:
 		var pl := Rules.player(plan, id)
@@ -1908,10 +1907,9 @@ func _refresh_cards() -> void:
 		# every row is shown; the list scrolls only when it would run past the map's free space
 		var rank_max_h := maxf(240.0, get_viewport_rect().size.y - 560.0)
 		sc.custom_minimum_size = Vector2(236, minf(list_v.get_combined_minimum_size().y + 4.0, rank_max_h))
-	var order_ids: Array = plan.get("turnOrder", [])
-	if order_ids.is_empty():
-		for pl in plan.players:
-			order_ids.append(pl.id)
+	var order_ids: Array = []
+	for pl in TurnOrder.turn_order(plan):
+		order_ids.append(pl.id)
 	var live := order_ids.filter(func(id): return Rules.player(plan, id).alive)
 	_rail.visible = false
 	return

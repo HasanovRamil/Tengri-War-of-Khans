@@ -43,7 +43,7 @@ export function ensureTurnOrder(s: GameState): void {
   if (!s.turnOrder) s.turnOrder = s.players.filter((p) => p.alive).map((p) => p.id);
 }
 
-/** Who acts in this round, in the fixed order (knocked-out rulers are left out) */
+/** Players who act this round: surviving draw order, rotated once per round. */
 export function turnOrder(s: GameState): Player[] {
   const ids = s.turnOrder ?? s.players.map((p) => p.id);
   const out: Player[] = [];
@@ -51,9 +51,11 @@ export function turnOrder(s: GameState): Player[] {
     const p = s.players.find((pp) => pp.id === id);
     if (p?.alive) out.push(p);
   }
-  // anyone missing from the list (should not happen) acts last, never skipped
+  // Anyone missing from the saved list is appended deterministically and never skipped.
   for (const p of s.players) if (p.alive && !ids.includes(p.id)) out.push(p);
-  return out;
+  if (out.length < 2) return out;
+  const offset = Math.max(0, Math.floor((s.round ?? 1) - 1)) % out.length;
+  return [...out.slice(offset), ...out.slice(0, offset)];
 }
 
 /** A knocked-out ruler leaves the order; the others keep their places */
