@@ -755,7 +755,7 @@ const withBarracks = (s: GameState, city: City, level = 3) => {
   const orderA = round(orderBase, economyOrders);
   const orderB = round(orderReversed, economyOrders);
   const orderSummary = (state: GameState) => ({
-    events: state.lastEvents,
+    events: state.lastEvents.filter((e) => e.kind !== 'movementBoundary'),
     players: [...state.players].sort((a, b) => a.id < b.id ? -1 : a.id > b.id ? 1 : 0)
       .map((p) => ({ id: p.id, villagers: p.villagers, resources: p.resources })),
   });
