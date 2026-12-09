@@ -1028,19 +1028,7 @@
     "E-poçtuna göndərdiyimiz 6 rəqəmli kodu yaz.": "Введите 6-значный код, который мы отправили на вашу почту.",
     "Hesabının e-poçtunu yaz, şifrəni yeniləmək üçün kod göndərək.": "Введите почту аккаунта, и мы отправим код для смены пароля.",
     "E-poçtuna gələn kodu və yeni şifrəni yaz.": "Введите код из письма и новый пароль.",
-    "{n} / {all} hökmdar": "{n} / {all} правителей",
-    "Kəndli yeri dolub – şəhəri böyüt": "Нет места для крестьян – развивайте город",
-    "Şəhər xanası doludur": "Клетка города занята",
-    "Gəmi yeri yoxdur – liman tik": "Нет места для кораблей – постройте порт",
-    "Ordu limiti dolub": "Лимит армии достигнут",
-    "Boş qışla yoxdur": "Нет свободной казармы",
-    "Əvvəlcə Qışla tik": "Сначала постройте казарму",
-    "Tik": "Строить",
-    "şəhərin özündə": "в самом городе",
-    "{n} yer · toxun, yerini seç": "мест: {n} · нажмите, чтобы выбрать",
-    "Boş kəndli yoxdur – şəhərə toxunub Kəndli hazırla.": "Нет свободных крестьян – нажмите на город и обучите крестьянина.",
-    "Burada tik": "Построить здесь",
-    "hər tur": "за ход"
+    "{n} / {all} hökmdar": "{n} / {all} правителей"
   },
   "data": {
     "civs": {
