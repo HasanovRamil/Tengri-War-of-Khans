@@ -702,13 +702,13 @@ const withBarracks = (s: GameState, city: City, level = 3) => {
   });
   const expectedRotations = Array.from({ length: 4 }, (_, k) => [...start.slice(k), ...start.slice(0, k)].join());
   check(rotated.join('|') === expectedRotations.join('|'), 'the starting draw rotates left by one player every round');
-  const eliminated = JSON.parse(JSON.stringify(s)) as GameState;
-  eliminated.round = 3;
-  eliminated.players.find((p) => p.id === start[0])!.alive = false;
+  const eliminatedOrderState = JSON.parse(JSON.stringify(s)) as GameState;
+  eliminatedOrderState.round = 3;
+  eliminatedOrderState.players.find((p) => p.id === start[0])!.alive = false;
   const survivors = start.slice(1);
-  const survivorOffset = (eliminated.round - 1) % survivors.length;
+  const survivorOffset = (eliminatedOrderState.round - 1) % survivors.length;
   const expectedSurvivors = [...survivors.slice(survivorOffset), ...survivors.slice(0, survivorOffset)];
-  check(turnOrder(eliminated).map((p) => p.id).join() === expectedSurvivors.join(), 'eliminated rulers are removed before the round rotation is calculated');
+  check(turnOrder(eliminatedOrderState).map((p) => p.id).join() === expectedSurvivors.join(), 'eliminated rulers are removed before the round rotation is calculated');
   // Movement and combat now resolve one ruler at a time; phase 1 remains shared.
   const wave = (st: GameState) => Object.fromEntries(st.players.filter((p) => p.alive).map((p) => {
     const u = Object.values(st.units).find((x) => x.owner === p.id)!;
