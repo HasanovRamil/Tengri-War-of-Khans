@@ -751,7 +751,7 @@ const withBarracks = (s: GameState, city: City, level = 3) => {
   orderReversed.turnOrder = [...(orderReversed.turnOrder ?? [])].reverse();
   const economyOrders: Record<string, Order[]> = Object.fromEntries(orderBase.players.map((p) => {
     const city = citiesOf(orderBase, p.id)[0];
-    const spot = orderBase.tiles.find((t) => t.ownerCity === city.id && !t.cityId && !t.building && t.terrain === 'field' && !unitAt(orderBase, t.x, t.y))!;
+    const spot = orderBase.tiles.find((t) => t.owner === p.id && t.ownerCity === city.id && !t.cityId && !t.building && t.terrain === 'field' && !unitAt(orderBase, t.x, t.y))!;
     return [p.id, [
       { kind: 'research', techId: 'farming' },
       { kind: 'build', x: spot.x, y: spot.y, building: 'farm' },
