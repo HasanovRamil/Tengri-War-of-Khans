@@ -58,7 +58,7 @@ import {COMMANDER_LEVEL,
   unitStats,
   unitsOf,
   updateExplored, cityBarracksLevel, unitBarracksLevel, freeBarracks } from './rules';
-import { dropFromOrder, ensureTurnOrder, isBot } from './order';
+import { dropFromOrder, ensureTurnOrder, isBot, turnOrder } from './order';
 import type { City, GameEvent, GameState, Order, Player, ResourceKind, Resources, Tile, Unit } from './types';
 
 
@@ -84,8 +84,8 @@ export function clone(s: GameState): GameState {
 }
 
 /**
- * Resolve one round: movement intents are collected from the same phase-start state
- * and resolved simultaneously; non-movement orders retain their phase rules.
+ * Resolve one round: preparation and war declarations remain shared; each ruler then
+ * resolves movement, attacks/raids/boarding and captures against the current live state.
  */
 export interface Frame {
   state: GameState;
@@ -133,9 +133,9 @@ export function resolveRound(prev: GameState, orders: Record<string, Order[]>, f
     }
   }
 
-  // The drawn turn order remains metadata for old saves/UI; it never grants resolution priority.
-  // Stable ID ordering is only a deterministic tie-break for identical TS/Godot event streams.
+  // Phases 1–2 keep their existing shared-round behavior.
   const ordered = [...s.players].sort((a, b) => a.id < b.id ? -1 : a.id > b.id ? 1 : 0);
+  const resolutionOrder = turnOrder(s);
   const ACTION_KINDS = new Set(['move', 'attack', 'raid', 'embark', 'disembark']);
   const deferred: Record<string, Order[]> = {};
   const captures: { p: Player; o: Order }[] = [];
@@ -194,308 +194,306 @@ export function resolveRound(prev: GameState, orders: Record<string, Order[]>, f
     if (ev.length > before && ev[ev.length - 1].kind !== 'fail') snap();
   }
 
-  // Replay markers delimit the full simultaneous movement phase, including interleaved combat events.
-  ev.push({ kind: 'movementBoundary', playerId: '', boundary: 'start' });
-  snap();
-
-  // Faza 2: əvvəl bütün hərəkət niyyətləri eyni başlanğıc vəziyyətindən toplanır.
-  // Hücum, qarət və gəmiyə minmə hərəkət toqquşmaları həll edildikdən sonra icra olunur.
-  type MoveIntent = { p: Player; o: Order; i: number; unit: Unit; from: [number, number]; to: [number, number]; ship?: Unit; cargoIndex?: number };
-  const phaseOccupancy = new Map<string, Unit>();
-  for (const u of Object.values(s.units)) phaseOccupancy.set(`${u.x},${u.y}`, u);
-  const movementIntents: MoveIntent[] = [];
-  const plannedUnitIds = new Set<string>();
-  const laterActions: { p: Player; o: Order; i: number }[] = [];
-  // İkinci cəhd: oyunçunun öz digər əmrindən asılı olduğu üçün indi alınmayan əmrlər (hücum edib irəli
-  // keçən əsgərin boşaltdığı xanaya hərəkət, gəmiyə minəndən sonra üzmək, yerə enmək, qarət) döyüşdən
-  // sonra oyunçunun yazdığı sıra ilə bir də sınanır. Səbəb həqiqətən varsa, son səbəb bildirilir.
-  // `i` – əmrin oyunçunun siyahısındakı yeri; `fail` – indiyə qədərki səbəb.
-  const retries: { p: Player; o: Order; i: number; fail?: GameEvent }[] = [];
-  const pend = (p: Player, o: Order, i: number, text: string, unitId?: string) => {
-    const tmp: GameEvent[] = [];
-    if (unitId) failUnit(tmp, p, text, unitId); else fail(tmp, p, text);
-    retries.push({ p, o, i, fail: tmp[0] });
-  };
-
-  for (const p of ordered) {
-    if (!p.alive || p.rebellion > 0) continue;
-    const acts = (orders[p.id] ?? []).filter((o) => ACTION_KINDS.has(o.kind));
-    const retry = deferred[p.id] ?? [];
-    if (!acts.length && !retry.length) continue;
-    // Tiles of own units that set out this round count as free for planning a path (zəncirli hərəkət):
-    // whether a unit may really step in is decided below, after the leaver has gone.
-    const leaving = new Set<number>();
-    for (const o of acts) {
-      if (o.kind !== 'move') continue;
-      const lu = s.units[o.unitId];
-      if (lu && lu.owner === p.id && !lu.fresh && !lu.moved) leaving.add(lu.y * s.width + lu.x);
-    }
-    const list = orders[p.id] ?? [];
-    for (let i = 0; i < list.length; i++) {
-      const o = list[i];
-      if (!ACTION_KINDS.has(o.kind)) continue;
-      if (o.kind === 'move') {
-        const u = s.units[o.unitId];
-        if (!u || u.owner !== p.id || u.fresh || u.moved) { fail(ev, p, 'Vahid hərəkət edə bilmir'); continue; }
-        if (plannedUnitIds.has(u.id)) { failUnit(ev, p, 'Bu vahid üçün artıq hərəkət əmri verilib', u.id); continue; }
-        // A ship told to sail after someone boards it sails once they are aboard (gəmiyə min, sonra üz)
-        if (isNaval(u.type) && list.slice(0, i).some((e) => e.kind === 'embark' && e.shipId === u.id)) {
-          plannedUnitIds.add(u.id);
-          retries.push({ p, o, i });
-          continue;
-        }
-        const reach = reachable(s, u, leaving);
-        const requestedTile = tileAt(s, o.x, o.y);
-        const blockedByWarGrace = !!requestedTile?.owner && inWarGrace(s, p.id, requestedTile.owner);
-        const dest: [number, number] | undefined = !blockedByWarGrace && (reach.has(`${o.x},${o.y}`) || (phaseOccupancy.has(`${o.x},${o.y}`) && dist(u.x, u.y, o.x, o.y) <= unitStats(s, u).range)) ? [o.x, o.y] : undefined;
-        // No silent detour to another tile: the unit stays and the player is told why.
-        if (!dest) {
-          if (blockedByWarGrace) failUnit(ev, p, 'Yol bağlıdır', u.id);
-          else pend(p, o, i, 'Yol bağlıdır', u.id);
-          continue;
-        }
-        plannedUnitIds.add(u.id);
-        movementIntents.push({ p, o, i, unit: u, from: [u.x, u.y], to: dest });
-      } else if (o.kind === 'disembark') {
-        const ship = s.units[o.shipId];
-        const cargoIndex = ship?.cargo?.findIndex(c => c.id === o.unitId) ?? -1;
-        const unit = cargoIndex >= 0 ? ship!.cargo![cargoIndex] : undefined;
-        const tile = tileAt(s, o.x, o.y);
-        if (!ship || ship.owner !== p.id) { fail(ev, p, 'Gəmi yoxdur'); continue; }
-        if (!unit) { pend(p, o, i, 'Bu əsgər gəmidə deyil'); continue; }
-        if (!tile || dist(ship.x, ship.y, o.x, o.y) !== 1 || !canEnter(s, unit, tile)) { pend(p, o, i, 'Əsgər yalnız gəminin yanındakı quruya düşə bilər'); continue; }
-        if (tile.owner && inWarGrace(s, p.id, tile.owner)) { fail(ev, p, 'Müharibə möhləti bitənədək qarşı tərəfin ərazisinə girmək olmaz'); continue; }
-        if (plannedUnitIds.has(unit.id)) { fail(ev, p, 'Bu vahid üçün artıq hərəkət əmri verilib'); continue; }
-        // Sahil hərəkət fazasının başlanğıcında boş olmalıdır.
-        const onShore = phaseOccupancy.get(`${o.x},${o.y}`);
-        if (onShore) {
-          if (onShore.owner === p.id) pend(p, o, i, 'Sahildəki xana doludur'); else fail(ev, p, 'Sahildəki xana doludur');
-          continue;
-        }
-        plannedUnitIds.add(unit.id);
-        movementIntents.push({ p, o, i, unit, from: [ship.x, ship.y], to: [o.x, o.y], ship, cargoIndex });
-      } else laterActions.push({ p, o, i });
-    }
-    for (const o of retry) laterActions.push({ p, o, i: -1 });
-  }
-
-  const groups = new Map<string, MoveIntent[]>();
-  for (const intent of movementIntents) {
-    const key = `${intent.to[0]},${intent.to[1]}`;
-    const group = groups.get(key) ?? [];
-    group.push(intent);
-    groups.set(key, group);
-  }
-
-  const removeCargo = (intent: MoveIntent) => {
-    if (!intent.ship || intent.cargoIndex === undefined) return;
-    const idx = intent.ship.cargo?.findIndex(c => c.id === intent.unit.id) ?? -1;
-    if (idx >= 0) intent.ship.cargo!.splice(idx, 1);
-    if (!intent.ship.cargo?.length) delete intent.ship.cargo;
-    intent.unit.x = intent.from[0]; intent.unit.y = intent.from[1];
-    s.units[intent.unit.id] = intent.unit;
-  };
-
-  // A move into a tile whose unit also moves this round waits until that unit has gone.
-  const intentOf = new Map<string, MoveIntent>();
-  for (const intent of movementIntents) intentOf.set(intent.unit.id, intent);
-  const resolvedIds = new Set<string>();
-  const waiting: { key: string; intent: MoveIntent }[] = [];
-  const stillOn = (u: Unit, key: string) => { const now = s.units[u.id]; return !!now && `${now.x},${now.y}` === key; };
-  const resolveSingle = (key: string, intent: MoveIntent) => {
-    resolvedIds.add(intent.unit.id);
-    const occ = phaseOccupancy.get(key);
-    const occupant = occ && occ.id !== intent.unit.id && stillOn(occ, key) ? occ : undefined;
-    if (occupant) {
-      if (!intent.ship && hostile(s, intent.p.id, occupant.owner)) {
-        intent.unit.moved = true;
-        doAttack(s, intent.p, intent.unit, occupant, ev, false);
-      } else if (occupant.owner !== intent.p.id) failUnit(ev, intent.p, intent.ship ? 'Sahildəki xana doludur' : 'Xana başqa vahid tərəfindən tutulub', intent.unit.id);
-      else if (intent.ship) pend(intent.p, intent.o, intent.i, 'Sahildəki xana doludur');
-      else pend(intent.p, intent.o, intent.i, 'Xana başqa vahid tərəfindən tutulub', intent.unit.id);
-      snap();
-      return;
-    }
-    if (intent.ship) {
-      removeCargo(intent);
-      intent.unit.x = intent.to[0]; intent.unit.y = intent.to[1];
-      intent.unit.startX = intent.unit.x; intent.unit.startY = intent.unit.y;
-      intent.unit.moved = true; intent.unit.attacked = true;
-      ev.push({ kind: 'disembark', playerId: intent.p.id, unitId: intent.unit.id, shipId: intent.ship.id, x: intent.unit.x, y: intent.unit.y });
-    } else moveUnit(s, intent.p, intent.unit, intent.to[0], intent.to[1], ev);
+  // Each ruler resolves movement → attacks/raids/boarding → captures before the next ruler.
+  // Replay boundaries are emitted per ruler so the existing replay UI animates each sequence in order.
+  for (const activePlayer of resolutionOrder) {
+    if (!activePlayer.alive || activePlayer.rebellion > 0) continue;
+    ev.push({ kind: 'movementBoundary', playerId: '', boundary: 'start' });
     snap();
-  };
-
-  for (const [key, group] of groups) {
-    if (group.length > 1) {
-      for (const x of group) resolvedIds.add(x.unit.id);
-      // Keep event ordering identical across TypeScript and Godot, even when every contender fails.
-      const orderedGroup = [...group].sort((a, b) => a.unit.id < b.unit.id ? -1 : a.unit.id > b.unit.id ? 1 : 0);
-      const owners = [...new Set(orderedGroup.map(x => x.p.id))];
-      const allAllied = owners.every(id => owners.every(other => id === other || !hostile(s, id, other)));
-      if (allAllied) {
-        for (const x of orderedGroup) failUnit(ev, x.p, 'Müttəfiq vahidlər eyni xanaya hərəkət edə bilməz', x.unit.id);
-        continue;
+    // Faza 2: this player's movement uses the state left by all earlier rulers.
+    type MoveIntent = { p: Player; o: Order; i: number; unit: Unit; from: [number, number]; to: [number, number]; ship?: Unit; cargoIndex?: number };
+    const phaseOccupancy = new Map<string, Unit>();
+    for (const u of Object.values(s.units)) phaseOccupancy.set(`${u.x},${u.y}`, u);
+    const movementIntents: MoveIntent[] = [];
+    const plannedUnitIds = new Set<string>();
+    const laterActions: { p: Player; o: Order; i: number }[] = [];
+    // İkinci cəhd: oyunçunun öz digər əmrindən asılı olduğu üçün indi alınmayan əmrlər (hücum edib irəli
+    // keçən əsgərin boşaltdığı xanaya hərəkət, gəmiyə minəndən sonra üzmək, yerə enmək, qarət) döyüşdən
+    // sonra oyunçunun yazdığı sıra ilə bir də sınanır. Səbəb həqiqətən varsa, son səbəb bildirilir.
+    // `i` – əmrin oyunçunun siyahısındakı yeri; `fail` – indiyə qədərki səbəb.
+    const retries: { p: Player; o: Order; i: number; fail?: GameEvent }[] = [];
+    const pend = (p: Player, o: Order, i: number, text: string, unitId?: string) => {
+      const tmp: GameEvent[] = [];
+      if (unitId) failUnit(tmp, p, text, unitId); else fail(tmp, p, text);
+      retries.push({ p, o, i, fail: tmp[0] });
+    };
+  
+    for (const p of [activePlayer]) {
+      if (!p.alive || p.rebellion > 0) continue;
+      const acts = (orders[p.id] ?? []).filter((o) => ACTION_KINDS.has(o.kind));
+      const retry = deferred[p.id] ?? [];
+      // Tiles of own units that set out this round count as free for planning a path (zəncirli hərəkət):
+      // whether a unit may really step in is decided below, after the leaver has gone.
+      const leaving = new Set<number>();
+      for (const o of acts) {
+        if (o.kind !== 'move') continue;
+        const lu = s.units[o.unitId];
+        if (lu && lu.owner === p.id && !lu.fresh && !lu.moved) leaving.add(lu.y * s.width + lu.x);
       }
-      // Düşmənlər eyni boş xanaya gəlirsə, heç bir oyunçuya növbə üstünlüyü verilmir.
-      const first = orderedGroup[0];
-      const opponent = orderedGroup.find(x => hostile(s, first.p.id, x.p.id));
-      if (!opponent) {
-        for (const x of orderedGroup) failUnit(ev, x.p, 'Bu xanaya hərəkət etmək mümkün deyil', x.unit.id);
-        continue;
-      }
-      const defender = opponent;
-      removeCargo(first);
-      removeCargo(defender);
-      const attacker = first.unit;
-      const target = defender.unit;
-      // Resolve the clash on the contested tile, even when both units marched more than one tile.
-      attacker.x = first.to[0]; attacker.y = first.to[1];
-      target.x = defender.to[0]; target.y = defender.to[1];
-      attacker.moved = true; target.moved = true; target.attacked = true;
-      doAttack(s, first.p, attacker, target, ev, false);
-      const attackerAlive = !!s.units[attacker.id];
-      const targetAlive = !!s.units[target.id];
-      const returnToShip = (intent: MoveIntent) => {
-        if (!intent.ship || !s.units[intent.unit.id]) return;
-        delete s.units[intent.unit.id];
-        intent.unit.x = intent.ship.x; intent.unit.y = intent.ship.y;
-        (intent.ship.cargo ??= []).push(intent.unit);
-      };
-      // If both survive, neither wins the contested tile: both return to their origins.
-      if (attackerAlive && targetAlive) {
-        attacker.x = first.from[0]; attacker.y = first.from[1];
-        target.x = defender.from[0]; target.y = defender.from[1];
-        returnToShip(first); returnToShip(defender);
-      }
-      if (first.ship && attackerAlive && !targetAlive)
-        ev.push({ kind: 'disembark', playerId: first.p.id, unitId: attacker.id, shipId: first.ship.id, x: first.to[0], y: first.to[1] });
-      if (defender.ship && targetAlive && !(attackerAlive && targetAlive))
-        ev.push({ kind: 'disembark', playerId: defender.p.id, unitId: target.id, shipId: defender.ship.id, x: defender.to[0], y: defender.to[1] });
-      for (const extra of orderedGroup) if (extra !== first && extra !== defender) failUnit(ev, extra.p, 'Bu xanada artıq döyüş baş verib', extra.unit.id);
-      snap();
-      continue;
-    }
-
-    const intent = group[0];
-    const occ = phaseOccupancy.get(key);
-    if (occ && occ.id !== intent.unit.id && intentOf.has(occ.id) && !resolvedIds.has(occ.id)) {
-      waiting.push({ key, intent });
-      continue;
-    }
-    resolveSingle(key, intent);
-  }
-  // Waiting moves go once the unit in their way has moved (or failed to). A ring of units that
-  // all wait for each other is broken at the first one, which finds its tile still taken.
-  while (waiting.length) {
-    let at = waiting.findIndex(({ key }) => { const occ = phaseOccupancy.get(key)!; return resolvedIds.has(occ.id); });
-    if (at < 0) at = 0;
-    const [{ key, intent }] = waiting.splice(at, 1);
-    resolveSingle(key, intent);
-  }
-
-  ev.push({ kind: 'movementBoundary', playerId: '', boundary: 'end' });
-  snap();
-
-  // Qalan hücum/qarət/minmə əmrləri hərəkət toqquşmaları həll olunandan sonra işləyir.
-  // Döyüş eyni anda gedir: döyüş başlayanda sahədə olan hər vahid öz zərbəsini döyüşün əvvəlindəki
-  // gücü ilə vurur – bu fazada düşmən zərbəsi onu qabaqcadan yaralasa və ya öldürsə belə. Kralı bu
-  // fazada ölən oyunçunun əmrləri də dayanmır. (Əvvəl hücumlar oyunçu nömrəsi ilə gedirdi: p0 həmişə
-  // birinci vururdu və p1-in planda öldürdüyü kral sağ qalırdı.)
-  const fightStart = new Map<string, { unit: Unit; hp: number }>();
-  for (const u of Object.values(s.units)) fightStart.set(u.id, { unit: u, hp: u.hp });
-  const fighting = new Set(s.players.filter((pl) => pl.alive && pl.rebellion === 0).map((pl) => pl.id));
-  for (const { p, o, i } of laterActions) {
-    if (!fighting.has(p.id)) continue;
-    const before = ev.length;
-    if (o.kind === 'attack') {
-      strike(s, p, o, fightStart, ev);
-      updateExplored(s, p.id);
-    } else applyOrder(s, p, o, ev);
-    if (ev.length > before && ev[ev.length - 1].kind === 'fail' && o.kind === 'train') {
-      ev.length = before;
-      afterCapture.push({ p, o });
-    } else if (ev.length > before && ev[ev.length - 1].kind === 'fail' && o.kind !== 'attack') {
-      // raid / embark may wait for one of the player's own moves (see retries)
-      const f = ev[ev.length - 1];
-      ev.length = before;
-      retries.push({ p, o, i, fail: f });
-    } else if (ev.length > before && ev[ev.length - 1].kind !== 'fail') snap();
-  }
-
-  // İkinci cəhd (yuxarıda `retries`): oyunçu sırası, sonra oyunçunun öz əmr sırası ilə; bir keçiddə
-  // heç nə alınmayanadək təkrarlanır. Fərqli oyunçular eyni xanaya getmək istəyirsə, heç biri getmir
-  // (oyunçu nömrəsinə üstünlük verilmir).
-  const rank = new Map(ordered.map((pl, k) => [pl.id, k]));
-  let pending = [...retries].sort((a, b) => (rank.get(a.p.id)! - rank.get(b.p.id)!) || (a.i - b.i));
-  // Only what worked in the player's own plan (planPreview: their orders one by one from the round's
-  // start) gets a second try; an order that failed there too fails now, with its reason.
-  const plannedFails = new Map<string, Set<number>>();
-  pending = pending.filter((r) => {
-    if (!r.fail) return true;
-    let f = plannedFails.get(r.p.id);
-    if (!f) plannedFails.set(r.p.id, (f = failsInPlan(prev, r.p.id, orders[r.p.id] ?? [])));
-    if (!f.has(r.i)) return true;
-    ev.push(r.fail);
-    return false;
-  });
-  const goers = new Map<string, Set<string>>();
-  const destOf = (o: Order) => (o.kind === 'move' || o.kind === 'disembark' ? `${o.x},${o.y}` : undefined);
-  for (const r of pending) {
-    const d = destOf(r.o);
-    if (d) goers.set(d, (goers.get(d) ?? new Set()).add(r.p.id));
-  }
-  pending = pending.filter((r) => {
-    const d = destOf(r.o);
-    if (!d || goers.get(d)!.size < 2) return true;
-    if (r.o.kind === 'move' || r.o.kind === 'disembark') failUnit(ev, r.p, 'Bu xanaya hərəkət etmək mümkün deyil', r.o.unitId);
-    return false;
-  });
-  const runRetries = () => {
-    for (let progress = true; progress && pending.length; ) {
-      progress = false;
-      const next: typeof pending = [];
-      for (const r of pending) {
-        if (!r.p.alive || r.p.rebellion > 0) continue;
-        const tmp: GameEvent[] = [];
-        if (r.o.kind === 'move') {
-          // own units whose move comes later in the list, and units trained this round, were not in the way
-          // when the player planned this one
-          const list = orders[r.p.id] ?? [];
-          const later = new Set<number>();
-          for (const v of Object.values(s.units)) if (v.owner === r.p.id && v.fresh) later.add(v.y * s.width + v.x);
-          for (let j = r.i + 1; j < list.length; j++) {
-            const e = list[j];
-            const v = e.kind === 'move' ? s.units[e.unitId] : undefined;
-            if (e.kind === 'move' && v && v.owner === r.p.id && v.x === e.x && v.y === e.y) later.add(v.y * s.width + v.x);
+      const list = orders[p.id] ?? [];
+      for (let i = 0; i < list.length; i++) {
+        const o = list[i];
+        if (!ACTION_KINDS.has(o.kind)) continue;
+        if (o.kind === 'move') {
+          const u = s.units[o.unitId];
+          if (!u || u.owner !== p.id || u.fresh || u.moved) { fail(ev, p, 'Vahid hərəkət edə bilmir'); continue; }
+          if (plannedUnitIds.has(u.id)) { failUnit(ev, p, 'Bu vahid üçün artıq hərəkət əmri verilib', u.id); continue; }
+          // A ship told to sail after someone boards it sails once they are aboard (gəmiyə min, sonra üz)
+          if (isNaval(u.type) && list.slice(0, i).some((e) => e.kind === 'embark' && e.shipId === u.id)) {
+            plannedUnitIds.add(u.id);
+            retries.push({ p, o, i });
+            continue;
           }
-          retryMove(s, r.p, r.o, tmp, later);
-        }
-        else applyOrder(s, r.p, r.o, tmp);
-        const f = tmp.find((e) => e.kind === 'fail');
-        if (f) next.push({ ...r, fail: f });
-        else {
-          ev.push(...tmp);
-          snap();
-          progress = true;
-        }
+          const reach = reachable(s, u, leaving);
+          const requestedTile = tileAt(s, o.x, o.y);
+          const blockedByWarGrace = !!requestedTile?.owner && inWarGrace(s, p.id, requestedTile.owner);
+          const dest: [number, number] | undefined = !blockedByWarGrace && (reach.has(`${o.x},${o.y}`) || (phaseOccupancy.has(`${o.x},${o.y}`) && dist(u.x, u.y, o.x, o.y) <= unitStats(s, u).range)) ? [o.x, o.y] : undefined;
+          // No silent detour to another tile: the unit stays and the player is told why.
+          if (!dest) {
+            if (blockedByWarGrace) failUnit(ev, p, 'Yol bağlıdır', u.id);
+            else pend(p, o, i, 'Yol bağlıdır', u.id);
+            continue;
+          }
+          plannedUnitIds.add(u.id);
+          movementIntents.push({ p, o, i, unit: u, from: [u.x, u.y], to: dest });
+        } else if (o.kind === 'disembark') {
+          const ship = s.units[o.shipId];
+          const cargoIndex = ship?.cargo?.findIndex(c => c.id === o.unitId) ?? -1;
+          const unit = cargoIndex >= 0 ? ship!.cargo![cargoIndex] : undefined;
+          const tile = tileAt(s, o.x, o.y);
+          if (!ship || ship.owner !== p.id) { fail(ev, p, 'Gəmi yoxdur'); continue; }
+          if (!unit) { pend(p, o, i, 'Bu əsgər gəmidə deyil'); continue; }
+          if (!tile || dist(ship.x, ship.y, o.x, o.y) !== 1 || !canEnter(s, unit, tile)) { pend(p, o, i, 'Əsgər yalnız gəminin yanındakı quruya düşə bilər'); continue; }
+          if (tile.owner && inWarGrace(s, p.id, tile.owner)) { fail(ev, p, 'Müharibə möhləti bitənədək qarşı tərəfin ərazisinə girmək olmaz'); continue; }
+          if (plannedUnitIds.has(unit.id)) { fail(ev, p, 'Bu vahid üçün artıq hərəkət əmri verilib'); continue; }
+          // Sahil hərəkət fazasının başlanğıcında boş olmalıdır.
+          const onShore = phaseOccupancy.get(`${o.x},${o.y}`);
+          if (onShore) {
+            if (onShore.owner === p.id) pend(p, o, i, 'Sahildəki xana doludur'); else fail(ev, p, 'Sahildəki xana doludur');
+            continue;
+          }
+          plannedUnitIds.add(unit.id);
+          movementIntents.push({ p, o, i, unit, from: [ship.x, ship.y], to: [o.x, o.y], ship, cargoIndex });
+        } else laterActions.push({ p, o, i });
       }
-      pending = next;
+      for (const o of retry) laterActions.push({ p, o, i: -1 });
     }
-  };
-  runRetries();
-
-  // Phase 4: capture is checked only after every movement and combat action has resolved.
-  for (const { p, o } of captures) {
-    if (!p.alive || p.rebellion > 0) continue;
-    const before = ev.length;
-    applyOrder(s, p, o, ev);
-    if (ev.length > before && ev[ev.length - 1].kind !== 'fail') snap();
+  
+    const groups = new Map<string, MoveIntent[]>();
+    for (const intent of movementIntents) {
+      const key = `${intent.to[0]},${intent.to[1]}`;
+      const group = groups.get(key) ?? [];
+      group.push(intent);
+      groups.set(key, group);
+    }
+  
+    const removeCargo = (intent: MoveIntent) => {
+      if (!intent.ship || intent.cargoIndex === undefined) return;
+      const idx = intent.ship.cargo?.findIndex(c => c.id === intent.unit.id) ?? -1;
+      if (idx >= 0) intent.ship.cargo!.splice(idx, 1);
+      if (!intent.ship.cargo?.length) delete intent.ship.cargo;
+      intent.unit.x = intent.from[0]; intent.unit.y = intent.from[1];
+      s.units[intent.unit.id] = intent.unit;
+    };
+  
+    // A move into a tile whose unit also moves this round waits until that unit has gone.
+    const intentOf = new Map<string, MoveIntent>();
+    for (const intent of movementIntents) intentOf.set(intent.unit.id, intent);
+    const resolvedIds = new Set<string>();
+    const waiting: { key: string; intent: MoveIntent }[] = [];
+    const stillOn = (u: Unit, key: string) => { const now = s.units[u.id]; return !!now && `${now.x},${now.y}` === key; };
+    const resolveSingle = (key: string, intent: MoveIntent) => {
+      resolvedIds.add(intent.unit.id);
+      const occ = phaseOccupancy.get(key);
+      const occupant = occ && occ.id !== intent.unit.id && stillOn(occ, key) ? occ : undefined;
+      if (occupant) {
+        if (!intent.ship && hostile(s, intent.p.id, occupant.owner)) {
+          intent.unit.moved = true;
+          doAttack(s, intent.p, intent.unit, occupant, ev, false);
+        } else if (occupant.owner !== intent.p.id) failUnit(ev, intent.p, intent.ship ? 'Sahildəki xana doludur' : 'Xana başqa vahid tərəfindən tutulub', intent.unit.id);
+        else if (intent.ship) pend(intent.p, intent.o, intent.i, 'Sahildəki xana doludur');
+        else pend(intent.p, intent.o, intent.i, 'Xana başqa vahid tərəfindən tutulub', intent.unit.id);
+        snap();
+        return;
+      }
+      if (intent.ship) {
+        removeCargo(intent);
+        intent.unit.x = intent.to[0]; intent.unit.y = intent.to[1];
+        intent.unit.startX = intent.unit.x; intent.unit.startY = intent.unit.y;
+        intent.unit.moved = true; intent.unit.attacked = true;
+        ev.push({ kind: 'disembark', playerId: intent.p.id, unitId: intent.unit.id, shipId: intent.ship.id, x: intent.unit.x, y: intent.unit.y });
+      } else moveUnit(s, intent.p, intent.unit, intent.to[0], intent.to[1], ev);
+      snap();
+    };
+  
+    for (const [key, group] of groups) {
+      if (group.length > 1) {
+        for (const x of group) resolvedIds.add(x.unit.id);
+        // Keep event ordering identical across TypeScript and Godot, even when every contender fails.
+        const orderedGroup = [...group].sort((a, b) => a.unit.id < b.unit.id ? -1 : a.unit.id > b.unit.id ? 1 : 0);
+        const owners = [...new Set(orderedGroup.map(x => x.p.id))];
+        const allAllied = owners.every(id => owners.every(other => id === other || !hostile(s, id, other)));
+        if (allAllied) {
+          for (const x of orderedGroup) failUnit(ev, x.p, 'Müttəfiq vahidlər eyni xanaya hərəkət edə bilməz', x.unit.id);
+          continue;
+        }
+        // Düşmənlər eyni boş xanaya gəlirsə, heç bir oyunçuya növbə üstünlüyü verilmir.
+        const first = orderedGroup[0];
+        const opponent = orderedGroup.find(x => hostile(s, first.p.id, x.p.id));
+        if (!opponent) {
+          for (const x of orderedGroup) failUnit(ev, x.p, 'Bu xanaya hərəkət etmək mümkün deyil', x.unit.id);
+          continue;
+        }
+        const defender = opponent;
+        removeCargo(first);
+        removeCargo(defender);
+        const attacker = first.unit;
+        const target = defender.unit;
+        // Resolve the clash on the contested tile, even when both units marched more than one tile.
+        attacker.x = first.to[0]; attacker.y = first.to[1];
+        target.x = defender.to[0]; target.y = defender.to[1];
+        attacker.moved = true; target.moved = true; target.attacked = true;
+        doAttack(s, first.p, attacker, target, ev, false);
+        const attackerAlive = !!s.units[attacker.id];
+        const targetAlive = !!s.units[target.id];
+        const returnToShip = (intent: MoveIntent) => {
+          if (!intent.ship || !s.units[intent.unit.id]) return;
+          delete s.units[intent.unit.id];
+          intent.unit.x = intent.ship.x; intent.unit.y = intent.ship.y;
+          (intent.ship.cargo ??= []).push(intent.unit);
+        };
+        // If both survive, neither wins the contested tile: both return to their origins.
+        if (attackerAlive && targetAlive) {
+          attacker.x = first.from[0]; attacker.y = first.from[1];
+          target.x = defender.from[0]; target.y = defender.from[1];
+          returnToShip(first); returnToShip(defender);
+        }
+        if (first.ship && attackerAlive && !targetAlive)
+          ev.push({ kind: 'disembark', playerId: first.p.id, unitId: attacker.id, shipId: first.ship.id, x: first.to[0], y: first.to[1] });
+        if (defender.ship && targetAlive && !(attackerAlive && targetAlive))
+          ev.push({ kind: 'disembark', playerId: defender.p.id, unitId: target.id, shipId: defender.ship.id, x: defender.to[0], y: defender.to[1] });
+        for (const extra of orderedGroup) if (extra !== first && extra !== defender) failUnit(ev, extra.p, 'Bu xanada artıq döyüş baş verib', extra.unit.id);
+        snap();
+        continue;
+      }
+  
+      const intent = group[0];
+      const occ = phaseOccupancy.get(key);
+      if (occ && occ.id !== intent.unit.id && intentOf.has(occ.id) && !resolvedIds.has(occ.id)) {
+        waiting.push({ key, intent });
+        continue;
+      }
+      resolveSingle(key, intent);
+    }
+    // Waiting moves go once the unit in their way has moved (or failed to). A ring of units that
+    // all wait for each other is broken at the first one, which finds its tile still taken.
+    while (waiting.length) {
+      let at = waiting.findIndex(({ key }) => { const occ = phaseOccupancy.get(key)!; return resolvedIds.has(occ.id); });
+      if (at < 0) at = 0;
+      const [{ key, intent }] = waiting.splice(at, 1);
+      resolveSingle(key, intent);
+    }
+  
+    // Qalan hücum/qarət/minmə əmrləri bu oyunçunun hərəkətindən sonra işləyir.
+    // This ruler's attack orders use a snapshot taken at the start of their own combat phase. A unit
+    // killed in an earlier ruler's phase is absent and cannot execute its later order.
+    const fightStart = new Map<string, { unit: Unit; hp: number }>();
+    for (const u of Object.values(s.units)) fightStart.set(u.id, { unit: u, hp: u.hp });
+    const fighting = new Set(s.players.filter((pl) => pl.alive && pl.rebellion === 0).map((pl) => pl.id));
+    for (const { p, o, i } of laterActions) {
+      if (!fighting.has(p.id)) continue;
+      const before = ev.length;
+      if (o.kind === 'attack') {
+        strike(s, p, o, fightStart, ev);
+        updateExplored(s, p.id);
+      } else applyOrder(s, p, o, ev);
+      if (ev.length > before && ev[ev.length - 1].kind === 'fail' && o.kind === 'train') {
+        ev.length = before;
+        afterCapture.push({ p, o });
+      } else if (ev.length > before && ev[ev.length - 1].kind === 'fail' && o.kind !== 'attack') {
+        // raid / embark may wait for one of the player's own moves (see retries)
+        const f = ev[ev.length - 1];
+        ev.length = before;
+        retries.push({ p, o, i, fail: f });
+      } else if (ev.length > before && ev[ev.length - 1].kind !== 'fail') snap();
+    }
+  
+    // İkinci cəhd (yuxarıda `retries`): oyunçu sırası, sonra oyunçunun öz əmr sırası ilə; bir keçiddə
+    // heç nə alınmayanadək təkrarlanır. Fərqli oyunçular eyni xanaya getmək istəyirsə, heç biri getmir
+    // (oyunçu nömrəsinə üstünlük verilmir).
+    const rank = new Map(ordered.map((pl, k) => [pl.id, k]));
+    let pending = [...retries].sort((a, b) => (rank.get(a.p.id)! - rank.get(b.p.id)!) || (a.i - b.i));
+    // Only what worked in the player's own plan (planPreview: their orders one by one from the round's
+    // start) gets a second try; an order that failed there too fails now, with its reason.
+    const plannedFails = new Map<string, Set<number>>();
+    pending = pending.filter((r) => {
+      if (!r.fail) return true;
+      let f = plannedFails.get(r.p.id);
+      if (!f) plannedFails.set(r.p.id, (f = failsInPlan(prev, r.p.id, orders[r.p.id] ?? [])));
+      if (!f.has(r.i)) return true;
+      ev.push(r.fail);
+      return false;
+    });
+    const goers = new Map<string, Set<string>>();
+    const destOf = (o: Order) => (o.kind === 'move' || o.kind === 'disembark' ? `${o.x},${o.y}` : undefined);
+    for (const r of pending) {
+      const d = destOf(r.o);
+      if (d) goers.set(d, (goers.get(d) ?? new Set()).add(r.p.id));
+    }
+    pending = pending.filter((r) => {
+      const d = destOf(r.o);
+      if (!d || goers.get(d)!.size < 2) return true;
+      if (r.o.kind === 'move' || r.o.kind === 'disembark') failUnit(ev, r.p, 'Bu xanaya hərəkət etmək mümkün deyil', r.o.unitId);
+      return false;
+    });
+    const runRetries = () => {
+      for (let progress = true; progress && pending.length; ) {
+        progress = false;
+        const next: typeof pending = [];
+        for (const r of pending) {
+          if (!r.p.alive || r.p.rebellion > 0) continue;
+          const tmp: GameEvent[] = [];
+          if (r.o.kind === 'move') {
+            // own units whose move comes later in the list, and units trained this round, were not in the way
+            // when the player planned this one
+            const list = orders[r.p.id] ?? [];
+            const later = new Set<number>();
+            for (const v of Object.values(s.units)) if (v.owner === r.p.id && v.fresh) later.add(v.y * s.width + v.x);
+            for (let j = r.i + 1; j < list.length; j++) {
+              const e = list[j];
+              const v = e.kind === 'move' ? s.units[e.unitId] : undefined;
+              if (e.kind === 'move' && v && v.owner === r.p.id && v.x === e.x && v.y === e.y) later.add(v.y * s.width + v.x);
+            }
+            retryMove(s, r.p, r.o, tmp, later);
+          }
+          else applyOrder(s, r.p, r.o, tmp);
+          const f = tmp.find((e) => e.kind === 'fail');
+          if (f) next.push({ ...r, fail: f });
+          else {
+            ev.push(...tmp);
+            snap();
+            progress = true;
+          }
+        }
+        pending = next;
+      }
+    };
+    runRetries();
+  
+    // Phase 4: this ruler's capture orders run after this ruler's movement and combat.
+    for (const { p, o } of captures) {
+      if (p.id !== activePlayer.id || !p.alive || p.rebellion > 0) continue;
+      const before = ev.length;
+      applyOrder(s, p, o, ev);
+      if (ev.length > before && ev[ev.length - 1].kind !== 'fail') snap();
+    }
+  
+    // the city taken may have opened the way (its defender is gone): the retries go once more
+    runRetries();
+    for (const r of pending) if (r.fail && r.p.alive && r.p.rebellion === 0) ev.push(r.fail);
+    ev.push({ kind: 'movementBoundary', playerId: '', boundary: 'end' });
+    snap(); // end this ruler's movement, combat and capture sequence
   }
-
-  // the city taken may have opened the way (its defender is gone): the retries go once more
-  runRetries();
-  for (const r of pending) if (r.fail && r.p.alive && r.p.rebellion === 0) ev.push(r.fail);
 
   // Faza 5: alınmayan tikinti/hazırlıq əmrləri zəbtdən sonra bir də sınanır (yeni şəhərdə tikmək üçün).
   for (const { p, o } of afterCapture) {
@@ -1078,7 +1076,7 @@ function moveUnit(s: GameState, p: Player, u: Unit, x: number, y: number, ev: Ga
   u.moved = true;
 }
 
-/** An attack order in the simultaneous fight (see resolveRound): a unit that stood when the fight began
+/** An attack order in this ruler's combat phase (see resolveRound): a unit that stood when the fight began
  *  strikes with the strength it had then, even if it has fallen since. */
 /** Indexes of the orders that fail in the player's own plan (what planPreview shows them) */
 function failsInPlan(prev: GameState, pid: string, list: Order[]): Set<number> {

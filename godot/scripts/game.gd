@@ -67,7 +67,7 @@ var _screen: Control
 var _screen_kind := ""
 var _thread: Thread
 var _replay: Array = [] ## frames still to show
-var _replay_phase_events: Array = [] ## non-movement events collected inside the simultaneous movement phase
+var _replay_phase_events: Array = [] ## non-movement events collected inside each ruler's movement/combat/capture sequence
 var _replay_idx := 0 ## next replay frame; avoid O(n) pop_front shifts
 var _replay_t := 0.0
 var _replay_final: Dictionary
@@ -757,8 +757,8 @@ func _replay_step() -> void:
 		if e == null:
 			continue
 
-		# A phase marker spans the complete simultaneous movement phase. Combat
-		# and failure events can be interleaved between successful move events.
+		# Each ruler's phase marker spans that ruler's movement/combat/capture sequence.
+		# Combat and failure events can be interleaved between successful move events.
 		if e.kind == "movementBoundary":
 			if e.get("boundary", "") != "start":
 				continue
@@ -802,7 +802,7 @@ func _replay_step() -> void:
 				plan = phase_end
 				_sync_units(phase_end, phase_vis)
 				_animate_events(visible_moves, phase_start)
-				say(I18n.t("Bütün ordular eyni anda hərəkət edir"))
+				say(I18n.t("Hərəkət"))
 				_replay_t = STEP
 				return
 			if not _replay_phase_events.is_empty():
@@ -828,8 +828,8 @@ func _replay_step() -> void:
 	_finish_replay()
 
 
-## Show interleaved combat/other events after movement, without resetting units
-## to intermediate snapshots and interrupting their simultaneous animations.
+## Show interleaved combat/other events after a ruler's movement, without resetting units
+## to intermediate snapshots or interrupting the existing movement animations.
 func _replay_phase_event_step() -> void:
 	while not _replay_phase_events.is_empty():
 		var item: Dictionary = _replay_phase_events.pop_front()
@@ -1066,19 +1066,17 @@ func _open_turn_order() -> void:
 	var close_b := UiKit.button("✕", func(): overlay.queue_free(), "second")
 	close_b.custom_minimum_size = Vector2(44, 44)
 	head.add_child(close_b)
-	v.add_child(UiKit.label(I18n.t("Sıra oyunun əvvəlində püşklə (1-{n}) təyin olundu və oyunun sonuna qədər dəyişmir.", {"n": plan.players.size()}), 14, UiKit.DIM))
+	var order_ids: Array = []
+	for pl in TurnOrder.turn_order(plan):
+		order_ids.append(pl.id)
 	var sc := ScrollContainer.new()
-	sc.custom_minimum_size = Vector2(420, minf(plan.players.size() * 44.0 + 12.0, 420.0))
+	sc.custom_minimum_size = Vector2(420, minf(order_ids.size() * 44.0 + 12.0, 420.0))
 	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	v.add_child(sc)
 	var lv := VBoxContainer.new()
 	lv.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	lv.add_theme_constant_override("separation", 6)
 	sc.add_child(lv)
-	var order_ids: Array = plan.get("turnOrder", [])
-	if order_ids.is_empty():
-		for pl in plan.players:
-			order_ids.append(pl.id)
 	var place := 0
 	for id in order_ids:
 		var pl := Rules.player(plan, id)
@@ -1908,10 +1906,9 @@ func _refresh_cards() -> void:
 		# every row is shown; the list scrolls only when it would run past the map's free space
 		var rank_max_h := maxf(240.0, get_viewport_rect().size.y - 560.0)
 		sc.custom_minimum_size = Vector2(236, minf(list_v.get_combined_minimum_size().y + 4.0, rank_max_h))
-	var order_ids: Array = plan.get("turnOrder", [])
-	if order_ids.is_empty():
-		for pl in plan.players:
-			order_ids.append(pl.id)
+	var order_ids: Array = []
+	for pl in TurnOrder.turn_order(plan):
+		order_ids.append(pl.id)
 	var live := order_ids.filter(func(id): return Rules.player(plan, id).alive)
 	_rail.visible = false
 	return

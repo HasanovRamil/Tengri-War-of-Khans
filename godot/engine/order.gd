@@ -1,6 +1,6 @@
 class_name TurnOrder
 extends RefCounted
-## Port of src/game/order.ts: the turn order is drawn by lot once and kept for the whole game.
+## Port of src/game/order.ts: drawn once, then rotated among surviving players each round.
 
 
 static func is_bot(p: Dictionary) -> bool:
@@ -65,7 +65,13 @@ static func turn_order(s: Dictionary) -> Array:
 	for p in s.players:
 		if p.alive and not ids.has(p.id):
 			out.append(p)
-	return out
+	if out.size() < 2:
+		return out
+	var offset := maxi(0, int(s.get("round", 1)) - 1) % out.size()
+	var rotated: Array = []
+	for i in out.size():
+		rotated.append(out[(i + offset) % out.size()])
+	return rotated
 
 
 static func drop(s: Dictionary, id: String) -> void:
