@@ -1,7 +1,7 @@
 import type { GameState, Player } from './types';
 
 /**
- * Turn order: drawn by lot once, when the game starts, and kept for the whole game.
+ * Turn order: drawn by lot once, then rotated among surviving players each round.
  * With N rulers (people and computer) the numbers 1…N are shuffled and each ruler gets one;
  * nobody shares a number, so there are no ties. Number 1 acts first.
  */
@@ -43,7 +43,7 @@ export function ensureTurnOrder(s: GameState): void {
   if (!s.turnOrder) s.turnOrder = s.players.filter((p) => p.alive).map((p) => p.id);
 }
 
-/** Players who act this round: surviving draw order, rotated once per round. */
+/** Players who act this round: surviving draw order, rotated left by (round - 1) modulo survivor count. */
 export function turnOrder(s: GameState): Player[] {
   const ids = s.turnOrder ?? s.players.map((p) => p.id);
   const out: Player[] = [];

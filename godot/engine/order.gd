@@ -1,6 +1,6 @@
 class_name TurnOrder
 extends RefCounted
-## Port of src/game/order.ts: the turn order is drawn by lot once and kept for the whole game.
+## Port of src/game/order.ts: drawn once, then rotated among surviving players each round.
 
 
 static func is_bot(p: Dictionary) -> bool:

@@ -127,8 +127,8 @@ static func resolve_round(prev: Dictionary, orders: Dictionary, frames = null) -
 	for active_player in resolution_order:
 		if not active_player.alive or active_player.rebellion > 0:
 				continue
-			# Faza 2: this player's movement uses the state left by all earlier rulers.
-		# Hucum/qarət/gəmiyə minmə əmrləri toqquşmalar həll olunandan sonra icra edilir.
+		# Faza 2: this player's movement uses the state left by all earlier rulers.
+		# This player's movement and combat orders use the current board state.
 		var phase_occupancy := {}
 		for u in s.units.values():
 			phase_occupancy["%d,%d" % [u.x, u.y]] = u

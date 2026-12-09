@@ -194,7 +194,7 @@ export function resolveRound(prev: GameState, orders: Record<string, Order[]>, f
     if (ev.length > before && ev[ev.length - 1].kind !== 'fail') snap();
   }
 
-  // Replay markers delimit the full simultaneous movement phase, including interleaved combat events.
+  // Replay markers delimit the full sequential movement/combat/capture phase.
   ev.push({ kind: 'movementBoundary', playerId: '', boundary: 'start' });
   snap();
 
@@ -396,10 +396,8 @@ export function resolveRound(prev: GameState, orders: Record<string, Order[]>, f
     }
   
     // Qalan hücum/qarət/minmə əmrləri bu oyunçunun hərəkətindən sonra işləyir.
-    // Döyüş eyni anda gedir: döyüş başlayanda sahədə olan hər vahid öz zərbəsini döyüşün əvvəlindəki
-    // gücü ilə vurur – bu fazada düşmən zərbəsi onu qabaqcadan yaralasa və ya öldürsə belə. Kralı bu
-    // fazada ölən oyunçunun əmrləri də dayanmır. (Əvvəl hücumlar oyunçu nömrəsi ilə gedirdi: p0 həmişə
-    // birinci vururdu və p1-in planda öldürdüyü kral sağ qalırdı.)
+    // This ruler's attack orders use a snapshot taken at the start of their own combat phase. A unit
+    // killed in an earlier ruler's phase is absent and cannot execute its later order.
     const fightStart = new Map<string, { unit: Unit; hp: number }>();
     for (const u of Object.values(s.units)) fightStart.set(u.id, { unit: u, hp: u.hp });
     const fighting = new Set(s.players.filter((pl) => pl.alive && pl.rebellion === 0).map((pl) => pl.id));
