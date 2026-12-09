@@ -29,7 +29,8 @@ function checkKingdomOffers() {
 }
 checkKingdomOffers();
 const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'tengri-'));
-const srv = spawn('npx', ['tsx', 'index.ts'], { env: { ...process.env, PORT: String(PORT), DATA_DIR: dir, DEV_SHOW_CODE: '1', ADMIN_EMAILS: 'ramil@example.com', ITCH_SECRET: 'itch-test-secret', ITCH_GAME_URL: 'https://example.itch.io/tengri' }, stdio: 'inherit' });
+// node itself, not npx: npx is a .cmd file on Windows and spawn() cannot start it
+const srv = spawn(process.execPath, ['--import', 'tsx', 'index.ts'], { env: { ...process.env, PORT: String(PORT), DATA_DIR: dir, DEV_SHOW_CODE: '1', ADMIN_EMAILS: 'ramil@example.com', ITCH_SECRET: 'itch-test-secret', ITCH_GAME_URL: 'https://example.itch.io/tengri' }, stdio: 'inherit' });
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
 async function call(method: string, p: string, token?: string, body?: unknown) {

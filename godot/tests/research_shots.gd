@@ -1,7 +1,7 @@
 extends Node
 ## The research tree on a PC window and a phone, with a research picked and learned:
 ## SHOT_W=1280 SHOT_H=800 xvfb-run -a godot --path godot --rendering-driver opengl3 res://tests/research_shots.tscn
-const OUT := "/tmp/godot_research/"
+var OUT := _tmp_dir("godot_research")
 var g: Node
 
 
@@ -51,3 +51,9 @@ func _shot(name: String) -> void:
 	await RenderingServer.frame_post_draw
 	get_viewport().get_texture().get_image().save_png(OUT + name + ".png")
 	print("shot ", name)
+
+
+## Where screenshots go: /tmp/<name>/ (CI uploads those), the user temp folder on Windows
+static func _tmp_dir(name: String) -> String:
+	var root := OS.get_environment("TEMP") if OS.get_name() == "Windows" else "/tmp"
+	return root.replace("\\", "/").path_join(name) + "/"

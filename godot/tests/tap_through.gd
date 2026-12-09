@@ -27,7 +27,12 @@ func _ready() -> void:
 	_touch(cs, false)
 	await _frames(10)
 	print("town open: ", g.selected_tile, " city ", Vector2i(cap.x, cap.y))
-	var b: Button = _find(g, "Villager")
+	# the button's text is in the player's language (it was found by its English text before)
+	var b: Button = _find(g, I18n.t("Kəndli"))
+	if b == null:
+		print("RESULT FAIL: no villager button in the town panel")
+		get_tree().quit(1)
+		return
 	var before: Vector2i = g.selected_tile
 	var p: Vector2 = b.get_global_rect().get_center()
 	# to window coords
@@ -39,7 +44,7 @@ func _ready() -> void:
 	_touch(wp, false)
 	await _frames(10)
 	print("RESULT ", "OK" if taps[0] == 0 else "TAP-THROUGH", " sel after: ", g.selected_tile, " sheet: ", _texts(g._sheet_body).slice(0, 4))
-	get_tree().quit()
+	get_tree().quit(0 if taps[0] == 0 else 1)
 
 func _touch(p: Vector2, down: bool) -> void:
 	var e := InputEventScreenTouch.new()

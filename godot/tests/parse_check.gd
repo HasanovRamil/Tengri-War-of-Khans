@@ -39,7 +39,8 @@ func _initialize() -> void:
 		if path.ends_with("tests/parse_check.gd"):
 			continue
 		var res = load(path)
-		if res == null or not (res is GDScript):
+		# a script with a parse error still loads as a GDScript; it just cannot be instantiated
+		if res == null or not (res is GDScript) or not res.can_instantiate():
 			print("FAIL compile: %s" % path)
 			failed += 1
 	print("parse_check: %d scripts, %d failed" % [scripts.size(), failed])

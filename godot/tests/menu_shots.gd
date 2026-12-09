@@ -3,7 +3,7 @@ extends Node
 ## xvfb-run -a godot --path godot --rendering-driver opengl3 res://tests/menu_shots.tscn
 ## home → set up (settings, states, ruler) → the turn-order draw → play 2 rounds → home shows "Davam et" → continue
 ## → one phone with 2 players (cover screens, replay) → language switch.
-const OUT := "/tmp/godot_menu/"
+var OUT := _tmp_dir("godot_menu")
 
 
 func _ready() -> void:
@@ -133,3 +133,9 @@ func _shot(name: String) -> void:
 	await RenderingServer.frame_post_draw
 	get_viewport().get_texture().get_image().save_png(OUT + name + ".png")
 	print("shot ", name)
+
+
+## Where screenshots go: /tmp/<name>/ (CI uploads those), the user temp folder on Windows
+static func _tmp_dir(name: String) -> String:
+	var root := OS.get_environment("TEMP") if OS.get_name() == "Windows" else "/tmp"
+	return root.replace("\\", "/").path_join(name) + "/"
