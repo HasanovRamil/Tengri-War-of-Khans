@@ -67,7 +67,7 @@ var _screen: Control
 var _screen_kind := ""
 var _thread: Thread
 var _replay: Array = [] ## frames still to show
-var _replay_phase_events: Array = [] ## non-movement events collected inside the simultaneous movement phase
+var _replay_phase_events: Array = [] ## non-movement events collected inside each ruler's movement/combat/capture sequence
 var _replay_idx := 0 ## next replay frame; avoid O(n) pop_front shifts
 var _replay_t := 0.0
 var _replay_final: Dictionary
@@ -757,8 +757,8 @@ func _replay_step() -> void:
 		if e == null:
 			continue
 
-		# A phase marker spans the complete simultaneous movement phase. Combat
-		# and failure events can be interleaved between successful move events.
+				# Each ruler's phase marker spans that ruler's movement/combat/capture sequence.
+		# Combat and failure events can be interleaved between successful move events.
 		if e.kind == "movementBoundary":
 			if e.get("boundary", "") != "start":
 				continue
@@ -802,7 +802,7 @@ func _replay_step() -> void:
 				plan = phase_end
 				_sync_units(phase_end, phase_vis)
 				_animate_events(visible_moves, phase_start)
-				say(I18n.t("Bütün ordular eyni anda hərəkət edir"))
+				say(I18n.t("Hərəkət"))
 				_replay_t = STEP
 				return
 			if not _replay_phase_events.is_empty():
@@ -828,8 +828,8 @@ func _replay_step() -> void:
 	_finish_replay()
 
 
-## Show interleaved combat/other events after movement, without resetting units
-## to intermediate snapshots and interrupting their simultaneous animations.
+## Show interleaved combat/other events after a ruler's movement, without resetting units
+## to intermediate snapshots or interrupting the existing movement animations.
 func _replay_phase_event_step() -> void:
 	while not _replay_phase_events.is_empty():
 		var item: Dictionary = _replay_phase_events.pop_front()

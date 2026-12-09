@@ -194,13 +194,12 @@ export function resolveRound(prev: GameState, orders: Record<string, Order[]>, f
     if (ev.length > before && ev[ev.length - 1].kind !== 'fail') snap();
   }
 
-  // Replay markers delimit the full sequential movement/combat/capture phase.
-  ev.push({ kind: 'movementBoundary', playerId: '', boundary: 'start' });
-  snap();
-
   // Each ruler resolves movement → attacks/raids/boarding → captures before the next ruler.
+  // Replay boundaries are emitted per ruler so the existing replay UI animates each sequence in order.
   for (const activePlayer of resolutionOrder) {
     if (!activePlayer.alive || activePlayer.rebellion > 0) continue;
+    ev.push({ kind: 'movementBoundary', playerId: activePlayer.id, boundary: 'start' });
+    snap();
     // Faza 2: this player's movement uses the state left by all earlier rulers.
     type MoveIntent = { p: Player; o: Order; i: number; unit: Unit; from: [number, number]; to: [number, number]; ship?: Unit; cargoIndex?: number };
     const phaseOccupancy = new Map<string, Unit>();
@@ -492,10 +491,9 @@ export function resolveRound(prev: GameState, orders: Record<string, Order[]>, f
     // the city taken may have opened the way (its defender is gone): the retries go once more
     runRetries();
     for (const r of pending) if (r.fail && r.p.alive && r.p.rebellion === 0) ev.push(r.fail);
-    } // end this ruler's movement, combat and capture sequence
-
-  ev.push({ kind: 'movementBoundary', playerId: '', boundary: 'end' });
-  snap();
+    }
+    ev.push({ kind: 'movementBoundary', playerId: activePlayer.id, boundary: 'end' });
+    snap(); // end this ruler's movement, combat and capture sequence
 
   // Faza 5: alınmayan tikinti/hazırlıq əmrləri zəbtdən sonra bir də sınanır (yeni şəhərdə tikmək üçün).
   for (const { p, o } of afterCapture) {

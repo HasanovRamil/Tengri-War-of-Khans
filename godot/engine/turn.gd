@@ -120,13 +120,12 @@ static func resolve_round(prev: Dictionary, orders: Dictionary, frames = null) -
 		if ev.size() > before and ev[ev.size() - 1].kind != "fail":
 			snap.call()
 
-	# Replay markers delimit the full sequential movement/combat/capture phase.
-	ev.append({"kind": "movementBoundary", "playerId": "", "boundary": "start"})
-	snap.call()
-
+	# Replay boundaries are emitted per ruler so the existing replay UI animates each sequence in order.
 	for active_player in resolution_order:
 		if not active_player.alive or active_player.rebellion > 0:
 			continue
+		ev.append({"kind": "movementBoundary", "playerId": active_player.id, "boundary": "start"})
+		snap.call()
 		# Faza 2: this player's movement uses the state left by all earlier rulers.
 		# This player's movement and combat orders use the current board state.
 		var phase_occupancy := {}
@@ -512,10 +511,8 @@ static func resolve_round(prev: Dictionary, orders: Dictionary, frames = null) -
 		for r in pending:
 			if r.has("fail") and r.p.alive and r.p.rebellion == 0:
 				ev.append(r.fail)
-		# end this ruler's movement, combat and capture sequence
-
-	ev.append({"kind": "movementBoundary", "playerId": "", "boundary": "end"})
-	snap.call()
+		ev.append({"kind": "movementBoundary", "playerId": active_player.id, "boundary": "end"})
+		snap.call() # end this ruler's movement, combat and capture sequence
 
 	# Faza 5: alınmayan tikinti/hazırlıq əmrləri zəbtdən sonra bir də sınanır (yeni şəhərdə tikmək üçün).
 	for item in after_capture:
