@@ -198,7 +198,7 @@ export function resolveRound(prev: GameState, orders: Record<string, Order[]>, f
   // Replay boundaries are emitted per ruler so the existing replay UI animates each sequence in order.
   for (const activePlayer of resolutionOrder) {
     if (!activePlayer.alive || activePlayer.rebellion > 0) continue;
-    ev.push({ kind: 'movementBoundary', playerId: activePlayer.id, boundary: 'start' });
+    ev.push({ kind: 'movementBoundary', playerId: '', boundary: 'start' });
     snap();
     // Faza 2: this player's movement uses the state left by all earlier rulers.
     type MoveIntent = { p: Player; o: Order; i: number; unit: Unit; from: [number, number]; to: [number, number]; ship?: Unit; cargoIndex?: number };
@@ -491,7 +491,7 @@ export function resolveRound(prev: GameState, orders: Record<string, Order[]>, f
     // the city taken may have opened the way (its defender is gone): the retries go once more
     runRetries();
     for (const r of pending) if (r.fail && r.p.alive && r.p.rebellion === 0) ev.push(r.fail);
-    ev.push({ kind: 'movementBoundary', playerId: activePlayer.id, boundary: 'end' });
+    ev.push({ kind: 'movementBoundary', playerId: '', boundary: 'end' });
     snap(); // end this ruler's movement, combat and capture sequence
   }
 

@@ -124,7 +124,7 @@ static func resolve_round(prev: Dictionary, orders: Dictionary, frames = null) -
 	for active_player in resolution_order:
 		if not active_player.alive or active_player.rebellion > 0:
 			continue
-		ev.append({"kind": "movementBoundary", "playerId": active_player.id, "boundary": "start"})
+		ev.append({"kind": "movementBoundary", "playerId": "", "boundary": "start"})
 		snap.call()
 		# Faza 2: this player's movement uses the state left by all earlier rulers.
 		# This player's movement and combat orders use the current board state.
@@ -511,7 +511,7 @@ static func resolve_round(prev: Dictionary, orders: Dictionary, frames = null) -
 		for r in pending:
 			if r.has("fail") and r.p.alive and r.p.rebellion == 0:
 				ev.append(r.fail)
-		ev.append({"kind": "movementBoundary", "playerId": active_player.id, "boundary": "end"})
+		ev.append({"kind": "movementBoundary", "playerId": "", "boundary": "end"})
 		snap.call() # end this ruler's movement, combat and capture sequence
 
 	# Faza 5: alınmayan tikinti/hazırlıq əmrləri zəbtdən sonra bir də sınanır (yeni şəhərdə tikmək üçün).
