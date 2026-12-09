@@ -84,8 +84,8 @@ export function clone(s: GameState): GameState {
 }
 
 /**
- * Resolve one round: movement intents are collected from the same phase-start state
- * and resolved simultaneously; non-movement orders retain their phase rules.
+ * Resolve one round: preparation and war declarations remain shared; each ruler then
+ * resolves movement, attacks/raids/boarding and captures against the current live state.
  */
 export interface Frame {
   state: GameState;

@@ -1,6 +1,6 @@
 class_name Turn
 extends RefCounted
-## Port of src/game/turn.ts: movement intents resolve simultaneously from one phase snapshot.
+## Port of src/game/turn.ts: movement, combat and capture resolve per ruler in rotating order.
 ## Other phases retain their shared rules and replay events (lastEvents).
 
 const TILE_EVENTS := ["build", "upgrade", "capture", "levelUp", "assign", "deal", "eliminated", "demolish"]
@@ -120,7 +120,7 @@ static func resolve_round(prev: Dictionary, orders: Dictionary, frames = null) -
 		if ev.size() > before and ev[ev.size() - 1].kind != "fail":
 			snap.call()
 
-	# Replay markers delimit the full simultaneous movement phase, including interleaved combat events.
+	# Replay markers delimit the full sequential movement/combat/capture phase.
 	ev.append({"kind": "movementBoundary", "playerId": "", "boundary": "start"})
 	snap.call()
 
@@ -387,9 +387,8 @@ static func resolve_round(prev: Dictionary, orders: Dictionary, frames = null) -
 			resolve_single.call(w.key, w.intent)
 	
 		# Qalan hücum/qarət/minmə əmrləri bu oyunçunun hərəkətindən sonra icra olunur.
-		# Döyüş eyni anda gedir: döyüş başlayanda sahədə olan hər vahid öz zərbəsini döyüşün əvvəlindəki
-		# gücü ilə vurur – bu fazada düşmən zərbəsi onu qabaqcadan yaralasa və ya öldürsə belə. Kralı bu
-		# fazada ölən oyunçunun əmrləri də dayanmır (src/game/turn.ts ilə eyni).
+				# This ruler's attack orders use a snapshot taken at the start of their own combat phase.
+		# Units killed in an earlier ruler's phase are absent and cannot execute later orders.
 		var fight_start := {}
 		for uid in s.units:
 			fight_start[uid] = {"unit": s.units[uid], "hp": s.units[uid].hp}

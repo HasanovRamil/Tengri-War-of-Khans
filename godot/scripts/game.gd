@@ -1066,7 +1066,6 @@ func _open_turn_order() -> void:
 	var close_b := UiKit.button("✕", func(): overlay.queue_free(), "second")
 	close_b.custom_minimum_size = Vector2(44, 44)
 	head.add_child(close_b)
-	v.add_child(UiKit.label("Başlanğıc püşk sırası hər raundda bir oyunçu irəli sürüşür.", 14, UiKit.DIM))
 	var sc := ScrollContainer.new()
 	sc.custom_minimum_size = Vector2(420, minf(plan.players.size() * 44.0 + 12.0, 420.0))
 	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
