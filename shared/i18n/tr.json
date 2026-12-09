@@ -1028,19 +1028,7 @@
     "E-poçtuna göndərdiyimiz 6 rəqəmli kodu yaz.": "E-postana gönderdiğimiz 6 haneli kodu yaz.",
     "Hesabının e-poçtunu yaz, şifrəni yeniləmək üçün kod göndərək.": "Hesabının e-postasını yaz, şifreni yenilemek için kod gönderelim.",
     "E-poçtuna gələn kodu və yeni şifrəni yaz.": "E-postana gelen kodu ve yeni şifreni yaz.",
-    "{n} / {all} hökmdar": "{n} / {all} hükümdar",
-    "Kəndli yeri dolub – şəhəri böyüt": "Köylü yeri dolu – şehri büyüt",
-    "Şəhər xanası doludur": "Şehir karesi dolu",
-    "Gəmi yeri yoxdur – liman tik": "Gemi yeri yok – liman inşa et",
-    "Ordu limiti dolub": "Ordu sınırı doldu",
-    "Boş qışla yoxdur": "Boş kışla yok",
-    "Əvvəlcə Qışla tik": "Önce Kışla inşa et",
-    "Tik": "İnşa et",
-    "şəhərin özündə": "şehrin kendisinde",
-    "{n} yer · toxun, yerini seç": "{n} yer · dokun, yerini seç",
-    "Boş kəndli yoxdur – şəhərə toxunub Kəndli hazırla.": "Boş köylü yok – şehre dokunup Köylü yetiştir.",
-    "Burada tik": "Buraya inşa et",
-    "hər tur": "her tur"
+    "{n} / {all} hökmdar": "{n} / {all} hükümdar"
   },
   "data": {
     "civs": {

@@ -165,7 +165,7 @@ func _build_content() -> void:
 	var win_rate := roundi(float(won) * 100.0 / float(played)) if played > 0 else 0
 	var premium := bool(me.get("premium", Store.premium))
 
-	# Who: the face of the best ruler, name, e-mail, joined; Standart / Premium on the right
+	# Who: the face of the best ruler, name, e-mail, joined; "Premium" on the right for premium accounts
 	var hero := _panel(Color("151d3a"), UiKit.GOLD, 18)
 	_body.add_child(hero)
 	var hm := MarginContainer.new()
@@ -190,32 +190,23 @@ func _build_content() -> void:
 	if me.get("createdAt", 0):
 		var d := Time.get_date_dict_from_unix_time(int(float(me.createdAt) / 1000.0))
 		identity.add_child(UiKit.label("📅  " + I18n.t("Qeydiyyat: {date}", {"date": "%02d.%02d.%d" % [d.day, d.month, d.year]}), 17, UiKit.DIM))
-	var tier := VBoxContainer.new()
-	tier.alignment = BoxContainer.ALIGNMENT_CENTER
-	tier.add_theme_constant_override("separation", 10)
-	var badge := PanelContainer.new()
-	badge.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-	badge.add_theme_stylebox_override("panel", UiKit.box(UiKit.PANEL2, 12, UiKit.GOLD if premium else UiKit.LINE))
-	var bl := UiKit.label("♛  " + (I18n.t("Premium") if premium else I18n.t("Standart")), 19, UiKit.GOLD if premium else UiKit.TEXT, true)
-	bl.autowrap_mode = TextServer.AUTOWRAP_OFF
-	badge.add_child(bl)
-	tier.add_child(badge)
-	if not premium:
-		var up := UiKit.button("♛  " + I18n.t("Premium üçün yüksəlt"), func(): StoreScreen.return_to_scene = "profile"; App.go("store"), "second")
-		var us: StyleBoxFlat = up.get_theme_stylebox("normal").duplicate()
-		us.border_color = UiKit.GOLD
-		us.set_border_width_all(2)
-		up.add_theme_stylebox_override("normal", us)
-		up.add_theme_color_override("font_color", UiKit.GOLD)
-		up.add_theme_font_size_override("font_size", 19)
-		up.custom_minimum_size.y = 54
-		tier.add_child(up)
-	if _wide:
-		hr.add_child(tier)
-	else:
-		identity.add_child(tier)
-		tier.alignment = BoxContainer.ALIGNMENT_BEGIN
-		badge.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+	# Only a premium account says so; a standard account shows nothing here (no badge, no upsell)
+	if premium:
+		var tier := VBoxContainer.new()
+		tier.alignment = BoxContainer.ALIGNMENT_CENTER
+		var badge := PanelContainer.new()
+		badge.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+		badge.add_theme_stylebox_override("panel", UiKit.box(UiKit.PANEL2, 12, UiKit.GOLD))
+		var bl := UiKit.label("♛  " + I18n.t("Premium"), 19, UiKit.GOLD, true)
+		bl.autowrap_mode = TextServer.AUTOWRAP_OFF
+		badge.add_child(bl)
+		tier.add_child(badge)
+		if _wide:
+			hr.add_child(tier)
+		else:
+			identity.add_child(tier)
+			tier.alignment = BoxContainer.ALIGNMENT_BEGIN
+			badge.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 
 	# The record
 	var stats_grid := GridContainer.new()
