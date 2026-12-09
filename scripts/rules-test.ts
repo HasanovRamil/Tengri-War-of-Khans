@@ -254,11 +254,11 @@ const withBarracks = (s: GameState, city: City, level = 3) => {
   for (let y = 4; y <= 8; y++) for (let x = 4; x <= 8; x++) { const t = tileAt(allies, x, y)!; t.terrain = 'field'; t.cityId = undefined; t.building = undefined; }
   const al = spawnUnit(allies, aa, 'warrior', 5, 6); al.fresh = false; al.moved = false;
   const ar = spawnUnit(allies, ab, 'warrior', 7, 6); ar.fresh = false; ar.moved = false;
+  allies.turnOrder = [aa.id, ab.id];
   const allied = round(allies, {
     [aa.id]: [{ kind: 'move', unitId: al.id, x: 6, y: 6 }],
     [ab.id]: [{ kind: 'move', unitId: ar.id, x: 6, y: 6 }],
   });
-  allies.turnOrder = [aa.id, ab.id];
   check(allied.units[al.id]?.x === 6 && allied.units[ar.id]?.x === 7 && allied.lastEvents.some(e => e.kind === 'fail'), `the first allied unit occupies the tile and the next allied move fails (al=${allied.units[al.id]?.x}, ar=${allied.units[ar.id]?.x})`);
 
   // A unit trained in phase 1 is already present when phase-2 movement is resolved.
