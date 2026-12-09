@@ -34,7 +34,10 @@ static var _soldier_art := {}
 ## Painted soldiers: res://art/units/<folder>/T<level>/<civ>_<type>_L<level>.webp, level = the ruler
 ## the player picked (ruler 0/1/2 -> L1/L2/L3). A type a level has no picture for (Dəli has no L1)
 ## falls back to the nearest level that has one; with none at all the little figure is drawn.
-const SOLDIER_ART_FOLDER := {"ottoman": "ottoman", "europeanHuns": "european_huns"}
+const SOLDIER_ART_FOLDER := {
+	"ottoman": "ottoman", "europeanHuns": "european_huns",
+	"afshar": "afshar", "timurid": "timurid", "safavid": "safavid",
+}
 const SOLDIER_ART_H := 50.0 ## drawn size of a painted soldier (square picture; a tile is 72 wide)
 
 
