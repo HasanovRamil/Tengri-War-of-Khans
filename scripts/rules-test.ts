@@ -749,17 +749,27 @@ const withBarracks = (s: GameState, city: City, level = 3) => {
   const orderReversed = JSON.parse(JSON.stringify(orderBase)) as GameState;
   orderReversed.players.reverse();
   orderReversed.turnOrder = [...(orderReversed.turnOrder ?? [])].reverse();
-  const economyOrders: Record<string, Order[]> = Object.fromEntries(orderBase.players.map((p) => [
-    p.id, [{ kind: 'trainVillager', cityId: citiesOf(orderBase, p.id)[0].id }],
-  ]));
+  const economyOrders: Record<string, Order[]> = Object.fromEntries(orderBase.players.map((p) => {
+    const city = citiesOf(orderBase, p.id)[0];
+    const spot = orderBase.tiles.find((t) => t.ownerCity === city.id && !t.cityId && !t.building && t.terrain === 'field' && !unitAt(orderBase, t.x, t.y))!;
+    return [p.id, [
+      { kind: 'research', techId: 'farming' },
+      { kind: 'build', x: spot.x, y: spot.y, building: 'farm' },
+      { kind: 'trainVillager', cityId: city.id },
+    ]];
+  }));
   const orderA = round(orderBase, economyOrders);
   const orderB = round(orderReversed, economyOrders);
   const orderSummary = (state: GameState) => ({
     events: state.lastEvents.filter((e) => e.kind !== 'movementBoundary'),
     players: [...state.players].sort((a, b) => a.id < b.id ? -1 : a.id > b.id ? 1 : 0)
-      .map((p) => ({ id: p.id, villagers: p.villagers, resources: p.resources })),
+      .map((p) => ({ id: p.id, villagers: p.villagers, resources: p.resources, techs: p.techs })),
+    buildings: state.tiles.filter((t) => t.building).map((t) => ({ x: t.x, y: t.y, type: t.building!.type }))
+      .sort((a, b) => a.y - b.y || a.x - b.x),
   });
-  check(orderA.lastEvents.filter((e) => e.kind === 'trainVillager').length === 2, 'order-independence scenario executes both players’ phase-1 orders');
+  check(orderA.lastEvents.filter((e) => e.kind === 'build').length === 2, 'both players execute phase-1 building orders');
+  check(orderA.lastEvents.filter((e) => e.kind === 'research').length === 2, 'both players execute phase-1 research orders');
+  check(orderA.lastEvents.filter((e) => e.kind === 'trainVillager').length === 2, 'both players execute phase-1 training orders');
   check(JSON.stringify(orderSummary(orderA)) === JSON.stringify(orderSummary(orderB)), 'phase-1 resolution remains independent of draw and player-array order');
   check(orderA.turnOrder?.join() === orderBase.turnOrder?.join() && orderB.turnOrder?.join() === orderReversed.turnOrder?.join(), 'the starting draw remains stored unchanged');
 
