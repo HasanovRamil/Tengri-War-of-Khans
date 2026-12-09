@@ -102,6 +102,127 @@ static func _action_btn(icon_name: String, label_text: String, cost: Dictionary,
 	return b
 
 
+## The order of the "build in the city's land" cards
+const LAND_ORDER := ["farm", "gatherer", "hunter", "lumber", "quarry", "goldmine", "fishery", "port", "market", "barracks"]
+## which spot the "build in the land" card jumps to next (a second tap goes to the next one)
+static var _spot_turn := {}
+
+const SHORT := Color("ff8a80")
+
+
+## How many columns the cards get: two on a phone, three in a wide window
+static func _cols(g) -> int:
+	var vp: Vector2 = g.get_viewport().get_visible_rect().size
+	return 3 if vp.x > vp.y else 2
+
+
+## A titled block of cards
+static func _section(g, box: VBoxContainer, text: String) -> GridContainer:
+	var l := UiKit.title(text, 19, UiKit.GOLD)
+	l.name = "Section"
+	box.add_child(l)
+	var grid := GridContainer.new()
+	grid.columns = _cols(g)
+	grid.add_theme_constant_override("h_separation", 8)
+	grid.add_theme_constant_override("v_separation", 8)
+	box.add_child(grid)
+	return grid
+
+
+## "Resurs çatmır" and friends: why a card cannot be used, or ""
+static func _short_of(have: Dictionary, cost: Dictionary) -> bool:
+	for k in RES:
+		if int(cost.get(k, 0)) > int(have.get(k, 0)):
+			return true
+	return false
+
+
+## One order as a card: icon, name, the cost (what you lack in red) and, when it cannot be used, why.
+## `note` is a turquoise line for usable cards ("3 uyğun yer").
+static func _card_btn(icon_name: String, title_text: String, cost: Dictionary, have: Dictionary, cb: Callable, enabled := true, reason := "", note := "") -> Button:
+	var b := Button.new()
+	b.focus_mode = Control.FOCUS_NONE
+	b.mouse_filter = Control.MOUSE_FILTER_PASS
+	b.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	# room for three lines (name, cost, why / note): the content is anchored, so it cannot grow the card
+	b.custom_minimum_size = Vector2(0, 98 if (reason != "" and not enabled) or (note != "" and enabled) else 70)
+	b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	var on := UiKit.box(UiKit.PANEL2, 14, UiKit.LINE)
+	var off := UiKit.box(Color(UiKit.PANEL, 0.7), 14, Color(1, 1, 1, 0.06))
+	b.add_theme_stylebox_override("normal", on if enabled else off)
+	b.add_theme_stylebox_override("hover", UiKit.box(UiKit.PANEL2.lightened(0.07), 14, UiKit.GOLD) if enabled else off)
+	b.add_theme_stylebox_override("pressed", UiKit.box(UiKit.PANEL2.darkened(0.15), 14, UiKit.GOLD))
+	b.add_theme_stylebox_override("disabled", off)
+	b.add_theme_stylebox_override("focus", StyleBoxEmpty.new())
+	b.disabled = not enabled
+	b.pressed.connect(UiKit._click)
+	b.pressed.connect(cb)
+	var m := MarginContainer.new()
+	m.set_anchors_preset(Control.PRESET_FULL_RECT)
+	m.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	for k in ["left", "right"]:
+		m.add_theme_constant_override("margin_" + k, 10)
+	for k in ["top", "bottom"]:
+		m.add_theme_constant_override("margin_" + k, 6)
+	b.add_child(m)
+	var h := HBoxContainer.new()
+	h.add_theme_constant_override("separation", 10)
+	h.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	m.add_child(h)
+	var ic := _icon(icon_name, 34)
+	ic.modulate = Color.WHITE if enabled else Color(1, 1, 1, 0.45)
+	h.add_child(ic)
+	var v := VBoxContainer.new()
+	v.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	v.alignment = BoxContainer.ALIGNMENT_CENTER
+	v.add_theme_constant_override("separation", 2)
+	v.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	h.add_child(v)
+	var nl := UiKit.label(title_text, 17, UiKit.TEXT if enabled else UiKit.DIM, true)
+	nl.autowrap_mode = TextServer.AUTOWRAP_OFF
+	nl.clip_text = true
+	nl.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	nl.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	v.add_child(nl)
+	var cr := HBoxContainer.new()
+	cr.add_theme_constant_override("separation", 4)
+	cr.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	v.add_child(cr)
+	var any := false
+	for k in RES:
+		var need := int(cost.get(k, 0))
+		if need > 0:
+			any = true
+			var ri := _icon(k, 16)
+			cr.add_child(ri)
+			var lack := need > int(have.get(k, 0))
+			var cl := UiKit.label(str(need), 15, SHORT if lack else (UiKit.TEXT if enabled else UiKit.DIM), true)
+			cl.autowrap_mode = TextServer.AUTOWRAP_OFF
+			cl.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			cr.add_child(cl)
+	if not any:
+		var fr := UiKit.label(I18n.t("pulsuz"), 14, UiKit.TURQ, true)
+		fr.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		cr.add_child(fr)
+	var extra := reason if not enabled else note
+	if extra != "":
+		var el := UiKit.label(extra, 13, SHORT if not enabled else UiKit.TURQ)
+		el.autowrap_mode = TextServer.AUTOWRAP_OFF
+		el.clip_text = true
+		el.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+		el.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		v.add_child(el)
+		b.tooltip_text = extra
+	return b
+
+
+## Select a tile and bring it to the middle of the screen
+static func _go_to(g, c: Vector2i) -> void:
+	if g.rig != null:
+		g.rig.focus_on(g.map.to_px(c))
+	g.select_tile(c)
+
+
 static func build(g, c: Vector2i) -> Control:
 	var s: Dictionary = g.plan
 	var me: Dictionary = Rules.player(s, g.ME)
@@ -296,29 +417,66 @@ static func _city(g, box: VBoxContainer, city: Dictionary) -> void:
 	bar.add_child(fill)
 	row.add_child(bar)
 
-	var flow := _flow(box)
+	var have: Dictionary = me.resources
+	var lack := I18n.t("Resurs çatmır")
+
+	# ---- train: villagers, soldiers, ships ----
+	var train := _section(g, box, I18n.t("Hazırla"))
 	var vc: Dictionary = Data.units.villagerCost
-	flow.add_child(_action_btn("villager", I18n.t("Kəndli"), vc, func(): g.train_villager(city.id), "second", Rules.can_train_villager(s, g.ME) and Rules.can_afford(me.resources, vc)))
+	var v_room: bool = Rules.can_train_villager(s, g.ME)
+	var v_ok: bool = v_room and Rules.can_afford(have, vc)
+	train.add_child(_card_btn("villager", I18n.t("Kəndli"), vc, have, func(): g.train_villager(city.id), v_ok, I18n.t("Kəndli yeri dolub – şəhəri böyüt") if not v_room else lack))
 	var free_tile: bool = Rules.unit_at(s, city.x, city.y) == null
 	for ut in Rules.trainable_units(s, me, city):
-		# the militia appears on the city tile: while someone stands there it is simply not offered
-		if String(ut) == "militia" and not free_tile:
-			continue
 		var cost: Dictionary = Rules.unit_cost(me, ut)
 		var naval := Rules.is_naval(ut)
-		var has_spot: bool = free_tile if String(ut) == "militia" else (Rules.free_barracks(s, city, Rules.unit_barracks_level(String(ut), String(me.civId))) != null)
-		var ok: bool = Rules.can_afford(me.resources, cost) and (Rules.can_train_ship(s, g.ME) if naval else (Rules.can_train_soldier(s, g.ME) and has_spot))
-		flow.add_child(_action_btn(_unit_icon_name(String(ut)), I18n.unit_name(ut, me.civId), cost, func(): g.order({"kind": "train", "cityId": city.id, "unitType": ut}), "second", ok))
+		var why := ""
+		if String(ut) == "militia" and not free_tile:
+			why = I18n.t("Şəhər xanası doludur")
+		elif naval and not Rules.can_train_ship(s, g.ME):
+			why = I18n.t("Gəmi yeri yoxdur – liman tik")
+		elif not naval and not Rules.can_train_soldier(s, g.ME):
+			why = I18n.t("Ordu limiti dolub")
+		elif not naval and String(ut) != "militia" and Rules.free_barracks(s, city, Rules.unit_barracks_level(String(ut), String(me.civId))) == null:
+			why = I18n.t("Boş qışla yoxdur") if b_lvl > 0 else I18n.t("Əvvəlcə Qışla tik")
+		elif not Rules.can_afford(have, cost):
+			why = lack
+		train.add_child(_card_btn(_unit_icon_name(String(ut)), I18n.unit_name(ut, me.civId), cost, have, func(): g.order({"kind": "train", "cityId": city.id, "unitType": ut}), why == "", why))
+
+	# ---- build on the city tile (walls) ----
 	var t: Dictionary = Rules.tile_at(s, city.x, city.y)
-	for b in Rules.buildable_here(s, me, t):
-		var cost: Dictionary = Rules.building_cost(me, b)
-		flow.add_child(_action_btn(_building_icon_name(String(b)), I18n.building_name(b), cost, func(): g.order({"kind": "build", "x": city.x, "y": city.y, "building": b}), "second", Rules.can_afford(me.resources, cost)))
+	var here: Array = Rules.buildable_here(s, me, t)
+	# ---- build in the city's land: every kind with a free spot; a tap goes to the spot ----
+	var spots := {}
+	for tt in s.tiles:
+		if tt.get("ownerCity") == city.id and tt.get("owner") == g.ME and not tt.get("cityId"):
+			for k in Rules.buildable_here(s, me, tt):
+				if String(k) == "road":
+					continue
+				if not spots.has(k):
+					spots[k] = []
+				spots[k].append(Vector2i(tt.x, tt.y))
+	if here.size() or spots.size():
+		var grid := _section(g, box, I18n.t("Tik"))
+		for bk in here:
+			var cost: Dictionary = Rules.building_cost(me, bk)
+			var ok: bool = Rules.can_afford(have, cost)
+			grid.add_child(_card_btn(_building_icon_name(String(bk)), I18n.building_name(bk), cost, have, func(): g.order({"kind": "build", "x": city.x, "y": city.y, "building": bk}), ok, lack, I18n.t("şəhərin özündə")))
+		for k in LAND_ORDER:
+			if not spots.has(k):
+				continue
+			var at: Array = spots[k]
+			var cost: Dictionary = Rules.building_cost(me, k)
+			var key := "%s:%s" % [city.id, k]
+			grid.add_child(_card_btn(_building_icon_name(k), I18n.building_name(k), cost, have, func():
+				var i: int = int(_spot_turn.get(key, 0)) % at.size()
+				_spot_turn[key] = i + 1
+				_go_to(g, at[i]), true, "", I18n.t("{n} yer · toxun, yerini seç", {"n": at.size()})))
+
 	# at most one short hint, the most useful one
 	var hint := ""
 	var hint_col := UiKit.GOLD
-	if b_lvl == 0:
-		hint = I18n.t("Ordu üçün şəhər torpağında Qışla tik")
-	elif Rules.free_barracks(s, city, 1) == null:
+	if b_lvl > 0 and Rules.free_barracks(s, city, 1) == null:
 		hint = I18n.t("Bütün qışlalar doludur – əsgəri qışladan çək və ya yeni qışla tik.")
 	elif Rules.free_villagers(s, g.ME) > 0 and Rules.city_buildings(s, city).any(func(bt): return not bt.building.worked):
 		hint = I18n.t("Boş binalar var: binaya toxunub kəndli göndər.")
@@ -416,7 +574,10 @@ static func _land(g, box: VBoxContainer, t: Dictionary) -> void:
 			if b.worked:
 				flow.add_child(_action_btn("villager", I18n.t("Kəndlini çağır"), {}, func(): g.order({"kind": "assign", "x": t.x, "y": t.y, "on": false}), "second"))
 			else:
-				flow.add_child(_action_btn("villager", I18n.t("Kəndli göndər"), {}, func(): g.order({"kind": "assign", "x": t.x, "y": t.y, "on": true}), "main", Rules.free_villagers(s, g.ME) > 0))
+				var idle: bool = Rules.free_villagers(s, g.ME) > 0
+				flow.add_child(_action_btn("villager", I18n.t("Kəndli göndər"), {}, func(): g.order({"kind": "assign", "x": t.x, "y": t.y, "on": true}), "main", idle))
+				if not idle:
+					box.add_child(UiKit.label(I18n.t("Boş kəndli yoxdur – şəhərə toxunub Kəndli hazırla."), 14, UiKit.GOLD))
 		elif b.type == "barracks":
 			var desc := I18n.t("Əsas ordu açıqdır") if lvl == 1 else (I18n.t("Elit və xüsusi ordu açıqdır") if lvl == 2 else I18n.t("Mühasirə və ağır ordu açıqdır (+1 əsgər yeri)"))
 			box.add_child(UiKit.label(line + " · " + desc, 17, UiKit.TURQ))
@@ -437,13 +598,17 @@ static func _land(g, box: VBoxContainer, t: Dictionary) -> void:
 				box.add_child(UiKit.label(_clear_upgrade_hint(b, lvl, why), 15, UiKit.GOLD))
 		if t.get("owner") == g.ME:
 			flow.add_child(_action_btn("trash", I18n.t("Dağıt"), {}, func(): g.ask_demolish(t), "danger"))
-	for kind in Rules.buildable_here(s, me, t):
-		if kind == "road" and t.terrain == "water":
-			var bcost: Dictionary = Rules.building_cost(me, kind)
-			flow.add_child(_action_btn("anchor", I18n.t("Körpü"), bcost, func(): g.order({"kind": "build", "x": t.x, "y": t.y, "building": kind}), "second", Rules.can_afford(me.resources, bcost)))
-			continue
-		var cost: Dictionary = Rules.building_cost(me, kind)
-		flow.add_child(_action_btn(_building_icon_name(String(kind)), I18n.building_name(kind), cost, func(): g.order({"kind": "build", "x": t.x, "y": t.y, "building": kind}), "second", Rules.can_afford(me.resources, cost)))
+	if flow.get_child_count() == 0:
+		flow.visible = false
+	var kinds: Array = Rules.buildable_here(s, me, t)
+	if kinds.size():
+		var grid := _section(g, box, I18n.t("Burada tik"))
+		for kind in kinds:
+			var cost: Dictionary = Rules.building_cost(me, kind)
+			var bridge: bool = kind == "road" and t.terrain == "water"
+			var y: Dictionary = Rules.building_yield(me, kind, 1) if Rules.is_workplace(kind) else {}
+			var note := ("+" + UiKit.cost_text(y) + " " + I18n.t("hər tur")) if not y.is_empty() else ""
+			grid.add_child(_card_btn("anchor" if bridge else _building_icon_name(String(kind)), I18n.t("Körpü") if bridge else I18n.building_name(kind), cost, me.resources, func(): g.order({"kind": "build", "x": t.x, "y": t.y, "building": kind}), Rules.can_afford(me.resources, cost), I18n.t("Resurs çatmır"), note))
 
 
 static func _portrait(p: Dictionary) -> Control:

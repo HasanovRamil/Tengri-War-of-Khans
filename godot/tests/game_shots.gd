@@ -62,6 +62,21 @@ func _ready() -> void:
 			break
 	await _frames(20)
 	await _shot("7_building")
+	# the capital later in the game: train / build cards, some of them blocked with the reason
+	var cap2 := _my_city()
+	g.select_tile(Vector2i(cap2.x, cap2.y))
+	await _frames(20)
+	await _shot("7b_city_late")
+	# a "build in the land" card jumps to a free spot of that kind
+	var jumped := false
+	for b in _all_buttons(g):
+		if b.tooltip_text.find("·") >= 0 and not b.disabled and b.get_parent() is GridContainer:
+			b.pressed.emit()
+			jumped = true
+			break
+	await _frames(20)
+	print("land card jump: ", jumped, " -> ", g.selected_tile)
+	await _shot("7c_land_spot")
 	g.select_tile(Vector2i(-1, -1))
 	g.rig.fit_all()
 	await _frames(40)
@@ -160,3 +175,12 @@ func _find_tabs(node: Node) -> TabContainer:
 static func _tmp_dir(name: String) -> String:
 	var root := OS.get_environment("TEMP") if OS.get_name() == "Windows" else "/tmp"
 	return root.replace("\\", "/").path_join(name) + "/"
+
+
+func _all_buttons(n: Node) -> Array:
+	var out := []
+	for c in n.get_children():
+		if c is Button and c.is_visible_in_tree():
+			out.append(c)
+		out.append_array(_all_buttons(c))
+	return out

@@ -1028,7 +1028,19 @@
     "E-poçtuna göndərdiyimiz 6 rəqəmli kodu yaz.": "Enter the 6-digit code we sent to your e-mail.",
     "Hesabının e-poçtunu yaz, şifrəni yeniləmək üçün kod göndərək.": "Enter your account e-mail and we will send a code to reset your password.",
     "E-poçtuna gələn kodu və yeni şifrəni yaz.": "Enter the code from your e-mail and a new password.",
-    "{n} / {all} hökmdar": "{n} / {all} rulers"
+    "{n} / {all} hökmdar": "{n} / {all} rulers",
+    "Kəndli yeri dolub – şəhəri böyüt": "No room for villagers – grow the city",
+    "Şəhər xanası doludur": "The city tile is occupied",
+    "Gəmi yeri yoxdur – liman tik": "No room for ships – build a port",
+    "Ordu limiti dolub": "Army limit reached",
+    "Boş qışla yoxdur": "No free barracks",
+    "Əvvəlcə Qışla tik": "Build Barracks first",
+    "Tik": "Build",
+    "şəhərin özündə": "in the city itself",
+    "{n} yer · toxun, yerini seç": "{n} spots · tap to choose one",
+    "Boş kəndli yoxdur – şəhərə toxunub Kəndli hazırla.": "No idle villager – tap the city and train a Villager.",
+    "Burada tik": "Build here",
+    "hər tur": "per round"
   },
   "data": {
     "civs": {
