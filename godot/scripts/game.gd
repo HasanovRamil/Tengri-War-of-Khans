@@ -1066,17 +1066,17 @@ func _open_turn_order() -> void:
 	var close_b := UiKit.button("✕", func(): overlay.queue_free(), "second")
 	close_b.custom_minimum_size = Vector2(44, 44)
 	head.add_child(close_b)
+	var order_ids: Array = []
+	for pl in TurnOrder.turn_order(plan):
+		order_ids.append(pl.id)
 	var sc := ScrollContainer.new()
-	sc.custom_minimum_size = Vector2(420, minf(plan.players.size() * 44.0 + 12.0, 420.0))
+	sc.custom_minimum_size = Vector2(420, minf(order_ids.size() * 44.0 + 12.0, 420.0))
 	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	v.add_child(sc)
 	var lv := VBoxContainer.new()
 	lv.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	lv.add_theme_constant_override("separation", 6)
 	sc.add_child(lv)
-	var order_ids: Array = []
-	for pl in TurnOrder.turn_order(plan):
-		order_ids.append(pl.id)
 	var place := 0
 	for id in order_ids:
 		var pl := Rules.player(plan, id)

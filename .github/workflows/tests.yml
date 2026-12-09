@@ -49,6 +49,10 @@ jobs:
         if: ${{ !cancelled() }}
         run: npx tsx scripts/rules-test.ts
 
+      - name: AI simulation
+        if: ${{ !cancelled() && github.event_name != 'pull_request' }}
+        run: npm run simulate
+
       - name: Conformance fixture is up to date
         if: ${{ !cancelled() }}
         run: |
