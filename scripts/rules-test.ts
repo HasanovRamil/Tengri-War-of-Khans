@@ -258,9 +258,8 @@ const withBarracks = (s: GameState, city: City, level = 3) => {
     [aa.id]: [{ kind: 'move', unitId: al.id, x: 6, y: 6 }],
     [ab.id]: [{ kind: 'move', unitId: ar.id, x: 6, y: 6 }],
   });
-  const alliedFirst = allies.turnOrder![0] === aa.id ? al : ar;
-  const alliedSecond = allies.turnOrder![0] === aa.id ? ar : al;
-  check(allied.units[alliedFirst.id]?.x === 6 && allied.units[alliedSecond.id]?.x === 7 && allied.lastEvents.some(e => e.kind === 'fail'), 'the first allied unit occupies the tile and the next allied move fails');
+  allies.turnOrder = [aa.id, ab.id];
+  check(allied.units[al.id]?.x === 6 && allied.units[ar.id]?.x === 7 && allied.lastEvents.some(e => e.kind === 'fail'), `the first allied unit occupies the tile and the next allied move fails (al=${allied.units[al.id]?.x}, ar=${allied.units[ar.id]?.x})`);
 
   // A unit trained in phase 1 is already present when phase-2 movement is resolved.
   const trained = fresh();
@@ -320,7 +319,7 @@ const withBarracks = (s: GameState, city: City, level = 3) => {
   });
   check(retryResult.units[retryPassenger.id]?.x === openShore.x && retryResult.units[retryPassenger.id]?.y === openShore.y, 'an invalid landing order does not block a later valid order for the same passenger');
 
-  // A shore tile occupied at phase start remains unavailable even if its defender moves away.
+  // A disembark order sees the board left by the previous ruler, not the round-start snapshot.
   const blockedLanding = fresh();
   const [carrier, shoreOwner] = blockedLanding.players;
   setRelation(blockedLanding, carrier.id, shoreOwner.id, 'war');
@@ -332,11 +331,18 @@ const withBarracks = (s: GameState, city: City, level = 3) => {
   const cargo = spawnUnit(blockedLanding, carrier, 'warrior', adjacentWater.x, adjacentWater.y);
   delete blockedLanding.units[cargo.id]; carrierShip.cargo = [cargo];
   const shoreGuard = spawnUnit(blockedLanding, shoreOwner, 'warrior', occupiedShore.x, occupiedShore.y); shoreGuard.fresh = false; shoreGuard.moved = false;
-  const blocked = round(blockedLanding, {
+  const landingOrders: Record<string, Order[]> = {
     [carrier.id]: [{ kind: 'disembark', shipId: carrierShip.id, unitId: cargo.id, x: occupiedShore.x, y: occupiedShore.y }],
     [shoreOwner.id]: [{ kind: 'move', unitId: shoreGuard.id, x: escapeTile.x, y: escapeTile.y }],
-  });
-  check(!!(blocked.units[shoreGuard.id]?.x === escapeTile.x && blocked.units[carrierShip.id]?.cargo?.some(u => u.id === cargo.id)), 'disembark is rejected on a tile occupied at phase start even when its unit moves away');
+  };
+  blockedLanding.turnOrder = [carrier.id, shoreOwner.id];
+  const blocked = round(blockedLanding, landingOrders);
+  check(!!(blocked.units[shoreGuard.id]?.x === escapeTile.x && blocked.units[carrierShip.id]?.cargo?.some(u => u.id === cargo.id)), 'the carrier acting first cannot disembark onto a currently occupied tile');
+
+  const clearedLanding = JSON.parse(JSON.stringify(blockedLanding)) as GameState;
+  clearedLanding.turnOrder = [shoreOwner.id, carrier.id];
+  const cleared = round(clearedLanding, landingOrders);
+  check(!!(cleared.units[shoreGuard.id]?.x === escapeTile.x && cleared.units[cargo.id]?.x === occupiedShore.x), 'the carrier can disembark after the earlier ruler moves the shore guard away');
 }
  
 // --- upgrades grow the city, every level from 4 gives a commander ---
@@ -1756,15 +1762,15 @@ const withBarracks = (s: GameState, city: City, level = 3) => {
   for (const id of Object.keys(g.units)) delete g.units[id];
   const center = freeLand(g, 6, 6);
   for (const t of g.tiles) if (Math.max(Math.abs(t.x - center.x), Math.abs(t.y - center.y)) <= 3) { t.terrain = 'field'; t.cityId = undefined; t.building = undefined; t.resource = undefined; }
-  const target = spawnUnit(g, defender, 'warrior', center.x, center.y);
+  const target = spawnUnit(g, defender, 'rider', center.x, center.y);
   const striker = spawnUnit(g, attacker, 'warrior', center.x + 1, center.y);
   target.fresh = striker.fresh = false;
   g.turnOrder = [defender.id, attacker.id];
   const after = round(g, {
-    [defender.id]: [{ kind: 'move', unitId: target.id, x: center.x - 1, y: center.y }],
+    [defender.id]: [{ kind: 'move', unitId: target.id, x: center.x - 2, y: center.y }],
     [attacker.id]: [{ kind: 'attack', unitId: striker.id, targetId: target.id }],
   });
-  check(after.units[target.id]?.x === center.x - 1, 'the first ruler moves its unit away before the later attack phase');
+  check(after.units[target.id]?.x === center.x - 2, 'the first ruler moves its unit away before the later attack phase');
   check(!after.lastEvents.some((e) => e.kind === 'attack' && e.targetId === target.id), 'a later attack cannot hit a target that already left its tile and range');
 }
 
