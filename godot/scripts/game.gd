@@ -132,13 +132,14 @@ func _ready() -> void:
 		ME = _humans(st)[0]
 		start(st)
 		_save()
-		# who plays first is drawn by lot: shown once, at the start
+		# the turn order is still drawn by lot, but no draw screen is shown
 		if mode == "hotseat":
-			_show_draw("", func(): _show_cover())
+			_show_cover()
 		else:
 			# the lesson: asked for ("Təlim" on the home screen) or the very first game against the computer
 			var teach: bool = p.get("tutorial", false) or not App.seen_once("first_ai_game")
-			_show_draw(ME, start_tutorial if teach else Callable())
+			if teach:
+				start_tutorial()
 		return
 	var opts := {
 		"seed": randi() % 100000000,
@@ -279,6 +280,8 @@ func ask_demolish(t: Dictionary) -> void:
 	var lvl: int = int(b.get("level", 1))
 	var c = plan.cities.get(t.ownerCity) if t.get("ownerCity") != null else null
 	var body := I18n.t("{b} dağıdılacaq.", {"b": I18n.building_name(b.type)})
+	if t.get("resource") != null:
+		body += " " + I18n.t("Yer boş qalacaq.")
 	if c != null and c.owner == ME:
 		body += "\n" + I18n.t("{city} şəhəri -{n} inkişaf itirəcək.", {"city": c.name, "n": lvl})
 	confirm(I18n.t("Əminsən?"), body, "🔨 " + I18n.t("Bəli, dağıt"), func(): order({"kind": "demolish", "x": t.x, "y": t.y}))
@@ -2112,9 +2115,6 @@ func load_online() -> void:
 			_wait = null
 		start(view)
 		say(_round_summary())
-		# the opening draw: once per online game, in its first round
-		if int(view.round) == 1 and view.get("turnDraw") != null and not App.seen_once("lot_" + game_id):
-			_show_draw(ME)
 		if view.over and not _shown_over:
 			_shown_over = true
 			_game_over()
