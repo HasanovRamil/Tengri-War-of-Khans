@@ -26,8 +26,10 @@ const STEPS := [
 
 var g ## the game screen (game.gd)
 var step := 0
-var _text: Label
+var _text: Label ## what to do now
+var _hint: Label ## one short line why (dim)
 var _count: Label
+var _bar: ProgressBar ## how far through the lesson
 var _next: Button
 var _ring: TileRing
 var _glow: Tween
@@ -53,19 +55,25 @@ func _ready() -> void:
 	add_child(v)
 	var head := HBoxContainer.new()
 	v.add_child(head)
-	var title := UiKit.title("📖 " + I18n.t("Təlim"), 24)
-	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	var title := UiKit.title(I18n.t("Təlim"), 23)
+	title.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	head.add_child(title)
-	_count = UiKit.label("", 18, UiKit.DIM)
+	_count = UiKit.label("", 16, UiKit.DIM)
+	_count.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_count.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	_count.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	_count.autowrap_mode = TextServer.AUTOWRAP_OFF
 	head.add_child(_count)
 	var close := UiKit.button("✕", finish)
 	close.custom_minimum_size = Vector2(52, 44)
 	close.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	head.add_child(close)
-	_text = UiKit.label("", 21, UiKit.TEXT)
+	_bar = UiKit.thin_bar(STEPS.size(), Color(UiKit.BG, 0.8))
+	v.add_child(_bar)
+	_text = UiKit.label("", 21, UiKit.TEXT, true)
 	v.add_child(_text)
+	_hint = UiKit.label("", 17, UiKit.DIM)
+	v.add_child(_hint)
 	var row := HBoxContainer.new()
 	row.alignment = BoxContainer.ALIGNMENT_END
 	v.add_child(row)
@@ -164,14 +172,18 @@ func _practice_barracks_tile():
 	return null
 
 
-## "👉 what to do" on the first line, then one short line why
+## What to do (bold), then one short line why (dim)
 func _say(todo: String, why := "") -> void:
-	_text.text = "👉 " + todo + ("\n" + why if why != "" else "")
+	_text.text = todo
+	_text.add_theme_color_override("font_color", UiKit.TEXT)
+	_hint.text = why
+	_hint.visible = why != ""
 
 
 ## The step can't be done now: say why and go on by itself
 func _skip_soon(why: String) -> void:
-	_text.text = "⏳ " + why + "\n" + I18n.t("Bu addımı sonra edəcəksən — təlim özü davam edir…")
+	_say(why, I18n.t("Bu addımı sonra edəcəksən — təlim özü davam edir…"))
+	_text.add_theme_color_override("font_color", UiKit.GOLD)
 	var at := step
 	_auto = get_tree().create_timer(4.0)
 	_auto.timeout.connect(func(): if is_inside_tree() and step == at: next_step())
@@ -201,7 +213,8 @@ func _can_research() -> bool:
 
 
 func _show() -> void:
-	_count.text = "%d/%d" % [step + 1, STEPS.size()]
+	_count.text = I18n.t("Addım {n} / {all}", {"n": step + 1, "all": STEPS.size()})
+	_bar.value = step + 1
 	var manual: bool = STEPS[step].get("manual", false)
 	_next.text = I18n.t("Davam") if manual else I18n.t("Ötür")
 	_next.visible = true
@@ -214,7 +227,7 @@ func _show() -> void:
 	match _id():
 		"intro":
 			var cap = _capital()
-			_text.text = I18n.t("Xoş gəldin, {ruler}! Bu, sənin paytaxtındır. Məqsəd: şəhərləri böyütmək, torpaq tutmaq və qalib gəlmək.", {"ruler": ruler}) + "\n" + I18n.t("Hər addımda nə etməli olduğun yazılacaq. Onu edəndə təlim özü növbəti addıma keçir.")
+			_say(I18n.t("Xoş gəldin, {ruler}! Bu, sənin paytaxtındır. Məqsəd: şəhərləri böyütmək, torpaq tutmaq və qalib gəlmək.", {"ruler": ruler}), I18n.t("Hər addımda nə etməli olduğun yazılacaq. Onu edəndə təlim özü növbəti addıma keçir."))
 			if cap != null:
 				_point(Vector2i(cap.x, cap.y))
 		"king":
@@ -291,7 +304,7 @@ func _show() -> void:
 			_say(I18n.t("TƏCRÜBƏ 5/5 — Əsgər hazırla"), I18n.t("Paytaxtı seç və açıq olan qoşun növlərindən birini hazırla."))
 			_point(Vector2i(cap.x, cap.y))
 		"outro":
-			_text.text = I18n.t("Afərin! Hər tur resurs gəlir (yuxarıda). Ordu üçün şəhər torpağında Qışla tik. Onu böyütmək üçün araşdırma lazımdır: 2-ci səviyyəyə Dəmirçilik və Atçılıq, 3-cüyə Ox atma və Mühasirə. Şəhərlər böyüdükcə daha çox kəndli və əsgər yeri verir. Kəndləri tut, yol çək, diplomatiya qur. Bol uğurlar!")
+			_say(I18n.t("Təlim tamamlandı"), I18n.t("Afərin! Hər tur resurs gəlir (yuxarıda). Ordu üçün şəhər torpağında Qışla tik. Onu böyütmək üçün araşdırma lazımdır: 2-ci səviyyəyə Dəmirçilik və Atçılıq, 3-cüyə Ox atma və Mühasirə. Şəhərlər böyüdükcə daha çox kəndli və əsgər yeri verir. Kəndləri tut, yol çək, diplomatiya qur. Bol uğurlar!"))
 
 
 func _point(c: Vector2i) -> void:
@@ -390,7 +403,8 @@ func _on_screen(kind: String) -> void:
 				any = true
 		if not any:
 			_research_empty = true
-			_text.text = "⏳ " + I18n.t("Hələ qızıl çatmır — bir neçə turdan sonra qayıt. Pəncərəni bağla, təlim özü davam edəcək.")
+			_say(I18n.t("Hələ qızıl çatmır — bir neçə turdan sonra qayıt. Pəncərəni bağla, təlim özü davam edəcək."))
+			_text.add_theme_color_override("font_color", UiKit.GOLD)
 
 
 func _on_screen_closed(kind: String) -> void:

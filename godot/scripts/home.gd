@@ -94,7 +94,7 @@ func _build() -> void:
 	col.add_child(UiKit.menu_button(UiKit.art("phone"), I18n.t(Layout.one_device()), func(): _setup("hotseat")))
 	col.add_child(UiKit.menu_button(UiKit.art("m_compass"), I18n.t("Təlim"), func(): App.go("academy")))
 	# rulers are bought where they are picked: the state and ruler choice of a new game
-	col.add_child(UiKit.menu_button(UiKit.art("m_crown"), I18n.t("Xaqanlar mağazası"), func(): App.go("store")))
+	col.add_child(UiKit.menu_button(UiKit.art("m_crown"), I18n.t("Mağaza"), func(): App.go("store")))
 	col.add_child(UiKit.menu_button(UiKit.art("m_profile"), I18n.t("Profil"), func(): Profile.return_to_scene = "home"; App.go("profile" if Net.logged_in() else "account")))
 	if Layout.is_pc():
 		col.add_child(UiKit.menu_button(UiKit.art("m_exit"), I18n.t("Oyundan çıx"), Layout.quit_game))

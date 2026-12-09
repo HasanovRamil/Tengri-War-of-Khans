@@ -75,6 +75,20 @@ static func box(c: Color, radius := 14, border := Color(0, 0, 0, 0), bottom := 0
 	return sb
 
 
+## A thin gold progress line (lesson steps, guide chapters): no padding, so it stays 5 px high
+static func thin_bar(max_value: float, track := Color(0, 0, 0, 0.35)) -> ProgressBar:
+	var bar := ProgressBar.new()
+	bar.show_percentage = false
+	bar.max_value = max_value
+	bar.custom_minimum_size = Vector2(0, 5)
+	bar.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	for part in [["background", track], ["fill", GOLD]]:
+		var sb := box(part[1], 3)
+		sb.set_content_margin_all(0)
+		bar.add_theme_stylebox_override(part[0], sb)
+	return bar
+
+
 static func label(text: String, size := 22, color := TEXT, bold := false) -> Label:
 	var l := Label.new()
 	l.text = text

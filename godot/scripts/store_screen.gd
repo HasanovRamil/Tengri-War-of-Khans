@@ -169,7 +169,7 @@ func _build() -> void:
 	plate.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	var parts := UiKit.plate_parts("plate_navy")
 	plate.draw.connect(func(): UiKit.draw_plate(plate, parts, Rect2(Vector2.ZERO, plate.size)))
-	var t := UiKit.title(I18n.t("Xaqanlar mağazası").to_upper(), 27)
+	var t := UiKit.title(I18n.t("Mağaza").to_upper(), 27)
 	t.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	t.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	t.set_anchors_preset(Control.PRESET_FULL_RECT)

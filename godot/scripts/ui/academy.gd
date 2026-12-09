@@ -1,8 +1,8 @@
 class_name AcademyScreen
 extends Control
 
-## Reference library for the game's major systems. The guided tutorial remains a separate,
-## action-based first-game experience started from this screen.
+## "Təlim": one card for the guided first game (nothing else on the way in), and a short rule guide
+## behind its own button that is read chapter by chapter (no list of chapters).
 
 const LESSONS := [
 	["İQTİSADİYYAT — əsas resurslar", "Ət kəndli və ordu hazırlamaq, taxta və daş tikinti, qızıl isə araşdırma və bəzi əməliyyatlar üçün lazımdır. Resurs ehtiyatını yuxarı paneldən, tur gəlirini isə gəlir göstəricilərindən izlə."],
@@ -23,6 +23,8 @@ const LESSONS := [
 	["QƏLƏBƏ — oyunun sonu", "Qələbə şərti seçilmiş oyun rejimindən asılıdır: xal hədəfi və ya fəth. Xal, şəhər, texnologiya, ordu və iqtisadiyyat göstəricilərini statistika ekranından izlə. Eyni vaxtlı əmrlərdə hamı planını verir, tur həll olunanda nəticələr birlikdə tətbiq edilir."]
 ]
 
+
+## -1 = the start card; 0… = the guide's chapter being read
 var _selected := -1
 
 
@@ -48,72 +50,138 @@ func _build() -> void:
 	margin.add_theme_constant_override("margin_bottom", 14)
 	add_child(margin)
 
+	# one readable column, also in a wide PC window
+	var center := CenterContainer.new()
+	center.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	margin.add_child(center)
 	var page := VBoxContainer.new()
-	page.add_theme_constant_override("separation", 12)
-	margin.add_child(page)
+	page.add_theme_constant_override("separation", 14)
+	page.custom_minimum_size = Vector2(minf(get_viewport_rect().size.x - 32.0, 720.0), get_viewport_rect().size.y - 30.0)
+	center.add_child(page)
 
 	var header := HBoxContainer.new()
 	header.add_theme_constant_override("separation", 10)
 	page.add_child(header)
-	var back := UiKit.button("‹", func(): App.go("home"), "second")
+	var back := UiKit.button("‹", func():
+		if _selected < 0:
+			App.go("home")
+		else:
+			_selected = -1
+			_build(), "second")
 	back.custom_minimum_size = Vector2(58, 54)
 	header.add_child(back)
-	var title := UiKit.title(I18n.t("Təlim"), 30, UiKit.TEXT)
+	var title := UiKit.title(I18n.t("Oyun bələdçisi") if _selected >= 0 else I18n.t("Təlim"), 30, UiKit.TEXT)
 	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	title.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	header.add_child(title)
 
+	if _selected < 0:
+		_start_card(page)
+	else:
+		_chapter(page)
+
+
+## The way in: what the guided game is, and one button to begin
+func _start_card(page: VBoxContainer) -> void:
+	var spacer := Control.new()
+	spacer.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	page.add_child(spacer)
+
+	var panel := PanelContainer.new()
+	panel.add_theme_stylebox_override("panel", UiKit.box(UiKit.PANEL, 18, UiKit.LINE))
+	page.add_child(panel)
+	var pad := MarginContainer.new()
+	for edge in ["left", "right"]:
+		pad.add_theme_constant_override("margin_" + edge, 24)
+	for edge in ["top", "bottom"]:
+		pad.add_theme_constant_override("margin_" + edge, 26)
+	panel.add_child(pad)
+	var col := VBoxContainer.new()
+	col.add_theme_constant_override("separation", 14)
+	pad.add_child(col)
+
+	var icon := TextureRect.new()
+	icon.texture = UiKit.art("m_compass")
+	icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	icon.custom_minimum_size = Vector2(0, 84)
+	col.add_child(icon)
+	var over := UiKit.label(I18n.t("Rəhbərli ilk oyun"), 16, UiKit.GOLD, true)
+	over.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	col.add_child(over)
+	var head := UiKit.title(I18n.t("Oyunu addım-addım öyrən"), 30, UiKit.TEXT)
+	head.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	head.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	col.add_child(head)
+	var text := UiKit.label(I18n.t("Kiçik xəritədə bir rəqibə qarşı oynayırsan. Hər addımda nə etməli olduğun yazılır; onu edəndə təlim özü davam edir."), 19, UiKit.TEXT)
+	text.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	col.add_child(text)
+	var meta := UiKit.label(I18n.t("{n} addım · istənilən an dayandıra bilərsən", {"n": Tutorial.STEPS.size()}), 16, UiKit.DIM)
+	meta.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	col.add_child(meta)
 	var start := UiKit.menu_button(UiKit.art("m_compass"), I18n.t("Başlayaq!"), func(): App.start_tutorial(), true)
 	start.custom_minimum_size.y = 70
-	page.add_child(start)
+	col.add_child(start)
+
+	var guide := UiKit.button(I18n.t("Oyun bələdçisi"), func(): _selected = 0; _build(), "second")
+	guide.custom_minimum_size = Vector2(0, 54)
+	page.add_child(guide)
+	var spacer2 := Control.new()
+	spacer2.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	page.add_child(spacer2)
+
+
+## One chapter of the guide, with the way to the one before and after
+func _chapter(page: VBoxContainer) -> void:
+	var lesson: Array = LESSONS[_selected]
+	# "İQTİSADİYYAT — əsas resurslar": the part before the dash is the chapter, the rest its title
+	var parts := I18n.t(lesson[0]).split(" — ", true, 1)
+	var chapter: String = parts[0]
+	var name: String = parts[1] if parts.size() > 1 else ""
+	if name != "":
+		name = name.left(1).to_upper() + name.substr(1)
+
+	var over := UiKit.label("%s  ·  %d / %d" % [chapter, _selected + 1, LESSONS.size()], 15, UiKit.GOLD, true)
+	page.add_child(over)
+	var bar := UiKit.thin_bar(LESSONS.size(), UiKit.PANEL)
+	bar.value = _selected + 1
+	page.add_child(bar)
 
 	var scroll := ScrollContainer.new()
 	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	scroll.scroll_deadzone = 12
 	page.add_child(scroll)
-
 	var body := VBoxContainer.new()
 	body.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	body.add_theme_constant_override("separation", 10)
+	body.add_theme_constant_override("separation", 14)
 	scroll.add_child(body)
+	if name != "":
+		var head := UiKit.title(name, 28, UiKit.TEXT)
+		head.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		body.add_child(head)
+	var panel := PanelContainer.new()
+	panel.add_theme_stylebox_override("panel", UiKit.box(UiKit.PANEL, 16, UiKit.LINE))
+	body.add_child(panel)
+	var pad := MarginContainer.new()
+	for edge in ["left", "right", "top", "bottom"]:
+		pad.add_theme_constant_override("margin_" + edge, 18)
+	panel.add_child(pad)
+	var description := UiKit.label(I18n.t(lesson[1]), 19, UiKit.TEXT)
+	description.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	pad.add_child(description)
 
-	if _selected < 0:
-		body.add_child(UiKit.title(I18n.t("Təlim"), 23, UiKit.GOLD))
-		var grid := GridContainer.new()
-		var wide := get_viewport_rect().size.x >= 900.0
-		grid.columns = 2 if wide else 1
-		grid.add_theme_constant_override("h_separation", 10)
-		grid.add_theme_constant_override("v_separation", 10)
-		body.add_child(grid)
-		for i in LESSONS.size():
-			var lesson: Array = LESSONS[i]
-			var b := UiKit.button(I18n.t(lesson[0]), func(): _selected = i; _build(), "second")
-			b.custom_minimum_size = Vector2(0, 64)
-			b.alignment = HORIZONTAL_ALIGNMENT_LEFT
-			b.add_theme_font_size_override("font_size", 17)
-			grid.add_child(b)
-	else:
-		var lesson: Array = LESSONS[_selected]
-		body.add_child(UiKit.title(I18n.t(lesson[0]), 24, UiKit.GOLD))
-		var panel := PanelContainer.new()
-		panel.add_theme_stylebox_override("panel", UiKit.box(UiKit.PANEL, 16, UiKit.LINE))
-		body.add_child(panel)
-		var pad := MarginContainer.new()
-		for edge in ["left", "right", "top", "bottom"]:
-			pad.add_theme_constant_override("margin_" + edge, 16)
-		panel.add_child(pad)
-		var description := UiKit.label(I18n.t(lesson[1]), 19, UiKit.TEXT)
-		description.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		pad.add_child(description)
-
-		var actions := HBoxContainer.new()
-		actions.add_theme_constant_override("separation", 10)
-		body.add_child(actions)
-		var back_to_list := UiKit.button(I18n.t("Geri"), func(): _selected = -1; _build(), "second")
-		back_to_list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		actions.add_child(back_to_list)
-		if _selected + 1 < LESSONS.size():
-			var next := UiKit.button(I18n.t("Davam"), func(): _selected += 1; _build(), "main")
-			next.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-			actions.add_child(next)
+	var actions := HBoxContainer.new()
+	actions.add_theme_constant_override("separation", 10)
+	page.add_child(actions)
+	var prev := UiKit.button(I18n.t("Əvvəlki"), func(): _selected -= 1; _build(), "second", _selected > 0)
+	prev.custom_minimum_size.y = 54
+	prev.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	actions.add_child(prev)
+	var last := _selected + 1 >= LESSONS.size()
+	var next := UiKit.button(I18n.t("Bitir") if last else I18n.t("Növbəti"), func():
+		_selected = -1 if last else _selected + 1
+		_build(), "main")
+	next.custom_minimum_size.y = 54
+	next.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	actions.add_child(next)

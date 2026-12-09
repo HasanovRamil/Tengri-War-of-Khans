@@ -78,11 +78,11 @@ func _build() -> void:
 		body.add_child(tabs)
 	match mode:
 		"login":
-			_field(body, "login", I18n.t("İstifadəçi adı və ya e-poçt"), I18n.t("ramil və ya ad@gmail.com"))
+			_field(body, "login", I18n.t("İstifadəçi adı və ya e-poçt"), I18n.t("xaqan və ya ad@gmail.com"))
 			_field(body, "password", I18n.t("Şifrə"), "", true)
 			body.add_child(UiKit.button(I18n.t("Şifrəni unutmusan?"), func(): _go("reset")))
 		"signup":
-			_field(body, "username", I18n.t("İstifadəçi adı"), "ramil")
+			_field(body, "username", I18n.t("İstifadəçi adı"), "xaqan")
 			_field(body, "email", I18n.t("E-poçt"), "ad@gmail.com")
 			_field(body, "password", I18n.t("Şifrə (ən azı 6 simvol)"), "", true)
 			_field(body, "password2", I18n.t("Şifrəni təkrarla"), "", true)
