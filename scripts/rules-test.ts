@@ -9,7 +9,7 @@ import { armyCount, availableTechs, reachable, buildableHere, buildingYield, mou
 import { framesFor } from '../src/game/replay';
 import { viewFor, type FogMemory } from '../src/game/view';
 import { applyOrder, refloatShips, resolveRound, spawnUnit, type Frame } from '../src/game/turn';
-import { drawTurnOrder, isBot, seededPick } from '../src/game/order';
+import { drawTurnOrder, isBot, seededPick, turnOrder } from '../src/game/order';
 import { planAI } from '../src/game/ai';
 import type { City, CivId, GameEvent, GameState, Order } from '../src/game/types';
 import { planPreview } from '../src/game/preview';
@@ -194,7 +194,7 @@ const withBarracks = (s: GameState, city: City, level = 3) => {
   if (!after.units[boat.id]) check(!Object.values(after.units).some((u) => u.id === w1.id), 'soldiers sink with their ship');
 }
 
-// --- simultaneous movement: same-tile collisions, fresh defenders and disembark contests ---
+// --- sequential movement: same-tile races, fresh defenders and disembark contests ---
 {
   const g = fresh();
   const [a, b] = g.players;
@@ -210,28 +210,27 @@ const withBarracks = (s: GameState, city: City, level = 3) => {
   };
   const left = put(a, 5, 6);
   const right = put(b, 7, 6);
+  const firstMoverId = g.turnOrder![0];
+  const firstUnit = firstMoverId === a.id ? left : right;
   const clash = round(g, {
     [a.id]: [{ kind: 'move', unitId: left.id, x: 6, y: 6 }],
     [b.id]: [{ kind: 'move', unitId: right.id, x: 6, y: 6 }],
   });
-  check(clash.lastEvents.some(e => e.kind === 'attack' && e.targetId === right.id), 'simultaneous enemy moves to one empty tile cause a battle');
-  check(!clash.lastEvents.some(e => e.kind === 'phase'), 'simultaneous movement replay has no player-by-player phase announcements');
+  check(clash.lastEvents.some(e => e.kind === 'attack' && e.targetId === firstUnit.id), 'the later ruler attacks the unit that entered the contested tile first');
+  check(!clash.lastEvents.some(e => e.kind === 'phase'), 'sequential movement replay keeps the existing event protocol without phase announcements');
   check(!clash.units[left.id] || !clash.units[right.id] || clash.units[left.id].x !== clash.units[right.id].x || clash.units[left.id].y !== clash.units[right.id].y, 'a contested tile never leaves two surviving units stacked on one tile');
 
-  // The same contested movement must resolve identically if player-array and draw order are reversed.
+  // Reversing the draw reverses who reaches the empty tile first; player-array order is irrelevant.
   const reversedInput = JSON.parse(JSON.stringify(g)) as GameState;
   reversedInput.players.reverse();
   reversedInput.turnOrder = [...(reversedInput.turnOrder ?? [])].reverse();
+  const reverseFirstId = reversedInput.turnOrder![0];
+  const reverseFirstUnit = reverseFirstId === a.id ? left : right;
   const reverseClash = round(reversedInput, {
     [a.id]: [{ kind: 'move', unitId: left.id, x: 6, y: 6 }],
     [b.id]: [{ kind: 'move', unitId: right.id, x: 6, y: 6 }],
   });
-  const movementSummary = (state: GameState) => ({
-    events: state.lastEvents,
-    units: Object.values(state.units).sort((x, y) => x.id < y.id ? -1 : x.id > y.id ? 1 : 0)
-      .map((u) => ({ id: u.id, owner: u.owner, x: u.x, y: u.y, hp: u.hp, moved: u.moved, attacked: u.attacked })),
-  });
-  check(JSON.stringify(movementSummary(clash)) === JSON.stringify(movementSummary(reverseClash)), 'simultaneous movement collision is independent of player-array and drawn turn order');
+  check(reverseClash.lastEvents.some(e => e.kind === 'attack' && e.targetId === reverseFirstUnit.id), 'rotated draw order changes the first occupant in a same-tile race');
 
   const duplicateOrder = fresh();
   for (const id of Object.keys(duplicateOrder.units)) delete duplicateOrder.units[id];
@@ -259,7 +258,9 @@ const withBarracks = (s: GameState, city: City, level = 3) => {
     [aa.id]: [{ kind: 'move', unitId: al.id, x: 6, y: 6 }],
     [ab.id]: [{ kind: 'move', unitId: ar.id, x: 6, y: 6 }],
   });
-  check(allied.units[al.id]?.x === 5 && allied.units[ar.id]?.x === 7 && allied.lastEvents.some(e => e.kind === 'fail'), 'allied units targeting one tile both stay in place');
+  const alliedFirst = allies.turnOrder![0] === aa.id ? al : ar;
+  const alliedSecond = allies.turnOrder![0] === aa.id ? ar : al;
+  check(allied.units[alliedFirst.id]?.x === 6 && allied.units[alliedSecond.id]?.x === 7 && allied.lastEvents.some(e => e.kind === 'fail'), 'the first allied unit occupies the tile and the next allied move fails');
 
   // A unit trained in phase 1 is already present when phase-2 movement is resolved.
   const trained = fresh();
@@ -293,11 +294,12 @@ const withBarracks = (s: GameState, city: City, level = 3) => {
   const passenger = spawnUnit(landing, sailor, 'warrior', water.x, water.y);
   delete landing.units[passenger.id]; ship.cargo = [passenger];
   const landEnemy = spawnUnit(landing, foe, 'warrior', landFrom.x, landFrom.y); landEnemy.fresh = false; landEnemy.moved = false;
+  landing.turnOrder = [sailor.id, foe.id];
   const contested = round(landing, {
     [sailor.id]: [{ kind: 'disembark', shipId: ship.id, unitId: passenger.id, x: shore.x, y: shore.y }],
     [foe.id]: [{ kind: 'move', unitId: landEnemy.id, x: shore.x, y: shore.y }],
   });
-  check(contested.lastEvents.some(e => e.kind === 'attack'), 'disembark and enemy movement to an initially empty shore tile cause a battle');
+  check(contested.lastEvents.some(e => e.kind === 'attack'), 'a later enemy movement attacks a disembarked soldier on the shore');
 
   // An invalid first landing order must not reserve the passenger and block a later valid order.
   const retryLanding = fresh();
@@ -669,7 +671,7 @@ const withBarracks = (s: GameState, city: City, level = 3) => {
   check(broken.length === 0, `every tech hangs under a parent in its people's tree ${broken.slice(0, 4).join(' ')}`);
 }
 
-// --- turn order: drawn by lot (1…N) once, then fixed for the whole game ---
+// --- turn order: drawn by lot once, then rotated each round ---
 {
   // N rulers draw the numbers 1…N: every number once, number 1 first
   for (const n of [2, 4, 8, 10, 16]) {
@@ -693,8 +695,14 @@ const withBarracks = (s: GameState, city: City, level = 3) => {
   const drawn = start.map((id) => s.turnDraw?.[id]);
   check(drawn.join() === '1,2,3,4', `the order follows the numbers drawn (${drawn.join(' ')})`);
   check(newGame({ seed: 21, size: 16, players: (['ottoman', 'rome', 'china', 'persia'] as const).map((civId, k) => ({ civId, isAI: k > 0 })) }).turnOrder!.join() === start.join(), 'same seed, same order');
-  // Movement is simultaneous: the drawn turn order remains stored for other rules,
-  // but it must not create player-by-player movement announcements.
+  const rotated = Array.from({ length: 4 }, (_, k) => {
+    const copy = JSON.parse(JSON.stringify(s)) as GameState;
+    copy.round = k + 1;
+    return turnOrder(copy).map((p) => p.id).join();
+  });
+  const expectedRotations = Array.from({ length: 4 }, (_, k) => [...start.slice(k), ...start.slice(0, k)].join());
+  check(rotated.join('|') === expectedRotations.join('|'), 'the starting draw rotates left by one player every round');
+  // Movement and combat now resolve one ruler at a time; phase 1 remains shared.
   const wave = (st: GameState) => Object.fromEntries(st.players.filter((p) => p.alive).map((p) => {
     const u = Object.values(st.units).find((x) => x.owner === p.id)!;
     return [p.id, u ? [{ kind: 'move', unitId: u.id, x: u.x, y: u.y } as Order] : []];
@@ -714,7 +722,7 @@ const withBarracks = (s: GameState, city: City, level = 3) => {
   g = round(g, wave(g));
   check(!g.lastEvents.some((e) => e.kind === 'phase'), 'remaining rulers still move without turn-order announcements');
 
-  // An old save without an order gets one once; the order is not used to sequence movement.
+  // An old save without an order gets one once; the fallback is the saved player-list order.
   const old: GameState = JSON.parse(JSON.stringify(s));
   delete old.turnOrder;
   delete old.turnDraw;
@@ -722,7 +730,7 @@ const withBarracks = (s: GameState, city: City, level = 3) => {
   check(after.turnOrder!.join() === old.players.map((p) => p.id).join(), 'old save: order made from the player list');
   check(!after.lastEvents.some((e) => e.kind === 'phase'), 'old save: no player-by-player movement phase');
 
-  // Resolution ignores both the drawn turn order and the players-array order.
+  // Phase-1 economy orders still resolve for everyone before any movement.
   const orderBase = fresh();
   orderBase.players.forEach((p) => { p.villagers = 0; });
   const orderReversed = JSON.parse(JSON.stringify(orderBase)) as GameState;
@@ -739,10 +747,10 @@ const withBarracks = (s: GameState, city: City, level = 3) => {
       .map((p) => ({ id: p.id, villagers: p.villagers, resources: p.resources })),
   });
   check(orderA.lastEvents.filter((e) => e.kind === 'trainVillager').length === 2, 'order-independence scenario executes both players’ phase-1 orders');
-  check(JSON.stringify(orderSummary(orderA)) === JSON.stringify(orderSummary(orderB)), 'resolution is independent of turnOrder and players-array order');
-  check(orderA.turnOrder?.join() === orderBase.turnOrder?.join() && orderB.turnOrder?.join() === orderReversed.turnOrder?.join(), 'drawn turn order remains stored but does not control resolution');
+  check(JSON.stringify(orderSummary(orderA)) === JSON.stringify(orderSummary(orderB)), 'phase-1 resolution remains independent of draw and player-array order');
+  check(orderA.turnOrder?.join() === orderBase.turnOrder?.join() && orderB.turnOrder?.join() === orderReversed.turnOrder?.join(), 'the starting draw remains stored unchanged');
 
-  // Combat event order also ignores the drawn order; only stable IDs determine the replay stream.
+  // Combat is resolved player-by-player in the rotating draw order.
   {
     const g = fresh();
     const [a, b] = g.players;
@@ -757,9 +765,11 @@ const withBarracks = (s: GameState, city: City, level = 3) => {
     ua.fresh = ub.fresh = false;
     ua.moved = ub.moved = false;
     ua.attacked = ub.attacked = false;
+    const firstAttackerId = g.turnOrder![0];
+    const firstAttackerUnit = firstAttackerId === a.id ? ua : ub;
+    const secondAttackerUnit = firstAttackerId === a.id ? ub : ua;
     const reversed = JSON.parse(JSON.stringify(g)) as GameState;
-    reversed.players.reverse();
-    reversed.turnOrder = [...(reversed.turnOrder ?? [])].reverse();
+    reversed.players.reverse(); // draw order, not players-array order, decides who acts first
     const attacks: Record<string, Order[]> = {
       [a.id]: [{ kind: 'attack', unitId: ua.id, targetId: ub.id }],
       [b.id]: [{ kind: 'attack', unitId: ub.id, targetId: ua.id }],
@@ -771,7 +781,8 @@ const withBarracks = (s: GameState, city: City, level = 3) => {
       units: Object.values(state.units).sort((x, y) => x.id < y.id ? -1 : x.id > y.id ? 1 : 0)
         .map((u) => ({ id: u.id, hp: u.hp, x: u.x, y: u.y, moved: u.moved, attacked: u.attacked })),
     });
-    check(forward.lastEvents.some((e) => e.kind === 'attack') && JSON.stringify(combatSummary(forward)) === JSON.stringify(combatSummary(backward)), 'combat resolution is independent of drawn turn order and player-array order');
+    check(forward.lastEvents.some((e) => e.kind === 'attack') && JSON.stringify(combatSummary(forward)) === JSON.stringify(combatSummary(backward)), 'combat order follows the saved draw and ignores players-array order');
+    check(forward.lastEvents.findIndex((e) => e.kind === 'attack' && e.unitId === firstAttackerUnit.id) < forward.lastEvents.findIndex((e) => e.kind === 'attack' && e.unitId === secondAttackerUnit.id), 'the first ruler executes attacks before the next ruler');
   }
 
   // Capture is phase 4: a unit that attacks this round cannot capture afterward.
