@@ -29,6 +29,9 @@ func _ready() -> void:
 	c.owner_node = self
 	OS.add_logger(c)
 	rng.seed = 4242
+	# CI machines have no speech engine (libspeechd): asking for voices only prints an engine
+	# error there, which this test would count. The voice is not what is being tested here.
+	Sfx.voice = false
 	# the games here save over the real "continue" game: keep it and put it back at the end
 	var had_save := FileAccess.file_exists(App.SAVE)
 	var own_save := FileAccess.get_file_as_string(App.SAVE) if had_save else ""
