@@ -830,6 +830,7 @@ const withBarracks = (s: GameState, city: City, level = 3) => {
     claimant.fresh = false; claimant.moved = false; claimant.attacked = false; claimant.hp = 1;
     const enemy = spawnUnit(g, defender, 'warrior', adjacent.x, adjacent.y);
     enemy.fresh = false; enemy.moved = false; enemy.attacked = false;
+    g.turnOrder = [defender.id, capturer.id];
     const after = round(g, {
       [capturer.id]: [{ kind: 'capture', unitId: claimant.id }],
       [defender.id]: [{ kind: 'attack', unitId: enemy.id, targetId: claimant.id }],
