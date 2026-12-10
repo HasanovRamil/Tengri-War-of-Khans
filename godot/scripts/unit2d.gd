@@ -40,6 +40,7 @@ const SOLDIER_ART_FOLDER := {
 	"ottoman": "ottoman", "europeanHuns": "european_huns",
 	"afshar": "afshar", "timurid": "timurid", "safavid": "safavid",
 	"massagetae": "massagetae",
+	"greatHuns": "great_huns", "sparta": "sparta", "mongols": "mongols",
 }
 const SOLDIER_ART_H := 50.0 ## drawn size of a painted soldier (square picture; a tile is 72 wide)
 
