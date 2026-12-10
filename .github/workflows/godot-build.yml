@@ -5,9 +5,9 @@ name: Godot build (Android APK/AAB, Windows, macOS, Web)
 # CI rerun after war-grace conformance fixture regeneration.
 # or shared tables, and by hand. CI-generated fixture commits use GITHUB_TOKEN and do not
 # trigger workflows themselves, so this workflow can also be dispatched manually.
-# ("Run workflow" in the Actions tab). The files are under the run's "Artifacts".
-# - tengri-android-apk: debug build (net.ocaq.tengri.godot), installs next to the Play Store app.
-# - tengri-android-aab: Play Store release bundle (built automatically when ANDROID_KEYSTORE_BASE64,
+# ("Run workflow" in the Actions tab). Android files: release android-latest (main).
+# - tengri.apk: debug build (net.ocaq.tengri.godot), installs next to the Play Store app.
+# - tengri.aab: Play Store release bundle (built automatically when ANDROID_KEYSTORE_BASE64,
 #   ANDROID_KEYSTORE_USER, ANDROID_KEYSTORE_PASS and ANDROID_KEY_PASS secrets are set).
 #
 # Windows: on main the build is also published on the godot-dist branch — the installer
@@ -244,40 +244,45 @@ jobs:
           npx -y tsx scripts/check-pack.ts build/godot/tengri.aab
           echo "built=true" >> "$GITHUB_OUTPUT"
 
-      - uses: actions/upload-artifact@v4
+      # Files go from job to job through the Actions cache, not through artifacts: the artifact storage
+      # quota filled up and stopped every release. The cache has its own 10 GB and drops old files itself.
+      - name: Hand over Windows
+        uses: actions/cache/save@v4
         with:
-          retention-days: 3
-          name: tengri-android-apk
-          path: build/godot/tengri.apk
-      - uses: actions/upload-artifact@v4
-        if: steps.aab.outputs.built == 'true'
-        with:
-          retention-days: 7
-          name: tengri-android-aab
-          path: build/godot/tengri.aab
-      - uses: actions/upload-artifact@v4
-        with:
-          retention-days: 3
-          name: tengri-windows
+          key: tengri-windows-${{ github.run_id }}
           path: build/godot/windows
-      - uses: actions/upload-artifact@v4
+          enableCrossOsArchive: true
+      - name: Hand over macOS, web and the update pack
+        uses: actions/cache/save@v4
         with:
-          retention-days: 3
-          name: tengri-macos
-          path: build/godot/macos/Tengri-macOS.zip
-          compression-level: 0
-      - uses: actions/upload-artifact@v4
-        with:
-          retention-days: 3
-          name: tengri-web
-          path: build/godot/web
-      - uses: actions/upload-artifact@v4
-        with:
-          retention-days: 3
-          name: tengri-update-pack
+          key: tengri-rest-${{ github.run_id }}
           path: |
+            build/godot/macos/Tengri-macOS.zip
+            build/godot/web
             build/godot/dist
             godot/build.json
+      # Android for the team: the newest main build is always on the release android-latest
+      - name: Android → release android-latest
+        if: github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          R=${{ github.repository }}
+          gh release view android-latest -R "$R" > /dev/null 2>&1 || \
+            gh release create android-latest -R "$R" --title "Tengri: War of Khans — Android" --latest=false \
+              --notes "main-in son build-i. tengri.apk: telefonda yoxlamaq üçün. tengri.aab: Play Store üçün."
+          gh release upload android-latest build/godot/tengri.apk -R "$R" --clobber
+          if [ -f build/godot/tengri.aab ]; then gh release upload android-latest build/godot/tengri.aab -R "$R" --clobber; fi
+      # also on the run's page, when the artifact quota has room
+      - name: Android artifacts
+        continue-on-error: true
+        uses: actions/upload-artifact@v4
+        with:
+          retention-days: 3
+          name: tengri-android
+          path: |
+            build/godot/tengri.apk
+            build/godot/tengri.aab
 
   # Windows installer (Inno Setup comes with GitHub's Windows machines)
   installer:
@@ -286,10 +291,12 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/download-artifact@v4
+      - uses: actions/cache/restore@v4
         with:
-          name: tengri-windows
+          key: tengri-windows-${{ github.run_id }}
           path: build/godot/windows
+          enableCrossOsArchive: true
+          fail-on-cache-miss: true
       - name: Icon and version on Tengri.exe (rcedit; the game pack sits next to it, Tengri.pck)
         shell: pwsh
         run: |
@@ -299,22 +306,22 @@ jobs:
             --set-version-string ProductName "Tengri: War of Khans" --set-version-string FileDescription "Tengri: War of Khans" `
             --set-version-string CompanyName "Ocaq" --set-version-string LegalCopyright "© Ocaq"
           Get-ChildItem build\godot\windows
-      # the game folder with the icon on Tengri.exe: what itch.io gets (the itch app installs and patches it)
-      - uses: actions/upload-artifact@v4
-        with:
-          retention-days: 3
-          name: tengri-windows-itch
-          path: build/godot/windows
       - name: Build Tengri-Setup.exe
         shell: pwsh
         run: |
           & "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe" /Q "/DBuild=${{ github.run_number }}" "/DSrc=$PWD\build\godot\windows" "/DOut=$PWD\build\godot\setup" godot\installer\tengri.iss
           Get-ChildItem build\godot\setup
-      - uses: actions/upload-artifact@v4
+      - uses: actions/cache/save@v4
         with:
-          retention-days: 3
-          name: Tengri-Setup
-          path: build/godot/setup/Tengri-Setup.exe
+          key: tengri-setup-${{ github.run_id }}
+          path: build/godot/setup
+          enableCrossOsArchive: true
+      # the game folder with the icon on Tengri.exe: what itch.io gets (the itch app installs and patches it)
+      - uses: actions/cache/save@v4
+        with:
+          key: tengri-itch-${{ github.run_id }}
+          path: build/godot/windows
+          enableCrossOsArchive: true
 
   # main only: put the installer, the pack and version.json on the godot-dist branch for deploy.sh
   publish:
@@ -331,21 +338,23 @@ jobs:
           HEAD=$(git ls-remote "https://github.com/${{ github.repository }}.git" refs/heads/main | cut -f1)
           if [ "$HEAD" = "${{ github.sha }}" ]; then echo "ok=true" >> "$GITHUB_OUTPUT"; else
             echo "::warning::main moved on ($HEAD) — not publishing this older build"; echo "ok=false" >> "$GITHUB_OUTPUT"; fi
-      - uses: actions/download-artifact@v4
+      - uses: actions/cache/restore@v4
         if: steps.newest.outputs.ok == 'true'
         with:
-          name: tengri-update-pack
-          path: pack
-      - uses: actions/download-artifact@v4
+          key: tengri-rest-${{ github.run_id }}
+          path: |
+            build/godot/macos/Tengri-macOS.zip
+            build/godot/web
+            build/godot/dist
+            godot/build.json
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
         if: steps.newest.outputs.ok == 'true'
         with:
-          name: Tengri-Setup
-          path: dist
-      - uses: actions/download-artifact@v4
-        if: steps.newest.outputs.ok == 'true'
-        with:
-          name: tengri-macos
-          path: mac
+          key: tengri-setup-${{ github.run_id }}
+          path: build/godot/setup
+          enableCrossOsArchive: true
+          fail-on-cache-miss: true
       - name: macOS zip → release mac-latest
         if: steps.newest.outputs.ok == 'true'
         env:
@@ -355,18 +364,15 @@ jobs:
           gh release view mac-latest -R "$R" > /dev/null 2>&1 || \
             gh release create mac-latest -R "$R" --title "Tengri: War of Khans — macOS" --latest=false \
               --notes "Mac versiyası (Apple Silicon və Intel). Zip-i aç, oyunu Applications qovluğuna at; ilk dəfə sağ klik → Open."
-          gh release upload mac-latest mac/Tengri-macOS.zip -R "$R" --clobber
-      - uses: actions/download-artifact@v4
-        if: steps.newest.outputs.ok == 'true'
-        with:
-          name: tengri-web
-          path: dist/web
+          gh release upload mac-latest build/godot/macos/Tengri-macOS.zip -R "$R" --clobber
       - name: Publish on godot-dist
         if: steps.newest.outputs.ok == 'true'
         run: |
           N=${{ github.run_number }}
-          mv pack/build/godot/dist/tengri-$N.pck dist/
-          BASE=$(jq -r .base pack/godot/build.json)
+          mkdir -p dist
+          mv build/godot/dist/tengri-$N.pck build/godot/setup/Tengri-Setup.exe dist/
+          mv build/godot/web dist/web
+          BASE=$(jq -r .base godot/build.json)
           SHA=$(sha256sum dist/tengri-$N.pck | cut -d' ' -f1)
           jq -n --argjson build $N --arg base "$BASE" --arg pck "tengri-$N.pck" --arg sha "$SHA" \
             --arg mac "https://github.com/${{ github.repository }}/releases/download/mac-latest/Tengri-macOS.zip" --arg commit "${GITHUB_SHA::7}" --arg date "$(date -u +%FT%TZ)" \
@@ -410,24 +416,30 @@ jobs:
           else
             echo "ok=true" >> "$GITHUB_OUTPUT"
           fi
-      - uses: actions/download-artifact@v4
+      - uses: actions/cache/restore@v4
         if: steps.key.outputs.ok == 'true' && steps.newest.outputs.ok == 'true'
         with:
-          name: tengri-windows-itch
-          path: itch/windows
-      - uses: actions/download-artifact@v4
+          key: tengri-itch-${{ github.run_id }}
+          path: build/godot/windows
+          enableCrossOsArchive: true
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
         if: steps.key.outputs.ok == 'true' && steps.newest.outputs.ok == 'true'
         with:
-          name: tengri-macos
-          path: itch/mac
-      - uses: actions/download-artifact@v4
-        if: steps.key.outputs.ok == 'true' && steps.newest.outputs.ok == 'true'
-        with:
-          name: tengri-web
-          path: itch/html5
+          key: tengri-rest-${{ github.run_id }}
+          path: |
+            build/godot/macos/Tengri-macOS.zip
+            build/godot/web
+            build/godot/dist
+            godot/build.json
+          fail-on-cache-miss: true
       - name: Push to itch.io
         if: steps.key.outputs.ok == 'true' && steps.newest.outputs.ok == 'true'
         run: |
+          mkdir -p itch
+          mv build/godot/windows itch/windows
+          mv build/godot/macos itch/mac
+          mv build/godot/web itch/html5
           curl -sSL -o butler.zip https://broth.itch.zone/butler/linux-amd64/LATEST/archive/default
           unzip -q butler.zip -d butler && chmod +x butler/butler
           V="1.0.${{ github.run_number }}"
