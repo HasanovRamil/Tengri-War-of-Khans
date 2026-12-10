@@ -266,7 +266,7 @@ func _show() -> void:
 			_say(I18n.t("Parlayan \"Araşdırma\" düyməsinə bas və bir araşdırma seç."), I18n.t("Araşdırmalar qızılla açılır: yeni binalar, əsgərlər, güclər verir."))
 			_glow_button(g._btn_tech)
 		"end":
-			_say(I18n.t("Parlayan \"Turu bitir\" düyməsinə bas."), I18n.t("Hamı eyni anda oynayır; tur bitəndə nəticəni görəcəksən."))
+			_say(I18n.t("Parlayan \"Turu bitir\" düyməsinə bas."), I18n.t("Tur sıra ilə oynanır: solda kimin birinci olduğunu görürsən. Hər tur sıra dəyişir."))
 			_glow_button(g._btn_end)
 		"practice_lumber":
 			var lumber = _practice_tile("lumber")

@@ -60,9 +60,11 @@ jobs:
           git diff --quiet -- godot/tests/conformance || echo "::notice::Conformance fixture was regenerated and will be committed below."
 
       - name: Export regenerated conformance fixture for review
+        continue-on-error: true
         if: always()
         uses: actions/upload-artifact@v4
         with:
+          retention-days: 3
           name: regenerated-conformance-fixture
           path: godot/tests/conformance/games.json
           if-no-files-found: error
@@ -120,9 +122,11 @@ jobs:
           SOAK_ROUNDS=10 timeout 600 xvfb-run -a $GODOT --path godot --rendering-driver opengl3 res://tests/soak_play.tscn
 
       - name: Upload Godot visual review screenshots
+        continue-on-error: true
         if: always()
         uses: actions/upload-artifact@v4
         with:
+          retention-days: 3
           name: godot-visual-review
           path: /tmp/godot_*/
           if-no-files-found: ignore

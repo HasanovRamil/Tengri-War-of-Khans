@@ -74,6 +74,20 @@ static func turn_order(s: Dictionary) -> Array:
 	return rotated
 
 
+## A knocked-out ruler leaves the order (end of a round, before the round number grows). The list is
+## re-anchored so the rotation goes on from where it was (src/game/order.ts → dropFromOrder).
 static func drop(s: Dictionary, id: String) -> void:
-	if s.get("turnOrder") != null:
-		s.turnOrder = s.turnOrder.filter(func(x): return x != id)
+	var ids = s.get("turnOrder")
+	if ids == null or not ids.has(id):
+		return
+	var n: int = ids.size()
+	var next: Array = []
+	for i in n:
+		var x = ids[(i + int(s.round)) % n]
+		if x != id:
+			next.append(x)
+	var m: int = next.size()
+	var out: Array = []
+	for i in m:
+		out.append(next[posmod(i - int(s.round), m)])
+	s.turnOrder = out

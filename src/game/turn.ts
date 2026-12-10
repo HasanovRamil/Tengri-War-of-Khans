@@ -194,6 +194,18 @@ export function resolveRound(prev: GameState, orders: Record<string, Order[]>, f
     if (ev.length > before && ev[ev.length - 1].kind !== 'fail') snap();
   }
 
+  // Attacks are aimed at tiles: where each unit stands now, before any army has moved (see strike).
+  const aim = new Map<string, [number, number]>();
+  const onBoard = (id: string) => !!s.units[id] || Object.values(s.units).some((u) => u.cargo?.some((c) => c.id === id));
+  const startIds = new Set<string>();
+  for (const u of Object.values(s.units)) {
+    aim.set(u.id, [u.x, u.y]);
+    startIds.add(u.id);
+    for (const c of u.cargo ?? []) startIds.add(c.id);
+  }
+  // Orders of a soldier who fell in an earlier ruler's turn simply lapse: that is not a failed order.
+  const lapsed = (o: Order) => 'unitId' in o && startIds.has(o.unitId) && !onBoard(o.unitId);
+
   // Each ruler resolves movement → attacks/raids/boarding → captures before the next ruler.
   // Replay boundaries are emitted per ruler so the existing replay UI animates each sequence in order.
   for (const activePlayer of resolutionOrder) {
@@ -233,7 +245,7 @@ export function resolveRound(prev: GameState, orders: Record<string, Order[]>, f
       const list = orders[p.id] ?? [];
       for (let i = 0; i < list.length; i++) {
         const o = list[i];
-        if (!ACTION_KINDS.has(o.kind)) continue;
+        if (!ACTION_KINDS.has(o.kind) || lapsed(o)) continue;
         if (o.kind === 'move') {
           const u = s.units[o.unitId];
           if (!u || u.owner !== p.id || u.fresh || u.moved) { fail(ev, p, 'Vahid hərəkət edə bilmir'); continue; }
@@ -402,9 +414,10 @@ export function resolveRound(prev: GameState, orders: Record<string, Order[]>, f
     const fighting = new Set(s.players.filter((pl) => pl.alive && pl.rebellion === 0).map((pl) => pl.id));
     for (const { p, o, i } of laterActions) {
       if (!fighting.has(p.id)) continue;
+      if (lapsed(o) && !(o.kind === 'attack' && fightStart.has(o.unitId))) continue;
       const before = ev.length;
       if (o.kind === 'attack') {
-        strike(s, p, o, fightStart, ev);
+        strike(s, p, o, fightStart, aim, ev);
         updateExplored(s, p.id);
       } else applyOrder(s, p, o, ev);
       if (ev.length > before && ev[ev.length - 1].kind === 'fail' && o.kind === 'train') {
@@ -482,7 +495,7 @@ export function resolveRound(prev: GameState, orders: Record<string, Order[]>, f
   
     // Phase 4: this ruler's capture orders run after this ruler's movement and combat.
     for (const { p, o } of captures) {
-      if (p.id !== activePlayer.id || !p.alive || p.rebellion > 0) continue;
+      if (p.id !== activePlayer.id || !p.alive || p.rebellion > 0 || lapsed(o)) continue;
       const before = ev.length;
       applyOrder(s, p, o, ev);
       if (ev.length > before && ev[ev.length - 1].kind !== 'fail') snap();
@@ -1076,8 +1089,6 @@ function moveUnit(s: GameState, p: Player, u: Unit, x: number, y: number, ev: Ga
   u.moved = true;
 }
 
-/** An attack order in this ruler's combat phase (see resolveRound): a unit that stood when the fight began
- *  strikes with the strength it had then, even if it has fallen since. */
 /** Indexes of the orders that fail in the player's own plan (what planPreview shows them) */
 function failsInPlan(prev: GameState, pid: string, list: Order[]): Set<number> {
   const s = clone(prev);
@@ -1109,14 +1120,41 @@ function retryMove(s: GameState, p: Player, o: Extract<Order, { kind: 'move' }>,
   updateExplored(s, p.id);
 }
 
-function strike(s: GameState, p: Player, o: Extract<Order, { kind: 'attack' }>, start: Map<string, { unit: Unit; hp: number }>, ev: GameEvent[]) {
+/** An attack order in this ruler's combat phase (see resolveRound): a unit that stood when the fight began
+ *  strikes with the strength it had then, even if it has fallen since. The blow falls on the tile aimed at:
+ *  whichever enemy stands there now is hit; if they have all gone, the order is carried out on an empty tile. */
+function strike(s: GameState, p: Player, o: Extract<Order, { kind: 'attack' }>, start: Map<string, { unit: Unit; hp: number }>, aim: Map<string, [number, number]>, ev: GameEvent[]) {
   const was = start.get(o.unitId);
   const live = s.units[o.unitId];
   const u = live ?? (was && was.unit.owner === p.id ? was.unit : undefined);
   if (!u || u.owner !== p.id || u.fresh || u.attacked) return fail(ev, p, 'Hücum mümkün deyil');
-  const target = s.units[o.targetId];
-  if (!target) return fail(ev, p, 'Hədəf artıq yoxdur');
+  const at = o.x !== undefined && o.y !== undefined ? ([o.x, o.y] as [number, number]) : aim.get(o.targetId);
+  if (!at) return fail(ev, p, 'Hədəf artıq yoxdur');
+  const target = unitAt(s, at[0], at[1]);
+  if (!target || (target.id !== o.targetId && !hostile(s, p.id, target.owner))) {
+    if (!live || target?.owner === p.id) return;
+    if (dist(u.x, u.y, at[0], at[1]) > unitStats(s, u).range && !u.moved) approach(s, p, u, at[0], at[1], ev);
+    ev.push({ kind: 'miss', playerId: p.id, unitId: u.id, x: at[0], y: at[1] });
+    return;
+  }
   return doAttack(s, p, u, target, ev, true, was ? { hp: was.hp, fallen: !live } : undefined);
+}
+
+/** Walk to the reachable tile closest to x, y (never onto it). Returns the distance left, or undefined if there is no way. */
+function approach(s: GameState, p: Player, u: Unit, x: number, y: number, ev: GameEvent[]): number | undefined {
+  let best: [number, number] | undefined;
+  let bd = Infinity;
+  for (const k of reachable(s, u).keys()) {
+    const [kx, ky] = k.split(',').map(Number);
+    const d = dist(kx, ky, x, y);
+    if (d > 0 && d < bd) {
+      bd = d;
+      best = [kx, ky];
+    }
+  }
+  if (!best) return undefined;
+  moveUnit(s, p, u, best[0], best[1], ev);
+  return bd;
 }
 
 function doAttack(s: GameState, p: Player, u: Unit, target: Unit, ev: GameEvent[], allowApproach: boolean, strength?: { hp: number; fallen: boolean }) {
@@ -1127,19 +1165,9 @@ function doAttack(s: GameState, p: Player, u: Unit, target: Unit, ev: GameEvent[
   if (dist(u.x, u.y, target.x, target.y) > range) {
     if (!allowApproach || u.moved || fallen) return fail(ev, p, 'Hədəf uzaqdadır');
     // move to the reachable tile closest to the target, then strike if in range
-    let best: [number, number] | undefined;
-    let bd = Infinity;
-    for (const k of reachable(s, u).keys()) {
-      const [x, y] = k.split(',').map(Number);
-      const d = dist(x, y, target.x, target.y);
-      if (d < bd) {
-        bd = d;
-        best = [x, y];
-      }
-    }
-    if (!best) return fail(ev, p, 'Hədəfə çatmaq olmur');
-    moveUnit(s, p, u, best[0], best[1], ev);
-    if (bd > range) return;
+    const left = approach(s, p, u, target.x, target.y, ev);
+    if (left === undefined) return fail(ev, p, 'Hədəfə çatmaq olmur');
+    if (left > range) return;
   }
   // Teppo: the musket needs a standing shot — no firing in a turn it moved
   if (u.type === 'teppo' && u.moved) return fail(ev, p, 'Teppo hərəkət etdiyi tur atəş aça bilmir');

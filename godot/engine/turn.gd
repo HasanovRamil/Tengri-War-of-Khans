@@ -120,6 +120,25 @@ static func resolve_round(prev: Dictionary, orders: Dictionary, frames = null) -
 		if ev.size() > before and ev[ev.size() - 1].kind != "fail":
 			snap.call()
 
+	# Attacks are aimed at tiles: where each unit stands now, before any army has moved (see _strike).
+	var aim := {}
+	var start_ids := {}
+	for u in s.units.values():
+		aim[u.id] = [u.x, u.y]
+		start_ids[u.id] = true
+		for c in u.get("cargo", []):
+			start_ids[c.id] = true
+	# Orders of a soldier who fell in an earlier ruler's turn simply lapse: that is not a failed order.
+	var lapsed := func(o: Dictionary) -> bool:
+		var uid = o.get("unitId")
+		if uid == null or not start_ids.has(uid) or s.units.has(uid):
+			return false
+		for u in s.units.values():
+			for c in u.get("cargo", []):
+				if c.id == uid:
+					return false
+		return true
+
 	# Replay boundaries are emitted per ruler so the existing replay UI animates each sequence in order.
 	for active_player in resolution_order:
 		if not active_player.alive or active_player.rebellion > 0:
@@ -164,7 +183,7 @@ static func resolve_round(prev: Dictionary, orders: Dictionary, frames = null) -
 			var list: Array = orders.get(p.id, [])
 			for i in list.size():
 				var o: Dictionary = list[i]
-				if not action_kinds.has(o.kind):
+				if not action_kinds.has(o.kind) or lapsed.call(o):
 					continue
 				if o.kind == "move":
 					var u = s.units.get(o.unitId)
@@ -386,7 +405,7 @@ static func resolve_round(prev: Dictionary, orders: Dictionary, frames = null) -
 			resolve_single.call(w.key, w.intent)
 	
 		# Qalan hücum/qarət/minmə əmrləri bu oyunçunun hərəkətindən sonra icra olunur.
-				# This ruler's attack orders use a snapshot taken at the start of their own combat phase.
+		# This ruler's attack orders use a snapshot taken at the start of their own combat phase.
 		# Units killed in an earlier ruler's phase are absent and cannot execute later orders.
 		var fight_start := {}
 		for uid in s.units:
@@ -399,9 +418,11 @@ static func resolve_round(prev: Dictionary, orders: Dictionary, frames = null) -
 			var p: Dictionary = item.p
 			if not fighting.has(p.id):
 				continue
+			if lapsed.call(item.o) and not (item.o.kind == "attack" and fight_start.has(item.o.unitId)):
+				continue
 			var before: int = ev.size()
 			if item.o.kind == "attack":
-				_strike(s, p, item.o, fight_start, ev)
+				_strike(s, p, item.o, fight_start, aim, ev)
 				Rules.update_explored(s, p.id)
 			else:
 				apply_order(s, p, item.o, ev)
@@ -496,10 +517,10 @@ static func resolve_round(prev: Dictionary, orders: Dictionary, frames = null) -
 				pending.append_array(next)
 		run_retries.call()
 	
-		# Faza 4: zəbt əmrləri bütün hərəkət və döyüşlər bitdikdən sonra yoxlanılır.
+		# Faza 4: bu oyunçunun zəbt əmrləri onun hərəkət və döyüşündən sonra yoxlanılır.
 		for item in captures:
 			var p: Dictionary = item.p
-			if p.id != active_player.id or not p.alive or p.rebellion > 0:
+			if p.id != active_player.id or not p.alive or p.rebellion > 0 or lapsed.call(item.o):
 				continue
 			var before: int = ev.size()
 			apply_order(s, p, item.o, ev)
@@ -1246,7 +1267,9 @@ static func _retry_move(s: Dictionary, p: Dictionary, o: Dictionary, ev: Array, 
 	Rules.update_explored(s, p.id)
 
 
-static func _strike(s: Dictionary, p: Dictionary, o: Dictionary, start: Dictionary, ev: Array) -> void:
+## The blow falls on the tile aimed at: whichever enemy stands there now is hit; if they have all gone,
+## the order is carried out on an empty tile ("miss").
+static func _strike(s: Dictionary, p: Dictionary, o: Dictionary, start: Dictionary, aim: Dictionary, ev: Array) -> void:
 	var was = start.get(o.unitId)
 	var live = s.units.get(o.unitId)
 	var u = live
@@ -1254,10 +1277,34 @@ static func _strike(s: Dictionary, p: Dictionary, o: Dictionary, start: Dictiona
 		u = was.unit
 	if u == null or u.owner != p.id or u.fresh or u.attacked:
 		return _fail(ev, p, "Hücum mümkün deyil")
-	var target = s.units.get(o.targetId)
-	if target == null:
+	var at = [int(o.x), int(o.y)] if o.get("x") != null and o.get("y") != null else aim.get(o.targetId)
+	if at == null:
 		return _fail(ev, p, "Hədəf artıq yoxdur")
+	var target = Rules.unit_at(s, at[0], at[1])
+	if target == null or (target.id != o.targetId and not Diplomacy.hostile(s, p.id, target.owner)):
+		if live == null or (target != null and target.owner == p.id):
+			return
+		if Rules.idist(u.x, u.y, at[0], at[1]) > int(Rules.unit_stats(s, u).range) and not u.moved:
+			_approach(s, p, u, at[0], at[1], ev)
+		ev.append({"kind": "miss", "playerId": p.id, "unitId": u.id, "x": at[0], "y": at[1]})
+		return
 	_do_attack(s, p, u, target, ev, true, {"hp": was.hp, "fallen": live == null} if was != null else {})
+
+
+## Walk to the reachable tile closest to x, y (never onto it). Returns the distance left, -1 if there is no way.
+static func _approach(s: Dictionary, p: Dictionary, u: Dictionary, x: int, y: int, ev: Array) -> int:
+	var best = null
+	var bd := 1 << 30
+	for k in Rules.reachable(s, u):
+		var xy := _xy(k)
+		var d := Rules.idist(xy[0], xy[1], x, y)
+		if d > 0 and d < bd:
+			bd = d
+			best = xy
+	if best == null:
+		return -1
+	_move_unit(s, p, u, best[0], best[1], ev)
+	return bd
 
 
 static func _do_attack(s: Dictionary, p: Dictionary, u: Dictionary, target: Dictionary, ev: Array, allow_approach: bool, strength := {}) -> void:
@@ -1270,18 +1317,10 @@ static func _do_attack(s: Dictionary, p: Dictionary, u: Dictionary, target: Dict
 	if Rules.idist(u.x, u.y, target.x, target.y) > rng:
 		if not allow_approach or u.moved or fallen:
 			return _fail(ev, p, "Hədəf uzaqdadır")
-		var best = null
-		var bd := 1 << 30
-		for k in Rules.reachable(s, u):
-			var xy := _xy(k)
-			var d := Rules.idist(xy[0], xy[1], target.x, target.y)
-			if d < bd:
-				bd = d
-				best = xy
-		if best == null:
+		var left := _approach(s, p, u, target.x, target.y, ev)
+		if left < 0:
 			return _fail(ev, p, "Hədəfə çatmaq olmur")
-		_move_unit(s, p, u, best[0], best[1], ev)
-		if bd > rng:
+		if left > rng:
 			return
 	if u.type == "teppo" and u.moved:
 		return _fail(ev, p, "Teppo hərəkət etdiyi tur atəş aça bilmir")

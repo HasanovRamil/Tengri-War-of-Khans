@@ -9,7 +9,7 @@ import { armyCount, availableTechs, reachable, buildableHere, buildingYield, mou
 import { framesFor } from '../src/game/replay';
 import { viewFor, type FogMemory } from '../src/game/view';
 import { applyOrder, refloatShips, resolveRound, spawnUnit, type Frame } from '../src/game/turn';
-import { drawTurnOrder, isBot, seededPick, turnOrder } from '../src/game/order';
+import { drawTurnOrder, dropFromOrder, isBot, seededPick, turnOrder } from '../src/game/order';
 import { planAI } from '../src/game/ai';
 import type { City, CivId, GameEvent, GameState, Order } from '../src/game/types';
 import { planPreview } from '../src/game/preview';
@@ -731,9 +731,29 @@ const withBarracks = (s: GameState, city: City, level = 3) => {
   const out = start[1];
   for (const c of citiesOf(g, out)) g.cities[c.id].owner = null;
   g = round(g, {});
-  check(!g.players.find((p) => p.id === out)!.alive && g.turnOrder!.join() === start.filter((id) => id !== out).join(), `knocked-out ${out} leaves the stored order`);
+  check(!g.players.find((p) => p.id === out)!.alive && g.turnOrder!.length === 3 && [0, 1, 2].some((k) => [...g.turnOrder!.slice(k), ...g.turnOrder!.slice(0, k)].join() === start.filter((id) => id !== out).join()), `knocked-out ${out} leaves the stored order`);
   g = round(g, wave(g));
   check(!g.lastEvents.some((e) => e.kind === 'phase'), 'remaining rulers still move without turn-order announcements');
+
+  // Whoever is knocked out, whenever: the next starter is the one who followed the last starter.
+  {
+    let bad = 0;
+    for (let n = 2; n <= 9; n++) for (let r = 1; r <= 20; r++) for (let k = 0; k < n; k++) {
+      const copy = JSON.parse(JSON.stringify(s)) as GameState;
+      const ids = Array.from({ length: n }, (_, i) => `q${i}`);
+      copy.players = ids.map((id) => ({ ...copy.players[0], id, alive: true }));
+      copy.turnOrder = [...ids];
+      copy.round = r;
+      const now = turnOrder(copy).map((p) => p.id);
+      const gone = ids[k];
+      copy.players.find((p) => p.id === gone)!.alive = false;
+      dropFromOrder(copy, gone);
+      copy.round = r + 1;
+      const want = [...now.slice(1), now[0]].filter((id) => id !== gone);
+      if (turnOrder(copy).map((p) => p.id).join() !== want.join()) bad++;
+    }
+    check(bad === 0, `the rotation goes on from its place when a ruler is knocked out (${bad} wrong)`);
+  }
 
   // An old save without an order gets one once; the fallback is the saved player-list order.
   const old: GameState = JSON.parse(JSON.stringify(s));
@@ -852,8 +872,8 @@ const withBarracks = (s: GameState, city: City, level = 3) => {
       [defender.id]: [{ kind: 'attack', unitId: enemy.id, targetId: claimant.id }],
     });
     const attackAt = after.lastEvents.findIndex((e) => e.kind === 'attack' && e.targetId === claimant.id && e.killed);
-    const captureFailAt = after.lastEvents.findIndex((e) => e.kind === 'fail' && e.playerId === capturer.id);
-    check(attackAt >= 0 && captureFailAt > attackAt && !after.units[claimant.id] && !after.lastEvents.some((e) => e.kind === 'capture'), 'a killed unit cannot capture after combat');
+    check(!after.lastEvents.some((e) => e.kind === 'fail' && e.playerId === capturer.id), 'orders of a fallen unit lapse quietly: no failed order');
+    check(attackAt >= 0 && !after.units[claimant.id] && !after.lastEvents.some((e) => e.kind === 'capture'), 'a killed unit cannot capture after combat');
     check(after.cities[city.id].owner === defender.id, 'a dead claimant leaves the city with its owner');
   }
 
@@ -1782,6 +1802,46 @@ const withBarracks = (s: GameState, city: City, level = 3) => {
   });
   check(after.units[target.id]?.x === center.x - 2, 'the first ruler moves its unit away before the later attack phase');
   check(!after.lastEvents.some((e) => e.kind === 'attack' && e.targetId === target.id), 'a later attack cannot hit a target that already left its tile and range');
+}
+
+// --- attacks are aimed at a tile, not at a soldier ---
+{
+  const field = () => {
+    const g = fresh();
+    const [d, a] = g.players;
+    setRelation(g, d.id, a.id, 'war');
+    for (const id of Object.keys(g.units)) delete g.units[id];
+    const c = freeLand(g, 6, 6);
+    for (const t of g.tiles) if (Math.max(Math.abs(t.x - c.x), Math.abs(t.y - c.y)) <= 4) { t.terrain = 'field'; t.cityId = undefined; t.building = undefined; t.resource = undefined; t.owner = undefined; }
+    const put = (p: typeof a, type: 'rider' | 'warrior' | 'archer', x: number, y: number) => { const u = spawnUnit(g, p, type, x, y); u.fresh = false; return u; };
+    g.turnOrder = [d.id, a.id];
+    return { g, d, a, c, put };
+  };
+  for (const explicit of [true, false]) {
+    // the soldier on the tile is relieved by another before the attacker's turn: the new one is hit
+    const { g, d, a, c, put } = field();
+    const first = put(d, 'rider', c.x, c.y);
+    const second = put(d, 'warrior', c.x - 1, c.y);
+    const striker = put(a, 'warrior', c.x + 1, c.y);
+    const after = round(g, {
+      [d.id]: [{ kind: 'move', unitId: first.id, x: c.x - 2, y: c.y - 1 }, { kind: 'move', unitId: second.id, x: c.x, y: c.y }],
+      [a.id]: [{ kind: 'attack', unitId: striker.id, targetId: first.id, ...(explicit ? { x: c.x, y: c.y } : {}) }],
+    });
+    check(after.lastEvents.some((e) => e.kind === 'attack' && e.unitId === striker.id && e.targetId === second.id), `tile attack${explicit ? '' : ' (old client, no x y)'}: whoever stands on the tile is hit`);
+    check(!after.lastEvents.some((e) => e.kind === 'fail'), 'tile attack: no failed order');
+  }
+  {
+    // the tile is empty: the blow is carried out on it, nobody is chased and nothing is reported as failed
+    const { g, d, a, c, put } = field();
+    const prey = put(d, 'rider', c.x, c.y);
+    const striker = put(a, 'archer', c.x + 2, c.y);
+    const after = round(g, {
+      [d.id]: [{ kind: 'move', unitId: prey.id, x: c.x + 1, y: c.y + 1 }],
+      [a.id]: [{ kind: 'attack', unitId: striker.id, targetId: prey.id, x: c.x, y: c.y }],
+    });
+    check(after.units[prey.id]?.x === c.x + 1 && !after.lastEvents.some((e) => e.kind === 'attack'), 'tile attack: a soldier who left the tile is not chased, even within range');
+    check(after.lastEvents.some((e) => e.kind === 'miss' && e.unitId === striker.id) && !after.lastEvents.some((e) => e.kind === 'fail'), 'tile attack: an empty tile is a miss, not a failed order');
+  }
 }
 
 // --- a city capture is resolved before the next ruler's movement/combat ---

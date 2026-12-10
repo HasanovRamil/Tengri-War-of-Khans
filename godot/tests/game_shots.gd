@@ -19,6 +19,15 @@ func _ready() -> void:
 	add_child(g)
 	await _frames(20)
 	await _shot("1_start")
+	# the opening draw and what it explains
+	g._show_draw("p0")
+	var lot: OrderDraw = g._ui.get_child(g._ui.get_child_count() - 1)
+	lot._press()
+	await _frames(10)
+	await _shot("1b_draw")
+	lot._press()
+	await _frames(3)
+	var starters: Array = []
 	var cap := _my_city()
 	var king: Dictionary = _my_king()
 	# the king's tile: unit sheet and lit tiles
@@ -44,8 +53,20 @@ func _ready() -> void:
 	for r in 10:
 		_play_round()
 		var n: int = g.orders.size()
+		# the side list names this round's order, and it turns by one every round
+		var want: Array = TurnOrder.turn_order(g.state).map(func(p): return p.id)
+		if not g._rail.visible or g._rail_ids != want:
+			_die("ORDER_LIST_FAILED: the side list does not show this round's order")
+			return
+		if starters.size() and g._rail_ids.size() > 1 and starters.back() == want[0]:
+			_die("ORDER_LIST_FAILED: the same ruler starts twice in a row")
+			return
+		starters.append(want[0])
 		var t0 := Time.get_ticks_msec()
 		g.end_turn()
+		if r == 2:
+			await _frames(6)
+			await _shot("5b_starter")
 		while g._thread != null:
 			await _frames(1)
 		var think := Time.get_ticks_msec() - t0
@@ -54,7 +75,15 @@ func _ready() -> void:
 			await _shot("6_replay")
 		g.skip_replay()
 		await _frames(2)
+		for id in g.units:
+			if g.units[id].has_node("FailMark"):
+				_die("FAIL_MARK: a unit still has a mark after the round")
+				return
 		print("round %d: %d orders, computer + round %d ms · %s" % [r + 1, n, think, g._top_res.text])
+	g._open_turn_order()
+	await _frames(5)
+	await _shot("6b_order_list")
+	g._ui.get_child(g._ui.get_child_count() - 1).queue_free()
 	# a building tile sheet
 	for t in g.plan.tiles:
 		if t.get("owner") == "p0" and t.get("building") != null:
@@ -94,6 +123,11 @@ func _ready() -> void:
 		return
 	await _shot("9_endgame_statistics")
 	get_tree().quit()
+
+
+func _die(why: String) -> void:
+	push_error(why)
+	get_tree().quit(1)
 
 
 func _v(k: String) -> Vector2i:
