@@ -1944,42 +1944,20 @@ func _refresh_rail() -> void:
 			_rail_ids.append(pl.id)
 	_rail.visible = _rail_ids.size() > 1 and not state.get("over", false)
 	UiKit.clear(_rail)
-	var v := VBoxContainer.new()
-	v.add_theme_constant_override("separation", 3)
-	v.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_rail.add_child(v)
+	# Keep the turn order unobtrusive on the map. Tapping this compact chip opens
+	# the full order, including the round rotation explanation.
+	var h := HBoxContainer.new()
+	h.add_theme_constant_override("separation", 7)
+	h.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_rail.add_child(h)
 	var mine := _rail_ids.find(ME)
-	v.add_child(_rail_label("%s: %s/%d" % [I18n.t("Sıran"), str(mine + 1) if mine >= 0 else "-", _rail_ids.size()], 15, UiKit.DIM, true))
-	var hidden := 0
-	for i in _rail_ids.size():
-		var id: String = _rail_ids[i]
-		# a long list: the first ones, the one acting now and me; the rest opens with a tap
-		if _rail_ids.size() > 8 and i >= 6 and id != ME and id != _acting:
-			hidden += 1
-			continue
-		var pl := Rules.player(plan, id)
-		var row := PanelContainer.new()
-		row.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		var sb := UiKit.box(UiKit.GOLD if i == 0 else Color(0, 0, 0, 0), 9, Color.WHITE if id == _acting else Color(0, 0, 0, 0))
-		sb.set_border_width_all(2 if id == _acting else 0)
-		sb.content_margin_left = 6
-		sb.content_margin_right = 8
-		sb.content_margin_top = 2
-		sb.content_margin_bottom = 2
-		row.add_theme_stylebox_override("panel", sb)
-		v.add_child(row)
-		var h := HBoxContainer.new()
-		h.add_theme_constant_override("separation", 6)
-		h.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		row.add_child(h)
-		var ink: Color = UiKit.ON_GOLD if i == 0 else (UiKit.GOLD if id == ME else UiKit.TEXT)
-		h.add_child(_rail_label("%d." % (i + 1), 15, ink, true))
-		var flag := Home._flag(pl.civId, 22)
-		flag.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		h.add_child(flag)
-		h.add_child(_rail_label(I18n.t("Sən") if id == ME else I18n.civ_short(pl.civId), 15, ink, i == 0 or id == ME))
-	if hidden > 0:
-		v.add_child(_rail_label("+%d" % hidden, 14, UiKit.DIM))
+	var icon := _rail_label("☷", 17, UiKit.GOLD, true)
+	h.add_child(icon)
+	var label := _rail_label("%s %s/%d" % [I18n.t("Sıra"), str(mine + 1) if mine >= 0 else "-", _rail_ids.size()], 14, UiKit.TEXT, true)
+	h.add_child(label)
+	var arrow := _rail_label("⌄", 16, UiKit.DIM, true)
+	h.add_child(arrow)
+	_rail.custom_minimum_size = Vector2(104, 38)
 	_rail.reset_size()
 
 
