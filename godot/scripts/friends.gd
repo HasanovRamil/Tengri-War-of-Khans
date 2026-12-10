@@ -17,6 +17,7 @@ var _name := ""
 func _ready() -> void:
 	Data.ensure()
 	theme = UiKit.theme()
+	set_meta("keep_scroll", true)
 	set_anchors_preset(Control.PRESET_FULL_RECT)
 	if not Net.logged_in():
 		App.go.call_deferred("account")
@@ -44,6 +45,9 @@ func refresh() -> void:
 		error = ""
 	else:
 		error = r.error
+	# a rebuild while a name is being typed would close the phone's keyboard
+	if not data.is_empty() and error == "" and _name_edit != null and is_instance_valid(_name_edit) and _name_edit.has_focus():
+		return
 	_build()
 
 

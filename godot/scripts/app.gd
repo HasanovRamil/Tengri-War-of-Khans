@@ -42,6 +42,25 @@ func set_text_size(n: int) -> void:
 func _on_node_added(n: Node) -> void:
 	if n is Control:
 		_scale_text.call_deferred(n)
+		_let_finger_scroll(n)
+
+
+## A list must scroll wherever the finger lands. Panels, buttons and cards stop touches by default, so a
+## drag that began on one never reached its list: inside a list they pass it on (a tap still presses).
+func _let_finger_scroll(c: Control) -> void:
+	if c is ScrollContainer:
+		# with no dead zone the smallest shake of a finger was a scroll, and the tap was lost
+		if c.scroll_deadzone == 0:
+			c.scroll_deadzone = 12
+		return
+	if c.mouse_filter != Control.MOUSE_FILTER_STOP or c is LineEdit or c is TextEdit or c is Range or c is TechTree:
+		return
+	var up := c.get_parent()
+	while up is Control:
+		if up is ScrollContainer:
+			c.mouse_filter = Control.MOUSE_FILTER_PASS
+			return
+		up = up.get_parent()
 
 
 ## Multiply the font sizes set on one control by the chosen factor, once

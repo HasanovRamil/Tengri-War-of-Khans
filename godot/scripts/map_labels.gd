@@ -49,7 +49,8 @@ func _plate(c: Dictionary) -> void:
 	var bg := map._owner_color(c.owner) if owned else Color("6d5c45")
 	if owned and bg.a == 0.0:
 		bg = Color("555555")
-	var name := String(c.name)
+	var pale := bg.get_luminance() > 0.6 # a white or yellow people: white letters vanished on it
+	var name := I18n.city_name(String(c.name))
 	var w := _text_w(name, 9)
 	var star := "★" if c.get("capital", false) else ""
 	var lvl := str(int(c.get("level", 1))) if owned else ""
@@ -75,9 +76,9 @@ func _plate(c: Dictionary) -> void:
 	var x := r.position.x + 5.0
 	var base := r.position.y + 10.5
 	if star != "":
-		_text(Vector2(x, base), star, 9, Color("ffe082"))
+		_text(Vector2(x, base), star, 9, Color("9a6a00") if pale else Color("ffe082"))
 		x += sw
-	_text(Vector2(x, base), name, 9, Color.WHITE)
+	_text(Vector2(x, base), name, 9, Color("1b1410") if pale else Color.WHITE)
 	x += w + 3.0
 	if linked:
 		var ic := MapArt.icon("link")

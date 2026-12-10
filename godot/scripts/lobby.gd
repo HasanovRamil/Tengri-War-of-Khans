@@ -16,6 +16,7 @@ var _req := 0
 func _ready() -> void:
 	Data.ensure()
 	theme = UiKit.theme()
+	set_meta("keep_scroll", true)
 	set_anchors_preset(Control.PRESET_FULL_RECT)
 	Net.game_changed.connect(func(id): if id == game_id: refresh())
 	_build()

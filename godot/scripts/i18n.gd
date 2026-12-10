@@ -31,11 +31,30 @@ static func t(az: String, params := {}) -> String:
 		missing[az] = true
 	for _pass in 2:
 		for k in params:
-			out = out.replace("{" + String(k) + "}", _ref(str(params[k])))
+			out = out.replace("{" + String(k) + "}", _ref(_param(params[k])))
 	return out
 
 
+## Numbers from the server's JSON arrive as floats: 5000.0 is shown as "5000"
+static func _param(v) -> String:
+	return str(int(v)) if v is float and v == floorf(v) else str(v)
+
+
+## A village has no name of its own ("Kənd 3"), so it is translated; town names are not
+static func city_name(n: String) -> String:
+	if n.begins_with("Kənd ") and n.substr(5).is_valid_int():
+		return t("Kənd {n}", {"n": n.substr(5)})
+	return n
+
+
+## Upper case by the rules of the language: i → İ in Azerbaijani and Turkish ("PAKETİ AL")
+static func upper(s: String) -> String:
+	return s.replace("i", "İ").to_upper() if lang in ["az", "tr"] else s.to_upper()
+
+
 static func _ref(v: String) -> String:
+	if v.begins_with("Kənd "):
+		return city_name(v)
 	if v.begins_with("@t:"):
 		return t(v.substr(3))
 	if v.begins_with("@tech:"):

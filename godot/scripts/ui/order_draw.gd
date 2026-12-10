@@ -83,7 +83,7 @@ func _ready() -> void:
 
 
 func _drum_color(c: Color) -> void:
-	var sb := UiKit.box(UiKit.PANEL, 75, c)
+	var sb := UiKit.disc(UiKit.PANEL, 150, c)
 	sb.set_border_width_all(5)
 	_drum_box.add_theme_stylebox_override("panel", sb)
 
@@ -114,7 +114,9 @@ func _rows() -> void:
 		chip.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		chip.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 		chip.custom_minimum_size = Vector2(52, 52)
-		chip.add_theme_stylebox_override("normal", UiKit.box(UiKit.GOLD if got.has(p.id) else UiKit.PANEL2, 26))
+		chip.autowrap_mode = TextServer.AUTOWRAP_OFF
+		chip.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		chip.add_theme_stylebox_override("normal", UiKit.disc(UiKit.GOLD if got.has(p.id) else UiKit.PANEL2, 52))
 		h.add_child(chip)
 		_list.add_child(row)
 
