@@ -23,6 +23,7 @@ var hp := 1
 var max_hp := 1
 var cargo := 0
 var waiting_for_order := false
+var side := "foe"
 
 var _path: Array[Vector2] = []
 var _from := Vector2.ZERO
@@ -95,7 +96,7 @@ func is_walking() -> bool:
 	return not _path.is_empty()
 
 
-## A very thin gold outline marks only our own units that have no order this round.
+## A yellow line around the light marks only our own units that have no order this round.
 func set_waiting_for_order(value: bool) -> void:
 	if waiting_for_order == value:
 		return
@@ -139,59 +140,80 @@ func _process(delta: float) -> void:
 	position = _from.lerp(to, _t) + Vector2(0, -sin(_t * PI) * 6.0)
 
 
-## A painted king: an owner-coloured ring under his feet, then the picture
-func _draw_king_art(tex: Texture2D) -> void:
-	var h := KING_ART_H
-	var w := h * float(tex.get_width()) / float(tex.get_height())
-	var ring := PackedVector2Array()
-	var team_color := Color("e8b94f") if waiting_for_order else color
-	for i in 24:
-		var a := TAU * i / 24.0
-		ring.append(Vector2(cos(a) * 17.0, 7.0 + sin(a) * 8.0))
-	draw_colored_polygon(ring, Color(team_color.r, team_color.g, team_color.b, 0.68))
-	var edge := ring.duplicate()
-	edge.append(ring[0])
-	draw_polyline(edge, Color(team_color.r, team_color.g, team_color.b, 1.0), 1.5, true)
-	draw_texture_rect(tex, Rect2(Vector2(-w * 0.5, 8.0 - h), Vector2(w, h)), false)
+## The light under a unit's feet says whose it is: green = mine, red = at war with me, white = neutral
+## (peace or alliance)
+const SIDE_COLORS := {"me": Color("4dff4a"), "neutral": Color("ffffff"), "foe": Color("ff3b3b")}
+const IDLE_LINE := Color("ffc933") ## the line around the light of my unit that has no order yet
+const LIGHT_AT := Vector2(0, 7) ## its centre, from the middle of the tile
+const LIGHT_R := Vector2(19.0, 9.0)
+const GLOW := 1.4 ## how far the glow reaches, in light radii
+static var _glow: GradientTexture2D
 
 
-## A painted soldier: the same owner-coloured ring as a painted king, then the picture standing on it
-## (the picture brings its own flag)
-func _draw_soldier_art(tex: Texture2D) -> void:
-	var s := SOLDIER_ART_H
-	var ring := PackedVector2Array()
-	var team_color := Color("e8b94f") if waiting_for_order else color
-	for i in 24:
-		var a := TAU * i / 24.0
-		ring.append(Vector2(cos(a) * 16.0, 7.0 + sin(a) * 7.0))
-	draw_colored_polygon(ring, Color(team_color.r, team_color.g, team_color.b, 0.68))
-	var edge := ring.duplicate()
-	edge.append(ring[0])
-	draw_polyline(edge, Color(team_color.r, team_color.g, team_color.b, 1.0), 1.5, true)
-	draw_texture_rect(tex, Rect2(Vector2(-s * 0.5, 12.0 - s), Vector2(s, s)), false)
+## "me", "neutral" or "foe": which light burns under this unit
+func set_side(value: String) -> void:
+	if side == value:
+		return
+	side = value
+	queue_redraw()
+
+
+static func _ellipse(at: Vector2, r: Vector2, n := 40) -> PackedVector2Array:
+	var out := PackedVector2Array()
+	for i in n + 1:
+		var a := TAU * i / n
+		out.append(at + Vector2(cos(a), sin(a)) * r)
+	return out
+
+
+## A see-through disc (35-45% near its edge, clearer in the middle), a thin bright rim and a soft glow
+## outside it; for my idle unit a yellow line hugs the rim. Drawn first, so the unit stands on it.
+func _draw_light() -> void:
+	if _glow == null:
+		var g := Gradient.new()
+		g.offsets = PackedFloat32Array([0.0, 0.4, 1.0 / GLOW, 1.0 / GLOW + 0.02, 1.0])
+		var alphas := [0.22, 0.32, 0.45, 0.5, 0.0]
+		var cols := PackedColorArray()
+		for a in alphas:
+			cols.append(Color(1, 1, 1, a))
+		g.colors = cols
+		_glow = GradientTexture2D.new()
+		_glow.gradient = g
+		_glow.fill = GradientTexture2D.FILL_RADIAL
+		_glow.fill_from = Vector2(0.5, 0.5)
+		_glow.fill_to = Vector2(1.0, 0.5)
+		_glow.width = 128
+		_glow.height = 128
+	var c: Color = SIDE_COLORS[side]
+	# a faint shade under it: green on grass and white on pale ground stay readable
+	draw_colored_polygon(_ellipse(LIGHT_AT, LIGHT_R), Color(0.03, 0.05, 0.08, 0.3))
+	var spread := LIGHT_R * GLOW
+	# alpha below MapArt.TEAM_ALPHA: an edge fading through it would come out as white specks
+	draw_texture_rect(_glow, Rect2(LIGHT_AT - spread, spread * 2.0), false, Color(c, 0.96))
+	draw_polyline(_ellipse(LIGHT_AT, LIGHT_R), Color(c.lightened(0.15), 0.96), 1.3, true)
+	if waiting_for_order:
+		draw_polyline(_ellipse(LIGHT_AT, LIGHT_R + Vector2(2.0, 1.4)), Color(IDLE_LINE, 0.96), 1.4, true)
 
 
 func _draw() -> void:
-	if str(unit_type) == "king":
-		var _ktex := _load_3d_king(str(civ), int(get_meta("ruler", 2)))
-		if _ktex != null:
-			draw_texture_rect(_ktex, Rect2(Vector2(-30.0, -58.0), Vector2(60.0, 60.0)), false)
-			if waiting_for_order:
-				_draw_idle_team_ring()
-			return
-	var art: Texture2D = king_art(civ) if unit_type == "king" else null
-	var soldier: Texture2D = null
-	if art == null:
-		soldier = soldier_art(str(civ), str(unit_type), int(get_meta("ruler", 2)) + 1)
-		art = soldier
-	if soldier != null:
-		_draw_soldier_art(soldier)
-	elif art != null:
-		_draw_king_art(art)
+	_draw_light()
+	# a painted picture (king or soldier) stands on the light; without one, the little figure
+	var art: Texture2D = null
+	if unit_type == "king":
+		art = _load_3d_king(civ, int(get_meta("ruler", 2)))
+		if art != null:
+			draw_texture_rect(art, Rect2(Vector2(-30.0, 11.0 - 60.0), Vector2(60.0, 60.0)), false)
+		else:
+			art = king_art(civ)
+			if art != null:
+				var w := KING_ART_H * float(art.get_width()) / float(art.get_height())
+				draw_texture_rect(art, Rect2(Vector2(-w * 0.5, 8.0 - KING_ART_H), Vector2(w, KING_ART_H)), false)
 	else:
+		art = soldier_art(civ, unit_type, int(get_meta("ruler", 2)) + 1)
+		if art != null:
+			draw_texture_rect(art, Rect2(Vector2(-SOLDIER_ART_H * 0.5, 12.0 - SOLDIER_ART_H), Vector2(SOLDIER_ART_H, SOLDIER_ART_H)), false)
+	if art == null:
 		MapArt.unit(self, unit_type, civ, Vector2.ZERO, color)
-		if waiting_for_order:
-			_draw_idle_team_ring()
 		# the king's portrait badge under him (only when the nation has a portrait)
 		if unit_type == "king":
 			var pic := MapArt.portrait(civ)
@@ -203,7 +225,7 @@ func _draw() -> void:
 	if hp < max_hp:
 		var r := clampf(float(hp) / maxf(1.0, max_hp), 0.0, 1.0)
 		var bx := 11.0 if (unit_type == "king" and art == null) else -13.0
-		var by := 15.0 if art != null else 1.0
+		var by := 19.0 if cargo == 0 else 1.0 # under the light, so it does not cover the rim
 		var col := Color("43a047") if r > 0.6 else (Color("fbc02d") if r > 0.3 else Color("e53935"))
 		_round_rect(Rect2(bx, by, 26, 6), 3.0, Color(0, 0, 0, 0.55))
 		_round_rect(Rect2(bx + 1, by + 1, maxf(2.0, 24.0 * r), 4), 2.0, col)
@@ -218,17 +240,6 @@ func _draw() -> void:
 		draw_set_transform(Vector2.ZERO)
 	if art == null:
 		_draw_unit_flag(str(unit_type), str(civ), color)
-
-## Recolour the existing foot marker; do not add a second, larger outline.
-func _draw_idle_team_ring() -> void:
-	var ring := PackedVector2Array()
-	for i in 24:
-		var a := TAU * i / 24.0
-		ring.append(Vector2(cos(a) * 16.0, 7.0 + sin(a) * 7.0))
-	draw_colored_polygon(ring, Color("e8b94f", 0.78))
-	ring.append(ring[0])
-	draw_polyline(ring, Color("f5d47a", 1.0), 1.4, true)
-
 
 func _round_rect(r: Rect2, radius: float, col: Color) -> void:
 	var b := StyleBoxFlat.new()

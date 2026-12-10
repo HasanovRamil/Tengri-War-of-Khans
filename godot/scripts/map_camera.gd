@@ -77,7 +77,20 @@ func _zoom_at(factor: float, screen: Vector2) -> void:
 	_clamp()
 
 
+## Leaving the app with a finger down: its release never comes, and the next finger would "pinch"
+func _notification(what: int) -> void:
+	if what in [NOTIFICATION_APPLICATION_FOCUS_OUT, NOTIFICATION_APPLICATION_PAUSED, NOTIFICATION_WM_WINDOW_FOCUS_OUT]:
+		_touches.clear()
+		_ignored.clear()
+		_mouse_down = false
+		_dragged = true
+
+
 func _unhandled_input(e: InputEvent) -> void:
+	# Godot also sends every touch as a mouse event: with both, the map ran twice as far as the
+	# finger, jumped while pinching, and one tap counted as two
+	if e is InputEventMouse and e.device == InputEvent.DEVICE_ID_EMULATION:
+		return
 	if e is InputEventScreenTouch:
 		if e.pressed and blocks.is_valid() and blocks.call(e.position):
 			_ignored[e.index] = true

@@ -8,8 +8,9 @@ static var return_to_scene := "home"
 static func avatar(player_name: String, size: int = 52) -> Control:
 	var panel := PanelContainer.new()
 	panel.custom_minimum_size = Vector2(size, size)
-	panel.add_theme_stylebox_override("panel", UiKit.box(UiKit.PANEL2, maxi(8, floori(float(size) / 2.0)), UiKit.GOLD))
-	var initial := UiKit.title(player_name.substr(0, 1).to_upper() if player_name != "" else "?", maxi(18, roundi(float(size) * 0.48)), UiKit.GOLD)
+	panel.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	panel.add_theme_stylebox_override("panel", UiKit.disc(UiKit.PANEL2, size, UiKit.GOLD))
+	var initial := UiKit.title(I18n.upper(player_name.substr(0, 1)) if player_name != "" else "?", maxi(18, roundi(float(size) * 0.48)), UiKit.GOLD)
 	initial.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	initial.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	panel.add_child(initial)
@@ -46,6 +47,7 @@ var _wide := false
 func _ready() -> void:
 	Data.ensure()
 	theme = UiKit.theme()
+	set_meta("keep_scroll", true)
 	set_anchors_preset(Control.PRESET_FULL_RECT)
 	if not Net.logged_in():
 		App.go.call_deferred("account")

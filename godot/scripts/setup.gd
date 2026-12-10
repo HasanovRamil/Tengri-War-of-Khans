@@ -359,7 +359,7 @@ func _states() -> void:
 	tv.add_child(UiKit.label(" · ".join(PackedStringArray(I18n.civ_strengths(sel))), 16, UiKit.DIM))
 	var info_btn := UiKit.button(I18n.t("Özəlliklər"), func(): _show_civ_details(sel), "second")
 	info_btn.icon = MapArt.icon("question")
-	info_btn.expand_icon = true
+	info_btn.add_theme_constant_override("icon_max_width", 26)
 	info_btn.custom_minimum_size = Vector2(142, 48)
 	info_btn.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	top.add_child(info_btn)
@@ -376,6 +376,8 @@ func _states() -> void:
 		var b := UiKit.button(lbl, func(): ruler_pick[sel] = i; _build(), "tab_on" if i == _ruler(sel) else "second")
 		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		b.clip_text = true
+		# three names side by side on a phone: "🔒 Sultan Baybars" must fit
+		b.add_theme_font_size_override("font_size", 18)
 		row.add_child(b)
 	bv.add_child(row)
 	# the chosen ruler's army: how many soldiers and which are his own
@@ -462,8 +464,13 @@ func _card(id: String) -> Control:
 	v.add_child(l)
 	if mode == "hotseat" and order >= 0:
 		var n := UiKit.label(str(order + 1), 18, UiKit.ON_GOLD, true)
-		n.add_theme_stylebox_override("normal", UiKit.box(UiKit.GOLD, 12))
+		n.add_theme_stylebox_override("normal", UiKit.disc(UiKit.GOLD, 32))
+		n.autowrap_mode = TextServer.AUTOWRAP_OFF
+		n.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		n.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 		n.position = Vector2(6, 6)
+		n.custom_minimum_size = Vector2(32, 32)
+		n.size = Vector2(32, 32)
 		n.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		b.add_child(n)
 	# Crisp PNG "?" button neatly tucked inside the top-right corner of the card
@@ -482,7 +489,7 @@ func _card(id: String) -> Control:
 	q.offset_top = 4
 	q.offset_bottom = 34
 	for st in ["normal", "hover", "pressed"]:
-		q.add_theme_stylebox_override(st, UiKit.box(Color(0.07, 0.09, 0.2, 0.72) if st != "pressed" else UiKit.PANEL2, 15, UiKit.LINE))
+		q.add_theme_stylebox_override(st, UiKit.disc(Color(0.07, 0.09, 0.2, 0.72) if st != "pressed" else UiKit.PANEL2, 30, UiKit.LINE, 5))
 	q.pressed.connect(func(): _show_civ_details(id))
 	b.add_child(q)
 	b.pressed.connect(func(): _tap(id))

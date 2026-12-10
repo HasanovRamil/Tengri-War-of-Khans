@@ -12,6 +12,7 @@ static func sheet(g, title: String) -> Array:
 	v.add_theme_constant_override("separation", 10)
 	bg.add_child(v)
 	var head := HBoxContainer.new()
+	head.add_theme_constant_override("separation", 12)
 	v.add_child(head)
 	var close := UiKit.button("✕", func(): g.close_screen())
 	close.custom_minimum_size = Vector2(64, 64)
@@ -29,6 +30,15 @@ static func sheet(g, title: String) -> Array:
 	body.add_theme_constant_override("separation", 10)
 	sc.add_child(body)
 	return [bg, body]
+
+
+## Takes the scroll area out of a sheet (its content scrolls by itself); returns the sheet's column
+static func unscroll(body: Control) -> Control:
+	var sc: ScrollContainer = body.get_parent()
+	var column: Control = sc.get_parent()
+	column.remove_child(sc)
+	sc.queue_free()
+	return column
 
 
 ## The research tree (as in the app): the ruler in the centre, a ring per tier; tap a research,
@@ -132,10 +142,7 @@ static func diplomacy(g) -> Control:
 	var parts := sheet(g, I18n.t("Diplomatiya"))
 	# The tabs take the sheet's own scroll area: inside a ScrollContainer they only got their
 	# minimum height, so the first tab (a ScrollContainer itself) was 0 px tall and looked empty.
-	var sheet_scroll: ScrollContainer = parts[1].get_parent()
-	var sheet_box: Control = sheet_scroll.get_parent()
-	sheet_box.remove_child(sheet_scroll)
-	sheet_scroll.queue_free()
+	var sheet_box := unscroll(parts[1])
 	var tabs := TabContainer.new()
 	tabs.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	tabs.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -479,7 +486,6 @@ static func composer(g, p: Dictionary, mode: String) -> void:
 
 static func game_statistics(state: Dictionary) -> Control:
 	var tabs := TabContainer.new()
-	tabs.custom_minimum_size.y = 430
 	tabs.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	tabs.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	var players: Array = state.players.duplicate()
@@ -523,6 +529,7 @@ static func game_statistics(state: Dictionary) -> Control:
 			card.add_child(v)
 			var head := HBoxContainer.new()
 			head.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+			head.add_theme_constant_override("separation", 10)
 			head.add_child(Home._flag(p.civId, 38))
 			var who := VBoxContainer.new()
 			who.size_flags_horizontal = Control.SIZE_EXPAND_FILL

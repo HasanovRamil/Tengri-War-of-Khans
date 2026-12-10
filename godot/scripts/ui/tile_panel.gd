@@ -123,7 +123,7 @@ static func build(g, c: Vector2i) -> Control:
 	var city = Rules.city_at(s, c.x, c.y)
 	var head: String
 	if city != null:
-		head = String(city.name)
+		head = I18n.city_name(String(city.name))
 		if city.get("owner") != null:
 			head += "  ·  " + I18n.t("səviyyə {n}", {"n": city.level})
 	else:
@@ -355,7 +355,7 @@ static func _market_links(s: Dictionary, start_tile: Dictionary) -> Dictionary:
 			if is_city:
 				var c = s.cities.get(n.cityId)
 				if c != null and c.get("owner") != null:
-					linked_cities[n.cityId] = String(c.name)
+					linked_cities[n.cityId] = I18n.city_name(String(c.name))
 			if is_mkt and pos != start:
 				linked_markets += 1
 	return {"cities": linked_cities.size(), "city_names": linked_cities.values(), "markets": linked_markets}
@@ -408,7 +408,7 @@ static func _land(g, box: VBoxContainer, t: Dictionary) -> void:
 		var lvl := int(b.get("level", 1))
 		var max_hp: int = Rules.building_max_hp(b)
 		var cur_hp: int = int(b.get("hp", max_hp)) if b.get("hp") != null else max_hp
-		var line := "%s · %s · Can %d/%d" % [I18n.building_name(b.type), I18n.t("səviyyə {n}", {"n": lvl}), cur_hp, max_hp]
+		var line := "%s · %s · %s %d/%d" % [I18n.building_name(b.type), I18n.t("səviyyə {n}", {"n": lvl}), I18n.t("Can"), cur_hp, max_hp]
 		if Rules.is_workplace(b.type):
 			line += " · " + (I18n.t("kəndli işləyir") if b.worked else I18n.t("boşdur"))
 			if b.growIn > 0:

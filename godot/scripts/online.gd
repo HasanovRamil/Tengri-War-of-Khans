@@ -17,6 +17,7 @@ static var game_filter := "all"
 func _ready() -> void:
 	Data.ensure()
 	theme = UiKit.theme()
+	set_meta("keep_scroll", true)
 	set_anchors_preset(Control.PRESET_FULL_RECT)
 	if not Net.logged_in():
 		App.go.call_deferred("account")
@@ -31,8 +32,12 @@ func _process(delta: float) -> void:
 	_poll -= delta
 	if _poll <= 0.0:
 		_poll = 20.0
-		if not loading:
+		if not loading and not _typing():
 			refresh()
+
+
+func _typing() -> bool:
+	return _code_edit != null and is_instance_valid(_code_edit) and _code_edit.has_focus()
 
 
 func refresh() -> void:
@@ -46,7 +51,11 @@ func refresh() -> void:
 		return
 	error = "" if r.ok else r.error
 	if r.ok:
+		var first := games.is_empty()
 		games = r.data
+		# my games at once: the open lobby and the friends below may take longer
+		if first and not _typing():
+			_build()
 	var o: Dictionary = await Net.call_api("GET", "/api/lobby")
 	if not is_inside_tree():
 		return
@@ -57,7 +66,9 @@ func refresh() -> void:
 		return
 	if f.ok:
 		alerts = f.data.invites.size() + f.data.incoming.size()
-	_build()
+	# a rebuild while a room code is being typed would close the phone's keyboard
+	if not _typing():
+		_build()
 
 
 func _build() -> void:

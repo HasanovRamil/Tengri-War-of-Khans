@@ -49,6 +49,23 @@ static func theme() -> Theme:
 	t.set_stylebox("grabber", "VScrollBar", sb)
 	t.set_stylebox("grabber_highlight", "VScrollBar", sb)
 	t.set_stylebox("scroll", "VScrollBar", StyleBoxEmpty.new())
+	# tabs (diplomacy, end-of-game statistics) in the look of the segmented switch, no grey plate
+	for st in ["tab_selected", "tab_unselected", "tab_hovered", "tab_disabled"]:
+		var on: bool = st == "tab_selected"
+		var tab := box(PANEL2.lerp(GOLD, 0.16) if on else (PANEL2 if st == "tab_hovered" else PANEL), 12, GOLD if on else LINE)
+		t.set_stylebox(st, "TabContainer", tab)
+	t.set_stylebox("tab_focus", "TabContainer", StyleBoxEmpty.new())
+	t.set_stylebox("tabbar_background", "TabContainer", StyleBoxEmpty.new())
+	var tab_body := StyleBoxEmpty.new()
+	tab_body.content_margin_top = 12
+	t.set_stylebox("panel", "TabContainer", tab_body)
+	t.set_color("font_selected_color", "TabContainer", GOLD)
+	t.set_color("font_unselected_color", "TabContainer", DIM)
+	t.set_color("font_hovered_color", "TabContainer", TEXT)
+	t.set_font("font", "TabContainer", font("Commissioner_700Bold"))
+	t.set_font_size("font_size", "TabContainer", 19)
+	t.set_constant("side_margin", "TabContainer", 0)
+	t.set_constant("tab_separation", "TabContainer", 8)
 	_theme = t
 	return t
 
@@ -72,6 +89,13 @@ static func box(c: Color, radius := 14, border := Color(0, 0, 0, 0), bottom := 0
 	if bottom > 0:
 		sb.border_color = GOLD_DEEP
 		sb.border_width_bottom = bottom
+	return sb
+
+
+## A round plate `d` px wide for a number, a letter or an icon: no side padding, so it stays a circle
+static func disc(c: Color, d: int, border := Color(0, 0, 0, 0), pad := 0) -> StyleBoxFlat:
+	var sb := box(c, d / 2, border)
+	sb.set_content_margin_all(pad)
 	return sb
 
 
@@ -782,6 +806,7 @@ static func back_button(cb: Callable, size := 60.0) -> Button:
 ## A screen in the menu frame: "←" and the title, a scrolling body and a bottom bar, all inside nav_frame.
 ## Returns [body: VBoxContainer, bottom: VBoxContainer, header: HBoxContainer (room for buttons on the right)]
 static func nav_page(root: Control, active: String, title_text: String, back: Callable) -> Array:
+	var keep := _scroll_of(root)
 	var holder := nav_frame(root, active)
 	var wide := is_wide(root)
 	var pad := 28 if wide else 16
@@ -812,10 +837,28 @@ static func nav_page(root: Control, active: String, title_text: String, back: Ca
 	body.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	body.add_theme_constant_override("separation", 14)
 	sc.add_child(body)
+	if keep > 0:
+		_restore_scroll(sc, keep)
 	var bottom := VBoxContainer.new()
 	bottom.add_theme_constant_override("separation", 8)
 	v.add_child(bottom)
 	return [body, bottom, head]
+
+
+## Screens with the "keep_scroll" meta rebuild themselves (a poll, a switch): they stay where the
+## player had scrolled to
+static func _scroll_of(root: Control) -> int:
+	var old := root.find_child("PageScroll", true, false) as ScrollContainer
+	return old.scroll_vertical if old != null and root.has_meta("keep_scroll") else 0
+
+
+## The new page has no height until it is laid out
+static func _restore_scroll(sc: ScrollContainer, y: int) -> void:
+	for i in 2:
+		await (Engine.get_main_loop() as SceneTree).process_frame
+		if not is_instance_valid(sc) or not sc.is_inside_tree():
+			return
+	sc.scroll_vertical = y
 
 
 ## A full screen: background, header with "‹" and a title, a scrolling body and a bottom bar.
@@ -825,6 +868,7 @@ static func page(root: Control, title_text: String, back: Callable) -> Array:
 	if is_wide(root):
 		var parts := nav_page(root, nav_section(root), title_text, back)
 		return [parts[0], parts[1]]
+	var keep := _scroll_of(root)
 	clear(root)
 	var bg := ColorRect.new()
 	bg.color = BG
@@ -849,6 +893,7 @@ static func page(root: Control, title_text: String, back: Callable) -> Array:
 	tl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	head.add_child(tl)
 	var sc := ScrollContainer.new()
+	sc.name = "PageScroll"
 	sc.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	v.add_child(sc)
@@ -856,6 +901,8 @@ static func page(root: Control, title_text: String, back: Callable) -> Array:
 	body.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	body.add_theme_constant_override("separation", 10)
 	sc.add_child(body)
+	if keep > 0:
+		_restore_scroll(sc, keep)
 	var bottom := VBoxContainer.new()
 	bottom.add_theme_constant_override("separation", 8)
 	v.add_child(bottom)

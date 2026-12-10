@@ -30,6 +30,7 @@ var rig: MapCamera
 var units := {} ## unit id -> UnitView2D
 var selected_id := ""
 var selected_tile := Vector2i(-1, -1)
+var _sheet_tile := Vector2i(-1, -1) ## the tile the sheet showed last (its scroll place is kept)
 var unload_pick := {} ## {"shipId": ..., "unitId": ...} when disembarking from a ship
 var reach := {} ## "x,y" -> moves left (Rules.reachable)
 var busy := false
@@ -411,7 +412,7 @@ func _refresh() -> void:
 
 
 func _sync_units(s: Dictionary, vis := _vis) -> void:
-	# Only units with no order in this planning round get the subtle gold idle outline.
+	# Only my units that can still get an order this round and have none carry the yellow line.
 	var ordered_ids := {}
 	for o in orders:
 		var ordered_id := str(o.get("unitId", ""))
@@ -439,7 +440,8 @@ func _sync_units(s: Dictionary, vis := _vis) -> void:
 				v.tile = at
 				v.position = _stand(s, at)
 		v.visible = u.owner == ME or vis.has(at.y * int(s.width) + at.x)
-		v.set_waiting_for_order(u.owner == ME and not ordered_ids.has(id))
+		v.set_side("me" if u.owner == ME else ("foe" if Diplomacy.relation(s, ME, u.owner) == "war" else "neutral"))
+		v.set_waiting_for_order(u.owner == ME and not busy and not u.get("fresh", false) and not ordered_ids.has(id))
 		_hp_label(v, u, Rules.unit_stats(s, u).hp)
 
 
@@ -718,7 +720,8 @@ func _game_over() -> void:
 	var won: bool = state.get("winners", []).has(ME)
 	Sfx.play("victory" if won else "defeat")
 	var parts := Screens.sheet(self, I18n.t("Qələbə!") if won else I18n.t("Oyun bitdi"))
-	var body: VBoxContainer = parts[1]
+	# the statistics tabs take the whole sheet and scroll by themselves; the button stays at the bottom
+	var body := Screens.unscroll(parts[1])
 	if w != null:
 		var wp := Rules.player(state, w)
 		body.add_child(UiKit.label(I18n.t("Oyun bitdi: {p} qalib gəldi", {"p": I18n.player_name(wp)}), 26, UiKit.GOLD, true))
@@ -1019,12 +1022,39 @@ func _round_summary() -> String:
 
 
 func open_screen(kind: String) -> void:
+	# the open screen redrawn after an order: the same tab, scrolled to the same place
+	var tab := 0
+	var at := 0
 	if _screen != null:
+		if kind == _screen_kind:
+			var old := _screen_tabs(_screen)
+			if old != null:
+				tab = old.current_tab
+				at = _tab_scroll(old).scroll_vertical if _tab_scroll(old) != null else 0
 		_screen.queue_free()
 	_screen_kind = kind
 	_screen = Screens.research(self) if kind == "research" else Screens.diplomacy(self)
 	_ui.add_child(_screen)
+	var tabs := _screen_tabs(_screen)
+	if tabs != null and (tab > 0 or at > 0):
+		tabs.current_tab = mini(tab, tabs.get_tab_count() - 1)
+		var list := _tab_scroll(tabs)
+		if list != null:
+			UiKit._restore_scroll(list, at)
 	screen_opened.emit(kind)
+
+
+func _screen_tabs(screen: Node) -> TabContainer:
+	var found := screen.find_children("*", "TabContainer", true, false)
+	return found[0] if found.size() else null
+
+
+func _tab_scroll(tabs: TabContainer) -> ScrollContainer:
+	var page := tabs.get_current_tab_control()
+	if page is ScrollContainer:
+		return page
+	var found := page.find_children("*", "ScrollContainer", true, false) if page != null else []
+	return found[0] if found.size() else null
 
 
 func close_screen() -> void:
@@ -1315,7 +1345,7 @@ func _hud() -> void:
 		dock.add_child(dv)
 		content_host = dv
 		action_host = dv
-	_hint = UiKit.label(I18n.t("Vahidə və ya şəhərə toxun. Xəritəni barmaqla sürüşdür."), 17, UiKit.DIM)
+	_hint = UiKit.label(I18n.t("Vahidə və ya şəhərə kliklə. Xəritəni siçanla sürüşdür.") if Layout.is_pc() else I18n.t("Vahidə və ya şəhərə toxun. Xəritəni barmaqla sürüşdür."), 17, UiKit.DIM)
 	content_host.add_child(_hint)
 	_sheet = PanelContainer.new()
 	_sheet.add_theme_stylebox_override("panel", StyleBoxEmpty.new())
@@ -2066,6 +2096,9 @@ func _refresh_sheet() -> void:
 	# The map stays the main surface, but a city's cards must fit without scrolling a tiny strip
 	# (128 px on a PC showed one row of orders at a time). Short sheets stay short.
 	var most := minf(vp.y * 0.36, 380.0) if wide else vp.y * 0.46
+	# an order given from a long list must not throw the list back to its top
+	var keep := sc.scroll_vertical if selected_tile == _sheet_tile else 0
+	_sheet_tile = selected_tile
 	sc.scroll_vertical = 0
 	await get_tree().process_frame
 	if is_instance_valid(content) and content.get_parent() == _sheet_body:
@@ -2073,6 +2106,10 @@ func _refresh_sheet() -> void:
 		await get_tree().process_frame
 		if is_instance_valid(content) and content.get_parent() == _sheet_body:
 			sc.custom_minimum_size.y = minf(content.get_combined_minimum_size().y + 12.0, most)
+			if keep > 0:
+				await get_tree().process_frame
+				if is_instance_valid(sc):
+					sc.scroll_vertical = keep
 
 
 func say(text: String) -> void:

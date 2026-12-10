@@ -92,7 +92,7 @@ func _build() -> void:
 		var face: Texture2D = UiKit.art("phone") if saved.get("mode") == "hotseat" or human == null else _portrait(human)
 		first = UiKit.menu_button(face, I18n.t("Davam et"), App.continue_game, true, I18n.t("Tur {n}", {"n": st.round}))
 		col.add_child(first)
-		col.add_child(UiKit.menu_button(UiKit.art("m_swords"), I18n.t("Kompüterə qarşı"), func(): _setup("ai")))
+		col.add_child(UiKit.menu_button(UiKit.art("l_swords"), I18n.t("Kompüterə qarşı"), func(): _setup("ai")))
 	else:
 		first = UiKit.menu_button(UiKit.art("m_swords"), I18n.t("Kompüterə qarşı"), func(): _setup("ai"), true)
 		col.add_child(first)
@@ -116,6 +116,9 @@ func _build() -> void:
 		pic.offset_top = top
 		pic.offset_bottom = top + pic_h
 	first.item_rect_changed.connect(fit)
+	# the column moves without the button moving inside it: follow the column too
+	col.item_rect_changed.connect(fit)
+	m.item_rect_changed.connect(func(): fit.call_deferred())
 
 	# the footer: a gold rule with a diamond, the three sound switches as small round icons, one line
 	v.add_child(_rule())
