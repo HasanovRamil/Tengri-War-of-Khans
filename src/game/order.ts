@@ -58,7 +58,16 @@ export function turnOrder(s: GameState): Player[] {
   return [...out.slice(offset), ...out.slice(0, offset)];
 }
 
-/** A knocked-out ruler leaves the order; the others keep their places */
+/**
+ * A knocked-out ruler leaves the order (called at the end of a round, before the round number grows).
+ * The others keep following one another as before. The list is re-anchored so that the rotation goes on
+ * from where it was: without it a shorter list would let one ruler start twice in a row, or skip another.
+ */
 export function dropFromOrder(s: GameState, id: string): void {
-  if (s.turnOrder) s.turnOrder = s.turnOrder.filter((x) => x !== id);
+  const ids = s.turnOrder;
+  if (!ids || !ids.includes(id)) return;
+  const at = s.round % ids.length; // next round's starter
+  const next = [...ids.slice(at), ...ids.slice(0, at)].filter((x) => x !== id);
+  const back = next.length ? (next.length - (s.round % next.length)) % next.length : 0;
+  s.turnOrder = [...next.slice(back), ...next.slice(0, back)];
 }

@@ -94,9 +94,11 @@ jobs:
           done
 
       - name: Upload conformance diagnostics
+        continue-on-error: true
         if: always()
         uses: actions/upload-artifact@v4
         with:
+          retention-days: 3
           name: conformance-diagnostics
           path: build/conformance/
           if-no-files-found: ignore
@@ -125,9 +127,11 @@ jobs:
           TENGRI_SERVER=http://127.0.0.1:3998 timeout 120 xvfb-run -a $GODOT --path godot --rendering-driver opengl3 res://tests/online_shots.tscn
 
       - name: Upload online flow screenshots
+        continue-on-error: true
         if: always()
         uses: actions/upload-artifact@v4
         with:
+          retention-days: 3
           name: godot-online-visual-review
           path: /tmp/godot_online/
           if-no-files-found: ignore
@@ -242,28 +246,34 @@ jobs:
 
       - uses: actions/upload-artifact@v4
         with:
+          retention-days: 3
           name: tengri-android-apk
           path: build/godot/tengri.apk
       - uses: actions/upload-artifact@v4
         if: steps.aab.outputs.built == 'true'
         with:
+          retention-days: 7
           name: tengri-android-aab
           path: build/godot/tengri.aab
       - uses: actions/upload-artifact@v4
         with:
+          retention-days: 3
           name: tengri-windows
           path: build/godot/windows
       - uses: actions/upload-artifact@v4
         with:
+          retention-days: 3
           name: tengri-macos
           path: build/godot/macos/Tengri-macOS.zip
           compression-level: 0
       - uses: actions/upload-artifact@v4
         with:
+          retention-days: 3
           name: tengri-web
           path: build/godot/web
       - uses: actions/upload-artifact@v4
         with:
+          retention-days: 3
           name: tengri-update-pack
           path: |
             build/godot/dist
@@ -292,6 +302,7 @@ jobs:
       # the game folder with the icon on Tengri.exe: what itch.io gets (the itch app installs and patches it)
       - uses: actions/upload-artifact@v4
         with:
+          retention-days: 3
           name: tengri-windows-itch
           path: build/godot/windows
       - name: Build Tengri-Setup.exe
@@ -301,6 +312,7 @@ jobs:
           Get-ChildItem build\godot\setup
       - uses: actions/upload-artifact@v4
         with:
+          retention-days: 3
           name: Tengri-Setup
           path: build/godot/setup/Tengri-Setup.exe
 

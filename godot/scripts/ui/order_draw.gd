@@ -2,7 +2,8 @@ class_name OrderDraw
 extends PanelContainer
 ## Shown once when a game starts: who plays first is drawn by lot. A number drum in the middle
 ## spins through 1…N for each ruler in turn and stops on the number they drew (state.turnDraw);
-## the number is marked next to them. At the end the list lines up by number.
+## the number is marked next to them. At the end the list lines up by number and the screen explains
+## how the order turns: this is the starting round, then A-B-C → B-C-A → C-A-B.
 ## "Ötür" skips straight to the result, "Oyuna başla" closes it.
 
 signal done
@@ -20,6 +21,7 @@ var _who: Label
 var _hint: Label
 var _list: VBoxContainer
 var _btn: Button
+var _box: VBoxContainer ## title, hint, drum / rounds, list, button
 
 
 static func make(s: Dictionary, viewer: String) -> OrderDraw:
@@ -45,6 +47,7 @@ func _ready() -> void:
 	var v := VBoxContainer.new()
 	v.add_theme_constant_override("separation", 12)
 	m.add_child(v)
+	_box = v
 	var tl := UiKit.title(I18n.t("Sıra püşklə təyin olunur"), 34)
 	tl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	v.add_child(tl)
@@ -167,9 +170,47 @@ func _finish() -> void:
 	_drum.text = "✓"
 	_drum_color(UiKit.GOLD)
 	_who.text = I18n.t("Püşk bitdi")
-	_hint.text = I18n.t("Hər kəs öz sırasını bildi. Bu sıra oyunun sonuna qədər qalır.")
+	_hint.text = I18n.t("Bu, sizin başlanğıc turunuzdur. Bundan sonra hər tur sıra dəyişir: birinci olan axıra keçir.")
+	_drum_box.visible = false
+	var rb := rounds_box(state, int(state.get("round", 1)), 3)
+	_box.add_child(rb)
+	_box.move_child(rb, _drum_box.get_index())
+	var how := UiKit.label(I18n.t("Hərəkət, hücum və zəbt bu sıra ilə baş verir. Hücum əsgərə yox, xanaya edilir: sıran çatanda orada hansı düşmən varsa, o vurulur."), 18, UiKit.DIM)
+	how.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_box.add_child(how)
+	_box.move_child(how, rb.get_index() + 1)
 	_btn.text = I18n.t("Oyuna başla")
 	_rows()
+
+
+## The order of `count` rounds from `from_round` on, one row of flags for each: 1-ci A-B-C, 2-ci B-C-A…
+static func rounds_box(s: Dictionary, from_round: int, count: int) -> VBoxContainer:
+	var v := VBoxContainer.new()
+	v.add_theme_constant_override("separation", 6)
+	for r in count:
+		var at := s.duplicate()
+		at.round = from_round + r
+		var row := PanelContainer.new()
+		row.add_theme_stylebox_override("panel", UiKit.box(UiKit.PANEL2 if r == 0 else UiKit.PANEL, 12, UiKit.GOLD if r == 0 else Color(0, 0, 0, 0)))
+		v.add_child(row)
+		var h := HBoxContainer.new()
+		h.add_theme_constant_override("separation", 4)
+		row.add_child(h)
+		var name := UiKit.label(I18n.t("Tur {n}", {"n": from_round + r}), 17, UiKit.GOLD if r == 0 else UiKit.DIM, true)
+		name.custom_minimum_size.x = 76
+		name.autowrap_mode = TextServer.AUTOWRAP_OFF
+		name.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		h.add_child(name)
+		var order := TurnOrder.turn_order(at)
+		var size := clampi(int(300.0 / maxf(1, order.size())) - 14, 18, 36)
+		for i in order.size():
+			if i > 0:
+				var to := UiKit.label("›", 17, UiKit.DIM)
+				to.autowrap_mode = TextServer.AUTOWRAP_OFF
+				to.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+				h.add_child(to)
+			h.add_child(Home._flag(order[i].civId, size))
+	return v
 
 
 func _press() -> void:

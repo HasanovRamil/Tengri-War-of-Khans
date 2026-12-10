@@ -399,7 +399,9 @@ export type CivId =
 
 export type Order =
   | { kind: 'move'; unitId: string; x: number; y: number }
-  | { kind: 'attack'; unitId: string; targetId: string }
+  /** The blow falls on a tile, not on one soldier: x, y = the tile aimed at (left out: where targetId stood
+   *  when the armies set out). Whichever enemy stands there when this ruler's turn comes is hit. */
+  | { kind: 'attack'; unitId: string; targetId: string; x?: number; y?: number }
   | { kind: 'capture'; unitId: string }
   | { kind: 'train'; cityId: string; unitType: UnitType }
   | { kind: 'trainVillager'; cityId: string }
@@ -450,6 +452,8 @@ export type GameEvent =
       /** the attacker fell earlier in this round's fight and still struck (fighting is simultaneous) */
       fallen?: boolean;
     }
+  /** an attack on a tile the enemy had already left */
+  | { kind: 'miss'; playerId: string; unitId: string; x: number; y: number }
   | { kind: 'capture'; playerId: string; cityId: string; from: string | null }
   | { kind: 'train'; playerId: string; unitId: string; cityId: string }
   | { kind: 'trainVillager'; playerId: string; cityId: string }

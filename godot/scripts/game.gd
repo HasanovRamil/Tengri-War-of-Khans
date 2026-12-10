@@ -50,7 +50,9 @@ var _rank_card: PanelContainer
 var _rank_open := false
 var _rank_press_y := 0.0  ## where a finger went down on the ranking: a drag is not a tap
 var _rail: PanelContainer
-var _rail_open := true
+var _rail_ids: Array = [] ## this round's order (ids), as the side list shows it
+var _acting := "" ## whose moves the replay shows now
+var _starter: PanelContainer ## the "who goes first" banner
 var _dip_badge: Label
 var _hint: Label
 var _sheet: PanelContainer
@@ -89,7 +91,7 @@ var _shown_over := false
 var _server_rev := -1
 var _server_rev_game_id := ""
 var _save_timer: Timer
-var _failed := {} ## unit id -> why its order of the last round was not carried out (a red "!" over it)
+var _failed := {} ## unit id -> why its order of the last round was not carried out (shown when it is tapped)
 
 
 func _ready() -> void:
@@ -133,14 +135,13 @@ func _ready() -> void:
 		ME = _humans(st)[0]
 		start(st)
 		_save()
-		# the turn order is still drawn by lot, but no draw screen is shown
+		# who starts is drawn by lot: shown once, with how the order turns every round
 		if mode == "hotseat":
-			_show_cover()
+			_show_draw("", func(): _show_cover())
 		else:
 			# the lesson: asked for ("Təlim" on the home screen) or the very first game against the computer
 			var teach: bool = p.get("tutorial", false) or not App.seen_once("first_ai_game")
-			if teach:
-				start_tutorial()
+			_show_draw(ME, start_tutorial if teach else Callable())
 		return
 	var opts := {
 		"seed": randi() % 100000000,
@@ -250,11 +251,7 @@ func order(o: Dictionary) -> bool:
 			return false
 	orders.append(o)
 	var oid: String = str(o.get("unitId", ""))
-	if _failed.has(oid):
-		# a new order for a unit marked "!" last round: the mark has done its job
-		if units.has(oid) and units[oid].has_node("FailMark"):
-			units[oid].get_node("FailMark").queue_free()
-		_failed.erase(oid)
+	_failed.erase(oid)
 	_schedule_save()
 	if mode == "online":
 		_sync_draft()
@@ -533,7 +530,9 @@ func tap_tile(c: Vector2i) -> void:
 				select_tile(c)
 			return
 		if here != null and here.owner != ME and sees(c) and Diplomacy.hostile(plan, ME, here.owner) and not sel.attacked:
-			order({"kind": "attack", "unitId": sel.id, "targetId": here.id})
+			# the blow is aimed at the tile: whoever stands there when my turn comes is hit
+			if order({"kind": "attack", "unitId": sel.id, "targetId": here.id, "x": c.x, "y": c.y}) and not App.seen_once("tile_attack"):
+				say(I18n.t("Hücum xanaya edilir: sıran çatanda orada hansı düşmən varsa, o vurulur."))
 			return
 		# Tapping an adjacent empty shore tile while a loaded ship is selected disembarks the first soldier
 		if here == null and Rules.is_naval(sel.type) and sel.get("cargo", []).size() > 0:
@@ -603,6 +602,7 @@ func end_turn() -> void:
 	if mode != "online":
 		_save()
 	if mode == "online":
+		_show_starter()
 		_send_orders()
 		return
 	# one phone: the next person plans the same round before it is played
@@ -619,6 +619,7 @@ func end_turn() -> void:
 	busy = true
 	select_tile(Vector2i(-1, -1))
 	close_screen()
+	_show_starter()
 	say(I18n.t("Rəqiblər düşünür…"))
 	_refresh_hud()
 	for p in state.players:
@@ -795,6 +796,12 @@ func _replay_step() -> void:
 				_replay_phase_events.clear()
 				continue
 
+			_acting = ""
+			for x in phase_moves + _replay_phase_events.map(func(it): return it.event):
+				if str(x.get("playerId", "")) != "":
+					_acting = x.playerId
+					break
+			_refresh_rail()
 			var phase_vis := Rules.visible_tiles(phase_end, ME)
 			var start_vis := Rules.visible_tiles(phase_start, ME)
 			for tile_id in start_vis:
@@ -809,7 +816,7 @@ func _replay_step() -> void:
 				plan = phase_end
 				_sync_units(phase_end, phase_vis)
 				_animate_events(visible_moves, phase_start)
-				say(I18n.t("Hərəkət"))
+				say("%s: %s" % [I18n.t("Sən") if _acting == ME else I18n.civ_short(Rules.player(phase_end, _acting).civId), I18n.t("Hərəkət")])
 				_replay_t = STEP
 				return
 			if not _replay_phase_events.is_empty():
@@ -890,6 +897,9 @@ func _finish_replay() -> void:
 	_replay_phase_events.clear()
 	_replay_idx = 0
 	_replay_final = {}
+	_acting = ""
+	if is_instance_valid(_starter):
+		_starter.queue_free()
 	_skip.visible = false
 	busy = false
 	if mode == "online":
@@ -908,11 +918,8 @@ func _finish_replay() -> void:
 		_game_over()
 
 
-## After the round: which of my orders were not carried out, and a red "!" over those units
+## After the round: which of my orders were not carried out (tapping such a soldier says why; no marks on the map)
 func _show_failed_orders() -> void:
-	for id in _failed:
-		if units.has(id) and units[id].has_node("FailMark"):
-			units[id].get_node("FailMark").queue_free()
 	_failed = {}
 	var fails: Array = []
 	for e in state.get("lastEvents", []):
@@ -925,22 +932,11 @@ func _show_failed_orders() -> void:
 		if id == "" or not units.has(id) or _failed.has(id):
 			continue
 		_failed[id] = I18n.t(e.text, e.get("params", {}))
-		var mark := Label.new()
-		mark.name = "FailMark"
-		mark.text = "!"
-		mark.add_theme_font_override("font", UiKit.font("Commissioner_700Bold"))
-		mark.add_theme_font_size_override("font_size", 24)
-		mark.add_theme_constant_override("outline_size", 7)
-		mark.add_theme_color_override("font_outline_color", Color("3b1a16"))
-		mark.add_theme_color_override("font_color", Color("ff5a4e"))
-		mark.position = Vector2(9, -66)
-		mark.z_index = 6
-		units[id].add_child(mark)
 	var first := I18n.t(fails[0].text, fails[0].get("params", {}))
 	if fails.size() == 1:
 		say(I18n.t("1 əmr icra olunmadı: {why}", {"why": first}))
 	else:
-		say(I18n.t("{n} əmr icra olunmadı. Qırmızı \"!\" olan əsgərə toxun, səbəbini görərsən.", {"n": fails.size()}))
+		say(I18n.t("{n} əmr icra olunmadı. Əsgərə toxun, səbəbini görərsən.", {"n": fails.size()}))
 
 
 ## Walk the units of these move events (start excluded); s = the state before the moves
@@ -971,6 +967,8 @@ func _event_line(ev: Array, s := {}) -> String:
 		match e.kind:
 			"attack":
 				return I18n.t("{p}: hücum – {d} zərər", {"p": who, "d": e.damage}) + (" · " + I18n.t("düşmən həlak oldu") if e.killed else "")
+			"miss":
+				return I18n.t("{p}: zərbə boş xanaya düşdü", {"p": who})
 			"capture":
 				return I18n.t("{p} {c} şəhərini tutdu", {"p": who, "c": s.cities[e.cityId].name})
 			"train":
@@ -1012,6 +1010,8 @@ func _round_summary() -> String:
 		var w = state.get("winner")
 		var name := I18n.player_name(Rules.player(state, w)) if w != null else "—"
 		return I18n.t("Oyun bitdi: {p} qalib gəldi", {"p": name})
+	if _rail_ids.size() > 1:
+		return I18n.t("Tur {n} · birinci: {p}", {"n": state.round, "p": _starter_name()})
 	return I18n.t("Tur {n}", {"n": state.round})
 
 
@@ -1073,6 +1073,8 @@ func _open_turn_order() -> void:
 	var close_b := UiKit.button("✕", func(): overlay.queue_free(), "second")
 	close_b.custom_minimum_size = Vector2(44, 44)
 	head.add_child(close_b)
+	v.add_child(OrderDraw.rounds_box(plan, int(plan.round), 3))
+	v.add_child(UiKit.label(I18n.t("Hər tur sıra bir addım dəyişir: birinci olan axıra keçir. Hərəkət, hücum və zəbt bu sıra ilə baş verir."), 15, UiKit.DIM))
 	var order_ids: Array = []
 	for pl in TurnOrder.turn_order(plan):
 		order_ids.append(pl.id)
@@ -1094,6 +1096,7 @@ func _open_turn_order() -> void:
 		row.modulate.a = 1.0 if pl.alive else 0.55
 		var p_lbl := UiKit.label("%d." % place if pl.alive else "-", 16, UiKit.GOLD, true)
 		p_lbl.custom_minimum_size.x = 26
+		p_lbl.autowrap_mode = TextServer.AUTOWRAP_OFF
 		row.add_child(p_lbl)
 		var dot := ColorRect.new()
 		dot.color = Color(pl.color)
@@ -1103,9 +1106,13 @@ func _open_turn_order() -> void:
 		var nm_text := I18n.civ_short(pl.civId) + (" · " + I18n.t("Sən") if pl.id == ME else "")
 		var nm := UiKit.label(nm_text, 16, UiKit.GOLD if pl.id == ME else UiKit.TEXT, true)
 		nm.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		nm.autowrap_mode = TextServer.AUTOWRAP_OFF
+		nm.clip_text = true
 		row.add_child(nm)
 		var st_text := ("☠️ " + I18n.t("məğlub")) if not pl.alive else (("🤖 " + I18n.t("bot idarə edir")) if pl.get("controlledBy") == "bot" else (I18n.t("üsyanda") if int(pl.get("rebellion", 0)) > 0 else I18n.t("oynayır")))
-		row.add_child(UiKit.label(I18n.player_name(pl) + " · " + st_text, 14, UiKit.DIM))
+		var st := UiKit.label(st_text, 14, UiKit.DIM)
+		st.autowrap_mode = TextServer.AUTOWRAP_OFF
+		row.add_child(st)
 		lv.add_child(row)
 
 
@@ -1433,10 +1440,19 @@ func _hud() -> void:
 	_rank_card.set_anchors_and_offsets_preset(Control.PRESET_TOP_RIGHT, Control.PRESET_MODE_MINSIZE, 12)
 	_rank_card.grow_horizontal = Control.GROW_DIRECTION_BEGIN
 	_rank_card.offset_right = -84
-	# Kohne sag sira karti silindi (gizli saxlanilir ki testler qirilmasin)
-	_rail = PanelContainer.new()
+	# under the logo: this round's order ("Sıran")
+	_rail = _glass_card()
+	var rail_sb: StyleBoxFlat = _rail.get_theme_stylebox("panel")
+	rail_sb.content_margin_left = 8
+	rail_sb.content_margin_right = 8
 	_rail.visible = false
+	_rail.mouse_filter = Control.MOUSE_FILTER_STOP
+	_rail.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	_rail.gui_input.connect(func(e):
+		if e is InputEventMouseButton and e.button_index == MOUSE_BUTTON_LEFT and not e.pressed:
+			_open_turn_order())
 	over.add_child(_rail)
+	_rail.position = Vector2(10, 10 + 118 + 8)
 
 
 ## A picture from the phone's icon set, `size` pixels square
@@ -1913,56 +1929,109 @@ func _refresh_cards() -> void:
 		# every row is shown; the list scrolls only when it would run past the map's free space
 		var rank_max_h := maxf(240.0, get_viewport_rect().size.y - 560.0)
 		sc.custom_minimum_size = Vector2(236, minf(list_v.get_combined_minimum_size().y + 4.0, rank_max_h))
-	var order_ids: Array = []
-	for pl in TurnOrder.turn_order(plan):
-		order_ids.append(pl.id)
-	var live := order_ids.filter(func(id): return Rules.player(plan, id).alive)
-	_rail.visible = false
-	return
+	_refresh_rail()
+
+
+## "Sıran" under the logo: who acts 1st, 2nd, 3rd… this round. The first one is gold; while the round is
+## played back the ruler acting now has a frame. A tap opens the full list with the next rounds.
+func _refresh_rail() -> void:
+	if _rail == null or plan.is_empty():
+		return
+	if _replay_final.is_empty():
+		# during the replay the list stays the one of the round being shown
+		_rail_ids = []
+		for pl in TurnOrder.turn_order(plan):
+			_rail_ids.append(pl.id)
+	_rail.visible = _rail_ids.size() > 1 and not state.get("over", false)
 	UiKit.clear(_rail)
-	var trv := VBoxContainer.new()
-	trv.add_theme_constant_override("separation", 4)
-	trv.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_rail.add_child(trv)
-	var hdr := RichTextLabel.new()
-	hdr.bbcode_enabled = true
-	hdr.fit_content = true
-	hdr.autowrap_mode = TextServer.AUTOWRAP_OFF
-	hdr.scroll_active = false
-	hdr.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	hdr.add_theme_font_override("normal_font", UiKit.font("Commissioner_700Bold"))
-	hdr.add_theme_font_size_override("normal_font_size", 15)
-	hdr.add_theme_color_override("default_color", UiKit.DIM)
-	hdr.text = "%s [color=#e9b949][font_size=17]%s[/font_size][/color]/%d %s" % [I18n.t("Sıran"), str(live.find(ME) + 1) if live.has(ME) else "-", live.size(), "▾" if _rail_open else "▸"]
-	trv.add_child(hdr)
-	_rail.custom_minimum_size.x = 200 if _rail_open else 0
-	if _rail_open:
-		var place_i := 0
-		for oid in order_ids:
-			var opl: Dictionary = Rules.player(plan, oid)
-			if opl.alive:
-				place_i += 1
-			var oh := HBoxContainer.new()
-			oh.add_theme_constant_override("separation", 6)
-			oh.mouse_filter = Control.MOUSE_FILTER_IGNORE
-			oh.modulate.a = 1.0 if opl.alive else 0.5
-			var opl_lbl := UiKit.label("%d." % place_i if opl.alive else "-", 13, UiKit.GOLD if opl.id == ME else UiKit.DIM, true)
-			opl_lbl.custom_minimum_size.x = 20
-			opl_lbl.autowrap_mode = TextServer.AUTOWRAP_OFF
-			opl_lbl.mouse_filter = Control.MOUSE_FILTER_IGNORE
-			oh.add_child(opl_lbl)
-			var odot := ColorRect.new()
-			odot.color = Color(opl.color)
-			odot.custom_minimum_size = Vector2(9, 9)
-			odot.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-			odot.mouse_filter = Control.MOUSE_FILTER_IGNORE
-			oh.add_child(odot)
-			var onm_text := I18n.civ_short(opl.civId) + (" · " + I18n.t("Sən") if opl.id == ME else "") + ("" if opl.alive else " ☠️")
-			var onm := UiKit.label(onm_text, 13, UiKit.GOLD if opl.id == ME else UiKit.TEXT, opl.id == ME)
-			onm.autowrap_mode = TextServer.AUTOWRAP_OFF
-			onm.mouse_filter = Control.MOUSE_FILTER_IGNORE
-			oh.add_child(onm)
-			trv.add_child(oh)
+	var v := VBoxContainer.new()
+	v.add_theme_constant_override("separation", 3)
+	v.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_rail.add_child(v)
+	var mine := _rail_ids.find(ME)
+	v.add_child(_rail_label("%s: %s/%d" % [I18n.t("Sıran"), str(mine + 1) if mine >= 0 else "-", _rail_ids.size()], 15, UiKit.DIM, true))
+	var hidden := 0
+	for i in _rail_ids.size():
+		var id: String = _rail_ids[i]
+		# a long list: the first ones, the one acting now and me; the rest opens with a tap
+		if _rail_ids.size() > 8 and i >= 6 and id != ME and id != _acting:
+			hidden += 1
+			continue
+		var pl := Rules.player(plan, id)
+		var row := PanelContainer.new()
+		row.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		var sb := UiKit.box(UiKit.GOLD if i == 0 else Color(0, 0, 0, 0), 9, Color.WHITE if id == _acting else Color(0, 0, 0, 0))
+		sb.set_border_width_all(2 if id == _acting else 0)
+		sb.content_margin_left = 6
+		sb.content_margin_right = 8
+		sb.content_margin_top = 2
+		sb.content_margin_bottom = 2
+		row.add_theme_stylebox_override("panel", sb)
+		v.add_child(row)
+		var h := HBoxContainer.new()
+		h.add_theme_constant_override("separation", 6)
+		h.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		row.add_child(h)
+		var ink: Color = UiKit.ON_GOLD if i == 0 else (UiKit.GOLD if id == ME else UiKit.TEXT)
+		h.add_child(_rail_label("%d." % (i + 1), 15, ink, true))
+		var flag := Home._flag(pl.civId, 22)
+		flag.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		h.add_child(flag)
+		h.add_child(_rail_label(I18n.t("Sən") if id == ME else I18n.civ_short(pl.civId), 15, ink, i == 0 or id == ME))
+	if hidden > 0:
+		v.add_child(_rail_label("+%d" % hidden, 14, UiKit.DIM))
+	_rail.reset_size()
+
+
+func _rail_label(text: String, size: int, color: Color, bold := false) -> Label:
+	var l := UiKit.label(text, size, color, bold)
+	l.autowrap_mode = TextServer.AUTOWRAP_OFF
+	l.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	return l
+
+
+func _starter_name() -> String:
+	if _rail_ids.is_empty():
+		return ""
+	return I18n.t("Sən") if _rail_ids[0] == ME and mode != "hotseat" else I18n.civ_short(Rules.player(plan, _rail_ids[0]).civId)
+
+
+## "Turu bitir" was pressed: a short banner says who goes first in this round
+func _show_starter() -> void:
+	_refresh_rail()
+	if _rail_ids.size() < 2:
+		return
+	if is_instance_valid(_starter):
+		_starter.queue_free()
+	_starter = PanelContainer.new()
+	var sb := UiKit.box(Color(UiKit.PANEL, 0.96), 20, UiKit.GOLD)
+	sb.set_border_width_all(2)
+	sb.content_margin_left = 26
+	sb.content_margin_right = 26
+	sb.content_margin_top = 14
+	sb.content_margin_bottom = 14
+	_starter.add_theme_stylebox_override("panel", sb)
+	_starter.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var h := HBoxContainer.new()
+	h.add_theme_constant_override("separation", 14)
+	h.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_starter.add_child(h)
+	var flag := Home._flag(Rules.player(plan, _rail_ids[0]).civId, 54)
+	flag.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	h.add_child(flag)
+	var v := VBoxContainer.new()
+	v.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	h.add_child(v)
+	v.add_child(_rail_label(I18n.t("Tur {n} · birinci başlayır", {"n": int(plan.round)}), 17, UiKit.DIM))
+	v.add_child(_rail_label(_starter_name(), 26, UiKit.GOLD, true))
+	_ui.add_child(_starter)
+	_starter.set_anchors_and_offsets_preset(Control.PRESET_CENTER, Control.PRESET_MODE_MINSIZE)
+	_starter.grow_horizontal = Control.GROW_DIRECTION_BOTH
+	_starter.grow_vertical = Control.GROW_DIRECTION_BOTH
+	var tw := _starter.create_tween()
+	tw.tween_interval(1.6)
+	tw.tween_property(_starter, "modulate:a", 0.0, 0.35)
+	tw.tween_callback(_starter.queue_free)
 
 
 func _card_line(icon: String, n: int, cap: int) -> Control:
@@ -2124,6 +2193,9 @@ func load_online() -> void:
 			_wait = null
 		start(view)
 		say(_round_summary())
+		# the opening draw: once per online game, in its first round
+		if int(view.round) == 1 and not view.over and view.get("turnDraw") != null and not App.seen_once("lot_" + game_id):
+			_show_draw(ME)
 		if view.over and not _shown_over:
 			_shown_over = true
 			_game_over()
