@@ -1953,7 +1953,7 @@ func _refresh_rail() -> void:
 	var mine := _rail_ids.find(ME)
 	var icon := _rail_label("☷", 17, UiKit.GOLD, true)
 	h.add_child(icon)
-	var label := _rail_label("%s %s/%d" % [I18n.t("Sıra"), str(mine + 1) if mine >= 0 else "-", _rail_ids.size()], 14, UiKit.TEXT, true)
+	var label := _rail_label("%s %s/%d" % [I18n.t("Sıran"), str(mine + 1) if mine >= 0 else "-", _rail_ids.size()], 14, UiKit.TEXT, true)
 	h.add_child(label)
 	var arrow := _rail_label("⌄", 16, UiKit.DIM, true)
 	h.add_child(arrow)
