@@ -414,6 +414,12 @@ func _refresh() -> void:
 
 
 func _sync_units(s: Dictionary, vis := _vis) -> void:
+	# Only units with no order in this planning round get the subtle gold idle outline.
+	var ordered_ids := {}
+	for o in orders:
+		var ordered_id := str(o.get("unitId", ""))
+		if ordered_id != "":
+			ordered_ids[ordered_id] = true
 	for id in units.keys():
 		if not s.units.has(id):
 			units[id].queue_free()
@@ -436,6 +442,7 @@ func _sync_units(s: Dictionary, vis := _vis) -> void:
 				v.tile = at
 				v.position = _stand(s, at)
 		v.visible = u.owner == ME or vis.has(at.y * int(s.width) + at.x)
+		v.set_waiting_for_order(u.owner == ME and not ordered_ids.has(id))
 		_hp_label(v, u, Rules.unit_stats(s, u).hp)
 
 

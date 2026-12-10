@@ -22,6 +22,7 @@ var map: GameMap2D
 var hp := 1
 var max_hp := 1
 var cargo := 0
+var waiting_for_order := false
 
 var _path: Array[Vector2] = []
 var _from := Vector2.ZERO
@@ -93,6 +94,14 @@ func is_walking() -> bool:
 	return not _path.is_empty()
 
 
+## A very thin gold outline marks only our own units that have no order this round.
+func set_waiting_for_order(value: bool) -> void:
+	if waiting_for_order == value:
+		return
+	waiting_for_order = value
+	queue_redraw()
+
+
 ## Walk along these tiles (the start tile excluded)
 func walk(tiles: Array[Vector2i]) -> void:
 	_path.clear()
@@ -160,6 +169,14 @@ func _draw_soldier_art(tex: Texture2D) -> void:
 
 
 func _draw() -> void:
+	if waiting_for_order:
+		# Keep it outside the existing green team ring: subtle, static and readable on mobile.
+		var idle_ring := PackedVector2Array()
+		for i in 32:
+			var a := TAU * i / 32.0
+			idle_ring.append(Vector2(cos(a) * 19.0, 7.0 + sin(a) * 9.5))
+		idle_ring.append(idle_ring[0])
+		draw_polyline(idle_ring, Color(0.91, 0.72, 0.31, 0.78), 1.0, true)
 	if str(unit_type) == "king":
 		var _ktex := _load_3d_king(str(civ), int(get_meta("ruler", 2)))
 		if _ktex != null:
