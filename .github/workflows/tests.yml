@@ -21,11 +21,11 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           ref: ${{ github.head_ref || github.ref }}
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v5
         with:
           node-version: 22
           cache: npm
@@ -58,16 +58,6 @@ jobs:
         run: |
           npx tsx scripts/conformance.ts
           git diff --quiet -- godot/tests/conformance || echo "::notice::Conformance fixture was regenerated and will be committed below."
-
-      - name: Export regenerated conformance fixture for review
-        continue-on-error: true
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          retention-days: 3
-          name: regenerated-conformance-fixture
-          path: godot/tests/conformance/games.json
-          if-no-files-found: error
 
       - name: Commit regenerated conformance fixture
         if: always()
@@ -122,9 +112,10 @@ jobs:
           SOAK_ROUNDS=10 timeout 600 xvfb-run -a $GODOT --path godot --rendering-driver opengl3 res://tests/soak_play.tscn
 
       - name: Upload Godot visual review screenshots
+        # only when something failed: the artifact storage of a private repository is small
         continue-on-error: true
-        if: always()
-        uses: actions/upload-artifact@v4
+        if: failure()
+        uses: actions/upload-artifact@v6
         with:
           retention-days: 3
           name: godot-visual-review
