@@ -212,7 +212,8 @@ func _draw() -> void:
 	else:
 		art = soldier_art(civ, unit_type, int(get_meta("ruler", 2)) + 1)
 		if art != null:
-			draw_texture_rect(art, Rect2(Vector2(-SOLDIER_ART_H * 0.5, 12.0 - SOLDIER_ART_H), Vector2(SOLDIER_ART_H, SOLDIER_ART_H)), false)
+			# Anchor the bottom of the painted sprite closer to the foot light; transparent padding in the art made soldiers look airborne.
+			draw_texture_rect(art, Rect2(Vector2(-SOLDIER_ART_H * 0.5, 20.0 - SOLDIER_ART_H), Vector2(SOLDIER_ART_H, SOLDIER_ART_H)), false)
 	if art == null:
 		MapArt.unit(self, unit_type, civ, Vector2.ZERO, color)
 		# the king's portrait badge under him (only when the nation has a portrait)
