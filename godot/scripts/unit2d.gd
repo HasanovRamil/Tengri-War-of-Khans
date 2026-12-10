@@ -144,13 +144,14 @@ func _draw_king_art(tex: Texture2D) -> void:
 	var h := KING_ART_H
 	var w := h * float(tex.get_width()) / float(tex.get_height())
 	var ring := PackedVector2Array()
+	var team_color := Color("e8b94f") if waiting_for_order else color
 	for i in 24:
 		var a := TAU * i / 24.0
 		ring.append(Vector2(cos(a) * 17.0, 7.0 + sin(a) * 8.0))
-	draw_colored_polygon(ring, Color(color.r, color.g, color.b, 0.55))
+	draw_colored_polygon(ring, Color(team_color.r, team_color.g, team_color.b, 0.68))
 	var edge := ring.duplicate()
 	edge.append(ring[0])
-	draw_polyline(edge, Color(color.r, color.g, color.b, 0.95), 1.5, true)
+	draw_polyline(edge, Color(team_color.r, team_color.g, team_color.b, 1.0), 1.5, true)
 	draw_texture_rect(tex, Rect2(Vector2(-w * 0.5, 8.0 - h), Vector2(w, h)), false)
 
 
@@ -159,29 +160,24 @@ func _draw_king_art(tex: Texture2D) -> void:
 func _draw_soldier_art(tex: Texture2D) -> void:
 	var s := SOLDIER_ART_H
 	var ring := PackedVector2Array()
+	var team_color := Color("e8b94f") if waiting_for_order else color
 	for i in 24:
 		var a := TAU * i / 24.0
 		ring.append(Vector2(cos(a) * 16.0, 7.0 + sin(a) * 7.0))
-	draw_colored_polygon(ring, Color(color.r, color.g, color.b, 0.55))
+	draw_colored_polygon(ring, Color(team_color.r, team_color.g, team_color.b, 0.68))
 	var edge := ring.duplicate()
 	edge.append(ring[0])
-	draw_polyline(edge, Color(color.r, color.g, color.b, 0.95), 1.5, true)
+	draw_polyline(edge, Color(team_color.r, team_color.g, team_color.b, 1.0), 1.5, true)
 	draw_texture_rect(tex, Rect2(Vector2(-s * 0.5, 12.0 - s), Vector2(s, s)), false)
 
 
 func _draw() -> void:
-	if waiting_for_order:
-		# Keep it outside the existing green team ring: subtle, static and readable on mobile.
-		var idle_ring := PackedVector2Array()
-		for i in 32:
-			var a := TAU * i / 32.0
-			idle_ring.append(Vector2(cos(a) * 19.0, 7.0 + sin(a) * 9.5))
-		idle_ring.append(idle_ring[0])
-		draw_polyline(idle_ring, Color(0.91, 0.72, 0.31, 0.78), 1.0, true)
 	if str(unit_type) == "king":
 		var _ktex := _load_3d_king(str(civ), int(get_meta("ruler", 2)))
 		if _ktex != null:
 			draw_texture_rect(_ktex, Rect2(Vector2(-30.0, -58.0), Vector2(60.0, 60.0)), false)
+			if waiting_for_order:
+				_draw_idle_team_ring()
 			return
 	var art: Texture2D = king_art(civ) if unit_type == "king" else null
 	var soldier: Texture2D = null
@@ -194,6 +190,8 @@ func _draw() -> void:
 		_draw_king_art(art)
 	else:
 		MapArt.unit(self, unit_type, civ, Vector2.ZERO, color)
+		if waiting_for_order:
+			_draw_idle_team_ring()
 		# the king's portrait badge under him (only when the nation has a portrait)
 		if unit_type == "king":
 			var pic := MapArt.portrait(civ)
@@ -220,6 +218,17 @@ func _draw() -> void:
 		draw_set_transform(Vector2.ZERO)
 	if art == null:
 		_draw_unit_flag(str(unit_type), str(civ), color)
+
+## Recolour the existing foot marker; do not add a second, larger outline.
+func _draw_idle_team_ring() -> void:
+	var ring := PackedVector2Array()
+	for i in 24:
+		var a := TAU * i / 24.0
+		ring.append(Vector2(cos(a) * 16.0, 7.0 + sin(a) * 7.0))
+	draw_colored_polygon(ring, Color("e8b94f", 0.78))
+	ring.append(ring[0])
+	draw_polyline(ring, Color("f5d47a", 1.0), 1.4, true)
+
 
 func _round_rect(r: Rect2, radius: float, col: Color) -> void:
 	var b := StyleBoxFlat.new()
