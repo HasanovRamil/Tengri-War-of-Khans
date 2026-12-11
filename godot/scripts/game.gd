@@ -1249,7 +1249,7 @@ func _hud() -> void:
 			_res_chips[k] = resource_pill
 			# Resource value and income remain live labels; only their presentation changes.
 			h.mouse_filter = Control.MOUSE_FILTER_PASS
-			h.custom_minimum_size = Vector2(104, 32)
+			h.custom_minimum_size.x = 104
 			h.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 			h.add_child(_icon_rect(k, 18))
 			var val := UiKit.label("", 20, UiKit.TEXT, true)
