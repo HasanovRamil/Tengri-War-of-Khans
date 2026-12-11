@@ -71,7 +71,8 @@ var _next_badge: Label
 var _idle_badge: Label
 var _wide := false ## landscape window: classic strategy layout (top bar, bottom strip with mini map)
 var _wide_dock: Panel ## bottom command dock; grows when a tile's construction options are open
-var _pop_labels := {} ## wide screens: "villager"/"swords"/"ship" -> [chip, RichTextLabel] in the top bar
+var _pop_labels := {} ## compact top-right army / ship counts
+var _wide_villager_label: Label ## villagers stay in the top resource bar
 var _res_chips := {} ## resource -> its chip in the top bar (for the tooltip)
 var _minimap: MiniMap
 var _wide_unit_strip: HBoxContainer
@@ -1255,14 +1256,18 @@ func _hud() -> void:
 		val.autowrap_mode = TextServer.AUTOWRAP_OFF
 		cv.add_child(val)
 		_res_labels[k] = [val, inc]
+	if _wide:
+		var villagers := HBoxContainer.new()
+		villagers.add_theme_constant_override("separation", 5)
+		villagers.add_child(_icon_rect("villager", 22))
+		_wide_villager_label = UiKit.label("0/0", 16, UiKit.TEXT, true)
+		_wide_villager_label.autowrap_mode = TextServer.AUTOWRAP_OFF
+		villagers.add_child(_wide_villager_label)
+		villagers.tooltip_text = I18n.t("Kəndlilərin sayı")
+		chips.add_child(villagers)
 	chips.add_child(_bar_sep())
 	if _wide:
-		# population next to the resources, as in classic strategy games: villagers (idle ones in
-		# gold), soldiers and ships against their limits
 		for k in ["villager", "swords", "ship"]:
-			# Wide layouts show these in the compact floating population card, not in the resource row.
-			if _wide:
-				continue
 			var h := HBoxContainer.new()
 			h.add_theme_constant_override("separation", 5)
 			h.mouse_filter = Control.MOUSE_FILTER_PASS
@@ -1503,7 +1508,7 @@ func _hud() -> void:
 		dock_row.size_flags_vertical = Control.SIZE_EXPAND_FILL
 		dock_row.add_theme_constant_override("separation", 8)
 		command_dock.add_child(dock_row)
-		# Left: compact army / population panel, like the unit strip in the reference.
+		# Left: recruitable units only. No army-information panel or duplicate population stats.
 		var army_panel := PanelContainer.new()
 		army_panel.custom_minimum_size.x = 350
 		army_panel.size_flags_horizontal = Control.SIZE_FILL
@@ -1513,23 +1518,6 @@ func _hud() -> void:
 		army_info.add_theme_constant_override("separation", 4)
 		army_panel.add_child(army_info)
 		army_info.add_child(UiKit.title(I18n.t("ƏSGƏR HAZIRLA"), 19))
-		# Population and force counts live in the same dock as recruitment, not over the map.
-		var force_stats := HBoxContainer.new()
-		force_stats.name = "WideForceStats"
-		force_stats.add_theme_constant_override("separation", 8)
-		for stat in ["villager", "swords", "ship"]:
-			var stat_cell := HBoxContainer.new()
-			stat_cell.add_theme_constant_override("separation", 3)
-			stat_cell.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-			stat_cell.add_child(_icon_rect(stat, 16))
-			var stat_value := UiKit.label("0", 12, UiKit.TEXT, true)
-			stat_value.name = "WideStat_" + stat
-			stat_value.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-			stat_value.autowrap_mode = TextServer.AUTOWRAP_OFF
-			stat_value.clip_text = true
-			stat_cell.add_child(stat_value)
-			force_stats.add_child(stat_cell)
-		army_info.add_child(force_stats)
 		_wide_unit_strip = HBoxContainer.new()
 		_wide_unit_strip.add_theme_constant_override("separation", 5)
 		_wide_unit_strip.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -1541,37 +1529,20 @@ func _hud() -> void:
 		army_info.add_child(unit_scroll)
 		unit_scroll.add_child(_wide_unit_strip)
 
-		# Center: selected tile / city / unit details get the largest share of the dock.
-		var selection_panel := PanelContainer.new()
-		selection_panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		selection_panel.size_flags_stretch_ratio = 1.8
-		selection_panel.add_theme_stylebox_override("panel", UiKit.box(Color("0b1d2b"), 9, UiKit.GOLD_DEEP))
-		dock_row.add_child(selection_panel)
+		# Keep the selection sheet available only when a tile needs an action; the idle dock
+		# has no permanent village / soldier information panel.
 		if content_host.get_parent() != null:
 			content_host.get_parent().remove_child(content_host)
+		var selection_panel := PanelContainer.new()
+		selection_panel.name = "WideTransientSelection"
+		selection_panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		selection_panel.size_flags_stretch_ratio = 1.0
+		selection_panel.add_theme_stylebox_override("panel", StyleBoxEmpty.new())
+		dock_row.add_child(selection_panel)
 		selection_panel.add_child(content_host)
 		content_host.size_flags_vertical = Control.SIZE_EXPAND_FILL
 		content_host.add_theme_constant_override("separation", 2)
-		# The ruler portrait and identity anchor the centre panel, as in the supplied reference.
-		var leader := Rules.player(state, ME)
-		var leader_row := HBoxContainer.new()
-		leader_row.add_theme_constant_override("separation", 10)
-		leader_row.custom_minimum_size.y = 58
-		content_host.add_child(leader_row)
-		var ruler_face := TextureRect.new()
-		ruler_face.texture = MapArt.portrait(String(leader.civId))
-		ruler_face.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-		ruler_face.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
-		ruler_face.custom_minimum_size = Vector2(54, 54)
-		leader_row.add_child(ruler_face)
-		var leader_text := VBoxContainer.new()
-		leader_text.add_theme_constant_override("separation", 0)
-		leader_text.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		leader_row.add_child(leader_text)
-		leader_text.add_child(UiKit.title(I18n.civ_name(String(leader.civId)), 21))
-		var ruler_sub := UiKit.label(I18n.t("Hökmdar · Tur {n}", {"n": int(state.round)}), 13, UiKit.DIM)
-		leader_text.add_child(ruler_sub)
-		# Right: research, diplomacy, undo and end-turn controls.
+		# Right: diplomacy, research and end-turn controls.
 		action_host.custom_minimum_size.x = 410
 		action_host.size_flags_horizontal = Control.SIZE_FILL
 		action_host.size_flags_vertical = Control.SIZE_EXPAND_FILL
@@ -1635,26 +1606,17 @@ func _hud() -> void:
 		# bottom right: a grid of command buttons (each explains itself under the pointer) and the
 		# gold end-turn plate
 		row.add_theme_constant_override("separation", 8)
-		var grid_c := GridContainer.new()
-		grid_c.columns = 3
-		grid_c.add_theme_constant_override("h_separation", 6)
-		grid_c.add_theme_constant_override("v_separation", 6)
-		row.add_child(grid_c)
 		_btn_tech = _cmd_btn("b_book", I18n.t("Araşdırma"), func(): open_screen("research"), I18n.t("Araşdırmalar: yeni binalar, əsgərlər və güclər"))
 		_btn_dip = _cmd_btn("b_scroll", I18n.t("Diplomatiya"), func(): open_screen("diplomacy"), I18n.t("Sülh, ittifaq, ticarət və müharibə"))
-		_btn_army = _cmd_btn("swords", I18n.t("Ordu"), func(): open_screen("army"), I18n.t("Ordu məlumatı"))
-		_btn_next = _cmd_btn("g-next", I18n.t("Növbəti"), next_ready_unit, I18n.t("Hələ yerimədiyi növbəti əsgərə keç (Tab)"))
-		_btn_idle = _cmd_btn("villager", I18n.t("Boş kəndli"), next_free_workplace, I18n.t("Kəndli gözləyən binaya keç"))
-		_btn_undo = _cmd_btn("g-undo", I18n.t("Geri"), undo, I18n.t("Son əmri geri al"))
-		for c in [_btn_tech, _btn_dip, _btn_army, _btn_next, _btn_idle, _btn_undo]:
-			c.custom_minimum_size = Vector2(58, 62)
-			c.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-			grid_c.add_child(c)
-		_next_badge = _count_badge(_btn_next, UiKit.TURQ)
-		_idle_badge = _count_badge(_btn_idle, UiKit.GOLD_DEEP)
+		_btn_undo = Button.new() # undo remains available by shortcut, but is not part of this dock
+		_btn_undo.visible = false
 		_btn_end = _end_btn(I18n.t("Turu bitir"), end_turn)
 		_btn_end.tooltip_text = I18n.t("Əmrləri təsdiqlə və turu bitir")
 		_btn_end.custom_minimum_size = Vector2(150, 70)
+		_btn_tech.custom_minimum_size = Vector2(58, 62)
+		_btn_dip.custom_minimum_size = Vector2(58, 62)
+		row.add_child(_btn_tech)
+		row.add_child(_btn_dip)
 		row.add_child(_btn_end)
 	else:
 		_btn_tech = _ring_btn("b_book", I18n.t("Araşdırma"), func(): open_screen("research"))
@@ -1796,27 +1758,10 @@ func _refresh_wide() -> void:
 	var names := {"food": I18n.t("Ət"), "wood": I18n.t("Taxta"), "stone": I18n.t("Daş"), "gold": I18n.t("Qızıl")}
 	for k in _res_chips:
 		_res_chips[k].tooltip_text = I18n.t("{r}: {n} · hər tur +{i}", {"r": names[k], "n": int(p.resources[k]), "i": int(inc[k])})
-	var ready := _ready_units().size()
-	var free := Rules.free_villagers(plan, ME)
-	var waiting := _free_workplaces().size()
-	_next_badge.text = str(ready)
-	_next_badge.visible = ready > 0 and not busy
-	_idle_badge.text = str(free)
-	_idle_badge.visible = free > 0 and waiting > 0 and not busy
-	_btn_next.disabled = busy or ready == 0
-	_btn_idle.disabled = busy or free == 0 or waiting == 0
-	_btn_army.disabled = busy
 	_btn_tech.disabled = busy
 	_btn_dip.disabled = busy
-	for b in [_btn_next, _btn_idle, _btn_army, _btn_tech, _btn_dip]:
+	for b in [_btn_tech, _btn_dip]:
 		_act_text(b, b.find_child("Text", true, false).text)
-	var parts := PackedStringArray()
-	if ready > 0:
-		parts.append(I18n.t("[b]{n}[/b] əsgər hələ yeriməyib", {"n": ready}))
-	if free > 0:
-		parts.append(I18n.t("[b]{n}[/b] boş kəndli", {"n": free}))
-	if _todo != null:
-		_todo.text = ("[color=#e9b949]•[/color] " + "   [color=#e9b949]•[/color] ".join(parts)) if parts.size() else "[color=#57a85a]✓[/color] " + I18n.t("Bu tur üçün hər şey hazırdır")
 	_refresh_wide_unit_strip()
 	if _minimap != null:
 		_minimap.queue_redraw()
@@ -2340,23 +2285,9 @@ func _refresh_hud() -> void:
 	var p := Rules.player(plan, ME)
 	var inc := Rules.player_income(plan, p)
 	var r: Dictionary = p.resources
-	if _wide:
-		var wide_villagers := _ui.find_child("WideStat_villager", true, false) as Label
-		var wide_soldiers := _ui.find_child("WideStat_swords", true, false) as Label
-		var wide_ships := _ui.find_child("WideStat_ship", true, false) as Label
-		if wide_villagers != null:
-			wide_villagers.text = "%d/%d · %d %s" % [int(p.villagers), Rules.villager_cap(plan, ME), Rules.free_villagers(plan, ME), I18n.t("boş")]
-			wide_villagers.tooltip_text = I18n.t("Kəndlilər: işləyən və boş kəndlilər")
-		if wide_soldiers != null:
-			wide_soldiers.text = "%d/%d" % [Rules.army_count(plan, ME), Rules.army_cap(plan, ME)]
-			wide_soldiers.tooltip_text = I18n.t("Əsgərlər / ordu tutumu")
-		if wide_ships != null:
-			var ship_count := 0
-			for unit in Rules.units_of(plan, ME):
-				if Rules.is_naval(unit.type):
-					ship_count += 1
-			wide_ships.text = str(ship_count)
-			wide_ships.tooltip_text = I18n.t("Gəmilərin sayı")
+	if _wide and _wide_villager_label != null:
+		_wide_villager_label.text = "%d/%d" % [int(p.villagers), Rules.villager_cap(plan, ME)]
+		_wide_villager_label.tooltip_text = I18n.t("Kəndlilər: {n} · boş: {f}", {"n": int(p.villagers), "f": Rules.free_villagers(plan, ME)})
 	for k in _res_labels:
 		_res_labels[k][0].text = str(int(r[k]))
 		_res_labels[k][1].text = "+%d" % int(inc[k])
@@ -2406,9 +2337,6 @@ func _refresh_cards() -> void:
 	if _pop_card == null or plan.is_empty():
 		return
 	var p := Rules.player(plan, ME)
-	var vil: int = int(p.villagers)
-	var free := Rules.free_villagers(plan, ME)
-	var cap := Rules.villager_cap(plan, ME)
 	var army := Rules.army_count(plan, ME)
 	var acap := Rules.army_cap(plan, ME)
 	var ships := 0
@@ -2426,9 +2354,6 @@ func _refresh_cards() -> void:
 		if t.get("owner") == ME and b != null and b.type == "port":
 			ports += 1
 	if not _pop_labels.is_empty():
-		var fs := ("  [color=#e9b949][font_size=15]" + I18n.t("{n} boş", {"n": free}) + "[/font_size][/color]") if free > 0 else ""
-		_pop_labels.villager[1].text = "%d[color=#a3a8c6][font_size=15]/%d[/font_size][/color]%s" % [vil, cap, fs]
-		_pop_labels.villager[0].tooltip_text = I18n.t("Kəndlilər: {w} işləyir · {f} boş", {"w": vil - free, "f": free})
 		_pop_labels.swords[1].text = "%d[color=#a3a8c6][font_size=15]/%d[/font_size][/color]" % [army, acap]
 		_pop_labels.swords[0].tooltip_text = I18n.t("Ordu: {n} / {c}", {"n": army, "c": acap})
 		_pop_labels.ship[1].text = "%d[color=#a3a8c6][font_size=15]/%d[/font_size][/color]" % [ships, scap]
@@ -2439,25 +2364,8 @@ func _refresh_cards() -> void:
 	v.add_theme_constant_override("separation", 4)
 	v.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_pop_card.add_child(v)
-	v.add_child(_card_line("villager", vil, cap))
-	v.add_child(_card_bar(vil, cap))
-	# idle villagers stand out in gold: they are the ones to put to work
-	var idle := RichTextLabel.new()
-	idle.bbcode_enabled = true
-	idle.fit_content = true
-	idle.autowrap_mode = TextServer.AUTOWRAP_OFF
-	idle.scroll_active = false
-	idle.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	idle.add_theme_font_override("normal_font", UiKit.font("Commissioner_500Medium"))
-	idle.add_theme_font_override("bold_font", UiKit.font("Commissioner_700Bold"))
-	idle.add_theme_font_size_override("normal_font_size", 14)
-	idle.add_theme_color_override("default_color", UiKit.DIM)
-	var fs := "[color=#e9b949][b]%d[/b][/color]" % free if free > 0 else str(free)
-	idle.text = I18n.t("{w} işləyir · {f} boş", {"w": vil - free, "f": fs})
-	v.add_child(idle)
+	# The top-right card is reserved for military capacity; villagers stay in the top bar.
 	v.add_child(_card_line("swords", army, acap))
-	# Keep the top-right population card compact: villagers, soldiers and ship count.
-	# Army details remain available from the dedicated army screen, not this HUD card.
 	v.add_child(_card_line("ship", ships, scap))
 	# ranking: everyone's place and score; rivals not met yet stay unnamed
 	var rows := []
