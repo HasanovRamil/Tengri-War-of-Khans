@@ -1106,7 +1106,8 @@
     "Gəmilər: {n} / {c}": "Ships: {n} / {c}",
     "ƏSGƏR HAZIRLA": "RECRUIT UNITS",
     "Hökmdar · Tur {n}": "Ruler · Turn {n}",
-    "Əsgər hazırlamaq üçün şəhər seç": "Select a city to recruit units"
+    "Əsgər hazırlamaq üçün şəhər seç": "Select a city to recruit units",
+    "Tikinti": "Construction"
   },
   "data": {
     "civs": {
