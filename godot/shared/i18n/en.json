@@ -1117,7 +1117,9 @@
     "Komandan / seçili vahid": "Commander / selected unit",
     "Şəhər / xana": "City / tile",
     "Xanların müharibəsi": "War of Khans",
-    "Atış məsafəsi": "Range"
+    "Atış məsafəsi": "Range",
+    "Boş işçiləri olan iş yerinə keç": "Go to a workplace waiting for workers",
+    "Son əmri ləğv et": "Undo the last order"
   },
   "data": {
     "civs": {
