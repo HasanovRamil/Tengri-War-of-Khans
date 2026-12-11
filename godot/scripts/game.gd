@@ -260,7 +260,7 @@ func order(o: Dictionary) -> bool:
 		_sync_draft()
 	for e in ev:
 		Sfx.event(e, plan)
-		say(_event_line(ev))
+		say(_event_line([e]))
 	if o.kind == "move":
 		var foe = Rules.unit_at(state, int(o.x), int(o.y))
 		if foe != null and foe.owner != ME and Diplomacy.hostile(state, ME, foe.owner):
