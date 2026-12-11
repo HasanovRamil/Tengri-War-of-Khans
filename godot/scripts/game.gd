@@ -1207,7 +1207,7 @@ func _hud() -> void:
 		top.custom_minimum_size.y = 50
 	var tb := UiKit.hud_panel(0) if _wide else UiKit.box(Color("081725"), 0)
 	tb.border_width_bottom = 1 if _wide else 0
-	tb.content_margin_left = 108 if _wide else 12
+	tb.content_margin_left = 208 if _wide else 12
 	tb.content_margin_right = 12
 	tb.content_margin_top = 4 if _wide else 8
 	tb.content_margin_bottom = 0
@@ -1230,6 +1230,7 @@ func _hud() -> void:
 		h.add_theme_constant_override("separation", 5)
 		if _wide:
 			var resource_pill := PanelContainer.new()
+			resource_pill.name = "ResourcePill_" + k
 			resource_pill.custom_minimum_size = Vector2(104, 34)
 			resource_pill.add_theme_stylebox_override("panel", UiKit.hud_pill())
 			resource_pill.mouse_filter = Control.MOUSE_FILTER_PASS
@@ -1264,7 +1265,15 @@ func _hud() -> void:
 		cv.add_child(val)
 		_res_labels[k] = [val, inc]
 	if _wide:
+		# Keep the four resources grouped in the open centre of the bar.
+		# The flexible spacer separates them from the right-side status cluster.
+		var right_spacer := Control.new()
+		right_spacer.name = "ResourceGroupSpacer"
+		right_spacer.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		right_spacer.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		chips.add_child(right_spacer)
 		chips.add_child(_bar_sep())
+		# Idle workers belong beside the turn / score / rank controls, not beside resources.
 		var villagers := Button.new()
 		villagers.name = "IdleWorkersPill"
 		villagers.custom_minimum_size = Vector2(148, 34)
@@ -1286,14 +1295,11 @@ func _hud() -> void:
 		villagers.add_child(worker_row)
 		villagers.pressed.connect(next_free_workplace)
 		chips.add_child(villagers)
-		var right_spacer := Control.new()
-		right_spacer.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		right_spacer.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		chips.add_child(right_spacer)
 	chips.add_child(_bar_sep())
 
 	# the round and the goal (score limit or conquest)
 	var meta := VBoxContainer.new()
+	meta.name = "RoundMeta"
 	meta.add_theme_constant_override("separation", -2)
 	meta.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	chips.add_child(meta)
@@ -1687,27 +1693,43 @@ func _hud() -> void:
 	# top left: the small logo; top right: the gear (sound, back to the menu) and, lower, zoom and centre
 	# (wide screens: no logo over the map, and the gear lives in the top bar)
 	if wide_layout:
-		var logo_frame := PanelContainer.new()
-		logo_frame.name = "FloatingFactionLogo"
-		logo_frame.custom_minimum_size = Vector2(76, 76)
-		var logo_style := UiKit.hud_panel(2)
-		logo_style.bg_color = Color("081725")
-		logo_style.set_corner_radius_all(38)
-		logo_style.set_border_width_all(2)
-		logo_style.set_content_margin_all(2)
-		logo_style.shadow_color = Color(0, 0, 0, 0.75)
-		logo_style.shadow_size = 12
-		logo_frame.add_theme_stylebox_override("panel", logo_style)
-		logo_frame.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		over.add_child(logo_frame)
-		logo_frame.position = Vector2(12, -22)
+		# Desktop brand lockup is integrated into the top bar, like the reference HUD.
+		var brand := PanelContainer.new()
+		brand.name = "WideBrandLockup"
+		brand.position = Vector2.ZERO
+		brand.custom_minimum_size = Vector2(204, 50)
+		var brand_style := UiKit.hud_panel(0)
+		brand_style.bg_color = Color("081725")
+		brand_style.border_width_right = 1
+		brand_style.border_color = Color("#b8943a")
+		brand_style.set_content_margin_all(5)
+		brand.add_theme_stylebox_override("panel", brand_style)
+		brand.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		_ui.add_child(brand)
+		var brand_row := HBoxContainer.new()
+		brand_row.add_theme_constant_override("separation", 7)
+		brand_row.alignment = BoxContainer.ALIGNMENT_CENTER
+		brand_row.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		brand.add_child(brand_row)
 		var wide_logo := TextureRect.new()
 		wide_logo.texture = UiKit.art("logo")
 		wide_logo.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		wide_logo.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-		wide_logo.custom_minimum_size = Vector2(68, 68)
+		wide_logo.custom_minimum_size = Vector2(40, 40)
 		wide_logo.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		logo_frame.add_child(wide_logo)
+		brand_row.add_child(wide_logo)
+		var brand_text := VBoxContainer.new()
+		brand_text.alignment = BoxContainer.ALIGNMENT_CENTER
+		brand_text.add_theme_constant_override("separation", -3)
+		brand_text.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		brand_row.add_child(brand_text)
+		var brand_title := UiKit.label("TENGRI", 20, Color("#f5d98a"), true)
+		brand_title.add_theme_font_override("font", UiKit.font("Alegreya_800ExtraBold"))
+		brand_title.autowrap_mode = TextServer.AUTOWRAP_OFF
+		brand_text.add_child(brand_title)
+		var brand_subtitle := UiKit.label("WAR OF KHANS", 10, Color("#d5c39b"), true)
+		brand_subtitle.autowrap_mode = TextServer.AUTOWRAP_OFF
+		brand_text.add_child(brand_subtitle)
 	if not wide_layout:
 		var logo := TextureRect.new()
 		logo.texture = UiKit.art("logo")
