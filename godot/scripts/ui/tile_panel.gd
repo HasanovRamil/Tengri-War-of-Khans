@@ -216,8 +216,10 @@ static func _unit(g, box: VBoxContainer, u: Dictionary) -> void:
 	hp_fill.set_content_margin_all(0)
 	hp_bar.add_theme_stylebox_override("fill", hp_fill)
 	col.add_child(hp_bar)
-	var stats_h := HBoxContainer.new()
-	stats_h.add_theme_constant_override("separation", 10)
+	# wraps onto a second line in the narrow side column of wide screens
+	var stats_h := HFlowContainer.new()
+	stats_h.add_theme_constant_override("h_separation", 10)
+	stats_h.add_theme_constant_override("v_separation", 2)
 	col.add_child(stats_h)
 	for pair in [
 		["heart", "%d/%d" % [u.hp, st.hp]],

@@ -1184,12 +1184,12 @@ func _hud() -> void:
 	var tb := UiKit.box(Color("0f1430"), 0)
 	tb.content_margin_left = 12
 	tb.content_margin_right = 12
-	tb.content_margin_top = 8
+	tb.content_margin_top = 4 if _wide else 8
 	tb.content_margin_bottom = 0
 	top.add_theme_stylebox_override("panel", tb)
 	_ui.add_child(top)
 	var tv := VBoxContainer.new()
-	tv.add_theme_constant_override("separation", 6)
+	tv.add_theme_constant_override("separation", 2 if _wide else 6)
 	top.add_child(tv)
 	var chips := HBoxContainer.new()
 	chips.add_theme_constant_override("separation", 6)
@@ -1204,9 +1204,9 @@ func _hud() -> void:
 		if _wide:
 			# value and income side by side, close together; a pointer resting on it explains it
 			h.mouse_filter = Control.MOUSE_FILTER_PASS
-			h.custom_minimum_size.x = 112
-			h.add_child(_art_rect("r_" + k, 34))
-			var val := UiKit.label("", 22, UiKit.TEXT, true)
+			h.custom_minimum_size.x = 104
+			h.add_child(_art_rect("r_" + k, 28))
+			var val := UiKit.label("", 20, UiKit.TEXT, true)
 			val.autowrap_mode = TextServer.AUTOWRAP_OFF
 			val.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 			h.add_child(val)
@@ -1238,7 +1238,7 @@ func _hud() -> void:
 			h.add_theme_constant_override("separation", 5)
 			h.mouse_filter = Control.MOUSE_FILTER_PASS
 			chips.add_child(h)
-			h.add_child(_icon_rect(k, 28))
+			h.add_child(_icon_rect(k, 24))
 			var t := RichTextLabel.new()
 			t.bbcode_enabled = true
 			t.fit_content = true
@@ -1247,7 +1247,7 @@ func _hud() -> void:
 			t.mouse_filter = Control.MOUSE_FILTER_IGNORE
 			t.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 			t.add_theme_font_override("normal_font", UiKit.font("Commissioner_700Bold"))
-			t.add_theme_font_size_override("normal_font_size", 20)
+			t.add_theme_font_size_override("normal_font_size", 18)
 			t.add_theme_color_override("default_color", UiKit.TEXT)
 			h.add_child(t)
 			_pop_labels[k] = [h, t]
@@ -1286,10 +1286,12 @@ func _hud() -> void:
 	chips.add_child(_bar_sep())
 	# the ranking badge: your place in a gold ring; tap for the list
 	_btn_rank = _rank_chip()
+	if _wide:
+		_btn_rank.custom_minimum_size = Vector2(60, 46)
 	chips.add_child(_btn_rank)
 	if _wide:
 		# the gear sits in the bar, so nothing but the zoom floats over the map's top right
-		var gear_bar := UiKit.picture_button("gear", _open_menu, Vector2(52, 52))
+		var gear_bar := UiKit.picture_button("gear", _open_menu, Vector2(42, 42))
 		gear_bar.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		gear_bar.tooltip_text = I18n.t("Ayarlar")
 		chips.add_child(gear_bar)
@@ -1305,7 +1307,7 @@ func _hud() -> void:
 	band.texture = UiKit.art("rune_band")
 	band.stretch_mode = TextureRect.STRETCH_TILE
 	band.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	band.custom_minimum_size.y = 20
+	band.custom_minimum_size.y = 12 if _wide else 20
 	band.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	tv.add_child(band)
 	top.resized.connect(func():
@@ -1343,11 +1345,12 @@ func _hud() -> void:
 			n.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 		_toast.autowrap_mode = TextServer.AUTOWRAP_OFF
 	var dock := PanelContainer.new()
+	var side_w := clampf(get_viewport_rect().size.x * 0.25, 300.0, 360.0)
 	if wide_layout:
 		dock.add_theme_stylebox_override("panel", StyleBoxEmpty.new())
-		# the two panels float a little above the edges, as in the mock-up
+		# messages float over the map, left of the side column
 		bottom.offset_left = 12
-		bottom.offset_right = -12
+		bottom.offset_right = -side_w - 18.0
 		bottom.offset_bottom = -12
 	else:
 		var dk := UiKit.box(Color("0f1430"), 0)
@@ -1362,7 +1365,8 @@ func _hud() -> void:
 		dk.content_margin_top = 16
 		dk.content_margin_bottom = 12
 		dock.add_theme_stylebox_override("panel", dk)
-	bottom.add_child(dock)
+	if not wide_layout:
+		bottom.add_child(dock)
 	if not wide_layout:
 		# The original full-width gold frame is retained for phone portrait.
 		dock.draw.connect(func():
@@ -1378,53 +1382,57 @@ func _hud() -> void:
 	var content_host: VBoxContainer
 	var action_host: Control
 	if wide_layout:
-		dv = HBoxContainer.new()
-		dv.add_theme_constant_override("separation", 12)
-		dock.add_child(dv)
+		# one column down the right edge, under the top bar: the map keeps the whole height
+		dv = VBoxContainer.new()
+		dv.add_theme_constant_override("separation", 6)
+		dv.set_anchors_preset(Control.PRESET_RIGHT_WIDE)
+		dv.offset_left = -side_w - 6.0
+		dv.offset_right = -6
+		dv.offset_bottom = -6
+		_ui.add_child(dv)
+		top.resized.connect(func(): dv.offset_top = top.size.y + 6.0)
 		# bottom left: the mini map of the whole land; a click moves the camera there
 		var mm_panel := PanelContainer.new()
-		var mm_style := UiKit.box(Color(0.059, 0.078, 0.188, 0.96), 18, UiKit.GOLD)
+		var mm_style := UiKit.box(Color(0.059, 0.078, 0.188, 0.96), 14, UiKit.GOLD)
 		mm_style.set_border_width_all(2)
-		mm_style.set_content_margin_all(8)
+		mm_style.set_content_margin_all(6)
 		mm_style.shadow_color = Color(0, 0, 0, 0.45)
 		mm_style.shadow_size = 10
 		mm_panel.add_theme_stylebox_override("panel", mm_style)
 		dv.add_child(mm_panel)
 		_minimap = MiniMap.new()
-		_minimap.custom_minimum_size = Vector2(236, 142)
+		_minimap.custom_minimum_size = Vector2(side_w - 12.0, roundf((side_w - 12.0) * 0.5))
 		_minimap.tooltip_text = I18n.t("Bütün xəritə: kliklə, kamera ora getsin")
 		_minimap.setup(self)
 		mm_panel.add_child(_minimap)
 		var info_panel := PanelContainer.new()
-		var info_style := UiKit.box(Color(0.059, 0.078, 0.188, 0.96), 24, UiKit.GOLD)
+		var info_style := UiKit.box(Color(0.059, 0.078, 0.188, 0.96), 14, UiKit.GOLD)
 		info_style.set_border_width_all(2)
-		info_style.content_margin_left = 18
-		info_style.content_margin_right = 18
+		info_style.content_margin_left = 10
+		info_style.content_margin_right = 10
 		info_style.content_margin_top = 10
 		info_style.content_margin_bottom = 10
 		info_style.shadow_color = Color(0, 0, 0, 0.45)
 		info_style.shadow_size = 10
 		info_panel.add_theme_stylebox_override("panel", info_style)
-		info_panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		info_panel.size_flags_vertical = Control.SIZE_EXPAND_FILL
+		info_panel.clip_contents = true
 		dv.add_child(info_panel)
 		content_host = VBoxContainer.new()
 		content_host.add_theme_constant_override("separation", 3)
 		info_panel.add_child(content_host)
 		var actions_panel := PanelContainer.new()
-		var actions_style := UiKit.box(Color(0.059, 0.078, 0.188, 0.96), 24, UiKit.GOLD)
+		var actions_style := UiKit.box(Color(0.059, 0.078, 0.188, 0.96), 14, UiKit.GOLD)
 		actions_style.set_border_width_all(2)
 		actions_style.shadow_color = Color(0, 0, 0, 0.45)
 		actions_style.shadow_size = 10
-		actions_style.content_margin_left = 10
-		actions_style.content_margin_right = 10
-		actions_style.content_margin_top = 4
-		actions_style.content_margin_bottom = 4
+		actions_style.content_margin_left = 8
+		actions_style.content_margin_right = 8
+		actions_style.content_margin_top = 8
+		actions_style.content_margin_bottom = 8
 		actions_panel.add_theme_stylebox_override("panel", actions_style)
 		# a tall city sheet must not stretch the round buttons and "Turu bitir" apart
 		actions_panel.size_flags_vertical = Control.SIZE_SHRINK_END
-		if wide_layout:
-			# one even strip: the three panels share the height of the tallest
-			actions_panel.size_flags_vertical = Control.SIZE_FILL
 		dv.add_child(actions_panel)
 		action_host = actions_panel
 	else:
@@ -1435,6 +1443,8 @@ func _hud() -> void:
 		action_host = dv
 	_hint = UiKit.label(I18n.t("Vahidə və ya şəhərə kliklə. Xəritəni siçanla sürüşdür.") if Layout.is_pc() else I18n.t("Vahidə və ya şəhərə toxun. Xəritəni barmaqla sürüşdür."), 17, UiKit.DIM)
 	content_host.add_child(_hint)
+	# wide screens: the line of what is still open this round says more than the general hint
+	_hint.visible = not wide_layout
 	if wide_layout:
 		# with nothing chosen, the panel says what is still open this round
 		_todo = RichTextLabel.new()
@@ -1453,29 +1463,36 @@ func _hud() -> void:
 	_sheet.visible = false
 	_sheet.mouse_filter = Control.MOUSE_FILTER_STOP
 	_sheet.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	if wide_layout:
+		# the selection fills the column's middle and scrolls inside it
+		content_host.size_flags_vertical = Control.SIZE_EXPAND_FILL
+		_sheet.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	content_host.add_child(_sheet)
 	var sc := ScrollContainer.new()
 	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	_sheet.add_child(sc)
+	if wide_layout:
+		sc.size_flags_vertical = Control.SIZE_EXPAND_FILL
+		# the column keeps its width: what is too wide wraps (or is cut), never pushes it off screen
+		sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_SHOW_NEVER
 	_sheet_body = MarginContainer.new()
 	_sheet_body.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_sheet_body.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
 	sc.add_child(_sheet_body)
 
 	# ---- actions: research, diplomacy, undo and the gold end-turn button ----
-	var row := HBoxContainer.new()
+	var row: BoxContainer = VBoxContainer.new() if wide_layout else HBoxContainer.new()
 	row.alignment = BoxContainer.ALIGNMENT_END if wide_layout else BoxContainer.ALIGNMENT_CENTER
 	row.add_theme_constant_override("separation", 4)
 	action_host.add_child(row)
 	if wide_layout:
 		# bottom right: a grid of command buttons (each explains itself under the pointer) and the
 		# gold end-turn plate
-		row.add_theme_constant_override("separation", 10)
+		row.add_theme_constant_override("separation", 8)
 		var grid_c := GridContainer.new()
 		grid_c.columns = 3
 		grid_c.add_theme_constant_override("h_separation", 6)
 		grid_c.add_theme_constant_override("v_separation", 6)
-		grid_c.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		row.add_child(grid_c)
 		_btn_tech = _cmd_btn("b_book", I18n.t("Araşdırma"), func(): open_screen("research"), I18n.t("Araşdırmalar: yeni binalar, əsgərlər və güclər"))
 		_btn_dip = _cmd_btn("b_scroll", I18n.t("Diplomatiya"), func(): open_screen("diplomacy"), I18n.t("Sülh, ittifaq, ticarət və müharibə"))
@@ -1484,11 +1501,14 @@ func _hud() -> void:
 		_btn_idle = _cmd_btn("villager", I18n.t("Boş kəndli"), next_free_workplace, I18n.t("Kəndli gözləyən binaya keç"))
 		_btn_undo = _cmd_btn("g-undo", I18n.t("Geri"), undo, I18n.t("Son əmri geri al"))
 		for c in [_btn_tech, _btn_dip, _btn_army, _btn_next, _btn_idle, _btn_undo]:
+			c.custom_minimum_size = Vector2(floorf((side_w - 28.0) / 3.0), 62)
+			c.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 			grid_c.add_child(c)
 		_next_badge = _count_badge(_btn_next, UiKit.TURQ)
 		_idle_badge = _count_badge(_btn_idle, UiKit.GOLD_DEEP)
 		_btn_end = _end_btn(I18n.t("Turu bitir"), end_turn)
 		_btn_end.tooltip_text = I18n.t("Əmrləri təsdiqlə və turu bitir")
+		_btn_end.custom_minimum_size = Vector2(side_w - 16.0, 70)
 		row.add_child(_btn_end)
 	else:
 		_btn_tech = _ring_btn("b_book", I18n.t("Araşdırma"), func(): open_screen("research"))
@@ -1545,6 +1565,7 @@ func _hud() -> void:
 	pill.stretch_mode = TextureRect.STRETCH_SCALE
 	pill.custom_minimum_size = Vector2(58, 118)
 	zoom.add_child(pill)
+	pill.visible = not wide_layout
 	var halves := VBoxContainer.new()
 	halves.set_anchors_preset(Control.PRESET_FULL_RECT)
 	halves.add_theme_constant_override("separation", 0)
@@ -1563,6 +1584,9 @@ func _hud() -> void:
 	zoom.add_child(UiKit.picture_button("center", _center_view, Vector2(58, 64)))
 	zoom.set_anchors_and_offsets_preset(Control.PRESET_TOP_RIGHT, Control.PRESET_MODE_MINSIZE, 12)
 	zoom.grow_horizontal = Control.GROW_DIRECTION_BEGIN
+	if wide_layout:
+		zoom.offset_right = -side_w - 18.0
+		zoom.offset_left = zoom.offset_right - zoom.get_combined_minimum_size().x
 	zoom.offset_top = 12 if wide_layout else 12 + 62 + 12
 	zoom.offset_bottom = zoom.offset_top + zoom.get_combined_minimum_size().y
 	# at the bottom right just above the dock: villagers (with how many stand idle), soldiers and
@@ -1598,7 +1622,7 @@ func _hud() -> void:
 	over.add_child(_rank_card)
 	_rank_card.set_anchors_and_offsets_preset(Control.PRESET_TOP_RIGHT, Control.PRESET_MODE_MINSIZE, 12)
 	_rank_card.grow_horizontal = Control.GROW_DIRECTION_BEGIN
-	_rank_card.offset_right = -12 if wide_layout else -84
+	_rank_card.offset_right = -side_w - 18.0 if wide_layout else -84
 	# under the logo: this round's order ("Sıran")
 	_rail = _glass_card()
 	var rail_sb: StyleBoxFlat = _rail.get_theme_stylebox("panel")
@@ -1733,10 +1757,10 @@ func _cmd_btn(icon: String, text: String, cb: Callable, tip: String) -> Button:
 	v.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	b.add_child(v)
 	var pic := UiKit.art(icon)
-	var ic: TextureRect = _icon_rect(icon, 30, UiKit.TEXT if icon.begins_with("g-") else Color.WHITE) if pic == null else _art_rect(icon, 36)
+	var ic: TextureRect = _icon_rect(icon, 26, UiKit.TEXT if icon.begins_with("g-") else Color.WHITE) if pic == null else _art_rect(icon, 30)
 	ic.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	v.add_child(ic)
-	var l := UiKit.label(text, 14, UiKit.TEXT, true)
+	var l := UiKit.label(text, 13, UiKit.TEXT, true)
 	l.name = "Text"
 	l.autowrap_mode = TextServer.AUTOWRAP_OFF
 	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -2379,7 +2403,7 @@ func _refresh_sheet() -> void:
 	UiKit.clear(_sheet_body)
 	if busy or not map.grid.in_bounds(selected_tile):
 		_sheet.visible = false
-		_hint.visible = not busy
+		_hint.visible = not busy and not _wide
 		if _todo != null:
 			_todo.visible = not busy
 		return
@@ -2395,6 +2419,12 @@ func _refresh_sheet() -> void:
 	var wide := vp.x > vp.y
 	# The map stays the main surface, but a city's cards must fit without scrolling a tiny strip
 	# (128 px on a PC showed one row of orders at a time). Short sheets stay short.
+	if _wide:
+		# the column's middle panel gives the sheet its height; it scrolls inside
+		if selected_tile != _sheet_tile:
+			sc.scroll_vertical = 0
+		_sheet_tile = selected_tile
+		return
 	var most := minf(vp.y * 0.36, 380.0) if wide else vp.y * 0.46
 	# an order given from a long list must not throw the list back to its top
 	var keep := sc.scroll_vertical if selected_tile == _sheet_tile else 0
