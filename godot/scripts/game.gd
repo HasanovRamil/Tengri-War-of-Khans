@@ -2279,6 +2279,19 @@ func _play_online_replay(rp: Dictionary, view: Dictionary) -> void:
 	_start_replay(view, frames)
 
 
+func withdraw_trade_offer(offer_id: String) -> void:
+	if mode != "online" or game_id == "" or busy:
+		return
+	busy = true
+	var r: Dictionary = await Net.call_api("POST", "/api/games/%s/offers/withdraw" % game_id, {"offerId": offer_id})
+	busy = false
+	if r.ok:
+		say(I18n.t("Təklif geri götürüldü"))
+	else:
+		say(r.error)
+	load_online()
+
+
 func _sync_draft() -> void:
 	if mode != "online" or game_id == "" or net.submitted or _bot_me() or state.is_empty():
 		return
