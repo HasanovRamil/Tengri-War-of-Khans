@@ -1036,7 +1036,14 @@
     "E-poçtuna göndərdiyimiz 6 rəqəmli kodu yaz.": "E-postana gönderdiğimiz 6 haneli kodu yaz.",
     "Hesabının e-poçtunu yaz, şifrəni yeniləmək üçün kod göndərək.": "Hesabının e-postasını yaz, şifreni yenilemek için kod gönderelim.",
     "E-poçtuna gələn kodu və yeni şifrəni yaz.": "E-postana gelen kodu ve yeni şifreni yaz.",
-    "{n} / {all} hökmdar": "{n} / {all} hükümdar"
+    "{n} / {all} hökmdar": "{n} / {all} hükümdar",
+    "Təklif geri götürüldü": "Teklif geri çekildi",
+    "Göndərdiyim gözləyən təkliflər": "Bekleyen tekliflerim",
+    "Verilən": "Verilen",
+    "İstənilən": "İstenen",
+    "Təklifi geri götür": "Teklifi geri çek",
+    "Ölkələrin münasibətləri": "Ülkelerin ilişkileri",
+    "Bu kateqoriyada ölkə yoxdur": "Bu kategoride ülke yok"
   },
   "data": {
     "civs": {
