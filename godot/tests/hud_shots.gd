@@ -51,7 +51,7 @@ func _ready() -> void:
 	var resource_spacer := top_items.find_child("ResourceGroupSpacer", false, false)
 	var round_meta := top_items.find_child("RoundMeta", false, false)
 	var idle_pill := top_items.find_child("IdleWorkersPill", false, false)
-	if last_resource == null or resource_spacer == null or round_meta == null or idle_pill == null or idle_pill.get_index() <= last_resource.get_index() or idle_pill.get_index() >= resource_spacer.get_index() or idle_pill.get_index() >= round_meta.get_index():
+	if last_resource == null or resource_spacer == null or round_meta == null or idle_pill == null or idle_pill.get_index() != last_resource.get_index() + 2 or not (top_items.get_child(last_resource.get_index() + 1) is VSeparator) or idle_pill.get_index() >= resource_spacer.get_index() or idle_pill.get_index() >= round_meta.get_index():
 		_die("HUD_FAILED: idle workers must sit immediately after the four resources, before the spacer and round score")
 		return
 	if g._ui.find_child("WideCommanderPanel", true, false) == null or g._ui.find_child("WideCityPanel", true, false) == null:
@@ -117,7 +117,7 @@ func _ready() -> void:
 			_die("HUD_FAILED: a bottom-right command button is missing")
 			return
 	var context_panel := g._ui.find_child("WideContextPanel", true, false) as Control
-	if context_panel == null or context_panel.get_parent() != dock.find_child("HBoxContainer", false, false) or g._ui.find_child("WideTransientSelection", true, false) != null:
+	if context_panel == null or context_panel.get_parent() != dock.find_child("WideDockRow", false, false) or g._ui.find_child("WideTransientSelection", true, false) != null:
 		_die("HUD_FAILED: contextual tile panel must be embedded in the bottom dock, not floating over the map")
 		return
 	g.select_tile(Vector2i(-1, -1))
@@ -153,11 +153,19 @@ func _ready() -> void:
 		if g.selected_id == "":
 			_die("HUD_FAILED: keyboard soldier navigation selected no soldier")
 			return
-		if not g._wide_commander_panel.visible or g._wide_city_panel.visible or g._ui.find_child("WideRecruitPanel", true, false).visible:
-			_die("HUD_FAILED: outside-city unit selection must show only the commander module and unit actions")
-			return
-		await _shot("4_unit")
 		var first: String = g.selected_id
+		var outside_unit: Dictionary = {}
+		for candidate in Rules.units_of(g.plan, "p0"):
+			if Rules.city_at(g.plan, int(candidate.x), int(candidate.y)) == null:
+				outside_unit = candidate
+				break
+		if not outside_unit.is_empty():
+			g.select_tile(Vector2i(int(outside_unit.x), int(outside_unit.y)))
+			await _frames(5)
+			if not g._wide_commander_panel.visible or g._wide_city_panel.visible or g._ui.find_child("WideRecruitPanel", true, false).visible or not context_panel.visible:
+				_die("HUD_FAILED: outside-city unit selection must show only the commander module and unit actions")
+				return
+			await _shot("4_unit")
 		var ev := InputEventKey.new()
 		ev.keycode = KEY_TAB
 		ev.pressed = true
