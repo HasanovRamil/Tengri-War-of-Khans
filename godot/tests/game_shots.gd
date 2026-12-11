@@ -18,6 +18,19 @@ func _ready() -> void:
 	g = load("res://scenes/game.tscn").instantiate()
 	add_child(g)
 	await _frames(20)
+	if wide:
+		var dock := g._ui.get_node_or_null("WideCommandDock") as Control
+		if dock == null:
+			_die("WIDE_DOCK_LAYOUT_FAILED: command dock is missing")
+			return
+		var dock_rect := dock.get_global_rect()
+		var viewport_height := get_viewport_rect().size.y
+		if dock_rect.size.y > 180.0 or dock_rect.position.y < viewport_height - 185.0:
+			_die("WIDE_DOCK_LAYOUT_FAILED: dock covers map; rect=%s viewport=%s" % [dock_rect, get_viewport_rect()])
+			return
+		if get_viewport().get_camera_2d() != g.rig or g.map._visible_tile_bounds().size.x <= 0:
+			_die("WIDE_MAP_NOT_VISIBLE: map camera or visible tile bounds are missing")
+			return
 	await _shot("1_start")
 	# the opening draw and what it explains
 	g._show_draw("p0")
