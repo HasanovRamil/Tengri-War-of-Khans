@@ -1036,7 +1036,14 @@
     "E-poçtuna göndərdiyimiz 6 rəqəmli kodu yaz.": "Enter the 6-digit code we sent to your e-mail.",
     "Hesabının e-poçtunu yaz, şifrəni yeniləmək üçün kod göndərək.": "Enter your account e-mail and we will send a code to reset your password.",
     "E-poçtuna gələn kodu və yeni şifrəni yaz.": "Enter the code from your e-mail and a new password.",
-    "{n} / {all} hökmdar": "{n} / {all} rulers"
+    "{n} / {all} hökmdar": "{n} / {all} rulers",
+    "Təklif geri götürüldü": "Offer withdrawn",
+    "Göndərdiyim gözləyən təkliflər": "My pending offers",
+    "Verilən": "Offered",
+    "İstənilən": "Requested",
+    "Təklifi geri götür": "Withdraw offer",
+    "Ölkələrin münasibətləri": "Country relations",
+    "Bu kateqoriyada ölkə yoxdur": "No countries in this category"
   },
   "data": {
     "civs": {
