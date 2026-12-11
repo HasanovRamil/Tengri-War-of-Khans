@@ -54,27 +54,27 @@ static func _building_icon_name(bt: String) -> String:
 
 ## Crisp button with full-color PNG action icon + text + full-color PNG resource cost chips
 ## `have`: the player's resources – a cost they cannot pay is shown in red
-static func _action_btn(icon_name: String, label_text: String, cost: Dictionary, cb: Callable, kind := "second", enabled := true, have := {}) -> Button:
+static func _action_btn(icon_name: String, label_text: String, cost: Dictionary, cb: Callable, kind := "second", enabled := true, have := {}, compact := false) -> Button:
 	var b := UiKit.button("", cb, kind, enabled)
-	b.custom_minimum_size = Vector2(0, 52)
+	b.custom_minimum_size = Vector2(0, 46 if compact else 52)
 	var m := MarginContainer.new()
 	m.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	m.add_theme_constant_override("margin_left", 10)
-	m.add_theme_constant_override("margin_right", 10)
-	m.add_theme_constant_override("margin_top", 6)
-	m.add_theme_constant_override("margin_bottom", 6)
+	m.add_theme_constant_override("margin_left", 7 if compact else 10)
+	m.add_theme_constant_override("margin_right", 7 if compact else 10)
+	m.add_theme_constant_override("margin_top", 4 if compact else 6)
+	m.add_theme_constant_override("margin_bottom", 4 if compact else 6)
 	b.add_child(m)
 	var h := HBoxContainer.new()
-	h.add_theme_constant_override("separation", 6)
+	h.add_theme_constant_override("separation", 4 if compact else 6)
 	h.alignment = BoxContainer.ALIGNMENT_CENTER
 	h.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	m.add_child(h)
 	if icon_name != "":
-		h.add_child(_icon(icon_name, 24))
+		h.add_child(_icon(icon_name, 18 if compact else 24))
 	var fg := UiKit.ON_GOLD if kind == "main" else UiKit.TEXT
 	if not enabled:
 		fg = fg.darkened(0.35)
-	var lbl := UiKit.label(label_text, 17, fg, true)
+	var lbl := UiKit.label(label_text, 12 if compact else 17, fg, true)
 	lbl.autowrap_mode = TextServer.AUTOWRAP_OFF
 	lbl.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	h.add_child(lbl)
@@ -88,19 +88,20 @@ static func _action_btn(icon_name: String, label_text: String, cost: Dictionary,
 			var v := int(cost.get(k, 0))
 			if v > 0:
 				any_cost = true
-				h.add_child(_icon(k, 18))
+				h.add_child(_icon(k, 14 if compact else 18))
 				var short: bool = not have.is_empty() and v > int(have.get(k, 0))
-				var cv := UiKit.label(str(v), 16, Color("ff8a80") if short else fg, true)
+				var cv := UiKit.label(str(v), 12 if compact else 16, Color("ff8a80") if short else fg, true)
 				cv.autowrap_mode = TextServer.AUTOWRAP_OFF
 				cv.mouse_filter = Control.MOUSE_FILTER_IGNORE
 				h.add_child(cv)
 		if not any_cost:
-			var fr := UiKit.label(I18n.t("pulsuz"), 14, UiKit.TURQ, true)
+			var fr := UiKit.label(I18n.t("pulsuz"), 11 if compact else 14, UiKit.TURQ, true)
 			fr.autowrap_mode = TextServer.AUTOWRAP_OFF
 			fr.mouse_filter = Control.MOUSE_FILTER_IGNORE
 			h.add_child(fr)
-	m.resized.connect(func(): b.custom_minimum_size = Vector2(m.get_combined_minimum_size().x + 4, 52))
-	b.custom_minimum_size = Vector2(m.get_combined_minimum_size().x + 28, 52)
+	var button_height := 46 if compact else 52
+	m.resized.connect(func(): b.custom_minimum_size = Vector2(m.get_combined_minimum_size().x + 4, button_height))
+	b.custom_minimum_size = Vector2(m.get_combined_minimum_size().x + 20, button_height)
 	return b
 
 
@@ -163,6 +164,100 @@ static func build(g, c: Vector2i) -> Control:
 	elif owner == g.ME:
 		_land(g, box, t)
 	return box
+
+
+## Compact contextual content rendered inside the wide bottom command dock.
+## Land mode shows tile ownership / owning-city level and available construction cards.
+## Unit mode shows only available orders for the selected unit.
+static func build_dock(g, c: Vector2i, unit_mode := false) -> Control:
+	var row := HBoxContainer.new()
+	row.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	row.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	row.alignment = BoxContainer.ALIGNMENT_CENTER
+	row.add_theme_constant_override("separation", 8)
+	if unit_mode:
+		var selected = g.plan.units.get(g.selected_id, {})
+		if selected.is_empty() or String(selected.get("owner", "")) != String(g.ME):
+			return row
+		_unit_dock_actions(g, row, selected)
+		return row
+	var s: Dictionary = g.plan
+	var me: Dictionary = Rules.player(s, g.ME)
+	var tile: Dictionary = Rules.tile_at(s, c.x, c.y)
+	var info := VBoxContainer.new()
+	info.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	info.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	info.add_theme_constant_override("separation", 3)
+	var terrain_name := I18n.terrain(String(tile.get("terrain", "plain")))
+	var title := UiKit.label(terrain_name, 14, UiKit.GOLD, true)
+	title.autowrap_mode = TextServer.AUTOWRAP_OFF
+	info.add_child(title)
+	var owner_id = tile.get("owner")
+	var owner_text := I18n.t("Sahibi: {p}", {"p": I18n.player_name(me)}) if owner_id == g.ME else I18n.t("Sahibi yoxdur")
+	var owner_label := UiKit.label(owner_text, 11, UiKit.DIM)
+	owner_label.autowrap_mode = TextServer.AUTOWRAP_OFF
+	info.add_child(owner_label)
+	var city_id = tile.get("cityId")
+	if city_id != null:
+		var owning_city: Dictionary = s.cities.get(str(city_id), s.cities.get(city_id, {}))
+		if not owning_city.is_empty():
+			info.add_child(UiKit.label(I18n.t("Şəhər səviyyəsi: {n}", {"n": int(owning_city.get("level", 1))}), 11, UiKit.TURQ))
+	row.add_child(info)
+	var divider := ColorRect.new()
+	divider.custom_minimum_size = Vector2(1, 42)
+	divider.color = Color(UiKit.GOLD, 0.35)
+	divider.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	row.add_child(divider)
+	var cards := HFlowContainer.new()
+	cards.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	cards.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	cards.add_theme_constant_override("h_separation", 5)
+	cards.add_theme_constant_override("v_separation", 3)
+	row.add_child(cards)
+	for kind in Rules.buildable_here(s, me, tile):
+		var building_type := String(kind)
+		var cost: Dictionary = Rules.building_cost(me, building_type)
+		var can_build := Rules.can_afford(me.resources, cost)
+		var label := I18n.building_name(building_type)
+		cards.add_child(_action_btn(_building_icon_name(building_type), label, cost, func(): g.order({"kind": "build", "x": c.x, "y": c.y, "building": building_type}), "second", can_build, me.resources, true))
+	if cards.get_child_count() == 0:
+		cards.add_child(UiKit.label(I18n.t("Burada tikinti mümkün deyil"), 12, UiKit.DIM))
+	return row
+
+
+static func _unit_dock_actions(g, row: HBoxContainer, u: Dictionary) -> void:
+	var s: Dictionary = g.plan
+	var me: Dictionary = Rules.player(s, g.ME)
+	var here: Dictionary = Rules.tile_at(s, int(u.x), int(u.y))
+	var actions := HFlowContainer.new()
+	actions.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	actions.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	actions.add_theme_constant_override("h_separation", 5)
+	row.add_child(actions)
+	var city = Rules.city_at(s, int(u.x), int(u.y))
+	if city != null and city.get("owner") != g.ME and not Rules.is_naval(String(u.type)) and Diplomacy.hostile(s, g.ME, city.get("owner")):
+		var stayed: bool = u.get("startX", u.x) == u.x and u.get("startY", u.y) == u.y and not u.get("fresh", false)
+		if stayed and not u.get("attacked", false):
+			actions.add_child(_action_btn("castle", I18n.t("Tut"), {}, func(): g.order({"kind": "capture", "unitId": u.id}), "main", true, {}, true))
+	for target in Rules.raid_targets(s, u, int(u.x), int(u.y)):
+		var building: Dictionary = here.get("building", {})
+		var label := I18n.t("Kəndlini vur") if target == "villager" else (I18n.t("Yandır") if Rules.is_flammable(String(building.get("type", ""))) else I18n.t("Dağıt"))
+		actions.add_child(_action_btn("fire", label, {}, func(): g.order({"kind": "raid", "unitId": u.id, "x": int(u.x), "y": int(u.y), "target": target}), "danger", true, {}, true))
+	if not Rules.is_naval(String(u.type)) and not u.get("moved", false) and not u.get("fresh", false):
+		for ship in Rules.units_of(s, g.ME):
+			if Rules.is_naval(String(ship.type)) and Rules.cargo_room(ship) > 0 and Rules.idist(int(ship.x), int(ship.y), int(u.x), int(u.y)) == 1:
+				actions.add_child(_action_btn("ship", I18n.t("Gəmiyə min"), {}, func(): g.order({"kind": "embark", "unitId": u.id, "shipId": ship.id}), "main", true, {}, true))
+				break
+	if Rules.is_naval(String(u.type)):
+		for cargo_unit in u.get("cargo", []):
+			var cargo_id: String = String(cargo_unit.id)
+			var cargo_type: String = String(cargo_unit.type)
+			actions.add_child(_action_btn("down", I18n.t("{u} endir", {"u": I18n.unit_name(cargo_type, me.civId)}), {}, func(): g.start_unload(u.id, cargo_id), "main", true, {}, true))
+		var upgrade: Dictionary = Rules.ship_upgrade_info(s, u)
+		if not upgrade.has("text"):
+			actions.add_child(_action_btn("up", I18n.t("Gəmini böyüt"), upgrade.cost, func(): g.order({"kind": "upgradeShip", "unitId": u.id}), "second", Rules.can_afford(me.resources, upgrade.cost), me.resources, true))
+	if actions.get_child_count() == 0:
+		actions.add_child(UiKit.label(I18n.t("Mövcud əmr yoxdur"), 12, UiKit.DIM))
 
 
 static func _flow(parent: Control) -> HFlowContainer:
