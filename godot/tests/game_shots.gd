@@ -31,6 +31,13 @@ func _ready() -> void:
 		if dock_rect.size.y > 220.0 or dock_rect.position.y < view_height - 220.0:
 			_die("WIDE_DOCK_GEOMETRY_FAILED: dock=%s viewport=%s" % [dock_rect, view_rect])
 			return
+		if g._btn_end == null or not g._btn_end.is_visible_in_tree():
+			_die("WIDE_END_TURN_MISSING: the end-turn button is not visible")
+			return
+		var end_rect := g._btn_end.get_global_rect()
+		if end_rect.position.x < 0.0 or end_rect.end.x > view_rect.size.x or end_rect.position.y < view_height - 220.0 or end_rect.end.y > view_height:
+			_die("WIDE_END_TURN_GEOMETRY_FAILED: button=%s viewport=%s" % [end_rect, view_rect])
+			return
 		if g.map.grid == null or g.map._drawn_bounds.size.x <= 0 or g.map._drawn_bounds.size.y <= 0:
 			_die("WIDE_MAP_NOT_DRAWN: map has no visible tiles")
 			return
