@@ -1546,6 +1546,7 @@ func _hud() -> void:
 		army_panel.name = "WideRecruitPanel"
 		army_panel.custom_minimum_size.x = 270
 		army_panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		army_panel.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		army_panel.add_theme_stylebox_override("panel", _dock_section_style())
 		dock_row.add_child(army_panel)
 		var army_info := VBoxContainer.new()
@@ -1579,12 +1580,14 @@ func _hud() -> void:
 		_wide_commander_panel = _build_wide_commander_panel()
 		_wide_commander_panel.custom_minimum_size.x = 320
 		_wide_commander_panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		_wide_commander_panel.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		dock_row.add_child(_dock_divider())
 		dock_row.add_child(_wide_commander_panel)
 		dock_row.add_child(_dock_divider())
 		_wide_city_panel = _build_wide_city_panel()
 		_wide_city_panel.custom_minimum_size.x = 190
 		_wide_city_panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		_wide_city_panel.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		dock_row.add_child(_wide_city_panel)
 		if content_host.get_parent() != null:
 			content_host.get_parent().remove_child(content_host)
@@ -1593,7 +1596,7 @@ func _hud() -> void:
 		_wide_selection_panel.visible = false
 		_wide_selection_panel.custom_minimum_size.x = 420
 		_wide_selection_panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		_wide_selection_panel.size_flags_vertical = Control.SIZE_EXPAND_FILL
+		_wide_selection_panel.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		_wide_selection_panel.add_theme_stylebox_override("panel", _dock_section_style())
 		_wide_selection_panel.add_child(content_host)
 		content_host.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -1605,7 +1608,7 @@ func _hud() -> void:
 		# Right: undo, research, diplomacy and end-turn controls.
 		action_host.custom_minimum_size.x = 315
 		action_host.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		action_host.size_flags_vertical = Control.SIZE_EXPAND_FILL
+		action_host.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		if action_host.get_parent() != null:
 			action_host.get_parent().remove_child(action_host)
 		dock_row.add_child(_dock_divider())
@@ -2945,7 +2948,16 @@ func _layout_wide_dock() -> void:
 		return
 	# The idle command bar is compact; selecting a tile gives construction actions
 	# enough vertical space. Anchor to the actual viewport, not the expanding UI root.
-	var dock_h := 100.0
+	var has_context_selection := false
+	if map != null and map.grid != null and map.grid.in_bounds(selected_tile) and not busy:
+		var selected_tile_data: Dictionary = Rules.tile_at(plan, selected_tile.x, selected_tile.y)
+		var selected_city_data = Rules.city_at(plan, selected_tile.x, selected_tile.y)
+		var selected_unit_data: Dictionary = plan.units.get(selected_id, {}) if selected_id != "" else {}
+		var owns_selected_city: bool = selected_city_data != null and selected_city_data.get("owner") == ME
+		var owns_selected_unit: bool = not selected_unit_data.is_empty() and String(selected_unit_data.get("owner", "")) == String(ME)
+		var owns_selected_land: bool = selected_tile_data.get("owner") == ME and String(selected_tile_data.get("terrain", "")) not in ["water", "ocean"]
+		has_context_selection = owns_selected_city or owns_selected_unit or owns_selected_land
+	var dock_h := 260.0 if has_context_selection else 100.0
 	var viewport_size := get_viewport().get_visible_rect().size
 	_wide_dock.anchor_left = 0.0
 	_wide_dock.anchor_top = 0.0
