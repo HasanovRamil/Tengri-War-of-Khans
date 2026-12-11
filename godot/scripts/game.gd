@@ -1611,6 +1611,7 @@ func _hud() -> void:
 		action_host.size_flags_vertical = Control.SIZE_EXPAND_FILL
 		if action_host.get_parent() != null:
 			action_host.get_parent().remove_child(action_host)
+		dock_row.add_child(_dock_divider())
 		dock_row.add_child(action_host)
 		bottom.offset_left = 12
 		bottom.offset_right = -12
@@ -1688,7 +1689,6 @@ func _hud() -> void:
 		row.add_child(_btn_tech)
 		row.add_child(_btn_dip)
 		row.add_child(_btn_end)
-		dock_row.add_child(_dock_divider())
 	else:
 		_btn_tech = _ring_btn("b_book", I18n.t("Araşdırma"), func(): open_screen("research"))
 		_btn_dip = _ring_btn("b_scroll", I18n.t("Diplomatiya"), func(): open_screen("diplomacy"))
@@ -1756,7 +1756,7 @@ func _hud() -> void:
 		brand_title.add_theme_font_override("font", UiKit.font("Alegreya_800ExtraBold"))
 		brand_title.autowrap_mode = TextServer.AUTOWRAP_OFF
 		brand_text.add_child(brand_title)
-		var brand_subtitle := UiKit.label("WAR OF KHANS", 10, Color("#d5c39b"), true)
+		var brand_subtitle := UiKit.label(I18n.t("Xanların müharibəsi"), 10, Color("#d5c39b"), true)
 		brand_subtitle.autowrap_mode = TextServer.AUTOWRAP_OFF
 		brand_text.add_child(brand_subtitle)
 	if not wide_layout:
@@ -2012,12 +2012,13 @@ func _build_wide_commander_panel() -> PanelContainer:
 	stat_row.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	status_row.add_child(stat_row)
 	_wide_stat_values.clear()
-	for spec in [["swords", "HÜC"], ["shield", "MÜD"], ["move", "HƏR"], ["bow", "MƏS"]]:
+	for spec in [["swords", "Hücum"], ["shield", "Müdafiə"], ["move", "Hərəkət"], ["bow", "Atış məsafəsi"]]:
 		var cell := HBoxContainer.new()
 		cell.alignment = BoxContainer.ALIGNMENT_CENTER
 		cell.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 		cell.add_theme_constant_override("separation", 2)
 		cell.add_child(_icon_rect(String(spec[0]), 12, Color("#e6c36b")))
+		cell.tooltip_text = I18n.t(String(spec[1]))
 		var value := UiKit.label("0", 11, UiKit.TEXT, true)
 		value.autowrap_mode = TextServer.AUTOWRAP_OFF
 		cell.add_child(value)
@@ -2141,6 +2142,12 @@ func _refresh_wide_unit_strip() -> void:
 	if _wide_unit_strip == null:
 		return
 	UiKit.clear(_wide_unit_strip)
+	var recruit_previous := _wide_dock.find_child("RecruitPrevious", true, false) if _wide_dock != null else null
+	var recruit_next := _wide_dock.find_child("RecruitNext", true, false) if _wide_dock != null else null
+	if recruit_previous != null:
+		recruit_previous.visible = false
+	if recruit_next != null:
+		recruit_next.visible = false
 	var city: Dictionary = {}
 	for c in Rules.cities_of(plan, ME):
 		if int(c.x) == selected_tile.x and int(c.y) == selected_tile.y:
@@ -2165,10 +2172,12 @@ func _refresh_wide_unit_strip() -> void:
 		var has_spot: bool = free_tile if String(ut) == "militia" else (Rules.free_barracks(plan, city, Rules.unit_barracks_level(String(ut), String(me.civId))) != null)
 		var can_train: bool = Rules.can_afford(me.resources, cost) and (Rules.can_train_ship(plan, ME) if naval else (Rules.can_train_soldier(plan, ME) and has_spot))
 		options.append({"type": String(ut), "cost": cost, "ok": can_train})
-	var recruit_row := _wide_unit_strip.get_parent() as HBoxContainer
-	if recruit_row != null and recruit_row.get_child_count() >= 3:
-		recruit_row.get_child(0).visible = not options.is_empty()
-		recruit_row.get_child(2).visible = not options.is_empty()
+	var recruit_previous := _wide_dock.find_child("RecruitPrevious", true, false) if _wide_dock != null else null
+	var recruit_next := _wide_dock.find_child("RecruitNext", true, false) if _wide_dock != null else null
+	if recruit_previous != null:
+		recruit_previous.visible = not options.is_empty()
+	if recruit_next != null:
+		recruit_next.visible = not options.is_empty()
 	for option in options:
 		var ut := String(option.type)
 		var card := Button.new()
@@ -2727,7 +2736,7 @@ func _refresh_cards() -> void:
 	tasks.add_theme_constant_override("separation", 5)
 	tasks.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_pop_card.add_child(tasks)
-	tasks.add_child(_dashboard_section_title(I18n.t("VƏZİFƏLƏR")))
+	tasks.add_child(_dashboard_section_title("Vəzifələr"))
 	tasks.add_child(_task_line("person", I18n.t("Bəy"), beys, 3))
 	tasks.add_child(_task_line("swords", I18n.t("Qoşun"), army, 4))
 	tasks.add_child(_task_line("anchor", I18n.t("Liman"), ports, 3))
