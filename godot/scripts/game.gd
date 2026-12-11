@@ -2099,9 +2099,9 @@ func _refresh_wide_selection_content() -> void:
 	var is_city := not selected_city.is_empty()
 	var has_unit := not selected_unit.is_empty()
 	var occupant = Rules.unit_at(plan, selected_tile.x, selected_tile.y) if in_bounds else null
-	var own_land := in_bounds and not is_city and not has_unit and occupant == null and tile.get("owner") == ME and String(tile.get("terrain", "")) not in ["water", "ocean"]
-	var unit_mode := has_unit and not is_city
-	var show_context := unit_mode or own_land
+	var own_land: bool = in_bounds and not is_city and not has_unit and occupant == null and tile.get("owner") == ME and String(tile.get("terrain", "")) not in ["water", "ocean"]
+	var unit_mode: bool = has_unit and not is_city
+	var show_context: bool = unit_mode or own_land
 	var context_content: Control
 	if show_context:
 		context_content = TilePanel.build_dock(self, selected_tile, unit_mode)
