@@ -1484,7 +1484,13 @@ func _hud() -> void:
 		_wide_unit_strip = HBoxContainer.new()
 		_wide_unit_strip.add_theme_constant_override("separation", 5)
 		_wide_unit_strip.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		army_info.add_child(_wide_unit_strip)
+		var unit_scroll := ScrollContainer.new()
+		unit_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_AUTO
+		unit_scroll.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+		unit_scroll.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		unit_scroll.custom_minimum_size.y = 72
+		army_info.add_child(unit_scroll)
+		unit_scroll.add_child(_wide_unit_strip)
 
 		# Center: selected tile / city / unit details get the largest share of the dock.
 		var selection_panel := PanelContainer.new()
@@ -1798,7 +1804,8 @@ func _refresh_wide_unit_strip() -> void:
 		if ut == "villager":
 			card.pressed.connect(func(): train_villager(city.id))
 		else:
-			card.pressed.connect(func(unit_type := ut): order({"kind": "train", "cityId": city.id, "unitType": unit_type}))
+			var unit_type := ut
+			card.pressed.connect(func(): order({"kind": "train", "cityId": city.id, "unitType": unit_type}))
 		var col := VBoxContainer.new()
 		col.set_anchors_preset(Control.PRESET_FULL_RECT)
 		col.alignment = BoxContainer.ALIGNMENT_CENTER
@@ -1822,7 +1829,7 @@ func _refresh_wide_unit_strip() -> void:
 		for resource in ["food", "wood", "stone", "gold"]:
 			var amount := int(option.cost.get(resource, 0))
 			if amount > 0:
-				price.append("%s%d" % [Data.resource_icons.get(resource, ""), amount])
+				price.append("%s%d" % [{"food": "🍖", "wood": "🪵", "stone": "🪨", "gold": "🪙"}.get(resource, ""), amount])
 		var price_label := UiKit.label(" ".join(price) if price.size() else I18n.t("pulsuz"), 10, UiKit.TEXT, true)
 		price_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		price_label.autowrap_mode = TextServer.AUTOWRAP_OFF
