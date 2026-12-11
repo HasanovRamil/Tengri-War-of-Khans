@@ -1463,14 +1463,18 @@ func _hud() -> void:
 		var command_dock := PanelContainer.new()
 		_wide_dock = command_dock
 		command_dock.name = "WideCommandDock"
-		# Use explicit top-edge anchors and viewport-relative offsets instead of a bottom
-		# preset. In the embedded Web export, the bottom preset + grow direction can stretch
-		# the command row from the top bar to the bottom and cover the entire map.
-		command_dock.set_anchors_preset(Control.PRESET_TOP_WIDE)
-		command_dock.grow_vertical = Control.GROW_DIRECTION_END
-		command_dock.offset_left = 0
-		command_dock.offset_right = 0
-		command_dock.custom_minimum_size.y = 160
+		# Keep every anchor at the top-left. Explicit viewport pixel offsets avoid
+		# container growth turning this bottom strip into a full-height overlay.
+		command_dock.anchor_left = 0.0
+		command_dock.anchor_top = 0.0
+		command_dock.anchor_right = 0.0
+		command_dock.anchor_bottom = 0.0
+		command_dock.offset_left = 0.0
+		command_dock.offset_top = get_viewport_rect().size.y - 160.0
+		command_dock.offset_right = get_viewport_rect().size.x
+		command_dock.offset_bottom = get_viewport_rect().size.y
+		command_dock.custom_minimum_size = Vector2(0, 160)
+		command_dock.size_flags_vertical = Control.SIZE_SHRINK_END
 		command_dock.clip_contents = true
 		_ui.resized.connect(_layout_wide_dock)
 		_layout_wide_dock.call_deferred()
@@ -2608,10 +2612,16 @@ func _layout_wide_dock() -> void:
 	var dock_h := 160.0
 	if map != null and map.grid != null and map.grid.in_bounds(selected_tile) and not busy:
 		dock_h = 260.0
-	var viewport_height := get_viewport_rect().size.y
-	_wide_dock.offset_top = viewport_height - dock_h
-	_wide_dock.offset_bottom = viewport_height
-	_wide_dock.custom_minimum_size.y = dock_h
+	var viewport_size := get_viewport_rect().size
+	_wide_dock.anchor_left = 0.0
+	_wide_dock.anchor_top = 0.0
+	_wide_dock.anchor_right = 0.0
+	_wide_dock.anchor_bottom = 0.0
+	_wide_dock.offset_left = 0.0
+	_wide_dock.offset_top = viewport_size.y - dock_h
+	_wide_dock.offset_right = viewport_size.x
+	_wide_dock.offset_bottom = viewport_size.y
+	_wide_dock.custom_minimum_size = Vector2(0, dock_h)
 
 
 func _refresh_sheet() -> void:
