@@ -1824,7 +1824,7 @@ func _hud() -> void:
 		emblem.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
 		emblem.custom_minimum_size = Vector2(72, 72)
 		emblem.size = Vector2(72, 72)
-		emblem.position = Vector2(12, -42)
+		emblem.position = Vector2(32, -42)
 		emblem.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		over.add_child(emblem)
 
