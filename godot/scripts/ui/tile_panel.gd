@@ -197,7 +197,7 @@ static func build_dock(g, c: Vector2i, unit_mode := false) -> Control:
 	var owner_label := UiKit.label(owner_text, 11, UiKit.DIM)
 	owner_label.autowrap_mode = TextServer.AUTOWRAP_OFF
 	info.add_child(owner_label)
-	var city_id = tile.get("cityId")
+	var city_id = tile.get("ownerCity", tile.get("cityId"))
 	if city_id != null:
 		var owning_city: Dictionary = s.cities.get(str(city_id), s.cities.get(city_id, {}))
 		if not owning_city.is_empty():
