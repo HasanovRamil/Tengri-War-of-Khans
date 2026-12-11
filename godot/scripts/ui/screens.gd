@@ -666,7 +666,7 @@ static func _army_unit_card(g, parent: VBoxContainer, p: Dictionary, unit: Dicti
 		"forest": "Meşədə +1 hücum",
 		"vsCity": "Şəhərə hücumda +1",
 		"vsCav": "Süvarilərə qarşı +1 hücum",
-		"vsElephant": "Fillərə qarşı +1 hücum",
+		"vsElephant": "Fillərə qarşı 2x zərər",
 		"vsFoot": "Piyada qoşuna qarşı +1 hücum",
 		"cityDef": "Öz şəhərində +1 müdafiə",
 		"mountainDef": "Dağda +1 müdafiə",
