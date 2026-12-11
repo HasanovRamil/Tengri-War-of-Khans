@@ -1551,7 +1551,7 @@ func _hud() -> void:
 		content_host.size_flags_vertical = Control.SIZE_EXPAND_FILL
 		content_host.add_theme_constant_override("separation", 2)
 		# Right: undo, research, diplomacy and end-turn controls.
-		action_host.custom_minimum_size.x = 310
+		action_host.custom_minimum_size.x = 390
 		action_host.size_flags_horizontal = Control.SIZE_FILL
 		action_host.size_flags_vertical = Control.SIZE_EXPAND_FILL
 		if action_host.get_parent() != null:
@@ -1779,6 +1779,138 @@ func _hud() -> void:
 	_rail.position = Vector2(10, 10) if wide_layout else Vector2(10, 10 + 118 + 8)
 
 
+
+## Reusable obsidian / antique-brass panels for the wide strategy dashboard.
+func _wide_panel(title_text: String, min_width: float) -> PanelContainer:
+	var panel := PanelContainer.new()
+	panel.custom_minimum_size.x = min_width
+	panel.add_theme_stylebox_override("panel", UiKit.box(Color("0b1927"), 8, Color("9b762e")))
+	var style: StyleBoxFlat = panel.get_theme_stylebox("panel")
+	style.set_border_width_all(1)
+	style.shadow_color = Color(0, 0, 0, 0.48)
+	style.shadow_size = 7
+	return panel
+
+
+func _build_wide_commander_panel() -> PanelContainer:
+	var panel := _wide_panel("KOMANDAN", 280)
+	panel.name = "WideCommanderPanel"
+	var root := VBoxContainer.new()
+	root.add_theme_constant_override("separation", 5)
+	panel.add_child(root)
+	root.add_child(UiKit.title(I18n.t("KOMANDAN"), 14))
+	var head := HBoxContainer.new()
+	head.add_theme_constant_override("separation", 9)
+	root.add_child(head)
+	var portrait_frame := PanelContainer.new()
+	portrait_frame.custom_minimum_size = Vector2(58, 58)
+	portrait_frame.add_theme_stylebox_override("panel", UiKit.box(Color("172638"), 30, UiKit.GOLD))
+	var portrait := TextureRect.new()
+	portrait.name = "CommanderPortrait"
+	portrait.custom_minimum_size = Vector2(50, 50)
+	portrait.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	portrait.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+	portrait_frame.add_child(portrait)
+	head.add_child(portrait_frame)
+	var details := VBoxContainer.new()
+	details.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	details.add_theme_constant_override("separation", 3)
+	head.add_child(details)
+	_wide_commander_name = UiKit.label("", 15, UiKit.GOLD, true)
+	_wide_commander_name.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_wide_commander_name.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	details.add_child(_wide_commander_name)
+	_wide_commander_hp = ProgressBar.new()
+	_wide_commander_hp.custom_minimum_size = Vector2(0, 8)
+	_wide_commander_hp.show_percentage = false
+	_wide_commander_hp.add_theme_stylebox_override("background", UiKit.box(Color("263342"), 4))
+	_wide_commander_hp.add_theme_stylebox_override("fill", UiKit.box(Color("c89a36"), 4))
+	details.add_child(_wide_commander_hp)
+	_wide_commander_stats = UiKit.label("", 12, UiKit.TEXT, true)
+	_wide_commander_stats.autowrap_mode = TextServer.AUTOWRAP_OFF
+	_wide_commander_stats.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	root.add_child(_wide_commander_stats)
+	return panel
+
+
+func _build_wide_city_panel() -> PanelContainer:
+	var panel := _wide_panel("ŞƏHƏR", 205)
+	panel.name = "WideCityPanel"
+	var root := VBoxContainer.new()
+	root.add_theme_constant_override("separation", 7)
+	panel.add_child(root)
+	root.add_child(UiKit.title(I18n.t("ŞƏHƏR"), 14))
+	_wide_city_name = UiKit.label("", 15, UiKit.GOLD, true)
+	_wide_city_name.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	root.add_child(_wide_city_name)
+	var divider := ColorRect.new()
+	divider.color = Color(UiKit.GOLD, 0.35)
+	divider.custom_minimum_size.y = 1
+	root.add_child(divider)
+	_wide_city_people = UiKit.label("", 13, UiKit.TEXT, true)
+	root.add_child(_wide_city_people)
+	_wide_city_guard = UiKit.label("", 13, UiKit.TEXT, true)
+	root.add_child(_wide_city_guard)
+	return panel
+
+
+func _refresh_wide_dashboard() -> void:
+	if not _wide or plan.is_empty():
+		return
+	var p := Rules.player(plan, ME)
+	var commander: Dictionary = {}
+	for u in Rules.units_of(plan, ME):
+		if u.type == "king":
+			commander = u
+			break
+	if commander.is_empty():
+		for u in Rules.units_of(plan, ME):
+			if u.type == "commander":
+				commander = u
+				break
+	if _wide_commander_name != null:
+		_wide_commander_name.text = I18n.ruler_name(p) if not commander.is_empty() else I18n.t("Hökmdar yoxdur")
+		var portrait: TextureRect = _wide_commander_panel.find_child("CommanderPortrait", true, false)
+		if portrait != null:
+			var face: Texture2D = UnitView2D.king_art(String(p.civId))
+			if face == null:
+				face = MapArt.portrait(String(p.civId))
+			portrait.texture = face
+		var stats: Dictionary = Rules.unit_stats(plan, commander) if not commander.is_empty() else {}
+		var hp_max := maxi(1, int(stats.get("hp", 1)))
+		_wide_commander_hp.max_value = hp_max
+		_wide_commander_hp.value = int(commander.get("hp", hp_max)) if not commander.is_empty() else 0
+		_wide_commander_stats.text = "⚔ %d   🛡 %d   🥾 %d   🏹 %d" % [
+			int(stats.get("attack", 0)), int(stats.get("defense", 0)),
+			int(stats.get("move", 0)), int(stats.get("range", 0))
+		]
+	var city: Dictionary = {}
+	for c in Rules.cities_of(plan, ME):
+		if Vector2i(int(c.x), int(c.y)) == selected_tile:
+			city = c
+			break
+	if city.is_empty():
+		for c in Rules.cities_of(plan, ME):
+			if c.get("isCapital", false):
+				city = c
+				break
+	if city.is_empty() and Rules.cities_of(plan, ME).size() > 0:
+		city = Rules.cities_of(plan, ME)[0]
+	if _wide_city_name != null:
+		if city.is_empty():
+			_wide_city_name.text = I18n.t("Şəhər seçilməyib")
+			_wide_city_people.text = I18n.t("Kəndli: —")
+			_wide_city_guard.text = I18n.t("Mühafizəçi: —")
+		else:
+			_wide_city_name.text = "%s · %s %d" % [String(city.get("name", I18n.t("Şəhər"))), I18n.t("Səviyyə"), int(city.get("level", 1))]
+			var guards := 0
+			for u in Rules.units_of(plan, ME):
+				if int(u.x) == int(city.x) and int(u.y) == int(city.y) and u.type != "king":
+					guards += 1
+			_wide_city_people.text = I18n.t("Kəndli: {n}", {"n": int(p.villagers)})
+			_wide_city_guard.text = I18n.t("Mühafizəçi: {n}", {"n": guards})
+
+
 ## Wide screens: tooltips of the resources, the command badges, the "still open" line and the mini map
 func _refresh_wide() -> void:
 	var p := Rules.player(plan, ME)
@@ -1788,7 +1920,7 @@ func _refresh_wide() -> void:
 		_res_chips[k].tooltip_text = I18n.t("{r}: {n} · hər tur +{i}", {"r": names[k], "n": int(p.resources[k]), "i": int(inc[k])})
 	_btn_tech.disabled = busy
 	_btn_dip.disabled = busy
-	for b in [_btn_tech, _btn_dip]:
+	for b in [_btn_tech, _btn_dip, _btn_undo]:
 		_act_text(b, b.find_child("Text", true, false).text)
 	_refresh_wide_unit_strip()
 	_refresh_wide_dashboard()
@@ -2573,9 +2705,7 @@ func _layout_wide_dock() -> void:
 		return
 	# The idle command bar is compact; selecting a tile gives construction actions
 	# enough vertical space. Anchor to the actual viewport, not the expanding UI root.
-	var dock_h := 160.0
-	if map != null and map.grid != null and map.grid.in_bounds(selected_tile) and not busy:
-		dock_h = 260.0
+	var dock_h := 170.0
 	var viewport_size := get_viewport().get_visible_rect().size
 	_wide_dock.anchor_left = 0.0
 	_wide_dock.anchor_top = 0.0
@@ -2586,6 +2716,9 @@ func _layout_wide_dock() -> void:
 	_wide_dock.offset_right = viewport_size.x
 	_wide_dock.offset_bottom = viewport_size.y
 	_wide_dock.custom_minimum_size = Vector2(0, dock_h)
+	if _wide_selection_panel != null:
+		_wide_selection_panel.offset_bottom = -dock_h - 8.0
+		_wide_selection_panel.offset_top = -dock_h - 198.0
 
 
 func _refresh_sheet() -> void:
@@ -2595,11 +2728,15 @@ func _refresh_sheet() -> void:
 	UiKit.clear(_sheet_body)
 	if busy or not map.grid.in_bounds(selected_tile):
 		_sheet.visible = false
+		if _wide_selection_panel != null:
+			_wide_selection_panel.visible = false
 		_hint.visible = not busy and not _wide
 		if _todo != null:
-			_todo.visible = not busy
+			_todo.visible = not busy and not _wide
 		return
 	_sheet.visible = true
+	if _wide_selection_panel != null:
+		_wide_selection_panel.visible = true
 	_hint.visible = false
 	if _todo != null:
 		_todo.visible = false
