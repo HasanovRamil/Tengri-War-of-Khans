@@ -1,7 +1,7 @@
 extends Node
-## The wide-screen game screen (classic strategy layout): top bar with resources and population,
-## bottom strip with the mini map, the selection and the command buttons. Checks that the mini map
-## moves the camera and that "Next" / Tab select a soldier that can still move, then saves shots:
+## The wide-screen reference HUD: compact resource header, full-width recruitment / selection /
+## command dock, and a floating population card. Checks the dock and that "Next" / Tab still select
+## a soldier that can still move, then saves shots:
 ## SHOT_W=1600 SHOT_H=900 xvfb-run -a godot --path godot --rendering-driver opengl3 res://tests/hud_shots.tscn
 var OUT := _tmp_dir("godot_hud")
 var g: Node
@@ -24,8 +24,12 @@ func _ready() -> void:
 		if n.get_script() != null and n.get_script().get_global_name() == "OrderDraw":
 			n.queue_free()
 	await _frames(10)
-	if g._minimap == null or not g._minimap.is_visible_in_tree():
-		_die("HUD_FAILED: no mini map on a wide screen")
+	var dock := g.find_child("WideCommandDock", true, false)
+	if dock == null or not dock.is_visible_in_tree():
+		_die("HUD_FAILED: no reference-style wide command dock")
+		return
+	if g._wide_unit_strip == null or not g._wide_unit_strip.is_inside_tree():
+		_die("HUD_FAILED: no wide recruitment strip")
 		return
 	await _shot("1_start")
 	for r in 9:
@@ -40,15 +44,14 @@ func _ready() -> void:
 	g._center_view()
 	await _frames(20)
 	await _shot("2_overview")
-	# a click on the far corner of the mini map takes the camera there
+	# The full-width command dock must remain visible while the map camera moves independently.
 	var before: Vector2 = g.rig.position
-	var mm: MiniMap = g._minimap
-	mm._jump(Vector2(mm.size.x * 0.5, mm.size.y - 4.0))
+	g.rig.focus_on(g.map.to_px(Vector2i(2, 2)))
 	await _frames(5)
-	if g.rig.position.distance_to(before) < 10.0:
-		_die("HUD_FAILED: the mini map did not move the camera")
+	if g.rig.position.distance_to(before) < 1.0:
+		_die("HUD_FAILED: map camera did not move independently of the dock")
 		return
-	await _shot("3_minimap_jump")
+	await _shot("3_camera_move")
 	# "Next" selects a soldier that can still move, and Tab goes on to the next one
 	if g._ready_units().size() > 0:
 		g._btn_next.pressed.emit()
