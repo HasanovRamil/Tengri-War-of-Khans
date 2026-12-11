@@ -1123,7 +1123,12 @@
     "Sahibi yoxdur": "Unowned",
     "Şəhər səviyyəsi: {n}": "Owning city level: {n}",
     "Burada tikinti mümkün deyil": "No construction available here",
-    "Mövcud əmr yoxdur": "No available orders"
+    "Mövcud əmr yoxdur": "No available orders",
+    "Şəhər": "City",
+    "Səviyyə": "Level",
+    "Kəndli {n}": "Villagers {n}",
+    "Mühafizəçi {n}": "Guards {n}",
+    "Sıra": "Order"
   },
   "data": {
     "civs": {
