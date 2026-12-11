@@ -1435,6 +1435,71 @@ func _hud() -> void:
 		actions_panel.size_flags_vertical = Control.SIZE_SHRINK_END
 		dv.add_child(actions_panel)
 		action_host = actions_panel
+		# Replace the old right-side minimap/sidebar with the reference image's full-width command dock.
+		dv.visible = false
+		var command_dock := PanelContainer.new()
+		command_dock.name = "WideCommandDock"
+		command_dock.set_anchors_preset(Control.PRESET_BOTTOM_WIDE)
+		command_dock.grow_vertical = Control.GROW_DIRECTION_BEGIN
+		command_dock.offset_left = 0
+		command_dock.offset_right = 0
+		command_dock.offset_bottom = 0
+		command_dock.custom_minimum_size.y = 112
+		var dock_style := UiKit.box(Color("071522"), 0, UiKit.GOLD)
+		dock_style.border_width_top = 2
+		dock_style.content_margin_left = 12
+		dock_style.content_margin_right = 12
+		dock_style.content_margin_top = 7
+		dock_style.content_margin_bottom = 7
+		dock_style.shadow_color = Color(0, 0, 0, 0.55)
+		dock_style.shadow_size = 10
+		command_dock.add_theme_stylebox_override("panel", dock_style)
+		_ui.add_child(command_dock)
+		var dock_row := HBoxContainer.new()
+		dock_row.add_theme_constant_override("separation", 8)
+		command_dock.add_child(dock_row)
+		# Left: compact army / population panel, like the unit strip in the reference.
+		var army_panel := PanelContainer.new()
+		army_panel.custom_minimum_size.x = 250
+		army_panel.size_flags_horizontal = Control.SIZE_FILL
+		army_panel.add_theme_stylebox_override("panel", UiKit.box(Color("0b1d2b"), 9, UiKit.GOLD_DEEP))
+		dock_row.add_child(army_panel)
+		var army_info := VBoxContainer.new()
+		army_info.add_theme_constant_override("separation", 3)
+		army_panel.add_child(army_info)
+		army_info.add_child(UiKit.title(I18n.t("ORDU"), 19))
+		var army_stats := HBoxContainer.new()
+		army_stats.add_theme_constant_override("separation", 12)
+		army_info.add_child(army_stats)
+		for stat in [["villager", "Kəndli"], ["swords", "Əsgər"], ["ship", "Gəmi"]]:
+			var stat_col := VBoxContainer.new()
+			stat_col.add_theme_constant_override("separation", 0)
+			stat_col.add_child(_icon_rect(stat[0], 20))
+			var stat_count := UiKit.label("0", 16, UiKit.TEXT, true)
+			stat_count.name = "WideStat_" + stat[0]
+			stat_col.add_child(stat_count)
+			army_stats.add_child(stat_col)
+		# Center: selected tile / city / unit details get the largest share of the dock.
+		var selection_panel := PanelContainer.new()
+		selection_panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		selection_panel.size_flags_stretch_ratio = 1.8
+		selection_panel.add_theme_stylebox_override("panel", UiKit.box(Color("0b1d2b"), 9, UiKit.GOLD_DEEP))
+		dock_row.add_child(selection_panel)
+		if content_host.get_parent() != null:
+			content_host.get_parent().remove_child(content_host)
+		selection_panel.add_child(content_host)
+		content_host.size_flags_vertical = Control.SIZE_EXPAND_FILL
+		content_host.add_theme_constant_override("separation", 2)
+		# Right: research, diplomacy, undo and end-turn controls.
+		action_host.custom_minimum_size.x = 390
+		action_host.size_flags_horizontal = Control.SIZE_FILL
+		action_host.size_flags_vertical = Control.SIZE_EXPAND_FILL
+		if action_host.get_parent() != null:
+			action_host.get_parent().remove_child(action_host)
+		dock_row.add_child(action_host)
+		bottom.offset_left = 12
+		bottom.offset_right = -12
+		bottom.offset_bottom = -120
 	else:
 		dv = VBoxContainer.new()
 		dv.add_theme_constant_override("separation", 6)
