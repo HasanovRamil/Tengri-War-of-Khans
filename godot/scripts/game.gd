@@ -1207,7 +1207,7 @@ func _hud() -> void:
 		top.custom_minimum_size.y = 50
 	var tb := UiKit.hud_panel(0) if _wide else UiKit.box(Color("081725"), 0)
 	tb.border_width_bottom = 1 if _wide else 0
-	tb.content_margin_left = 208 if _wide else 12
+	tb.content_margin_left = 108 if _wide else 12
 	tb.content_margin_right = 12
 	tb.content_margin_top = 4 if _wide else 8
 	tb.content_margin_bottom = 0
@@ -2112,24 +2112,28 @@ func _refresh_wide_selection_content() -> void:
 	_sheet.visible = show_context
 	var dock_row := _wide_dock.get_child(0) as HBoxContainer if _wide_dock != null and _wide_dock.get_child_count() > 0 else null
 	if dock_row != null:
+		var last_divider_pair := ""
 		for child_index in dock_row.get_child_count():
 			var divider := dock_row.get_child(child_index)
 			if divider is VSeparator:
-				var previous_visible := false
-				var next_visible := false
+				var previous_module: Control
+				var next_module: Control
 				for left_index in range(child_index - 1, -1, -1):
 					var left_control := dock_row.get_child(left_index) as Control
-					if left_control is VSeparator:
+					if left_control is VSeparator or not left_control.visible:
 						continue
-					previous_visible = left_control.visible
+					previous_module = left_control
 					break
 				for right_index in range(child_index + 1, dock_row.get_child_count()):
 					var right_control := dock_row.get_child(right_index) as Control
-					if right_control is VSeparator:
+					if right_control is VSeparator or not right_control.visible:
 						continue
-					next_visible = right_control.visible
+					next_module = right_control
 					break
-				divider.visible = previous_visible and next_visible
+				var pair_key := str(previous_module.get_instance_id()) + ":" + str(next_module.get_instance_id()) if previous_module != null and next_module != null else ""
+				divider.visible = pair_key != "" and pair_key != last_divider_pair
+				if divider.visible:
+					last_divider_pair = pair_key
 	UiKit.clear(_sheet_body)
 	if show_context:
 		_sheet_body.add_child(TilePanel.build_dock(self, selected_tile, unit_mode))
