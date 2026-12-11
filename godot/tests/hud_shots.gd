@@ -88,10 +88,14 @@ func _ready() -> void:
 	if g._btn_end.custom_minimum_size != Vector2(130, 44):
 		_die("HUD_FAILED: end-turn button dimensions are incorrect")
 		return
-	if not (g._wide_commander_hp is Label) or g._wide_commander_panel.find_child("CommanderPortrait", true, false).get_parent().custom_minimum_size != Vector2(56, 56):
+	var commander_portrait := g._wide_commander_panel.find_child("CommanderPortrait", true, false) as TextureRect
+	var portrait_frame := commander_portrait.get_parent() as Control if commander_portrait != null else null
+	if not (g._wide_commander_hp is Label) or portrait_frame == null or portrait_frame.custom_minimum_size != Vector2(56, 56):
 		_die("HUD_FAILED: commander needs a compact HP label and 56px portrait")
 		return
-	if g._ui.find_child("RecruitPrevious", true, false).visible or g._ui.find_child("RecruitNext", true, false).visible:
+	var recruit_previous := g._ui.find_child("RecruitPrevious", true, false) as Control
+	var recruit_next := g._ui.find_child("RecruitNext", true, false) as Control
+	if recruit_previous == null or recruit_next == null or recruit_previous.visible or recruit_next.visible:
 		_die("HUD_FAILED: recruit scroll arrows should be hidden when no city is selected")
 		return
 	var previous_lang := I18n.lang
