@@ -1453,6 +1453,7 @@ func _hud() -> void:
 		content_host.add_theme_constant_override("separation", 3)
 		info_panel.add_child(content_host)
 		var actions_panel := PanelContainer.new()
+		actions_panel.name = "WideActionsPanel"
 		var actions_style := UiKit.hud_panel(2)
 		actions_style.shadow_color = Color(0, 0, 0, 0.45)
 		actions_style.shadow_size = 10
@@ -1509,6 +1510,7 @@ func _hud() -> void:
 		command_dock.add_child(dock_row)
 		# Left: recruitable military units only. No permanent army-information panel.
 		var army_panel := PanelContainer.new()
+		army_panel.name = "WideRecruitPanel"
 		army_panel.custom_minimum_size.x = 300
 		army_panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		army_panel.add_theme_stylebox_override("panel", UiKit.hud_panel(1))
@@ -1813,6 +1815,7 @@ func _dashboard_section_title(text: String) -> VBoxContainer:
 	wrap.add_theme_constant_override("separation", 2)
 	wrap.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var title := UiKit.label(text.to_upper(), 11, Color("#f5b942"), true)
+	title.name = "DashboardSectionTitle"
 	title.autowrap_mode = TextServer.AUTOWRAP_OFF
 	wrap.add_child(title)
 	var rule := ColorRect.new()
@@ -1845,6 +1848,7 @@ func _top_icon_button(icon_name: String, callback: Callable, side: float) -> But
 
 func _task_line(icon_name: String, title: String, amount: int, target: int) -> HBoxContainer:
 	var line := HBoxContainer.new()
+	line.name = "Task_" + icon_name
 	line.add_theme_constant_override("separation", 7)
 	line.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	line.add_child(_icon_rect(icon_name, 17, Color("#e7c46a")))
@@ -2620,6 +2624,7 @@ func _refresh_cards() -> void:
 			ports += 1
 	UiKit.clear(_pop_card)
 	var tasks := VBoxContainer.new()
+	tasks.name = "TaskList"
 	tasks.add_theme_constant_override("separation", 5)
 	tasks.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_pop_card.add_child(tasks)
