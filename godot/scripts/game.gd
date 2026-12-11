@@ -2110,6 +2110,26 @@ func _refresh_wide_selection_content() -> void:
 		_wide_commander_panel.visible = has_unit
 	_wide_selection_panel.visible = show_context
 	_sheet.visible = show_context
+	var dock_row := _wide_dock.get_child(0) as HBoxContainer if _wide_dock != null and _wide_dock.get_child_count() > 0 else null
+	if dock_row != null:
+		for child_index in dock_row.get_child_count():
+			var divider := dock_row.get_child(child_index)
+			if divider is VSeparator:
+				var previous_visible := false
+				var next_visible := false
+				for left_index in range(child_index - 1, -1, -1):
+					var left_control := dock_row.get_child(left_index) as Control
+					if left_control is VSeparator:
+						continue
+					previous_visible = left_control.visible
+					break
+				for right_index in range(child_index + 1, dock_row.get_child_count()):
+					var right_control := dock_row.get_child(right_index) as Control
+					if right_control is VSeparator:
+						continue
+					next_visible = right_control.visible
+					break
+				divider.visible = previous_visible and next_visible
 	UiKit.clear(_sheet_body)
 	if show_context:
 		_sheet_body.add_child(TilePanel.build_dock(self, selected_tile, unit_mode))
