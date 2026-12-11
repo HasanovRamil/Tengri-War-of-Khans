@@ -1452,15 +1452,19 @@ func _hud() -> void:
 		dv.visible = false
 		var command_dock := PanelContainer.new()
 		command_dock.name = "WideCommandDock"
-		command_dock.set_anchors_preset(Control.PRESET_BOTTOM_WIDE)
-		# Keep the command dock pinned to a compact bottom strip. Letting its children
-		# determine the anchored height can make it expand over the whole map in Web builds.
-		command_dock.grow_vertical = Control.GROW_DIRECTION_BEGIN
-		command_dock.offset_left = 0
-		command_dock.offset_right = 0
-		command_dock.offset_top = -160
-		command_dock.offset_bottom = 0
-		command_dock.custom_minimum_size.y = 160
+		# Use explicit pixel geometry rather than a bottom-anchor preset: the web canvas
+		# was expanding this HBox to the full viewport and covering the isometric map.
+		# All four anchors stay at the top-left; offsets define a fixed 160px bottom strip.
+		command_dock.anchor_left = 0.0
+		command_dock.anchor_top = 0.0
+		command_dock.anchor_right = 0.0
+		command_dock.anchor_bottom = 0.0
+		command_dock.offset_left = 0.0
+		command_dock.offset_top = get_viewport_rect().size.y - 160.0
+		command_dock.offset_right = get_viewport_rect().size.x
+		command_dock.offset_bottom = get_viewport_rect().size.y
+		command_dock.custom_minimum_size = Vector2(0, 160)
+		command_dock.size_flags_vertical = Control.SIZE_SHRINK_END
 		command_dock.clip_contents = true
 		var dock_style := UiKit.box(Color("071522"), 0, UiKit.GOLD)
 		dock_style.border_width_top = 2
@@ -1472,8 +1476,13 @@ func _hud() -> void:
 		dock_style.shadow_size = 10
 		command_dock.add_theme_stylebox_override("panel", dock_style)
 		_ui.add_child(command_dock)
+		_ui.resized.connect(func():
+			command_dock.offset_top = _ui.size.y - 160.0
+			command_dock.offset_right = _ui.size.x
+			command_dock.offset_bottom = _ui.size.y)
 		var dock_row := HBoxContainer.new()
 		dock_row.add_theme_constant_override("separation", 8)
+		dock_row.size_flags_vertical = Control.SIZE_EXPAND_FILL
 		command_dock.add_child(dock_row)
 		# Left: compact army / population panel, like the unit strip in the reference.
 		var army_panel := PanelContainer.new()
