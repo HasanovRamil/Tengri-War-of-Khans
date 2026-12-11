@@ -1181,7 +1181,7 @@ func _hud() -> void:
 	# the ranking badge; a gold rule with small diamonds underneath ---
 	var top := PanelContainer.new()
 	top.set_anchors_preset(Control.PRESET_TOP_WIDE)
-	var tb := UiKit.box(Color("0f1430"), 0)
+	var tb := UiKit.box(Color("081725"), 0)
 	tb.content_margin_left = 12
 	tb.content_margin_right = 12
 	tb.content_margin_top = 4 if _wide else 8
@@ -1321,7 +1321,7 @@ func _hud() -> void:
 	bottom.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_ui.add_child(bottom)
 	_toast = UiKit.label("", 16, UiKit.TEXT, true)
-	var toast_box := UiKit.box(Color(0.071, 0.09, 0.2, 0.9), 12, UiKit.GOLD)
+	var toast_box := UiKit.box(Color(0.035, 0.075, 0.115, 0.94), 12, UiKit.GOLD)
 	toast_box.content_margin_left = 12
 	toast_box.content_margin_right = 12
 	toast_box.content_margin_top = 5
@@ -1353,7 +1353,7 @@ func _hud() -> void:
 		bottom.offset_right = -side_w - 18.0
 		bottom.offset_bottom = -12
 	else:
-		var dk := UiKit.box(Color("0f1430"), 0)
+		var dk := UiKit.box(Color("081725"), 0)
 		dk.border_color = UiKit.GOLD
 		dk.border_width_top = 2
 		dk.border_width_left = 2
@@ -1393,7 +1393,7 @@ func _hud() -> void:
 		top.resized.connect(func(): dv.offset_top = top.size.y + 6.0)
 		# bottom left: the mini map of the whole land; a click moves the camera there
 		var mm_panel := PanelContainer.new()
-		var mm_style := UiKit.box(Color(0.059, 0.078, 0.188, 0.96), 14, UiKit.GOLD)
+		var mm_style := UiKit.box(Color(0.028, 0.065, 0.105, 0.97), 14, UiKit.GOLD)
 		mm_style.set_border_width_all(2)
 		mm_style.set_content_margin_all(6)
 		mm_style.shadow_color = Color(0, 0, 0, 0.45)
@@ -1406,7 +1406,7 @@ func _hud() -> void:
 		_minimap.setup(self)
 		mm_panel.add_child(_minimap)
 		var info_panel := PanelContainer.new()
-		var info_style := UiKit.box(Color(0.059, 0.078, 0.188, 0.96), 14, UiKit.GOLD)
+		var info_style := UiKit.box(Color(0.028, 0.065, 0.105, 0.97), 14, UiKit.GOLD)
 		info_style.set_border_width_all(2)
 		info_style.content_margin_left = 10
 		info_style.content_margin_right = 10
@@ -1422,7 +1422,7 @@ func _hud() -> void:
 		content_host.add_theme_constant_override("separation", 3)
 		info_panel.add_child(content_host)
 		var actions_panel := PanelContainer.new()
-		var actions_style := UiKit.box(Color(0.059, 0.078, 0.188, 0.96), 14, UiKit.GOLD)
+		var actions_style := UiKit.box(Color(0.028, 0.065, 0.105, 0.97), 14, UiKit.GOLD)
 		actions_style.set_border_width_all(2)
 		actions_style.shadow_color = Color(0, 0, 0, 0.45)
 		actions_style.shadow_size = 10
@@ -2086,7 +2086,7 @@ func _act_text(b: Button, text: String) -> void:
 ## A dark see-through card on the map
 func _glass_card() -> PanelContainer:
 	var c := PanelContainer.new()
-	var sb := UiKit.box(Color(0.071, 0.09, 0.2, 0.9), 18, UiKit.LINE)
+	var sb := UiKit.box(Color(0.035, 0.075, 0.115, 0.94), 18, UiKit.LINE)
 	sb.set_border_width_all(1)
 	sb.content_margin_left = 13
 	sb.content_margin_right = 13
