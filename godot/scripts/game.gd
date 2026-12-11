@@ -2171,8 +2171,6 @@ func _refresh_wide_unit_strip() -> void:
 		var has_spot: bool = free_tile if String(ut) == "militia" else (Rules.free_barracks(plan, city, Rules.unit_barracks_level(String(ut), String(me.civId))) != null)
 		var can_train: bool = Rules.can_afford(me.resources, cost) and (Rules.can_train_ship(plan, ME) if naval else (Rules.can_train_soldier(plan, ME) and has_spot))
 		options.append({"type": String(ut), "cost": cost, "ok": can_train})
-	var recruit_previous := _wide_dock.find_child("RecruitPrevious", true, false) if _wide_dock != null else null
-	var recruit_next := _wide_dock.find_child("RecruitNext", true, false) if _wide_dock != null else null
 	if recruit_previous != null:
 		recruit_previous.visible = not options.is_empty()
 	if recruit_next != null:
