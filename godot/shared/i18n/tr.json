@@ -1117,7 +1117,9 @@
     "Komandan / seçili vahid": "Komutan / seçili birlik",
     "Şəhər / xana": "Şehir / kare",
     "Xanların müharibəsi": "Hanların Savaşı",
-    "Atış məsafəsi": "Menzil"
+    "Atış məsafəsi": "Menzil",
+    "Boş işçiləri olan iş yerinə keç": "İşçi bekleyen iş yerine git",
+    "Son əmri ləğv et": "Son emri geri al"
   },
   "data": {
     "civs": {
