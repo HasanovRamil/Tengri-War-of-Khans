@@ -1793,9 +1793,8 @@ func _hud() -> void:
 	_rank_card.offset_right = -side_w - 18.0 if wide_layout else -84
 	# under the logo: this round's order ("Sıran")
 	_rail = _glass_card()
-	var rail_sb: StyleBoxFlat = _rail.get_theme_stylebox("panel")
-	rail_sb.content_margin_left = 8
-	rail_sb.content_margin_right = 8
+	var rail_sb := UiKit.hud_pill()
+	_rail.add_theme_stylebox_override("panel", rail_sb)
 	_rail.visible = false
 	_rail.mouse_filter = Control.MOUSE_FILTER_STOP
 	_rail.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
@@ -1946,7 +1945,7 @@ func _build_wide_city_panel() -> PanelContainer:
 	people_cell.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	people_cell.add_theme_constant_override("separation", 3)
 	people_cell.add_child(_icon_rect("villager", 15))
-	_wide_city_people = UiKit.label("", 11, UiKit.TEXT, true)
+	_wide_city_people = UiKit.label("", 10, UiKit.TEXT, true)
 	_wide_city_people.autowrap_mode = TextServer.AUTOWRAP_OFF
 	people_cell.add_child(_wide_city_people)
 	stats.add_child(people_cell)
@@ -1954,7 +1953,7 @@ func _build_wide_city_panel() -> PanelContainer:
 	guard_cell.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	guard_cell.add_theme_constant_override("separation", 3)
 	guard_cell.add_child(_icon_rect("shield", 15))
-	_wide_city_guard = UiKit.label("", 11, UiKit.TEXT, true)
+	_wide_city_guard = UiKit.label("", 10, UiKit.TEXT, true)
 	_wide_city_guard.autowrap_mode = TextServer.AUTOWRAP_OFF
 	guard_cell.add_child(_wide_city_guard)
 	stats.add_child(guard_cell)
@@ -2019,8 +2018,8 @@ func _refresh_wide_dashboard() -> void:
 			for u in Rules.units_of(plan, ME):
 				if int(u.x) == int(city.x) and int(u.y) == int(city.y) and u.type != "king":
 					guards += 1
-			_wide_city_people.text = str(int(p.villagers))
-			_wide_city_guard.text = str(guards)
+			_wide_city_people.text = I18n.t("Kəndli {n}", {"n": int(p.villagers)})
+			_wide_city_guard.text = I18n.t("Mühafizəçi {n}", {"n": guards})
 
 
 
