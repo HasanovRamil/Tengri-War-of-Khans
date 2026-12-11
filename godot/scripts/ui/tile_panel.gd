@@ -208,12 +208,16 @@ static func build_dock(g, c: Vector2i, unit_mode := false) -> Control:
 	divider.color = Color(UiKit.GOLD, 0.35)
 	divider.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	row.add_child(divider)
-	var cards := HFlowContainer.new()
-	cards.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	var card_scroll := ScrollContainer.new()
+	card_scroll.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	card_scroll.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	card_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_AUTO
+	card_scroll.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	row.add_child(card_scroll)
+	var cards := HBoxContainer.new()
 	cards.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	cards.add_theme_constant_override("h_separation", 5)
-	cards.add_theme_constant_override("v_separation", 3)
-	row.add_child(cards)
+	cards.add_theme_constant_override("separation", 5)
+	card_scroll.add_child(cards)
 	for kind in Rules.buildable_here(s, me, tile):
 		var building_type := String(kind)
 		var cost: Dictionary = Rules.building_cost(me, building_type)
