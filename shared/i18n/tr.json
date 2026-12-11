@@ -991,7 +991,7 @@
     "Vurduğu düşmənin müdafiəsi -1": "Vurduğu düşmanın savunması -1",
     "Fillərə qarşı 2 qat zərər": "Fillere karşı 2 kat hasar",
     "Öz şəhərində +1 müdafiə": "Kendi şehrinde +1 savunma",
-    "Dağda +1 müdafiə": "Dağda +1 savunma",
+    "Dağda +1 müdafiə": "Dağlarda +1 savunma",
     "İttifaqsız modda təklif göndərmək olmur": "İttifaksız modda teklif gönderilemez",
     "Diplomatiya: {name}": "Diplomasi: {name}",
     "İttifaqsız": "İttifaksız",
@@ -1060,7 +1060,17 @@
     "Gəmidə: {name}": "Gemide: {name}",
     "X: {x} · Y: {y}": "X: {x} · Y: {y}",
     "Can: {hp}/{max}": "Can: {hp}/{max}",
-    "Ordu məlumatı": "Ordu bilgisi"
+    "Ordu məlumatı": "Ordu bilgisi",
+    "Ticarətə açıq ölkələr": "Ticarete açık ülkeler",
+    "Sülh münasibətləri": "Barış ilişkileri",
+    "Düşmən ərazisində +1 hücum": "Düşman topraklarında +1 saldırı",
+    "Açıq sahədə +1 hücum": "Açık arazide +1 saldırı",
+    "Meşədə +1 hücum": "Ormanda +1 saldırı",
+    "Şəhərə hücumda +1": "Şehirlere karşı +1 saldırı",
+    "Süvarilərə qarşı +1 hücum": "Süvarilere karşı +1 saldırı",
+    "Fillərə qarşı 2x zərər": "Fillere iki kat hasar verir",
+    "Piyada qoşuna qarşı +1 hücum": "Piyadelere karşı +1 saldırı",
+    "Rəqib müdafiəsini 1 azaldır": "Düşman savunmasını 1 azaltır"
   },
   "data": {
     "civs": {
@@ -2762,17 +2772,5 @@
   },
   "Dövlət: {name}": "Devlet: {name}",
   "{who} sülh/ittifaqı pozdu — müharibə {n} tur sonra başlayacaq.": "{who} barışı/ittifakı bozdu — savaş {n} tur sonra başlayacak.",
-  "{who} ilə müharibə {n} tur sonra başlayacaq.": "{who} ile savaş {n} tur sonra başlayacak.",
-  "Ticarətə açıq ölkələr": "Ticarete açık ülkeler",
-  "Sülh münasibətləri": "Barış ilişkileri",
-  "Düşmən ərazisində +1 hücum": "Düşman topraklarında +1 saldırı",
-  "Açıq sahədə +1 hücum": "Açık arazide +1 saldırı",
-  "Meşədə +1 hücum": "Ormanda +1 saldırı",
-  "Şəhərə hücumda +1": "Şehirlere karşı +1 saldırı",
-  "Süvarilərə qarşı +1 hücum": "Süvarilere karşı +1 saldırı",
-  "Piyada qoşuna qarşı +1 hücum": "Piyadelere karşı +1 saldırı",
-  "Öz şəhərində +1 müdafiə": "Kendi şehrinde +1 savunma",
-  "Dağda +1 müdafiə": "Dağlarda +1 savunma",
-  "Rəqib müdafiəsini 1 azaldır": "Düşman savunmasını 1 azaltır",
-  "Fillərə qarşı 2x zərər": "Fillere iki kat hasar verir"
+  "{who} ilə müharibə {n} tur sonra başlayacaq.": "{who} ile savaş {n} tur sonra başlayacak."
 }
