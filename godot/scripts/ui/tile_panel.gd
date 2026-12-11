@@ -237,7 +237,6 @@ static func _unit_dock_actions(g, row: HBoxContainer, u: Dictionary) -> void:
 	actions.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	actions.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	actions.add_theme_constant_override("h_separation", 5)
-	row.add_child(actions)
 	var city = Rules.city_at(s, int(u.x), int(u.y))
 	if city != null and city.get("owner") != g.ME and not Rules.is_naval(String(u.type)) and Diplomacy.hostile(s, g.ME, city.get("owner")):
 		var stayed: bool = u.get("startX", u.x) == u.x and u.get("startY", u.y) == u.y and not u.get("fresh", false)
@@ -260,8 +259,8 @@ static func _unit_dock_actions(g, row: HBoxContainer, u: Dictionary) -> void:
 		var upgrade: Dictionary = Rules.ship_upgrade_info(s, u)
 		if not upgrade.has("text"):
 			actions.add_child(_action_btn("up", I18n.t("Gəmini böyüt"), upgrade.cost, func(): g.order({"kind": "upgradeShip", "unitId": u.id}), "second", Rules.can_afford(me.resources, upgrade.cost), me.resources, true))
-	if actions.get_child_count() == 0:
-		actions.add_child(UiKit.label(I18n.t("Mövcud əmr yoxdur"), 12, UiKit.DIM))
+	if actions.get_child_count() > 0:
+		row.add_child(actions)
 
 
 static func _flow(parent: Control) -> HFlowContainer:
