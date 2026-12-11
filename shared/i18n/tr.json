@@ -2762,5 +2762,17 @@
   },
   "Dövlət: {name}": "Devlet: {name}",
   "{who} sülh/ittifaqı pozdu — müharibə {n} tur sonra başlayacaq.": "{who} barışı/ittifakı bozdu — savaş {n} tur sonra başlayacak.",
-  "{who} ilə müharibə {n} tur sonra başlayacaq.": "{who} ile savaş {n} tur sonra başlayacak."
+  "{who} ilə müharibə {n} tur sonra başlayacaq.": "{who} ile savaş {n} tur sonra başlayacak.",
+  "Ticarətə açıq ölkələr": "Ticarete açık ülkeler",
+  "Sülh münasibətləri": "Barış ilişkileri",
+  "Düşmən ərazisində +1 hücum": "Düşman topraklarında +1 saldırı",
+  "Açıq sahədə +1 hücum": "Açık arazide +1 saldırı",
+  "Meşədə +1 hücum": "Ormanda +1 saldırı",
+  "Şəhərə hücumda +1": "Şehirlere karşı +1 saldırı",
+  "Süvarilərə qarşı +1 hücum": "Süvarilere karşı +1 saldırı",
+  "Fillərə qarşı +1 hücum": "fillere karşı +1 saldırı",
+  "Piyada qoşuna qarşı +1 hücum": "Piyadelere karşı +1 saldırı",
+  "Öz şəhərində +1 müdafiə": "Kendi şehrinde +1 savunma",
+  "Dağda +1 müdafiə": "Dağlarda +1 savunma",
+  "Rəqib müdafiəsini 1 azaldır": "Düşman savunmasını 1 azaltır"
 }
