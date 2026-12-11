@@ -2955,7 +2955,7 @@ func _layout_wide_dock() -> void:
 		var selected_unit_data: Dictionary = plan.units.get(selected_id, {}) if selected_id != "" else {}
 		var owns_selected_city: bool = selected_city_data != null and selected_city_data.get("owner") == ME
 		var owns_selected_unit: bool = not selected_unit_data.is_empty() and String(selected_unit_data.get("owner", "")) == String(ME)
-		var owns_selected_land: bool = selected_tile_data.get("owner") == ME and String(selected_tile_data.get("terrain", "")) not in ["water", "ocean"]
+		var owns_selected_land: bool = selected_tile_data.get("owner") == ME and Rules.unit_at(plan, selected_tile.x, selected_tile.y) == null and String(selected_tile_data.get("terrain", "")) not in ["water", "ocean"]
 		has_context_selection = owns_selected_city or owns_selected_unit or owns_selected_land
 	var dock_h := 260.0 if has_context_selection else 100.0
 	var viewport_size := get_viewport().get_visible_rect().size
