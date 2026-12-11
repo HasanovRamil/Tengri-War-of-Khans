@@ -24,9 +24,10 @@ func _ready() -> void:
 			_die("WIDE_DOCK_FAILED: command dock is missing")
 			return
 		var dock_rect := dock.get_global_rect()
-		var view_height := get_viewport_rect().size.y
+		var view_rect := get_viewport().get_visible_rect()
+		var view_height := view_rect.size.y
 		if dock_rect.size.y > 220.0 or dock_rect.position.y < view_height - 220.0:
-			_die("WIDE_DOCK_GEOMETRY_FAILED: dock=%s viewport=%s" % [dock_rect, get_viewport_rect()])
+			_die("WIDE_DOCK_GEOMETRY_FAILED: dock=%s viewport=%s" % [dock_rect, view_rect])
 			return
 		if g.map.grid == null or g.map._drawn_bounds.size.x <= 0 or g.map._drawn_bounds.size.y <= 0:
 			_die("WIDE_MAP_NOT_DRAWN: map has no visible tiles")
