@@ -1043,7 +1043,10 @@
     "İstənilən": "İstenen",
     "Təklifi geri götür": "Teklifi geri çek",
     "Ölkələrin münasibətləri": "Ülkelerin ilişkileri",
-    "Bu kateqoriyada ölkə yoxdur": "Bu kategoride ülke yok"
+    "Bu kateqoriyada ölkə yoxdur": "Bu kategoride ülke yok",
+    "Təklifin xülasəsi": "Teklif özeti",
+    "Veriləcək": "Vereceğiniz",
+    "İstəniləcək": "İsteyeceğiniz"
   },
   "data": {
     "civs": {
