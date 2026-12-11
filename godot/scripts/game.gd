@@ -1503,6 +1503,25 @@ func _hud() -> void:
 		selection_panel.add_child(content_host)
 		content_host.size_flags_vertical = Control.SIZE_EXPAND_FILL
 		content_host.add_theme_constant_override("separation", 2)
+		# The ruler portrait and identity anchor the centre panel, as in the supplied reference.
+		var leader := Rules.player(plan, ME)
+		var leader_row := HBoxContainer.new()
+		leader_row.add_theme_constant_override("separation", 10)
+		leader_row.custom_minimum_size.y = 58
+		content_host.add_child(leader_row)
+		var ruler_face := TextureRect.new()
+		ruler_face.texture = MapArt.portrait(String(leader.civId))
+		ruler_face.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		ruler_face.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+		ruler_face.custom_minimum_size = Vector2(54, 54)
+		leader_row.add_child(ruler_face)
+		var leader_text := VBoxContainer.new()
+		leader_text.add_theme_constant_override("separation", 0)
+		leader_text.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		leader_row.add_child(leader_text)
+		leader_text.add_child(UiKit.title(I18n.civ_name(String(leader.civId)), 21))
+		var ruler_sub := UiKit.label(I18n.t("Hökmdar · Tur {n}", {"n": int(plan.round)}), 13, UiKit.DIM)
+		leader_text.add_child(ruler_sub)
 		# Right: research, diplomacy, undo and end-turn controls.
 		action_host.custom_minimum_size.x = 390
 		action_host.size_flags_horizontal = Control.SIZE_FILL
