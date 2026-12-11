@@ -40,7 +40,16 @@ func _ready() -> void:
 	if not g._pop_card.visible:
 		_die("HUD_FAILED: top-right army count card is hidden")
 		return
-	for command in [g._btn_tech, g._btn_dip, g._btn_end]:
+	if g._ui.find_child("FloatingFactionLogo", true, false) == null:
+		_die("HUD_FAILED: floating faction logo is missing")
+		return
+	if g._ui.find_child("WideCommanderPanel", true, false) == null or g._ui.find_child("WideCityPanel", true, false) == null:
+		_die("HUD_FAILED: commander / city dashboard modules are missing")
+		return
+	if g._ui.find_child("IdleWorkersPill", true, false) == null:
+		_die("HUD_FAILED: idle-worker pill is missing from the top bar")
+		return
+	for command in [g._btn_undo, g._btn_tech, g._btn_dip, g._btn_end]:
 		if command == null or command.get_parent() == null:
 			_die("HUD_FAILED: a bottom-right command button is missing")
 			return
