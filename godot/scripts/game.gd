@@ -80,8 +80,6 @@ var _wide_commander_panel: PanelContainer
 var _wide_city_panel: PanelContainer
 var _wide_commander_name: Label
 var _wide_commander_hp: ProgressBar
-var _wide_commander_stats: Label
-var _wide_stat_values: Array[Label] = []
 var _wide_stat_values: Array[Label] = []
 var _wide_city_name: Label
 var _wide_city_people: Label
