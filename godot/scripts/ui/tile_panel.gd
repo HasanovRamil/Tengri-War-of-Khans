@@ -222,6 +222,19 @@ static func _unit(g, box: VBoxContainer, u: Dictionary) -> void:
 		sl.autowrap_mode = TextServer.AUTOWRAP_OFF
 		sh.add_child(sl)
 		stats_h.add_child(sh)
+	# Effective values compared with the shared standard unit baseline.
+	var base: Dictionary = Data.units.base.get(String(u.type), {})
+	var deltas := PackedStringArray()
+	for pair in [["HP", "hp"], ["ATK", "attack"], ["DEF", "defense"], ["HƏR", "move"], ["MƏS", "range"]]:
+		var key: String = pair[1]
+		var baseline := int(base.get(key, st.get(key, 0)))
+		var actual := int(st.get(key, baseline))
+		var delta := actual - baseline
+		var suffix := " +" + str(delta) if delta > 0 else (" " + str(delta) if delta < 0 else " ±0")
+		deltas.append("%s %d%s" % [pair[0], actual, suffix])
+	var compare := UiKit.label(" · ".join(deltas), 14, UiKit.TEXT)
+	compare.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	col.add_child(compare)
 	if u.owner == g.ME:
 		var st_lbl := UiKit.label("· " + (I18n.t("yeni hazırlanıb") if u.fresh else (I18n.t("hərəkət edib") if u.moved else I18n.t("hazırdır"))), 15, UiKit.TURQ if not u.moved and not u.fresh else UiKit.DIM)
 		st_lbl.autowrap_mode = TextServer.AUTOWRAP_OFF
