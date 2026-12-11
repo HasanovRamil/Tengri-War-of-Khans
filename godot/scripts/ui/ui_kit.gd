@@ -66,6 +66,17 @@ static func theme() -> Theme:
 	t.set_font_size("font_size", "TabContainer", 19)
 	t.set_constant("side_margin", "TabContainer", 0)
 	t.set_constant("tab_separation", "TabContainer", 8)
+	# tooltips (resources, command buttons, the mini map on wide screens) in the panel look
+	var tip := box(PANEL, 10, GOLD)
+	tip.set_border_width_all(1)
+	tip.content_margin_left = 10
+	tip.content_margin_right = 10
+	tip.content_margin_top = 6
+	tip.content_margin_bottom = 6
+	t.set_stylebox("panel", "TooltipPanel", tip)
+	t.set_color("font_color", "TooltipLabel", TEXT)
+	t.set_font("font", "TooltipLabel", font("Commissioner_500Medium"))
+	t.set_font_size("font_size", "TooltipLabel", 16)
 	_theme = t
 	return t
 
