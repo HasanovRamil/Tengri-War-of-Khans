@@ -191,6 +191,25 @@ static func diplomacy(g) -> Control:
 			row.add_child(UiKit.button(I18n.t("Qəbul et"), func(): g.order({"kind": "respond", "offerId": o.id, "accept": true}); g.open_screen("diplomacy"), "main", why == null))
 			row.add_child(UiKit.button(I18n.t("Rədd et"), func(): g.order({"kind": "respond", "offerId": o.id, "accept": false}); g.open_screen("diplomacy")))
 			action_body.add_child(box)
+	# Outgoing offers are visible with their complete contents and can be withdrawn.
+	if d != null:
+		var outgoing := []
+		for offer in d.offers:
+			if offer.from == g.ME:
+				outgoing.append(offer)
+		if not outgoing.is_empty():
+			action_body.add_child(UiKit.label(I18n.t("Göndərdiyim gözləyən təkliflər"), 21, UiKit.GOLD, true))
+			for offer in outgoing:
+				var recipient := Rules.player(s, offer.to)
+				var offer_box := PanelContainer.new()
+				offer_box.add_theme_stylebox_override("panel", UiKit.box(UiKit.PANEL2, 12, UiKit.GOLD))
+				var offer_col := VBoxContainer.new()
+				offer_box.add_child(offer_col)
+				offer_col.add_child(UiKit.label(I18n.player_name(recipient), 18, UiKit.TEXT, true))
+				offer_col.add_child(UiKit.label(I18n.t("Verilən") + ": " + Diplomacy.deal_text(s, offer.give), 16, UiKit.TURQ))
+				offer_col.add_child(UiKit.label(I18n.t("İstənilən") + ": " + Diplomacy.deal_text(s, offer.want), 16, UiKit.TEXT))
+				offer_col.add_child(UiKit.button(I18n.t("Təklifi geri götür"), func(): g.withdraw_trade_offer(String(offer.id)), "danger"))
+				action_body.add_child(offer_box)
 	var met: Array = me.get("met", [])
 	if met.is_empty():
 		action_body.add_child(UiKit.label(I18n.t("Hələ heç bir xalqla qarşılaşmamısan. Kəşfə çıx!"), 20, UiKit.DIM))
