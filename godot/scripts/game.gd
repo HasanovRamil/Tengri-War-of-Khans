@@ -1035,7 +1035,11 @@ func open_screen(kind: String) -> void:
 				at = _tab_scroll(old).scroll_vertical if _tab_scroll(old) != null else 0
 		_screen.queue_free()
 	_screen_kind = kind
-	_screen = Screens.research(self) if kind == "research" else Screens.diplomacy(self)
+	match kind:
+		"research": _screen = Screens.research(self)
+		"diplomacy": _screen = Screens.diplomacy(self)
+		"army": _screen = Screens.army(self)
+		_: _screen = Screens.diplomacy(self)
 	_ui.add_child(_screen)
 	var tabs := _screen_tabs(_screen)
 	if tabs != null and (tab > 0 or at > 0):
@@ -1892,6 +1896,9 @@ func _refresh_cards() -> void:
 	v.add_child(gap)
 	v.add_child(_card_line("swords", army, acap))
 	v.add_child(_card_bar(army, acap))
+	var army_info := UiKit.button("⚔ " + I18n.t("Ordu məlumatı"), func(): open_screen("army"), "second")
+	army_info.custom_minimum_size = Vector2(0, 34)
+	v.add_child(army_info)
 	if ports > 0 or ships > 0:
 		var gap2 := Control.new()
 		gap2.custom_minimum_size.y = 4
