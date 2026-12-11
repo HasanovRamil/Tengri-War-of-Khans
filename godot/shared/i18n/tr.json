@@ -1048,7 +1048,19 @@
     "Veriləcək": "Vereceğiniz",
     "İstəniləcək": "İsteyeceğiniz",
     "Təklif tapılmadı": "Teklif bulunamadı",
-    "Təklif tapılmadı və ya sənə aid deyil": "Teklif bulunamadı veya size ait değil"
+    "Təklif tapılmadı və ya sənə aid deyil": "Teklif bulunamadı veya size ait değil",
+    "Ordu və kəşfiyyat": "Ordu ve istihbarat",
+    "Öz ordun": "Kendi ordun",
+    "Müttəfiq orduları": "Müttefik orduları",
+    "Rəqib orduları": "Rakip orduları",
+    "Əsgər sayı: {n}": "Asker sayısı: {n}",
+    "Bu orduda hələ vahid yoxdur.": "Bu orduda henüz birlik yok.",
+    "Hazırda görünən müttəfiq ordusu yoxdur.": "Şu anda görünen müttefik ordusu yok.",
+    "Hazırda kəşf edilmiş rəqib ordusu yoxdur.": "Henüz keşfedilmiş rakip ordusu yok.",
+    "Gəmidə: {name}": "Gemide: {name}",
+    "X: {x} · Y: {y}": "X: {x} · Y: {y}",
+    "Can: {hp}/{max}": "Can: {hp}/{max}",
+    "Ordu məlumatı": "Ordu bilgisi"
   },
   "data": {
     "civs": {
