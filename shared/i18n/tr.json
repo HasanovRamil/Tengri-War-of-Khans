@@ -1123,7 +1123,12 @@
     "Sahibi yoxdur": "Sahipsiz",
     "Şəhər səviyyəsi: {n}": "Bağlı şehrin seviyesi: {n}",
     "Burada tikinti mümkün deyil": "Burada inşaat yapılamaz",
-    "Mövcud əmr yoxdur": "Kullanılabilir emir yok"
+    "Mövcud əmr yoxdur": "Kullanılabilir emir yok",
+    "Şəhər": "Şehir",
+    "Səviyyə": "Seviye",
+    "Kəndli {n}": "Köylüler {n}",
+    "Mühafizəçi {n}": "Muhafızlar {n}",
+    "Sıra": "Sıra"
   },
   "data": {
     "civs": {
