@@ -31,6 +31,17 @@ func _ready() -> void:
 	if g._wide_unit_strip == null or not g._wide_unit_strip.is_inside_tree():
 		_die("HUD_FAILED: no wide recruitment strip")
 		return
+	for stat in ["villager", "swords", "ship"]:
+		if g._ui.find_child("WideStat_" + stat, true, false) == null:
+			_die("HUD_FAILED: missing wide population / army stat: " + stat)
+			return
+	for command in [g._btn_tech, g._btn_dip, g._btn_army, g._btn_next, g._btn_idle, g._btn_undo]:
+		if command == null or command.get_parent() == null:
+			_die("HUD_FAILED: a wide command button is not attached to the dock")
+			return
+	if g._pop_card.visible:
+		_die("HUD_FAILED: duplicate floating population card on wide layout")
+		return
 	await _shot("1_start")
 	for r in 9:
 		_play_round()
