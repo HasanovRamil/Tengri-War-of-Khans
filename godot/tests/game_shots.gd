@@ -106,6 +106,23 @@ func _ready() -> void:
 	await _frames(40)
 	await _shot("8_overview")
 
+	# Army intelligence is a separate full-screen panel; exercise its three real tabs.
+	g.open_screen("army")
+	await _frames(8)
+	if g._screen_kind != "army" or g._screen == null:
+		_die("ARMY_SMOKE_FAILED: army-intelligence screen did not open")
+		return
+	var army_tabs := _find_tabs(g._screen)
+	if army_tabs == null or army_tabs.get_tab_count() != 3:
+		_die("ARMY_SMOKE_FAILED: expected own, allied and rival army tabs")
+		return
+	for i in 3:
+		army_tabs.current_tab = i
+		await _frames(2)
+	await _shot("8b_army_intelligence")
+	g.close_screen()
+	await _frames(2)
+
 	# End-game statistics: open the real game-over screen and verify all three sections.
 	g.state.over = true
 	g.state.winner = g.ME
