@@ -557,6 +557,101 @@ static func composer(g, p: Dictionary, mode: String) -> void:
 	g._ui.add_child(overlay)
 
 
+## Army intelligence: own units, allied forces and rival units currently visible to this player.
+static func army(g) -> Control:
+	var parts := sheet(g, I18n.t("Ordu və kəşfiyyat"))
+	var column := unscroll(parts[1])
+	var tabs := TabContainer.new()
+	tabs.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	tabs.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	column.add_child(tabs)
+	_army_add_tab(g, tabs, "own", I18n.t("Öz ordun"))
+	_army_add_tab(g, tabs, "allies", I18n.t("Müttəfiq orduları"))
+	_army_add_tab(g, tabs, "rivals", I18n.t("Rəqib orduları"))
+	return parts[0]
+
+
+static func _army_add_tab(g, tabs: TabContainer, mode: String, title: String) -> void:
+	var s: Dictionary = g.plan
+	var page := ScrollContainer.new()
+	page.name = title
+	page.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	page.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	page.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	tabs.add_child(page)
+	var list := VBoxContainer.new()
+	list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	list.add_theme_constant_override("separation", 10)
+	page.add_child(list)
+	var groups := 0
+	for p in s.players:
+		var rel := Diplomacy.relation(s, g.ME, p.id)
+		if mode == "own" and p.id != g.ME:
+			continue
+		if mode == "allies" and (p.id == g.ME or rel != "alliance"):
+			continue
+		if mode == "rivals" and (p.id == g.ME or rel == "alliance"):
+			continue
+		var known_units: Array = []
+		for unit in s.units.values():
+			if String(unit.get("owner", "")) != String(p.id):
+				continue
+			var pos := Vector2i(int(unit.get("x", 0)), int(unit.get("y", 0)))
+			# Never reveal a rival unit hidden by fog. Spy-only sightings are included,
+			# because the server's view has already authorized that intelligence.
+			if p.id != g.ME and not g.sees(pos) and not g.spied(pos):
+				continue
+			known_units.append(unit)
+		if known_units.is_empty():
+			continue
+		groups += 1
+		var heading := PanelContainer.new()
+		heading.add_theme_stylebox_override("panel", UiKit.box(UiKit.PANEL, 12, Color(p.color).lightened(0.15)))
+		var head := HBoxContainer.new()
+		head.add_theme_constant_override("separation", 10)
+		heading.add_child(head)
+		head.add_child(Home._flag(p.civId, 34))
+		var names := VBoxContainer.new()
+		names.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		names.add_child(UiKit.label(I18n.player_name(p), 19, UiKit.TEXT, true))
+		names.add_child(UiKit.label(I18n.civ_short(p.civId) + " · " + I18n.t("Əsgər sayı: {n}", {"n": known_units.size()}), 14, UiKit.DIM))
+		head.add_child(names)
+		if mode != "own":
+			var rel_text := I18n.t({"war": "Müharibə", "peace": "Sülh", "alliance": "İttifaq"}.get(rel, rel))
+			head.add_child(UiKit.label(rel_text, 14, UiKit.DIM, true))
+		list.add_child(heading)
+		for unit in known_units:
+			_army_unit_card(g, list, p, unit)
+			for cargo in unit.get("cargo", []):
+				_army_unit_card(g, list, p, cargo, I18n.unit_name(String(unit.get("type", "")), p.civId))
+	if groups == 0:
+		var empty_text := "Bu orduda hələ vahid yoxdur." if mode == "own" else ("Hazırda görünən müttəfiq ordusu yoxdur." if mode == "allies" else "Hazırda kəşf edilmiş rəqib ordusu yoxdur.")
+		list.add_child(UiKit.label(I18n.t(empty_text), 18, UiKit.DIM))
+
+
+static func _army_unit_card(g, parent: VBoxContainer, p: Dictionary, unit: Dictionary, carrier_name := "") -> void:
+	var st: Dictionary = Rules.unit_stats(g.plan, unit)
+	var card := PanelContainer.new()
+	card.add_theme_stylebox_override("panel", UiKit.box(UiKit.PANEL2, 10, UiKit.LINE))
+	var body := VBoxContainer.new()
+	body.add_theme_constant_override("separation", 4)
+	card.add_child(body)
+	var unit_type := String(unit.get("type", ""))
+	var unit_name := I18n.unit_name(unit_type, p.civId)
+	if unit.get("name", "") != "":
+		unit_name = String(unit.name) + " · " + unit_name
+	if carrier_name != "":
+		unit_name = "↳ " + unit_name + " · " + I18n.t("Gəmidə: {name}", {"name": carrier_name})
+	body.add_child(UiKit.label(unit_name, 17, UiKit.GOLD, true))
+	var hp := int(unit.get("hp", st.get("hp", 0)))
+	var max_hp := int(st.get("hp", hp))
+	var loc := I18n.t("X: {x} · Y: {y}", {"x": int(unit.get("x", 0)) + 1, "y": int(unit.get("y", 0)) + 1})
+	body.add_child(UiKit.label("%s · %s" % [loc, I18n.t("Can: {hp}/{max}", {"hp": hp, "max": max_hp})], 14, UiKit.DIM))
+	var stats := "⚔ %d   🛡 %d   ↗ %d   ◎ %d" % [int(st.get("attack", 0)), int(st.get("defense", 0)), int(st.get("move", 0)), int(st.get("range", 0))]
+	body.add_child(UiKit.label(stats, 15, UiKit.TEXT))
+	parent.add_child(card)
+
+
 static func game_statistics(state: Dictionary) -> Control:
 	var tabs := TabContainer.new()
 	tabs.size_flags_horizontal = Control.SIZE_EXPAND_FILL
