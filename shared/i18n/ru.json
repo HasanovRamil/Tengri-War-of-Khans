@@ -1048,7 +1048,19 @@
     "Veriləcək": "Вы отдаёте",
     "İstəniləcək": "Вы запрашиваете",
     "Təklif tapılmadı": "Предложение не найдено",
-    "Təklif tapılmadı və ya sənə aid deyil": "Предложение не найдено или не принадлежит вам"
+    "Təklif tapılmadı və ya sənə aid deyil": "Предложение не найдено или не принадлежит вам",
+    "Ordu və kəşfiyyat": "Армия и разведка",
+    "Öz ordun": "Своя армия",
+    "Müttəfiq orduları": "Армии союзников",
+    "Rəqib orduları": "Армии противников",
+    "Əsgər sayı: {n}": "Количество солдат: {n}",
+    "Bu orduda hələ vahid yoxdur.": "В этой армии пока нет подразделений.",
+    "Hazırda görünən müttəfiq ordusu yoxdur.": "Сейчас не видно армий союзников.",
+    "Hazırda kəşf edilmiş rəqib ordusu yoxdur.": "Армии противников пока не обнаружены.",
+    "Gəmidə: {name}": "На борту: {name}",
+    "X: {x} · Y: {y}": "X: {x} · Y: {y}",
+    "Can: {hp}/{max}": "Здоровье: {hp}/{max}",
+    "Ordu məlumatı": "Сведения об армии"
   },
   "data": {
     "civs": {
