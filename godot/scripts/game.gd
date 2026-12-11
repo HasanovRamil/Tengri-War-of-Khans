@@ -2102,6 +2102,11 @@ func _refresh_wide_selection_content() -> void:
 	var own_land := in_bounds and not is_city and not has_unit and occupant == null and tile.get("owner") == ME and String(tile.get("terrain", "")) not in ["water", "ocean"]
 	var unit_mode := has_unit and not is_city
 	var show_context := unit_mode or own_land
+	var context_content: Control
+	if show_context:
+		context_content = TilePanel.build_dock(self, selected_tile, unit_mode)
+		if unit_mode and context_content.get_child_count() == 0:
+			show_context = false
 	var recruit_panel := _wide_dock.find_child("WideRecruitPanel", true, false) as Control if _wide_dock != null else null
 	if recruit_panel != null:
 		recruit_panel.visible = is_city
@@ -2136,8 +2141,8 @@ func _refresh_wide_selection_content() -> void:
 				if divider.visible:
 					last_divider_pair = pair_key
 	UiKit.clear(_sheet_body)
-	if show_context:
-		_sheet_body.add_child(TilePanel.build_dock(self, selected_tile, unit_mode))
+	if show_context and context_content != null:
+		_sheet_body.add_child(context_content)
 	_hint.visible = false
 	if _todo != null:
 		_todo.visible = false
