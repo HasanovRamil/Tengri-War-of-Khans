@@ -2032,63 +2032,90 @@ func _refresh_wide_dashboard() -> void:
 	var p := Rules.player(plan, ME)
 	var displayed: Dictionary = {}
 	if selected_id != "" and plan.get("units", {}).has(selected_id):
-		var selected_unit: Dictionary = plan.units[selected_id]
-		if String(selected_unit.get("owner", "")) == String(ME):
-			displayed = selected_unit
-	if displayed.is_empty():
-		for u in Rules.units_of(plan, ME):
-			if u.type == "king":
-				displayed = u
-				break
-	if displayed.is_empty():
-		for u in Rules.units_of(plan, ME):
-			if u.type == "commander":
-				displayed = u
-				break
-	if _wide_commander_name != null:
+		var candidate: Dictionary = plan.units[selected_id]
+		if String(candidate.get("owner", "")) == String(ME) and Vector2i(int(candidate.x), int(candidate.y)) == selected_tile:
+			displayed = candidate
+	var has_unit := not displayed.is_empty()
+	if _wide_commander_panel != null:
+		_wide_commander_panel.visible = has_unit
+	if has_unit:
 		var unit_type := String(displayed.get("type", "king"))
 		_wide_commander_name.text = I18n.ruler_name(p) if unit_type == "king" else I18n.unit_name(unit_type, p.civId)
-		var portrait: TextureRect = _wide_commander_panel.find_child("CommanderPortrait", true, false)
+		var portrait := _wide_commander_panel.find_child("CommanderPortrait", true, false) as TextureRect
 		if portrait != null:
 			var face: Texture2D = UnitView2D.king_art(String(p.civId)) if unit_type == "king" else UnitView2D.soldier_art(String(p.civId), unit_type, int(p.get("ruler", 2)) + 1)
 			if face == null:
 				face = MapArt.portrait(String(p.civId))
 			portrait.texture = face
-		var stats: Dictionary = Rules.unit_stats(plan, displayed) if not displayed.is_empty() else {}
+		var stats: Dictionary = Rules.unit_stats(plan, displayed)
 		var hp_max := maxi(1, int(stats.get("hp", 1)))
-		var hp_now := int(displayed.get("hp", hp_max)) if not displayed.is_empty() else 0
-		_wide_commander_hp.text = "♥ %d/%d" % [hp_now, hp_max]
+		_wide_commander_hp.text = "♥ %d/%d" % [int(displayed.get("hp", hp_max)), hp_max]
 		var values := [int(stats.get("attack", 0)), int(stats.get("defense", 0)), int(stats.get("move", 0)), int(stats.get("range", 0))]
 		for i in mini(values.size(), _wide_stat_values.size()):
 			_wide_stat_values[i].text = str(values[i])
+	else:
+		_wide_commander_name.text = ""
+		_wide_commander_hp.text = ""
+		for value in _wide_stat_values:
+			value.text = ""
 	var city: Dictionary = {}
-	for c in Rules.cities_of(plan, ME):
-		if Vector2i(int(c.x), int(c.y)) == selected_tile:
-			city = c
-			break
+	if map.grid.in_bounds(selected_tile):
+		var selected_city = Rules.city_at(plan, selected_tile.x, selected_tile.y)
+		if selected_city != null and selected_city.get("owner") == ME:
+			city = selected_city
+	if _wide_city_panel != null:
+		_wide_city_panel.visible = not city.is_empty()
 	if city.is_empty():
-		for c in Rules.cities_of(plan, ME):
-			if c.get("isCapital", false):
-				city = c
-				break
-	if city.is_empty() and Rules.cities_of(plan, ME).size() > 0:
-		city = Rules.cities_of(plan, ME)[0]
-	if _wide_city_name != null:
-		if city.is_empty():
-			_wide_city_name.text = I18n.t("Şəhər seçilməyib")
-			_wide_city_people.text = "—"
-			_wide_city_guard.text = "—"
-		else:
-			_wide_city_name.text = "%s · %s %d" % [String(city.get("name", I18n.t("Şəhər"))), I18n.t("Səviyyə"), int(city.get("level", 1))]
-			var guards := 0
-			for u in Rules.units_of(plan, ME):
-				if int(u.x) == int(city.x) and int(u.y) == int(city.y) and u.type != "king":
-					guards += 1
-			_wide_city_people.text = I18n.t("Kəndli {n}", {"n": int(p.villagers)})
-			_wide_city_guard.text = I18n.t("Mühafizəçi {n}", {"n": guards})
+		_wide_city_name.text = ""
+		_wide_city_people.text = ""
+		_wide_city_guard.text = ""
+	else:
+		_wide_city_name.text = "%s · %s %d" % [I18n.city_name(String(city.get("name", I18n.t("Şəhər")))), I18n.t("Səviyyə"), int(city.get("level", 1))]
+		var guards := 0
+		for unit in Rules.units_of(plan, ME):
+			if int(unit.x) == int(city.x) and int(unit.y) == int(city.y) and unit.type != "king":
+				guards += 1
+		_wide_city_people.text = I18n.t("Kəndli {n}", {"n": int(p.villagers)})
+		_wide_city_guard.text = I18n.t("Mühafizəçi {n}", {"n": guards})
 
 
-
+func _refresh_wide_selection_content() -> void:
+	if not _wide or _wide_selection_panel == null or _sheet == null or _sheet_body == null:
+		return
+	var in_bounds := map.grid.in_bounds(selected_tile)
+	var selected_city: Dictionary = {}
+	var selected_unit: Dictionary = {}
+	var tile: Dictionary = {}
+	if in_bounds:
+		tile = Rules.tile_at(plan, selected_tile.x, selected_tile.y)
+		var city_result = Rules.city_at(plan, selected_tile.x, selected_tile.y)
+		if city_result != null and city_result.get("owner") == ME:
+			selected_city = city_result
+		if selected_id != "" and plan.get("units", {}).has(selected_id):
+			var candidate: Dictionary = plan.units[selected_id]
+			if String(candidate.get("owner", "")) == String(ME) and Vector2i(int(candidate.x), int(candidate.y)) == selected_tile:
+				selected_unit = candidate
+	var is_city := not selected_city.is_empty()
+	var has_unit := not selected_unit.is_empty()
+	var occupant = Rules.unit_at(plan, selected_tile.x, selected_tile.y) if in_bounds else null
+	var own_land := in_bounds and not is_city and not has_unit and occupant == null and tile.get("owner") == ME and String(tile.get("terrain", "")) not in ["water", "ocean"]
+	var unit_mode := has_unit and not is_city
+	var show_context := unit_mode or own_land
+	var recruit_panel := _wide_dock.find_child("WideRecruitPanel", true, false) as Control if _wide_dock != null else null
+	if recruit_panel != null:
+		recruit_panel.visible = is_city
+	if _wide_city_panel != null:
+		_wide_city_panel.visible = is_city
+	if _wide_commander_panel != null:
+		_wide_commander_panel.visible = has_unit
+	_wide_selection_panel.visible = show_context
+	_sheet.visible = show_context
+	UiKit.clear(_sheet_body)
+	if show_context:
+		_sheet_body.add_child(TilePanel.build_dock(self, selected_tile, unit_mode))
+	_hint.visible = false
+	if _todo != null:
+		_todo.visible = false
 
 func _refresh_wide() -> void:
 	var p := Rules.player(plan, ME)
@@ -2121,13 +2148,7 @@ func _refresh_wide_unit_strip() -> void:
 		if int(c.x) == selected_tile.x and int(c.y) == selected_tile.y:
 			city = c
 			break
-	if city.is_empty():
-		var hint := UiKit.label(I18n.t("Əsgər hazırlamaq üçün şəhər seç"), 15, UiKit.DIM)
-		hint.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		hint.custom_minimum_size.x = 250
-		hint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		hint.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-		_wide_unit_strip.add_child(hint)
+	if city.is_empty() or city.get("owner") != ME:
 		return
 	var me := Rules.player(plan, ME)
 	var free_tile: bool = Rules.unit_at(plan, city.x, city.y) == null
