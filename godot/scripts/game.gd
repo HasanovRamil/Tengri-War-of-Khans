@@ -1271,6 +1271,10 @@ func _hud() -> void:
 		villagers.add_child(worker_row)
 		villagers.pressed.connect(next_free_workplace)
 		chips.add_child(villagers)
+		var right_spacer := Control.new()
+		right_spacer.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		right_spacer.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		chips.add_child(right_spacer)
 	chips.add_child(_bar_sep())
 
 	# the round and the goal (score limit or conquest)
@@ -1776,7 +1780,7 @@ func _hud() -> void:
 		if e is InputEventMouseButton and e.button_index == MOUSE_BUTTON_LEFT and not e.pressed:
 			_open_turn_order())
 	over.add_child(_rail)
-	_rail.position = Vector2(10, 10) if wide_layout else Vector2(10, 10 + 118 + 8)
+	_rail.position = Vector2(12, 64) if wide_layout else Vector2(10, 10 + 118 + 8)
 
 
 
@@ -1804,7 +1808,13 @@ func _build_wide_commander_panel() -> PanelContainer:
 	root.add_child(head)
 	var portrait_frame := PanelContainer.new()
 	portrait_frame.custom_minimum_size = Vector2(58, 58)
-	portrait_frame.add_theme_stylebox_override("panel", UiKit.box(Color("172638"), 30, UiKit.GOLD))
+	var portrait_style := StyleBoxFlat.new()
+	portrait_style.bg_color = Color("172638")
+	portrait_style.border_color = UiKit.GOLD
+	portrait_style.set_border_width_all(2)
+	portrait_style.set_corner_radius_all(29)
+	portrait_style.set_content_margin_all(2)
+	portrait_frame.add_theme_stylebox_override("panel", portrait_style)
 	var portrait := TextureRect.new()
 	portrait.name = "CommanderPortrait"
 	portrait.custom_minimum_size = Vector2(50, 50)
@@ -1977,6 +1987,18 @@ func _refresh_wide_unit_strip() -> void:
 		card.pressed.connect(UiKit._click)
 		var unit_type := ut
 		card.pressed.connect(func(): order({"kind": "train", "cityId": city.id, "unitType": unit_type}))
+		var owned_count := 0
+		for owned in Rules.units_of(plan, ME):
+			if String(owned.type) == ut:
+				owned_count += 1
+		var count_badge := UiKit.label("x%d" % owned_count, 10, UiKit.ON_GOLD, true)
+		count_badge.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		count_badge.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+		count_badge.custom_minimum_size = Vector2(23, 17)
+		count_badge.position = Vector2(35, 2)
+		count_badge.add_theme_stylebox_override("normal", UiKit.box(UiKit.GOLD, 5))
+		count_badge.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		card.add_child(count_badge)
 		var col := VBoxContainer.new()
 		col.set_anchors_preset(Control.PRESET_FULL_RECT)
 		col.alignment = BoxContainer.ALIGNMENT_CENTER
