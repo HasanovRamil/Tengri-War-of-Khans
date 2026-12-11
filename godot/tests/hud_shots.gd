@@ -99,6 +99,14 @@ func _ready() -> void:
 	if I18n.t("Vəzifələr") != "Objectives" or I18n.t("Boş işçi: {n}", {"n": 2}) != "Idle workers: 2":
 		_die("HUD_FAILED: required HUD labels are missing from the English locale")
 		return
+	I18n.lang = "tr"
+	if I18n.t("Vəzifələr") != "Hedefler" or I18n.t("Komandan / seçili vahid") != "Komutan / seçili birlik":
+		_die("HUD_FAILED: required HUD labels are missing from the Turkish locale")
+		return
+	I18n.lang = "ru"
+	if I18n.t("Vəzifələr") != "Задачи" or I18n.t("Qoşun") != "Войско":
+		_die("HUD_FAILED: required HUD labels are missing from the Russian locale")
+		return
 	I18n.lang = previous_lang
 	for command in [g._btn_undo, g._btn_tech, g._btn_dip, g._btn_end]:
 		if command == null or command.get_parent() == null:
