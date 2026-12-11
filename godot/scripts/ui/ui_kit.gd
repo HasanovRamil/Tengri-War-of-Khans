@@ -1,20 +1,20 @@
 class_name UiKit
 extends RefCounted
-## Tengri look (claude/tengri-dizayn.md): night-sky navy, gold for the one main action,
-## turquoise for info, parchment text. Commissioner for the interface, Alegreya for titles.
+## Unified Tengri strategy HUD: deep midnight navy, warm imperial gold, turquoise status,
+## parchment text and restrained shadows. Shared tokens keep every screen visually consistent.
 
-const BG := Color("121733")
-const PANEL := Color("1b2246")
-const PANEL2 := Color("29315e")
-const GOLD := Color("e9b949")
-const GOLD_DEEP := Color("b8862b")
-const ON_GOLD := Color("1d1733")
-const TURQ := Color("3fb8af")
-const TEXT := Color("f3e9d2")
-const DIM := Color("a3a8c6")
-const DANGER := Color("d0453a")
-const OK := Color("57a85a")
-const LINE := Color(0.91, 0.73, 0.29, 0.35)
+const BG := Color("071522")
+const PANEL := Color("0c1d2c")
+const PANEL2 := Color("142b3d")
+const GOLD := Color("e9aa32")
+const GOLD_DEEP := Color("a96d1d")
+const ON_GOLD := Color("241707")
+const TURQ := Color("45c6bc")
+const TEXT := Color("f4e8cc")
+const DIM := Color("a8b5c2")
+const DANGER := Color("cf5145")
+const OK := Color("65b66a")
+const LINE := Color(0.91, 0.66, 0.22, 0.42)
 
 static var _fonts := {}
 static var _theme: Theme
@@ -97,6 +97,9 @@ static func box(c: Color, radius := 14, border := Color(0, 0, 0, 0), bottom := 0
 	if border.a > 0:
 		sb.border_color = border
 		sb.set_border_width_all(1)
+		sb.shadow_color = Color(0, 0, 0, 0.34)
+		sb.shadow_size = 5
+		sb.shadow_offset = Vector2(0, 2)
 	if bottom > 0:
 		sb.border_color = GOLD_DEEP
 		sb.border_width_bottom = bottom
