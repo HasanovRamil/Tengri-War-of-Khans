@@ -242,9 +242,7 @@ func _setup(mode: String) -> void:
 static func _flag(id: String, size: int) -> TextureRect:
 	var r := TextureRect.new()
 	var path := "res://art/flags/%s.webp" % id
-	if not ResourceLoader.exists(path):
-		path = "res://art/flags/%s.png" % id
-	r.texture = load(path)
+	r.texture = load(path) if ResourceLoader.exists(path) else null
 	r.custom_minimum_size = Vector2(size, size)
 	r.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	r.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
