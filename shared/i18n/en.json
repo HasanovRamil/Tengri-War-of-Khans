@@ -1046,7 +1046,9 @@
     "Bu kateqoriyada ölkə yoxdur": "No countries in this category",
     "Təklifin xülasəsi": "Offer summary",
     "Veriləcək": "You will give",
-    "İstəniləcək": "You will request"
+    "İstəniləcək": "You will request",
+    "Təklif tapılmadı": "Offer not found",
+    "Təklif tapılmadı və ya sənə aid deyil": "Offer not found or it doesn't belong to you"
   },
   "data": {
     "civs": {
