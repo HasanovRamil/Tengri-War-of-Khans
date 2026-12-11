@@ -1,7 +1,7 @@
 extends Node
 ## The wide-screen game screen (classic strategy layout): top bar with resources and population,
-## bottom strip with the mini map, the selection and the command buttons. Checks that the mini map
-## moves the camera and that "Next" / Tab select a soldier that can still move, then saves shots:
+## a low bottom band with the soldier types, the selection and the commands. Checks that the capital
+## button moves the camera and that the soldier count / Tab select a soldier, then saves shots:
 ## SHOT_W=1600 SHOT_H=900 xvfb-run -a godot --path godot --rendering-driver opengl3 res://tests/hud_shots.tscn
 var OUT := _tmp_dir("godot_hud")
 var g: Node
@@ -24,8 +24,8 @@ func _ready() -> void:
 		if n.get_script() != null and n.get_script().get_global_name() == "OrderDraw":
 			n.queue_free()
 	await _frames(10)
-	if g._minimap == null or not g._minimap.is_visible_in_tree():
-		_die("HUD_FAILED: no mini map on a wide screen")
+	if g._unit_bar == null or not g._unit_bar.is_visible_in_tree():
+		_die("HUD_FAILED: no command band on a wide screen")
 		return
 	await _shot("1_start")
 	for r in 9:
@@ -40,18 +40,17 @@ func _ready() -> void:
 	g._center_view()
 	await _frames(20)
 	await _shot("2_overview")
-	# a click on the far corner of the mini map takes the camera there
+	# "Capital" brings the camera back home after it was moved away
+	g.rig.position += Vector2(900, 400)
 	var before: Vector2 = g.rig.position
-	var mm: MiniMap = g._minimap
-	mm._jump(Vector2(mm.size.x * 0.5, mm.size.y - 4.0))
+	g._center_view()
 	await _frames(5)
 	if g.rig.position.distance_to(before) < 10.0:
-		_die("HUD_FAILED: the mini map did not move the camera")
+		_die("HUD_FAILED: the capital button did not move the camera")
 		return
-	await _shot("3_minimap_jump")
-	# "Next" selects a soldier that can still move, and Tab goes on to the next one
+	# the soldier count (top right) selects a soldier that can still move, and Tab goes on to the next one
 	if g._ready_units().size() > 0:
-		g._btn_next.pressed.emit()
+		g._next_of(false)
 		await _frames(10)
 		if g.selected_id == "":
 			_die("HUD_FAILED: Next selected no soldier")
@@ -74,6 +73,78 @@ func _ready() -> void:
 		g.rig.focus_on(g.map.to_px(Vector2i(cap.x, cap.y)))
 		await _frames(20)
 		await _shot("5_city")
+		# a level 2 barracks: the soldier types it opens show on the left of the band
+		for t in g.plan.tiles:
+			if t.get("ownerCity") == cap.id and t.get("building") == null and not t.get("cityId") and Rules.is_land(t) and Rules.unit_at(g.plan, t.x, t.y) == null:
+				t.building = {"type": "barracks", "growIn": 0, "worked": false, "level": 2}
+				break
+		var me := Rules.player(g.plan, "p0")
+		for k in me.resources:
+			me.resources[k] = 60
+		g.select_tile(Vector2i(-1, -1))
+		g._refresh()
+		await _frames(10)
+		var kinds := 0
+		for c in g._unit_bar.get_children():
+			if c is Button:
+				kinds += 1
+		if kinds < 2:
+			_die("HUD_FAILED: a barracks opened %d soldier types on the band" % kinds)
+			return
+		await _shot("6_soldier_types")
+		# late game: every research done and the strongest ruler, a level 3 barracks: the types fold
+		# into a grid of small tiles in two rows
+		for t in g.plan.tiles:
+			var bb = t.get("building")
+			if t.get("ownerCity") == cap.id and bb != null and bb.type == "barracks":
+				bb.level = 3
+		# the techs that open this state's own twelve soldiers (nine common ones and three of the ruler)
+		me.ruler = 2
+		var army: Array = ArmyView.units_of(String(me.civId), 2)
+		var opened := []
+		for id in Data.all_techs:
+			var ups: Array = Data.all_techs[id].get("unlocksUnits", [])
+			if ups.size() and ups.all(func(x): return army.has(x)):
+				opened.append(id)
+		me.techs = opened
+		# and a level 3 port, so the three ships join the nine land soldiers
+		for t in g.plan.tiles:
+			if t.get("ownerCity") == cap.id and t.get("building") == null and not t.get("cityId") and Rules.is_land(t) and Rules.unit_at(g.plan, t.x, t.y) == null:
+				t.building = {"type": "port", "growIn": 0, "worked": false, "level": 3}
+				break
+		for k in me.resources:
+			me.resources[k] = 200
+		g._refresh()
+		await _frames(10)
+		var tiles: int = g._unit_bar.find_children("*", "Button", true, false).size()
+		print("soldier types on the band in the late game: ", tiles)
+		if tiles < 6:
+			_die("HUD_FAILED: only %d soldier types in the late game" % tiles)
+			return
+		await _shot("7_many_soldier_types")
+		# the "?" over the soldiers opens my army with health, prices and traits
+		g.open_screen("soldiers")
+		await _frames(15)
+		await _shot("8_army_help")
+		# a soldier standing on a field: the band splits, the soldier on the left, the field on the right
+		g.close_screen()
+		var field = null
+		for t in g.plan.tiles:
+			var fb = t.get("building")
+			if t.get("ownerCity") == cap.id and fb != null and fb.type == "barracks":
+				field = t
+				break
+		var mine = null
+		for id in g.plan.units:
+			if g.plan.units[id].owner == "p0":
+				mine = g.plan.units[id]
+				break
+		if field != null and mine != null:
+			mine.x = field.x
+			mine.y = field.y
+			g.select_tile(Vector2i(field.x, field.y))
+			await _frames(15)
+			await _shot("9_unit_on_field")
 	get_tree().quit()
 
 

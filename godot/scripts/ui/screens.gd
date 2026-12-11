@@ -669,6 +669,15 @@ static func composer(g, p: Dictionary, mode: String) -> void:
 
 
 ## Army intelligence: own units, allied forces and rival units currently visible to this player.
+## Wide screens' "?" over the soldier types: every soldier of my state with health, attack,
+## defence, move, range, price and trait
+static func soldiers(g) -> Control:
+	var parts := sheet(g, I18n.t("Əsgərlərin canı, qiyməti və özəllikləri"))
+	var me: Dictionary = Rules.player(g.plan, g.ME)
+	parts[1].add_child(ArmyView.build(String(me.civId), Rules.ruler_level(me), 3, false, g.plan, g.ME))
+	return parts[0]
+
+
 static func army(g) -> Control:
 	var parts := sheet(g, I18n.t("Ordu və kəşfiyyat"))
 	var column := unscroll(parts[1])

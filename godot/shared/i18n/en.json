@@ -1087,10 +1087,8 @@
     "Fillərə qarşı 2x zərər": "Deals double damage to elephants",
     "Piyada qoşuna qarşı +1 hücum": "+1 attack against infantry",
     "Rəqib müdafiəsini 1 azaldır": "Reduces enemy defense by 1",
-    "Bütün xəritə: kliklə, kamera ora getsin": "Whole map: click to move the camera there",
     "Araşdırmalar: yeni binalar, əsgərlər və güclər": "Research: new buildings, soldiers and powers",
     "Sülh, ittifaq, ticarət və müharibə": "Peace, alliances, trade and war",
-    "Hələ yerimədiyi növbəti əsgərə keç (Tab)": "Go to the next soldier that has not moved yet (Tab)",
     "Boş kəndli": "Idle villager",
     "Kəndli gözləyən binaya keç": "Go to a building that needs a villager",
     "Son əmri geri al": "Take back the last order",
@@ -1103,7 +1101,10 @@
     "{n} boş": "{n} idle",
     "Kəndlilər: {w} işləyir · {f} boş": "Villagers: {w} working · {f} idle",
     "Ordu: {n} / {c}": "Army: {n} / {c}",
-    "Gəmilər: {n} / {c}": "Ships: {n} / {c}"
+    "Gəmilər: {n} / {c}": "Ships: {n} / {c}",
+    "Əsgərlərin canı, qiyməti və özəllikləri": "Soldiers' health, price and traits",
+    "Qiymət": "Price",
+    "Mühafizəçi şəhərin öz torpağında çıxır: əvvəlcə oradakı əsgəri çək": "The guard appears on the city tile: move the soldier off it first"
   },
   "data": {
     "civs": {

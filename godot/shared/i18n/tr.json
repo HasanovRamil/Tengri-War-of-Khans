@@ -1087,10 +1087,8 @@
     "Fillərə qarşı 2x zərər": "Fillere iki kat hasar verir",
     "Piyada qoşuna qarşı +1 hücum": "Piyadelere karşı +1 saldırı",
     "Rəqib müdafiəsini 1 azaldır": "Düşman savunmasını 1 azaltır",
-    "Bütün xəritə: kliklə, kamera ora getsin": "Tüm harita: kamerayı oraya götürmek için tıkla",
     "Araşdırmalar: yeni binalar, əsgərlər və güclər": "Araştırmalar: yeni binalar, askerler ve güçler",
     "Sülh, ittifaq, ticarət və müharibə": "Barış, ittifak, ticaret ve savaş",
-    "Hələ yerimədiyi növbəti əsgərə keç (Tab)": "Henüz hareket etmemiş sıradaki askere geç (Tab)",
     "Boş kəndli": "Boş köylü",
     "Kəndli gözləyən binaya keç": "Köylü bekleyen binaya geç",
     "Son əmri geri al": "Son emri geri al",
@@ -1103,7 +1101,10 @@
     "{n} boş": "{n} boş",
     "Kəndlilər: {w} işləyir · {f} boş": "Köylüler: {w} çalışıyor · {f} boş",
     "Ordu: {n} / {c}": "Ordu: {n} / {c}",
-    "Gəmilər: {n} / {c}": "Gemiler: {n} / {c}"
+    "Gəmilər: {n} / {c}": "Gemiler: {n} / {c}",
+    "Əsgərlərin canı, qiyməti və özəllikləri": "Askerlerin canı, fiyatı ve özellikleri",
+    "Qiymət": "Fiyat",
+    "Mühafizəçi şəhərin öz torpağında çıxır: əvvəlcə oradakı əsgəri çək": "Muhafız şehrin kendi karesinde çıkar: önce oradaki askeri çek"
   },
   "data": {
     "civs": {
