@@ -1221,6 +1221,10 @@ func _hud() -> void:
 	tv.add_child(chips)
 	if _wide:
 		chips.add_theme_constant_override("separation", 12)
+		var resource_lead := Control.new()
+		resource_lead.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		resource_lead.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		chips.add_child(resource_lead)
 	for k in ["food", "wood", "stone", "gold"]:
 		var h := HBoxContainer.new()
 		h.add_theme_constant_override("separation", 5)
