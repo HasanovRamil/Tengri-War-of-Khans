@@ -1,6 +1,6 @@
 # Tengri — qərarlar, 2026-12-11
 
-## Vikinq və Babur (Moğol) əsgər şəkilləri (branch `claude/vikings-mughal-unit-art`)
+## Vikinq və Babur (Moğol) əsgər şəkilləri (PR #114, branch `claude/vikings-mughal-unit-art`)
 - Ramilin Gemini-də çəkdirdiyi şəkillər oyuna əlavə olundu: Vikinqlər 33, Babur/Moğol 33 şəkil.
 - Hər şəkil digər dövlətlərdəki kimi hazırlandı: ağ fon şəffaf edildi, altındakı "SƏVİYYƏ N — AD" yazısı silindi, fiqur 256×256 webp-yə sığışdırıldı (ortada, aşağıya söykənən).
 - Yerləri: `godot/art/units/vikings/T1–T3/vikings_<növ>_L<səviyyə>.webp`, `godot/art/units/mughal/T1–T3/mughal_<növ>_L<səviyyə>.webp`.
