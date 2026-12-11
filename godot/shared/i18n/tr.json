@@ -1109,7 +1109,15 @@
     "Əsgər hazırlamaq üçün şəhər seç": "Asker toplamak için bir şehir seç",
     "Tikinti": "İnşaat",
     "Yeni biliklər, binalar və hərbi imkanlar aç": "Yeni bilgiler, binalar ve askerî imkânlar aç",
-    "Araşdırma seç": "Bir araştırma seç"
+    "Araşdırma seç": "Bir araştırma seç",
+    "Vəzifələr": "Hedefler",
+    "Bəy": "Bey",
+    "Qoşun": "Ordu",
+    "Boş işçi: {n}": "Boş işçi: {n}",
+    "Komandan / seçili vahid": "Komutan / seçili birlik",
+    "Şəhər / xana": "Şehir / kare",
+    "Xanların müharibəsi": "Hanların Savaşı",
+    "Atış məsafəsi": "Menzil"
   },
   "data": {
     "civs": {
