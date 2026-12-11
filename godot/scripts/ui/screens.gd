@@ -659,7 +659,7 @@ static func _army_unit_card(g, parent: VBoxContainer, p: Dictionary, unit: Dicti
 	body.add_child(UiKit.label("%s · %s" % [loc, I18n.t("Can: {hp}/{max}", {"hp": hp, "max": max_hp})], 14, UiKit.DIM))
 	var stats := "⚔ %d   🛡 %d   ↗ %d   ◎ %d" % [int(st.get("attack", 0)), int(st.get("defense", 0)), int(st.get("move", 0)), int(st.get("range", 0))]
 	body.add_child(UiKit.label(stats, 15, UiKit.TEXT))
-	var trait := Rules.unit_trait(unit_type)
+	var unit_trait_id := Rules.unit_trait(unit_type)
 	var trait_text := String({
 		"enemyLand": "Düşmən ərazisində +1 hücum",
 		"openField": "Açıq sahədə +1 hücum",
@@ -671,7 +671,7 @@ static func _army_unit_card(g, parent: VBoxContainer, p: Dictionary, unit: Dicti
 		"cityDef": "Öz şəhərində +1 müdafiə",
 		"mountainDef": "Dağda +1 müdafiə",
 		"pierce": "Rəqib müdafiəsini 1 azaldır"
-	}.get(trait, ""))
+	}.get(unit_trait_id, ""))
 	if not trait_text.is_empty():
 		body.add_child(UiKit.label("✦ " + I18n.t(trait_text), 14, UiKit.TURQ))
 	parent.add_child(card)
