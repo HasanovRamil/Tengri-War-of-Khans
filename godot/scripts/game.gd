@@ -1698,6 +1698,7 @@ func _hud() -> void:
 		brand.name = "WideBrandLockup"
 		brand.position = Vector2.ZERO
 		brand.custom_minimum_size = Vector2(204, 50)
+		brand.size = Vector2(204, 50)
 		var brand_style := UiKit.hud_panel(0)
 		brand_style.bg_color = Color("081725")
 		brand_style.border_width_right = 1
