@@ -275,13 +275,23 @@ static func _world_relations_list(g, body: VBoxContainer) -> void:
 	var groups := [
 		{"key": "alliance", "title": "İttifaqlar", "icon": "🤝", "color": UiKit.OK},
 		{"key": "war", "title": "Müharibələr", "icon": "⚔", "color": UiKit.DANGER},
-		{"key": "peace", "title": "Sülh və ticarət əlaqələri", "icon": "🕊", "color": UiKit.TURQ},
+		{"key": "trade", "title": "Ticarətə açıq ölkələr", "icon": "🪙", "color": UiKit.TURQ},
+		{"key": "peace", "title": "Sülh münasibətləri", "icon": "🕊", "color": UiKit.DIM},
 	]
 	for group in groups:
 		var found := 0
 		body.add_child(UiKit.label(group.icon + " " + I18n.t(group.title), 20, group.color, true))
 		for p in s.players:
-			if p.id == g.ME or not met.has(p.id) or Diplomacy.relation(s, g.ME, p.id) != group.key:
+			if p.id == g.ME or not met.has(p.id):
+				continue
+			var treaty := Diplomacy.relation(s, g.ME, p.id)
+			var world_rel := _world_relation(s, g.ME, p.id)
+			var category := treaty
+			# A peaceful state is listed as a trade partner only when both sides have Embassy.
+			# This is trade access, not a claim that a permanent trade agreement exists.
+			if treaty == "peace" and bool(world_rel.get("embassy", false)):
+				category = "trade"
+			if category != group.key:
 				continue
 			found += 1
 			var card := PanelContainer.new()
@@ -649,6 +659,21 @@ static func _army_unit_card(g, parent: VBoxContainer, p: Dictionary, unit: Dicti
 	body.add_child(UiKit.label("%s · %s" % [loc, I18n.t("Can: {hp}/{max}", {"hp": hp, "max": max_hp})], 14, UiKit.DIM))
 	var stats := "⚔ %d   🛡 %d   ↗ %d   ◎ %d" % [int(st.get("attack", 0)), int(st.get("defense", 0)), int(st.get("move", 0)), int(st.get("range", 0))]
 	body.add_child(UiKit.label(stats, 15, UiKit.TEXT))
+	var trait := Rules.unit_trait(unit_type)
+	var trait_text := String({
+		"enemyLand": "Düşmən ərazisində +1 hücum",
+		"openField": "Açıq sahədə +1 hücum",
+		"forest": "Meşədə +1 hücum",
+		"vsCity": "Şəhərə hücumda +1",
+		"vsCav": "Süvarilərə qarşı +1 hücum",
+		"vsElephant": "Fillərə qarşı +1 hücum",
+		"vsFoot": "Piyada qoşuna qarşı +1 hücum",
+		"cityDef": Öz şəhərində +1 müdafiə",
+		"mountainDef": "Dağda +1 müdafiə",
+		"pierce": "Rəqib müdafiəsini 1 azaldır"
+	}.get(trait, ""))
+	if not trait_text.is_empty():
+		body.add_child(UiKit.label("✦ " + I18n.t(trait_text), 14, UiKit.TURQ))
 	parent.add_child(card)
 
 
