@@ -1043,7 +1043,10 @@
     "İstənilən": "Запрашиваю",
     "Təklifi geri götür": "Отозвать предложение",
     "Ölkələrin münasibətləri": "Отношения стран",
-    "Bu kateqoriyada ölkə yoxdur": "В этой категории нет стран"
+    "Bu kateqoriyada ölkə yoxdur": "В этой категории нет стран",
+    "Təklifin xülasəsi": "Сводка предложения",
+    "Veriləcək": "Вы отдаёте",
+    "İstəniləcək": "Вы запрашиваете"
   },
   "data": {
     "civs": {
