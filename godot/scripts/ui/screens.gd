@@ -668,7 +668,7 @@ static func _army_unit_card(g, parent: VBoxContainer, p: Dictionary, unit: Dicti
 		"vsCav": "Süvarilərə qarşı +1 hücum",
 		"vsElephant": "Fillərə qarşı +1 hücum",
 		"vsFoot": "Piyada qoşuna qarşı +1 hücum",
-		"cityDef": Öz şəhərində +1 müdafiə",
+		"cityDef": "Öz şəhərində +1 müdafiə",
 		"mountainDef": "Dağda +1 müdafiə",
 		"pierce": "Rəqib müdafiəsini 1 azaldır"
 	}.get(trait, ""))
