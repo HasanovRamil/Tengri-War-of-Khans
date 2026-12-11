@@ -40,19 +40,19 @@ func _ready() -> void:
 	if not g._pop_card.visible:
 		_die("HUD_FAILED: top-right army count card is hidden")
 		return
-	var brand_lockup := g._ui.find_child("WideBrandLockup", true, false) as Control
-	if brand_lockup == null:
-		_die("HUD_FAILED: integrated top-bar brand lockup is missing")
-		return
-	if brand_lockup.size != Vector2(204, 50):
-		_die("HUD_FAILED: top-bar brand lockup dimensions do not match the reference")
+	var old_brand := g._ui.find_child("WideBrandLockup", true, false)
+	var emblem := g._ui.find_child("WideRoundEmblem", true, false) as TextureRect
+	var rail := g._rail
+	if old_brand != null or emblem == null or emblem.custom_minimum_size != Vector2(72, 72) or rail.position.y <= emblem.position.y + 72:
+		_die("HUD_FAILED: round emblem must float above the turn-order pill, without a rectangular brand")
 		return
 	var top_items := g._ui.find_child("IdleWorkersPill", true, false).get_parent()
+	var last_resource := top_items.find_child("ResourcePill_gold", false, false)
 	var resource_spacer := top_items.find_child("ResourceGroupSpacer", false, false)
 	var round_meta := top_items.find_child("RoundMeta", false, false)
 	var idle_pill := top_items.find_child("IdleWorkersPill", false, false)
-	if resource_spacer == null or round_meta == null or idle_pill == null or idle_pill.get_index() <= resource_spacer.get_index() or idle_pill.get_index() >= round_meta.get_index():
-		_die("HUD_FAILED: idle workers must sit in the right-side status cluster")
+	if last_resource == null or resource_spacer == null or round_meta == null or idle_pill == null or idle_pill.get_index() <= last_resource.get_index() or idle_pill.get_index() >= resource_spacer.get_index() or idle_pill.get_index() >= round_meta.get_index():
+		_die("HUD_FAILED: idle workers must sit immediately after the four resources, before the spacer and round score")
 		return
 	if g._ui.find_child("WideCommanderPanel", true, false) == null or g._ui.find_child("WideCityPanel", true, false) == null:
 		_die("HUD_FAILED: commander / city dashboard modules are missing")
@@ -116,8 +116,14 @@ func _ready() -> void:
 		if command == null or command.get_parent() == null:
 			_die("HUD_FAILED: a bottom-right command button is missing")
 			return
-	if g._ui.find_child("WideTransientSelection", true, false) == null:
-		_die("HUD_FAILED: transient tile action sheet host is missing")
+	var context_panel := g._ui.find_child("WideContextPanel", true, false) as Control
+	if context_panel == null or context_panel.get_parent() != dock.find_child("HBoxContainer", false, false) or g._ui.find_child("WideTransientSelection", true, false) != null:
+		_die("HUD_FAILED: contextual tile panel must be embedded in the bottom dock, not floating over the map")
+		return
+	g.select_tile(Vector2i(-1, -1))
+	await _frames(2)
+	if g._wide_commander_panel.visible or g._wide_city_panel.visible or g._ui.find_child("WideRecruitPanel", true, false).visible or context_panel.visible:
+		_die("HUD_FAILED: empty selection must hide all contextual left/centre panels")
 		return
 	await _shot("1_start")
 	for r in 9:
@@ -147,6 +153,9 @@ func _ready() -> void:
 		if g.selected_id == "":
 			_die("HUD_FAILED: keyboard soldier navigation selected no soldier")
 			return
+		if not g._wide_commander_panel.visible or g._wide_city_panel.visible or g._ui.find_child("WideRecruitPanel", true, false).visible:
+			_die("HUD_FAILED: outside-city unit selection must show only the commander module and unit actions")
+			return
 		await _shot("4_unit")
 		var first: String = g.selected_id
 		var ev := InputEventKey.new()
@@ -164,7 +173,19 @@ func _ready() -> void:
 		g.select_tile(Vector2i(cap.x, cap.y))
 		g.rig.focus_on(g.map.to_px(Vector2i(cap.x, cap.y)))
 		await _frames(20)
+		if not g._ui.find_child("WideRecruitPanel", true, false).visible or not g._wide_city_panel.visible:
+			_die("HUD_FAILED: own city selection must show recruit and city modules")
+			return
 		await _shot("5_city")
+	for tile in g.plan.tiles:
+		if tile.get("owner") == "p0" and not tile.get("cityId") and Rules.unit_at(g.plan, int(tile.x), int(tile.y)) == null:
+			g.select_tile(Vector2i(int(tile.x), int(tile.y)))
+			await _frames(10)
+			if not context_panel.visible or g._ui.find_child("WideRecruitPanel", true, false).visible or g._wide_city_panel.visible or g._wide_commander_panel.visible:
+				_die("HUD_FAILED: empty own land must show only tile information and buildable cards")
+				return
+			await _shot("6_land")
+			break
 	get_tree().quit()
 
 
