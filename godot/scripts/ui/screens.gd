@@ -516,6 +516,22 @@ static func composer(g, p: Dictionary, mode: String) -> void:
 						else:
 							st[key].append(cid)
 						rebuild.call(), "main" if on else "second"))
+		# Live confirmation: make the exact exchange visible before the player sends it.
+		var preview_give: Dictionary = st.give.duplicate()
+		var preview_want: Dictionary = st.want.duplicate()
+		if not st.giveCities.is_empty():
+			preview_give.cities = st.giveCities.duplicate()
+		if not st.wantCities.is_empty():
+			preview_want.cities = st.wantCities.duplicate()
+		var preview := PanelContainer.new()
+		preview.add_theme_stylebox_override("panel", UiKit.box(UiKit.PANEL2, 12, UiKit.GOLD))
+		var preview_col := VBoxContainer.new()
+		preview_col.add_theme_constant_override("separation", 4)
+		preview.add_child(preview_col)
+		preview_col.add_child(UiKit.label(I18n.t("Təklifin xülasəsi"), 18, UiKit.GOLD, true))
+		preview_col.add_child(UiKit.label(I18n.t("Veriləcək") + ": " + Diplomacy.deal_text(s, preview_give), 16, UiKit.TURQ))
+		preview_col.add_child(UiKit.label(I18n.t("İstəniləcək") + ": " + Diplomacy.deal_text(s, preview_want), 16, UiKit.TEXT))
+		body.add_child(preview)
 		var btns := HBoxContainer.new()
 		btns.add_theme_constant_override("separation", 10)
 		body.add_child(btns)
