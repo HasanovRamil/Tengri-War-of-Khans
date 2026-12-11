@@ -70,6 +70,7 @@ var _btn_idle: Button ## wide screens: jump to a workplace that waits for a vill
 var _next_badge: Label
 var _idle_badge: Label
 var _wide := false ## landscape window: classic strategy layout (top bar, bottom strip with mini map)
+var _wide_dock: PanelContainer ## expands when a tile is selected so build orders are visible
 var _pop_labels := {} ## wide screens: "villager"/"swords"/"ship" -> [chip, RichTextLabel] in the top bar
 var _res_chips := {} ## resource -> its chip in the top bar (for the tooltip)
 var _minimap: MiniMap
@@ -1451,6 +1452,7 @@ func _hud() -> void:
 		# Replace the old right-side minimap/sidebar with the reference image's full-width command dock.
 		dv.visible = false
 		var command_dock := PanelContainer.new()
+		_wide_dock = command_dock
 		command_dock.name = "WideCommandDock"
 		# Use explicit pixel geometry rather than a bottom-anchor preset: the web canvas
 		# was expanding this HBox to the full viewport and covering the isometric map.
@@ -1476,10 +1478,7 @@ func _hud() -> void:
 		dock_style.shadow_size = 10
 		command_dock.add_theme_stylebox_override("panel", dock_style)
 		_ui.add_child(command_dock)
-		_ui.resized.connect(func():
-			command_dock.offset_top = _ui.size.y - 160.0
-			command_dock.offset_right = _ui.size.x
-			command_dock.offset_bottom = _ui.size.y)
+		_ui.resized.connect(_layout_wide_dock)
 		var dock_row := HBoxContainer.new()
 		dock_row.add_theme_constant_override("separation", 8)
 		dock_row.size_flags_vertical = Control.SIZE_EXPAND_FILL
@@ -2610,9 +2609,24 @@ func _card_bar(n: int, cap: int) -> Control:
 	return bg
 
 
+func _layout_wide_dock() -> void:
+	if not is_instance_valid(_wide_dock) or _ui == null:
+		return
+	# Idle state stays compact; selecting a tile opens enough room for its full
+	# construction/action list instead of trapping farm/lumber buttons in a tiny scroll area.
+	var dock_h := 160.0
+	if map != null and map.grid != null and map.grid.in_bounds(selected_tile) and not busy:
+		dock_h = 260.0
+	_wide_dock.offset_top = _ui.size.y - dock_h
+	_wide_dock.offset_right = _ui.size.x
+	_wide_dock.offset_bottom = _ui.size.y
+	_wide_dock.custom_minimum_size.y = dock_h
+
+
 func _refresh_sheet() -> void:
 	if _sheet == null:
 		return
+	_layout_wide_dock()
 	UiKit.clear(_sheet_body)
 	if busy or not map.grid.in_bounds(selected_tile):
 		_sheet.visible = false
