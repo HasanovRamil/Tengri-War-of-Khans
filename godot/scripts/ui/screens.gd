@@ -139,6 +139,7 @@ static func research(g) -> Control:
 static func diplomacy(g) -> Control:
 	var s: Dictionary = g.plan
 	var me := Rules.player(s, g.ME)
+	var wide: bool = g._wide
 	var parts := sheet(g, I18n.t("Diplomatiya"))
 	# The tabs take the sheet's own scroll area: inside a ScrollContainer they only got their
 	# minimum height, so the first tab (a ScrollContainer itself) was 0 px tall and looked empty.
@@ -147,276 +148,376 @@ static func diplomacy(g) -> Control:
 	tabs.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	tabs.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	sheet_box.add_child(tabs)
-	var actions := ScrollContainer.new()
-	actions.name = I18n.t("Diplomatiya")
-	actions.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	actions.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	tabs.add_child(actions)
-	var action_body := VBoxContainer.new()
-	action_body.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	action_body.add_theme_constant_override("separation", 10)
-	actions.add_child(action_body)
+	var action_body := _dip_tab(tabs, I18n.t("Mənim əlaqələrim"))
 	# İttifaqsız mode: no offers of any kind, war only
 	var no_ally: bool = s.get("diplomacyMode") == "noAlliance"
 	var can_talk := Data.has_tech(me.techs, me.civId, "embassy") and not no_ally
 	var can_ally := Data.has_tech(me.techs, me.civId, "covenant")
+	var met: Array = me.get("met", [])
+	action_body.add_child(_dip_me_row(s, me, met))
 	if no_ally:
-		action_body.add_child(UiKit.label(I18n.t("İttifaqsız mod: təklif göndərmək olmur, yalnız müharibə."), 20, UiKit.GOLD))
+		action_body.add_child(_dip_note(I18n.t("İttifaqsız mod: təklif göndərmək olmur, yalnız müharibə."), UiKit.GOLD))
 	elif not can_talk:
-		action_body.add_child(UiKit.label(I18n.t('Təklif göndərmək üçün "Elçilik" araşdırması lazımdır'), 20, UiKit.GOLD))
-	# offers waiting for my answer
+		action_body.add_child(_dip_note(I18n.t('Təklif göndərmək üçün "Elçilik" araşdırması lazımdır'), UiKit.GOLD))
+	# offers waiting for my answer, then the ones I sent
 	var d = s.get("diplomacy")
+	var incoming := []
+	var outgoing := []
 	if d != null:
 		for o in d.offers:
-			if o.to != g.ME:
-				continue
-			var from := Rules.player(s, o.from)
-			var box := PanelContainer.new()
-			box.add_theme_stylebox_override("panel", UiKit.box(UiKit.PANEL2, 14, UiKit.GOLD))
-			var v := VBoxContainer.new()
-			box.add_child(v)
-			var is_demand: bool = o.get("demand", false)
-			var what: String = I18n.t("Tələb (ultimatum)") if is_demand else {"peace": I18n.t("Sülh"), "alliance": I18n.t("İttifaq")}.get(o.get("treaty"), I18n.t("Ticarət"))
-			v.add_child(UiKit.label("%s: %s" % [I18n.player_name(from), what], 22, UiKit.DANGER if is_demand else UiKit.TEXT, true))
-			v.add_child(UiKit.label("%s ⇄ %s" % [Diplomacy.deal_text(s, o.give), Diplomacy.deal_text(s, o.want)], 20, UiKit.TURQ))
-			if is_demand:
-				v.add_child(UiKit.label(I18n.t("Rədd etsən, müharibə başlayır."), 17, UiKit.GOLD))
-			# what they ask of me: can I hand it over now?
-			var why = Diplomacy.deal_blocker(s, g.ME, o.want)
-			if why != null:
-				v.add_child(UiKit.label("🔒 " + I18n.t(why.text, why.get("params", {})), 17, UiKit.DIM))
-			var row := HBoxContainer.new()
-			row.add_theme_constant_override("separation", 8)
-			v.add_child(row)
-			row.add_child(UiKit.button(I18n.t("Qəbul et"), func(): g.order({"kind": "respond", "offerId": o.id, "accept": true}); g.open_screen("diplomacy"), "main", why == null))
-			row.add_child(UiKit.button(I18n.t("Rədd et"), func(): g.order({"kind": "respond", "offerId": o.id, "accept": false}); g.open_screen("diplomacy")))
-			action_body.add_child(box)
-	# Outgoing offers are visible with their complete contents and can be withdrawn.
-	if d != null:
-		var outgoing := []
-		for offer in d.offers:
-			if offer.from == g.ME:
-				outgoing.append(offer)
-		if not outgoing.is_empty():
-			action_body.add_child(UiKit.label(I18n.t("Göndərdiyim gözləyən təkliflər"), 21, UiKit.GOLD, true))
-			for offer in outgoing:
-				var recipient := Rules.player(s, offer.to)
-				var offer_box := PanelContainer.new()
-				offer_box.add_theme_stylebox_override("panel", UiKit.box(UiKit.PANEL2, 12, UiKit.GOLD))
-				var offer_col := VBoxContainer.new()
-				offer_box.add_child(offer_col)
-				offer_col.add_child(UiKit.label(I18n.player_name(recipient), 18, UiKit.TEXT, true))
-				offer_col.add_child(UiKit.label(I18n.t("Verilən") + ": " + Diplomacy.deal_text(s, offer.give), 16, UiKit.TURQ))
-				offer_col.add_child(UiKit.label(I18n.t("İstənilən") + ": " + Diplomacy.deal_text(s, offer.want), 16, UiKit.TEXT))
-				offer_col.add_child(UiKit.button(I18n.t("Təklifi geri götür"), func(): g.withdraw_trade_offer(String(offer.id)), "danger"))
-				action_body.add_child(offer_box)
-	var met: Array = me.get("met", [])
+			if o.to == g.ME:
+				incoming.append(o)
+			elif o.from == g.ME:
+				outgoing.append(o)
+	if not incoming.is_empty():
+		action_body.add_child(_dip_head("📨", I18n.t("Sənə gələn təkliflər"), UiKit.GOLD))
+		var grid := _dip_grid(wide)
+		action_body.add_child(grid)
+		for o in incoming:
+			grid.add_child(_dip_incoming(g, s, o))
+	if not outgoing.is_empty():
+		action_body.add_child(_dip_head("📤", I18n.t("Göndərdiyim gözləyən təkliflər"), UiKit.DIM))
+		var grid := _dip_grid(wide)
+		action_body.add_child(grid)
+		for o in outgoing:
+			grid.add_child(_dip_outgoing(g, s, o))
 	if met.is_empty():
-		action_body.add_child(UiKit.label(I18n.t("Hələ heç bir xalqla qarşılaşmamısan. Kəşfə çıx!"), 20, UiKit.DIM))
-	for p in s.players:
-		if p.id == g.ME or not met.has(p.id):
-			continue
-		var box := PanelContainer.new()
-		box.add_theme_stylebox_override("panel", UiKit.box(UiKit.PANEL, 14))
-		var v := VBoxContainer.new()
-		box.add_child(v)
-		var rel := Diplomacy.relation(s, g.ME, p.id)
-		var rel_col: Color = {"war": UiKit.DANGER, "peace": UiKit.TURQ, "alliance": UiKit.OK}[rel]
-		var name_l := UiKit.label("%s · %s" % [I18n.player_name(p), I18n.ruler_name(p)], 24, Color(p.color).lightened(0.25), true)
-		v.add_child(name_l)
-		var status := I18n.t({"war": "müharibə", "peace": "sülh", "alliance": "ittifaq"}[rel])
-		var grace_left := Diplomacy.war_grace_remaining(s, g.ME, p.id)
-		if grace_left > 0:
-			status = I18n.t("Müharibəyə {n} tur qalıb", {"n": grace_left})
-		if not p.alive:
-			status = I18n.t("məğlub olub")
-		v.add_child(UiKit.label("%s   ·   %s %d   ·   %s %d" % [status, I18n.t("Xal"), Rules.score(s, p.id), I18n.t("Güc"), Diplomacy.power(s, p.id)], 20, rel_col))
-		if p.alive and not no_ally:
-			var row := HFlowContainer.new()
-			row.add_theme_constant_override("h_separation", 8)
-			v.add_child(row)
-			var room := Diplomacy.has_offer_room(s, g.ME, p.id)
-			if rel == "war":
-				row.add_child(UiKit.button("🕊 " + I18n.t("Sülh təklif et"), func(): g.order({"kind": "offer", "to": p.id, "give": {}, "want": {}, "treaty": "peace"}), "main", can_talk and room))
-				row.add_child(UiKit.button("🪙5 + 🕊", func(): g.order({"kind": "offer", "to": p.id, "give": {"gold": 5}, "want": {}, "treaty": "peace"}), "second", can_talk and room and me.resources.gold >= 5))
-			else:
-				if rel == "peace":
-					row.add_child(UiKit.button("🤝 " + I18n.t("İttifaq təklif et"), func(): g.order({"kind": "offer", "to": p.id, "give": {}, "want": {}, "treaty": "alliance"}), "second", can_ally and room and not s.get("teamMode", false)))
-				if rel == "alliance":
-					row.add_child(UiKit.button("🎁 " + I18n.t("Hədiyyə göndər"), func(): composer(g, p, "gift"), "main"))
-				row.add_child(UiKit.button("⚔ " + I18n.t("Müharibə elan et"), func(): g.order({"kind": "declareWar", "target": p.id}), "danger"))
-			# trade / ultimatum: pick resources and towns on both sides
-			row.add_child(UiKit.button("📜 " + I18n.t("Təklif hazırla"), func(): composer(g, p, "trade"), "second", can_talk and room))
-			if rel != "alliance":
-				var strong: bool = Diplomacy.power(s, g.ME) >= Diplomacy.power(s, p.id) * Diplomacy.DEMAND_RATIO
-				row.add_child(UiKit.button("✊ " + I18n.t("Tələb et"), func(): composer(g, p, "demand"), "danger", can_talk and room and strong))
-				if not strong:
-					v.add_child(UiKit.label(I18n.t("Tələb etmək üçün ordun ondan ən azı 1,5 qat güclü olmalıdır"), 15, UiKit.DIM))
-		action_body.add_child(box)
-	var world := ScrollContainer.new()
-	world.name = I18n.t("Ölkələrin münasibətləri")
-	world.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	world.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	tabs.add_child(world)
-	var relation_body := VBoxContainer.new()
-	relation_body.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	relation_body.add_theme_constant_override("separation", 10)
-	world.add_child(relation_body)
-	_world_relations_list(g, relation_body)
+		action_body.add_child(_dip_note(I18n.t("Hələ heç bir xalqla qarşılaşmamısan. Kəşfə çıx!"), UiKit.DIM))
+	else:
+		action_body.add_child(_dip_head("🏳", I18n.t("Tanıdığın xalqlar"), UiKit.GOLD))
+		var grid := _dip_grid(wide)
+		action_body.add_child(grid)
+		for p in s.players:
+			if p.id == g.ME or not met.has(p.id):
+				continue
+			grid.add_child(_dip_people_card(g, s, me, p, no_ally, can_talk, can_ally))
+	_world_relations_list(g, _dip_tab(tabs, I18n.t("Ölkələr arası")))
 	return parts[0]
 
 
+## a scrolling tab of the diplomacy sheet; returns its column
+static func _dip_tab(tabs: TabContainer, name: String) -> VBoxContainer:
+	var sc := ScrollContainer.new()
+	sc.name = name
+	sc.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	tabs.add_child(sc)
+	var body := VBoxContainer.new()
+	body.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	body.add_theme_constant_override("separation", 12)
+	sc.add_child(body)
+	return body
 
 
+## cards side by side on a wide screen, one under the other on a phone
+static func _dip_grid(wide: bool) -> GridContainer:
+	var grid := GridContainer.new()
+	grid.columns = 2 if wide else 1
+	grid.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	grid.add_theme_constant_override("h_separation", 12)
+	grid.add_theme_constant_override("v_separation", 12)
+	return grid
+
+
+static func _dip_head(icon: String, text: String, color: Color) -> Control:
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 8)
+	var l := UiKit.title(icon + "  " + text, 22, color)
+	row.add_child(l)
+	var line := ColorRect.new()
+	line.color = UiKit.LINE
+	line.custom_minimum_size = Vector2(0, 1)
+	line.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	line.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	row.add_child(line)
+	return row
+
+
+static func _dip_note(text: String, color: Color) -> Control:
+	var l := UiKit.label(text, 16, color)
+	return l
+
+
+static func _dip_card(border: Color, bg := UiKit.PANEL) -> Array:
+	var card := PanelContainer.new()
+	card.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	var st := UiKit.box(bg, 14, border)
+	st.content_margin_left = 16
+	st.content_margin_right = 16
+	st.content_margin_top = 12
+	st.content_margin_bottom = 12
+	card.add_theme_stylebox_override("panel", st)
+	var v := VBoxContainer.new()
+	v.add_theme_constant_override("separation", 8)
+	card.add_child(v)
+	return [card, v]
+
+
+## a small rounded tag: the treaty, a grace period, an open embassy
+static func _dip_chip(text: String, color: Color) -> PanelContainer:
+	var chip := PanelContainer.new()
+	var st := UiKit.box(Color(color, 0.16), 10, Color(color, 0.7))
+	st.content_margin_left = 10
+	st.content_margin_right = 10
+	st.content_margin_top = 2
+	st.content_margin_bottom = 2
+	chip.add_theme_stylebox_override("panel", st)
+	chip.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	var l := UiKit.label(text, 14, color, true)
+	l.autowrap_mode = TextServer.AUTOWRAP_OFF
+	chip.add_child(l)
+	return chip
+
+
+## the treaty between two peoples as a word and a colour (a grace period before war counts down)
+static func _dip_treaty(s: Dictionary, a: String, b: String) -> Array:
+	var rel := Diplomacy.relation(s, a, b)
+	var grace := Diplomacy.war_grace_remaining(s, a, b)
+	if grace > 0:
+		return [I18n.t("Müharibəyə {n} tur qalıb", {"n": grace}), Color("ff9b42"), "⏳"]
+	return {
+		"war": [I18n.t("Müharibə"), UiKit.DANGER, "⚔"],
+		"peace": [I18n.t("Sülh"), UiKit.TURQ, "🕊"],
+		"alliance": [I18n.t("İttifaq"), UiKit.OK, "🤝"],
+	}[rel]
+
+
+static func _embassy(p: Dictionary) -> bool:
+	return Data.has_tech(p.techs, p.civId, "embassy")
+
+
+## my own standing at the top: flag, name, score, power and how many friends and foes
+static func _dip_me_row(s: Dictionary, me: Dictionary, met: Array) -> Control:
+	var parts := _dip_card(UiKit.LINE, UiKit.PANEL2)
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 14)
+	parts[1].add_child(row)
+	row.add_child(Home._flag(me.civId, 44))
+	var col := VBoxContainer.new()
+	col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	col.add_theme_constant_override("separation", 0)
+	row.add_child(col)
+	col.add_child(UiKit.title("%s · %s" % [I18n.player_name(me), I18n.ruler_name(me)], 22, UiKit.GOLD))
+	col.add_child(UiKit.label("%s %d   ·   %s %d" % [I18n.t("Xal"), Rules.score(s, me.id), I18n.t("Güc"), Diplomacy.power(s, me.id)], 15, UiKit.DIM))
+	var counts := {"alliance": 0, "war": 0, "peace": 0}
+	for id in met:
+		var p := Rules.player(s, id)
+		if not p.is_empty() and p.alive:
+			counts[Diplomacy.relation(s, me.id, id)] += 1
+	var chips := HFlowContainer.new()
+	chips.add_theme_constant_override("h_separation", 6)
+	chips.add_theme_constant_override("v_separation", 6)
+	chips.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	chips.alignment = FlowContainer.ALIGNMENT_END
+	chips.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	row.add_child(chips)
+	chips.add_child(_dip_chip("🤝 %d %s" % [counts.alliance, I18n.t("müttəfiq")], UiKit.OK))
+	chips.add_child(_dip_chip("🕊 %d %s" % [counts.peace, I18n.t("sülh")], UiKit.TURQ))
+	chips.add_child(_dip_chip("⚔ %d %s" % [counts.war, I18n.t("müharibə")], UiKit.DANGER))
+	return parts[0]
+
+
+## flag, name and ruler in one row, with the treaty as a tag at the right
+static func _dip_people_head(s: Dictionary, me_id: String, p: Dictionary, flag := 40) -> HBoxContainer:
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 12)
+	row.add_child(Home._flag(p.civId, flag))
+	var col := VBoxContainer.new()
+	col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	col.add_theme_constant_override("separation", 0)
+	row.add_child(col)
+	var name := UiKit.label(I18n.player_name(p), 20, Color(p.color).lightened(0.35), true)
+	name.autowrap_mode = TextServer.AUTOWRAP_OFF
+	name.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	col.add_child(name)
+	col.add_child(UiKit.label(I18n.ruler_name(p), 14, UiKit.DIM))
+	return row
+
+
+static func _dip_people_card(g, s: Dictionary, me: Dictionary, p: Dictionary, no_ally: bool, can_talk: bool, can_ally: bool) -> Control:
+	var rel := Diplomacy.relation(s, g.ME, p.id)
+	var t := _dip_treaty(s, g.ME, p.id)
+	if not p.alive:
+		t = [I18n.t("məğlub olub"), UiKit.DIM, "✝"]
+	var parts := _dip_card(Color(t[1], 0.55))
+	var v: VBoxContainer = parts[1]
+	var head := _dip_people_head(s, g.ME, p)
+	head.add_child(_dip_chip(t[2] + " " + t[0], t[1]))
+	v.add_child(head)
+	# score and power, with my power beside theirs: a demand needs one and a half times theirs
+	var mine := Diplomacy.power(s, g.ME)
+	var theirs := Diplomacy.power(s, p.id)
+	var stats := UiKit.label("%s %d   ·   %s %d   ·   %s %d" % [I18n.t("Xal"), Rules.score(s, p.id), I18n.t("Güc"), theirs, I18n.t("sənin gücün"), mine], 15, UiKit.DIM)
+	v.add_child(stats)
+	if rel != "war" and _embassy(me) and _embassy(p):
+		v.add_child(UiKit.label("● " + I18n.t("Hər ikinizdə elçilik var: ticarət açıqdır"), 14, Color("b77aff")))
+	if not p.alive or no_ally:
+		return parts[0]
+	var row := HFlowContainer.new()
+	row.add_theme_constant_override("h_separation", 8)
+	row.add_theme_constant_override("v_separation", 8)
+	v.add_child(row)
+	var room := Diplomacy.has_offer_room(s, g.ME, p.id)
+	# the friendly step first, then a trade, the hostile ones last
+	if rel == "war":
+		row.add_child(UiKit.button("🕊 " + I18n.t("Sülh təklif et"), func(): g.order({"kind": "offer", "to": p.id, "give": {}, "want": {}, "treaty": "peace"}), "main", can_talk and room))
+		row.add_child(UiKit.button("🪙5 + 🕊", func(): g.order({"kind": "offer", "to": p.id, "give": {"gold": 5}, "want": {}, "treaty": "peace"}), "second", can_talk and room and me.resources.gold >= 5))
+	elif rel == "peace":
+		row.add_child(UiKit.button("🤝 " + I18n.t("İttifaq təklif et"), func(): g.order({"kind": "offer", "to": p.id, "give": {}, "want": {}, "treaty": "alliance"}), "second", can_ally and room and not s.get("teamMode", false)))
+	else:
+		row.add_child(UiKit.button("🎁 " + I18n.t("Hədiyyə göndər"), func(): composer(g, p, "gift"), "main"))
+	row.add_child(UiKit.button("📜 " + I18n.t("Təklif hazırla"), func(): composer(g, p, "trade"), "second", can_talk and room))
+	var strong: bool = mine >= theirs * Diplomacy.DEMAND_RATIO
+	if rel != "alliance":
+		row.add_child(UiKit.button("✊ " + I18n.t("Tələb et"), func(): composer(g, p, "demand"), "danger", can_talk and room and strong))
+	if rel != "war":
+		row.add_child(UiKit.button("⚔ " + I18n.t("Müharibə elan et"), func(): g.order({"kind": "declareWar", "target": p.id}), "danger"))
+	if rel != "alliance" and not strong:
+		v.add_child(UiKit.label(I18n.t("Tələb etmək üçün ordun ondan ən azı 1,5 qat güclü olmalıdır"), 13, UiKit.DIM))
+	return parts[0]
+
+
+## what an offer gives and asks for, one line each, so it is clear who hands over what
+static func _dip_deal(v: VBoxContainer, s: Dictionary, give_label: String, give: Dictionary, want_label: String, want: Dictionary) -> void:
+	for pair in [[give_label, give, UiKit.TURQ], [want_label, want, UiKit.TEXT]]:
+		var txt := Diplomacy.deal_text(s, pair[1])
+		if txt == "":
+			txt = "—"
+		var row := HBoxContainer.new()
+		row.add_theme_constant_override("separation", 8)
+		var k := UiKit.label(pair[0], 15, UiKit.DIM)
+		k.autowrap_mode = TextServer.AUTOWRAP_OFF
+		k.custom_minimum_size.x = 110
+		row.add_child(k)
+		var val := UiKit.label(txt, 17, pair[2], true)
+		val.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		row.add_child(val)
+		v.add_child(row)
+
+
+static func _dip_incoming(g, s: Dictionary, o: Dictionary) -> Control:
+	var from := Rules.player(s, o.from)
+	var is_demand: bool = o.get("demand", false)
+	var what: String = I18n.t("Tələb (ultimatum)") if is_demand else {"peace": I18n.t("Sülh"), "alliance": I18n.t("İttifaq")}.get(o.get("treaty"), I18n.t("Ticarət"))
+	var parts := _dip_card(UiKit.DANGER if is_demand else UiKit.GOLD, UiKit.PANEL2)
+	var v: VBoxContainer = parts[1]
+	var head := _dip_people_head(s, g.ME, from, 36)
+	head.add_child(_dip_chip(what, UiKit.DANGER if is_demand else UiKit.GOLD))
+	v.add_child(head)
+	_dip_deal(v, s, I18n.t("Sənə verir"), o.give, I18n.t("Səndən istəyir"), o.want)
+	if is_demand:
+		v.add_child(UiKit.label(I18n.t("Rədd etsən, müharibə başlayır."), 15, UiKit.GOLD))
+	# what they ask of me: can I hand it over now?
+	var why = Diplomacy.deal_blocker(s, g.ME, o.want)
+	if why != null:
+		v.add_child(UiKit.label("🔒 " + I18n.t(why.text, why.get("params", {})), 15, UiKit.DIM))
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 8)
+	v.add_child(row)
+	row.add_child(UiKit.button(I18n.t("Qəbul et"), func(): g.order({"kind": "respond", "offerId": o.id, "accept": true}); g.open_screen("diplomacy"), "main", why == null))
+	row.add_child(UiKit.button(I18n.t("Rədd et"), func(): g.order({"kind": "respond", "offerId": o.id, "accept": false}); g.open_screen("diplomacy")))
+	return parts[0]
+
+
+static func _dip_outgoing(g, s: Dictionary, o: Dictionary) -> Control:
+	var parts := _dip_card(UiKit.LINE)
+	var v: VBoxContainer = parts[1]
+	var head := _dip_people_head(s, g.ME, Rules.player(s, o.to), 36)
+	head.add_child(_dip_chip("⏳ " + I18n.t("cavab gözlənilir"), UiKit.DIM))
+	v.add_child(head)
+	_dip_deal(v, s, I18n.t("Verilən"), o.give, I18n.t("İstənilən"), o.want)
+	v.add_child(UiKit.button(I18n.t("Təklifi geri götür"), func(): g.withdraw_trade_offer(String(o.id)), "danger"))
+	return parts[0]
+
+
+## How each rival I know stands with the others: one card a rival, with three plain lines
+## (fighting with, at peace with, allied with) that list the peoples by flag and name, me as "Sən".
 static func _world_relations_list(g, body: VBoxContainer) -> void:
 	var s: Dictionary = g.plan
 	var me: Dictionary = Rules.player(s, g.ME)
 	var met: Array = me.get("met", [])
-	var groups := [
-		{"key": "alliance", "title": "İttifaqlar", "icon": "🤝", "color": UiKit.OK},
-		{"key": "war", "title": "Müharibələr", "icon": "⚔", "color": UiKit.DANGER},
-		{"key": "trade", "title": "Ticarətə açıq ölkələr", "icon": "🪙", "color": UiKit.TURQ},
-		{"key": "peace", "title": "Sülh münasibətləri", "icon": "🕊", "color": UiKit.DIM},
-	]
-	for group in groups:
-		var found := 0
-		body.add_child(UiKit.label(group.icon + " " + I18n.t(group.title), 20, group.color, true))
-		for p in s.players:
-			if p.id == g.ME or not met.has(p.id):
-				continue
-			var treaty := Diplomacy.relation(s, g.ME, p.id)
-			var world_rel := _world_relation(s, g.ME, p.id)
-			var category := treaty
-			# A peaceful state is listed as a trade partner only when both sides have Embassy.
-			# This is trade access, not a claim that a permanent trade agreement exists.
-			if treaty == "peace" and bool(world_rel.get("embassy", false)):
-				category = "trade"
-			if category != group.key:
-				continue
-			found += 1
-			var card := PanelContainer.new()
-			card.add_theme_stylebox_override("panel", UiKit.box(UiKit.PANEL, 12, group.color))
-			var row := HBoxContainer.new()
-			row.add_theme_constant_override("separation", 10)
-			card.add_child(row)
-			row.add_child(Home._flag(p.civId, 38))
-			var info := VBoxContainer.new()
-			info.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-			var name := UiKit.label(I18n.player_name(p), 19, UiKit.TEXT, true)
-			name.tooltip_text = I18n.player_name(p) + " · " + I18n.ruler_name(p)
-			info.add_child(name)
-			info.add_child(UiKit.label(I18n.ruler_name(p) + " · " + I18n.t("Güc") + " " + str(Diplomacy.power(s, p.id)), 14, UiKit.DIM))
-			row.add_child(info)
-			body.add_child(card)
-		if found == 0:
-			body.add_child(UiKit.label(I18n.t("Bu kateqoriyada ölkə yoxdur"), 15, UiKit.DIM))
-
-
-static func _world_relations(g, body: VBoxContainer) -> void:
-	var s: Dictionary = g.plan
-	var me := Rules.player(s, g.ME)
-	var met: Array = me.get("met", [])
 	var peoples: Array = [me]
 	for p in s.players:
-		if p.id != g.ME and met.has(p.id):
+		if p.id != g.ME and met.has(p.id) and p.alive:
 			peoples.append(p)
-	var legend := HFlowContainer.new()
-	legend.add_theme_constant_override("h_separation", 10)
-	legend.add_theme_constant_override("v_separation", 4)
-	body.add_child(legend)
-	for item in [["⚔", "Müharibə", UiKit.DANGER], ["🕊", "Sülh", UiKit.TURQ], ["🤝", "İttifaq", UiKit.GOLD], ["⏳", "Müharibə möhləti", Color("ff9b42")], ["●", "Elçilik açıqdır", Color("b77aff")]]:
-		var key := UiKit.label(item[0] + " " + I18n.t(item[1]), 16, item[2])
-		# a wrapping label in a flow row has no width of its own: it fell to one letter per line
-		key.autowrap_mode = TextServer.AUTOWRAP_OFF
-		legend.add_child(key)
-	var sc := ScrollContainer.new()
-	sc.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	sc.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_AUTO
-	sc.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_AUTO
-	body.add_child(sc)
-	var grid := GridContainer.new()
-	grid.columns = peoples.size() + 1
-	grid.add_theme_constant_override("h_separation", 4)
-	grid.add_theme_constant_override("v_separation", 4)
-	grid.custom_minimum_size.x = (peoples.size() + 1) * 76.0
-	sc.add_child(grid)
-	var blank := Control.new()
-	blank.custom_minimum_size = Vector2(72, 56)
-	grid.add_child(blank)
+	if peoples.size() < 2:
+		body.add_child(_dip_note(I18n.t("Hələ heç bir xalqla qarşılaşmamısan. Kəşfə çıx!"), UiKit.DIM))
+		return
+	body.add_child(_dip_note(I18n.t("Hər rəqibin kimlə döyüşdüyü, kimlə sülhdə və kimlə ittifaqda olduğu. ⏳ döyüşə neçə tur qaldığını göstərir."), UiKit.DIM))
+	var grid := _dip_grid(g._wide)
+	body.add_child(grid)
 	for p in peoples:
-		var head := VBoxContainer.new()
-		head.custom_minimum_size = Vector2(72, 56)
-		head.add_child(Home._flag(p.civId, 30))
-		var nm := UiKit.label(I18n.civ_short(p.civId), 13, UiKit.TEXT, true)
-		nm.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		nm.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
-		nm.autowrap_mode = TextServer.AUTOWRAP_OFF
-		nm.clip_text = true
-		nm.custom_minimum_size.x = 72
-		head.add_child(nm)
-		grid.add_child(head)
-	var selected := UiKit.label(I18n.t("Cədvəldə iki xalq seç"), 17, UiKit.GOLD, true)
-	selected.custom_minimum_size.y = 32
-	body.add_child(selected)
-	for a in peoples:
-		var row_head := HBoxContainer.new()
-		row_head.custom_minimum_size = Vector2(72, 56)
-		row_head.add_child(Home._flag(a.civId, 30))
-		var row_pick := Button.new()
-		row_pick.text = I18n.civ_short(a.civId)
-		row_pick.custom_minimum_size.x = 40
-		row_pick.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		row_pick.add_theme_font_size_override("font_size", 13)
-		row_pick.add_theme_color_override("font_color", UiKit.TEXT)
-		row_pick.pressed.connect(func(): selected.text = I18n.player_name(a))
-		row_head.add_child(row_pick)
-		grid.add_child(row_head)
-		for b in peoples:
-			if a.id == b.id:
-				var dash := UiKit.label("—", 22, UiKit.DIM, true)
-				dash.custom_minimum_size = Vector2(72, 56)
-				dash.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-				dash.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-				grid.add_child(dash)
-				continue
-			var relation: Dictionary = _world_relation(s, a.id, b.id)
-			var treaty := String(relation.get("treaty", Diplomacy.relation(s, a.id, b.id)))
-			var grace := int(relation.get("warGrace", Diplomacy.war_grace_remaining(s, a.id, b.id)))
-			var embassy := bool(relation.get("embassy", false))
-			var color: Color = UiKit.DANGER if treaty == "war" else (UiKit.GOLD if treaty == "alliance" else UiKit.TURQ)
-			var glyph := "⚔" if treaty == "war" else ("🤝" if treaty == "alliance" else "🕊")
-			if grace > 0:
-				color = Color("ff9b42")
-				glyph = "⏳%d" % grace
-			if embassy:
-				glyph += " ●"
-			var cell := Button.new()
-			cell.custom_minimum_size = Vector2(72, 56)
-			cell.text = glyph
-			cell.tooltip_text = I18n.player_name(a) + " ↔ " + I18n.player_name(b)
-			cell.add_theme_color_override("font_color", color)
-			cell.add_theme_color_override("font_hover_color", Color.WHITE)
-			cell.add_theme_stylebox_override("normal", UiKit.box(UiKit.PANEL2, 8, color))
-			cell.add_theme_stylebox_override("hover", UiKit.box(UiKit.PANEL, 8, Color.WHITE))
-			if embassy:
-				var embassy_mark := Label.new()
-				embassy_mark.text = "●"
-				embassy_mark.add_theme_color_override("font_color", Color("b77aff"))
-				embassy_mark.add_theme_font_size_override("font_size", 12)
-				embassy_mark.set_anchors_preset(Control.PRESET_TOP_RIGHT)
-				embassy_mark.position = Vector2(-17, 2)
-				cell.add_child(embassy_mark)
-			cell.pressed.connect(func():
-				var treaty_name := I18n.t({"war": "Müharibə", "peace": "Sülh", "alliance": "İttifaq"}.get(treaty, treaty))
-				var detail := "%s ↔ %s: %s" % [I18n.player_name(a), I18n.player_name(b), treaty_name]
-				if grace > 0:
-					detail += " · " + I18n.t("Möhlət: {n} tur", {"n": grace})
-				if embassy:
-					detail += " · " + I18n.t("Elçilik açıqdır")
-				selected.text = detail
-			)
-			grid.add_child(cell)
+		if p.id != g.ME:
+			grid.add_child(_world_card(s, g.ME, p, peoples))
+
+
+static func _world_card(s: Dictionary, me_id: String, p: Dictionary, peoples: Array) -> Control:
+	var parts := _dip_card(UiKit.LINE)
+	var v: VBoxContainer = parts[1]
+	v.add_theme_constant_override("separation", 10)
+	var head := _dip_people_head(s, me_id, p, 40)
+	# its treaty with me, at the right of its name
+	var t := _dip_treaty(s, me_id, p.id)
+	head.add_child(_dip_chip(I18n.t("Səninlə") + ": " + t[0], t[1]))
+	v.add_child(head)
+	var lists := {"war": [], "peace": [], "alliance": []}
+	for o in peoples:
+		if o.id != p.id:
+			lists[Diplomacy.relation(s, p.id, o.id)].append(o)
+	for row_def in [
+		["war", "⚔", "Döyüşür", UiKit.DANGER],
+		["peace", "🕊", "Sülhdə", UiKit.TURQ],
+		["alliance", "🤝", "İttifaqda", UiKit.OK],
+	]:
+		var row := HBoxContainer.new()
+		row.add_theme_constant_override("separation", 10)
+		v.add_child(row)
+		var key := UiKit.label(row_def[1] + " " + I18n.t(row_def[2]), 16, row_def[3], true)
+		key.autowrap_mode = TextServer.AUTOWRAP_OFF
+		key.custom_minimum_size.x = 130
+		key.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
+		row.add_child(key)
+		var flow := HFlowContainer.new()
+		flow.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		flow.add_theme_constant_override("h_separation", 6)
+		flow.add_theme_constant_override("v_separation", 6)
+		row.add_child(flow)
+		var who: Array = lists[row_def[0]]
+		if who.is_empty():
+			var none := UiKit.label(I18n.t("heç kim"), 15, UiKit.DIM)
+			# a wrapping label in a flow row has no width of its own: one letter per line
+			none.autowrap_mode = TextServer.AUTOWRAP_OFF
+			flow.add_child(none)
+		for o in who:
+			flow.add_child(_world_tag(s, me_id, p, o, row_def[3]))
+	return parts[0]
+
+
+## one people in a line of a rival's card: flag and short name, me in gold, a grace period beside it
+static func _world_tag(s: Dictionary, me_id: String, p: Dictionary, o: Dictionary, color: Color) -> Control:
+	var is_me: bool = o.id == me_id
+	var tag := PanelContainer.new()
+	var st := UiKit.box(Color(UiKit.GOLD, 0.18) if is_me else UiKit.PANEL2, 10, UiKit.GOLD if is_me else Color(color, 0.35))
+	st.content_margin_left = 6
+	st.content_margin_right = 10
+	st.content_margin_top = 3
+	st.content_margin_bottom = 3
+	tag.add_theme_stylebox_override("panel", st)
+	tag.tooltip_text = I18n.player_name(o) + " · " + I18n.ruler_name(o)
+	var h := HBoxContainer.new()
+	h.add_theme_constant_override("separation", 6)
+	h.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	tag.add_child(h)
+	h.add_child(Home._flag(o.civId, 24))
+	var text := I18n.t("Sən") if is_me else I18n.civ_short(o.civId)
+	var grace := Diplomacy.war_grace_remaining(s, p.id, o.id)
+	if grace > 0:
+		text += "  ⏳" + str(grace)
+	var nm := UiKit.label(text, 15, UiKit.GOLD if is_me else UiKit.TEXT, true)
+	nm.autowrap_mode = TextServer.AUTOWRAP_OFF
+	nm.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	h.add_child(nm)
+	return tag
 
 
 static func _world_relation(s: Dictionary, a: String, b: String) -> Dictionary:
