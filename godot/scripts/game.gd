@@ -90,6 +90,8 @@ var _wait: Label
 var _wait_layer: CanvasLayer
 var _shown_over := false
 var _server_rev := -1
+var _draft_sync_running := false
+var _draft_sync_pending := false
 var _server_rev_game_id := ""
 var _save_timer: Timer
 var _failed := {} ## unit id -> why its order of the last round was not carried out (shown when it is tapped)
@@ -2283,7 +2285,25 @@ func _sync_draft() -> void:
 	var me := Rules.player(state, ME)
 	if int(me.get("rebellion", 0)) > 0:
 		return
-	Net.call_api("POST", "/api/games/%s/orders/draft" % game_id, {"round": state.round, "orders": orders.duplicate(true)})
+	# Never send overlapping draft snapshots: a slower, older HTTP request must
+	# not overwrite a newer order list on the server.
+	_draft_sync_pending = true
+	if not _draft_sync_running:
+		_flush_draft_sync()
+
+
+func _flush_draft_sync() -> void:
+	_draft_sync_running = true
+	while _draft_sync_pending:
+		_draft_sync_pending = false
+		if mode != "online" or game_id == "" or net.submitted or state.is_empty():
+			break
+		var round_no: int = int(state.round)
+		var snapshot: Array = orders.duplicate(true)
+		await Net.call_api("POST", "/api/games/%s/orders/draft" % game_id, {"round": round_no, "orders": snapshot})
+	_draft_sync_running = false
+	if _draft_sync_pending:
+		_flush_draft_sync()
 
 
 func _send_orders() -> void:
