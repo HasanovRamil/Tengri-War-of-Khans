@@ -330,18 +330,22 @@ static func _city(g, box: VBoxContainer, city: Dictionary) -> void:
 	row.add_child(bar)
 
 	var flow := _flow(box)
-	var vc: Dictionary = Data.units.villagerCost
-	flow.add_child(_action_btn("villager", I18n.t("Kəndli"), vc, func(): g.train_villager(city.id), "second", Rules.can_train_villager(s, g.ME) and Rules.can_afford(me.resources, vc), me.resources))
-	var free_tile: bool = Rules.unit_at(s, city.x, city.y) == null
-	for ut in Rules.trainable_units(s, me, city):
-		# the militia appears on the city tile: while someone stands there it is simply not offered
-		if String(ut) == "militia" and not free_tile:
-			continue
-		var cost: Dictionary = Rules.unit_cost(me, ut)
-		var naval := Rules.is_naval(ut)
-		var has_spot: bool = free_tile if String(ut) == "militia" else (Rules.free_barracks(s, city, Rules.unit_barracks_level(String(ut), String(me.civId))) != null)
-		var ok: bool = Rules.can_afford(me.resources, cost) and (Rules.can_train_ship(s, g.ME) if naval else (Rules.can_train_soldier(s, g.ME) and has_spot))
-		flow.add_child(_action_btn(_unit_icon_name(String(ut)), I18n.unit_name(ut, me.civId), cost, func(): g.order({"kind": "train", "cityId": city.id, "unitType": ut}), "second", ok, me.resources))
+	# On wide screens recruitment lives in the permanent bottom command strip; keep this tile
+	# panel focused on city status and construction. Portrait layouts retain the original buttons.
+	if not g._wide:
+		var vc: Dictionary = Data.units.villagerCost
+		flow.add_child(_action_btn("villager", I18n.t("Kəndli"), vc, func(): g.train_villager(city.id), "second", Rules.can_train_villager(s, g.ME) and Rules.can_afford(me.resources, vc), me.resources))
+		var free_tile: bool = Rules.unit_at(s, city.x, city.y) == null
+		for ut in Rules.trainable_units(s, me, city):
+			# the militia appears on the city tile: while someone stands there it is simply not offered
+			if String(ut) == "militia" and not free_tile:
+				continue
+			var cost: Dictionary = Rules.unit_cost(me, ut)
+			var naval := Rules.is_naval(ut)
+			var has_spot: bool = free_tile if String(ut) == "militia" else (Rules.free_barracks(s, city, Rules.unit_barracks_level(String(ut), String(me.civId))) != null)
+			var ok: bool = Rules.can_afford(me.resources, cost) and (Rules.can_train_ship(s, g.ME) if naval else (Rules.can_train_soldier(s, g.ME) and has_spot))
+			var unit_type := String(ut)
+			flow.add_child(_action_btn(_unit_icon_name(unit_type), I18n.unit_name(unit_type, me.civId), cost, func(): g.order({"kind": "train", "cityId": city.id, "unitType": unit_type}), "second", ok, me.resources))
 	var t: Dictionary = Rules.tile_at(s, city.x, city.y)
 	for b in Rules.buildable_here(s, me, t):
 		var cost: Dictionary = Rules.building_cost(me, b)
