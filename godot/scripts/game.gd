@@ -70,7 +70,7 @@ var _btn_idle: Button ## wide screens: jump to a workplace that waits for a vill
 var _next_badge: Label
 var _idle_badge: Label
 var _wide := false ## landscape window: classic strategy layout (top bar, bottom strip with mini map)
-var _wide_dock: PanelContainer ## bottom command dock; grows when a tile's construction options are open
+var _wide_dock: Panel ## bottom command dock; grows when a tile's construction options are open
 var _pop_labels := {} ## wide screens: "villager"/"swords"/"ship" -> [chip, RichTextLabel] in the top bar
 var _res_chips := {} ## resource -> its chip in the top bar (for the tooltip)
 var _minimap: MiniMap
@@ -184,7 +184,7 @@ func start(s: Dictionary) -> void:
 	add_child(rig)
 	rig.bounds = map.world_rect().grow_individual(140, 140, 140, 440)
 	# about as close as the phone starts (a tile a quarter of a phone's width)
-	rig.level = clampf(get_viewport_rect().size.x / 330.0, 1.0, 1.7)
+	rig.level = 1.0 if _wide else clampf(get_viewport().get_visible_rect().size.x / 330.0, 1.0, 1.7)
 	rig.tapped.connect(_on_tap)
 	rig.blocks = _ui_covers
 	for c in Rules.cities_of(state, ME):
@@ -1186,7 +1186,8 @@ func _hud() -> void:
 	layer.add_child(_ui)
 	# Desktop / landscape tablet: a classic strategy layout (resources and population across the top,
 	# mini map, selection and commands along the bottom). Portrait phones keep their own layout.
-	_wide = get_viewport_rect().size.x > get_viewport_rect().size.y
+	var view_size := get_viewport().get_visible_rect().size
+	_wide = view_size.x > view_size.y
 
 	# --- top bar (home-screen mock-up): the four resources with their income, the round and the goal,
 	# the ranking badge; a gold rule with small diamonds underneath ---
@@ -1460,7 +1461,7 @@ func _hud() -> void:
 		action_host = actions_panel
 		# Replace the old right-side minimap/sidebar with the reference image's full-width command dock.
 		dv.visible = false
-		var command_dock := PanelContainer.new()
+		var command_dock := Panel.new()
 		_wide_dock = command_dock
 		command_dock.name = "WideCommandDock"
 		# Keep every anchor at the top-left. Explicit viewport pixel offsets avoid
@@ -1489,6 +1490,12 @@ func _hud() -> void:
 		command_dock.add_theme_stylebox_override("panel", dock_style)
 		_ui.add_child(command_dock)
 		var dock_row := HBoxContainer.new()
+		dock_row.set_anchors_preset(Control.PRESET_FULL_RECT)
+		dock_row.offset_left = 12
+		dock_row.offset_top = 7
+		dock_row.offset_right = -12
+		dock_row.offset_bottom = -7
+		dock_row.size_flags_vertical = Control.SIZE_EXPAND_FILL
 		dock_row.add_theme_constant_override("separation", 8)
 		command_dock.add_child(dock_row)
 		# Left: compact army / population panel, like the unit strip in the reference.
@@ -1543,7 +1550,7 @@ func _hud() -> void:
 		var ruler_sub := UiKit.label(I18n.t("Hökmdar · Tur {n}", {"n": int(state.round)}), 13, UiKit.DIM)
 		leader_text.add_child(ruler_sub)
 		# Right: research, diplomacy, undo and end-turn controls.
-		action_host.custom_minimum_size.x = 390
+		action_host.custom_minimum_size.x = 410
 		action_host.size_flags_horizontal = Control.SIZE_FILL
 		action_host.size_flags_vertical = Control.SIZE_EXPAND_FILL
 		if action_host.get_parent() != null:
@@ -1805,6 +1812,9 @@ func _refresh_wide_unit_strip() -> void:
 			break
 	if city.is_empty():
 		var hint := UiKit.label(I18n.t("Əsgər hazırlamaq üçün şəhər seç"), 15, UiKit.DIM)
+		hint.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		hint.custom_minimum_size.x = 250
+		hint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		hint.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 		_wide_unit_strip.add_child(hint)
 		return
@@ -2612,7 +2622,7 @@ func _layout_wide_dock() -> void:
 	var dock_h := 160.0
 	if map != null and map.grid != null and map.grid.in_bounds(selected_tile) and not busy:
 		dock_h = 260.0
-	var viewport_size := get_viewport_rect().size
+	var viewport_size := get_viewport().get_visible_rect().size
 	_wide_dock.anchor_left = 0.0
 	_wide_dock.anchor_top = 0.0
 	_wide_dock.anchor_right = 0.0
