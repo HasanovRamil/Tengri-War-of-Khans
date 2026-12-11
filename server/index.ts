@@ -24,6 +24,7 @@ import { DIFFICULTIES, MAP_SIZES, MAP_TYPES, SCORE_LIMITS, WIN_MODES, distinctCo
 import { score } from '../src/game/rules';
 import { RULERS, validRuler } from '../src/game/rulers';
 import { FREE_LEVEL1, bestOwnedRuler, buyBlocker, grant, itchExternalId, itchMarketOf, itchPaidEnough, ownsLevel, parseItchExternalId, parseProduct } from '../src/game/store';
+import { removeOffer, refundOffer } from '../src/game/diplomacy';
 import { ensureTurnOrder, isBot } from '../src/game/order';
 import { refloatShips, resolveRound, type Frame } from '../src/game/turn';
 import type { CivId, Difficulty, DiplomacyMode, GameState, MapType, Order, WinMode } from '../src/game/types';
@@ -1519,6 +1520,24 @@ app.post('/api/games/:id/orders/draft', auth, (req, res) => {
   g.drafts[pid] = orders;
   saveGame(g);
   res.json({ ok: true, round: g.state.round });
+});
+
+// Withdraw one of your own pending diplomacy offers. Refund any resources reserved when it was sent.
+app.post('/api/games/:id/offers/withdraw', auth, (req, res) => {
+  const u = (req as AuthedRequest).user;
+  const g = getGame(String(req.params.id));
+  const pid = g ? pidOf(g, u.id) : undefined;
+  if (!g || !pid || !g.state) return bad(res, 'Oyun tapılmadı', 404);
+  if (g.status !== 'playing') return bad(res, 'Oyun bitib');
+  const offerId = String(req.body?.offerId ?? '');
+  if (!offerId) return bad(res, 'Təklif tapılmadı');
+  const offer = g.state.diplomacy?.offers.find((item) => item.id === offerId);
+  if (!offer || offer.from !== pid) return bad(res, 'Təklif tapılmadı və ya sənə aid deyil', 404);
+  refundOffer(g.state, offer);
+  removeOffer(g.state, offerId);
+  saveGame(g);
+  ping(g);
+  res.json({ ok: true });
 });
 
 // A player left: the computer plays their empire (units, cities, resources, treaties and team stay as they are).
