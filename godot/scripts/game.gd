@@ -2122,7 +2122,7 @@ func _refresh_wide_unit_strip() -> void:
 			portrait.mouse_filter = Control.MOUSE_FILTER_IGNORE
 			col.add_child(portrait)
 		else:
-			col.add_child(_icon_rect("villager" if ut == "villager" else TilePanel._unit_icon_name(ut), 28)
+			col.add_child(_icon_rect("villager" if ut == "villager" else TilePanel._unit_icon_name(ut), 28))
 		var price := PackedStringArray()
 		for resource in ["food", "wood", "stone", "gold"]:
 			var amount := int(option.cost.get(resource, 0))
