@@ -1107,7 +1107,9 @@
     "ƏSGƏR HAZIRLA": "RECRUIT UNITS",
     "Hökmdar · Tur {n}": "Ruler · Turn {n}",
     "Əsgər hazırlamaq üçün şəhər seç": "Select a city to recruit units",
-    "Tikinti": "Construction"
+    "Tikinti": "Construction",
+    "Yeni biliklər, binalar və hərbi imkanlar aç": "Unlock new knowledge, buildings and military capabilities",
+    "Araşdırma seç": "Select a research"
   },
   "data": {
     "civs": {
