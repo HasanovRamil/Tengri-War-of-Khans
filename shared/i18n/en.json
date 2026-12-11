@@ -1043,7 +1043,10 @@
     "İstənilən": "Requested",
     "Təklifi geri götür": "Withdraw offer",
     "Ölkələrin münasibətləri": "Country relations",
-    "Bu kateqoriyada ölkə yoxdur": "No countries in this category"
+    "Bu kateqoriyada ölkə yoxdur": "No countries in this category",
+    "Təklifin xülasəsi": "Offer summary",
+    "Veriləcək": "You will give",
+    "İstəniləcək": "You will request"
   },
   "data": {
     "civs": {
