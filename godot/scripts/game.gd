@@ -1510,7 +1510,7 @@ func _hud() -> void:
 		# Left: recruitable military units only. No permanent army-information panel.
 		var army_panel := PanelContainer.new()
 		army_panel.name = "WideRecruitPanel"
-		army_panel.custom_minimum_size.x = 300
+		army_panel.custom_minimum_size.x = 280
 		army_panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		army_panel.add_theme_stylebox_override("panel", UiKit.hud_panel(1))
 		dock_row.add_child(army_panel)
@@ -1541,11 +1541,11 @@ func _hud() -> void:
 
 		# Permanent commander and city modules; tile actions are a temporary floating sheet.
 		_wide_commander_panel = _build_wide_commander_panel()
-		_wide_commander_panel.custom_minimum_size.x = 330
+		_wide_commander_panel.custom_minimum_size.x = 300
 		_wide_commander_panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		dock_row.add_child(_wide_commander_panel)
 		_wide_city_panel = _build_wide_city_panel()
-		_wide_city_panel.custom_minimum_size.x = 220
+		_wide_city_panel.custom_minimum_size.x = 190
 		_wide_city_panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		dock_row.add_child(_wide_city_panel)
 		if content_host.get_parent() != null:
@@ -1568,7 +1568,7 @@ func _hud() -> void:
 		content_host.size_flags_vertical = Control.SIZE_EXPAND_FILL
 		content_host.add_theme_constant_override("separation", 2)
 		# Right: undo, research, diplomacy and end-turn controls.
-		action_host.custom_minimum_size.x = 320
+		action_host.custom_minimum_size.x = 315
 		action_host.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		action_host.size_flags_vertical = Control.SIZE_EXPAND_FILL
 		if action_host.get_parent() != null:
@@ -1871,7 +1871,7 @@ func _wide_panel(title_text: String, min_width: float) -> PanelContainer:
 
 
 func _build_wide_commander_panel() -> PanelContainer:
-	var panel := _wide_panel("KOMANDAN", 330)
+	var panel := _wide_panel("KOMANDAN", 300)
 	panel.name = "WideCommanderPanel"
 	var root := VBoxContainer.new()
 	root.add_theme_constant_override("separation", 3)
@@ -1930,7 +1930,7 @@ func _build_wide_commander_panel() -> PanelContainer:
 
 
 func _build_wide_city_panel() -> PanelContainer:
-	var panel := _wide_panel("ŞƏHƏR", 220)
+	var panel := _wide_panel("ŞƏHƏR", 190)
 	panel.name = "WideCityPanel"
 	var root := VBoxContainer.new()
 	root.add_theme_constant_override("separation", 4)
