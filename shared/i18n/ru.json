@@ -1036,7 +1036,14 @@
     "E-poçtuna göndərdiyimiz 6 rəqəmli kodu yaz.": "Введите 6-значный код, который мы отправили на вашу почту.",
     "Hesabının e-poçtunu yaz, şifrəni yeniləmək üçün kod göndərək.": "Введите почту аккаунта, и мы отправим код для смены пароля.",
     "E-poçtuna gələn kodu və yeni şifrəni yaz.": "Введите код из письма и новый пароль.",
-    "{n} / {all} hökmdar": "{n} / {all} правителей"
+    "{n} / {all} hökmdar": "{n} / {all} правителей",
+    "Təklif geri götürüldü": "Предложение отозвано",
+    "Göndərdiyim gözləyən təkliflər": "Мои ожидающие предложения",
+    "Verilən": "Предлагаю",
+    "İstənilən": "Запрашиваю",
+    "Təklifi geri götür": "Отозвать предложение",
+    "Ölkələrin münasibətləri": "Отношения стран",
+    "Bu kateqoriyada ölkə yoxdur": "В этой категории нет стран"
   },
   "data": {
     "civs": {
