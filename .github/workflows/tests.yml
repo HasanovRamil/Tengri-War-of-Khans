@@ -106,7 +106,7 @@ jobs:
           done
           echo "Running game_shots in 1280x800 landscape"
           SHOT_W=1280 SHOT_H=800 timeout 240 xvfb-run -a $GODOT --path godot --rendering-driver opengl3 res://tests/game_shots.tscn
-          echo "Running hud_shots (wide screen: mini map moves the camera, Next selects a soldier)"
+          echo "Running hud_shots (wide screen: the soldier types, the small count card, the help sheet)"
           timeout 240 xvfb-run -a $GODOT --path godot --rendering-driver opengl3 res://tests/hud_shots.tscn
           echo "Running tap_through (a tap on a town button must not reach the map)"
           timeout 240 xvfb-run -a $GODOT --path godot --rendering-driver opengl3 res://tests/tap_through.tscn

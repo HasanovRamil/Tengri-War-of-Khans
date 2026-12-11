@@ -39,7 +39,8 @@ static func trait_text(type: String) -> String:
 
 
 ## The army as a block of cards. `columns`: 1 on a phone, 2–3 in a wide window; `compact` = the short form
-static func build(civ: String, level: int, columns := 2, compact := false) -> VBoxContainer:
+## `real_s` / `pid`: in a game, the cards show that player's real numbers and each soldier's price
+static func build(civ: String, level: int, columns := 2, compact := false, real_s := {}, pid := "") -> VBoxContainer:
 	var v := VBoxContainer.new()
 	v.add_theme_constant_override("separation", 8)
 	var army: Array = Rules.army_of(civ)
@@ -86,14 +87,14 @@ static func build(civ: String, level: int, columns := 2, compact := false) -> VB
 	for ut in ordered:
 		var own := army.has(ut)
 		var newest := own and army.find(ut) == level
-		grid.add_child(_card(civ, ut, card_s, own, newest, army.find(ut)))
+		grid.add_child(_card(civ, ut, real_s if pid != "" else card_s, own, newest, army.find(ut), pid))
 	if compact:
 		var rest := UiKit.label(I18n.t("+ 9 əsas əsgər: piyada, nizəçi, oxçu, atlı, atlı oxçu, mühasirə, 3 gəmi"), 14, UiKit.DIM)
 		v.add_child(rest)
 	return v
 
 
-static func _card(civ: String, ut: String, card_s: Dictionary, own: bool, newest: bool, slot: int) -> Control:
+static func _card(civ: String, ut: String, card_s: Dictionary, own: bool, newest: bool, slot: int, pid := "") -> Control:
 	var card := PanelContainer.new()
 	card.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	var sb := UiKit.box(Color("1e2447") if own else UiKit.PANEL, 12, UiKit.GOLD if own else UiKit.LINE)
@@ -127,11 +128,14 @@ static func _card(civ: String, ut: String, card_s: Dictionary, own: bool, newest
 	nm.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	nm.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	top.add_child(nm)
-	var st: Dictionary = Rules.unit_stats(card_s, {"type": ut, "owner": "_card"})
+	var st: Dictionary = Rules.unit_stats(card_s, {"type": ut, "owner": pid if pid != "" else "_card"})
 	var line := "❤ %d   ⚔ %d   🛡 %d   ➜ %d   🏹 %d" % [int(st.hp), int(st.attack), int(st.defense), int(st.move), int(st.range)]
 	var sl := UiKit.label(line, 14, UiKit.TEXT)
 	sl.autowrap_mode = TextServer.AUTOWRAP_OFF
 	cv.add_child(sl)
+	if pid != "":
+		var cost: Dictionary = Rules.unit_cost(Rules.player(card_s, pid), ut)
+		cv.add_child(UiKit.label(I18n.t("Qiymət") + ": " + UiKit.cost_text(cost), 13, UiKit.DIM))
 	var tt := trait_text(ut)
 	if tt != "":
 		cv.add_child(UiKit.label("✦ " + tt, 13, UiKit.TURQ))

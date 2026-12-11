@@ -118,9 +118,37 @@ static func build(g, c: Vector2i) -> Control:
 		return box
 
 	var u = Rules.unit_at(s, c.x, c.y) if g.sees(c) else null
-	if u != null:
-		_unit(g, box, u)
+	var unit_here = u
 	var city = Rules.city_at(s, c.x, c.y)
+	var outer := box
+	if u != null:
+		var under = t.get("building")
+		if g._wide and (city != null or (under != null and String(under.get("type", "")) != "")):
+			# wide screen: the soldier on the left, the city or field it stands on at the right
+			var cols := HBoxContainer.new()
+			cols.add_theme_constant_override("separation", 14)
+			box.add_child(cols)
+			var ucol := VBoxContainer.new()
+			ucol.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+			ucol.size_flags_stretch_ratio = 1.15
+			ucol.add_theme_constant_override("separation", 4)
+			ucol.name = "UnitSide"
+			cols.add_child(ucol)
+			_unit(g, ucol, u)
+			var line := ColorRect.new()
+			line.color = Color(UiKit.GOLD, 0.3)
+			line.custom_minimum_size = Vector2(1, 0)
+			line.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			cols.add_child(line)
+			var tcol := VBoxContainer.new()
+			tcol.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+			tcol.add_theme_constant_override("separation", 2)
+			tcol.name = "Side"
+			cols.add_child(tcol)
+			box = tcol
+			u = null
+		else:
+			_unit(g, box, u)
 	var head: String
 	if city != null:
 		head = I18n.city_name(String(city.name))
@@ -135,26 +163,39 @@ static func build(g, c: Vector2i) -> Control:
 		var res = t.get("resource")
 		if res != null:
 			head += "  ·  " + I18n.t({"fruit": "meyvə", "animal": "heyvan", "fish": "balıq", "gold": "qızıl", "pearl": "mirvari"}.get(res, res))
-	box.add_child(UiKit.title(head, 26 if u == null else 20, UiKit.GOLD if u == null else UiKit.TEXT))
+	var head_lbl := UiKit.title(head, 26 if u == null else 20, UiKit.GOLD if u == null else UiKit.TEXT)
+	# wide screen: the name and its short notes share one line, so the buttons fit the bottom band
+	var sub: Container = box
+	if g._wide and u == null:
+		var hdr := HBoxContainer.new()
+		hdr.name = "HeadRow"
+		hdr.add_theme_constant_override("separation", 12)
+		box.add_child(hdr)
+		head_lbl.add_theme_font_size_override("font_size", 22)
+		head_lbl.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		hdr.add_child(head_lbl)
+		sub = hdr
+	else:
+		box.add_child(head_lbl)
 	if g.spied(c):
-		box.add_child(UiKit.label(I18n.t("Bunu casusların vasitəsilə görürsən."), 17, Color("c9a8e0")))
+		sub.add_child(_note(I18n.t("Bunu casusların vasitəsilə görürsən."), 17, Color("c9a8e0"), sub != box))
 	var owner = t.get("owner")
 	if city != null and city.get("owner") == null:
-		box.add_child(UiKit.label(I18n.t("Neytral kənd – bir tur orada dayanıb tut"), 18, UiKit.DIM))
+		sub.add_child(_note(I18n.t("Neytral kənd – bir tur orada dayanıb tut"), 18, UiKit.DIM, sub != box))
 	elif owner != null and not (city != null and city.get("owner") == g.ME):
 		var op: Dictionary = Rules.player(s, owner)
 		var rel := "" if owner == g.ME else "  ·  " + I18n.t({"war": "müharibə", "peace": "sülh", "alliance": "ittifaq"}[Diplomacy.relation(s, g.ME, owner)])
-		box.add_child(UiKit.label(I18n.t("Sahibi: {p}", {"p": I18n.player_name(op)}) + rel, 18, Color(op.color).lightened(0.3)))
+		sub.add_child(_note(I18n.t("Sahibi: {p}", {"p": I18n.player_name(op)}) + rel, 18, Color(op.color).lightened(0.3), sub != box))
 	elif t.terrain != "water" and t.terrain != "ocean" and owner == null:
-		box.add_child(UiKit.label(I18n.t("Bu torpaq sənin deyil."), 18, UiKit.DIM))
+		sub.add_child(_note(I18n.t("Bu torpaq sənin deyil."), 18, UiKit.DIM, sub != box))
 
 	var sel = s.units.get(g.selected_id)
-	if sel != null and sel.owner == g.ME and (u == null or u.id != sel.id):
+	if sel != null and sel.owner == g.ME and (unit_here == null or unit_here.id != sel.id):
 		var flow := _flow(box)
 		for target in Rules.raid_targets(s, sel, c.x, c.y):
 			var label := I18n.t("Kəndlini vur") if target == "villager" else (I18n.t("Yandır") if Rules.is_flammable(t.building.type) else I18n.t("Dağıt"))
 			flow.add_child(_action_btn("fire", label, {}, func(): g.order({"kind": "raid", "unitId": sel.id, "x": c.x, "y": c.y, "target": target}), "danger"))
-		if Rules.is_naval(sel.type) and sel.get("cargo", []).size() and Rules.idist(sel.x, sel.y, c.x, c.y) == 1 and (Rules.is_land(t) or t.get("road", false)) and u == null:
+		if Rules.is_naval(sel.type) and sel.get("cargo", []).size() and Rules.idist(sel.x, sel.y, c.x, c.y) == 1 and (Rules.is_land(t) or t.get("road", false)) and unit_here == null:
 			for cu in sel.cargo:
 				flow.add_child(_action_btn("down", I18n.t("Düş: {u}", {"u": I18n.unit_name(cu.type, me.civId)}), {}, func(): g.order({"kind": "disembark", "shipId": sel.id, "unitId": cu.id, "x": c.x, "y": c.y}), "main"))
 
@@ -162,7 +203,33 @@ static func build(g, c: Vector2i) -> Control:
 		_city(g, box, city)
 	elif owner == g.ME:
 		_land(g, box, t)
-	return box
+	if box.name == "Side":
+		# the side column has no room for a line of notes under its buttons: they join the name's
+		# line, smaller and cut short if long (the whole text on hover)
+		var head_row = box.get_node_or_null("HeadRow")
+		for ch in box.get_children():
+			if ch is Label:
+				if head_row != null:
+					box.remove_child(ch)
+					head_row.add_child(ch)
+					ch.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+					ch.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+				ch.add_theme_font_size_override("font_size", 14)
+				ch.autowrap_mode = TextServer.AUTOWRAP_OFF
+				ch.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+				ch.clip_text = true
+				ch.tooltip_text = ch.text
+				ch.mouse_filter = Control.MOUSE_FILTER_PASS
+	return outer
+
+
+## a short note under (or, on a wide screen, beside) the tile's name
+static func _note(text: String, size: int, color: Color, inline: bool) -> Label:
+	var l := UiKit.label(text, size - 2 if inline else size, color)
+	if inline:
+		l.autowrap_mode = TextServer.AUTOWRAP_OFF
+		l.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	return l
 
 
 static func _flow(parent: Control) -> HFlowContainer:
@@ -192,9 +259,11 @@ static func _unit(g, box: VBoxContainer, u: Dictionary) -> void:
 	col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	col.add_theme_constant_override("separation", 5)
 	row.add_child(col)
+	# beside a city or field on a wide screen the column is narrow: the name alone, on one line
+	var narrow: bool = box.name == "UnitSide"
 	var name := I18n.t(String(Data.civs[p.civId].get("title", ""))) if u.type == "king" else I18n.unit_name(u.type, p.civId)
 	if u.type == "king":
-		name = I18n.ruler_name(p) + " · " + name
+		name = I18n.ruler_name(p) if narrow else I18n.ruler_name(p) + " · " + name
 	elif u.get("name"):
 		name = "%s · %s" % [u.name, name]
 	var title := RichTextLabel.new()
@@ -202,9 +271,11 @@ static func _unit(g, box: VBoxContainer, u: Dictionary) -> void:
 	title.fit_content = true
 	title.scroll_active = false
 	title.add_theme_font_override("normal_font", UiKit.font("Alegreya_800ExtraBold"))
-	title.add_theme_font_size_override("normal_font_size", 23)
+	title.add_theme_font_size_override("normal_font_size", 20 if narrow else 23)
 	title.add_theme_color_override("default_color", UiKit.GOLD)
 	title.text = "%s [color=#%s](%s)[/color]" % [name, Color(p.color).lightened(0.25).to_html(false), I18n.player_name(p)]
+	if narrow and u.owner == g.ME:
+		title.text = name
 	col.add_child(title)
 
 	# health as a bar, green to red, so a wounded unit shows at a glance
@@ -241,7 +312,9 @@ static func _unit(g, box: VBoxContainer, u: Dictionary) -> void:
 	compare.bbcode_enabled = true
 	compare.fit_content = true
 	compare.scroll_active = false
-	compare.add_theme_font_size_override("normal_font_size", 14)
+	compare.add_theme_font_size_override("normal_font_size", 12 if narrow else 14)
+	if narrow:
+		compare.autowrap_mode = TextServer.AUTOWRAP_OFF
 	var parts := PackedStringArray()
 	for pair in [["HP", "hp"], ["ATK", "attack"], ["DEF", "defense"], ["HƏR", "move"], ["MƏS", "range"]]:
 		var key: String = pair[1]
@@ -300,9 +373,11 @@ static func _city(g, box: VBoxContainer, city: Dictionary) -> void:
 	var need: int = city.level + 1 + (1 if me.civId == "prussia" else 0)
 	var b_lvl: int = Rules.city_barracks_level(s, city.id)
 	# one line: what the city is, and how far it is from the next level (the counters are in the dock)
-	var row := HBoxContainer.new()
-	row.add_theme_constant_override("separation", 10)
-	box.add_child(row)
+	var row = box.get_node_or_null("HeadRow")
+	if row == null:
+		row = HBoxContainer.new()
+		row.add_theme_constant_override("separation", 10)
+		box.add_child(row)
 	var tags := PackedStringArray()
 	if city.isCapital:
 		tags.append(I18n.t("Paytaxt"))
@@ -330,10 +405,14 @@ static func _city(g, box: VBoxContainer, city: Dictionary) -> void:
 	row.add_child(bar)
 
 	var flow := _flow(box)
+	# beside a soldier (wide screen) the city keeps only its own buildings: villagers and soldiers
+	# are trained from the bottom bar, so the column stays short
+	var side: bool = box.name == "Side"
 	var vc: Dictionary = Data.units.villagerCost
-	flow.add_child(_action_btn("villager", I18n.t("Kəndli"), vc, func(): g.train_villager(city.id), "second", Rules.can_train_villager(s, g.ME) and Rules.can_afford(me.resources, vc), me.resources))
+	if not side:
+		flow.add_child(_action_btn("villager", I18n.t("Kəndli"), vc, func(): g.train_villager(city.id), "second", Rules.can_train_villager(s, g.ME) and Rules.can_afford(me.resources, vc), me.resources))
 	var free_tile: bool = Rules.unit_at(s, city.x, city.y) == null
-	for ut in Rules.trainable_units(s, me, city):
+	for ut in ([] if side else Rules.trainable_units(s, me, city)):
 		# the militia appears on the city tile: while someone stands there it is simply not offered
 		if String(ut) == "militia" and not free_tile:
 			continue
@@ -356,7 +435,7 @@ static func _city(g, box: VBoxContainer, city: Dictionary) -> void:
 	elif Rules.free_villagers(s, g.ME) > 0 and Rules.city_buildings(s, city).any(func(bt): return not bt.building.worked):
 		hint = I18n.t("Boş binalar var: binaya toxunub kəndli göndər.")
 		hint_col = UiKit.TURQ
-	if hint != "":
+	if hint != "" and not side:
 		box.add_child(UiKit.label(hint, 14, hint_col))
 
 
