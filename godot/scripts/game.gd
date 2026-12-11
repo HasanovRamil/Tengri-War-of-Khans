@@ -1453,11 +1453,15 @@ func _hud() -> void:
 		var command_dock := PanelContainer.new()
 		command_dock.name = "WideCommandDock"
 		command_dock.set_anchors_preset(Control.PRESET_BOTTOM_WIDE)
+		# Keep the command dock pinned to a compact bottom strip. Letting its children
+		# determine the anchored height can make it expand over the whole map in Web builds.
 		command_dock.grow_vertical = Control.GROW_DIRECTION_BEGIN
 		command_dock.offset_left = 0
 		command_dock.offset_right = 0
+		command_dock.offset_top = -160
 		command_dock.offset_bottom = 0
-		command_dock.custom_minimum_size.y = 112
+		command_dock.custom_minimum_size.y = 160
+		command_dock.clip_contents = true
 		var dock_style := UiKit.box(Color("071522"), 0, UiKit.GOLD)
 		dock_style.border_width_top = 2
 		dock_style.content_margin_left = 12
