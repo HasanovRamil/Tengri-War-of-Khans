@@ -1109,7 +1109,17 @@
     "Əsgər hazırlamaq üçün şəhər seç": "Select a city to recruit units",
     "Tikinti": "Construction",
     "Yeni biliklər, binalar və hərbi imkanlar aç": "Unlock new knowledge, buildings and military capabilities",
-    "Araşdırma seç": "Select a research"
+    "Araşdırma seç": "Select a research",
+    "Vəzifələr": "Objectives",
+    "Bəy": "Bey",
+    "Qoşun": "Army",
+    "Boş işçi: {n}": "Idle workers: {n}",
+    "Komandan / seçili vahid": "Commander / selected unit",
+    "Şəhər / xana": "City / tile",
+    "Xanların müharibəsi": "War of Khans",
+    "Atış məsafəsi": "Range",
+    "Boş işçiləri olan iş yerinə keç": "Go to a workplace waiting for workers",
+    "Son əmri ləğv et": "Undo the last order"
   },
   "data": {
     "civs": {
