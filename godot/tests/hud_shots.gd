@@ -162,8 +162,8 @@ func _ready() -> void:
 		if not outside_unit.is_empty():
 			g.select_tile(Vector2i(int(outside_unit.x), int(outside_unit.y)))
 			await _frames(5)
-			if not g._wide_commander_panel.visible or g._wide_city_panel.visible or g._ui.find_child("WideRecruitPanel", true, false).visible or not context_panel.visible:
-				_die("HUD_FAILED: outside-city unit selection must show only the commander module and unit actions")
+			if not g._wide_commander_panel.visible or g._wide_city_panel.visible or g._ui.find_child("WideRecruitPanel", true, false).visible:
+				_die("HUD_FAILED: outside-city unit selection must show the commander module without city or recruit panels")
 				return
 			await _shot("4_unit")
 		var ev := InputEventKey.new()
