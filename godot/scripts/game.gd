@@ -1949,7 +1949,7 @@ func _task_line(icon_name: String, title: String, amount: int, target: int) -> H
 	return line
 
 
-func _wide_panel(title_text: String, min_width: float) -> PanelContainer:
+func _wide_panel(min_width: float) -> PanelContainer:
 	var panel := PanelContainer.new()
 	panel.custom_minimum_size.x = min_width
 	panel.add_theme_stylebox_override("panel", _dock_section_style())
@@ -1957,7 +1957,7 @@ func _wide_panel(title_text: String, min_width: float) -> PanelContainer:
 
 
 func _build_wide_commander_panel() -> PanelContainer:
-	var panel := _wide_panel("Commander", 320)
+	var panel := _wide_panel(320)
 	panel.name = "WideCommanderPanel"
 	var root := VBoxContainer.new()
 	root.add_theme_constant_override("separation", 2)
@@ -2026,7 +2026,7 @@ func _build_wide_commander_panel() -> PanelContainer:
 	return panel
 
 func _build_wide_city_panel() -> PanelContainer:
-	var panel := _wide_panel("City", 190)
+	var panel := _wide_panel(190)
 	panel.name = "WideCityPanel"
 	var root := VBoxContainer.new()
 	root.add_theme_constant_override("separation", 4)
