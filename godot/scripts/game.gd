@@ -1217,6 +1217,11 @@ func _hud() -> void:
 		brand.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		chips.add_child(brand)
 		chips.add_child(_bar_sep())
+		# Balance the resource group between the faction mark and turn controls.
+		var resource_lead := Control.new()
+		resource_lead.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		resource_lead.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		chips.add_child(resource_lead)
 	for k in ["food", "wood", "stone", "gold"]:
 		var h := HBoxContainer.new()
 		h.add_theme_constant_override("separation", 5)
@@ -1508,6 +1513,23 @@ func _hud() -> void:
 		army_info.add_theme_constant_override("separation", 4)
 		army_panel.add_child(army_info)
 		army_info.add_child(UiKit.title(I18n.t("ƏSGƏR HAZIRLA"), 19))
+		# Population and force counts live in the same dock as recruitment, not over the map.
+		var force_stats := HBoxContainer.new()
+		force_stats.name = "WideForceStats"
+		force_stats.add_theme_constant_override("separation", 8)
+		for stat in ["villager", "swords", "ship"]:
+			var stat_cell := HBoxContainer.new()
+			stat_cell.add_theme_constant_override("separation", 3)
+			stat_cell.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+			stat_cell.add_child(_icon_rect(stat, 16))
+			var stat_value := UiKit.label("0", 12, UiKit.TEXT, true)
+			stat_value.name = "WideStat_" + stat
+			stat_value.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+			stat_value.autowrap_mode = TextServer.AUTOWRAP_OFF
+			stat_value.clip_text = true
+			stat_cell.add_child(stat_value)
+			force_stats.add_child(stat_cell)
+		army_info.add_child(force_stats)
 		_wide_unit_strip = HBoxContainer.new()
 		_wide_unit_strip.add_theme_constant_override("separation", 5)
 		_wide_unit_strip.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -1624,7 +1646,7 @@ func _hud() -> void:
 		_btn_next = _cmd_btn("g-next", I18n.t("Növbəti"), next_ready_unit, I18n.t("Hələ yerimədiyi növbəti əsgərə keç (Tab)"))
 		_btn_idle = _cmd_btn("villager", I18n.t("Boş kəndli"), next_free_workplace, I18n.t("Kəndli gözləyən binaya keç"))
 		_btn_undo = _cmd_btn("g-undo", I18n.t("Geri"), undo, I18n.t("Son əmri geri al"))
-		for c in [_btn_tech, _btn_dip, _btn_undo]:
+		for c in [_btn_tech, _btn_dip, _btn_army, _btn_next, _btn_idle, _btn_undo]:
 			c.custom_minimum_size = Vector2(58, 62)
 			c.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 			grid_c.add_child(c)
@@ -1733,7 +1755,7 @@ func _hud() -> void:
 	_pop_card.minimum_size_changed.connect(func():
 		if wide_layout:
 			_pop_card.offset_bottom = _pop_card.offset_top + _pop_card.get_combined_minimum_size().y)
-	_pop_card.visible = true
+	_pop_card.visible = not wide_layout
 	# the ranking list opens under the top bar, left of the gear
 	_rank_card = _glass_card()
 	_rank_card.custom_minimum_size.x = 250
@@ -2323,15 +2345,18 @@ func _refresh_hud() -> void:
 		var wide_soldiers := _ui.find_child("WideStat_swords", true, false) as Label
 		var wide_ships := _ui.find_child("WideStat_ship", true, false) as Label
 		if wide_villagers != null:
-			wide_villagers.text = str(int(p.villagers))
+			wide_villagers.text = "%d/%d · %d %s" % [int(p.villagers), Rules.villager_cap(plan, ME), Rules.free_villagers(plan, ME), I18n.t("boş")]
+			wide_villagers.tooltip_text = I18n.t("Kəndlilər: işləyən və boş kəndlilər")
 		if wide_soldiers != null:
-			wide_soldiers.text = str(Rules.army_count(plan, ME))
+			wide_soldiers.text = "%d/%d" % [Rules.army_count(plan, ME), Rules.army_cap(plan, ME)]
+			wide_soldiers.tooltip_text = I18n.t("Əsgərlər / ordu tutumu")
 		if wide_ships != null:
 			var ship_count := 0
 			for unit in Rules.units_of(plan, ME):
 				if Rules.is_naval(unit.type):
 					ship_count += 1
 			wide_ships.text = str(ship_count)
+			wide_ships.tooltip_text = I18n.t("Gəmilərin sayı")
 	for k in _res_labels:
 		_res_labels[k][0].text = str(int(r[k]))
 		_res_labels[k][1].text = "+%d" % int(inc[k])
