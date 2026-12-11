@@ -1532,6 +1532,7 @@ func _hud() -> void:
 		command_dock.add_theme_stylebox_override("panel", dock_style)
 		_ui.add_child(command_dock)
 		var dock_row := HBoxContainer.new()
+		dock_row.name = "WideDockRow"
 		dock_row.set_anchors_preset(Control.PRESET_FULL_RECT)
 		dock_row.offset_left = 8
 		dock_row.offset_top = 5
