@@ -82,6 +82,7 @@ var _wide_commander_name: Label
 var _wide_commander_hp: ProgressBar
 var _wide_commander_stats: Label
 var _wide_stat_values: Array[Label] = []
+var _wide_stat_values: Array[Label] = []
 var _wide_city_name: Label
 var _wide_city_people: Label
 var _wide_city_guard: Label
@@ -1275,8 +1276,8 @@ func _hud() -> void:
 		worker_row.alignment = BoxContainer.ALIGNMENT_CENTER
 		worker_row.add_theme_constant_override("separation", 5)
 		worker_row.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		worker_row.add_child(_icon_rect("villager", 20))
-		_wide_villager_label = UiKit.label("Boş işçi: 0", 13, UiKit.GOLD, true)
+		worker_row.add_child(_icon_rect("villager", 18))
+		_wide_villager_label = UiKit.label("Boş işçi: 0", 12, Color("#f5b942"), true)
 		_wide_villager_label.autowrap_mode = TextServer.AUTOWRAP_OFF
 		worker_row.add_child(_wide_villager_label)
 		villagers.add_child(worker_row)
@@ -1487,7 +1488,10 @@ func _hud() -> void:
 		command_dock.clip_contents = true
 		_ui.resized.connect(_layout_wide_dock)
 		_layout_wide_dock.call_deferred()
-		var dock_style := UiKit.box(Color("071522"), 0, UiKit.GOLD)
+		var dock_style := UiKit.hud_panel(2)
+		dock_style.border_width_left = 0
+		dock_style.border_width_right = 0
+		dock_style.border_width_bottom = 0
 		dock_style.border_width_top = 2
 		dock_style.content_margin_left = 8
 		dock_style.content_margin_right = 8
@@ -1635,14 +1639,14 @@ func _hud() -> void:
 	if wide_layout:
 		# bottom right: a grid of command buttons (each explains itself under the pointer) and the
 		# gold end-turn plate
-		row.add_theme_constant_override("separation", 8)
+		row.add_theme_constant_override("separation", 5)
 		_btn_tech = _cmd_btn("book", I18n.t("Araşdırma"), func(): open_screen("research"), I18n.t("Araşdırmalar: yeni binalar, əsgərlər və güclər"))
 		_btn_dip = _cmd_btn("alliance", I18n.t("Diplomatiya"), func(): open_screen("diplomacy"), I18n.t("Sülh, ittifaq, ticarət və müharibə"))
 		_btn_undo = _cmd_btn("g-undo", I18n.t("Geri"), undo, I18n.t("Son əmri ləğv et"))
 		_btn_undo.custom_minimum_size = Vector2(48, 48)
 		_btn_end = _end_btn(I18n.t("Turu bitir"), end_turn)
 		_btn_end.tooltip_text = I18n.t("Əmrləri təsdiqlə və turu bitir")
-		_btn_end.custom_minimum_size = Vector2(150, 70)
+		_btn_end.custom_minimum_size = Vector2(140, 48)
 		_btn_tech.custom_minimum_size = Vector2(48, 48)
 		_btn_dip.custom_minimum_size = Vector2(48, 48)
 		row.add_child(_btn_undo)
@@ -1806,82 +1810,153 @@ func _hud() -> void:
 
 
 ## Reusable obsidian / antique-brass panels for the wide strategy dashboard.
+
+func _dashboard_section_title(text: String) -> VBoxContainer:
+	var wrap := VBoxContainer.new()
+	wrap.add_theme_constant_override("separation", 2)
+	wrap.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var title := UiKit.label(text.to_upper(), 11, Color("#f5b942"), true)
+	title.autowrap_mode = TextServer.AUTOWRAP_OFF
+	wrap.add_child(title)
+	var rule := ColorRect.new()
+	rule.color = Color("#d4af37", 0.72)
+	rule.custom_minimum_size.y = 1
+	rule.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	wrap.add_child(rule)
+	return wrap
+
+
+func _top_icon_button(icon_name: String, callback: Callable, side: float) -> Button:
+	var button := Button.new()
+	button.custom_minimum_size = Vector2(side, side)
+	button.focus_mode = Control.FOCUS_NONE
+	button.tooltip_text = I18n.t("Ayarlar")
+	for state_name in ["normal", "hover", "pressed"]:
+		button.add_theme_stylebox_override(state_name, UiKit.hud_pill())
+	button.add_theme_stylebox_override("focus", StyleBoxEmpty.new())
+	var icon := _icon_rect(icon_name, side - 12, Color("#f5d98a"))
+	icon.set_anchors_preset(Control.PRESET_FULL_RECT)
+	icon.offset_left = 6
+	icon.offset_top = 6
+	icon.offset_right = -6
+	icon.offset_bottom = -6
+	button.add_child(icon)
+	button.pressed.connect(UiKit._click)
+	button.pressed.connect(callback)
+	return button
+
+
+func _task_line(icon_name: String, title: String, amount: int, target: int) -> HBoxContainer:
+	var line := HBoxContainer.new()
+	line.add_theme_constant_override("separation", 7)
+	line.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	line.add_child(_icon_rect(icon_name, 17, Color("#e7c46a")))
+	var label := UiKit.label(title, 12, UiKit.TEXT, true)
+	label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	label.autowrap_mode = TextServer.AUTOWRAP_OFF
+	line.add_child(label)
+	var value := UiKit.label("%d/%d" % [amount, target], 12, Color("#f5b942"), true)
+	value.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	value.autowrap_mode = TextServer.AUTOWRAP_OFF
+	line.add_child(value)
+	return line
+
+
 func _wide_panel(title_text: String, min_width: float) -> PanelContainer:
 	var panel := PanelContainer.new()
 	panel.custom_minimum_size.x = min_width
-	panel.add_theme_stylebox_override("panel", UiKit.box(Color("0b1927"), 8, Color("9b762e")))
-	var style: StyleBoxFlat = panel.get_theme_stylebox("panel")
-	style.set_border_width_all(1)
-	style.shadow_color = Color(0, 0, 0, 0.48)
-	style.shadow_size = 7
+	panel.add_theme_stylebox_override("panel", UiKit.hud_panel(1))
 	return panel
 
 
 func _build_wide_commander_panel() -> PanelContainer:
-	var panel := _wide_panel("KOMANDAN", 280)
+	var panel := _wide_panel("KOMANDAN", 330)
 	panel.name = "WideCommanderPanel"
 	var root := VBoxContainer.new()
-	root.add_theme_constant_override("separation", 5)
+	root.add_theme_constant_override("separation", 3)
 	panel.add_child(root)
-	root.add_child(UiKit.title(I18n.t("KOMANDAN"), 14))
+	root.add_child(_dashboard_section_title(I18n.t("KOMANDAN / SEÇİLİ VAHİD")))
 	var head := HBoxContainer.new()
-	head.add_theme_constant_override("separation", 9)
+	head.add_theme_constant_override("separation", 8)
 	root.add_child(head)
 	var portrait_frame := PanelContainer.new()
-	portrait_frame.custom_minimum_size = Vector2(58, 58)
+	portrait_frame.custom_minimum_size = Vector2(68, 68)
 	var portrait_style := StyleBoxFlat.new()
 	portrait_style.bg_color = Color("172638")
-	portrait_style.border_color = UiKit.GOLD
+	portrait_style.border_color = Color("#d4af37")
 	portrait_style.set_border_width_all(2)
-	portrait_style.set_corner_radius_all(29)
+	portrait_style.set_corner_radius_all(34)
 	portrait_style.set_content_margin_all(2)
 	portrait_frame.add_theme_stylebox_override("panel", portrait_style)
 	var portrait := TextureRect.new()
 	portrait.name = "CommanderPortrait"
-	portrait.custom_minimum_size = Vector2(50, 50)
+	portrait.custom_minimum_size = Vector2(64, 64)
 	portrait.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	portrait.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
 	portrait_frame.add_child(portrait)
 	head.add_child(portrait_frame)
 	var details := VBoxContainer.new()
 	details.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	details.add_theme_constant_override("separation", 3)
+	details.add_theme_constant_override("separation", 4)
 	head.add_child(details)
-	_wide_commander_name = UiKit.label("", 15, UiKit.GOLD, true)
+	_wide_commander_name = UiKit.label("", 14, Color("#f5d98a"), true)
 	_wide_commander_name.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_wide_commander_name.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	details.add_child(_wide_commander_name)
 	_wide_commander_hp = ProgressBar.new()
-	_wide_commander_hp.custom_minimum_size = Vector2(0, 8)
+	_wide_commander_hp.custom_minimum_size = Vector2(0, 9)
 	_wide_commander_hp.show_percentage = false
-	_wide_commander_hp.add_theme_stylebox_override("background", UiKit.box(Color("263342"), 4))
-	_wide_commander_hp.add_theme_stylebox_override("fill", UiKit.box(Color("c89a36"), 4))
+	_wide_commander_hp.add_theme_stylebox_override("background", UiKit.box(Color("27313b"), 5))
+	_wide_commander_hp.add_theme_stylebox_override("fill", UiKit.box(Color("#c7473d"), 5))
 	details.add_child(_wide_commander_hp)
-	_wide_commander_stats = UiKit.label("", 12, UiKit.TEXT, true)
-	_wide_commander_stats.autowrap_mode = TextServer.AUTOWRAP_OFF
-	_wide_commander_stats.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	root.add_child(_wide_commander_stats)
+	var stat_row := HBoxContainer.new()
+	stat_row.add_theme_constant_override("separation", 3)
+	stat_row.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	root.add_child(stat_row)
+	_wide_stat_values.clear()
+	for spec in [["swords", "ATK"], ["shield", "DEF"], ["move", "HƏR"], ["bow", "MƏS"]]:
+		var cell := HBoxContainer.new()
+		cell.alignment = BoxContainer.ALIGNMENT_CENTER
+		cell.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		cell.add_theme_constant_override("separation", 2)
+		cell.add_child(_icon_rect(String(spec[0]), 13, Color("#e6c36b")))
+		var value := UiKit.label("0", 11, UiKit.TEXT, true)
+		value.autowrap_mode = TextServer.AUTOWRAP_OFF
+		cell.add_child(value)
+		stat_row.add_child(cell)
+		_wide_stat_values.append(value)
 	return panel
 
 
 func _build_wide_city_panel() -> PanelContainer:
-	var panel := _wide_panel("ŞƏHƏR", 205)
+	var panel := _wide_panel("ŞƏHƏR", 220)
 	panel.name = "WideCityPanel"
 	var root := VBoxContainer.new()
-	root.add_theme_constant_override("separation", 7)
+	root.add_theme_constant_override("separation", 4)
 	panel.add_child(root)
-	root.add_child(UiKit.title(I18n.t("ŞƏHƏR"), 14))
-	_wide_city_name = UiKit.label("", 15, UiKit.GOLD, true)
+	root.add_child(_dashboard_section_title(I18n.t("ŞƏHƏR / XANA")))
+	_wide_city_name = UiKit.label("", 14, Color("#f5d98a"), true)
 	_wide_city_name.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	root.add_child(_wide_city_name)
-	var divider := ColorRect.new()
-	divider.color = Color(UiKit.GOLD, 0.35)
-	divider.custom_minimum_size.y = 1
-	root.add_child(divider)
-	_wide_city_people = UiKit.label("", 13, UiKit.TEXT, true)
-	root.add_child(_wide_city_people)
-	_wide_city_guard = UiKit.label("", 13, UiKit.TEXT, true)
-	root.add_child(_wide_city_guard)
+	var stats := HBoxContainer.new()
+	stats.add_theme_constant_override("separation", 5)
+	root.add_child(stats)
+	var people_cell := HBoxContainer.new()
+	people_cell.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	people_cell.add_theme_constant_override("separation", 3)
+	people_cell.add_child(_icon_rect("villager", 15))
+	_wide_city_people = UiKit.label("", 11, UiKit.TEXT, true)
+	_wide_city_people.autowrap_mode = TextServer.AUTOWRAP_OFF
+	people_cell.add_child(_wide_city_people)
+	stats.add_child(people_cell)
+	var guard_cell := HBoxContainer.new()
+	guard_cell.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	guard_cell.add_theme_constant_override("separation", 3)
+	guard_cell.add_child(_icon_rect("shield", 15))
+	_wide_city_guard = UiKit.label("", 11, UiKit.TEXT, true)
+	_wide_city_guard.autowrap_mode = TextServer.AUTOWRAP_OFF
+	guard_cell.add_child(_wide_city_guard)
+	stats.add_child(guard_cell)
 	return panel
 
 
@@ -1889,32 +1964,37 @@ func _refresh_wide_dashboard() -> void:
 	if not _wide or plan.is_empty():
 		return
 	var p := Rules.player(plan, ME)
-	var commander: Dictionary = {}
-	for u in Rules.units_of(plan, ME):
-		if u.type == "king":
-			commander = u
-			break
-	if commander.is_empty():
+	var displayed: Dictionary = {}
+	if selected_id != "" and plan.get("units", {}).has(selected_id):
+		var selected_unit: Dictionary = plan.units[selected_id]
+		if String(selected_unit.get("owner", "")) == String(ME):
+			displayed = selected_unit
+	if displayed.is_empty():
+		for u in Rules.units_of(plan, ME):
+			if u.type == "king":
+				displayed = u
+				break
+	if displayed.is_empty():
 		for u in Rules.units_of(plan, ME):
 			if u.type == "commander":
-				commander = u
+				displayed = u
 				break
 	if _wide_commander_name != null:
-		_wide_commander_name.text = I18n.ruler_name(p) if not commander.is_empty() else I18n.t("Hökmdar yoxdur")
+		var unit_type := String(displayed.get("type", "king"))
+		_wide_commander_name.text = I18n.ruler_name(p) if unit_type == "king" else I18n.unit_name(unit_type, p.civId)
 		var portrait: TextureRect = _wide_commander_panel.find_child("CommanderPortrait", true, false)
 		if portrait != null:
-			var face: Texture2D = UnitView2D.king_art(String(p.civId))
+			var face: Texture2D = UnitView2D.king_art(String(p.civId)) if unit_type == "king" else UnitView2D.soldier_art(String(p.civId), unit_type, int(p.get("ruler", 2)) + 1)
 			if face == null:
 				face = MapArt.portrait(String(p.civId))
 			portrait.texture = face
-		var stats: Dictionary = Rules.unit_stats(plan, commander) if not commander.is_empty() else {}
+		var stats: Dictionary = Rules.unit_stats(plan, displayed) if not displayed.is_empty() else {}
 		var hp_max := maxi(1, int(stats.get("hp", 1)))
 		_wide_commander_hp.max_value = hp_max
-		_wide_commander_hp.value = int(commander.get("hp", hp_max)) if not commander.is_empty() else 0
-		_wide_commander_stats.text = "⚔ %d   🛡 %d   🥾 %d   🏹 %d" % [
-			int(stats.get("attack", 0)), int(stats.get("defense", 0)),
-			int(stats.get("move", 0)), int(stats.get("range", 0))
-		]
+		_wide_commander_hp.value = int(displayed.get("hp", hp_max)) if not displayed.is_empty() else 0
+		var values := [int(stats.get("attack", 0)), int(stats.get("defense", 0)), int(stats.get("move", 0)), int(stats.get("range", 0))]
+		for i in mini(values.size(), _wide_stat_values.size()):
+			_wide_stat_values[i].text = str(values[i])
 	var city: Dictionary = {}
 	for c in Rules.cities_of(plan, ME):
 		if Vector2i(int(c.x), int(c.y)) == selected_tile:
@@ -1930,19 +2010,20 @@ func _refresh_wide_dashboard() -> void:
 	if _wide_city_name != null:
 		if city.is_empty():
 			_wide_city_name.text = I18n.t("Şəhər seçilməyib")
-			_wide_city_people.text = I18n.t("Kəndli: —")
-			_wide_city_guard.text = I18n.t("Mühafizəçi: —")
+			_wide_city_people.text = "—"
+			_wide_city_guard.text = "—"
 		else:
 			_wide_city_name.text = "%s · %s %d" % [String(city.get("name", I18n.t("Şəhər"))), I18n.t("Səviyyə"), int(city.get("level", 1))]
 			var guards := 0
 			for u in Rules.units_of(plan, ME):
 				if int(u.x) == int(city.x) and int(u.y) == int(city.y) and u.type != "king":
 					guards += 1
-			_wide_city_people.text = I18n.t("Kəndli: {n}", {"n": int(p.villagers)})
-			_wide_city_guard.text = I18n.t("Mühafizəçi: {n}", {"n": guards})
+			_wide_city_people.text = str(int(p.villagers))
+			_wide_city_guard.text = str(guards)
 
 
-## Wide screens: tooltips of the resources, the command badges, the "still open" line and the mini map
+
+
 func _refresh_wide() -> void:
 	var p := Rules.player(plan, ME)
 	var inc := Rules.player_income(plan, p)
@@ -1991,7 +2072,7 @@ func _refresh_wide_unit_strip() -> void:
 	for option in options:
 		var ut := String(option.type)
 		var card := Button.new()
-		card.custom_minimum_size = Vector2(62, 68)
+		card.custom_minimum_size = Vector2(52, 58)
 		card.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		card.focus_mode = Control.FOCUS_NONE
 		card.tooltip_text = I18n.unit_name(ut, me.civId)
@@ -2015,8 +2096,8 @@ func _refresh_wide_unit_strip() -> void:
 		var count_badge := UiKit.label("x%d" % owned_count, 10, UiKit.ON_GOLD, true)
 		count_badge.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		count_badge.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-		count_badge.custom_minimum_size = Vector2(23, 17)
-		count_badge.position = Vector2(35, 2)
+		count_badge.custom_minimum_size = Vector2(20, 15)
+		count_badge.position = Vector2(29, 1)
 		count_badge.add_theme_stylebox_override("normal", UiKit.box(UiKit.GOLD, 5))
 		count_badge.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		count_badge.z_index = 2
@@ -2033,11 +2114,11 @@ func _refresh_wide_unit_strip() -> void:
 			portrait.texture = art
 			portrait.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 			portrait.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-			portrait.custom_minimum_size = Vector2(35, 36)
+			portrait.custom_minimum_size = Vector2(29, 30)
 			portrait.mouse_filter = Control.MOUSE_FILTER_IGNORE
 			col.add_child(portrait)
 		else:
-			col.add_child(_icon_rect("villager" if ut == "villager" else TilePanel._unit_icon_name(ut), 34))
+			col.add_child(_icon_rect("villager" if ut == "villager" else TilePanel._unit_icon_name(ut), 28)
 		var price := PackedStringArray()
 		for resource in ["food", "wood", "stone", "gold"]:
 			var amount := int(option.cost.get(resource, 0))
@@ -2113,44 +2194,41 @@ func _unhandled_key_input(e: InputEvent) -> void:
 func _cmd_btn(icon: String, text: String, cb: Callable, tip: String) -> Button:
 	var b := Button.new()
 	b.focus_mode = Control.FOCUS_NONE
-	b.custom_minimum_size = Vector2(92, 74)
+	b.custom_minimum_size = Vector2(48, 48)
+	b.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	b.tooltip_text = tip
 	b.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
-	for st in ["normal", "hover", "pressed", "disabled"]:
-		var sb := UiKit.box(Color("162043"), 12, UiKit.GOLD if st != "disabled" else Color(UiKit.GOLD, 0.25))
-		sb.set_border_width_all(2)
-		sb.border_width_bottom = 2 if st == "pressed" else 4
-		if st == "hover":
-			sb.bg_color = Color("1f2c58")
-		elif st == "pressed":
-			sb.bg_color = Color("101834")
-		elif st == "disabled":
-			sb.bg_color = Color("12182e")
-		b.add_theme_stylebox_override(st, sb)
+	for state_name in ["normal", "hover", "pressed", "disabled"]:
+		var style := UiKit.hud_pill()
+		style.set_content_margin_all(2)
+		if state_name == "hover":
+			style.bg_color = Color("182b40")
+		elif state_name == "pressed":
+			style.bg_color = Color("0b1726")
+		elif state_name == "disabled":
+			style.bg_color = Color("0b1726")
+			style.border_color = Color("#b8943a", 0.3)
+		b.add_theme_stylebox_override(state_name, style)
 	b.add_theme_stylebox_override("focus", StyleBoxEmpty.new())
 	b.pressed.connect(UiKit._click)
 	b.pressed.connect(cb)
 	var v := VBoxContainer.new()
 	v.set_anchors_preset(Control.PRESET_FULL_RECT)
 	v.alignment = BoxContainer.ALIGNMENT_CENTER
-	v.add_theme_constant_override("separation", 2)
+	v.add_theme_constant_override("separation", 1)
 	v.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	b.add_child(v)
-	var pic := UiKit.art(icon)
-	var ic: TextureRect = _icon_rect(icon, 26, UiKit.TEXT if icon.begins_with("g-") else Color.WHITE) if pic == null else _art_rect(icon, 30)
-	ic.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-	v.add_child(ic)
-	var l := UiKit.label(text, 13, UiKit.TEXT, true)
-	l.name = "Text"
-	l.autowrap_mode = TextServer.AUTOWRAP_OFF
-	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	l.clip_text = true
-	l.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	v.add_child(l)
+	v.add_child(_icon_rect(icon, 20, Color("#f3d88d")))
+	var label := UiKit.label(text, 9, UiKit.TEXT, true)
+	label.name = "Text"
+	label.autowrap_mode = TextServer.AUTOWRAP_OFF
+	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	label.clip_text = true
+	label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	v.add_child(label)
 	return b
 
 
-## A small round number in the corner of a command button
 func _count_badge(b: Button, col: Color) -> Label:
 	var l := Label.new()
 	l.add_theme_font_override("font", UiKit.font("Commissioner_700Bold"))
@@ -2269,7 +2347,7 @@ func _ring_btn(icon: String, text: String, cb: Callable) -> Button:
 func _end_btn(text: String, cb: Callable) -> Button:
 	var b := Button.new()
 	b.focus_mode = Control.FOCUS_NONE
-	b.custom_minimum_size = Vector2(204, 88)
+	b.custom_minimum_size = Vector2(140, 48) if _wide else Vector2(204, 88)
 	b.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	b.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 	for st in ["normal", "hover", "pressed", "focus", "disabled"]:
@@ -2282,7 +2360,7 @@ func _end_btn(text: String, cb: Callable) -> Button:
 		UiKit.draw_plate(b, parts, Rect2(Vector2(0, 2.0 if down else 0.0), b.size), tint))
 	b.pressed.connect(UiKit._click)
 	b.pressed.connect(cb)
-	var l := UiKit.label(text, 32, UiKit.ON_GOLD)
+	var l := UiKit.label(text, 18 if _wide else 32, UiKit.ON_GOLD)
 	l.name = "Text"
 	l.add_theme_font_override("font", UiKit.font("Alegreya_800ExtraBold"))
 	l.autowrap_mode = TextServer.AUTOWRAP_OFF
@@ -2533,37 +2611,25 @@ func _refresh_hud() -> void:
 func _refresh_cards() -> void:
 	if _pop_card == null or plan.is_empty():
 		return
-	var p := Rules.player(plan, ME)
-	var army := Rules.army_count(plan, ME)
-	var acap := Rules.army_cap(plan, ME)
-	var ships := 0
+	var beys := 0
 	for u in Rules.units_of(plan, ME):
-		if Rules.is_naval(u.type):
-			ships += 1
-	var scap := 0
-	for t in plan.tiles:
-		var b = t.get("building")
-		if t.get("owner") == ME and b != null and b.type == "port":
-			scap += Rules.port_level(t)
+		if String(u.get("type", "")).to_lower().contains("bey"):
+			beys += 1
+	var army := Rules.army_count(plan, ME)
 	var ports := 0
 	for t in plan.tiles:
-		var b = t.get("building")
-		if t.get("owner") == ME and b != null and b.type == "port":
+		var building = t.get("building")
+		if t.get("owner") == ME and building != null and building.type == "port":
 			ports += 1
-	if not _pop_labels.is_empty():
-		_pop_labels.swords[1].text = "%d[color=#a3a8c6][font_size=15]/%d[/font_size][/color]" % [army, acap]
-		_pop_labels.swords[0].tooltip_text = I18n.t("Ordu: {n} / {c}", {"n": army, "c": acap})
-		_pop_labels.ship[1].text = "%d[color=#a3a8c6][font_size=15]/%d[/font_size][/color]" % [ships, scap]
-		_pop_labels.ship[0].tooltip_text = I18n.t("Gəmilər: {n} / {c}", {"n": ships, "c": scap})
-		_pop_labels.ship[0].visible = ports > 0 or ships > 0
 	UiKit.clear(_pop_card)
-	var v := VBoxContainer.new()
-	v.add_theme_constant_override("separation", 4)
-	v.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_pop_card.add_child(v)
-	# The top-right card is reserved for military capacity; villagers stay in the top bar.
-	v.add_child(_card_line("swords", army, acap))
-	v.add_child(_card_line("ship", ships, scap))
+	var tasks := VBoxContainer.new()
+	tasks.add_theme_constant_override("separation", 5)
+	tasks.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_pop_card.add_child(tasks)
+	tasks.add_child(_dashboard_section_title(I18n.t("VƏZİFƏLƏR")))
+	tasks.add_child(_task_line("person", I18n.t("Bəy"), beys, 3))
+	tasks.add_child(_task_line("swords", I18n.t("Qoşun"), army, 4))
+	tasks.add_child(_task_line("anchor", I18n.t("Liman"), ports, 3))
 	# ranking: everyone's place and score; rivals not met yet stay unnamed
 	var rows := []
 	for pl in plan.players:
@@ -2631,6 +2697,7 @@ func _refresh_cards() -> void:
 
 ## "Sıran" under the logo: who acts 1st, 2nd, 3rd… this round. The first one is gold; while the round is
 ## played back the ruler acting now has a frame. A tap opens the full list with the next rounds.
+
 func _refresh_rail() -> void:
 	if _rail == null or plan.is_empty():
 		return
