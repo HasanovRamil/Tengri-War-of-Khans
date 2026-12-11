@@ -1278,13 +1278,8 @@ func _hud() -> void:
 	if _wide:
 		# Keep the four resources grouped in the open centre of the bar.
 		# The flexible spacer separates them from the right-side status cluster.
-		var right_spacer := Control.new()
-		right_spacer.name = "ResourceGroupSpacer"
-		right_spacer.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		right_spacer.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		chips.add_child(right_spacer)
+		# Idle workers follow the four resource pills in the centre cluster.
 		chips.add_child(_bar_sep())
-		# Idle workers belong beside the turn / score / rank controls, not beside resources.
 		var villagers := Button.new()
 		villagers.name = "IdleWorkersPill"
 		villagers.custom_minimum_size.y = 32
@@ -1321,6 +1316,11 @@ func _hud() -> void:
 		villagers.pressed.connect(next_free_workplace)
 		villagers.add_theme_stylebox_override("focus", StyleBoxEmpty.new())
 		chips.add_child(villagers)
+		var right_spacer := Control.new()
+		right_spacer.name = "ResourceGroupSpacer"
+		right_spacer.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		right_spacer.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		chips.add_child(right_spacer)
 	chips.add_child(_bar_sep())
 
 	# the round and the goal (score limit or conquest)
@@ -1588,22 +1588,19 @@ func _hud() -> void:
 		if content_host.get_parent() != null:
 			content_host.get_parent().remove_child(content_host)
 		_wide_selection_panel = PanelContainer.new()
-		_wide_selection_panel.name = "WideTransientSelection"
+		_wide_selection_panel.name = "WideContextPanel"
 		_wide_selection_panel.visible = false
-		_wide_selection_panel.custom_minimum_size = Vector2(430, 190)
+		_wide_selection_panel.custom_minimum_size.x = 420
+		_wide_selection_panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		_wide_selection_panel.size_flags_vertical = Control.SIZE_EXPAND_FILL
 		_wide_selection_panel.add_theme_stylebox_override("panel", _dock_section_style())
-		_wide_selection_panel.anchor_left = 0.5
-		_wide_selection_panel.anchor_right = 0.5
-		_wide_selection_panel.anchor_top = 1.0
-		_wide_selection_panel.anchor_bottom = 1.0
-		_wide_selection_panel.offset_left = -215
-		_wide_selection_panel.offset_right = 215
-		_wide_selection_panel.offset_top = -360
-		_wide_selection_panel.offset_bottom = -170
-		_ui.add_child(_wide_selection_panel)
 		_wide_selection_panel.add_child(content_host)
+		content_host.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		content_host.size_flags_vertical = Control.SIZE_EXPAND_FILL
 		content_host.add_theme_constant_override("separation", 2)
+		content_host.mouse_filter = Control.MOUSE_FILTER_PASS
+		dock_row.add_child(_dock_divider())
+		dock_row.add_child(_wide_selection_panel)
 		# Right: undo, research, diplomacy and end-turn controls.
 		action_host.custom_minimum_size.x = 315
 		action_host.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -1719,45 +1716,6 @@ func _hud() -> void:
 	top.resized.connect(func(): over.offset_top = top.size.y)
 	# top left: the small logo; top right: the gear (sound, back to the menu) and, lower, zoom and centre
 	# (wide screens: no logo over the map, and the gear lives in the top bar)
-	if wide_layout:
-		# Desktop brand lockup is integrated into the top bar, like the reference HUD.
-		var brand := PanelContainer.new()
-		brand.name = "WideBrandLockup"
-		brand.position = Vector2.ZERO
-		brand.custom_minimum_size = Vector2(204, 50)
-		brand.size = Vector2(204, 50)
-		var brand_style := UiKit.hud_panel(0)
-		brand_style.bg_color = Color("081725")
-		brand_style.border_width_right = 1
-		brand_style.border_color = Color("#b8943a")
-		brand_style.set_content_margin_all(5)
-		brand.add_theme_stylebox_override("panel", brand_style)
-		brand.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		_ui.add_child(brand)
-		var brand_row := HBoxContainer.new()
-		brand_row.add_theme_constant_override("separation", 7)
-		brand_row.alignment = BoxContainer.ALIGNMENT_CENTER
-		brand_row.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		brand.add_child(brand_row)
-		var wide_logo := TextureRect.new()
-		wide_logo.texture = UiKit.art("logo")
-		wide_logo.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-		wide_logo.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-		wide_logo.custom_minimum_size = Vector2(40, 40)
-		wide_logo.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		brand_row.add_child(wide_logo)
-		var brand_text := VBoxContainer.new()
-		brand_text.alignment = BoxContainer.ALIGNMENT_CENTER
-		brand_text.add_theme_constant_override("separation", -3)
-		brand_text.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		brand_row.add_child(brand_text)
-		var brand_title := UiKit.label("TENGRI", 20, Color("#f5d98a"), true)
-		brand_title.add_theme_font_override("font", UiKit.font("Alegreya_800ExtraBold"))
-		brand_title.autowrap_mode = TextServer.AUTOWRAP_OFF
-		brand_text.add_child(brand_title)
-		var brand_subtitle := UiKit.label(I18n.t("Xanların müharibəsi"), 10, Color("#d5c39b"), true)
-		brand_subtitle.autowrap_mode = TextServer.AUTOWRAP_OFF
-		brand_text.add_child(brand_subtitle)
 	if not wide_layout:
 		var logo := TextureRect.new()
 		logo.texture = UiKit.art("logo")
@@ -1856,7 +1814,18 @@ func _hud() -> void:
 		if e is InputEventMouseButton and e.button_index == MOUSE_BUTTON_LEFT and not e.pressed:
 			_open_turn_order())
 	over.add_child(_rail)
-	_rail.position = Vector2(12, 58) if wide_layout else Vector2(10, 10 + 118 + 8)
+	_rail.position = Vector2(12, 34) if wide_layout else Vector2(10, 10 + 118 + 8)
+	if wide_layout:
+		var emblem := TextureRect.new()
+		emblem.name = "WideRoundEmblem"
+		emblem.texture = UiKit.art("logo")
+		emblem.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		emblem.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+		emblem.custom_minimum_size = Vector2(72, 72)
+		emblem.size = Vector2(72, 72)
+		emblem.position = Vector2(12, -42)
+		emblem.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		over.add_child(emblem)
 
 
 
@@ -2930,15 +2899,16 @@ func _layout_wide_dock() -> void:
 	_wide_dock.offset_right = viewport_size.x
 	_wide_dock.offset_bottom = viewport_size.y
 	_wide_dock.custom_minimum_size = Vector2(0, dock_h)
-	if _wide_selection_panel != null:
-		_wide_selection_panel.offset_bottom = -dock_h - 8.0
-		_wide_selection_panel.offset_top = -dock_h - 198.0
+	# Context content is a child of the dock, never a floating map popup.
 
 
 func _refresh_sheet() -> void:
 	if _sheet == null:
 		return
 	_layout_wide_dock()
+	if _wide:
+		_refresh_wide_selection_content()
+		return
 	UiKit.clear(_sheet_body)
 	if busy or not map.grid.in_bounds(selected_tile):
 		_sheet.visible = false
