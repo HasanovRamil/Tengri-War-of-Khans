@@ -1494,10 +1494,7 @@ func _hud() -> void:
 		var army_actions := HBoxContainer.new()
 		army_actions.add_theme_constant_override("separation", 5)
 		army_info.add_child(army_actions)
-		for quick in [_btn_next, _btn_idle, _btn_army]:
-			quick.custom_minimum_size = Vector2(94, 48)
-			quick.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-			army_actions.add_child(quick)
+
 		# Center: selected tile / city / unit details get the largest share of the dock.
 		var selection_panel := PanelContainer.new()
 		selection_panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -1601,6 +1598,11 @@ func _hud() -> void:
 		_btn_end = _end_btn(I18n.t("Turu bitir"), end_turn)
 		for c in [_btn_tech, _btn_dip, _btn_undo, _btn_end]:
 			row.add_child(c)
+	if wide_layout:
+		for quick in [_btn_next, _btn_idle, _btn_army]:
+			quick.custom_minimum_size = Vector2(94, 48)
+			quick.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+			army_actions.add_child(quick)
 	_dip_badge = Label.new()
 	_dip_badge.add_theme_font_override("font", UiKit.font("Commissioner_700Bold"))
 	_dip_badge.add_theme_font_size_override("font_size", 14)
