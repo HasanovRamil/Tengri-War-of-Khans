@@ -71,13 +71,18 @@ static func research(g) -> Control:
 	var mode = s.get("diplomacyMode", "")
 	var tech_cost := func(t: Dictionary) -> int: return Data.tech_cost(t, cities, me.civId, me.techs, mode)
 	var holder := Control.new()
+	holder.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	holder.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	holder.custom_minimum_size = Vector2(0, 340)
 	holder.clip_contents = true
 	v.add_child(holder)
 	var tree := TechTree.new()
 	tree.set_anchors_preset(Control.PRESET_FULL_RECT)
+	tree.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	tree.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	tree.setup(Data.tree_for(me.civId, mode), me.techs, Rules.available_techs(me, mode), me.civId, tech_cost, "%s:%s" % [g.ME, str(s.get("seed", ""))])
 	holder.add_child(tree)
+	tree.call_deferred("_on_resized")
 	# zoom buttons over the tree
 	var cam := VBoxContainer.new()
 	cam.add_theme_constant_override("separation", 8)
