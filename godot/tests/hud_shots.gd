@@ -65,9 +65,41 @@ func _ready() -> void:
 	if tasks == null or tasks.get_child_count() != 4:
 		_die("HUD_FAILED: task panel must show Bəy, Qoşun and Liman")
 		return
-	if g._ui.find_child("IdleWorkersPill", true, false) == null:
+	var idle_pill_check := g._ui.find_child("IdleWorkersPill", true, false) as Button
+	if idle_pill_check == null:
 		_die("HUD_FAILED: idle-worker pill is missing from the top bar")
 		return
+	if idle_pill_check.custom_minimum_size.y != 32 or idle_pill_check.size_flags_vertical != Control.SIZE_SHRINK_CENTER:
+		_die("HUD_FAILED: idle-worker pill height / vertical alignment is not compact")
+		return
+	for resource_name in ["food", "wood", "stone", "gold"]:
+		var resource_pill := g._ui.find_child("ResourcePill_" + resource_name, true, false) as PanelContainer
+		if resource_pill == null or resource_pill.custom_minimum_size.y != 32 or resource_pill.size_flags_vertical != Control.SIZE_SHRINK_CENTER:
+			_die("HUD_FAILED: resource pill is missing or not 32px high: %s" % resource_name)
+			return
+	var dock_style := (dock as Control).get_theme_stylebox("panel") as StyleBoxFlat
+	if dock.custom_minimum_size.y != 100 or dock_style == null or dock_style.border_width_top != 1:
+		_die("HUD_FAILED: bottom dock dimensions / top border do not match compact spec")
+		return
+	for command in [g._btn_undo, g._btn_tech, g._btn_dip]:
+		if command.custom_minimum_size != Vector2(44, 44) or command.find_child("Text", true, false) != null or command.tooltip_text.is_empty():
+			_die("HUD_FAILED: desktop action buttons must be 44px icon-only controls with tooltips")
+			return
+	if g._btn_end.custom_minimum_size != Vector2(130, 44):
+		_die("HUD_FAILED: end-turn button dimensions are incorrect")
+		return
+	if not (g._wide_commander_hp is Label) or g._wide_commander_panel.find_child("CommanderPortrait", true, false).get_parent().custom_minimum_size != Vector2(56, 56):
+		_die("HUD_FAILED: commander needs a compact HP label and 56px portrait")
+		return
+	if g._ui.find_child("RecruitPrevious", true, false).visible or g._ui.find_child("RecruitNext", true, false).visible:
+		_die("HUD_FAILED: recruit scroll arrows should be hidden when no city is selected")
+		return
+	var previous_lang := I18n.lang
+	I18n.lang = "en"
+	if I18n.t("Vəzifələr") != "Objectives" or I18n.t("Boş işçi: {n}", {"n": 2}) != "Idle workers: 2":
+		_die("HUD_FAILED: required HUD labels are missing from the English locale")
+		return
+	I18n.lang = previous_lang
 	for command in [g._btn_undo, g._btn_tech, g._btn_dip, g._btn_end]:
 		if command == null or command.get_parent() == null:
 			_die("HUD_FAILED: a bottom-right command button is missing")
