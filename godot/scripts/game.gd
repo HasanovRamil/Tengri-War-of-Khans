@@ -1426,8 +1426,7 @@ func _hud() -> void:
 		top.resized.connect(func(): dv.offset_top = top.size.y + 6.0)
 		# bottom left: the mini map of the whole land; a click moves the camera there
 		var mm_panel := PanelContainer.new()
-		var mm_style := UiKit.box(Color(0.028, 0.065, 0.105, 0.97), 14, UiKit.GOLD)
-		mm_style.set_border_width_all(2)
+		var mm_style := UiKit.hud_panel(2)
 		mm_style.set_content_margin_all(6)
 		mm_style.shadow_color = Color(0, 0, 0, 0.45)
 		mm_style.shadow_size = 10
@@ -1439,8 +1438,7 @@ func _hud() -> void:
 		_minimap.setup(self)
 		mm_panel.add_child(_minimap)
 		var info_panel := PanelContainer.new()
-		var info_style := UiKit.box(Color(0.028, 0.065, 0.105, 0.97), 14, UiKit.GOLD)
-		info_style.set_border_width_all(2)
+		var info_style := UiKit.hud_panel(2)
 		info_style.content_margin_left = 10
 		info_style.content_margin_right = 10
 		info_style.content_margin_top = 10
@@ -1455,8 +1453,7 @@ func _hud() -> void:
 		content_host.add_theme_constant_override("separation", 3)
 		info_panel.add_child(content_host)
 		var actions_panel := PanelContainer.new()
-		var actions_style := UiKit.box(Color(0.028, 0.065, 0.105, 0.97), 14, UiKit.GOLD)
-		actions_style.set_border_width_all(2)
+		var actions_style := UiKit.hud_panel(2)
 		actions_style.shadow_color = Color(0, 0, 0, 0.45)
 		actions_style.shadow_size = 10
 		actions_style.content_margin_left = 8
@@ -1556,7 +1553,7 @@ func _hud() -> void:
 		_wide_selection_panel.name = "WideTransientSelection"
 		_wide_selection_panel.visible = false
 		_wide_selection_panel.custom_minimum_size = Vector2(430, 190)
-		_wide_selection_panel.add_theme_stylebox_override("panel", UiKit.box(Color("0b1724"), 10, UiKit.GOLD))
+		_wide_selection_panel.add_theme_stylebox_override("panel", UiKit.hud_panel(2))
 		_wide_selection_panel.anchor_left = 0.5
 		_wide_selection_panel.anchor_right = 0.5
 		_wide_selection_panel.anchor_top = 1.0
@@ -1570,7 +1567,7 @@ func _hud() -> void:
 		content_host.size_flags_vertical = Control.SIZE_EXPAND_FILL
 		content_host.add_theme_constant_override("separation", 2)
 		# Right: undo, research, diplomacy and end-turn controls.
-		action_host.custom_minimum_size.x = 300
+		action_host.custom_minimum_size.x = 320
 		action_host.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		action_host.size_flags_vertical = Control.SIZE_EXPAND_FILL
 		if action_host.get_parent() != null:
@@ -1865,7 +1862,7 @@ func _task_line(icon_name: String, title: String, amount: int, target: int) -> H
 func _wide_panel(title_text: String, min_width: float) -> PanelContainer:
 	var panel := PanelContainer.new()
 	panel.custom_minimum_size.x = min_width
-	panel.add_theme_stylebox_override("panel", UiKit.hud_panel(1))
+	panel.add_theme_stylebox_override("panel", UiKit.hud_panel(2))
 	return panel
 
 
@@ -2544,7 +2541,7 @@ func _act_text(b: Button, text: String) -> void:
 ## A dark see-through card on the map
 func _glass_card() -> PanelContainer:
 	var c := PanelContainer.new()
-	var sb := UiKit.hud_panel(1) if _wide else UiKit.box(Color(0.035, 0.075, 0.115, 0.94), 14, UiKit.LINE)
+	var sb := UiKit.hud_panel(2) if _wide else UiKit.box(Color(0.035, 0.075, 0.115, 0.94), 14, UiKit.LINE)
 	if not _wide:
 		sb.content_margin_left = 8
 		sb.content_margin_right = 8
@@ -2569,9 +2566,9 @@ func _refresh_hud() -> void:
 	_top_res.text = "🍖%d +%d   🪵%d +%d   🪨%d +%d   🪙%d +%d" % [r.food, inc.food, r.wood, inc.wood, r.stone, inc.stone, r.gold, inc.gold]
 	var wm = plan.get("winMode")
 	if wm != null and wm != "rounds":
-		_meta_round.text = I18n.t("Tur {n}", {"n": plan.round})
+		_meta_round.text = I18n.t("Tur {n}", {"n": plan.round}).to_upper()
 	else:
-		_meta_round.text = I18n.t("Tur {n}", {"n": "%d/%d" % [mini(int(plan.round), int(plan.get("maxRounds", plan.round))), int(plan.get("maxRounds", plan.round))]})
+		_meta_round.text = I18n.t("Tur {n}", {"n": "%d/%d" % [mini(int(plan.round), int(plan.get("maxRounds", plan.round))), int(plan.get("maxRounds", plan.round))]}).to_upper()
 	if wm == "score" and plan.get("scoreLimit"):
 		_meta_goal_icon.texture = MapArt.icon("trophy")
 		_meta_goal.text = "%d[color=#a3a8c6]/%d[/color]" % [Rules.score(plan, ME), int(plan.scoreLimit)]
