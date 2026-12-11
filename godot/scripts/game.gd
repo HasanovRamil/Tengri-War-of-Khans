@@ -76,6 +76,8 @@ var _wide_villager_label: Label ## villagers stay in the top resource bar
 var _res_chips := {} ## resource -> its chip in the top bar (for the tooltip)
 var _minimap: MiniMap
 var _wide_unit_strip: HBoxContainer
+var _wide_commander_panel: PanelContainer
+var _wide_city_panel: PanelContainer
 var _wide_commander_name: Label
 var _wide_commander_hp: ProgressBar
 var _wide_commander_stats: Label
