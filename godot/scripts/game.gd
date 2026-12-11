@@ -78,6 +78,7 @@ var _todo: RichTextLabel ## wide screens: what is still open this round, under t
 var _rank_place: Label
 var _rank_score: Label
 var _screen: Control
+var _screen_layer: CanvasLayer
 var _screen_kind := ""
 var _thread: Thread
 var _replay: Array = [] ## frames still to show
@@ -1051,7 +1052,11 @@ func open_screen(kind: String) -> void:
 		"diplomacy": _screen = Screens.diplomacy(self)
 		"army": _screen = Screens.army(self)
 		_: _screen = Screens.diplomacy(self)
-	_ui.add_child(_screen)
+	if _screen_layer == null:
+		_screen_layer = CanvasLayer.new()
+		_screen_layer.layer = 10
+		add_child(_screen_layer)
+	_screen_layer.add_child(_screen)
 	var tabs := _screen_tabs(_screen)
 	if tabs != null and (tab > 0 or at > 0):
 		tabs.current_tab = mini(tab, tabs.get_tab_count() - 1)
@@ -1168,7 +1173,11 @@ func _open_turn_order() -> void:
 
 func _hud() -> void:
 	var layer := CanvasLayer.new()
+	layer.layer = 1
 	add_child(layer)
+	_screen_layer = CanvasLayer.new()
+	_screen_layer.layer = 10
+	add_child(_screen_layer)
 	_ui = Control.new()
 	_ui.set_anchors_preset(Control.PRESET_FULL_RECT)
 	_ui.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -1664,7 +1673,8 @@ func _hud() -> void:
 	var zoom := VBoxContainer.new()
 	zoom.add_theme_constant_override("separation", 8)
 	zoom.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	over.add_child(zoom)
+	if not wide_layout:
+		over.add_child(zoom)
 	var pill := TextureRect.new()
 	pill.texture = UiKit.art("zoom_pill")
 	pill.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
@@ -1687,18 +1697,16 @@ func _hud() -> void:
 		hb.pressed.connect(UiKit._click)
 		hb.pressed.connect(func(): _zoom(z))
 		halves.add_child(hb)
-	zoom.add_child(UiKit.picture_button("center", _center_view, Vector2(58, 64)))
-	zoom.set_anchors_and_offsets_preset(Control.PRESET_TOP_RIGHT, Control.PRESET_MODE_MINSIZE, 12)
-	zoom.grow_horizontal = Control.GROW_DIRECTION_BEGIN
-	if wide_layout:
-		zoom.offset_right = -side_w - 18.0
-		zoom.offset_left = zoom.offset_right - zoom.get_combined_minimum_size().x
-	zoom.offset_top = 12 if wide_layout else 12 + 62 + 12
-	zoom.offset_bottom = zoom.offset_top + zoom.get_combined_minimum_size().y
+	if not wide_layout:
+		zoom.add_child(UiKit.picture_button("center", _center_view, Vector2(58, 64)))
+		zoom.set_anchors_and_offsets_preset(Control.PRESET_TOP_RIGHT, Control.PRESET_MODE_MINSIZE, 12)
+		zoom.grow_horizontal = Control.GROW_DIRECTION_BEGIN
+		zoom.offset_top = 12 + 62 + 12
+		zoom.offset_bottom = zoom.offset_top + zoom.get_combined_minimum_size().y
 	# at the bottom right just above the dock: villagers (with how many stand idle), soldiers and
 	# ships against their limits
 	_pop_card = _glass_card()
-	_pop_card.custom_minimum_size.x = 150
+	_pop_card.custom_minimum_size.x = 132
 	over.add_child(_pop_card)
 	if wide_layout:
 		_pop_card.set_anchors_and_offsets_preset(Control.PRESET_TOP_RIGHT, Control.PRESET_MODE_MINSIZE, 12)
@@ -2281,12 +2289,12 @@ func _act_text(b: Button, text: String) -> void:
 ## A dark see-through card on the map
 func _glass_card() -> PanelContainer:
 	var c := PanelContainer.new()
-	var sb := UiKit.box(Color(0.035, 0.075, 0.115, 0.94), 18, UiKit.LINE)
+	var sb := UiKit.box(Color(0.035, 0.075, 0.115, 0.94), 14, UiKit.LINE)
 	sb.set_border_width_all(1)
-	sb.content_margin_left = 13
-	sb.content_margin_right = 13
-	sb.content_margin_top = 10
-	sb.content_margin_bottom = 10
+	sb.content_margin_left = 8
+	sb.content_margin_right = 8
+	sb.content_margin_top = 6
+	sb.content_margin_bottom = 6
 	c.add_theme_stylebox_override("panel", sb)
 	c.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	return c
@@ -2410,22 +2418,10 @@ func _refresh_cards() -> void:
 	var fs := "[color=#e9b949][b]%d[/b][/color]" % free if free > 0 else str(free)
 	idle.text = I18n.t("{w} işləyir · {f} boş", {"w": vil - free, "f": fs})
 	v.add_child(idle)
-	var gap := Control.new()
-	gap.custom_minimum_size.y = 4
-	gap.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	v.add_child(gap)
 	v.add_child(_card_line("swords", army, acap))
-	v.add_child(_card_bar(army, acap))
-	var army_info := UiKit.button("⚔ " + I18n.t("Ordu məlumatı"), func(): open_screen("army"), "second")
-	army_info.custom_minimum_size = Vector2(0, 34)
-	v.add_child(army_info)
-	if ports > 0 or ships > 0:
-		var gap2 := Control.new()
-		gap2.custom_minimum_size.y = 4
-		gap2.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		v.add_child(gap2)
-		v.add_child(_card_line("ship", ships, scap))
-		v.add_child(_card_bar(ships, scap))
+	# Keep the top-right population card compact: villagers, soldiers and ship count.
+	# Army details remain available from the dedicated army screen, not this HUD card.
+	v.add_child(_card_line("ship", ships, scap))
 	# ranking: everyone's place and score; rivals not met yet stay unnamed
 	var rows := []
 	for pl in plan.players:
@@ -2573,9 +2569,9 @@ func _show_starter() -> void:
 
 func _card_line(icon: String, n: int, cap: int) -> Control:
 	var h := HBoxContainer.new()
-	h.add_theme_constant_override("separation", 6)
+	h.add_theme_constant_override("separation", 5)
 	h.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	h.add_child(_icon_rect(icon, 24))
+	h.add_child(_icon_rect(icon, 19))
 	var t := RichTextLabel.new()
 	t.bbcode_enabled = true
 	t.fit_content = true
@@ -2585,9 +2581,9 @@ func _card_line(icon: String, n: int, cap: int) -> Control:
 	t.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	t.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	t.add_theme_font_override("normal_font", UiKit.font("Commissioner_700Bold"))
-	t.add_theme_font_size_override("normal_font_size", 20)
+	t.add_theme_font_size_override("normal_font_size", 16)
 	t.add_theme_color_override("default_color", UiKit.TEXT)
-	t.text = "%d[color=#a3a8c6][font_size=16]/%d[/font_size][/color]" % [n, cap]
+	t.text = "%d[color=#a3a8c6][font_size=13]/%d[/font_size][/color]" % [n, cap]
 	h.add_child(t)
 	return h
 
