@@ -1668,6 +1668,7 @@ func _hud() -> void:
 		logo_frame.custom_minimum_size = Vector2(82, 82)
 		var logo_style := UiKit.box(Color("081725"), 41, UiKit.GOLD)
 		logo_style.set_border_width_all(2)
+		logo_style.set_content_margin_all(2)
 		logo_style.shadow_color = Color(0, 0, 0, 0.75)
 		logo_style.shadow_size = 12
 		logo_frame.add_theme_stylebox_override("panel", logo_style)
@@ -1998,6 +1999,7 @@ func _refresh_wide_unit_strip() -> void:
 		count_badge.position = Vector2(35, 2)
 		count_badge.add_theme_stylebox_override("normal", UiKit.box(UiKit.GOLD, 5))
 		count_badge.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		count_badge.z_index = 2
 		card.add_child(count_badge)
 		var col := VBoxContainer.new()
 		col.set_anchors_preset(Control.PRESET_FULL_RECT)
