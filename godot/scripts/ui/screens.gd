@@ -253,15 +253,53 @@ static func diplomacy(g) -> Control:
 				if not strong:
 					v.add_child(UiKit.label(I18n.t("Tələb etmək üçün ordun ondan ən azı 1,5 qat güclü olmalıdır"), 15, UiKit.DIM))
 		action_body.add_child(box)
-	var world := VBoxContainer.new()
-	world.name = I18n.t("Münasibətlər cədvəli")
+	var world := ScrollContainer.new()
+	world.name = I18n.t("Ölkələrin münasibətləri")
 	world.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	world.add_theme_constant_override("separation", 8)
+	world.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	tabs.add_child(world)
-	_world_relations(g, world)
+	var relation_body := VBoxContainer.new()
+	relation_body.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	relation_body.add_theme_constant_override("separation", 10)
+	world.add_child(relation_body)
+	_world_relations_list(g, relation_body)
 	return parts[0]
 
 
+
+
+static func _world_relations_list(g, body: VBoxContainer) -> void:
+	var s: Dictionary = g.plan
+	var me: Dictionary = Rules.player(s, g.ME)
+	var met: Array = me.get("met", [])
+	var groups := [
+		{"key": "alliance", "title": "İttifaqlar", "icon": "🤝", "color": UiKit.OK},
+		{"key": "war", "title": "Müharibələr", "icon": "⚔", "color": UiKit.DANGER},
+		{"key": "peace", "title": "Sülh və ticarət əlaqələri", "icon": "🕊", "color": UiKit.TURQ},
+	]
+	for group in groups:
+		var found := 0
+		body.add_child(UiKit.label(group.icon + " " + I18n.t(group.title), 20, group.color, true))
+		for p in s.players:
+			if p.id == g.ME or not met.has(p.id) or Diplomacy.relation(s, g.ME, p.id) != group.key:
+				continue
+			found += 1
+			var card := PanelContainer.new()
+			card.add_theme_stylebox_override("panel", UiKit.box(UiKit.PANEL, 12, group.color))
+			var row := HBoxContainer.new()
+			row.add_theme_constant_override("separation", 10)
+			card.add_child(row)
+			row.add_child(Home._flag(p.civId, 38))
+			var info := VBoxContainer.new()
+			info.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+			var name := UiKit.label(I18n.player_name(p), 19, UiKit.TEXT, true)
+			name.tooltip_text = I18n.player_name(p) + " · " + I18n.ruler_name(p)
+			info.add_child(name)
+			info.add_child(UiKit.label(I18n.ruler_name(p) + " · " + I18n.t("Güc") + " " + str(Diplomacy.power(s, p.id)), 14, UiKit.DIM))
+			row.add_child(info)
+			body.add_child(card)
+		if found == 0:
+			body.add_child(UiKit.label(I18n.t("Bu kateqoriyada ölkə yoxdur"), 15, UiKit.DIM))
 
 
 static func _world_relations(g, body: VBoxContainer) -> void:
