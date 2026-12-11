@@ -40,8 +40,12 @@ func _ready() -> void:
 	if not g._pop_card.visible:
 		_die("HUD_FAILED: top-right army count card is hidden")
 		return
-	if g._ui.find_child("WideBrandLockup", true, false) == null:
+	var brand_lockup := g._ui.find_child("WideBrandLockup", true, false) as Control
+	if brand_lockup == null:
 		_die("HUD_FAILED: integrated top-bar brand lockup is missing")
+		return
+	if brand_lockup.size != Vector2(204, 50):
+		_die("HUD_FAILED: top-bar brand lockup dimensions do not match the reference")
 		return
 	var top_items := g._ui.find_child("IdleWorkersPill", true, false).get_parent()
 	var resource_spacer := top_items.find_child("ResourceGroupSpacer", false, false)
