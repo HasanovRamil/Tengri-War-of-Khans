@@ -1585,7 +1585,6 @@ func _hud() -> void:
 		_wide_city_panel.custom_minimum_size.x = 190
 		_wide_city_panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		dock_row.add_child(_wide_city_panel)
-		dock_row.add_child(_dock_divider())
 		if content_host.get_parent() != null:
 			content_host.get_parent().remove_child(content_host)
 		_wide_selection_panel = PanelContainer.new()
@@ -1953,7 +1952,7 @@ func _task_line(icon_name: String, title: String, amount: int, target: int) -> H
 func _wide_panel(title_text: String, min_width: float) -> PanelContainer:
 	var panel := PanelContainer.new()
 	panel.custom_minimum_size.x = min_width
-	panel.add_theme_stylebox_override("panel", UiKit.hud_panel(2))
+	panel.add_theme_stylebox_override("panel", _dock_section_style())
 	return panel
 
 
@@ -2303,40 +2302,36 @@ func _unhandled_key_input(e: InputEvent) -> void:
 func _cmd_btn(icon: String, text: String, cb: Callable, tip: String) -> Button:
 	var b := Button.new()
 	b.focus_mode = Control.FOCUS_NONE
-	b.custom_minimum_size = Vector2(48, 48)
+	b.custom_minimum_size = Vector2(44, 44)
 	b.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	b.tooltip_text = tip
 	b.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 	for state_name in ["normal", "hover", "pressed", "disabled"]:
-		var style := UiKit.hud_pill()
+		var style := StyleBoxFlat.new()
+		style.bg_color = Color("#102338")
+		style.border_color = Color("#9c7e3b")
+		style.set_border_width_all(1)
+		style.set_corner_radius_all(7)
 		style.set_content_margin_all(2)
 		if state_name == "hover":
-			style.bg_color = Color("182b40")
+			style.bg_color = Color("#1a344b")
 		elif state_name == "pressed":
-			style.bg_color = Color("0b1726")
+			style.bg_color = Color("#0b1726")
 		elif state_name == "disabled":
-			style.bg_color = Color("0b1726")
-			style.border_color = Color("#b8943a", 0.3)
+			style.bg_color = Color("#0b1726")
+			style.border_color = Color("#5c4a24")
 		b.add_theme_stylebox_override(state_name, style)
 	b.add_theme_stylebox_override("focus", StyleBoxEmpty.new())
 	b.pressed.connect(UiKit._click)
 	b.pressed.connect(cb)
-	var v := VBoxContainer.new()
-	v.set_anchors_preset(Control.PRESET_FULL_RECT)
-	v.alignment = BoxContainer.ALIGNMENT_CENTER
-	v.add_theme_constant_override("separation", 1)
-	v.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	b.add_child(v)
-	v.add_child(_icon_rect(icon, 20, Color("#f3d88d")))
-	var label := UiKit.label(text, 9, UiKit.TEXT, true)
-	label.name = "Text"
-	label.autowrap_mode = TextServer.AUTOWRAP_OFF
-	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	label.clip_text = true
-	label.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	v.add_child(label)
+	var icon_rect := _icon_rect(icon, 22, Color("#f3d88d"))
+	icon_rect.set_anchors_preset(Control.PRESET_FULL_RECT)
+	icon_rect.offset_left = 10
+	icon_rect.offset_top = 10
+	icon_rect.offset_right = -10
+	icon_rect.offset_bottom = -10
+	b.add_child(icon_rect)
 	return b
-
 
 func _count_badge(b: Button, col: Color) -> Label:
 	var l := Label.new()
