@@ -1046,7 +1046,9 @@
     "Bu kateqoriyada ölkə yoxdur": "Bu kategoride ülke yok",
     "Təklifin xülasəsi": "Teklif özeti",
     "Veriləcək": "Vereceğiniz",
-    "İstəniləcək": "İsteyeceğiniz"
+    "İstəniləcək": "İsteyeceğiniz",
+    "Təklif tapılmadı": "Teklif bulunamadı",
+    "Təklif tapılmadı və ya sənə aid deyil": "Teklif bulunamadı veya size ait değil"
   },
   "data": {
     "civs": {
