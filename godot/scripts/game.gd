@@ -1693,7 +1693,7 @@ func _hud() -> void:
 	_pop_card.minimum_size_changed.connect(func():
 		if wide_layout:
 			_pop_card.offset_bottom = _pop_card.offset_top + _pop_card.get_combined_minimum_size().y)
-	_pop_card.visible = not wide_layout
+	_pop_card.visible = true
 	# the ranking list opens under the top bar, left of the gear
 	_rank_card = _glass_card()
 	_rank_card.custom_minimum_size.x = 250
