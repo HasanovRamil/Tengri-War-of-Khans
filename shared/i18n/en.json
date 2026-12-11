@@ -1048,7 +1048,19 @@
     "Veriləcək": "You will give",
     "İstəniləcək": "You will request",
     "Təklif tapılmadı": "Offer not found",
-    "Təklif tapılmadı və ya sənə aid deyil": "Offer not found or it doesn't belong to you"
+    "Təklif tapılmadı və ya sənə aid deyil": "Offer not found or it doesn't belong to you",
+    "Ordu və kəşfiyyat": "Army & intelligence",
+    "Öz ordun": "Your army",
+    "Müttəfiq orduları": "Allied armies",
+    "Rəqib orduları": "Rival armies",
+    "Əsgər sayı: {n}": "Soldier count: {n}",
+    "Bu orduda hələ vahid yoxdur.": "This army has no units yet.",
+    "Hazırda görünən müttəfiq ordusu yoxdur.": "No allied units are currently visible.",
+    "Hazırda kəşf edilmiş rəqib ordusu yoxdur.": "No rival units have been discovered yet.",
+    "Gəmidə: {name}": "Aboard: {name}",
+    "X: {x} · Y: {y}": "X: {x} · Y: {y}",
+    "Can: {hp}/{max}": "Health: {hp}/{max}",
+    "Ordu məlumatı": "Army info"
   },
   "data": {
     "civs": {
