@@ -1263,33 +1263,9 @@ func _hud() -> void:
 		_wide_villager_label = UiKit.label("0/0", 16, UiKit.TEXT, true)
 		_wide_villager_label.autowrap_mode = TextServer.AUTOWRAP_OFF
 		villagers.add_child(_wide_villager_label)
-		villagers.tooltip_text = I18n.t("Kəndlilərin sayı")
 		chips.add_child(villagers)
 	chips.add_child(_bar_sep())
-	if _wide:
-		for k in ["villager", "swords", "ship"]:
-			var h := HBoxContainer.new()
-			h.add_theme_constant_override("separation", 5)
-			h.mouse_filter = Control.MOUSE_FILTER_PASS
-			chips.add_child(h)
-			h.add_child(_icon_rect(k, 24))
-			var t := RichTextLabel.new()
-			t.bbcode_enabled = true
-			t.fit_content = true
-			t.autowrap_mode = TextServer.AUTOWRAP_OFF
-			t.scroll_active = false
-			t.mouse_filter = Control.MOUSE_FILTER_IGNORE
-			t.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-			t.add_theme_font_override("normal_font", UiKit.font("Commissioner_700Bold"))
-			t.add_theme_font_size_override("normal_font_size", 18)
-			t.add_theme_color_override("default_color", UiKit.TEXT)
-			h.add_child(t)
-			_pop_labels[k] = [h, t]
-		var push := Control.new()
-		push.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		push.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		chips.add_child(push)
-		chips.add_child(_bar_sep())
+
 	# the round and the goal (score limit or conquest)
 	var meta := VBoxContainer.new()
 	meta.add_theme_constant_override("separation", -2)
@@ -2287,7 +2263,6 @@ func _refresh_hud() -> void:
 	var r: Dictionary = p.resources
 	if _wide and _wide_villager_label != null:
 		_wide_villager_label.text = "%d/%d" % [int(p.villagers), Rules.villager_cap(plan, ME)]
-		_wide_villager_label.tooltip_text = I18n.t("Kəndlilər: {n} · boş: {f}", {"n": int(p.villagers), "f": Rules.free_villagers(plan, ME)})
 	for k in _res_labels:
 		_res_labels[k][0].text = str(int(r[k]))
 		_res_labels[k][1].text = "+%d" % int(inc[k])
