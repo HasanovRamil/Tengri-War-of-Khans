@@ -1472,7 +1472,7 @@ func _hud() -> void:
 		command_dock.add_child(dock_row)
 		# Left: compact army / population panel, like the unit strip in the reference.
 		var army_panel := PanelContainer.new()
-		army_panel.custom_minimum_size.x = 250
+		army_panel.custom_minimum_size.x = 350
 		army_panel.size_flags_horizontal = Control.SIZE_FILL
 		army_panel.add_theme_stylebox_override("panel", UiKit.box(Color("0b1d2b"), 9, UiKit.GOLD_DEEP))
 		dock_row.add_child(army_panel)
@@ -1491,6 +1491,13 @@ func _hud() -> void:
 			stat_count.name = "WideStat_" + stat[0]
 			stat_col.add_child(stat_count)
 			army_stats.add_child(stat_col)
+		var army_actions := HBoxContainer.new()
+		army_actions.add_theme_constant_override("separation", 5)
+		army_info.add_child(army_actions)
+		for quick in [_btn_next, _btn_idle, _btn_army]:
+			quick.custom_minimum_size = Vector2(94, 48)
+			quick.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+			army_actions.add_child(quick)
 		# Center: selected tile / city / unit details get the largest share of the dock.
 		var selection_panel := PanelContainer.new()
 		selection_panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -1558,7 +1565,7 @@ func _hud() -> void:
 	sc.add_child(_sheet_body)
 
 	# ---- actions: research, diplomacy, undo and the gold end-turn button ----
-	var row: BoxContainer = VBoxContainer.new() if wide_layout else HBoxContainer.new()
+	var row: BoxContainer = HBoxContainer.new()
 	row.alignment = BoxContainer.ALIGNMENT_END if wide_layout else BoxContainer.ALIGNMENT_CENTER
 	row.add_theme_constant_override("separation", 4)
 	action_host.add_child(row)
@@ -1577,8 +1584,8 @@ func _hud() -> void:
 		_btn_next = _cmd_btn("g-next", I18n.t("Növbəti"), next_ready_unit, I18n.t("Hələ yerimədiyi növbəti əsgərə keç (Tab)"))
 		_btn_idle = _cmd_btn("villager", I18n.t("Boş kəndli"), next_free_workplace, I18n.t("Kəndli gözləyən binaya keç"))
 		_btn_undo = _cmd_btn("g-undo", I18n.t("Geri"), undo, I18n.t("Son əmri geri al"))
-		for c in [_btn_tech, _btn_dip, _btn_army, _btn_next, _btn_idle, _btn_undo]:
-			c.custom_minimum_size = Vector2(floorf((side_w - 28.0) / 3.0), 62)
+		for c in [_btn_tech, _btn_dip, _btn_undo]:
+			c.custom_minimum_size = Vector2(58, 62)
 			c.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 			grid_c.add_child(c)
 		_next_badge = _count_badge(_btn_next, UiKit.TURQ)
@@ -2186,6 +2193,20 @@ func _refresh_hud() -> void:
 	var p := Rules.player(plan, ME)
 	var inc := Rules.player_income(plan, p)
 	var r: Dictionary = p.resources
+	if _wide:
+		var wide_villagers := _ui.find_child("WideStat_villager", true, false) as Label
+		var wide_soldiers := _ui.find_child("WideStat_swords", true, false) as Label
+		var wide_ships := _ui.find_child("WideStat_ship", true, false) as Label
+		if wide_villagers != null:
+			wide_villagers.text = str(int(p.villagers))
+		if wide_soldiers != null:
+			wide_soldiers.text = str(Rules.army_count(plan, ME))
+		if wide_ships != null:
+			var ship_count := 0
+			for unit in Rules.units_of(plan, ME):
+				if Rules.is_naval(unit.type):
+					ship_count += 1
+			wide_ships.text = str(ship_count)
 	for k in _res_labels:
 		_res_labels[k][0].text = str(int(r[k]))
 		_res_labels[k][1].text = "+%d" % int(inc[k])
