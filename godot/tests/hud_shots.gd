@@ -46,6 +46,14 @@ func _ready() -> void:
 	if g._ui.find_child("WideCommanderPanel", true, false) == null or g._ui.find_child("WideCityPanel", true, false) == null:
 		_die("HUD_FAILED: commander / city dashboard modules are missing")
 		return
+	for module_name in ["WideRecruitPanel", "WideCommanderPanel", "WideCityPanel", "WideActionsPanel"]:
+		if g._ui.find_child(module_name, true, false) == null:
+			_die("HUD_FAILED: dashboard module missing: %s" % module_name)
+			return
+	var tasks := g._ui.find_child("TaskList", true, false)
+	if tasks == null or tasks.get_child_count() != 4:
+		_die("HUD_FAILED: task panel must show Bəy, Qoşun and Liman")
+		return
 	if g._ui.find_child("IdleWorkersPill", true, false) == null:
 		_die("HUD_FAILED: idle-worker pill is missing from the top bar")
 		return
