@@ -1119,7 +1119,11 @@
     "Xanların müharibəsi": "War of Khans",
     "Atış məsafəsi": "Range",
     "Boş işçiləri olan iş yerinə keç": "Go to a workplace waiting for workers",
-    "Son əmri ləğv et": "Undo the last order"
+    "Son əmri ləğv et": "Undo the last order",
+    "Sahibi yoxdur": "Unowned",
+    "Şəhər səviyyəsi: {n}": "Owning city level: {n}",
+    "Burada tikinti mümkün deyil": "No construction available here",
+    "Mövcud əmr yoxdur": "No available orders"
   },
   "data": {
     "civs": {
