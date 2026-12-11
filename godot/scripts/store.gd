@@ -27,6 +27,7 @@ var prices: Dictionary = {} ## product id -> price text from Google Play
 var _billing: Node = null
 var _usage_left := 60.0
 var _itch_market := "world" ## Windows / web: the price market the server found from the IP
+var _was_logged_in := false
 
 
 func _ready() -> void:
@@ -36,6 +37,11 @@ func _ready() -> void:
 	if cfg.load(CFG) == OK:
 		owned = cfg.get_value("store", "owned", [])
 		premium = cfg.get_value("store", "premium", false)
+	_was_logged_in = Net.logged_in()
+	# The local cache also contains account gifts/purchases. Never expose those to a signed-out
+	# visitor; Android restores genuine Play purchases below through BillingClient.
+	if not _was_logged_in and OS.get_name() != "Android":
+		_clear_guest_entitlements()
 	_start_billing()
 	if OS.get_name() != "Android":
 		_load_itch_market()
@@ -46,11 +52,24 @@ func _ready() -> void:
 
 
 func _process(delta: float) -> void:
+	var signed_in := Net.logged_in()
+	if _was_logged_in and not signed_in:
+		_clear_guest_entitlements()
+	_was_logged_in = signed_in
 	_usage_left -= delta
 	if _usage_left <= 0.0:
 		_usage_left = 60.0
 		if Net.logged_in():
 			Net.call_api("POST", "/api/me/ping", {"seconds": 60})
+
+
+func _clear_guest_entitlements() -> void:
+	if owned.is_empty() and not premium:
+		return
+	owned.clear()
+	premium = false
+	_save()
+	changed.emit()
 
 
 func _save() -> void:
