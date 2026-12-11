@@ -1119,7 +1119,11 @@
     "Xanların müharibəsi": "Hanların Savaşı",
     "Atış məsafəsi": "Menzil",
     "Boş işçiləri olan iş yerinə keç": "İşçi bekleyen iş yerine git",
-    "Son əmri ləğv et": "Son emri geri al"
+    "Son əmri ləğv et": "Son emri geri al",
+    "Sahibi yoxdur": "Sahipsiz",
+    "Şəhər səviyyəsi: {n}": "Bağlı şehrin seviyesi: {n}",
+    "Burada tikinti mümkün deyil": "Burada inşaat yapılamaz",
+    "Mövcud əmr yoxdur": "Kullanılabilir emir yok"
   },
   "data": {
     "civs": {
