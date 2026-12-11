@@ -70,6 +70,7 @@ var _btn_idle: Button ## wide screens: jump to a workplace that waits for a vill
 var _next_badge: Label
 var _idle_badge: Label
 var _wide := false ## landscape window: classic strategy layout (top bar, bottom strip with mini map)
+var _wide_dock: PanelContainer ## bottom command dock; grows when a tile's construction options are open
 var _pop_labels := {} ## wide screens: "villager"/"swords"/"ship" -> [chip, RichTextLabel] in the top bar
 var _res_chips := {} ## resource -> its chip in the top bar (for the tooltip)
 var _minimap: MiniMap
@@ -1460,22 +1461,23 @@ func _hud() -> void:
 		# Replace the old right-side minimap/sidebar with the reference image's full-width command dock.
 		dv.visible = false
 		var command_dock := PanelContainer.new()
+		_wide_dock = command_dock
 		command_dock.name = "WideCommandDock"
-		# Use explicit top-edge anchors and viewport-relative offsets instead of a bottom
-		# preset. In the embedded Web export, the bottom preset + grow direction can stretch
-		# the command row from the top bar to the bottom and cover the entire map.
-		command_dock.set_anchors_preset(Control.PRESET_TOP_WIDE)
-		command_dock.grow_vertical = Control.GROW_DIRECTION_END
-		command_dock.offset_left = 0
-		command_dock.offset_right = 0
-		command_dock.custom_minimum_size.y = 160
+		# Keep every anchor at the top-left. Explicit viewport pixel offsets avoid
+		# container growth turning this bottom strip into a full-height overlay.
+		command_dock.anchor_left = 0.0
+		command_dock.anchor_top = 0.0
+		command_dock.anchor_right = 0.0
+		command_dock.anchor_bottom = 0.0
+		command_dock.offset_left = 0.0
+		command_dock.offset_top = get_viewport_rect().size.y - 160.0
+		command_dock.offset_right = get_viewport_rect().size.x
+		command_dock.offset_bottom = get_viewport_rect().size.y
+		command_dock.custom_minimum_size = Vector2(0, 160)
+		command_dock.size_flags_vertical = Control.SIZE_SHRINK_END
 		command_dock.clip_contents = true
-		var place_command_dock := func() -> void:
-			var viewport_height := _ui.size.y
-			command_dock.offset_top = viewport_height - 160.0
-			command_dock.offset_bottom = viewport_height
-		_ui.resized.connect(place_command_dock)
-		place_command_dock.call_deferred()
+		_ui.resized.connect(_layout_wide_dock)
+		_layout_wide_dock.call_deferred()
 		var dock_style := UiKit.box(Color("071522"), 0, UiKit.GOLD)
 		dock_style.border_width_top = 2
 		dock_style.content_margin_left = 12
@@ -2602,9 +2604,30 @@ func _card_bar(n: int, cap: int) -> Control:
 	return bg
 
 
+func _layout_wide_dock() -> void:
+	if not is_instance_valid(_wide_dock) or _ui == null:
+		return
+	# The idle command bar is compact; selecting a tile gives construction actions
+	# enough vertical space. Anchor to the actual viewport, not the expanding UI root.
+	var dock_h := 160.0
+	if map != null and map.grid != null and map.grid.in_bounds(selected_tile) and not busy:
+		dock_h = 260.0
+	var viewport_size := get_viewport_rect().size
+	_wide_dock.anchor_left = 0.0
+	_wide_dock.anchor_top = 0.0
+	_wide_dock.anchor_right = 0.0
+	_wide_dock.anchor_bottom = 0.0
+	_wide_dock.offset_left = 0.0
+	_wide_dock.offset_top = viewport_size.y - dock_h
+	_wide_dock.offset_right = viewport_size.x
+	_wide_dock.offset_bottom = viewport_size.y
+	_wide_dock.custom_minimum_size = Vector2(0, dock_h)
+
+
 func _refresh_sheet() -> void:
 	if _sheet == null:
 		return
+	_layout_wide_dock()
 	UiKit.clear(_sheet_body)
 	if busy or not map.grid.in_bounds(selected_tile):
 		_sheet.visible = false

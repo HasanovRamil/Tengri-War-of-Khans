@@ -1106,7 +1106,8 @@
     "Gəmilər: {n} / {c}": "Gemiler: {n} / {c}",
     "ƏSGƏR HAZIRLA": "ASKER TOPLA",
     "Hökmdar · Tur {n}": "Hükümdar · Tur {n}",
-    "Əsgər hazırlamaq üçün şəhər seç": "Asker toplamak için bir şehir seç"
+    "Əsgər hazırlamaq üçün şəhər seç": "Asker toplamak için bir şehir seç",
+    "Tikinti": "İnşaat"
   },
   "data": {
     "civs": {

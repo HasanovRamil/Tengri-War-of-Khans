@@ -474,13 +474,17 @@ static func _land(g, box: VBoxContainer, t: Dictionary) -> void:
 				box.add_child(UiKit.label(_clear_upgrade_hint(b, lvl, why), 15, UiKit.GOLD))
 		if t.get("owner") == g.ME:
 			flow.add_child(_action_btn("trash", I18n.t("Dağıt"), {}, func(): g.ask_demolish(t), "danger"))
-	for kind in Rules.buildable_here(s, me, t):
-		if kind == "road" and t.terrain == "water":
-			var bcost: Dictionary = Rules.building_cost(me, kind)
-			flow.add_child(_action_btn("anchor", I18n.t("Körpü"), bcost, func(): g.order({"kind": "build", "x": t.x, "y": t.y, "building": kind}), "second", Rules.can_afford(me.resources, bcost), me.resources))
-			continue
-		var cost: Dictionary = Rules.building_cost(me, kind)
-		flow.add_child(_action_btn(_building_icon_name(String(kind)), I18n.building_name(kind), cost, func(): g.order({"kind": "build", "x": t.x, "y": t.y, "building": kind}), "second", Rules.can_afford(me.resources, cost), me.resources))
+	var buildables: Array = Rules.buildable_here(s, me, t)
+	if not buildables.is_empty():
+		box.add_child(UiKit.title(I18n.t("Tikinti"), 19, UiKit.TURQ))
+		var build_flow := _flow(box)
+		for kind in buildables:
+			if kind == "road" and t.terrain == "water":
+				var bcost: Dictionary = Rules.building_cost(me, kind)
+				build_flow.add_child(_action_btn("anchor", I18n.t("Körpü"), bcost, func(): g.order({"kind": "build", "x": t.x, "y": t.y, "building": kind}), "second", Rules.can_afford(me.resources, bcost), me.resources))
+				continue
+			var cost: Dictionary = Rules.building_cost(me, kind)
+			build_flow.add_child(_action_btn(_building_icon_name(String(kind)), I18n.building_name(kind), cost, func(): g.order({"kind": "build", "x": t.x, "y": t.y, "building": kind}), "second", Rules.can_afford(me.resources, cost), me.resources))
 
 
 static func _portrait(p: Dictionary) -> Control:
