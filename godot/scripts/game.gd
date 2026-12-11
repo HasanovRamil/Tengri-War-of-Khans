@@ -2403,11 +2403,17 @@ func _round_btn(text: String, cb: Callable) -> Button:
 
 
 ## A thin gold upright line between the groups of the top bar
-func _bar_sep() -> ColorRect:
-	var r := ColorRect.new()
-	r.color = Color(UiKit.GOLD, 0.55)
-	r.custom_minimum_size = Vector2(2, 40)
+func _bar_sep() -> VSeparator:
+	var r := VSeparator.new()
+	r.custom_minimum_size = Vector2(1, 28)
 	r.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	var line := StyleBoxFlat.new()
+	line.bg_color = Color(UiKit.GOLD, 0.48)
+	line.content_margin_left = 0
+	line.content_margin_right = 0
+	line.content_margin_top = 0
+	line.content_margin_bottom = 0
+	r.add_theme_stylebox_override("separator", line)
 	r.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	return r
 
