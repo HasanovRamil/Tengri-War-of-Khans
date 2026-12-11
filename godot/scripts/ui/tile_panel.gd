@@ -186,6 +186,8 @@ static func _unit(g, box: VBoxContainer, u: Dictionary) -> void:
 	box.add_child(row)
 	if u.type == "king":
 		row.add_child(_portrait(p))
+	else:
+		row.add_child(_unit_face(p, u))
 	var col := VBoxContainer.new()
 	col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	col.add_theme_constant_override("separation", 5)
@@ -205,8 +207,19 @@ static func _unit(g, box: VBoxContainer, u: Dictionary) -> void:
 	title.text = "%s [color=#%s](%s)[/color]" % [name, Color(p.color).lightened(0.25).to_html(false), I18n.player_name(p)]
 	col.add_child(title)
 
-	var stats_h := HBoxContainer.new()
-	stats_h.add_theme_constant_override("separation", 10)
+	# health as a bar, green to red, so a wounded unit shows at a glance
+	var hp_bar := UiKit.thin_bar(maxf(1.0, float(st.hp)))
+	hp_bar.custom_minimum_size = Vector2(0, 7)
+	hp_bar.value = float(u.hp)
+	var frac := clampf(float(u.hp) / maxf(1.0, float(st.hp)), 0.0, 1.0)
+	var hp_fill := UiKit.box(UiKit.DANGER.lerp(UiKit.OK, frac), 3)
+	hp_fill.set_content_margin_all(0)
+	hp_bar.add_theme_stylebox_override("fill", hp_fill)
+	col.add_child(hp_bar)
+	# wraps onto a second line in the narrow side column of wide screens
+	var stats_h := HFlowContainer.new()
+	stats_h.add_theme_constant_override("h_separation", 10)
+	stats_h.add_theme_constant_override("v_separation", 2)
 	col.add_child(stats_h)
 	for pair in [
 		["heart", "%d/%d" % [u.hp, st.hp]],
@@ -480,6 +493,28 @@ static func _portrait(p: Dictionary) -> Control:
 		c.draw_circle(mid, 40.5, Color("fdf6e3"))
 		if pic != null:
 			MapArt.disc(c, pic, mid, 40.5, Rect2(0.04, 0.0, 0.92, 0.92)))
+	return c
+
+
+## A soldier's or ship's picture in a frame of its owner's colour, next to its name (as the king has
+## his portrait); nations without painted soldiers get the icon of the unit's kind
+static func _unit_face(p: Dictionary, u: Dictionary) -> Control:
+	var pic: Texture2D = UnitView2D.soldier_art(String(p.civId), String(u.type), int(p.get("ruler", 2)) + 1)
+	var icon: Texture2D = null if pic != null else MapArt.icon(_unit_icon_name(String(u.type)))
+	var c := Control.new()
+	c.custom_minimum_size = Vector2(76, 76)
+	c.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
+	c.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var col := Color(p.color)
+	c.draw.connect(func():
+		var r := Rect2(Vector2.ZERO, c.size)
+		var sb := UiKit.box(UiKit.PANEL2, 14, col)
+		sb.set_border_width_all(3)
+		c.draw_style_box(sb, r)
+		if pic != null:
+			c.draw_texture_rect(pic, r.grow(-5), false)
+		elif icon != null:
+			c.draw_texture_rect(icon, r.grow(-18), false))
 	return c
 
 

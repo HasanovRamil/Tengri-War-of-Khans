@@ -1,0 +1,133 @@
+extends Node
+## The wide-screen game screen (classic strategy layout): top bar with resources and population,
+## bottom strip with the mini map, the selection and the command buttons. Checks that the mini map
+## moves the camera and that "Next" / Tab select a soldier that can still move, then saves shots:
+## SHOT_W=1600 SHOT_H=900 xvfb-run -a godot --path godot --rendering-driver opengl3 res://tests/hud_shots.tscn
+var OUT := _tmp_dir("godot_hud")
+var g: Node
+
+
+func _ready() -> void:
+	DirAccess.make_dir_recursive_absolute(OUT)
+	var w := int(OS.get_environment("SHOT_W")) if OS.get_environment("SHOT_W") != "" else 1280
+	var h := int(OS.get_environment("SHOT_H")) if OS.get_environment("SHOT_H") != "" else 800
+	get_window().size = Vector2i(w, h)
+	App.seen_once("first_ai_game")
+	App.pending = {"mode": "ai", "opts": {
+		"seed": 777, "size": 24, "mapType": "continents", "difficulty": "normal",
+		"players": [{"civId": "ottoman", "isAI": false, "name": "Sən"}, {"civId": "timurid", "isAI": true}, {"civId": "rome", "isAI": true}, {"civId": "seljuk", "isAI": true}],
+	}}
+	g = load("res://scenes/game.tscn").instantiate()
+	add_child(g)
+	await _frames(10)
+	for n in g.find_children("*", "", true, false):
+		if n.get_script() != null and n.get_script().get_global_name() == "OrderDraw":
+			n.queue_free()
+	await _frames(10)
+	if g._minimap == null or not g._minimap.is_visible_in_tree():
+		_die("HUD_FAILED: no mini map on a wide screen")
+		return
+	await _shot("1_start")
+	for r in 9:
+		_play_round()
+		g.end_turn()
+		while g._thread != null:
+			await _frames(1)
+		g.skip_replay()
+		await _frames(2)
+	g.select_tile(Vector2i(-1, -1))
+	g.rig.level = 1.3
+	g._center_view()
+	await _frames(20)
+	await _shot("2_overview")
+	# a click on the far corner of the mini map takes the camera there
+	var before: Vector2 = g.rig.position
+	var mm: MiniMap = g._minimap
+	mm._jump(Vector2(mm.size.x * 0.5, mm.size.y - 4.0))
+	await _frames(5)
+	if g.rig.position.distance_to(before) < 10.0:
+		_die("HUD_FAILED: the mini map did not move the camera")
+		return
+	await _shot("3_minimap_jump")
+	# "Next" selects a soldier that can still move, and Tab goes on to the next one
+	if g._ready_units().size() > 0:
+		g._btn_next.pressed.emit()
+		await _frames(10)
+		if g.selected_id == "":
+			_die("HUD_FAILED: Next selected no soldier")
+			return
+		await _shot("4_unit")
+		var first: String = g.selected_id
+		var ev := InputEventKey.new()
+		ev.keycode = KEY_TAB
+		ev.pressed = true
+		g._unhandled_key_input(ev)
+		await _frames(5)
+		if g._ready_units().size() > 1 and g.selected_id == first:
+			_die("HUD_FAILED: Tab did not move on to the next soldier")
+			return
+	else:
+		print("no soldier can move after 9 rounds: Next not checked")
+	var cap: Dictionary = Rules.cities_of(g.plan, "p0")[0] if Rules.cities_of(g.plan, "p0").size() else {}
+	if not cap.is_empty():
+		g.select_tile(Vector2i(cap.x, cap.y))
+		g.rig.focus_on(g.map.to_px(Vector2i(cap.x, cap.y)))
+		await _frames(20)
+		await _shot("5_city")
+	get_tree().quit()
+
+
+func _play_round() -> void:
+	var s: Dictionary = g.plan
+	var me := Rules.player(s, "p0")
+	var avail := Rules.available_techs(me)
+	if avail.size():
+		g.order({"kind": "research", "techId": avail[0]})
+	for t in s.tiles:
+		if t.get("owner") == "p0" and not t.get("cityId"):
+			for b in Rules.buildable_here(s, me, t):
+				if b != "road" and Rules.can_afford(me.resources, Rules.building_cost(me, b)):
+					g.order({"kind": "build", "x": t.x, "y": t.y, "building": b})
+					break
+	for c in Rules.cities_of(s, "p0"):
+		g.train_villager(c.id)
+		for ut in ["rider", "archer", "warrior", "militia"]:
+			if g.order({"kind": "train", "cityId": c.id, "unitType": ut}):
+				break
+	for id in s.units.keys():
+		var u = g.plan.units.get(id)
+		if u == null or u.owner != "p0" or u.moved or u.fresh or u.type == "king":
+			continue
+		# leave one soldier standing, so "Next" has someone to find
+		if randi() % 3 == 0:
+			continue
+		g.select_tile(Vector2i(u.x, u.y))
+		if g.reach.size():
+			var keys: Array = g.reach.keys()
+			var xy := Turn._xy(keys[keys.size() - 1])
+			g.tap_tile(Vector2i(xy[0], xy[1]))
+
+
+func _die(why: String) -> void:
+	push_error(why)
+	get_tree().quit(1)
+
+
+func _frames(n: int) -> void:
+	for i in n:
+		await get_tree().process_frame
+
+
+func _shot(name: String) -> void:
+	await RenderingServer.frame_post_draw
+	var path := OUT + name + ".png"
+	var err := get_viewport().get_texture().get_image().save_png(path)
+	if err != OK:
+		_die("Could not save screenshot: %s (error %d)" % [path, err])
+		return
+	print("shot ", path)
+
+
+static func _tmp_dir(name: String) -> String:
+	var root := OS.get_environment("TEMP") if OS.get_name() == "Windows" else "/tmp"
+	return root.replace("\\", "/").path_join(name) + "/"

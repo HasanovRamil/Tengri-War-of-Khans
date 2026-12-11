@@ -1070,7 +1070,24 @@
     "Süvarilərə qarşı +1 hücum": "+1 к атаке против кавалерии",
     "Fillərə qarşı 2x zərər": "Наносит слонам двойной урон",
     "Piyada qoşuna qarşı +1 hücum": "+1 к атаке против пехоты",
-    "Rəqib müdafiəsini 1 azaldır": "Снижает защиту противника на 1"
+    "Rəqib müdafiəsini 1 azaldır": "Снижает защиту противника на 1",
+    "Bütün xəritə: kliklə, kamera ora getsin": "Вся карта: щёлкни, чтобы перенести туда камеру",
+    "Araşdırmalar: yeni binalar, əsgərlər və güclər": "Исследования: новые здания, воины и умения",
+    "Sülh, ittifaq, ticarət və müharibə": "Мир, союзы, торговля и война",
+    "Hələ yerimədiyi növbəti əsgərə keç (Tab)": "К следующему воину, который ещё не ходил (Tab)",
+    "Boş kəndli": "Свободный",
+    "Kəndli gözləyən binaya keç": "К зданию, которому нужен крестьянин",
+    "Son əmri geri al": "Отменить последний приказ",
+    "Əmrləri təsdiqlə və turu bitir": "Подтвердить приказы и закончить ход",
+    "{r}: {n} · hər tur +{i}": "{r}: {n} · +{i} за ход",
+    "[b]{n}[/b] əsgər hələ yeriməyib": "Воинов без хода: [b]{n}[/b]",
+    "[b]{n}[/b] boş kəndli": "Свободных крестьян: [b]{n}[/b]",
+    "Bu tur üçün hər şey hazırdır": "На этот ход всё готово",
+    "Bütün əsgərlər bu tur yeriyib": "Все воины уже сходили в этот ход",
+    "{n} boş": "{n} своб.",
+    "Kəndlilər: {w} işləyir · {f} boş": "Крестьяне: {w} работают · {f} свободны",
+    "Ordu: {n} / {c}": "Армия: {n} / {c}",
+    "Gəmilər: {n} / {c}": "Корабли: {n} / {c}"
   },
   "data": {
     "civs": {
