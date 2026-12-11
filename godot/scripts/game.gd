@@ -1562,7 +1562,7 @@ func _hud() -> void:
 		unit_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_AUTO
 		unit_scroll.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 		unit_scroll.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		unit_scroll.custom_minimum_size.y = 52
+		unit_scroll.custom_minimum_size.y = 58
 		var prev_units := UiKit.button("‹", func(): unit_scroll.scroll_horizontal = maxi(0, unit_scroll.scroll_horizontal - 150), "second")
 		prev_units.custom_minimum_size = Vector2(22, 44)
 		prev_units.name = "RecruitPrevious"
