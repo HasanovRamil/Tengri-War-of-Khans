@@ -1196,6 +1196,15 @@ func _hud() -> void:
 	tv.add_child(chips)
 	if _wide:
 		chips.add_theme_constant_override("separation", 14)
+		var brand := TextureRect.new()
+		brand.texture = UiKit.art("logo")
+		brand.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		brand.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		brand.custom_minimum_size = Vector2(164, 42)
+		brand.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		brand.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		chips.add_child(brand)
+		chips.add_child(_bar_sep())
 	for k in ["food", "wood", "stone", "gold"]:
 		var h := HBoxContainer.new()
 		h.add_theme_constant_override("separation", 5)
@@ -1234,6 +1243,9 @@ func _hud() -> void:
 		# population next to the resources, as in classic strategy games: villagers (idle ones in
 		# gold), soldiers and ships against their limits
 		for k in ["villager", "swords", "ship"]:
+			# Wide layouts show these in the compact floating population card, not in the resource row.
+			if _wide:
+				continue
 			var h := HBoxContainer.new()
 			h.add_theme_constant_override("separation", 5)
 			h.mouse_filter = Control.MOUSE_FILTER_PASS
@@ -1659,17 +1671,23 @@ func _hud() -> void:
 	_pop_card = _glass_card()
 	_pop_card.custom_minimum_size.x = 150
 	over.add_child(_pop_card)
-	_pop_card.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_RIGHT, Control.PRESET_MODE_MINSIZE, 12)
+	if wide_layout:
+		_pop_card.set_anchors_and_offsets_preset(Control.PRESET_TOP_RIGHT, Control.PRESET_MODE_MINSIZE, 12)
+		_pop_card.offset_top = top.size.y + 8.0
+		_pop_card.offset_bottom = _pop_card.offset_top + _pop_card.get_combined_minimum_size().y
+	else:
+		_pop_card.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_RIGHT, Control.PRESET_MODE_MINSIZE, 12)
+		_pop_card.grow_vertical = Control.GROW_DIRECTION_BEGIN
+		var lift := func():
+			_pop_card.offset_bottom = -bottom.size.y - 12.0
+			_pop_card.offset_top = _pop_card.offset_bottom - _pop_card.get_combined_minimum_size().y
+		bottom.resized.connect(lift)
+		top.resized.connect(lift)
 	_pop_card.grow_horizontal = Control.GROW_DIRECTION_BEGIN
-	_pop_card.grow_vertical = Control.GROW_DIRECTION_BEGIN
-	var lift := func():
-		_pop_card.offset_bottom = -bottom.size.y - 12.0
-		_pop_card.offset_top = _pop_card.offset_bottom - _pop_card.get_combined_minimum_size().y
-	bottom.resized.connect(lift)
-	top.resized.connect(lift)
-	_pop_card.minimum_size_changed.connect(lift)
-	# wide screens show the same numbers in the top bar
-	_pop_card.visible = not wide_layout
+	_pop_card.minimum_size_changed.connect(func():
+		if wide_layout:
+			_pop_card.offset_bottom = _pop_card.offset_top + _pop_card.get_combined_minimum_size().y)
+	_pop_card.visible = true
 	# the ranking list opens under the top bar, left of the gear
 	_rank_card = _glass_card()
 	_rank_card.custom_minimum_size.x = 250
