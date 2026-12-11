@@ -990,8 +990,8 @@
     "Düşmən torpağında +1 hücum": "+1 attack on enemy land",
     "Vurduğu düşmənin müdafiəsi -1": "The enemy it strikes has -1 defence",
     "Fillərə qarşı 2 qat zərər": "Double damage against elephants",
-    "Öz şəhərində +1 müdafiə": "+1 defence in its own city",
-    "Dağda +1 müdafiə": "+1 defence on a mountain",
+    "Öz şəhərində +1 müdafiə": "+1 defense in own cities",
+    "Dağda +1 müdafiə": "+1 defense on mountains",
     "İttifaqsız modda təklif göndərmək olmur": "Offers are off in No-alliance mode",
     "Diplomatiya: {name}": "Diplomacy: {name}",
     "İttifaqsız": "No alliances",
@@ -1060,7 +1060,17 @@
     "Gəmidə: {name}": "Aboard: {name}",
     "X: {x} · Y: {y}": "X: {x} · Y: {y}",
     "Can: {hp}/{max}": "Health: {hp}/{max}",
-    "Ordu məlumatı": "Army info"
+    "Ordu məlumatı": "Army info",
+    "Ticarətə açıq ölkələr": "Trade access",
+    "Sülh münasibətləri": "Peaceful relations",
+    "Düşmən ərazisində +1 hücum": "+1 attack on enemy territory",
+    "Açıq sahədə +1 hücum": "+1 attack on open fields",
+    "Meşədə +1 hücum": "+1 attack in forests",
+    "Şəhərə hücumda +1": "+1 attack against cities",
+    "Süvarilərə qarşı +1 hücum": "+1 attack against cavalry",
+    "Fillərə qarşı 2x zərər": "Deals double damage to elephants",
+    "Piyada qoşuna qarşı +1 hücum": "+1 attack against infantry",
+    "Rəqib müdafiəsini 1 azaldır": "Reduces enemy defense by 1"
   },
   "data": {
     "civs": {
@@ -2760,17 +2770,5 @@
       "state": "State"
     }
   },
-  "Dövlət: {name}": "State: {name}",
-  "Ticarətə açıq ölkələr": "Trade access",
-  "Sülh münasibətləri": "Peaceful relations",
-  "Düşmən ərazisində +1 hücum": "+1 attack on enemy territory",
-  "Açıq sahədə +1 hücum": "+1 attack on open fields",
-  "Meşədə +1 hücum": "+1 attack in forests",
-  "Şəhərə hücumda +1": "+1 attack against cities",
-  "Süvarilərə qarşı +1 hücum": "+1 attack against cavalry",
-  "Piyada qoşuna qarşı +1 hücum": "+1 attack against infantry",
-  "Öz şəhərində +1 müdafiə": "+1 defense in own cities",
-  "Dağda +1 müdafiə": "+1 defense on mountains",
-  "Rəqib müdafiəsini 1 azaldır": "Reduces enemy defense by 1",
-  "Fillərə qarşı 2x zərər": "Deals double damage to elephants"
+  "Dövlət: {name}": "State: {name}"
 }
