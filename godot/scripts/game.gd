@@ -1260,6 +1260,7 @@ func _hud() -> void:
 		cv.add_child(val)
 		_res_labels[k] = [val, inc]
 	if _wide:
+		chips.add_child(_bar_sep())
 		var villagers := Button.new()
 		villagers.name = "IdleWorkersPill"
 		villagers.custom_minimum_size = Vector2(148, 34)
@@ -1828,6 +1829,7 @@ func _top_icon_button(icon_name: String, callback: Callable, side: float) -> But
 	var button := Button.new()
 	button.custom_minimum_size = Vector2(side, side)
 	button.focus_mode = Control.FOCUS_NONE
+	button.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 	button.tooltip_text = I18n.t("Ayarlar")
 	for state_name in ["normal", "hover", "pressed"]:
 		button.add_theme_stylebox_override(state_name, UiKit.hud_pill())
