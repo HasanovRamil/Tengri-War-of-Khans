@@ -19,6 +19,8 @@ func _ready() -> void:
 	add_child(g)
 	await _frames(20)
 	if wide:
+		if not _check_construction_actions():
+			return
 		var dock := g._ui.get_node_or_null("WideCommandDock") as Control
 		if dock == null:
 			_die("WIDE_DOCK_LAYOUT_FAILED: command dock is missing")
@@ -47,6 +49,11 @@ func _ready() -> void:
 	g.rig.level = 1.2
 	g.select_tile(Vector2i(king.x, king.y))
 	await _frames(30)
+	if wide:
+		var expanded_rect := (g._ui.get_node("WideCommandDock") as Control).get_global_rect()
+		if expanded_rect.size.y < 240.0:
+			_die("WIDE_TILE_DOCK_TOO_SHORT: selected tile dock=%s" % expanded_rect)
+			return
 	await _shot("2_king")
 	# walk the king off the town, then open the town sheet
 	g.tap_tile(_v(g.reach.keys()[0]))
@@ -163,6 +170,54 @@ func _die(why: String) -> void:
 func _v(k: String) -> Vector2i:
 	var xy := Turn._xy(k)
 	return Vector2i(xy[0], xy[1])
+
+
+func _has_label_text(node: Node, wanted: String) -> bool:
+	if node is Label and String(node.text).contains(wanted):
+		return true
+	for child in node.get_children():
+		if _has_label_text(child, wanted):
+			return true
+	return false
+
+
+func _check_construction_actions() -> bool:
+	var p: Dictionary = Rules.player(g.plan, g.ME)
+	var tile: Dictionary = g.plan.tiles[0]
+	var old_tile := tile.duplicate(true)
+	var old_techs: Array = p.techs.duplicate()
+	var old_mapped: Dictionary = g._mapped.duplicate()
+	var at := Vector2i(int(tile.x), int(tile.y))
+	var index := at.y * int(g.plan.width) + at.x
+	g._mapped[index] = true
+	tile.owner = g.ME
+	tile.erase("cityId")
+	tile.erase("ownerCity")
+	tile.building = null
+	tile.erase("resource")
+	if not p.techs.has("farming"):
+		p.techs.append("farming")
+	tile.terrain = "field"
+	var farm_panel := TilePanel.build(g, at)
+	var farm_ok := _has_label_text(farm_panel, "Tarla")
+	farm_panel.free()
+	if not p.techs.has("forestry"):
+		p.techs.append("forestry")
+	tile.terrain = "forest"
+	var lumber_panel := TilePanel.build(g, at)
+	var lumber_ok := _has_label_text(lumber_panel, "Odunçu")
+	lumber_panel.free()
+	tile.clear()
+	tile.merge(old_tile, true)
+	p.techs = old_techs
+	g._mapped = old_mapped
+	if not farm_ok:
+		_die("FARM_ACTION_MISSING: owned field does not show Tarla construction")
+		return false
+	if not lumber_ok:
+		_die("LUMBER_ACTION_MISSING: owned forest does not show Odunçu construction")
+		return false
+	return true
 
 
 func _my_city() -> Dictionary:
