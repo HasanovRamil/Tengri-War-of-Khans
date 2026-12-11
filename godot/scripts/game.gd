@@ -81,6 +81,7 @@ var _wide_city_panel: PanelContainer
 var _wide_commander_name: Label
 var _wide_commander_hp: ProgressBar
 var _wide_commander_stats: Label
+var _wide_stat_values: Array[Label] = []
 var _wide_city_name: Label
 var _wide_city_people: Label
 var _wide_city_guard: Label
@@ -1203,8 +1204,11 @@ func _hud() -> void:
 	# the ranking badge; a gold rule with small diamonds underneath ---
 	var top := PanelContainer.new()
 	top.set_anchors_preset(Control.PRESET_TOP_WIDE)
-	var tb := UiKit.box(Color("081725"), 0)
-	tb.content_margin_left = 110 if _wide else 12
+	if _wide:
+		top.custom_minimum_size.y = 50
+	var tb := UiKit.hud_panel(0) if _wide else UiKit.box(Color("081725"), 0)
+	tb.border_width_bottom = 1 if _wide else 0
+	tb.content_margin_left = 108 if _wide else 12
 	tb.content_margin_right = 12
 	tb.content_margin_top = 4 if _wide else 8
 	tb.content_margin_bottom = 0
@@ -1221,13 +1225,18 @@ func _hud() -> void:
 	for k in ["food", "wood", "stone", "gold"]:
 		var h := HBoxContainer.new()
 		h.add_theme_constant_override("separation", 5)
-		chips.add_child(h)
-		_res_chips[k] = h
 		if _wide:
-			# value and income side by side, close together; a pointer resting on it explains it
+			var resource_pill := PanelContainer.new()
+			resource_pill.custom_minimum_size = Vector2(104, 34)
+			resource_pill.add_theme_stylebox_override("panel", UiKit.hud_pill())
+			resource_pill.mouse_filter = Control.MOUSE_FILTER_PASS
+			resource_pill.add_child(h)
+			chips.add_child(resource_pill)
+			_res_chips[k] = resource_pill
+			# Resource value and income remain live labels; only their presentation changes.
 			h.mouse_filter = Control.MOUSE_FILTER_PASS
 			h.custom_minimum_size.x = 104
-			h.add_child(_art_rect("r_" + k, 28))
+			h.add_child(_icon_rect(k, 18))
 			var val := UiKit.label("", 20, UiKit.TEXT, true)
 			val.autowrap_mode = TextServer.AUTOWRAP_OFF
 			val.size_flags_vertical = Control.SIZE_SHRINK_CENTER
@@ -1254,11 +1263,11 @@ func _hud() -> void:
 	if _wide:
 		var villagers := Button.new()
 		villagers.name = "IdleWorkersPill"
-		villagers.custom_minimum_size = Vector2(150, 36)
+		villagers.custom_minimum_size = Vector2(148, 34)
 		villagers.focus_mode = Control.FOCUS_NONE
 		villagers.tooltip_text = I18n.t("Boş işçiləri olan iş yerinə keç")
 		for st in ["normal", "hover", "pressed"]:
-			var pill_style := UiKit.box(Color("12283a"), 8, Color("9b762e"))
+			var pill_style := UiKit.hud_pill()
 			if st == "hover": pill_style.bg_color = Color("1b3549")
 			if st == "pressed": pill_style.bg_color = Color("0b1b29")
 			villagers.add_theme_stylebox_override(st, pill_style)
@@ -1314,7 +1323,7 @@ func _hud() -> void:
 	chips.add_child(_btn_rank)
 	if _wide:
 		# the gear sits in the bar, so nothing but the zoom floats over the map's top right
-		var gear_bar := UiKit.picture_button("gear", _open_menu, Vector2(42, 42))
+		var gear_bar := _top_icon_button("g-gear", _open_menu, 36)
 		gear_bar.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		gear_bar.tooltip_text = I18n.t("Ayarlar")
 		chips.add_child(gear_bar)
@@ -1330,7 +1339,7 @@ func _hud() -> void:
 	band.texture = UiKit.art("rune_band")
 	band.stretch_mode = TextureRect.STRETCH_TILE
 	band.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	band.custom_minimum_size.y = 12 if _wide else 20
+	band.custom_minimum_size.y = 4 if _wide else 20
 	band.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	tv.add_child(band)
 	top.resized.connect(func():
@@ -1470,43 +1479,43 @@ func _hud() -> void:
 		command_dock.anchor_right = 0.0
 		command_dock.anchor_bottom = 0.0
 		command_dock.offset_left = 0.0
-		command_dock.offset_top = get_viewport_rect().size.y - 160.0
+		command_dock.offset_top = get_viewport_rect().size.y - 116.0
 		command_dock.offset_right = get_viewport_rect().size.x
 		command_dock.offset_bottom = get_viewport_rect().size.y
-		command_dock.custom_minimum_size = Vector2(0, 160)
+		command_dock.custom_minimum_size = Vector2(0, 116)
 		command_dock.size_flags_vertical = Control.SIZE_SHRINK_END
 		command_dock.clip_contents = true
 		_ui.resized.connect(_layout_wide_dock)
 		_layout_wide_dock.call_deferred()
 		var dock_style := UiKit.box(Color("071522"), 0, UiKit.GOLD)
 		dock_style.border_width_top = 2
-		dock_style.content_margin_left = 12
-		dock_style.content_margin_right = 12
-		dock_style.content_margin_top = 7
-		dock_style.content_margin_bottom = 7
+		dock_style.content_margin_left = 8
+		dock_style.content_margin_right = 8
+		dock_style.content_margin_top = 5
+		dock_style.content_margin_bottom = 5
 		dock_style.shadow_color = Color(0, 0, 0, 0.55)
-		dock_style.shadow_size = 10
+		dock_style.shadow_size = 8
 		command_dock.add_theme_stylebox_override("panel", dock_style)
 		_ui.add_child(command_dock)
 		var dock_row := HBoxContainer.new()
 		dock_row.set_anchors_preset(Control.PRESET_FULL_RECT)
-		dock_row.offset_left = 12
-		dock_row.offset_top = 7
-		dock_row.offset_right = -12
-		dock_row.offset_bottom = -7
+		dock_row.offset_left = 8
+		dock_row.offset_top = 5
+		dock_row.offset_right = -8
+		dock_row.offset_bottom = -5
 		dock_row.size_flags_vertical = Control.SIZE_EXPAND_FILL
-		dock_row.add_theme_constant_override("separation", 8)
+		dock_row.add_theme_constant_override("separation", 7)
 		command_dock.add_child(dock_row)
 		# Left: recruitable military units only. No permanent army-information panel.
 		var army_panel := PanelContainer.new()
-		army_panel.custom_minimum_size.x = 320
-		army_panel.size_flags_horizontal = Control.SIZE_FILL
-		army_panel.add_theme_stylebox_override("panel", UiKit.box(Color("0b1d2b"), 9, UiKit.GOLD_DEEP))
+		army_panel.custom_minimum_size.x = 300
+		army_panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		army_panel.add_theme_stylebox_override("panel", UiKit.hud_panel(1))
 		dock_row.add_child(army_panel)
 		var army_info := VBoxContainer.new()
-		army_info.add_theme_constant_override("separation", 4)
+		army_info.add_theme_constant_override("separation", 2)
 		army_panel.add_child(army_info)
-		army_info.add_child(UiKit.title(I18n.t("QOŞUN"), 16))
+		army_info.add_child(_dashboard_section_title(I18n.t("QOŞUN")) )
 		_wide_unit_strip = HBoxContainer.new()
 		_wide_unit_strip.add_theme_constant_override("separation", 5)
 		_wide_unit_strip.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -1518,24 +1527,24 @@ func _hud() -> void:
 		unit_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_AUTO
 		unit_scroll.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 		unit_scroll.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		unit_scroll.custom_minimum_size.y = 76
+		unit_scroll.custom_minimum_size.y = 58
 		var prev_units := UiKit.button("‹", func(): unit_scroll.scroll_horizontal = maxi(0, unit_scroll.scroll_horizontal - 150), "second")
-		prev_units.custom_minimum_size = Vector2(26, 64)
+		prev_units.custom_minimum_size = Vector2(22, 50)
 		unit_row.add_child(prev_units)
 		unit_row.add_child(unit_scroll)
 		var next_units := UiKit.button("›", func(): unit_scroll.scroll_horizontal = mini(int(unit_scroll.get_h_scroll_bar().max_value), unit_scroll.scroll_horizontal + 150), "second")
-		next_units.custom_minimum_size = Vector2(26, 64)
+		next_units.custom_minimum_size = Vector2(22, 50)
 		unit_row.add_child(next_units)
 		unit_scroll.add_child(_wide_unit_strip)
 
 		# Permanent commander and city modules; tile actions are a temporary floating sheet.
 		_wide_commander_panel = _build_wide_commander_panel()
-		_wide_commander_panel.custom_minimum_size.x = 280
-		_wide_commander_panel.size_flags_horizontal = Control.SIZE_FILL
+		_wide_commander_panel.custom_minimum_size.x = 330
+		_wide_commander_panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		dock_row.add_child(_wide_commander_panel)
 		_wide_city_panel = _build_wide_city_panel()
-		_wide_city_panel.custom_minimum_size.x = 205
-		_wide_city_panel.size_flags_horizontal = Control.SIZE_FILL
+		_wide_city_panel.custom_minimum_size.x = 220
+		_wide_city_panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		dock_row.add_child(_wide_city_panel)
 		if content_host.get_parent() != null:
 			content_host.get_parent().remove_child(content_host)
@@ -1557,15 +1566,15 @@ func _hud() -> void:
 		content_host.size_flags_vertical = Control.SIZE_EXPAND_FILL
 		content_host.add_theme_constant_override("separation", 2)
 		# Right: undo, research, diplomacy and end-turn controls.
-		action_host.custom_minimum_size.x = 390
-		action_host.size_flags_horizontal = Control.SIZE_FILL
+		action_host.custom_minimum_size.x = 300
+		action_host.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		action_host.size_flags_vertical = Control.SIZE_EXPAND_FILL
 		if action_host.get_parent() != null:
 			action_host.get_parent().remove_child(action_host)
 		dock_row.add_child(action_host)
 		bottom.offset_left = 12
 		bottom.offset_right = -12
-		bottom.offset_bottom = -120
+		bottom.offset_bottom = -116
 	else:
 		dv = VBoxContainer.new()
 		dv.add_theme_constant_override("separation", 6)
@@ -1613,22 +1622,29 @@ func _hud() -> void:
 
 	# ---- actions: research, diplomacy, undo and the gold end-turn button ----
 	var row: BoxContainer = HBoxContainer.new()
-	row.alignment = BoxContainer.ALIGNMENT_END if wide_layout else BoxContainer.ALIGNMENT_CENTER
-	row.add_theme_constant_override("separation", 4)
-	action_host.add_child(row)
+	row.alignment = BoxContainer.ALIGNMENT_CENTER
+	row.add_theme_constant_override("separation", 6)
+	if wide_layout:
+		var action_column := VBoxContainer.new()
+		action_column.add_theme_constant_override("separation", 4)
+		action_column.add_child(_dashboard_section_title(I18n.t("FƏALİYYƏTLƏR")))
+		action_column.add_child(row)
+		action_host.add_child(action_column)
+	else:
+		action_host.add_child(row)
 	if wide_layout:
 		# bottom right: a grid of command buttons (each explains itself under the pointer) and the
 		# gold end-turn plate
 		row.add_theme_constant_override("separation", 8)
-		_btn_tech = _cmd_btn("b_book", I18n.t("Araşdırma"), func(): open_screen("research"), I18n.t("Araşdırmalar: yeni binalar, əsgərlər və güclər"))
-		_btn_dip = _cmd_btn("b_scroll", I18n.t("Diplomatiya"), func(): open_screen("diplomacy"), I18n.t("Sülh, ittifaq, ticarət və müharibə"))
+		_btn_tech = _cmd_btn("book", I18n.t("Araşdırma"), func(): open_screen("research"), I18n.t("Araşdırmalar: yeni binalar, əsgərlər və güclər"))
+		_btn_dip = _cmd_btn("alliance", I18n.t("Diplomatiya"), func(): open_screen("diplomacy"), I18n.t("Sülh, ittifaq, ticarət və müharibə"))
 		_btn_undo = _cmd_btn("g-undo", I18n.t("Geri"), undo, I18n.t("Son əmri ləğv et"))
-		_btn_undo.custom_minimum_size = Vector2(58, 62)
+		_btn_undo.custom_minimum_size = Vector2(48, 48)
 		_btn_end = _end_btn(I18n.t("Turu bitir"), end_turn)
 		_btn_end.tooltip_text = I18n.t("Əmrləri təsdiqlə və turu bitir")
 		_btn_end.custom_minimum_size = Vector2(150, 70)
-		_btn_tech.custom_minimum_size = Vector2(58, 62)
-		_btn_dip.custom_minimum_size = Vector2(58, 62)
+		_btn_tech.custom_minimum_size = Vector2(48, 48)
+		_btn_dip.custom_minimum_size = Vector2(48, 48)
 		row.add_child(_btn_undo)
 		row.add_child(_btn_tech)
 		row.add_child(_btn_dip)
@@ -1667,8 +1683,10 @@ func _hud() -> void:
 	if wide_layout:
 		var logo_frame := PanelContainer.new()
 		logo_frame.name = "FloatingFactionLogo"
-		logo_frame.custom_minimum_size = Vector2(82, 82)
-		var logo_style := UiKit.box(Color("081725"), 41, UiKit.GOLD)
+		logo_frame.custom_minimum_size = Vector2(76, 76)
+		var logo_style := UiKit.hud_panel(2)
+		logo_style.bg_color = Color("081725")
+		logo_style.set_corner_radius_all(38)
 		logo_style.set_border_width_all(2)
 		logo_style.set_content_margin_all(2)
 		logo_style.shadow_color = Color(0, 0, 0, 0.75)
@@ -1676,12 +1694,12 @@ func _hud() -> void:
 		logo_frame.add_theme_stylebox_override("panel", logo_style)
 		logo_frame.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		over.add_child(logo_frame)
-		logo_frame.position = Vector2(12, -25)
+		logo_frame.position = Vector2(12, -22)
 		var wide_logo := TextureRect.new()
 		wide_logo.texture = UiKit.art("logo")
 		wide_logo.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		wide_logo.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-		wide_logo.custom_minimum_size = Vector2(72, 72)
+		wide_logo.custom_minimum_size = Vector2(68, 68)
 		wide_logo.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		logo_frame.add_child(wide_logo)
 	if not wide_layout:
@@ -1734,7 +1752,7 @@ func _hud() -> void:
 	# at the bottom right just above the dock: villagers (with how many stand idle), soldiers and
 	# ships against their limits
 	_pop_card = _glass_card()
-	_pop_card.custom_minimum_size.x = 132
+	_pop_card.custom_minimum_size.x = 184 if wide_layout else 132
 	over.add_child(_pop_card)
 	if wide_layout:
 		_pop_card.set_anchors_and_offsets_preset(Control.PRESET_TOP_RIGHT, Control.PRESET_MODE_MINSIZE, 12)
@@ -1783,7 +1801,7 @@ func _hud() -> void:
 		if e is InputEventMouseButton and e.button_index == MOUSE_BUTTON_LEFT and not e.pressed:
 			_open_turn_order())
 	over.add_child(_rail)
-	_rail.position = Vector2(12, 64) if wide_layout else Vector2(10, 10 + 118 + 8)
+	_rail.position = Vector2(12, 58) if wide_layout else Vector2(10, 10 + 118 + 8)
 
 
 
@@ -2448,12 +2466,12 @@ func _act_text(b: Button, text: String) -> void:
 ## A dark see-through card on the map
 func _glass_card() -> PanelContainer:
 	var c := PanelContainer.new()
-	var sb := UiKit.box(Color(0.035, 0.075, 0.115, 0.94), 14, UiKit.LINE)
-	sb.set_border_width_all(1)
-	sb.content_margin_left = 8
-	sb.content_margin_right = 8
-	sb.content_margin_top = 6
-	sb.content_margin_bottom = 6
+	var sb := UiKit.hud_panel(1) if _wide else UiKit.box(Color(0.035, 0.075, 0.115, 0.94), 14, UiKit.LINE)
+	if not _wide:
+		sb.content_margin_left = 8
+		sb.content_margin_right = 8
+		sb.content_margin_top = 6
+		sb.content_margin_bottom = 6
 	c.add_theme_stylebox_override("panel", sb)
 	c.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	return c
@@ -2632,11 +2650,11 @@ func _refresh_rail() -> void:
 	var mine := _rail_ids.find(ME)
 	var icon := _rail_label("☷", 17, UiKit.GOLD, true)
 	h.add_child(icon)
-	var label := _rail_label("%s %s/%d" % [I18n.t("Sıran"), str(mine + 1) if mine >= 0 else "-", _rail_ids.size()], 14, UiKit.TEXT, true)
+	var label := _rail_label("%s %s/%d" % [I18n.t("Sıra"), str(mine + 1) if mine >= 0 else "-", _rail_ids.size()], 13, UiKit.TEXT, true)
 	h.add_child(label)
 	var arrow := _rail_label("⌄", 16, UiKit.DIM, true)
 	h.add_child(arrow)
-	_rail.custom_minimum_size = Vector2(104, 38)
+	_rail.custom_minimum_size = Vector2(112, 34)
 	_rail.reset_size()
 
 
@@ -2731,7 +2749,7 @@ func _layout_wide_dock() -> void:
 		return
 	# The idle command bar is compact; selecting a tile gives construction actions
 	# enough vertical space. Anchor to the actual viewport, not the expanding UI root.
-	var dock_h := 170.0
+	var dock_h := 116.0
 	var viewport_size := get_viewport().get_visible_rect().size
 	_wide_dock.anchor_left = 0.0
 	_wide_dock.anchor_top = 0.0
