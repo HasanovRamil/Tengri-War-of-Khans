@@ -1,7 +1,7 @@
 extends Node
-## The wide-screen reference HUD: compact resource header, full-width recruitment / selection /
-## command dock, and a floating population card. Checks the dock and that "Next" / Tab still select
-## a soldier that can still move, then saves shots:
+## The wide-screen reference HUD: villagers in the header, army count in the top-right,
+## recruitable units bottom-left, and diplomacy / research / end-turn bottom-right.
+## Confirms no permanent army-information panel is present, then saves shots:
 ## SHOT_W=1600 SHOT_H=900 xvfb-run -a godot --path godot --rendering-driver opengl3 res://tests/hud_shots.tscn
 var OUT := _tmp_dir("godot_hud")
 var g: Node
@@ -31,16 +31,21 @@ func _ready() -> void:
 	if g._wide_unit_strip == null or not g._wide_unit_strip.is_inside_tree():
 		_die("HUD_FAILED: no wide recruitment strip")
 		return
-	for stat in ["villager", "swords", "ship"]:
-		if g._ui.find_child("WideStat_" + stat, true, false) == null:
-			_die("HUD_FAILED: missing wide population / army stat: " + stat)
-			return
-	for command in [g._btn_tech, g._btn_dip, g._btn_army, g._btn_next, g._btn_idle, g._btn_undo]:
+	if g._wide_villager_label == null or not g._wide_villager_label.is_inside_tree():
+		_die("HUD_FAILED: villagers are missing from the top bar")
+		return
+	if g._ui.find_child("WideForceStats", true, false) != null or g._ui.find_child("WideStat_swords", true, false) != null:
+		_die("HUD_FAILED: duplicate army-information panel is present")
+		return
+	if not g._pop_card.visible:
+		_die("HUD_FAILED: top-right army count card is hidden")
+		return
+	for command in [g._btn_tech, g._btn_dip, g._btn_end]:
 		if command == null or command.get_parent() == null:
-			_die("HUD_FAILED: a wide command button is not attached to the dock")
+			_die("HUD_FAILED: a bottom-right command button is missing")
 			return
-	if g._pop_card.visible:
-		_die("HUD_FAILED: duplicate floating population card on wide layout")
+	if g._ui.find_child("WideTransientSelection", true, false) == null:
+		_die("HUD_FAILED: transient tile action sheet host is missing")
 		return
 	await _shot("1_start")
 	for r in 9:
@@ -63,12 +68,12 @@ func _ready() -> void:
 		_die("HUD_FAILED: map camera did not move independently of the dock")
 		return
 	await _shot("3_camera_move")
-	# "Next" selects a soldier that can still move, and Tab goes on to the next one
+	# Tab still selects the next soldier without adding a "Next" button to the dock.
 	if g._ready_units().size() > 0:
-		g._btn_next.pressed.emit()
+		g.next_ready_unit()
 		await _frames(10)
 		if g.selected_id == "":
-			_die("HUD_FAILED: Next selected no soldier")
+			_die("HUD_FAILED: keyboard soldier navigation selected no soldier")
 			return
 		await _shot("4_unit")
 		var first: String = g.selected_id
@@ -81,7 +86,7 @@ func _ready() -> void:
 			_die("HUD_FAILED: Tab did not move on to the next soldier")
 			return
 	else:
-		print("no soldier can move after 9 rounds: Next not checked")
+		print("no soldier can move after 9 rounds: keyboard navigation not checked")
 	var cap: Dictionary = Rules.cities_of(g.plan, "p0")[0] if Rules.cities_of(g.plan, "p0").size() else {}
 	if not cap.is_empty():
 		g.select_tile(Vector2i(cap.x, cap.y))
