@@ -24,9 +24,9 @@ func _ready() -> void:
 			_die("WIDE_DOCK_LAYOUT_FAILED: command dock is missing")
 			return
 		var dock_rect := dock.get_global_rect()
-		var viewport_height := get_viewport_rect().size.y
+		var viewport_height: float = get_viewport().get_visible_rect().size.y
 		if dock_rect.size.y > 180.0 or dock_rect.position.y < viewport_height - 185.0:
-			_die("WIDE_DOCK_LAYOUT_FAILED: dock covers map; rect=%s viewport=%s" % [dock_rect, get_viewport_rect()])
+			_die("WIDE_DOCK_LAYOUT_FAILED: dock covers map; rect=%s viewport=%s" % [dock_rect, get_viewport().get_visible_rect()])
 			return
 		if get_viewport().get_camera_2d() != g.rig or g.map._visible_tile_bounds().size.x <= 0:
 			_die("WIDE_MAP_NOT_VISIBLE: map camera or visible tile bounds are missing")
