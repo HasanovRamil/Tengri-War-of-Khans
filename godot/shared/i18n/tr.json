@@ -1103,7 +1103,10 @@
     "{n} boş": "{n} boş",
     "Kəndlilər: {w} işləyir · {f} boş": "Köylüler: {w} çalışıyor · {f} boş",
     "Ordu: {n} / {c}": "Ordu: {n} / {c}",
-    "Gəmilər: {n} / {c}": "Gemiler: {n} / {c}"
+    "Gəmilər: {n} / {c}": "Gemiler: {n} / {c}",
+    "ƏSGƏR HAZIRLA": "ASKER TOPLA",
+    "Hökmdar · Tur {n}": "Hükümdar · Tur {n}",
+    "Əsgər hazırlamaq üçün şəhər seç": "Asker toplamak için bir şehir seç"
   },
   "data": {
     "civs": {
