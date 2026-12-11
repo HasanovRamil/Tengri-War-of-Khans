@@ -1589,7 +1589,7 @@ func _hud() -> void:
 		_idle_badge = _count_badge(_btn_idle, UiKit.GOLD_DEEP)
 		_btn_end = _end_btn(I18n.t("Turu bitir"), end_turn)
 		_btn_end.tooltip_text = I18n.t("Əmrləri təsdiqlə və turu bitir")
-		_btn_end.custom_minimum_size = Vector2(side_w - 16.0, 70)
+		_btn_end.custom_minimum_size = Vector2(150, 70)
 		row.add_child(_btn_end)
 	else:
 		_btn_tech = _ring_btn("b_book", I18n.t("Araşdırma"), func(): open_screen("research"))
