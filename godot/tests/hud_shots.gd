@@ -40,8 +40,15 @@ func _ready() -> void:
 	if not g._pop_card.visible:
 		_die("HUD_FAILED: top-right army count card is hidden")
 		return
-	if g._ui.find_child("FloatingFactionLogo", true, false) == null:
-		_die("HUD_FAILED: floating faction logo is missing")
+	if g._ui.find_child("WideBrandLockup", true, false) == null:
+		_die("HUD_FAILED: integrated top-bar brand lockup is missing")
+		return
+	var top_items := g._ui.find_child("IdleWorkersPill", true, false).get_parent()
+	var resource_spacer := top_items.find_child("ResourceGroupSpacer", false, false)
+	var round_meta := top_items.find_child("RoundMeta", false, false)
+	var idle_pill := top_items.find_child("IdleWorkersPill", false, false)
+	if resource_spacer == null or round_meta == null or idle_pill == null or idle_pill.get_index() <= resource_spacer.get_index() or idle_pill.get_index() >= round_meta.get_index():
+		_die("HUD_FAILED: idle workers must sit in the right-side status cluster")
 		return
 	if g._ui.find_child("WideCommanderPanel", true, false) == null or g._ui.find_child("WideCityPanel", true, false) == null:
 		_die("HUD_FAILED: commander / city dashboard modules are missing")
