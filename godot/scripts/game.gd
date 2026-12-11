@@ -73,6 +73,7 @@ var _wide := false ## landscape window: classic strategy layout (top bar, bottom
 var _pop_labels := {} ## wide screens: "villager"/"swords"/"ship" -> [chip, RichTextLabel] in the top bar
 var _res_chips := {} ## resource -> its chip in the top bar (for the tooltip)
 var _minimap: MiniMap
+var _wide_unit_strip: HBoxContainer
 var _todo: RichTextLabel ## wide screens: what is still open this round, under the hint
 var _rank_place: Label
 var _rank_score: Label
@@ -1477,23 +1478,13 @@ func _hud() -> void:
 		army_panel.add_theme_stylebox_override("panel", UiKit.box(Color("0b1d2b"), 9, UiKit.GOLD_DEEP))
 		dock_row.add_child(army_panel)
 		var army_info := VBoxContainer.new()
-		army_info.add_theme_constant_override("separation", 3)
+		army_info.add_theme_constant_override("separation", 4)
 		army_panel.add_child(army_info)
-		army_info.add_child(UiKit.title(I18n.t("ORDU"), 19))
-		var army_stats := HBoxContainer.new()
-		army_stats.add_theme_constant_override("separation", 12)
-		army_info.add_child(army_stats)
-		for stat in [["villager", "Kəndli"], ["swords", "Əsgər"], ["ship", "Gəmi"]]:
-			var stat_col := VBoxContainer.new()
-			stat_col.add_theme_constant_override("separation", 0)
-			stat_col.add_child(_icon_rect(stat[0], 20))
-			var stat_count := UiKit.label("0", 16, UiKit.TEXT, true)
-			stat_count.name = "WideStat_" + stat[0]
-			stat_col.add_child(stat_count)
-			army_stats.add_child(stat_col)
-		var army_actions := HBoxContainer.new()
-		army_actions.add_theme_constant_override("separation", 5)
-		army_info.add_child(army_actions)
+		army_info.add_child(UiKit.title(I18n.t("ƏSGƏR HAZIRLA"), 19))
+		_wide_unit_strip = HBoxContainer.new()
+		_wide_unit_strip.add_theme_constant_override("separation", 5)
+		_wide_unit_strip.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		army_info.add_child(_wide_unit_strip)
 
 		# Center: selected tile / city / unit details get the largest share of the dock.
 		var selection_panel := PanelContainer.new()
@@ -1598,11 +1589,6 @@ func _hud() -> void:
 		_btn_end = _end_btn(I18n.t("Turu bitir"), end_turn)
 		for c in [_btn_tech, _btn_dip, _btn_undo, _btn_end]:
 			row.add_child(c)
-	if wide_layout:
-		for quick in [_btn_next, _btn_idle, _btn_army]:
-			quick.custom_minimum_size = Vector2(94, 48)
-			quick.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-			army_actions.add_child(quick)
 	_dip_badge = Label.new()
 	_dip_badge.add_theme_font_override("font", UiKit.font("Commissioner_700Bold"))
 	_dip_badge.add_theme_font_size_override("font_size", 14)
@@ -1758,8 +1744,90 @@ func _refresh_wide() -> void:
 		parts.append(I18n.t("[b]{n}[/b] boş kəndli", {"n": free}))
 	if _todo != null:
 		_todo.text = ("[color=#e9b949]•[/color] " + "   [color=#e9b949]•[/color] ".join(parts)) if parts.size() else "[color=#57a85a]✓[/color] " + I18n.t("Bu tur üçün hər şey hazırdır")
+	_refresh_wide_unit_strip()
 	if _minimap != null:
 		_minimap.queue_redraw()
+
+
+## Reference-style recruit strip: compact soldier cards in the bottom-left dock.
+func _refresh_wide_unit_strip() -> void:
+	if _wide_unit_strip == null:
+		return
+	UiKit.clear(_wide_unit_strip)
+	var city: Dictionary = {}
+	for c in Rules.cities_of(plan, ME):
+		if int(c.x) == selected_tile.x and int(c.y) == selected_tile.y:
+			city = c
+			break
+	if city.is_empty():
+		var hint := UiKit.label(I18n.t("Əsgər hazırlamaq üçün şəhər seç"), 15, UiKit.DIM)
+		hint.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+		_wide_unit_strip.add_child(hint)
+		return
+	var me := Rules.player(plan, ME)
+	var free_tile: bool = Rules.unit_at(plan, city.x, city.y) == null
+	var options: Array = []
+	var villager_cost: Dictionary = Data.units.villagerCost
+	options.append({"type": "villager", "cost": villager_cost, "ok": Rules.can_train_villager(plan, ME) and Rules.can_afford(me.resources, villager_cost)})
+	for ut in Rules.trainable_units(plan, me, city):
+		if String(ut) == "militia" and not free_tile:
+			continue
+		var cost: Dictionary = Rules.unit_cost(me, ut)
+		var naval := Rules.is_naval(ut)
+		var has_spot: bool = free_tile if String(ut) == "militia" else (Rules.free_barracks(plan, city, Rules.unit_barracks_level(String(ut), String(me.civId))) != null)
+		var can_train: bool = Rules.can_afford(me.resources, cost) and (Rules.can_train_ship(plan, ME) if naval else (Rules.can_train_soldier(plan, ME) and has_spot))
+		options.append({"type": String(ut), "cost": cost, "ok": can_train})
+	for option in options:
+		var ut := String(option.type)
+		var card := Button.new()
+		card.custom_minimum_size = Vector2(62, 68)
+		card.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		card.focus_mode = Control.FOCUS_NONE
+		card.tooltip_text = I18n.unit_name(ut, me.civId)
+		var rim := UiKit.GOLD if option.ok else Color(UiKit.GOLD, 0.22)
+		for state_name in ["normal", "hover", "pressed", "disabled"]:
+			var sb := UiKit.box(Color("102638") if state_name != "pressed" else Color("18364a"), 7, rim)
+			sb.set_border_width_all(1)
+			if state_name == "hover":
+				sb.bg_color = Color("19364a")
+			elif state_name == "disabled":
+				sb.bg_color = Color("0b1925")
+			card.add_theme_stylebox_override(state_name, sb)
+		card.disabled = not option.ok
+		card.pressed.connect(UiKit._click)
+		if ut == "villager":
+			card.pressed.connect(func(): train_villager(city.id))
+		else:
+			card.pressed.connect(func(unit_type := ut): order({"kind": "train", "cityId": city.id, "unitType": unit_type}))
+		var col := VBoxContainer.new()
+		col.set_anchors_preset(Control.PRESET_FULL_RECT)
+		col.alignment = BoxContainer.ALIGNMENT_CENTER
+		col.add_theme_constant_override("separation", 1)
+		col.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		card.add_child(col)
+		var art: Texture2D = null
+		if ut != "villager":
+			art = UnitView2D.soldier_art(String(me.civId), ut, int(me.get("ruler", 2)) + 1)
+		if art != null:
+			var portrait := TextureRect.new()
+			portrait.texture = art
+			portrait.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+			portrait.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+			portrait.custom_minimum_size = Vector2(35, 36)
+			portrait.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			col.add_child(portrait)
+		else:
+			col.add_child(_icon_rect("villager" if ut == "villager" else TilePanel._unit_icon_name(ut), 34))
+		var price := PackedStringArray()
+		for resource in ["food", "wood", "stone", "gold"]:
+			var amount := int(option.cost.get(resource, 0))
+			if amount > 0:
+				price.append("%s%d" % [Data.resource_icons.get(resource, ""), amount])
+		var price_label := UiKit.label(" ".join(price) if price.size() else I18n.t("pulsuz"), 10, UiKit.TEXT, true)
+		price_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		price_label.autowrap_mode = TextServer.AUTOWRAP_OFF
+		col.add_child(price_label)
+		_wide_unit_strip.add_child(card)
 
 
 ## My soldiers and ships that can still move this round
