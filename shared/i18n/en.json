@@ -2760,5 +2760,17 @@
       "state": "State"
     }
   },
-  "Dövlət: {name}": "State: {name}"
+  "Dövlət: {name}": "State: {name}",
+  "Ticarətə açıq ölkələr": "Trade access",
+  "Sülh münasibətləri": "Peaceful relations",
+  "Düşmən ərazisində +1 hücum": "+1 attack on enemy territory",
+  "Açıq sahədə +1 hücum": "+1 attack on open fields",
+  "Meşədə +1 hücum": "+1 attack in forests",
+  "Şəhərə hücumda +1": "+1 attack against cities",
+  "Süvarilərə qarşı +1 hücum": "+1 attack against cavalry",
+  "Fillərə qarşı +1 hücum": "+1 attack against elephants",
+  "Piyada qoşuna qarşı +1 hücum": "+1 attack against infantry",
+  "Öz şəhərində +1 müdafiə": "+1 defense in own cities",
+  "Dağda +1 müdafiə": "+1 defense on mountains",
+  "Rəqib müdafiəsini 1 azaldır": "Reduces enemy defense by 1"
 }
