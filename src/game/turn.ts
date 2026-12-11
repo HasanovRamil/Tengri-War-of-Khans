@@ -346,7 +346,18 @@ export function resolveRound(prev: GameState, orders: Record<string, Order[]>, f
         const owners = [...new Set(orderedGroup.map(x => x.p.id))];
         const allAllied = owners.every(id => owners.every(other => id === other || !hostile(s, id, other)));
         if (allAllied) {
-          for (const x of orderedGroup) failUnit(ev, x.p, 'Müttəfiq vahidlər eyni xanaya hərəkət edə bilməz', x.unit.id);
+          // Allied armies may stack on the same destination. Keep a stable order so
+          // TypeScript and Godot emit the same movement/replay sequence.
+          for (const x of orderedGroup) {
+            if (x.ship) {
+              removeCargo(x);
+              x.unit.x = x.to[0]; x.unit.y = x.to[1];
+              x.unit.startX = x.unit.x; x.unit.startY = x.unit.y;
+              x.unit.moved = true; x.unit.attacked = true;
+              ev.push({ kind: 'disembark', playerId: x.p.id, unitId: x.unit.id, shipId: x.ship.id, x: x.unit.x, y: x.unit.y });
+            } else moveUnit(s, x.p, x.unit, x.to[0], x.to[1], ev);
+          }
+          snap();
           continue;
         }
         // Düşmənlər eyni boş xanaya gəlirsə, heç bir oyunçuya növbə üstünlüyü verilmir.

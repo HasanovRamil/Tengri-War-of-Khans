@@ -50,7 +50,9 @@ static func to_map(s: Dictionary, me := "") -> Dictionary:
 			"hurt": b != null and b.has("hp") and (me == "" or vis.has(i)),
 		})
 	var cities := []
-	for id in s.cities:
+	var city_ids: Array = s.cities.keys()
+	city_ids.sort()
+	for id in city_ids:
 		var c: Dictionary = s.cities[id]
 		var i: int = int(c.y) * w + int(c.x)
 		if me != "" and (explored.size() <= i or explored[i] != 1) and not mapped.has(i) and not vis.has(i):

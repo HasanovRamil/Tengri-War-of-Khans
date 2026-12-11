@@ -90,6 +90,8 @@ var _wait: Label
 var _wait_layer: CanvasLayer
 var _shown_over := false
 var _server_rev := -1
+var _draft_sync_running := false
+var _draft_sync_pending := false
 var _server_rev_game_id := ""
 var _save_timer: Timer
 var _failed := {} ## unit id -> why its order of the last round was not carried out (shown when it is tapped)
@@ -258,7 +260,7 @@ func order(o: Dictionary) -> bool:
 		_sync_draft()
 	for e in ev:
 		Sfx.event(e, plan)
-		say(_event_line(ev))
+		say(_event_line([e]))
 	if o.kind == "move":
 		var foe = Rules.unit_at(state, int(o.x), int(o.y))
 		if foe != null and foe.owner != ME and Diplomacy.hostile(state, ME, foe.owner):
@@ -1033,7 +1035,11 @@ func open_screen(kind: String) -> void:
 				at = _tab_scroll(old).scroll_vertical if _tab_scroll(old) != null else 0
 		_screen.queue_free()
 	_screen_kind = kind
-	_screen = Screens.research(self) if kind == "research" else Screens.diplomacy(self)
+	match kind:
+		"research": _screen = Screens.research(self)
+		"diplomacy": _screen = Screens.diplomacy(self)
+		"army": _screen = Screens.army(self)
+		_: _screen = Screens.diplomacy(self)
 	_ui.add_child(_screen)
 	var tabs := _screen_tabs(_screen)
 	if tabs != null and (tab > 0 or at > 0):
@@ -1890,6 +1896,9 @@ func _refresh_cards() -> void:
 	v.add_child(gap)
 	v.add_child(_card_line("swords", army, acap))
 	v.add_child(_card_bar(army, acap))
+	var army_info := UiKit.button("⚔ " + I18n.t("Ordu məlumatı"), func(): open_screen("army"), "second")
+	army_info.custom_minimum_size = Vector2(0, 34)
+	v.add_child(army_info)
 	if ports > 0 or ships > 0:
 		var gap2 := Control.new()
 		gap2.custom_minimum_size.y = 4
@@ -2277,13 +2286,44 @@ func _play_online_replay(rp: Dictionary, view: Dictionary) -> void:
 	_start_replay(view, frames)
 
 
+func withdraw_trade_offer(offer_id: String) -> void:
+	if mode != "online" or game_id == "" or busy:
+		return
+	busy = true
+	var r: Dictionary = await Net.call_api("POST", "/api/games/%s/offers/withdraw" % game_id, {"offerId": offer_id})
+	busy = false
+	if r.ok:
+		say(I18n.t("Təklif geri götürüldü"))
+	else:
+		say(r.error)
+	load_online()
+
+
 func _sync_draft() -> void:
 	if mode != "online" or game_id == "" or net.submitted or _bot_me() or state.is_empty():
 		return
 	var me := Rules.player(state, ME)
 	if int(me.get("rebellion", 0)) > 0:
 		return
-	Net.call_api("POST", "/api/games/%s/orders/draft" % game_id, {"round": state.round, "orders": orders.duplicate(true)})
+	# Never send overlapping draft snapshots: a slower, older HTTP request must
+	# not overwrite a newer order list on the server.
+	_draft_sync_pending = true
+	if not _draft_sync_running:
+		_flush_draft_sync()
+
+
+func _flush_draft_sync() -> void:
+	_draft_sync_running = true
+	while _draft_sync_pending:
+		_draft_sync_pending = false
+		if mode != "online" or game_id == "" or net.submitted or state.is_empty():
+			break
+		var round_no: int = int(state.round)
+		var snapshot: Array = orders.duplicate(true)
+		await Net.call_api("POST", "/api/games/%s/orders/draft" % game_id, {"round": round_no, "orders": snapshot})
+	_draft_sync_running = false
+	if _draft_sync_pending:
+		_flush_draft_sync()
 
 
 func _send_orders() -> void:

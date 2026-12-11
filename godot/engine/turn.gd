@@ -325,8 +325,27 @@ static func resolve_round(prev: Dictionary, orders: Dictionary, frames = null) -
 						if a.p.id != b.p.id and Diplomacy.hostile(s, a.p.id, b.p.id):
 							all_allied = false
 				if all_allied:
+					# Allied armies may stack on the same destination. Stable unit order
+					# mirrors src/game/turn.ts for deterministic cross-engine replays.
 					for intent in group:
-						_fail_unit(ev, intent.p, "Müttəfiq vahidlər eyni xanaya hərəkət edə bilməz", intent.unit.id)
+						if intent.has("ship"):
+							var cargo: Array = intent.ship.get("cargo", [])
+							for ci in range(cargo.size() - 1, -1, -1):
+								if cargo[ci].id == intent.unit.id:
+									cargo.remove_at(ci)
+							if cargo.is_empty():
+								intent.ship.erase("cargo")
+							intent.unit.x = intent.to[0]
+							intent.unit.y = intent.to[1]
+							intent.unit.startX = intent.unit.x
+							intent.unit.startY = intent.unit.y
+							intent.unit.moved = true
+							intent.unit.attacked = true
+							s.units[intent.unit.id] = intent.unit
+							ev.append({"kind": "disembark", "playerId": intent.p.id, "unitId": intent.unit.id, "shipId": intent.ship.id, "x": intent.unit.x, "y": intent.unit.y})
+						else:
+							_move_unit(s, intent.p, intent.unit, intent.to[0], intent.to[1], ev)
+					snap.call()
 					continue
 				var first: Dictionary = group[0]
 				var opponent = null

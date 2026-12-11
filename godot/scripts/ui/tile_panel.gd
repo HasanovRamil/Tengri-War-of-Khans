@@ -222,6 +222,24 @@ static func _unit(g, box: VBoxContainer, u: Dictionary) -> void:
 		sl.autowrap_mode = TextServer.AUTOWRAP_OFF
 		sh.add_child(sl)
 		stats_h.add_child(sh)
+	# Effective values compared with the shared standard unit baseline.
+	var base: Dictionary = Data.units.base.get(String(u.type), {})
+	var compare := RichTextLabel.new()
+	compare.bbcode_enabled = true
+	compare.fit_content = true
+	compare.scroll_active = false
+	compare.add_theme_font_size_override("normal_font_size", 14)
+	var parts := PackedStringArray()
+	for pair in [["HP", "hp"], ["ATK", "attack"], ["DEF", "defense"], ["HƏR", "move"], ["MƏS", "range"]]:
+		var key: String = pair[1]
+		var baseline := int(base.get(key, st.get(key, 0)))
+		var actual := int(st.get(key, baseline))
+		var delta := actual - baseline
+		var delta_color := "#65d69a" if delta > 0 else ("#ff7777" if delta < 0 else "#aab2bd")
+		var delta_text := "+" + str(delta) if delta > 0 else str(delta)
+		parts.append("%s %d [color=%s](%s)[/color]" % [pair[0], actual, delta_color, delta_text])
+	compare.text = " · ".join(parts)
+	col.add_child(compare)
 	if u.owner == g.ME:
 		var st_lbl := UiKit.label("· " + (I18n.t("yeni hazırlanıb") if u.fresh else (I18n.t("hərəkət edib") if u.moved else I18n.t("hazırdır"))), 15, UiKit.TURQ if not u.moved and not u.fresh else UiKit.DIM)
 		st_lbl.autowrap_mode = TextServer.AUTOWRAP_OFF
