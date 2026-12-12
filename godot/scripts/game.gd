@@ -1312,9 +1312,10 @@ func _hud() -> void:
 	if _wide:
 		_btn_rank.custom_minimum_size = Vector2(60, 46)
 	chips.add_child(_btn_rank)
-	if _wide:
-		# the gear sits in the bar, so nothing but the zoom floats over the map's top right
-		var gear_bar := UiKit.picture_button("gear", _open_menu, Vector2(42, 42))
+	if true:
+		# the gear sits in the bar on every layout, at the very top right
+		var gs := 42 if _wide else 40
+		var gear_bar := UiKit.picture_button("gear", _open_menu, Vector2(gs, gs))
 		gear_bar.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		gear_bar.tooltip_text = I18n.t("Ayarlar")
 		chips.add_child(gear_bar)
@@ -1586,7 +1587,7 @@ func _hud() -> void:
 		logo.custom_minimum_size = Vector2(118, 118)
 		over.add_child(logo)
 		logo.set_anchors_and_offsets_preset(Control.PRESET_TOP_LEFT, Control.PRESET_MODE_MINSIZE, 10)
-	if not wide_layout:
+	if false:
 		var gear := UiKit.picture_button("gear", _open_menu, Vector2(62, 62))
 		over.add_child(gear)
 		gear.set_anchors_and_offsets_preset(Control.PRESET_TOP_RIGHT, Control.PRESET_MODE_MINSIZE, 12)
@@ -1642,16 +1643,11 @@ func _hud() -> void:
 	top.resized.connect(lift)
 	_pop_card.minimum_size_changed.connect(lift)
 	if true:
-		# a small card: at the top right of the map on wide screens, where the zoom buttons were; on a
-		# phone at the top left under the order, so the bottom of the map stays clear
+		# a small card at the top right of the map, so the bottom of the map stays clear
 		_pop_card.custom_minimum_size.x = 140
-		if wide_layout:
-			_pop_card.set_anchors_and_offsets_preset(Control.PRESET_TOP_RIGHT, Control.PRESET_MODE_MINSIZE, 12)
-			_pop_card.grow_horizontal = Control.GROW_DIRECTION_BEGIN
-		else:
-			_pop_card.set_anchors_and_offsets_preset(Control.PRESET_TOP_LEFT, Control.PRESET_MODE_MINSIZE, 10)
-			_pop_card.offset_top = 64
-			_pop_card.grow_horizontal = Control.GROW_DIRECTION_END
+		# phone: at the top right of the map (the gear moved up into the bar), across from the order
+		_pop_card.set_anchors_and_offsets_preset(Control.PRESET_TOP_RIGHT, Control.PRESET_MODE_MINSIZE, 10)
+		_pop_card.grow_horizontal = Control.GROW_DIRECTION_BEGIN
 		_pop_card.grow_vertical = Control.GROW_DIRECTION_END
 		var sb: StyleBoxFlat = _pop_card.get_theme_stylebox("panel").duplicate()
 		sb.content_margin_left = 10
@@ -1677,7 +1673,7 @@ func _hud() -> void:
 	over.add_child(_rank_card)
 	_rank_card.set_anchors_and_offsets_preset(Control.PRESET_TOP_RIGHT, Control.PRESET_MODE_MINSIZE, 12)
 	_rank_card.grow_horizontal = Control.GROW_DIRECTION_BEGIN
-	_rank_card.offset_right = -12 if wide_layout else -84
+	_rank_card.offset_right = -12
 	# under the logo: this round's order ("Sıran")
 	_rail = _glass_card()
 	var rail_sb: StyleBoxFlat = _rail.get_theme_stylebox("panel")
