@@ -1260,6 +1260,9 @@ func _hud() -> void:
 		chips.add_child(_bar_sep())
 		_idle_pill = _idle_chip()
 		chips.add_child(_idle_pill)
+		# villagers, soldiers and ships against their room; a click goes to the next of them
+		for spec in [["villager", "l_villager", next_free_workplace], ["swords", "l_swords", func(): _next_of(false)], ["ship", "l_ship", func(): _next_of(true)]]:
+			chips.add_child(_count_chip(spec[0], spec[1], spec[2]))
 		# the counts of villagers, soldiers and ships sit in a small card at the map's top right
 		var push := Control.new()
 		push.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -1619,7 +1622,7 @@ func _hud() -> void:
 	zoom.set_anchors_and_offsets_preset(Control.PRESET_TOP_RIGHT, Control.PRESET_MODE_MINSIZE, 12)
 	zoom.grow_horizontal = Control.GROW_DIRECTION_BEGIN
 	# wide screens: the mouse wheel zooms and the centre button sits beside the mini map
-	zoom.visible = not wide_layout
+	zoom.visible = false
 	zoom.offset_top = 12 if wide_layout else 12 + 62 + 12
 	zoom.offset_bottom = zoom.offset_top + zoom.get_combined_minimum_size().y
 	# at the bottom right just above the dock: villagers (with how many stand idle), soldiers and
@@ -1860,6 +1863,46 @@ func _brand() -> Control:
 	w.autowrap_mode = TextServer.AUTOWRAP_OFF
 	v.add_child(w)
 	return h
+
+
+## Wide screens: a count in the top bar ("3/3" villagers, soldiers or ships), its picture, its words
+## in the tip; a click goes to the next of them
+func _count_chip(key: String, art: String, cb: Callable) -> PanelContainer:
+	var pill := PanelContainer.new()
+	var pb := UiKit.box(Color("0b1830"), 16, Color(UiKit.GOLD, 0.45))
+	pb.set_border_width_all(1)
+	pb.content_margin_left = 6
+	pb.content_margin_right = 10
+	pb.content_margin_top = 3
+	pb.content_margin_bottom = 3
+	pill.add_theme_stylebox_override("panel", pb)
+	pill.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	pill.mouse_filter = Control.MOUSE_FILTER_STOP
+	pill.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	pill.gui_input.connect(func(e: InputEvent):
+		if e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT:
+			UiKit._click()
+			cb.call())
+	var h := HBoxContainer.new()
+	h.add_theme_constant_override("separation", 4)
+	h.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	pill.add_child(h)
+	var pic := _art_rect(art, 26) if UiKit.art(art) != null else _icon_rect(key, 22)
+	pic.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	h.add_child(pic)
+	var t := RichTextLabel.new()
+	t.bbcode_enabled = true
+	t.fit_content = true
+	t.scroll_active = false
+	t.autowrap_mode = TextServer.AUTOWRAP_OFF
+	t.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	t.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	t.add_theme_font_override("normal_font", UiKit.font("Commissioner_700Bold"))
+	t.add_theme_font_size_override("normal_font_size", 17)
+	t.add_theme_color_override("default_color", UiKit.TEXT)
+	h.add_child(t)
+	_pop_labels[key] = [pill, t]
+	return pill
 
 
 ## Wide screens: "Boş işçi: 2" in the top bar; a click goes to the next building with no villager
@@ -2537,7 +2580,8 @@ func _refresh_cards() -> void:
 		if t.get("owner") == ME and b != null and b.type == "port":
 			ports += 1
 	if not _pop_labels.is_empty():
-		var fs := ("[color=#a3a8c6][font_size=12] · [/font_size][/color][color=#e9b949][font_size=12]" + I18n.t("{n} boş", {"n": free}) + "[/font_size][/color]") if free > 0 else ""
+		# the idle ones have their own pill beside it on wide screens
+		var fs := ("[color=#a3a8c6][font_size=12] · [/font_size][/color][color=#e9b949][font_size=12]" + I18n.t("{n} boş", {"n": free}) + "[/font_size][/color]") if free > 0 and not _wide else ""
 		_pop_labels.villager[1].text = "%d[color=#a3a8c6][font_size=12]/%d[/font_size][/color]%s" % [vil, cap, fs]
 		_pop_labels.villager[0].tooltip_text = I18n.t("Kəndlilər: {w} işləyir · {f} boş", {"w": vil - free, "f": free})
 		_pop_labels.swords[1].text = "%d[color=#a3a8c6][font_size=12]/%d[/font_size][/color]" % [army, acap]
@@ -2545,6 +2589,8 @@ func _refresh_cards() -> void:
 		_pop_labels.ship[1].text = "%d[color=#a3a8c6][font_size=12]/%d[/font_size][/color]" % [ships, scap]
 		_pop_labels.ship[0].tooltip_text = I18n.t("Gəmilər: {n} / {c}", {"n": ships, "c": scap})
 	UiKit.clear(_pop_card)
+	# wide screens: the counts are in the top bar, the map's corner stays clear
+	_pop_card.visible = not _wide
 	var v := VBoxContainer.new()
 	v.add_theme_constant_override("separation", 4)
 	v.mouse_filter = Control.MOUSE_FILTER_IGNORE
