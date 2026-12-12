@@ -241,7 +241,12 @@ static func build(g, c: Vector2i) -> Control:
 	if g.spied(c):
 		sub.add_child(_note(I18n.t("Bunu casusların vasitəsilə görürsən."), 17, Color("c9a8e0"), sub != box))
 	var owner = t.get("owner")
-	if city != null and city.get("owner") == null:
+	if city != null and city.get("owner") == null and box.name == "Side":
+		# wide: a short tag by the name; how to take the village gets its own row under it
+		var tag := _note(I18n.t("Neytral kənd"), 18, UiKit.DIM, true)
+		sub.add_child(tag)
+		_capture_row(g, s, box, city, unit_here)
+	elif city != null and city.get("owner") == null:
 		sub.add_child(_note(I18n.t("Neytral kənd – bir tur orada dayanıb tut"), 18, UiKit.DIM, sub != box))
 	elif owner != null and not (city != null and city.get("owner") == g.ME) and owner != g.ME:
 		var op: Dictionary = Rules.player(s, owner)
@@ -282,6 +287,27 @@ static func build(g, c: Vector2i) -> Control:
 				ch.tooltip_text = ch.text
 				ch.mouse_filter = Control.MOUSE_FILTER_PASS
 	return outer
+
+
+## Wide screens, a neutral village: one clear row on how to take it. With my soldier standing
+## there: the "Kəndi tut" button, or how long is left; with none: what to do.
+static func _capture_row(g, s: Dictionary, box: Control, city: Dictionary, unit_here) -> void:
+	var row := HBoxContainer.new()
+	row.name = "CaptureRow"
+	row.add_theme_constant_override("separation", 10)
+	box.add_child(row)
+	var mine = unit_here if unit_here != null and unit_here.owner == g.ME and not Rules.is_naval(unit_here.type) else null
+	if mine != null and mine.startX == mine.x and mine.startY == mine.y and not mine.fresh and not mine.attacked:
+		row.add_child(_action_btn("castle", I18n.t("Kəndi tut"), {}, func(): g.order({"kind": "capture", "unitId": mine.id}), "main"))
+		return
+	var ic := _icon("castle", 26)
+	ic.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	row.add_child(ic)
+	var txt := I18n.t("Kəndi tutmaq üçün bir tur orada qalmaq lazımdır") if mine != null else I18n.t("Əsgərin bir tur burada dayansa, kənd sənin olar")
+	var l := UiKit.label(txt, 17, UiKit.GOLD if mine != null else UiKit.TEXT)
+	l.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	l.autowrap_mode = TextServer.AUTOWRAP_OFF
+	row.add_child(l)
 
 
 ## a short note under (or, on a wide screen, beside) the tile's name
@@ -411,7 +437,7 @@ static func _unit(g, box: VBoxContainer, u: Dictionary) -> void:
 	var flow := _flow(box)
 	var here: Dictionary = Rules.tile_at(s, u.x, u.y)
 	var city = Rules.city_at(s, u.x, u.y)
-	if city != null and city.get("owner") != g.ME and not Rules.is_naval(u.type) and Diplomacy.hostile(s, g.ME, city.get("owner")):
+	if city != null and city.get("owner") != g.ME and not Rules.is_naval(u.type) and Diplomacy.hostile(s, g.ME, city.get("owner")) and not (narrow and city.get("owner") == null):
 		var stayed: bool = u.startX == u.x and u.startY == u.y and not u.fresh
 		if stayed and not u.attacked:
 			flow.add_child(_action_btn("castle", I18n.t("Tut"), {}, func(): g.order({"kind": "capture", "unitId": u.id}), "main"))
