@@ -239,14 +239,10 @@ pack_akkoyunlu_all,"Aq Qoyunlu: all rulers",3.38,world
 pack_akkoyunlu_all_high,"Aq Qoyunlu: all rulers",5.06,high
 pack_akkoyunlu_23,"Aq Qoyunlu: rulers 2 and 3",2.63,world
 pack_akkoyunlu_23_high,"Aq Qoyunlu: rulers 2 and 3",3.94,high
-king_karakoyunlu_1,"Qara Qoyunlu: Iskander Beg",1.00,world
-king_karakoyunlu_1_high,"Qara Qoyunlu: Iskander Beg",1.50,high
 king_karakoyunlu_2,"Qara Qoyunlu: Qara Yusuf",1.50,world
 king_karakoyunlu_2_high,"Qara Qoyunlu: Qara Yusuf",2.25,high
 king_karakoyunlu_3,"Qara Qoyunlu: Jahan Shah",2.00,world
 king_karakoyunlu_3_high,"Qara Qoyunlu: Jahan Shah",3.00,high
-pack_karakoyunlu_all,"Qara Qoyunlu: all rulers",3.38,world
-pack_karakoyunlu_all_high,"Qara Qoyunlu: all rulers",5.06,high
 pack_karakoyunlu_23,"Qara Qoyunlu: rulers 2 and 3",2.63,world
 pack_karakoyunlu_23_high,"Qara Qoyunlu: rulers 2 and 3",3.94,high
 king_afshar_1,"Afsharids: Adil Shah",1.00,world
@@ -259,14 +255,10 @@ pack_afshar_all,"Afsharids: all rulers",3.38,world
 pack_afshar_all_high,"Afsharids: all rulers",5.06,high
 pack_afshar_23,"Afsharids: rulers 2 and 3",2.63,world
 pack_afshar_23_high,"Afsharids: rulers 2 and 3",3.94,high
-king_ghaznavid_1,"Ghaznavids: Mas'ud I",1.00,world
-king_ghaznavid_1_high,"Ghaznavids: Mas'ud I",1.50,high
 king_ghaznavid_2,"Ghaznavids: Sabuktigin",1.50,world
 king_ghaznavid_2_high,"Ghaznavids: Sabuktigin",2.25,high
 king_ghaznavid_3,"Ghaznavids: Mahmud of Ghazni",2.00,world
 king_ghaznavid_3_high,"Ghaznavids: Mahmud of Ghazni",3.00,high
-pack_ghaznavid_all,"Ghaznavids: all rulers",3.38,world
-pack_ghaznavid_all_high,"Ghaznavids: all rulers",5.06,high
 pack_ghaznavid_23,"Ghaznavids: rulers 2 and 3",2.63,world
 pack_ghaznavid_23_high,"Ghaznavids: rulers 2 and 3",3.94,high
 king_khazar_2,"Khazars: Khagan Bulan",1.50,world
@@ -275,14 +267,10 @@ king_khazar_3,"Khazars: Barjik",2.00,world
 king_khazar_3_high,"Khazars: Barjik",3.00,high
 pack_khazar_23,"Khazars: rulers 2 and 3",2.63,world
 pack_khazar_23_high,"Khazars: rulers 2 and 3",3.94,high
-king_uyghur_1,"Uyghurs: Qutlugh Bilge Kul Qaghan",1.00,world
-king_uyghur_1_high,"Uyghurs: Qutlugh Bilge Kul Qaghan",1.50,high
 king_uyghur_2,"Uyghurs: Bayanchur",1.50,world
 king_uyghur_2_high,"Uyghurs: Bayanchur",2.25,high
 king_uyghur_3,"Uyghurs: Bogu Qaghan",2.00,world
 king_uyghur_3_high,"Uyghurs: Bogu Qaghan",3.00,high
-pack_uyghur_all,"Uyghurs: all rulers",3.38,world
-pack_uyghur_all_high,"Uyghurs: all rulers",5.06,high
 pack_uyghur_23,"Uyghurs: rulers 2 and 3",2.63,world
 pack_uyghur_23_high,"Uyghurs: rulers 2 and 3",3.94,high
 king_karakhanid_2,"Karakhanids: Tamghach Bughra Khan",1.50,world
@@ -317,14 +305,10 @@ pack_hephthalite_all,"White Huns: all rulers",3.38,world
 pack_hephthalite_all_high,"White Huns: all rulers",5.06,high
 pack_hephthalite_23,"White Huns: rulers 2 and 3",2.63,world
 pack_hephthalite_23_high,"White Huns: rulers 2 and 3",3.94,high
-king_eldiguzid_1,"Eldiguzids: Qizil Arslan",1.00,world
-king_eldiguzid_1_high,"Eldiguzids: Qizil Arslan",1.50,high
 king_eldiguzid_2,"Eldiguzids: Shams al-Din Eldiguz",1.50,world
 king_eldiguzid_2_high,"Eldiguzids: Shams al-Din Eldiguz",2.25,high
 king_eldiguzid_3,"Eldiguzids: Muhammad Jahan Pahlavan",2.00,world
 king_eldiguzid_3_high,"Eldiguzids: Muhammad Jahan Pahlavan",3.00,high
-pack_eldiguzid_all,"Eldiguzids: all rulers",3.38,world
-pack_eldiguzid_all_high,"Eldiguzids: all rulers",5.06,high
 pack_eldiguzid_23,"Eldiguzids: rulers 2 and 3",2.63,world
 pack_eldiguzid_23_high,"Eldiguzids: rulers 2 and 3",3.94,high
 king_egypt_1,"Egypt: Khufu",1.00,world
@@ -357,14 +341,10 @@ pack_hungary_all,"Hungary: all rulers",3.38,world
 pack_hungary_all_high,"Hungary: all rulers",5.06,high
 pack_hungary_23,"Hungary: rulers 2 and 3",2.63,world
 pack_hungary_23_high,"Hungary: rulers 2 and 3",3.94,high
-king_ayyubid_1,"Ayyubids: al-Kamil",1.00,world
-king_ayyubid_1_high,"Ayyubids: al-Kamil",1.50,high
 king_ayyubid_2,"Ayyubids: al-Adil",1.50,world
 king_ayyubid_2_high,"Ayyubids: al-Adil",2.25,high
 king_ayyubid_3,"Ayyubids: Saladin",2.00,world
 king_ayyubid_3_high,"Ayyubids: Saladin",3.00,high
-pack_ayyubid_all,"Ayyubids: all rulers",3.38,world
-pack_ayyubid_all_high,"Ayyubids: all rulers",5.06,high
 pack_ayyubid_23,"Ayyubids: rulers 2 and 3",2.63,world
 pack_ayyubid_23_high,"Ayyubids: rulers 2 and 3",3.94,high
 king_byzantium_1,"Byzantium: Heraclius",1.00,world
@@ -387,24 +367,16 @@ pack_sassanid_all,"Sasanians: all rulers",3.38,world
 pack_sassanid_all_high,"Sasanians: all rulers",5.06,high
 pack_sassanid_23,"Sasanians: rulers 2 and 3",2.63,world
 pack_sassanid_23_high,"Sasanians: rulers 2 and 3",3.94,high
-king_babylon_1,"Babylon: Nabopolassar",1.00,world
-king_babylon_1_high,"Babylon: Nabopolassar",1.50,high
 king_babylon_2,"Babylon: Hammurabi",1.50,world
 king_babylon_2_high,"Babylon: Hammurabi",2.25,high
 king_babylon_3,"Babylon: Nebuchadnezzar II",2.00,world
 king_babylon_3_high,"Babylon: Nebuchadnezzar II",3.00,high
-pack_babylon_all,"Babylon: all rulers",3.38,world
-pack_babylon_all_high,"Babylon: all rulers",5.06,high
 pack_babylon_23,"Babylon: rulers 2 and 3",2.63,world
 pack_babylon_23_high,"Babylon: rulers 2 and 3",3.94,high
-king_assyria_1,"Assyria: Sargon II",1.00,world
-king_assyria_1_high,"Assyria: Sargon II",1.50,high
 king_assyria_2,"Assyria: Tiglath-Pileser III",1.50,world
 king_assyria_2_high,"Assyria: Tiglath-Pileser III",2.25,high
 king_assyria_3,"Assyria: Ashurbanipal",2.00,world
 king_assyria_3_high,"Assyria: Ashurbanipal",3.00,high
-pack_assyria_all,"Assyria: all rulers",3.38,world
-pack_assyria_all_high,"Assyria: all rulers",5.06,high
 pack_assyria_23,"Assyria: rulers 2 and 3",2.63,world
 pack_assyria_23_high,"Assyria: rulers 2 and 3",3.94,high
 king_hittite_1,"Hittites: Mursili I",1.00,world
@@ -473,14 +445,10 @@ king_zulu_3,"Zulu: Shaka Zulu",2.00,world
 king_zulu_3_high,"Zulu: Shaka Zulu",3.00,high
 pack_zulu_23,"Zulu: rulers 2 and 3",2.63,world
 pack_zulu_23_high,"Zulu: rulers 2 and 3",3.94,high
-king_mali_1,"Mali: Mansa Suleyman",1.00,world
-king_mali_1_high,"Mali: Mansa Suleyman",1.50,high
 king_mali_2,"Mali: Sundiata Keita",1.50,world
 king_mali_2_high,"Mali: Sundiata Keita",2.25,high
 king_mali_3,"Mali: Mansa Musa",2.00,world
 king_mali_3_high,"Mali: Mansa Musa",3.00,high
-pack_mali_all,"Mali: all rulers",3.38,world
-pack_mali_all_high,"Mali: all rulers",5.06,high
 pack_mali_23,"Mali: rulers 2 and 3",2.63,world
 pack_mali_23_high,"Mali: rulers 2 and 3",3.94,high
 king_inca_2,"Inca: Pachacuti",1.50,world

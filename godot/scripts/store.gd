@@ -2,7 +2,7 @@ extends Node
 ## Autoload "Store": which ruler levels this player owns, Google Play purchases and usage counters.
 ## The same rules as src/game/store.ts (the server):
 ##   king_<civ>_<1|2|3>, pack_<civ>_all (all three, 25% off), pack_<civ>_23 (levels 2+3, 25% off)
-##   a level can be bought only after the one below it; 6 states have level 1 free (shared/store.json)
+##   a level can be bought only after the one below it; 14 states have level 1 free (shared/store.json)
 ## Owned levels come from three places, kept together in user://store.cfg:
 ##   Google Play purchases on this phone · the account on the server (purchases, admin gifts) · premium.
 ## Google Play needs the "GodotGooglePlayBilling" plugin (Godot AssetLib) on Android; elsewhere buying is off.
