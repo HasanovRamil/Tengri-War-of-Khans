@@ -45,6 +45,69 @@ func _ready() -> void:
 		_fail("store did not adapt to narrow phone size")
 		return
 	await _shot("phone")
+
+	# A state whose three rulers are all yours leaves the store; one partly owned stays.
+	var saved_owned: Array = Store.owned.duplicate()
+	var saved_premium: bool = Store.premium
+	Store.premium = false
+	Store.owned = ["rome:1", "rome:2", "rome:3", "ottoman:1"]
+	store._build()
+	await _frames(4)
+	var left: Array = store._filtered_civs()
+	if left.has("rome") or not left.has("ottoman") or not left.has("mamluk"):
+		_fail("the store must hide only states whose three rulers are all owned")
+		return
+	if not _check_grid(store, 2):
+		return
+
+	# The state pick lists only owned states (free ones + bought), with the way to the store below.
+	for wide in [false, true]:
+		get_window().size = Vector2i(1280, 800) if wide else Vector2i(390, 844)
+		await _frames(6)
+		Setup.mode = "ai"
+		App.go("setup")
+		await _frames(10)
+		var st = get_tree().current_scene
+		st.step = 1
+		st._build()
+		await _frames(8)
+		var mine: Array = Setup.owned_civs()
+		var expected: Array = (Store.data.freeLevel1 as Array) + ["rome", "ottoman"]
+		if mine.size() != expected.size() or not mine.all(func(c): return expected.has(c)):
+			_fail("owned states %s, expected %s" % [mine, expected])
+			return
+		var cards := 0
+		for g in st.find_children("*", "GridContainer", true, false):
+			cards += g.get_child_count()
+		if cards != mine.size():
+			_fail("state pick shows %d cards, owns %d" % [cards, mine.size()])
+			return
+		var btn := st.find_child("StoreButton", true, false) as Button
+		if btn == null:
+			_fail("the state pick has no way to the store")
+			return
+		await _shot("setup_" + ("desktop" if wide else "phone"))
+		var psc := st.find_child("PageScroll", true, false) as ScrollContainer
+		if psc != null:
+			psc.scroll_vertical = 100000
+			await _frames(4)
+			await _shot("setup_" + ("desktop" if wide else "phone") + "_bottom")
+		if wide:
+			# the store and back: the page comes back where it was
+			st.sel = "rome"
+			btn.pressed.emit()
+			await _frames(10)
+			if not get_tree().current_scene is StoreScreen:
+				_fail("the store button did not open the store")
+				return
+			get_tree().current_scene._back()
+			await _frames(10)
+			st = get_tree().current_scene
+			if not st is Setup or st.step != 1 or st.sel != "rome":
+				_fail("coming back from the store must return to the state pick")
+				return
+	Store.owned = saved_owned
+	Store.premium = saved_premium
 	print("STORE_SMOKE_OK")
 	get_tree().quit()
 

@@ -9,6 +9,9 @@ extends Control
 static var mode := "ai" ## ai, hotseat, create, join; in a waiting room: seat (my state/ruler), room (host: settings)
 static var join_code := ""
 static var room := {} ## the waiting room (Lobby's game summary) for the seat / room modes
+## what the page held when the player went to the store from it; put back on return (same mode / code)
+static var _resume := {}
+const RESUME_KEYS := ["step", "size_id", "map_type", "win_mode", "score_limit", "difficulty", "rivals", "sel", "picked", "ruler_pick", "humans", "team_size", "dip_mode", "turn_seconds", "visibility"]
 
 const SHOWN_UNITS := ["warrior", "spearman", "archer", "rider", "horseArcher", "catapult", "boat", "ship", "bigShip"]
 const BRANCH_LIST := ["economy", "riding", "forest", "mining", "navy", "state"]
@@ -48,6 +51,13 @@ func _ready() -> void:
 		step = 1
 	if mode == "seat" or mode == "room":
 		_load_room()
+	_restore_resume()
+	# only owned states are listed: start on one of them
+	var mine := owned_civs()
+	if not mine.is_empty() and not mine.has(sel) and mode != "seat":
+		sel = String(mine[0])
+	if mode == "hotseat":
+		picked = picked.filter(func(c): return mine.has(c))
 	# a purchase (or the account's gifts) arriving redraws the rulers; store messages show under them
 	Store.changed.connect(_on_store_changed)
 	Store.message.connect(_on_store_message)
@@ -111,6 +121,35 @@ func _load_room() -> void:
 			if x.get("ruler") != null:
 				ruler_pick[sel] = int(x.ruler)
 	step = 1 if mode == "seat" else 0
+
+
+## The states this player can sit with: any of its three rulers owned (the free ones, purchases,
+## gifts; premium owns all). The pick screen lists only these; the rest are in the store.
+static func owned_civs() -> Array:
+	return Data.civ_ids.filter(func(c): return Store.best_ruler(String(c)) >= 0)
+
+
+func _restore_resume() -> void:
+	if _resume.is_empty():
+		return
+	var saved := _resume
+	_resume = {}
+	if saved.get("mode") != mode or saved.get("join_code") != join_code:
+		return
+	for k in RESUME_KEYS:
+		if saved.has(k):
+			set(k, saved[k])
+
+
+## "More rulers in the store": remember this page, open the store, come back here
+func _open_store() -> void:
+	var saved := {"mode": mode, "join_code": join_code}
+	for k in RESUME_KEYS:
+		var v = get(k)
+		saved[k] = v.duplicate(true) if (v is Array or v is Dictionary) else v
+	_resume = saved
+	StoreScreen.return_to_scene = "setup"
+	App.go("store")
 
 
 func _max_ai() -> int:
@@ -323,17 +362,23 @@ func _states() -> void:
 	_section(I18n.t("Oyunçuların dövlətlərinə ardıcıllıqla toxun") if mode == "hotseat" else I18n.t("Dövlətini seç"))
 	var vp := get_viewport().get_visible_rect().size
 	var cols := (8 if UiKit.is_wide(self) else 5) if vp.x > vp.y else 4
+	# only the states this player owns; the others are bought in the store (the line below)
+	var owned_ids := owned_civs()
 	for group in [["turk", I18n.t("Türk xaqanlıqları")], ["world", I18n.t("Dünya imperiyaları")]]:
+		var ids: Array = owned_ids.filter(func(c): return Data.civs[c].group == group[0])
+		if ids.is_empty():
+			continue
 		_body.add_child(UiKit.label(group[1], 20, UiKit.DIM, true))
 		var grid := GridContainer.new()
 		grid.columns = cols
 		grid.add_theme_constant_override("h_separation", 8)
 		grid.add_theme_constant_override("v_separation", 8)
 		grid.mouse_filter = Control.MOUSE_FILTER_PASS
-		for id in Data.civ_ids:
-			if Data.civs[id].group == group[0]:
-				grid.add_child(_card(id))
+		for id in ids:
+			grid.add_child(_card(id))
 		_body.add_child(grid)
+	if owned_ids.size() < Data.civ_ids.size():
+		_body.add_child(_store_line(Data.civ_ids.size() - owned_ids.size()))
 	# the rulers of the last tapped state
 	var civ: Dictionary = Data.civs[sel]
 	var box := PanelContainer.new()
@@ -433,6 +478,32 @@ func _states() -> void:
 	_bottom.add_child(UiKit.button(text, _start, "main", ok))
 
 
+## Under the states: how many more are in the store, and the way there
+func _store_line(more: int) -> Control:
+	var panel := PanelContainer.new()
+	panel.name = "StoreLine"
+	panel.add_theme_stylebox_override("panel", UiKit.box(Color(UiKit.GOLD, 0.08), 14, Color(UiKit.GOLD, 0.45)))
+	var row := HFlowContainer.new()
+	row.add_theme_constant_override("h_separation", 10)
+	row.add_theme_constant_override("v_separation", 6)
+	row.mouse_filter = Control.MOUSE_FILTER_PASS
+	panel.add_child(row)
+	var l := UiKit.label(I18n.t("Daha {n} krallıq mağazadadır", {"n": more}), 17, UiKit.DIM)
+	l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	l.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	l.custom_minimum_size.x = 200
+	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	row.add_child(l)
+	var b := UiKit.button("🛒 " + I18n.t("Əlavə krallar üçün mağazaya keç"), _open_store, "second")
+	b.name = "StoreButton"
+	b.custom_minimum_size = Vector2(0, 50)
+	b.add_theme_font_size_override("font_size", 17)
+	b.mouse_filter = Control.MOUSE_FILTER_PASS
+	b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	row.add_child(b)
+	return panel
+
+
 func _card(id: String) -> Control:
 	var c: Dictionary = Data.civs[id]
 	var order := picked.find(id)
@@ -441,7 +512,7 @@ func _card(id: String) -> Control:
 	b.focus_mode = Control.FOCUS_NONE
 	# MOUSE_FILTER_PASS lets finger drags scroll the ScrollContainer smoothly on phones!
 	b.mouse_filter = Control.MOUSE_FILTER_PASS
-	b.custom_minimum_size = Vector2(0, 146)
+	b.custom_minimum_size = Vector2(0, 118)
 	b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	var sb := UiKit.box(UiKit.PANEL2 if on else UiKit.PANEL, 16)
 	if on:
@@ -454,7 +525,7 @@ func _card(id: String) -> Control:
 	v.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	v.alignment = BoxContainer.ALIGNMENT_CENTER
 	b.add_child(v)
-	var f := Home._flag(id, 76)
+	var f := Home._flag(id, 62)
 	f.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	f.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	v.add_child(f)
