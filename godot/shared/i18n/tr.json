@@ -1104,7 +1104,20 @@
     "Gəmilər: {n} / {c}": "Gemiler: {n} / {c}",
     "Əsgərlərin canı, qiyməti və özəllikləri": "Askerlerin canı, fiyatı ve özellikleri",
     "Qiymət": "Fiyat",
-    "Mühafizəçi şəhərin öz torpağında çıxır: əvvəlcə oradakı əsgəri çək": "Muhafız şehrin kendi karesinde çıkar: önce oradaki askeri çek"
+    "Mühafizəçi şəhərin öz torpağında çıxır: əvvəlcə oradakı əsgəri çək": "Muhafız şehrin kendi karesinde çıkar: önce oradaki askeri çek",
+    "İndi": "Şimdi",
+    "Boş kəndlilər: binaya göndər": "Boştaki köylüler: bir binaya gönder",
+    "Əsas ordu": "Temel ordu",
+    "Bina": "Bina",
+    "Boş işçi": "Boştaki işçi",
+    "Kənd": "Köy",
+    "kəndli ilə": "köylüyle",
+    "Elit ordu": "Seçkin ordu",
+    "Şəhər": "Şehir",
+    "Torpaq": "Toprak",
+    "Qoşun": "Ordu",
+    "Ağır ordu, +1 əsgər yeri": "Ağır ordu, +1 asker yeri",
+    "Komandan": "Komutan"
   },
   "data": {
     "civs": {

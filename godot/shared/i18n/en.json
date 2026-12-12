@@ -1104,7 +1104,20 @@
     "Gəmilər: {n} / {c}": "Ships: {n} / {c}",
     "Əsgərlərin canı, qiyməti və özəllikləri": "Soldiers' health, price and traits",
     "Qiymət": "Price",
-    "Mühafizəçi şəhərin öz torpağında çıxır: əvvəlcə oradakı əsgəri çək": "The guard appears on the city tile: move the soldier off it first"
+    "Mühafizəçi şəhərin öz torpağında çıxır: əvvəlcə oradakı əsgəri çək": "The guard appears on the city tile: move the soldier off it first",
+    "İndi": "Now",
+    "Boş kəndlilər: binaya göndər": "Idle villagers: send them to a building",
+    "Əsas ordu": "Basic army",
+    "Bina": "Building",
+    "Boş işçi": "Idle workers",
+    "Kənd": "Village",
+    "kəndli ilə": "with a villager",
+    "Elit ordu": "Elite army",
+    "Şəhər": "City",
+    "Torpaq": "Land",
+    "Qoşun": "Army",
+    "Ağır ordu, +1 əsgər yeri": "Heavy army, +1 soldier slot",
+    "Komandan": "Commander"
   },
   "data": {
     "civs": {

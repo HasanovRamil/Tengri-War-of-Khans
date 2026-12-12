@@ -116,8 +116,18 @@ func _ready() -> void:
 			me.resources[k] = 200
 		g._refresh()
 		await _frames(10)
+		# the types come a page at a time: count them all with ">"
 		var tiles: int = g._unit_bar.find_children("*", "Button", true, false).size()
-		print("soldier types on the band in the late game: ", tiles)
+		var pages := 1
+		while g._army_next.visible and not g._army_next.disabled and pages < 10:
+			g._army_next.pressed.emit()
+			await _frames(3)
+			tiles += g._unit_bar.find_children("*", "Button", true, false).size()
+			pages += 1
+		while g._army_page > 0:
+			g._army_prev.pressed.emit()
+		await _frames(3)
+		print("soldier types on the band in the late game: ", tiles, " on ", pages, " pages")
 		if tiles < 6:
 			_die("HUD_FAILED: only %d soldier types in the late game" % tiles)
 			return
@@ -145,6 +155,22 @@ func _ready() -> void:
 			g.select_tile(Vector2i(field.x, field.y))
 			await _frames(15)
 			await _shot("9_unit_on_field")
+			# a field with no one on it: no soldier parts, only what it gives now and at the next level
+			mine.x = cap.x
+			mine.y = cap.y
+			var farm = null
+			for t in g.plan.tiles:
+				if t.get("ownerCity") == cap.id and t.get("building") == null and not t.get("cityId") and Rules.is_land(t) and Rules.unit_at(g.plan, t.x, t.y) == null:
+					farm = t
+					break
+			if farm != null:
+				farm.building = {"type": "farm", "growIn": 0, "worked": true, "level": 1}
+				g.select_tile(Vector2i(farm.x, farm.y))
+				await _frames(15)
+				if g._army_mod.visible:
+					_die("HUD_FAILED: the soldier types stayed in the band for a field")
+					return
+				await _shot("10_field")
 	get_tree().quit()
 
 
