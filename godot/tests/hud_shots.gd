@@ -1,7 +1,7 @@
 extends Node
-## The wide-screen reference HUD: villagers in the header, army count in the top-right,
-## recruitable units bottom-left, and diplomacy / research / end-turn bottom-right.
-## Confirms no permanent army-information panel is present, then saves shots:
+## The wide-screen game screen (classic strategy layout): top bar with resources and population,
+## a low bottom band with the soldier types, the selection and the commands. Checks that the capital
+## button moves the camera and that the soldier count / Tab select a soldier, then saves shots:
 ## SHOT_W=1600 SHOT_H=900 xvfb-run -a godot --path godot --rendering-driver opengl3 res://tests/hud_shots.tscn
 var OUT := _tmp_dir("godot_hud")
 var g: Node
@@ -24,106 +24,8 @@ func _ready() -> void:
 		if n.get_script() != null and n.get_script().get_global_name() == "OrderDraw":
 			n.queue_free()
 	await _frames(10)
-	var dock := g.find_child("WideCommandDock", true, false)
-	if dock == null or not dock.is_visible_in_tree():
-		_die("HUD_FAILED: no reference-style wide command dock")
-		return
-	if g._wide_unit_strip == null or not g._wide_unit_strip.is_inside_tree():
-		_die("HUD_FAILED: no wide recruitment strip")
-		return
-	if g._wide_villager_label == null or not g._wide_villager_label.is_inside_tree():
-		_die("HUD_FAILED: villagers are missing from the top bar")
-		return
-	if g._ui.find_child("WideForceStats", true, false) != null or g._ui.find_child("WideStat_swords", true, false) != null:
-		_die("HUD_FAILED: duplicate army-information panel is present")
-		return
-	if not g._pop_card.visible:
-		_die("HUD_FAILED: top-right army count card is hidden")
-		return
-	var old_brand := g._ui.find_child("WideBrandLockup", true, false)
-	var emblem := g._ui.find_child("WideRoundEmblem", true, false) as TextureRect
-	var rail := g._rail
-	if old_brand != null or emblem == null or emblem.custom_minimum_size != Vector2(72, 72) or rail.position.y <= emblem.position.y + 72:
-		_die("HUD_FAILED: round emblem must float above the turn-order pill, without a rectangular brand")
-		return
-	var top_items := g._ui.find_child("IdleWorkersPill", true, false).get_parent()
-	var last_resource := top_items.find_child("ResourcePill_gold", false, false)
-	var resource_spacer := top_items.find_child("ResourceGroupSpacer", false, false)
-	var round_meta := top_items.find_child("RoundMeta", false, false)
-	var idle_pill := top_items.find_child("IdleWorkersPill", false, false)
-	if last_resource == null or resource_spacer == null or round_meta == null or idle_pill == null or idle_pill.get_index() != last_resource.get_index() + 2 or not (top_items.get_child(last_resource.get_index() + 1) is VSeparator) or idle_pill.get_index() >= resource_spacer.get_index() or idle_pill.get_index() >= round_meta.get_index():
-		_die("HUD_FAILED: idle workers must sit immediately after the four resources, before the spacer and round score")
-		return
-	if g._ui.find_child("WideCommanderPanel", true, false) == null or g._ui.find_child("WideCityPanel", true, false) == null:
-		_die("HUD_FAILED: commander / city dashboard modules are missing")
-		return
-	for module_name in ["WideRecruitPanel", "WideCommanderPanel", "WideCityPanel", "WideActionsPanel"]:
-		if g._ui.find_child(module_name, true, false) == null:
-			_die("HUD_FAILED: dashboard module missing: %s" % module_name)
-			return
-	var tasks := g._ui.find_child("TaskList", true, false)
-	if tasks == null or tasks.get_child_count() != 4:
-		_die("HUD_FAILED: task panel must show Bəy, Qoşun and Liman")
-		return
-	var idle_pill_check := g._ui.find_child("IdleWorkersPill", true, false) as Button
-	if idle_pill_check == null:
-		_die("HUD_FAILED: idle-worker pill is missing from the top bar")
-		return
-	if idle_pill_check.custom_minimum_size.y != 32 or idle_pill_check.size_flags_vertical != Control.SIZE_SHRINK_CENTER:
-		_die("HUD_FAILED: idle-worker pill height / vertical alignment is not compact")
-		return
-	for resource_name in ["food", "wood", "stone", "gold"]:
-		var resource_pill := g._ui.find_child("ResourcePill_" + resource_name, true, false) as PanelContainer
-		if resource_pill == null or resource_pill.custom_minimum_size.y != 32 or resource_pill.size_flags_vertical != Control.SIZE_SHRINK_CENTER:
-			_die("HUD_FAILED: resource pill is missing or not 32px high: %s" % resource_name)
-			return
-	var dock_style := (dock as Control).get_theme_stylebox("panel") as StyleBoxFlat
-	if dock.custom_minimum_size.y != 100 or dock_style == null or dock_style.border_width_top != 1:
-		_die("HUD_FAILED: bottom dock dimensions / top border do not match compact spec")
-		return
-	for command in [g._btn_undo, g._btn_tech, g._btn_dip]:
-		if command.custom_minimum_size != Vector2(44, 44) or command.find_child("Text", true, false) != null or command.tooltip_text.is_empty():
-			_die("HUD_FAILED: desktop action buttons must be 44px icon-only controls with tooltips")
-			return
-	if g._btn_end.custom_minimum_size != Vector2(130, 44):
-		_die("HUD_FAILED: end-turn button dimensions are incorrect")
-		return
-	var commander_portrait := g._wide_commander_panel.find_child("CommanderPortrait", true, false) as TextureRect
-	var portrait_frame := commander_portrait.get_parent() as Control if commander_portrait != null else null
-	if not (g._wide_commander_hp is Label) or portrait_frame == null or portrait_frame.custom_minimum_size != Vector2(56, 56):
-		_die("HUD_FAILED: commander needs a compact HP label and 56px portrait")
-		return
-	var recruit_previous := g._ui.find_child("RecruitPrevious", true, false) as Control
-	var recruit_next := g._ui.find_child("RecruitNext", true, false) as Control
-	if recruit_previous == null or recruit_next == null or recruit_previous.visible or recruit_next.visible:
-		_die("HUD_FAILED: recruit scroll arrows should be hidden when no city is selected")
-		return
-	var previous_lang := I18n.lang
-	I18n.lang = "en"
-	if I18n.t("Vəzifələr") != "Objectives" or I18n.t("Boş işçi: {n}", {"n": 2}) != "Idle workers: 2":
-		_die("HUD_FAILED: required HUD labels are missing from the English locale")
-		return
-	I18n.lang = "tr"
-	if I18n.t("Vəzifələr") != "Hedefler" or I18n.t("Komandan / seçili vahid") != "Komutan / seçili birlik":
-		_die("HUD_FAILED: required HUD labels are missing from the Turkish locale")
-		return
-	I18n.lang = "ru"
-	if I18n.t("Vəzifələr") != "Задачи" or I18n.t("Qoşun") != "Войско":
-		_die("HUD_FAILED: required HUD labels are missing from the Russian locale")
-		return
-	I18n.lang = previous_lang
-	for command in [g._btn_undo, g._btn_tech, g._btn_dip, g._btn_end]:
-		if command == null or command.get_parent() == null:
-			_die("HUD_FAILED: a bottom-right command button is missing")
-			return
-	var context_panel := g._ui.find_child("WideContextPanel", true, false) as Control
-	if context_panel == null or context_panel.get_parent() != dock.find_child("WideDockRow", false, false) or g._ui.find_child("WideTransientSelection", true, false) != null:
-		_die("HUD_FAILED: contextual tile panel must be embedded in the bottom dock, not floating over the map")
-		return
-	g.select_tile(Vector2i(-1, -1))
-	await _frames(2)
-	if g._wide_commander_panel.visible or g._wide_city_panel.visible or g._ui.find_child("WideRecruitPanel", true, false).visible or context_panel.visible:
-		_die("HUD_FAILED: empty selection must hide all contextual left/centre panels")
+	if g._unit_bar == null or not g._unit_bar.is_visible_in_tree():
+		_die("HUD_FAILED: no command band on a wide screen")
 		return
 	await _shot("1_start")
 	for r in 9:
@@ -138,34 +40,23 @@ func _ready() -> void:
 	g._center_view()
 	await _frames(20)
 	await _shot("2_overview")
-	# The full-width command dock must remain visible while the map camera moves independently.
+	# "Capital" brings the camera back home after it was moved away
+	g.rig.position += Vector2(900, 400)
 	var before: Vector2 = g.rig.position
-	g.rig.focus_on(g.map.to_px(Vector2i(2, 2)))
+	g._center_view()
 	await _frames(5)
-	if g.rig.position.distance_to(before) < 1.0:
-		_die("HUD_FAILED: map camera did not move independently of the dock")
+	if g.rig.position.distance_to(before) < 10.0:
+		_die("HUD_FAILED: the capital button did not move the camera")
 		return
-	await _shot("3_camera_move")
-	# Tab still selects the next soldier without adding a "Next" button to the dock.
+	# the soldier count (top right) selects a soldier that can still move, and Tab goes on to the next one
 	if g._ready_units().size() > 0:
-		g.next_ready_unit()
+		g._next_of(false)
 		await _frames(10)
 		if g.selected_id == "":
-			_die("HUD_FAILED: keyboard soldier navigation selected no soldier")
+			_die("HUD_FAILED: Next selected no soldier")
 			return
+		await _shot("4_unit")
 		var first: String = g.selected_id
-		var outside_unit: Dictionary = {}
-		for candidate in Rules.units_of(g.plan, "p0"):
-			if Rules.city_at(g.plan, int(candidate.x), int(candidate.y)) == null:
-				outside_unit = candidate
-				break
-		if not outside_unit.is_empty():
-			g.select_tile(Vector2i(int(outside_unit.x), int(outside_unit.y)))
-			await _frames(5)
-			if not g._wide_commander_panel.visible or g._wide_city_panel.visible or g._ui.find_child("WideRecruitPanel", true, false).visible:
-				_die("HUD_FAILED: outside-city unit selection must show the commander module without city or recruit panels")
-				return
-			await _shot("4_unit")
 		var ev := InputEventKey.new()
 		ev.keycode = KEY_TAB
 		ev.pressed = true
@@ -175,25 +66,111 @@ func _ready() -> void:
 			_die("HUD_FAILED: Tab did not move on to the next soldier")
 			return
 	else:
-		print("no soldier can move after 9 rounds: keyboard navigation not checked")
+		print("no soldier can move after 9 rounds: Next not checked")
 	var cap: Dictionary = Rules.cities_of(g.plan, "p0")[0] if Rules.cities_of(g.plan, "p0").size() else {}
 	if not cap.is_empty():
 		g.select_tile(Vector2i(cap.x, cap.y))
 		g.rig.focus_on(g.map.to_px(Vector2i(cap.x, cap.y)))
 		await _frames(20)
-		if not g._ui.find_child("WideRecruitPanel", true, false).visible or not g._wide_city_panel.visible:
-			_die("HUD_FAILED: own city selection must show recruit and city modules")
-			return
 		await _shot("5_city")
-	for tile in g.plan.tiles:
-		if tile.get("owner") == "p0" and not tile.get("cityId") and Rules.unit_at(g.plan, int(tile.x), int(tile.y)) == null:
-			g.select_tile(Vector2i(int(tile.x), int(tile.y)))
-			await _frames(10)
-			if not context_panel.visible or g._ui.find_child("WideRecruitPanel", true, false).visible or g._wide_city_panel.visible or g._wide_commander_panel.visible:
-				_die("HUD_FAILED: empty own land must show only tile information and buildable cards")
-				return
-			await _shot("6_land")
-			break
+		# a level 2 barracks: the soldier types it opens show on the left of the band
+		for t in g.plan.tiles:
+			if t.get("ownerCity") == cap.id and t.get("building") == null and not t.get("cityId") and Rules.is_land(t) and Rules.unit_at(g.plan, t.x, t.y) == null:
+				t.building = {"type": "barracks", "growIn": 0, "worked": false, "level": 2}
+				break
+		var me := Rules.player(g.plan, "p0")
+		for k in me.resources:
+			me.resources[k] = 60
+		g.select_tile(Vector2i(-1, -1))
+		g._refresh()
+		await _frames(10)
+		var kinds := 0
+		for c in g._unit_bar.get_children():
+			if c is Button:
+				kinds += 1
+		if kinds < 2:
+			_die("HUD_FAILED: a barracks opened %d soldier types on the band" % kinds)
+			return
+		await _shot("6_soldier_types")
+		# late game: every research done and the strongest ruler, a level 3 barracks: the types fold
+		# into a grid of small tiles in two rows
+		for t in g.plan.tiles:
+			var bb = t.get("building")
+			if t.get("ownerCity") == cap.id and bb != null and bb.type == "barracks":
+				bb.level = 3
+		# the techs that open this state's own twelve soldiers (nine common ones and three of the ruler)
+		me.ruler = 2
+		var army: Array = ArmyView.units_of(String(me.civId), 2)
+		var opened := []
+		for id in Data.all_techs:
+			var ups: Array = Data.all_techs[id].get("unlocksUnits", [])
+			if ups.size() and ups.all(func(x): return army.has(x)):
+				opened.append(id)
+		me.techs = opened
+		# and a level 3 port, so the three ships join the nine land soldiers
+		for t in g.plan.tiles:
+			if t.get("ownerCity") == cap.id and t.get("building") == null and not t.get("cityId") and Rules.is_land(t) and Rules.unit_at(g.plan, t.x, t.y) == null:
+				t.building = {"type": "port", "growIn": 0, "worked": false, "level": 3}
+				break
+		for k in me.resources:
+			me.resources[k] = 200
+		g._refresh()
+		await _frames(10)
+		# the types come a page at a time: count them all with ">"
+		var tiles: int = g._unit_bar.find_children("*", "Button", true, false).size()
+		var pages := 1
+		while g._army_next.visible and not g._army_next.disabled and pages < 10:
+			g._army_next.pressed.emit()
+			await _frames(3)
+			tiles += g._unit_bar.find_children("*", "Button", true, false).size()
+			pages += 1
+		while g._army_page > 0:
+			g._army_prev.pressed.emit()
+		await _frames(3)
+		print("soldier types on the band in the late game: ", tiles, " on ", pages, " pages")
+		if tiles < 6:
+			_die("HUD_FAILED: only %d soldier types in the late game" % tiles)
+			return
+		await _shot("7_many_soldier_types")
+		# the "?" over the soldiers opens my army with health, prices and traits
+		g.open_screen("soldiers")
+		await _frames(15)
+		await _shot("8_army_help")
+		# a soldier standing on a field: the band splits, the soldier on the left, the field on the right
+		g.close_screen()
+		var field = null
+		for t in g.plan.tiles:
+			var fb = t.get("building")
+			if t.get("ownerCity") == cap.id and fb != null and fb.type == "barracks":
+				field = t
+				break
+		var mine = null
+		for id in g.plan.units:
+			if g.plan.units[id].owner == "p0":
+				mine = g.plan.units[id]
+				break
+		if field != null and mine != null:
+			mine.x = field.x
+			mine.y = field.y
+			g.select_tile(Vector2i(field.x, field.y))
+			await _frames(15)
+			await _shot("9_unit_on_field")
+			# a field with no one on it: no soldier parts, only what it gives now and at the next level
+			mine.x = cap.x
+			mine.y = cap.y
+			var farm = null
+			for t in g.plan.tiles:
+				if t.get("ownerCity") == cap.id and t.get("building") == null and not t.get("cityId") and Rules.is_land(t) and Rules.unit_at(g.plan, t.x, t.y) == null:
+					farm = t
+					break
+			if farm != null:
+				farm.building = {"type": "farm", "growIn": 0, "worked": true, "level": 1}
+				g.select_tile(Vector2i(farm.x, farm.y))
+				await _frames(15)
+				if g._army_mod.visible:
+					_die("HUD_FAILED: the soldier types stayed in the band for a field")
+					return
+				await _shot("10_field")
 	get_tree().quit()
 
 

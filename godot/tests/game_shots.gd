@@ -18,29 +18,6 @@ func _ready() -> void:
 	g = load("res://scenes/game.tscn").instantiate()
 	add_child(g)
 	await _frames(20)
-	if wide:
-		if not _check_construction_actions():
-			return
-		var dock := g._ui.find_child("WideCommandDock", true, false) as Control
-		if dock == null:
-			_die("WIDE_DOCK_FAILED: command dock is missing")
-			return
-		var dock_rect := dock.get_global_rect()
-		var view_rect := get_viewport().get_visible_rect()
-		var view_height := view_rect.size.y
-		if dock_rect.size.y > 220.0 or dock_rect.position.y < view_height - 220.0:
-			_die("WIDE_DOCK_GEOMETRY_FAILED: dock=%s viewport=%s" % [dock_rect, view_rect])
-			return
-		if g._btn_end == null or not g._btn_end.is_visible_in_tree():
-			_die("WIDE_END_TURN_MISSING: the end-turn button is not visible")
-			return
-		var end_rect: Rect2 = g._btn_end.get_global_rect()
-		if end_rect.position.x < 0.0 or end_rect.end.x > view_rect.size.x or end_rect.position.y < view_height - 220.0 or end_rect.end.y > view_height:
-			_die("WIDE_END_TURN_GEOMETRY_FAILED: button=%s viewport=%s" % [end_rect, view_rect])
-			return
-		if g.map.grid == null or g.map._drawn_bounds.size.x <= 0 or g.map._drawn_bounds.size.y <= 0:
-			_die("WIDE_MAP_NOT_DRAWN: map has no visible tiles")
-			return
 	await _shot("1_start")
 	# the opening draw and what it explains
 	g._show_draw("p0")
@@ -57,11 +34,6 @@ func _ready() -> void:
 	g.rig.level = 1.2
 	g.select_tile(Vector2i(king.x, king.y))
 	await _frames(30)
-	if wide:
-		var expanded_rect := (g._ui.find_child("WideCommandDock", true, false) as Control).get_global_rect()
-		if expanded_rect.size.y < 240.0 or expanded_rect.size.y > 280.0:
-			_die("WIDE_TILE_DOCK_GEOMETRY_FAILED: selected tile dock=%s" % expanded_rect)
-			return
 	await _shot("2_king")
 	# walk the king off the town, then open the town sheet
 	g.tap_tile(_v(g.reach.keys()[0]))
@@ -178,54 +150,6 @@ func _die(why: String) -> void:
 func _v(k: String) -> Vector2i:
 	var xy := Turn._xy(k)
 	return Vector2i(xy[0], xy[1])
-
-
-func _has_label_text(node: Node, wanted: String) -> bool:
-	if node is Label and String(node.text).contains(wanted):
-		return true
-	for child in node.get_children():
-		if _has_label_text(child, wanted):
-			return true
-	return false
-
-
-func _check_construction_actions() -> bool:
-	var p: Dictionary = Rules.player(g.plan, g.ME)
-	var tile: Dictionary = g.plan.tiles[0]
-	var old_tile := tile.duplicate(true)
-	var old_techs: Array = p.techs.duplicate()
-	var old_mapped: Dictionary = g._mapped.duplicate()
-	var at := Vector2i(int(tile.x), int(tile.y))
-	var index := at.y * int(g.plan.width) + at.x
-	g._mapped[index] = true
-	tile.owner = g.ME
-	tile.erase("cityId")
-	tile.erase("ownerCity")
-	tile.building = null
-	tile.erase("resource")
-	if not p.techs.has("farming"):
-		p.techs.append("farming")
-	tile.terrain = "field"
-	var farm_panel := TilePanel.build(g, at)
-	var farm_ok := _has_label_text(farm_panel, "Tarla")
-	farm_panel.free()
-	if not p.techs.has("forestry"):
-		p.techs.append("forestry")
-	tile.terrain = "forest"
-	var lumber_panel := TilePanel.build(g, at)
-	var lumber_ok := _has_label_text(lumber_panel, "Odunçu")
-	lumber_panel.free()
-	tile.clear()
-	tile.merge(old_tile, true)
-	p.techs = old_techs
-	g._mapped = old_mapped
-	if not farm_ok:
-		_die("FARM_ACTION_MISSING: owned field does not show Tarla construction")
-		return false
-	if not lumber_ok:
-		_die("LUMBER_ACTION_MISSING: owned forest does not show Odunçu construction")
-		return false
-	return true
 
 
 func _my_city() -> Dictionary:

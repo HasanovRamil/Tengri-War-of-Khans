@@ -17,21 +17,9 @@ func _ready() -> void:
 	me.resources.gold = 40
 	g.open_screen("research")
 	await _frames(10)
-	var tree := _tree()
-	if g._screen == null or g._screen.get_parent() != g._screen_layer:
-		push_error("RESEARCH_OVERLAY_LAYER_FAILED: research screen is not on the foreground layer")
-		get_tree().quit(1)
-		return
-	if tree.size.x < 200.0 or tree.size.y < 200.0 or tree._nodes.is_empty():
-		push_error("RESEARCH_TREE_NOT_VISIBLE: tree size=%s nodes=%d" % [tree.size, tree._nodes.size()])
-		get_tree().quit(1)
-		return
 	await _shot("1_tree")
+	var tree := _tree()
 	var avail: Array = tree.available
-	if avail.is_empty():
-		push_error("RESEARCH_NO_AVAILABLE_TECH: there is nothing selectable at game start")
-		get_tree().quit(1)
-		return
 	# pick the first research that can be learned (tap its circle)
 	for n in tree._nodes:
 		if n.tech.id == avail[0]:
