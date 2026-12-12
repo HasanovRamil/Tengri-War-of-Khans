@@ -118,7 +118,13 @@ jobs:
           echo "Running soak_play (4 games played like a restless person; fails on any script error)"
           SOAK_ROUNDS=10 timeout 600 xvfb-run -a $GODOT --path godot --rendering-driver opengl3 res://tests/soak_play.tscn
 
+      - name: Army intelligence screenshot exists
+        if: success()
+        run: test -s /tmp/godot_game/8b_army_intelligence.png
+
       - name: Upload army intelligence screenshot
+        # a full artifact storage must not turn the tests red; the step above checks the picture exists
+        continue-on-error: true
         if: success()
         uses: actions/upload-artifact@v6
         with:
