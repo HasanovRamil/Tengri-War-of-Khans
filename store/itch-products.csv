@@ -245,14 +245,10 @@ king_karakoyunlu_3,"Qara Qoyunlu: Jahan Shah",2.00,world
 king_karakoyunlu_3_high,"Qara Qoyunlu: Jahan Shah",3.00,high
 pack_karakoyunlu_23,"Qara Qoyunlu: rulers 2 and 3",2.63,world
 pack_karakoyunlu_23_high,"Qara Qoyunlu: rulers 2 and 3",3.94,high
-king_afshar_1,"Afsharids: Adil Shah",1.00,world
-king_afshar_1_high,"Afsharids: Adil Shah",1.50,high
 king_afshar_2,"Afsharids: Shahrokh Shah",1.50,world
 king_afshar_2_high,"Afsharids: Shahrokh Shah",2.25,high
 king_afshar_3,"Afsharids: Nader Shah",2.00,world
 king_afshar_3_high,"Afsharids: Nader Shah",3.00,high
-pack_afshar_all,"Afsharids: all rulers",3.38,world
-pack_afshar_all_high,"Afsharids: all rulers",5.06,high
 pack_afshar_23,"Afsharids: rulers 2 and 3",2.63,world
 pack_afshar_23_high,"Afsharids: rulers 2 and 3",3.94,high
 king_ghaznavid_1,"Ghaznavids: Mas'ud I",1.00,world
@@ -283,14 +279,10 @@ king_karakhanid_3,"Karakhanids: Yusuf Qadir Khan",2.00,world
 king_karakhanid_3_high,"Karakhanids: Yusuf Qadir Khan",3.00,high
 pack_karakhanid_23,"Karakhanids: rulers 2 and 3",2.63,world
 pack_karakhanid_23_high,"Karakhanids: rulers 2 and 3",3.94,high
-king_khwarazm_1,"Khwarazmians: Atsiz",1.00,world
-king_khwarazm_1_high,"Khwarazmians: Atsiz",1.50,high
 king_khwarazm_2,"Khwarazmians: Jalal ad-Din Mingburnu",1.50,world
 king_khwarazm_2_high,"Khwarazmians: Jalal ad-Din Mingburnu",2.25,high
 king_khwarazm_3,"Khwarazmians: Ala ad-Din Tekish",2.00,world
 king_khwarazm_3_high,"Khwarazmians: Ala ad-Din Tekish",3.00,high
-pack_khwarazm_all,"Khwarazmians: all rulers",3.38,world
-pack_khwarazm_all_high,"Khwarazmians: all rulers",5.06,high
 pack_khwarazm_23,"Khwarazmians: rulers 2 and 3",2.63,world
 pack_khwarazm_23_high,"Khwarazmians: rulers 2 and 3",3.94,high
 king_mamluk_2,"Mamluks: Qalawun",1.50,world
@@ -427,16 +419,24 @@ pack_portugal_all,"Portugal: all rulers",3.38,world
 pack_portugal_all_high,"Portugal: all rulers",5.06,high
 pack_portugal_23,"Portugal: rulers 2 and 3",2.63,world
 pack_portugal_23_high,"Portugal: rulers 2 and 3",3.94,high
+king_netherlands_1,"Netherlands: William the Silent",1.00,world
+king_netherlands_1_high,"Netherlands: William the Silent",1.50,high
 king_netherlands_2,"Netherlands: Maurice of Orange",1.50,world
 king_netherlands_2_high,"Netherlands: Maurice of Orange",2.25,high
 king_netherlands_3,"Netherlands: William III",2.00,world
 king_netherlands_3_high,"Netherlands: William III",3.00,high
+pack_netherlands_all,"Netherlands: all rulers",3.38,world
+pack_netherlands_all_high,"Netherlands: all rulers",5.06,high
 pack_netherlands_23,"Netherlands: rulers 2 and 3",2.63,world
 pack_netherlands_23_high,"Netherlands: rulers 2 and 3",3.94,high
+king_georgia_1,"Georgia: George V",1.00,world
+king_georgia_1_high,"Georgia: George V",1.50,high
 king_georgia_2,"Georgia: Queen Tamar",1.50,world
 king_georgia_2_high,"Georgia: Queen Tamar",2.25,high
 king_georgia_3,"Georgia: David IV the Builder",2.00,world
 king_georgia_3_high,"Georgia: David IV the Builder",3.00,high
+pack_georgia_all,"Georgia: all rulers",3.38,world
+pack_georgia_all_high,"Georgia: all rulers",5.06,high
 pack_georgia_23,"Georgia: rulers 2 and 3",2.63,world
 pack_georgia_23_high,"Georgia: rulers 2 and 3",3.94,high
 king_zulu_2,"Zulu: Cetshwayo",1.50,world
