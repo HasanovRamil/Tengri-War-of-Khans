@@ -89,7 +89,7 @@ static func retheme() -> void:
 static func box(c: Color, radius := 14, border := Color(0, 0, 0, 0), bottom := 0) -> StyleBoxFlat:
 	var sb := StyleBoxFlat.new()
 	sb.bg_color = c
-	sb.set_corner_radius_all(mini(radius, 9))
+	sb.set_corner_radius_all(radius)
 	sb.content_margin_left = 16
 	sb.content_margin_right = 16
 	sb.content_margin_top = 10
@@ -107,35 +107,6 @@ static func box(c: Color, radius := 14, border := Color(0, 0, 0, 0), bottom := 0
 
 
 ## A round plate `d` px wide for a number, a letter or an icon: no side padding, so it stays a circle
-## Dedicated AAA HUD surfaces; kept separate from general modal/card styling.
-static func hud_panel(border_width := 1) -> StyleBoxFlat:
-	var sb := StyleBoxFlat.new()
-	sb.bg_color = Color(0.043, 0.071, 0.118, 0.92)
-	sb.border_color = Color("#d4af37")
-	sb.set_border_width_all(border_width)
-	sb.set_corner_radius_all(6)
-	sb.content_margin_left = 10
-	sb.content_margin_right = 10
-	sb.content_margin_top = 7
-	sb.content_margin_bottom = 7
-	sb.shadow_color = Color(0, 0, 0, 0.55)
-	sb.shadow_size = 8
-	return sb
-
-
-static func hud_pill() -> StyleBoxFlat:
-	var sb := StyleBoxFlat.new()
-	sb.bg_color = Color(0.07, 0.11, 0.18, 0.95)
-	sb.border_color = Color("#b8943a")
-	sb.set_border_width_all(1)
-	sb.set_corner_radius_all(14)
-	sb.content_margin_left = 10
-	sb.content_margin_right = 10
-	sb.content_margin_top = 4
-	sb.content_margin_bottom = 4
-	return sb
-
-
 static func disc(c: Color, d: int, border := Color(0, 0, 0, 0), pad := 0) -> StyleBoxFlat:
 	var sb := box(c, d / 2, border)
 	sb.set_content_margin_all(pad)
