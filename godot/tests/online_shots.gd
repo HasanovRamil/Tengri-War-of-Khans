@@ -4,7 +4,7 @@ extends Node
 ##   TENGRI_SERVER=http://127.0.0.1:3998 xvfb-run -a godot --path godot --rendering-driver opengl3 res://tests/online_shots.tscn
 ## Two people: A signs up through the account screen, B through Net. A creates a game (setup screen),
 ## B joins with the code, A starts it in the waiting room, both send orders, the round is played
-## and A's screen shows the replay and round 2. Then "↶" after "Göndər" takes the orders back.
+## and A's screen shows the replay and round 2. Then "↶" after "Turu bitir" takes the orders back.
 var OUT := _tmp_dir("godot_online")
 
 var fails := 0

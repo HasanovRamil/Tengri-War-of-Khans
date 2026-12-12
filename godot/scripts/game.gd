@@ -6,7 +6,7 @@ extends Node2D
 ## Orders are tried on a copy of the state first (like the app); "↩" takes the last one back.
 ## "Turu bitir": the computer plans and the round is resolved on a worker thread (no freeze),
 ## then the round is played back: moves, fights and captures you could see.
-## Online: the server holds the game. The map is the fogged view it sends; "Göndər" sends my
+## Online: the server holds the game. The map is the fogged view it sends; "Turu bitir" sends my
 ## orders, "↩" takes them back while the others still play; a new round arrives with its replay.
 
 signal ordered(o: Dictionary) ## an order of mine was kept (the tutorial follows these)
@@ -99,6 +99,7 @@ var _poll := 0.0
 var _loading := false
 var _away_closed: Array = []
 var _net_label: Label
+var _net_slot := -1 ## wide: where the round clock goes in the top bar, after the counts
 var _banner: PanelContainer
 var _banner_sig := "-" ## what the banner shows now (it is built again only when this changes)
 var _wait: Label
@@ -1263,7 +1264,7 @@ func _hud() -> void:
 		# villagers, soldiers and ships against their room; a click goes to the next of them
 		for spec in [["villager", "l_villager", next_free_workplace], ["swords", "l_swords", func(): _next_of(false)], ["ship", "l_ship", func(): _next_of(true)]]:
 			chips.add_child(_count_chip(spec[0], spec[1], spec[2]))
-		# the counts of villagers, soldiers and ships sit in a small card at the map's top right
+		_net_slot = chips.get_child_count()
 		var push := Control.new()
 		push.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		push.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -1319,9 +1320,21 @@ func _hud() -> void:
 		gear_bar.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		gear_bar.tooltip_text = I18n.t("Ayarlar")
 		chips.add_child(gear_bar)
-	_net_label = UiKit.label("", 17, UiKit.TURQ, true)
+	_net_label = UiKit.label("", 15 if _wide else 17, UiKit.TURQ, true)
 	_net_label.visible = false
-	tv.add_child(_net_label)
+	if _wide:
+		# computer: the round's clock sits in the bar itself, so the bar never grows a second row
+		_net_label.autowrap_mode = TextServer.AUTOWRAP_OFF
+		_net_label.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		# a long list of who is still playing is cut at the bar's free room; the full line is the tooltip
+		_net_label.clip_text = true
+		_net_label.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+		_net_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		_net_label.mouse_filter = Control.MOUSE_FILTER_PASS
+		chips.add_child(_net_label)
+		chips.move_child(_net_label, _net_slot)
+	else:
+		tv.add_child(_net_label)
 	# kept for the tests' log line
 	_top_res = Label.new()
 	_top_res.visible = false
@@ -2532,7 +2545,7 @@ func _refresh_hud() -> void:
 	_btn_end.disabled = busy or state.over
 	_btn_undo.disabled = busy or orders.is_empty()
 	if mode == "online":
-		_act_text(_btn_end, I18n.t("Göndərildi") if net.submitted else (I18n.t("Gözlə...") if busy else I18n.t("Göndər")))
+		_act_text(_btn_end, I18n.t("Tur bitdi") if net.submitted else (I18n.t("Gözlə...") if busy else I18n.t("Turu bitir")))
 		_btn_end.disabled = busy or state.over or net.submitted or _bot_me()
 		_btn_undo.disabled = busy or (orders.is_empty() and not net.submitted)
 		_refresh_net()
@@ -3155,8 +3168,10 @@ func _refresh_net() -> void:
 		var left := int((float(net.deadline) - Time.get_unix_time_from_system() * 1000.0) / 1000.0)
 		if left >= 0:
 			var clock := "⏱ %d:%02d" % [left / 60, left % 60] if left < 3600 else "⏱ %d %s" % [left / 3600, I18n.t("saat")]
-			line = clock if line == "" else line + "  ·  " + clock
+			# the clock first, so a long list of who is still playing never hides it
+			line = clock if line == "" else clock + "  ·  " + line
 	_net_label.text = line
+	_net_label.tooltip_text = line
 	_net_label.visible = line != ""
 	# the computer plays my empire / someone seems to have left. This runs twice a second while a
 	# round has a clock: the banner is built again only when what it says changes, or a finger
