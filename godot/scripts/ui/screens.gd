@@ -47,137 +47,90 @@ static func research(g) -> Control:
 	var s: Dictionary = g.plan
 	var me := Rules.player(s, g.ME)
 	var cities := Rules.cities_of(s, g.ME).size()
-	var mode = s.get("diplomacyMode", "")
-	var tech_cost := func(t: Dictionary) -> int: return Data.tech_cost(t, cities, me.civId, me.techs, mode)
-
 	var bg := PanelContainer.new()
 	bg.set_anchors_preset(Control.PRESET_FULL_RECT)
 	bg.add_theme_stylebox_override("panel", UiKit.box(UiKit.BG, 0))
-	var margin := MarginContainer.new()
-	margin.add_theme_constant_override("margin_left", 16)
-	margin.add_theme_constant_override("margin_right", 16)
-	margin.add_theme_constant_override("margin_top", 12)
-	margin.add_theme_constant_override("margin_bottom", 14)
-	bg.add_child(margin)
 	var v := VBoxContainer.new()
 	v.add_theme_constant_override("separation", 10)
-	margin.add_child(v)
-
-	# Header: a distinct gold-edged panel, matching the diplomacy sheet and the main HUD.
-	var header := PanelContainer.new()
-	var header_style := UiKit.box(UiKit.PANEL2, 14, UiKit.GOLD)
-	header_style.content_margin_left = 12
-	header_style.content_margin_right = 14
-	header_style.content_margin_top = 8
-	header_style.content_margin_bottom = 8
-	header.add_theme_stylebox_override("panel", header_style)
-	v.add_child(header)
+	bg.add_child(v)
 	var head := HBoxContainer.new()
 	head.add_theme_constant_override("separation", 12)
-	header.add_child(head)
-	var close := UiKit.button("✕", func(): g.close_screen(), "second")
-	close.custom_minimum_size = Vector2(52, 52)
+	v.add_child(head)
+	var close := UiKit.button("✕", func(): g.close_screen())
+	close.custom_minimum_size = Vector2(64, 64)
 	head.add_child(close)
-	var title_col := VBoxContainer.new()
-	title_col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	title_col.alignment = BoxContainer.ALIGNMENT_CENTER
-	title_col.add_theme_constant_override("separation", 0)
-	head.add_child(title_col)
-	title_col.add_child(UiKit.title(I18n.t("Araşdırma ağacı"), 30, UiKit.GOLD))
-	title_col.add_child(UiKit.label(I18n.t("Yeni biliklər, binalar və hərbi imkanlar aç"), 14, UiKit.DIM))
-	var gold_chip := PanelContainer.new()
-	var gold_style := UiKit.box(Color(UiKit.GOLD, 0.13), 11, UiKit.GOLD_DEEP)
-	gold_style.content_margin_left = 12
-	gold_style.content_margin_right = 12
-	gold_style.content_margin_top = 6
-	gold_style.content_margin_bottom = 6
-	gold_chip.add_theme_stylebox_override("panel", gold_style)
-	gold_chip.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	gold_chip.add_child(UiKit.label("🪙 %d" % me.resources.gold, 22, UiKit.GOLD, true))
-	head.add_child(gold_chip)
+	var tl := UiKit.title(I18n.t("Araşdırma ağacı"), 34)
+	tl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	tl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	head.add_child(tl)
+	var gold := UiKit.label("🪙 %d" % me.resources.gold, 26, UiKit.GOLD, true)
+	gold.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	gold.autowrap_mode = TextServer.AUTOWRAP_OFF
+	head.add_child(gold)
 
-	# The tree sits in its own scroll-free framed area; the tree itself keeps pan and zoom.
-	var tree_panel := PanelContainer.new()
-	tree_panel.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	tree_panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	tree_panel.custom_minimum_size.y = 260
-	tree_panel.add_theme_stylebox_override("panel", UiKit.box(UiKit.PANEL, 14, UiKit.LINE))
-	v.add_child(tree_panel)
-	var tree_margin := MarginContainer.new()
-	tree_margin.add_theme_constant_override("margin_left", 8)
-	tree_margin.add_theme_constant_override("margin_right", 8)
-	tree_margin.add_theme_constant_override("margin_top", 8)
-	tree_margin.add_theme_constant_override("margin_bottom", 8)
-	tree_panel.add_child(tree_margin)
+	var mode = s.get("diplomacyMode", "")
+	var tech_cost := func(t: Dictionary) -> int: return Data.tech_cost(t, cities, me.civId, me.techs, mode)
 	var holder := Control.new()
-	holder.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	holder.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	holder.custom_minimum_size = Vector2(200, 220)
 	holder.clip_contents = true
-	tree_margin.add_child(holder)
+	v.add_child(holder)
 	var tree := TechTree.new()
 	tree.set_anchors_preset(Control.PRESET_FULL_RECT)
-	tree.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	tree.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	tree.setup(Data.tree_for(me.civId, mode), me.techs, Rules.available_techs(me, mode), me.civId, tech_cost, "%s:%s" % [g.ME, str(s.get("seed", ""))])
 	holder.add_child(tree)
-	tree.call_deferred("_on_resized")
-
-	# Zoom controls are contained inside the tree frame and never cover its information panel.
+	# zoom buttons over the tree
 	var cam := VBoxContainer.new()
-	cam.add_theme_constant_override("separation", 6)
+	cam.add_theme_constant_override("separation", 8)
 	cam.set_anchors_and_offsets_preset(Control.PRESET_TOP_RIGHT, Control.PRESET_MODE_MINSIZE, 12)
 	cam.grow_horizontal = Control.GROW_DIRECTION_BEGIN
 	holder.add_child(cam)
 	for b in [["+", func(): tree.zoom_by(1.25)], ["−", func(): tree.zoom_by(0.8)], ["◎", func(): tree.center(clampf(tree._zoom, tree._min_zoom(), 1.0))]]:
-		var btn := UiKit.button(b[0], b[1], "second")
-		btn.custom_minimum_size = Vector2(46, 46)
+		var btn := UiKit.button(b[0], b[1])
+		btn.custom_minimum_size = Vector2(56, 56)
 		cam.add_child(btn)
 
-	# Selection details are always visible in a separate card at the bottom.
 	var info := PanelContainer.new()
-	info.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	info.custom_minimum_size.y = 124
-	info.add_theme_stylebox_override("panel", UiKit.box(UiKit.PANEL2, 14, UiKit.GOLD_DEEP))
+	info.add_theme_stylebox_override("panel", UiKit.box(UiKit.PANEL, 16, UiKit.LINE))
+	info.custom_minimum_size.y = 150
 	v.add_child(info)
 	var fill := func(id: String) -> void:
 		UiKit.clear(info)
 		var box := VBoxContainer.new()
-		box.add_theme_constant_override("separation", 4)
+		box.add_theme_constant_override("separation", 6)
 		info.add_child(box)
 		if id == "":
-			box.add_child(UiKit.title(I18n.t("Araşdırma seç"), 22, UiKit.GOLD))
 			var hint := "Ağac hökmdardan altı tərəfə budaqlanır: bir araşdırma açılanda onun budaqları açılır. Siçanla sürüşdür, təkərlə böyüt-kiçilt, üstünə bas, öyrən." if Layout.is_pc() else "Ağac hökmdardan altı tərəfə budaqlanır: bir araşdırma açılanda onun budaqları açılır. Sürüşdür, iki barmaqla böyüt-kiçilt, toxun, öyrən."
-			box.add_child(UiKit.label(I18n.t(hint), 15, UiKit.DIM))
-			box.add_child(UiKit.label(I18n.t("Qiymət şəhər sayı və araşdırmalarla artır"), 14, UiKit.TURQ))
+			box.add_child(UiKit.label(I18n.t(hint), 20, UiKit.DIM))
+			box.add_child(UiKit.label(I18n.t("Qiymət şəhər sayı və araşdırmalarla artır"), 18, UiKit.DIM))
 			return
 		var tech: Dictionary = {}
 		for t in Data.tree_for(me.civId, mode):
 			if t.id == id:
 				tech = t
-		box.add_child(UiKit.title(("★ " if tech.get("unique", false) else "") + I18n.tech_name(id), 23, UiKit.GOLD))
-		box.add_child(UiKit.label(I18n.branch_name(tech.branch), 15, UiKit.TURQ))
-		box.add_child(UiKit.label(I18n.tech_text(id), 16, UiKit.TEXT))
+		var title := UiKit.title(("★ " if tech.get("unique", false) else "") + I18n.tech_name(id), 28)
+		box.add_child(title)
+		box.add_child(UiKit.label(I18n.branch_name(tech.branch), 18, UiKit.TURQ))
+		box.add_child(UiKit.label(I18n.tech_text(id), 20, UiKit.TEXT))
 		var ex = tech.get("excludes")
 		var done: bool = me.techs.has(id)
 		if ex != null and not done and not me.techs.has(ex):
-			box.add_child(UiKit.label("⚖ " + I18n.t('Seçim: bunu öyrənsən "{tech}" oyunun sonuna qədər bağlanır', {"tech": "@tech:" + ex}), 15, UiKit.GOLD))
+			box.add_child(UiKit.label("⚖ " + I18n.t('Seçim: bunu öyrənsən "{tech}" oyunun sonuna qədər bağlanır', {"tech": "@tech:" + ex}), 18, UiKit.GOLD))
 		if ex != null and me.techs.has(ex) and not done:
-			box.add_child(UiKit.label("🔒 " + I18n.t('Bu yol bağlanıb — seçimin: "{tech}"', {"tech": "@tech:" + ex}), 15, UiKit.DANGER))
+			box.add_child(UiKit.label("🔒 " + I18n.t('Bu yol bağlanıb — seçimin: "{tech}"', {"tech": "@tech:" + ex}), 18, UiKit.DANGER))
 		elif done:
-			box.add_child(UiKit.label("✅ " + I18n.t("Öyrənilib"), 16, UiKit.OK))
+			box.add_child(UiKit.label("✅ " + I18n.t("Öyrənilib"), 20, UiKit.OK))
 		elif Rules.available_techs(me, mode).has(id):
-			var cost: int = tech_cost.call(tech)
-			var learn := UiKit.button("%s · 🪙%d" % [I18n.t("Öyrən"), cost], func(): g.order({"kind": "research", "techId": id}), "main", me.resources.gold >= cost)
+			var c: int = tech_cost.call(tech)
+			var learn := UiKit.button("%s · 🪙%d" % [I18n.t("Öyrən"), c], func(): g.order({"kind": "research", "techId": id}), "main", me.resources.gold >= c)
 			learn.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
-			learn.custom_minimum_size.x = 190
+			learn.custom_minimum_size.x = 240
 			box.add_child(learn)
 		else:
 			var miss = tech.get("requires")
 			var r2 = tech.get("requires2")
 			if r2 != null and not Data.has_tech(me.techs, me.civId, r2) and (miss == null or Data.has_tech(me.techs, me.civId, miss)):
 				miss = r2
-			box.add_child(UiKit.label("🔒 " + I18n.t('Əvvəl "{tech}" öyrənilməlidir', {"tech": "@tech:" + str(miss)}), 15, UiKit.DIM))
+			box.add_child(UiKit.label("🔒 " + I18n.t('Əvvəl "{tech}" öyrənilməlidir', {"tech": "@tech:" + str(miss)}), 18, UiKit.DIM))
 	tree.picked_changed.connect(fill)
 	fill.call("")
 	return bg
