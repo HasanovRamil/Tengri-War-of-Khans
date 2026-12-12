@@ -155,8 +155,10 @@ pack_hephthalite_23,"Ağ Hunlar: 2-ci və 3-cü hökmdar","White Huns: rulers 2 
 king_eldiguzid_2,"Eldənizlər: Şəmsəddin Eldəniz","Eldiguzids: Shams al-Din Eldiguz",2,1.50,0.75,2.25
 king_eldiguzid_3,"Eldənizlər: Məhəmməd Cahan Pəhləvan","Eldiguzids: Muhammad Jahan Pahlavan",3,2.00,1.00,3.00
 pack_eldiguzid_23,"Eldənizlər: 2-ci və 3-cü hökmdar","Eldiguzids: rulers 2 and 3",2+3,2.63,1.31,3.94
+king_egypt_1,"Misir: Xufu","Egypt: Khufu",1,1.00,0.50,1.50
 king_egypt_2,"Misir: II Ramses","Egypt: Ramesses II",2,1.50,0.75,2.25
 king_egypt_3,"Misir: III Tutmos","Egypt: Thutmose III",3,2.00,1.00,3.00
+pack_egypt_all,"Misir: bütün hökmdarlar","Egypt: all rulers",1+2+3,3.38,1.69,5.06
 pack_egypt_23,"Misir: 2-ci və 3-cü hökmdar","Egypt: rulers 2 and 3",2+3,2.63,1.31,3.94
 king_poland_1,"Lehistan: I Boleslav","Poland: Bolesław I",1,1.00,0.50,1.50
 king_poland_2,"Lehistan: III Yan Sobieski","Poland: John III Sobieski",2,1.50,0.75,2.25
@@ -184,10 +186,8 @@ pack_sassanid_23,"Sasanilər: 2-ci və 3-cü hökmdar","Sasanians: rulers 2 and 
 king_babylon_2,"Babil: Hammurapi","Babylon: Hammurabi",2,1.50,0.75,2.25
 king_babylon_3,"Babil: II Navuxodonosor","Babylon: Nebuchadnezzar II",3,2.00,1.00,3.00
 pack_babylon_23,"Babil: 2-ci və 3-cü hökmdar","Babylon: rulers 2 and 3",2+3,2.63,1.31,3.94
-king_assyria_1,"Assuriya: II Sarqon","Assyria: Sargon II",1,1.00,0.50,1.50
 king_assyria_2,"Assuriya: III Tiqlatpalasar","Assyria: Tiglath-Pileser III",2,1.50,0.75,2.25
 king_assyria_3,"Assuriya: Aşşurbanipal","Assyria: Ashurbanipal",3,2.00,1.00,3.00
-pack_assyria_all,"Assuriya: bütün hökmdarlar","Assyria: all rulers",1+2+3,3.38,1.69,5.06
 pack_assyria_23,"Assuriya: 2-ci və 3-cü hökmdar","Assyria: rulers 2 and 3",2+3,2.63,1.31,3.94
 king_hittite_1,"Hititlər: I Murşili","Hittites: Mursili I",1,1.00,0.50,1.50
 king_hittite_2,"Hititlər: II Muvatalli","Hittites: Muwatalli II",2,1.50,0.75,2.25

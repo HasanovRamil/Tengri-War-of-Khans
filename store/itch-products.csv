@@ -311,10 +311,14 @@ king_eldiguzid_3,"Eldiguzids: Muhammad Jahan Pahlavan",2.00,world
 king_eldiguzid_3_high,"Eldiguzids: Muhammad Jahan Pahlavan",3.00,high
 pack_eldiguzid_23,"Eldiguzids: rulers 2 and 3",2.63,world
 pack_eldiguzid_23_high,"Eldiguzids: rulers 2 and 3",3.94,high
+king_egypt_1,"Egypt: Khufu",1.00,world
+king_egypt_1_high,"Egypt: Khufu",1.50,high
 king_egypt_2,"Egypt: Ramesses II",1.50,world
 king_egypt_2_high,"Egypt: Ramesses II",2.25,high
 king_egypt_3,"Egypt: Thutmose III",2.00,world
 king_egypt_3_high,"Egypt: Thutmose III",3.00,high
+pack_egypt_all,"Egypt: all rulers",3.38,world
+pack_egypt_all_high,"Egypt: all rulers",5.06,high
 pack_egypt_23,"Egypt: rulers 2 and 3",2.63,world
 pack_egypt_23_high,"Egypt: rulers 2 and 3",3.94,high
 king_poland_1,"Poland: Bolesław I",1.00,world
@@ -369,14 +373,10 @@ king_babylon_3,"Babylon: Nebuchadnezzar II",2.00,world
 king_babylon_3_high,"Babylon: Nebuchadnezzar II",3.00,high
 pack_babylon_23,"Babylon: rulers 2 and 3",2.63,world
 pack_babylon_23_high,"Babylon: rulers 2 and 3",3.94,high
-king_assyria_1,"Assyria: Sargon II",1.00,world
-king_assyria_1_high,"Assyria: Sargon II",1.50,high
 king_assyria_2,"Assyria: Tiglath-Pileser III",1.50,world
 king_assyria_2_high,"Assyria: Tiglath-Pileser III",2.25,high
 king_assyria_3,"Assyria: Ashurbanipal",2.00,world
 king_assyria_3_high,"Assyria: Ashurbanipal",3.00,high
-pack_assyria_all,"Assyria: all rulers",3.38,world
-pack_assyria_all_high,"Assyria: all rulers",5.06,high
 pack_assyria_23,"Assyria: rulers 2 and 3",2.63,world
 pack_assyria_23_high,"Assyria: rulers 2 and 3",3.94,high
 king_hittite_1,"Hittites: Mursili I",1.00,world
