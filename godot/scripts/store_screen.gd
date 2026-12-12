@@ -270,6 +270,9 @@ func _filtered_civs() -> Array:
 	var query := _search_text.strip_edges().to_lower()
 	for civ in Data.civ_ids:
 		var id := String(civ)
+		# a state leaves the store once all three of its rulers are yours: the list shrinks as you buy
+		if fully_owned(id):
+			continue
 		var name := I18n.civ_name(id).to_lower()
 		var short_name := I18n.civ_short(id).to_lower()
 		if query != "" and not name.contains(query) and not short_name.contains(query) and not id.to_lower().contains(query):
@@ -280,6 +283,10 @@ func _filtered_civs() -> Array:
 			continue
 		out.append(id)
 	return out
+
+
+static func fully_owned(civ: String) -> bool:
+	return Store.owns(civ, 1) and Store.owns(civ, 2) and Store.owns(civ, 3)
 
 
 func _refresh_grid() -> void:
@@ -305,7 +312,8 @@ func _refresh_grid() -> void:
 	if ids.is_empty():
 		var empty := PanelContainer.new()
 		empty.add_theme_stylebox_override("panel", UiKit.box(UiKit.PANEL, 14, UiKit.LINE))
-		empty.add_child(UiKit.label(I18n.t("Axtarışa uyğun dövlət tapılmadı."), 18, UiKit.DIM))
+		var all_mine := Data.civ_ids.all(func(c): return fully_owned(String(c)))
+		empty.add_child(UiKit.label(I18n.t("Bütün krallıqlar artıq səndədir.") if all_mine else I18n.t("Axtarışa uyğun dövlət tapılmadı."), 18, UiKit.DIM))
 		_grid_holder.add_child(empty)
 
 
