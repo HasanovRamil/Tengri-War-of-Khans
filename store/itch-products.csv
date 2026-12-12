@@ -255,14 +255,10 @@ pack_afshar_all,"Afsharids: all rulers",3.38,world
 pack_afshar_all_high,"Afsharids: all rulers",5.06,high
 pack_afshar_23,"Afsharids: rulers 2 and 3",2.63,world
 pack_afshar_23_high,"Afsharids: rulers 2 and 3",3.94,high
-king_ghaznavid_1,"Ghaznavids: Mas'ud I",1.00,world
-king_ghaznavid_1_high,"Ghaznavids: Mas'ud I",1.50,high
 king_ghaznavid_2,"Ghaznavids: Sabuktigin",1.50,world
 king_ghaznavid_2_high,"Ghaznavids: Sabuktigin",2.25,high
 king_ghaznavid_3,"Ghaznavids: Mahmud of Ghazni",2.00,world
 king_ghaznavid_3_high,"Ghaznavids: Mahmud of Ghazni",3.00,high
-pack_ghaznavid_all,"Ghaznavids: all rulers",3.38,world
-pack_ghaznavid_all_high,"Ghaznavids: all rulers",5.06,high
 pack_ghaznavid_23,"Ghaznavids: rulers 2 and 3",2.63,world
 pack_ghaznavid_23_high,"Ghaznavids: rulers 2 and 3",3.94,high
 king_khazar_2,"Khazars: Khagan Bulan",1.50,world
@@ -315,14 +311,10 @@ king_eldiguzid_3,"Eldiguzids: Muhammad Jahan Pahlavan",2.00,world
 king_eldiguzid_3_high,"Eldiguzids: Muhammad Jahan Pahlavan",3.00,high
 pack_eldiguzid_23,"Eldiguzids: rulers 2 and 3",2.63,world
 pack_eldiguzid_23_high,"Eldiguzids: rulers 2 and 3",3.94,high
-king_egypt_1,"Egypt: Khufu",1.00,world
-king_egypt_1_high,"Egypt: Khufu",1.50,high
 king_egypt_2,"Egypt: Ramesses II",1.50,world
 king_egypt_2_high,"Egypt: Ramesses II",2.25,high
 king_egypt_3,"Egypt: Thutmose III",2.00,world
 king_egypt_3_high,"Egypt: Thutmose III",3.00,high
-pack_egypt_all,"Egypt: all rulers",3.38,world
-pack_egypt_all_high,"Egypt: all rulers",5.06,high
 pack_egypt_23,"Egypt: rulers 2 and 3",2.63,world
 pack_egypt_23_high,"Egypt: rulers 2 and 3",3.94,high
 king_poland_1,"Poland: Bolesław I",1.00,world
@@ -345,14 +337,10 @@ pack_hungary_all,"Hungary: all rulers",3.38,world
 pack_hungary_all_high,"Hungary: all rulers",5.06,high
 pack_hungary_23,"Hungary: rulers 2 and 3",2.63,world
 pack_hungary_23_high,"Hungary: rulers 2 and 3",3.94,high
-king_ayyubid_1,"Ayyubids: al-Kamil",1.00,world
-king_ayyubid_1_high,"Ayyubids: al-Kamil",1.50,high
 king_ayyubid_2,"Ayyubids: al-Adil",1.50,world
 king_ayyubid_2_high,"Ayyubids: al-Adil",2.25,high
 king_ayyubid_3,"Ayyubids: Saladin",2.00,world
 king_ayyubid_3_high,"Ayyubids: Saladin",3.00,high
-pack_ayyubid_all,"Ayyubids: all rulers",3.38,world
-pack_ayyubid_all_high,"Ayyubids: all rulers",5.06,high
 pack_ayyubid_23,"Ayyubids: rulers 2 and 3",2.63,world
 pack_ayyubid_23_high,"Ayyubids: rulers 2 and 3",3.94,high
 king_byzantium_1,"Byzantium: Heraclius",1.00,world
@@ -401,22 +389,34 @@ pack_hittite_all,"Hittites: all rulers",3.38,world
 pack_hittite_all_high,"Hittites: all rulers",5.06,high
 pack_hittite_23,"Hittites: rulers 2 and 3",2.63,world
 pack_hittite_23_high,"Hittites: rulers 2 and 3",3.94,high
+king_austria_1,"Austria: Maximilian I",1.00,world
+king_austria_1_high,"Austria: Maximilian I",1.50,high
 king_austria_2,"Austria: Leopold I",1.50,world
 king_austria_2_high,"Austria: Leopold I",2.25,high
 king_austria_3,"Austria: Maria Theresa",2.00,world
 king_austria_3_high,"Austria: Maria Theresa",3.00,high
+pack_austria_all,"Austria: all rulers",3.38,world
+pack_austria_all_high,"Austria: all rulers",5.06,high
 pack_austria_23,"Austria: rulers 2 and 3",2.63,world
 pack_austria_23_high,"Austria: rulers 2 and 3",3.94,high
+king_sweden_1,"Sweden: Charles XII",1.00,world
+king_sweden_1_high,"Sweden: Charles XII",1.50,high
 king_sweden_2,"Sweden: Charles X Gustav",1.50,world
 king_sweden_2_high,"Sweden: Charles X Gustav",2.25,high
 king_sweden_3,"Sweden: Gustavus Adolphus",2.00,world
 king_sweden_3_high,"Sweden: Gustavus Adolphus",3.00,high
+pack_sweden_all,"Sweden: all rulers",3.38,world
+pack_sweden_all_high,"Sweden: all rulers",5.06,high
 pack_sweden_23,"Sweden: rulers 2 and 3",2.63,world
 pack_sweden_23_high,"Sweden: rulers 2 and 3",3.94,high
+king_portugal_1,"Portugal: Afonso I",1.00,world
+king_portugal_1_high,"Portugal: Afonso I",1.50,high
 king_portugal_2,"Portugal: John II",1.50,world
 king_portugal_2_high,"Portugal: John II",2.25,high
 king_portugal_3,"Portugal: Manuel I",2.00,world
 king_portugal_3_high,"Portugal: Manuel I",3.00,high
+pack_portugal_all,"Portugal: all rulers",3.38,world
+pack_portugal_all_high,"Portugal: all rulers",5.06,high
 pack_portugal_23,"Portugal: rulers 2 and 3",2.63,world
 pack_portugal_23_high,"Portugal: rulers 2 and 3",3.94,high
 king_netherlands_1,"Netherlands: William the Silent",1.00,world
