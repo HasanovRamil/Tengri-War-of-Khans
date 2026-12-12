@@ -64,15 +64,20 @@ var _btn_undo: Button
 var _btn_dip: Button
 var _btn_tech: Button
 var _btn_rank: Button
-var _btn_army: Button ## wide screens: the command grid has its own army button
-var _btn_next: Button ## wide screens: jump to the next soldier that has not moved yet (Tab)
-var _btn_idle: Button ## wide screens: jump to a workplace that waits for a villager
-var _next_badge: Label
-var _idle_badge: Label
+var _unit_bar: HBoxContainer ## wide screens: the soldier types to train, left of the bottom band
+var _quick: HBoxContainer ## wide screens: train a villager or a guard in the capital, with nothing selected
+var _idle_pill: PanelContainer ## wide screens: "Boş işçi: N" in the top bar
+var _idle_text: RichTextLabel
+var _goal_bar: ProgressBar ## wide screens: the score toward the limit, under the round
+var _army_mod: PanelContainer ## wide screens: the band's QOŞUN part (soldier types to train)
+var _idle_mod: PanelContainer ## wide screens: the capital's part of the band while nothing is chosen
+var _idle_head: Label
+var _army_page := 0 ## which page of soldier types the QOŞUN part shows
+var _army_prev: Button
+var _army_next: Button
 var _wide := false ## landscape window: classic strategy layout (top bar, bottom strip with mini map)
 var _pop_labels := {} ## wide screens: "villager"/"swords"/"ship" -> [chip, RichTextLabel] in the top bar
 var _res_chips := {} ## resource -> its chip in the top bar (for the tooltip)
-var _minimap: MiniMap
 var _todo: RichTextLabel ## wide screens: what is still open this round, under the hint
 var _rank_place: Label
 var _rank_score: Label
@@ -1049,6 +1054,7 @@ func open_screen(kind: String) -> void:
 		"research": _screen = Screens.research(self)
 		"diplomacy": _screen = Screens.diplomacy(self)
 		"army": _screen = Screens.army(self)
+		"soldiers": _screen = Screens.soldiers(self)
 		_: _screen = Screens.diplomacy(self)
 	_ui.add_child(_screen)
 	var tabs := _screen_tabs(_screen)
@@ -1195,16 +1201,34 @@ func _hud() -> void:
 	chips.add_theme_constant_override("separation", 6)
 	tv.add_child(chips)
 	if _wide:
-		chips.add_theme_constant_override("separation", 14)
+		chips.add_theme_constant_override("separation", 10)
+		chips.add_child(_brand())
+		chips.add_child(_bar_sep())
 	for k in ["food", "wood", "stone", "gold"]:
 		var h := HBoxContainer.new()
 		h.add_theme_constant_override("separation", 5)
-		chips.add_child(h)
-		_res_chips[k] = h
+		if _wide:
+			# a dark pill with a thin gold edge: the picture, the amount and the income
+			var pill := PanelContainer.new()
+			var pb := UiKit.box(Color("0b1830"), 16, Color(UiKit.GOLD, 0.45))
+			pb.set_border_width_all(1)
+			pb.content_margin_left = 6
+			pb.content_margin_right = 12
+			pb.content_margin_top = 2
+			pb.content_margin_bottom = 2
+			pill.add_theme_stylebox_override("panel", pb)
+			pill.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+			pill.mouse_filter = Control.MOUSE_FILTER_PASS
+			chips.add_child(pill)
+			pill.add_child(h)
+			_res_chips[k] = pill
+		else:
+			chips.add_child(h)
+			_res_chips[k] = h
 		if _wide:
 			# value and income side by side, close together; a pointer resting on it explains it
-			h.mouse_filter = Control.MOUSE_FILTER_PASS
-			h.custom_minimum_size.x = 104
+			h.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			h.custom_minimum_size.x = 96
 			h.add_child(_art_rect("r_" + k, 28))
 			var val := UiKit.label("", 20, UiKit.TEXT, true)
 			val.autowrap_mode = TextServer.AUTOWRAP_OFF
@@ -1229,28 +1253,17 @@ func _hud() -> void:
 		val.autowrap_mode = TextServer.AUTOWRAP_OFF
 		cv.add_child(val)
 		_res_labels[k] = [val, inc]
-	chips.add_child(_bar_sep())
+	if not _wide:
+		chips.add_child(_bar_sep())
 	if _wide:
-		# population next to the resources, as in classic strategy games: villagers (idle ones in
-		# gold), soldiers and ships against their limits
-		for k in ["villager", "swords", "ship"]:
-			var h := HBoxContainer.new()
-			h.add_theme_constant_override("separation", 5)
-			h.mouse_filter = Control.MOUSE_FILTER_PASS
-			chips.add_child(h)
-			h.add_child(_icon_rect(k, 24))
-			var t := RichTextLabel.new()
-			t.bbcode_enabled = true
-			t.fit_content = true
-			t.autowrap_mode = TextServer.AUTOWRAP_OFF
-			t.scroll_active = false
-			t.mouse_filter = Control.MOUSE_FILTER_IGNORE
-			t.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-			t.add_theme_font_override("normal_font", UiKit.font("Commissioner_700Bold"))
-			t.add_theme_font_size_override("normal_font_size", 18)
-			t.add_theme_color_override("default_color", UiKit.TEXT)
-			h.add_child(t)
-			_pop_labels[k] = [h, t]
+		# idle villagers, right after the resources: a click goes to the next building without one
+		chips.add_child(_bar_sep())
+		_idle_pill = _idle_chip()
+		chips.add_child(_idle_pill)
+		# villagers, soldiers and ships against their room; a click goes to the next of them
+		for spec in [["villager", "l_villager", next_free_workplace], ["swords", "l_swords", func(): _next_of(false)], ["ship", "l_ship", func(): _next_of(true)]]:
+			chips.add_child(_count_chip(spec[0], spec[1], spec[2]))
+		# the counts of villagers, soldiers and ships sit in a small card at the map's top right
 		var push := Control.new()
 		push.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		push.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -1270,6 +1283,16 @@ func _hud() -> void:
 	goal.add_theme_constant_override("separation", 4)
 	goal.alignment = BoxContainer.ALIGNMENT_CENTER
 	meta.add_child(goal)
+	if _wide:
+		# how far the score is toward the limit, as a thin gold bar under the round
+		_goal_bar = UiKit.thin_bar(1.0, Color(1, 1, 1, 0.14))
+		_goal_bar.custom_minimum_size = Vector2(120, 4)
+		_goal_bar.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+		var gf := UiKit.box(UiKit.GOLD, 2)
+		gf.set_content_margin_all(0)
+		_goal_bar.add_theme_stylebox_override("fill", gf)
+		meta.add_child(_goal_bar)
+		meta.move_child(_goal_bar, 1)
 	_meta_goal_icon = _icon_rect("castle", 16)
 	goal.add_child(_meta_goal_icon)
 	_meta_goal = RichTextLabel.new()
@@ -1289,9 +1312,10 @@ func _hud() -> void:
 	if _wide:
 		_btn_rank.custom_minimum_size = Vector2(60, 46)
 	chips.add_child(_btn_rank)
-	if _wide:
-		# the gear sits in the bar, so nothing but the zoom floats over the map's top right
-		var gear_bar := UiKit.picture_button("gear", _open_menu, Vector2(42, 42))
+	if true:
+		# the gear sits in the bar on every layout, at the very top right
+		var gs := 42 if _wide else 40
+		var gear_bar := UiKit.picture_button("gear", _open_menu, Vector2(gs, gs))
 		gear_bar.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		gear_bar.tooltip_text = I18n.t("Ayarlar")
 		chips.add_child(gear_bar)
@@ -1345,13 +1369,23 @@ func _hud() -> void:
 			n.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 		_toast.autowrap_mode = TextServer.AUTOWRAP_OFF
 	var dock := PanelContainer.new()
-	var side_w := clampf(get_viewport_rect().size.x * 0.25, 300.0, 360.0)
+	# wide screens: one low band along the bottom edge, as in classic strategy games (mini map on
+	# the left, the selection in the middle, commands and End turn on the right); it never grows
+	var band_h := 106.0
 	if wide_layout:
-		dock.add_theme_stylebox_override("panel", StyleBoxEmpty.new())
-		# messages float over the map, left of the side column
-		bottom.offset_left = 12
-		bottom.offset_right = -side_w - 18.0
-		bottom.offset_bottom = -12
+		var bk := StyleBoxFlat.new()
+		bk.bg_color = Color("0f1430")
+		bk.content_margin_left = 8
+		bk.content_margin_right = 8
+		bk.content_margin_top = 0
+		bk.content_margin_bottom = 8
+		bk.shadow_color = Color(0, 0, 0, 0.5)
+		bk.shadow_size = 12
+		dock.add_theme_stylebox_override("panel", bk)
+		dock.mouse_filter = Control.MOUSE_FILTER_STOP
+		bottom.offset_left = 0
+		bottom.offset_right = 0
+		bottom.offset_bottom = 0
 	else:
 		var dk := UiKit.box(Color("081725"), 0)
 		dk.border_color = UiKit.GOLD
@@ -1365,8 +1399,7 @@ func _hud() -> void:
 		dk.content_margin_top = 16
 		dk.content_margin_bottom = 12
 		dock.add_theme_stylebox_override("panel", dk)
-	if not wide_layout:
-		bottom.add_child(dock)
+	bottom.add_child(dock)
 	if not wide_layout:
 		# The original full-width gold frame is retained for phone portrait.
 		dock.draw.connect(func():
@@ -1382,57 +1415,53 @@ func _hud() -> void:
 	var content_host: VBoxContainer
 	var action_host: Control
 	if wide_layout:
-		# one column down the right edge, under the top bar: the map keeps the whole height
-		dv = VBoxContainer.new()
+		var band_v := VBoxContainer.new()
+		band_v.add_theme_constant_override("separation", 8)
+		dock.add_child(band_v)
+		# the runic band of the top bar, again along the top edge of the bottom band
+		var rune := TextureRect.new()
+		rune.texture = UiKit.art("rune_band")
+		rune.stretch_mode = TextureRect.STRETCH_TILE
+		rune.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		rune.custom_minimum_size.y = 12
+		rune.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		band_v.add_child(rune)
+		dock.resized.connect(func():
+			rune.offset_left = -8
+			rune.offset_right = 8)
+		dv = HBoxContainer.new()
 		dv.add_theme_constant_override("separation", 6)
-		dv.set_anchors_preset(Control.PRESET_RIGHT_WIDE)
-		dv.offset_left = -side_w - 6.0
-		dv.offset_right = -6
-		dv.offset_bottom = -6
-		_ui.add_child(dv)
-		top.resized.connect(func(): dv.offset_top = top.size.y + 6.0)
-		# bottom left: the mini map of the whole land; a click moves the camera there
-		var mm_panel := PanelContainer.new()
-		var mm_style := UiKit.box(Color(0.028, 0.065, 0.105, 0.97), 14, UiKit.GOLD)
-		mm_style.set_border_width_all(2)
-		mm_style.set_content_margin_all(6)
-		mm_style.shadow_color = Color(0, 0, 0, 0.45)
-		mm_style.shadow_size = 10
-		mm_panel.add_theme_stylebox_override("panel", mm_style)
-		dv.add_child(mm_panel)
-		_minimap = MiniMap.new()
-		_minimap.custom_minimum_size = Vector2(side_w - 12.0, roundf((side_w - 12.0) * 0.5))
-		_minimap.tooltip_text = I18n.t("Bütün xəritə: kliklə, kamera ora getsin")
-		_minimap.setup(self)
-		mm_panel.add_child(_minimap)
+		dv.custom_minimum_size.y = band_h
+		band_v.add_child(dv)
+		# left: QOŞUN, the soldier types this city can train, a page at a time with < and >
+		_army_mod = TilePanel.module(I18n.upper(I18n.t("Qoşun")))
+		dv.add_child(_army_mod)
+		var left := HBoxContainer.new()
+		left.add_theme_constant_override("separation", 4)
+		_army_mod.add_child(left)
+		# a small "?" beside the soldiers: my army's health, prices and traits
+		var help_col := VBoxContainer.new()
+		help_col.alignment = BoxContainer.ALIGNMENT_CENTER
+		left.add_child(help_col)
+		help_col.add_child(_help_btn())
+		_army_prev = _page_btn("‹", -1)
+		left.add_child(_army_prev)
+		_unit_bar = HBoxContainer.new()
+		_unit_bar.add_theme_constant_override("separation", 5)
+		left.add_child(_unit_bar)
+		_army_next = _page_btn("›", 1)
+		left.add_child(_army_next)
+		# middle: what is chosen (a unit, a city, a building), each in its own captioned part
 		var info_panel := PanelContainer.new()
-		var info_style := UiKit.box(Color(0.028, 0.065, 0.105, 0.97), 14, UiKit.GOLD)
-		info_style.set_border_width_all(2)
-		info_style.content_margin_left = 10
-		info_style.content_margin_right = 10
-		info_style.content_margin_top = 10
-		info_style.content_margin_bottom = 10
-		info_style.shadow_color = Color(0, 0, 0, 0.45)
-		info_style.shadow_size = 10
-		info_panel.add_theme_stylebox_override("panel", info_style)
-		info_panel.size_flags_vertical = Control.SIZE_EXPAND_FILL
-		info_panel.clip_contents = true
+		info_panel.add_theme_stylebox_override("panel", StyleBoxEmpty.new())
+		info_panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		dv.add_child(info_panel)
 		content_host = VBoxContainer.new()
 		content_host.add_theme_constant_override("separation", 3)
 		info_panel.add_child(content_host)
-		var actions_panel := PanelContainer.new()
-		var actions_style := UiKit.box(Color(0.028, 0.065, 0.105, 0.97), 14, UiKit.GOLD)
-		actions_style.set_border_width_all(2)
-		actions_style.shadow_color = Color(0, 0, 0, 0.45)
-		actions_style.shadow_size = 10
-		actions_style.content_margin_left = 8
-		actions_style.content_margin_right = 8
-		actions_style.content_margin_top = 8
-		actions_style.content_margin_bottom = 8
-		actions_panel.add_theme_stylebox_override("panel", actions_style)
-		# a tall city sheet must not stretch the round buttons and "Turu bitir" apart
-		actions_panel.size_flags_vertical = Control.SIZE_SHRINK_END
+		# right: the commands and the gold End turn
+		var actions_panel := HBoxContainer.new()
+		actions_panel.add_theme_constant_override("separation", 6)
 		dv.add_child(actions_panel)
 		action_host = actions_panel
 	else:
@@ -1443,10 +1472,22 @@ func _hud() -> void:
 		action_host = dv
 	_hint = UiKit.label(I18n.t("Vahidə və ya şəhərə kliklə. Xəritəni siçanla sürüşdür.") if Layout.is_pc() else I18n.t("Vahidə və ya şəhərə toxun. Xəritəni barmaqla sürüşdür."), 17, UiKit.DIM)
 	content_host.add_child(_hint)
-	# wide screens: the line of what is still open this round says more than the general hint
 	_hint.visible = not wide_layout
+	# wide screens: the line of what is still open this round says more than the general hint
 	if wide_layout:
-		# with nothing chosen, the panel says what is still open this round
+		# with nothing chosen, the capital's part: its name, what is still open, villager and guard
+		_idle_mod = TilePanel.module(I18n.upper(I18n.t("Şəhər")))
+		_idle_mod.size_flags_vertical = Control.SIZE_EXPAND_FILL
+		content_host.add_child(_idle_mod)
+		var idle_v := VBoxContainer.new()
+		idle_v.add_theme_constant_override("separation", 2)
+		_idle_mod.add_child(idle_v)
+		var idle_top := HBoxContainer.new()
+		idle_top.add_theme_constant_override("separation", 12)
+		idle_v.add_child(idle_top)
+		_idle_head = UiKit.title("", 20, UiKit.GOLD)
+		_idle_head.autowrap_mode = TextServer.AUTOWRAP_OFF
+		idle_top.add_child(_idle_head)
 		_todo = RichTextLabel.new()
 		_todo.bbcode_enabled = true
 		_todo.fit_content = true
@@ -1457,7 +1498,16 @@ func _hud() -> void:
 		_todo.add_theme_font_size_override("normal_font_size", 17)
 		_todo.add_theme_font_size_override("bold_font_size", 17)
 		_todo.add_theme_color_override("default_color", UiKit.TEXT)
-		content_host.add_child(_todo)
+		_todo.autowrap_mode = TextServer.AUTOWRAP_OFF
+		_todo.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		_todo.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		_todo.add_theme_font_size_override("normal_font_size", 15)
+		_todo.add_theme_font_size_override("bold_font_size", 15)
+		idle_top.add_child(_todo)
+		# and the two things a capital trains most: a villager and a guard
+		_quick = HBoxContainer.new()
+		_quick.add_theme_constant_override("separation", 10)
+		idle_v.add_child(_quick)
 	_sheet = PanelContainer.new()
 	_sheet.add_theme_stylebox_override("panel", StyleBoxEmpty.new())
 	_sheet.visible = false
@@ -1481,34 +1531,21 @@ func _hud() -> void:
 	sc.add_child(_sheet_body)
 
 	# ---- actions: research, diplomacy, undo and the gold end-turn button ----
-	var row: BoxContainer = VBoxContainer.new() if wide_layout else HBoxContainer.new()
+	var row := HBoxContainer.new()
 	row.alignment = BoxContainer.ALIGNMENT_END if wide_layout else BoxContainer.ALIGNMENT_CENTER
 	row.add_theme_constant_override("separation", 4)
 	action_host.add_child(row)
 	if wide_layout:
-		# bottom right: a grid of command buttons (each explains itself under the pointer) and the
-		# gold end-turn plate
-		row.add_theme_constant_override("separation", 8)
-		var grid_c := GridContainer.new()
-		grid_c.columns = 3
-		grid_c.add_theme_constant_override("h_separation", 6)
-		grid_c.add_theme_constant_override("v_separation", 6)
-		row.add_child(grid_c)
-		_btn_tech = _cmd_btn("b_book", I18n.t("Araşdırma"), func(): open_screen("research"), I18n.t("Araşdırmalar: yeni binalar, əsgərlər və güclər"))
-		_btn_dip = _cmd_btn("b_scroll", I18n.t("Diplomatiya"), func(): open_screen("diplomacy"), I18n.t("Sülh, ittifaq, ticarət və müharibə"))
-		_btn_army = _cmd_btn("swords", I18n.t("Ordu"), func(): open_screen("army"), I18n.t("Ordu məlumatı"))
-		_btn_next = _cmd_btn("g-next", I18n.t("Növbəti"), next_ready_unit, I18n.t("Hələ yerimədiyi növbəti əsgərə keç (Tab)"))
-		_btn_idle = _cmd_btn("villager", I18n.t("Boş kəndli"), next_free_workplace, I18n.t("Kəndli gözləyən binaya keç"))
+		row.add_theme_constant_override("separation", 6)
+		_btn_tech = _cmd_btn("book", I18n.t("Araşdırma"), func(): open_screen("research"), I18n.t("Araşdırmalar: yeni binalar, əsgərlər və güclər"))
+		_btn_dip = _cmd_btn("alliance", I18n.t("Diplomatiya"), func(): open_screen("diplomacy"), I18n.t("Sülh, ittifaq, ticarət və müharibə"))
 		_btn_undo = _cmd_btn("g-undo", I18n.t("Geri"), undo, I18n.t("Son əmri geri al"))
-		for c in [_btn_tech, _btn_dip, _btn_army, _btn_next, _btn_idle, _btn_undo]:
-			c.custom_minimum_size = Vector2(floorf((side_w - 28.0) / 3.0), 62)
-			c.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-			grid_c.add_child(c)
-		_next_badge = _count_badge(_btn_next, UiKit.TURQ)
-		_idle_badge = _count_badge(_btn_idle, UiKit.GOLD_DEEP)
+		for c in [_btn_tech, _btn_dip, _btn_undo]:
+			row.add_child(c)
 		_btn_end = _end_btn(I18n.t("Turu bitir"), end_turn)
 		_btn_end.tooltip_text = I18n.t("Əmrləri təsdiqlə və turu bitir")
-		_btn_end.custom_minimum_size = Vector2(side_w - 16.0, 70)
+		_btn_end.custom_minimum_size = Vector2(230, band_h - 8.0)
+		(_btn_end.get_node("Text") as Label).add_theme_font_size_override("font_size", 28)
 		row.add_child(_btn_end)
 	else:
 		_btn_tech = _ring_btn("b_book", I18n.t("Araşdırma"), func(): open_screen("research"))
@@ -1529,7 +1566,7 @@ func _hud() -> void:
 	db.content_margin_right = 6
 	_dip_badge.add_theme_stylebox_override("normal", db)
 	_dip_badge.custom_minimum_size = Vector2(26, 26)
-	_dip_badge.position = Vector2(66, -2) if not wide_layout else Vector2(_btn_dip.custom_minimum_size.x - 20, -8)
+	_dip_badge.position = Vector2(66, -2) if not wide_layout else Vector2(_btn_dip.custom_minimum_size.x - 28, 4)
 	_dip_badge.visible = false
 	_btn_dip.add_child(_dip_badge)
 
@@ -1541,7 +1578,7 @@ func _hud() -> void:
 	top.resized.connect(func(): over.offset_top = top.size.y)
 	# top left: the small logo; top right: the gear (sound, back to the menu) and, lower, zoom and centre
 	# (wide screens: no logo over the map, and the gear lives in the top bar)
-	if not wide_layout:
+	if false:
 		var logo := TextureRect.new()
 		logo.texture = UiKit.art("logo")
 		logo.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
@@ -1550,6 +1587,7 @@ func _hud() -> void:
 		logo.custom_minimum_size = Vector2(118, 118)
 		over.add_child(logo)
 		logo.set_anchors_and_offsets_preset(Control.PRESET_TOP_LEFT, Control.PRESET_MODE_MINSIZE, 10)
+	if false:
 		var gear := UiKit.picture_button("gear", _open_menu, Vector2(62, 62))
 		over.add_child(gear)
 		gear.set_anchors_and_offsets_preset(Control.PRESET_TOP_RIGHT, Control.PRESET_MODE_MINSIZE, 12)
@@ -1584,9 +1622,8 @@ func _hud() -> void:
 	zoom.add_child(UiKit.picture_button("center", _center_view, Vector2(58, 64)))
 	zoom.set_anchors_and_offsets_preset(Control.PRESET_TOP_RIGHT, Control.PRESET_MODE_MINSIZE, 12)
 	zoom.grow_horizontal = Control.GROW_DIRECTION_BEGIN
-	if wide_layout:
-		zoom.offset_right = -side_w - 18.0
-		zoom.offset_left = zoom.offset_right - zoom.get_combined_minimum_size().x
+	# wide screens: the mouse wheel zooms and the centre button sits beside the mini map
+	zoom.visible = false
 	zoom.offset_top = 12 if wide_layout else 12 + 62 + 12
 	zoom.offset_bottom = zoom.offset_top + zoom.get_combined_minimum_size().y
 	# at the bottom right just above the dock: villagers (with how many stand idle), soldiers and
@@ -1598,13 +1635,27 @@ func _hud() -> void:
 	_pop_card.grow_horizontal = Control.GROW_DIRECTION_BEGIN
 	_pop_card.grow_vertical = Control.GROW_DIRECTION_BEGIN
 	var lift := func():
+		if true:
+			return
 		_pop_card.offset_bottom = -bottom.size.y - 12.0
 		_pop_card.offset_top = _pop_card.offset_bottom - _pop_card.get_combined_minimum_size().y
 	bottom.resized.connect(lift)
 	top.resized.connect(lift)
 	_pop_card.minimum_size_changed.connect(lift)
-	# wide screens show the same numbers in the top bar
-	_pop_card.visible = not wide_layout
+	if true:
+		# a small card at the top right of the map, so the bottom of the map stays clear
+		_pop_card.custom_minimum_size.x = 140
+		# phone: at the top right of the map (the gear moved up into the bar), across from the order
+		_pop_card.set_anchors_and_offsets_preset(Control.PRESET_TOP_RIGHT, Control.PRESET_MODE_MINSIZE, 10)
+		_pop_card.grow_horizontal = Control.GROW_DIRECTION_BEGIN
+		_pop_card.grow_vertical = Control.GROW_DIRECTION_END
+		var sb: StyleBoxFlat = _pop_card.get_theme_stylebox("panel").duplicate()
+		sb.content_margin_left = 10
+		sb.content_margin_right = 10
+		sb.content_margin_top = 7
+		sb.content_margin_bottom = 7
+		sb.set_corner_radius_all(12)
+		_pop_card.add_theme_stylebox_override("panel", sb)
 	# the ranking list opens under the top bar, left of the gear
 	_rank_card = _glass_card()
 	_rank_card.custom_minimum_size.x = 250
@@ -1622,7 +1673,7 @@ func _hud() -> void:
 	over.add_child(_rank_card)
 	_rank_card.set_anchors_and_offsets_preset(Control.PRESET_TOP_RIGHT, Control.PRESET_MODE_MINSIZE, 12)
 	_rank_card.grow_horizontal = Control.GROW_DIRECTION_BEGIN
-	_rank_card.offset_right = -side_w - 18.0 if wide_layout else -84
+	_rank_card.offset_right = -12
 	# under the logo: this round's order ("Sıran")
 	_rail = _glass_card()
 	var rail_sb: StyleBoxFlat = _rail.get_theme_stylebox("panel")
@@ -1635,7 +1686,7 @@ func _hud() -> void:
 		if e is InputEventMouseButton and e.button_index == MOUSE_BUTTON_LEFT and not e.pressed:
 			_open_turn_order())
 	over.add_child(_rail)
-	_rail.position = Vector2(10, 10) if wide_layout else Vector2(10, 10 + 118 + 8)
+	_rail.position = Vector2(10, 10)
 
 
 ## Wide screens: tooltips of the resources, the command badges, the "still open" line and the mini map
@@ -1648,16 +1699,11 @@ func _refresh_wide() -> void:
 	var ready := _ready_units().size()
 	var free := Rules.free_villagers(plan, ME)
 	var waiting := _free_workplaces().size()
-	_next_badge.text = str(ready)
-	_next_badge.visible = ready > 0 and not busy
-	_idle_badge.text = str(free)
-	_idle_badge.visible = free > 0 and waiting > 0 and not busy
-	_btn_next.disabled = busy or ready == 0
-	_btn_idle.disabled = busy or free == 0 or waiting == 0
-	_btn_army.disabled = busy
+	_refresh_quick()
+	_refresh_unit_bar()
 	_btn_tech.disabled = busy
 	_btn_dip.disabled = busy
-	for b in [_btn_next, _btn_idle, _btn_army, _btn_tech, _btn_dip]:
+	for b in [_btn_tech, _btn_dip]:
 		_act_text(b, b.find_child("Text", true, false).text)
 	var parts := PackedStringArray()
 	if ready > 0:
@@ -1666,8 +1712,317 @@ func _refresh_wide() -> void:
 		parts.append(I18n.t("[b]{n}[/b] boş kəndli", {"n": free}))
 	if _todo != null:
 		_todo.text = ("[color=#e9b949]•[/color] " + "   [color=#e9b949]•[/color] ".join(parts)) if parts.size() else "[color=#57a85a]✓[/color] " + I18n.t("Bu tur üçün hər şey hazırdır")
-	if _minimap != null:
-		_minimap.queue_redraw()
+
+
+## Wide screens: Villager and Guard from the capital, shown while nothing is selected
+func _refresh_quick() -> void:
+	if _quick == null:
+		return
+	UiKit.clear(_quick)
+	var me := Rules.player(plan, ME)
+	var cities := Rules.cities_of(plan, ME)
+	if busy or cities.is_empty():
+		return
+	var city: Dictionary = cities[0]
+	for c in cities:
+		if c.get("isCapital", false):
+			city = c
+	if _idle_head != null:
+		_idle_head.text = I18n.city_name(String(city.name)) + " – " + I18n.t("Səviyyə {n}", {"n": city.level})
+	TilePanel.btn_h = 44
+	var cid: String = city.id
+	var vc: Dictionary = Data.units.villagerCost
+	_quick.add_child(TilePanel._action_btn("villager", I18n.t("Kəndli"), vc, func(): train_villager(cid), "second", Rules.can_train_villager(plan, ME) and Rules.can_afford(me.resources, vc), me.resources))
+	var mc: Dictionary = Rules.unit_cost(me, "militia")
+	var free_tile: bool = Rules.unit_at(plan, city.x, city.y) == null
+	var guard := TilePanel._action_btn(TilePanel._unit_icon_name("militia"), I18n.unit_name("militia", me.civId), mc, func(): order({"kind": "train", "cityId": cid, "unitType": "militia"}), "second", free_tile and Rules.can_train_soldier(plan, ME) and Rules.can_afford(me.resources, mc), me.resources)
+	if not free_tile:
+		guard.tooltip_text = I18n.t("Mühafizəçi şəhərin öz torpağında çıxır: əvvəlcə oradakı əsgəri çək")
+	_quick.add_child(guard)
+
+
+## Wide screens: the city whose orders the band shows: the chosen city of mine, else the capital
+func _band_city():
+	var cities := Rules.cities_of(plan, ME)
+	if cities.is_empty():
+		return null
+	var c = Rules.city_at(plan, selected_tile.x, selected_tile.y) if map.grid.in_bounds(selected_tile) else null
+	if c != null and c.get("owner") == ME:
+		return c
+	for cc in cities:
+		if cc.get("isCapital", false):
+			return cc
+	return cities[0]
+
+
+## Wide screens: the QOŞUN part, one button per soldier type the city can train (the guard has its
+## own button in the city's part), a page at a time; it shows for my city or with nothing chosen, and
+## steps aside for a field or a unit away from my cities, so the map keeps its room
+func _refresh_unit_bar() -> void:
+	if _unit_bar == null:
+		return
+	UiKit.clear(_unit_bar)
+	var city = _band_city()
+	var chosen := map.grid.in_bounds(selected_tile)
+	var on_city = Rules.city_at(plan, selected_tile.x, selected_tile.y) if chosen else null
+	var show: bool = city != null and not busy and (not chosen or (on_city != null and on_city.get("owner") == ME))
+	if _army_mod != null:
+		_army_mod.visible = show
+	if not show:
+		return
+	var me := Rules.player(plan, ME)
+	var types := []
+	for ut in Rules.trainable_units(plan, me, city):
+		if String(ut) != "militia":
+			types.append(String(ut))
+	_army_prev.visible = false
+	_army_next.visible = false
+	if types.is_empty():
+		# no barracks yet: the first soldier stands there greyed, and says what opens it
+		var locked := _unit_type_btn(me, city, "warrior")
+		locked.disabled = true
+		_act_text(locked, I18n.unit_name("warrior", me.civId))
+		locked.tooltip_text = I18n.t("Ordu üçün şəhər torpağında Qışla tik")
+		var lock := _icon_rect("lock", 18, UiKit.TEXT)
+		lock.position = Vector2(locked.custom_minimum_size.x - 24, 6)
+		locked.add_child(lock)
+		_unit_bar.add_child(locked)
+		return
+	# as many as fit beside the city's part; the rest behind < and >
+	var per := 5 if get_viewport_rect().size.x >= 1500 else 4
+	if types.size() > per:
+		var pages := ceili(types.size() / float(per))
+		_army_page = clampi(_army_page, 0, pages - 1)
+		_army_prev.visible = true
+		_army_next.visible = true
+		_army_prev.disabled = _army_page == 0
+		_army_next.disabled = _army_page >= pages - 1
+	else:
+		_army_page = 0
+	for i in range(_army_page * per, mini(types.size(), (_army_page + 1) * per)):
+		_unit_bar.add_child(_unit_type_btn(me, city, types[i], true))
+
+
+## Wide screens: < or > beside the soldier types
+func _page_btn(text: String, step: int) -> Button:
+	var b := Button.new()
+	b.text = text
+	b.focus_mode = Control.FOCUS_NONE
+	b.custom_minimum_size = Vector2(22, 62)
+	b.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	b.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	b.add_theme_font_override("font", UiKit.font("Commissioner_700Bold"))
+	b.add_theme_font_size_override("font_size", 24)
+	b.add_theme_color_override("font_color", UiKit.GOLD)
+	b.add_theme_color_override("font_disabled_color", Color(UiKit.GOLD, 0.25))
+	for st in ["normal", "hover", "pressed", "disabled", "focus"]:
+		var sb := UiKit.box(Color("202a55") if st == "hover" else Color("121731"), 8, Color(UiKit.GOLD, 0.3 if st != "disabled" else 0.1))
+		sb.set_border_width_all(1)
+		b.add_theme_stylebox_override(st, sb)
+	b.pressed.connect(UiKit._click)
+	b.pressed.connect(func():
+		_army_page += step
+		_refresh_unit_bar())
+	b.visible = false
+	return b
+
+
+## Wide screens: the game's mark at the far left of the top bar: the wolf of the logo and the name
+func _brand() -> Control:
+	var h := HBoxContainer.new()
+	h.add_theme_constant_override("separation", 6)
+	h.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var logo: Texture2D = UiKit.art("logo")
+	if logo != null:
+		var at := AtlasTexture.new()
+		at.atlas = logo
+		var sz := logo.get_size()
+		at.region = Rect2(sz.x * 0.25, sz.y * 0.03, sz.x * 0.5, sz.y * 0.5)
+		var r := TextureRect.new()
+		r.texture = at
+		r.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		r.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		r.custom_minimum_size = Vector2(44, 44)
+		r.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		r.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		h.add_child(r)
+	var v := VBoxContainer.new()
+	v.add_theme_constant_override("separation", -6)
+	v.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	v.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	h.add_child(v)
+	var t := UiKit.label("TENGRI", 22, UiKit.GOLD)
+	t.add_theme_font_override("font", UiKit.font("Alegreya_800ExtraBold"))
+	t.autowrap_mode = TextServer.AUTOWRAP_OFF
+	v.add_child(t)
+	var w := UiKit.label("WAR OF KHANS", 11, UiKit.TEXT, true)
+	w.autowrap_mode = TextServer.AUTOWRAP_OFF
+	v.add_child(w)
+	return h
+
+
+## Wide screens: a count in the top bar ("3/3" villagers, soldiers or ships), its picture, its words
+## in the tip; a click goes to the next of them
+func _count_chip(key: String, art: String, cb: Callable) -> PanelContainer:
+	var pill := PanelContainer.new()
+	var pb := UiKit.box(Color("0b1830"), 16, Color(UiKit.GOLD, 0.45))
+	pb.set_border_width_all(1)
+	pb.content_margin_left = 6
+	pb.content_margin_right = 10
+	pb.content_margin_top = 3
+	pb.content_margin_bottom = 3
+	pill.add_theme_stylebox_override("panel", pb)
+	pill.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	pill.mouse_filter = Control.MOUSE_FILTER_STOP
+	pill.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	pill.gui_input.connect(func(e: InputEvent):
+		if e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT:
+			UiKit._click()
+			cb.call())
+	var h := HBoxContainer.new()
+	h.add_theme_constant_override("separation", 4)
+	h.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	pill.add_child(h)
+	var pic := _art_rect(art, 26) if UiKit.art(art) != null else _icon_rect(key, 22)
+	pic.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	h.add_child(pic)
+	var t := RichTextLabel.new()
+	t.bbcode_enabled = true
+	t.fit_content = true
+	t.scroll_active = false
+	t.autowrap_mode = TextServer.AUTOWRAP_OFF
+	t.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	t.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	t.add_theme_font_override("normal_font", UiKit.font("Commissioner_700Bold"))
+	t.add_theme_font_size_override("normal_font_size", 17)
+	t.add_theme_color_override("default_color", UiKit.TEXT)
+	h.add_child(t)
+	_pop_labels[key] = [pill, t]
+	return pill
+
+
+## Wide screens: "Boş işçi: 2" in the top bar; a click goes to the next building with no villager
+func _idle_chip() -> PanelContainer:
+	var pill := PanelContainer.new()
+	var pb := UiKit.box(Color("0b1830"), 16, Color(UiKit.GOLD, 0.45))
+	pb.set_border_width_all(1)
+	pb.content_margin_left = 8
+	pb.content_margin_right = 12
+	pb.content_margin_top = 4
+	pb.content_margin_bottom = 4
+	pill.add_theme_stylebox_override("panel", pb)
+	pill.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	pill.mouse_filter = Control.MOUSE_FILTER_STOP
+	pill.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	pill.gui_input.connect(func(e: InputEvent):
+		if e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT:
+			UiKit._click()
+			next_free_workplace())
+	var h := HBoxContainer.new()
+	h.add_theme_constant_override("separation", 6)
+	h.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	pill.add_child(h)
+	h.add_child(_icon_rect("hammer", 22))
+	_idle_text = RichTextLabel.new()
+	_idle_text.bbcode_enabled = true
+	_idle_text.fit_content = true
+	_idle_text.scroll_active = false
+	_idle_text.autowrap_mode = TextServer.AUTOWRAP_OFF
+	_idle_text.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_idle_text.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	_idle_text.add_theme_font_override("normal_font", UiKit.font("Commissioner_700Bold"))
+	_idle_text.add_theme_font_size_override("normal_font_size", 16)
+	_idle_text.add_theme_color_override("default_color", UiKit.TEXT)
+	h.add_child(_idle_text)
+	return pill
+
+
+## A soldier type to train: its picture, its name and its price; dim when it cannot be trained now
+func _unit_type_btn(me: Dictionary, city: Dictionary, ut: String, small := false) -> Button:
+	var cost: Dictionary = Rules.unit_cost(me, ut)
+	var naval := Rules.is_naval(ut)
+	var spot = Rules.free_barracks(plan, city, Rules.unit_barracks_level(ut, String(me.civId)))
+	var ok: bool = not busy and Rules.can_afford(me.resources, cost) and (Rules.can_train_ship(plan, ME) if naval else (Rules.can_train_soldier(plan, ME) and spot != null))
+	var cid: String = city.id
+	var name := I18n.unit_name(ut, me.civId)
+	var b := _cmd_btn("swords", name, func(): order({"kind": "train", "cityId": cid, "unitType": ut}), name + " · " + UiKit.cost_text(cost))
+	b.disabled = not ok
+	var pic: Texture2D = UnitView2D.soldier_art(String(me.civId), ut, int(me.get("ruler", 2)) + 1)
+	var face := TextureRect.new()
+	face.name = "Pic"
+	face.texture = pic if pic != null else MapArt.icon(TilePanel._unit_icon_name(ut))
+	face.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	face.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	face.custom_minimum_size = Vector2(44, 44) if small else Vector2(42, 42)
+	face.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	face.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var old: Control = b.find_child("Pic", true, false)
+	var v := old.get_parent()
+	var at := old.get_index()
+	v.remove_child(old)
+	old.queue_free()
+	v.add_child(face)
+	v.move_child(face, at)
+	face.name = "Pic"
+	v.add_theme_constant_override("separation", 0)
+	# the price, small, under the name; red when it cannot be paid
+	if small:
+		b.custom_minimum_size = Vector2(62, 74)
+		v.find_child("Text", true, false).visible = false
+	var price := UiKit.label(UiKit.cost_text(cost), 10 if small else 11, UiKit.TEXT if Rules.can_afford(me.resources, cost) else UiKit.DANGER, true)
+	price.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	price.autowrap_mode = TextServer.AUTOWRAP_OFF
+	price.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	v.add_child(price)
+	_act_text(b, name)
+	if small:
+		v.find_child("Text", true, false).visible = false
+	return b
+
+
+## The small round "?" over the soldier types: opens my army with its health, prices and traits
+func _help_btn() -> Button:
+	var q := Button.new()
+	q.text = "?"
+	q.focus_mode = Control.FOCUS_NONE
+	q.custom_minimum_size = Vector2(26, 26)
+	q.tooltip_text = I18n.t("Əsgərlərin canı, qiyməti və özəllikləri")
+	q.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	q.add_theme_font_override("font", UiKit.font("Commissioner_700Bold"))
+	q.add_theme_font_size_override("font_size", 15)
+	q.add_theme_color_override("font_color", UiKit.GOLD)
+	q.add_theme_color_override("font_hover_color", UiKit.ON_GOLD)
+	for st in ["normal", "hover", "pressed"]:
+		var sb := UiKit.box(UiKit.GOLD if st != "normal" else Color("161d3d"), 13, UiKit.GOLD)
+		sb.set_border_width_all(1)
+		q.add_theme_stylebox_override(st, sb)
+	q.add_theme_stylebox_override("focus", StyleBoxEmpty.new())
+	q.pressed.connect(UiKit._click)
+	q.pressed.connect(func(): open_screen("soldiers"))
+	return q
+
+
+## Wide screens: select my next soldier (or ship), the ones that can still move first, and look at it
+func _next_of(naval: bool) -> void:
+	if busy or _screen != null:
+		return
+	var list := []
+	for u in Rules.units_of(plan, ME):
+		if Rules.is_naval(String(u.type)) == naval:
+			list.append(u)
+	if list.is_empty():
+		return
+	list.sort_custom(func(a, b):
+		var ra: bool = not a.moved
+		var rb: bool = not b.moved
+		return ra if ra != rb else String(a.id) < String(b.id))
+	var at := 0
+	for i in list.size():
+		if list[i].id == selected_id:
+			at = (i + 1) % list.size()
+	var u: Dictionary = list[at]
+	select_tile(Vector2i(u.x, u.y))
+	rig.focus_on(map.to_px(Vector2i(u.x, u.y)))
 
 
 ## My soldiers and ships that can still move this round
@@ -1729,23 +2084,68 @@ func _unhandled_key_input(e: InputEvent) -> void:
 		get_viewport().set_input_as_handled()
 
 
-## Wide screens: a square command button (picture over a short label) with a tooltip
+## Wide screens: a dark sunken frame inside the bottom band
+func _inset_box(mx := 6, my := 6) -> StyleBoxFlat:
+	var sb := UiKit.box(Color("0a0e24"), 10, Color(UiKit.GOLD, 0.55))
+	sb.set_border_width_all(1)
+	sb.content_margin_left = mx
+	sb.content_margin_right = mx
+	sb.content_margin_top = my
+	sb.content_margin_bottom = my
+	return sb
+
+
+## Wide screens: a thin gold upright line between the groups of the bottom band
+func _band_sep() -> Control:
+	var r := ColorRect.new()
+	r.color = Color(UiKit.GOLD, 0.35)
+	r.custom_minimum_size = Vector2(1, 0)
+	r.size_flags_vertical = Control.SIZE_FILL
+	r.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	return r
+
+
+## The pictures of the command buttons in one colour, keeping their shading, so the row reads as one set
+static var _mono_mat: ShaderMaterial
+
+
+static func _mono() -> ShaderMaterial:
+	if _mono_mat == null:
+		var sh := Shader.new()
+		sh.code = """shader_type canvas_item;
+varying vec4 tint;
+void vertex() { tint = COLOR; }
+void fragment() {
+	vec4 t = texture(TEXTURE, UV);
+	float l = dot(t.rgb, vec3(0.299, 0.587, 0.114));
+	COLOR = vec4(vec3(mix(0.5, 1.0, smoothstep(0.15, 0.75, l))) * tint.rgb, t.a * tint.a);
+}"""
+		_mono_mat = ShaderMaterial.new()
+		_mono_mat.shader = sh
+	return _mono_mat
+
+
+## Wide screens: a command button of the bottom band (one-colour picture over a short label, a
+## tooltip under the pointer); every button of the band looks the same
 func _cmd_btn(icon: String, text: String, cb: Callable, tip: String) -> Button:
 	var b := Button.new()
 	b.focus_mode = Control.FOCUS_NONE
-	b.custom_minimum_size = Vector2(92, 74)
+	b.custom_minimum_size = Vector2(88, 88)
+	b.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	b.tooltip_text = tip
 	b.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 	for st in ["normal", "hover", "pressed", "disabled"]:
-		var sb := UiKit.box(Color("162043"), 12, UiKit.GOLD if st != "disabled" else Color(UiKit.GOLD, 0.25))
-		sb.set_border_width_all(2)
-		sb.border_width_bottom = 2 if st == "pressed" else 4
+		var sb := UiKit.box(Color("161d3d"), 10, Color(UiKit.GOLD, 0.35))
+		sb.set_border_width_all(1)
 		if st == "hover":
-			sb.bg_color = Color("1f2c58")
+			sb.bg_color = Color("202a55")
+			sb.border_color = UiKit.GOLD
 		elif st == "pressed":
-			sb.bg_color = Color("101834")
+			sb.bg_color = Color("0f1530")
+			sb.border_color = UiKit.GOLD
 		elif st == "disabled":
-			sb.bg_color = Color("12182e")
+			sb.bg_color = Color("121731")
+			sb.border_color = Color(UiKit.GOLD, 0.12)
 		b.add_theme_stylebox_override(st, sb)
 	b.add_theme_stylebox_override("focus", StyleBoxEmpty.new())
 	b.pressed.connect(UiKit._click)
@@ -1753,42 +2153,31 @@ func _cmd_btn(icon: String, text: String, cb: Callable, tip: String) -> Button:
 	var v := VBoxContainer.new()
 	v.set_anchors_preset(Control.PRESET_FULL_RECT)
 	v.alignment = BoxContainer.ALIGNMENT_CENTER
-	v.add_theme_constant_override("separation", 2)
+	v.add_theme_constant_override("separation", 6)
 	v.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	b.add_child(v)
-	var pic := UiKit.art(icon)
-	var ic: TextureRect = _icon_rect(icon, 26, UiKit.TEXT if icon.begins_with("g-") else Color.WHITE) if pic == null else _art_rect(icon, 30)
+	var ic: TextureRect = _icon_rect(icon, 34, UiKit.TEXT)
+	ic.name = "Pic"
+	ic.material = _mono()
 	ic.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	v.add_child(ic)
-	var l := UiKit.label(text, 13, UiKit.TEXT, true)
+	var l := UiKit.label(text, 13, UiKit.DIM, true)
 	l.name = "Text"
+	l.visible = text != ""
 	l.autowrap_mode = TextServer.AUTOWRAP_OFF
 	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	l.clip_text = true
 	l.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	v.add_child(l)
+	# under the pointer the picture and its label turn gold
+	b.mouse_entered.connect(func():
+		if not b.disabled:
+			ic.modulate = UiKit.GOLD
+			l.add_theme_color_override("font_color", UiKit.TEXT))
+	b.mouse_exited.connect(func():
+		ic.modulate = UiKit.TEXT
+		l.add_theme_color_override("font_color", UiKit.DIM))
 	return b
-
-
-## A small round number in the corner of a command button
-func _count_badge(b: Button, col: Color) -> Label:
-	var l := Label.new()
-	l.add_theme_font_override("font", UiKit.font("Commissioner_700Bold"))
-	l.add_theme_font_size_override("font_size", 13)
-	l.add_theme_color_override("font_color", Color.WHITE)
-	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	var sb := UiKit.box(col, 12, UiKit.PANEL)
-	sb.set_border_width_all(2)
-	sb.content_margin_left = 5
-	sb.content_margin_right = 5
-	l.add_theme_stylebox_override("normal", sb)
-	l.custom_minimum_size = Vector2(24, 24)
-	l.position = Vector2(b.custom_minimum_size.x - 20, -8)
-	l.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	l.visible = false
-	b.add_child(l)
-	return l
 
 
 ## A picture from the phone's icon set, `size` pixels square
@@ -2080,6 +2469,12 @@ func _act_text(b: Button, text: String) -> void:
 	if l != null:
 		l.text = text
 		l.modulate.a = 0.5 if b.disabled else 1.0
+	var pic: Control = b.find_child("Pic", true, false)
+	if pic != null:
+		pic.modulate.a = 0.4 if b.disabled else 1.0
+	var num: Control = b.find_child("Num", true, false)
+	if num != null:
+		num.modulate.a = 0.5 if b.disabled else 1.0
 	b.queue_redraw()
 
 
@@ -2112,6 +2507,15 @@ func _refresh_hud() -> void:
 		_meta_round.text = I18n.t("Tur {n}", {"n": plan.round})
 	else:
 		_meta_round.text = I18n.t("Tur {n}", {"n": "%d/%d" % [mini(int(plan.round), int(plan.get("maxRounds", plan.round))), int(plan.get("maxRounds", plan.round))]})
+	if _goal_bar != null:
+		_goal_bar.visible = wm == "score" and plan.get("scoreLimit") != null
+		if _goal_bar.visible:
+			_goal_bar.max_value = maxf(1.0, float(plan.scoreLimit))
+			_goal_bar.value = float(Rules.score(plan, ME))
+	if _idle_text != null:
+		var fr := Rules.free_villagers(plan, ME)
+		_idle_text.text = I18n.t("Boş işçi") + ": [color=#%s]%d[/color]" % [(UiKit.GOLD if fr > 0 else UiKit.DIM).to_html(false), fr]
+		_idle_pill.tooltip_text = I18n.t("Boş kəndlilər: binaya göndər")
 	if wm == "score" and plan.get("scoreLimit"):
 		_meta_goal_icon.texture = MapArt.icon("trophy")
 		_meta_goal.text = "%d[color=#a3a8c6]/%d[/color]" % [Rules.score(plan, ME), int(plan.scoreLimit)]
@@ -2172,19 +2576,55 @@ func _refresh_cards() -> void:
 		if t.get("owner") == ME and b != null and b.type == "port":
 			ports += 1
 	if not _pop_labels.is_empty():
-		var fs := ("  [color=#e9b949][font_size=15]" + I18n.t("{n} boş", {"n": free}) + "[/font_size][/color]") if free > 0 else ""
-		_pop_labels.villager[1].text = "%d[color=#a3a8c6][font_size=15]/%d[/font_size][/color]%s" % [vil, cap, fs]
+		# the idle ones have their own pill beside it on wide screens
+		var fs := ("[color=#a3a8c6][font_size=12] · [/font_size][/color][color=#e9b949][font_size=12]" + I18n.t("{n} boş", {"n": free}) + "[/font_size][/color]") if free > 0 and not _wide else ""
+		_pop_labels.villager[1].text = "%d[color=#a3a8c6][font_size=12]/%d[/font_size][/color]%s" % [vil, cap, fs]
 		_pop_labels.villager[0].tooltip_text = I18n.t("Kəndlilər: {w} işləyir · {f} boş", {"w": vil - free, "f": free})
-		_pop_labels.swords[1].text = "%d[color=#a3a8c6][font_size=15]/%d[/font_size][/color]" % [army, acap]
+		_pop_labels.swords[1].text = "%d[color=#a3a8c6][font_size=12]/%d[/font_size][/color]" % [army, acap]
 		_pop_labels.swords[0].tooltip_text = I18n.t("Ordu: {n} / {c}", {"n": army, "c": acap})
-		_pop_labels.ship[1].text = "%d[color=#a3a8c6][font_size=15]/%d[/font_size][/color]" % [ships, scap]
+		_pop_labels.ship[1].text = "%d[color=#a3a8c6][font_size=12]/%d[/font_size][/color]" % [ships, scap]
 		_pop_labels.ship[0].tooltip_text = I18n.t("Gəmilər: {n} / {c}", {"n": ships, "c": scap})
-		_pop_labels.ship[0].visible = ports > 0 or ships > 0
 	UiKit.clear(_pop_card)
+	# wide screens: the counts are in the top bar, the map's corner stays clear
+	_pop_card.visible = not _wide
 	var v := VBoxContainer.new()
 	v.add_theme_constant_override("separation", 4)
 	v.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_pop_card.add_child(v)
+	if true:
+		# small: one line each, a click goes to the next idle workplace, soldier or ship
+		v.add_theme_constant_override("separation", 3)
+		var fsw := (" [color=#e9b949][font_size=11]" + I18n.t("{n} boş", {"n": free}) + "[/font_size][/color]") if free > 0 else ""
+		var lines := [["villager", vil, cap, " [color=#a8b5c2][font_size=12]" + I18n.t("Kəndli") + "[/font_size][/color]" + fsw, next_free_workplace, I18n.t("Kəndlilər: {w} işləyir · {f} boş", {"w": vil - free, "f": free})],
+			["swords", army, acap, " [color=#a8b5c2][font_size=12]" + I18n.t("Qoşun") + "[/font_size][/color]", func(): _next_of(false), I18n.t("Ordu: {n} / {c}", {"n": army, "c": acap})],
+			["ship", ships, scap, " [color=#a8b5c2][font_size=12]" + I18n.t("Gəmi") + "[/font_size][/color]", func(): _next_of(true), I18n.t("Gəmilər: {n} / {c}", {"n": ships, "c": scap})]]
+		for ln in lines:
+			var row := _card_line(ln[0], ln[1], ln[2], true)
+			var rt: RichTextLabel = row.get_child(1)
+			rt.text += ln[3]
+			row.mouse_filter = Control.MOUSE_FILTER_STOP
+			row.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+			row.tooltip_text = ln[5]
+			var cb: Callable = ln[4]
+			row.gui_input.connect(func(e: InputEvent):
+				if e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT:
+					cb.call())
+			v.add_child(row)
+			var bar := _card_bar(ln[1], ln[2])
+			bar.custom_minimum_size.y = 3
+			v.add_child(bar)
+		if not _wide:
+			# the phone has no "?" over the soldiers: the army's details open from here
+			var army_info := UiKit.button("⚔ " + I18n.t("Ordu məlumatı"), func(): open_screen("army"), "second")
+			army_info.custom_minimum_size = Vector2(0, 30)
+			army_info.add_theme_font_size_override("font_size", 13)
+			v.add_child(army_info)
+	else:
+		_pop_card_full(v, vil, cap, free, army, acap, ships, scap, ports)
+	_refresh_rank()
+
+
+func _pop_card_full(v: VBoxContainer, vil: int, cap: int, free: int, army: int, acap: int, ships: int, scap: int, ports: int) -> void:
 	v.add_child(_card_line("villager", vil, cap))
 	v.add_child(_card_bar(vil, cap))
 	# idle villagers stand out in gold: they are the ones to put to work
@@ -2217,7 +2657,10 @@ func _refresh_cards() -> void:
 		v.add_child(gap2)
 		v.add_child(_card_line("ship", ships, scap))
 		v.add_child(_card_bar(ships, scap))
-	# ranking: everyone's place and score; rivals not met yet stay unnamed
+
+
+## The ranking: everyone's place and score; rivals not met yet stay unnamed
+func _refresh_rank() -> void:
 	var rows := []
 	for pl in plan.players:
 		rows.append({"id": pl.id, "score": Rules.score(plan, pl.id) if pl.alive else 0, "p": pl})
@@ -2362,11 +2805,11 @@ func _show_starter() -> void:
 	tw.tween_callback(_starter.queue_free)
 
 
-func _card_line(icon: String, n: int, cap: int) -> Control:
+func _card_line(icon: String, n: int, cap: int, small := false) -> Control:
 	var h := HBoxContainer.new()
 	h.add_theme_constant_override("separation", 6)
 	h.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	h.add_child(_icon_rect(icon, 24))
+	h.add_child(_icon_rect(icon, 16 if small else 24))
 	var t := RichTextLabel.new()
 	t.bbcode_enabled = true
 	t.fit_content = true
@@ -2376,9 +2819,9 @@ func _card_line(icon: String, n: int, cap: int) -> Control:
 	t.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	t.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	t.add_theme_font_override("normal_font", UiKit.font("Commissioner_700Bold"))
-	t.add_theme_font_size_override("normal_font_size", 20)
+	t.add_theme_font_size_override("normal_font_size", 14 if small else 20)
 	t.add_theme_color_override("default_color", UiKit.TEXT)
-	t.text = "%d[color=#a3a8c6][font_size=16]/%d[/font_size][/color]" % [n, cap]
+	t.text = "%d[color=#a3a8c6][font_size=%d]/%d[/font_size][/color]" % [n, 11 if small else 16, cap]
 	h.add_child(t)
 	return h
 
@@ -2401,16 +2844,18 @@ func _refresh_sheet() -> void:
 	if _sheet == null:
 		return
 	UiKit.clear(_sheet_body)
+	if _wide:
+		_refresh_unit_bar()
 	if busy or not map.grid.in_bounds(selected_tile):
 		_sheet.visible = false
-		_hint.visible = not busy and not _wide
-		if _todo != null:
-			_todo.visible = not busy
+		_hint.visible = not busy and not _wide # wide: the "still open" line and the train buttons say more
+		if _idle_mod != null:
+			_idle_mod.visible = not busy
 		return
 	_sheet.visible = true
 	_hint.visible = false
-	if _todo != null:
-		_todo.visible = false
+	if _idle_mod != null:
+		_idle_mod.visible = false
 	var content := TilePanel.build(self, selected_tile)
 	_sheet_body.add_child(content)
 	# Compact on PC/landscape so the map stays spacious and bottom tiles remain clickable
