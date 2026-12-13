@@ -45,6 +45,19 @@ const SOLDIER_ART_FOLDER := {
 	"seljuk": "seljuk", "gokturk": "gokturk",
 }
 const SOLDIER_ART_H := 50.0 ## drawn size of a painted soldier (square picture; a tile is 72 wide)
+const MOUNT_SCALE := 1.22 ## horses and camels stand taller than a man on foot
+const ELEPHANT_SCALE := 1.38 ## and a war elephant taller still (still inside the 72 wide tile)
+const FEET_Y := 10.0 ## where a drawn figure stands, from the middle of the tile (just under the light's centre)
+
+
+## How much bigger than a foot soldier a unit is drawn: horses, camels, chariots and elephants
+## (shared/units.json "cavalry") would otherwise look no larger than the infantry beside them.
+static func art_scale(type: String) -> float:
+	if type == "elephant":
+		return ELEPHANT_SCALE
+	if Rules.cavalry().has(type):
+		return MOUNT_SCALE
+	return 1.0
 
 
 static func soldier_art(civ_id: String, type: String, level: int) -> Texture2D:
@@ -214,9 +227,16 @@ func _draw() -> void:
 	else:
 		art = soldier_art(civ, unit_type, int(get_meta("ruler", 2)) + 1)
 		if art != null:
-			draw_texture_rect(art, Rect2(Vector2(-SOLDIER_ART_H * 0.5, 12.0 - SOLDIER_ART_H), Vector2(SOLDIER_ART_H, SOLDIER_ART_H)), false)
+			var h := SOLDIER_ART_H * art_scale(unit_type)
+			draw_texture_rect(art, Rect2(Vector2(-h * 0.5, 12.0 - h), Vector2(h, h)), false)
 	if art == null:
+		# mounts grow from the feet up, so they still stand on their light
+		var k := art_scale(unit_type) if unit_type != "king" else 1.0
+		if k != 1.0:
+			draw_set_transform(Vector2(0.0, FEET_Y) * (1.0 - k), 0.0, Vector2(k, k))
 		MapArt.unit(self, unit_type, civ, Vector2.ZERO, color)
+		if k != 1.0:
+			draw_set_transform(Vector2.ZERO)
 		# the king's portrait badge under him (only when the nation has a portrait)
 		if unit_type == "king":
 			var pic := MapArt.portrait(civ)
