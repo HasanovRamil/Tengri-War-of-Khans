@@ -512,7 +512,7 @@
     "shipName": "Teymuri gəmisi",
     "strengths": [
       "Mühasirə ustası: mancanaq hücum 5",
-      "Döyüş filləri (can 18)",
+      "Döyüş filləri (can 16)",
       "Fəth olunan şəhərdən +5 qızıl"
     ],
     "weakness": "Atlılar adi səviyyədə",
@@ -1881,12 +1881,12 @@
     },
     "units": {
       "elephant": {
-        "hp": 20
+        "hp": 18
       }
     },
     "shipName": "Çay gəmisi",
     "strengths": [
-      "Döyüş filləri (can 20)",
+      "Döyüş filləri (can 18)",
       "Qulam mühafizəsi: elit atlı",
       "Şəhər alanda +3 qızıl (Hind yürüşləri)"
     ],
@@ -3710,7 +3710,7 @@
     },
     "shipName": "Trirem",
     "strengths": [
-      "Spartalı Hoplit: ən dözümlü piyada (can 14, müdafiə 4)",
+      "Spartalı Hoplit: ən dözümlü piyada (can 13, müdafiə 4)",
       "Aqoq təlimi: nizəçilər güclü (can 11, müdafiə 3)",
       "Piyada müdafiəsi 3"
     ],

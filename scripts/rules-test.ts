@@ -1495,7 +1495,7 @@ const withBarracks = (s: GameState, city: City, level = 3) => {
   for (const t of g.tiles) { t.terrain = 'field'; t.cityId = undefined; t.owner = undefined; t.building = undefined; }
   const place = (type: any, owner: string, x: number, y: number) => {
     const id = `t${x}_${y}`;
-    g.units[id] = { id, type, owner, x, y, hp: type === 'elephant' ? 18 : type === 'lancer' ? 12 : 10, moved: false, attacked: false } as any;
+    g.units[id] = { id, type, owner, x, y, hp: type === 'elephant' ? 16 : type === 'lancer' ? 12 : 10, moved: false, attacked: false } as any;
     return g.units[id];
   };
   for (const k of Object.values(g.units)) if (k.type === 'king') { k.x = 0; k.y = k.owner === 'p1' ? 0 : 13; }
@@ -1512,7 +1512,7 @@ const withBarracks = (s: GameState, city: City, level = 3) => {
   const lancer = place('lancer', r.id, 7, 6);
   const withPlus = previewCombat(g, lancer, ele);
   const civ = r.civId;
-  check(withPlus.damage > 0 && withPlus.damage < 18, `Nizəli atlı vs fil: hurts but no one-hit kill (${withPlus.damage})`);
+  check(withPlus.damage > 0 && withPlus.damage < 16, `Nizəli atlı vs fil: hurts but no one-hit kill (${withPlus.damage})`);
   void civ;
 }
 
@@ -1527,7 +1527,7 @@ const withBarracks = (s: GameState, city: City, level = 3) => {
   check(unitStats(g, { type: 'spearman', owner: k.id }).defense === 3 && unitCost(k, 'spearman').stone === 1, 'Orxon andı is armour (says so): +1 defence, +1 stone');
   const r = newGame({ seed: 44, size: 14, players: [{ civId: 'mughal', isAI: false }, { civId: 'rome', isAI: false }] });
   r.players[0].techs.push('barding', 'stirrup');
-  check(unitStats(r, { type: 'elephant', owner: r.players[0].id }).hp === 18 + 0, 'elephant: no barding (+3 health is for horses)');
+  check(unitStats(r, { type: 'elephant', owner: r.players[0].id }).hp === 16 + 0, 'elephant: no barding (+3 health is for horses)');
   check(unitStats(r, { type: 'lancer', owner: r.players[1].id }).attack === 3, 'Roma: the -1 for riders does not hit the lancer');
 }
 
@@ -1621,7 +1621,7 @@ const withBarracks = (s: GameState, city: City, level = 3) => {
   const without = previewCombat(t, axe, def);
   check(withPierce.damage > without.damage, 'Saqaris baltaçısı: the enemy it strikes has −1 defence');
   const camel = { id: 'c1', type: 'fireCamel', owner: ti.id, x: 6, y: 6, hp: 8, moved: false, attacked: false } as any;
-  const eleph = { id: 'e1', type: 'elephant', owner: m.id, x: 7, y: 6, hp: 18, moved: false, attacked: false } as any;
+  const eleph = { id: 'e1', type: 'elephant', owner: m.id, x: 7, y: 6, hp: 16, moved: false, attacked: false } as any;
   t.units.c1 = camel; t.units.e1 = eleph;
   const hot = previewCombat(t, camel, eleph);
   camel.type = 'rider'; camel.hp = 10;
