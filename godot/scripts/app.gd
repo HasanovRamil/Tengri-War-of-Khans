@@ -108,6 +108,7 @@ func go(scene: String) -> void:
 
 
 func new_game(opts: Dictionary, mode: String, tutorial := false) -> void:
+	_send_left_game()
 	pending = {"opts": opts, "mode": mode, "tutorial": tutorial}
 	go("game")
 
@@ -159,6 +160,17 @@ func load_save():
 			if typeof(p) == TYPE_DICTIONARY and p.get("civId") == "massagetae":
 				p["civId"] = "saka"
 	return v
+
+
+## A new game takes the place of the saved one: the old game against the computer still counts for the
+## achievements as far as it was played (the server replays it; a game left halfway is not "played")
+func _send_left_game() -> void:
+	var old = load_save()
+	if old == null or old.get("mode") != "ai" or typeof(old.get("record")) != TYPE_DICTIONARY:
+		return
+	var awards := get_node_or_null("/root/Awards")
+	if awards != null:
+		awards.submit(old.record)
 
 
 func clear_save() -> void:

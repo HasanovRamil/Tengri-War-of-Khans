@@ -54,6 +54,7 @@ func _ready() -> void:
 		return
 	_wide = UiKit.is_wide(self)
 	Store.changed.connect(_on_store_changed)
+	Awards.changed.connect(_on_store_changed)
 	_build()
 	var r: Dictionary = await Net.call_api("GET", "/api/me")
 	if not is_inside_tree():
@@ -61,6 +62,7 @@ func _ready() -> void:
 	if r.ok:
 		me = r.data
 		Store.sync_account()
+		Awards.refresh()
 	else:
 		error = r.error
 	_build()
@@ -228,6 +230,8 @@ func _build_content() -> void:
 		stats_grid.free()
 		_body.add_child(_stat_strip([[str(played), "Bitən oyun", "⚔", UiKit.GOLD], [str(won), "Qələbə", "🏆", UiKit.GOLD], [str(playing), "Davam edən", "⌛", UiKit.TURQ], [str(friends), "Dost", "👥", UiKit.GOLD], ["%d%%" % win_rate, "Qələbə faizi", "❦", UiKit.GOLD]]))
 
+	_body.add_child(_achievements_panel())
+
 	# The ruler collection (opens the store)
 	var collection := _panel(Color("151d35"), UiKit.LINE, 17)
 	collection.name = "RulerCollectionSection"
@@ -332,6 +336,49 @@ func _build_content() -> void:
 		_build_delete_form(ac)
 	if error != "":
 		_body.add_child(UiKit.label(error, 16, Color("ff8a80"), true))
+
+
+## Achievements: how many are open, the latest medals, the way to the page
+func _achievements_panel() -> PanelContainer:
+	var all: Array = Achievements.data().achievements
+	var open: Array = Awards.unlocked_ids().filter(func(id): return not Achievements.by_id(id).is_empty())
+	var p := _panel(Color("0e0d11"), Awards.GOLD, 17)
+	p.name = "AchievementsSection"
+	var cv := VBoxContainer.new()
+	cv.add_theme_constant_override("separation", 10)
+	p.add_child(cv)
+	var ch := HBoxContainer.new()
+	cv.add_child(ch)
+	var ct := _section_title("Nailiyyətlər", "🏆")
+	ct.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	ch.add_child(ct)
+	var go := UiKit.back_button(func(): AchievementsScreen.return_to_scene = "profile"; App.go("achievements"), 52.0)
+	go.name = "OpenAchievements"
+	go.text = "→"
+	ch.add_child(go)
+	var prof: Dictionary = Awards.data.get("profile", {}) if Awards.mine() else {}
+	if str(prof.get("title", "")) != "" and not Achievements.by_id(str(prof.title)).is_empty():
+		cv.add_child(UiKit.label("❖  " + Achievements.text(Achievements.by_id(str(prof.title)).name, I18n.lang), 17, Awards.GOLD, true))
+	cv.add_child(UiKit.label("%d / %d" % [open.size(), all.size()], 16, UiKit.DIM))
+	var bar := ProgressBar.new()
+	bar.max_value = maxi(all.size(), 1)
+	bar.value = open.size()
+	bar.show_percentage = false
+	bar.custom_minimum_size.y = 8
+	bar.add_theme_stylebox_override("background", UiKit.box(Color("1c1b22"), 4))
+	var fill := UiKit.box(Awards.GOLD, 4)
+	fill.content_margin_top = 0
+	fill.content_margin_bottom = 0
+	bar.add_theme_stylebox_override("fill", fill)
+	cv.add_child(bar)
+	open.sort_custom(func(x, y): return Awards.unlocked_at(x) > Awards.unlocked_at(y))
+	if open.size():
+		var row := HBoxContainer.new()
+		row.add_theme_constant_override("separation", 8)
+		cv.add_child(row)
+		for id in open.slice(0, 8 if _wide else 5):
+			row.add_child(Awards.medal(Achievements.by_id(id), 46, true))
+	return p
 
 
 ## A ruler's face in the collection; "" = a locked slot

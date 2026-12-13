@@ -784,6 +784,8 @@ static func nav_section(root: Control) -> String:
 	var here := root.scene_file_path.get_file().get_basename()
 	if here in ["online", "profile", "store", "home"]:
 		return here
+	if here == "achievements":
+		return "profile"
 	if here == "setup":
 		var m = root.get("mode")
 		return "online" if m in ["create", "join", "seat", "room"] else "home"

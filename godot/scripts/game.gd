@@ -111,6 +111,9 @@ var _draft_sync_pending := false
 var _server_rev_game_id := ""
 var _save_timer: Timer
 var _failed := {} ## unit id -> why its order of the last round was not carried out (shown when it is tapped)
+## A game against the computer, for the achievements: {opts, orders: [my orders of each round]}. The server
+## replays it from this and decides (Awards.submit). Empty for one phone, the lesson and online games.
+var record := {}
 
 
 func _ready() -> void:
@@ -142,6 +145,7 @@ func _ready() -> void:
 		mode = sv.get("mode", "ai")
 		ME = sv.get("me", "p0")
 		pending_orders = sv.get("pending", {})
+		record = sv.get("record", {}) if mode == "ai" and typeof(sv.get("record")) == TYPE_DICTIONARY else {}
 		start(sv.state)
 		for o in sv.get("orders", []):
 			order(o)
@@ -150,8 +154,12 @@ func _ready() -> void:
 		return
 	if p.has("opts"):
 		mode = p.mode
+		var opts: Dictionary = p.opts.duplicate(true)
 		var st := MapGen.new_game(p.opts)
 		ME = _humans(st)[0]
+		if mode == "ai" and not p.get("tutorial", false):
+			opts["seed"] = int(st.get("seed", opts.get("seed", 0)))
+			record = {"v": 1, "opts": opts, "orders": []}
 		start(st)
 		_save()
 		# who starts is drawn by lot: shown once, with how the order turns every round
@@ -212,7 +220,10 @@ func _save() -> void:
 		return
 	if _save_timer != null:
 		_save_timer.stop()
-	App.save_game({"mode": mode, "state": state, "orders": orders, "me": ME, "pending": pending_orders})
+	var data := {"mode": mode, "state": state, "orders": orders, "me": ME, "pending": pending_orders}
+	if not record.is_empty():
+		data["record"] = record
+	App.save_game(data)
 
 
 func _world() -> void:
@@ -647,6 +658,8 @@ func end_turn() -> void:
 	var mine := pending_orders.duplicate(true)
 	mine[ME] = orders.duplicate(true)
 	pending_orders = {}
+	if mode == "ai" and not record.is_empty():
+		record.orders.append(orders.duplicate(true))
 	var start_state := Turn.clone(state)
 	if mode == "hotseat":
 		ME = _humans(state)[0] # the replay is shown to the first person
@@ -934,6 +947,9 @@ func _finish_replay() -> void:
 	say(_round_summary())
 	_show_failed_orders()
 	round_done.emit()
+	if state.over and mode == "ai" and not record.is_empty():
+		Awards.submit(record)
+		record = {}
 	if state.over and not _shown_over:
 		_shown_over = true
 		_game_over()
