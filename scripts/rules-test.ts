@@ -1976,5 +1976,20 @@ for (const kingMoves of [false, true]) {
   check(playerIncome(g, p).gold === without + 1, `Bazar: +1 gold only once the city has its market (${without} -> ${playerIncome(g, p).gold})`);
 }
 
+// --- every Turkic ruler may start with his own tech (Krum: horsemanship, Tervel: Törə, Asparux: farming) ---
+{
+  const start = (civId: CivId, ruler?: number) => newGame({ seed: 95, size: 14, mapType: 'drylands', players: [{ civId, isAI: false, ruler }, { civId: 'rome', isAI: false }] }).players[0];
+  check(start('bulgar', 0).techs.includes('farming') && !start('bulgar', 0).techs.includes('horsemanship'), 'Asparux starts with farming, not horsemanship');
+  check(start('bulgar', 1).techs.includes('tore'), 'Tervel starts with Törə');
+  check(start('bulgar', 2).techs.includes('horsemanship'), "Krum keeps the state's horsemanship");
+  check(start('bulgar').techs.includes('horsemanship'), "no ruler (computer, old saves) = the 3rd ruler's start");
+  const qutuz = start('mamluk', 0);
+  check(qutuz.techs.includes('compositeBow') && !qutuz.techs.includes('archery'), 'Qutuz starts with the Mamluk archery variant (composite bow)');
+  check(unitBarracksLevel('archer', 'mamluk', 0) === 1 && unitBarracksLevel('rider', 'mamluk', 2) === 1, "the ruler's own start unit needs only a level-1 barracks");
+  const a = start('bulgar', 0);
+  const k = start('bulgar', 2);
+  check(techCost(ALL_TECHS.roads, 1, 'bulgar', a.techs) === techCost(ALL_TECHS.roads, 1, 'bulgar', k.techs), 'research prices do not depend on which ruler leads');
+}
+
 console.log(failed ? `${failed} FAILED` : 'all rules ok');
 process.exit(failed ? 1 : 0);

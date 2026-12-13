@@ -764,12 +764,12 @@ static func _apply_inner(s: Dictionary, p: Dictionary, o: Dictionary, ev: Array)
 					return _fail(ev, p, "{city}: bu gəmi üçün liman {n}-ci səviyyədə olmalıdır", {"city": c.name, "n": str(need)})
 				return _fail(ev, p, "{city}: boş liman yoxdur — dəniz kənarında liman tik", {"city": c.name})
 			var is_militia: bool = o.unitType == "militia"
-			var bar = Rules.free_barracks(s, c, Rules.unit_barracks_level(o.unitType, p.civId)) if (not naval and not is_militia) else null
+			var bar = Rules.free_barracks(s, c, Rules.unit_barracks_level(o.unitType, p.civId, p.get("ruler"))) if (not naval and not is_militia) else null
 			if not naval and is_militia and Rules.unit_at(s, c.x, c.y) != null:
 				return _fail(ev, p, "{city}: şəhər xanası doludur", {"city": c.name})
 			if not naval and not is_militia:
 				var b_lvl := Rules.city_barracks_level(s, c.id)
-				var need_b := Rules.unit_barracks_level(o.unitType, p.civId)
+				var need_b := Rules.unit_barracks_level(o.unitType, p.civId, p.get("ruler"))
 				if b_lvl == 0:
 					return _fail(ev, p, "{city}: bu şəhərin qışlası yoxdur – ordu üçün Qışla tik", {"city": c.name})
 				if b_lvl < need_b:

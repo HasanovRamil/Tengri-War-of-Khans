@@ -633,7 +633,8 @@ func _show_civ_details(id: String) -> void:
 	var r_names: Array = Data.rulers[id].get(I18n.lang, Data.rulers[id].az)
 	hv.add_child(_icon_line("crown", ", ".join(PackedStringArray(r_names)), 17, UiKit.TEXT, true))
 	if civ.has("startTech"):
-		hv.add_child(_icon_line("star", I18n.t("Başlanğıc: {tech}", {"tech": I18n.tech_name(String(civ.startTech))}), 16, UiKit.TURQ, true))
+		var st := Data.civ_tech_id(id, Data.civ_start_tech(id, _ruler(id)))
+		hv.add_child(_icon_line("star", I18n.t("Başlanğıc: {tech}", {"tech": I18n.tech_name(st)}), 16, UiKit.TURQ, true))
 
 	# 2. Strengths & weakness
 	bv.add_child(UiKit.title(I18n.t("Güclü tərəflər"), 22, UiKit.GOLD))

@@ -1956,7 +1956,7 @@ func _idle_chip() -> PanelContainer:
 func _unit_type_btn(me: Dictionary, city: Dictionary, ut: String, small := false) -> Button:
 	var cost: Dictionary = Rules.unit_cost(me, ut)
 	var naval := Rules.is_naval(ut)
-	var spot = Rules.free_barracks(plan, city, Rules.unit_barracks_level(ut, String(me.civId)))
+	var spot = Rules.free_barracks(plan, city, Rules.unit_barracks_level(ut, String(me.civId), me.get("ruler")))
 	var ok: bool = not busy and Rules.can_afford(me.resources, cost) and (Rules.can_train_ship(plan, ME) if naval else (Rules.can_train_soldier(plan, ME) and spot != null))
 	var cid: String = city.id
 	var name := I18n.unit_name(ut, me.civId)

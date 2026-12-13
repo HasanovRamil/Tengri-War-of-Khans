@@ -74,7 +74,7 @@
       "range": 2
     },
     "qizilbash": {
-      "hp": 11,
+      "hp": 13,
       "attack": 3,
       "defense": 2,
       "move": 2,
@@ -151,7 +151,7 @@
       "range": 1
     },
     "conquistador": {
-      "hp": 12,
+      "hp": 13,
       "attack": 3,
       "defense": 2,
       "move": 2,
@@ -165,14 +165,14 @@
       "range": 1
     },
     "teppo": {
-      "hp": 10,
+      "hp": 11,
       "attack": 3,
       "defense": 1,
       "move": 1,
       "range": 2
     },
     "grenadier": {
-      "hp": 12,
+      "hp": 13,
       "attack": 3,
       "defense": 3,
       "move": 1,
@@ -284,7 +284,7 @@
       "range": 2
     },
     "tufangchi": {
-      "hp": 10,
+      "hp": 11,
       "attack": 3,
       "defense": 1,
       "move": 1,
@@ -298,7 +298,7 @@
       "range": 1
     },
     "tarkhanArcher": {
-      "hp": 10,
+      "hp": 11,
       "attack": 3,
       "defense": 1,
       "move": 2,
@@ -382,7 +382,7 @@
       "range": 2
     },
     "mingghan": {
-      "hp": 12,
+      "hp": 13,
       "attack": 3,
       "defense": 3,
       "move": 2,
@@ -396,7 +396,7 @@
       "range": 1
     },
     "barqandaz": {
-      "hp": 10,
+      "hp": 11,
       "attack": 3,
       "defense": 1,
       "move": 1,
@@ -412,7 +412,7 @@
     "turkmenRider": {
       "hp": 11,
       "attack": 3,
-      "defense": 2,
+      "defense": 1,
       "move": 2,
       "range": 1
     },
@@ -445,7 +445,7 @@
       "range": 1
     },
     "hindRegiment": {
-      "hp": 11,
+      "hp": 12,
       "attack": 3,
       "defense": 2,
       "move": 1,
@@ -473,7 +473,7 @@
       "range": 2
     },
     "sogdianGuard": {
-      "hp": 12,
+      "hp": 13,
       "attack": 3,
       "defense": 2,
       "move": 2,
@@ -550,14 +550,14 @@
       "range": 3
     },
     "hetairoi": {
-      "hp": 12,
+      "hp": 13,
       "attack": 3,
       "defense": 2,
       "move": 2,
       "range": 1
     },
     "hypaspist": {
-      "hp": 12,
+      "hp": 13,
       "attack": 3,
       "defense": 3,
       "move": 1,
@@ -627,9 +627,9 @@
       "range": 2
     },
     "preobrazhensky": {
-      "hp": 13,
+      "hp": 12,
       "attack": 3,
-      "defense": 3,
+      "defense": 2,
       "move": 1,
       "range": 2
     },
@@ -718,7 +718,7 @@
       "range": 2
     },
     "wingedHussar": {
-      "hp": 12,
+      "hp": 13,
       "attack": 3,
       "defense": 2,
       "move": 2,
@@ -732,7 +732,7 @@
       "range": 1
     },
     "hungarianHussar": {
-      "hp": 12,
+      "hp": 11,
       "attack": 3,
       "defense": 1,
       "move": 3,
@@ -795,7 +795,7 @@
       "range": 1
     },
     "carrack": {
-      "hp": 14,
+      "hp": 12,
       "attack": 3,
       "defense": 2,
       "move": 2,
@@ -818,7 +818,7 @@
       "naval": true
     },
     "mauriceFoot": {
-      "hp": 12,
+      "hp": 13,
       "attack": 3,
       "defense": 3,
       "move": 1,
@@ -832,7 +832,7 @@
       "range": 1
     },
     "georgianArcher": {
-      "hp": 10,
+      "hp": 11,
       "attack": 3,
       "defense": 1,
       "move": 1,
@@ -860,7 +860,7 @@
       "range": 1
     },
     "klibanophoros": {
-      "hp": 14,
+      "hp": 13,
       "attack": 3,
       "defense": 3,
       "move": 1,
@@ -903,7 +903,7 @@
       "range": 1
     },
     "assyrianChariot": {
-      "hp": 14,
+      "hp": 13,
       "attack": 3,
       "defense": 2,
       "move": 2,
@@ -924,7 +924,7 @@
       "range": 1
     },
     "pandur": {
-      "hp": 9,
+      "hp": 10,
       "attack": 2,
       "defense": 1,
       "move": 2,
@@ -940,12 +940,12 @@
     "carolean": {
       "hp": 13,
       "attack": 3,
-      "defense": 2,
+      "defense": 3,
       "move": 1,
       "range": 1
     },
     "hakkapeliitta": {
-      "hp": 12,
+      "hp": 13,
       "attack": 3,
       "defense": 2,
       "move": 2,
@@ -966,7 +966,7 @@
       "range": 1
     },
     "desertCamel": {
-      "hp": 12,
+      "hp": 11,
       "attack": 3,
       "defense": 1,
       "move": 2,
@@ -982,7 +982,7 @@
     "incaVeteran": {
       "hp": 13,
       "attack": 3,
-      "defense": 2,
+      "defense": 3,
       "move": 1,
       "range": 1
     },
@@ -1001,7 +1001,7 @@
       "range": 2
     },
     "jaguar": {
-      "hp": 12,
+      "hp": 13,
       "attack": 3,
       "defense": 2,
       "move": 2,
@@ -1015,7 +1015,7 @@
       "range": 2
     },
     "otomi": {
-      "hp": 12,
+      "hp": 13,
       "attack": 3,
       "defense": 3,
       "move": 1,
@@ -1043,21 +1043,21 @@
       "range": 1
     },
     "ulfhednar": {
-      "hp": 12,
+      "hp": 11,
       "attack": 4,
       "defense": 1,
       "move": 2,
       "range": 1
     },
     "tigraxauda": {
-      "hp": 10,
+      "hp": 11,
       "attack": 3,
       "defense": 1,
       "move": 1,
       "range": 2
     },
     "sakaLancer": {
-      "hp": 12,
+      "hp": 13,
       "attack": 3,
       "defense": 2,
       "move": 2,
@@ -1085,15 +1085,15 @@
       "range": 1
     },
     "avarLancer": {
-      "hp": 14,
+      "hp": 13,
       "attack": 3,
       "defense": 3,
       "move": 2,
       "range": 1
     },
     "lithuanianRider": {
-      "hp": 10,
-      "attack": 2,
+      "hp": 11,
+      "attack": 3,
       "defense": 1,
       "move": 3,
       "range": 1

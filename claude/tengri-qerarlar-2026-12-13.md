@@ -67,3 +67,23 @@ Branch `fix/liman-gemi-hokmdarsiz-balans`, PR #134. Hələ birləşməyib: Ramil
 ## İşlənməyən şəkillər silindi (527 fayl, 8,8 MB)
 - `godot/art/map/city` 72 (city_3d-yə keçilib; `scripts/make-city-art.py` yenə yarada bilər), `godot/art/techs` 111 SVG (ağacda çəkilmir), `godot/art/map/*.png` 6, `godot/art/ui` 4 (compass, globe, people, swords_dark), kökdə `portraits` 159, `portraits_round` 159, `kings` 5, `buildings` 11.
 - Saxlanıb: bake çıxışı (`art/icons`, `art/map/baked`, bake yenidən yaradır), `design/` (eskiz və orijinallar), `store/` (mağaza şəkilləri).
+
+## Xüsusi əsgərlərin standart sətirləri (PR #134-ün üstündən)
+- Ramil: "bəzi əsgərlərin canında plus çox var, bəzilərində yoxdur, standartlaşsın". `scripts/unit-standard.py` 33 əsgəri standart sətirə gətirir (can/hücum/müdafiə):
+  - piyada adi 12/3/2, ağır 13/3/3, zərbə 12/4/2; atıcı piyada 11/3/1, zirehli 11/3/2
+  - atlı yüngül 11/3/1, orta 13/3/2, ağır 13/3/3; atlı oxçu 11/3/1; xüsusi döyüş gəmisi 12/3/2
+- Dəyişənlər: hindRegiment 11→12 can; grenadier, hypaspist, mauriceFoot, otomi 12→13 can; carolean, incaVeteran müdafiə 2→3; teppo, tufangchi, barqandaz, georgianArcher, tigraxauda 10→11 can; preobrazhensky 13/3/3→12/3/2; avarLancer, assyrianChariot, klibanophoros 14→13 can; mingghan 12/3/3→13/3/3; sakaLancer, conquistador, sogdianGuard, hetairoi, wingedHussar, hakkapeliitta, jaguar 12→13 can; qizilbash 11→13 can; turkmenRider, tarkhanArcher müdafiə/can 11/3/1; desertCamel 12→11 can; ulfhednar 12→11 can; lithuanianRider 10/2/1→11/3/1; carrack 14→12 can; pandur 9→10 can; hungarianHussar 12→11 can.
+- Qəsdən fərqli qalır: fil, spartalı 13/3/4, samuray 13/4/2, berserk, mühasirə maşınları, ölməzlər və qalxanlı oxçular 12/2/2, fit çalan oxçu 10/2/1 və başqa xüsusi rollar.
+- Ordu gücü fərqi (sadə ölçü: can × hücum × müdafiə × hərəkət × məsafə): 1,59× → 1,48×.
+- `scripts/armies-data.py`-dəki rəqəmlər də units.json-a uyğunlaşdırıldı (PR #134-ün 36 əsgəri daxil): skript yenidən işləsə balans geri qayıtmır.
+
+## Gizli əsas əsgər bonusları çıxdı
+- Təsvirdə yazılmayan bonuslar: Göytürk atlısı +1 can +1 müdafiə, Osmanlı atlısı +1 can, Səlcuq, Maratha, Eldənizli oxçusu +1 müdafiə, Roma katapultu +1 can, Assuriya katapultu +2 can.
+- Çin (oxçu, nizəçi +1 can) və Mali (atlı +1 can) qalır: orduları ən zəiflərdəndir.
+
+## Hökmdar başına başlanğıc araşdırması
+- Ramil: "türk xalqlarının çoxunda atçılıq var, krallar dəyişsə belə özəllik dəyişmir... tarixdən uzaq qalmayaq".
+- `civs.json` → `levels[i].startTech` (istəyə bağlı); yoxdursa dövlətin `startTech`-i. TS `civStartTech`, GD `Data.civ_start_tech`; `startingTechs`, `unitBarracksLevel`, `unlockingTech` hökmdarı nəzərə alır. Araşdırma qiyməti hökmdardan asılı deyil (üç hökmdarın pulsuz başlanğıcı sayılmır).
+- 3-cü hökmdar dövlətin bugünkü başlanğıcını saxlayır: kompüter rəqibləri hökmdarsız 3-cü kimi oynayır, onların balansı dəyişmir.
+- Avropa Hunları: Uldin oxçuluq (→ kompozit yay), Rua Törə. Bulqar: Asparux əkinçilik, Tervel Törə. Avar: Kandik Törə, Bayan I oxçuluq. Ağqoyunlu: Sultan Yaqub Yazı. Qaraqoyunlu: İsgəndər bəy dağçılıq. Əfşar: Şahrux mədənçilik. Qəznəli: Səbüktəkin dağçılıq. Qaraxanlı: Satuq Buğra Törə, Tamğac Yazı. Xarəzm: Atsız Törə. Məmlük: Qutuz oxçuluq (→ kompozit yay), Qalavun Yazı. Eftalit: Mihirakula dağçılıq.
+- Seçim ekranında "Başlanğıc" sətri seçilmiş hökmdarın araşdırmasını göstərir.

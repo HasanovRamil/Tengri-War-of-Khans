@@ -214,7 +214,7 @@ export function newGame(opts: NewGameOptions): GameState {
       color: civ.color,
       isAI: po.isAI,
       resources: { food: 6, wood: 4, stone: 2, gold: 4 },
-      techs: startingTechs(po.civId, mode),
+      techs: startingTechs(po.civId, mode, validRuler(po.ruler)),
       rebellion: 0,
       alive: true,
       commandersUsed: 0,
