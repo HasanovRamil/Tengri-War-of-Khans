@@ -14,6 +14,7 @@
     "scripts/engine-fingerprint.ts",
     "scripts/sync-shared.ts",
     "scripts/conformance.ts",
+    "scripts/achievements-test.ts",
     "scripts/check-secrets.ts",
     "scripts/godot-i18n-check.ts",
     "scripts/store-products.ts",
