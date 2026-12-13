@@ -1319,7 +1319,8 @@ static func player_income(s: Dictionary, p: Dictionary) -> Dictionary:
 		if loyal_only and not c.isCapital and not linked:
 			continue
 		r.gold += 1 + floori(c.level / 2.0)
-		if Data.has_tech(t, p.civId, "market"):
+		# Bazar: only a city that has built its market earns the extra gold
+		if Data.has_tech(t, p.civId, "market") and city_has_market(s, c.id):
 			r.gold += 1
 		if t.has("registan"):
 			r.gold += 1

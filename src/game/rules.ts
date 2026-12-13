@@ -1156,7 +1156,8 @@ export function playerIncome(s: GameState, p: Player): Resources {
   for (const c of citiesOf(s, p.id)) {
     if (loyalOnly && !c.isCapital && !connectedToCapital(s, c)) continue;
     r.gold += 1 + Math.floor(c.level / 2);
-    if (hasTech(p.techs, p.civId, 'market')) r.gold += 1;
+    // Bazar: only a city that has built its market earns the extra gold
+    if (hasTech(p.techs, p.civId, 'market') && cityHasMarket(s, c.id)) r.gold += 1;
     if (p.techs.includes('registan')) r.gold += 1;
     if (connectedToCapital(s, c)) {
       // a city joined to the capital by road trades with it: always +1 gold, more with research

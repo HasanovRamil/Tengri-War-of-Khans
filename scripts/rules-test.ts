@@ -1964,5 +1964,17 @@ for (const kingMoves of [false, true]) {
   check(after.lastEvents.some((e) => e.kind === 'fail' && e.playerId === a.id && e.unitId === boat.id), 'the player is told why the ship did not go');
 }
 
+// --- Bazar pays its +1 gold only in a city that has built a market ---
+{
+  const g = fresh();
+  const p = g.players[0];
+  p.techs.push('market');
+  const cap = citiesOf(g, p.id)[0];
+  const without = playerIncome(g, p).gold;
+  const spot = g.tiles.find((t) => t.ownerCity === cap.id && t.terrain === 'field' && !t.resource && !t.cityId && !t.building)!;
+  spot.building = { type: 'market', growIn: 0, worked: false, level: 1 };
+  check(playerIncome(g, p).gold === without + 1, `Bazar: +1 gold only once the city has its market (${without} -> ${playerIncome(g, p).gold})`);
+}
+
 console.log(failed ? `${failed} FAILED` : 'all rules ok');
 process.exit(failed ? 1 : 0);

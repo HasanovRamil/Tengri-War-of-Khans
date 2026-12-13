@@ -2233,7 +2233,7 @@
       ],
       "market": [
         "Market",
-        "Market: build a market (trade 3→1, caravan gold between markets joined by road), every city +1 gold"
+        "Market: build a market (trade 3→1, caravan gold between markets joined by road), every city with a market +1 gold"
       ],
       "embassy": [
         "Embassy",

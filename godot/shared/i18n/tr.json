@@ -2233,7 +2233,7 @@
       ],
       "market": [
         "Pazar",
-        "Pazar kurulabilir (takas 3→1, yolla bağlı pazarlar arasında kervan altını), her şehir +1 altın"
+        "Pazar kurulabilir (takas 3→1, yolla bağlı pazarlar arasında kervan altını), pazarı olan şehir +1 altın"
       ],
       "embassy": [
         "Elçilik",

@@ -144,8 +144,8 @@
   "commanderLevel": 4,
   "roadLinkGold": 1,
   "exchangeRate": 3,
-  "caravanGold": 2,
-  "caravanMax": 3,
+  "caravanGold": 1,
+  "caravanMax": 2,
   "pearlGold": 2,
   "offerRounds": 3
  }
