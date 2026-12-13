@@ -153,6 +153,11 @@ func load_save():
 	var v = JS.load_json(SAVE)
 	if typeof(v) != TYPE_DICTIONARY or not v.has("state"):
 		return null
+	# Massagetae were merged into the Saka: an older save plays on with the Saka
+	if typeof(v["state"]) == TYPE_DICTIONARY and typeof(v["state"].get("players")) == TYPE_ARRAY:
+		for p in v["state"]["players"]:
+			if typeof(p) == TYPE_DICTIONARY and p.get("civId") == "massagetae":
+				p["civId"] = "saka"
 	return v
 
 

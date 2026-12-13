@@ -215,6 +215,11 @@ export type UnitType =
   | 'tigraxauda'
   | 'sakaLancer'
   | 'goldenWarrior'
+  | 'slavAlly'
+  | 'boyarCav'
+  | 'avarLancer'
+  | 'lithuanianRider'
+  | 'samogitian'
   | 'king' // kral
   | 'commander'; // sərkərdə
 
@@ -354,7 +359,8 @@ export type CivId =
   | 'france'
   | 'macedon'
   | 'persia'
-  | 'massagetae'
+  | 'bulgar'
+  | 'avar'
   | 'saka'
   | 'mughal'
   | 'maratha'
@@ -378,6 +384,7 @@ export type CivId =
   | 'eldiguzid'
   | 'egypt'
   | 'poland'
+  | 'lithuania'
   | 'hungary'
   | 'ayyubid'
   | 'byzantium'

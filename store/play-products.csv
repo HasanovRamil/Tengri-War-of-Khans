@@ -39,13 +39,18 @@ king_goldenhorde_2,"Qızıl Orda: Özbək xan","Golden Horde: Uzbeg Khan",2,1.50
 king_goldenhorde_3,"Qızıl Orda: Batu xan","Golden Horde: Batu Khan",3,2.00,1.00,3.00
 pack_goldenhorde_all,"Qızıl Orda: bütün hökmdarlar","Golden Horde: all rulers",1+2+3,3.38,1.69,5.06
 pack_goldenhorde_23,"Qızıl Orda: 2-ci və 3-cü hökmdar","Golden Horde: rulers 2 and 3",2+3,2.63,1.31,3.94
-king_massagetae_1,"Massaget: Tomris","Massagetae: Tomyris",1,1.00,0.50,1.50
-king_massagetae_2,"Massaget: Tomris","Massagetae: Tomyris",2,1.50,0.75,2.25
-king_massagetae_3,"Massaget: Tomris","Massagetae: Tomyris",3,2.00,1.00,3.00
-pack_massagetae_all,"Massaget: bütün hökmdarlar","Massagetae: all rulers",1+2+3,3.38,1.69,5.06
-pack_massagetae_23,"Massaget: 2-ci və 3-cü hökmdar","Massagetae: rulers 2 and 3",2+3,2.63,1.31,3.94
+king_bulgar_1,"Bulqarlar: Asparux","Bulgars: Asparukh",1,1.00,0.50,1.50
+king_bulgar_2,"Bulqarlar: Tervel","Bulgars: Tervel",2,1.50,0.75,2.25
+king_bulgar_3,"Bulqarlar: Krum","Bulgars: Krum",3,2.00,1.00,3.00
+pack_bulgar_all,"Bulqarlar: bütün hökmdarlar","Bulgars: all rulers",1+2+3,3.38,1.69,5.06
+pack_bulgar_23,"Bulqarlar: 2-ci və 3-cü hökmdar","Bulgars: rulers 2 and 3",2+3,2.63,1.31,3.94
+king_avar_1,"Avarlar: Kandik","Avars: Kandik",1,1.00,0.50,1.50
+king_avar_2,"Avarlar: Bayan I","Avars: Bayan I",2,1.50,0.75,2.25
+king_avar_3,"Avarlar: Bayan II","Avars: Bayan II",3,2.00,1.00,3.00
+pack_avar_all,"Avarlar: bütün hökmdarlar","Avars: all rulers",1+2+3,3.38,1.69,5.06
+pack_avar_23,"Avarlar: 2-ci və 3-cü hökmdar","Avars: rulers 2 and 3",2+3,2.63,1.31,3.94
 king_saka_1,"Sakalar: Skunxa","Saka: Skunkha",1,1.00,0.50,1.50
-king_saka_2,"Sakalar: Madiy","Saka: Madyes",2,1.50,0.75,2.25
+king_saka_2,"Sakalar: Tomris","Saka: Tomyris",2,1.50,0.75,2.25
 king_saka_3,"Sakalar: Alp Ər Tonqa","Saka: Alp Er Tunga",3,2.00,1.00,3.00
 pack_saka_all,"Sakalar: bütün hökmdarlar","Saka: all rulers",1+2+3,3.38,1.69,5.06
 pack_saka_23,"Sakalar: 2-ci və 3-cü hökmdar","Saka: rulers 2 and 3",2+3,2.63,1.31,3.94
@@ -165,6 +170,11 @@ king_poland_2,"Lehistan: III Yan Sobieski","Poland: John III Sobieski",2,1.50,0.
 king_poland_3,"Lehistan: II Vladislav Yagello","Poland: Władysław II Jagiełło",3,2.00,1.00,3.00
 pack_poland_all,"Lehistan: bütün hökmdarlar","Poland: all rulers",1+2+3,3.38,1.69,5.06
 pack_poland_23,"Lehistan: 2-ci və 3-cü hökmdar","Poland: rulers 2 and 3",2+3,2.63,1.31,3.94
+king_lithuania_1,"Litva: Mindauqas","Lithuania: Mindaugas",1,1.00,0.50,1.50
+king_lithuania_2,"Litva: Gediminas","Lithuania: Gediminas",2,1.50,0.75,2.25
+king_lithuania_3,"Litva: Vitovt","Lithuania: Vytautas",3,2.00,1.00,3.00
+pack_lithuania_all,"Litva: bütün hökmdarlar","Lithuania: all rulers",1+2+3,3.38,1.69,5.06
+pack_lithuania_23,"Litva: 2-ci və 3-cü hökmdar","Lithuania: rulers 2 and 3",2+3,2.63,1.31,3.94
 king_hungary_1,"Macarıstan: I İştvan","Hungary: Stephen I",1,1.00,0.50,1.50
 king_hungary_2,"Macarıstan: Böyük Layoş","Hungary: Louis the Great",2,1.50,0.75,2.25
 king_hungary_3,"Macarıstan: Matyaş Korvin","Hungary: Matthias Corvinus",3,2.00,1.00,3.00

@@ -32,6 +32,9 @@ export interface Entitlements {
 
 const civByLower = new Map(CIV_LIST.map((c) => [c.id.toLowerCase(), c.id as string]));
 
+/** States that were merged into another: their old games, saves and purchases now belong to it (Massagetae were part of the Saka) */
+export const RENAMED_CIVS: Record<string, string> = { massagetae: 'saka' };
+
 export function ownsLevel(e: Entitlements, civId: string, level: number): boolean {
   if (e.premium) return true;
   if (level === 1 && FREE_LEVEL1.includes(civId)) return true;
@@ -54,7 +57,7 @@ export interface Product {
 export function parseProduct(id: string): Product | undefined {
   const m = /^(king|pack)_([a-z]+)_(1|2|3|all|23)$/.exec(String(id));
   if (!m) return undefined;
-  const civId = civByLower.get(m[2]);
+  const civId = civByLower.get(m[2]) ?? RENAMED_CIVS[m[2]];
   if (!civId) return undefined;
   if (m[1] === 'king' && ['1', '2', '3'].includes(m[3])) return { id, civId, levels: [Number(m[3])] };
   if (m[1] === 'pack' && m[3] === 'all') return FREE_LEVEL1.includes(civId) ? undefined : { id, civId, levels: [1, 2, 3] };

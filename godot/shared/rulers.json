@@ -175,49 +175,49 @@
       "Batu Han"
     ]
   },
-  "massagetae": {
+  "bulgar": {
     "az": [
-      "Tomris",
-      "Tomris",
-      "Tomris"
+      "Asparux",
+      "Tervel",
+      "Krum"
     ],
     "en": [
-      "Tomyris",
-      "Tomyris",
-      "Tomyris"
+      "Asparukh",
+      "Tervel",
+      "Krum"
     ],
     "ru": [
-      "Томирис",
-      "Томирис",
-      "Томирис"
+      "Аспарух",
+      "Тервел",
+      "Крум"
     ],
     "tr": [
-      "Tomris",
-      "Tomris",
-      "Tomris"
+      "Asparuh",
+      "Tervel",
+      "Kurum"
+    ]
+  },
+  "avar": {
+    "az": [
+      "Kandik",
+      "Bayan I",
+      "Bayan II"
     ],
-    "titles": {
-      "az": [
-        "Çöl başçısı",
-        "Sərkərdə",
-        "Qalib hökmdar"
-      ],
-      "en": [
-        "Steppe chieftain",
-        "War leader",
-        "Victorious queen"
-      ],
-      "ru": [
-        "Вождь степи",
-        "Полководица",
-        "Царица-победительница"
-      ],
-      "tr": [
-        "Bozkır başbuğu",
-        "Komutan",
-        "Muzaffer hükümdar"
-      ]
-    }
+    "en": [
+      "Kandik",
+      "Bayan I",
+      "Bayan II"
+    ],
+    "ru": [
+      "Кандих",
+      "Баян I",
+      "Баян II"
+    ],
+    "tr": [
+      "Kandik",
+      "I. Bayan",
+      "II. Bayan"
+    ]
   },
   "persia": {
     "az": [
@@ -791,6 +791,28 @@
       "II. Vladislav Jagello"
     ]
   },
+  "lithuania": {
+    "az": [
+      "Mindauqas",
+      "Gediminas",
+      "Vitovt"
+    ],
+    "en": [
+      "Mindaugas",
+      "Gediminas",
+      "Vytautas"
+    ],
+    "ru": [
+      "Миндовг",
+      "Гедимин",
+      "Витовт"
+    ],
+    "tr": [
+      "Mindaugas",
+      "Gediminas",
+      "Vytautas"
+    ]
+  },
   "hungary": {
     "az": [
       "I İştvan",
@@ -1190,22 +1212,22 @@
   "saka": {
     "az": [
       "Skunxa",
-      "Madiy",
+      "Tomris",
       "Alp Ər Tonqa"
     ],
     "en": [
       "Skunkha",
-      "Madyes",
+      "Tomyris",
       "Alp Er Tunga"
     ],
     "ru": [
       "Скунха",
-      "Мадий",
+      "Томирис",
       "Алп Эр Тонга"
     ],
     "tr": [
       "Skunha",
-      "Madyes",
+      "Tomris",
       "Alp Er Tunga"
     ]
   }

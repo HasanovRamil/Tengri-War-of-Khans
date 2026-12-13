@@ -27,8 +27,8 @@ var _grid_holder: VBoxContainer
 var _detail_dock: Control
 
 const REGION_IDS := {
-	"asia": ["greatHuns", "ottoman", "safavid", "gokturk", "seljuk", "timurid", "goldenHorde", "massagetae", "saka", "persia", "mughal", "china", "mongols", "japan", "akkoyunlu", "karakoyunlu", "afshar", "ghaznavid", "khazar", "uyghur", "karakhanid", "khwarazm", "hephthalite", "eldiguzid", "maratha", "sassanid", "babylon", "assyria", "hittite", "georgia"],
-	"europe": ["europeanHuns", "macedon", "rome", "france", "russia", "spain", "prussia", "england", "poland", "hungary", "byzantium", "austria", "sweden", "portugal", "netherlands", "sparta", "vikings"],
+	"asia": ["greatHuns", "ottoman", "safavid", "gokturk", "seljuk", "timurid", "goldenHorde", "saka", "persia", "mughal", "china", "mongols", "japan", "akkoyunlu", "karakoyunlu", "afshar", "ghaznavid", "khazar", "uyghur", "karakhanid", "khwarazm", "hephthalite", "eldiguzid", "maratha", "sassanid", "babylon", "assyria", "hittite", "georgia"],
+	"europe": ["europeanHuns", "bulgar", "avar", "macedon", "rome", "france", "russia", "spain", "prussia", "england", "poland", "lithuania", "hungary", "byzantium", "austria", "sweden", "portugal", "netherlands", "sparta", "vikings"],
 	"africa": ["egypt", "ayyubid", "mamluk", "mali", "zulu"],
 	"america": ["inca", "aztec"]
 }

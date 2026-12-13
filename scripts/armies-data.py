@@ -139,6 +139,12 @@ NEW = {
     'huskarl': ('Huskarl', 'Huscarl', 'Хускарл', 'Huskarl', 13, 3, 3, 1, 1, 'foot', 'warrior', ''),
     'ulfhednar': ('Ulfhednar', 'Úlfheðnar', 'Ульфхеднар', 'Ulfhednar', 12, 4, 1, 2, 1, 'foot', 'warrior', 'pierce'),
     # Sakalar (yeni dövlət, Massagetlərdən ayrıldı)
+    # Tuna Bulqar, Avar, Litva (Massagetlərin yerinə, 12 dekabr 2026)
+    'slavAlly': ('Slavyan müttəfiq piyadası', 'Slavic allied infantry', 'Славянская союзная пехота', 'Slav müttefik piyadesi', 12, 2, 2, 1, 1, 'foot', 'warrior', 'forest'),
+    'boyarCav': ('Bolyar ağır atlısı', 'Bolyar heavy rider', 'Тяжёлый всадник-боляр', 'Bolyar ağır atlısı', 13, 3, 3, 2, 1, 'lancer', 'boru', ''),
+    'avarLancer': ('Avar zirehli nizəli atlısı', 'Avar armoured lancer', 'Аварский латный копейщик', 'Avar zırhlı mızraklı atlısı', 14, 3, 3, 2, 1, 'lancer', 'boru', 'openField'),
+    'lithuanianRider': ('Litva yüngül atlısı', 'Lithuanian light rider', 'Литовский лёгкий всадник', 'Litvanya hafif atlısı', 10, 2, 1, 3, 1, 'cav', 'kipchak', 'openField'),
+    'samogitian': ('Jemayt piyadası', 'Samogitian infantry', 'Жемайтская пехота', 'Jemayt piyadesi', 12, 3, 2, 1, 1, 'foot', 'warrior', 'forest'),
     'tigraxauda': ('Tiqraxauda oxçusu', 'Tigraxauda archer', 'Лучник тиграхауда', 'Tigrahauda okçusu', 10, 3, 1, 1, 2, 'archer', 'archer', 'openField'),
     'sakaLancer': ('Saka nizəli atlısı', 'Saka lancer', 'Сакский копейщик-всадник', 'Saka mızraklı atlısı', 12, 3, 2, 2, 1, 'lancer', 'kipchak', ''),
     'goldenWarrior': ('Qızıl döyüşçü', 'Golden warrior', 'Золотой воин', 'Altın savaşçı', 13, 3, 3, 2, 1, 'cav', 'boru', 'openField'),
@@ -170,7 +176,6 @@ ARMY = {
     'rome': ['legionary', 'praetorian', 'ballista'],
     'macedon': ['phalanx', 'hetairoi', 'hypaspist'],
     'persia': ['immortal', 'camelArcher', 'achChariot'],
-    'massagetae': ['sakaArcher', 'sagaris', 'sakaArmored'],
     'saka': ['tigraxauda', 'sakaLancer', 'goldenWarrior'],
     'france': ['guard', 'cuirassier', 'horseArtillery'],
     'england': ['longbowman', 'redcoat', 'highlander'],
@@ -200,6 +205,9 @@ ARMY = {
     'aztec': ['jaguar', 'eagleWarrior', 'otomi'],
     'sparta': ['spartan', 'skirit', 'hippeis'],
     'vikings': ['berserker', 'huskarl', 'ulfhednar'],
+    'bulgar': ['steppeArcher', 'slavAlly', 'boyarCav'],
+    'avar': ['steppeArcher', 'slavAlly', 'avarLancer'],
+    'lithuania': ['lithuanianRider', 'samogitian', 'steppeArcher'],
 }
 
 CHARIOT = [('rider', 'Döyüş arabası', 'Chariot', 'Колесница', 'Savaş arabası'), ('horseArcher', 'Araba oxçusu', 'Chariot archer', 'Колесничий лучник', 'Araba okçusu')]
@@ -220,6 +228,9 @@ NAMES = {
     'hephthalite': [('sakaArcher', 'Eftalit atlı oxçusu', 'Hephthalite horse archer', 'Эфталитский конный лучник', 'Eftalit atlı okçusu')],
     'eldiguzid': [('steppeArcher', 'Eldəniz atlı oxçusu', 'Eldiguzid horse archer', 'Конный лучник Ильдегизидов', 'İldeniz atlı okçusu')],
     'georgia': [('kipchak', 'Qıpçaq müttəfiq atlısı', 'Kipchak allied rider', 'Кыпчакский союзный всадник', 'Kıpçak müttefik atlısı')],
+    'bulgar': [('steppeArcher', 'Bulqar atlı oxçusu', 'Bulgar horse archer', 'Булгарский конный лучник', 'Bulgar atlı okçusu')],
+    'avar': [('steppeArcher', 'Avar atlı oxçusu', 'Avar horse archer', 'Аварский конный лучник', 'Avar atlı okçusu')],
+    'lithuania': [('steppeArcher', 'Lipka tatar atlı oxçusu', 'Lipka Tatar horse archer', 'Конный лучник липков', 'Lipka Tatar atlı okçusu')],
     'sassanid': [('immortal', 'Ölümsüzlər (Zhayedan)', 'Immortals (Zhayedan)', 'Бессмертные (Жайедан)', 'Ölümsüzler (Zhayedan)')],
 }
 
