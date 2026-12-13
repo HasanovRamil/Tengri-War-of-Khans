@@ -22,7 +22,7 @@ import { CIV_LIST } from '../src/game/civs';
 import { newGame, type NewGameOptions } from '../src/game/mapgen';
 import { resolveRound } from '../src/game/turn';
 import type { GameState, Order } from '../src/game/types';
-import { checkRecord, creditGame, creditPartial, ensureAch, offlineSummary, recordKey, replayRecord, setProfile, snapshot } from '../server/achievements';
+import { checkRecord, creditGame, creditPartial, ensureAch, offlineSummary, profileStats, recordKey, replayRecord, setProfile, snapshot } from '../server/achievements';
 
 let failed = 0;
 let passed = 0;
@@ -199,6 +199,29 @@ const baseOpts = (seed: number, n: number, human: boolean): NewGameOptions => ({
   ok(setProfile(a, { frame: '' }) === null && !a.profile?.frame, 'a frame is taken off');
   const snap = snapshot(a);
   ok(Object.keys(snap.unlocked).length === Object.keys(a.unlocked).length && snap.games === 2, 'snapshot');
+}
+
+// ---------- profile numbers: every online game this account sat in + its verified offline games ----------
+{
+  const me = 'u1';
+  const seat = (id: string) => ({ userId: id });
+  const mine = [
+    { status: 'over', seats: [seat('x'), seat(me)], state: { winner: 'p1' } },
+    { status: 'over', seats: [seat(me), seat('x')], state: { winner: 'p1' } },
+    { status: 'over', seats: [seat(me), seat('y')], state: { winner: null, winners: ['p0', 'p1'] } },
+    { status: 'playing', seats: [seat(me)], state: {} },
+    { status: 'lobby', seats: [seat(me)], state: null },
+    { status: 'over', seats: [seat('x')], state: { winner: 'p0' } },
+  ];
+  const none = profileStats(mine, me, undefined);
+  ok(none.played === 3 && none.won === 2 && none.playing === 1, 'profile: online games counted, others ignored');
+  const a = ensureAch({});
+  a.progress = { played: 7, won: 4, onlinePlayed: 3, onlineWon: 2 };
+  const both = profileStats(mine, me, a);
+  ok(both.played === 7 && both.won === 4 && both.playing === 1, 'profile: verified offline games added once');
+  a.progress = { played: 1, won: 0, onlinePlayed: 3, onlineWon: 2 };
+  const odd = profileStats(mine, me, a);
+  ok(odd.played === 3 && odd.won === 2, 'profile: never below the online games');
 }
 
 // ---------- offline records: checked, then replayed exactly ----------

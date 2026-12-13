@@ -38,6 +38,7 @@ import {
   onlineSummary,
   onlineTrack,
   offlineSummary,
+  profileStats,
   recordKey,
   replayRecord,
   setProfile,
@@ -1018,19 +1019,8 @@ app.get('/privacy', (_req, res) => {
 
 app.get('/api/me', auth, (req, res) => {
   const u = (req as AuthedRequest).user;
-  // profile numbers from the online games this account sat in
-  let played = 0;
-  let won = 0;
-  let playing = 0;
-  for (const g of games.values()) {
-    const i = g.seats.findIndex((s) => s.userId === u.id);
-    if (i < 0) continue;
-    if (g.status === 'playing') playing++;
-    if (g.status !== 'over' || !g.state) continue;
-    played++;
-    const pid = `p${i}`;
-    if (g.state.winner === pid || g.state.winners?.includes(pid)) won++;
-  }
+  // profile numbers: every online game this account sat in (also ones no longer in memory) and its verified offline games
+  const { played, won, playing } = profileStats(gamesOf(u.id), u.id, u.ach);
   res.json({ id: u.id, name: u.name, email: u.email, createdAt: u.createdAt, stats: { played, won, playing, friends: u.friends?.length ?? 0 }, owned: u.owned ?? [], premium: hasPremium(u) });
 });
 
