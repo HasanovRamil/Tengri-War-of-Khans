@@ -89,7 +89,7 @@ function forkSkip(p: Player, techId: string): boolean {
 
 export function planAI(state: GameState, pid: string): Order[] {
   const originalPlayer = player(state, pid);
-  if (!originalPlayer.alive || originalPlayer.rebellion > 0) return [];
+  if (!originalPlayer.alive) return [];
   const s = clone(state);
   for (const u of Object.values(s.units)) {
     u.startX = u.x;
@@ -98,7 +98,7 @@ export function planAI(state: GameState, pid: string): Order[] {
     u.attacked = false;
   }
   const p = player(s, pid);
-  if (!p.alive || p.rebellion > 0) return [];
+  if (!p.alive) return [];
   const orders: Order[] = [];
   const tryOrder = (o: Order) => {
     const ev: GameEvent[] = [];

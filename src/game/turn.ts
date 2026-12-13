@@ -151,10 +151,11 @@ export function resolveRound(prev: GameState, orders: Record<string, Order[]>, f
   }
 
   // Faza 1: Tikinti, arasdirma, diplomatiya ve ordu cixarma (hami ucun birinci isleyir)
+  // A ruler's death (rebellion) stops income only: the army still obeys and what is left in the
+  // treasury may still be spent, e.g. to defend the cities.
   for (const p of ordered) {
-    if (!p.alive || p.rebellion > 0) continue;
+    if (!p.alive) continue;
     for (const o of orders[p.id] ?? []) {
-      if (p.rebellion > 0) break;
       if (ACTION_KINDS.has(o.kind)) continue;
       if (o.kind === 'capture') { captures.push({ p, o }); continue; }
       if (o.kind === 'declareWar') { warDeclarations.push({ p, o }); continue; }
@@ -209,7 +210,7 @@ export function resolveRound(prev: GameState, orders: Record<string, Order[]>, f
   // Each ruler resolves movement → attacks/raids/boarding → captures before the next ruler.
   // Replay boundaries are emitted per ruler so the existing replay UI animates each sequence in order.
   for (const activePlayer of resolutionOrder) {
-    if (!activePlayer.alive || activePlayer.rebellion > 0) continue;
+    if (!activePlayer.alive) continue;
     ev.push({ kind: 'movementBoundary', playerId: '', boundary: 'start' });
     snap();
     // Faza 2: this player's movement uses the state left by all earlier rulers.
@@ -231,7 +232,7 @@ export function resolveRound(prev: GameState, orders: Record<string, Order[]>, f
     };
   
     for (const p of [activePlayer]) {
-      if (!p.alive || p.rebellion > 0) continue;
+      if (!p.alive) continue;
       const acts = (orders[p.id] ?? []).filter((o) => ACTION_KINDS.has(o.kind));
       const retry = deferred[p.id] ?? [];
       // Tiles of own units that set out this round count as free for planning a path (zəncirli hərəkət):
@@ -422,20 +423,23 @@ export function resolveRound(prev: GameState, orders: Record<string, Order[]>, f
     // killed in an earlier ruler's phase is absent and cannot execute its later order.
     const fightStart = new Map<string, { unit: Unit; hp: number }>();
     for (const u of Object.values(s.units)) fightStart.set(u.id, { unit: u, hp: u.hp });
-    const fighting = new Set(s.players.filter((pl) => pl.alive && pl.rebellion === 0).map((pl) => pl.id));
+    const fighting = new Set(s.players.filter((pl) => pl.alive).map((pl) => pl.id));
     for (const { p, o, i } of laterActions) {
       if (!fighting.has(p.id)) continue;
       if (lapsed(o) && !(o.kind === 'attack' && fightStart.has(o.unitId))) continue;
       const before = ev.length;
+      // a unit with its own move order stands where that move put it (or left it): the attack does not walk it
+      const walks = o.kind !== 'attack' || !(orders[p.id] ?? []).some((e) => e.kind === 'move' && e.unitId === o.unitId);
       if (o.kind === 'attack') {
-        strike(s, p, o, fightStart, aim, ev);
+        strike(s, p, o, fightStart, aim, ev, walks);
         updateExplored(s, p.id);
       } else applyOrder(s, p, o, ev);
       if (ev.length > before && ev[ev.length - 1].kind === 'fail' && o.kind === 'train') {
         ev.length = before;
         afterCapture.push({ p, o });
-      } else if (ev.length > before && ev[ev.length - 1].kind === 'fail' && o.kind !== 'attack') {
-        // raid / embark may wait for one of the player's own moves (see retries)
+      } else if (ev.length > before && ev[ev.length - 1].kind === 'fail' && (o.kind !== 'attack' || !walks)) {
+        // raid / embark may wait for one of the player's own moves (see retries); so does the attack of a
+        // unit whose move is still to come
         const f = ev[ev.length - 1];
         ev.length = before;
         retries.push({ p, o, i, fail: f });
@@ -475,7 +479,7 @@ export function resolveRound(prev: GameState, orders: Record<string, Order[]>, f
         progress = false;
         const next: typeof pending = [];
         for (const r of pending) {
-          if (!r.p.alive || r.p.rebellion > 0) continue;
+          if (!r.p.alive) continue;
           const tmp: GameEvent[] = [];
           if (r.o.kind === 'move') {
             // own units whose move comes later in the list, and units trained this round, were not in the way
@@ -490,6 +494,7 @@ export function resolveRound(prev: GameState, orders: Record<string, Order[]>, f
             }
             retryMove(s, r.p, r.o, tmp, later);
           }
+          else if (r.o.kind === 'attack') retryAttack(s, r.p, r.o, tmp);
           else applyOrder(s, r.p, r.o, tmp);
           const f = tmp.find((e) => e.kind === 'fail');
           if (f) next.push({ ...r, fail: f });
@@ -506,7 +511,7 @@ export function resolveRound(prev: GameState, orders: Record<string, Order[]>, f
   
     // Phase 4: this ruler's capture orders run after this ruler's movement and combat.
     for (const { p, o } of captures) {
-      if (p.id !== activePlayer.id || !p.alive || p.rebellion > 0 || lapsed(o)) continue;
+      if (p.id !== activePlayer.id || !p.alive || lapsed(o)) continue;
       const before = ev.length;
       applyOrder(s, p, o, ev);
       if (ev.length > before && ev[ev.length - 1].kind !== 'fail') snap();
@@ -514,14 +519,14 @@ export function resolveRound(prev: GameState, orders: Record<string, Order[]>, f
   
     // the city taken may have opened the way (its defender is gone): the retries go once more
     runRetries();
-    for (const r of pending) if (r.fail && r.p.alive && r.p.rebellion === 0) ev.push(r.fail);
+    for (const r of pending) if (r.fail && r.p.alive) ev.push(r.fail);
     ev.push({ kind: 'movementBoundary', playerId: '', boundary: 'end' });
     snap(); // end this ruler's movement, combat and capture sequence
   }
 
   // Faza 5: alınmayan tikinti/hazırlıq əmrləri zəbtdən sonra bir də sınanır (yeni şəhərdə tikmək üçün).
   for (const { p, o } of afterCapture) {
-    if (!p.alive || p.rebellion > 0) continue;
+    if (!p.alive) continue;
     const before = ev.length;
     applyOrder(s, p, o, ev);
     if (ev.length > before && ev[ev.length - 1].kind !== 'fail') snap();
@@ -796,9 +801,9 @@ function applyOrderInner(s: GameState, p: Player, o: Order, ev: GameEvent[]): vo
         b.hp = Math.min(_nextMax, b.hp + Math.max(0, _nextMax - _prevMax));
       }
       ev.push({ kind: 'upgrade', playerId: p.id, x: t.x, y: t.y, level: b.level });
-      // a better farm, orchard, mine... feeds the city too: +1 growth, like a new building (not a port)
+      // a better farm, orchard, mine, port... feeds the city too: +1 growth, like a new building
       const c = t.ownerCity ? s.cities[t.ownerCity] : undefined;
-      if (c && c.owner === p.id && b.type !== 'port') growCity(s, p, c, 1, ev);
+      if (c && c.owner === p.id) growCity(s, p, c, 1, ev);
       return;
     }
     case 'upgradeShip': {
@@ -1131,10 +1136,22 @@ function retryMove(s: GameState, p: Player, o: Extract<Order, { kind: 'move' }>,
   updateExplored(s, p.id);
 }
 
+/** The second try of an attack whose unit had its own move: it strikes from where it stands now, without walking */
+function retryAttack(s: GameState, p: Player, o: Extract<Order, { kind: 'attack' }>, ev: GameEvent[]) {
+  const u = s.units[o.unitId];
+  if (!u || u.owner !== p.id || u.fresh || u.attacked) return fail(ev, p, 'Hücum mümkün deyil');
+  const target = s.units[o.targetId];
+  if (!target) return fail(ev, p, 'Hədəf artıq yoxdur');
+  doAttack(s, p, u, target, ev, false);
+  updateExplored(s, p.id);
+}
+
 /** An attack order in this ruler's combat phase (see resolveRound): a unit that stood when the fight began
  *  strikes with the strength it had then, even if it has fallen since. The blow falls on the tile aimed at:
- *  whichever enemy stands there now is hit; if they have all gone, the order is carried out on an empty tile. */
-function strike(s: GameState, p: Player, o: Extract<Order, { kind: 'attack' }>, start: Map<string, { unit: Unit; hp: number }>, aim: Map<string, [number, number]>, ev: GameEvent[]) {
+ *  whichever enemy stands there now is hit; if they have all gone, the order is a miss and the unit stays where it is.
+ *  `walks`: the unit may still close in on a target out of reach (false when it had its own move order this round,
+ *  so a move that failed never turns into a walk to some other tile). */
+function strike(s: GameState, p: Player, o: Extract<Order, { kind: 'attack' }>, start: Map<string, { unit: Unit; hp: number }>, aim: Map<string, [number, number]>, ev: GameEvent[], walks = true) {
   const was = start.get(o.unitId);
   const live = s.units[o.unitId];
   const u = live ?? (was && was.unit.owner === p.id ? was.unit : undefined);
@@ -1144,11 +1161,10 @@ function strike(s: GameState, p: Player, o: Extract<Order, { kind: 'attack' }>, 
   const target = unitAt(s, at[0], at[1]);
   if (!target || (target.id !== o.targetId && !hostile(s, p.id, target.owner))) {
     if (!live || target?.owner === p.id) return;
-    if (dist(u.x, u.y, at[0], at[1]) > unitStats(s, u).range && !u.moved) approach(s, p, u, at[0], at[1], ev);
     ev.push({ kind: 'miss', playerId: p.id, unitId: u.id, x: at[0], y: at[1] });
     return;
   }
-  return doAttack(s, p, u, target, ev, true, was ? { hp: was.hp, fallen: !live } : undefined);
+  return doAttack(s, p, u, target, ev, walks, was ? { hp: was.hp, fallen: !live } : undefined);
 }
 
 /** Walk to the reachable tile closest to x, y (never onto it). Returns the distance left, or undefined if there is no way. */
@@ -1174,7 +1190,7 @@ function doAttack(s: GameState, p: Player, u: Unit, target: Unit, ev: GameEvent[
   if (!hostile(s, p.id, target.owner)) return fail(ev, p, 'Bu xalqla sülh/ittifaq var — əvvəl müharibə elan et');
   const range = unitStats(s, u).range;
   if (dist(u.x, u.y, target.x, target.y) > range) {
-    if (!allowApproach || u.moved || fallen) return fail(ev, p, 'Hədəf uzaqdadır');
+    if (!allowApproach || u.moved || fallen) return failUnit(ev, p, 'Hədəf uzaqdadır', u.id);
     // move to the reachable tile closest to the target, then strike if in range
     const left = approach(s, p, u, target.x, target.y, ev);
     if (left === undefined) return fail(ev, p, 'Hədəfə çatmaq olmur');

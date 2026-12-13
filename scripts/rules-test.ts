@@ -935,7 +935,7 @@ const withBarracks = (s: GameState, city: City, level = 3) => {
   check(planAI(eliminated, 'p1').length === 0, 'eliminated AI returns before planning');
   const rebelling = newGame({ seed: 7, size: 14, players: [{ civId: 'ottoman', isAI: true }, { civId: 'rome', isAI: true }] });
   rebelling.players[1].rebellion = 2;
-  check(planAI(rebelling, 'p1').length === 0, 'rebelling AI returns before planning');
+  check(planAI(rebelling, 'p1').length > 0, 'a ruler\'s death does not stop the computer: it still commands its army');
 }
 
 
@@ -1040,7 +1040,7 @@ const withBarracks = (s: GameState, city: City, level = 3) => {
     const popBefore = g2.cities[cap.id].pop + g2.cities[cap.id].level * 100;
     g2 = round(g2, { [p2.id]: [{ kind: 'upgrade', x: w.x, y: w.y }] });
     check(navyCap(g2, p2.id) === 3, 'Tərsanə: 3 ship places');
-    check(g2.cities[cap.id].pop + g2.cities[cap.id].level * 100 === popBefore, 'raising a port does not grow the city');
+    check(g2.cities[cap.id].pop + g2.cities[cap.id].level * 100 > popBefore, 'raising a port grows the city like any other building');
     const lv = tileAt(g2, w.x, w.y)!.building!;
     lv.level = 2;
     const g2gold = playerIncome(g2, g2.players[0]).gold;
@@ -1919,6 +1919,49 @@ const withBarracks = (s: GameState, city: City, level = 3) => {
   const sailed = round(w, { [o.id]: sail });
   check(planPreview(w, o.id, sail).failed.length === 0, 'embark then sail: works in the plan');
   check(sailed.units[boat.id]?.x === c.x + 2 && !!sailed.units[boat.id]?.cargo?.some((u) => u.id === rider.id), 'embark then sail: the ship sails with the soldier aboard');
+}
+
+// --- a ruler's death stops income, not the army: the player still moves, fights and spends what is left ---
+{
+  const g = fresh();
+  const [a, b] = g.players;
+  setRelation(g, a.id, b.id, 'war');
+  for (const id of Object.keys(g.units)) delete g.units[id];
+  const c = freeLand(g, 6, 6);
+  for (const t of g.tiles) if (Math.max(Math.abs(t.x - c.x), Math.abs(t.y - c.y)) <= 3) { t.terrain = 'field'; t.cityId = undefined; t.building = undefined; t.resource = undefined; t.owner = undefined; }
+  const walker = spawnUnit(g, a, 'warrior', c.x, c.y);
+  const striker = spawnUnit(g, a, 'warrior', c.x, c.y + 2);
+  const foe = spawnUnit(g, b, 'warrior', c.x + 1, c.y + 2);
+  for (const u of [walker, striker, foe]) u.fresh = false;
+  a.rebellion = 2;
+  const gold = a.resources.gold;
+  const after = round(g, { [a.id]: [
+    { kind: 'move', unitId: walker.id, x: c.x - 1, y: c.y },
+    { kind: 'attack', unitId: striker.id, targetId: foe.id },
+  ] });
+  check(after.units[walker.id]?.x === c.x - 1, 'rebellion: the soldiers still march');
+  check((after.units[foe.id]?.hp ?? 0) < foe.hp, 'rebellion: the soldiers still fight');
+  check(after.players[0].resources.gold === gold && after.players[0].rebellion === 1, 'rebellion: no income comes in');
+}
+
+// --- an attack never walks a unit whose own move failed (players: "my ships were somewhere else after the round") ---
+for (const kingMoves of [false, true]) {
+  const g = fresh();
+  const [a, b] = g.players;
+  setRelation(g, a.id, b.id, 'war');
+  for (const id of Object.keys(g.units)) delete g.units[id];
+  const cx = 4, cy = 7;
+  for (const t of g.tiles) { if (t.cityId) continue; t.building = undefined; t.owner = undefined; t.road = false; t.resource = undefined; t.terrain = t.x >= cx + 1 ? 'water' : 'field'; }
+  const king = spawnUnit(g, b, 'king', cx, cy);
+  const boat = spawnUnit(g, a, 'boat', cx + 3, cy);
+  const blocker = spawnUnit(g, b, 'boat', cx + 2, cy + 1);
+  for (const u of [king, boat, blocker]) u.fresh = false;
+  g.turnOrder = [b.id, a.id];
+  const theirs: Order[] = [{ kind: 'move', unitId: blocker.id, x: cx + 1, y: cy }];
+  if (kingMoves) theirs.push({ kind: 'move', unitId: king.id, x: cx - 1, y: cy });
+  const after = round(g, { [a.id]: [{ kind: 'move', unitId: boat.id, x: cx + 1, y: cy }, { kind: 'attack', unitId: boat.id, targetId: king.id, x: cx, y: cy }], [b.id]: theirs });
+  check(after.units[boat.id]?.x === cx + 3 && after.units[boat.id]?.y === cy, `a ship whose move was blocked stays put, the attack does not walk it elsewhere${kingMoves ? ' (target gone)' : ''}`);
+  check(after.lastEvents.some((e) => e.kind === 'fail' && e.playerId === a.id && e.unitId === boat.id), 'the player is told why the ship did not go');
 }
 
 console.log(failed ? `${failed} FAILED` : 'all rules ok');
