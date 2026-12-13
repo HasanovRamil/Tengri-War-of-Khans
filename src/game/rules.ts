@@ -88,7 +88,6 @@ export function unitCost(p: Player, type: UnitType): Partial<Resources> {
   const civ = p.civId;
   if (FOOT.includes(type) && civ === 'greatHuns') c = { ...c, food: (c.food ?? 0) + 1 };
   if (CAVALRY.includes(type) && type !== 'elephant' && (civ === 'ottoman' || civ === 'england')) c = { ...c, food: (c.food ?? 0) + 1 };
-  if (type === 'catapult' && civ === 'massagetae') c = { ...c, food: (c.food ?? 0) + 1 };
   if (type === 'elephant' && civ === 'mughal') c = { ...c, food: (c.food ?? 0) + 2 };
   if (isNaval(type) && civ === 'france') c = { ...c, wood: (c.wood ?? 0) + 1 };
   // Zireh: armouring foot soldiers and riders takes 1 stone more
@@ -974,10 +973,9 @@ export function cannonBonus(s: GameState, u: Unit): number {
 /** Fit verən ox (Böyük Hun): archers' hits slow the target by 1 move next round */
 export const WHISTLING: UnitType[] = ['archer', 'horseArcher'];
 
-/** Doctrine defence: Massagetlər riders +1 on their own land; Maratha foot -1 on open field */
+/** Doctrine defence: Maratha foot -1 on open field */
 function doctrineDefense(s: GameState, d: Unit, t: Tile | undefined): number {
   const civ = player(s, d.owner).civId;
-  if (civ === 'massagetae' && CAVALRY.includes(d.type) && t?.owner === d.owner) return 1;
   if (civ === 'maratha' && FOOT.includes(d.type) && t?.terrain === 'field' && !t.cityId) return -1;
   return 0;
 }

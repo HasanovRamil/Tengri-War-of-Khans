@@ -26,7 +26,7 @@ npm run typecheck
 ## Versiya 0.1-də olanlar
 
 - **8 xalq:** Avropa Hunları (Atilla), Böyük Hun (Mete Xan), Osmanlı (Fatih), Səfəvi (Şah İsmayıl), Göytürk (Bilgə Xaqan), Səlcuqlu (Alp Arslan), Teymurilər (Əmir Teymur), Qızıl Orda (Batu Xan) — hər birinin öz vahid göstəriciləri, başlanğıc və xüsusi araşdırmaları, xüsusi vahidi (Yeniçəri, Qızılbaş, Börü atlısı, Qulam, Döyüş fili, Qıpçaq atlısı)
-- **Dünya imperiyaları:** Massagetlər (Tomris), Əhəmənilər (Kir II), Makedoniya (İsgəndər), Roma (Yuli Sezar), Fransa (Napoleon) — xüsusi vahidlər: Saka atlı oxçusu, Ölümsüzlər, Falanqa, Legioner, İmperator qvardiyası
+- **Dünya imperiyaları:** Sakalar (Tomris), Əhəmənilər (Kir II), Makedoniya (İsgəndər), Roma (Yuli Sezar), Fransa (Napoleon) — xüsusi vahidlər: Saka atlı oxçusu, Ölümsüzlər, Falanqa, Legioner, İmperator qvardiyası
 - **Yeni imperiyalar:** Babur İmperiyası (Baburlular), Maratha (Şivaji), Rusiya (I Pyotr), İspaniya (V Karl), Prussiya (Böyük Fridrix), İngiltərə (I Elizabet), Çin (Qin Şi Huanq), Monqollar (Çingiz Xan), Yaponiya (Oda Nobunaqa) — xüsusi vahidlər: Kazak, Konkistador, Qrenadir, Bargir, Uzun yaylı oxçu, Çukonu, Keşik, Samuray
 - Hər hökmdarın öz SVG portreti var (cəmi 22 xalq)
 - Hər oyunda 3 təsadüfi rəqib

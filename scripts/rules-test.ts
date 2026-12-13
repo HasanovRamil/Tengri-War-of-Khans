@@ -1607,7 +1607,7 @@ const withBarracks = (s: GameState, city: City, level = 3) => {
   o.techs.push(...Object.keys(ALL_TECHS));
   check(trainableUnits(g, o, withBarracks(g, citiesOf(g, o.id)[0], 3)).includes('sipahi'), 'Ordu: no ruler = the 3rd (Osmanlı Sipahi)');
   // traits: Saqaris baltaçısı pierces (−1 defence), Od dəvəsi hits elephants twice as hard
-  const t = newGame({ seed: 93, size: 14, mapType: 'drylands', players: [{ civId: 'massagetae', isAI: false, ruler: 2 }, { civId: 'timurid', isAI: false }] });
+  const t = newGame({ seed: 93, size: 14, mapType: 'drylands', players: [{ civId: 'saka', isAI: false, ruler: 2 }, { civId: 'timurid', isAI: false }] });
   for (const id of Object.keys(t.units)) if (t.units[id].type !== 'king') delete t.units[id];
   for (const x of t.tiles) { x.terrain = 'field'; x.cityId = undefined; x.building = undefined; x.owner = undefined; }
   const [m, ti] = t.players;

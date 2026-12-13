@@ -47,11 +47,17 @@
   "ru": "Беклярбек",
   "tr": "Beylerbeyi"
  },
- "massagetae": {
-  "az": "Tarxan",
-  "en": "Tarkhan",
-  "ru": "Тархан",
-  "tr": "Tarkan"
+ "bulgar": {
+  "az": "Boyla",
+  "en": "Boila",
+  "ru": "Боила",
+  "tr": "Boyla"
+ },
+ "avar": {
+  "az": "Tudun",
+  "en": "Tudun",
+  "ru": "Тудун",
+  "tr": "Tudun"
  },
  "persia": {
   "az": "Spadapati",
@@ -208,6 +214,12 @@
   "en": "Hetman",
   "ru": "Гетман",
   "tr": "Hetman"
+ },
+ "lithuania": {
+  "az": "Voyevoda",
+  "en": "Voivode",
+  "ru": "Воевода",
+  "tr": "Voyvoda"
  },
  "hungary": {
   "az": "Kapitan",

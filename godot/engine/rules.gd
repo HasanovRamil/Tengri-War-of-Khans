@@ -158,8 +158,6 @@ static func unit_cost(p: Dictionary, type: String) -> Dictionary:
 		c = _add(c, "food", 1)
 	if cav.has(type) and type != "elephant" and (civ == "ottoman" or civ == "england"):
 		c = _add(c, "food", 1)
-	if type == "catapult" and civ == "massagetae":
-		c = _add(c, "food", 1)
 	if type == "elephant" and civ == "mughal":
 		c = _add(c, "food", 2)
 	if is_naval(type) and civ == "france":
@@ -1121,8 +1119,6 @@ static func cannon_bonus(s: Dictionary, u: Dictionary) -> int:
 
 static func doctrine_defense(s: Dictionary, d: Dictionary, t) -> int:
 	var civ: String = player(s, d.owner).civId
-	if civ == "massagetae" and cavalry().has(d.type) and t != null and t.get("owner") == d.owner:
-		return 1
 	if civ == "maratha" and foot().has(d.type) and t != null and t.terrain == "field" and not t.get("cityId"):
 		return -1
 	return 0

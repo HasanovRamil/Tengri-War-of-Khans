@@ -124,6 +124,20 @@ def shield(ink: str, field: str) -> str:
             f'<circle cx="96" cy="96" r="26" fill="{ink}"/><circle cx="96" cy="96" r="14" fill="{field}"/><circle cx="96" cy="96" r="6" fill="{ink}"/>')
 
 
+def iyi(ink: str) -> str:
+    """The IYI sign of the Danube Bulgar khans (on stones and tiles at Pliska): two bars and a fork between them"""
+    return (f'<rect x="50" y="48" width="14" height="96" fill="{ink}"/><rect x="128" y="48" width="14" height="96" fill="{ink}"/>'
+            f'<path d="M72 48 L86 48 L96 80 L106 48 L120 48 L103 98 L103 144 L89 144 L89 98 Z" fill="{ink}"/>')
+
+
+def gediminas(ink: str) -> str:
+    """The Columns of Gediminas: a three-towered gate, the mark of the grand dukes of Lithuania"""
+    return (f'<rect x="50" y="122" width="92" height="14" fill="{ink}"/>'
+            f'<rect x="88" y="60" width="16" height="64" fill="{ink}"/><rect x="78" y="48" width="36" height="14" fill="{ink}"/>'
+            f'<rect x="56" y="82" width="14" height="42" fill="{ink}"/><rect x="50" y="72" width="26" height="12" fill="{ink}"/>'
+            f'<rect x="122" y="82" width="14" height="42" fill="{ink}"/><rect x="116" y="72" width="26" height="12" fill="{ink}"/>')
+
+
 def rings3(ink: str) -> str:
     return "".join(f'<circle cx="{x}" cy="{y}" r="20" fill="none" stroke="{ink}" stroke-width="9"/>' for x, y in ((72, 78), (120, 78), (96, 120)))
 
@@ -160,6 +174,12 @@ FLAGS = {
     # the cross of the Order of Christ on the sails of Portuguese ships
     "portugal": ("#0d3b75", pattee(96, 96, 58, "#ffffff") + pattee(96, 96, 46, "#c62828")),
     # a tamga in white on slate: an arch over a bar
+    # the IYI sign of the Bulgar khans, gold on dark red
+    "bulgar": ("#7f1d0d", iyi("#f1c40f")),
+    # a gold horsetail tug of the khagan on steppe green
+    "avar": ("#3d5228", tug("#f1c40f")),
+    # the Columns of Gediminas, gold on red (the grand dukes' mark, not today's flag)
+    "lithuania": ("#8e1b2e", gediminas("#f1c40f")),
     "hephthalite": ("#455a64", '<path d="M56 128 L56 92 Q56 52 96 52 Q136 52 136 92 L136 128" fill="none" stroke="#eceff1" stroke-width="12"/><rect x="90" y="76" width="12" height="76" fill="#eceff1"/><rect x="44" y="140" width="104" height="12" fill="#eceff1"/>'),
 }
 
@@ -173,6 +193,8 @@ def main() -> None:
         png = subprocess.run(["rsvg-convert", "-w", "192", "-h", "192"], input=ring(field, body).encode(), capture_output=True, check=True).stdout
         im = Image.open(io.BytesIO(png)).convert("RGBA")
         for out in (ROOT / "assets" / "flags", ROOT / "godot" / "art" / "flags"):
+            if not out.is_dir():
+                continue
             im.save(out / f"{civ}.webp", "WEBP", quality=92, method=6)
         print("made", civ)
 
