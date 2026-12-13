@@ -18,8 +18,9 @@ func _initialize() -> void:
 	_grid()
 	_pathing()
 	_fx()
+	_achievements()
 	# a check section that crashed never reaches its checks: treat a short run as a failure
-	const EXPECTED := 11
+	const EXPECTED := 17
 	if checks < EXPECTED:
 		print("FAIL only %d of %d checks ran (a section crashed)" % [checks, EXPECTED])
 		failed += 1
@@ -57,3 +58,19 @@ func _fx() -> void:
 	check(fx.live_count() <= fx.limit() and fx.limit() == 8, "low quality: at most %d live effects after 50 footsteps (%d)" % [fx.limit(), fx.live_count()])
 	check(fx.get_child_count() == fx.POOL_SIZE, "no new nodes are made during play (pool of %d)" % fx.POOL_SIZE)
 	settings.set_quality(2)
+
+## The achievement tables and rules as the app reads them (the counting itself: tests/conformance.gd)
+func _achievements() -> void:
+	var d := Achievements.data()
+	check(d.achievements.size() >= 250 and d.categories.size() == 15, "achievements: %d in %d sections" % [d.achievements.size(), d.categories.size()])
+	var k := Achievements.by_id("kills_25")
+	check(Achievements.describe(k, "en").contains("25") and not Achievements.describe(k, "az").contains("{n}"), "a description carries its target")
+	check(Achievements.text(k.name, "xx") == Achievements.text(k.name, "az"), "an unknown language falls back to Azerbaijani")
+	check(Achievements.evaluate({"kills": 25}, ["kills_1"]).has("kills_25") and not Achievements.evaluate({"kills": 24}, []).has("kills_25"), "unlocks at the target, not before")
+	check(Achievements.evaluate({"kills": 25}, ["kills_1", "kills_5", "kills_25"]).is_empty(), "nothing is unlocked twice")
+	var every := true
+	for a in d.achievements:
+		for r in a.rewards:
+			if not r in ["medal", "badge", "title"]:
+				every = false
+	check(every, "rewards are only medals, badges and titles (no gameplay advantage)")

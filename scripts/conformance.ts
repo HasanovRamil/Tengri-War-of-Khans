@@ -11,6 +11,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 import { planAI } from '../src/game/ai';
+import { applySummary, evaluate, gameSummary, newTracker, trackRound, type Tracker } from '../src/game/achievements';
 import { relation } from '../src/game/diplomacy';
 import { CIV_LIST } from '../src/game/civs';
 import { newGame, type NewGameOptions } from '../src/game/mapgen';
@@ -86,7 +87,8 @@ function personOrders(s: GameState, pid: string): Order[] {
 function play(opts: NewGameOptions, rounds: number, upTo?: number) {
   let s: GameState = newGame(opts);
   const log: { orders: Record<string, Order[]>; hash: string }[] = [];
-  if (upTo === 0) return { s, log, start: hash(s) };
+  const tr: Tracker = newTracker();
+  if (upTo === 0) return { s, log, start: hash(s), tr };
   const start = hash(s);
   for (let r = 0; r < rounds && !s.over; r++) {
     const orders: Record<string, Order[]> = {};
@@ -99,11 +101,25 @@ function play(opts: NewGameOptions, rounds: number, upTo?: number) {
         (orders[pair[1].id] ??= []).push({ kind: 'declareWar', target: pair[0].id });
       }
     }
+    const before = s;
     s = resolveRound(s, orders);
+    trackRound(tr, before, s);
     log.push({ orders, hash: hash(s) });
     if (upTo !== undefined && r + 1 >= upTo) break;
   }
-  return { s, log, start };
+  return { s, log, start, tr };
+}
+
+/** Achievements: what the whole game gave every player, and what that unlocks (tests/conformance.gd compares) */
+export function achievementCheck(s: GameState, tr: Tracker): string {
+  const humans = s.players.filter((p) => !p.isAI).length;
+  const out: Record<string, unknown> = { tracker: tr };
+  for (const p of s.players) {
+    const sum = gameSummary(tr, s, p.id, { online: p.id === 'p1', humans, finished: true });
+    const progress = applySummary({}, sum);
+    out[p.id] = { sum, progress, unlocked: evaluate(progress, []) };
+  }
+  return canon(out);
 }
 
 if (process.argv[2] === 'dump') {
@@ -112,8 +128,8 @@ if (process.argv[2] === 'dump') {
   console.log(canon(s));
 } else {
   const out = games().map(({ opts, rounds }) => {
-    const { log, start } = play(opts, rounds);
-    return { opts, start, rounds: log };
+    const { s, log, start, tr } = play(opts, rounds);
+    return { opts, start, rounds: log, ach: crypto.createHash('sha256').update(achievementCheck(s, tr)).digest('hex').slice(0, 16) };
   });
   const file = path.join(__dirname, '..', 'godot', 'tests', 'conformance', 'games.json');
   fs.mkdirSync(path.dirname(file), { recursive: true });

@@ -2,11 +2,12 @@ extends Node
 ## Autoload "Net": the online server (server/index.ts, the same one the phone app uses).
 ## The address, the account token and the player's name are kept in user://net.cfg.
 ## call_api() is awaited: var r := await Net.call_api("GET", "/api/games") → {ok, status, data, error}.
-## A WebSocket brings "something changed" pings (game / friends / bot) and reconnects by itself.
+## A WebSocket brings "something changed" pings (game / friends / bot / achievements) and reconnects by itself.
 
 signal game_changed(id: String)
 signal friends_changed
 signal bot_note(note: Dictionary)
+signal achievements_changed ## the server credited a game: ask Awards for the news
 
 const CFG := "user://net.cfg"
 ## the game's server, behind the ocaq.net HTTPS proxy (the proxy strips /ramilisaugur)
@@ -158,6 +159,8 @@ func _process(delta: float) -> void:
 						friends_changed.emit()
 					"bot":
 						bot_note.emit(d)
+					"achievements":
+						achievements_changed.emit()
 		WebSocketPeer.STATE_CLOSED:
 			_ws = null
 			_ws_retry = 3.0

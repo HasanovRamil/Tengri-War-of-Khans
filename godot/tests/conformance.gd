@@ -22,6 +22,7 @@ func _init() -> void:
 			bad += 1
 			continue
 		var ok := true
+		var tr := Achievements.new_tracker()
 		for r in g.rounds.size():
 			if quick and r >= 5:
 				break
@@ -45,19 +46,42 @@ func _init() -> void:
 					break
 			if not ok:
 				break
+			var before := s
 			s = Turn.resolve_round(s, want.orders)
+			Achievements.track_round(tr, before, s)
 			if _hash_state(s) != want.hash:
 				print("FAIL game %d round %d: state differs after the round (Godot %s, TS %s)" % [gi, r + 1, _hash_state(s), want.hash])
 				_dump(s, gi, r + 1)
 				ok = false
 				break
 			rounds_ok += 1
+		if ok and not quick and g.has("ach") and _ach_hash(s, tr) != g.ach:
+			print("FAIL game %d: achievement counts differ (Godot %s, TS %s)\n  godot: %s" % [gi, _ach_hash(s, tr), g.ach, _ach_text(s, tr).left(2000)])
+			ok = false
 		if ok:
 			print("ok   game %d (%s, %d players, %d rounds)" % [gi, g.opts.mapType, g.opts.players.size(), g.rounds.size()])
 		else:
 			bad += 1
 	print("%s: %d games, %d rounds equal, %.1f s" % ["all equal" if bad == 0 else "%d games differ" % bad, games.size(), rounds_ok, (Time.get_ticks_msec() - t0) / 1000.0])
 	quit(1 if bad else 0)
+
+
+## The same as achievementCheck() in scripts/conformance.ts
+func _ach_text(s: Dictionary, tr: Dictionary) -> String:
+	var humans := 0
+	for p in s.players:
+		if not p.isAI:
+			humans += 1
+	var out := {"tracker": tr}
+	for p in s.players:
+		var sum := Achievements.game_summary(tr, s, p.id, {"online": p.id == "p1", "humans": humans, "finished": true})
+		var progress := Achievements.apply_summary({}, sum)
+		out[p.id] = {"sum": sum, "progress": progress, "unlocked": Achievements.evaluate(progress, [])}
+	return Canon.text(out)
+
+
+func _ach_hash(s: Dictionary, tr: Dictionary) -> String:
+	return _ach_text(s, tr).sha256_text().substr(0, 16)
 
 
 ## Ignore presentation-only replay markers when comparing gameplay state across engines.

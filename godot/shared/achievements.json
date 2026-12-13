@@ -1,0 +1,6855 @@
+{
+ "version": 1,
+ "rarities": [
+  {
+   "id": "bronze",
+   "color": "#cd7f32",
+   "name": {
+    "az": "Tunc",
+    "en": "Bronze",
+    "tr": "Bronz",
+    "ru": "Бронза"
+   }
+  },
+  {
+   "id": "silver",
+   "color": "#c9d1d9",
+   "name": {
+    "az": "Gümüş",
+    "en": "Silver",
+    "tr": "Gümüş",
+    "ru": "Серебро"
+   }
+  },
+  {
+   "id": "gold",
+   "color": "#d4af37",
+   "name": {
+    "az": "Qızıl",
+    "en": "Gold",
+    "tr": "Altın",
+    "ru": "Золото"
+   }
+  },
+  {
+   "id": "platinum",
+   "color": "#9fe3e8",
+   "name": {
+    "az": "Platin",
+    "en": "Platinum",
+    "tr": "Platin",
+    "ru": "Платина"
+   }
+  },
+  {
+   "id": "legendary",
+   "color": "#ff7a2f",
+   "name": {
+    "az": "Əfsanəvi",
+    "en": "Legendary",
+    "tr": "Efsanevi",
+    "ru": "Легенда"
+   }
+  }
+ ],
+ "categories": [
+  {
+   "id": "military",
+   "icon": "⚔",
+   "name": {
+    "az": "Hərbi",
+    "en": "Military",
+    "tr": "Askerî",
+    "ru": "Военные"
+   }
+  },
+  {
+   "id": "conquest",
+   "icon": "🏰",
+   "name": {
+    "az": "Ərazi və fəth",
+    "en": "Territory & Conquest",
+    "tr": "Toprak ve Fetih",
+    "ru": "Земли и завоевания"
+   }
+  },
+  {
+   "id": "rule",
+   "icon": "👑",
+   "name": {
+    "az": "Hökmdarlıq",
+    "en": "Rulership",
+    "tr": "Hükümdarlık",
+    "ru": "Правление"
+   }
+  },
+  {
+   "id": "economy",
+   "icon": "💰",
+   "name": {
+    "az": "İqtisadiyyat və xəzinə",
+    "en": "Economy & Treasury",
+    "tr": "Ekonomi ve Hazine",
+    "ru": "Экономика и казна"
+   }
+  },
+  {
+   "id": "build",
+   "icon": "🏗",
+   "name": {
+    "az": "Tikinti və şəhər",
+    "en": "Construction & Cities",
+    "tr": "İnşaat ve Şehir",
+    "ru": "Строительство и города"
+   }
+  },
+  {
+   "id": "science",
+   "icon": "📜",
+   "name": {
+    "az": "Elm və kəşf",
+    "en": "Science & Research",
+    "tr": "Bilim ve Araştırma",
+    "ru": "Наука и исследования"
+   }
+  },
+  {
+   "id": "army",
+   "icon": "🛡",
+   "name": {
+    "az": "Ordu və təlim",
+    "en": "Army & Training",
+    "tr": "Ordu ve Eğitim",
+    "ru": "Армия и обучение"
+   }
+  },
+  {
+   "id": "diplomacy",
+   "icon": "🤝",
+   "name": {
+    "az": "Diplomatiya və ittifaq",
+    "en": "Diplomacy & Alliances",
+    "tr": "Diplomasi ve İttifaklar",
+    "ru": "Дипломатия и союзы"
+   }
+  },
+  {
+   "id": "explore",
+   "icon": "🧭",
+   "name": {
+    "az": "Kəşfiyyat və xəritə",
+    "en": "Exploration & Discovery",
+    "tr": "Keşif ve Harita",
+    "ru": "Разведка и карта"
+   }
+  },
+  {
+   "id": "naval",
+   "icon": "⚓",
+   "name": {
+    "az": "Dəniz və daşıma",
+    "en": "Naval & Transport",
+    "tr": "Deniz ve Taşıma",
+    "ru": "Флот и перевозки"
+   }
+  },
+  {
+   "id": "siege",
+   "icon": "🏹",
+   "name": {
+    "az": "Mühasirə, hücum, müdafiə",
+    "en": "Sieges, Attack & Defense",
+    "tr": "Kuşatma, Saldırı, Savunma",
+    "ru": "Осада, штурм и оборона"
+   }
+  },
+  {
+   "id": "multiplayer",
+   "icon": "🌐",
+   "name": {
+    "az": "Online və rəqabət",
+    "en": "Multiplayer & Competition",
+    "tr": "Çevrim İçi ve Rekabet",
+    "ru": "Сетевая игра"
+   }
+  },
+  {
+   "id": "challenge",
+   "icon": "🔥",
+   "name": {
+    "az": "Çətinlik və sınaqlar",
+    "en": "Difficulty & Challenges",
+    "tr": "Zorluk ve Sınavlar",
+    "ru": "Сложность и испытания"
+   }
+  },
+  {
+   "id": "factions",
+   "icon": "🐺",
+   "name": {
+    "az": "Dövlətlər və sivilizasiyalar",
+    "en": "Factions & Civilizations",
+    "tr": "Devletler ve Medeniyetler",
+    "ru": "Державы и цивилизации"
+   }
+  },
+  {
+   "id": "legend",
+   "icon": "🌟",
+   "name": {
+    "az": "Gizli və əfsanəvi",
+    "en": "Hidden & Legendary",
+    "tr": "Gizli ve Efsanevi",
+    "ru": "Тайные и легендарные"
+   }
+  }
+ ],
+ "stats": [
+  {
+   "id": "kills",
+   "src": "kills",
+   "agg": "sum",
+   "one": {
+    "az": "Döyüşdə qalib gəl",
+    "en": "Win a battle",
+    "tr": "Bir savaş kazan",
+    "ru": "Выиграй сражение"
+   },
+   "many": {
+    "az": "Döyüş qazan: {n}",
+    "en": "Win battles: {n}",
+    "tr": "Savaş kazan: {n}",
+    "ru": "Выиграй сражения: {n}"
+   }
+  },
+  {
+   "id": "killsBest",
+   "src": "kills",
+   "agg": "max",
+   "one": null,
+   "many": {
+    "az": "Bir oyunda döyüş qazan: {n}",
+    "en": "Win battles in one game: {n}",
+    "tr": "Tek oyunda savaş kazan: {n}",
+    "ru": "Выиграй сражения за одну игру: {n}"
+   }
+  },
+  {
+   "id": "kingsSlain",
+   "src": "kingsSlain",
+   "agg": "sum",
+   "one": {
+    "az": "Düşmən hökmdarını döyüşdə öldür",
+    "en": "Slay an enemy ruler in battle",
+    "tr": "Düşman hükümdarını savaşta öldür",
+    "ru": "Срази вражеского правителя в бою"
+   },
+   "many": {
+    "az": "Düşmən hökmdarı öldür: {n}",
+    "en": "Slay enemy rulers: {n}",
+    "tr": "Düşman hükümdarı öldür: {n}",
+    "ru": "Срази вражеских правителей: {n}"
+   }
+  },
+  {
+   "id": "heroesSlain",
+   "src": "heroesSlain",
+   "agg": "sum",
+   "one": {
+    "az": "Düşmən sərkərdəsini məğlub et",
+    "en": "Defeat an enemy commander",
+    "tr": "Düşman komutanını yen",
+    "ru": "Победи вражеского полководца"
+   },
+   "many": {
+    "az": "Düşmən sərkərdəsi məğlub et: {n}",
+    "en": "Defeat enemy commanders: {n}",
+    "tr": "Düşman komutanı yen: {n}",
+    "ru": "Победи вражеских полководцев: {n}"
+   }
+  },
+  {
+   "id": "attacks",
+   "src": "attacks",
+   "agg": "sum",
+   "one": null,
+   "many": {
+    "az": "Hücum et: {n}",
+    "en": "Launch attacks: {n}",
+    "tr": "Saldırı yap: {n}",
+    "ru": "Проведи атаки: {n}"
+   }
+  },
+  {
+   "id": "captures",
+   "src": "captures",
+   "agg": "sum",
+   "one": {
+    "az": "İlk ərazini (şəhər və ya kənd) ələ keçir",
+    "en": "Capture your first territory (a town or village)",
+    "tr": "İlk toprağını (şehir ya da köy) ele geçir",
+    "ru": "Захвати первую территорию (город или деревню)"
+   },
+   "many": {
+    "az": "Ərazi ələ keçir: {n}",
+    "en": "Capture territories: {n}",
+    "tr": "Toprak ele geçir: {n}",
+    "ru": "Захвати территории: {n}"
+   }
+  },
+  {
+   "id": "capturesPlayer",
+   "src": "capturesPlayer",
+   "agg": "sum",
+   "one": {
+    "az": "Rəqibdən şəhər al",
+    "en": "Take a town from a rival",
+    "tr": "Rakipten şehir al",
+    "ru": "Отбей город у соперника"
+   },
+   "many": {
+    "az": "Rəqiblərdən şəhər al: {n}",
+    "en": "Take towns from rivals: {n}",
+    "tr": "Rakiplerden şehir al: {n}",
+    "ru": "Отбей города у соперников: {n}"
+   }
+  },
+  {
+   "id": "peakCities",
+   "src": "peakCities",
+   "agg": "max",
+   "one": null,
+   "many": {
+    "az": "Bir oyunda eyni anda şəhərə sahib ol: {n}",
+    "en": "Hold towns at once in one game: {n}",
+    "tr": "Bir oyunda aynı anda şehre sahip ol: {n}",
+    "ru": "Владей городами одновременно: {n}"
+   }
+  },
+  {
+   "id": "peakTiles",
+   "src": "peakTiles",
+   "agg": "max",
+   "one": null,
+   "many": {
+    "az": "Bir oyunda torpaq xanasına sahib ol: {n}",
+    "en": "Rule tiles of land in one game: {n}",
+    "tr": "Bir oyunda toprak karesine hükmet: {n}",
+    "ru": "Владей клетками земли в одной игре: {n}"
+   }
+  },
+  {
+   "id": "eliminations",
+   "src": "eliminations",
+   "agg": "sum",
+   "one": {
+    "az": "Bir xalqı oyundan çıxar",
+    "en": "Knock a people out of the game",
+    "tr": "Bir halkı oyundan çıkar",
+    "ru": "Выбей народ из игры"
+   },
+   "many": {
+    "az": "Xalqı oyundan çıxar: {n}",
+    "en": "Knock peoples out of the game: {n}",
+    "tr": "Halkı oyundan çıkar: {n}",
+    "ru": "Выбей народы из игры: {n}"
+   }
+  },
+  {
+   "id": "played",
+   "src": "played",
+   "agg": "sum",
+   "one": {
+    "az": "İlk oyununu sona çatdır",
+    "en": "Finish your first game",
+    "tr": "İlk oyununu bitir",
+    "ru": "Доиграй первую партию"
+   },
+   "many": {
+    "az": "Oyunu sona çatdır: {n}",
+    "en": "Finish games: {n}",
+    "tr": "Oyun bitir: {n}",
+    "ru": "Доиграй партии: {n}"
+   }
+  },
+  {
+   "id": "won",
+   "src": "won",
+   "agg": "sum",
+   "one": {
+    "az": "İlk qələbəni qazan",
+    "en": "Win your first game",
+    "tr": "İlk zaferini kazan",
+    "ru": "Одержи первую победу"
+   },
+   "many": {
+    "az": "Qələbə qazan: {n}",
+    "en": "Win games: {n}",
+    "tr": "Zafer kazan: {n}",
+    "ru": "Одержи победы: {n}"
+   }
+  },
+  {
+   "id": "roundsAlive",
+   "src": "roundsAlive",
+   "agg": "sum",
+   "one": null,
+   "many": {
+    "az": "Tur boyu hökm sür: {n}",
+    "en": "Rule for turns: {n}",
+    "tr": "Tur boyunca hükmet: {n}",
+    "ru": "Правь на протяжении ходов: {n}"
+   }
+  },
+  {
+   "id": "commanders",
+   "src": "commanders",
+   "agg": "sum",
+   "one": {
+    "az": "İlk sərkərdəni qazan",
+    "en": "Gain your first commander",
+    "tr": "İlk komutanını kazan",
+    "ru": "Получи первого полководца"
+   },
+   "many": {
+    "az": "Sərkərdə qazan: {n}",
+    "en": "Gain commanders: {n}",
+    "tr": "Komutan kazan: {n}",
+    "ru": "Получи полководцев: {n}"
+   }
+  },
+  {
+   "id": "kingReturns",
+   "src": "kingReturns",
+   "agg": "sum",
+   "one": {
+    "az": "Üsyandan sonra hökmdarını taxta qaytar",
+    "en": "Bring your ruler back to the throne after a rebellion",
+    "tr": "İsyandan sonra hükümdarını tahta geri getir",
+    "ru": "Верни правителя на трон после мятежа"
+   },
+   "many": {
+    "az": "Hökmdarını taxta qaytar: {n}",
+    "en": "Restore your ruler to the throne: {n}",
+    "tr": "Hükümdarını tahta döndür: {n}",
+    "ru": "Верни правителя на трон: {n}"
+   }
+  },
+  {
+   "id": "peakScore",
+   "src": "peakScore",
+   "agg": "max",
+   "one": null,
+   "many": {
+    "az": "Bir oyunda xal topla: {n}",
+    "en": "Reach points in one game: {n}",
+    "tr": "Bir oyunda puan topla: {n}",
+    "ru": "Набери очков за одну игру: {n}"
+   }
+  },
+  {
+   "id": "cityLevel",
+   "src": "cityLevel",
+   "agg": "max",
+   "one": null,
+   "many": {
+    "az": "Şəhəri bu səviyyəyə qaldır: {n}",
+    "en": "Raise a town to level {n}",
+    "tr": "Bir şehri bu seviyeye çıkar: {n}",
+    "ru": "Подними город до уровня {n}"
+   }
+  },
+  {
+   "id": "villagers",
+   "src": "villagers",
+   "agg": "sum",
+   "one": null,
+   "many": {
+    "az": "Kəndli yetişdir: {n}",
+    "en": "Train villagers: {n}",
+    "tr": "Köylü yetiştir: {n}",
+    "ru": "Обучи крестьян: {n}"
+   }
+  },
+  {
+   "id": "goldEarned",
+   "src": "goldEarned",
+   "agg": "sum",
+   "one": null,
+   "many": {
+    "az": "Qızıl qazan: {n}",
+    "en": "Earn gold: {n}",
+    "tr": "Altın kazan: {n}",
+    "ru": "Заработай золота: {n}"
+   }
+  },
+  {
+   "id": "foodEarned",
+   "src": "foodEarned",
+   "agg": "sum",
+   "one": null,
+   "many": {
+    "az": "Ərzaq topla: {n}",
+    "en": "Gather food: {n}",
+    "tr": "Yiyecek topla: {n}",
+    "ru": "Собери еды: {n}"
+   }
+  },
+  {
+   "id": "woodEarned",
+   "src": "woodEarned",
+   "agg": "sum",
+   "one": null,
+   "many": {
+    "az": "Taxta topla: {n}",
+    "en": "Gather wood: {n}",
+    "tr": "Odun topla: {n}",
+    "ru": "Собери дерева: {n}"
+   }
+  },
+  {
+   "id": "stoneEarned",
+   "src": "stoneEarned",
+   "agg": "sum",
+   "one": null,
+   "many": {
+    "az": "Daş çıxart: {n}",
+    "en": "Quarry stone: {n}",
+    "tr": "Taş çıkar: {n}",
+    "ru": "Добудь камня: {n}"
+   }
+  },
+  {
+   "id": "resEarned",
+   "src": "resEarned",
+   "agg": "sum",
+   "one": null,
+   "many": {
+    "az": "Cəmi resurs topla: {n}",
+    "en": "Gather resources in total: {n}",
+    "tr": "Toplam kaynak topla: {n}",
+    "ru": "Собери ресурсов всего: {n}"
+   }
+  },
+  {
+   "id": "peakGold",
+   "src": "peakGold",
+   "agg": "max",
+   "one": null,
+   "many": {
+    "az": "Xəzinədə eyni anda qızıl saxla: {n}",
+    "en": "Hold gold in the treasury at once: {n}",
+    "tr": "Hazinede aynı anda altın biriktir: {n}",
+    "ru": "Накопи золота в казне: {n}"
+   }
+  },
+  {
+   "id": "goldSpent",
+   "src": "goldSpent",
+   "agg": "sum",
+   "one": null,
+   "many": {
+    "az": "Qızıl xərclə: {n}",
+    "en": "Spend gold: {n}",
+    "tr": "Altın harca: {n}",
+    "ru": "Потрать золота: {n}"
+   }
+  },
+  {
+   "id": "built",
+   "src": "built",
+   "agg": "sum",
+   "one": {
+    "az": "İlk binanı tik",
+    "en": "Raise your first building",
+    "tr": "İlk binanı kur",
+    "ru": "Возведи первую постройку"
+   },
+   "many": {
+    "az": "Bina tik və ya yüksəlt: {n}",
+    "en": "Build or upgrade buildings: {n}",
+    "tr": "Bina kur ya da yükselt: {n}",
+    "ru": "Построй или улучши постройки: {n}"
+   }
+  },
+  {
+   "id": "farms",
+   "src": "b_farm",
+   "agg": "sum",
+   "one": null,
+   "many": {
+    "az": "Tarla sal: {n}",
+    "en": "Plant farms: {n}",
+    "tr": "Tarla kur: {n}",
+    "ru": "Заложи поля: {n}"
+   }
+  },
+  {
+   "id": "goldmines",
+   "src": "b_goldmine",
+   "agg": "sum",
+   "one": {
+    "az": "Qızıl mədəni aç",
+    "en": "Open a gold mine",
+    "tr": "Altın madeni aç",
+    "ru": "Открой золотой рудник"
+   },
+   "many": {
+    "az": "Qızıl mədəni aç: {n}",
+    "en": "Open gold mines: {n}",
+    "tr": "Altın madeni aç: {n}",
+    "ru": "Открой золотые рудники: {n}"
+   }
+  },
+  {
+   "id": "markets",
+   "src": "b_market",
+   "agg": "sum",
+   "one": {
+    "az": "Bazar qur",
+    "en": "Build a market",
+    "tr": "Pazar kur",
+    "ru": "Построй рынок"
+   },
+   "many": {
+    "az": "Bazar qur: {n}",
+    "en": "Build markets: {n}",
+    "tr": "Pazar kur: {n}",
+    "ru": "Построй рынки: {n}"
+   }
+  },
+  {
+   "id": "roads",
+   "src": "b_road",
+   "agg": "sum",
+   "one": null,
+   "many": {
+    "az": "Yol çək: {n}",
+    "en": "Lay roads: {n}",
+    "tr": "Yol döşe: {n}",
+    "ru": "Проложи дороги: {n}"
+   }
+  },
+  {
+   "id": "upgrades",
+   "src": "upgrades",
+   "agg": "sum",
+   "one": {
+    "az": "Binanı yüksəlt",
+    "en": "Upgrade a building",
+    "tr": "Bir binayı yükselt",
+    "ru": "Улучши постройку"
+   },
+   "many": {
+    "az": "Bina yüksəlt: {n}",
+    "en": "Upgrade buildings: {n}",
+    "tr": "Bina yükselt: {n}",
+    "ru": "Улучши постройки: {n}"
+   }
+  },
+  {
+   "id": "barracks",
+   "src": "b_barracks",
+   "agg": "sum",
+   "one": {
+    "az": "Qışla tik",
+    "en": "Build barracks",
+    "tr": "Kışla kur",
+    "ru": "Построй казарму"
+   },
+   "many": {
+    "az": "Qışla tik: {n}",
+    "en": "Build barracks: {n}",
+    "tr": "Kışla kur: {n}",
+    "ru": "Построй казармы: {n}"
+   }
+  },
+  {
+   "id": "producers",
+   "src": "producers",
+   "agg": "sum",
+   "one": null,
+   "many": {
+    "az": "Ovçu, bağ, odunçu, daş ocağı və ya balıqçılıq qur: {n}",
+    "en": "Build hunters, orchards, lumber camps, quarries or fisheries: {n}",
+    "tr": "Avcı, bahçe, oduncu, taş ocağı ya da balıkçı kur: {n}",
+    "ru": "Построй охотничьи, сады, лесопилки, каменоломни или рыбные промыслы: {n}"
+   }
+  },
+  {
+   "id": "research",
+   "src": "research",
+   "agg": "sum",
+   "one": {
+    "az": "İlk kəşfini et",
+    "en": "Make your first discovery",
+    "tr": "İlk keşfini yap",
+    "ru": "Соверши первое открытие"
+   },
+   "many": {
+    "az": "Texnologiya öyrən: {n}",
+    "en": "Research technologies: {n}",
+    "tr": "Teknoloji araştır: {n}",
+    "ru": "Изучи технологии: {n}"
+   }
+  },
+  {
+   "id": "techsBest",
+   "src": "techs",
+   "agg": "max",
+   "one": null,
+   "many": {
+    "az": "Bir oyunda texnologiyaya sahib ol: {n}",
+    "en": "Know technologies in one game: {n}",
+    "tr": "Bir oyunda teknolojiye sahip ol: {n}",
+    "ru": "Владей технологиями в одной игре: {n}"
+   }
+  },
+  {
+   "id": "trained",
+   "src": "trained",
+   "agg": "sum",
+   "one": {
+    "az": "İlk əsgərini hazırla",
+    "en": "Train your first soldier",
+    "tr": "İlk askerini yetiştir",
+    "ru": "Обучи первого воина"
+   },
+   "many": {
+    "az": "Əsgər hazırla: {n}",
+    "en": "Train soldiers: {n}",
+    "tr": "Asker yetiştir: {n}",
+    "ru": "Обучи воинов: {n}"
+   }
+  },
+  {
+   "id": "peakArmy",
+   "src": "peakArmy",
+   "agg": "max",
+   "one": null,
+   "many": {
+    "az": "Eyni anda ordu saxla: {n} əsgər",
+    "en": "Field an army at once: {n} soldiers",
+    "tr": "Aynı anda ordu besle: {n} asker",
+    "ru": "Держи армию одновременно: {n} воинов"
+   }
+  },
+  {
+   "id": "cavalryTrained",
+   "src": "cavalryTrained",
+   "agg": "sum",
+   "one": null,
+   "many": {
+    "az": "Atlı hazırla: {n}",
+    "en": "Train cavalry: {n}",
+    "tr": "Atlı yetiştir: {n}",
+    "ru": "Обучи всадников: {n}"
+   }
+  },
+  {
+   "id": "peaces",
+   "src": "peaces",
+   "agg": "sum",
+   "one": {
+    "az": "Sülh müqaviləsi bağla",
+    "en": "Sign a peace treaty",
+    "tr": "Barış antlaşması imzala",
+    "ru": "Заключи мир"
+   },
+   "many": {
+    "az": "Sülh bağla: {n}",
+    "en": "Sign peace treaties: {n}",
+    "tr": "Barış imzala: {n}",
+    "ru": "Заключи мирные договоры: {n}"
+   }
+  },
+  {
+   "id": "alliances",
+   "src": "alliances",
+   "agg": "sum",
+   "one": {
+    "az": "İttifaq qur",
+    "en": "Form an alliance",
+    "tr": "İttifak kur",
+    "ru": "Заключи союз"
+   },
+   "many": {
+    "az": "İttifaq qur: {n}",
+    "en": "Form alliances: {n}",
+    "tr": "İttifak kur: {n}",
+    "ru": "Заключи союзы: {n}"
+   }
+  },
+  {
+   "id": "deals",
+   "src": "deals",
+   "agg": "sum",
+   "one": {
+    "az": "Razılaşma bağla",
+    "en": "Close a deal",
+    "tr": "Anlaşma yap",
+    "ru": "Заключи сделку"
+   },
+   "many": {
+    "az": "Razılaşma bağla: {n}",
+    "en": "Close deals: {n}",
+    "tr": "Anlaşma yap: {n}",
+    "ru": "Заключи сделки: {n}"
+   }
+  },
+  {
+   "id": "gifts",
+   "src": "gifts",
+   "agg": "sum",
+   "one": {
+    "az": "Müttəfiqə hədiyyə göndər",
+    "en": "Send a gift to an ally",
+    "tr": "Müttefike hediye gönder",
+    "ru": "Отправь дар союзнику"
+   },
+   "many": {
+    "az": "Hədiyyə göndər: {n}",
+    "en": "Send gifts: {n}",
+    "tr": "Hediye gönder: {n}",
+    "ru": "Отправь дары: {n}"
+   }
+  },
+  {
+   "id": "tributes",
+   "src": "tributes",
+   "agg": "sum",
+   "one": {
+    "az": "Ultimatumla xərac al",
+    "en": "Win tribute with an ultimatum",
+    "tr": "Ültimatomla haraç al",
+    "ru": "Получи дань ультиматумом"
+   },
+   "many": {
+    "az": "Xərac al: {n}",
+    "en": "Collect tribute: {n}",
+    "tr": "Haraç al: {n}",
+    "ru": "Получи дань: {n}"
+   }
+  },
+  {
+   "id": "metBest",
+   "src": "met",
+   "agg": "max",
+   "one": null,
+   "many": {
+    "az": "Bir oyunda xalqla tanış ol: {n}",
+    "en": "Meet peoples in one game: {n}",
+    "tr": "Bir oyunda halkla tanış: {n}",
+    "ru": "Познакомься с народами за одну игру: {n}"
+   }
+  },
+  {
+   "id": "exploredBest",
+   "src": "explored",
+   "agg": "max",
+   "one": null,
+   "many": {
+    "az": "Bir oyunda xəritənin {n}%-ni kəşf et",
+    "en": "Explore {n}% of the map in one game",
+    "tr": "Bir oyunda haritanın %{n} kadarını keşfet",
+    "ru": "Исследуй {n}% карты за одну игру"
+   }
+  },
+  {
+   "id": "metTotal",
+   "src": "met",
+   "agg": "sum",
+   "one": null,
+   "many": {
+    "az": "Xalqlarla tanış ol (cəmi): {n}",
+    "en": "Meet peoples (in total): {n}",
+    "tr": "Halklarla tanış (toplam): {n}",
+    "ru": "Познакомься с народами (всего): {n}"
+   }
+  },
+  {
+   "id": "villagesTaken",
+   "src": "villagesTaken",
+   "agg": "sum",
+   "one": {
+    "az": "Neytral kəndi tut",
+    "en": "Claim a neutral village",
+    "tr": "Tarafsız bir köyü al",
+    "ru": "Займи нейтральную деревню"
+   },
+   "many": {
+    "az": "Neytral kənd tut: {n}",
+    "en": "Claim neutral villages: {n}",
+    "tr": "Tarafsız köy al: {n}",
+    "ru": "Займи нейтральные деревни: {n}"
+   }
+  },
+  {
+   "id": "mapsPlayed",
+   "src": "mapType",
+   "agg": "set",
+   "one": null,
+   "many": {
+    "az": "Müxtəlif xəritə növlərində oyun bitir: {n}",
+    "en": "Finish games on different map types: {n}",
+    "tr": "Farklı harita türlerinde oyun bitir: {n}",
+    "ru": "Доиграй на разных типах карт: {n}"
+   }
+  },
+  {
+   "id": "mapsWon",
+   "src": "mapWon",
+   "agg": "set",
+   "one": null,
+   "many": {
+    "az": "Müxtəlif xəritə növlərində qalib gəl: {n}",
+    "en": "Win on different map types: {n}",
+    "tr": "Farklı harita türlerinde kazan: {n}",
+    "ru": "Победи на разных типах карт: {n}"
+   }
+  },
+  {
+   "id": "ships",
+   "src": "ships",
+   "agg": "sum",
+   "one": {
+    "az": "İlk gəmini suya burax",
+    "en": "Launch your first ship",
+    "tr": "İlk gemini suya indir",
+    "ru": "Спусти на воду первый корабль"
+   },
+   "many": {
+    "az": "Gəmi inşa et: {n}",
+    "en": "Build ships: {n}",
+    "tr": "Gemi inşa et: {n}",
+    "ru": "Построй корабли: {n}"
+   }
+  },
+  {
+   "id": "embarks",
+   "src": "embarks",
+   "agg": "sum",
+   "one": {
+    "az": "Əsgəri gəmiyə mindir",
+    "en": "Put a soldier aboard a ship",
+    "tr": "Askeri gemiye bindir",
+    "ru": "Посади воина на корабль"
+   },
+   "many": {
+    "az": "Gəmiyə mindir: {n}",
+    "en": "Embark soldiers: {n}",
+    "tr": "Gemiye bindir: {n}",
+    "ru": "Посади воинов на корабли: {n}"
+   }
+  },
+  {
+   "id": "landings",
+   "src": "landings",
+   "agg": "sum",
+   "one": {
+    "az": "Sahilə desant çıxar",
+    "en": "Land troops on a shore",
+    "tr": "Kıyıya çıkarma yap",
+    "ru": "Высади десант"
+   },
+   "many": {
+    "az": "Desant çıxar: {n}",
+    "en": "Land troops: {n}",
+    "tr": "Çıkarma yap: {n}",
+    "ru": "Высади десанты: {n}"
+   }
+  },
+  {
+   "id": "navalKills",
+   "src": "navalKills",
+   "agg": "sum",
+   "one": {
+    "az": "Gəmi ilə döyüşdə qalib gəl",
+    "en": "Win a battle with a ship",
+    "tr": "Gemiyle bir savaş kazan",
+    "ru": "Выиграй бой кораблём"
+   },
+   "many": {
+    "az": "Gəmi ilə döyüş qazan: {n}",
+    "en": "Win battles with ships: {n}",
+    "tr": "Gemiyle savaş kazan: {n}",
+    "ru": "Выиграй бои кораблями: {n}"
+   }
+  },
+  {
+   "id": "shipUpgrades",
+   "src": "shipUpgrades",
+   "agg": "sum",
+   "one": {
+    "az": "Gəmini yüksəlt",
+    "en": "Upgrade a ship",
+    "tr": "Gemiyi yükselt",
+    "ru": "Улучши корабль"
+   },
+   "many": {
+    "az": "Gəmi yüksəlt: {n}",
+    "en": "Upgrade ships: {n}",
+    "tr": "Gemi yükselt: {n}",
+    "ru": "Улучши корабли: {n}"
+   }
+  },
+  {
+   "id": "ports",
+   "src": "b_port",
+   "agg": "sum",
+   "one": {
+    "az": "Liman tik",
+    "en": "Build a port",
+    "tr": "Liman kur",
+    "ru": "Построй порт"
+   },
+   "many": {
+    "az": "Liman tik: {n}",
+    "en": "Build ports: {n}",
+    "tr": "Liman kur: {n}",
+    "ru": "Построй порты: {n}"
+   }
+  },
+  {
+   "id": "capitalsTaken",
+   "src": "capitalsTaken",
+   "agg": "sum",
+   "one": {
+    "az": "Düşmən paytaxtını al",
+    "en": "Take an enemy capital",
+    "tr": "Düşman başkentini al",
+    "ru": "Возьми вражескую столицу"
+   },
+   "many": {
+    "az": "Paytaxt al: {n}",
+    "en": "Take capitals: {n}",
+    "tr": "Başkent al: {n}",
+    "ru": "Возьми столицы: {n}"
+   }
+  },
+  {
+   "id": "wallsStormed",
+   "src": "wallsStormed",
+   "agg": "sum",
+   "one": {
+    "az": "Divarlı şəhəri hücumla al",
+    "en": "Storm a walled town",
+    "tr": "Surlu bir şehri fethet",
+    "ru": "Возьми штурмом город со стенами"
+   },
+   "many": {
+    "az": "Divarlı şəhər al: {n}",
+    "en": "Storm walled towns: {n}",
+    "tr": "Surlu şehir fethet: {n}",
+    "ru": "Возьми штурмом города со стенами: {n}"
+   }
+  },
+  {
+   "id": "wallsBuilt",
+   "src": "b_walls",
+   "agg": "sum",
+   "one": {
+    "az": "Şəhərə divar hör",
+    "en": "Wall a town",
+    "tr": "Şehre sur ör",
+    "ru": "Обнеси город стеной"
+   },
+   "many": {
+    "az": "Divar hör: {n}",
+    "en": "Build walls: {n}",
+    "tr": "Sur ör: {n}",
+    "ru": "Построй стены: {n}"
+   }
+  },
+  {
+   "id": "raids",
+   "src": "raids",
+   "agg": "sum",
+   "one": {
+    "az": "Düşmən torpağına basqın et",
+    "en": "Raid enemy land",
+    "tr": "Düşman toprağına akın yap",
+    "ru": "Соверши набег на вражеские земли"
+   },
+   "many": {
+    "az": "Basqın et: {n}",
+    "en": "Carry out raids: {n}",
+    "tr": "Akın yap: {n}",
+    "ru": "Соверши набеги: {n}"
+   }
+  },
+  {
+   "id": "razed",
+   "src": "razed",
+   "agg": "sum",
+   "one": {
+    "az": "Düşmən binasını dağıt",
+    "en": "Destroy an enemy building",
+    "tr": "Düşman binasını yık",
+    "ru": "Разрушь вражескую постройку"
+   },
+   "many": {
+    "az": "Düşmən binası dağıt: {n}",
+    "en": "Destroy enemy buildings: {n}",
+    "tr": "Düşman binası yık: {n}",
+    "ru": "Разрушь вражеские постройки: {n}"
+   }
+  },
+  {
+   "id": "wonFlawless",
+   "src": "wonFlawless",
+   "agg": "sum",
+   "one": {
+    "az": "Heç bir şəhər itirmədən qalib gəl",
+    "en": "Win without losing a single town",
+    "tr": "Hiç şehir kaybetmeden kazan",
+    "ru": "Победи, не потеряв ни одного города"
+   },
+   "many": {
+    "az": "Şəhər itirmədən qələbə: {n}",
+    "en": "Wins without losing a town: {n}",
+    "tr": "Şehir kaybetmeden zafer: {n}",
+    "ru": "Победы без потери городов: {n}"
+   }
+  },
+  {
+   "id": "onlinePlayed",
+   "src": "onlinePlayed",
+   "agg": "sum",
+   "one": {
+    "az": "İlk online oyununu bitir",
+    "en": "Finish your first online game",
+    "tr": "İlk çevrim içi oyununu bitir",
+    "ru": "Доиграй первую сетевую партию"
+   },
+   "many": {
+    "az": "Online oyun bitir: {n}",
+    "en": "Finish online games: {n}",
+    "tr": "Çevrim içi oyun bitir: {n}",
+    "ru": "Доиграй сетевые партии: {n}"
+   }
+  },
+  {
+   "id": "onlineWon",
+   "src": "onlineWon",
+   "agg": "sum",
+   "one": {
+    "az": "İlk online qələbəni qazan",
+    "en": "Win your first online game",
+    "tr": "İlk çevrim içi zaferini kazan",
+    "ru": "Одержи первую сетевую победу"
+   },
+   "many": {
+    "az": "Online qələbə: {n}",
+    "en": "Online wins: {n}",
+    "tr": "Çevrim içi zafer: {n}",
+    "ru": "Сетевые победы: {n}"
+   }
+  },
+  {
+   "id": "pvpKills",
+   "src": "pvpKills",
+   "agg": "sum",
+   "one": {
+    "az": "Canlı oyunçunun əsgərinə qalib gəl",
+    "en": "Win a battle against a real player",
+    "tr": "Gerçek bir oyuncuya karşı savaş kazan",
+    "ru": "Выиграй бой против живого игрока"
+   },
+   "many": {
+    "az": "Canlı oyunçulara qarşı döyüş qazan: {n}",
+    "en": "Win battles against real players: {n}",
+    "tr": "Gerçek oyunculara karşı savaş kazan: {n}",
+    "ru": "Выиграй бои против живых игроков: {n}"
+   }
+  },
+  {
+   "id": "pvpCaptures",
+   "src": "pvpCaptures",
+   "agg": "sum",
+   "one": {
+    "az": "Canlı oyunçudan şəhər al",
+    "en": "Take a town from a real player",
+    "tr": "Gerçek bir oyuncudan şehir al",
+    "ru": "Отбей город у живого игрока"
+   },
+   "many": {
+    "az": "Canlı oyunçulardan şəhər al: {n}",
+    "en": "Take towns from real players: {n}",
+    "tr": "Gerçek oyunculardan şehir al: {n}",
+    "ru": "Отбей города у живых игроков: {n}"
+   }
+  },
+  {
+   "id": "onlineTeamWon",
+   "src": "onlineTeamWon",
+   "agg": "sum",
+   "one": {
+    "az": "Komanda oyununda qalib gəl",
+    "en": "Win a team game",
+    "tr": "Takım oyununda kazan",
+    "ru": "Победи в командной игре"
+   },
+   "many": {
+    "az": "Komanda oyununda qələbə: {n}",
+    "en": "Team game wins: {n}",
+    "tr": "Takım oyununda zafer: {n}",
+    "ru": "Победы в командных играх: {n}"
+   }
+  },
+  {
+   "id": "onlineCrowd",
+   "src": "onlineCrowd",
+   "agg": "sum",
+   "one": {
+    "az": "Ən azı 4 canlı oyunçulu online oyun bitir",
+    "en": "Finish an online game with at least 4 real players",
+    "tr": "En az 4 gerçek oyunculu bir çevrim içi oyun bitir",
+    "ru": "Доиграй сетевую партию минимум с 4 живыми игроками"
+   },
+   "many": {
+    "az": "4+ canlı oyunçulu oyun bitir: {n}",
+    "en": "Finish games with 4+ real players: {n}",
+    "tr": "4+ gerçek oyunculu oyun bitir: {n}",
+    "ru": "Доиграй партии с 4+ живыми игроками: {n}"
+   }
+  },
+  {
+   "id": "onlineCrowdWon",
+   "src": "onlineCrowdWon",
+   "agg": "sum",
+   "one": {
+    "az": "Ən azı 4 canlı oyunçulu online oyunda qalib gəl",
+    "en": "Win an online game with at least 4 real players",
+    "tr": "En az 4 gerçek oyunculu bir çevrim içi oyunu kazan",
+    "ru": "Победи в сетевой партии минимум с 4 живыми игроками"
+   },
+   "many": {
+    "az": "4+ canlı oyunçulu oyunda qələbə: {n}",
+    "en": "Wins in games with 4+ real players: {n}",
+    "tr": "4+ gerçek oyunculu oyunda zafer: {n}",
+    "ru": "Победы в партиях с 4+ живыми игроками: {n}"
+   }
+  },
+  {
+   "id": "wonEasy",
+   "src": "wonEasy",
+   "agg": "sum",
+   "one": {
+    "az": "Asan çətinlikdə qalib gəl",
+    "en": "Win on Easy difficulty",
+    "tr": "Kolay zorlukta kazan",
+    "ru": "Победи на сложности «Легко»"
+   },
+   "many": {
+    "az": "Asan çətinlikdə qələbə: {n}",
+    "en": "Wins on Easy difficulty: {n}",
+    "tr": "Kolay zorlukta zafer: {n}",
+    "ru": "Победы на сложности «Легко»: {n}"
+   }
+  },
+  {
+   "id": "wonNormal",
+   "src": "wonNormal",
+   "agg": "sum",
+   "one": {
+    "az": "Normal çətinlikdə qalib gəl",
+    "en": "Win on Normal difficulty",
+    "tr": "Normal zorlukta kazan",
+    "ru": "Победи на сложности «Нормально»"
+   },
+   "many": {
+    "az": "Normal çətinlikdə qələbə: {n}",
+    "en": "Wins on Normal difficulty: {n}",
+    "tr": "Normal zorlukta zafer: {n}",
+    "ru": "Победы на сложности «Нормально»: {n}"
+   }
+  },
+  {
+   "id": "wonHard",
+   "src": "wonHard",
+   "agg": "sum",
+   "one": {
+    "az": "Çətin çətinlikdə qalib gəl",
+    "en": "Win on Hard difficulty",
+    "tr": "Zor zorlukta kazan",
+    "ru": "Победи на сложности «Сложно»"
+   },
+   "many": {
+    "az": "Çətin çətinlikdə qələbə: {n}",
+    "en": "Wins on Hard difficulty: {n}",
+    "tr": "Zor zorlukta zafer: {n}",
+    "ru": "Победы на сложности «Сложно»: {n}"
+   }
+  },
+  {
+   "id": "wonKhagan",
+   "src": "wonKhagan",
+   "agg": "sum",
+   "one": {
+    "az": "Xaqan çətinlikdə qalib gəl",
+    "en": "Win on Khagan difficulty",
+    "tr": "Kağan zorlukta kazan",
+    "ru": "Победи на сложности «Каган»"
+   },
+   "many": {
+    "az": "Xaqan çətinlikdə qələbə: {n}",
+    "en": "Wins on Khagan difficulty: {n}",
+    "tr": "Kağan zorlukta zafer: {n}",
+    "ru": "Победы на сложности «Каган»: {n}"
+   }
+  },
+  {
+   "id": "wonConquest",
+   "src": "wonConquest",
+   "agg": "sum",
+   "one": {
+    "az": "Fəth rejimində qalib gəl",
+    "en": "Win in Conquest mode",
+    "tr": "Fetih modunda kazan",
+    "ru": "Победи в режиме «Завоевание»"
+   },
+   "many": {
+    "az": "Fəth rejimində qələbə: {n}",
+    "en": "Conquest wins: {n}",
+    "tr": "Fetih modunda zafer: {n}",
+    "ru": "Победы в режиме «Завоевание»: {n}"
+   }
+  },
+  {
+   "id": "wonScore",
+   "src": "wonScore",
+   "agg": "sum",
+   "one": {
+    "az": "Xal limiti rejimində qalib gəl",
+    "en": "Win in Score Limit mode",
+    "tr": "Puan limiti modunda kazan",
+    "ru": "Победи в режиме «Лимит очков»"
+   },
+   "many": {
+    "az": "Xal limiti rejimində qələbə: {n}",
+    "en": "Score Limit wins: {n}",
+    "tr": "Puan limiti modunda zafer: {n}",
+    "ru": "Победы в режиме «Лимит очков»: {n}"
+   }
+  },
+  {
+   "id": "wonFast",
+   "src": "wonFast",
+   "agg": "sum",
+   "one": {
+    "az": "Fəth və ya xal limiti rejimində 60 tur bitməmiş qalib gəl",
+    "en": "Win Conquest or Score Limit before turn 60 is over",
+    "tr": "Fetih ya da puan limiti modunda 60. tur bitmeden kazan",
+    "ru": "Победи в «Завоевании» или «Лимите очков» до конца 60-го хода"
+   },
+   "many": {
+    "az": "Fəth və ya xal limitində 60 turdan tez qələbə: {n}",
+    "en": "Conquest or Score Limit wins within 60 turns: {n}",
+    "tr": "Fetih ya da puan limitinde 60 turdan önce zafer: {n}",
+    "ru": "Победы в «Завоевании» или «Лимите очков» за 60 ходов: {n}"
+   }
+  },
+  {
+   "id": "wonBig",
+   "src": "wonBig",
+   "agg": "sum",
+   "one": {
+    "az": "Nəhəng və ya massiv xəritədə qalib gəl",
+    "en": "Win on a Huge or Massive map",
+    "tr": "Dev ya da devasa haritada kazan",
+    "ru": "Победи на огромной или гигантской карте"
+   },
+   "many": {
+    "az": "Böyük xəritələrdə qələbə: {n}",
+    "en": "Wins on Huge or Massive maps: {n}",
+    "tr": "Büyük haritalarda zafer: {n}",
+    "ru": "Победы на огромных картах: {n}"
+   }
+  },
+  {
+   "id": "wonCrowd",
+   "src": "wonCrowd",
+   "agg": "sum",
+   "one": {
+    "az": "Ən azı 8 xalqlı oyunda qalib gəl",
+    "en": "Win a game with at least 8 peoples",
+    "tr": "En az 8 halkın olduğu oyunda kazan",
+    "ru": "Победи в игре минимум с 8 народами"
+   },
+   "many": {
+    "az": "8+ xalqlı oyunda qələbə: {n}",
+    "en": "Wins with 8+ peoples: {n}",
+    "tr": "8+ halklı oyunda zafer: {n}",
+    "ru": "Победы в играх с 8+ народами: {n}"
+   }
+  },
+  {
+   "id": "wonNoAlliance",
+   "src": "wonNoAlliance",
+   "agg": "sum",
+   "one": {
+    "az": "İttifaqsız rejimdə qalib gəl",
+    "en": "Win in No Alliances mode",
+    "tr": "İttifaksız modda kazan",
+    "ru": "Победи в режиме «Без союзов»"
+   },
+   "many": {
+    "az": "İttifaqsız rejimdə qələbə: {n}",
+    "en": "No Alliances wins: {n}",
+    "tr": "İttifaksız modda zafer: {n}",
+    "ru": "Победы в режиме «Без союзов»: {n}"
+   }
+  },
+  {
+   "id": "wonMaxRivals",
+   "src": "wonMaxRivals",
+   "agg": "sum",
+   "one": {
+    "az": "Xəritənin bütün rəqib yerləri dolu ikən qalib gəl",
+    "en": "Win with every rival seat of the map taken",
+    "tr": "Haritadaki tüm rakip yerleri doluyken kazan",
+    "ru": "Победи, когда заняты все места соперников на карте"
+   },
+   "many": {
+    "az": "Tam dolu xəritədə qələbə: {n}",
+    "en": "Wins on a full map: {n}",
+    "tr": "Tam dolu haritada zafer: {n}",
+    "ru": "Победы на заполненной карте: {n}"
+   }
+  },
+  {
+   "id": "civsPlayed",
+   "src": "civ",
+   "agg": "set",
+   "one": null,
+   "many": {
+    "az": "Müxtəlif dövlətlərlə oyun bitir: {n}",
+    "en": "Finish games with different states: {n}",
+    "tr": "Farklı devletlerle oyun bitir: {n}",
+    "ru": "Доиграй за разные державы: {n}"
+   }
+  },
+  {
+   "id": "civsWon",
+   "src": "civWon",
+   "agg": "set",
+   "one": null,
+   "many": {
+    "az": "Müxtəlif dövlətlərlə qalib gəl: {n}",
+    "en": "Win with different states: {n}",
+    "tr": "Farklı devletlerle kazan: {n}",
+    "ru": "Победи разными державами: {n}"
+   }
+  },
+  {
+   "id": "turkWins",
+   "src": "turkWon",
+   "agg": "sum",
+   "one": {
+    "az": "Türk dövləti ilə qalib gəl",
+    "en": "Win with a Turkic state",
+    "tr": "Bir Türk devletiyle kazan",
+    "ru": "Победи тюркской державой"
+   },
+   "many": {
+    "az": "Türk dövlətləri ilə qələbə: {n}",
+    "en": "Wins with Turkic states: {n}",
+    "tr": "Türk devletleriyle zafer: {n}",
+    "ru": "Победы тюркскими державами: {n}"
+   }
+  },
+  {
+   "id": "worldWins",
+   "src": "worldWon",
+   "agg": "sum",
+   "one": {
+    "az": "Dünya dövləti ilə qalib gəl",
+    "en": "Win with a world state",
+    "tr": "Bir dünya devletiyle kazan",
+    "ru": "Победи мировой державой"
+   },
+   "many": {
+    "az": "Dünya dövlətləri ilə qələbə: {n}",
+    "en": "Wins with world states: {n}",
+    "tr": "Dünya devletleriyle zafer: {n}",
+    "ru": "Победы мировыми державами: {n}"
+   }
+  },
+  {
+   "id": "turkCivsWon",
+   "src": "turkCivWon",
+   "agg": "set",
+   "one": null,
+   "many": {
+    "az": "Müxtəlif türk dövlətləri ilə qalib gəl: {n}",
+    "en": "Win with different Turkic states: {n}",
+    "tr": "Farklı Türk devletleriyle kazan: {n}",
+    "ru": "Победи разными тюркскими державами: {n}"
+   }
+  },
+  {
+   "id": "worldCivsWon",
+   "src": "worldCivWon",
+   "agg": "set",
+   "one": null,
+   "many": {
+    "az": "Müxtəlif dünya dövlətləri ilə qalib gəl: {n}",
+    "en": "Win with different world states: {n}",
+    "tr": "Farklı dünya devletleriyle kazan: {n}",
+    "ru": "Победи разными мировыми державами: {n}"
+   }
+  },
+  {
+   "id": "wonOneCity",
+   "src": "wonOneCity",
+   "agg": "sum",
+   "one": {
+    "az": "Yalnız bir şəhərlə qalib gəl (Çətin və ya Xaqan çətinlikdə)",
+    "en": "Win while holding just one town on Hard or Khagan difficulty",
+    "tr": "Tek bir şehirle kazan (Zor ya da Kağan zorlukta)",
+    "ru": "Победи, владея лишь одним городом на сложности «Сложно» или «Каган»"
+   },
+   "many": null
+  },
+  {
+   "id": "wonNoKill",
+   "src": "wonNoKill",
+   "agg": "sum",
+   "one": {
+    "az": "Bir döyüş belə qazanmadan qalib gəl (Çətin və ya Xaqan çətinlikdə)",
+    "en": "Win without winning a single battle on Hard or Khagan difficulty",
+    "tr": "Tek bir savaş kazanmadan zafer kazan (Zor ya da Kağan zorlukta)",
+    "ru": "Победи, не выиграв ни одного сражения на сложности «Сложно» или «Каган»"
+   },
+   "many": null
+  },
+  {
+   "id": "wonNoLoss",
+   "src": "wonNoLoss",
+   "agg": "sum",
+   "one": {
+    "az": "Bir əsgər belə itirmədən qalib gəl (Çətin və ya Xaqan çətinlikdə)",
+    "en": "Win without losing a single soldier on Hard or Khagan difficulty",
+    "tr": "Tek bir asker kaybetmeden kazan (Zor ya da Kağan zorlukta)",
+    "ru": "Победи, не потеряв ни одного воина на сложности «Сложно» или «Каган»"
+   },
+   "many": null
+  },
+  {
+   "id": "wonAfterRebellion",
+   "src": "wonAfterRebellion",
+   "agg": "sum",
+   "one": {
+    "az": "Üsyandan sağ çıxıb qalib gəl",
+    "en": "Survive a rebellion and win",
+    "tr": "Bir isyandan sağ çıkıp kazan",
+    "ru": "Переживи мятеж и победи"
+   },
+   "many": null
+  },
+  {
+   "id": "wonKhaganConquest",
+   "src": "wonKhaganConquest",
+   "agg": "sum",
+   "one": {
+    "az": "Xaqan çətinliyində Fəth rejimində qalib gəl",
+    "en": "Win Conquest on Khagan difficulty",
+    "tr": "Kağan zorluğunda Fetih modunu kazan",
+    "ru": "Победи в «Завоевании» на сложности «Каган»"
+   },
+   "many": null
+  },
+  {
+   "id": "wonKhaganMassive",
+   "src": "wonKhaganMassive",
+   "agg": "sum",
+   "one": {
+    "az": "Xaqan çətinliyində massiv xəritədə qalib gəl",
+    "en": "Win on a Massive map on Khagan difficulty",
+    "tr": "Kağan zorluğunda devasa haritada kazan",
+    "ru": "Победи на гигантской карте на сложности «Каган»"
+   },
+   "many": null
+  },
+  {
+   "id": "wonLightning",
+   "src": "wonLightning",
+   "agg": "sum",
+   "one": {
+    "az": "Fəth və ya xal limiti rejimində 30 tur bitməmiş qalib gəl",
+    "en": "Win Conquest or Score Limit before turn 30 is over",
+    "tr": "Fetih ya da puan limiti modunda 30. tur bitmeden kazan",
+    "ru": "Победи в «Завоевании» или «Лимите очков» до конца 30-го хода"
+   },
+   "many": null
+  },
+  {
+   "id": "wonLastStand",
+   "src": "wonLastStand",
+   "agg": "sum",
+   "one": {
+    "az": "Paytaxtını itirib yenə qalib gəl",
+    "en": "Lose your capital and still win",
+    "tr": "Başkentini kaybedip yine de kazan",
+    "ru": "Потеряй столицу и всё равно победи"
+   },
+   "many": null
+  },
+  {
+   "id": "unlocked",
+   "src": "",
+   "agg": "meta",
+   "one": null,
+   "many": {
+    "az": "Nailiyyət qazan: {n}",
+    "en": "Earn achievements: {n}",
+    "tr": "Başarım kazan: {n}",
+    "ru": "Получи достижения: {n}"
+   }
+  }
+ ],
+ "achievements": [
+  {
+   "id": "kills_1",
+   "cat": "military",
+   "stat": "kills",
+   "target": 1,
+   "rarity": "bronze",
+   "name": {
+    "az": "İlk qan",
+    "en": "First Blood",
+    "tr": "İlk Kan",
+    "ru": "Первая кровь"
+   },
+   "rewards": [
+    "medal"
+   ]
+  },
+  {
+   "id": "kills_5",
+   "cat": "military",
+   "stat": "kills",
+   "target": 5,
+   "rarity": "bronze",
+   "name": {
+    "az": "Sərhəd keşikçisi",
+    "en": "Border Guard",
+    "tr": "Sınır Muhafızı",
+    "ru": "Пограничный страж"
+   },
+   "rewards": [
+    "medal"
+   ]
+  },
+  {
+   "id": "kills_25",
+   "cat": "military",
+   "stat": "kills",
+   "target": 25,
+   "rarity": "silver",
+   "name": {
+    "az": "Alp",
+    "en": "Alp",
+    "tr": "Alp",
+    "ru": "Алп"
+   },
+   "rewards": [
+    "medal"
+   ]
+  },
+  {
+   "id": "kills_50",
+   "cat": "military",
+   "stat": "kills",
+   "target": 50,
+   "rarity": "silver",
+   "name": {
+    "az": "Döyüş qurdu",
+    "en": "War Wolf",
+    "tr": "Savaş Kurdu",
+    "ru": "Боевой волк"
+   },
+   "rewards": [
+    "medal"
+   ]
+  },
+  {
+   "id": "kills_100",
+   "cat": "military",
+   "stat": "kills",
+   "target": 100,
+   "rarity": "gold",
+   "name": {
+    "az": "Yüzbaşı",
+    "en": "Centurion",
+    "tr": "Yüzbaşı",
+    "ru": "Сотник"
+   },
+   "rewards": [
+    "medal",
+    "badge"
+   ]
+  },
+  {
+   "id": "kills_250",
+   "cat": "military",
+   "stat": "kills",
+   "target": 250,
+   "rarity": "gold",
+   "name": {
+    "az": "Minbaşı",
+    "en": "Commander of a Thousand",
+    "tr": "Binbaşı",
+    "ru": "Тысячник"
+   },
+   "rewards": [
+    "medal",
+    "badge"
+   ]
+  },
+  {
+   "id": "kills_500",
+   "cat": "military",
+   "stat": "kills",
+   "target": 500,
+   "rarity": "platinum",
+   "name": {
+    "az": "Tümən başı",
+    "en": "Lord of Ten Thousand",
+    "tr": "Tümen Başı",
+    "ru": "Темник"
+   },
+   "rewards": [
+    "medal",
+    "badge",
+    "title"
+   ]
+  },
+  {
+   "id": "kills_1000",
+   "cat": "military",
+   "stat": "kills",
+   "target": 1000,
+   "rarity": "legendary",
+   "name": {
+    "az": "Ərənlərin ərəni",
+    "en": "Hero of Heroes",
+    "tr": "Erenlerin Ereni",
+    "ru": "Герой героев"
+   },
+   "rewards": [
+    "medal",
+    "badge",
+    "title"
+   ]
+  },
+  {
+   "id": "killsBest_10",
+   "cat": "military",
+   "stat": "killsBest",
+   "target": 10,
+   "rarity": "bronze",
+   "name": {
+    "az": "Qızğın gün",
+    "en": "A Fierce Day",
+    "tr": "Kızgın Gün",
+    "ru": "Жаркий день"
+   },
+   "rewards": [
+    "medal"
+   ]
+  },
+  {
+   "id": "killsBest_25",
+   "cat": "military",
+   "stat": "killsBest",
+   "target": 25,
+   "rarity": "silver",
+   "name": {
+    "az": "Qanlı səhra",
+    "en": "Bloody Field",
+    "tr": "Kanlı Ova",
+    "ru": "Кровавое поле"
+   },
+   "rewards": [
+    "medal"
+   ]
+  },
+  {
+   "id": "killsBest_50",
+   "cat": "military",
+   "stat": "killsBest",
+   "target": 50,
+   "rarity": "gold",
+   "name": {
+    "az": "Yenilməz sel",
+    "en": "Unstoppable Flood",
+    "tr": "Durdurulamaz Sel",
+    "ru": "Неудержимый поток"
+   },
+   "rewards": [
+    "medal",
+    "badge"
+   ]
+  },
+  {
+   "id": "killsBest_100",
+   "cat": "military",
+   "stat": "killsBest",
+   "target": 100,
+   "rarity": "platinum",
+   "name": {
+    "az": "Yüz döyüşlük dastan",
+    "en": "Saga of a Hundred Battles",
+    "tr": "Yüz Savaşlık Destan",
+    "ru": "Сказ о ста битвах"
+   },
+   "rewards": [
+    "medal",
+    "badge",
+    "title"
+   ]
+  },
+  {
+   "id": "kingsSlain_1",
+   "cat": "military",
+   "stat": "kingsSlain",
+   "target": 1,
+   "rarity": "silver",
+   "name": {
+    "az": "Taxt sarsıdan",
+    "en": "Throne Shaker",
+    "tr": "Taht Sarsan",
+    "ru": "Сотрясатель тронов"
+   },
+   "rewards": [
+    "medal"
+   ]
+  },
+  {
+   "id": "kingsSlain_3",
+   "cat": "military",
+   "stat": "kingsSlain",
+   "target": 3,
+   "rarity": "gold",
+   "name": {
+    "az": "Tac yıxan",
+    "en": "Crown Breaker",
+    "tr": "Taç Kıran",
+    "ru": "Сокрушитель корон"
+   },
+   "rewards": [
+    "medal",
+    "badge"
+   ]
+  },
+  {
+   "id": "kingsSlain_10",
+   "cat": "military",
+   "stat": "kingsSlain",
+   "target": 10,
+   "rarity": "platinum",
+   "name": {
+    "az": "Hökmdarlar qənimi",
+    "en": "Bane of Rulers",
+    "tr": "Hükümdarların Belası",
+    "ru": "Гроза правителей"
+   },
+   "rewards": [
+    "medal",
+    "badge",
+    "title"
+   ]
+  },
+  {
+   "id": "kingsSlain_25",
+   "cat": "military",
+   "stat": "kingsSlain",
+   "target": 25,
+   "rarity": "legendary",
+   "name": {
+    "az": "Xaqanlar xaqanı",
+    "en": "Khagan of Khagans",
+    "tr": "Kağanlar Kağanı",
+    "ru": "Каган каганов"
+   },
+   "rewards": [
+    "medal",
+    "badge",
+    "title"
+   ]
+  },
+  {
+   "id": "heroesSlain_5",
+   "cat": "military",
+   "stat": "heroesSlain",
+   "target": 5,
+   "rarity": "bronze",
+   "name": {
+    "az": "Sərkərdə ovçusu",
+    "en": "Commander Hunter",
+    "tr": "Komutan Avcısı",
+    "ru": "Охотник на полководцев"
+   },
+   "rewards": [
+    "medal"
+   ]
+  },
+  {
+   "id": "heroesSlain_25",
+   "cat": "military",
+   "stat": "heroesSlain",
+   "target": 25,
+   "rarity": "silver",
+   "name": {
+    "az": "Bayraq endirən",
+    "en": "Banner Taker",
+    "tr": "Sancak İndiren",
+    "ru": "Срыватель знамён"
+   },
+   "rewards": [
+    "medal"
+   ]
+  },
+  {
+   "id": "heroesSlain_100",
+   "cat": "military",
+   "stat": "heroesSlain",
+   "target": 100,
+   "rarity": "gold",
+   "name": {
+    "az": "Qəhrəmanlar qəhrəmanı",
+    "en": "Champion of Champions",
+    "tr": "Kahramanlar Kahramanı",
+    "ru": "Победитель героев"
+   },
+   "rewards": [
+    "medal",
+    "badge"
+   ]
+  },
+  {
+   "id": "attacks_10",
+   "cat": "military",
+   "stat": "attacks",
+   "target": 10,
+   "rarity": "bronze",
+   "name": {
+    "az": "İlk hücum",
+    "en": "Opening Strike",
+    "tr": "İlk Hamle",
+    "ru": "Первый удар"
+   },
+   "rewards": [
+    "medal"
+   ]
+  },
+  {
+   "id": "attacks_100",
+   "cat": "military",
+   "stat": "attacks",
+   "target": 100,
+   "rarity": "silver",
+   "name": {
+    "az": "Hücum ustası",
+    "en": "Master of Assault",
+    "tr": "Hücum Ustası",
+    "ru": "Мастер натиска"
+   },
+   "rewards": [
+    "medal"
+   ]
+  },
+  {
+   "id": "attacks_500",
+   "cat": "military",
+   "stat": "attacks",
+   "target": 500,
+   "rarity": "gold",
+   "name": {
+    "az": "Polad yumruq",
+    "en": "Iron Fist",
+    "tr": "Demir Yumruk",
+    "ru": "Железный кулак"
+   },
+   "rewards": [
+    "medal",
+    "badge"
+   ]
+  },
+  {
+   "id": "attacks_2000",
+   "cat": "military",
+   "stat": "attacks",
+   "target": 2000,
+   "rarity": "platinum",
+   "name": {
+    "az": "Sonsuz yürüş",
+    "en": "Endless March",
+    "tr": "Sonsuz Yürüyüş",
+    "ru": "Бесконечный поход"
+   },
+   "rewards": [
+    "medal",
+    "badge",
+    "title"
+   ]
+  },
+  {
+   "id": "captures_1",
+   "cat": "conquest",
+   "stat": "captures",
+   "target": 1,
+   "rarity": "bronze",
+   "name": {
+    "az": "İlk torpaq",
+    "en": "First Ground",
+    "tr": "İlk Toprak",
+    "ru": "Первая земля"
+   },
+   "rewards": [
+    "medal"
+   ]
+  },
+  {
+   "id": "captures_3",
+   "cat": "conquest",
+   "stat": "captures",
+   "target": 3,
+   "rarity": "bronze",
+   "name": {
+    "az": "Yurd genişlədən",
+    "en": "Homeland Builder",
+    "tr": "Yurt Genişleten",
+    "ru": "Расширитель юрта"
+   },
+   "rewards": [
+    "medal"
+   ]
+  },
+  {
+   "id": "captures_5",
+   "cat": "conquest",
+   "stat": "captures",
+   "target": 5,
+   "rarity": "bronze",
+   "name": {
+    "az": "Bəy torpağı",
+    "en": "Bey's Domain",
+    "tr": "Bey Toprağı",
+    "ru": "Владения бея"
+   },
+   "rewards": [
+    "medal"
+   ]
+  },
+  {
+   "id": "captures_10",
+   "cat": "conquest",
+   "stat": "captures",
+   "target": 10,
+   "rarity": "silver",
+   "name": {
+    "az": "Ölkə yığan",
+    "en": "Land Gatherer",
+    "tr": "Diyar Toplayan",
+    "ru": "Собиратель земель"
+   },
+   "rewards": [
+    "medal"
+   ]
+  },
+  {
+   "id": "captures_25",
+   "cat": "conquest",
+   "stat": "captures",
+   "target": 25,
+   "rarity": "silver",
+   "name": {
+    "az": "Fatih",
+    "en": "Conqueror",
+    "tr": "Fatih",
+    "ru": "Завоеватель"
+   },
+   "rewards": [
+    "medal"
+   ]
+  },
+  {
+   "id": "captures_50",
+   "cat": "conquest",
+   "stat": "captures",
+   "target": 50,
+   "rarity": "gold",
+   "name": {
+    "az": "Elxan",
+    "en": "Ilkhan",
+    "tr": "İlhan",
+    "ru": "Ильхан"
+   },
+   "rewards": [
+    "medal",
+    "badge"
+   ]
+  },
+  {
+   "id": "captures_100",
+   "cat": "conquest",
+   "stat": "captures",
+   "target": 100,
+   "rarity": "platinum",
+   "name": {
+    "az": "Dünya fatehi",
+    "en": "Conqueror of the World",
+    "tr": "Cihan Fatihi",
+    "ru": "Покоритель мира"
+   },
+   "rewards": [
+    "medal",
+    "badge",
+    "title"
+   ]
+  },
+  {
+   "id": "captures_250",
+   "cat": "conquest",
+   "stat": "captures",
+   "target": 250,
+   "rarity": "legendary",
+   "name": {
+    "az": "Göy altındakı hər yer",
+    "en": "All Beneath the Sky",
+    "tr": "Gök Kubbe Altındaki Her Yer",
+    "ru": "Всё под небом"
+   },
+   "rewards": [
+    "medal",
+    "badge",
+    "title"
+   ]
+  },
+  {
+   "id": "capturesPlayer_1",
+   "cat": "conquest",
+   "stat": "capturesPlayer",
+   "target": 1,
+   "rarity": "bronze",
+   "name": {
+    "az": "Yad bayraq endi",
+    "en": "A Foreign Flag Falls",
+    "tr": "Yabancı Bayrak İndi",
+    "ru": "Чужой флаг спущен"
+   },
+   "rewards": [
+    "medal"
+   ]
+  },
+  {
+   "id": "capturesPlayer_5",
+   "cat": "conquest",
+   "stat": "capturesPlayer",
+   "target": 5,
+   "rarity": "silver",
+   "name": {
+    "az": "Qala alan",
+    "en": "Fort Taker",
+    "tr": "Kale Alan",
+    "ru": "Взявший крепости"
+   },
+   "rewards": [
+    "medal"
+   ]
+  },
+  {
+   "id": "capturesPlayer_25",
+   "cat": "conquest",
+   "stat": "capturesPlayer",
+   "target": 25,
+   "rarity": "gold",
+   "name": {
+    "az": "Şəhərlər yiyəsi",
+    "en": "Master of Cities",
+    "tr": "Şehirler Sahibi",
+    "ru": "Хозяин городов"
+   },
+   "rewards": [
+    "medal",
+    "badge"
+   ]
+  },
+  {
+   "id": "capturesPlayer_100",
+   "cat": "conquest",
+   "stat": "capturesPlayer",
+   "target": 100,
+   "rarity": "platinum",
+   "name": {
+    "az": "İmperiya yıxan",
+    "en": "Empire Breaker",
+    "tr": "İmparatorluk Yıkan",
+    "ru": "Сокрушитель империй"
+   },
+   "rewards": [
+    "medal",
+    "badge",
+    "title"
+   ]
+  },
+  {
+   "id": "peakCities_5",
+   "cat": "conquest",
+   "stat": "peakCities",
+   "target": 5,
+   "rarity": "bronze",
+   "name": {
+    "az": "Üç şəhər",
+    "en": "Three Towns",
+    "tr": "Üç Şehir",
+    "ru": "Три города"
+   },
+   "rewards": [
+    "medal"
+   ]
+  },
+  {
+   "id": "peakCities_8",
+   "cat": "conquest",
+   "stat": "peakCities",
+   "target": 8,
+   "rarity": "silver",
+   "name": {
+    "az": "Beşşəhər bəyliyi",
+    "en": "Five-Town Beylik",
+    "tr": "Beş Şehirli Beylik",
+    "ru": "Бейлик пяти городов"
+   },
+   "rewards": [
+    "medal"
+   ]
+  },
+  {
+   "id": "peakCities_12",
+   "cat": "conquest",
+   "stat": "peakCities",
+   "target": 12,
+   "rarity": "gold",
+   "name": {
+    "az": "Səkkiz ulduz",
+    "en": "Eight Stars",
+    "tr": "Sekiz Yıldız",
+    "ru": "Восемь звёзд"
+   },
+   "rewards": [
+    "medal",
+    "badge"
+   ]
+  },
+  {
+   "id": "peakCities_20",
+   "cat": "conquest",
+   "stat": "peakCities",
+   "target": 20,
+   "rarity": "platinum",
+   "name": {
+    "az": "On iki qapı",
+    "en": "Twelve Gates",
+    "tr": "On İki Kapı",
+    "ru": "Двенадцать ворот"
+   },
+   "rewards": [
+    "medal",
+    "badge",
+    "title"
+   ]
+  },
+  {
+   "id": "peakCities_30",
+   "cat": "conquest",
+   "stat": "peakCities",
+   "target": 30,
+   "rarity": "legendary",
+   "name": {
+    "az": "İyirmi tacın sahibi",
+    "en": "Lord of Twenty Crowns",
+    "tr": "Yirmi Tacın Sahibi",
+    "ru": "Владыка двадцати корон"
+   },
+   "rewards": [
+    "medal",
+    "badge",
+    "title"
+   ]
+  },
+  {
+   "id": "peakTiles_50",
+   "cat": "conquest",
+   "stat": "peakTiles",
+   "target": 50,
+   "rarity": "bronze",
+   "name": {
+    "az": "Otlaq",
+    "en": "Pasture",
+    "tr": "Otlak",
+    "ru": "Пастбище"
+   },
+   "rewards": [
+    "medal"
+   ]
+  },
+  {
+   "id": "peakTiles_100",
+   "cat": "conquest",
+   "stat": "peakTiles",
+   "target": 100,
+   "rarity": "silver",
+   "name": {
+    "az": "Çöl yurdu",
+    "en": "Steppe Yurt",
+    "tr": "Bozkır Yurdu",
+    "ru": "Степной юрт"
+   },
+   "rewards": [
+    "medal"
+   ]
+  },
+  {
+   "id": "peakTiles_200",
+   "cat": "conquest",
+   "stat": "peakTiles",
+   "target": 200,
+   "rarity": "gold",
+   "name": {
+    "az": "Geniş el",
+    "en": "Vast Realm",
+    "tr": "Geniş İl",
+    "ru": "Обширный край"
+   },
+   "rewards": [
+    "medal",
+    "badge"
+   ]
+  },
+  {
+   "id": "peakTiles_400",
+   "cat": "conquest",
+   "stat": "peakTiles",
+   "target": 400,
+   "rarity": "platinum",
+   "name": {
+    "az": "Ucsuz-bucaqsız",
+    "en": "Boundless",
+    "tr": "Uçsuz Bucaksız",
+    "ru": "Бескрайний"
+   },
+   "rewards": [
+    "medal",
+    "badge",
+    "title"
+   ]
+  },
+  {
+   "id": "eliminations_1",
+   "cat": "conquest",
+   "stat": "eliminations",
+   "target": 1,
+   "rarity": "silver",
+   "name": {
+    "az": "Tarixə qovuşdu",
+    "en": "Gone into History",
+    "tr": "Tarihe Karıştı",
+    "ru": "Ушёл в историю"
+   },
+   "rewards": [
+    "medal"
+   ]
+  },
+  {
+   "id": "eliminations_5",
+   "cat": "conquest",
+   "stat": "eliminations",
+   "target": 5,
+   "rarity": "gold",
+   "name": {
+    "az": "Xalqlar hakimi",
+    "en": "Judge of Nations",
+    "tr": "Halkların Hâkimi",
+    "ru": "Вершитель народов"
+   },
+   "rewards": [
+    "medal",
+    "badge"
+   ]
+  },
+  {
+   "id": "eliminations_15",
+   "cat": "conquest",
+   "stat": "eliminations",
+   "target": 15,
+   "rarity": "platinum",
+   "name": {
+    "az": "Sonuncu ayaqda qalan",
+    "en": "Last One Standing",
+    "tr": "Ayakta Kalan Son Kişi",
+    "ru": "Последний устоявший"
+   },
+   "rewards": [
+    "medal",
+    "badge",
+    "title"
+   ]
+  },
+  {
+   "id": "eliminations_40",
+   "cat": "conquest",
+   "stat": "eliminations",
+   "target": 40,
+   "rarity": "legendary",
+   "name": {
+    "az": "Dövran dəyişən",
+    "en": "Changer of Ages",
+    "tr": "Devran Değiştiren",
+    "ru": "Меняющий эпохи"
+   },
+   "rewards": [
+    "medal",
+    "badge",
+    "title"
+   ]
+  },
+  {
+   "id": "played_1",
+   "cat": "rule",
+   "stat": "played",
+   "target": 1,
+   "rarity": "bronze",
+   "name": {
+    "az": "Taxta çıxış",
+    "en": "Ascension",
+    "tr": "Tahta Çıkış",
+    "ru": "Восшествие"
+   },
+   "rewards": [
+    "medal"
+   ]
+  },
+  {
+   "id": "played_5",
+   "cat": "rule",
+   "stat": "played",
+   "target": 5,
+   "rarity": "bronze",
+   "name": {
+    "az": "Gənc bəy",
+    "en": "Young Bey",
+    "tr": "Genç Bey",
+    "ru": "Молодой бей"
+   },
+   "rewards": [
+    "medal"
+   ]
+  },
+  {
+   "id": "played_10",
+   "cat": "rule",
+   "stat": "played",
+   "target": 10,
+   "rarity": "silver",
+   "name": {
+    "az": "Təcrübəli hökmdar",
+    "en": "Seasoned Ruler",
+    "tr": "Tecrübeli Hükümdar",
+    "ru": "Опытный правитель"
+   },
+   "rewards": [
+    "medal"
+   ]
+  },
+  {
+   "id": "played_25",
+   "cat": "rule",
+   "stat": "played",
+   "target": 25,
+   "rarity": "silver",
+   "name": {
+    "az": "Qurultay ağsaqqalı",
+    "en": "Elder of the Kurultai",
+    "tr": "Kurultay Aksakalı",
+    "ru": "Старейшина курултая"
+   },
+   "rewards": [
+    "medal"
+   ]
+  },
+  {
+   "id": "played_50",
+   "cat": "rule",
+   "stat": "played",
+   "target": 50,
+   "rarity": "gold",
+   "name": {
+    "az": "Sülalə qurucusu",
+    "en": "Founder of a Dynasty",
+    "tr": "Hanedan Kurucusu",
+    "ru": "Основатель династии"
+   },
+   "rewards": [
+    "medal",
+    "badge"
+   ]
+  },
+  {
+   "id": "played_100",
+   "cat": "rule",
+   "stat": "played",
+   "target": 100,
+   "rarity": "platinum",
+   "name": {
+    "az": "Əsrlərin hökmdarı",
+    "en": "Ruler of the Ages",
+    "tr": "Asırların Hükümdarı",
+    "ru": "Правитель веков"
+   },
+   "rewards": [
+    "medal",
+    "badge",
+    "title"
+   ]
+  },
+  {
+   "id": "played_250",
+   "cat": "rule",
+   "stat": "played",
+   "target": 250,
+   "rarity": "legendary",
+   "name": {
+    "az": "Əbədi xan",
+    "en": "Eternal Khan",
+    "tr": "Ebedî Han",
+    "ru": "Вечный хан"
+   },
+   "rewards": [
+    "medal",
+    "badge",
+    "title"
+   ]
+  },
+  {
+   "id": "won_1",
+   "cat": "rule",
+   "stat": "won",
+   "target": 1,
+   "rarity": "bronze",
+   "name": {
+    "az": "İlk zəfər",
+    "en": "First Triumph",
+    "tr": "İlk Zafer",
+    "ru": "Первый триумф"
+   },
+   "rewards": [
+    "medal"
+   ]
+  },
+  {
+   "id": "won_5",
+   "cat": "rule",
+   "stat": "won",
+   "target": 5,
+   "rarity": "silver",
+   "name": {
+    "az": "Zəfər yolu",
+    "en": "Road of Victory",
+    "tr": "Zafer Yolu",
+    "ru": "Путь побед"
+   },
+   "rewards": [
+    "medal"
+   ]
+  },
+  {
+   "id": "won_10",
+   "cat": "rule",
+   "stat": "won",
+   "target": 10,
+   "rarity": "silver",
+   "name": {
+    "az": "On zəfərli",
+    "en": "Ten Triumphs",
+    "tr": "On Zaferli",
+    "ru": "Десять триумфов"
+   },
+   "rewards": [
+    "medal"
+   ]
+  },
+  {
+   "id": "won_25",
+   "cat": "rule",
+   "stat": "won",
+   "target": 25,
+   "rarity": "gold",
+   "name": {
+    "az": "Taleyin seçdiyi",
+    "en": "Chosen by Fate",
+    "tr": "Kaderin Seçtiği",
+    "ru": "Избранник судьбы"
+   },
+   "rewards": [
+    "medal",
+    "badge"
+   ]
+  },
+  {
+   "id": "won_50",
+   "cat": "rule",
+   "stat": "won",
+   "target": 50,
+   "rarity": "platinum",
+   "name": {
+    "az": "Zəfərlər xanı",
+    "en": "Khan of Triumphs",
+    "tr": "Zaferler Hanı",
+    "ru": "Хан триумфов"
+   },
+   "rewards": [
+    "medal",
+    "badge",
+    "title"
+   ]
+  },
+  {
+   "id": "won_100",
+   "cat": "rule",
+   "stat": "won",
+   "target": 100,
+   "rarity": "legendary",
+   "name": {
+    "az": "Tanrının seçdiyi",
+    "en": "Chosen of Tengri",
+    "tr": "Tanrı'nın Seçtiği",
+    "ru": "Избранник Тенгри"
+   },
+   "rewards": [
+    "medal",
+    "badge",
+    "title"
+   ]
+  },
+  {
+   "id": "roundsAlive_50",
+   "cat": "rule",
+   "stat": "roundsAlive",
+   "target": 50,
+   "rarity": "bronze",
+   "name": {
+    "az": "Uzun ömür",
+    "en": "Long Reign",
+    "tr": "Uzun Saltanat",
+    "ru": "Долгое правление"
+   },
+   "rewards": [
+    "medal"
+   ]
+  },
+  {
+   "id": "roundsAlive_250",
+   "cat": "rule",
+   "stat": "roundsAlive",
+   "target": 250,
+   "rarity": "silver",
+   "name": {
+    "az": "Nəsillər boyu",
+    "en": "Through Generations",
+    "tr": "Nesiller Boyu",
+    "ru": "Через поколения"
+   },
+   "rewards": [
+    "medal"
+   ]
+  },
+  {
+   "id": "roundsAlive_1000",
+   "cat": "rule",
+   "stat": "roundsAlive",
+   "target": 1000,
+   "rarity": "gold",
+   "name": {
+    "az": "Min turluq taxt",
+    "en": "Throne of a Thousand Turns",
+    "tr": "Bin Turluk Taht",
+    "ru": "Трон тысячи ходов"
+   },
+   "rewards": [
+    "medal",
+    "badge"
+   ]
+  },
+  {
+   "id": "roundsAlive_5000",
+   "cat": "rule",
+   "stat": "roundsAlive",
+   "target": 5000,
+   "rarity": "platinum",
+   "name": {
+    "az": "Zamanın özü",
+    "en": "Time Itself",
+    "tr": "Zamanın Kendisi",
+    "ru": "Само время"
+   },
+   "rewards": [
+    "medal",
+    "badge",
+    "title"
+   ]
+  },
+  {
+   "id": "commanders_5",
+   "cat": "rule",
+   "stat": "commanders",
+   "target": 5,
+   "rarity": "bronze",
+   "name": {
+    "az": "Sadiq sərkərdə",
+    "en": "Loyal Commander",
+    "tr": "Sadık Komutan",
+    "ru": "Верный полководец"
+   },
+   "rewards": [
+    "medal"
+   ]
+  },
+  {
+   "id": "commanders_25",
+   "cat": "rule",
+   "stat": "commanders",
+   "target": 25,
+   "rarity": "silver",
+   "name": {
+    "az": "Sərkərdələr şurası",
+    "en": "Council of Commanders",
+    "tr": "Komutanlar Divanı",
+    "ru": "Совет полководцев"
+   },
+   "rewards": [
+    "medal"
+   ]
+  },
+  {
+   "id": "commanders_100",
+   "cat": "rule",
+   "stat": "commanders",
+   "target": 100,
+   "rarity": "gold",
+   "name": {
+    "az": "Qəhrəmanlar ordası",
+    "en": "Horde of Heroes",
+    "tr": "Kahramanlar Ordusu",
+    "ru": "Орда героев"
+   },
+   "rewards": [
+    "medal",
+    "badge"
+   ]
+  },
+  {
+   "id": "peakScore_2500",
+   "cat": "rule",
+   "stat": "peakScore",
+   "target": 2500,
+   "rarity": "bronze",
+   "name": {
+    "az": "Adı eşidilən",
+    "en": "Name Spoken",
+    "tr": "Adı Duyulan",
+    "ru": "Громкое имя"
+   },
+   "rewards": [
+    "medal"
+   ]
+  },
+  {
+   "id": "peakScore_5000",
+   "cat": "rule",
+   "stat": "peakScore",
+   "target": 5000,
+   "rarity": "silver",
+   "name": {
+    "az": "Şöhrətli",
+    "en": "Renowned",
+    "tr": "Şöhretli",
+    "ru": "Прославленный"
+   },
+   "rewards": [
+    "medal"
+   ]
+  },
+  {
+   "id": "peakScore_10000",
+   "cat": "rule",
+   "stat": "peakScore",
+   "target": 10000,
+   "rarity": "gold",
+   "name": {
+    "az": "Dastanlara düşən",
+    "en": "Sung in Epics",
+    "tr": "Destanlara Giren",
+    "ru": "Воспетый в эпосах"
+   },
+   "rewards": [
+    "medal",
+    "badge"
+   ]
+  },
+  {
+   "id": "peakScore_20000",
+   "cat": "rule",
+   "stat": "peakScore",
+   "target": 20000,
+   "rarity": "platinum",
+   "name": {
+    "az": "Ulu xaqan",
+    "en": "Great Khagan",
+    "tr": "Ulu Kağan",
+    "ru": "Великий каган"
+   },
+   "rewards": [
+    "medal",
+    "badge",
+    "title"
+   ]
+  },
+  {
+   "id": "cityLevel_5",
+   "cat": "rule",
+   "stat": "cityLevel",
+   "target": 5,
+   "rarity": "bronze",
+   "name": {
+    "az": "Böyüyən qəsəbə",
+    "en": "Growing Settlement",
+    "tr": "Büyüyen Kasaba",
+    "ru": "Растущее поселение"
+   },
+   "rewards": [
+    "medal"
+   ]
+  },
+  {
+   "id": "cityLevel_8",
+   "cat": "rule",
+   "stat": "cityLevel",
+   "target": 8,
+   "rarity": "silver",
+   "name": {
+    "az": "Şəhər",
+    "en": "True City",
+    "tr": "Gerçek Şehir",
+    "ru": "Настоящий город"
+   },
+   "rewards": [
+    "medal"
+   ]
+  },
+  {
+   "id": "cityLevel_12",
+   "cat": "rule",
+   "stat": "cityLevel",
+   "target": 12,
+   "rarity": "gold",
+   "name": {
+    "az": "Paytaxt incisi",
+    "en": "Pearl of the Capital",
+    "tr": "Başkentin İncisi",
+    "ru": "Жемчужина столицы"
+   },
+   "rewards": [
+    "medal",
+    "badge"
+   ]
+  },
+  {
+   "id": "cityLevel_16",
+   "cat": "rule",
+   "stat": "cityLevel",
+   "target": 16,
+   "rarity": "platinum",
+   "name": {
+    "az": "Dünyanın göbəyi",
+    "en": "Navel of the World",
+    "tr": "Dünyanın Göbeği",
+    "ru": "Пуп земли"
+   },
+   "rewards": [
+    "medal",
+    "badge",
+    "title"
+   ]
+  },
+  {
+   "id": "villagers_25",
+   "cat": "rule",
+   "stat": "villagers",
+   "target": 25,
+   "rarity": "bronze",
+   "name": {
+    "az": "Zəhmətkeş el",
+    "en": "Hardworking Folk",
+    "tr": "Çalışkan Halk",
+    "ru": "Трудолюбивый народ"
+   },
+   "rewards": [
+    "medal"
+   ]
+  },
+  {
+   "id": "villagers_100",
+   "cat": "rule",
+   "stat": "villagers",
+   "target": 100,
+   "rarity": "silver",
+   "name": {
+    "az": "Bərəkətli oba",
+    "en": "Bountiful Camp",
+    "tr": "Bereketli Oba",
+    "ru": "Обильное кочевье"
+   },
+   "rewards": [
+    "medal"
+   ]
+  },
+  {
+   "id": "villagers_500",
+   "cat": "rule",
+   "stat": "villagers",
+   "target": 500,
+   "rarity": "gold",
+   "name": {
+    "az": "Xalqın atası",
+    "en": "Father of the People",
+    "tr": "Halkın Babası",
+    "ru": "Отец народа"
+   },
+   "rewards": [
+    "medal",
+    "badge"
+   ]
+  },
+  {
+   "id": "villagers_2000",
+   "cat": "rule",
+   "stat": "villagers",
+   "target": 2000,
+   "rarity": "platinum",
+   "name": {
+    "az": "Milyonların səsi",
+    "en": "Voice of Multitudes",
+    "tr": "Kalabalıkların Sesi",
+    "ru": "Голос множеств"
+   },
+   "rewards": [
+    "medal",
+    "badge",
+    "title"
+   ]
+  },
+  {
+   "id": "kingReturns_1",
+   "cat": "rule",
+   "stat": "kingReturns",
+   "target": 1,
+   "rarity": "gold",
+   "name": {
+    "az": "Taxta qayıdış",
+    "en": "Return to the Throne",
+    "tr": "Tahta Dönüş",
+    "ru": "Возвращение на трон"
+   },
+   "rewards": [
+    "medal",
+    "badge"
+   ],
+   "hidden": true
+  },
+  {
+   "id": "goldEarned_100",
+   "cat": "economy",
+   "stat": "goldEarned",
+   "target": 100,
+   "rarity": "bronze",
+   "name": {
+    "az": "İlk sikkə",
+    "en": "First Coin",
+    "tr": "İlk Sikke",
+    "ru": "Первая монета"
+   },
+   "rewards": [
+    "medal"
+   ]
+  },
+  {
+   "id": "goldEarned_1000",
+   "cat": "economy",
+   "stat": "goldEarned",
+   "target": 1000,
+   "rarity": "bronze",
+   "name": {
+    "az": "Dolu kisə",
+    "en": "Full Purse",
+    "tr": "Dolu Kese",
+    "ru": "Полный кошель"
+   },
+   "rewards": [
+    "medal"
+   ]
+  },
+  {
+   "id": "goldEarned_5000",
+   "cat": "economy",
+   "stat": "goldEarned",
+   "target": 5000,
+   "rarity": "silver",
+   "name": {
+    "az": "Tacir",
+    "en": "Merchant",
+    "tr": "Tüccar",
+    "ru": "Купец"
+   },
+   "rewards": [
+    "medal"
+   ]
+  },
+  {
+   "id": "goldEarned_25000",
+   "cat": "economy",
+   "stat": "goldEarned",
+   "target": 25000,
+   "rarity": "gold",
+   "name": {
+    "az": "Xəzinədar",
+    "en": "Treasurer",
+    "tr": "Hazinedar",
+    "ru": "Казначей"
+   },
+   "rewards": [
+    "medal",
+    "badge"
+   ]
+  },
+  {
+   "id": "goldEarned_100000",
+   "cat": "economy",
+   "stat": "goldEarned",
+   "target": 100000,
+   "rarity": "platinum",
+   "name": {
+    "az": "Qızıl qapı",
+    "en": "Golden Gate",
+    "tr": "Altın Kapı",
+    "ru": "Золотые врата"
+   },
+   "rewards": [
+    "medal",
+    "badge",
+    "title"
+   ]
+  },
+  {
+   "id": "foodEarned_500",
+   "cat": "economy",
+   "stat": "foodEarned",
+   "target": 500,
+   "rarity": "bronze",
+   "name": {
+    "az": "Dolu anbar",
+    "en": "Full Granary",
+    "tr": "Dolu Ambar",
+    "ru": "Полный амбар"
+   },
+   "rewards": [
+    "medal"
+   ]
+  },
+  {
+   "id": "foodEarned_5000",
+   "cat": "economy",
+   "stat": "foodEarned",
+   "target": 5000,
+   "rarity": "silver",
+   "name": {
+    "az": "Bolluq",
+    "en": "Abundance",
+    "tr": "Bolluk",
+    "ru": "Изобилие"
+   },
+   "rewards": [
+    "medal"
+   ]
+  },
+  {
+   "id": "foodEarned_50000",
+   "cat": "economy",
+   "stat": "foodEarned",
+   "target": 50000,
+   "rarity": "gold",
+   "name": {
+    "az": "Ac qalmayan el",
+    "en": "A People Never Hungry",
+    "tr": "Aç Kalmayan İl",
+    "ru": "Народ без голода"
+   },
+   "rewards": [
+    "medal",
+    "badge"
+   ]
+  },
+  {
+   "id": "woodEarned_500",
+   "cat": "economy",
+   "stat": "woodEarned",
+   "target": 500,
+   "rarity": "bronze",
+   "name": {
+    "az": "Odun yığan",
+    "en": "Woodgatherer",
+    "tr": "Odun Toplayan",
+    "ru": "Дровосек"
+   },
+   "rewards": [
+    "medal"
+   ]
+  },
+  {
+   "id": "woodEarned_5000",
+   "cat": "economy",
+   "stat": "woodEarned",
+   "target": 5000,
+   "rarity": "silver",
+   "name": {
+    "az": "Meşə ağası",
+    "en": "Lord of the Forest",
+    "tr": "Orman Ağası",
+    "ru": "Хозяин леса"
+   },
+   "rewards": [
+    "medal"
+   ]
+  },
+  {
+   "id": "woodEarned_50000",
+   "cat": "economy",
+   "stat": "woodEarned",
+   "target": 50000,
+   "rarity": "gold",
+   "name": {
+    "az": "Min ağaclı yurd",
+    "en": "Land of a Thousand Trees",
+    "tr": "Bin Ağaçlı Yurt",
+    "ru": "Край тысячи деревьев"
+   },
+   "rewards": [
+    "medal",
+    "badge"
+   ]
+  },
+  {
+   "id": "stoneEarned_500",
+   "cat": "economy",
+   "stat": "stoneEarned",
+   "target": 500,
+   "rarity": "bronze",
+   "name": {
+    "az": "Daşyonan",
+    "en": "Stonecutter",
+    "tr": "Taşçı",
+    "ru": "Каменотёс"
+   },
+   "rewards": [
+    "medal"
+   ]
+  },
+  {
+   "id": "stoneEarned_5000",
+   "cat": "economy",
+   "stat": "stoneEarned",
+   "target": 5000,
+   "rarity": "silver",
+   "name": {
+    "az": "Dağ ustası",
+    "en": "Master of the Mountain",
+    "tr": "Dağ Ustası",
+    "ru": "Мастер гор"
+   },
+   "rewards": [
+    "medal"
+   ]
+  },
+  {
+   "id": "stoneEarned_50000",
+   "cat": "economy",
+   "stat": "stoneEarned",
+   "target": 50000,
+   "rarity": "gold",
+   "name": {
+    "az": "Daş üstündə daş",
+    "en": "Stone upon Stone",
+    "tr": "Taş Üstüne Taş",
+    "ru": "Камень на камне"
+   },
+   "rewards": [
+    "medal",
+    "badge"
+   ]
+  },
+  {
+   "id": "resEarned_10000",
+   "cat": "economy",
+   "stat": "resEarned",
+   "target": 10000,
+   "rarity": "silver",
+   "name": {
+    "az": "Zəngin diyar",
+    "en": "Rich Land",
+    "tr": "Zengin Diyar",
+    "ru": "Богатый край"
+   },
+   "rewards": [
+    "medal"
+   ]
+  },
+  {
+   "id": "resEarned_100000",
+   "cat": "economy",
+   "stat": "resEarned",
+   "target": 100000,
+   "rarity": "gold",
+   "name": {
+    "az": "Bərəkət qaynağı",
+    "en": "Wellspring of Plenty",
+    "tr": "Bereket Kaynağı",
+    "ru": "Источник изобилия"
+   },
+   "rewards": [
+    "medal",
+    "badge"
+   ]
+  },
+  {
+   "id": "resEarned_500000",
+   "cat": "economy",
+   "stat": "resEarned",
+   "target": 500000,
+   "rarity": "platinum",
+   "name": {
+    "az": "Var-dövlət dənizi",
+    "en": "Sea of Wealth",
+    "tr": "Servet Denizi",
+    "ru": "Море богатства"
+   },
+   "rewards": [
+    "medal",
+    "badge",
+    "title"
+   ]
+  },
+  {
+   "id": "peakGold_250",
+   "cat": "economy",
+   "stat": "peakGold",
+   "target": 250,
+   "rarity": "bronze",
+   "name": {
+    "az": "Kiçik xəzinə",
+    "en": "Small Hoard",
+    "tr": "Küçük Hazine",
+    "ru": "Малый клад"
+   },
+   "rewards": [
+    "medal"
+   ]
+  },
+  {
+   "id": "peakGold_1000",
+   "cat": "economy",
+   "stat": "peakGold",
+   "target": 1000,
+   "rarity": "silver",
+   "name": {
+    "az": "Qızıl sandıq",
+    "en": "Golden Chest",
+    "tr": "Altın Sandık",
+    "ru": "Золотой сундук"
+   },
+   "rewards": [
+    "medal"
+   ]
+  },
+  {
+   "id": "peakGold_3000",
+   "cat": "economy",
+   "stat": "peakGold",
+   "target": 3000,
+   "rarity": "gold",
+   "name": {
+    "az": "Qarunun xəzinəsi",
+    "en": "Treasure of Croesus",
+    "tr": "Karun'un Hazinesi",
+    "ru": "Сокровища Креза"
+   },
+   "rewards": [
+    "medal",
+    "badge"
+   ]
+  },
+  {
+   "id": "goldSpent_500",
+   "cat": "economy",
+   "stat": "goldSpent",
+   "target": 500,
+   "rarity": "bronze",
+   "name": {
+    "az": "Səxavətli əl",
+    "en": "Open Hand",
+    "tr": "Cömert El",
+    "ru": "Щедрая рука"
+   },
+   "rewards": [
+    "medal"
+   ]
+  },
+  {
+   "id": "goldSpent_5000",
+   "cat": "economy",
+   "stat": "goldSpent",
+   "target": 5000,
+   "rarity": "silver",
+   "name": {
+    "az": "Böyük xərc",
+    "en": "Grand Spender",
+    "tr": "Büyük Harcama",
+    "ru": "Большие траты"
+   },
+   "rewards": [
+    "medal"
+   ]
+  },
+  {
+   "id": "goldSpent_50000",
+   "cat": "economy",
+   "stat": "goldSpent",
+   "target": 50000,
+   "rarity": "gold",
+   "name": {
+    "az": "Əli açıq xan",
+    "en": "Generous Khan",
+    "tr": "Eli Açık Han",
+    "ru": "Щедрый хан"
+   },
+   "rewards": [
+    "medal",
+    "badge"
+   ]
+  },
+  {
+   "id": "built_1",
+   "cat": "build",
+   "stat": "built",
+   "target": 1,
+   "rarity": "bronze",
+   "name": {
+    "az": "İlk kərpic",
+    "en": "First Brick",
+    "tr": "İlk Tuğla",
+    "ru": "Первый кирпич"
+   },
+   "rewards": [
+    "medal"
+   ]
+  },
+  {
+   "id": "built_25",
+   "cat": "build",
+   "stat": "built",
+   "target": 25,
+   "rarity": "bronze",
+   "name": {
+    "az": "Usta",
+    "en": "Builder",
+    "tr": "Usta",
+    "ru": "Строитель"
+   },
+   "rewards": [
+    "medal"
+   ]
+  },
+  {
+   "id": "built_100",
+   "cat": "build",
+   "stat": "built",
+   "target": 100,
+   "rarity": "silver",
+   "name": {
+    "az": "Memar",
+    "en": "Architect",
+    "tr": "Mimar",
+    "ru": "Зодчий"
+   },
+   "rewards": [
+    "medal"
+   ]
+  },
+  {
+   "id": "built_250",
+   "cat": "build",
+   "stat": "built",
+   "target": 250,
+   "rarity": "silver",
+   "name": {
+    "az": "Şəhərsalan",
+    "en": "City Planner",
+    "tr": "Şehir Kurucu",
+    "ru": "Градостроитель"
+   },
+   "rewards": [
+    "medal"
+   ]
+  },
+  {
+   "id": "built_500",
+   "cat": "build",
+   "stat": "built",
+   "target": 500,
+   "rarity": "gold",
+   "name": {
+    "az": "Ulu memar",
+    "en": "Grand Architect",
+    "tr": "Ulu Mimar",
+    "ru": "Великий зодчий"
+   },
+   "rewards": [
+    "medal",
+    "badge"
+   ]
+  },
+  {
+   "id": "built_1000",
+   "cat": "build",
+   "stat": "built",
+   "target": 1000,
+   "rarity": "platinum",
+   "name": {
+    "az": "Daş kitabə",
+    "en": "Stone Inscription",
+    "tr": "Taş Kitabe",
+    "ru": "Каменная надпись"
+   },
+   "rewards": [
+    "medal",
+    "badge",
+    "title"
+   ]
+  },
+  {
+   "id": "built_2500",
+   "cat": "build",
+   "stat": "built",
+   "target": 2500,
+   "rarity": "legendary",
+   "name": {
+    "az": "Əbədi abidələr",
+    "en": "Eternal Monuments",
+    "tr": "Ebedî Anıtlar",
+    "ru": "Вечные памятники"
+   },
+   "rewards": [
+    "medal",
+    "badge",
+    "title"
+   ]
+  },
+  {
+   "id": "farms_10",
+   "cat": "build",
+   "stat": "farms",
+   "target": 10,
+   "rarity": "bronze",
+   "name": {
+    "az": "Əkinçi",
+    "en": "Farmer",
+    "tr": "Çiftçi",
+    "ru": "Земледелец"
+   },
+   "rewards": [
+    "medal"
+   ]
+  },
+  {
+   "id": "farms_50",
+   "cat": "build",
+   "stat": "farms",
+   "target": 50,
+   "rarity": "silver",
+   "name": {
+    "az": "Sünbül çölü",
+    "en": "Fields of Grain",
+    "tr": "Başak Ovası",
+    "ru": "Хлебные нивы"
+   },
+   "rewards": [
+    "medal"
+   ]
+  },
+  {
+   "id": "farms_250",
+   "cat": "build",
+   "stat": "farms",
+   "target": 250,
+   "rarity": "gold",
+   "name": {
+    "az": "Ana torpaq",
+    "en": "Mother Earth",
+    "tr": "Ana Toprak",
+    "ru": "Мать-земля"
+   },
+   "rewards": [
+    "medal",
+    "badge"
+   ]
+  },
+  {
+   "id": "goldmines_1",
+   "cat": "build",
+   "stat": "goldmines",
+   "target": 1,
+   "rarity": "bronze",
+   "name": {
+    "az": "Qızıl damarı",
+    "en": "Vein of Gold",
+    "tr": "Altın Damarı",
+    "ru": "Золотая жила"
+   },
+   "rewards": [
+    "medal"
+   ]
+  },
+  {
+   "id": "goldmines_10",
+   "cat": "build",
+   "stat": "goldmines",
+   "target": 10,
+   "rarity": "silver",
+   "name": {
+    "az": "Mədənçi",
+    "en": "Miner",
+    "tr": "Madenci",
+    "ru": "Рудокоп"
+   },
+   "rewards": [
+    "medal"
+   ]
+  },
+  {
+   "id": "goldmines_50",
+   "cat": "build",
+   "stat": "goldmines",
+   "target": 50,
+   "rarity": "gold",
+   "name": {
+    "az": "Qızıl dağ",
+    "en": "Mountain of Gold",
+    "tr": "Altın Dağ",
+    "ru": "Золотая гора"
+   },
+   "rewards": [
+    "medal",
+    "badge"
+   ]
+  },
+  {
+   "id": "markets_1",
+   "cat": "build",
+   "stat": "markets",
+   "target": 1,
+   "rarity": "bronze",
+   "name": {
+    "az": "Bazar günü",
+    "en": "Market Day",
+    "tr": "Pazar Günü",
+    "ru": "Базарный день"
+   },
+   "rewards": [
+    "medal"
+   ]
+  },
+  {
+   "id": "markets_5",
+   "cat": "build",
+   "stat": "markets",
+   "target": 5,
+   "rarity": "silver",
+   "name": {
+    "az": "Karvansaray",
+    "en": "Caravanserai",
+    "tr": "Kervansaray",
+    "ru": "Караван-сарай"
+   },
+   "rewards": [
+    "medal"
+   ]
+  },
+  {
+   "id": "markets_25",
+   "cat": "build",
+   "stat": "markets",
+   "target": 25,
+   "rarity": "gold",
+   "name": {
+    "az": "İpək yolu",
+    "en": "Silk Road",
+    "tr": "İpek Yolu",
+    "ru": "Шёлковый путь"
+   },
+   "rewards": [
+    "medal",
+    "badge"
+   ]
+  },
+  {
+   "id": "roads_10",
+   "cat": "build",
+   "stat": "roads",
+   "target": 10,
+   "rarity": "bronze",
+   "name": {
+    "az": "Cığır",
+    "en": "Footpath",
+    "tr": "Patika",
+    "ru": "Тропа"
+   },
+   "rewards": [
+    "medal"
+   ]
+  },
+  {
+   "id": "roads_50",
+   "cat": "build",
+   "stat": "roads",
+   "target": 50,
+   "rarity": "silver",
+   "name": {
+    "az": "Karvan yolu",
+    "en": "Caravan Route",
+    "tr": "Kervan Yolu",
+    "ru": "Караванный путь"
+   },
+   "rewards": [
+    "medal"
+   ]
+  },
+  {
+   "id": "roads_200",
+   "cat": "build",
+   "stat": "roads",
+   "target": 200,
+   "rarity": "gold",
+   "name": {
+    "az": "Yollar şəbəkəsi",
+    "en": "Web of Roads",
+    "tr": "Yollar Ağı",
+    "ru": "Сеть дорог"
+   },
+   "rewards": [
+    "medal",
+    "badge"
+   ]
+  },
+  {
+   "id": "upgrades_10",
+   "cat": "build",
+   "stat": "upgrades",
+   "target": 10,
+   "rarity": "bronze",
+   "name": {
+    "az": "Daha yaxşısı",
+    "en": "Better Still",
+    "tr": "Daha İyisi",
+    "ru": "Ещё лучше"
+   },
+   "rewards": [
+    "medal"
+   ]
+  },
+  {
+   "id": "upgrades_100",
+   "cat": "build",
+   "stat": "upgrades",
+   "target": 100,
+   "rarity": "silver",
+   "name": {
+    "az": "Mükəmməlliyə doğru",
+    "en": "Toward Perfection",
+    "tr": "Mükemmelliğe Doğru",
+    "ru": "К совершенству"
+   },
+   "rewards": [
+    "medal"
+   ]
+  },
+  {
+   "id": "upgrades_500",
+   "cat": "build",
+   "stat": "upgrades",
+   "target": 500,
+   "rarity": "gold",
+   "name": {
+    "az": "Usta əli",
+    "en": "Master's Touch",
+    "tr": "Usta Eli",
+    "ru": "Рука мастера"
+   },
+   "rewards": [
+    "medal",
+    "badge"
+   ]
+  },
+  {
+   "id": "upgrades_2000",
+   "cat": "build",
+   "stat": "upgrades",
+   "target": 2000,
+   "rarity": "platinum",
+   "name": {
+    "az": "Qüsursuz şəhər",
+    "en": "Flawless City",
+    "tr": "Kusursuz Şehir",
+    "ru": "Безупречный город"
+   },
+   "rewards": [
+    "medal",
+    "badge",
+    "title"
+   ]
+  },
+  {
+   "id": "barracks_1",
+   "cat": "build",
+   "stat": "barracks",
+   "target": 1,
+   "rarity": "bronze",
+   "name": {
+    "az": "Əsgər yurdu",
+    "en": "Soldiers' Home",
+    "tr": "Asker Yurdu",
+    "ru": "Дом воинов"
+   },
+   "rewards": [
+    "medal"
+   ]
+  },
+  {
+   "id": "barracks_10",
+   "cat": "build",
+   "stat": "barracks",
+   "target": 10,
+   "rarity": "silver",
+   "name": {
+    "az": "Ordugah",
+    "en": "War Camp",
+    "tr": "Ordugâh",
+    "ru": "Военный стан"
+   },
+   "rewards": [
+    "medal"
+   ]
+  },
+  {
+   "id": "producers_25",
+   "cat": "build",
+   "stat": "producers",
+   "target": 25,
+   "rarity": "bronze",
+   "name": {
+    "az": "Təsərrüfat",
+    "en": "Homestead",
+    "tr": "Çiftlik",
+    "ru": "Хозяйство"
+   },
+   "rewards": [
+    "medal"
+   ]
+  },
+  {
+   "id": "producers_100",
+   "cat": "build",
+   "stat": "producers",
+   "target": 100,
+   "rarity": "silver",
+   "name": {
+    "az": "Sənət ocağı",
+    "en": "Hearth of Crafts",
+    "tr": "Zanaat Ocağı",
+    "ru": "Очаг ремёсел"
+   },
+   "rewards": [
+    "medal"
+   ]
+  },
+  {
+   "id": "producers_500",
+   "cat": "build",
+   "stat": "producers",
+   "target": 500,
+   "rarity": "gold",
+   "name": {
+    "az": "Zəngin torpaqlar",
+    "en": "Rich Lands",
+    "tr": "Zengin Topraklar",
+    "ru": "Богатые земли"
+   },
+   "rewards": [
+    "medal",
+    "badge"
+   ]
+  },
+  {
+   "id": "research_1",
+   "cat": "science",
+   "stat": "research",
+   "target": 1,
+   "rarity": "bronze",
+   "name": {
+    "az": "İlk kəşf",
+    "en": "First Discovery",
+    "tr": "İlk Keşif",
+    "ru": "Первое открытие"
+   },
+   "rewards": [
+    "medal"
+   ]
+  },
+  {
+   "id": "research_25",
+   "cat": "science",
+   "stat": "research",
+   "target": 25,
+   "rarity": "bronze",
+   "name": {
+    "az": "Şagird",
+    "en": "Apprentice",
+    "tr": "Çırak",
+    "ru": "Ученик"
+   },
+   "rewards": [
+    "medal"
+   ]
+  },
+  {
+   "id": "research_100",
+   "cat": "science",
+   "stat": "research",
+   "target": 100,
+   "rarity": "silver",
+   "name": {
+    "az": "Alim",
+    "en": "Scholar",
+    "tr": "Âlim",
+    "ru": "Учёный"
+   },
+   "rewards": [
+    "medal"
+   ]
+  },
+  {
+   "id": "research_250",
+   "cat": "science",
+   "stat": "research",
+   "target": 250,
+   "rarity": "silver",
+   "name": {
+    "az": "Müdrik",
+    "en": "Sage",
+    "tr": "Bilge",
+    "ru": "Мудрец"
+   },
+   "rewards": [
+    "medal"
+   ]
+  },
+  {
+   "id": "research_500",
+   "cat": "science",
+   "stat": "research",
+   "target": 500,
+   "rarity": "gold",
+   "name": {
+    "az": "Biliklər xəzinəsi",
+    "en": "Treasury of Knowledge",
+    "tr": "Bilgi Hazinesi",
+    "ru": "Сокровищница знаний"
+   },
+   "rewards": [
+    "medal",
+    "badge"
+   ]
+  },
+  {
+   "id": "research_1000",
+   "cat": "science",
+   "stat": "research",
+   "target": 1000,
+   "rarity": "platinum",
+   "name": {
+    "az": "Ulduzları sayan",
+    "en": "Counter of Stars",
+    "tr": "Yıldızları Sayan",
+    "ru": "Считающий звёзды"
+   },
+   "rewards": [
+    "medal",
+    "badge",
+    "title"
+   ]
+  },
+  {
+   "id": "research_2500",
+   "cat": "science",
+   "stat": "research",
+   "target": 2500,
+   "rarity": "legendary",
+   "name": {
+    "az": "Bilik dənizi",
+    "en": "Ocean of Wisdom",
+    "tr": "Bilgi Denizi",
+    "ru": "Океан мудрости"
+   },
+   "rewards": [
+    "medal",
+    "badge",
+    "title"
+   ]
+  },
+  {
+   "id": "techsBest_15",
+   "cat": "science",
+   "stat": "techsBest",
+   "target": 15,
+   "rarity": "bronze",
+   "name": {
+    "az": "Oyanış",
+    "en": "Awakening",
+    "tr": "Uyanış",
+    "ru": "Пробуждение"
+   },
+   "rewards": [
+    "medal"
+   ]
+  },
+  {
+   "id": "techsBest_30",
+   "cat": "science",
+   "stat": "techsBest",
+   "target": 30,
+   "rarity": "silver",
+   "name": {
+    "az": "Elm evi",
+    "en": "House of Learning",
+    "tr": "İlim Evi",
+    "ru": "Дом знаний"
+   },
+   "rewards": [
+    "medal"
+   ]
+  },
+  {
+   "id": "techsBest_45",
+   "cat": "science",
+   "stat": "techsBest",
+   "target": 45,
+   "rarity": "gold",
+   "name": {
+    "az": "Kitabxana",
+    "en": "Great Library",
+    "tr": "Büyük Kütüphane",
+    "ru": "Великая библиотека"
+   },
+   "rewards": [
+    "medal",
+    "badge"
+   ]
+  },
+  {
+   "id": "techsBest_60",
+   "cat": "science",
+   "stat": "techsBest",
+   "target": 60,
+   "rarity": "platinum",
+   "name": {
+    "az": "Dövrünü qabaqlayan",
+    "en": "Ahead of Its Time",
+    "tr": "Çağını Aşan",
+    "ru": "Опередивший время"
+   },
+   "rewards": [
+    "medal",
+    "badge",
+    "title"
+   ]
+  },
+  {
+   "id": "trained_1",
+   "cat": "army",
+   "stat": "trained",
+   "target": 1,
+   "rarity": "bronze",
+   "name": {
+    "az": "İlk əsgər",
+    "en": "First Recruit",
+    "tr": "İlk Asker",
+    "ru": "Первый рекрут"
+   },
+   "rewards": [
+    "medal"
+   ]
+  },
+  {
+   "id": "trained_25",
+   "cat": "army",
+   "stat": "trained",
+   "target": 25,
+   "rarity": "bronze",
+   "name": {
+    "az": "Onluq",
+    "en": "Squad of Ten",
+    "tr": "Onluk",
+    "ru": "Десяток"
+   },
+   "rewards": [
+    "medal"
+   ]
+  },
+  {
+   "id": "trained_100",
+   "cat": "army",
+   "stat": "trained",
+   "target": 100,
+   "rarity": "silver",
+   "name": {
+    "az": "Yüzlük",
+    "en": "Company",
+    "tr": "Yüzlük",
+    "ru": "Сотня"
+   },
+   "rewards": [
+    "medal"
+   ]
+  },
+  {
+   "id": "trained_250",
+   "cat": "army",
+   "stat": "trained",
+   "target": 250,
+   "rarity": "silver",
+   "name": {
+    "az": "Alay",
+    "en": "Regiment",
+    "tr": "Alay",
+    "ru": "Полк"
+   },
+   "rewards": [
+    "medal"
+   ]
+  },
+  {
+   "id": "trained_500",
+   "cat": "army",
+   "stat": "trained",
+   "target": 500,
+   "rarity": "gold",
+   "name": {
+    "az": "Ordu",
+    "en": "Army",
+    "tr": "Ordu",
+    "ru": "Войско"
+   },
+   "rewards": [
+    "medal",
+    "badge"
+   ]
+  },
+  {
+   "id": "trained_1000",
+   "cat": "army",
+   "stat": "trained",
+   "target": 1000,
+   "rarity": "platinum",
+   "name": {
+    "az": "Tümən",
+    "en": "Tumen",
+    "tr": "Tümen",
+    "ru": "Тумен"
+   },
+   "rewards": [
+    "medal",
+    "badge",
+    "title"
+   ]
+  },
+  {
+   "id": "trained_2500",
+   "cat": "army",
+   "stat": "trained",
+   "target": 2500,
+   "rarity": "legendary",
+   "name": {
+    "az": "Sonsuz orda",
+    "en": "Endless Horde",
+    "tr": "Sonsuz Orda",
+    "ru": "Бесконечная орда"
+   },
+   "rewards": [
+    "medal",
+    "badge",
+    "title"
+   ]
+  },
+  {
+   "id": "peakArmy_15",
+   "cat": "army",
+   "stat": "peakArmy",
+   "target": 15,
+   "rarity": "bronze",
+   "name": {
+    "az": "Keşik",
+    "en": "Guard",
+    "tr": "Keşik",
+    "ru": "Стража"
+   },
+   "rewards": [
+    "medal"
+   ]
+  },
+  {
+   "id": "peakArmy_30",
+   "cat": "army",
+   "stat": "peakArmy",
+   "target": 30,
+   "rarity": "silver",
+   "name": {
+    "az": "Böyük qoşun",
+    "en": "Great Host",
+    "tr": "Büyük Ordu",
+    "ru": "Великое воинство"
+   },
+   "rewards": [
+    "medal"
+   ]
+  },
+  {
+   "id": "peakArmy_60",
+   "cat": "army",
+   "stat": "peakArmy",
+   "target": 60,
+   "rarity": "gold",
+   "name": {
+    "az": "Yeri titrədən",
+    "en": "Earthshaker",
+    "tr": "Yeri Titreten",
+    "ru": "Сотрясатель земли"
+   },
+   "rewards": [
+    "medal",
+    "badge"
+   ]
+  },
+  {
+   "id": "peakArmy_100",
+   "cat": "army",
+   "stat": "peakArmy",
+   "target": 100,
+   "rarity": "platinum",
+   "name": {
+    "az": "Üfüqü örtən",
+    "en": "Covering the Horizon",
+    "tr": "Ufku Örten",
+    "ru": "Застилающий горизонт"
+   },
+   "rewards": [
+    "medal",
+    "badge",
+    "title"
+   ]
+  },
+  {
+   "id": "cavalryTrained_10",
+   "cat": "army",
+   "stat": "cavalryTrained",
+   "target": 10,
+   "rarity": "bronze",
+   "name": {
+    "az": "Atlı dəstə",
+    "en": "Mounted Band",
+    "tr": "Atlı Bölük",
+    "ru": "Конный отряд"
+   },
+   "rewards": [
+    "medal"
+   ]
+  },
+  {
+   "id": "cavalryTrained_50",
+   "cat": "army",
+   "stat": "cavalryTrained",
+   "target": 50,
+   "rarity": "silver",
+   "name": {
+    "az": "Süvari",
+    "en": "Cavalier",
+    "tr": "Süvari",
+    "ru": "Кавалерист"
+   },
+   "rewards": [
+    "medal"
+   ]
+  },
+  {
+   "id": "cavalryTrained_250",
+   "cat": "army",
+   "stat": "cavalryTrained",
+   "target": 250,
+   "rarity": "gold",
+   "name": {
+    "az": "Çölün tufanı",
+    "en": "Storm of the Steppe",
+    "tr": "Bozkırın Fırtınası",
+    "ru": "Буря степи"
+   },
+   "rewards": [
+    "medal",
+    "badge"
+   ]
+  },
+  {
+   "id": "cavalryTrained_1000",
+   "cat": "army",
+   "stat": "cavalryTrained",
+   "target": 1000,
+   "rarity": "platinum",
+   "name": {
+    "az": "Min at nalı",
+    "en": "A Thousand Hooves",
+    "tr": "Bin Nal",
+    "ru": "Тысяча копыт"
+   },
+   "rewards": [
+    "medal",
+    "badge",
+    "title"
+   ]
+  },
+  {
+   "id": "peaces_1",
+   "cat": "diplomacy",
+   "stat": "peaces",
+   "target": 1,
+   "rarity": "bronze",
+   "name": {
+    "az": "Ağ bayraq",
+    "en": "White Flag",
+    "tr": "Beyaz Bayrak",
+    "ru": "Белый флаг"
+   },
+   "rewards": [
+    "medal"
+   ]
+  },
+  {
+   "id": "peaces_5",
+   "cat": "diplomacy",
+   "stat": "peaces",
+   "target": 5,
+   "rarity": "silver",
+   "name": {
+    "az": "Sülhsevər",
+    "en": "Peacemaker",
+    "tr": "Barışsever",
+    "ru": "Миротворец"
+   },
+   "rewards": [
+    "medal"
+   ]
+  },
+  {
+   "id": "peaces_20",
+   "cat": "diplomacy",
+   "stat": "peaces",
+   "target": 20,
+   "rarity": "gold",
+   "name": {
+    "az": "Əbədi sülh",
+    "en": "Eternal Peace",
+    "tr": "Ebedî Barış",
+    "ru": "Вечный мир"
+   },
+   "rewards": [
+    "medal",
+    "badge"
+   ]
+  },
+  {
+   "id": "alliances_1",
+   "cat": "diplomacy",
+   "stat": "alliances",
+   "target": 1,
+   "rarity": "bronze",
+   "name": {
+    "az": "And içmiş",
+    "en": "Sworn Brothers",
+    "tr": "Kan Kardeşi",
+    "ru": "Побратимы"
+   },
+   "rewards": [
+    "medal"
+   ]
+  },
+  {
+   "id": "alliances_5",
+   "cat": "diplomacy",
+   "stat": "alliances",
+   "target": 5,
+   "rarity": "silver",
+   "name": {
+    "az": "İttifaqlar ustası",
+    "en": "Master of Alliances",
+    "tr": "İttifaklar Ustası",
+    "ru": "Мастер союзов"
+   },
+   "rewards": [
+    "medal"
+   ]
+  },
+  {
+   "id": "alliances_20",
+   "cat": "diplomacy",
+   "stat": "alliances",
+   "target": 20,
+   "rarity": "gold",
+   "name": {
+    "az": "Böyük konfederasiya",
+    "en": "Grand Confederation",
+    "tr": "Büyük Konfederasyon",
+    "ru": "Великая конфедерация"
+   },
+   "rewards": [
+    "medal",
+    "badge"
+   ]
+  },
+  {
+   "id": "deals_1",
+   "cat": "diplomacy",
+   "stat": "deals",
+   "target": 1,
+   "rarity": "bronze",
+   "name": {
+    "az": "Əl sıxışma",
+    "en": "Handshake",
+    "tr": "Tokalaşma",
+    "ru": "Рукопожатие"
+   },
+   "rewards": [
+    "medal"
+   ]
+  },
+  {
+   "id": "deals_10",
+   "cat": "diplomacy",
+   "stat": "deals",
+   "target": 10,
+   "rarity": "silver",
+   "name": {
+    "az": "Elçi",
+    "en": "Envoy",
+    "tr": "Elçi",
+    "ru": "Посол"
+   },
+   "rewards": [
+    "medal"
+   ]
+  },
+  {
+   "id": "deals_50",
+   "cat": "diplomacy",
+   "stat": "deals",
+   "target": 50,
+   "rarity": "gold",
+   "name": {
+    "az": "Böyük vəzir",
+    "en": "Grand Vizier",
+    "tr": "Sadrazam",
+    "ru": "Великий визирь"
+   },
+   "rewards": [
+    "medal",
+    "badge"
+   ]
+  },
+  {
+   "id": "gifts_1",
+   "cat": "diplomacy",
+   "stat": "gifts",
+   "target": 1,
+   "rarity": "bronze",
+   "name": {
+    "az": "Ərməğan",
+    "en": "Token of Friendship",
+    "tr": "Armağan",
+    "ru": "Знак дружбы"
+   },
+   "rewards": [
+    "medal"
+   ]
+  },
+  {
+   "id": "gifts_10",
+   "cat": "diplomacy",
+   "stat": "gifts",
+   "target": 10,
+   "rarity": "silver",
+   "name": {
+    "az": "Comərd",
+    "en": "Benefactor",
+    "tr": "Cömert",
+    "ru": "Благодетель"
+   },
+   "rewards": [
+    "medal"
+   ]
+  },
+  {
+   "id": "gifts_30",
+   "cat": "diplomacy",
+   "stat": "gifts",
+   "target": 30,
+   "rarity": "gold",
+   "name": {
+    "az": "Dostluq körpüsü",
+    "en": "Bridge of Friendship",
+    "tr": "Dostluk Köprüsü",
+    "ru": "Мост дружбы"
+   },
+   "rewards": [
+    "medal",
+    "badge"
+   ]
+  },
+  {
+   "id": "tributes_1",
+   "cat": "diplomacy",
+   "stat": "tributes",
+   "target": 1,
+   "rarity": "silver",
+   "name": {
+    "az": "Xərac",
+    "en": "Tribute",
+    "tr": "Haraç",
+    "ru": "Дань"
+   },
+   "rewards": [
+    "medal"
+   ]
+  },
+  {
+   "id": "tributes_10",
+   "cat": "diplomacy",
+   "stat": "tributes",
+   "target": 10,
+   "rarity": "gold",
+   "name": {
+    "az": "Qorxu salan",
+    "en": "Dread Lord",
+    "tr": "Korku Salan",
+    "ru": "Наводящий страх"
+   },
+   "rewards": [
+    "medal",
+    "badge"
+   ]
+  },
+  {
+   "id": "metBest_2",
+   "cat": "diplomacy",
+   "stat": "metBest",
+   "target": 2,
+   "rarity": "bronze",
+   "name": {
+    "az": "Qonşular",
+    "en": "Neighbors",
+    "tr": "Komşular",
+    "ru": "Соседи"
+   },
+   "rewards": [
+    "medal"
+   ]
+  },
+  {
+   "id": "metBest_4",
+   "cat": "diplomacy",
+   "stat": "metBest",
+   "target": 4,
+   "rarity": "silver",
+   "name": {
+    "az": "Qonaqpərvər",
+    "en": "Hospitable",
+    "tr": "Misafirperver",
+    "ru": "Гостеприимный"
+   },
+   "rewards": [
+    "medal"
+   ]
+  },
+  {
+   "id": "metBest_6",
+   "cat": "diplomacy",
+   "stat": "metBest",
+   "target": 6,
+   "rarity": "gold",
+   "name": {
+    "az": "Xalqlar qovşağı",
+    "en": "Crossroads of Nations",
+    "tr": "Halkların Kavşağı",
+    "ru": "Перекрёсток народов"
+   },
+   "rewards": [
+    "medal",
+    "badge"
+   ]
+  },
+  {
+   "id": "metBest_8",
+   "cat": "diplomacy",
+   "stat": "metBest",
+   "target": 8,
+   "rarity": "platinum",
+   "name": {
+    "az": "Dünya qurultayı",
+    "en": "World Kurultai",
+    "tr": "Dünya Kurultayı",
+    "ru": "Всемирный курултай"
+   },
+   "rewards": [
+    "medal",
+    "badge",
+    "title"
+   ]
+  },
+  {
+   "id": "exploredBest_25",
+   "cat": "explore",
+   "stat": "exploredBest",
+   "target": 25,
+   "rarity": "bronze",
+   "name": {
+    "az": "İlk addımlar",
+    "en": "First Steps",
+    "tr": "İlk Adımlar",
+    "ru": "Первые шаги"
+   },
+   "rewards": [
+    "medal"
+   ]
+  },
+  {
+   "id": "exploredBest_50",
+   "cat": "explore",
+   "stat": "exploredBest",
+   "target": 50,
+   "rarity": "bronze",
+   "name": {
+    "az": "Kəşfiyyatçı",
+    "en": "Scout",
+    "tr": "Keşifçi",
+    "ru": "Разведчик"
+   },
+   "rewards": [
+    "medal"
+   ]
+  },
+  {
+   "id": "exploredBest_75",
+   "cat": "explore",
+   "stat": "exploredBest",
+   "target": 75,
+   "rarity": "silver",
+   "name": {
+    "az": "Yolçu",
+    "en": "Wayfarer",
+    "tr": "Yolcu",
+    "ru": "Странник"
+   },
+   "rewards": [
+    "medal"
+   ]
+  },
+  {
+   "id": "exploredBest_90",
+   "cat": "explore",
+   "stat": "exploredBest",
+   "target": 90,
+   "rarity": "gold",
+   "name": {
+    "az": "Səyyah",
+    "en": "Voyager",
+    "tr": "Seyyah",
+    "ru": "Путешественник"
+   },
+   "rewards": [
+    "medal",
+    "badge"
+   ]
+  },
+  {
+   "id": "exploredBest_98",
+   "cat": "explore",
+   "stat": "exploredBest",
+   "target": 98,
+   "rarity": "platinum",
+   "name": {
+    "az": "Hər daşı tanıyan",
+    "en": "Knows Every Stone",
+    "tr": "Her Taşı Bilen",
+    "ru": "Знающий каждый камень"
+   },
+   "rewards": [
+    "medal",
+    "badge",
+    "title"
+   ]
+  },
+  {
+   "id": "metTotal_5",
+   "cat": "explore",
+   "stat": "metTotal",
+   "target": 5,
+   "rarity": "bronze",
+   "name": {
+    "az": "Yeni simalar",
+    "en": "New Faces",
+    "tr": "Yeni Yüzler",
+    "ru": "Новые лица"
+   },
+   "rewards": [
+    "medal"
+   ]
+  },
+  {
+   "id": "metTotal_25",
+   "cat": "explore",
+   "stat": "metTotal",
+   "target": 25,
+   "rarity": "silver",
+   "name": {
+    "az": "Elçilər yolu",
+    "en": "Path of Envoys",
+    "tr": "Elçiler Yolu",
+    "ru": "Путь послов"
+   },
+   "rewards": [
+    "medal"
+   ]
+  },
+  {
+   "id": "metTotal_100",
+   "cat": "explore",
+   "stat": "metTotal",
+   "target": 100,
+   "rarity": "gold",
+   "name": {
+    "az": "Dünyagörmüş",
+    "en": "Well-Traveled",
+    "tr": "Dünya Görmüş",
+    "ru": "Повидавший мир"
+   },
+   "rewards": [
+    "medal",
+    "badge"
+   ]
+  },
+  {
+   "id": "villagesTaken_1",
+   "cat": "explore",
+   "stat": "villagesTaken",
+   "target": 1,
+   "rarity": "bronze",
+   "name": {
+    "az": "Kənd ağsaqqalı",
+    "en": "Village Elder",
+    "tr": "Köy Aksakalı",
+    "ru": "Сельский старейшина"
+   },
+   "rewards": [
+    "medal"
+   ]
+  },
+  {
+   "id": "villagesTaken_10",
+   "cat": "explore",
+   "stat": "villagesTaken",
+   "target": 10,
+   "rarity": "silver",
+   "name": {
+    "az": "Obalar birliyi",
+    "en": "Union of Camps",
+    "tr": "Obalar Birliği",
+    "ru": "Союз кочевий"
+   },
+   "rewards": [
+    "medal"
+   ]
+  },
+  {
+   "id": "villagesTaken_50",
+   "cat": "explore",
+   "stat": "villagesTaken",
+   "target": 50,
+   "rarity": "gold",
+   "name": {
+    "az": "Elləri birləşdirən",
+    "en": "Uniter of Clans",
+    "tr": "Boyları Birleştiren",
+    "ru": "Объединитель родов"
+   },
+   "rewards": [
+    "medal",
+    "badge"
+   ]
+  },
+  {
+   "id": "mapsPlayed_3",
+   "cat": "explore",
+   "stat": "mapsPlayed",
+   "target": 3,
+   "rarity": "bronze",
+   "name": {
+    "az": "Fərqli üfüqlər",
+    "en": "Different Horizons",
+    "tr": "Farklı Ufuklar",
+    "ru": "Иные горизонты"
+   },
+   "rewards": [
+    "medal"
+   ]
+  },
+  {
+   "id": "mapsPlayed_6",
+   "cat": "explore",
+   "stat": "mapsPlayed",
+   "target": 6,
+   "rarity": "silver",
+   "name": {
+    "az": "Bütün torpaqlar",
+    "en": "Every Land",
+    "tr": "Bütün Topraklar",
+    "ru": "Все земли"
+   },
+   "rewards": [
+    "medal"
+   ]
+  },
+  {
+   "id": "mapsWon_3",
+   "cat": "explore",
+   "stat": "mapsWon",
+   "target": 3,
+   "rarity": "gold",
+   "name": {
+    "az": "Hər yerdə zəfər",
+    "en": "Victory Everywhere",
+    "tr": "Her Yerde Zafer",
+    "ru": "Победа везде"
+   },
+   "rewards": [
+    "medal",
+    "badge"
+   ]
+  },
+  {
+   "id": "mapsWon_6",
+   "cat": "explore",
+   "stat": "mapsWon",
+   "target": 6,
+   "rarity": "platinum",
+   "name": {
+    "az": "Dünyanın dörd bucağı",
+    "en": "Four Corners of the World",
+    "tr": "Dünyanın Dört Bucağı",
+    "ru": "Четыре края света"
+   },
+   "rewards": [
+    "medal",
+    "badge",
+    "title"
+   ]
+  },
+  {
+   "id": "ships_1",
+   "cat": "naval",
+   "stat": "ships",
+   "target": 1,
+   "rarity": "bronze",
+   "name": {
+    "az": "İlk yelkən",
+    "en": "First Sail",
+    "tr": "İlk Yelken",
+    "ru": "Первый парус"
+   },
+   "rewards": [
+    "medal"
+   ]
+  },
+  {
+   "id": "ships_5",
+   "cat": "naval",
+   "stat": "ships",
+   "target": 5,
+   "rarity": "bronze",
+   "name": {
+    "az": "Kiçik donanma",
+    "en": "Small Fleet",
+    "tr": "Küçük Filo",
+    "ru": "Малый флот"
+   },
+   "rewards": [
+    "medal"
+   ]
+  },
+  {
+   "id": "ships_25",
+   "cat": "naval",
+   "stat": "ships",
+   "target": 25,
+   "rarity": "silver",
+   "name": {
+    "az": "Dəniz xanı",
+    "en": "Sea Khan",
+    "tr": "Deniz Hanı",
+    "ru": "Морской хан"
+   },
+   "rewards": [
+    "medal"
+   ]
+  },
+  {
+   "id": "ships_100",
+   "cat": "naval",
+   "stat": "ships",
+   "target": 100,
+   "rarity": "gold",
+   "name": {
+    "az": "Armada",
+    "en": "Armada",
+    "tr": "Armada",
+    "ru": "Армада"
+   },
+   "rewards": [
+    "medal",
+    "badge"
+   ]
+  },
+  {
+   "id": "embarks_1",
+   "cat": "naval",
+   "stat": "embarks",
+   "target": 1,
+   "rarity": "bronze",
+   "name": {
+    "az": "Göyərtədə",
+    "en": "All Aboard",
+    "tr": "Güvertede",
+    "ru": "На борту"
+   },
+   "rewards": [
+    "medal"
+   ]
+  },
+  {
+   "id": "embarks_10",
+   "cat": "naval",
+   "stat": "embarks",
+   "target": 10,
+   "rarity": "bronze",
+   "name": {
+    "az": "Su yolu",
+    "en": "Waterway",
+    "tr": "Su Yolu",
+    "ru": "Водный путь"
+   },
+   "rewards": [
+    "medal"
+   ]
+  },
+  {
+   "id": "embarks_50",
+   "cat": "naval",
+   "stat": "embarks",
+   "target": 50,
+   "rarity": "silver",
+   "name": {
+    "az": "Dəniz karvanı",
+    "en": "Sea Caravan",
+    "tr": "Deniz Kervanı",
+    "ru": "Морской караван"
+   },
+   "rewards": [
+    "medal"
+   ]
+  },
+  {
+   "id": "embarks_200",
+   "cat": "naval",
+   "stat": "embarks",
+   "target": 200,
+   "rarity": "gold",
+   "name": {
+    "az": "Okean körpüsü",
+    "en": "Bridge over the Ocean",
+    "tr": "Okyanus Köprüsü",
+    "ru": "Мост через океан"
+   },
+   "rewards": [
+    "medal",
+    "badge"
+   ]
+  },
+  {
+   "id": "landings_1",
+   "cat": "naval",
+   "stat": "landings",
+   "target": 1,
+   "rarity": "bronze",
+   "name": {
+    "az": "Sahilə çıxış",
+    "en": "Beachhead",
+    "tr": "Kıyıbaşı",
+    "ru": "Плацдарм"
+   },
+   "rewards": [
+    "medal"
+   ]
+  },
+  {
+   "id": "landings_10",
+   "cat": "naval",
+   "stat": "landings",
+   "target": 10,
+   "rarity": "silver",
+   "name": {
+    "az": "Dəniz piyadası",
+    "en": "Marine",
+    "tr": "Deniz Piyadesi",
+    "ru": "Морской пехотинец"
+   },
+   "rewards": [
+    "medal"
+   ]
+  },
+  {
+   "id": "landings_50",
+   "cat": "naval",
+   "stat": "landings",
+   "target": 50,
+   "rarity": "gold",
+   "name": {
+    "az": "Dəniz aşırı yürüş",
+    "en": "March Across the Sea",
+    "tr": "Deniz Aşırı Sefer",
+    "ru": "Поход за море"
+   },
+   "rewards": [
+    "medal",
+    "badge"
+   ]
+  },
+  {
+   "id": "navalKills_1",
+   "cat": "naval",
+   "stat": "navalKills",
+   "target": 1,
+   "rarity": "bronze",
+   "name": {
+    "az": "Dalğalar üstündə",
+    "en": "Upon the Waves",
+    "tr": "Dalgalar Üstünde",
+    "ru": "На волнах"
+   },
+   "rewards": [
+    "medal"
+   ]
+  },
+  {
+   "id": "navalKills_10",
+   "cat": "naval",
+   "stat": "navalKills",
+   "target": 10,
+   "rarity": "silver",
+   "name": {
+    "az": "Dəniz qurdu",
+    "en": "Sea Wolf",
+    "tr": "Deniz Kurdu",
+    "ru": "Морской волк"
+   },
+   "rewards": [
+    "medal"
+   ]
+  },
+  {
+   "id": "navalKills_50",
+   "cat": "naval",
+   "stat": "navalKills",
+   "target": 50,
+   "rarity": "gold",
+   "name": {
+    "az": "Kapudan paşa",
+    "en": "Grand Admiral",
+    "tr": "Kaptan-ı Derya",
+    "ru": "Великий адмирал"
+   },
+   "rewards": [
+    "medal",
+    "badge"
+   ]
+  },
+  {
+   "id": "shipUpgrades_1",
+   "cat": "naval",
+   "stat": "shipUpgrades",
+   "target": 1,
+   "rarity": "bronze",
+   "name": {
+    "az": "Yeni dor ağacı",
+    "en": "New Mast",
+    "tr": "Yeni Direk",
+    "ru": "Новая мачта"
+   },
+   "rewards": [
+    "medal"
+   ]
+  },
+  {
+   "id": "shipUpgrades_5",
+   "cat": "naval",
+   "stat": "shipUpgrades",
+   "target": 5,
+   "rarity": "silver",
+   "name": {
+    "az": "Gəmiqayıran",
+    "en": "Shipwright",
+    "tr": "Gemi Ustası",
+    "ru": "Корабел"
+   },
+   "rewards": [
+    "medal"
+   ]
+  },
+  {
+   "id": "shipUpgrades_20",
+   "cat": "naval",
+   "stat": "shipUpgrades",
+   "target": 20,
+   "rarity": "gold",
+   "name": {
+    "az": "Dənizlərin hakimi",
+    "en": "Master of the Seas",
+    "tr": "Denizlerin Hâkimi",
+    "ru": "Владыка морей"
+   },
+   "rewards": [
+    "medal",
+    "badge"
+   ]
+  },
+  {
+   "id": "ports_1",
+   "cat": "naval",
+   "stat": "ports",
+   "target": 1,
+   "rarity": "bronze",
+   "name": {
+    "az": "Liman şəhəri",
+    "en": "Harbor Town",
+    "tr": "Liman Şehri",
+    "ru": "Портовый город"
+   },
+   "rewards": [
+    "medal"
+   ]
+  },
+  {
+   "id": "ports_5",
+   "cat": "naval",
+   "stat": "ports",
+   "target": 5,
+   "rarity": "silver",
+   "name": {
+    "az": "Sahil boyu",
+    "en": "Along the Coast",
+    "tr": "Kıyı Boyunca",
+    "ru": "Вдоль побережья"
+   },
+   "rewards": [
+    "medal"
+   ]
+  },
+  {
+   "id": "ports_20",
+   "cat": "naval",
+   "stat": "ports",
+   "target": 20,
+   "rarity": "gold",
+   "name": {
+    "az": "Dəniz imperiyası",
+    "en": "Maritime Empire",
+    "tr": "Deniz İmparatorluğu",
+    "ru": "Морская империя"
+   },
+   "rewards": [
+    "medal",
+    "badge"
+   ]
+  },
+  {
+   "id": "capitalsTaken_1",
+   "cat": "siege",
+   "stat": "capitalsTaken",
+   "target": 1,
+   "rarity": "silver",
+   "name": {
+    "az": "Paytaxt düşdü",
+    "en": "The Capital Falls",
+    "tr": "Başkent Düştü",
+    "ru": "Столица пала"
+   },
+   "rewards": [
+    "medal"
+   ]
+  },
+  {
+   "id": "capitalsTaken_5",
+   "cat": "siege",
+   "stat": "capitalsTaken",
+   "target": 5,
+   "rarity": "gold",
+   "name": {
+    "az": "Taxtları alan",
+    "en": "Taker of Thrones",
+    "tr": "Tahtları Alan",
+    "ru": "Взявший троны"
+   },
+   "rewards": [
+    "medal",
+    "badge"
+   ]
+  },
+  {
+   "id": "capitalsTaken_15",
+   "cat": "siege",
+   "stat": "capitalsTaken",
+   "target": 15,
+   "rarity": "platinum",
+   "name": {
+    "az": "Paytaxtlar fatehi",
+    "en": "Conqueror of Capitals",
+    "tr": "Başkentler Fatihi",
+    "ru": "Покоритель столиц"
+   },
+   "rewards": [
+    "medal",
+    "badge",
+    "title"
+   ]
+  },
+  {
+   "id": "capitalsTaken_50",
+   "cat": "siege",
+   "stat": "capitalsTaken",
+   "target": 50,
+   "rarity": "legendary",
+   "name": {
+    "az": "Qızıl almanın sahibi",
+    "en": "Holder of the Golden Apple",
+    "tr": "Kızıl Elma'nın Sahibi",
+    "ru": "Обладатель Красного яблока"
+   },
+   "rewards": [
+    "medal",
+    "badge",
+    "title"
+   ]
+  },
+  {
+   "id": "wallsStormed_1",
+   "cat": "siege",
+   "stat": "wallsStormed",
+   "target": 1,
+   "rarity": "silver",
+   "name": {
+    "az": "Divarlar yıxıldı",
+    "en": "The Walls Come Down",
+    "tr": "Surlar Yıkıldı",
+    "ru": "Стены пали"
+   },
+   "rewards": [
+    "medal"
+   ]
+  },
+  {
+   "id": "wallsStormed_5",
+   "cat": "siege",
+   "stat": "wallsStormed",
+   "target": 5,
+   "rarity": "gold",
+   "name": {
+    "az": "Qala qapısı",
+    "en": "Gatebreaker",
+    "tr": "Kapı Kıran",
+    "ru": "Ломатель ворот"
+   },
+   "rewards": [
+    "medal",
+    "badge"
+   ]
+  },
+  {
+   "id": "wallsStormed_20",
+   "cat": "siege",
+   "stat": "wallsStormed",
+   "target": 20,
+   "rarity": "platinum",
+   "name": {
+    "az": "Mancanaq ustası",
+    "en": "Master of the Trebuchet",
+    "tr": "Mancınık Ustası",
+    "ru": "Мастер требушетов"
+   },
+   "rewards": [
+    "medal",
+    "badge",
+    "title"
+   ]
+  },
+  {
+   "id": "wallsBuilt_1",
+   "cat": "siege",
+   "stat": "wallsBuilt",
+   "target": 1,
+   "rarity": "bronze",
+   "name": {
+    "az": "Daş hasar",
+    "en": "Stone Fence",
+    "tr": "Taş Çit",
+    "ru": "Каменная ограда"
+   },
+   "rewards": [
+    "medal"
+   ]
+  },
+  {
+   "id": "wallsBuilt_5",
+   "cat": "siege",
+   "stat": "wallsBuilt",
+   "target": 5,
+   "rarity": "silver",
+   "name": {
+    "az": "Qala şəhər",
+    "en": "Fortress Town",
+    "tr": "Kale Şehir",
+    "ru": "Город-крепость"
+   },
+   "rewards": [
+    "medal"
+   ]
+  },
+  {
+   "id": "wallsBuilt_20",
+   "cat": "siege",
+   "stat": "wallsBuilt",
+   "target": 20,
+   "rarity": "gold",
+   "name": {
+    "az": "Böyük sədd",
+    "en": "Great Wall",
+    "tr": "Büyük Sur",
+    "ru": "Великая стена"
+   },
+   "rewards": [
+    "medal",
+    "badge"
+   ]
+  },
+  {
+   "id": "raids_10",
+   "cat": "siege",
+   "stat": "raids",
+   "target": 10,
+   "rarity": "bronze",
+   "name": {
+    "az": "Akıncı",
+    "en": "Raider",
+    "tr": "Akıncı",
+    "ru": "Налётчик"
+   },
+   "rewards": [
+    "medal"
+   ]
+  },
+  {
+   "id": "raids_100",
+   "cat": "siege",
+   "stat": "raids",
+   "target": 100,
+   "rarity": "silver",
+   "name": {
+    "az": "Sərhəd basqını",
+    "en": "Border Raid",
+    "tr": "Sınır Akını",
+    "ru": "Пограничный набег"
+   },
+   "rewards": [
+    "medal"
+   ]
+  },
+  {
+   "id": "raids_500",
+   "cat": "siege",
+   "stat": "raids",
+   "target": 500,
+   "rarity": "gold",
+   "name": {
+    "az": "Tozlu yollar",
+    "en": "Dusty Roads",
+    "tr": "Tozlu Yollar",
+    "ru": "Пыльные дороги"
+   },
+   "rewards": [
+    "medal",
+    "badge"
+   ]
+  },
+  {
+   "id": "raids_2000",
+   "cat": "siege",
+   "stat": "raids",
+   "target": 2000,
+   "rarity": "platinum",
+   "name": {
+    "az": "Çöl yanğını",
+    "en": "Steppe Fire",
+    "tr": "Bozkır Yangını",
+    "ru": "Степной пожар"
+   },
+   "rewards": [
+    "medal",
+    "badge",
+    "title"
+   ]
+  },
+  {
+   "id": "razed_1",
+   "cat": "siege",
+   "stat": "razed",
+   "target": 1,
+   "rarity": "bronze",
+   "name": {
+    "az": "Yanan tarla",
+    "en": "Burning Field",
+    "tr": "Yanan Tarla",
+    "ru": "Горящее поле"
+   },
+   "rewards": [
+    "medal"
+   ]
+  },
+  {
+   "id": "razed_10",
+   "cat": "siege",
+   "stat": "razed",
+   "target": 10,
+   "rarity": "silver",
+   "name": {
+    "az": "Dağıdıcı",
+    "en": "Despoiler",
+    "tr": "Yıkıcı",
+    "ru": "Разоритель"
+   },
+   "rewards": [
+    "medal"
+   ]
+  },
+  {
+   "id": "razed_50",
+   "cat": "siege",
+   "stat": "razed",
+   "target": 50,
+   "rarity": "gold",
+   "name": {
+    "az": "Kül və tüstü",
+    "en": "Ash and Smoke",
+    "tr": "Kül ve Duman",
+    "ru": "Пепел и дым"
+   },
+   "rewards": [
+    "medal",
+    "badge"
+   ]
+  },
+  {
+   "id": "wonFlawless_1",
+   "cat": "siege",
+   "stat": "wonFlawless",
+   "target": 1,
+   "rarity": "gold",
+   "name": {
+    "az": "Toxunulmaz",
+    "en": "Untouchable",
+    "tr": "Dokunulmaz",
+    "ru": "Неприкосновенный"
+   },
+   "rewards": [
+    "medal",
+    "badge"
+   ]
+  },
+  {
+   "id": "wonFlawless_5",
+   "cat": "siege",
+   "stat": "wonFlawless",
+   "target": 5,
+   "rarity": "platinum",
+   "name": {
+    "az": "Sarsılmaz qala",
+    "en": "Unbreakable Fortress",
+    "tr": "Sarsılmaz Kale",
+    "ru": "Несокрушимая крепость"
+   },
+   "rewards": [
+    "medal",
+    "badge",
+    "title"
+   ]
+  },
+  {
+   "id": "wonFlawless_20",
+   "cat": "siege",
+   "stat": "wonFlawless",
+   "target": 20,
+   "rarity": "legendary",
+   "name": {
+    "az": "Dəmir qapı",
+    "en": "The Iron Gate",
+    "tr": "Demir Kapı",
+    "ru": "Железные врата"
+   },
+   "rewards": [
+    "medal",
+    "badge",
+    "title"
+   ]
+  },
+  {
+   "id": "onlinePlayed_1",
+   "cat": "multiplayer",
+   "stat": "onlinePlayed",
+   "target": 1,
+   "rarity": "bronze",
+   "name": {
+    "az": "Meydana çıx",
+    "en": "Enter the Arena",
+    "tr": "Meydana Çık",
+    "ru": "Выйти на арену"
+   },
+   "rewards": [
+    "medal"
+   ]
+  },
+  {
+   "id": "onlinePlayed_5",
+   "cat": "multiplayer",
+   "stat": "onlinePlayed",
+   "target": 5,
+   "rarity": "bronze",
+   "name": {
+    "az": "Qurultay üzvü",
+    "en": "Kurultai Member",
+    "tr": "Kurultay Üyesi",
+    "ru": "Участник курултая"
+   },
+   "rewards": [
+    "medal"
+   ]
+  },
+  {
+   "id": "onlinePlayed_10",
+   "cat": "multiplayer",
+   "stat": "onlinePlayed",
+   "target": 10,
+   "rarity": "silver",
+   "name": {
+    "az": "Tanınmış sima",
+    "en": "Familiar Face",
+    "tr": "Tanınan Yüz",
+    "ru": "Знакомое лицо"
+   },
+   "rewards": [
+    "medal"
+   ]
+  },
+  {
+   "id": "onlinePlayed_25",
+   "cat": "multiplayer",
+   "stat": "onlinePlayed",
+   "target": 25,
+   "rarity": "gold",
+   "name": {
+    "az": "Meydan qəhrəmanı",
+    "en": "Champion of the Arena",
+    "tr": "Meydan Kahramanı",
+    "ru": "Герой арены"
+   },
+   "rewards": [
+    "medal",
+    "badge"
+   ]
+  },
+  {
+   "id": "onlinePlayed_50",
+   "cat": "multiplayer",
+   "stat": "onlinePlayed",
+   "target": 50,
+   "rarity": "platinum",
+   "name": {
+    "az": "Online əfsanə",
+    "en": "Online Legend",
+    "tr": "Çevrim İçi Efsane",
+    "ru": "Сетевая легенда"
+   },
+   "rewards": [
+    "medal",
+    "badge",
+    "title"
+   ]
+  },
+  {
+   "id": "onlinePlayed_100",
+   "cat": "multiplayer",
+   "stat": "onlinePlayed",
+   "target": 100,
+   "rarity": "legendary",
+   "name": {
+    "az": "Yüz döyüşün sahibi",
+    "en": "Veteran of a Hundred Wars",
+    "tr": "Yüz Savaşın Sahibi",
+    "ru": "Ветеран ста войн"
+   },
+   "rewards": [
+    "medal",
+    "badge",
+    "title"
+   ]
+  },
+  {
+   "id": "onlineWon_1",
+   "cat": "multiplayer",
+   "stat": "onlineWon",
+   "target": 1,
+   "rarity": "silver",
+   "name": {
+    "az": "Canlı zəfər",
+    "en": "Victory over Rivals",
+    "tr": "Rakiplere Zafer",
+    "ru": "Победа над соперниками"
+   },
+   "rewards": [
+    "medal"
+   ]
+  },
+  {
+   "id": "onlineWon_5",
+   "cat": "multiplayer",
+   "stat": "onlineWon",
+   "target": 5,
+   "rarity": "gold",
+   "name": {
+    "az": "Rəqiblərin qorxusu",
+    "en": "Feared by Rivals",
+    "tr": "Rakiplerin Korkusu",
+    "ru": "Страх соперников"
+   },
+   "rewards": [
+    "medal",
+    "badge"
+   ]
+  },
+  {
+   "id": "onlineWon_10",
+   "cat": "multiplayer",
+   "stat": "onlineWon",
+   "target": 10,
+   "rarity": "gold",
+   "name": {
+    "az": "Meydanın xanı",
+    "en": "Khan of the Arena",
+    "tr": "Meydanın Hanı",
+    "ru": "Хан арены"
+   },
+   "rewards": [
+    "medal",
+    "badge"
+   ]
+  },
+  {
+   "id": "onlineWon_25",
+   "cat": "multiplayer",
+   "stat": "onlineWon",
+   "target": 25,
+   "rarity": "platinum",
+   "name": {
+    "az": "Yenilməz rəqib",
+    "en": "Unbeatable Rival",
+    "tr": "Yenilmez Rakip",
+    "ru": "Непобедимый соперник"
+   },
+   "rewards": [
+    "medal",
+    "badge",
+    "title"
+   ]
+  },
+  {
+   "id": "onlineWon_50",
+   "cat": "multiplayer",
+   "stat": "onlineWon",
+   "target": 50,
+   "rarity": "legendary",
+   "name": {
+    "az": "Qurultayın seçdiyi",
+    "en": "Chosen by the Kurultai",
+    "tr": "Kurultayın Seçtiği",
+    "ru": "Избранник курултая"
+   },
+   "rewards": [
+    "medal",
+    "badge",
+    "title"
+   ]
+  },
+  {
+   "id": "pvpKills_1",
+   "cat": "multiplayer",
+   "stat": "pvpKills",
+   "target": 1,
+   "rarity": "bronze",
+   "name": {
+    "az": "Qılınclar çarpışır",
+    "en": "Swords Cross",
+    "tr": "Kılıçlar Çarpışır",
+    "ru": "Скрещённые клинки"
+   },
+   "rewards": [
+    "medal"
+   ]
+  },
+  {
+   "id": "pvpKills_25",
+   "cat": "multiplayer",
+   "stat": "pvpKills",
+   "target": 25,
+   "rarity": "silver",
+   "name": {
+    "az": "Duelçi",
+    "en": "Duelist",
+    "tr": "Düellocu",
+    "ru": "Дуэлянт"
+   },
+   "rewards": [
+    "medal"
+   ]
+  },
+  {
+   "id": "pvpKills_100",
+   "cat": "multiplayer",
+   "stat": "pvpKills",
+   "target": 100,
+   "rarity": "gold",
+   "name": {
+    "az": "Rəqib qıran",
+    "en": "Rival Breaker",
+    "tr": "Rakip Kıran",
+    "ru": "Сокрушитель соперников"
+   },
+   "rewards": [
+    "medal",
+    "badge"
+   ]
+  },
+  {
+   "id": "pvpCaptures_1",
+   "cat": "multiplayer",
+   "stat": "pvpCaptures",
+   "target": 1,
+   "rarity": "silver",
+   "name": {
+    "az": "Qonşunun qalası",
+    "en": "The Neighbor's Fort",
+    "tr": "Komşunun Kalesi",
+    "ru": "Крепость соседа"
+   },
+   "rewards": [
+    "medal"
+   ]
+  },
+  {
+   "id": "pvpCaptures_10",
+   "cat": "multiplayer",
+   "stat": "pvpCaptures",
+   "target": 10,
+   "rarity": "gold",
+   "name": {
+    "az": "Torpaq davası",
+    "en": "Land Feud",
+    "tr": "Toprak Kavgası",
+    "ru": "Спор за землю"
+   },
+   "rewards": [
+    "medal",
+    "badge"
+   ]
+  },
+  {
+   "id": "onlineTeamWon_1",
+   "cat": "multiplayer",
+   "stat": "onlineTeamWon",
+   "target": 1,
+   "rarity": "silver",
+   "name": {
+    "az": "Çiyin-çiyinə",
+    "en": "Shoulder to Shoulder",
+    "tr": "Omuz Omuza",
+    "ru": "Плечом к плечу"
+   },
+   "rewards": [
+    "medal"
+   ]
+  },
+  {
+   "id": "onlineTeamWon_10",
+   "cat": "multiplayer",
+   "stat": "onlineTeamWon",
+   "target": 10,
+   "rarity": "gold",
+   "name": {
+    "az": "Qardaşlıq",
+    "en": "Brotherhood",
+    "tr": "Kardeşlik",
+    "ru": "Братство"
+   },
+   "rewards": [
+    "medal",
+    "badge"
+   ]
+  },
+  {
+   "id": "onlineCrowd_1",
+   "cat": "multiplayer",
+   "stat": "onlineCrowd",
+   "target": 1,
+   "rarity": "silver",
+   "name": {
+    "az": "Böyük qurultay",
+    "en": "Great Kurultai",
+    "tr": "Büyük Kurultay",
+    "ru": "Великий курултай"
+   },
+   "rewards": [
+    "medal"
+   ]
+  },
+  {
+   "id": "onlineCrowd_5",
+   "cat": "multiplayer",
+   "stat": "onlineCrowd",
+   "target": 5,
+   "rarity": "gold",
+   "name": {
+    "az": "Kalabalıq meydan",
+    "en": "Crowded Arena",
+    "tr": "Kalabalık Meydan",
+    "ru": "Шумная арена"
+   },
+   "rewards": [
+    "medal",
+    "badge"
+   ]
+  },
+  {
+   "id": "onlineCrowdWon_1",
+   "cat": "multiplayer",
+   "stat": "onlineCrowdWon",
+   "target": 1,
+   "rarity": "platinum",
+   "name": {
+    "az": "Hamıdan üstün",
+    "en": "Above All",
+    "tr": "Herkesten Üstün",
+    "ru": "Превыше всех"
+   },
+   "rewards": [
+    "medal",
+    "badge",
+    "title"
+   ]
+  },
+  {
+   "id": "wonEasy_1",
+   "cat": "challenge",
+   "stat": "wonEasy",
+   "target": 1,
+   "rarity": "bronze",
+   "name": {
+    "az": "İlk sınaq",
+    "en": "First Trial",
+    "tr": "İlk Sınav",
+    "ru": "Первое испытание"
+   },
+   "rewards": [
+    "medal"
+   ]
+  },
+  {
+   "id": "wonEasy_10",
+   "cat": "challenge",
+   "stat": "wonEasy",
+   "target": 10,
+   "rarity": "silver",
+   "name": {
+    "az": "Arxayın addım",
+    "en": "Steady Step",
+    "tr": "Emin Adım",
+    "ru": "Уверенный шаг"
+   },
+   "rewards": [
+    "medal"
+   ]
+  },
+  {
+   "id": "wonNormal_1",
+   "cat": "challenge",
+   "stat": "wonNormal",
+   "target": 1,
+   "rarity": "bronze",
+   "name": {
+    "az": "Layiqli rəqib",
+    "en": "Worthy Rival",
+    "tr": "Layık Rakip",
+    "ru": "Достойный соперник"
+   },
+   "rewards": [
+    "medal"
+   ]
+  },
+  {
+   "id": "wonNormal_10",
+   "cat": "challenge",
+   "stat": "wonNormal",
+   "target": 10,
+   "rarity": "silver",
+   "name": {
+    "az": "Təcrübəli sərkərdə",
+    "en": "Seasoned General",
+    "tr": "Tecrübeli Komutan",
+    "ru": "Опытный полководец"
+   },
+   "rewards": [
+    "medal"
+   ]
+  },
+  {
+   "id": "wonNormal_25",
+   "cat": "challenge",
+   "stat": "wonNormal",
+   "target": 25,
+   "rarity": "gold",
+   "name": {
+    "az": "Bacarıqlı xan",
+    "en": "Skilled Khan",
+    "tr": "Becerikli Han",
+    "ru": "Искусный хан"
+   },
+   "rewards": [
+    "medal",
+    "badge"
+   ]
+  },
+  {
+   "id": "wonHard_1",
+   "cat": "challenge",
+   "stat": "wonHard",
+   "target": 1,
+   "rarity": "silver",
+   "name": {
+    "az": "Çətin yol",
+    "en": "The Hard Road",
+    "tr": "Zorlu Yol",
+    "ru": "Трудный путь"
+   },
+   "rewards": [
+    "medal"
+   ]
+  },
+  {
+   "id": "wonHard_10",
+   "cat": "challenge",
+   "stat": "wonHard",
+   "target": 10,
+   "rarity": "gold",
+   "name": {
+    "az": "Polad iradə",
+    "en": "Iron Will",
+    "tr": "Çelik İrade",
+    "ru": "Стальная воля"
+   },
+   "rewards": [
+    "medal",
+    "badge"
+   ]
+  },
+  {
+   "id": "wonHard_25",
+   "cat": "challenge",
+   "stat": "wonHard",
+   "target": 25,
+   "rarity": "platinum",
+   "name": {
+    "az": "Sınaqlardan keçən",
+    "en": "Tried and Tested",
+    "tr": "Sınavlardan Geçen",
+    "ru": "Прошедший испытания"
+   },
+   "rewards": [
+    "medal",
+    "badge",
+    "title"
+   ]
+  },
+  {
+   "id": "wonKhagan_1",
+   "cat": "challenge",
+   "stat": "wonKhagan",
+   "target": 1,
+   "rarity": "gold",
+   "name": {
+    "az": "Xaqana layiq",
+    "en": "Worthy of a Khagan",
+    "tr": "Kağana Layık",
+    "ru": "Достойный кагана"
+   },
+   "rewards": [
+    "medal",
+    "badge"
+   ]
+  },
+  {
+   "id": "wonKhagan_5",
+   "cat": "challenge",
+   "stat": "wonKhagan",
+   "target": 5,
+   "rarity": "platinum",
+   "name": {
+    "az": "Göy Tanrının oğlu",
+    "en": "Son of the Blue Sky",
+    "tr": "Gök Tanrı'nın Oğlu",
+    "ru": "Сын Синего Неба"
+   },
+   "rewards": [
+    "medal",
+    "badge",
+    "title"
+   ]
+  },
+  {
+   "id": "wonKhagan_10",
+   "cat": "challenge",
+   "stat": "wonKhagan",
+   "target": 10,
+   "rarity": "legendary",
+   "name": {
+    "az": "Xaqanların ən böyüyü",
+    "en": "Greatest of Khagans",
+    "tr": "Kağanların En Büyüğü",
+    "ru": "Величайший из каганов"
+   },
+   "rewards": [
+    "medal",
+    "badge",
+    "title"
+   ]
+  },
+  {
+   "id": "wonConquest_1",
+   "cat": "challenge",
+   "stat": "wonConquest",
+   "target": 1,
+   "rarity": "silver",
+   "name": {
+    "az": "Hamısını fəth et",
+    "en": "Conquer Them All",
+    "tr": "Hepsini Fethet",
+    "ru": "Покори всех"
+   },
+   "rewards": [
+    "medal"
+   ]
+  },
+  {
+   "id": "wonConquest_10",
+   "cat": "challenge",
+   "stat": "wonConquest",
+   "target": 10,
+   "rarity": "gold",
+   "name": {
+    "az": "Fəthlər silsiləsi",
+    "en": "Chain of Conquests",
+    "tr": "Fetihler Zinciri",
+    "ru": "Цепь завоеваний"
+   },
+   "rewards": [
+    "medal",
+    "badge"
+   ]
+  },
+  {
+   "id": "wonConquest_25",
+   "cat": "challenge",
+   "stat": "wonConquest",
+   "target": 25,
+   "rarity": "platinum",
+   "name": {
+    "az": "Bütün xəritə mənimdir",
+    "en": "The Whole Map Is Mine",
+    "tr": "Bütün Harita Benim",
+    "ru": "Вся карта моя"
+   },
+   "rewards": [
+    "medal",
+    "badge",
+    "title"
+   ]
+  },
+  {
+   "id": "wonScore_1",
+   "cat": "challenge",
+   "stat": "wonScore",
+   "target": 1,
+   "rarity": "bronze",
+   "name": {
+    "az": "Xal yarışı",
+    "en": "Race for Points",
+    "tr": "Puan Yarışı",
+    "ru": "Гонка за очками"
+   },
+   "rewards": [
+    "medal"
+   ]
+  },
+  {
+   "id": "wonScore_10",
+   "cat": "challenge",
+   "stat": "wonScore",
+   "target": 10,
+   "rarity": "silver",
+   "name": {
+    "az": "Ustalıqla",
+    "en": "With Mastery",
+    "tr": "Ustalıkla",
+    "ru": "Мастерски"
+   },
+   "rewards": [
+    "medal"
+   ]
+  },
+  {
+   "id": "wonScore_25",
+   "cat": "challenge",
+   "stat": "wonScore",
+   "target": 25,
+   "rarity": "gold",
+   "name": {
+    "az": "Qızıl xal",
+    "en": "Golden Score",
+    "tr": "Altın Puan",
+    "ru": "Золотой счёт"
+   },
+   "rewards": [
+    "medal",
+    "badge"
+   ]
+  },
+  {
+   "id": "wonFast_1",
+   "cat": "challenge",
+   "stat": "wonFast",
+   "target": 1,
+   "rarity": "silver",
+   "name": {
+    "az": "Tez zəfər",
+    "en": "Swift Victory",
+    "tr": "Hızlı Zafer",
+    "ru": "Быстрая победа"
+   },
+   "rewards": [
+    "medal"
+   ]
+  },
+  {
+   "id": "wonFast_5",
+   "cat": "challenge",
+   "stat": "wonFast",
+   "target": 5,
+   "rarity": "gold",
+   "name": {
+    "az": "İldırım yürüşü",
+    "en": "Lightning March",
+    "tr": "Yıldırım Yürüyüşü",
+    "ru": "Молниеносный поход"
+   },
+   "rewards": [
+    "medal",
+    "badge"
+   ]
+  },
+  {
+   "id": "wonBig_1",
+   "cat": "challenge",
+   "stat": "wonBig",
+   "target": 1,
+   "rarity": "silver",
+   "name": {
+    "az": "Geniş dünya",
+    "en": "A Wide World",
+    "tr": "Geniş Dünya",
+    "ru": "Широкий мир"
+   },
+   "rewards": [
+    "medal"
+   ]
+  },
+  {
+   "id": "wonBig_5",
+   "cat": "challenge",
+   "stat": "wonBig",
+   "target": 5,
+   "rarity": "gold",
+   "name": {
+    "az": "Nəhəng fateh",
+    "en": "Giant Conqueror",
+    "tr": "Dev Fatih",
+    "ru": "Великан-завоеватель"
+   },
+   "rewards": [
+    "medal",
+    "badge"
+   ]
+  },
+  {
+   "id": "wonCrowd_1",
+   "cat": "challenge",
+   "stat": "wonCrowd",
+   "target": 1,
+   "rarity": "silver",
+   "name": {
+    "az": "Xalqlar arasında",
+    "en": "Among Many Nations",
+    "tr": "Halklar Arasında",
+    "ru": "Среди народов"
+   },
+   "rewards": [
+    "medal"
+   ]
+  },
+  {
+   "id": "wonCrowd_5",
+   "cat": "challenge",
+   "stat": "wonCrowd",
+   "target": 5,
+   "rarity": "gold",
+   "name": {
+    "az": "Kalabalığın xanı",
+    "en": "Khan of the Crowd",
+    "tr": "Kalabalığın Hanı",
+    "ru": "Хан многолюдья"
+   },
+   "rewards": [
+    "medal",
+    "badge"
+   ]
+  },
+  {
+   "id": "wonNoAlliance_1",
+   "cat": "challenge",
+   "stat": "wonNoAlliance",
+   "target": 1,
+   "rarity": "silver",
+   "name": {
+    "az": "Tək qurd",
+    "en": "Lone Wolf",
+    "tr": "Yalnız Kurt",
+    "ru": "Одинокий волк"
+   },
+   "rewards": [
+    "medal"
+   ]
+  },
+  {
+   "id": "wonNoAlliance_5",
+   "cat": "challenge",
+   "stat": "wonNoAlliance",
+   "target": 5,
+   "rarity": "gold",
+   "name": {
+    "az": "Kimsəyə möhtac deyil",
+    "en": "Needs No One",
+    "tr": "Kimseye Muhtaç Değil",
+    "ru": "Никому не обязан"
+   },
+   "rewards": [
+    "medal",
+    "badge"
+   ]
+  },
+  {
+   "id": "wonMaxRivals_1",
+   "cat": "challenge",
+   "stat": "wonMaxRivals",
+   "target": 1,
+   "rarity": "gold",
+   "name": {
+    "az": "Hamıya qarşı",
+    "en": "Against Everyone",
+    "tr": "Herkese Karşı",
+    "ru": "Против всех"
+   },
+   "rewards": [
+    "medal",
+    "badge"
+   ]
+  },
+  {
+   "id": "wonMaxRivals_5",
+   "cat": "challenge",
+   "stat": "wonMaxRivals",
+   "target": 5,
+   "rarity": "platinum",
+   "name": {
+    "az": "Sıxlıqdan çıxan",
+    "en": "Out of the Throng",
+    "tr": "Kalabalıktan Sıyrılan",
+    "ru": "Вырвавшийся из толпы"
+   },
+   "rewards": [
+    "medal",
+    "badge",
+    "title"
+   ]
+  },
+  {
+   "id": "civsPlayed_3",
+   "cat": "factions",
+   "stat": "civsPlayed",
+   "target": 3,
+   "rarity": "bronze",
+   "name": {
+    "az": "Fərqli bayraqlar",
+    "en": "Different Banners",
+    "tr": "Farklı Sancaklar",
+    "ru": "Разные знамёна"
+   },
+   "rewards": [
+    "medal"
+   ]
+  },
+  {
+   "id": "civsPlayed_10",
+   "cat": "factions",
+   "stat": "civsPlayed",
+   "target": 10,
+   "rarity": "silver",
+   "name": {
+    "az": "Tarixçi",
+    "en": "Historian",
+    "tr": "Tarihçi",
+    "ru": "Историк"
+   },
+   "rewards": [
+    "medal"
+   ]
+  },
+  {
+   "id": "civsPlayed_25",
+   "cat": "factions",
+   "stat": "civsPlayed",
+   "target": 25,
+   "rarity": "gold",
+   "name": {
+    "az": "Çağlar boyu",
+    "en": "Through the Ages",
+    "tr": "Çağlar Boyu",
+    "ru": "Сквозь века"
+   },
+   "rewards": [
+    "medal",
+    "badge"
+   ]
+  },
+  {
+   "id": "civsPlayed_50",
+   "cat": "factions",
+   "stat": "civsPlayed",
+   "target": 50,
+   "rarity": "platinum",
+   "name": {
+    "az": "Bütün dövlətlərin xanı",
+    "en": "Khan of Every State",
+    "tr": "Tüm Devletlerin Hanı",
+    "ru": "Хан всех держав"
+   },
+   "rewards": [
+    "medal",
+    "badge",
+    "title"
+   ]
+  },
+  {
+   "id": "civsWon_3",
+   "cat": "factions",
+   "stat": "civsWon",
+   "target": 3,
+   "rarity": "silver",
+   "name": {
+    "az": "Üç bayraq altında",
+    "en": "Under Three Banners",
+    "tr": "Üç Sancak Altında",
+    "ru": "Под тремя знамёнами"
+   },
+   "rewards": [
+    "medal"
+   ]
+  },
+  {
+   "id": "civsWon_10",
+   "cat": "factions",
+   "stat": "civsWon",
+   "target": 10,
+   "rarity": "gold",
+   "name": {
+    "az": "Çoxüzlü xan",
+    "en": "Many-Faced Khan",
+    "tr": "Çok Yüzlü Han",
+    "ru": "Многоликий хан"
+   },
+   "rewards": [
+    "medal",
+    "badge"
+   ]
+  },
+  {
+   "id": "civsWon_25",
+   "cat": "factions",
+   "stat": "civsWon",
+   "target": 25,
+   "rarity": "platinum",
+   "name": {
+    "az": "Tarixi yenidən yazan",
+    "en": "Rewriter of History",
+    "tr": "Tarihi Yeniden Yazan",
+    "ru": "Переписавший историю"
+   },
+   "rewards": [
+    "medal",
+    "badge",
+    "title"
+   ]
+  },
+  {
+   "id": "civsWon_50",
+   "cat": "factions",
+   "stat": "civsWon",
+   "target": 50,
+   "rarity": "legendary",
+   "name": {
+    "az": "Bütün tarix mənimdir",
+    "en": "All of History Is Mine",
+    "tr": "Bütün Tarih Benim",
+    "ru": "Вся история моя"
+   },
+   "rewards": [
+    "medal",
+    "badge",
+    "title"
+   ]
+  },
+  {
+   "id": "turkWins_1",
+   "cat": "factions",
+   "stat": "turkWins",
+   "target": 1,
+   "rarity": "bronze",
+   "name": {
+    "az": "Bozqurdun izi",
+    "en": "Track of the Grey Wolf",
+    "tr": "Bozkurt'un İzi",
+    "ru": "След серого волка"
+   },
+   "rewards": [
+    "medal"
+   ]
+  },
+  {
+   "id": "turkWins_10",
+   "cat": "factions",
+   "stat": "turkWins",
+   "target": 10,
+   "rarity": "silver",
+   "name": {
+    "az": "Ergenekon",
+    "en": "Ergenekon",
+    "tr": "Ergenekon",
+    "ru": "Эргенекон"
+   },
+   "rewards": [
+    "medal"
+   ]
+  },
+  {
+   "id": "turkWins_50",
+   "cat": "factions",
+   "stat": "turkWins",
+   "target": 50,
+   "rarity": "gold",
+   "name": {
+    "az": "Türk dünyasının sütunu",
+    "en": "Pillar of the Turkic World",
+    "tr": "Türk Dünyasının Direği",
+    "ru": "Опора тюркского мира"
+   },
+   "rewards": [
+    "medal",
+    "badge"
+   ]
+  },
+  {
+   "id": "worldWins_1",
+   "cat": "factions",
+   "stat": "worldWins",
+   "target": 1,
+   "rarity": "bronze",
+   "name": {
+    "az": "Uzaq ellər",
+    "en": "Distant Lands",
+    "tr": "Uzak Diyarlar",
+    "ru": "Далёкие края"
+   },
+   "rewards": [
+    "medal"
+   ]
+  },
+  {
+   "id": "worldWins_10",
+   "cat": "factions",
+   "stat": "worldWins",
+   "target": 10,
+   "rarity": "silver",
+   "name": {
+    "az": "Dünya səyyahı",
+    "en": "World Wanderer",
+    "tr": "Dünya Gezgini",
+    "ru": "Странник мира"
+   },
+   "rewards": [
+    "medal"
+   ]
+  },
+  {
+   "id": "worldWins_50",
+   "cat": "factions",
+   "stat": "worldWins",
+   "target": 50,
+   "rarity": "gold",
+   "name": {
+    "az": "Bütün qitələrin hakimi",
+    "en": "Ruler of All Continents",
+    "tr": "Tüm Kıtaların Hâkimi",
+    "ru": "Властелин всех континентов"
+   },
+   "rewards": [
+    "medal",
+    "badge"
+   ]
+  },
+  {
+   "id": "turkCivsWon_5",
+   "cat": "factions",
+   "stat": "turkCivsWon",
+   "target": 5,
+   "rarity": "silver",
+   "name": {
+    "az": "Türk elləri",
+    "en": "Turkic Realms",
+    "tr": "Türk İlleri",
+    "ru": "Тюркские земли"
+   },
+   "rewards": [
+    "medal"
+   ]
+  },
+  {
+   "id": "turkCivsWon_12",
+   "cat": "factions",
+   "stat": "turkCivsWon",
+   "target": 12,
+   "rarity": "gold",
+   "name": {
+    "az": "Bir ağacın budaqları",
+    "en": "Branches of One Tree",
+    "tr": "Bir Ağacın Dalları",
+    "ru": "Ветви одного древа"
+   },
+   "rewards": [
+    "medal",
+    "badge"
+   ]
+  },
+  {
+   "id": "turkCivsWon_23",
+   "cat": "factions",
+   "stat": "turkCivsWon",
+   "target": 23,
+   "rarity": "legendary",
+   "name": {
+    "az": "Turan",
+    "en": "Turan",
+    "tr": "Turan",
+    "ru": "Туран"
+   },
+   "rewards": [
+    "medal",
+    "badge",
+    "title"
+   ]
+  },
+  {
+   "id": "worldCivsWon_5",
+   "cat": "factions",
+   "stat": "worldCivsWon",
+   "target": 5,
+   "rarity": "silver",
+   "name": {
+    "az": "Yad ölkələr",
+    "en": "Foreign Lands",
+    "tr": "Yabancı Ülkeler",
+    "ru": "Чужие страны"
+   },
+   "rewards": [
+    "medal"
+   ]
+  },
+  {
+   "id": "worldCivsWon_15",
+   "cat": "factions",
+   "stat": "worldCivsWon",
+   "target": 15,
+   "rarity": "gold",
+   "name": {
+    "az": "Sivilizasiyalar beşiyi",
+    "en": "Cradle of Civilizations",
+    "tr": "Medeniyetler Beşiği",
+    "ru": "Колыбель цивилизаций"
+   },
+   "rewards": [
+    "medal",
+    "badge"
+   ]
+  },
+  {
+   "id": "worldCivsWon_33",
+   "cat": "factions",
+   "stat": "worldCivsWon",
+   "target": 33,
+   "rarity": "legendary",
+   "name": {
+    "az": "Dünyanın dörd tərəfi",
+    "en": "All Four Winds",
+    "tr": "Dört Bir Yan",
+    "ru": "Все четыре стороны"
+   },
+   "rewards": [
+    "medal",
+    "badge",
+    "title"
+   ]
+  },
+  {
+   "id": "wonOneCity_1",
+   "cat": "legend",
+   "stat": "wonOneCity",
+   "target": 1,
+   "rarity": "platinum",
+   "name": {
+    "az": "Tək qala",
+    "en": "The Lone Fortress",
+    "tr": "Tek Kale",
+    "ru": "Одинокая крепость"
+   },
+   "rewards": [
+    "medal",
+    "badge",
+    "title"
+   ],
+   "hidden": true
+  },
+  {
+   "id": "wonNoKill_1",
+   "cat": "legend",
+   "stat": "wonNoKill",
+   "target": 1,
+   "rarity": "platinum",
+   "name": {
+    "az": "Qılıncsız qələbə",
+    "en": "Victory Without a Sword",
+    "tr": "Kılıçsız Zafer",
+    "ru": "Победа без меча"
+   },
+   "rewards": [
+    "medal",
+    "badge",
+    "title"
+   ],
+   "hidden": true
+  },
+  {
+   "id": "wonNoLoss_1",
+   "cat": "legend",
+   "stat": "wonNoLoss",
+   "target": 1,
+   "rarity": "legendary",
+   "name": {
+    "az": "Bir tük də əskik olmadı",
+    "en": "Not a Hair Lost",
+    "tr": "Kılı Bile Kıpırdamadı",
+    "ru": "Ни волоска не потеряно"
+   },
+   "rewards": [
+    "medal",
+    "badge",
+    "title"
+   ],
+   "hidden": true
+  },
+  {
+   "id": "wonAfterRebellion_1",
+   "cat": "legend",
+   "stat": "wonAfterRebellion",
+   "target": 1,
+   "rarity": "platinum",
+   "name": {
+    "az": "Küldən doğulan",
+    "en": "Born from the Ashes",
+    "tr": "Küllerinden Doğan",
+    "ru": "Возрождённый из пепла"
+   },
+   "rewards": [
+    "medal",
+    "badge",
+    "title"
+   ],
+   "hidden": true
+  },
+  {
+   "id": "wonKhaganConquest_1",
+   "cat": "legend",
+   "stat": "wonKhaganConquest",
+   "target": 1,
+   "rarity": "legendary",
+   "name": {
+    "az": "Göy və yer bir oldu",
+    "en": "Heaven and Earth as One",
+    "tr": "Gök ile Yer Bir Oldu",
+    "ru": "Небо и земля едины"
+   },
+   "rewards": [
+    "medal",
+    "badge",
+    "title"
+   ],
+   "hidden": true
+  },
+  {
+   "id": "wonKhaganMassive_1",
+   "cat": "legend",
+   "stat": "wonKhaganMassive",
+   "target": 1,
+   "rarity": "legendary",
+   "name": {
+    "az": "Cahangir",
+    "en": "Jahangir, Seizer of the World",
+    "tr": "Cihangir",
+    "ru": "Джахангир — покоритель мира"
+   },
+   "rewards": [
+    "medal",
+    "badge",
+    "title"
+   ],
+   "hidden": true
+  },
+  {
+   "id": "wonLightning_1",
+   "cat": "legend",
+   "stat": "wonLightning",
+   "target": 1,
+   "rarity": "legendary",
+   "name": {
+    "az": "Gəldim, gördüm, aldım",
+    "en": "I Came, I Saw, I Took",
+    "tr": "Geldim, Gördüm, Aldım",
+    "ru": "Пришёл, увидел, взял"
+   },
+   "rewards": [
+    "medal",
+    "badge",
+    "title"
+   ],
+   "hidden": true
+  },
+  {
+   "id": "wonLastStand_1",
+   "cat": "legend",
+   "stat": "wonLastStand",
+   "target": 1,
+   "rarity": "platinum",
+   "name": {
+    "az": "Son nəfəsə qədər",
+    "en": "To the Last Breath",
+    "tr": "Son Nefese Kadar",
+    "ru": "До последнего вздоха"
+   },
+   "rewards": [
+    "medal",
+    "badge",
+    "title"
+   ],
+   "hidden": true
+  },
+  {
+   "id": "unlocked_100",
+   "cat": "legend",
+   "stat": "unlocked",
+   "target": 100,
+   "rarity": "gold",
+   "name": {
+    "az": "Nailiyyət ovçusu",
+    "en": "Achievement Hunter",
+    "tr": "Başarım Avcısı",
+    "ru": "Охотник за достижениями"
+   },
+   "rewards": [
+    "medal",
+    "badge"
+   ]
+  },
+  {
+   "id": "unlocked_175",
+   "cat": "legend",
+   "stat": "unlocked",
+   "target": 175,
+   "rarity": "platinum",
+   "name": {
+    "az": "Dastan qəhrəmanı",
+    "en": "Hero of the Epic",
+    "tr": "Destan Kahramanı",
+    "ru": "Герой эпоса"
+   },
+   "rewards": [
+    "medal",
+    "badge",
+    "title"
+   ]
+  },
+  {
+   "id": "unlocked_250",
+   "cat": "legend",
+   "stat": "unlocked",
+   "target": 250,
+   "rarity": "legendary",
+   "name": {
+    "az": "Tanrının əbədi seçimi",
+    "en": "Tengri's Eternal Choice",
+    "tr": "Tanrı'nın Ebedî Seçimi",
+    "ru": "Вечный избранник Тенгри"
+   },
+   "rewards": [
+    "medal",
+    "badge",
+    "title"
+   ]
+  }
+ ],
+ "frames": [
+  {
+   "id": "bronze",
+   "rarity": "bronze",
+   "name": {
+    "az": "Tunc çərçivə",
+    "en": "Bronze frame",
+    "tr": "Bronz çerçeve",
+    "ru": "Бронзовая рамка"
+   }
+  },
+  {
+   "id": "silver",
+   "rarity": "silver",
+   "name": {
+    "az": "Gümüş çərçivə",
+    "en": "Silver frame",
+    "tr": "Gümüş çerçeve",
+    "ru": "Серебряная рамка"
+   }
+  },
+  {
+   "id": "gold",
+   "rarity": "gold",
+   "name": {
+    "az": "Qızıl çərçivə",
+    "en": "Gold frame",
+    "tr": "Altın çerçeve",
+    "ru": "Золотая рамка"
+   }
+  },
+  {
+   "id": "platinum",
+   "rarity": "platinum",
+   "name": {
+    "az": "Platin çərçivə",
+    "en": "Platinum frame",
+    "tr": "Platin çerçeve",
+    "ru": "Платиновая рамка"
+   }
+  },
+  {
+   "id": "legendary",
+   "rarity": "legendary",
+   "name": {
+    "az": "Əfsanəvi çərçivə",
+    "en": "Legendary frame",
+    "tr": "Efsanevi çerçeve",
+    "ru": "Легендарная рамка"
+   }
+  }
+ ]
+}
