@@ -46,7 +46,7 @@ export interface Civ {
   conquestLoot?: number;
   /** Gold for capturing a neutral village (default 2) */
   villageReward?: number;
-  /** +2 attack against kings (Tomris — Kirin qisası) */
+  /** +2 attack against kings (Bulqar Krum: 811-də imperator Nikeforu öldürdü) */
   kingHunter?: boolean;
 }
 

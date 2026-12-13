@@ -1069,6 +1069,41 @@
       "defense": 3,
       "move": 2,
       "range": 1
+    },
+    "slavAlly": {
+      "hp": 12,
+      "attack": 2,
+      "defense": 2,
+      "move": 1,
+      "range": 1
+    },
+    "boyarCav": {
+      "hp": 13,
+      "attack": 3,
+      "defense": 3,
+      "move": 2,
+      "range": 1
+    },
+    "avarLancer": {
+      "hp": 14,
+      "attack": 3,
+      "defense": 3,
+      "move": 2,
+      "range": 1
+    },
+    "lithuanianRider": {
+      "hp": 10,
+      "attack": 2,
+      "defense": 1,
+      "move": 3,
+      "range": 1
+    },
+    "samogitian": {
+      "hp": 12,
+      "attack": 3,
+      "defense": 2,
+      "move": 1,
+      "range": 1
     }
   },
   "names": {
@@ -1223,7 +1258,12 @@
     "ulfhednar": "Ulfhednar",
     "tigraxauda": "Tiqraxauda oxçusu",
     "sakaLancer": "Saka nizəli atlısı",
-    "goldenWarrior": "Qızıl döyüşçü"
+    "goldenWarrior": "Qızıl döyüşçü",
+    "slavAlly": "Slavyan müttəfiq piyadası",
+    "boyarCav": "Bolyar ağır atlısı",
+    "avarLancer": "Avar zirehli nizəli atlısı",
+    "lithuanianRider": "Litva yüngül atlısı",
+    "samogitian": "Jemayt piyadası"
   },
   "cost": {
     "warrior": {
@@ -1870,6 +1910,26 @@
     "goldenWarrior": {
       "food": 3,
       "gold": 2
+    },
+    "slavAlly": {
+      "food": 2,
+      "gold": 2
+    },
+    "boyarCav": {
+      "food": 3,
+      "gold": 3
+    },
+    "avarLancer": {
+      "food": 3,
+      "gold": 3
+    },
+    "lithuanianRider": {
+      "food": 3,
+      "gold": 2
+    },
+    "samogitian": {
+      "food": 2,
+      "gold": 2
     }
   },
   "cavalry": [
@@ -1938,7 +1998,10 @@
     "tontigi",
     "desertCamel",
     "sakaLancer",
-    "goldenWarrior"
+    "goldenWarrior",
+    "boyarCav",
+    "avarLancer",
+    "lithuanianRider"
   ],
   "meleeCavalry": [
     "rider",
@@ -1996,7 +2059,10 @@
     "tontigi",
     "desertCamel",
     "sakaLancer",
-    "goldenWarrior"
+    "goldenWarrior",
+    "boyarCav",
+    "avarLancer",
+    "lithuanianRider"
   ],
   "lancers": [
     "lancer",
@@ -2025,7 +2091,9 @@
     "monaspa",
     "klibanophoros",
     "clibanarii",
-    "sakaLancer"
+    "sakaLancer",
+    "boyarCav",
+    "avarLancer"
   ],
   "cargo": {
     "boat": 1,
@@ -2192,7 +2260,12 @@
     "ulfhednar": 2,
     "tigraxauda": 2,
     "sakaLancer": 2,
-    "goldenWarrior": 2
+    "goldenWarrior": 2,
+    "slavAlly": 2,
+    "boyarCav": 2,
+    "avarLancer": 2,
+    "lithuanianRider": 2,
+    "samogitian": 2
   },
   "foot": [
     "warrior",
@@ -2234,7 +2307,9 @@
     "skirit",
     "hippeis",
     "huskarl",
-    "ulfhednar"
+    "ulfhednar",
+    "slavAlly",
+    "samogitian"
   ],
   "archers": [
     "archer",
@@ -2353,7 +2428,11 @@
     "hippeis": "cityDef",
     "ulfhednar": "pierce",
     "tigraxauda": "openField",
-    "goldenWarrior": "openField"
+    "goldenWarrior": "openField",
+    "slavAlly": "forest",
+    "avarLancer": "openField",
+    "lithuanianRider": "openField",
+    "samogitian": "forest"
   },
   "looks": {
     "deli": "kipchak",
@@ -2471,7 +2550,12 @@
     "ulfhednar": "warrior",
     "tigraxauda": "archer",
     "sakaLancer": "kipchak",
-    "goldenWarrior": "boru"
+    "goldenWarrior": "boru",
+    "slavAlly": "warrior",
+    "boyarCav": "boru",
+    "avarLancer": "boru",
+    "lithuanianRider": "kipchak",
+    "samogitian": "warrior"
   },
   "naval": []
 }

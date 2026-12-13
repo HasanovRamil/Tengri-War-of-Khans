@@ -23,7 +23,7 @@ import { CIV_LIST, CIVS } from '../src/game/civs';
 import { DIFFICULTIES, MAP_SIZES, MAP_TYPES, SCORE_LIMITS, WIN_MODES, distinctColors, newGame } from '../src/game/mapgen';
 import { score } from '../src/game/rules';
 import { RULERS, validRuler } from '../src/game/rulers';
-import { FREE_LEVEL1, bestOwnedRuler, buyBlocker, grant, itchExternalId, itchMarketOf, itchPaidEnough, ownsLevel, parseItchExternalId, parseProduct } from '../src/game/store';
+import { FREE_LEVEL1, RENAMED_CIVS, bestOwnedRuler, buyBlocker, grant, itchExternalId, itchMarketOf, itchPaidEnough, ownsLevel, parseItchExternalId, parseProduct } from '../src/game/store';
 import { removeOffer, refundOffer } from '../src/game/diplomacy';
 import { ensureTurnOrder, isBot } from '../src/game/order';
 import { refloatShips, resolveRound, type Frame } from '../src/game/turn';
@@ -187,9 +187,24 @@ const byUsername = new Map<string, User>(); // lower-case username -> user
 
 const USERS_FILE = path.join(DATA_DIR, 'users.json');
 
+/** Seats and players of a state that was merged into another sit with that one (Massagetae → Saka) */
+function renameOldCivs(g: Game) {
+  const fix = (o: { civId: string }) => { const to = RENAMED_CIVS[o.civId]; if (to) o.civId = to as CivId; };
+  g.seats.forEach(fix);
+  g.state?.players.forEach(fix);
+}
+
+/** Ruler levels bought for a merged state belong to the state it joined */
+function renameOwned(u: User) {
+  if (!u.owned) return;
+  const owned = u.owned.map((x) => { const [c, l] = x.split(':'); return RENAMED_CIVS[c] ? `${RENAMED_CIVS[c]}:${l}` : x; });
+  u.owned = [...new Set(owned)];
+}
+
 function load() {
   if (fs.existsSync(USERS_FILE)) {
     for (const u of JSON.parse(fs.readFileSync(USERS_FILE, 'utf8')) as User[]) {
+      renameOwned(u);
       users.set(u.id, u);
       byToken.set(u.token, u);
       if (u.email) byEmail.set(u.email, u);
@@ -199,6 +214,7 @@ function load() {
   for (const f of fs.readdirSync(path.join(DATA_DIR, 'games'))) {
     if (!f.endsWith('.json')) continue;
     const g = JSON.parse(fs.readFileSync(path.join(DATA_DIR, 'games', f), 'utf8')) as Game;
+    renameOldCivs(g);
     // older games: rivals with look-alike colours get clearly different ones, stranded ships go back to sea
     if (g.state) {
       distinctColors(g.state.players);
@@ -1620,6 +1636,7 @@ const gamesOf = (id: string) => {
     if (found.has(gameId)) continue;
     try {
       const g = JSON.parse(fs.readFileSync(path.join(DATA_DIR, 'games', file), 'utf8')) as Game;
+      renameOldCivs(g);
       if (g.seats.some((seat) => seat.userId === id)) found.set(g.id, g);
     } catch { /* a partially removed file is ignored */ }
   }
@@ -1949,6 +1966,7 @@ function getGame(id: string): Game | undefined {
     if (!fs.existsSync(file)) return undefined;
     try {
       g = JSON.parse(fs.readFileSync(file, 'utf8')) as Game;
+      renameOldCivs(g);
       if (g.state) {
         distinctColors(g.state.players);
         refloatShips(g.state);

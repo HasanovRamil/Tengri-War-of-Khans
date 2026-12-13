@@ -39,7 +39,6 @@ static var _soldier_art := {}
 const SOLDIER_ART_FOLDER := {
 	"ottoman": "ottoman", "europeanHuns": "european_huns",
 	"afshar": "afshar", "timurid": "timurid", "safavid": "safavid",
-	"massagetae": "massagetae",
 	"greatHuns": "great_huns", "sparta": "sparta", "mongols": "mongols",
 	"vikings": "vikings", "mughal": "mughal",
 	"seljuk": "seljuk", "gokturk": "gokturk",

@@ -636,24 +636,99 @@
       }
     }
   },
-  "massagetae": {
-    "id": "massagetae",
+  "bulgar": {
+    "id": "bulgar",
     "group": "turk",
-    "name": "Massagetlər",
-    "short": "Massaget",
+    "name": "Tuna Bulqar Xanlığı",
+    "short": "Bulqarlar",
     "color": "#a04000",
-    "king": "Tomris",
-    "title": "Kraliça",
-    "startTech": "sakaHorse",
-    "style": "defense",
+    "king": "Krum",
+    "title": "Xan",
+    "startTech": "horsemanship",
+    "style": "military",
     "uniqueTechs": {
-      "horsemanship": "sakaHorse",
-      "armor": "goldenArmor"
+      "walls": "hillForts",
+      "armor": "decimalArmy"
     },
     "units": {
       "rider": {
         "hp": 11,
         "attack": 3
+      },
+      "ship": {
+        "hp": 8
+      }
+    },
+    "shipName": "Tuna qayığı",
+    "strengths": [
+      "Atlılar güclü (can 11, hücum 3)",
+      "Krumun zərbəsi: hökmdarlara qarşı +2 hücum",
+      "Kəndlərdən +3 qızıl"
+    ],
+    "weakness": "Zəif donanma",
+    "kingHunter": true,
+    "villageReward": 3,
+    "cityNames": [
+      "Pliska",
+      "Preslav",
+      "Madara",
+      "Drastar",
+      "Varna",
+      "Serdika",
+      "Develt",
+      "Mesembriya"
+    ],
+    "levels": [
+      {
+        "level": 1,
+        "title": "Tunaya gəliş",
+        "hero": "Asparux",
+        "text": "Bizansı Onqalda yendi, 681-də dövləti qurdu"
+      },
+      {
+        "level": 2,
+        "title": "Bizansın Sezarı",
+        "hero": "Tervel",
+        "text": "718-də ərəblərin Konstantinopol mühasirəsini qırdı"
+      },
+      {
+        "level": 3,
+        "title": "Pliska qələbəsi",
+        "hero": "Krum",
+        "text": "811-də imperator Nikeforun ordusunu məhv etdi"
+      }
+    ],
+    "army": [
+      "steppeArcher",
+      "slavAlly",
+      "boyarCav"
+    ],
+    "unitNames": {
+      "steppeArcher": {
+        "az": "Bulqar atlı oxçusu",
+        "en": "Bulgar horse archer",
+        "ru": "Булгарский конный лучник",
+        "tr": "Bulgar atlı okçusu"
+      }
+    }
+  },
+  "avar": {
+    "id": "avar",
+    "group": "turk",
+    "name": "Avar Xaqanlığı",
+    "short": "Avarlar",
+    "color": "#5f7d3b",
+    "king": "Bayan",
+    "title": "Xaqan",
+    "startTech": "horsemanship",
+    "style": "maneuver",
+    "uniqueTechs": {
+      "siege": "siegeEngineers",
+      "roads": "nomadMarch"
+    },
+    "units": {
+      "lancer": {
+        "hp": 13
       },
       "horseArcher": {
         "attack": 3
@@ -661,55 +736,59 @@
       "ship": {
         "hp": 7,
         "attack": 1
-      },
-      "catapult": {
-        "attack": 3
       }
     },
-    "shipName": "Araz qayığı",
+    "shipName": "Monoksil",
     "strengths": [
-      "Saka atlı oxçusu dərhal açıq, atlılar güclü (hücum 3)",
-      "Kirin qisası: hökmdarlara qarşı +2 hücum",
-      "Kəndlərdən +4 qızıl"
+      "Üzəngi: nizəli atlılar dözümlü (can 13)",
+      "Atlı oxçular güclü (hücum 3)",
+      "Mühasirə mühəndisləri: mancanaq +2 hücum"
     ],
-    "weakness": "Zəif donanma və mühasirə",
-    "kingHunter": true,
-    "villageReward": 4,
+    "weakness": "Zəif donanma",
+    "villageReward": 3,
     "cityNames": [
-      "Yaksart",
-      "Aral",
-      "Oks",
-      "Kanqa",
-      "Çaç",
-      "Uzboy",
-      "Saka",
-      "Tamqa"
+      "Hrinq",
+      "Mursa",
+      "Sopiane",
+      "Savariya",
+      "Skarbantiya",
+      "Arrabona",
+      "Brigetio",
+      "Kibala"
     ],
     "levels": [
       {
         "level": 1,
-        "title": "Çöl kraliçası",
-        "hero": "Tomris",
-        "text": "Atlı oxçu ordusu, sürətli basqınlar"
+        "title": "Qərbə köç",
+        "hero": "Kandik",
+        "text": "Avarları qərbə apardı, Bizansla ilk ittifaq"
       },
       {
         "level": 2,
-        "title": "Spargapisin qisası",
-        "hero": "Tomris",
-        "text": "Hökmdarlara və sərkərdələrə qarşı daha güclü"
+        "title": "Pannoniya xaqanı",
+        "hero": "Bayan I",
+        "text": "568-də Pannoniyanı tutdu, Sirmiumu aldı"
       },
       {
         "level": 3,
-        "title": "Qalib hökmdar",
-        "hero": "Tomris",
-        "text": "Kirin ordusuna qarşı qələbə, dövlətin zirvəsi"
+        "title": "Balkan yürüşləri",
+        "hero": "Bayan II",
+        "text": "Avar və slavyan ordusu ilə Balkanlara yürüş"
       }
     ],
     "army": [
-      "sakaArcher",
-      "sagaris",
-      "sakaArmored"
-    ]
+      "steppeArcher",
+      "slavAlly",
+      "avarLancer"
+    ],
+    "unitNames": {
+      "steppeArcher": {
+        "az": "Avar atlı oxçusu",
+        "en": "Avar horse archer",
+        "ru": "Аварский конный лучник",
+        "tr": "Avar atlı okçusu"
+      }
+    }
   },
   "saka": {
     "id": "saka",
@@ -763,9 +842,9 @@
       },
       {
         "level": 2,
-        "title": "Madiy",
-        "hero": "Madiy",
-        "text": "Midiyaya yürüş, Ön Asiyada 28 il"
+        "title": "Kirin qalibi",
+        "hero": "Tomris",
+        "text": "Massagetlərin kraliçası, e.ə. 530-da Kiri məğlub etdi"
       },
       {
         "level": 3,
@@ -2574,6 +2653,81 @@
       "wingedHussar",
       "pancerni"
     ]
+  },
+  "lithuania": {
+    "id": "lithuania",
+    "group": "world",
+    "name": "Litva Böyük Knyazlığı",
+    "short": "Litva",
+    "color": "#7b1f3a",
+    "king": "Vitovt",
+    "title": "Böyük knyaz",
+    "startTech": "horsemanship",
+    "style": "maneuver",
+    "uniqueTechs": {
+      "walls": "hillForts"
+    },
+    "units": {
+      "rider": {
+        "move": 3
+      },
+      "warrior": {
+        "hp": 11
+      },
+      "ship": {
+        "hp": 8
+      }
+    },
+    "shipName": "Neman qayığı",
+    "strengths": [
+      "Yüngül atlılar sürətli (hərəkət 3)",
+      "Təpə qalaları: divar və şəhərlər +1 müdafiə",
+      "Döyüşçülər dözümlü (can 11)"
+    ],
+    "weakness": "Zəif donanma",
+    "cityNames": [
+      "Vilnüs",
+      "Trakay",
+      "Kernave",
+      "Kaunas",
+      "Qrodno",
+      "Novoqrudok",
+      "Lida",
+      "Merkine"
+    ],
+    "levels": [
+      {
+        "level": 1,
+        "title": "Litva kralı",
+        "hero": "Mindauqas",
+        "text": "Torpaqları birləşdirdi, 1253-də tac qoydu"
+      },
+      {
+        "level": 2,
+        "title": "Vilnüs paytaxt",
+        "hero": "Gediminas",
+        "text": "Vilnüsü paytaxt etdi, dövləti şərqə genişləndirdi"
+      },
+      {
+        "level": 3,
+        "title": "Qrünvald",
+        "hero": "Vitovt",
+        "text": "1410-da Tevton ordeninə qalib, Lipka tatarları ordusunda"
+      }
+    ],
+    "army": [
+      "lithuanianRider",
+      "samogitian",
+      "steppeArcher"
+    ],
+    "unitNames": {
+      "steppeArcher": {
+        "az": "Lipka tatar atlı oxçusu",
+        "en": "Lipka Tatar horse archer",
+        "ru": "Конный лучник липков",
+        "tr": "Lipka Tatar atlı okçusu"
+      }
+    }
   },
   "hungary": {
     "id": "hungary",
