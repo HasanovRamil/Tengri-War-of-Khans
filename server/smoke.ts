@@ -315,6 +315,7 @@ try {
     await expectFail('offline: two people', () => call('POST', '/api/achievements/offline', a.token, { record: { ...record, opts: { ...opts, players: opts.players.map((p) => ({ ...p, isAI: false })) } } }), 'one person only');
     await expectFail('offline: 30-round mode', () => call('POST', '/api/achievements/offline', a.token, { record: { ...record, opts: { ...opts, winMode: 'rounds' } } }), 'bad win mode');
     await expectFail('offline: no record', () => call('POST', '/api/achievements/offline', a.token, {}), 'bad record');
+    const statsBefore = (await call('GET', '/api/me', a.token)).stats;
     const sent = await call('POST', '/api/achievements/offline', a.token, { record });
     if (!sent.queued && !sent.duplicate) throw new Error('offline game not taken: ' + JSON.stringify(sent));
     let mine = await call('GET', '/api/achievements', a.token);
@@ -323,6 +324,8 @@ try {
     const again = await call('POST', '/api/achievements/offline', a.token, { record });
     if (!again.duplicate) throw new Error('the same offline game was taken twice');
     const playedOnce = mine.progress.played;
+    const statsAfter = (await call('GET', '/api/me', a.token)).stats;
+    if (statsAfter.played !== statsBefore.played + 1) throw new Error(`profile did not count the offline game: ${JSON.stringify(statsBefore)} -> ${JSON.stringify(statsAfter)}`);
     // the server's own count of this game: the replay ends the same way as the game played here
     if (mine.queued !== 0) throw new Error('queue not emptied');
     console.log('ok: offline game replayed and credited once,', Object.keys(mine.unlocked).length, 'achievements');
@@ -335,6 +338,8 @@ try {
     const later = await call('GET', '/api/achievements', a.token);
     for (const [id, at] of Object.entries(mine.unlocked)) if (later.unlocked[id] !== at) throw new Error(`unlock ${id} lost or changed after a restart`);
     if (later.progress.played !== playedOnce) throw new Error('played count changed after a restart');
+    const statsLater = (await call('GET', '/api/me', a.token)).stats;
+    if (statsLater.played !== statsAfter.played || statsLater.won !== statsAfter.won || statsLater.playing !== statsAfter.playing) throw new Error(`profile numbers changed after a restart: ${JSON.stringify(statsAfter)} -> ${JSON.stringify(statsLater)}`);
     if (!(await call('POST', '/api/achievements/offline', a.token, { record })).duplicate) throw new Error('offline game taken again after a restart');
     const shown = await call('POST', '/api/achievements/profile', a.token, { frame: 'bronze' });
     if (shown.profile.frame !== 'bronze') throw new Error('earned frame not set');

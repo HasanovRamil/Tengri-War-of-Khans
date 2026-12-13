@@ -234,3 +234,33 @@ export async function replayRecord(rec: OfflineRecord, pid: string): Promise<{ s
 export function offlineSummary(r: { state: GameState; tracker: Tracker; finished: boolean }, pid: string): GameSummary {
   return gameSummary(r.tracker, r.state, pid, { online: false, humans: 1, finished: r.finished });
 }
+
+/**
+ * The profile's numbers. Online games are counted from the games themselves (all of them, also the ones no longer in
+ * memory); offline games from what the server credited after replaying them (played and won minus their online part).
+ */
+export function profileStats(
+  mine: { status: string; seats: { userId: string }[]; state?: { winner?: string | null; winners?: string[] } | null }[],
+  userId: string,
+  a: AccountAch | undefined,
+): { played: number; won: number; playing: number } {
+  let played = 0;
+  let won = 0;
+  let playing = 0;
+  for (const g of mine) {
+    const i = g.seats.findIndex((s) => s.userId === userId);
+    if (i < 0) continue;
+    if (g.status === 'playing') playing++;
+    if (g.status !== 'over' || !g.state) continue;
+    played++;
+    const pid = `p${i}`;
+    if (g.state.winner === pid || g.state.winners?.includes(pid)) won++;
+  }
+  const num = (k: string): number => {
+    const v = a?.progress[k];
+    return typeof v === 'number' && Number.isFinite(v) ? v : 0;
+  };
+  played += Math.max(0, num('played') - num('onlinePlayed'));
+  won += Math.max(0, num('won') - num('onlineWon'));
+  return { played, won, playing };
+}

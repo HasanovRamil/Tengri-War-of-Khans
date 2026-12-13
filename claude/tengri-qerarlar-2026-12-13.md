@@ -13,3 +13,9 @@
 - Godot: `Awards` autoload (`godot/scripts/awards.gd`) serverdən oxuyur, oflayn oyunları göndərir (göndərilməyənlər `user://achievements-outbox.json`-da gözləyir), yeni açılanlar üçün yuxarıdan sürüşən bildiriş göstərir. Səhifə: `scenes/achievements.tscn` + `scripts/achievements_screen.gd` (cəmi və faiz, nadirliklər, son açılanlar, görünüş seçimi, 15 bölmə və zolaqları, axtarış, filtr, kartlar). Profildə "Nailiyyətlər" bölməsi. Rəng: qara obsidian fon, antik qızıl #D4AF37.
 - Testlər: `scripts/achievements-test.ts` (CI-a əlavə olundu), `server/smoke.ts` (oflayn oyun, təkrar sayılmama, server yenidən başlayanda saxlanma), `godot/tests/run_tests.gd`, `godot/tests/achievement_shots.tscn` (telefon və geniş ekran, 4 dil).
 - Deploy: server dəyişikliyi yalnız deploy-dan sonra işləyir: `ssh ocaq-vps "cd ~/tengri-rise-of-khans && bash server/deploy.sh"`.
+
+## Profil rəqəmləri (Bitən oyun, Qələbə, Davam edən)
+- Səhv: `/api/me` yalnız serverin yaddaşındakı oyunları sayırdı. Bitən online oyun bitəndən 10 dəqiqə sonra yaddaşdan çıxır, 2 saat hərəkətsiz qalan oyun da. Ona görə rəqəmlər demək olar həmişə 0 idi.
+- Düzəliş: `profileStats` (server/achievements.ts) diskdəki bütün online oyunları sayır, üstünə server yoxladığı oflayn oyunları əlavə edir (nailiyyət hesabından: played − onlinePlayed, won − onlineWon).
+- Köhnə oflayn oyunlar serverə heç göndərilməyib, onlar sayıla bilməz. Yeni tətbiqlə oynanan oflayn oyunlar sayılır.
+- Yalnız server dəyişir: deploy-dan sonra işləyir, yeni APK lazım deyil.
