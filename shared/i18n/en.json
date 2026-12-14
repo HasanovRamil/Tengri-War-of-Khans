@@ -621,6 +621,7 @@
     "{c} böyüdü: səviyyə {n}": "{c} grew: level {n}",
     "{p}: basqın": "{p}: a raid",
     "{p} hökmdarını itirdi!": "{p} lost their ruler!",
+    "Hökmdarın həlak oldu! Qayıdanadək gəlir yoxdur, amma ordun əmrinə tabedir.": "Your ruler has fallen! No income until they return, but your army still obeys you.",
     "{p} müharibə elan etdi": "{p} declared war",
     "{p}: təklif göndərildi": "{p}: offer sent",
     "Razılaşma: {t}": "Deal: {t}",
@@ -1278,7 +1279,7 @@
         "Timur",
         "Timurid ship",
         "Master of sieges: catapult attack 5",
-        "War elephants (health 18)",
+        "War elephants (health 16)",
         "+5 gold for every conquered city",
         "Ordinary cavalry",
         "Ulugh Beg",
@@ -1677,7 +1678,7 @@
         "Sultan",
         "Mahmud of Ghazni",
         "River ship",
-        "War elephants (health 20)",
+        "War elephants (health 18)",
         "Ghulam guard: elite riders",
         "+3 gold for each city taken (Indian campaigns)",
         "Weak navy",
@@ -2217,7 +2218,7 @@
         "King",
         "Leonidas I",
         "Trireme",
-        "Spartan hoplite: the toughest infantry (health 14, defence 4)",
+        "Spartan hoplite: the toughest infantry (health 13, defence 4)",
         "Agoge training: strong spearmen (health 11, defence 3)",
         "Infantry defence 3",
         "Weak navy, siege and cavalry",
@@ -2295,7 +2296,7 @@
       ],
       "market": [
         "Market",
-        "Market: build a market (trade 3→1, caravan gold between markets joined by road), every city +1 gold"
+        "Market: build a market (trade 3→1, caravan gold between markets joined by road), every city with a market +1 gold"
       ],
       "embassy": [
         "Embassy",

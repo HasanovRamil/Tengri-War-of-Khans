@@ -60,7 +60,7 @@
       "unlocksBuildings": [
         "market"
       ],
-      "text": "Bazar tikmək olar (resurs mübadiləsi 3→1, yolla bağlı bazarlar arasında karvan qızılı), hər şəhər +1 qızıl"
+      "text": "Bazar tikmək olar (resurs mübadiləsi 3→1, yolla bağlı bazarlar arasında karvan qızılı), bazarı olan şəhər +1 qızıl"
     },
     {
       "id": "trade",

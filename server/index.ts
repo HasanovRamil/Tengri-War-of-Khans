@@ -521,7 +521,7 @@ function startGame(g: Game) {
 /** Humans who still have to send orders this round */
 function waitingFor(g: Game): string[] {
   const s = g.state!;
-  return s.players.filter((p) => !isBot(p) && p.alive && p.rebellion === 0 && !(p.id in g.orders)).map((p) => p.id);
+  return s.players.filter((p) => !isBot(p) && p.alive && !(p.id in g.orders)).map((p) => p.id);
 }
 
 /** A player counts as gone after this many silent rounds, or this long without a connection while the round waits for them */
@@ -625,7 +625,7 @@ function resolve(g: Game) {
   // count silent rounds: after a few the others may hand the seat to the computer
   g.seats.forEach((seat, i) => {
     const p = s.players[i];
-    if (!p || !p.alive || isBot(p) || p.rebellion > 0) return;
+    if (!p || !p.alive || isBot(p)) return;
     seat.missed = p.id in g.orders ? 0 : (seat.missed ?? 0) + 1;
   });
   const frames: Frame[] = [{ state: s, events: 0 }];
@@ -648,7 +648,7 @@ function resolve(g: Game) {
   else creditOnlinePartial(g);
   if (closeAbandoned(g)) return;
   ping(g);
-  // every human is in rebellion (or gone): nobody can send orders, keep the game moving
+  // every human is gone: nobody can send orders, keep the game moving
   if (g.status === 'playing' && waitingFor(g).length === 0) setTimeout(() => maybeResolve(g), 1500);
 }
 

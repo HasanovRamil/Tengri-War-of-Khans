@@ -14,6 +14,8 @@ export interface CivLevel {
   title: string;
   hero: string;
   text: string;
+  /** This ruler's own start tech (Krum: Törə, Asparux: Atçılıq); none = the state's startTech */
+  startTech?: string;
 }
 
 /** Hərbi, iqtisadi, müdafiə, manevr, dəniz */

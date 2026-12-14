@@ -621,6 +621,7 @@
     "{c} böyüdü: səviyyə {n}": "{c} büyüdü: seviye {n}",
     "{p}: basqın": "{p}: baskın",
     "{p} hökmdarını itirdi!": "{p} hükümdarını kaybetti!",
+    "Hökmdarın həlak oldu! Qayıdanadək gəlir yoxdur, amma ordun əmrinə tabedir.": "Hükümdarın öldü! Geri dönene kadar gelir yok, ama ordun hâlâ emrinde.",
     "{p} müharibə elan etdi": "{p} savaş ilan etti",
     "{p}: təklif göndərildi": "{p}: teklif gönderildi",
     "Razılaşma: {t}": "Anlaşma: {t}",
@@ -1278,7 +1279,7 @@
         "Emir Timur",
         "Timurlu gemisi",
         "Kuşatma ustası: mancınık saldırı 5",
-        "Savaş filleri (can 18)",
+        "Savaş filleri (can 16)",
         "Fethedilen şehirden +5 altın",
         "Atlılar sıradan",
         "Uluğ Bey",
@@ -1677,7 +1678,7 @@
         "Sultan",
         "Gazneli Mahmud",
         "Nehir gemisi",
-        "Savaş filleri (can 20)",
+        "Savaş filleri (can 18)",
         "Gulam muhafızları: seçkin atlı",
         "Alınan her şehir +3 altın (Hint seferleri)",
         "Zayıf donanma",
@@ -2217,7 +2218,7 @@
         "Kral",
         "I. Leonidas",
         "Trireme",
-        "Spartalı hoplit: en dayanıklı piyade (can 14, savunma 4)",
+        "Spartalı hoplit: en dayanıklı piyade (can 13, savunma 4)",
         "Agoge eğitimi: güçlü mızrakçılar (can 11, savunma 3)",
         "Piyade savunması 3",
         "Zayıf donanma, kuşatma ve süvari",
@@ -2295,7 +2296,7 @@
       ],
       "market": [
         "Pazar",
-        "Pazar kurulabilir (takas 3→1, yolla bağlı pazarlar arasında kervan altını), her şehir +1 altın"
+        "Pazar kurulabilir (takas 3→1, yolla bağlı pazarlar arasında kervan altını), pazarı olan şehir +1 altın"
       ],
       "embassy": [
         "Elçilik",

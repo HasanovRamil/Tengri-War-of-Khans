@@ -57,13 +57,15 @@
         "level": 1,
         "title": "Avropaya gəliş",
         "hero": "Uldin",
-        "text": "Hunları Dunay sərhədinə gətirdi"
+        "text": "Hunları Dunay sərhədinə gətirdi",
+        "startTech": "archery"
       },
       {
         "level": 2,
         "title": "Rua dövrü",
         "hero": "Rua",
-        "text": "Roma və Bizansdan xərac aldı"
+        "text": "Roma və Bizansdan xərac aldı",
+        "startTech": "tore"
       },
       {
         "level": 3,
@@ -166,9 +168,6 @@
       "gunpowder": "shahiCannon"
     },
     "units": {
-      "rider": {
-        "hp": 11
-      },
       "ship": {
         "hp": 14,
         "attack": 3
@@ -359,10 +358,6 @@
       "armor": "orkhonOath"
     },
     "units": {
-      "rider": {
-        "hp": 11,
-        "defense": 2
-      },
       "spearman": {
         "attack": 2,
         "hp": 12
@@ -433,9 +428,6 @@
       "horseArcher": {
         "hp": 10,
         "attack": 3
-      },
-      "archer": {
-        "defense": 2
       },
       "ship": {
         "hp": 9
@@ -512,7 +504,7 @@
     "shipName": "Teymuri gəmisi",
     "strengths": [
       "Mühasirə ustası: mancanaq hücum 5",
-      "Döyüş filləri (can 18)",
+      "Döyüş filləri (can 16)",
       "Fəth olunan şəhərdən +5 qızıl"
     ],
     "weakness": "Atlılar adi səviyyədə",
@@ -683,13 +675,15 @@
         "level": 1,
         "title": "Tunaya gəliş",
         "hero": "Asparux",
-        "text": "Bizansı Onqalda yendi, 681-də dövləti qurdu"
+        "text": "Bizansı Onqalda yendi, 681-də dövləti qurdu",
+        "startTech": "farming"
       },
       {
         "level": 2,
         "title": "Bizansın Sezarı",
         "hero": "Tervel",
-        "text": "718-də ərəblərin Konstantinopol mühasirəsini qırdı"
+        "text": "718-də ərəblərin Konstantinopol mühasirəsini qırdı",
+        "startTech": "tore"
       },
       {
         "level": 3,
@@ -761,13 +755,15 @@
         "level": 1,
         "title": "Qərbə köç",
         "hero": "Kandik",
-        "text": "Avarları qərbə apardı, Bizansla ilk ittifaq"
+        "text": "Avarları qərbə apardı, Bizansla ilk ittifaq",
+        "startTech": "tore"
       },
       {
         "level": 2,
         "title": "Pannoniya xaqanı",
         "hero": "Bayan I",
-        "text": "568-də Pannoniyanı tutdu, Sirmiumu aldı"
+        "text": "568-də Pannoniyanı tutdu, Sirmiumu aldı",
+        "startTech": "archery"
       },
       {
         "level": 3,
@@ -1023,9 +1019,6 @@
       "legionary": {
         "attack": 3
       },
-      "catapult": {
-        "hp": 9
-      },
       "ship": {
         "hp": 12
       },
@@ -1234,9 +1227,6 @@
       "rider": {
         "move": 3,
         "hp": 9
-      },
-      "archer": {
-        "defense": 2
       }
     },
     "shipName": "Qrab gəmisi",
@@ -1788,7 +1778,8 @@
         "level": 1,
         "title": "Elmlər sarayı",
         "hero": "Sultan Yaqub",
-        "text": "Təbriz sarayı, iqtisadiyyat"
+        "text": "Təbriz sarayı, iqtisadiyyat",
+        "startTech": "writing"
       },
       {
         "level": 2,
@@ -1850,7 +1841,8 @@
         "level": 1,
         "title": "İsgəndər bəy",
         "hero": "İsgəndər bəy",
-        "text": "Qafqaz yürüşləri"
+        "text": "Qafqaz yürüşləri",
+        "startTech": "mountaineering"
       },
       {
         "level": 2,
@@ -1923,7 +1915,8 @@
         "level": 1,
         "title": "Şahrux şah",
         "hero": "Şahrux şah",
-        "text": "Xorasan, müdafiə"
+        "text": "Xorasan, müdafiə",
+        "startTech": "mining"
       },
       {
         "level": 2,
@@ -1960,12 +1953,12 @@
     },
     "units": {
       "elephant": {
-        "hp": 20
+        "hp": 18
       }
     },
     "shipName": "Çay gəmisi",
     "strengths": [
-      "Döyüş filləri (can 20)",
+      "Döyüş filləri (can 18)",
       "Qulam mühafizəsi: elit atlı",
       "Şəhər alanda +3 qızıl (Hind yürüşləri)"
     ],
@@ -1992,7 +1985,8 @@
         "level": 2,
         "title": "Səbüktəkin",
         "hero": "Səbüktəkin",
-        "text": "Qəznə əmirliyi, qulam ordusu"
+        "text": "Qəznə əmirliyi, qulam ordusu",
+        "startTech": "mountaineering"
       },
       {
         "level": 3,
@@ -2186,13 +2180,15 @@
         "level": 1,
         "title": "Satuq Buğra xan",
         "hero": "Satuq Buğra xan",
-        "text": "Kaşğar, ilk türk müsəlman xanı"
+        "text": "Kaşğar, ilk türk müsəlman xanı",
+        "startTech": "tore"
       },
       {
         "level": 2,
         "title": "Tamğac Buğra xan",
         "hero": "Tamğac Buğra xan",
-        "text": "Səmərqənd mədrəsələri"
+        "text": "Səmərqənd mədrəsələri",
+        "startTech": "writing"
       },
       {
         "level": 3,
@@ -2263,7 +2259,8 @@
         "level": 1,
         "title": "Atsız",
         "hero": "Atsız",
-        "text": "Xarəzmin müstəqilliyi"
+        "text": "Xarəzmin müstəqilliyi",
+        "startTech": "tore"
       },
       {
         "level": 2,
@@ -2340,13 +2337,15 @@
         "level": 1,
         "title": "Qutuz",
         "hero": "Qutuz",
-        "text": "Eyn Calut: monqollar dayandırıldı"
+        "text": "Eyn Calut: monqollar dayandırıldı",
+        "startTech": "archery"
       },
       {
         "level": 2,
         "title": "Qalavun",
         "hero": "Qalavun",
-        "text": "Qalavun xəstəxanası, sülalə"
+        "text": "Qalavun xəstəxanası, sülalə",
+        "startTech": "writing"
       },
       {
         "level": 3,
@@ -2411,7 +2410,8 @@
         "level": 1,
         "title": "Mihirakula",
         "hero": "Mihirakula",
-        "text": "Pəncabdan Kəşmirə qədər"
+        "text": "Pəncabdan Kəşmirə qədər",
+        "startTech": "mountaineering"
       },
       {
         "level": 2,
@@ -2457,9 +2457,6 @@
     "units": {
       "spearman": {
         "hp": 12
-      },
-      "archer": {
-        "defense": 2
       }
     },
     "shipName": "Xəzər gəmisi",
@@ -3078,9 +3075,6 @@
       "armor": "decimalArmy"
     },
     "units": {
-      "catapult": {
-        "hp": 10
-      },
       "warrior": {
         "attack": 3
       }
@@ -3864,7 +3858,7 @@
     },
     "shipName": "Trirem",
     "strengths": [
-      "Spartalı Hoplit: ən dözümlü piyada (can 14, müdafiə 4)",
+      "Spartalı Hoplit: ən dözümlü piyada (can 13, müdafiə 4)",
       "Aqoq təlimi: nizəçilər güclü (can 11, müdafiə 3)",
       "Piyada müdafiəsi 3"
     ],

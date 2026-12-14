@@ -935,7 +935,7 @@ const withBarracks = (s: GameState, city: City, level = 3) => {
   check(planAI(eliminated, 'p1').length === 0, 'eliminated AI returns before planning');
   const rebelling = newGame({ seed: 7, size: 14, players: [{ civId: 'ottoman', isAI: true }, { civId: 'rome', isAI: true }] });
   rebelling.players[1].rebellion = 2;
-  check(planAI(rebelling, 'p1').length === 0, 'rebelling AI returns before planning');
+  check(planAI(rebelling, 'p1').length > 0, 'a ruler\'s death does not stop the computer: it still commands its army');
 }
 
 
@@ -1040,7 +1040,7 @@ const withBarracks = (s: GameState, city: City, level = 3) => {
     const popBefore = g2.cities[cap.id].pop + g2.cities[cap.id].level * 100;
     g2 = round(g2, { [p2.id]: [{ kind: 'upgrade', x: w.x, y: w.y }] });
     check(navyCap(g2, p2.id) === 3, 'Tərsanə: 3 ship places');
-    check(g2.cities[cap.id].pop + g2.cities[cap.id].level * 100 === popBefore, 'raising a port does not grow the city');
+    check(g2.cities[cap.id].pop + g2.cities[cap.id].level * 100 > popBefore, 'raising a port grows the city like any other building');
     const lv = tileAt(g2, w.x, w.y)!.building!;
     lv.level = 2;
     const g2gold = playerIncome(g2, g2.players[0]).gold;
@@ -1495,7 +1495,7 @@ const withBarracks = (s: GameState, city: City, level = 3) => {
   for (const t of g.tiles) { t.terrain = 'field'; t.cityId = undefined; t.owner = undefined; t.building = undefined; }
   const place = (type: any, owner: string, x: number, y: number) => {
     const id = `t${x}_${y}`;
-    g.units[id] = { id, type, owner, x, y, hp: type === 'elephant' ? 18 : type === 'lancer' ? 12 : 10, moved: false, attacked: false } as any;
+    g.units[id] = { id, type, owner, x, y, hp: type === 'elephant' ? 16 : type === 'lancer' ? 12 : 10, moved: false, attacked: false } as any;
     return g.units[id];
   };
   for (const k of Object.values(g.units)) if (k.type === 'king') { k.x = 0; k.y = k.owner === 'p1' ? 0 : 13; }
@@ -1512,7 +1512,7 @@ const withBarracks = (s: GameState, city: City, level = 3) => {
   const lancer = place('lancer', r.id, 7, 6);
   const withPlus = previewCombat(g, lancer, ele);
   const civ = r.civId;
-  check(withPlus.damage > 0 && withPlus.damage < 18, `Nizəli atlı vs fil: hurts but no one-hit kill (${withPlus.damage})`);
+  check(withPlus.damage > 0 && withPlus.damage < 16, `Nizəli atlı vs fil: hurts but no one-hit kill (${withPlus.damage})`);
   void civ;
 }
 
@@ -1527,7 +1527,7 @@ const withBarracks = (s: GameState, city: City, level = 3) => {
   check(unitStats(g, { type: 'spearman', owner: k.id }).defense === 3 && unitCost(k, 'spearman').stone === 1, 'Orxon andı is armour (says so): +1 defence, +1 stone');
   const r = newGame({ seed: 44, size: 14, players: [{ civId: 'mughal', isAI: false }, { civId: 'rome', isAI: false }] });
   r.players[0].techs.push('barding', 'stirrup');
-  check(unitStats(r, { type: 'elephant', owner: r.players[0].id }).hp === 18 + 0, 'elephant: no barding (+3 health is for horses)');
+  check(unitStats(r, { type: 'elephant', owner: r.players[0].id }).hp === 16 + 0, 'elephant: no barding (+3 health is for horses)');
   check(unitStats(r, { type: 'lancer', owner: r.players[1].id }).attack === 3, 'Roma: the -1 for riders does not hit the lancer');
 }
 
@@ -1621,7 +1621,7 @@ const withBarracks = (s: GameState, city: City, level = 3) => {
   const without = previewCombat(t, axe, def);
   check(withPierce.damage > without.damage, 'Saqaris baltaçısı: the enemy it strikes has −1 defence');
   const camel = { id: 'c1', type: 'fireCamel', owner: ti.id, x: 6, y: 6, hp: 8, moved: false, attacked: false } as any;
-  const eleph = { id: 'e1', type: 'elephant', owner: m.id, x: 7, y: 6, hp: 18, moved: false, attacked: false } as any;
+  const eleph = { id: 'e1', type: 'elephant', owner: m.id, x: 7, y: 6, hp: 16, moved: false, attacked: false } as any;
   t.units.c1 = camel; t.units.e1 = eleph;
   const hot = previewCombat(t, camel, eleph);
   camel.type = 'rider'; camel.hp = 10;
@@ -1919,6 +1919,76 @@ const withBarracks = (s: GameState, city: City, level = 3) => {
   const sailed = round(w, { [o.id]: sail });
   check(planPreview(w, o.id, sail).failed.length === 0, 'embark then sail: works in the plan');
   check(sailed.units[boat.id]?.x === c.x + 2 && !!sailed.units[boat.id]?.cargo?.some((u) => u.id === rider.id), 'embark then sail: the ship sails with the soldier aboard');
+}
+
+// --- a ruler's death stops income, not the army: the player still moves, fights and spends what is left ---
+{
+  const g = fresh();
+  const [a, b] = g.players;
+  setRelation(g, a.id, b.id, 'war');
+  for (const id of Object.keys(g.units)) delete g.units[id];
+  const c = freeLand(g, 6, 6);
+  for (const t of g.tiles) if (Math.max(Math.abs(t.x - c.x), Math.abs(t.y - c.y)) <= 3) { t.terrain = 'field'; t.cityId = undefined; t.building = undefined; t.resource = undefined; t.owner = undefined; }
+  const walker = spawnUnit(g, a, 'warrior', c.x, c.y);
+  const striker = spawnUnit(g, a, 'warrior', c.x, c.y + 2);
+  const foe = spawnUnit(g, b, 'warrior', c.x + 1, c.y + 2);
+  for (const u of [walker, striker, foe]) u.fresh = false;
+  a.rebellion = 2;
+  const gold = a.resources.gold;
+  const after = round(g, { [a.id]: [
+    { kind: 'move', unitId: walker.id, x: c.x - 1, y: c.y },
+    { kind: 'attack', unitId: striker.id, targetId: foe.id },
+  ] });
+  check(after.units[walker.id]?.x === c.x - 1, 'rebellion: the soldiers still march');
+  check((after.units[foe.id]?.hp ?? 0) < foe.hp, 'rebellion: the soldiers still fight');
+  check(after.players[0].resources.gold === gold && after.players[0].rebellion === 1, 'rebellion: no income comes in');
+}
+
+// --- an attack never walks a unit whose own move failed (players: "my ships were somewhere else after the round") ---
+for (const kingMoves of [false, true]) {
+  const g = fresh();
+  const [a, b] = g.players;
+  setRelation(g, a.id, b.id, 'war');
+  for (const id of Object.keys(g.units)) delete g.units[id];
+  const cx = 4, cy = 7;
+  for (const t of g.tiles) { if (t.cityId) continue; t.building = undefined; t.owner = undefined; t.road = false; t.resource = undefined; t.terrain = t.x >= cx + 1 ? 'water' : 'field'; }
+  const king = spawnUnit(g, b, 'king', cx, cy);
+  const boat = spawnUnit(g, a, 'boat', cx + 3, cy);
+  const blocker = spawnUnit(g, b, 'boat', cx + 2, cy + 1);
+  for (const u of [king, boat, blocker]) u.fresh = false;
+  g.turnOrder = [b.id, a.id];
+  const theirs: Order[] = [{ kind: 'move', unitId: blocker.id, x: cx + 1, y: cy }];
+  if (kingMoves) theirs.push({ kind: 'move', unitId: king.id, x: cx - 1, y: cy });
+  const after = round(g, { [a.id]: [{ kind: 'move', unitId: boat.id, x: cx + 1, y: cy }, { kind: 'attack', unitId: boat.id, targetId: king.id, x: cx, y: cy }], [b.id]: theirs });
+  check(after.units[boat.id]?.x === cx + 3 && after.units[boat.id]?.y === cy, `a ship whose move was blocked stays put, the attack does not walk it elsewhere${kingMoves ? ' (target gone)' : ''}`);
+  check(after.lastEvents.some((e) => e.kind === 'fail' && e.playerId === a.id && e.unitId === boat.id), 'the player is told why the ship did not go');
+}
+
+// --- Bazar pays its +1 gold only in a city that has built a market ---
+{
+  const g = fresh();
+  const p = g.players[0];
+  p.techs.push('market');
+  const cap = citiesOf(g, p.id)[0];
+  const without = playerIncome(g, p).gold;
+  const spot = g.tiles.find((t) => t.ownerCity === cap.id && t.terrain === 'field' && !t.resource && !t.cityId && !t.building)!;
+  spot.building = { type: 'market', growIn: 0, worked: false, level: 1 };
+  check(playerIncome(g, p).gold === without + 1, `Bazar: +1 gold only once the city has its market (${without} -> ${playerIncome(g, p).gold})`);
+}
+
+// --- every Turkic ruler may start with his own tech (Krum: horsemanship, Tervel: Törə, Asparux: farming) ---
+{
+  const start = (civId: CivId, ruler?: number) => newGame({ seed: 95, size: 14, mapType: 'drylands', players: [{ civId, isAI: false, ruler }, { civId: 'rome', isAI: false }] }).players[0];
+  check(start('bulgar', 0).techs.includes('farming') && !start('bulgar', 0).techs.includes('horsemanship'), 'Asparux starts with farming, not horsemanship');
+  check(start('bulgar', 1).techs.includes('tore'), 'Tervel starts with Törə');
+  check(start('bulgar', 2).techs.includes('horsemanship'), "Krum keeps the state's horsemanship");
+  check(start('bulgar').techs.includes('horsemanship'), "no ruler (computer, old saves) = the 3rd ruler's start");
+  const qutuz = start('mamluk', 0);
+  check(qutuz.techs.includes('compositeBow') && !qutuz.techs.includes('archery'), 'Qutuz starts with the Mamluk archery variant (composite bow)');
+  check(unitBarracksLevel('archer', 'mamluk', 0) === 1 && unitBarracksLevel('rider', 'mamluk', 2) === 1, "the ruler's own start unit needs only a level-1 barracks");
+  const a = start('bulgar', 0);
+  const k = start('bulgar', 2);
+  check(techCost(ALL_TECHS.roads, 1, 'bulgar', a.techs) === techCost(ALL_TECHS.roads, 1, 'bulgar', k.techs), 'research prices do not depend on which ruler leads');
 }
 
 console.log(failed ? `${failed} FAILED` : 'all rules ok');

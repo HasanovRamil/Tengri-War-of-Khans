@@ -1,8 +1,9 @@
 import { BASE_UNITS, CIVS } from './civs';
 import { allies, hostile, inWarGrace } from './diplomacy';
-import { ALL_TECHS, hasTech, techTreeFor } from './techs';
+import { ALL_TECHS, civStartTech, hasTech, techTreeFor } from './techs';
 import type {
   Building,
+  CivId,
   BuildingType,
   City,
   GameState,
@@ -456,15 +457,15 @@ export function rulerLevel(p: Pick<Player, 'ruler'>): number {
 }
 
 /** The state's own tech (or start tech) that opens this soldier, if any */
-function unlockingTech(civId: string, ut: UnitType): string | undefined {
+function unlockingTech(civId: string, ut: UnitType, ruler?: number): string | undefined {
   const civ = (CIVS as any)[civId];
   if (!civ) return undefined;
-  const own = [...Object.values(civ.uniqueTechs ?? {}), civ.startTech].filter(Boolean) as string[];
+  const own = [...Object.values(civ.uniqueTechs ?? {}), civStartTech(civId as CivId, ruler)].filter(Boolean) as string[];
   return own.find((id) => (ALL_TECHS[id]?.unlocksUnits ?? []).includes(ut));
 }
 
-function startTechUnlocksUnit(civId: string, ut: UnitType): boolean {
-  const st = (CIVS as any)[civId]?.startTech;
+function startTechUnlocksUnit(civId: string, ut: UnitType, ruler?: number): boolean {
+  const st = (CIVS as any)[civId] ? civStartTech(civId as CivId, ruler) : undefined;
   if (!st) return false;
   return (ALL_TECHS[st]?.unlocksUnits ?? []).includes(ut);
 }
@@ -483,7 +484,7 @@ export function trainableUnits(s: GameState, p: Player, city: City): UnitType[] 
   for (let i = 0; i < army.length; i++) {
     if (i > lead || list.includes(army[i])) continue;
     // a soldier the state's own tech opens (Yeniçəri ocağı, Tanegaşima…) still needs that tech; the rest come with the barracks
-    if (unlockingTech(p.civId, army[i])) continue;
+    if (unlockingTech(p.civId, army[i], p.ruler)) continue;
     list.push(army[i]);
   }
   const banned: UnitType[] = p.civId === 'persia' ? ['horseArcher'] : [];
@@ -492,7 +493,7 @@ export function trainableUnits(s: GameState, p: Player, city: City): UnitType[] 
     if (banned.includes(ut)) return false;
     if (isNaval(ut)) return !!freePort(s, city, SHIP_PORT_LEVEL[ut] ?? 1);
     if (ut === 'militia') return true;
-    return bLvl > 0 && !!freeBarracks(s, city, unitBarracksLevel(ut, p.civId));
+    return bLvl > 0 && !!freeBarracks(s, city, unitBarracksLevel(ut, p.civId, p.ruler));
   });
 }
 
@@ -521,12 +522,12 @@ export function freeBarracks(s: GameState, city: City, minLevel = 1): Tile | und
   );
 }
 
-export function unitBarracksLevel(ut: UnitType, civId?: string): number {
+export function unitBarracksLevel(ut: UnitType, civId?: string, ruler?: number): number {
   /* strict-lv2 */
   if (ut === 'militia') return 0;
   if (ut === 'warrior') return 1;
   // the state's own starting unit (Babur's elephant, Monqol keşiki...) comes from a level-1 barracks
-  if (civId && startTechUnlocksUnit(civId, ut)) return 1;
+  if (civId && startTechUnlocksUnit(civId, ut, ruler)) return 1;
   const base = (() => {
   const map = (units as any).barracksUnitLevel as Record<string, number>;
   return ut in map ? map[ut] : 2;
@@ -1154,7 +1155,8 @@ export function playerIncome(s: GameState, p: Player): Resources {
   for (const c of citiesOf(s, p.id)) {
     if (loyalOnly && !c.isCapital && !connectedToCapital(s, c)) continue;
     r.gold += 1 + Math.floor(c.level / 2);
-    if (hasTech(p.techs, p.civId, 'market')) r.gold += 1;
+    // Bazar: only a city that has built its market earns the extra gold
+    if (hasTech(p.techs, p.civId, 'market') && cityHasMarket(s, c.id)) r.gold += 1;
     if (p.techs.includes('registan')) r.gold += 1;
     if (connectedToCapital(s, c)) {
       // a city joined to the capital by road trades with it: always +1 gold, more with research

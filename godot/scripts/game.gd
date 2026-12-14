@@ -1026,6 +1026,8 @@ func _event_line(ev: Array, s := {}) -> String:
 					line += " · " + I18n.t("{city}: inkişaf -{n}", {"city": s.cities[e.cityId].name, "n": e.growthLost})
 				return line
 			"kingDied":
+				if e.get("playerId", "") == ME:
+					return I18n.t("Hökmdarın həlak oldu! Qayıdanadək gəlir yoxdur, amma ordun əmrinə tabedir.")
 				return I18n.t("{p} hökmdarını itirdi!", {"p": who})
 			"war":
 				return I18n.t("{p} müharibə elan etdi", {"p": who})
@@ -1970,7 +1972,7 @@ func _idle_chip() -> PanelContainer:
 func _unit_type_btn(me: Dictionary, city: Dictionary, ut: String, small := false) -> Button:
 	var cost: Dictionary = Rules.unit_cost(me, ut)
 	var naval := Rules.is_naval(ut)
-	var spot = Rules.free_barracks(plan, city, Rules.unit_barracks_level(ut, String(me.civId)))
+	var spot = Rules.free_barracks(plan, city, Rules.unit_barracks_level(ut, String(me.civId), me.get("ruler")))
 	var ok: bool = not busy and Rules.can_afford(me.resources, cost) and (Rules.can_train_ship(plan, ME) if naval else (Rules.can_train_soldier(plan, ME) and spot != null))
 	var cid: String = city.id
 	var name := I18n.unit_name(ut, me.civId)
@@ -3097,9 +3099,6 @@ func withdraw_trade_offer(offer_id: String) -> void:
 func _sync_draft() -> void:
 	if mode != "online" or game_id == "" or net.submitted or _bot_me() or state.is_empty():
 		return
-	var me := Rules.player(state, ME)
-	if int(me.get("rebellion", 0)) > 0:
-		return
 	# Never send overlapping draft snapshots: a slower, older HTTP request must
 	# not overwrite a newer order list on the server.
 	_draft_sync_pending = true
@@ -3129,9 +3128,8 @@ func _send_orders() -> void:
 	select_tile(Vector2i(-1, -1))
 	close_screen()
 	_refresh_hud()
-	var me := Rules.player(state, ME)
-	var send: Array = [] if int(me.get("rebellion", 0)) > 0 else orders
-	var r: Dictionary = await Net.call_api("POST", "/api/games/%s/orders" % game_id, {"round": state.round, "orders": send})
+	# a ruler's death stops income only: the army still takes orders
+	var r: Dictionary = await Net.call_api("POST", "/api/games/%s/orders" % game_id, {"round": state.round, "orders": orders})
 	busy = false
 	if r.ok:
 		net.submitted = true

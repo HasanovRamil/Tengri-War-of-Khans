@@ -69,12 +69,12 @@ static func resolve_round(prev: Dictionary, orders: Dictionary, frames = null) -
 			snap.call()
 
 	# Faza 1: Tikinti, arasdirma, diplomatiya ve ordu cixarma (hami ucun birinci isleyir)
+	# A ruler's death (rebellion) stops income only: the army still obeys and what is left in the
+	# treasury may still be spent, e.g. to defend the cities.
 	for p in ordered:
-		if not p.alive or p.rebellion > 0:
+		if not p.alive:
 			continue
 		for o in orders.get(p.id, []):
-			if p.rebellion > 0:
-				break
 			if action_kinds.has(o.kind):
 				continue
 			if o.kind == "capture":
@@ -141,7 +141,7 @@ static func resolve_round(prev: Dictionary, orders: Dictionary, frames = null) -
 
 	# Replay boundaries are emitted per ruler so the existing replay UI animates each sequence in order.
 	for active_player in resolution_order:
-		if not active_player.alive or active_player.rebellion > 0:
+		if not active_player.alive:
 			continue
 		ev.append({"kind": "movementBoundary", "playerId": "", "boundary": "start"})
 		snap.call()
@@ -164,7 +164,7 @@ static func resolve_round(prev: Dictionary, orders: Dictionary, frames = null) -
 				_fail(tmp, p, text)
 			retries.append({"p": p, "o": o, "i": i, "fail": tmp[0]})
 		for p in [active_player]:
-			if not p.alive or p.rebellion > 0:
+			if not p.alive:
 				continue
 			var acts: Array = []
 			for o in orders.get(p.id, []):
@@ -431,7 +431,7 @@ static func resolve_round(prev: Dictionary, orders: Dictionary, frames = null) -
 			fight_start[uid] = {"unit": s.units[uid], "hp": s.units[uid].hp}
 		var fighting := {}
 		for pl in s.players:
-			if pl.alive and pl.rebellion == 0:
+			if pl.alive:
 				fighting[pl.id] = true
 		for item in later_actions:
 			var p: Dictionary = item.p
@@ -440,16 +440,23 @@ static func resolve_round(prev: Dictionary, orders: Dictionary, frames = null) -
 			if lapsed.call(item.o) and not (item.o.kind == "attack" and fight_start.has(item.o.unitId)):
 				continue
 			var before: int = ev.size()
+			# a unit with its own move order stands where that move put it (or left it): the attack does not walk it
+			var walks := true
 			if item.o.kind == "attack":
-				_strike(s, p, item.o, fight_start, aim, ev)
+				for e in orders.get(p.id, []):
+					if e.kind == "move" and e.get("unitId") == item.o.unitId:
+						walks = false
+						break
+				_strike(s, p, item.o, fight_start, aim, ev, walks)
 				Rules.update_explored(s, p.id)
 			else:
 				apply_order(s, p, item.o, ev)
 			if ev.size() > before and ev[ev.size() - 1].kind == "fail" and item.o.kind == "train":
 				ev.resize(before)
 				after_capture.append(item)
-			elif ev.size() > before and ev[ev.size() - 1].kind == "fail" and item.o.kind != "attack":
-				# raid / embark may wait for one of the player's own moves (see retries)
+			elif ev.size() > before and ev[ev.size() - 1].kind == "fail" and (item.o.kind != "attack" or not walks):
+				# raid / embark may wait for one of the player's own moves (see retries); so does the attack of a
+				# unit whose move is still to come
 				var f: Dictionary = ev[ev.size() - 1]
 				ev.resize(before)
 				retries.append({"p": p, "o": item.o, "i": item.i, "fail": f})
@@ -498,7 +505,7 @@ static func resolve_round(prev: Dictionary, orders: Dictionary, frames = null) -
 				progress = false
 				var next: Array = []
 				for r in pending:
-					if not r.p.alive or r.p.rebellion > 0:
+					if not r.p.alive:
 						continue
 					var tmp: Array = []
 					if r.o.kind == "move":
@@ -517,6 +524,8 @@ static func resolve_round(prev: Dictionary, orders: Dictionary, frames = null) -
 							if v != null and v.owner == r.p.id and int(v.x) == int(e.x) and int(v.y) == int(e.y):
 								later[int(v.y) * int(s.width) + int(v.x)] = true
 						_retry_move(s, r.p, r.o, tmp, later)
+					elif r.o.kind == "attack":
+						_retry_attack(s, r.p, r.o, tmp)
 					else:
 						apply_order(s, r.p, r.o, tmp)
 					var f = null
@@ -539,7 +548,7 @@ static func resolve_round(prev: Dictionary, orders: Dictionary, frames = null) -
 		# Faza 4: bu oyunçunun zəbt əmrləri onun hərəkət və döyüşündən sonra yoxlanılır.
 		for item in captures:
 			var p: Dictionary = item.p
-			if p.id != active_player.id or not p.alive or p.rebellion > 0 or lapsed.call(item.o):
+			if p.id != active_player.id or not p.alive or lapsed.call(item.o):
 				continue
 			var before: int = ev.size()
 			apply_order(s, p, item.o, ev)
@@ -549,7 +558,7 @@ static func resolve_round(prev: Dictionary, orders: Dictionary, frames = null) -
 		# the city taken may have opened the way (its defender is gone): the retries go once more
 		run_retries.call()
 		for r in pending:
-			if r.has("fail") and r.p.alive and r.p.rebellion == 0:
+			if r.has("fail") and r.p.alive:
 				ev.append(r.fail)
 		ev.append({"kind": "movementBoundary", "playerId": "", "boundary": "end"})
 		snap.call() # end this ruler's movement, combat and capture sequence
@@ -557,7 +566,7 @@ static func resolve_round(prev: Dictionary, orders: Dictionary, frames = null) -
 	# Faza 5: alınmayan tikinti/hazırlıq əmrləri zəbtdən sonra bir də sınanır (yeni şəhərdə tikmək üçün).
 	for item in after_capture:
 		var p: Dictionary = item.p
-		if not p.alive or p.rebellion > 0:
+		if not p.alive:
 			continue
 		var before: int = ev.size()
 		apply_order(s, p, item.o, ev)
@@ -755,12 +764,12 @@ static func _apply_inner(s: Dictionary, p: Dictionary, o: Dictionary, ev: Array)
 					return _fail(ev, p, "{city}: bu gəmi üçün liman {n}-ci səviyyədə olmalıdır", {"city": c.name, "n": str(need)})
 				return _fail(ev, p, "{city}: boş liman yoxdur — dəniz kənarında liman tik", {"city": c.name})
 			var is_militia: bool = o.unitType == "militia"
-			var bar = Rules.free_barracks(s, c, Rules.unit_barracks_level(o.unitType, p.civId)) if (not naval and not is_militia) else null
+			var bar = Rules.free_barracks(s, c, Rules.unit_barracks_level(o.unitType, p.civId, p.get("ruler"))) if (not naval and not is_militia) else null
 			if not naval and is_militia and Rules.unit_at(s, c.x, c.y) != null:
 				return _fail(ev, p, "{city}: şəhər xanası doludur", {"city": c.name})
 			if not naval and not is_militia:
 				var b_lvl := Rules.city_barracks_level(s, c.id)
-				var need_b := Rules.unit_barracks_level(o.unitType, p.civId)
+				var need_b := Rules.unit_barracks_level(o.unitType, p.civId, p.get("ruler"))
 				if b_lvl == 0:
 					return _fail(ev, p, "{city}: bu şəhərin qışlası yoxdur – ordu üçün Qışla tik", {"city": c.name})
 				if b_lvl < need_b:
@@ -845,7 +854,7 @@ static func _apply_inner(s: Dictionary, p: Dictionary, o: Dictionary, ev: Array)
 				b["hp"] = mini(_next_max, int(b.hp) + maxi(0, _next_max - _prev_max))
 			ev.append({"kind": "upgrade", "playerId": p.id, "x": t.x, "y": t.y, "level": b.level})
 			var c = s.cities[t.ownerCity] if t.get("ownerCity") else null
-			if c != null and c.get("owner") == p.id and b.get("type") != "port":
+			if c != null and c.get("owner") == p.id:
 				_grow_city(s, p, c, 1, ev)
 		"upgradeShip":
 			var u = s.units.get(o.unitId)
@@ -1288,7 +1297,21 @@ static func _retry_move(s: Dictionary, p: Dictionary, o: Dictionary, ev: Array, 
 
 ## The blow falls on the tile aimed at: whichever enemy stands there now is hit; if they have all gone,
 ## the order is carried out on an empty tile ("miss").
-static func _strike(s: Dictionary, p: Dictionary, o: Dictionary, start: Dictionary, aim: Dictionary, ev: Array) -> void:
+## The second try of an attack whose unit had its own move: it strikes from where it stands now, without walking
+static func _retry_attack(s: Dictionary, p: Dictionary, o: Dictionary, ev: Array) -> void:
+	var u = s.units.get(o.unitId)
+	if u == null or u.owner != p.id or u.get("fresh", false) or u.get("attacked", false):
+		_fail(ev, p, "Hücum mümkün deyil")
+		return
+	var target = s.units.get(o.targetId)
+	if target == null:
+		_fail(ev, p, "Hədəf artıq yoxdur")
+		return
+	_do_attack(s, p, u, target, ev, false)
+	Rules.update_explored(s, p.id)
+
+
+static func _strike(s: Dictionary, p: Dictionary, o: Dictionary, start: Dictionary, aim: Dictionary, ev: Array, walks := true) -> void:
 	var was = start.get(o.unitId)
 	var live = s.units.get(o.unitId)
 	var u = live
@@ -1303,11 +1326,9 @@ static func _strike(s: Dictionary, p: Dictionary, o: Dictionary, start: Dictiona
 	if target == null or (target.id != o.targetId and not Diplomacy.hostile(s, p.id, target.owner)):
 		if live == null or (target != null and target.owner == p.id):
 			return
-		if Rules.idist(u.x, u.y, at[0], at[1]) > int(Rules.unit_stats(s, u).range) and not u.moved:
-			_approach(s, p, u, at[0], at[1], ev)
 		ev.append({"kind": "miss", "playerId": p.id, "unitId": u.id, "x": at[0], "y": at[1]})
 		return
-	_do_attack(s, p, u, target, ev, true, {"hp": was.hp, "fallen": live == null} if was != null else {})
+	_do_attack(s, p, u, target, ev, walks, {"hp": was.hp, "fallen": live == null} if was != null else {})
 
 
 ## Walk to the reachable tile closest to x, y (never onto it). Returns the distance left, -1 if there is no way.
@@ -1335,7 +1356,7 @@ static func _do_attack(s: Dictionary, p: Dictionary, u: Dictionary, target: Dict
 	var rng: int = Rules.unit_stats(s, u).range
 	if Rules.idist(u.x, u.y, target.x, target.y) > rng:
 		if not allow_approach or u.moved or fallen:
-			return _fail(ev, p, "Hədəf uzaqdadır")
+			return _fail_unit(ev, p, "Hədəf uzaqdadır", u.id)
 		var left := _approach(s, p, u, target.x, target.y, ev)
 		if left < 0:
 			return _fail(ev, p, "Hədəfə çatmaq olmur")

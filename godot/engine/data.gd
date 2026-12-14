@@ -104,10 +104,25 @@ static func has_tech(techs_list: Array, civ_id: String, common_id: String) -> bo
 	return techs_list.has(civ_tech_id(civ_id, common_id)) or techs_list.has(common_id)
 
 
-static func starting_techs(civ_id: String, mode = "") -> Array:
+## The leading ruler's start tech: his own (civs.json levels[i].startTech) or the state's. No ruler (the computer, old saves) = the 3rd.
+static func civ_start_tech(civ_id: String, ruler = null) -> String:
 	ensure()
 	var c: Dictionary = civs[civ_id]
-	var start_id := civ_tech_id(civ_id, c.startTech)
+	var lvl := 2
+	if ruler is int or ruler is float:
+		var n := int(ruler)
+		if n >= 0 and n <= 2 and float(ruler) == float(n):
+			lvl = n
+	var levels: Array = c.get("levels", [])
+	if lvl < levels.size() and levels[lvl] is Dictionary and levels[lvl].has("startTech"):
+		return String(levels[lvl].startTech)
+	return String(c.startTech)
+
+
+static func starting_techs(civ_id: String, mode = "", ruler = null) -> Array:
+	ensure()
+	var start_tech := civ_start_tech(civ_id, ruler)
+	var start_id := civ_tech_id(civ_id, start_tech)
 	var out: Array = [start_id]
 	if mode == "alliance":
 		for id in ALLIANCE_TECHS:
@@ -117,8 +132,8 @@ static func starting_techs(civ_id: String, mode = "") -> Array:
 	if st != null:
 		for u in st.get("unlocksUnits", []):
 			start_units[u] = true
-	if start_id != c.startTech:
-		var raw_st = all_techs.get(c.startTech)
+	if start_id != start_tech:
+		var raw_st = all_techs.get(start_tech)
 		if raw_st != null:
 			for u in raw_st.get("unlocksUnits", []):
 				start_units[u] = true
@@ -142,7 +157,10 @@ static func starting_techs(civ_id: String, mode = "") -> Array:
 
 
 static func researched_count(techs_list: Array, civ_id: String, mode = "") -> int:
-	var free := starting_techs(civ_id, mode)
+	# the free starting techs of any of the state's rulers (the price does not depend on who leads)
+	var free: Array = []
+	for r in [0, 1, 2]:
+		free.append_array(starting_techs(civ_id, mode, r))
 	var n := 0
 	for t in techs_list:
 		if not free.has(t):

@@ -65,7 +65,7 @@ static func fork_skip(p: Dictionary, tech_id: String) -> bool:
 ## The computer's orders for one player this round
 static func plan(state: Dictionary, pid: String) -> Array:
 	var original_player := Rules.player(state, pid)
-	if not original_player.alive or original_player.rebellion > 0:
+	if not original_player.alive:
 		return []
 	var s := Turn.clone(state)
 	for id in s.units:
@@ -75,7 +75,7 @@ static func plan(state: Dictionary, pid: String) -> Array:
 		u0.moved = false
 		u0.attacked = false
 	var p := Rules.player(s, pid)
-	if not p.alive or p.rebellion > 0:
+	if not p.alive:
 		return []
 	var w: int = s.width
 	var orders := []

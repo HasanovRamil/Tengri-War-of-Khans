@@ -88,14 +88,14 @@ static func ruler_level(p: Dictionary) -> int:
 
 
 ## The state's own tech (or start tech) that opens this soldier ("" = none)
-static func unlocking_tech(civ_id: String, ut: String) -> String:
+static func unlocking_tech(civ_id: String, ut: String, ruler = null) -> String:
 	Data.ensure()
 	var civ = Data.civs.get(civ_id)
 	if civ == null:
 		return ""
 	var own: Array = civ.get("uniqueTechs", {}).values()
 	if civ.get("startTech"):
-		own.append(civ.startTech)
+		own.append(Data.civ_start_tech(civ_id, ruler))
 	for id in own:
 		var tech = Data.all_techs.get(id)
 		if tech != null and tech.get("unlocksUnits", []).has(ut):
@@ -566,12 +566,12 @@ static func unit_stats(s: Dictionary, u: Dictionary) -> Dictionary:
 
 
 
-static func _start_tech_unlocks_unit(civ_id: String, ut: String) -> bool:
+static func _start_tech_unlocks_unit(civ_id: String, ut: String, ruler = null) -> bool:
 	Data.ensure()
 	var civ = Data.civs.get(civ_id)
 	if civ == null:
 		return false
-	var tech = Data.all_techs.get(civ.get("startTech", ""))
+	var tech = Data.all_techs.get(Data.civ_start_tech(civ_id, ruler))
 	if tech == null:
 		return false
 	return tech.get("unlocksUnits", []).has(ut)
@@ -594,7 +594,7 @@ static func trainable_units(s: Dictionary, p: Dictionary, city: Dictionary) -> A
 		if i > lead or list.has(army[i]):
 			continue
 		# a soldier the state's own tech opens still needs that tech; the rest come with the barracks
-		if unlocking_tech(p.civId, army[i]) != "":
+		if unlocking_tech(p.civId, army[i], p.get("ruler")) != "":
 			continue
 		list.append(army[i])
 	var banned := ["horseArcher"] if p.civId == "persia" else []
@@ -610,7 +610,7 @@ static func trainable_units(s: Dictionary, p: Dictionary, city: Dictionary) -> A
 			continue
 		if ut == "militia":
 			out.append(ut)
-		elif b_lvl > 0 and free_barracks(s, city, unit_barracks_level(ut, p.civId)) != null:
+		elif b_lvl > 0 and free_barracks(s, city, unit_barracks_level(ut, p.civId, p.get("ruler"))) != null:
 			out.append(ut)
 	return out
 
@@ -653,14 +653,14 @@ static func barracks_level_blocker(p: Dictionary, level: int):
 	return null
 
 
-static func unit_barracks_level(ut: String, civ_id := "") -> int:
+static func unit_barracks_level(ut: String, civ_id := "", ruler = null) -> int:
 	# strict-lv2
 	if ut == "militia":
 		return 0
 	if ut == "warrior":
 		return 1
 	# the state's own starting unit (Babur's elephant, Monqol keşiki...) comes from a level-1 barracks
-	if civ_id != "" and _start_tech_unlocks_unit(civ_id, ut):
+	if civ_id != "" and _start_tech_unlocks_unit(civ_id, ut, ruler):
 		return 1
 	Data.ensure()
 	var m: Dictionary = Data.units.get("barracksUnitLevel", {})
@@ -1315,7 +1315,8 @@ static func player_income(s: Dictionary, p: Dictionary) -> Dictionary:
 		if loyal_only and not c.isCapital and not linked:
 			continue
 		r.gold += 1 + floori(c.level / 2.0)
-		if Data.has_tech(t, p.civId, "market"):
+		# Bazar: only a city that has built its market earns the extra gold
+		if Data.has_tech(t, p.civId, "market") and city_has_market(s, c.id):
 			r.gold += 1
 		if t.has("registan"):
 			r.gold += 1

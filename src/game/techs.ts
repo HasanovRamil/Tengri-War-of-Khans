@@ -65,15 +65,22 @@ export function techTreeFor(civId: CivId, mode?: DiplomacyMode): Tech[] {
   });
 }
 
-/** Starting techs for a civ: its startTech + any common unit-only tech already unlocked on Turn 1 (+ the alliance techs in İttifaq mode). */
-export function startingTechs(civId: CivId, mode?: DiplomacyMode): string[] {
+/** The leading ruler's start tech: his own (civs.json levels[i].startTech) or the state's. No ruler (the computer, old saves) = the 3rd. */
+export function civStartTech(civId: CivId, ruler?: number): string {
   const civ = CIVS[civId];
-  const startId = civTechId(civId, civ.startTech);
+  const lvl = ruler === 0 || ruler === 1 || ruler === 2 ? ruler : 2;
+  return civ.levels[lvl]?.startTech ?? civ.startTech;
+}
+
+/** Starting techs for a civ: its ruler's start tech + any common unit-only tech already unlocked on Turn 1 (+ the alliance techs in İttifaq mode). */
+export function startingTechs(civId: CivId, mode?: DiplomacyMode, ruler?: number): string[] {
+  const startTech = civStartTech(civId, ruler);
+  const startId = civTechId(civId, startTech);
   const out: string[] = [startId];
   if (mode === 'alliance') for (const id of ALLIANCE_TECHS) out.push(civTechId(civId, id));
   const startUnits = new Set<UnitType>(ALL_TECHS[startId]?.unlocksUnits ?? []);
-  if (startId !== civ.startTech) {
-    for (const u of ALL_TECHS[civ.startTech]?.unlocksUnits ?? []) startUnits.add(u);
+  if (startId !== startTech) {
+    for (const u of ALL_TECHS[startTech]?.unlocksUnits ?? []) startUnits.add(u);
   }
   if (startUnits.size === 0) return out;
   for (const t of techTreeFor(civId, mode)) {
@@ -88,7 +95,8 @@ export function startingTechs(civId: CivId, mode?: DiplomacyMode): string[] {
 
 /** How many techs a player has researched (the free starting techs do not count). */
 export function researchedCount(techs: string[], civId: CivId, mode?: DiplomacyMode): number {
-  const free = new Set(startingTechs(civId, mode));
+  // the free starting techs of any of the state's rulers (the price does not depend on who leads)
+  const free = new Set([0, 1, 2].flatMap((r) => startingTechs(civId, mode, r)));
   return techs.filter((t) => !free.has(t)).length;
 }
 
