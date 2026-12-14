@@ -3,7 +3,11 @@ import { spawn } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import { planAI } from '../src/game/ai';
+import { newGame, type NewGameOptions } from '../src/game/mapgen';
 import { buyBlocker, parseProduct } from '../src/game/store';
+import { resolveRound } from '../src/game/turn';
+import type { Order } from '../src/game/types';
 
 const PORT = 3999;
 const base = `http://127.0.0.1:${PORT}`;
@@ -30,8 +34,26 @@ function checkKingdomOffers() {
 checkKingdomOffers();
 const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'tengri-'));
 // node itself, not npx: npx is a .cmd file on Windows and spawn() cannot start it
-const srv = spawn(process.execPath, ['--import', 'tsx', 'index.ts'], { env: { ...process.env, PORT: String(PORT), DATA_DIR: dir, DEV_SHOW_CODE: '1', ADMIN_EMAILS: 'ramil@example.com', ITCH_SECRET: 'itch-test-secret', ITCH_GAME_URL: 'https://example.itch.io/tengri' }, stdio: 'inherit' });
+const startServer = () => spawn(process.execPath, ['--import', 'tsx', 'index.ts'], { env: { ...process.env, PORT: String(PORT), DATA_DIR: dir, DEV_SHOW_CODE: '1', ADMIN_EMAILS: 'ramil@example.com', ITCH_SECRET: 'itch-test-secret', ITCH_GAME_URL: 'https://example.itch.io/tengri' }, stdio: 'inherit' });
+let srv = startServer();
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
+async function waitHealthy() {
+  for (let i = 0; i < 80; i++) { try { await fetch(base + '/api/health'); return; } catch { await sleep(250); } }
+  throw new Error('server did not start');
+}
+
+/** An offline game played here the way the app plays it: the person's orders plus the computer's */
+function offlineRecord(opts: NewGameOptions, maxRounds = 300) {
+  let s = newGame(opts);
+  const orders: Order[][] = [];
+  for (let r = 0; r < maxRounds && !s.over; r++) {
+    const all: Record<string, Order[]> = {};
+    for (const p of s.players) if (p.alive) all[p.id] = planAI(s, p.id);
+    orders.push(all.p0 ?? []);
+    s = resolveRound(s, all);
+  }
+  return { record: { opts, orders }, over: s.over };
+}
 
 async function call(method: string, p: string, token?: string, body?: unknown) {
   const r = await fetch(base + p, { method, headers: { 'Content-Type': 'application/json', ...(token ? { Authorization: `Bearer ${token}` } : {}) }, body: body ? JSON.stringify(body) : undefined });
@@ -41,7 +63,7 @@ async function call(method: string, p: string, token?: string, body?: unknown) {
 }
 
 try {
-  for (let i = 0; i < 40; i++) { try { await fetch(base + '/api/health'); break; } catch { await sleep(250); } }
+  await waitHealthy();
   const signup = async (username: string, email: string, password: string) => {
     const st = await call('POST', '/api/auth/register', undefined, { username, email, password });
     let wrong = '';
@@ -278,6 +300,51 @@ try {
   const oc = await call('GET', `/api/games/${og.id}/state`, a.token);
   if (oc.view.turnOrder.join() !== oa.view.turnOrder.join()) throw new Error('turn order changed');
   console.log('ok: order unchanged after 3 rounds; away:', oc.away);
+  // achievements: kept on the server, earned only from games the server played or replayed itself
+  {
+    const c = await signup('Ucuncu', 'ucuncu@example.com', 'parol789');
+    const fresh = await call('GET', '/api/achievements', c.token);
+    if (fresh.games !== 0 || Object.keys(fresh.unlocked).length || fresh.queued !== 0) throw new Error('new account has achievements: ' + JSON.stringify(fresh));
+    await expectFail('achievements need an account', () => call('GET', '/api/achievements'), 'Qeydiyyat');
+    await expectFail('a title not earned', () => call('POST', '/api/achievements/profile', c.token, { title: 'kills_500' }), 'açılmayıb');
+    await expectFail('a frame not earned', () => call('POST', '/api/achievements/profile', c.token, { frame: 'legendary' }), 'açılmayıb');
+    const opts: NewGameOptions = { seed: 777, size: 12, mapType: 'pangea', winMode: 'score', scoreLimit: 3000, difficulty: 'easy', players: [{ civId: 'ottoman', isAI: false, ruler: 2 }, { civId: 'china', isAI: true, ruler: 0 }] };
+    const { record, over } = offlineRecord(opts);
+    if (!over) throw new Error('test game did not end');
+    await expectFail('offline: ruler not owned', () => call('POST', '/api/achievements/offline', c.token, { record }), 'ruler not owned');
+    await expectFail('offline: two people', () => call('POST', '/api/achievements/offline', a.token, { record: { ...record, opts: { ...opts, players: opts.players.map((p) => ({ ...p, isAI: false })) } } }), 'one person only');
+    await expectFail('offline: 30-round mode', () => call('POST', '/api/achievements/offline', a.token, { record: { ...record, opts: { ...opts, winMode: 'rounds' } } }), 'bad win mode');
+    await expectFail('offline: no record', () => call('POST', '/api/achievements/offline', a.token, {}), 'bad record');
+    const statsBefore = (await call('GET', '/api/me', a.token)).stats;
+    const sent = await call('POST', '/api/achievements/offline', a.token, { record });
+    if (!sent.queued && !sent.duplicate) throw new Error('offline game not taken: ' + JSON.stringify(sent));
+    let mine = await call('GET', '/api/achievements', a.token);
+    for (let i = 0; i < 120 && !mine.unlocked.played_1; i++) { await sleep(250); mine = await call('GET', '/api/achievements', a.token); }
+    if (!mine.unlocked.played_1 || !(mine.progress.played >= 1)) throw new Error('offline game not credited: ' + JSON.stringify(mine).slice(0, 400));
+    const again = await call('POST', '/api/achievements/offline', a.token, { record });
+    if (!again.duplicate) throw new Error('the same offline game was taken twice');
+    const playedOnce = mine.progress.played;
+    const statsAfter = (await call('GET', '/api/me', a.token)).stats;
+    if (statsAfter.played !== statsBefore.played + 1) throw new Error(`profile did not count the offline game: ${JSON.stringify(statsBefore)} -> ${JSON.stringify(statsAfter)}`);
+    // the server's own count of this game: the replay ends the same way as the game played here
+    if (mine.queued !== 0) throw new Error('queue not emptied');
+    console.log('ok: offline game replayed and credited once,', Object.keys(mine.unlocked).length, 'achievements');
+    // persistence: a restart keeps every unlock and its time, and the same game still counts once
+    const exited = new Promise((r) => srv.once('exit', r));
+    srv.kill();
+    await exited;
+    srv = startServer();
+    await waitHealthy();
+    const later = await call('GET', '/api/achievements', a.token);
+    for (const [id, at] of Object.entries(mine.unlocked)) if (later.unlocked[id] !== at) throw new Error(`unlock ${id} lost or changed after a restart`);
+    if (later.progress.played !== playedOnce) throw new Error('played count changed after a restart');
+    const statsLater = (await call('GET', '/api/me', a.token)).stats;
+    if (statsLater.played !== statsAfter.played || statsLater.won !== statsAfter.won || statsLater.playing !== statsAfter.playing) throw new Error(`profile numbers changed after a restart: ${JSON.stringify(statsAfter)} -> ${JSON.stringify(statsLater)}`);
+    if (!(await call('POST', '/api/achievements/offline', a.token, { record })).duplicate) throw new Error('offline game taken again after a restart');
+    const shown = await call('POST', '/api/achievements/profile', a.token, { frame: 'bronze' });
+    if (shown.profile.frame !== 'bronze') throw new Error('earned frame not set');
+    console.log('ok: achievements kept across a restart, no double credit');
+  }
   console.log('SMOKE OK');
 } catch (e) {
   console.error('SMOKE FAILED', e);

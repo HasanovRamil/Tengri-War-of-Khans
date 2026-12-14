@@ -49,6 +49,10 @@ jobs:
         if: ${{ !cancelled() }}
         run: npx tsx scripts/rules-test.ts
 
+      - name: Achievements test
+        if: ${{ !cancelled() }}
+        run: npx tsx scripts/achievements-test.ts
+
       - name: AI simulation
         if: ${{ !cancelled() && github.event_name != 'pull_request' }}
         run: npm run simulate
@@ -100,7 +104,7 @@ jobs:
           sudo apt-get update -qq
           sudo apt-get install -y -qq xvfb > /dev/null
           GODOT=~/godot/Godot_v4.7-stable_linux.x86_64
-          for scene in tutorial_shots map_shots store_shots game_shots research_shots menu_shots; do
+          for scene in tutorial_shots map_shots store_shots game_shots research_shots menu_shots achievement_shots; do
             echo "Running ${scene}"
             timeout 240 xvfb-run -a $GODOT --path godot --rendering-driver opengl3 "res://tests/${scene}.tscn"
           done

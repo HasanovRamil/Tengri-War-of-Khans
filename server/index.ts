@@ -29,6 +29,24 @@ import { ensureTurnOrder, isBot } from '../src/game/order';
 import { refloatShips, resolveRound, type Frame } from '../src/game/turn';
 import type { CivId, Difficulty, DiplomacyMode, GameState, MapType, Order, WinMode } from '../src/game/types';
 import { compactFrames, remember, viewFor, type FogMemory } from '../src/game/view';
+import {
+  MAX_RECORD_BYTES,
+  checkRecord,
+  creditGame,
+  creditPartial,
+  ensureAch,
+  onlineSummary,
+  onlineTrack,
+  offlineSummary,
+  profileStats,
+  recordKey,
+  replayRecord,
+  setProfile,
+  snapshot,
+  type AccountAch,
+  type OfflineRecord,
+  type OnlineAch,
+} from './achievements';
 
 // Load server/.env when running without Docker (Docker passes it via env_file).
 // Values already set in the environment win.
@@ -113,6 +131,8 @@ interface User {
   gifts?: { civId: string; levels: number[]; at: number; by: string }[];
   /** usage: logins, app opens, seconds in the app, offline games started */
   usage?: { logins?: number; sessions?: number; seconds?: number; offlineGames?: number; lastSession?: number };
+  /** achievements: progress, unlocks, credited games, chosen cosmetics (server/achievements.ts) */
+  ach?: AccountAch;
 }
 
 interface Seat {
@@ -170,6 +190,8 @@ interface Game {
   memory?: Record<string, FogMemory>;
   /** the same, as it was before the last round (for the replay's first frame) */
   memoryBefore?: Record<string, FogMemory>;
+  /** achievements: what every player did, counted round by round (server/achievements.ts) */
+  ach?: OnlineAch;
 }
 
 /** Update every player's fog memory with what they see now */
@@ -202,6 +224,7 @@ function renameOwned(u: User) {
 }
 
 function load() {
+  let backfill = 0;
   if (fs.existsSync(USERS_FILE)) {
     for (const u of JSON.parse(fs.readFileSync(USERS_FILE, 'utf8')) as User[]) {
       renameOwned(u);
@@ -225,8 +248,11 @@ function load() {
     g.rev ??= 0;
     g.lastActivity ??= g.createdAt;
     if (g.status !== 'over') games.set(g.id, g);
+    // finished games from before achievements (or whose credit was not saved yet) count once
+    else if (g.state) backfill += creditOnlineGame(g, false);
   }
-  console.log(`loaded ${users.size} users, ${games.size} games`);
+  console.log(`loaded ${users.size} users, ${games.size} games${backfill ? `, ${backfill} achievement credits from finished games` : ''}`);
+  if (backfill) void saveUsers();
 }
 
 // All persistence is asynchronous and atomic. Per-file queues prevent an older write
@@ -343,6 +369,103 @@ function pingBot(g: Game, playerId: string, bot: boolean, by: string) {
 function pidOf(g: Game, userId: string): string | undefined {
   const i = g.seats.findIndex((s) => s.userId === userId);
   return i >= 0 ? `p${i}` : undefined;
+}
+
+// ---------- achievements (server/achievements.ts) ----------
+
+/** Tell the app that new achievements were unlocked, and keep them on disk right away */
+function achievementsChanged(userIds: string[]) {
+  if (!userIds.length) return;
+  void saveUsers();
+  for (const id of userIds) pingUser(id, 'achievements');
+}
+
+/** Credit a finished online game to every person who sat in it (once per game). Returns how many were credited. */
+function creditOnlineGame(g: Game, live: boolean): number {
+  const s = g.state;
+  if (!s) return 0;
+  let n = 0;
+  const changed: string[] = [];
+  g.seats.forEach((seat, i) => {
+    const u = users.get(seat.userId);
+    if (!u) return;
+    const a = ensureAch(u);
+    if (a.games.includes(`online:${g.id}`)) return;
+    try {
+      const r = creditGame(a, `online:${g.id}`, onlineSummary(g, s, `p${i}`, s.over && !!s.winner));
+      if (r.credited) n++;
+      if (r.fresh.length) changed.push(u.id);
+    } catch (e) { console.error(`achievements: credit ${g.id} failed`, e); }
+  });
+  if (live) {
+    if (n) usersDirty = true;
+    achievementsChanged(changed);
+  }
+  return n;
+}
+
+/** After every online round: unlock what each person has reached so far in this game */
+function creditOnlinePartial(g: Game) {
+  const s = g.state;
+  if (!s || !g.ach) return;
+  const changed: string[] = [];
+  g.seats.forEach((seat, i) => {
+    const u = users.get(seat.userId);
+    if (!u) return;
+    try {
+      if (creditPartial(ensureAch(u), `online:${g.id}`, onlineSummary(g, s, `p${i}`, false)).length) changed.push(u.id);
+    } catch (e) { console.error(`achievements: round ${g.id} failed`, e); }
+  });
+  achievementsChanged(changed);
+}
+
+// Offline games wait here to be replayed, one at a time. Each job is also a file, so a restart loses none.
+const ACH_QUEUE_DIR = path.join(DATA_DIR, 'ach-queue');
+fs.mkdirSync(ACH_QUEUE_DIR, { recursive: true });
+const ACH_QUEUE_MAX = 500;
+const ACH_QUEUE_PER_USER = 5;
+interface AchJob { userId: string; key: string; pid: string; rec: OfflineRecord; file: string }
+const achQueue: AchJob[] = [];
+let achBusy = false;
+
+function queueFile(userId: string, key: string) {
+  return path.join(ACH_QUEUE_DIR, `${userId.replace(/[^\w-]/g, '_')}_${key.replace(/[^\w-]/g, '_')}.json`);
+}
+
+function loadAchQueue() {
+  for (const f of fs.readdirSync(ACH_QUEUE_DIR)) {
+    if (!f.endsWith('.json')) continue;
+    const file = path.join(ACH_QUEUE_DIR, f);
+    try {
+      const job = JSON.parse(fs.readFileSync(file, 'utf8')) as Omit<AchJob, 'file'>;
+      achQueue.push({ ...job, file });
+    } catch (e) { console.error('achievements: bad queue file', f, e); fs.rmSync(file, { force: true }); }
+  }
+  if (achQueue.length) console.log(`achievements: ${achQueue.length} offline games to replay`);
+  void runAchQueue();
+}
+
+async function runAchQueue() {
+  if (achBusy) return;
+  achBusy = true;
+  try {
+    while (achQueue.length) {
+      const job = achQueue[0];
+      const u = users.get(job.userId);
+      if (u) {
+        try {
+          const r = await replayRecord(job.rec, job.pid);
+          const res = creditGame(ensureAch(u), job.key, offlineSummary(r, job.pid));
+          if (res.credited) usersDirty = true;
+          achievementsChanged(res.fresh.length ? [u.id] : []);
+          if (res.credited && !res.fresh.length) pingUser(u.id, 'achievements');
+          if (res.credited) await flushUsers();
+        } catch (e) { console.error('achievements: replay failed', job.key, e); }
+      }
+      achQueue.shift();
+      fs.rmSync(job.file, { force: true });
+    }
+  } finally { achBusy = false; }
 }
 
 /** team mode: how many alliances the lobby offers */
@@ -463,6 +586,7 @@ function closeAbandoned(g: Game): boolean {
   g.orders = {};
   g.drafts = {};
   saveGame(g, true);
+  creditOnlineGame(g, true);
   ping(g);
   return true;
 }
@@ -508,6 +632,7 @@ function resolve(g: Game) {
   g.memoryBefore = JSON.parse(JSON.stringify(g.memory ?? {}));
   g.state = resolveRound(s, all, frames);
   g.lastFrames = frames;
+  try { onlineTrack(g, s, g.state); } catch (e) { console.error(`achievements: track ${g.id} failed`, e); }
   // what each player saw during the round's steps
   g.memory ??= {};
   for (const p of s.players) for (const f of frames) remember(f.state, p.id, (g.memory[p.id] ??= { tiles: {}, cities: {} }));
@@ -519,6 +644,8 @@ function resolve(g: Game) {
     g.deadline = undefined;
   } else armDeadline(g);
   saveGame(g, true);
+  if (g.status === 'over') creditOnlineGame(g, true);
+  else creditOnlinePartial(g);
   if (closeAbandoned(g)) return;
   ping(g);
   // every human is gone: nobody can send orders, keep the game moving
@@ -582,6 +709,7 @@ app.use((req, _res, next) => {
   req.url = stripBase(req.url);
   next();
 });
+app.use('/api/achievements/offline', express.json({ limit: MAX_RECORD_BYTES }));
 app.use(express.json({ limit: '1mb' }));
 app.use((req, res, next) => {
   res.setHeader('Access-Control-Allow-Origin', '*');
@@ -891,19 +1019,8 @@ app.get('/privacy', (_req, res) => {
 
 app.get('/api/me', auth, (req, res) => {
   const u = (req as AuthedRequest).user;
-  // profile numbers from the online games this account sat in
-  let played = 0;
-  let won = 0;
-  let playing = 0;
-  for (const g of games.values()) {
-    const i = g.seats.findIndex((s) => s.userId === u.id);
-    if (i < 0) continue;
-    if (g.status === 'playing') playing++;
-    if (g.status !== 'over' || !g.state) continue;
-    played++;
-    const pid = `p${i}`;
-    if (g.state.winner === pid || g.state.winners?.includes(pid)) won++;
-  }
+  // profile numbers: every online game this account sat in (also ones no longer in memory) and its verified offline games
+  const { played, won, playing } = profileStats(gamesOf(u.id), u.id, u.ach);
   res.json({ id: u.id, name: u.name, email: u.email, createdAt: u.createdAt, stats: { played, won, playing, friends: u.friends?.length ?? 0 }, owned: u.owned ?? [], premium: hasPremium(u) });
 });
 
@@ -1600,9 +1717,47 @@ app.post('/api/games/:id/take-back', auth, (req, res) => {
   res.json({ ok: true });
 });
 
+// ---------- achievements ----------
+
+app.get('/api/achievements', auth, (req, res) => {
+  const u = (req as AuthedRequest).user;
+  const queued = achQueue.filter((j) => j.userId === u.id).length;
+  res.json({ ...snapshot(u.ach), queued });
+});
+
+// an offline game played to its end (or left): its settings and the person's orders, replayed here
+app.post('/api/achievements/offline', auth, (req, res) => {
+  const u = (req as AuthedRequest).user;
+  const entitlements = { ...u, premium: hasPremium(u) };
+  const checked = checkRecord(req.body?.record, (civId, level) => ownsLevel(entitlements, civId, level));
+  if ('error' in checked) return bad(res, checked.error);
+  const key = recordKey(checked.rec);
+  const a = ensureAch(u);
+  if (a.games.includes(key) || achQueue.some((j) => j.userId === u.id && j.key === key)) return void res.json({ ok: true, duplicate: true });
+  if (achQueue.filter((j) => j.userId === u.id).length >= ACH_QUEUE_PER_USER || achQueue.length >= ACH_QUEUE_MAX) return bad(res, 'Server məşğuldur: oyun bir az sonra yoxlanılacaq', 429);
+  const file = queueFile(u.id, key);
+  const job = { userId: u.id, key, pid: checked.pid, rec: checked.rec };
+  try { fs.writeFileSync(file, JSON.stringify(job)); }
+  catch (e) { console.error('achievements: queue write failed', e); return bad(res, 'Server məşğuldur: oyun bir az sonra yoxlanılacaq', 503); }
+  achQueue.push({ ...job, file });
+  void runAchQueue();
+  res.json({ ok: true, queued: true });
+});
+
+// the title and frame shown on the profile (only earned ones)
+app.post('/api/achievements/profile', auth, (req, res) => {
+  const u = (req as AuthedRequest).user;
+  const err = setProfile(ensureAch(u), req.body ?? {});
+  if (err) return bad(res, err);
+  usersDirty = true;
+  void saveUsers();
+  res.json(snapshot(u.ach));
+});
+
 // ---------- start ----------
 
 load();
+loadAchQueue();
 // games left only to the computer before this rule existed, and old empty lobbies
 for (const g of games.values()) closeAbandoned(g);
 dropStaleLobbies();
