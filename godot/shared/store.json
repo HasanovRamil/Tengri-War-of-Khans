@@ -16,6 +16,13 @@
     "assyria",
     "ayyubid"
   ],
+  "_saleHold": "Satışı müvəqqəti dayandırılan dövlətlər: alanlarda qalır, başqaları ala bilmir. Açmaq üçün siyahını boşalt və serveri deploy et (yeni tətbiq siyahını serverdən götürür).",
+  "saleHold": [
+    "saka",
+    "bulgar",
+    "avar",
+    "lithuania"
+  ],
   "prices": {
     "world": [
       1.0,

@@ -20,6 +20,14 @@ const RC_OK := 0
 const INAPP := 0
 
 var data: Dictionary = {}
+var _server_hold = null
+
+
+## States whose sale is paused (the server's list once known, else the app's own)
+func sale_hold() -> Array:
+	if _server_hold is Array:
+		return _server_hold
+	return data.get("saleHold", [])
 var owned: Array = [] ## "civId:level"
 var premium := false
 var prices: Dictionary = {} ## product id -> price text from Google Play
@@ -138,6 +146,8 @@ func buy_blocker(p: Dictionary) -> String:
 			all_owned = false
 	if all_owned:
 		return "Bu artıq səndədir"
+	if sale_hold().has(civ):
+		return "Satış müvəqqəti dayandırılıb"
 	if levels.size() == 1:
 		var l: int = levels[0]
 		if l > 1 and not owns(civ, l - 1):
@@ -244,6 +254,11 @@ func sync_account() -> void:
 	var was_premium := premium
 	var added := false
 	premium = bool(r.data.get("premium", false))
+	# the server decides which sales are paused, so a pause can be lifted without a new app
+	var hold = r.data.get("saleHold")
+	if hold is Array and (not (_server_hold is Array) or hold != _server_hold):
+		_server_hold = hold
+		added = true
 	for k in r.data.get("owned", []):
 		if not owned.has(k):
 			owned.append(k)

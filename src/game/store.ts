@@ -10,6 +10,9 @@ import { CIV_LIST } from './civs';
 import store from '../../shared/store.json';
 
 export const FREE_LEVEL1: string[] = store.freeLevel1;
+/** States whose sale is paused for now: who owns them keeps them, nobody else can buy */
+export const SALE_HOLD: string[] = (store as { saleHold?: string[] }).saleHold ?? [];
+export const SALE_HOLD_TEXT = 'Satış müvəqqəti dayandırılıb';
 export const BUNDLE_DISCOUNT: number = store.bundleDiscount;
 export type Market = 'world' | 'az' | 'high';
 export const PRICES = store.prices as Record<Market, number[]>;
@@ -71,6 +74,7 @@ export const productId = (kind: 'king' | 'pack', civId: string, part: string) =>
 export function buyBlocker(e: Entitlements, p: Product): string | undefined {
   const own = (l: number) => ownsLevel(e, p.civId, l);
   if (p.levels.every(own)) return 'Bu artıq səndədir';
+  if (SALE_HOLD.includes(p.civId)) return SALE_HOLD_TEXT;
   if (p.levels.length === 1) {
     const l = p.levels[0];
     if (l > 1 && !own(l - 1)) return 'Əvvəl {n}-ci səviyyəni al';
