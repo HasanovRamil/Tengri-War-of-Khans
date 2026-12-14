@@ -351,10 +351,12 @@ func _draw_node(n: Dictionary, font: Font) -> void:
 	var ring := Color.WHITE if t.id == picked else Color(col, ring_alpha)
 	draw_arc(p, r, 0, TAU, 48, ring, (6.0 if open else 4.0) * z, true)
 	var text_col := Color(UiKit.TEXT, text_alpha)
-	# The branch's full-colour icon (as before PR #44). The per-research SVG emblems in art/techs are
-	# dark pixel badges that vanish on the dark circle at this size, so they are not drawn here.
-	var icon_name: String = "star" if t.get("unique", false) else BRANCH_ICON_NAME.get(t.branch, "star")
-	var icon_tex := MapArt.icon(icon_name)
+	# Each research has its own full-colour picture (art/techs/<id>.png); the branch's icon is the
+	# fallback for one that has none. The old SVG emblems there are dark pixel badges, not drawn.
+	var icon_tex := MapArt.tech_icon(t.id)
+	if icon_tex == null:
+		var icon_name: String = "star" if t.get("unique", false) else BRANCH_ICON_NAME.get(t.branch, "star")
+		icon_tex = MapArt.icon(icon_name)
 	var fs_name := int(14 * z)
 	var w := r * 1.8
 	if icon_tex != null and r >= 16.0:

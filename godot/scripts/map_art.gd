@@ -132,6 +132,15 @@ static func icon(name: String) -> Texture2D:
 	return _icons[name]
 
 
+## A research's own picture (res://art/techs/<id>.png), or null when it has none
+static func tech_icon(id: String) -> Texture2D:
+	var key := "tech:" + id
+	if not _icons.has(key):
+		var p := "res://art/techs/%s.png" % id
+		_icons[key] = load(p) if ResourceLoader.exists(p) else null
+	return _icons[key]
+
+
 ## A disc of a texture (a portrait in a round badge): `uv` is the square of the picture to show
 static func disc(ci: CanvasItem, tex: Texture2D, at: Vector2, r: float, uv := Rect2(0, 0, 1, 1)) -> void:
 	var pts := PackedVector2Array()

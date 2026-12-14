@@ -1036,7 +1036,7 @@ export function previewCombat(s: GameState, a: Unit, d: Unit): CombatResult {
   // Nizəli atlı fil ilə döyüşəndə +1 hücum
   const lancerVsElephant = d.type === 'elephant' && isLancer(s, a) ? 1 : 0;
   const aAtk = (as.attack + decimalBonus(s, a) + malazgird + kingHunt + cannonBonus(s, a) + situationalAttack(s, a, d) + lancerVsElephant + traitAttack(s, a, d)) * Math.max(typeBonusAt(s, a, d, true), chargeBonus(s, a, d));
-  // Tanrıçılıq: +0.5 defence anywhere on your own land
+  // Yurd müdafiəsi (tengri): +0.5 defence anywhere on your own land
   const holy = dTile?.owner === d.owner && player(s, d.owner).techs.includes('tengri') ? 0.5 : 0;
   const dDoc = doctrineDefense(s, d, dTile);
   const dDef = Math.max(0.5, ds.defense + decimalBonus(s, d) + holy + dDoc + traitDefense(s, d, a)) * typeBonusAt(s, d, a, false);
