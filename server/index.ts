@@ -23,7 +23,7 @@ import { CIV_LIST, CIVS } from '../src/game/civs';
 import { DIFFICULTIES, MAP_SIZES, MAP_TYPES, SCORE_LIMITS, WIN_MODES, distinctColors, newGame } from '../src/game/mapgen';
 import { score } from '../src/game/rules';
 import { RULERS, validRuler } from '../src/game/rulers';
-import { FREE_LEVEL1, RENAMED_CIVS, bestOwnedRuler, buyBlocker, grant, itchExternalId, itchMarketOf, itchPaidEnough, ownsLevel, parseItchExternalId, parseProduct } from '../src/game/store';
+import { FREE_LEVEL1, RENAMED_CIVS, SALE_HOLD, bestOwnedRuler, buyBlocker, grant, itchExternalId, itchMarketOf, itchPaidEnough, ownsLevel, parseItchExternalId, parseProduct } from '../src/game/store';
 import { removeOffer, refundOffer } from '../src/game/diplomacy';
 import { ensureTurnOrder, isBot } from '../src/game/order';
 import { refloatShips, resolveRound, type Frame } from '../src/game/turn';
@@ -1021,7 +1021,7 @@ app.get('/api/me', auth, (req, res) => {
   const u = (req as AuthedRequest).user;
   // profile numbers: every online game this account sat in (also ones no longer in memory) and its verified offline games
   const { played, won, playing } = profileStats(gamesOf(u.id), u.id, u.ach);
-  res.json({ id: u.id, name: u.name, email: u.email, createdAt: u.createdAt, stats: { played, won, playing, friends: u.friends?.length ?? 0 }, owned: u.owned ?? [], premium: hasPremium(u) });
+  res.json({ id: u.id, name: u.name, email: u.email, createdAt: u.createdAt, stats: { played, won, playing, friends: u.friends?.length ?? 0 }, owned: u.owned ?? [], premium: hasPremium(u), saleHold: SALE_HOLD });
 });
 
 // ---------- usage (app opens, time in the app, offline games) ----------
