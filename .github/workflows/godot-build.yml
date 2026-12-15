@@ -163,7 +163,10 @@ jobs:
           cat godot/build.json
           N=${{ github.run_number }}
           sed -i "s/^application\/file_version=.*/application\/file_version=\"1.0.${N}.0\"/; s/^application\/product_version=.*/application\/product_version=\"1.0.${N}.0\"/" godot/export_presets.cfg
-          sed -i "s/^version\/code=.*/version\/code=${N}/; s/^version\/name=.*/version\/name=\"1.0.${N}\"/" godot/export_presets.cfg
+          # Play Console already has versionCode 1282; keep future Android builds above it.
+          # Keep the Actions run number as the build number, but use an offset for Play versionCode.
+          VERSION_CODE=$((2000 + N))
+          sed -i "s/^version\\/code=.*/version\\/code=${VERSION_CODE}/; s/^version\\/name=.*/version\\/name=\\\"1.0.${N}\\\"/" godot/export_presets.cfg
 
       - name: Export APK, Windows, macOS, Web
         run: |
