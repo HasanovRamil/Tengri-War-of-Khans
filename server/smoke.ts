@@ -121,6 +121,7 @@ try {
     await expectFail('integrity needs auth', () => call('POST', '/api/integrity', undefined, { token: 'x' }), 'Qeydiyyat');
     console.log('ok: Play Integrity endpoint (not configured → never blocks)');
   }
+  let sign79 = '';
   // itch.io: the game gets a purchase link, itch calls back with a signed JWT, the level is granted once
   {
     const crypto = await import('node:crypto');
@@ -157,13 +158,26 @@ try {
     const cheap = sign({ purchase_id: 78, external_id: 'king_rome_2', metadata: usMeta, exp: Math.floor(Date.now() / 1000) + 600 });
     if ((await fetch(base + '/api/store/itch-redeem?jwt=' + encodeURIComponent(cheap))).status !== 400) throw new Error('cheaper itch sub-product accepted');
     if ((await call('GET', '/api/me', b.token)).owned.includes('rome:2')) throw new Error('cheaper itch sub-product granted');
-    const fair = sign({ purchase_id: 79, external_id: 'king_rome_2_high', metadata: usMeta, exp: Math.floor(Date.now() / 1000) + 600 });
+    const fair = sign79 = sign({ purchase_id: 79, external_id: 'king_rome_2_high', metadata: usMeta, exp: Math.floor(Date.now() / 1000) + 600 });
     const r3 = await fetch(base + '/api/store/itch-redeem?jwt=' + encodeURIComponent(fair));
     if (!r3.ok || !(await call('GET', '/api/me', b.token)).owned.includes('rome:2')) throw new Error('itch high-market purchase not granted');
     console.log('ok: itch.io country prices, cheaper sub-product rejected');
   }
   const meB = await call('GET', '/api/me', b.token);
   await call('POST', `/api/admin/users/${meB.id}/gift`, a.token, { civId: 'mongols', level: 'all' });
+  // a refunded purchase: its level leaves the account, other purchases and gifts stay
+  await expectFail('non-admin cannot refund', () => call('POST', `/api/admin/users/${meB.id}/refund`, b.token, { token: 'itch:79' }), 'Admin');
+  await call('POST', `/api/admin/users/${meB.id}/refund`, a.token, { token: 'itch:79' });
+  {
+    const own = (await call('GET', '/api/me', b.token)).owned as string[];
+    if (own.includes('rome:2') || !own.includes('rome:1') || !own.includes('mongols:3')) throw new Error('refund took the wrong levels ' + own.join(','));
+    const adm = await call('GET', `/api/admin/users/${meB.id}`, a.token);
+    if (!adm.purchases.find((x: { token: string; revoked?: number }) => x.token === 'itch:79')?.revoked) throw new Error('refund not marked');
+    // the same purchase cannot be redeemed again after the refund
+    await fetch(base + '/api/store/itch-redeem?jwt=' + encodeURIComponent(sign79));
+    if ((await call('GET', '/api/me', b.token)).owned.includes('rome:2')) throw new Error('refunded itch purchase redeemed again');
+  }
+  console.log('ok: refund takes the purchase back');
   await expectFail('non-admin cannot gift', () => call('POST', `/api/admin/users/${meB.id}/gift`, b.token, { civId: 'rome', level: 1 }), 'Admin');
   const meA = await call('GET', '/api/me', a.token);
   for (const id of [meA.id, meB.id]) await call('POST', `/api/admin/users/${id}/premium`, a.token, { premium: true });

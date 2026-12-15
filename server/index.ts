@@ -23,7 +23,7 @@ import { CIV_LIST, CIVS } from '../src/game/civs';
 import { DIFFICULTIES, MAP_SIZES, MAP_TYPES, SCORE_LIMITS, WIN_MODES, distinctColors, newGame } from '../src/game/mapgen';
 import { score } from '../src/game/rules';
 import { RULERS, validRuler } from '../src/game/rulers';
-import { FREE_LEVEL1, RENAMED_CIVS, SALE_HOLD, bestOwnedRuler, buyBlocker, grant, itchExternalId, itchMarketOf, itchPaidEnough, ownsLevel, parseItchExternalId, parseProduct } from '../src/game/store';
+import { FREE_LEVEL1, RENAMED_CIVS, SALE_HOLD, bestOwnedRuler, buyBlocker, grant, revokePurchase, itchExternalId, itchMarketOf, itchPaidEnough, ownsLevel, parseItchExternalId, parseProduct } from '../src/game/store';
 import { removeOffer, refundOffer } from '../src/game/diplomacy';
 import { ensureTurnOrder, isBot } from '../src/game/order';
 import { refloatShips, resolveRound, type Frame } from '../src/game/turn';
@@ -124,7 +124,7 @@ interface User {
   /** premium account (set by an admin): every ruler is open */
   premium?: boolean;
   /** Google Play purchases (token → product); verified = checked with Google */
-  purchases?: { productId: string; token: string; at: number; verified: boolean; store?: 'play' | 'itch' }[];
+  purchases?: { productId: string; token: string; at: number; verified: boolean; store?: 'play' | 'itch'; revoked?: number }[];
   /** last Play Integrity verdict for this account's app (anti-tamper; see /api/integrity) */
   integrity?: { at: number; app?: string; device?: string[]; licensing?: string };
   /** gifts from an admin */
@@ -1157,6 +1157,59 @@ async function verifyPlayPurchase(productId: string, token: string): Promise<boo
   return j.purchaseState === 0;
 }
 
+// ---------- refunds: take back what Google paid back ----------
+// Google sends no message when a one-time product is refunded or charged back, so every few hours we
+// read the Voided Purchases list (the last 30 days, the most Google keeps) and take the levels of each
+// refunded purchase off the account. Needs the same service account as the purchase check.
+const VOIDED_EVERY_MS = 6 * 3600_000;
+
+async function voidedPlayPurchases(): Promise<{ purchaseToken: string; voidedTimeMillis?: string }[]> {
+  const out: { purchaseToken: string; voidedTimeMillis?: string }[] = [];
+  const startTime = Date.now() - 30 * 24 * 3600_000 + 60_000;
+  let page = '';
+  for (let i = 0; i < 50; i++) {
+    const q = new URLSearchParams({ startTime: String(startTime), maxResults: '1000', type: '0' });
+    if (page) q.set('token', page);
+    const url = `https://androidpublisher.googleapis.com/androidpublisher/v3/applications/${encodeURIComponent(PLAY_PACKAGE)}/purchases/voidedpurchases?${q}`;
+    const r = await fetch(url, { headers: { Authorization: `Bearer ${await playAccessToken()}` } });
+    if (!r.ok) throw new Error(`voidedpurchases ${r.status} ${(await r.text()).slice(0, 200)}`);
+    const j = (await r.json()) as { voidedPurchases?: { purchaseToken: string; voidedTimeMillis?: string }[]; tokenPagination?: { nextPageToken?: string } };
+    out.push(...(j.voidedPurchases ?? []));
+    page = j.tokenPagination?.nextPageToken ?? '';
+    if (!page) break;
+  }
+  return out;
+}
+
+/** Mark the refunded purchases and take their levels back; returns how many were new */
+function applyVoided(list: { purchaseToken: string; voidedTimeMillis?: string }[]): number {
+  const voided = new Map(list.map((v) => [v.purchaseToken, Number(v.voidedTimeMillis) || Date.now()]));
+  let n = 0;
+  for (const u of users.values()) {
+    for (const x of u.purchases ?? []) {
+      if (x.revoked || x.store === 'itch' || !voided.has(x.token)) continue;
+      x.revoked = voided.get(x.token)!;
+      const p = parseProduct(x.productId);
+      const gone = p ? revokePurchase(u, p) : [];
+      console.log('refund: purchase taken back', { user: u.id, product: x.productId, levels: gone });
+      n++;
+    }
+  }
+  if (n) saveUsers();
+  return n;
+}
+
+async function checkRefunds(): Promise<void> {
+  if (!PLAY_PACKAGE || !PLAY_SA_FILE) return;
+  try {
+    applyVoided(await voidedPlayPurchases());
+  } catch (e) {
+    console.error('Refund check failed', e);
+  }
+}
+setTimeout(() => void checkRefunds(), 60_000);
+setInterval(() => void checkRefunds(), VOIDED_EVERY_MS);
+
 // ---------- Play Integrity: is this really our unmodified app from Google Play? ----------
 // Anti-tamper for Android. The app asks Google Play for an integrity token and POSTs it here; we decode
 // it with the same service account (needs the Play Integrity API enabled for it). Recorded on the
@@ -2047,6 +2100,21 @@ app.post('/api/admin/users/:id/gift', adminAuth, (req, res) => {
     (u.gifts ??= []).push({ civId, levels, at: Date.now(), by: (req as AuthedRequest).user.email ?? '' });
   }
   saveUsers();
+  res.json({ ok: true, owned: u.owned ?? [] });
+});
+
+// a purchase that was paid back (itch refunds, or a Play one before the automatic check sees it)
+app.post('/api/admin/users/:id/refund', adminAuth, (req, res) => {
+  const u = users.get(String(req.params.id));
+  if (!u) return bad(res, 'Tapılmadı', 404);
+  const x = (u.purchases ?? []).find((p) => p.token === String(req.body?.token ?? ''));
+  if (!x) return bad(res, 'Alış tapılmadı', 404);
+  if (!x.revoked) {
+    x.revoked = Date.now();
+    const p = parseProduct(x.productId);
+    if (p) revokePurchase(u, p);
+    saveUsers();
+  }
   res.json({ ok: true, owned: u.owned ?? [] });
 });
 

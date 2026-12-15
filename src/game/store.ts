@@ -98,6 +98,27 @@ export function grant(e: Entitlements, levels: number[], civId: string): void {
   e.owned = [...set].sort();
 }
 
+/** Where an account got its levels from: store purchases (a refunded one has `revoked`) and admin gifts */
+export interface Sources {
+  purchases?: { productId: string; revoked?: number }[];
+  gifts?: { civId: string; levels: number[] }[];
+}
+
+/** Take back the levels of a refunded purchase. A level stays when another purchase that was not
+ *  refunded, or an admin gift, still gives it. Returns the levels taken away. */
+export function revokePurchase(e: Entitlements & Sources, p: Product): number[] {
+  const kept = new Set<string>();
+  for (const x of e.purchases ?? []) {
+    if (x.revoked) continue;
+    const q = parseProduct(x.productId) ?? parseItchExternalId(x.productId)?.product;
+    if (q) for (const l of q.levels) kept.add(`${q.civId}:${l}`);
+  }
+  for (const g of e.gifts ?? []) for (const l of g.levels) kept.add(`${g.civId}:${l}`);
+  const gone = p.levels.filter((l) => !kept.has(`${p.civId}:${l}`) && (e.owned ?? []).includes(`${p.civId}:${l}`));
+  e.owned = (e.owned ?? []).filter((k) => !gone.some((l) => k === `${p.civId}:${l}`));
+  return gone;
+}
+
 /** Display price in USD for a market — the real one comes from Google Play */
 export function listPrice(p: Product, market: Market = 'world'): number {
   const sum = p.levels.reduce((a, l) => a + PRICES[market][l - 1], 0);

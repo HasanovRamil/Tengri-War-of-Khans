@@ -29,6 +29,8 @@ func sale_hold() -> Array:
 		return _server_hold
 	return data.get("saleHold", [])
 var owned: Array = [] ## "civId:level"
+## Levels Google Play says this phone owns right now (a refunded purchase is not among them)
+var _play_owned: Array = []
 var premium := false
 var prices: Dictionary = {} ## product id -> price text from Google Play
 
@@ -259,10 +261,18 @@ func sync_account() -> void:
 	if hold is Array and (not (_server_hold is Array) or hold != _server_hold):
 		_server_hold = hold
 		added = true
-	for k in r.data.get("owned", []):
-		if not owned.has(k):
-			owned.append(k)
-			added = true
+	# the account is the truth: a refunded purchase leaves it, so it leaves this phone too
+	# (Play purchases seen on this phone stay until the server has them)
+	var now: Array = []
+	for k in r.data.get("owned", []) + _play_owned:
+		if not now.has(k):
+			now.append(k)
+	now.sort()
+	var before := owned.duplicate()
+	before.sort()
+	if now != before:
+		owned = now
+		added = true
 	if not added and premium == was_premium:
 		return
 	_save()
@@ -289,7 +299,7 @@ func _start_billing() -> void:
 	add_child(_billing)
 	_billing.connected.connect(_on_connected)
 	_billing.query_product_details_response.connect(_on_product_details)
-	_billing.query_purchases_response.connect(_on_purchases)
+	_billing.query_purchases_response.connect(func(res): _on_purchases(res, true))
 	_billing.on_purchase_updated.connect(_on_purchases)
 	_billing.disconnected.connect(_reconnect_later)
 	_billing.connect_error.connect(func(_code, _msg): _reconnect_later())
@@ -318,14 +328,15 @@ func _on_product_details(res: Dictionary) -> void:
 	changed.emit()
 
 
-## Both new purchases and the ones restored at start come here
-func _on_purchases(res: Dictionary) -> void:
+## Both new purchases and the ones restored at start (full = the whole list) come here
+func _on_purchases(res: Dictionary, full := false) -> void:
 	var code := int(res.get("response_code", -1))
 	if code == 1: # USER_CANCELED
 		return
 	if code != RC_OK:
 		message.emit(I18n.t("Ödəniş alınmadı ({n})", {"n": code}))
 		return
+	var restored := []
 	for pur in res.get("purchases", []):
 		var state := int(pur.get("purchase_state", 0))
 		if state == PENDING:
@@ -338,12 +349,28 @@ func _on_purchases(res: Dictionary) -> void:
 			var p := parse(String(pid))
 			if p.is_empty():
 				continue
+			for l in p.levels:
+				var key := "%s:%d" % [p.civ, l]
+				restored.append(key)
+				if not _play_owned.has(key):
+					_play_owned.append(key)
 			_grant(p)
 			if Net.logged_in():
 				Net.call_api("POST", "/api/store/purchase", {"productId": String(pid), "purchaseToken": token})
 		# a one-time product must be acknowledged within 3 days or Google refunds it
 		if not bool(pur.get("is_acknowledged", false)):
 			_billing.acknowledge_purchase(token)
+	# the full list at start: signed out, Google Play alone says what this phone owns, so drop
+	# what was refunded
+	if full and not Net.logged_in():
+		var keep := restored.duplicate()
+		keep.sort()
+		var have := owned.duplicate()
+		have.sort()
+		if keep != have:
+			owned = keep
+			_save()
+			changed.emit()
 
 
 ## Start the Google Play purchase screen
