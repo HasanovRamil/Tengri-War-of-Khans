@@ -792,6 +792,7 @@ static func _apply_inner(s: Dictionary, p: Dictionary, o: Dictionary, ev: Array)
 				if best == null:
 					return _fail(ev, p, "Yol bağlıdır")
 				_move_unit(s, p, u, best[0], best[1], ev)
+				_mark_short(ev, "blocked")
 				return
 			_move_unit(s, p, u, o.x, o.y, ev)
 		"attack":
@@ -1311,6 +1312,12 @@ static func _expel_war_units(s: Dictionary, a: Dictionary, b: Dictionary, ev: Ar
 			ev.append({"kind": "move", "playerId": owner.id, "unitId": u.id, "from": old, "to": [u.x, u.y]})
 
 
+## The last event, a move that stopped on the way: the screen tells the player why (turn.ts markShort)
+static func _mark_short(ev: Array, why: String) -> void:
+	if ev.size() and ev[ev.size() - 1].kind == "move":
+		ev[ev.size() - 1].short = why
+
+
 static func _move_unit(s: Dictionary, p: Dictionary, u: Dictionary, x: int, y: int, ev: Array) -> void:
 	ev.append({"kind": "move", "playerId": p.id, "unitId": u.id, "from": [u.x, u.y], "to": [x, y]})
 	u.x = x
@@ -1427,6 +1434,7 @@ static func _do_attack(s: Dictionary, p: Dictionary, u: Dictionary, target: Dict
 		if left < 0:
 			return _fail(ev, p, "Hədəfə çatmaq olmur")
 		if left > rng:
+			_mark_short(ev, "far")
 			return
 	if u.type == "teppo" and u.moved:
 		return _fail(ev, p, "Teppo hərəkət etdiyi tur atəş aça bilmir")

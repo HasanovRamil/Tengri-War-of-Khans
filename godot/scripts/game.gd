@@ -1000,12 +1000,22 @@ func _finish_replay() -> void:
 
 
 ## After the round: which of my orders were not carried out (tapping such a soldier says why; no marks on the map)
+## A move that stopped on the way (move event "short")
+const SHORT_WHY := {
+	"blocked": "Yol bağlı idi: əsgər mümkün qədər yaxına getdi",
+	"far": "Hədəfə çatmadı: əsgər ona doğru getdi",
+}
+
+
 func _show_failed_orders() -> void:
 	_failed = {}
 	var fails: Array = []
 	for e in state.get("lastEvents", []):
 		if e.kind == "fail" and e.get("playerId") == ME:
 			fails.append(e)
+		elif e.kind == "move" and e.get("short", "") != "" and e.get("playerId") == ME:
+			# stopped on the way (turn.gd _mark_short): tell the player why
+			fails.append({"unitId": e.unitId, "text": SHORT_WHY.get(e.short, SHORT_WHY.blocked)})
 	if fails.is_empty():
 		return
 	for e in fails:

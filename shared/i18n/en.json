@@ -1042,6 +1042,8 @@
     "{p}: zərbə boş xanaya düşdü": "{p}: the blow fell on an empty tile",
     "Keçən turun əmri icra olunmadı: {why}": "Last round's order was not carried out: {why}",
     "1 əmr icra olunmadı: {why}": "1 order was not carried out: {why}",
+    "Yol bağlı idi: əsgər mümkün qədər yaxına getdi": "The path was blocked: the soldier went as close as it could",
+    "Hədəfə çatmadı: əsgər ona doğru getdi": "Out of reach: the soldier went towards the target",
     "{n} əmr icra olunmadı. Əsgərə toxun, səbəbini görərsən.": "{n} orders were not carried out. Tap the soldier to see why.",
     "Xana başqa vahid tərəfindən tutulub": "The tile is taken by another unit",
     "Müttəfiq vahidlər eyni xanaya hərəkət edə bilməz": "Allied units cannot move to the same tile",

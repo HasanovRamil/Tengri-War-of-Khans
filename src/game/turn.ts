@@ -719,6 +719,7 @@ function applyOrderInner(s: GameState, p: Player, o: Order, ev: GameEvent[]): vo
         }
         if (!best) return fail(ev, p, 'Yol bağlıdır');
         moveUnit(s, p, u, best[0], best[1], ev);
+        markShort(ev, 'blocked');
         return;
       }
       moveUnit(s, p, u, o.x, o.y, ev);
@@ -1129,6 +1130,12 @@ function expelWarUnits(s: GameState, a: Player, b: Player, ev: GameEvent[]) {
   }
 }
 
+/** The last event, a move that stopped on the way: the screen tells the player why */
+function markShort(ev: GameEvent[], why: 'blocked' | 'far') {
+  const e = ev[ev.length - 1];
+  if (e?.kind === 'move') e.short = why;
+}
+
 function moveUnit(s: GameState, p: Player, u: Unit, x: number, y: number, ev: GameEvent[]) {
   ev.push({ kind: 'move', playerId: p.id, unitId: u.id, from: [u.x, u.y], to: [x, y] });
   u.x = x;
@@ -1225,7 +1232,7 @@ function doAttack(s: GameState, p: Player, u: Unit, target: Unit, ev: GameEvent[
     // move to the reachable tile closest to the target, then strike if in range
     const left = approach(s, p, u, target.x, target.y, ev);
     if (left === undefined) return fail(ev, p, 'Hədəfə çatmaq olmur');
-    if (left > range) return;
+    if (left > range) return markShort(ev, 'far');
   }
   // Teppo: the musket needs a standing shot — no firing in a turn it moved
   if (u.type === 'teppo' && u.moved) return fail(ev, p, 'Teppo hərəkət etdiyi tur atəş aça bilmir');

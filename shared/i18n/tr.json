@@ -1042,6 +1042,8 @@
     "{p}: zərbə boş xanaya düşdü": "{p}: darbe boş kareye indi",
     "Keçən turun əmri icra olunmadı: {why}": "Geçen turun emri yerine getirilmedi: {why}",
     "1 əmr icra olunmadı: {why}": "1 emir yerine getirilmedi: {why}",
+    "Yol bağlı idi: əsgər mümkün qədər yaxına getdi": "Yol kapalıydı: asker gidebildiği kadar yaklaştı",
+    "Hədəfə çatmadı: əsgər ona doğru getdi": "Hedefe ulaşamadı: asker ona doğru gitti",
     "{n} əmr icra olunmadı. Əsgərə toxun, səbəbini görərsən.": "{n} emir yerine getirilmedi. Nedenini görmek için askere dokun.",
     "Xana başqa vahid tərəfindən tutulub": "Kare başka bir birlik tarafından tutuluyor",
     "Müttəfiq vahidlər eyni xanaya hərəkət edə bilməz": "Müttefik birlikler aynı kareye gidemez",

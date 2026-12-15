@@ -1779,6 +1779,16 @@ const withBarracks = (s: GameState, city: City, level = 3) => {
   const far = round(g, { [a.id]: [{ kind: 'move', unitId: front.id, x: 9, y: 9 }] });
   check(far.units[front.id].x === 5 && far.units[front.id].y === 5, 'no detour: a unit that cannot reach its tile stays where it was');
   check(far.lastEvents.some((e) => e.kind === 'fail' && e.text === 'Yol bağlıdır' && e.unitId === front.id), 'no detour: the player is told the road is closed');
+  // a unit that stops on the way says why (move event "short"); a full move says nothing
+  const foe = put(b, 9, 5);
+  const p0 = a;
+  let ev: GameEvent[] = [];
+  applyOrder(g, p0, { kind: 'attack', unitId: front.id, targetId: foe.id }, ev);
+  const step = ev.find((e) => e.kind === 'move');
+  check(step?.kind === 'move' && step.short === 'far' && !ev.some((e) => e.kind === 'attack'), 'stopped short: an attack that walks but cannot reach marks its move "far"');
+  front.moved = false; front.attacked = false;
+  applyOrder(g, p0, { kind: 'move', unitId: back.id, x: 3, y: 5 }, (ev = []));
+  check(ev.some((e) => e.kind === 'move' && e.short === undefined), 'stopped short: a move that arrives has no "short"');
 }
 
 // --- a unit killed in an earlier ruler's combat phase cannot execute its later order ---

@@ -30,3 +30,10 @@ Branch `qa/ui-va-oyun-duzelisleri`. Server deploy edilib (Ramil, 15 dekabr): nai
 ## Testlər
 - Yeni `tests/qa_shots.tscn`: hər ekran və pəncərənin şəkli, `QA_WIDE=1`, `QA_LANG=en`, istəyə görə `QA_LOGIN`/`QA_PASSWORD`.
 - `soak_play`: `SOAK_GAME=massive` (32×32, 8 bot, vaxt və yaddaş ölçüsü), `SOAK_WIN=conquest`.
+
+## Əsgər yolda dayananda səbəb deyilir
+- `move_check` testi 2397 hərəkət əmrində iki səssiz hal tapdı (~0,3%): yol bağlanıb əsgər yaxına qədər gedir; hücum hədəfə doğru gedir, çatmır.
+- Hərəkət hadisəsinə `short: 'blocked' | 'far'` əlavə olundu (`turn.ts` `markShort`, `turn.gd` `_mark_short`). Turdan sonra oyunçuya "Yol bağlı idi…" / "Hədəfə çatmadı…" deyilir, əsgərə toxunanda da görünür. Conformance fixture yeniləndi, `rules-test` testi əlavə olundu. **Server deploy lazımdır.**
+
+## Ordu məlumatı yalnız öz ordundur (Ramilin qərarı)
+- Müttəfiq və rəqib ordularının siyahısı və sayı çıxarıldı. Ekran: öz əsgərlərim növə görə (say, güc, can), altında Qışlada hər əsgərin qiyməti.
