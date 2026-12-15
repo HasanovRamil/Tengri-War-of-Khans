@@ -461,6 +461,7 @@
     "Oyun bitib": "The game is over",
     "Bu tur artıq bitib": "This round is already over",
     "Tapılmadı": "Not found",
+    "Alış tapılmadı": "Purchase not found",
     "Admini bloklamaq olmaz": "An admin can't be blocked",
     "Qeydiyyat lazımdır — hesabına daxil ol": "Please sign up — log in to your account",
     "Serverdə e-poçt qurulmayıb (SMTP_USER / SMTP_PASS)": "E-mail isn't set up on the server (SMTP_USER / SMTP_PASS)",

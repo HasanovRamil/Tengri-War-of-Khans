@@ -461,6 +461,7 @@
     "Oyun bitib": "Игра окончена",
     "Bu tur artıq bitib": "Этот ход уже завершён",
     "Tapılmadı": "Не найдено",
+    "Alış tapılmadı": "Покупка не найдена",
     "Admini bloklamaq olmaz": "Администратора блокировать нельзя",
     "Qeydiyyat lazımdır — hesabına daxil ol": "Нужна регистрация — войдите в аккаунт",
     "Serverdə e-poçt qurulmayıb (SMTP_USER / SMTP_PASS)": "На сервере не настроена почта (SMTP_USER / SMTP_PASS)",

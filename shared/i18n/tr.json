@@ -461,6 +461,7 @@
     "Oyun bitib": "Oyun bitti",
     "Bu tur artıq bitib": "Bu tur zaten bitti",
     "Tapılmadı": "Bulunamadı",
+    "Alış tapılmadı": "Satın alma bulunamadı",
     "Admini bloklamaq olmaz": "Yönetici engellenemez",
     "Qeydiyyat lazımdır — hesabına daxil ol": "Kayıt gerekli — hesabına giriş yap",
     "Serverdə e-poçt qurulmayıb (SMTP_USER / SMTP_PASS)": "Sunucuda e-posta ayarlanmamış (SMTP_USER / SMTP_PASS)",
