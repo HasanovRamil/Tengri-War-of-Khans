@@ -444,7 +444,8 @@ export type Order =
 export type GameEvent =
   | { kind: 'movementBoundary'; playerId: string; boundary: 'start' | 'end' }
   | { kind: 'phase'; playerId: string; text: string }
-  | { kind: 'move'; playerId: string; unitId: string; from: [number, number]; to: [number, number] }
+  /** short: the unit stopped on the way, the screen says why (blocked = the path closed, far = it walked towards a target it could not reach) */
+  | { kind: 'move'; playerId: string; unitId: string; from: [number, number]; to: [number, number]; short?: 'blocked' | 'far' }
   | {
       kind: 'attack';
       playerId: string;

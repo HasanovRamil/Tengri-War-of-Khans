@@ -269,7 +269,8 @@ func _build_content() -> void:
 	fill.content_margin_bottom = 0
 	bar.add_theme_stylebox_override("fill", fill)
 	cv.add_child(bar)
-	var shown := 8 if _wide else 4
+	# tiles about as wide as they are tall, so the faces are not cut in half
+	var shown := 9 if _wide else 6
 	var portraits := HBoxContainer.new()
 	portraits.add_theme_constant_override("separation", 10)
 	cv.add_child(portraits)
@@ -291,17 +292,8 @@ func _build_content() -> void:
 	lv.add_theme_constant_override("separation", 10)
 	language_panel.add_child(lv)
 	lv.add_child(_section_title("Dil", "🌐"))
-	var langs := GridContainer.new()
-	langs.columns = 4 if _wide else 2
-	langs.add_theme_constant_override("h_separation", 8)
-	langs.add_theme_constant_override("v_separation", 8)
-	lv.add_child(langs)
-	for lang in App.LANGS:
-		var b := UiKit.button(lang[1], func(): App.set_lang(lang[0]); _build(), "tab_on" if I18n.lang == lang[0] else "second")
-		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		b.custom_minimum_size.y = 52
-		b.add_theme_font_size_override("font_size", 19)
-		langs.add_child(b)
+	# two columns also on a PC: the panel is half the width there and 4 columns cut the names
+	lv.add_child(UiKit.lang_grid(2, _build, 52.0))
 
 	var account_panel := _panel(Color("151d35"), UiKit.LINE, 17)
 	account_panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -318,10 +310,6 @@ func _build_content() -> void:
 	var out := UiKit.button("⇥  " + I18n.t("Çıxış"), func(): Net.logout(); App.go("home"))
 	out.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	actions.add_child(out)
-	if not deleting:
-		var del := UiKit.button("🗑  " + I18n.t("Hesabı sil"), func(): deleting = true; _build(), "danger")
-		del.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		actions.add_child(del)
 	var pw := UiKit.button("🔑  " + I18n.t("Şifrəni dəyiş"), func():
 		AccountScreen.start_mode = "reset"
 		AccountScreen.start_email = str(me.get("email", ""))
@@ -329,6 +317,11 @@ func _build_content() -> void:
 		App.go("account"))
 	pw.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	actions.add_child(pw)
+	# deleting the account comes last, away from the everyday buttons
+	if not deleting:
+		var del := UiKit.button("🗑  " + I18n.t("Hesabı sil"), func(): deleting = true; _build(), "danger")
+		del.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		actions.add_child(del)
 	for b in actions.get_children():
 		b.custom_minimum_size.y = 54
 		b.add_theme_font_size_override("font_size", 19)
@@ -384,7 +377,7 @@ func _achievements_panel() -> PanelContainer:
 ## A ruler's face in the collection; "" = a locked slot
 func _ruler_tile(civ: String, level: int) -> Control:
 	var p := Panel.new()
-	p.custom_minimum_size = Vector2(96, 104) if _wide else Vector2(70, 78)
+	p.custom_minimum_size = Vector2(72, 112) if _wide else Vector2(56, 96)
 	p.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	p.clip_children = CanvasItem.CLIP_CHILDREN_AND_DRAW
 	p.add_theme_stylebox_override("panel", UiKit.box(Color("10172b"), 12))

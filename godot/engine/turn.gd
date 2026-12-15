@@ -32,11 +32,37 @@ static func resolve_round(prev: Dictionary, orders: Dictionary, frames = null) -
 				break
 		snap_event_cursor = ev.size()
 		if tile_changed:
-			tile_snapshot = s.tiles.duplicate(true)
+			# only the changed tiles are new copies (a building changes one tile, not the 1024 of a 32×32 map)
+			var tiles := []
+			tiles.resize(s.tiles.size())
+			for i in s.tiles.size():
+				var t = s.tiles[i]
+				tiles[i] = tile_snapshot[i] if i < tile_snapshot.size() and tile_snapshot[i] == t else t.duplicate(true)
+			tile_snapshot = tiles
+		# Structural sharing: a unit, city or player that did not change since the previous frame is the
+		# previous frame's own copy. A full copy per event grew with the army: on a 32×32 map with 9 states
+		# one round's frames took several hundred MB (frames are read only, nothing writes into them).
+		var prev_snap: Dictionary = frames[frames.size() - 1].state
 		var snapshot := s.duplicate(false)
 		for key in s:
 			if key == "tiles":
 				snapshot[key] = tile_snapshot
+			elif key == "lastEvents":
+				snapshot[key] = []  # the replay reads the events from the final state
+			elif (key == "units" or key == "cities") and s[key] is Dictionary and prev_snap.get(key) is Dictionary:
+				var old: Dictionary = prev_snap[key]
+				var now := {}
+				for id in s[key]:
+					var v = s[key][id]
+					now[id] = old[id] if old.has(id) and old[id] == v else v.duplicate(true)
+				snapshot[key] = now
+			elif key == "players" and s[key] is Array and prev_snap.get(key) is Array:
+				var old_ps: Array = prev_snap[key]
+				var ps := []
+				for i in s[key].size():
+					var pl = s[key][i]
+					ps.append(old_ps[i] if i < old_ps.size() and old_ps[i] == pl else pl.duplicate(true))
+				snapshot[key] = ps
 			elif s[key] is Dictionary or s[key] is Array:
 				snapshot[key] = s[key].duplicate(true)
 		frames.append({"state": snapshot, "events": ev.size()})
@@ -766,6 +792,7 @@ static func _apply_inner(s: Dictionary, p: Dictionary, o: Dictionary, ev: Array)
 				if best == null:
 					return _fail(ev, p, "Yol bağlıdır")
 				_move_unit(s, p, u, best[0], best[1], ev)
+				_mark_short(ev, "blocked")
 				return
 			_move_unit(s, p, u, o.x, o.y, ev)
 		"attack":
@@ -1285,6 +1312,12 @@ static func _expel_war_units(s: Dictionary, a: Dictionary, b: Dictionary, ev: Ar
 			ev.append({"kind": "move", "playerId": owner.id, "unitId": u.id, "from": old, "to": [u.x, u.y]})
 
 
+## The last event, a move that stopped on the way: the screen tells the player why (turn.ts markShort)
+static func _mark_short(ev: Array, why: String) -> void:
+	if ev.size() and ev[ev.size() - 1].kind == "move":
+		ev[ev.size() - 1].short = why
+
+
 static func _move_unit(s: Dictionary, p: Dictionary, u: Dictionary, x: int, y: int, ev: Array) -> void:
 	ev.append({"kind": "move", "playerId": p.id, "unitId": u.id, "from": [u.x, u.y], "to": [x, y]})
 	u.x = x
@@ -1401,6 +1434,7 @@ static func _do_attack(s: Dictionary, p: Dictionary, u: Dictionary, target: Dict
 		if left < 0:
 			return _fail(ev, p, "Hədəfə çatmaq olmur")
 		if left > rng:
+			_mark_short(ev, "far")
 			return
 	if u.type == "teppo" and u.moved:
 		return _fail(ev, p, "Teppo hərəkət etdiyi tur atəş aça bilmir")

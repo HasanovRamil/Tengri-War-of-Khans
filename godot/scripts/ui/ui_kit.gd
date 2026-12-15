@@ -425,10 +425,20 @@ static func open_settings(host: Control, on_text: Callable) -> void:
 	panel.custom_minimum_size.x = minf(560.0, host.get_viewport_rect().size.x - 40.0)
 	panel.gui_input.connect(func(e: InputEvent): panel.accept_event())
 	center.add_child(panel)
+	# a scroll inside: with large text on a low PC window the window is taller than the screen
+	var sc := ScrollContainer.new()
+	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	panel.add_child(sc)
 	var m := MarginContainer.new()
+	m.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	for k in ["left", "right", "top", "bottom"]:
 		m.add_theme_constant_override("margin_" + k, 20)
-	panel.add_child(m)
+	sc.add_child(m)
+	var fit := func():
+		if is_instance_valid(sc):
+			sc.custom_minimum_size.y = minf(m.get_combined_minimum_size().y, host.get_viewport_rect().size.y - 40.0)
+	m.minimum_size_changed.connect(fit)
+	fit.call_deferred()
 	var v := VBoxContainer.new()
 	v.add_theme_constant_override("separation", 14)
 	m.add_child(v)
@@ -456,17 +466,149 @@ static func open_settings(host: Control, on_text: Callable) -> void:
 	var cur := label(I18n.t(names[App.text_size + 2]) + " · " + I18n.t("Xaqanların Savaşı"), 20, DIM)
 	cur.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	v.add_child(cur)
+	v.add_child(label(I18n.t("Dil"), 20, GOLD, true))
+	v.add_child(lang_grid(2, func(): cover.queue_free(); retheme(); on_text.call(), 52.0))
 	v.add_child(label(I18n.t("Səs"), 20, GOLD, true))
-	for o in [["sfx", "Effektlər"], ["music", "Musiqi"], ["voice", "Səs cavabı"]]:
+	for o in [["sfx", "Effektlər", "speaker"], ["music", "Musiqi", "note"], ["voice", "Səs cavabı", "speech"]]:
 		var key: String = o[0]
-		var on: bool = Sfx.get(key)
-		var sb := button(("✓ " if on else "✕ ") + I18n.t(o[1]), func(): pass, "main" if on else "second")
-		sb.pressed.connect(func():
+		v.add_child(_switch_row(I18n.t(o[1]), art(o[2]), Sfx.get(key), func():
 			Sfx.set_option(key, not Sfx.get(key))
 			cover.queue_free()
-			open_settings(host, on_text))
-		v.add_child(sb)
+			open_settings(host, on_text)))
 	v.add_child(button(I18n.t("Bağla"), func(): cover.queue_free()))
+
+
+## One language of App.LANGS as a row: a round code badge ("AZ"), the language's own name and a tick
+## on the chosen one (a gold rim too). The home language window, the profile and the settings use it.
+static func lang_button(code: String, name: String, on: bool, cb: Callable, height := 56.0) -> Button:
+	var b := Button.new()
+	b.focus_mode = Control.FOCUS_NONE
+	b.custom_minimum_size = Vector2(0, height)
+	b.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	b.tooltip_text = name
+	var fill := PANEL2.lerp(GOLD, 0.16) if on else PANEL2
+	for st in ["normal", "hover", "pressed", "focus"]:
+		var f := fill
+		if st == "hover":
+			f = fill.lightened(0.06)
+		elif st == "pressed":
+			f = fill.darkened(0.15)
+		var sb := box(f, 14, GOLD if on else LINE)
+		if on:
+			sb.set_border_width_all(2)
+		if st == "focus":
+			sb = box(Color(0, 0, 0, 0), 14)
+		b.add_theme_stylebox_override(st, sb)
+	b.pressed.connect(_click)
+	b.pressed.connect(cb)
+	var row := HBoxContainer.new()
+	row.set_anchors_preset(Control.PRESET_FULL_RECT)
+	row.offset_left = 10
+	row.offset_right = -14
+	row.add_theme_constant_override("separation", 12)
+	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	b.add_child(row)
+	var badge := Label.new()
+	badge.text = code.to_upper()
+	badge.custom_minimum_size = Vector2(height - 18.0, height - 18.0)
+	badge.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	badge.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	badge.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	badge.add_theme_stylebox_override("normal", disc(GOLD if on else Color("0b1726"), int(height - 18.0), Color(0, 0, 0, 0) if on else LINE))
+	badge.add_theme_font_override("font", font("Commissioner_700Bold"))
+	badge.add_theme_font_size_override("font_size", 14)
+	badge.add_theme_color_override("font_color", ON_GOLD if on else DIM)
+	badge.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	row.add_child(badge)
+	var l := label(name, 20, GOLD if on else TEXT, true)
+	l.autowrap_mode = TextServer.AUTOWRAP_OFF
+	l.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	l.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	row.add_child(l)
+	var tick := label("✓" if on else "", 22, GOLD, true)
+	tick.custom_minimum_size.x = 22
+	tick.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	tick.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	row.add_child(tick)
+	return b
+
+
+## All the languages of App.LANGS in a grid; `on_pick` runs after the language was saved
+static func lang_grid(columns: int, on_pick: Callable, height := 56.0) -> GridContainer:
+	var g := GridContainer.new()
+	g.columns = columns
+	g.add_theme_constant_override("h_separation", 8)
+	g.add_theme_constant_override("v_separation", 8)
+	var tree := Engine.get_main_loop() as SceneTree
+	var app = tree.root.get_node_or_null("App") if tree != null else null
+	var langs: Array = app.LANGS if app != null else [["az", "Azərbaycanca"]]
+	for l in langs:
+		var code: String = l[0]
+		var b := lang_button(code, l[1], I18n.lang == code, func():
+			if app != null:
+				app.set_lang(code)
+			else:
+				I18n.lang = code
+			on_pick.call(), height)
+		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		g.add_child(b)
+	return g
+
+
+## One on/off line of the settings: icon, name and a switch drawn on the right (the whole line is the button)
+static func _switch_row(text: String, icon: Texture2D, on: bool, cb: Callable) -> Button:
+	var b := Button.new()
+	b.focus_mode = Control.FOCUS_NONE
+	b.custom_minimum_size = Vector2(0, 56)
+	b.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	for st in ["normal", "hover", "pressed", "focus"]:
+		var f := PANEL2 if st != "hover" else PANEL2.lightened(0.06)
+		b.add_theme_stylebox_override(st, box(f, 14, LINE) if st != "focus" else box(Color(0, 0, 0, 0), 14))
+	b.pressed.connect(_click)
+	b.pressed.connect(cb)
+	var row := HBoxContainer.new()
+	row.set_anchors_preset(Control.PRESET_FULL_RECT)
+	row.offset_left = 14
+	row.offset_right = -14
+	row.add_theme_constant_override("separation", 12)
+	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	b.add_child(row)
+	if icon != null:
+		var ic := TextureRect.new()
+		ic.texture = icon
+		ic.custom_minimum_size = Vector2(28, 28)
+		ic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		ic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		ic.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		ic.modulate = Color.WHITE if on else Color(1, 1, 1, 0.45)
+		ic.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		row.add_child(ic)
+	var l := label(text, 20, TEXT if on else DIM, true)
+	l.autowrap_mode = TextServer.AUTOWRAP_OFF
+	l.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	l.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	row.add_child(l)
+	var sw := Control.new()
+	sw.custom_minimum_size = Vector2(56, 30)
+	sw.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	sw.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	sw.draw.connect(func():
+		var r := Rect2(Vector2.ZERO, sw.size)
+		var track := StyleBoxFlat.new()
+		track.bg_color = GOLD if on else Color("0b1726")
+		track.border_color = GOLD if on else Color(DIM, 0.5)
+		track.set_border_width_all(2)
+		track.set_corner_radius_all(int(r.size.y / 2.0))
+		sw.draw_style_box(track, r)
+		var d := r.size.y - 8.0
+		var x := r.size.x - d - 4.0 if on else 4.0
+		sw.draw_circle(Vector2(x + d / 2.0, r.size.y / 2.0), d / 2.0, ON_GOLD if on else DIM))
+	row.add_child(sw)
+	return b
 
 
 ## A picture from res://art/ui (the menu icons, the logo, the menu background)

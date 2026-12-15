@@ -640,9 +640,9 @@ func _show_civ_details(id: String) -> void:
 	bv.add_child(UiKit.title(I18n.t("Güclü tərəflər"), 22, UiKit.GOLD))
 	for s in I18n.civ_strengths(id):
 		bv.add_child(_icon_line("ok", String(s), 17, UiKit.TEXT))
-	var weak := String(civ.get("weakness", ""))
+	var weak := I18n.civ_weakness(id)
 	if weak != "":
-		bv.add_child(_icon_line("no", I18n.t(weak), 17, Color("ff8a80")))
+		bv.add_child(_icon_line("no", weak, 17, Color("ff8a80")))
 
 	# 3. Doctrine
 	var doc = civ.get("doctrine")
@@ -695,7 +695,7 @@ func _show_civ_details(id: String) -> void:
 			tgrid.add_child(tc)
 
 	# 6. Levels (if present on civ data)
-	var levels = civ.get("levels")
+	var levels = I18n.civ_levels(id)
 	if levels is Array and levels.size() > 0:
 		bv.add_child(UiKit.title(I18n.t("Səviyyələr"), 22, UiKit.GOLD))
 		for l in levels:
@@ -704,8 +704,8 @@ func _show_civ_details(id: String) -> void:
 			var lv2 := VBoxContainer.new()
 			lv2.add_theme_constant_override("separation", 3)
 			lc.add_child(lv2)
-			lv2.add_child(UiKit.label("%d. %s" % [int(l.get("level", 1)), I18n.t(String(l.get("title", "")))], 15, UiKit.TEXT, true))
-			lv2.add_child(UiKit.label("%s — %s" % [String(l.get("hero", "")), I18n.t(String(l.get("text", "")))], 14, UiKit.DIM))
+			lv2.add_child(UiKit.label("%d. %s" % [int(l.get("level", 1)), String(l.get("title", ""))], 15, UiKit.TEXT, true))
+			lv2.add_child(UiKit.label("%s — %s" % [String(l.get("hero", "")), String(l.get("text", ""))], 14, UiKit.DIM))
 			bv.add_child(lc)
 
 	# Action buttons

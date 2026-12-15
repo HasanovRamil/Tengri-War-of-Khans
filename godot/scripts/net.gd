@@ -79,7 +79,12 @@ func call_api(method: String, path: String, body = null) -> Dictionary:
 	if result != HTTPRequest.RESULT_SUCCESS:
 		return _fail(0, I18n.t("Serverə qoşulmaq olmadı. İnterneti yoxla və bir az sonra yenidən cəhd et."))
 	var text: String = (res[3] as PackedByteArray).get_string_from_utf8()
-	var data = JSON.parse_string(text) if text != "" else {}
+	# a proxy or a server that is down can answer with an HTML page: that is not JSON
+	var data = {}
+	if text.begins_with("{") or text.begins_with("["):
+		var j := JSON.new()
+		if j.parse(text) == OK:
+			data = j.data
 	if data == null:
 		data = {}
 	var needs_int_conversion := text.length() >= 16384
