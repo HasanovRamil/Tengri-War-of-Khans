@@ -44,11 +44,15 @@ const SOLDIER_ART_FOLDER := {
 	"seljuk": "seljuk", "gokturk": "gokturk",
 }
 const SOLDIER_ART_H := 48.0 ## drawn size of a painted foot soldier (square picture; a tile is 72 wide)
+## The tile is 1⅓ times bigger than the soldiers who stand on it (a 96×48 tile for these soldiers, where
+## the board's own tile is 72×36): the whole unit, its light, flag and bars included, is drawn at 3/4.
+## So the map, its roads, borders and names stay as they were, and only the soldiers get smaller beside it.
+const TILE_GROWTH := 4.0 / 3.0
 const FOOT_SCALE := 0.85 ## a man on foot is drawn a little small, so the riders can stand out without growing much
-const MOUNT_SCALE := 1.15 ## a rider on his horse or camel stands taller than a man on foot, but stays on his own tile
+const MOUNT_SCALE := FOOT_SCALE * 1.2 ## a rider on his horse or camel is 1.2 times a man on foot
 const SIEGE_SCALE := 1.1 ## a catapult, ram or gun is a big machine beside the men who work it
-const ELEPHANT_SCALE := 1.35 ## and a war elephant is the biggest of all (still on its own tile)
-const SIMPLE_SCALE_MAX := 1.15 ## the simple drawn figures are already broad: held to a smaller step
+const ELEPHANT_SCALE := FOOT_SCALE * 1.6 ## and a war elephant is the biggest of all: 1.6 times a man on foot
+const SIMPLE_SCALE_MAX := ELEPHANT_SCALE ## the simple drawn figures keep the same steps as the painted ones
 const FEET_Y := 9.0 ## where every figure stands, from the middle of the tile: on its light, not above it
 static var _siege_types: Dictionary = {}
 
@@ -122,6 +126,7 @@ func setup(id: String, type: String, owner: String, c: Color, at: Vector2i, m: G
 	tile = at
 	map = m
 	position = map.to_px(at)
+	scale = Vector2.ONE / TILE_GROWTH
 	_font = UiKit.font("Commissioner_700Bold")
 	material = MapArt.material()
 	texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
