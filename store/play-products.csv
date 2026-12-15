@@ -2,8 +2,10 @@ product_id,title_az,title_en,levels,price_usd_world,price_usd_az,price_usd_high
 king_europeanhuns_2,"Hunlar: Rua","Huns: Rua",2,1.50,0.75,2.25
 king_europeanhuns_3,"Hunlar: Atilla","Huns: Attila",3,2.00,1.00,3.00
 pack_europeanhuns_23,"Hunlar: 2-ci və 3-cü hökmdar","Huns: rulers 2 and 3",2+3,2.63,1.31,3.94
+king_greathuns_1,"Böyük Hun: Teoman","Xiongnu: Touman",1,1.00,0.50,1.50
 king_greathuns_2,"Böyük Hun: Kiyuk (Laoşan)","Xiongnu: Jizhu",2,1.50,0.75,2.25
 king_greathuns_3,"Böyük Hun: Mete Xan","Xiongnu: Modu Chanyu",3,2.00,1.00,3.00
+pack_greathuns_all,"Böyük Hun: bütün hökmdarlar","Xiongnu: all rulers",1+2+3,3.38,1.69,5.06
 pack_greathuns_23,"Böyük Hun: 2-ci və 3-cü hökmdar","Xiongnu: rulers 2 and 3",2+3,2.63,1.31,3.94
 king_ottoman_1,"Osmanlı: Yavuz Sultan Səlim","Ottomans: Selim the Grim",1,1.00,0.50,1.50
 king_ottoman_2,"Osmanlı: Fatih Sultan Mehmed","Ottomans: Mehmed the Conqueror",2,1.50,0.75,2.25
@@ -15,8 +17,10 @@ king_safavid_2,"Səfəvi: Şah İsmayıl","Safavids: Shah Ismail",2,1.50,0.75,2.
 king_safavid_3,"Səfəvi: Şah Abbas","Safavids: Shah Abbas",3,2.00,1.00,3.00
 pack_safavid_all,"Səfəvi: bütün hökmdarlar","Safavids: all rulers",1+2+3,3.38,1.69,5.06
 pack_safavid_23,"Səfəvi: 2-ci və 3-cü hökmdar","Safavids: rulers 2 and 3",2+3,2.63,1.31,3.94
+king_gokturk_1,"Göytürk: Bumın Xaqan","Göktürks: Bumin Qaghan",1,1.00,0.50,1.50
 king_gokturk_2,"Göytürk: Bilgə Xaqan","Göktürks: Bilge Qaghan",2,1.50,0.75,2.25
 king_gokturk_3,"Göytürk: Mugan Xaqan","Göktürks: Muqan Qaghan",3,2.00,1.00,3.00
+pack_gokturk_all,"Göytürk: bütün hökmdarlar","Göktürks: all rulers",1+2+3,3.38,1.69,5.06
 pack_gokturk_23,"Göytürk: 2-ci və 3-cü hökmdar","Göktürks: rulers 2 and 3",2+3,2.63,1.31,3.94
 king_seljuk_1,"Səlcuqlu: Toğrul bəy","Seljuks: Tughril Beg",1,1.00,0.50,1.50
 king_seljuk_2,"Səlcuqlu: Alp Arslan","Seljuks: Alp Arslan",2,1.50,0.75,2.25
@@ -31,15 +35,11 @@ pack_timurid_23,"Teymuri: 2-ci və 3-cü hökmdar","Timurids: rulers 2 and 3",2+
 king_goldenhorde_2,"Qızıl Orda: Özbək xan","Golden Horde: Uzbeg Khan",2,1.50,0.75,2.25
 king_goldenhorde_3,"Qızıl Orda: Batu xan","Golden Horde: Batu Khan",3,2.00,1.00,3.00
 pack_goldenhorde_23,"Qızıl Orda: 2-ci və 3-cü hökmdar","Golden Horde: rulers 2 and 3",2+3,2.63,1.31,3.94
-king_bulgar_1,"Bulqarlar: Asparux","Bulgars: Asparukh",1,1.00,0.50,1.50
 king_bulgar_2,"Bulqarlar: Tervel","Bulgars: Tervel",2,1.50,0.75,2.25
 king_bulgar_3,"Bulqarlar: Krum","Bulgars: Krum",3,2.00,1.00,3.00
-pack_bulgar_all,"Bulqarlar: bütün hökmdarlar","Bulgars: all rulers",1+2+3,3.38,1.69,5.06
 pack_bulgar_23,"Bulqarlar: 2-ci və 3-cü hökmdar","Bulgars: rulers 2 and 3",2+3,2.63,1.31,3.94
-king_avar_1,"Avarlar: Kandik","Avars: Kandik",1,1.00,0.50,1.50
 king_avar_2,"Avarlar: Bayan I","Avars: Bayan I",2,1.50,0.75,2.25
 king_avar_3,"Avarlar: Bayan II","Avars: Bayan II",3,2.00,1.00,3.00
-pack_avar_all,"Avarlar: bütün hökmdarlar","Avars: all rulers",1+2+3,3.38,1.69,5.06
 pack_avar_23,"Avarlar: 2-ci və 3-cü hökmdar","Avars: rulers 2 and 3",2+3,2.63,1.31,3.94
 king_saka_1,"Sakalar: Skunxa","Saka: Skunkha",1,1.00,0.50,1.50
 king_saka_2,"Sakalar: Tomris","Saka: Tomyris",2,1.50,0.75,2.25

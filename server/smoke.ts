@@ -5,7 +5,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { planAI } from '../src/game/ai';
 import { newGame, type NewGameOptions } from '../src/game/mapgen';
-import { SALE_HOLD, SALE_HOLD_TEXT, buyBlocker, parseProduct } from '../src/game/store';
+import { FREE_LEVEL1, SALE_HOLD, SALE_HOLD_TEXT, buyBlocker, parseProduct } from '../src/game/store';
 import { resolveRound } from '../src/game/turn';
 import type { Order } from '../src/game/types';
 
@@ -32,9 +32,11 @@ function checkKingdomOffers() {
   if (buyBlocker({ owned: ['ottoman:1', 'ottoman:2'] }, twoThree) === undefined) throw new Error('kingdom bundle must be hidden when levels 1 and 2 are owned');
   // a paused sale: nobody new can buy, an owner keeps what he has
   for (const civ of SALE_HOLD) {
-    const one = parseProduct(`king_${civ}_1`)!;
+    // a free level 1 stays free: the pause then shows on level 2
+    const lvl = FREE_LEVEL1.includes(civ) ? 2 : 1;
+    const one = parseProduct(`king_${civ.toLowerCase()}_${lvl}`)!;
     if (buyBlocker({ owned: [] }, one) !== SALE_HOLD_TEXT) throw new Error(`sale of ${civ} should be paused`);
-    if (buyBlocker({ owned: [`${civ}:1`] }, one) !== 'Bu artıq səndədir') throw new Error(`an owner of ${civ} keeps it`);
+    if (buyBlocker({ owned: [`${civ}:${lvl}`] }, one) !== 'Bu artıq səndədir') throw new Error(`an owner of ${civ} keeps it`);
   }
   console.log('ok: paused sales', SALE_HOLD.join(', ') || '(none)');
 }

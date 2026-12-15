@@ -74,7 +74,7 @@ Tengri: War of Khans is a turn-based strategy game about the Turkic khaganates a
    - **Azərbaycan** `price_usd_az` (50%: 0.5 / 0.75 / 1 $).
    - **Əmək haqqı yüksək ölkələr** `price_usd_high` (+50%: 1.5 / 2.25 / 3 $): US CA GB IE DE FR NL BE LU AT CH LI MC DK SE NO FI IS AU NZ JP KR SG IL AE QA.
    - Oyun telefonun ölkəsinə görə eyni cədvəli göstərir; Play qiyməti yüklənəndə həmişə Play-in qiymətini göstərir.
-   - Pulsuz 1-ci səviyyə (28 dövlət, 14 türk + 14 dünya, 2026-12-15): Məmlüklər, Qaraxanilər, Xəzərlər, Eldənizlər, Qaraqoyunlu, Uyğurlar, Qəznəlilər, Böyük Hun, Avropa Hunları, Göytürk, Ağ Hunlar, Xarəzmşahlar, Qızıl Orda, Baburlular; Astek, Zulu, İnka, Mali, Babil, Assuriya, Əyyubilər, Hititlər, Spartalılar, Sasanilər, Bizans, Macarıstan, Lehistan, Portuqaliya (`shared/store.json`). Bunların `king_<dövlət>_1` və `pack_<dövlət>_all` məhsulları yoxdur.
+   - Pulsuz 1-ci səviyyə (28 dövlət, 14 türk + 14 dünya, 2026-12-15): Məmlüklər, Qaraxanilər, Xəzərlər, Eldənizlər, Qaraqoyunlu, Uyğurlar, Qəznəlilər, Tuna Bulqarları, Avropa Hunları, Avarlar, Ağ Hunlar, Xarəzmşahlar, Qızıl Orda, Baburlular; Astek, Zulu, İnka, Mali, Babil, Assuriya, Əyyubilər, Hititlər, Spartalılar, Sasanilər, Bizans, Macarıstan, Lehistan, Portuqaliya (`shared/store.json`). Bunların `king_<dövlət>_1` və `pack_<dövlət>_all` məhsulları yoxdur.
    - Ardıcıllıq: 2-ci səviyyə 1-ci olmadan, 3-cü 2-ci olmadan alınmır; `pack_*_all` heç bir səviyyəsi olmayana, `pack_*_23` 1-ci səviyyəsi olana.
 4. **Server yoxlaması:** Play Console → Setup → API access → service account yarat, "View financial data / Manage orders" icazəsi ver, JSON açarını serverə qoy və `server/.env`-ə yaz:
    `GOOGLE_PLAY_PACKAGE=net.ocaq.tengri` · `GOOGLE_SERVICE_ACCOUNT_FILE=/data/play-service-account.json`

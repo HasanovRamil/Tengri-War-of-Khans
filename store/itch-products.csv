@@ -5,10 +5,14 @@ king_europeanhuns_3,"Huns: Attila",2.00,world
 king_europeanhuns_3_high,"Huns: Attila",3.00,high
 pack_europeanhuns_23,"Huns: rulers 2 and 3",2.63,world
 pack_europeanhuns_23_high,"Huns: rulers 2 and 3",3.94,high
+king_greathuns_1,"Xiongnu: Touman",1.00,world
+king_greathuns_1_high,"Xiongnu: Touman",1.50,high
 king_greathuns_2,"Xiongnu: Jizhu",1.50,world
 king_greathuns_2_high,"Xiongnu: Jizhu",2.25,high
 king_greathuns_3,"Xiongnu: Modu Chanyu",2.00,world
 king_greathuns_3_high,"Xiongnu: Modu Chanyu",3.00,high
+pack_greathuns_all,"Xiongnu: all rulers",3.38,world
+pack_greathuns_all_high,"Xiongnu: all rulers",5.06,high
 pack_greathuns_23,"Xiongnu: rulers 2 and 3",2.63,world
 pack_greathuns_23_high,"Xiongnu: rulers 2 and 3",3.94,high
 king_ottoman_1,"Ottomans: Selim the Grim",1.00,world
@@ -31,10 +35,14 @@ pack_safavid_all,"Safavids: all rulers",3.38,world
 pack_safavid_all_high,"Safavids: all rulers",5.06,high
 pack_safavid_23,"Safavids: rulers 2 and 3",2.63,world
 pack_safavid_23_high,"Safavids: rulers 2 and 3",3.94,high
+king_gokturk_1,"Göktürks: Bumin Qaghan",1.00,world
+king_gokturk_1_high,"Göktürks: Bumin Qaghan",1.50,high
 king_gokturk_2,"Göktürks: Bilge Qaghan",1.50,world
 king_gokturk_2_high,"Göktürks: Bilge Qaghan",2.25,high
 king_gokturk_3,"Göktürks: Muqan Qaghan",2.00,world
 king_gokturk_3_high,"Göktürks: Muqan Qaghan",3.00,high
+pack_gokturk_all,"Göktürks: all rulers",3.38,world
+pack_gokturk_all_high,"Göktürks: all rulers",5.06,high
 pack_gokturk_23,"Göktürks: rulers 2 and 3",2.63,world
 pack_gokturk_23_high,"Göktürks: rulers 2 and 3",3.94,high
 king_seljuk_1,"Seljuks: Tughril Beg",1.00,world
@@ -63,24 +71,16 @@ king_goldenhorde_3,"Golden Horde: Batu Khan",2.00,world
 king_goldenhorde_3_high,"Golden Horde: Batu Khan",3.00,high
 pack_goldenhorde_23,"Golden Horde: rulers 2 and 3",2.63,world
 pack_goldenhorde_23_high,"Golden Horde: rulers 2 and 3",3.94,high
-king_bulgar_1,"Bulgars: Asparukh",1.00,world
-king_bulgar_1_high,"Bulgars: Asparukh",1.50,high
 king_bulgar_2,"Bulgars: Tervel",1.50,world
 king_bulgar_2_high,"Bulgars: Tervel",2.25,high
 king_bulgar_3,"Bulgars: Krum",2.00,world
 king_bulgar_3_high,"Bulgars: Krum",3.00,high
-pack_bulgar_all,"Bulgars: all rulers",3.38,world
-pack_bulgar_all_high,"Bulgars: all rulers",5.06,high
 pack_bulgar_23,"Bulgars: rulers 2 and 3",2.63,world
 pack_bulgar_23_high,"Bulgars: rulers 2 and 3",3.94,high
-king_avar_1,"Avars: Kandik",1.00,world
-king_avar_1_high,"Avars: Kandik",1.50,high
 king_avar_2,"Avars: Bayan I",1.50,world
 king_avar_2_high,"Avars: Bayan I",2.25,high
 king_avar_3,"Avars: Bayan II",2.00,world
 king_avar_3_high,"Avars: Bayan II",3.00,high
-pack_avar_all,"Avars: all rulers",3.38,world
-pack_avar_all_high,"Avars: all rulers",5.06,high
 pack_avar_23,"Avars: rulers 2 and 3",2.63,world
 pack_avar_23_high,"Avars: rulers 2 and 3",3.94,high
 king_saka_1,"Saka: Skunkha",1.00,world
