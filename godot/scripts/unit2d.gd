@@ -53,7 +53,7 @@ const MOUNT_SCALE := FOOT_SCALE * 1.2 ## a rider on his horse or camel is 1.2 ti
 const SIEGE_SCALE := 1.1 ## a catapult, ram or gun is a big machine beside the men who work it
 const ELEPHANT_SCALE := FOOT_SCALE * 1.6 ## and a war elephant is the biggest of all: 1.6 times a man on foot
 const SIMPLE_SCALE_MAX := ELEPHANT_SCALE ## the simple drawn figures keep the same steps as the painted ones
-const FEET_Y := 9.0 ## where every figure stands, from the middle of the tile: on its light, not above it
+const FEET_Y := 2.0 ## where every figure stands, from the middle of the tile: on its light, which sits in the middle
 static var _siege_types: Dictionary = {}
 
 
@@ -185,7 +185,7 @@ func _process(delta: float) -> void:
 ## (peace or alliance)
 const SIDE_COLORS := {"me": Color("4dff4a"), "neutral": Color("ffffff"), "foe": Color("ff3b3b")}
 const IDLE_LINE := Color("ffc933") ## the line around the light of my unit that has no order yet
-const LIGHT_AT := Vector2(0, 7) ## its centre, from the middle of the tile
+const LIGHT_AT := Vector2(0, 0) ## its centre: the middle of the tile, so every unit stands in the middle
 const LIGHT_R := Vector2(19.0, 9.0)
 const GLOW := 1.4 ## how far the glow reaches, in light radii
 static var _glow: GradientTexture2D
@@ -243,12 +243,12 @@ func _draw() -> void:
 	if unit_type == "king":
 		art = _load_3d_king(civ, int(get_meta("ruler", 2)))
 		if art != null:
-			draw_texture_rect(art, Rect2(Vector2(-30.0, 11.0 - 60.0), Vector2(60.0, 60.0)), false)
+			draw_texture_rect(art, Rect2(Vector2(-30.0, 4.0 - 60.0), Vector2(60.0, 60.0)), false)
 		else:
 			art = king_art(civ)
 			if art != null:
 				var w := KING_ART_H * float(art.get_width()) / float(art.get_height())
-				draw_texture_rect(art, Rect2(Vector2(-w * 0.5, 8.0 - KING_ART_H), Vector2(w, KING_ART_H)), false)
+				draw_texture_rect(art, Rect2(Vector2(-w * 0.5, 1.0 - KING_ART_H), Vector2(w, KING_ART_H)), false)
 	else:
 		art = soldier_art(civ, unit_type, int(get_meta("ruler", 2)) + 1)
 		if art != null:
@@ -268,14 +268,14 @@ func _draw() -> void:
 		if unit_type == "king":
 			var pic := MapArt.portrait(civ)
 			if pic != null:
-				draw_circle(Vector2(0, 10), 10.0, color)
-				draw_circle(Vector2(0, 10), 8.5, Color("fdf6e3"))
-				MapArt.disc(self, pic, Vector2(0, 10), 8.5, Rect2(0.18, 0.06, 0.64, 0.64))
+				draw_circle(Vector2(0, 3), 10.0, color)
+				draw_circle(Vector2(0, 3), 8.5, Color("fdf6e3"))
+				MapArt.disc(self, pic, Vector2(0, 3), 8.5, Rect2(0.18, 0.06, 0.64, 0.64))
 	# health only on wounded units (the king's bar goes to the right of his badge, or under his picture)
 	if hp < max_hp:
 		var r := clampf(float(hp) / maxf(1.0, max_hp), 0.0, 1.0)
 		var bx := 11.0 if (unit_type == "king" and art == null) else -13.0
-		var by := 19.0 if cargo == 0 else 1.0 # under the light, so it does not cover the rim
+		var by := 12.0 if cargo == 0 else -6.0 # under the light, so it does not cover the rim
 		var col := Color("43a047") if r > 0.6 else (Color("fbc02d") if r > 0.3 else Color("e53935"))
 		_round_rect(Rect2(bx, by, 26, 6), 3.0, Color(0, 0, 0, 0.55))
 		_round_rect(Rect2(bx + 1, by + 1, maxf(2.0, 24.0 * r), 4), 2.0, col)
@@ -283,7 +283,7 @@ func _draw() -> void:
 		var text := "⚔×%d" % cargo
 		var k := 3.0
 		var w := _font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, int(8 * k)).x / k
-		var at := Vector2(-w * 0.5, 12 if unit_type != "king" else 22)
+		var at := Vector2(-w * 0.5, 5 if unit_type != "king" else 15)
 		_round_rect(Rect2(at + Vector2(-3, 0), Vector2(w + 6, 11)), 3.0, MapArt.shade(color, 0.25))
 		draw_set_transform(at + Vector2(0, 8.5), 0.0, Vector2(1.0 / k, 1.0 / k))
 		draw_string(_font, Vector2.ZERO, text, HORIZONTAL_ALIGNMENT_LEFT, -1, int(8 * k), Color.WHITE)
