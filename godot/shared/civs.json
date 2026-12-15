@@ -753,23 +753,23 @@
     "levels": [
       {
         "level": 1,
-        "title": "Qərbə köç",
-        "hero": "Kandik",
-        "text": "Avarları qərbə apardı, Bizansla ilk ittifaq",
+        "title": "Frank himayəsində",
+        "hero": "Xaqan Avraam",
+        "text": "805-də vəftiz olundu, xaqanlığın son illəri",
         "startTech": "tore"
       },
       {
         "level": 2,
-        "title": "Pannoniya xaqanı",
-        "hero": "Bayan I",
-        "text": "568-də Pannoniyanı tutdu, Sirmiumu aldı",
+        "title": "Balkan yürüşləri",
+        "hero": "Bayan II",
+        "text": "Avar və slavyan ordusu ilə Balkanlara yürüş",
         "startTech": "archery"
       },
       {
         "level": 3,
-        "title": "Balkan yürüşləri",
-        "hero": "Bayan II",
-        "text": "Avar və slavyan ordusu ilə Balkanlara yürüş"
+        "title": "Pannoniya xaqanı",
+        "hero": "Bayan I",
+        "text": "568-də Pannoniyanı tutdu, Sirmiumu aldı"
       }
     ],
     "army": [
@@ -792,7 +792,7 @@
     "name": "Saka Xaqanlığı",
     "short": "Sakalar",
     "color": "#c79a2e",
-    "king": "Alp Ər Tonqa",
+    "king": "Madi",
     "title": "Xaqan",
     "startTech": "archery",
     "style": "military",
@@ -844,9 +844,9 @@
       },
       {
         "level": 3,
-        "title": "Alp Ər Tonqa",
-        "hero": "Alp Ər Tonqa",
-        "text": "Dastanların Turan xaqanı"
+        "title": "Asiyanın hökmdarı",
+        "hero": "Madi",
+        "text": "Midiyanı tutdu, 28 il Ön Asiyada hökm sürdü; mərkəzi Gəncə, Mingəçevir, Muğan"
       }
     ],
     "army": [
@@ -1913,16 +1913,16 @@
     "levels": [
       {
         "level": 1,
-        "title": "Şahrux şah",
-        "hero": "Şahrux şah",
-        "text": "Xorasan, müdafiə",
+        "title": "Adil şah",
+        "hero": "Adil şah",
+        "text": "Ordu yenidən qurulur",
         "startTech": "mining"
       },
       {
         "level": 2,
-        "title": "Adil şah",
-        "hero": "Adil şah",
-        "text": "Ordu yenidən qurulur"
+        "title": "Şahrux şah",
+        "hero": "Şahrux şah",
+        "text": "Xorasan, müdafiə"
       },
       {
         "level": 3,
@@ -2052,9 +2052,9 @@
       },
       {
         "level": 3,
-        "title": "Barjik Xaqan",
-        "hero": "Barjik Xaqan",
-        "text": "Ərəblərə qarşı Qafqaz yürüşü"
+        "title": "Busir Xaqan",
+        "hero": "Busir Xaqan",
+        "text": "II Yustinianı sığındırdı, Bizans taxtına təsir etdi"
       }
     ],
     "army": [

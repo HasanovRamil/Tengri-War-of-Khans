@@ -1343,15 +1343,15 @@
         "Güçlü atlı okçular (saldırı 3)",
         "Kuşatma mühendisleri: mancınık +2 saldırı",
         "Zayıf donanma",
-        "Batıya göç",
-        "Kandik",
-        "Avarları batıya götürdü, Bizans'la ilk ittifak",
-        "Pannonya kağanı",
-        "I. Bayan",
-        "568'de Pannonya'yı aldı, Sirmium'u ele geçirdi",
+        "Frank himayesinde",
+        "Avraam Kağan",
+        "805'te vaftiz edildi, kağanlığın son yılları",
         "Balkan seferleri",
         "II. Bayan",
-        "Avar ve Slav ordusuyla Balkanlara seferler"
+        "Avar ve Slav ordusuyla Balkanlara seferler",
+        "Pannonya kağanı",
+        "I. Bayan",
+        "568'de Pannonya'yı aldı, Sirmium'u ele geçirdi"
       ],
       "persia": [
         "Ahameniş İmparatorluğu",
@@ -1663,12 +1663,12 @@
         "Alınan her şehir +4 altın (Delhi hazinesi)",
         "Zenbûrek: deve üstünde seyyar top (hareket 2, vur-kaç)",
         "Zayıf donanma",
-        "Şahruh Şah",
         "Adil Şah",
-        "Horasan, savunma",
         "Adil Şah",
-        "Şahruh Şah",
         "Ordu yeniden kurulur",
+        "Şahruh Şah",
+        "Şahruh Şah",
+        "Horasan, savunma",
         "Nadir Şah",
         "Nadir Şah",
         "Hindistan seferi, Delhi hazinesi"
@@ -1709,9 +1709,9 @@
         "Bulan Kağan",
         "Bulan Kağan",
         "İtil nehri, ticaret",
-        "Barçik",
-        "Barçik",
-        "Araplara karşı Kafkas seferi"
+        "Busir Kağan",
+        "Busir Kağan",
+        "II. Justinianos'u korudu, Bizans tahtını etkiledi"
       ],
       "uyghur": [
         "Uygur Kağanlığı",
@@ -2257,7 +2257,7 @@
         "Saka Kağanlığı",
         "Sakalar",
         "Kağan",
-        "Alp Er Tunga",
+        "Madyes",
         "Saka kayığı",
         "Güçlü okçular (saldırı 3)",
         "Altın zırh: dayanıklı atlılar",
@@ -2269,9 +2269,9 @@
         "Kiros'un galibi",
         "Tomris",
         "Massagetlerin kraliçesi, MÖ 530'da Kiros'u yendi",
-        "Alp Er Tunga",
-        "Alp Er Tunga",
-        "Destanlardaki Turan kağanı"
+        "Asya'nın hükümdarı",
+        "Madyes",
+        "Med'i aldı, 28 yıl Ön Asya'da hüküm sürdü; merkezi Gence, Mingeçevir, Muğan"
       ]
     },
     "techs": {
