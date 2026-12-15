@@ -337,11 +337,16 @@ try {
     if (mine.queued !== 0) throw new Error('queue not emptied');
     console.log('ok: offline game replayed and credited once,', Object.keys(mine.unlocked).length, 'achievements');
     // persistence: a restart keeps every unlock and its time, and the same game still counts once
+    const listBefore = (await call('GET', '/api/games', a.token)).map((g: { id: string; status: string }) => `${g.id}:${g.status}`).sort().join();
     const exited = new Promise((r) => srv.once('exit', r));
     srv.kill();
     await exited;
     srv = startServer();
     await waitHealthy();
+    // the game list comes from the game index (games-index.json): the same after a restart
+    const listAfter = (await call('GET', '/api/games', a.token)).map((g: { id: string; status: string }) => `${g.id}:${g.status}`).sort().join();
+    if (listAfter !== listBefore) throw new Error(`game list changed after a restart: ${listBefore} -> ${listAfter}`);
+    if (!fs.existsSync(path.join(dir, 'games-index.json'))) throw new Error('games-index.json not written');
     const later = await call('GET', '/api/achievements', a.token);
     for (const [id, at] of Object.entries(mine.unlocked)) if (later.unlocked[id] !== at) throw new Error(`unlock ${id} lost or changed after a restart`);
     if (later.progress.played !== playedOnce) throw new Error('played count changed after a restart');
