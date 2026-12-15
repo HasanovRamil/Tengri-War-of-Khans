@@ -623,6 +623,9 @@ function autoTakeoverAway(g: Game): void {
     const p = s.players[i];
     if (!p || !p.alive || isBot(p) || !seat.awaySince) continue;
     if (online(seat.userId) || now - seat.awaySince < AWAY_MS) continue;
+    // orders already sent this round are played as sent: a phone that went to sleep while the others
+    // were still thinking must not lose them (a "Tut" lost this way, a bot taking towns in your name)
+    if (p.id in g.orders) continue;
     p.controlledBy = 'bot';
     delete g.orders[p.id];
     if (g.drafts) delete g.drafts[p.id];
