@@ -1,12 +1,8 @@
 external_id,name,price_usd,market
-king_europeanhuns_1,"Huns: Uldin",1.00,world
-king_europeanhuns_1_high,"Huns: Uldin",1.50,high
 king_europeanhuns_2,"Huns: Rua",1.50,world
 king_europeanhuns_2_high,"Huns: Rua",2.25,high
 king_europeanhuns_3,"Huns: Attila",2.00,world
 king_europeanhuns_3_high,"Huns: Attila",3.00,high
-pack_europeanhuns_all,"Huns: all rulers",3.38,world
-pack_europeanhuns_all_high,"Huns: all rulers",5.06,high
 pack_europeanhuns_23,"Huns: rulers 2 and 3",2.63,world
 pack_europeanhuns_23_high,"Huns: rulers 2 and 3",3.94,high
 king_greathuns_1,"Xiongnu: Touman",1.00,world
@@ -69,34 +65,22 @@ pack_timurid_all,"Timurids: all rulers",3.38,world
 pack_timurid_all_high,"Timurids: all rulers",5.06,high
 pack_timurid_23,"Timurids: rulers 2 and 3",2.63,world
 pack_timurid_23_high,"Timurids: rulers 2 and 3",3.94,high
-king_goldenhorde_1,"Golden Horde: Tokhtamysh",1.00,world
-king_goldenhorde_1_high,"Golden Horde: Tokhtamysh",1.50,high
 king_goldenhorde_2,"Golden Horde: Uzbeg Khan",1.50,world
 king_goldenhorde_2_high,"Golden Horde: Uzbeg Khan",2.25,high
 king_goldenhorde_3,"Golden Horde: Batu Khan",2.00,world
 king_goldenhorde_3_high,"Golden Horde: Batu Khan",3.00,high
-pack_goldenhorde_all,"Golden Horde: all rulers",3.38,world
-pack_goldenhorde_all_high,"Golden Horde: all rulers",5.06,high
 pack_goldenhorde_23,"Golden Horde: rulers 2 and 3",2.63,world
 pack_goldenhorde_23_high,"Golden Horde: rulers 2 and 3",3.94,high
-king_bulgar_1,"Bulgars: Asparukh",1.00,world
-king_bulgar_1_high,"Bulgars: Asparukh",1.50,high
 king_bulgar_2,"Bulgars: Tervel",1.50,world
 king_bulgar_2_high,"Bulgars: Tervel",2.25,high
 king_bulgar_3,"Bulgars: Krum",2.00,world
 king_bulgar_3_high,"Bulgars: Krum",3.00,high
-pack_bulgar_all,"Bulgars: all rulers",3.38,world
-pack_bulgar_all_high,"Bulgars: all rulers",5.06,high
 pack_bulgar_23,"Bulgars: rulers 2 and 3",2.63,world
 pack_bulgar_23_high,"Bulgars: rulers 2 and 3",3.94,high
-king_avar_1,"Avars: Khagan Abraham",1.00,world
-king_avar_1_high,"Avars: Khagan Abraham",1.50,high
 king_avar_2,"Avars: Bayan II",1.50,world
 king_avar_2_high,"Avars: Bayan II",2.25,high
 king_avar_3,"Avars: Bayan I",2.00,world
 king_avar_3_high,"Avars: Bayan I",3.00,high
-pack_avar_all,"Avars: all rulers",3.38,world
-pack_avar_all_high,"Avars: all rulers",5.06,high
 pack_avar_23,"Avars: rulers 2 and 3",2.63,world
 pack_avar_23_high,"Avars: rulers 2 and 3",3.94,high
 king_saka_1,"Saka: Skunkha",1.00,world
@@ -149,14 +133,10 @@ pack_france_all,"France: all rulers",3.38,world
 pack_france_all_high,"France: all rulers",5.06,high
 pack_france_23,"France: rulers 2 and 3",2.63,world
 pack_france_23_high,"France: rulers 2 and 3",3.94,high
-king_mughal_1,"Mughals: Babur",1.00,world
-king_mughal_1_high,"Mughals: Babur",1.50,high
 king_mughal_2,"Mughals: Aurangzeb",1.50,world
 king_mughal_2_high,"Mughals: Aurangzeb",2.25,high
 king_mughal_3,"Mughals: Akbar",2.00,world
 king_mughal_3_high,"Mughals: Akbar",3.00,high
-pack_mughal_all,"Mughals: all rulers",3.38,world
-pack_mughal_all_high,"Mughals: all rulers",5.06,high
 pack_mughal_23,"Mughals: rulers 2 and 3",2.63,world
 pack_mughal_23_high,"Mughals: rulers 2 and 3",3.94,high
 king_maratha_1,"Maratha: Sambhaji",1.00,world
@@ -289,14 +269,10 @@ king_karakhanid_3,"Karakhanids: Yusuf Qadir Khan",2.00,world
 king_karakhanid_3_high,"Karakhanids: Yusuf Qadir Khan",3.00,high
 pack_karakhanid_23,"Karakhanids: rulers 2 and 3",2.63,world
 pack_karakhanid_23_high,"Karakhanids: rulers 2 and 3",3.94,high
-king_khwarazm_1,"Khwarazmians: Atsiz",1.00,world
-king_khwarazm_1_high,"Khwarazmians: Atsiz",1.50,high
 king_khwarazm_2,"Khwarazmians: Jalal ad-Din Mingburnu",1.50,world
 king_khwarazm_2_high,"Khwarazmians: Jalal ad-Din Mingburnu",2.25,high
 king_khwarazm_3,"Khwarazmians: Ala ad-Din Tekish",2.00,world
 king_khwarazm_3_high,"Khwarazmians: Ala ad-Din Tekish",3.00,high
-pack_khwarazm_all,"Khwarazmians: all rulers",3.38,world
-pack_khwarazm_all_high,"Khwarazmians: all rulers",5.06,high
 pack_khwarazm_23,"Khwarazmians: rulers 2 and 3",2.63,world
 pack_khwarazm_23_high,"Khwarazmians: rulers 2 and 3",3.94,high
 king_mamluk_2,"Mamluks: Qalawun",1.50,world
@@ -305,14 +281,10 @@ king_mamluk_3,"Mamluks: Baibars",2.00,world
 king_mamluk_3_high,"Mamluks: Baibars",3.00,high
 pack_mamluk_23,"Mamluks: rulers 2 and 3",2.63,world
 pack_mamluk_23_high,"Mamluks: rulers 2 and 3",3.94,high
-king_hephthalite_1,"White Huns: Mihirakula",1.00,world
-king_hephthalite_1_high,"White Huns: Mihirakula",1.50,high
 king_hephthalite_2,"White Huns: Toramana",1.50,world
 king_hephthalite_2_high,"White Huns: Toramana",2.25,high
 king_hephthalite_3,"White Huns: Akhshunwar",2.00,world
 king_hephthalite_3_high,"White Huns: Akhshunwar",3.00,high
-pack_hephthalite_all,"White Huns: all rulers",3.38,world
-pack_hephthalite_all_high,"White Huns: all rulers",5.06,high
 pack_hephthalite_23,"White Huns: rulers 2 and 3",2.63,world
 pack_hephthalite_23_high,"White Huns: rulers 2 and 3",3.94,high
 king_eldiguzid_2,"Eldiguzids: Shams al-Din Eldiguz",1.50,world
@@ -331,14 +303,10 @@ pack_egypt_all,"Egypt: all rulers",3.38,world
 pack_egypt_all_high,"Egypt: all rulers",5.06,high
 pack_egypt_23,"Egypt: rulers 2 and 3",2.63,world
 pack_egypt_23_high,"Egypt: rulers 2 and 3",3.94,high
-king_poland_1,"Poland: Bolesław I",1.00,world
-king_poland_1_high,"Poland: Bolesław I",1.50,high
 king_poland_2,"Poland: John III Sobieski",1.50,world
 king_poland_2_high,"Poland: John III Sobieski",2.25,high
 king_poland_3,"Poland: Władysław II Jagiełło",2.00,world
 king_poland_3_high,"Poland: Władysław II Jagiełło",3.00,high
-pack_poland_all,"Poland: all rulers",3.38,world
-pack_poland_all_high,"Poland: all rulers",5.06,high
 pack_poland_23,"Poland: rulers 2 and 3",2.63,world
 pack_poland_23_high,"Poland: rulers 2 and 3",3.94,high
 king_lithuania_1,"Lithuania: Mindaugas",1.00,world
@@ -351,14 +319,10 @@ pack_lithuania_all,"Lithuania: all rulers",3.38,world
 pack_lithuania_all_high,"Lithuania: all rulers",5.06,high
 pack_lithuania_23,"Lithuania: rulers 2 and 3",2.63,world
 pack_lithuania_23_high,"Lithuania: rulers 2 and 3",3.94,high
-king_hungary_1,"Hungary: Stephen I",1.00,world
-king_hungary_1_high,"Hungary: Stephen I",1.50,high
 king_hungary_2,"Hungary: Louis the Great",1.50,world
 king_hungary_2_high,"Hungary: Louis the Great",2.25,high
 king_hungary_3,"Hungary: Matthias Corvinus",2.00,world
 king_hungary_3_high,"Hungary: Matthias Corvinus",3.00,high
-pack_hungary_all,"Hungary: all rulers",3.38,world
-pack_hungary_all_high,"Hungary: all rulers",5.06,high
 pack_hungary_23,"Hungary: rulers 2 and 3",2.63,world
 pack_hungary_23_high,"Hungary: rulers 2 and 3",3.94,high
 king_ayyubid_2,"Ayyubids: al-Adil",1.50,world
@@ -367,24 +331,16 @@ king_ayyubid_3,"Ayyubids: Saladin",2.00,world
 king_ayyubid_3_high,"Ayyubids: Saladin",3.00,high
 pack_ayyubid_23,"Ayyubids: rulers 2 and 3",2.63,world
 pack_ayyubid_23_high,"Ayyubids: rulers 2 and 3",3.94,high
-king_byzantium_1,"Byzantium: Heraclius",1.00,world
-king_byzantium_1_high,"Byzantium: Heraclius",1.50,high
 king_byzantium_2,"Byzantium: Basil II",1.50,world
 king_byzantium_2_high,"Byzantium: Basil II",2.25,high
 king_byzantium_3,"Byzantium: Justinian I",2.00,world
 king_byzantium_3_high,"Byzantium: Justinian I",3.00,high
-pack_byzantium_all,"Byzantium: all rulers",3.38,world
-pack_byzantium_all_high,"Byzantium: all rulers",5.06,high
 pack_byzantium_23,"Byzantium: rulers 2 and 3",2.63,world
 pack_byzantium_23_high,"Byzantium: rulers 2 and 3",3.94,high
-king_sassanid_1,"Sasanians: Ardashir I",1.00,world
-king_sassanid_1_high,"Sasanians: Ardashir I",1.50,high
 king_sassanid_2,"Sasanians: Shapur I",1.50,world
 king_sassanid_2_high,"Sasanians: Shapur I",2.25,high
 king_sassanid_3,"Sasanians: Khosrow I Anushirvan",2.00,world
 king_sassanid_3_high,"Sasanians: Khosrow I Anushirvan",3.00,high
-pack_sassanid_all,"Sasanians: all rulers",3.38,world
-pack_sassanid_all_high,"Sasanians: all rulers",5.06,high
 pack_sassanid_23,"Sasanians: rulers 2 and 3",2.63,world
 pack_sassanid_23_high,"Sasanians: rulers 2 and 3",3.94,high
 king_babylon_2,"Babylon: Hammurabi",1.50,world
@@ -399,14 +355,10 @@ king_assyria_3,"Assyria: Ashurbanipal",2.00,world
 king_assyria_3_high,"Assyria: Ashurbanipal",3.00,high
 pack_assyria_23,"Assyria: rulers 2 and 3",2.63,world
 pack_assyria_23_high,"Assyria: rulers 2 and 3",3.94,high
-king_hittite_1,"Hittites: Mursili I",1.00,world
-king_hittite_1_high,"Hittites: Mursili I",1.50,high
 king_hittite_2,"Hittites: Muwatalli II",1.50,world
 king_hittite_2_high,"Hittites: Muwatalli II",2.25,high
 king_hittite_3,"Hittites: Suppiluliuma I",2.00,world
 king_hittite_3_high,"Hittites: Suppiluliuma I",3.00,high
-pack_hittite_all,"Hittites: all rulers",3.38,world
-pack_hittite_all_high,"Hittites: all rulers",5.06,high
 pack_hittite_23,"Hittites: rulers 2 and 3",2.63,world
 pack_hittite_23_high,"Hittites: rulers 2 and 3",3.94,high
 king_austria_1,"Austria: Maximilian I",1.00,world
@@ -429,14 +381,10 @@ pack_sweden_all,"Sweden: all rulers",3.38,world
 pack_sweden_all_high,"Sweden: all rulers",5.06,high
 pack_sweden_23,"Sweden: rulers 2 and 3",2.63,world
 pack_sweden_23_high,"Sweden: rulers 2 and 3",3.94,high
-king_portugal_1,"Portugal: Afonso I",1.00,world
-king_portugal_1_high,"Portugal: Afonso I",1.50,high
 king_portugal_2,"Portugal: John II",1.50,world
 king_portugal_2_high,"Portugal: John II",2.25,high
 king_portugal_3,"Portugal: Manuel I",2.00,world
 king_portugal_3_high,"Portugal: Manuel I",3.00,high
-pack_portugal_all,"Portugal: all rulers",3.38,world
-pack_portugal_all_high,"Portugal: all rulers",5.06,high
 pack_portugal_23,"Portugal: rulers 2 and 3",2.63,world
 pack_portugal_23_high,"Portugal: rulers 2 and 3",3.94,high
 king_netherlands_1,"Netherlands: William the Silent",1.00,world
@@ -483,14 +431,10 @@ king_aztec_3,"Aztecs: Ahuitzotl",2.00,world
 king_aztec_3_high,"Aztecs: Ahuitzotl",3.00,high
 pack_aztec_23,"Aztecs: rulers 2 and 3",2.63,world
 pack_aztec_23_high,"Aztecs: rulers 2 and 3",3.94,high
-king_sparta_1,"Sparta: Cleomenes I",1.00,world
-king_sparta_1_high,"Sparta: Cleomenes I",1.50,high
 king_sparta_2,"Sparta: Leonidas I",1.50,world
 king_sparta_2_high,"Sparta: Leonidas I",2.25,high
 king_sparta_3,"Sparta: Agesilaus II",2.00,world
 king_sparta_3_high,"Sparta: Agesilaus II",3.00,high
-pack_sparta_all,"Sparta: all rulers",3.38,world
-pack_sparta_all_high,"Sparta: all rulers",5.06,high
 pack_sparta_23,"Sparta: rulers 2 and 3",2.63,world
 pack_sparta_23_high,"Sparta: rulers 2 and 3",3.94,high
 king_vikings_1,"Vikings: Ivar the Boneless",1.00,world

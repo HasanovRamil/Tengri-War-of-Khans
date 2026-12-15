@@ -69,12 +69,12 @@ Tengri: War of Khans is a turn-based strategy game about the Turkic khaganates a
 ## Tətbiqdaxili ödəniş (hökmdarlar) — quraşdırma
 1. **Plagin:** Godot redaktorunda AssetLib → "Godot Google Play Billing" → Download → Install ("Ignore asset root" işarəsiz). Project Settings → Plugins → **GodotGooglePlayBilling** aktiv et. Kod onu özü tapır (`scripts/store.gd`); plagin olmasa, oyun işləyir, sadəcə alış düyməsi "Google Play-dən Android-də" yazır.
 2. **Export:** "Android AAB" presetində `gradle_build/use_gradle_build` artıq açıqdır (köhnə "Android" presetində bağlıdır — Play üçün AAB presetindən istifadə et).
-3. **Play Console → Monetize → Products → One-time products:** `store/play-products.csv` faylındakı 253 məhsulu yarat (`npx tsx scripts/store-products.ts` yenidən yaradır). Paketlər 25% endirimlidir. Qiymətlər ölkəyə görə (`shared/store.json` → `markets`):
+3. **Play Console → Monetize → Products → One-time products:** `store/play-products.csv` faylındakı 224 məhsulu yarat (`npx tsx scripts/store-products.ts` yenidən yaradır). Paketlər 25% endirimlidir. Qiymətlər ölkəyə görə (`shared/store.json` → `markets`):
    - **Defolt** `price_usd_world` (1 / 1.5 / 2 $). Türk dövlətlərinə (TR KZ UZ KG TM) də eyni qiyməti **əl ilə** yaz — yoxsa Play yerli valyutaya çevirəndə endirib yuvarlaya bilər.
    - **Azərbaycan** `price_usd_az` (50%: 0.5 / 0.75 / 1 $).
    - **Əmək haqqı yüksək ölkələr** `price_usd_high` (+50%: 1.5 / 2.25 / 3 $): US CA GB IE DE FR NL BE LU AT CH LI MC DK SE NO FI IS AU NZ JP KR SG IL AE QA.
    - Oyun telefonun ölkəsinə görə eyni cədvəli göstərir; Play qiyməti yüklənəndə həmişə Play-in qiymətini göstərir.
-   - Pulsuz 1-ci səviyyə (14 dövlət, 7 türk + 7 dünya): Məmlüklər, Qaraxanilər, Xəzərlər, Eldənizlər, Qaraqoyunlu, Uyğurlar, Qəznəlilər; Astek, Zulu, İnka, Mali, Babil, Assuriya, Əyyubilər (`shared/store.json`). Bunların `king_<dövlət>_1` və `pack_<dövlət>_all` məhsulları yoxdur.
+   - Pulsuz 1-ci səviyyə (28 dövlət, 14 türk + 14 dünya, 2026-12-15): Məmlüklər, Qaraxanilər, Xəzərlər, Eldənizlər, Qaraqoyunlu, Uyğurlar, Qəznəlilər, Tuna Bulqarları, Avropa Hunları, Avarlar, Ağ Hunlar, Xarəzmşahlar, Qızıl Orda, Baburlular; Astek, Zulu, İnka, Mali, Babil, Assuriya, Əyyubilər, Hititlər, Spartalılar, Sasanilər, Bizans, Macarıstan, Lehistan, Portuqaliya (`shared/store.json`). Bunların `king_<dövlət>_1` və `pack_<dövlət>_all` məhsulları yoxdur.
    - Ardıcıllıq: 2-ci səviyyə 1-ci olmadan, 3-cü 2-ci olmadan alınmır; `pack_*_all` heç bir səviyyəsi olmayana, `pack_*_23` 1-ci səviyyəsi olana.
 4. **Server yoxlaması:** Play Console → Setup → API access → service account yarat, "View financial data / Manage orders" icazəsi ver, JSON açarını serverə qoy və `server/.env`-ə yaz:
    `GOOGLE_PLAY_PACKAGE=net.ocaq.tengri` · `GOOGLE_SERVICE_ACCOUNT_FILE=/data/play-service-account.json`
