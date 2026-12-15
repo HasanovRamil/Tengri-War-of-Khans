@@ -1262,13 +1262,13 @@ function doAttack(s: GameState, p: Player, u: Unit, target: Unit, ev: GameEvent[
   if (killed) {
     const tx = target.x;
     const ty = target.y;
-    killUnit(s, target, ev);
+    killUnit(s, target, ev, p.id);
     // melee units step into the tile they cleared (Polytopia)
     if (range === 1 && !fallen && !unitAt(s, tx, ty) && tileAt(s, tx, ty) && reachableOrAdjacent(s, u, tx, ty)) {
       moveUnit(s, p, u, tx, ty, ev);
     }
   }
-  if (attackerDied) killUnit(s, u, ev);
+  if (attackerDied) killUnit(s, u, ev, target.owner);
 }
 
 function reachableOrAdjacent(s: GameState, u: Unit, x: number, y: number) {
@@ -1280,15 +1280,16 @@ function reachableOrAdjacent(s: GameState, u: Unit, x: number, y: number) {
   return ok && dist(u.x, u.y, x, y) === 1;
 }
 
-function killUnit(s: GameState, u: Unit, ev: GameEvent[]) {
+/** by: the player whose soldier struck the blow (shown as "… killed by …") */
+function killUnit(s: GameState, u: Unit, ev: GameEvent[], by?: string) {
   delete s.units[u.id];
   // a sunk ship takes its soldiers down with it
-  for (const c of u.cargo ?? []) killUnit(s, c, ev);
+  for (const c of u.cargo ?? []) killUnit(s, c, ev, by);
   if (u.type === 'king') {
     const p = player(s, u.owner);
     // rest of this round + 3 full rounds of rebellion; king returns after them
     p.rebellion = rebellionRounds(p) + 1;
-    ev.push({ kind: 'kingDied', playerId: p.id });
+    ev.push({ kind: 'kingDied', playerId: p.id, ...(by ? { by } : {}) });
   }
 }
 

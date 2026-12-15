@@ -1149,7 +1149,15 @@
     "Heç nə tapılmadı": "Ничего не найдено",
     "Daha çox göstər": "Показать ещё",
     "Açıldı: {date}": "Получено: {date}",
-    "Server məşğuldur: oyun bir az sonra yoxlanılacaq": "Сервер занят: игра будет проверена чуть позже"
+    "Server məşğuldur: oyun bir az sonra yoxlanılacaq": "Сервер занят: игра будет проверена чуть позже",
+    "Hökmdarın {k} tərəfindən öldürüldü! Qayıdanadək gəlir yoxdur, amma ordun əmrinə tabedir.": "Ваш правитель убит: {k}! До его возвращения дохода нет, но армия по-прежнему подчиняется вам.",
+    "{p} hökmdarını öldürdün!": "Вы убили правителя: {p}!",
+    "{p} hökmdarı {k} tərəfindən öldürüldü!": "Правитель {p} убит: {k}!",
+    "Rus qışı: hərəkət −1": "Русская зима: ход −1",
+    "Düşmən torpağında: hərəkət −1": "На вражеской земле: ход −1",
+    "Düşmən torpağında: hərəkət +1": "На вражеской земле: ход +1",
+    "Fit oxu: hərəkət −1": "Свистящая стрела: ход −1",
+    "bu tur yerindən tərpənə bilmir": "в этот ход не может сдвинуться"
   },
   "data": {
     "civs": {

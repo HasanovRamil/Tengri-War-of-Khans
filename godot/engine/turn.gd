@@ -1432,11 +1432,11 @@ static func _do_attack(s: Dictionary, p: Dictionary, u: Dictionary, target: Dict
 	if killed:
 		var tx: int = target.x
 		var ty: int = target.y
-		_kill_unit(s, target, ev)
+		_kill_unit(s, target, ev, p.id)
 		if rng == 1 and not fallen and Rules.unit_at(s, tx, ty) == null and Rules.tile_at(s, tx, ty) != null and _reachable_or_adjacent(s, u, tx, ty):
 			_move_unit(s, p, u, tx, ty, ev)
 	if attacker_died:
-		_kill_unit(s, u, ev)
+		_kill_unit(s, u, ev, target.owner)
 
 
 static func _reachable_or_adjacent(s: Dictionary, u: Dictionary, x: int, y: int) -> bool:
@@ -1452,14 +1452,18 @@ static func _reachable_or_adjacent(s: Dictionary, u: Dictionary, x: int, y: int)
 	return ok and Rules.idist(u.x, u.y, x, y) == 1
 
 
-static func _kill_unit(s: Dictionary, u: Dictionary, ev: Array) -> void:
+## by: the player whose soldier struck the blow (shown as "… killed by …")
+static func _kill_unit(s: Dictionary, u: Dictionary, ev: Array, by := "") -> void:
 	s.units.erase(u.id)
 	for c in u.get("cargo", []):
-		_kill_unit(s, c, ev)
+		_kill_unit(s, c, ev, by)
 	if u.type == "king":
 		var p := Rules.player(s, u.owner)
 		p.rebellion = Rules.rebellion_rounds(p) + 1
-		ev.append({"kind": "kingDied", "playerId": p.id})
+		var died := {"kind": "kingDied", "playerId": p.id}
+		if by != "":
+			died["by"] = by
+		ev.append(died)
 
 
 static func spawn_unit(s: Dictionary, p: Dictionary, type: String, x: int, y: int, name = null) -> Dictionary:

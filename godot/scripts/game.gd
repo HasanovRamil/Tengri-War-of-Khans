@@ -1026,8 +1026,16 @@ func _event_line(ev: Array, s := {}) -> String:
 					line += " · " + I18n.t("{city}: inkişaf -{n}", {"city": s.cities[e.cityId].name, "n": e.growthLost})
 				return line
 			"kingDied":
+				var killer = Rules.find_player(s, e.get("by", ""))
+				var by_name := I18n.player_name(killer) if killer != null else ""
 				if e.get("playerId", "") == ME:
+					if by_name != "":
+						return I18n.t("Hökmdarın {k} tərəfindən öldürüldü! Qayıdanadək gəlir yoxdur, amma ordun əmrinə tabedir.", {"k": by_name})
 					return I18n.t("Hökmdarın həlak oldu! Qayıdanadək gəlir yoxdur, amma ordun əmrinə tabedir.")
+				if e.get("by", "") == ME:
+					return I18n.t("{p} hökmdarını öldürdün!", {"p": who})
+				if by_name != "":
+					return I18n.t("{p} hökmdarı {k} tərəfindən öldürüldü!", {"p": who, "k": by_name})
 				return I18n.t("{p} hökmdarını itirdi!", {"p": who})
 			"war":
 				return I18n.t("{p} müharibə elan etdi", {"p": who})
