@@ -1043,7 +1043,7 @@
     "Keçən turun əmri icra olunmadı: {why}": "Last round's order was not carried out: {why}",
     "1 əmr icra olunmadı: {why}": "1 order was not carried out: {why}",
     "Yol bağlı idi: əsgər mümkün qədər yaxına getdi": "The path was blocked: the soldier went as close as it could",
-    "Düşmən xananı əvvəl tutdu: əsgər ona doğru getdi, çatmadı": "An enemy took the tile first: the soldier went towards it but could not reach it",
+    "Hədəfə çatmadı: əsgər ona doğru getdi": "Out of reach: the soldier went towards the target",
     "{n} əmr icra olunmadı. Əsgərə toxun, səbəbini görərsən.": "{n} orders were not carried out. Tap the soldier to see why.",
     "Xana başqa vahid tərəfindən tutulub": "The tile is taken by another unit",
     "Müttəfiq vahidlər eyni xanaya hərəkət edə bilməz": "Allied units cannot move to the same tile",
