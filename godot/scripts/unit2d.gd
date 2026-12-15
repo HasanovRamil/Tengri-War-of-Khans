@@ -43,20 +43,37 @@ const SOLDIER_ART_FOLDER := {
 	"vikings": "vikings", "mughal": "mughal",
 	"seljuk": "seljuk", "gokturk": "gokturk",
 }
-const SOLDIER_ART_H := 50.0 ## drawn size of a painted soldier (square picture; a tile is 72 wide)
-const MOUNT_SCALE := 1.22 ## horses and camels stand taller than a man on foot
-const ELEPHANT_SCALE := 1.38 ## and a war elephant taller still (still inside the 72 wide tile)
+const SOLDIER_ART_H := 48.0 ## drawn size of a painted foot soldier (square picture; a tile is 72 wide)
+const MOUNT_SCALE := 1.38 ## a rider on his horse or camel stands clearly taller than a man on foot
+const SIEGE_SCALE := 1.38 ## a catapult, ram or gun is a big machine beside the men who work it
+const ELEPHANT_SCALE := 1.75 ## and a war elephant towers over everything (it may reach over the tile's edge)
 const FEET_Y := 10.0 ## where a drawn figure stands, from the middle of the tile (just under the light's centre)
+static var _siege_types: Dictionary = {}
 
 
-## How much bigger than a foot soldier a unit is drawn: horses, camels, chariots and elephants
-## (shared/units.json "cavalry") would otherwise look no larger than the infantry beside them.
+## How much bigger than a foot soldier a unit is drawn: elephant > riders and siege engines > foot.
+## Every painted picture fills its square the same way, so this alone sets the sizes on the map.
 static func art_scale(type: String) -> float:
 	if type == "elephant":
 		return ELEPHANT_SCALE
+	if is_siege(type):
+		return SIEGE_SCALE
 	if Rules.cavalry().has(type):
 		return MOUNT_SCALE
 	return 1.0
+
+
+## Siege engines: the catapult and every unit drawn as one (shared/units.json "looks"), and the camel gun
+static func is_siege(type: String) -> bool:
+	if _siege_types.is_empty():
+		Data.ensure()
+		_siege_types["catapult"] = true
+		_siege_types["zamburak"] = true
+		var looks: Dictionary = Data.units.get("looks", {})
+		for k in looks:
+			if looks[k] is String and looks[k] == "catapult":
+				_siege_types[k] = true
+	return _siege_types.has(type)
 
 
 static func soldier_art(civ_id: String, type: String, level: int) -> Texture2D:
@@ -230,7 +247,8 @@ func _draw() -> void:
 			draw_texture_rect(art, Rect2(Vector2(-h * 0.5, 12.0 - h), Vector2(h, h)), false)
 	if art == null:
 		# mounts grow from the feet up, so they still stand on their light
-		var k := art_scale(unit_type) if unit_type != "king" else 1.0
+		# the simple drawn figures are already broad: the elephant is held to a smaller step than a painted one
+		var k := minf(art_scale(unit_type), 1.45) if unit_type != "king" else 1.0
 		if k != 1.0:
 			draw_set_transform(Vector2(0.0, FEET_Y) * (1.0 - k), 0.0, Vector2(k, k))
 		MapArt.unit(self, unit_type, civ, Vector2.ZERO, color)
