@@ -331,6 +331,32 @@ static func _last(box: VBoxContainer, f: HFlowContainer) -> void:
 	box.move_child(f, box.get_child_count() - 1)
 
 
+## Why this unit moves more or less this round (Rus qışı, Fit oxu, doctrines), "" when nothing applies
+static func _move_note(s: Dictionary, u: Dictionary, st: Dictionary) -> String:
+	if st.get("naval", false):
+		return ""
+	var notes: Array = []
+	var here = Rules.tile_at(s, u.x, u.y)
+	var land = here.get("owner") if here != null else null
+	if land and land != u.owner and Diplomacy.hostile(s, u.owner, land):
+		var civ: String = Rules.player(s, u.owner).civId
+		var cav: bool = Rules.cavalry().has(u.type)
+		if Rules.player(s, land).civId == "russia":
+			notes.append(I18n.t("Rus qışı: hərəkət −1"))
+		if cav and civ == "china":
+			notes.append(I18n.t("Düşmən torpağında: hərəkət −1"))
+		if cav and civ == "seljuk":
+			notes.append(I18n.t("Düşmən torpağında: hərəkət +1"))
+	if u.get("slowedRound") == s.round:
+		notes.append(I18n.t("Fit oxu: hərəkət −1"))
+	if notes.is_empty():
+		return ""
+	var left := int(st.move) - (1 if u.get("slowedRound") == s.round else 0) - Rules.doctrine_move(s, u, st)
+	if left <= 0 and not u.get("moved", false) and not u.get("fresh", false):
+		notes.append(I18n.t("bu tur yerindən tərpənə bilmir"))
+	return " · ".join(notes)
+
+
 static func _unit(g, box: VBoxContainer, u: Dictionary) -> void:
 	var s: Dictionary = g.plan
 	var p: Dictionary = Rules.player(s, u.owner)
@@ -366,6 +392,9 @@ static func _unit(g, box: VBoxContainer, u: Dictionary) -> void:
 		var ready_txt := I18n.t("yeni hazırlanıb") if u.fresh else (I18n.t("hərəkət edib") if u.moved else I18n.t("hazırdır"))
 		var ready_col := UiKit.TURQ if not u.moved and not u.fresh else UiKit.DIM
 		title.text = "%s  [font_size=13][color=#%s]%s[/color][/font_size]" % [name, ready_col.to_html(false), ready_txt]
+		var note_n := _move_note(s, u, st)
+		if note_n != "":
+			title.text += "  [font_size=13][color=#ff9a7a]%s[/color][/font_size]" % note_n
 	col.add_child(title)
 
 	# health as a bar, green to red, so a wounded unit shows at a glance
@@ -425,6 +454,11 @@ static func _unit(g, box: VBoxContainer, u: Dictionary) -> void:
 		var st_lbl := UiKit.label("· " + (I18n.t("yeni hazırlanıb") if u.fresh else (I18n.t("hərəkət edib") if u.moved else I18n.t("hazırdır"))), 15, UiKit.TURQ if not u.moved and not u.fresh else UiKit.DIM)
 		st_lbl.autowrap_mode = TextServer.AUTOWRAP_OFF
 		stats_h.add_child(st_lbl)
+		var note_w := _move_note(s, u, st)
+		if note_w != "":
+			var note_lbl := UiKit.label("· " + note_w, 15, Color("ff9a7a"))
+			note_lbl.autowrap_mode = TextServer.AUTOWRAP_OFF
+			stats_h.add_child(note_lbl)
 
 	box = col
 	if u.owner != g.ME:

@@ -49,15 +49,20 @@ HIDDEN = {
 RULER_START = {
     'europeanHuns': ['archery', 'tore', None],        # Uldin: hun yayı (→ mürəkkəb yay); Rua: Roma və Bizansdan xərac
     'bulgar': ['farming', 'tore', None],              # Asparux: Tuna boyunda dövlət qurur; Tervel: Bizansla ittifaq
-    'avar': ['tore', 'archery', None],                # Kandik: Bizansla ilk ittifaq; Bayan I: Sirmium mühasirəsi (→ mühasirə yolu)
+    'avar': ['tore', 'archery', None],                # Avraam: Frank himayəsi; II Bayan: Balkan yürüşləri (→ mühasirə yolu)
     'akkoyunlu': ['writing', None, None],             # Sultan Yaqub: Təbriz sarayı, elm
-    'karakoyunlu': ['mountaineering', None, None],    # İsgəndər bəy: Qafqaz yürüşləri
-    'afshar': ['mining', None, None],                 # Şahrux: Xorasanın müdafiəsi (→ qala yolu)
+    'karakoyunlu': ['mountaineering', None, 'writing'],  # İsgəndər bəy: Qafqaz yürüşləri; Cahan şah: Göy məscid, Həqiqi şeirləri (15 dekabr)
+    'afshar': ['mining', 'walls', None],              # 1: mədən (ordu yenidən qurulur); 2: Xorasanın müdafiəsi (15 dekabr)
     'ghaznavid': [None, 'mountaineering', None],      # Səbüktəkin: dağlıq Qəznə əmirliyi
     'karakhanid': ['tore', 'writing', None],          # Satuq Buğra: ilk türk müsəlman xanı; Tamğac: Səmərqənd mədrəsələri
     'khwarazm': ['tore', None, None],                 # Atsız: Xarəzmin müstəqilliyi
     'mamluk': ['archery', 'writing', None],           # Qutuz: Eyn Calut oxçuları (→ mürəkkəb yay); Qalavun: xəstəxana
     'hephthalite': ['mountaineering', None, None],    # Mihirakula: Pəncabdan Kəşmirə
+    # 15 dekabr: yalnız dövlətin oyunda artıq olan başqa özəlliyi Atçılıq qədər uyğundursa
+    'lithuania': [None, 'hillForts', None],           # Gediminas: Vilnüs qalası (Təpə qalaları dövlətin öz özəlliyidir)
+    'ayyubid': ['walls', None, None],                 # əl-Kamil: Dimyatın müdafiəsi
+    'sassanid': [None, 'immortals', None],            # I Şapur: Ölümsüzlər (dövlətin öz elit oxçusu)
+    'hungary': [None, None, 'writing'],               # Matyaş Korvin: Buda kitabxanası (Korvina)
 }
 
 
@@ -76,7 +81,7 @@ def main():
     units = load('shared/units.json')
     civs = load('shared/civs.json')
     techs = load('shared/techs.json')
-    tech_ids = {t['id'] for t in techs['common']}
+    tech_ids = {t['id'] for t in techs['common']} | {t['id'] for t in techs['unique']}
     for uid, (hp, atk, de) in STANDARD.items():
         b = units['base'][uid]
         b['hp'], b['attack'], b['defense'] = hp, atk, de

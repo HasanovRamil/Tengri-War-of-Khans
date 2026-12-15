@@ -5,7 +5,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { planAI } from '../src/game/ai';
 import { newGame, type NewGameOptions } from '../src/game/mapgen';
-import { SALE_HOLD, SALE_HOLD_TEXT, buyBlocker, parseProduct } from '../src/game/store';
+import { FREE_LEVEL1, SALE_HOLD, SALE_HOLD_TEXT, buyBlocker, parseProduct } from '../src/game/store';
 import { resolveRound } from '../src/game/turn';
 import type { Order } from '../src/game/types';
 
@@ -32,9 +32,11 @@ function checkKingdomOffers() {
   if (buyBlocker({ owned: ['ottoman:1', 'ottoman:2'] }, twoThree) === undefined) throw new Error('kingdom bundle must be hidden when levels 1 and 2 are owned');
   // a paused sale: nobody new can buy, an owner keeps what he has
   for (const civ of SALE_HOLD) {
-    const one = parseProduct(`king_${civ}_1`)!;
+    // a free level 1 stays free: the pause then shows on level 2
+    const lvl = FREE_LEVEL1.includes(civ) ? 2 : 1;
+    const one = parseProduct(`king_${civ.toLowerCase()}_${lvl}`)!;
     if (buyBlocker({ owned: [] }, one) !== SALE_HOLD_TEXT) throw new Error(`sale of ${civ} should be paused`);
-    if (buyBlocker({ owned: [`${civ}:1`] }, one) !== 'Bu artıq səndədir') throw new Error(`an owner of ${civ} keeps it`);
+    if (buyBlocker({ owned: [`${civ}:${lvl}`] }, one) !== 'Bu artıq səndədir') throw new Error(`an owner of ${civ} keeps it`);
   }
   console.log('ok: paused sales', SALE_HOLD.join(', ') || '(none)');
 }
@@ -127,13 +129,13 @@ try {
       const b = Buffer.from(JSON.stringify(o)).toString('base64url');
       return `${h}.${b}.${crypto.createHmac('sha256', 'itch-test-secret').update(`${h}.${b}`).digest('base64url')}`;
     };
-    const link = await call('POST', '/api/store/itch-url', b.token, { productId: 'king_byzantium_1' });
+    const link = await call('POST', '/api/store/itch-url', b.token, { productId: 'king_rome_1' });
     const meta = decodeURIComponent(new URL(link.url).searchParams.get('metadata')!);
-    if (!link.url.includes('external_product_id=king_byzantium_1')) throw new Error('itch link without product');
+    if (!link.url.includes('external_product_id=king_rome_1')) throw new Error('itch link without product');
     const metaPayload = JSON.parse(Buffer.from(meta.split('.')[1], 'base64url').toString());
-    const jwt = sign({ purchase_id: 77, external_id: 'king_byzantium_1', metadata: metaPayload, exp: Math.floor(Date.now() / 1000) + 600 });
+    const jwt = sign({ purchase_id: 77, external_id: 'king_rome_1', metadata: metaPayload, exp: Math.floor(Date.now() / 1000) + 600 });
     const r1 = await fetch(base + '/api/store/itch-redeem?jwt=' + encodeURIComponent(jwt));
-    if (!r1.ok || !(await call('GET', '/api/me', b.token)).owned.includes('byzantium:1')) throw new Error('itch purchase not granted');
+    if (!r1.ok || !(await call('GET', '/api/me', b.token)).owned.includes('rome:1')) throw new Error('itch purchase not granted');
     const r2 = await (await fetch(base + '/api/store/itch-redeem?jwt=' + encodeURIComponent(jwt))).text();
     if (!r2.includes('Artıq alınıb')) throw new Error('itch purchase claimed twice');
     const forged = jwt.slice(0, -4) + 'AAAA';
@@ -149,15 +151,15 @@ try {
       const m = await (await fetch(base + '/api/store/market', { headers: { 'cf-ipcountry': c } })).json();
       if (m.market !== want) throw new Error(`itch market for ${c}: ${m.market}, want ${want}`);
     }
-    const us = await (await fetch(base + '/api/store/itch-url', { method: 'POST', headers: { 'content-type': 'application/json', authorization: `Bearer ${b.token}`, 'cf-ipcountry': 'US' }, body: JSON.stringify({ productId: 'king_byzantium_2' }) })).json();
-    if (!us.url.includes('external_product_id=king_byzantium_2_high')) throw new Error('itch link not for the high market');
+    const us = await (await fetch(base + '/api/store/itch-url', { method: 'POST', headers: { 'content-type': 'application/json', authorization: `Bearer ${b.token}`, 'cf-ipcountry': 'US' }, body: JSON.stringify({ productId: 'king_rome_2' }) })).json();
+    if (!us.url.includes('external_product_id=king_rome_2_high')) throw new Error('itch link not for the high market');
     const usMeta = JSON.parse(Buffer.from(decodeURIComponent(new URL(us.url).searchParams.get('metadata')!).split('.')[1], 'base64url').toString());
-    const cheap = sign({ purchase_id: 78, external_id: 'king_byzantium_2', metadata: usMeta, exp: Math.floor(Date.now() / 1000) + 600 });
+    const cheap = sign({ purchase_id: 78, external_id: 'king_rome_2', metadata: usMeta, exp: Math.floor(Date.now() / 1000) + 600 });
     if ((await fetch(base + '/api/store/itch-redeem?jwt=' + encodeURIComponent(cheap))).status !== 400) throw new Error('cheaper itch sub-product accepted');
-    if ((await call('GET', '/api/me', b.token)).owned.includes('byzantium:2')) throw new Error('cheaper itch sub-product granted');
-    const fair = sign({ purchase_id: 79, external_id: 'king_byzantium_2_high', metadata: usMeta, exp: Math.floor(Date.now() / 1000) + 600 });
+    if ((await call('GET', '/api/me', b.token)).owned.includes('rome:2')) throw new Error('cheaper itch sub-product granted');
+    const fair = sign({ purchase_id: 79, external_id: 'king_rome_2_high', metadata: usMeta, exp: Math.floor(Date.now() / 1000) + 600 });
     const r3 = await fetch(base + '/api/store/itch-redeem?jwt=' + encodeURIComponent(fair));
-    if (!r3.ok || !(await call('GET', '/api/me', b.token)).owned.includes('byzantium:2')) throw new Error('itch high-market purchase not granted');
+    if (!r3.ok || !(await call('GET', '/api/me', b.token)).owned.includes('rome:2')) throw new Error('itch high-market purchase not granted');
     console.log('ok: itch.io country prices, cheaper sub-product rejected');
   }
   const meB = await call('GET', '/api/me', b.token);
@@ -337,11 +339,16 @@ try {
     if (mine.queued !== 0) throw new Error('queue not emptied');
     console.log('ok: offline game replayed and credited once,', Object.keys(mine.unlocked).length, 'achievements');
     // persistence: a restart keeps every unlock and its time, and the same game still counts once
+    const listBefore = (await call('GET', '/api/games', a.token)).map((g: { id: string; status: string }) => `${g.id}:${g.status}`).sort().join();
     const exited = new Promise((r) => srv.once('exit', r));
     srv.kill();
     await exited;
     srv = startServer();
     await waitHealthy();
+    // the game list comes from the game index (games-index.json): the same after a restart
+    const listAfter = (await call('GET', '/api/games', a.token)).map((g: { id: string; status: string }) => `${g.id}:${g.status}`).sort().join();
+    if (listAfter !== listBefore) throw new Error(`game list changed after a restart: ${listBefore} -> ${listAfter}`);
+    if (!fs.existsSync(path.join(dir, 'games-index.json'))) throw new Error('games-index.json not written');
     const later = await call('GET', '/api/achievements', a.token);
     for (const [id, at] of Object.entries(mine.unlocked)) if (later.unlocked[id] !== at) throw new Error(`unlock ${id} lost or changed after a restart`);
     if (later.progress.played !== playedOnce) throw new Error('played count changed after a restart');
