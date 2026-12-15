@@ -12,7 +12,7 @@ var blocks: Callable
 
 const DRAG_START := 12.0 ## pixels a press may wander and still count as a tap
 const MIN_ZOOM := 0.35
-const MAX_ZOOM := 2.2
+const MAX_ZOOM := 2.9 ## soldiers are drawn at 3/4 (UnitView2D.TILE_GROWTH): come as close to them as before
 
 var bounds := Rect2() ## the map, in world pixels
 
