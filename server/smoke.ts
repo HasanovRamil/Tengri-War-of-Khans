@@ -340,6 +340,15 @@ try {
     console.log('ok: offline game replayed and credited once,', Object.keys(mine.unlocked).length, 'achievements');
     // persistence: a restart keeps every unlock and its time, and the same game still counts once
     const listBefore = (await call('GET', '/api/games', a.token)).map((g: { id: string; status: string }) => `${g.id}:${g.status}`).sort().join();
+    const adminBefore = (await call('GET', '/api/admin/games', a.token)).length;
+    // a finished game of other people, on disk only (finished games are not kept in RAM): the admin panel must still list it
+    {
+      const gd = path.join(dir, 'games');
+      const src = fs.readdirSync(gd).find((f) => f.endsWith('.json'))!;
+      const old = JSON.parse(fs.readFileSync(path.join(gd, src), 'utf8'));
+      fs.writeFileSync(path.join(gd, 'smoke-over.json'), JSON.stringify({ ...old, id: 'smoke-over', code: 'ZZZZ', status: 'over', endedAt: Date.now(), state: undefined, hostId: 'ghost0',
+        seats: old.seats.map((x: object, i: number) => ({ ...x, userId: 'ghost' + i })) }));
+    }
     const exited = new Promise((r) => srv.once('exit', r));
     srv.kill();
     await exited;
@@ -348,6 +357,9 @@ try {
     // the game list comes from the game index (games-index.json): the same after a restart
     const listAfter = (await call('GET', '/api/games', a.token)).map((g: { id: string; status: string }) => `${g.id}:${g.status}`).sort().join();
     if (listAfter !== listBefore) throw new Error(`game list changed after a restart: ${listBefore} -> ${listAfter}`);
+    // the admin panel lists every game on disk, finished ones too (they are not kept in RAM)
+    const adminAfter = await call('GET', '/api/admin/games', a.token);
+    if (adminAfter.length !== adminBefore + 1 || !adminAfter.some((g: { id: string; status: string }) => g.id === 'smoke-over' && g.status === 'over')) throw new Error(`admin game list after a restart: ${adminBefore} -> ${adminAfter.length}`);
     if (!fs.existsSync(path.join(dir, 'games-index.json'))) throw new Error('games-index.json not written');
     const later = await call('GET', '/api/achievements', a.token);
     for (const [id, at] of Object.entries(mine.unlocked)) if (later.unlocked[id] !== at) throw new Error(`unlock ${id} lost or changed after a restart`);
