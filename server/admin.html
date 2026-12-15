@@ -318,7 +318,8 @@ async function openUser(id) {
     <p>Hədiyyə: <select id="gciv"></select> <select id="glvl"><option value="all">Bütün krallıq (3 hökmdar)</option><option value="1">1-ci hökmdar</option><option value="2">2-ci hökmdar</option><option value="3">3-cü hökmdar</option></select>
        <button class="act" id="gift">🎁 Hədiyyə et</button> <button class="act danger" id="ungift">Geri al</button></p>
     <p class="dim">Səndə olanlar: ${u.owned.length ? u.owned.map(esc).join(', ') : '—'}</p>
-    ${u.purchases.length ? `<p class="dim">Alışlar: ${u.purchases.map((x) => esc(x.productId) + (x.verified ? '' : ' (yoxlanmayıb)') + ' · ' + date(x.at)).join('<br>')}</p>` : ''}
+    ${u.purchases.length ? `<p class="dim">Alışlar: ${u.purchases.map((x, i) => esc(x.productId) + (x.store === 'itch' ? ' (itch)' : '') + (x.verified ? '' : ' (yoxlanmayıb)') + ' · ' + date(x.at)
+      + (x.revoked ? ' · <span class="pill bad">iadə edilib ' + date(x.revoked) + '</span>' : ` <button class="act danger" data-refund="${i}">İadə</button>`)).join('<br>')}</p>` : ''}
     <h2>Oyunları (${u.games.length})</h2>
     <div class="card scroll"><table><thead><tr><th>Kod</th><th>Oyunçular</th><th>Status</th><th>Tur</th></tr></thead><tbody>
       ${u.games.map((g) => `<tr class="click" data-game="${esc(g.id)}"><td>#${esc(g.code)}</td><td>${g.seats.map((s) => esc(s.name)).join(', ')}</td><td>${statusPill(g)}</td><td>${g.round ?? '—'}</td></tr>`).join('') || '<tr><td colspan="4" class="dim">Oyun yoxdur</td></tr>'}
@@ -341,6 +342,12 @@ async function openUser(id) {
     await api(`/api/admin/users/${encodeURIComponent(id)}/gift`, { method: 'POST', body: { civId, level, revoke } });
     openUser(id);
   };
+  document.querySelectorAll('[data-refund]').forEach((b) => b.onclick = async () => {
+    const x = u.purchases[Number(b.dataset.refund)];
+    if (!confirm(x.productId + ' iadə edilib? Bu alışın hökmdarları hesabdan götürüləcək.')) return;
+    await api(`/api/admin/users/${encodeURIComponent(id)}/refund`, { method: 'POST', body: { token: x.token } });
+    openUser(id);
+  });
   $('gift').onclick = () => giftCall(false);
   $('ungift').onclick = () => giftCall(true);
   const kick = $('kick');
