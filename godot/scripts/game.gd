@@ -234,8 +234,13 @@ func _world() -> void:
 	RenderingServer.set_default_clear_color(GameMap2D.SEA)
 
 
+func _enter_tree() -> void:
+	Awards.hold_popups(true) # no achievement popup over the map; they come at the end
+
+
 func _exit_tree() -> void:
 	RenderingServer.set_default_clear_color(UiKit.BG)
+	Awards.hold_popups(false)
 
 
 # ---------- the plan of this round ----------
@@ -764,6 +769,7 @@ func _game_over() -> void:
 	_screen = parts[0]
 	_screen_kind = "over"
 	_ui.add_child(_screen)
+	Awards.hold_popups(false) # the game is over: what was earned is shown now
 
 
 ## Every person here lost: the statistics, then home or watch the computers play to the end
@@ -796,6 +802,7 @@ func _defeated() -> void:
 	_screen = parts[0]
 	_screen_kind = "over"
 	_ui.add_child(_screen)
+	Awards.hold_popups(false) # out of the game: what was earned is shown now
 
 
 func _after_round(res: Array) -> void:

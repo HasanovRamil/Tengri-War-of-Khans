@@ -138,6 +138,34 @@ func _ready() -> void:
 		_fail("the profile has no achievements section")
 		return
 	await _shot("profile")
+
+	# on a phone the popup is one small card at the top, not a curtain over the screen
+	get_window().size = Vector2i(540, 1170)
+	await _frames(10)
+	for c in Awards._layer.get_children():
+		c.queue_free()
+	Awards._queue.clear()
+	Awards._showing = false
+	Awards.celebrate(["kills_25"])
+	await _frames(30)
+	var card: Control = Awards._layer.get_child(Awards._layer.get_child_count() - 1)
+	if card.size.y > 160.0:
+		_fail("the phone popup is %d px tall: it must stay one row" % int(card.size.y))
+		return
+	await _shot("popup_phone")
+
+	# during a game unlocks wait, and come all together when it ends
+	Awards.hold_popups(true)
+	var before := Awards._layer.get_child_count()
+	Awards.celebrate(["won_1"])
+	await _frames(5)
+	if Awards._layer.get_child_count() != before or Awards._held.size() != 1:
+		_fail("a popup showed during the game")
+		return
+	Awards.hold_popups(false)
+	if not Awards._held.is_empty():
+		_fail("the held unlocks were not shown after the game")
+		return
 	Net.token = ""
 	print("ACHIEVEMENT_SHOTS_OK ", OUT)
 	get_tree().quit()

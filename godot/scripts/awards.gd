@@ -32,6 +32,9 @@ var loading := false
 var _sending := false
 var _queue: Array = []
 var _showing := false
+## During a game no popup covers the map: new unlocks wait here until the game ends or is left
+var _held: Array = []
+var _hold := false
 var _layer: CanvasLayer
 
 
@@ -161,8 +164,24 @@ func flush() -> void:
 # ---------- the popup ----------
 
 
-## "Nailiyyət açıldı": one card at a time sliding down from the top; more than three become one line
+## While a game runs (on = true) new unlocks are kept back; on its end (or on leaving it) they are
+## shown together, like "new achievements" after the match.
+func hold_popups(on: bool) -> void:
+	_hold = on
+	if on or _held.is_empty():
+		return
+	var ids := _held.duplicate()
+	_held.clear()
+	celebrate(ids)
+
+
+## "Nailiyyət açıldı": one small card at a time sliding down from the top; more than three become one line
 func celebrate(ids: Array) -> void:
+	if _hold:
+		for id in ids:
+			if not _held.has(id):
+				_held.append(id)
+		return
 	var shown := ids.slice(0, 3)
 	for id in shown:
 		_queue.append(id)
@@ -190,6 +209,10 @@ func _next_popup() -> void:
 		return
 	var vw := card.get_viewport_rect().size.x
 	var w := minf(560.0, vw - 32.0)
+	# its labels do not wrap, so the card is only as tall as its one row (a wrapping label measured
+	# before it had a width made the card as tall as the screen)
+	card.custom_minimum_size = Vector2(w, 0.0)
+	card.reset_size()
 	card.size = Vector2(w, card.get_combined_minimum_size().y)
 	card.position = Vector2((vw - w) / 2.0, -card.size.y - 20.0)
 	card.modulate.a = 0.0
@@ -226,7 +249,7 @@ func popup_card(item: String) -> PanelContainer:
 	row.add_theme_constant_override("separation", 14)
 	card.add_child(row)
 	if a.is_empty():
-		var more := UiKit.label(I18n.t("+{n} nailiyyət daha", {"n": item.substr(1)}), 20, GOLD, true)
+		var more := _one_line(UiKit.label(I18n.t("+{n} nailiyyət daha", {"n": item.substr(1)}), 20, GOLD, true))
 		more.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		more.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		row.add_child(more)
@@ -237,12 +260,19 @@ func popup_card(item: String) -> PanelContainer:
 	v.alignment = BoxContainer.ALIGNMENT_CENTER
 	v.add_theme_constant_override("separation", 2)
 	row.add_child(v)
-	v.add_child(UiKit.label(I18n.upper(I18n.t("Nailiyyət açıldı")), 14, GOLD, true))
-	var nm := UiKit.title(Achievements.text(a.name, lang), 26, UiKit.TEXT)
-	nm.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	v.add_child(nm)
-	v.add_child(UiKit.label(rarity_name(String(a.rarity)) + "  ·  " + Achievements.describe(a, lang), 15, color))
+	v.add_child(_one_line(UiKit.label(I18n.upper(I18n.t("Nailiyyət açıldı")), 14, GOLD, true)))
+	v.add_child(_one_line(UiKit.title(Achievements.text(a.name, lang), 26, UiKit.TEXT)))
+	v.add_child(_one_line(UiKit.label(rarity_name(String(a.rarity)) + "  ·  " + Achievements.describe(a, lang), 15, color)))
 	return card
+
+
+## A popup line never wraps: a long one ends in "…"
+static func _one_line(l: Label) -> Label:
+	l.autowrap_mode = TextServer.AUTOWRAP_OFF
+	l.clip_text = true
+	l.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	return l
 
 
 # ---------- looks shared by the page and the popup ----------
