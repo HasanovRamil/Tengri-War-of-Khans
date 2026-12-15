@@ -471,7 +471,7 @@ export type GameEvent =
   | { kind: 'upgradeShip'; playerId: string; unitId: string; to: UnitType }
   | { kind: 'levelUp'; playerId: string; cityId: string; level: number }
   | { kind: 'commander'; playerId: string; unitId: string }
-  | { kind: 'kingDied'; playerId: string }
+  | { kind: 'kingDied'; playerId: string; /** who killed the ruler */ by?: string }
   | { kind: 'kingReturns'; playerId: string; cityId: string }
   | { kind: 'rebellion'; playerId: string; roundsLeft: number }
   | { kind: 'eliminated'; playerId: string; by?: string }

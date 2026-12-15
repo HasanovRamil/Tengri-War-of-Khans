@@ -41,6 +41,21 @@ const withBarracks = (s: GameState, city: City, level = 3) => {
   return city;
 };
 
+// --- a ruler's death says who killed him (2026-12-15: "Spartalılar Vikinqlər tərəfindən öldürüldü") ---
+{
+  const g = fresh();
+  const [a, b] = g.players;
+  setRelation(g, a.id, b.id, 'war');
+  for (const id of Object.keys(g.units)) delete g.units[id];
+  const c = freeLand(g, 6, 6);
+  for (const t of g.tiles) if (Math.max(Math.abs(t.x - c.x), Math.abs(t.y - c.y)) <= 2) { t.terrain = 'field'; t.cityId = undefined; t.building = undefined; t.owner = undefined; }
+  const king = spawnUnit(g, b, 'king', c.x + 1, c.y); king.fresh = false; king.hp = 1;
+  const hitter = spawnUnit(g, a, 'warrior', c.x, c.y); hitter.fresh = false;
+  const after = round(g, { [a.id]: [{ kind: 'attack', unitId: hitter.id, targetId: king.id }] });
+  const died = after.lastEvents.find((e) => e.kind === 'kingDied');
+  check(!!died && died.kind === 'kingDied' && died.playerId === b.id && died.by === a.id, `a fallen ruler's event names the killer (${JSON.stringify(died)})`);
+}
+
 // --- fallen rulers do not count as soldier kills ---
 {
   const g = fresh();
