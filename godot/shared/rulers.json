@@ -199,24 +199,24 @@
   },
   "avar": {
     "az": [
-      "Kandik",
-      "Bayan I",
-      "Bayan II"
+      "Xaqan Avraam",
+      "Bayan II",
+      "Bayan I"
     ],
     "en": [
-      "Kandik",
-      "Bayan I",
-      "Bayan II"
+      "Khagan Abraham",
+      "Bayan II",
+      "Bayan I"
     ],
     "ru": [
-      "Кандих",
-      "Баян I",
-      "Баян II"
+      "Каган Авраам",
+      "Баян II",
+      "Баян I"
     ],
     "tr": [
-      "Kandik",
-      "I. Bayan",
-      "II. Bayan"
+      "Avraam Kağan",
+      "II. Bayan",
+      "I. Bayan"
     ]
   },
   "persia": {
@@ -551,8 +551,8 @@
   },
   "afshar": {
     "az": [
-      "Şahrux şah",
       "Adil şah",
+      "Şahrux şah",
       "Nadir şah"
     ],
     "en": [
@@ -597,22 +597,22 @@
     "az": [
       "Yosef Xaqan",
       "Xaqan Bulan",
-      "Barjik Xaqan"
+      "Busir Xaqan"
     ],
     "en": [
       "Khagan Joseph",
       "Khagan Bulan",
-      "Barjik"
+      "Khagan Busir"
     ],
     "ru": [
       "Каган Иосиф",
       "Каган Булан",
-      "Барджиль"
+      "Каган Бусир"
     ],
     "tr": [
       "Yusuf Kağan",
       "Bulan Kağan",
-      "Barçik"
+      "Busir Kağan"
     ]
   },
   "uyghur": {
@@ -1213,22 +1213,22 @@
     "az": [
       "Skunxa",
       "Tomris",
-      "Alp Ər Tonqa"
+      "Madi"
     ],
     "en": [
       "Skunkha",
       "Tomyris",
-      "Alp Er Tunga"
+      "Madyes"
     ],
     "ru": [
       "Скунха",
       "Томирис",
-      "Алп Эр Тонга"
+      "Мадий"
     ],
     "tr": [
       "Skunha",
       "Tomris",
-      "Alp Er Tunga"
+      "Madyes"
     ]
   }
 }

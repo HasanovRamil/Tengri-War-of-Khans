@@ -223,8 +223,64 @@ function renameOwned(u: User) {
   u.owned = [...new Set(owned)];
 }
 
+// ---------- game index ----------
+// A small record of every game on disk (who sits where, status, result), kept in RAM and in games-index.json.
+// Lists, the profile and the admin panel read this instead of parsing every game file on each request.
+interface GameMeta {
+  id: string;
+  code: string;
+  hostId: string;
+  status: Game['status'];
+  createdAt: number;
+  endedAt?: number;
+  settings: Game['settings'];
+  seats: Seat[];
+  round?: number;
+  maxRounds?: number;
+  winner?: string | null;
+  winners?: string[];
+  /** mtime of the game file this record was taken from (missing = not written yet) */
+  mtime?: number;
+}
+const gameIndex = new Map<string, GameMeta>();
+const INDEX_FILE = path.join(DATA_DIR, 'games-index.json');
+let indexDirty = false;
+function indexGame(g: Game, mtime?: number) {
+  gameIndex.set(g.id, {
+    id: g.id, code: g.code, hostId: g.hostId, status: g.status, createdAt: g.createdAt, endedAt: g.endedAt,
+    settings: g.settings, seats: g.seats.map((x) => ({ ...x })),
+    round: g.state?.round, maxRounds: g.state?.maxRounds, winner: g.state?.winner, winners: g.state?.winners,
+    mtime,
+  });
+  indexDirty = true;
+}
+function removeGameFile(id: string) {
+  gameIndex.delete(id);
+  indexDirty = true;
+  try { fs.rmSync(path.join(DATA_DIR, 'games', `${id}.json`), { force: true }); } catch { /* already gone */ }
+}
+async function saveIndex() {
+  if (!indexDirty) return;
+  indexDirty = false;
+  await atomicWrite(INDEX_FILE, JSON.stringify([...gameIndex.values()]));
+}
+/** A finished game that is only on disk, as far as lists and the profile need it */
+function gameFromMeta(m: GameMeta): Game {
+  return {
+    id: m.id, code: m.code, hostId: m.hostId, status: m.status, createdAt: m.createdAt, endedAt: m.endedAt,
+    settings: m.settings, seats: m.seats, orders: {},
+    state: { round: m.round, maxRounds: m.maxRounds, winner: m.winner, winners: m.winners } as unknown as GameState,
+  };
+}
+
 function load() {
   let backfill = 0;
+  let skipped = 0;
+  const known = new Map<string, GameMeta>();
+  if (fs.existsSync(INDEX_FILE)) {
+    try { for (const m of JSON.parse(fs.readFileSync(INDEX_FILE, 'utf8')) as GameMeta[]) known.set(m.id, m); }
+    catch (e) { console.error('games-index.json unreadable, rebuilding', e); }
+  }
   if (fs.existsSync(USERS_FILE)) {
     for (const u of JSON.parse(fs.readFileSync(USERS_FILE, 'utf8')) as User[]) {
       renameOwned(u);
@@ -236,7 +292,14 @@ function load() {
   }
   for (const f of fs.readdirSync(path.join(DATA_DIR, 'games'))) {
     if (!f.endsWith('.json')) continue;
-    const g = JSON.parse(fs.readFileSync(path.join(DATA_DIR, 'games', f), 'utf8')) as Game;
+    const file = path.join(DATA_DIR, 'games', f);
+    const mtime = fs.statSync(file).mtimeMs;
+    // a finished game already indexed from this very file: nothing to load (its achievements were credited then)
+    const m = known.get(f.slice(0, -5));
+    if (m && m.status === 'over' && m.mtime === mtime) { gameIndex.set(m.id, m); skipped++; continue; }
+    let g: Game;
+    try { g = JSON.parse(fs.readFileSync(file, 'utf8')) as Game; }
+    catch (e) { console.error('load game failed', f, e); continue; }
     renameOldCivs(g);
     // older games: rivals with look-alike colours get clearly different ones, stranded ships go back to sea
     if (g.state) {
@@ -250,8 +313,10 @@ function load() {
     if (g.status !== 'over') games.set(g.id, g);
     // finished games from before achievements (or whose credit was not saved yet) count once
     else if (g.state) backfill += creditOnlineGame(g, false);
+    indexGame(g, mtime);
   }
-  console.log(`loaded ${users.size} users, ${games.size} games${backfill ? `, ${backfill} achievement credits from finished games` : ''}`);
+  void saveIndex();
+  console.log(`loaded ${users.size} users, ${games.size} games, ${gameIndex.size} indexed (${skipped} finished from the index)${backfill ? `, ${backfill} achievement credits from finished games` : ''}`);
   if (backfill) void saveUsers();
 }
 
@@ -291,6 +356,7 @@ async function flushUsers(): Promise<void> {
   else await usersSaveQueue;
 }
 setInterval(() => { if (usersDirty) void saveUsers(); }, 60_000);
+setInterval(() => { void saveIndex(); }, 30_000);
 
 const gameSaveTimers = new Map<string, NodeJS.Timeout>();
 const gameSaveQueues = new Map<string, Promise<void>>();
@@ -304,6 +370,7 @@ async function flushGame(g: Game): Promise<void> {
   const next = previous.catch(() => undefined).then(async () => {
     const { lastFrames: _lastFrames, memoryBefore: _memoryBefore, ...persisted } = g;
     await atomicWrite(file, JSON.stringify(persisted));
+    indexGame(g, fs.statSync(file).mtimeMs);
   });
   gameSaveQueues.set(g.id, next);
   try { await next; } finally {
@@ -316,6 +383,7 @@ function saveGame(g: Game, immediate = false): void {
   g.rev = (g.rev ?? 0) + 1;
   g.lastActivity = Date.now();
   if (g.status === 'over') g.endedAt ??= g.lastActivity;
+  indexGame(g);
   const old = gameSaveTimers.get(g.id);
   if (old) clearTimeout(old);
   if (immediate) {
@@ -331,6 +399,7 @@ async function flushAllSaves(): Promise<void> {
   const pending = new Map<string, Game>(games);
   for (const [id, g] of pendingGameObjects) pending.set(id, g);
   for (const g of pending.values()) await flushGame(g);
+  await saveIndex();
   await flushUsers();
 }
 
@@ -599,7 +668,7 @@ function dropStaleLobbies() {
   for (const g of [...games.values()]) {
     if (g.status !== 'lobby' || now - g.createdAt < LOBBY_MAX_MS) continue;
     games.delete(g.id);
-    fs.rmSync(path.join(DATA_DIR, 'games', `${g.id}.json`), { force: true });
+    removeGameFile(g.id);
     ping(g);
   }
 }
@@ -903,7 +972,7 @@ function deleteUser(u: User) {
       g.seats.splice(i, 1);
       if (!g.seats.length) {
         games.delete(g.id);
-        fs.rmSync(path.join(DATA_DIR, 'games', `${g.id}.json`), { force: true });
+        removeGameFile(g.id);
         continue;
       }
       if (g.hostId === u.id) g.hostId = g.seats[0].userId;
@@ -1500,7 +1569,7 @@ app.post('/api/games/:id/leave', auth, (req, res) => {
   g.seats.splice(i, 1);
   if (!g.seats.length) {
     games.delete(g.id);
-    try { fs.rmSync(path.join(DATA_DIR, 'games', `${g.id}.json`), { force: true }); } catch { /* already gone */ }
+    removeGameFile(g.id);
     return void res.json({ ok: true, closed: true });
   }
   if (g.hostId === u.id) g.hostId = g.seats[0].userId;
@@ -1783,20 +1852,22 @@ function adminAuth(req: Request, res: Response, next: NextFunction) {
 }
 
 const online = (id: string) => [...(sockets.get(id) ?? [])].some((w) => w.readyState === WebSocket.OPEN);
-const gamesOf = (id: string) => {
-  const found = new Map([...games.values()].filter((g) => g.seats.some((s) => s.userId === id)).map((g) => [g.id, g]));
-  for (const file of fs.readdirSync(path.join(DATA_DIR, 'games'))) {
-    if (!file.endsWith('.json')) continue;
-    const gameId = file.slice(0, -5);
-    if (found.has(gameId)) continue;
-    try {
-      const g = JSON.parse(fs.readFileSync(path.join(DATA_DIR, 'games', file), 'utf8')) as Game;
-      renameOldCivs(g);
-      if (g.seats.some((seat) => seat.userId === id)) found.set(g.id, g);
-    } catch { /* a partially removed file is ignored */ }
+/**
+ * A person's games, from the index: games in RAM as they are, unfinished ones loaded from disk (they are few and
+ * the callers change them), finished ones as their index record. No game file is parsed just to list games.
+ */
+const gamesOf = (id: string): Game[] => {
+  const out: Game[] = [];
+  for (const m of gameIndex.values()) {
+    if (!m.seats.some((s) => s.userId === id)) continue;
+    const g = games.get(m.id) ?? (m.status !== 'over' ? getGame(m.id) : undefined);
+    out.push(g ?? gameFromMeta(m));
   }
-  return [...found.values()];
+  for (const g of games.values()) if (!gameIndex.has(g.id) && g.seats.some((s) => s.userId === id)) out.push(g);
+  return out;
 };
+/** Only the index records (for counts): loads nothing */
+const metasOf = (id: string): GameMeta[] => [...gameIndex.values()].filter((m) => m.seats.some((s) => s.userId === id));
 
 // The admin panel opens both at the bare address (https://api.ocaq.net/ramilisaugur/) and at /admin
 app.get(['/', '/admin'], (_req, res) => {
@@ -1845,7 +1916,7 @@ app.get('/api/admin/users', adminAuth, (_req, res) => {
     [...users.values()]
       .sort((a, b) => b.createdAt - a.createdAt)
       .map((u) => {
-        const gs = gamesOf(u.id);
+        const gs = metasOf(u.id);
         return {
           id: u.id,
           name: u.name,
@@ -2050,7 +2121,7 @@ app.post('/api/admin/games/:id/delete', adminAuth, (req, res) => {
   const g = getGame(String(req.params.id));
   if (!g) return bad(res, 'Tapılmadı', 404);
   games.delete(g.id);
-  fs.rmSync(path.join(DATA_DIR, 'games', `${g.id}.json`), { force: true });
+  removeGameFile(g.id);
   ping(g);
   res.json({ ok: true });
 });
@@ -2065,6 +2136,7 @@ wss.on('connection', (ws, req) => {
   sockets.get(u.id)!.add(ws);
   // Reconnecting players automatically reclaim any empire currently controlled by the bot.
   for (const g of gamesOf(u.id)) {
+    if (g.status === 'over') continue;
     let changed = false;
     for (let i = 0; i < g.seats.length; i++) {
       const seat = g.seats[i];

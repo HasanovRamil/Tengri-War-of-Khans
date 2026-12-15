@@ -207,7 +207,17 @@ static func resolve_round(prev: Dictionary, orders: Dictionary, frames = null) -
 					var reach := Rules.reachable(s, u, leaving)
 					var requested_tile = Rules.tile_at(s, o.x, o.y)
 					var blocked_by_war_grace: bool = requested_tile != null and requested_tile.get("owner") != null and Diplomacy.in_war_grace(s, p.id, requested_tile.owner)
-					var dest = [o.x, o.y] if not blocked_by_war_grace and (reach.has("%d,%d" % [o.x, o.y]) or (phase_occupancy.has("%d,%d" % [o.x, o.y]) and Rules.idist(u.x, u.y, o.x, o.y) <= int(Rules.unit_stats(s, u).range))) else null
+					# An enemy now stands on the planned tile (trained there, or a ship built in the port): the move
+					# still goes if the tile would be in reach without it — the unit then marches up and strikes.
+					var foe_there = phase_occupancy.get("%d,%d" % [o.x, o.y])
+					var met_foe := false
+					if not blocked_by_war_grace and not reach.has("%d,%d" % [o.x, o.y]) and foe_there != null and foe_there.owner != p.id and Diplomacy.hostile(s, p.id, foe_there.owner):
+						var rest: Dictionary = s.units.duplicate()
+						rest.erase(foe_there.id)
+						var without: Dictionary = s.duplicate()
+						without.units = rest
+						met_foe = Rules.reachable(without, u, leaving).has("%d,%d" % [o.x, o.y])
+					var dest = [o.x, o.y] if not blocked_by_war_grace and (reach.has("%d,%d" % [o.x, o.y]) or met_foe or (phase_occupancy.has("%d,%d" % [o.x, o.y]) and Rules.idist(u.x, u.y, o.x, o.y) <= int(Rules.unit_stats(s, u).range))) else null
 					# No silent detour to another tile: the unit stays and the player is told why.
 					if dest == null:
 						if blocked_by_war_grace:
@@ -274,14 +284,44 @@ static func resolve_round(prev: Dictionary, orders: Dictionary, frames = null) -
 		var still_on := func(u: Dictionary, key: String) -> bool:
 			var now = s.units.get(u.id)
 			return now != null and "%d,%d" % [now.x, now.y] == key
+		# The reachable tile nearest the enemy, but never one another move of this round still heads for.
+		var beside_spot := func(key: String, intent: Dictionary, target: Dictionary):
+			var taken := {}
+			for other in movement_intents:
+				if other.unit.id != intent.unit.id and not resolved_ids.has(other.unit.id):
+					taken["%d,%d" % [other.to[0], other.to[1]]] = true
+			var best = null
+			var bd := 1 << 30
+			for k in Rules.reachable(s, intent.unit):
+				if k == key or taken.has(k):
+					continue
+				var xy := _xy(k)
+				var d := Rules.idist(xy[0], xy[1], target.x, target.y)
+				if d > 0 and d < bd:
+					bd = d
+					best = xy
+			return best
 		var resolve_single := func(key: String, intent: Dictionary) -> void:
 			resolved_ids[intent.unit.id] = true
 			var occ = phase_occupancy.get(key)
 			var occupant = occ if occ != null and occ.id != intent.unit.id and still_on.call(occ, key) else null
 			if occupant != null:
 				if not intent.has("ship") and Diplomacy.hostile(s, intent.p.id, occupant.owner):
-					intent.unit.moved = true
-					_do_attack(s, intent.p, intent.unit, occupant, ev, false)
+					# An enemy took the tile first (e.g. trained in its barracks): march up to it and strike.
+					# A blow that does not kill leaves the unit beside the enemy, not back where it set out.
+					var mu: Dictionary = intent.unit
+					if Rules.idist(mu.x, mu.y, occupant.x, occupant.y) > Rules.unit_stats(s, mu).range:
+						var spot = beside_spot.call(key, intent, occupant)
+						if spot == null:
+							_fail_unit(ev, intent.p, "Hədəfə çatmaq olmur", mu.id)
+							snap.call()
+							return
+						_move_unit(s, intent.p, mu, spot[0], spot[1], ev)
+						if Rules.idist(mu.x, mu.y, occupant.x, occupant.y) <= Rules.unit_stats(s, mu).range:
+							_do_attack(s, intent.p, mu, occupant, ev, false)
+					else:
+						mu.moved = true
+						_do_attack(s, intent.p, mu, occupant, ev, false)
 				elif occupant.owner != intent.p.id:
 					_fail_unit(ev, intent.p, "Sahildəki xana doludur" if intent.has("ship") else "Xana başqa vahid tərəfindən tutulub", intent.unit.id)
 				elif intent.has("ship"):

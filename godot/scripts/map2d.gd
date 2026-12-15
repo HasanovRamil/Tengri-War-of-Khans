@@ -258,11 +258,11 @@ func _draw() -> void:
 		for x in range(maxi(lo.x, diagonal - hi.y), mini(hi.x, diagonal - lo.y) + 1):
 			var y := diagonal - x
 			visible_indices.append(grid.index(Vector2i(x, y)))
-	for i in visible_indices:
-		_cell(tiles[i])
-	# Bridges are drawn after the ground so spans onto both banks remain visible.
+	# Bridges stay inside their own water tile, so each is drawn with its tile, back to front:
+	# whatever stands on a tile in front of it (trees, towns) is drawn over it, never under it.
 	for i in visible_indices:
 		var bt: Dictionary = tiles[i]
+		_cell(bt)
 		if bt.get("road", false) and bt.terrain == "water":
 			_bridge(Vector2i(int(bt.x), int(bt.y)))
 	for i in visible_indices:
@@ -315,31 +315,28 @@ func _bridge_dir(c: Vector2i) -> Vector2i:
 	return Vector2i(1, 0)
 
 
-## A wooden bridge over one tile of water: stone abutments on both banks, a gently arched plank deck
-## with a side beam, two piers in the water and railings with posts. It lies on the ground plane in the
-## direction it runs, so a diagonal bridge (corner to corner) looks as right as a straight one.
+## A wooden bridge over one tile of water. It stays inside its own water tile (it reaches the banks
+## exactly at the water's edge and never lies on a neighbour), so trees, towns and soldiers on the banks
+## are never drawn over. The deck is a parallelogram along the tile's own edges, symmetric about the
+## tile's centre: stone abutments at both ends, two piers, railings with posts on both sides.
 func _bridge(c: Vector2i) -> void:
 	var d := _bridge_dir(c)
 	var p := to_px(c)
 	var u := to_px(c + d) - p  # one step along the bridge, in board pixels
-	var e := Vector2i(-d.y, d.x) if d.x != d.y else Vector2i(1, -1)
-	var upright := absf(u.x) < 1.0  # a diagonal bridge that runs straight up the screen
-	var w := (to_px(c + e) - p).normalized() * (8.0 if upright else 6.5)  # half the deck width, across the bridge
+	var diagonal := d.x != 0 and d.y != 0
+	var e := Vector2i(-d.y, d.x) if not diagonal else (Vector2i(1, -1) if d == Vector2i(1, 1) else Vector2i(1, 1))
+	var across := to_px(c + e) - p  # one step across the bridge
+	# half the deck width, along the tile's edge (straight) or level (diagonal: corner to corner)
+	var w := across * (0.25 if not diagonal else 0.15)
 	if w.y < 0.0 or (is_zero_approx(w.y) and w.x < 0.0):
 		w = -w  # +w is the side nearer the viewer
-	# the deck reaches 0.64 onto each bank (0.5 = the water's edge), but stops at the shore where the
-	# bank is a city, so neither the deck nor the stone abutment climbs onto a castle/town tile
-	var city_neg: bool = cities.has("%d,%d" % [(c - d).x, (c - d).y])
-	var city_pos: bool = cities.has("%d,%d" % [(c + d).x, (c + d).y])
-	var rn := 0.46 if city_neg else 0.64  # reach toward -d
-	var rp := 0.46 if city_pos else 0.64  # reach toward +d
-	var reach_at := func(k: float) -> float: return rn if k < 0.0 else rp
-	var arch := 0.0 if upright else 6.0  # seen end-on, an arch would only stretch the deck
+	var reach := 0.5  # the water's edge
+	var arch := 4.0 if absf(u.x) > 1.0 else 0.0  # seen end-on, an arch would only stretch the deck
 	var n := 14
 	var mid: Array[Vector2] = []
 	for i in n + 1:
 		var k := -1.0 + 2.0 * i / n
-		mid.append(p + u * reach_at.call(k) * k + Vector2(0, -arch * (1.0 - k * k)))
+		mid.append(p + u * reach * k + Vector2(0, -arch * (1.0 - k * k)))
 	var wood_dark := Color("5c381a")
 	var wood := Color("9a6331")
 	var plank := Color("c8935a")
@@ -347,39 +344,32 @@ func _bridge(c: Vector2i) -> void:
 	var stone := Color("a39a8c")
 	var stone_dark := Color("6f675c")
 	# shadow on the water
-	var sh := PackedVector2Array()
-	var drop := Vector2(0, 4.0 + arch * 0.6)
+	var drop := Vector2(0, 5.0)
+	draw_colored_polygon(PackedVector2Array([p - u * 0.42 - w * 1.05 + drop, p + u * 0.42 - w * 1.05 + drop, p + u * 0.42 + w * 1.05 + drop, p - u * 0.42 + w * 1.05 + drop]), Color(0.05, 0.18, 0.32, 0.3))
+	# two piers standing in the water, the same distance from the centre
+	if true:
+		for k in ([-0.5, 0.5] if absf(u.x) > 1.0 else [0.0]):
+			var top: Vector2 = p + u * reach * k + Vector2(0, -arch * (1.0 - k * k) + 2.0)
+			for side in [-1.0, 1.0]:
+				var q: Vector2 = top + w * 0.7 * side
+				var foot := q + Vector2(0, 8.0)
+				draw_colored_polygon(PackedVector2Array([q + Vector2(-2.2, 0), q + Vector2(2.2, 0), foot + Vector2(2.2, 0), foot + Vector2(-2.2, 0)]), wood_dark)
+			_wave(top + Vector2(-7, 10), 14.0, -1.5, Color(1, 1, 1, 0.5), 1.2)
+	# stone abutments at both ends, inside the water tile, the same size
 	for sgn in [-1.0, 1.0]:
-		for k in [-0.46, 0.46]:
-			sh.append(p + u * k + w * 1.1 * sgn * (1.0 if k < 0 else 1.0) + drop)
-	sh = PackedVector2Array([sh[0], sh[1], sh[3], sh[2]])
-	draw_colored_polygon(sh, Color(0.05, 0.18, 0.32, 0.3))
-	# two piers standing in the water
-	for k in ([] if upright else [-0.28, 0.28]):
-		var top: Vector2 = p + u * reach_at.call(k) * k + Vector2(0, -arch * (1.0 - k * k) + 2.0)
-		var foot := Vector2(top.x, p.y + 9.0)
-		var pw := 3.2
-		draw_colored_polygon(PackedVector2Array([top + Vector2(-pw, 0), top + Vector2(pw, 0), foot + Vector2(pw, 0), foot + Vector2(-pw, 0)]), wood_dark)
-		draw_line(top + Vector2(-pw + 1.0, 1.0), foot + Vector2(-pw + 1.0, -1.0), wood, 1.2, true)
-		_wave(foot + Vector2(-6, 1), 12.0, -1.5, Color(1, 1, 1, 0.55), 1.2)
-	# stone abutments on both banks
-	for sgn in [-1.0, 1.0]:
-		if (sgn < 0.0 and city_neg) or (sgn > 0.0 and city_pos):
-			continue  # the city's own wall/gate stands on this bank; no separate stone abutment
-		var r: float = rn if sgn < 0.0 else rp
-		var a0: Vector2 = p + u * 0.47 * sgn
-		var a1: Vector2 = p + u * (r + 0.04) * sgn
-		var ww := w * 1.3
+		var a0: Vector2 = p + u * 0.4 * sgn
+		var a1: Vector2 = p + u * reach * sgn
+		var ww := w * 1.15
 		draw_colored_polygon(PackedVector2Array([a0 + ww, a1 + ww, a1 + ww + Vector2(0, 4), a0 + ww + Vector2(0, 4)]), stone_dark)
 		draw_colored_polygon(PackedVector2Array([a0 - ww, a1 - ww, a1 + ww, a0 + ww]), stone)
 		draw_line(a0 - ww, a0 + ww, stone_dark, 1.0, true)
 	# the side beam under the near edge of the deck
-	var side := PackedVector2Array()
+	var side_beam := PackedVector2Array()
 	for q in mid:
-		side.append(q + w)
+		side_beam.append(q + w)
 	for i in range(mid.size() - 1, -1, -1):
-		side.append(mid[i] + w + Vector2(0, 3.5))
-	draw_colored_polygon(side, wood_dark)
+		side_beam.append(mid[i] + w + Vector2(0, 3.5))
+	draw_colored_polygon(side_beam, wood_dark)
 	# the far railing (behind the deck)
 	_rail(mid, -w, wood_dark, wood)
 	# the deck and its planks
@@ -389,11 +379,11 @@ func _bridge(c: Vector2i) -> void:
 	for i in range(mid.size() - 1, -1, -1):
 		deck.append(mid[i] + w)
 	draw_colored_polygon(deck, wood)
-	var planks := 18
+	var planks := 16
 	for i in planks + 1:
 		var k := -1.0 + 2.0 * i / planks
-		var q: Vector2 = p + u * reach_at.call(k) * k + Vector2(0, -arch * (1.0 - k * k))
-		draw_line(q - w * 0.92, q + w * 0.92, plank_hi if i % 2 == 0 else plank, 2.0, true)
+		var q: Vector2 = p + u * reach * k + Vector2(0, -arch * (1.0 - k * k))
+		draw_line(q - w * 0.9, q + w * 0.9, plank_hi if i % 2 == 0 else plank, 2.0, true)
 	draw_polyline(_shift(mid, -w), wood_dark, 1.0, true)
 	draw_polyline(_shift(mid, w), wood_dark, 1.0, true)
 	# the near railing
@@ -409,7 +399,7 @@ func _shift(pts: Array[Vector2], by: Vector2) -> PackedVector2Array:
 
 ## Posts along one edge of the deck and a hand rail on top of them
 func _rail(mid: Array[Vector2], side: Vector2, dark: Color, light: Color) -> void:
-	var h := Vector2(0, -6.0) if absf(side.y) > 0.5 else Vector2(0, -3.0)
+	var h := Vector2(0, -6.0) if absf(side.y) > 0.5 else Vector2(0, -5.0)
 	var rail := PackedVector2Array()
 	for i in mid.size():
 		var q: Vector2 = mid[i] + side * 0.95

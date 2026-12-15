@@ -296,6 +296,30 @@ const withBarracks = (s: GameState, city: City, level = 3) => {
   const trainedId = trainedEvent && trainedEvent.kind === 'train' ? trainedEvent.unitId : '';
   check(!!trainedId && afterTrain.lastEvents.some(e => e.kind === 'attack' && (e.unitId === attacker.id || e.targetId === trainedId)), 'a freshly trained barracks unit can defend against a phase-2 attack');
 
+  // The barracks unit appears in phase 1; a raider sent from two tiles away marches up and strikes.
+  // If the blow does not kill, the raider stays beside the enemy instead of going back where it set out.
+  {
+    const s2 = fresh();
+    const [home, raider] = s2.players;
+    setRelation(s2, home.id, raider.id, 'war');
+    for (const id of Object.keys(s2.units)) delete s2.units[id];
+    const c2 = citiesOf(s2, home.id)[0];
+    const bar = s2.tiles.find(t => t.ownerCity === c2.id && !t.cityId && t.terrain !== 'water' && t.terrain !== 'ocean' && !t.building && t.x + 2 < s2.width)!;
+    bar.terrain = 'field'; bar.building = { type: 'barracks', growIn: 0, worked: false, level: 3 };
+    for (const dx of [1, 2]) { const t = tileAt(s2, bar.x + dx, bar.y)!; t.terrain = 'field'; t.cityId = undefined; t.building = undefined; t.road = false; }
+    const r = spawnUnit(s2, raider, 'rider', bar.x + 2, bar.y); r.fresh = false; r.moved = false;
+    home.resources = { food: 50, wood: 50, stone: 50, gold: 50 };
+    const out = round(s2, {
+      [home.id]: [{ kind: 'train', cityId: c2.id, unitType: 'warrior' }],
+      [raider.id]: [{ kind: 'move', unitId: r.id, x: bar.x, y: bar.y }],
+    });
+    const after = out.units[r.id];
+    const hit = out.lastEvents.find(e => e.kind === 'attack' && e.unitId === r.id);
+    const killed = !!hit && hit.kind === 'attack' && hit.killed;
+    check(!!hit && (!after || (after.x !== bar.x + 2 && (killed || Math.max(Math.abs(after.x - bar.x), Math.abs(after.y - bar.y)) === 1))),
+      `a move that meets a freshly trained enemy marches up, strikes and stays beside it (hit=${!!hit}, at=${after?.x},${after?.y}, bar=${bar.x},${bar.y})`);
+  }
+
   // A disembarking soldier and an enemy land unit contest the same initially empty shore tile.
   const landing = fresh();
   const [sailor, foe] = landing.players;
@@ -1959,7 +1983,7 @@ const withBarracks = (s: GameState, city: City, level = 3) => {
   check(after.players[0].resources.gold === gold && after.players[0].rebellion === 1, 'rebellion: no income comes in');
 }
 
-// --- an attack never walks a unit whose own move failed (players: "my ships were somewhere else after the round") ---
+// --- an enemy ship took the tile my ship sailed for: mine sails up beside it and strikes, it does not stay back (2026-12-15) ---
 for (const kingMoves of [false, true]) {
   const g = fresh();
   const [a, b] = g.players;
@@ -1975,8 +1999,10 @@ for (const kingMoves of [false, true]) {
   const theirs: Order[] = [{ kind: 'move', unitId: blocker.id, x: cx + 1, y: cy }];
   if (kingMoves) theirs.push({ kind: 'move', unitId: king.id, x: cx - 1, y: cy });
   const after = round(g, { [a.id]: [{ kind: 'move', unitId: boat.id, x: cx + 1, y: cy }, { kind: 'attack', unitId: boat.id, targetId: king.id, x: cx, y: cy }], [b.id]: theirs });
-  check(after.units[boat.id]?.x === cx + 3 && after.units[boat.id]?.y === cy, `a ship whose move was blocked stays put, the attack does not walk it elsewhere${kingMoves ? ' (target gone)' : ''}`);
-  check(after.lastEvents.some((e) => e.kind === 'fail' && e.playerId === a.id && e.unitId === boat.id), 'the player is told why the ship did not go');
+  const mine = after.units[boat.id];
+  const theirBoat = after.units[blocker.id];
+  check(!!mine && !(mine.x === cx + 3 && mine.y === cy) && (!theirBoat || Math.max(Math.abs(mine.x - theirBoat.x), Math.abs(mine.y - theirBoat.y)) === 1 || (mine.x === cx + 1 && mine.y === cy)), `a ship whose tile an enemy ship took sails up beside it${kingMoves ? ' (king gone)' : ''} (at ${mine?.x},${mine?.y})`);
+  check(after.lastEvents.some((e) => e.kind === 'attack' && e.unitId === boat.id && e.targetId === blocker.id), `and strikes the ship that took the tile${kingMoves ? ' (king gone)' : ''}`);
 }
 
 // --- Bazar pays its +1 gold only in a city that has built a market ---
