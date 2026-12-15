@@ -474,7 +474,8 @@ static func _unit(g, box: VBoxContainer, u: Dictionary) -> void:
 	if city != null and city.get("owner") != g.ME and not Rules.is_naval(u.type) and Diplomacy.hostile(s, g.ME, city.get("owner")) and not (narrow and city.get("owner") == null):
 		var stayed: bool = u.startX == u.x and u.startY == u.y and not u.fresh
 		if stayed and not u.attacked:
-			flow.add_child(_action_btn("castle", I18n.t("Tut"), {}, func(): g.order({"kind": "capture", "unitId": u.id}), "main"))
+			var take := I18n.t("Kəndi tut") if city.get("owner") == null else I18n.t("Şəhəri tut")
+			flow.add_child(_action_btn("castle", take, {}, func(): g.order({"kind": "capture", "unitId": u.id}), "main"))
 		else:
 			box.add_child(UiKit.label(I18n.t("Kəndi tutmaq üçün bir tur orada qalmaq lazımdır"), 17, UiKit.GOLD))
 	for target in Rules.raid_targets(s, u, u.x, u.y):
