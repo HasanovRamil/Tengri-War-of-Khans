@@ -127,13 +127,13 @@ try {
       const b = Buffer.from(JSON.stringify(o)).toString('base64url');
       return `${h}.${b}.${crypto.createHmac('sha256', 'itch-test-secret').update(`${h}.${b}`).digest('base64url')}`;
     };
-    const link = await call('POST', '/api/store/itch-url', b.token, { productId: 'king_byzantium_1' });
+    const link = await call('POST', '/api/store/itch-url', b.token, { productId: 'king_rome_1' });
     const meta = decodeURIComponent(new URL(link.url).searchParams.get('metadata')!);
-    if (!link.url.includes('external_product_id=king_byzantium_1')) throw new Error('itch link without product');
+    if (!link.url.includes('external_product_id=king_rome_1')) throw new Error('itch link without product');
     const metaPayload = JSON.parse(Buffer.from(meta.split('.')[1], 'base64url').toString());
-    const jwt = sign({ purchase_id: 77, external_id: 'king_byzantium_1', metadata: metaPayload, exp: Math.floor(Date.now() / 1000) + 600 });
+    const jwt = sign({ purchase_id: 77, external_id: 'king_rome_1', metadata: metaPayload, exp: Math.floor(Date.now() / 1000) + 600 });
     const r1 = await fetch(base + '/api/store/itch-redeem?jwt=' + encodeURIComponent(jwt));
-    if (!r1.ok || !(await call('GET', '/api/me', b.token)).owned.includes('byzantium:1')) throw new Error('itch purchase not granted');
+    if (!r1.ok || !(await call('GET', '/api/me', b.token)).owned.includes('rome:1')) throw new Error('itch purchase not granted');
     const r2 = await (await fetch(base + '/api/store/itch-redeem?jwt=' + encodeURIComponent(jwt))).text();
     if (!r2.includes('Artıq alınıb')) throw new Error('itch purchase claimed twice');
     const forged = jwt.slice(0, -4) + 'AAAA';
@@ -149,15 +149,15 @@ try {
       const m = await (await fetch(base + '/api/store/market', { headers: { 'cf-ipcountry': c } })).json();
       if (m.market !== want) throw new Error(`itch market for ${c}: ${m.market}, want ${want}`);
     }
-    const us = await (await fetch(base + '/api/store/itch-url', { method: 'POST', headers: { 'content-type': 'application/json', authorization: `Bearer ${b.token}`, 'cf-ipcountry': 'US' }, body: JSON.stringify({ productId: 'king_byzantium_2' }) })).json();
-    if (!us.url.includes('external_product_id=king_byzantium_2_high')) throw new Error('itch link not for the high market');
+    const us = await (await fetch(base + '/api/store/itch-url', { method: 'POST', headers: { 'content-type': 'application/json', authorization: `Bearer ${b.token}`, 'cf-ipcountry': 'US' }, body: JSON.stringify({ productId: 'king_rome_2' }) })).json();
+    if (!us.url.includes('external_product_id=king_rome_2_high')) throw new Error('itch link not for the high market');
     const usMeta = JSON.parse(Buffer.from(decodeURIComponent(new URL(us.url).searchParams.get('metadata')!).split('.')[1], 'base64url').toString());
-    const cheap = sign({ purchase_id: 78, external_id: 'king_byzantium_2', metadata: usMeta, exp: Math.floor(Date.now() / 1000) + 600 });
+    const cheap = sign({ purchase_id: 78, external_id: 'king_rome_2', metadata: usMeta, exp: Math.floor(Date.now() / 1000) + 600 });
     if ((await fetch(base + '/api/store/itch-redeem?jwt=' + encodeURIComponent(cheap))).status !== 400) throw new Error('cheaper itch sub-product accepted');
-    if ((await call('GET', '/api/me', b.token)).owned.includes('byzantium:2')) throw new Error('cheaper itch sub-product granted');
-    const fair = sign({ purchase_id: 79, external_id: 'king_byzantium_2_high', metadata: usMeta, exp: Math.floor(Date.now() / 1000) + 600 });
+    if ((await call('GET', '/api/me', b.token)).owned.includes('rome:2')) throw new Error('cheaper itch sub-product granted');
+    const fair = sign({ purchase_id: 79, external_id: 'king_rome_2_high', metadata: usMeta, exp: Math.floor(Date.now() / 1000) + 600 });
     const r3 = await fetch(base + '/api/store/itch-redeem?jwt=' + encodeURIComponent(fair));
-    if (!r3.ok || !(await call('GET', '/api/me', b.token)).owned.includes('byzantium:2')) throw new Error('itch high-market purchase not granted');
+    if (!r3.ok || !(await call('GET', '/api/me', b.token)).owned.includes('rome:2')) throw new Error('itch high-market purchase not granted');
     console.log('ok: itch.io country prices, cheaper sub-product rejected');
   }
   const meB = await call('GET', '/api/me', b.token);

@@ -1,13 +1,9 @@
 product_id,title_az,title_en,levels,price_usd_world,price_usd_az,price_usd_high
-king_europeanhuns_1,"Hunlar: Uldin","Huns: Uldin",1,1.00,0.50,1.50
 king_europeanhuns_2,"Hunlar: Rua","Huns: Rua",2,1.50,0.75,2.25
 king_europeanhuns_3,"Hunlar: Atilla","Huns: Attila",3,2.00,1.00,3.00
-pack_europeanhuns_all,"Hunlar: bütün hökmdarlar","Huns: all rulers",1+2+3,3.38,1.69,5.06
 pack_europeanhuns_23,"Hunlar: 2-ci və 3-cü hökmdar","Huns: rulers 2 and 3",2+3,2.63,1.31,3.94
-king_greathuns_1,"Böyük Hun: Teoman","Xiongnu: Touman",1,1.00,0.50,1.50
 king_greathuns_2,"Böyük Hun: Kiyuk (Laoşan)","Xiongnu: Jizhu",2,1.50,0.75,2.25
 king_greathuns_3,"Böyük Hun: Mete Xan","Xiongnu: Modu Chanyu",3,2.00,1.00,3.00
-pack_greathuns_all,"Böyük Hun: bütün hökmdarlar","Xiongnu: all rulers",1+2+3,3.38,1.69,5.06
 pack_greathuns_23,"Böyük Hun: 2-ci və 3-cü hökmdar","Xiongnu: rulers 2 and 3",2+3,2.63,1.31,3.94
 king_ottoman_1,"Osmanlı: Yavuz Sultan Səlim","Ottomans: Selim the Grim",1,1.00,0.50,1.50
 king_ottoman_2,"Osmanlı: Fatih Sultan Mehmed","Ottomans: Mehmed the Conqueror",2,1.50,0.75,2.25
@@ -19,10 +15,8 @@ king_safavid_2,"Səfəvi: Şah İsmayıl","Safavids: Shah Ismail",2,1.50,0.75,2.
 king_safavid_3,"Səfəvi: Şah Abbas","Safavids: Shah Abbas",3,2.00,1.00,3.00
 pack_safavid_all,"Səfəvi: bütün hökmdarlar","Safavids: all rulers",1+2+3,3.38,1.69,5.06
 pack_safavid_23,"Səfəvi: 2-ci və 3-cü hökmdar","Safavids: rulers 2 and 3",2+3,2.63,1.31,3.94
-king_gokturk_1,"Göytürk: Bumın Xaqan","Göktürks: Bumin Qaghan",1,1.00,0.50,1.50
 king_gokturk_2,"Göytürk: Bilgə Xaqan","Göktürks: Bilge Qaghan",2,1.50,0.75,2.25
 king_gokturk_3,"Göytürk: Mugan Xaqan","Göktürks: Muqan Qaghan",3,2.00,1.00,3.00
-pack_gokturk_all,"Göytürk: bütün hökmdarlar","Göktürks: all rulers",1+2+3,3.38,1.69,5.06
 pack_gokturk_23,"Göytürk: 2-ci və 3-cü hökmdar","Göktürks: rulers 2 and 3",2+3,2.63,1.31,3.94
 king_seljuk_1,"Səlcuqlu: Toğrul bəy","Seljuks: Tughril Beg",1,1.00,0.50,1.50
 king_seljuk_2,"Səlcuqlu: Alp Arslan","Seljuks: Alp Arslan",2,1.50,0.75,2.25
@@ -34,10 +28,8 @@ king_timurid_2,"Teymuri: Şahrux","Timurids: Shah Rukh",2,1.50,0.75,2.25
 king_timurid_3,"Teymuri: Əmir Teymur","Timurids: Timur",3,2.00,1.00,3.00
 pack_timurid_all,"Teymuri: bütün hökmdarlar","Timurids: all rulers",1+2+3,3.38,1.69,5.06
 pack_timurid_23,"Teymuri: 2-ci və 3-cü hökmdar","Timurids: rulers 2 and 3",2+3,2.63,1.31,3.94
-king_goldenhorde_1,"Qızıl Orda: Toxtamış","Golden Horde: Tokhtamysh",1,1.00,0.50,1.50
 king_goldenhorde_2,"Qızıl Orda: Özbək xan","Golden Horde: Uzbeg Khan",2,1.50,0.75,2.25
 king_goldenhorde_3,"Qızıl Orda: Batu xan","Golden Horde: Batu Khan",3,2.00,1.00,3.00
-pack_goldenhorde_all,"Qızıl Orda: bütün hökmdarlar","Golden Horde: all rulers",1+2+3,3.38,1.69,5.06
 pack_goldenhorde_23,"Qızıl Orda: 2-ci və 3-cü hökmdar","Golden Horde: rulers 2 and 3",2+3,2.63,1.31,3.94
 king_bulgar_1,"Bulqarlar: Asparux","Bulgars: Asparukh",1,1.00,0.50,1.50
 king_bulgar_2,"Bulqarlar: Tervel","Bulgars: Tervel",2,1.50,0.75,2.25
@@ -74,10 +66,8 @@ king_france_2,"Fransa: Şarlman","France: Charlemagne",2,1.50,0.75,2.25
 king_france_3,"Fransa: Napoleon","France: Napoleon",3,2.00,1.00,3.00
 pack_france_all,"Fransa: bütün hökmdarlar","France: all rulers",1+2+3,3.38,1.69,5.06
 pack_france_23,"Fransa: 2-ci və 3-cü hökmdar","France: rulers 2 and 3",2+3,2.63,1.31,3.94
-king_mughal_1,"Baburlular: Babur","Mughals: Babur",1,1.00,0.50,1.50
 king_mughal_2,"Baburlular: Övrəngzib","Mughals: Aurangzeb",2,1.50,0.75,2.25
 king_mughal_3,"Baburlular: Əkbər","Mughals: Akbar",3,2.00,1.00,3.00
-pack_mughal_all,"Baburlular: bütün hökmdarlar","Mughals: all rulers",1+2+3,3.38,1.69,5.06
 pack_mughal_23,"Baburlular: 2-ci və 3-cü hökmdar","Mughals: rulers 2 and 3",2+3,2.63,1.31,3.94
 king_maratha_1,"Maratha: Sambhaji","Maratha: Sambhaji",1,1.00,0.50,1.50
 king_maratha_2,"Maratha: Şivaji","Maratha: Shivaji",2,1.50,0.75,2.25
@@ -144,18 +134,14 @@ pack_uyghur_23,"Uyğurlar: 2-ci və 3-cü hökmdar","Uyghurs: rulers 2 and 3",2+
 king_karakhanid_2,"Qaraxanilər: Tamğac Buğra xan","Karakhanids: Tamghach Bughra Khan",2,1.50,0.75,2.25
 king_karakhanid_3,"Qaraxanilər: Yusif Qədir xan","Karakhanids: Yusuf Qadir Khan",3,2.00,1.00,3.00
 pack_karakhanid_23,"Qaraxanilər: 2-ci və 3-cü hökmdar","Karakhanids: rulers 2 and 3",2+3,2.63,1.31,3.94
-king_khwarazm_1,"Xarəzmşahlar: Atsız","Khwarazmians: Atsiz",1,1.00,0.50,1.50
 king_khwarazm_2,"Xarəzmşahlar: Cəlaləddin Məngüberdi","Khwarazmians: Jalal ad-Din Mingburnu",2,1.50,0.75,2.25
 king_khwarazm_3,"Xarəzmşahlar: Əlaəddin Təkiş","Khwarazmians: Ala ad-Din Tekish",3,2.00,1.00,3.00
-pack_khwarazm_all,"Xarəzmşahlar: bütün hökmdarlar","Khwarazmians: all rulers",1+2+3,3.38,1.69,5.06
 pack_khwarazm_23,"Xarəzmşahlar: 2-ci və 3-cü hökmdar","Khwarazmians: rulers 2 and 3",2+3,2.63,1.31,3.94
 king_mamluk_2,"Məmlüklər: Qalavun","Mamluks: Qalawun",2,1.50,0.75,2.25
 king_mamluk_3,"Məmlüklər: Sultan Baybars","Mamluks: Baibars",3,2.00,1.00,3.00
 pack_mamluk_23,"Məmlüklər: 2-ci və 3-cü hökmdar","Mamluks: rulers 2 and 3",2+3,2.63,1.31,3.94
-king_hephthalite_1,"Ağ Hunlar: Mihirakula","White Huns: Mihirakula",1,1.00,0.50,1.50
 king_hephthalite_2,"Ağ Hunlar: Toramana","White Huns: Toramana",2,1.50,0.75,2.25
 king_hephthalite_3,"Ağ Hunlar: Axşunvar","White Huns: Akhshunwar",3,2.00,1.00,3.00
-pack_hephthalite_all,"Ağ Hunlar: bütün hökmdarlar","White Huns: all rulers",1+2+3,3.38,1.69,5.06
 pack_hephthalite_23,"Ağ Hunlar: 2-ci və 3-cü hökmdar","White Huns: rulers 2 and 3",2+3,2.63,1.31,3.94
 king_eldiguzid_2,"Eldənizlər: Şəmsəddin Eldəniz","Eldiguzids: Shams al-Din Eldiguz",2,1.50,0.75,2.25
 king_eldiguzid_3,"Eldənizlər: Məhəmməd Cahan Pəhləvan","Eldiguzids: Muhammad Jahan Pahlavan",3,2.00,1.00,3.00
@@ -165,33 +151,25 @@ king_egypt_2,"Misir: II Ramses","Egypt: Ramesses II",2,1.50,0.75,2.25
 king_egypt_3,"Misir: III Tutmos","Egypt: Thutmose III",3,2.00,1.00,3.00
 pack_egypt_all,"Misir: bütün hökmdarlar","Egypt: all rulers",1+2+3,3.38,1.69,5.06
 pack_egypt_23,"Misir: 2-ci və 3-cü hökmdar","Egypt: rulers 2 and 3",2+3,2.63,1.31,3.94
-king_poland_1,"Lehistan: I Boleslav","Poland: Bolesław I",1,1.00,0.50,1.50
 king_poland_2,"Lehistan: III Yan Sobieski","Poland: John III Sobieski",2,1.50,0.75,2.25
 king_poland_3,"Lehistan: II Vladislav Yagello","Poland: Władysław II Jagiełło",3,2.00,1.00,3.00
-pack_poland_all,"Lehistan: bütün hökmdarlar","Poland: all rulers",1+2+3,3.38,1.69,5.06
 pack_poland_23,"Lehistan: 2-ci və 3-cü hökmdar","Poland: rulers 2 and 3",2+3,2.63,1.31,3.94
 king_lithuania_1,"Litva: Mindauqas","Lithuania: Mindaugas",1,1.00,0.50,1.50
 king_lithuania_2,"Litva: Gediminas","Lithuania: Gediminas",2,1.50,0.75,2.25
 king_lithuania_3,"Litva: Vitovt","Lithuania: Vytautas",3,2.00,1.00,3.00
 pack_lithuania_all,"Litva: bütün hökmdarlar","Lithuania: all rulers",1+2+3,3.38,1.69,5.06
 pack_lithuania_23,"Litva: 2-ci və 3-cü hökmdar","Lithuania: rulers 2 and 3",2+3,2.63,1.31,3.94
-king_hungary_1,"Macarıstan: I İştvan","Hungary: Stephen I",1,1.00,0.50,1.50
 king_hungary_2,"Macarıstan: Böyük Layoş","Hungary: Louis the Great",2,1.50,0.75,2.25
 king_hungary_3,"Macarıstan: Matyaş Korvin","Hungary: Matthias Corvinus",3,2.00,1.00,3.00
-pack_hungary_all,"Macarıstan: bütün hökmdarlar","Hungary: all rulers",1+2+3,3.38,1.69,5.06
 pack_hungary_23,"Macarıstan: 2-ci və 3-cü hökmdar","Hungary: rulers 2 and 3",2+3,2.63,1.31,3.94
 king_ayyubid_2,"Əyyubilər: əl-Adil","Ayyubids: al-Adil",2,1.50,0.75,2.25
 king_ayyubid_3,"Əyyubilər: Səlahəddin","Ayyubids: Saladin",3,2.00,1.00,3.00
 pack_ayyubid_23,"Əyyubilər: 2-ci və 3-cü hökmdar","Ayyubids: rulers 2 and 3",2+3,2.63,1.31,3.94
-king_byzantium_1,"Bizans: I Herakli","Byzantium: Heraclius",1,1.00,0.50,1.50
 king_byzantium_2,"Bizans: II Vasili","Byzantium: Basil II",2,1.50,0.75,2.25
 king_byzantium_3,"Bizans: I Yustinian","Byzantium: Justinian I",3,2.00,1.00,3.00
-pack_byzantium_all,"Bizans: bütün hökmdarlar","Byzantium: all rulers",1+2+3,3.38,1.69,5.06
 pack_byzantium_23,"Bizans: 2-ci və 3-cü hökmdar","Byzantium: rulers 2 and 3",2+3,2.63,1.31,3.94
-king_sassanid_1,"Sasanilər: I Ərdəşir","Sasanians: Ardashir I",1,1.00,0.50,1.50
 king_sassanid_2,"Sasanilər: I Şapur","Sasanians: Shapur I",2,1.50,0.75,2.25
 king_sassanid_3,"Sasanilər: I Xosrov Ənuşirəvan","Sasanians: Khosrow I Anushirvan",3,2.00,1.00,3.00
-pack_sassanid_all,"Sasanilər: bütün hökmdarlar","Sasanians: all rulers",1+2+3,3.38,1.69,5.06
 pack_sassanid_23,"Sasanilər: 2-ci və 3-cü hökmdar","Sasanians: rulers 2 and 3",2+3,2.63,1.31,3.94
 king_babylon_2,"Babil: Hammurapi","Babylon: Hammurabi",2,1.50,0.75,2.25
 king_babylon_3,"Babil: II Navuxodonosor","Babylon: Nebuchadnezzar II",3,2.00,1.00,3.00
@@ -199,10 +177,8 @@ pack_babylon_23,"Babil: 2-ci və 3-cü hökmdar","Babylon: rulers 2 and 3",2+3,2
 king_assyria_2,"Assuriya: III Tiqlatpalasar","Assyria: Tiglath-Pileser III",2,1.50,0.75,2.25
 king_assyria_3,"Assuriya: Aşşurbanipal","Assyria: Ashurbanipal",3,2.00,1.00,3.00
 pack_assyria_23,"Assuriya: 2-ci və 3-cü hökmdar","Assyria: rulers 2 and 3",2+3,2.63,1.31,3.94
-king_hittite_1,"Hititlər: I Murşili","Hittites: Mursili I",1,1.00,0.50,1.50
 king_hittite_2,"Hititlər: II Muvatalli","Hittites: Muwatalli II",2,1.50,0.75,2.25
 king_hittite_3,"Hititlər: I Şuppiluliuma","Hittites: Suppiluliuma I",3,2.00,1.00,3.00
-pack_hittite_all,"Hititlər: bütün hökmdarlar","Hittites: all rulers",1+2+3,3.38,1.69,5.06
 pack_hittite_23,"Hititlər: 2-ci və 3-cü hökmdar","Hittites: rulers 2 and 3",2+3,2.63,1.31,3.94
 king_austria_1,"Avstriya: I Maksimilian","Austria: Maximilian I",1,1.00,0.50,1.50
 king_austria_2,"Avstriya: I Leopold","Austria: Leopold I",2,1.50,0.75,2.25
@@ -214,10 +190,8 @@ king_sweden_2,"İsveç: X Karl Qustav","Sweden: Charles X Gustav",2,1.50,0.75,2.
 king_sweden_3,"İsveç: Qustav Adolf","Sweden: Gustavus Adolphus",3,2.00,1.00,3.00
 pack_sweden_all,"İsveç: bütün hökmdarlar","Sweden: all rulers",1+2+3,3.38,1.69,5.06
 pack_sweden_23,"İsveç: 2-ci və 3-cü hökmdar","Sweden: rulers 2 and 3",2+3,2.63,1.31,3.94
-king_portugal_1,"Portuqaliya: I Afonso","Portugal: Afonso I",1,1.00,0.50,1.50
 king_portugal_2,"Portuqaliya: II Juan","Portugal: John II",2,1.50,0.75,2.25
 king_portugal_3,"Portuqaliya: I Manuel","Portugal: Manuel I",3,2.00,1.00,3.00
-pack_portugal_all,"Portuqaliya: bütün hökmdarlar","Portugal: all rulers",1+2+3,3.38,1.69,5.06
 pack_portugal_23,"Portuqaliya: 2-ci və 3-cü hökmdar","Portugal: rulers 2 and 3",2+3,2.63,1.31,3.94
 king_netherlands_1,"Hollandiya: Susqun Vilhelm","Netherlands: William the Silent",1,1.00,0.50,1.50
 king_netherlands_2,"Hollandiya: Oranjlı Moris","Netherlands: Maurice of Orange",2,1.50,0.75,2.25
@@ -241,10 +215,8 @@ pack_inca_23,"İnka: 2-ci və 3-cü hökmdar","Inca: rulers 2 and 3",2+3,2.63,1.
 king_aztec_2,"Astek: I Montesuma","Aztecs: Moctezuma I",2,1.50,0.75,2.25
 king_aztec_3,"Astek: Ahuitsotl","Aztecs: Ahuitzotl",3,2.00,1.00,3.00
 pack_aztec_23,"Astek: 2-ci və 3-cü hökmdar","Aztecs: rulers 2 and 3",2+3,2.63,1.31,3.94
-king_sparta_1,"Sparta: I Kleomen","Sparta: Cleomenes I",1,1.00,0.50,1.50
 king_sparta_2,"Sparta: I Leonid","Sparta: Leonidas I",2,1.50,0.75,2.25
 king_sparta_3,"Sparta: II Agesilay","Sparta: Agesilaus II",3,2.00,1.00,3.00
-pack_sparta_all,"Sparta: bütün hökmdarlar","Sparta: all rulers",1+2+3,3.38,1.69,5.06
 pack_sparta_23,"Sparta: 2-ci və 3-cü hökmdar","Sparta: rulers 2 and 3",2+3,2.63,1.31,3.94
 king_vikings_1,"Vikinqlər: Sümüksüz İvar","Vikings: Ivar the Boneless",1,1.00,0.50,1.50
 king_vikings_2,"Vikinqlər: Harald Hardrada","Vikings: Harald Hardrada",2,1.50,0.75,2.25
