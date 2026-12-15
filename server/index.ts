@@ -2140,16 +2140,20 @@ app.post('/api/admin/users/:id/logout', adminAuth, (req, res) => {
   res.json({ ok: true });
 });
 
+// every game on disk (from the index), not only the ones in RAM: finished and idle games leave RAM
 app.get('/api/admin/games', adminAuth, (_req, res) => {
+  const all = new Map<string, Game>();
+  for (const m of gameIndex.values()) all.set(m.id, gameFromMeta(m));
+  for (const g of games.values()) all.set(g.id, g);
   res.json(
-    [...games.values()]
+    [...all.values()]
       .sort((a, b) => b.createdAt - a.createdAt)
       .map((g) => ({
         ...summary(g),
         createdAt: g.createdAt,
         host: users.get(g.hostId)?.name ?? '?',
-        waitingFor: g.state && g.status === 'playing' ? waitingFor(g).map((id) => g.state!.players.find((p) => p.id === id)?.name ?? id) : [],
-        players: g.state?.players.length ?? g.seats.length,
+        waitingFor: g.state && g.status === 'playing' && games.has(g.id) ? waitingFor(g).map((id) => g.state!.players.find((p) => p.id === id)?.name ?? id) : [],
+        players: g.state?.players?.length ?? g.seats.length,
       })),
   );
 });
