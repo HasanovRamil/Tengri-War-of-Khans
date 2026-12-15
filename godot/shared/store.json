@@ -14,7 +14,21 @@
     "mali",
     "babylon",
     "assyria",
-    "ayyubid"
+    "ayyubid",
+    "bulgar",
+    "europeanHuns",
+    "avar",
+    "hephthalite",
+    "khwarazm",
+    "goldenHorde",
+    "mughal",
+    "hittite",
+    "sparta",
+    "sassanid",
+    "byzantium",
+    "hungary",
+    "poland",
+    "portugal"
   ],
   "_saleHold": "Satışı müvəqqəti dayandırılan dövlətlər: alanlarda qalır, başqaları ala bilmir. Açmaq üçün siyahını boşalt və serveri deploy et (yeni tətbiq siyahını serverdən götürür).",
   "saleHold": [
