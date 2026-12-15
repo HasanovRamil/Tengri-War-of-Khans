@@ -84,7 +84,8 @@ export function buildingCost(p: Player, type: BuildingType): Partial<Resources> 
 
 /** Ordugah: soldiers cost 1 food less */
 export function unitCost(p: Player, type: UnitType): Partial<Resources> {
-  let c = UNIT_COST[type];
+  // a state whose own soldier is stronger (or weaker) pays its own price for it (civs.json unitCost, scripts/unit-pricing.py)
+  let c = ((CIVS[p.civId] as any)?.unitCost?.[type] as Partial<Resources> | undefined) ?? UNIT_COST[type];
   // doctrines: unit costs
   const civ = p.civId;
   if (FOOT.includes(type) && civ === 'greatHuns') c = { ...c, food: (c.food ?? 0) + 1 };

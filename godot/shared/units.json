@@ -1313,16 +1313,16 @@
     },
     "qizilbash": {
       "food": 3,
-      "gold": 3
+      "gold": 4
     },
     "boru": {
-      "food": 3,
+      "food": 4,
       "stone": 1,
-      "gold": 3
+      "gold": 4
     },
     "ghulam": {
-      "food": 3,
-      "gold": 3
+      "food": 4,
+      "gold": 5
     },
     "elephant": {
       "food": 4,
@@ -1330,11 +1330,10 @@
     },
     "kipchak": {
       "food": 3,
-      "gold": 2
+      "gold": 3
     },
     "legionary": {
-      "food": 3,
-      "gold": 2
+      "food": 3
     },
     "guard": {
       "food": 3,
@@ -1349,8 +1348,8 @@
       "gold": 2
     },
     "sakaArcher": {
-      "food": 3,
-      "gold": 2
+      "food": 4,
+      "gold": 4
     },
     "cossack": {
       "food": 3,
@@ -1358,7 +1357,7 @@
     },
     "conquistador": {
       "food": 3,
-      "gold": 3
+      "gold": 4
     },
     "lancer": {
       "food": 3,
@@ -1367,11 +1366,11 @@
     },
     "grenadier": {
       "food": 3,
-      "gold": 3
+      "gold": 1
     },
     "bargir": {
       "food": 2,
-      "gold": 1
+      "gold": 2
     },
     "longbowman": {
       "food": 2,
@@ -1381,15 +1380,14 @@
     "chukonu": {
       "food": 2,
       "wood": 2,
-      "gold": 1
+      "gold": 2
     },
     "keshik": {
-      "food": 3,
-      "gold": 3
+      "food": 4,
+      "gold": 4
     },
     "samurai": {
-      "food": 3,
-      "gold": 3
+      "food": 3
     },
     "king": {},
     "commander": {},
@@ -1398,33 +1396,32 @@
     },
     "spartan": {
       "food": 3,
-      "gold": 2
+      "gold": 1
     },
     "berserker": {
-      "food": 3,
-      "gold": 2
+      "food": 3
     },
     "zamburak": {
       "food": 3,
       "wood": 1,
-      "gold": 2
+      "gold": 3
     },
     "deli": {
       "food": 3,
-      "gold": 2
+      "gold": 3
     },
     "sipahi": {
-      "food": 3,
-      "gold": 3
+      "food": 4,
+      "gold": 5
     },
     "turkmenRaider": {
       "food": 3,
       "gold": 2
     },
     "malazgirdArcher": {
-      "food": 3,
+      "food": 5,
       "wood": 1,
-      "gold": 2
+      "gold": 5
     },
     "tufangchi": {
       "food": 2,
@@ -1432,17 +1429,17 @@
       "gold": 2
     },
     "qorchu": {
-      "food": 3,
-      "gold": 3
+      "food": 4,
+      "gold": 5
     },
     "tarkhanArcher": {
-      "food": 3,
+      "food": 4,
       "wood": 1,
-      "gold": 2
+      "gold": 3
     },
     "ironFoot": {
       "food": 2,
-      "gold": 2
+      "gold": 1
     },
     "whistlingArcher": {
       "food": 3,
@@ -1450,49 +1447,48 @@
       "gold": 2
     },
     "chanyuGuard": {
-      "food": 3,
-      "gold": 2
+      "food": 4,
+      "gold": 3
     },
     "hunArmored": {
-      "food": 3,
-      "gold": 3
+      "food": 4,
+      "gold": 5
     },
     "lassoRider": {
       "food": 3,
-      "gold": 2
+      "gold": 1
     },
     "germanAlly": {
       "food": 2,
-      "gold": 2
+      "gold": 1
     },
     "logadGuard": {
-      "food": 3,
-      "gold": 3
+      "food": 4,
+      "gold": 5
     },
     "fireCamel": {
-      "food": 3,
-      "gold": 2
+      "food": 3
     },
     "tavachi": {
-      "food": 3,
-      "gold": 3
+      "food": 4,
+      "gold": 5
     },
     "bahadur": {
-      "food": 3,
-      "gold": 2
+      "food": 4,
+      "gold": 3
     },
     "steppeArcher": {
-      "food": 3,
+      "food": 4,
       "wood": 1,
-      "gold": 2
+      "gold": 3
     },
     "mingghan": {
-      "food": 3,
-      "gold": 3
+      "food": 4,
+      "gold": 5
     },
     "baatur": {
       "food": 2,
-      "gold": 2
+      "gold": 1
     },
     "barqandaz": {
       "food": 2,
@@ -1500,8 +1496,8 @@
       "gold": 2
     },
     "mansabdarCav": {
-      "food": 3,
-      "gold": 3
+      "food": 4,
+      "gold": 5
     },
     "turkmenRider": {
       "food": 3,
@@ -1509,32 +1505,32 @@
     },
     "beyOglanlari": {
       "food": 2,
-      "gold": 2
+      "gold": 1
     },
     "akkoyunluArmored": {
-      "food": 3,
-      "gold": 3
+      "food": 4,
+      "gold": 5
     },
     "karakoyunluArcher": {
       "food": 2,
       "wood": 1,
-      "gold": 2
+      "gold": 3
     },
     "turkmenBeyRider": {
-      "food": 3,
-      "gold": 2
+      "food": 4,
+      "gold": 3
     },
     "hindRegiment": {
       "food": 2,
-      "gold": 2
+      "gold": 1
     },
     "khaganGuard": {
       "food": 2,
-      "gold": 2
+      "gold": 1
     },
     "uyghurArmored": {
-      "food": 3,
-      "gold": 2
+      "food": 4,
+      "gold": 3
     },
     "khaganArchers": {
       "food": 2,
@@ -1542,144 +1538,141 @@
       "gold": 2
     },
     "sogdianGuard": {
-      "food": 3,
-      "gold": 2
+      "food": 4,
+      "gold": 3
     },
     "bughraGuard": {
       "food": 2,
-      "gold": 2
+      "gold": 1
     },
     "naffat": {
       "food": 2,
-      "wood": 1,
-      "gold": 2
+      "wood": 1
     },
     "bahriMamluk": {
-      "food": 3,
+      "food": 5,
       "wood": 1,
-      "gold": 2
+      "gold": 5
     },
     "jazayerchi": {
       "food": 2,
       "wood": 1,
-      "gold": 2
+      "gold": 3
     },
     "nasaqchi": {
-      "food": 3,
-      "gold": 3
+      "food": 4,
+      "gold": 5
     },
     "hephHeavy": {
-      "food": 3,
-      "gold": 2
+      "food": 4,
+      "gold": 3
     },
     "atabegGhulam": {
-      "food": 3,
-      "gold": 3
+      "food": 4,
+      "gold": 5
     },
     "nakhchivanDef": {
       "food": 2,
-      "gold": 2
+      "gold": 1
     },
     "praetorian": {
       "food": 2,
-      "gold": 2
+      "gold": 1
     },
     "ballista": {
       "wood": 3,
       "stone": 1,
-      "gold": 2
+      "gold": 3
     },
     "hetairoi": {
       "food": 3,
-      "gold": 3
+      "gold": 4
     },
     "hypaspist": {
       "food": 2,
-      "gold": 2
+      "gold": 1
     },
     "camelArcher": {
-      "food": 3,
+      "food": 4,
       "wood": 1,
-      "gold": 2
-    },
-    "achChariot": {
-      "food": 3,
-      "gold": 2
-    },
-    "sagaris": {
-      "food": 2,
-      "gold": 2
-    },
-    "sakaArmored": {
-      "food": 3,
       "gold": 3
     },
+    "achChariot": {
+      "food": 4,
+      "gold": 3
+    },
+    "sagaris": {
+      "food": 2
+    },
+    "sakaArmored": {
+      "food": 4,
+      "gold": 5
+    },
     "cuirassier": {
-      "food": 3,
-      "gold": 2
+      "food": 4,
+      "gold": 3
     },
     "horseArtillery": {
-      "wood": 3,
+      "wood": 5,
       "stone": 1,
-      "gold": 2
+      "gold": 5
     },
     "redcoat": {
       "food": 2,
       "wood": 1,
-      "gold": 2
+      "gold": 3
     },
     "highlander": {
       "food": 2,
-      "gold": 2
+      "gold": 1
     },
     "strelets": {
       "food": 2,
       "wood": 1,
-      "gold": 2
+      "gold": 3
     },
     "preobrazhensky": {
       "food": 2,
       "wood": 1,
-      "gold": 2
+      "gold": 3
     },
     "arquebusier": {
       "food": 2,
       "wood": 1,
-      "gold": 2
+      "gold": 3
     },
     "tercio": {
       "food": 2,
       "wood": 1,
-      "gold": 1
+      "gold": 2
     },
     "deathHussar": {
       "food": 3,
-      "gold": 2
+      "gold": 3
     },
     "prussianCuirassier": {
-      "food": 3,
-      "gold": 2
+      "food": 4,
+      "gold": 3
     },
     "fireLance": {
       "food": 2,
-      "gold": 2
+      "gold": 1
     },
     "fireArrowCart": {
-      "wood": 3,
+      "wood": 4,
       "stone": 1,
-      "gold": 2
+      "gold": 4
     },
     "sohei": {
       "food": 2,
-      "gold": 2
+      "gold": 1
     },
     "mavala": {
-      "food": 2,
-      "gold": 2
+      "food": 2
     },
     "peshwaGuard": {
-      "food": 3,
-      "gold": 3
+      "food": 4,
+      "gold": 5
     },
     "medjay": {
       "food": 2,
@@ -1687,60 +1680,60 @@
       "gold": 2
     },
     "pharaohChariot": {
-      "food": 3,
-      "gold": 2
+      "food": 4,
+      "gold": 3
     },
     "nubianArcher": {
       "food": 2,
       "wood": 1,
-      "gold": 2
+      "gold": 3
     },
     "wingedHussar": {
       "food": 3,
-      "gold": 3
+      "gold": 4
     },
     "pancerni": {
-      "food": 3,
-      "gold": 2
+      "food": 5,
+      "gold": 4
     },
     "hungarianHussar": {
       "food": 3,
-      "gold": 2
+      "gold": 3
     },
     "blackArmyArq": {
       "food": 2,
       "wood": 1,
-      "gold": 2
+      "gold": 3
     },
     "blackArmyHeavy": {
-      "food": 3,
-      "gold": 3
+      "food": 4,
+      "gold": 5
     },
     "mamlukCav": {
-      "food": 3,
-      "gold": 3
+      "food": 4,
+      "gold": 5
     },
     "kurdishRider": {
       "food": 3,
       "gold": 2
     },
     "trebuchet": {
-      "wood": 3,
+      "wood": 4,
       "stone": 1,
-      "gold": 2
+      "gold": 4
     },
     "ironSword": {
       "food": 2,
-      "gold": 2
+      "gold": 1
     },
     "hittiteSpear": {
       "food": 2,
       "wood": 1,
-      "gold": 1
+      "gold": 2
     },
     "fidalgo": {
       "food": 3,
-      "gold": 3
+      "gold": 4
     },
     "carrack": {
       "wood": 5,
@@ -1749,20 +1742,20 @@
     "marine": {
       "food": 2,
       "wood": 1,
-      "gold": 2
+      "gold": 3
     },
     "geuzen": {
       "wood": 5,
       "gold": 2
     },
     "mauriceFoot": {
-      "food": 2,
+      "food": 3,
       "wood": 1,
-      "gold": 1
+      "gold": 2
     },
     "monaspa": {
-      "food": 3,
-      "gold": 3
+      "food": 4,
+      "gold": 5
     },
     "georgianArcher": {
       "food": 2,
@@ -1771,31 +1764,31 @@
     },
     "whiteShield": {
       "food": 2,
-      "gold": 2
+      "gold": 1
     },
     "uthulwana": {
       "food": 2,
-      "gold": 2
+      "gold": 1
     },
     "varangian": {
       "food": 2,
-      "gold": 2
+      "gold": 1
     },
     "klibanophoros": {
       "food": 3,
-      "gold": 3
+      "gold": 4
     },
     "dromon": {
       "wood": 5,
       "gold": 2
     },
     "clibanarii": {
-      "food": 3,
-      "gold": 3
+      "food": 4,
+      "gold": 5
     },
     "babylonGuard": {
       "food": 2,
-      "gold": 2
+      "gold": 1
     },
     "slinger": {
       "food": 2,
@@ -1803,12 +1796,12 @@
       "gold": 2
     },
     "babylonChariot": {
-      "food": 3,
-      "gold": 2
+      "food": 4,
+      "gold": 3
     },
     "assyrianChariot": {
-      "food": 3,
-      "gold": 2
+      "food": 4,
+      "gold": 3
     },
     "shieldArchers": {
       "food": 2,
@@ -1816,35 +1809,35 @@
       "gold": 2
     },
     "assyrianRam": {
-      "wood": 3,
+      "wood": 6,
       "stone": 1,
-      "gold": 2
+      "gold": 5
     },
     "pandur": {
       "food": 2,
       "wood": 1,
-      "gold": 2
+      "gold": 1
     },
     "habsburgCuirassier": {
-      "food": 3,
-      "gold": 2
+      "food": 4,
+      "gold": 3
     },
     "carolean": {
       "food": 2,
-      "gold": 2
+      "gold": 1
     },
     "hakkapeliitta": {
-      "food": 3,
-      "gold": 2
+      "food": 4,
+      "gold": 3
     },
     "regimentalGun": {
-      "wood": 3,
+      "wood": 5,
       "stone": 1,
-      "gold": 2
+      "gold": 5
     },
     "tontigi": {
-      "food": 3,
-      "gold": 2
+      "food": 4,
+      "gold": 3
     },
     "desertCamel": {
       "food": 3,
@@ -1853,11 +1846,11 @@
     "poisonArcher": {
       "food": 2,
       "wood": 1,
-      "gold": 2
+      "gold": 3
     },
     "incaVeteran": {
       "food": 2,
-      "gold": 2
+      "gold": 1
     },
     "antisuyu": {
       "food": 2,
@@ -1867,11 +1860,11 @@
     "huaraca": {
       "food": 2,
       "wood": 1,
-      "gold": 2
+      "gold": 3
     },
     "jaguar": {
       "food": 2,
-      "gold": 2
+      "gold": 1
     },
     "eagleWarrior": {
       "food": 2,
@@ -1880,23 +1873,22 @@
     },
     "otomi": {
       "food": 2,
-      "gold": 2
+      "gold": 1
     },
     "skirit": {
-      "food": 2,
-      "gold": 2
+      "food": 2
     },
     "hippeis": {
       "food": 2,
-      "gold": 2
+      "gold": 1
     },
     "huskarl": {
       "food": 2,
-      "gold": 2
+      "gold": 1
     },
     "ulfhednar": {
       "food": 2,
-      "gold": 2
+      "gold": 1
     },
     "tigraxauda": {
       "food": 2,
@@ -1905,31 +1897,30 @@
     },
     "sakaLancer": {
       "food": 3,
-      "gold": 3
+      "gold": 4
     },
     "goldenWarrior": {
-      "food": 3,
-      "gold": 2
+      "food": 5,
+      "gold": 4
     },
     "slavAlly": {
-      "food": 2,
-      "gold": 2
+      "food": 2
     },
     "boyarCav": {
-      "food": 3,
-      "gold": 3
+      "food": 4,
+      "gold": 5
     },
     "avarLancer": {
-      "food": 3,
-      "gold": 3
+      "food": 4,
+      "gold": 5
     },
     "lithuanianRider": {
       "food": 3,
-      "gold": 2
+      "gold": 3
     },
     "samogitian": {
       "food": 2,
-      "gold": 2
+      "gold": 1
     }
   },
   "cavalry": [

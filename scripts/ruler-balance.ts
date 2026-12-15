@@ -1,5 +1,5 @@
 // Ordu 10/11/12 balansı: 4 AI, təsadüfi dövlət və hökmdar; hökmdar səviyyəsinə görə qələbə faizi (ədalətli = 25%).
-//   npx tsx scripts/ruler-balance.ts [oyun sayı]
+//   npx tsx scripts/ruler-balance.ts [oyun sayı]   (SEED=… başqa toxum)
 import { planAI } from '../src/game/ai';
 import { CIV_LIST } from '../src/game/civs';
 import { MAP_TYPES, newGame } from '../src/game/mapgen';
@@ -7,7 +7,7 @@ import { resolveRound } from '../src/game/turn';
 import type { CivId, GameState, Order } from '../src/game/types';
 
 const GAMES = Number(process.argv[2] ?? 100);
-let rng = 4242;
+let rng = Number(process.env.SEED ?? 4242);
 const r = () => ((rng = (rng * 1103515245 + 12345) % 2147483648) / 2147483648);
 const wins = [0, 0, 0];
 const seats = [0, 0, 0];
