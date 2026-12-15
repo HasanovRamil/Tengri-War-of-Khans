@@ -12,3 +12,11 @@
 - İndi işıq xananın tam ortasındadır (`LIGHT_AT = (0, 0)`), əsgər onun üstündə durur (`FEET_Y` 9 → 2). Kral şəkli, kral nişanı, can zolağı və gəmidəki əsgər sayı da eyni qədər (7 piksel) yuxarı qalxdı.
 - Bina, şəhər, meşə, dağ və heyvan şəkilləri onsuz da xananın ortasına bağlıdır (`atlas.json` ox/oy, `CITY_Y_ANCHOR`), onlar dəyişmədi.
 - Fayl: `godot/scripts/unit2d.gd`.
+
+## Android ikonu və açılış ekranı: loqo eyni qaldı (Ramilin qərarı)
+- Ramil loqonun dəyişməməsini istədi. Yeni ikon çəkilmədi, yalnız kəsilmə və açılışdakı görünüş düzəldi.
+- Səbəb: Android presetlərində `launcher_icons/*` boş idi, Godot bütün kvadrat `icon.png`-ni adaptive ikonun ön qatı edirdi və telefon maskası kənarları kəsirdi ("ENGR"). Açılışda `boot_splash/fullsize=false` (4.7-də `stretch_mode=0`) 512 px kvadrat ikonu ortada kiçik göstərirdi.
+- İndi: `godot/art/brand/icon_fg_432.png` (bütün loqo 432-nin 270 px-nə sığır, hər maskada görünən hissənin içində), `icon_bg_432.png` (ikonun öz tünd göyü), `splash.png` (loqo öz ölçüsündə, şəffaf 900×900, arxada yumşaq işıq).
+- `project.godot`: `boot_splash/image=res://art/brand/splash.png`, `boot_splash/stretch_mode=1` (Keep: ekrana sığdırır). `export_presets.cfg` (Android və Android AAB): `launcher_icons/*`, `splash_screen/background_color` açılışla eyni göy. Android 12+ sistem açılışı ön qatı götürür, o da artıq kəsilmir.
+- Yenidən qurmaq: `python3 scripts/make-android-icon.py`. Windows (`icon.ico`), Web və menyu loqosu dəyişmədi.
+- Real telefonda hələ yoxlanmayıb.
