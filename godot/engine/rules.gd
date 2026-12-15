@@ -151,8 +151,9 @@ static func building_cost(p: Dictionary, type: String) -> Dictionary:
 
 static func unit_cost(p: Dictionary, type: String) -> Dictionary:
 	Data.ensure()
-	var c: Dictionary = Data.units.cost[type]
 	var civ: String = p.civId
+	# a state whose own soldier is stronger (or weaker) pays its own price for it (civs.json unitCost)
+	var c: Dictionary = Data.civs.get(civ, {}).get("unitCost", {}).get(type, Data.units.cost[type])
 	var cav := cavalry()
 	if foot().has(type) and civ == "greatHuns":
 		c = _add(c, "food", 1)

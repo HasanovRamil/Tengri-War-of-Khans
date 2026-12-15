@@ -78,7 +78,22 @@
       "lassoRider",
       "germanAlly",
       "logadGuard"
-    ]
+    ],
+    "unitCost": {
+      "catapult": {
+        "wood": 4,
+        "stone": 2
+      },
+      "horseArcher": {
+        "food": 3,
+        "wood": 1,
+        "gold": 3
+      },
+      "rider": {
+        "food": 3,
+        "gold": 2
+      }
+    }
   },
   "greatHuns": {
     "id": "greatHuns",
@@ -151,7 +166,19 @@
       "whistlingArcher",
       "chanyuGuard",
       "hunArmored"
-    ]
+    ],
+    "unitCost": {
+      "archer": {
+        "food": 2,
+        "wood": 2,
+        "gold": 1
+      },
+      "horseArcher": {
+        "food": 3,
+        "wood": 1,
+        "gold": 3
+      }
+    }
   },
   "ottoman": {
     "id": "ottoman",
@@ -266,6 +293,18 @@
         "ru": "Баштарда",
         "tr": "Baştarda"
       }
+    },
+    "unitCost": {
+      "catapult": {
+        "wood": 4,
+        "stone": 2,
+        "gold": 3
+      },
+      "horseArcher": {
+        "food": 3,
+        "wood": 1,
+        "gold": 1
+      }
     }
   },
   "safavid": {
@@ -341,7 +380,23 @@
       "qizilbash",
       "tufangchi",
       "qorchu"
-    ]
+    ],
+    "unitCost": {
+      "archer": {
+        "food": 2,
+        "wood": 2,
+        "gold": 1
+      },
+      "catapult": {
+        "wood": 4,
+        "stone": 2,
+        "gold": 3
+      },
+      "rider": {
+        "food": 3,
+        "gold": 2
+      }
+    }
   },
   "gokturk": {
     "id": "gokturk",
@@ -408,7 +463,14 @@
       "boru",
       "tarkhanArcher",
       "ironFoot"
-    ]
+    ],
+    "unitCost": {
+      "spearman": {
+        "food": 2,
+        "wood": 1,
+        "gold": 1
+      }
+    }
   },
   "seljuk": {
     "id": "seljuk",
@@ -476,7 +538,14 @@
       "ghulam",
       "turkmenRaider",
       "malazgirdArcher"
-    ]
+    ],
+    "unitCost": {
+      "horseArcher": {
+        "food": 3,
+        "wood": 1,
+        "gold": 3
+      }
+    }
   },
   "timurid": {
     "id": "timurid",
@@ -544,7 +613,14 @@
       "elephant",
       "fireCamel",
       "tavachi"
-    ]
+    ],
+    "unitCost": {
+      "catapult": {
+        "wood": 5,
+        "stone": 2,
+        "gold": 4
+      }
+    }
   },
   "goldenHorde": {
     "id": "goldenHorde",
@@ -626,6 +702,22 @@
         "ru": "Ордынский конный лучник",
         "tr": "Ordu atlı okçusu"
       }
+    },
+    "unitCost": {
+      "catapult": {
+        "wood": 4,
+        "stone": 2,
+        "gold": 1
+      },
+      "horseArcher": {
+        "food": 3,
+        "wood": 1,
+        "gold": 3
+      },
+      "rider": {
+        "food": 3,
+        "gold": 2
+      }
     }
   },
   "bulgar": {
@@ -703,6 +795,12 @@
         "en": "Bulgar horse archer",
         "ru": "Булгарский конный лучник",
         "tr": "Bulgar atlı okçusu"
+      }
+    },
+    "unitCost": {
+      "rider": {
+        "food": 3,
+        "gold": 2
       }
     }
   },
@@ -784,6 +882,13 @@
         "ru": "Аварский конный лучник",
         "tr": "Avar atlı okçusu"
       }
+    },
+    "unitCost": {
+      "horseArcher": {
+        "food": 3,
+        "wood": 1,
+        "gold": 3
+      }
     }
   },
   "saka": {
@@ -853,7 +958,14 @@
       "tigraxauda",
       "sakaLancer",
       "goldenWarrior"
-    ]
+    ],
+    "unitCost": {
+      "archer": {
+        "food": 2,
+        "wood": 2,
+        "gold": 1
+      }
+    }
   },
   "persia": {
     "id": "persia",
@@ -927,7 +1039,18 @@
       "immortal",
       "camelArcher",
       "achChariot"
-    ]
+    ],
+    "unitCost": {
+      "archer": {
+        "food": 2,
+        "wood": 2,
+        "gold": 1
+      },
+      "immortal": {
+        "food": 3,
+        "gold": 3
+      }
+    }
   },
   "macedon": {
     "id": "macedon",
@@ -995,7 +1118,13 @@
       "phalanx",
       "hetairoi",
       "hypaspist"
-    ]
+    ],
+    "unitCost": {
+      "rider": {
+        "food": 3,
+        "gold": 2
+      }
+    }
   },
   "rome": {
     "id": "rome",
@@ -1142,7 +1271,18 @@
       "guard",
       "cuirassier",
       "horseArtillery"
-    ]
+    ],
+    "unitCost": {
+      "archer": {
+        "food": 2,
+        "wood": 1
+      },
+      "catapult": {
+        "wood": 5,
+        "stone": 2,
+        "gold": 3
+      }
+    }
   },
   "mughal": {
     "id": "mughal",
@@ -1207,7 +1347,14 @@
       "elephant",
       "barqandaz",
       "mansabdarCav"
-    ]
+    ],
+    "unitCost": {
+      "catapult": {
+        "wood": 4,
+        "stone": 2,
+        "gold": 3
+      }
+    }
   },
   "maratha": {
     "id": "maratha",
@@ -1403,7 +1550,14 @@
       "conquistador",
       "arquebusier",
       "tercio"
-    ]
+    ],
+    "unitCost": {
+      "spearman": {
+        "food": 2,
+        "wood": 1,
+        "gold": 1
+      }
+    }
   },
   "prussia": {
     "id": "prussia",
@@ -1468,7 +1622,14 @@
       "grenadier",
       "deathHussar",
       "prussianCuirassier"
-    ]
+    ],
+    "unitCost": {
+      "catapult": {
+        "wood": 4,
+        "stone": 2,
+        "gold": 3
+      }
+    }
   },
   "england": {
     "id": "england",
@@ -1533,7 +1694,14 @@
       "longbowman",
       "redcoat",
       "highlander"
-    ]
+    ],
+    "unitCost": {
+      "archer": {
+        "food": 2,
+        "wood": 2,
+        "gold": 1
+      }
+    }
   },
   "china": {
     "id": "china",
@@ -1667,7 +1835,18 @@
       "keshik",
       "mingghan",
       "baatur"
-    ]
+    ],
+    "unitCost": {
+      "horseArcher": {
+        "food": 3,
+        "wood": 1,
+        "gold": 3
+      },
+      "rider": {
+        "food": 3,
+        "gold": 2
+      }
+    }
   },
   "japan": {
     "id": "japan",
@@ -1869,6 +2048,12 @@
         "ru": "Туркменский налётчик",
         "tr": "Türkmen akıncısı"
       }
+    },
+    "unitCost": {
+      "rider": {
+        "food": 3,
+        "gold": 2
+      }
     }
   },
   "afshar": {
@@ -1935,7 +2120,13 @@
       "zamburak",
       "jazayerchi",
       "nasaqchi"
-    ]
+    ],
+    "unitCost": {
+      "rider": {
+        "food": 3,
+        "gold": 2
+      }
+    }
   },
   "ghaznavid": {
     "id": "ghaznavid",
@@ -2366,6 +2557,13 @@
         "ru": "Дворцовый мамлюк",
         "tr": "Memlük saray atlısı"
       }
+    },
+    "unitCost": {
+      "horseArcher": {
+        "food": 3,
+        "wood": 1,
+        "gold": 3
+      }
     }
   },
   "hephthalite": {
@@ -2437,6 +2635,12 @@
         "en": "Hephthalite horse archer",
         "ru": "Эфталитский конный лучник",
         "tr": "Eftalit atlı okçusu"
+      }
+    },
+    "unitCost": {
+      "rider": {
+        "food": 3,
+        "gold": 2
       }
     }
   },
@@ -2584,6 +2788,13 @@
         "ru": "Колесничий лучник",
         "tr": "Araba okçusu"
       }
+    },
+    "unitCost": {
+      "archer": {
+        "food": 2,
+        "wood": 2,
+        "gold": 1
+      }
     }
   },
   "poland": {
@@ -2724,6 +2935,12 @@
         "ru": "Конный лучник липков",
         "tr": "Lipka Tatar atlı okçusu"
       }
+    },
+    "unitCost": {
+      "rider": {
+        "food": 3,
+        "gold": 2
+      }
     }
   },
   "hungary": {
@@ -2786,7 +3003,14 @@
       "hungarianHussar",
       "blackArmyArq",
       "blackArmyHeavy"
-    ]
+    ],
+    "unitCost": {
+      "horseArcher": {
+        "food": 3,
+        "wood": 1,
+        "gold": 3
+      }
+    }
   },
   "ayyubid": {
     "id": "ayyubid",
@@ -2849,7 +3073,13 @@
       "mamlukCav",
       "kurdishRider",
       "trebuchet"
-    ]
+    ],
+    "unitCost": {
+      "rider": {
+        "food": 3,
+        "gold": 2
+      }
+    }
   },
   "byzantium": {
     "id": "byzantium",
@@ -3202,6 +3432,12 @@
         "ru": "Тяжёлая колесница",
         "tr": "Ağır savaş arabası"
       }
+    },
+    "unitCost": {
+      "rider": {
+        "food": 3,
+        "gold": 2
+      }
     }
   },
   "austria": {
@@ -3264,7 +3500,14 @@
       "grenadier",
       "pandur",
       "habsburgCuirassier"
-    ]
+    ],
+    "unitCost": {
+      "catapult": {
+        "wood": 4,
+        "stone": 2,
+        "gold": 3
+      }
+    }
   },
   "sweden": {
     "id": "sweden",
@@ -3606,6 +3849,17 @@
         "ru": "Импи",
         "tr": "İmpi"
       }
+    },
+    "unitCost": {
+      "spearman": {
+        "food": 2,
+        "wood": 1,
+        "gold": 1
+      },
+      "warrior": {
+        "food": 2,
+        "gold": 1
+      }
     }
   },
   "mali": {
@@ -3899,7 +4153,19 @@
       "spartan",
       "skirit",
       "hippeis"
-    ]
+    ],
+    "unitCost": {
+      "catapult": {
+        "wood": 4,
+        "stone": 2,
+        "gold": 1
+      },
+      "spearman": {
+        "food": 2,
+        "wood": 1,
+        "gold": 1
+      }
+    }
   },
   "vikings": {
     "id": "vikings",
@@ -3975,6 +4241,13 @@
       "berserker",
       "huskarl",
       "ulfhednar"
-    ]
+    ],
+    "unitCost": {
+      "catapult": {
+        "wood": 4,
+        "stone": 2,
+        "gold": 1
+      }
+    }
   }
 }
