@@ -1884,7 +1884,9 @@ app.get('/api/admin/stats', adminAuth, (_req, res) => {
   const all = [...users.values()];
   const day = Date.now() - 24 * 3600_000;
   const week = Date.now() - 7 * 24 * 3600_000;
-  const gs = [...games.values()];
+  // every online game ever saved (gameIndex), not only the ones cached in RAM:
+  // finished games leave RAM 10 minutes after the end and idle ones after 2 hours
+  const gs = [...gameIndex.values()];
   const civCount: Record<string, number> = {};
   for (const g of gs) for (const seat of g.seats) civCount[seat.civId] = (civCount[seat.civId] ?? 0) + 1;
   res.json({
