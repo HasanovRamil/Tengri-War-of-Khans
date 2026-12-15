@@ -44,10 +44,12 @@ const SOLDIER_ART_FOLDER := {
 	"seljuk": "seljuk", "gokturk": "gokturk",
 }
 const SOLDIER_ART_H := 48.0 ## drawn size of a painted foot soldier (square picture; a tile is 72 wide)
-const MOUNT_SCALE := 1.38 ## a rider on his horse or camel stands clearly taller than a man on foot
-const SIEGE_SCALE := 1.38 ## a catapult, ram or gun is a big machine beside the men who work it
-const ELEPHANT_SCALE := 1.75 ## and a war elephant towers over everything (it may reach over the tile's edge)
-const FEET_Y := 10.0 ## where a drawn figure stands, from the middle of the tile (just under the light's centre)
+const FOOT_SCALE := 0.85 ## a man on foot is drawn a little small, so the riders can stand out without growing much
+const MOUNT_SCALE := 1.15 ## a rider on his horse or camel stands taller than a man on foot, but stays on his own tile
+const SIEGE_SCALE := 1.1 ## a catapult, ram or gun is a big machine beside the men who work it
+const ELEPHANT_SCALE := 1.35 ## and a war elephant is the biggest of all (still on its own tile)
+const SIMPLE_SCALE_MAX := 1.15 ## the simple drawn figures are already broad: held to a smaller step
+const FEET_Y := 9.0 ## where every figure stands, from the middle of the tile: on its light, not above it
 static var _siege_types: Dictionary = {}
 
 
@@ -60,7 +62,9 @@ static func art_scale(type: String) -> float:
 		return SIEGE_SCALE
 	if Rules.cavalry().has(type):
 		return MOUNT_SCALE
-	return 1.0
+	if type == "king" or type == "commander" or Rules.is_naval(type):
+		return 1.0
+	return FOOT_SCALE
 
 
 ## Siege engines: the catapult and every unit drawn as one (shared/units.json "looks"), and the camel gun
@@ -244,16 +248,17 @@ func _draw() -> void:
 		art = soldier_art(civ, unit_type, int(get_meta("ruler", 2)) + 1)
 		if art != null:
 			var h := SOLDIER_ART_H * art_scale(unit_type)
-			draw_texture_rect(art, Rect2(Vector2(-h * 0.5, 12.0 - h), Vector2(h, h)), false)
+			draw_texture_rect(art, Rect2(Vector2(-h * 0.5, FEET_Y + 3.0 - h), Vector2(h, h)), false)
 	if art == null:
 		# mounts grow from the feet up, so they still stand on their light
 		# the simple drawn figures are already broad: the elephant is held to a smaller step than a painted one
-		var k := minf(art_scale(unit_type), 1.45) if unit_type != "king" else 1.0
-		if k != 1.0:
-			draw_set_transform(Vector2(0.0, FEET_Y) * (1.0 - k), 0.0, Vector2(k, k))
+		# the little figures have their feet at y = 0 (the tile's middle, the light's upper rim): every
+		# soldier is set down onto its light, and a big one grows up from there, so none floats above it
+		var k := minf(art_scale(unit_type), SIMPLE_SCALE_MAX) if unit_type != "king" else 1.0
+		var drop := 0.0 if unit_type == "king" or Rules.is_naval(unit_type) else FEET_Y - 1.0
+		draw_set_transform(Vector2(0.0, drop), 0.0, Vector2(k, k))
 		MapArt.unit(self, unit_type, civ, Vector2.ZERO, color)
-		if k != 1.0:
-			draw_set_transform(Vector2.ZERO)
+		draw_set_transform(Vector2.ZERO)
 		# the king's portrait badge under him (only when the nation has a portrait)
 		if unit_type == "king":
 			var pic := MapArt.portrait(civ)
@@ -279,7 +284,10 @@ func _draw() -> void:
 		draw_string(_font, Vector2.ZERO, text, HORIZONTAL_ALIGNMENT_LEFT, -1, int(8 * k), Color.WHITE)
 		draw_set_transform(Vector2.ZERO)
 	if art == null:
+		# the flag goes down with its soldier
+		draw_set_transform(Vector2(0.0, 0.0 if unit_type == "king" or Rules.is_naval(unit_type) else FEET_Y - 1.0))
 		_draw_unit_flag(str(unit_type), str(civ), color)
+		draw_set_transform(Vector2.ZERO)
 
 func _round_rect(r: Rect2, radius: float, col: Color) -> void:
 	var b := StyleBoxFlat.new()
