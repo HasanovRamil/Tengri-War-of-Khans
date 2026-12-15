@@ -91,10 +91,10 @@ pack_bulgar_23,"Bulgars: rulers 2 and 3",2.63,world
 pack_bulgar_23_high,"Bulgars: rulers 2 and 3",3.94,high
 king_avar_1,"Avars: Kandik",1.00,world
 king_avar_1_high,"Avars: Kandik",1.50,high
-king_avar_2,"Avars: Bayan I",1.50,world
-king_avar_2_high,"Avars: Bayan I",2.25,high
-king_avar_3,"Avars: Bayan II",2.00,world
-king_avar_3_high,"Avars: Bayan II",3.00,high
+king_avar_2,"Avars: Bayan II",1.50,world
+king_avar_2_high,"Avars: Bayan II",2.25,high
+king_avar_3,"Avars: Bayan I",2.00,world
+king_avar_3_high,"Avars: Bayan I",3.00,high
 pack_avar_all,"Avars: all rulers",3.38,world
 pack_avar_all_high,"Avars: all rulers",5.06,high
 pack_avar_23,"Avars: rulers 2 and 3",2.63,world

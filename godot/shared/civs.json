@@ -760,16 +760,16 @@
       },
       {
         "level": 2,
-        "title": "Pannoniya xaqanı",
-        "hero": "Bayan I",
-        "text": "568-də Pannoniyanı tutdu, Sirmiumu aldı",
+        "title": "Balkan yürüşləri",
+        "hero": "Bayan II",
+        "text": "Avar və slavyan ordusu ilə Balkanlara yürüş",
         "startTech": "archery"
       },
       {
         "level": 3,
-        "title": "Balkan yürüşləri",
-        "hero": "Bayan II",
-        "text": "Avar və slavyan ordusu ilə Balkanlara yürüş"
+        "title": "Pannoniya xaqanı",
+        "hero": "Bayan I",
+        "text": "568-də Pannoniyanı tutdu, Sirmiumu aldı"
       }
     ],
     "army": [
@@ -1913,16 +1913,16 @@
     "levels": [
       {
         "level": 1,
-        "title": "Şahrux şah",
-        "hero": "Şahrux şah",
-        "text": "Xorasan, müdafiə",
+        "title": "Adil şah",
+        "hero": "Adil şah",
+        "text": "Ordu yenidən qurulur",
         "startTech": "mining"
       },
       {
         "level": 2,
-        "title": "Adil şah",
-        "hero": "Adil şah",
-        "text": "Ordu yenidən qurulur"
+        "title": "Şahrux şah",
+        "hero": "Şahrux şah",
+        "text": "Xorasan, müdafiə"
       },
       {
         "level": 3,

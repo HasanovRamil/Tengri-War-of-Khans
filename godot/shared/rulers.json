@@ -200,23 +200,23 @@
   "avar": {
     "az": [
       "Kandik",
-      "Bayan I",
-      "Bayan II"
+      "Bayan II",
+      "Bayan I"
     ],
     "en": [
       "Kandik",
-      "Bayan I",
-      "Bayan II"
+      "Bayan II",
+      "Bayan I"
     ],
     "ru": [
       "Кандих",
-      "Баян I",
-      "Баян II"
+      "Баян II",
+      "Баян I"
     ],
     "tr": [
       "Kandik",
-      "I. Bayan",
-      "II. Bayan"
+      "II. Bayan",
+      "I. Bayan"
     ]
   },
   "persia": {
@@ -551,8 +551,8 @@
   },
   "afshar": {
     "az": [
-      "Şahrux şah",
       "Adil şah",
+      "Şahrux şah",
       "Nadir şah"
     ],
     "en": [

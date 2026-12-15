@@ -45,8 +45,8 @@ king_bulgar_3,"Bulqarlar: Krum","Bulgars: Krum",3,2.00,1.00,3.00
 pack_bulgar_all,"Bulqarlar: bütün hökmdarlar","Bulgars: all rulers",1+2+3,3.38,1.69,5.06
 pack_bulgar_23,"Bulqarlar: 2-ci və 3-cü hökmdar","Bulgars: rulers 2 and 3",2+3,2.63,1.31,3.94
 king_avar_1,"Avarlar: Kandik","Avars: Kandik",1,1.00,0.50,1.50
-king_avar_2,"Avarlar: Bayan I","Avars: Bayan I",2,1.50,0.75,2.25
-king_avar_3,"Avarlar: Bayan II","Avars: Bayan II",3,2.00,1.00,3.00
+king_avar_2,"Avarlar: Bayan II","Avars: Bayan II",2,1.50,0.75,2.25
+king_avar_3,"Avarlar: Bayan I","Avars: Bayan I",3,2.00,1.00,3.00
 pack_avar_all,"Avarlar: bütün hökmdarlar","Avars: all rulers",1+2+3,3.38,1.69,5.06
 pack_avar_23,"Avarlar: 2-ci və 3-cü hökmdar","Avars: rulers 2 and 3",2+3,2.63,1.31,3.94
 king_saka_1,"Sakalar: Skunxa","Saka: Skunkha",1,1.00,0.50,1.50
@@ -127,8 +127,8 @@ pack_akkoyunlu_23,"Ağqoyunlu: 2-ci və 3-cü hökmdar","Aq Qoyunlu: rulers 2 an
 king_karakoyunlu_2,"Qaraqoyunlu: Qara Yusif","Qara Qoyunlu: Qara Yusuf",2,1.50,0.75,2.25
 king_karakoyunlu_3,"Qaraqoyunlu: Cahan şah","Qara Qoyunlu: Jahan Shah",3,2.00,1.00,3.00
 pack_karakoyunlu_23,"Qaraqoyunlu: 2-ci və 3-cü hökmdar","Qara Qoyunlu: rulers 2 and 3",2+3,2.63,1.31,3.94
-king_afshar_1,"Əfşarlar: Şahrux şah","Afsharids: Adil Shah",1,1.00,0.50,1.50
-king_afshar_2,"Əfşarlar: Adil şah","Afsharids: Shahrokh Shah",2,1.50,0.75,2.25
+king_afshar_1,"Əfşarlar: Adil şah","Afsharids: Adil Shah",1,1.00,0.50,1.50
+king_afshar_2,"Əfşarlar: Şahrux şah","Afsharids: Shahrokh Shah",2,1.50,0.75,2.25
 king_afshar_3,"Əfşarlar: Nadir şah","Afsharids: Nader Shah",3,2.00,1.00,3.00
 pack_afshar_all,"Əfşarlar: bütün hökmdarlar","Afsharids: all rulers",1+2+3,3.38,1.69,5.06
 pack_afshar_23,"Əfşarlar: 2-ci və 3-cü hökmdar","Afsharids: rulers 2 and 3",2+3,2.63,1.31,3.94
