@@ -199,22 +199,22 @@
   },
   "avar": {
     "az": [
-      "Kandik",
+      "Xaqan Avraam",
       "Bayan II",
       "Bayan I"
     ],
     "en": [
-      "Kandik",
+      "Khagan Abraham",
       "Bayan II",
       "Bayan I"
     ],
     "ru": [
-      "Кандих",
+      "Каган Авраам",
       "Баян II",
       "Баян I"
     ],
     "tr": [
-      "Kandik",
+      "Avraam Kağan",
       "II. Bayan",
       "I. Bayan"
     ]
@@ -597,22 +597,22 @@
     "az": [
       "Yosef Xaqan",
       "Xaqan Bulan",
-      "Barjik Xaqan"
+      "Busir Xaqan"
     ],
     "en": [
       "Khagan Joseph",
       "Khagan Bulan",
-      "Barjik"
+      "Khagan Busir"
     ],
     "ru": [
       "Каган Иосиф",
       "Каган Булан",
-      "Барджиль"
+      "Каган Бусир"
     ],
     "tr": [
       "Yusuf Kağan",
       "Bulan Kağan",
-      "Barçik"
+      "Busir Kağan"
     ]
   },
   "uyghur": {
@@ -1213,22 +1213,22 @@
     "az": [
       "Skunxa",
       "Tomris",
-      "Alp Ər Tonqa"
+      "Madi"
     ],
     "en": [
       "Skunkha",
       "Tomyris",
-      "Alp Er Tunga"
+      "Madyes"
     ],
     "ru": [
       "Скунха",
       "Томирис",
-      "Алп Эр Тонга"
+      "Мадий"
     ],
     "tr": [
       "Skunha",
       "Tomris",
-      "Alp Er Tunga"
+      "Madyes"
     ]
   }
 }
