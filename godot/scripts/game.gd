@@ -105,6 +105,9 @@ var _banner_sig := "-" ## what the banner shows now (it is built again only when
 var _wait: Label
 var _wait_layer: CanvasLayer
 var _shown_over := false
+## every person at this phone lost all cities: shown once; _watching = the rounds go on by themselves
+var _shown_out := false
+var _watching := false
 var _server_rev := -1
 var _draft_sync_running := false
 var _draft_sync_pending := false
@@ -661,7 +664,7 @@ func end_turn() -> void:
 	if mode == "ai" and not record.is_empty():
 		record.orders.append(orders.duplicate(true))
 	var start_state := Turn.clone(state)
-	if mode == "hotseat":
+	if mode == "hotseat" and _humans(state).size():
 		ME = _humans(state)[0] # the replay is shown to the first person
 	var work := func() -> Array:
 		var all := mine
@@ -758,6 +761,38 @@ func _game_over() -> void:
 		body.add_child(UiKit.label(I18n.t("Oyun bitdi: {p} qalib gəldi", {"p": I18n.player_name(wp)}), 26, UiKit.GOLD, true))
 	body.add_child(Screens.game_statistics(state))
 	body.add_child(UiKit.button(I18n.t("Ana ekran"), func(): App.go("home"), "main"))
+	_screen = parts[0]
+	_screen_kind = "over"
+	_ui.add_child(_screen)
+
+
+## Every person here lost: the statistics, then home or watch the computers play to the end
+func _defeated() -> void:
+	Sfx.play("defeat")
+	close_screen()
+	var parts := Screens.sheet(self, I18n.t("Məğlub oldun"))
+	var body := Screens.unscroll(parts[1])
+	var lost := Rules.player(state, ME)
+	var by = lost.get("eliminatedBy")
+	var line := I18n.t("Bütün şəhərlərini itirdin.")
+	if by != null and Rules.find_player(state, str(by)) != null:
+		line = I18n.t("{p} son şəhərini aldı.", {"p": I18n.player_name(Rules.player(state, str(by)))})
+	body.add_child(UiKit.label(line + " " + I18n.t("Oyunun qalanını izləyə və ya ana ekrana qayıda bilərsən."), 22, UiKit.TEXT, true))
+	body.add_child(Screens.game_statistics(state))
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 10)
+	body.add_child(row)
+	var watch := UiKit.button("👁  " + I18n.t("Sona qədər izlə"), func():
+		_watching = true
+		close_screen()
+		end_turn())
+	watch.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	row.add_child(watch)
+	var home := UiKit.button(I18n.t("Ana ekran"), func():
+		App.clear_save()
+		App.go("home"), "main")
+	home.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	row.add_child(home)
 	_screen = parts[0]
 	_screen_kind = "over"
 	_ui.add_child(_screen)
@@ -953,6 +988,15 @@ func _finish_replay() -> void:
 	if state.over and not _shown_over:
 		_shown_over = true
 		_game_over()
+	elif not state.over and mode in ["ai", "hotseat"] and _humans(state).is_empty():
+		# no person is left at this phone: say so (the bots would otherwise go on with a silent empty map)
+		if not _shown_out:
+			_shown_out = true
+			_defeated()
+		elif _watching:
+			get_tree().create_timer(0.8).timeout.connect(func():
+				if is_instance_valid(self) and _watching and not busy and not state.over:
+					end_turn())
 
 
 ## After the round: which of my orders were not carried out (tapping such a soldier says why; no marks on the map)

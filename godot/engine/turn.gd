@@ -32,11 +32,37 @@ static func resolve_round(prev: Dictionary, orders: Dictionary, frames = null) -
 				break
 		snap_event_cursor = ev.size()
 		if tile_changed:
-			tile_snapshot = s.tiles.duplicate(true)
+			# only the changed tiles are new copies (a building changes one tile, not the 1024 of a 32×32 map)
+			var tiles := []
+			tiles.resize(s.tiles.size())
+			for i in s.tiles.size():
+				var t = s.tiles[i]
+				tiles[i] = tile_snapshot[i] if i < tile_snapshot.size() and tile_snapshot[i] == t else t.duplicate(true)
+			tile_snapshot = tiles
+		# Structural sharing: a unit, city or player that did not change since the previous frame is the
+		# previous frame's own copy. A full copy per event grew with the army: on a 32×32 map with 9 states
+		# one round's frames took several hundred MB (frames are read only, nothing writes into them).
+		var prev_snap: Dictionary = frames[frames.size() - 1].state
 		var snapshot := s.duplicate(false)
 		for key in s:
 			if key == "tiles":
 				snapshot[key] = tile_snapshot
+			elif key == "lastEvents":
+				snapshot[key] = []  # the replay reads the events from the final state
+			elif (key == "units" or key == "cities") and s[key] is Dictionary and prev_snap.get(key) is Dictionary:
+				var old: Dictionary = prev_snap[key]
+				var now := {}
+				for id in s[key]:
+					var v = s[key][id]
+					now[id] = old[id] if old.has(id) and old[id] == v else v.duplicate(true)
+				snapshot[key] = now
+			elif key == "players" and s[key] is Array and prev_snap.get(key) is Array:
+				var old_ps: Array = prev_snap[key]
+				var ps := []
+				for i in s[key].size():
+					var pl = s[key][i]
+					ps.append(old_ps[i] if i < old_ps.size() and old_ps[i] == pl else pl.duplicate(true))
+				snapshot[key] = ps
 			elif s[key] is Dictionary or s[key] is Array:
 				snapshot[key] = s[key].duplicate(true)
 		frames.append({"state": snapshot, "events": ev.size()})

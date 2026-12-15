@@ -204,10 +204,10 @@ static func _portrait(p: Dictionary) -> Texture2D:
 	return load(path) if ResourceLoader.exists(path) else MapArt.portrait(p.civId)
 
 
-## The language list: a dim cover with one button per language; tapping outside closes it
+## The language list: a dim cover with a window of the languages; tapping outside or ✕ closes it
 func _open_langs() -> void:
 	var cover := ColorRect.new()
-	cover.color = Color(0, 0, 0, 0.6)
+	cover.color = Color(0, 0, 0, 0.62)
 	cover.set_anchors_preset(Control.PRESET_FULL_RECT)
 	cover.gui_input.connect(func(e: InputEvent):
 		if (e is InputEventMouseButton or e is InputEventScreenTouch) and e.pressed:
@@ -218,20 +218,37 @@ func _open_langs() -> void:
 	center.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	cover.add_child(center)
 	var panel := PanelContainer.new()
-	panel.add_theme_stylebox_override("panel", UiKit.box(UiKit.PANEL, 18, UiKit.LINE))
+	var ps := UiKit.box(UiKit.PANEL, 18, UiKit.GOLD)
+	ps.set_border_width_all(2)
+	panel.add_theme_stylebox_override("panel", ps)
+	panel.custom_minimum_size.x = minf(420.0, get_viewport_rect().size.x - 40.0)
+	panel.gui_input.connect(func(_e: InputEvent): panel.accept_event())
 	center.add_child(panel)
 	var m := MarginContainer.new()
 	for k in ["left", "right", "top", "bottom"]:
-		m.add_theme_constant_override("margin_" + k, 18)
+		m.add_theme_constant_override("margin_" + k, 14)
 	panel.add_child(m)
 	var list := VBoxContainer.new()
-	list.add_theme_constant_override("separation", 8)
+	list.add_theme_constant_override("separation", 12)
 	m.add_child(list)
-	list.add_child(UiKit.title(I18n.t("Dil"), 26))
-	for l in App.LANGS:
-		var b := UiKit.button(l[1], func(): App.set_lang(l[0]); _build(), "tab_on" if I18n.lang == l[0] else "second")
-		b.custom_minimum_size = Vector2(280, 56)
-		list.add_child(b)
+	var head := HBoxContainer.new()
+	list.add_child(head)
+	var globe := TextureRect.new()
+	globe.texture = UiKit.art("m_globe")
+	globe.custom_minimum_size = Vector2(34, 34)
+	globe.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	globe.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	globe.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	head.add_child(globe)
+	var t := UiKit.title(I18n.t("Dil"), 28)
+	t.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	t.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	head.add_child(t)
+	var close := UiKit.button("✕", func(): cover.queue_free(), "tab")
+	close.custom_minimum_size = Vector2(48, 48)
+	close.tooltip_text = I18n.t("Bağla")
+	head.add_child(close)
+	list.add_child(UiKit.lang_grid(1, func(): cover.queue_free(); _build(), 60.0))
 
 
 func _setup(mode: String) -> void:

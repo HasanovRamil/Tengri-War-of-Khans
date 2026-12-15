@@ -44,6 +44,11 @@ func _ready() -> void:
 		{"name": "hotseat-continents-3h", "mode": "hotseat", "humans": 3, "players": 5, "map": "continents", "size": 16, "diff": "easy"},
 		{"name": "ai-water-conquest", "mode": "ai", "humans": 1, "players": 4, "map": "waterWorld", "size": 14, "diff": "khan", "win": "conquest"},
 	]
+	# SOAK_GAME=massive: one game on the largest map (32×32) against 8 computer rivals, with timings and screenshots
+	if OS.get_environment("SOAK_GAME") == "massive":
+		games = [{"name": "ai-massive-8", "mode": "ai", "humans": 1, "players": 9, "map": OS.get_environment("SOAK_MAP") if OS.get_environment("SOAK_MAP") != "" else "continents", "size": 32, "diff": "hard", "timings": true}]
+		if OS.get_environment("SOAK_WIN") != "":
+			games[0]["win"] = OS.get_environment("SOAK_WIN")
 	for gi in games.size():
 		await _play_game(gi, games[gi], max_rounds)
 	if had_save:
@@ -97,8 +102,29 @@ func _play_game(gi: int, cfg: Dictionary, max_rounds: int) -> void:
 				continue
 		# wait for the computer and the replay
 		var t0 := Time.get_ticks_msec()
+		var slow_frames := 0
+		var worst_frame := 0
+		var last := Time.get_ticks_msec()
 		while g._thread != null and Time.get_ticks_msec() - t0 < 120000:
 			await _frames(1)
+			var now := Time.get_ticks_msec()
+			worst_frame = maxi(worst_frame, now - last)
+			if now - last > 100:
+				slow_frames += 1
+			last = now
+		if Time.get_ticks_msec() - t0 >= 120000:
+			_note("the computer's turn took over 2 minutes")
+		if cfg.get("timings", false):
+			print("round %d: turn %d ms, worst frame while waiting %d ms (%d frames >100 ms), memory %d MB, textures %d MB, objects %d, nodes %d, units %d, cities %d" % [int(g.state.round), Time.get_ticks_msec() - t0, worst_frame, slow_frames, int(OS.get_static_memory_usage() / 1048576), int(Performance.get_monitor(Performance.RENDER_TEXTURE_MEM_USED) / 1048576), int(Performance.get_monitor(Performance.OBJECT_COUNT)), int(Performance.get_monitor(Performance.OBJECT_NODE_COUNT)), g.state.units.size(), g.state.cities.size()])
+			if OS.get_environment("SOAK_SIZES") == "1" and int(g.state.round) % 4 == 0:
+				_sizes(g, "game")
+				for c in g.get_children():
+					_sizes(c, "game/" + c.name)
+			if int(g.state.round) % 15 == 1:
+				await RenderingServer.frame_post_draw
+				var root := OS.get_environment("TEMP").replace("\\", "/") if OS.get_name() == "Windows" else "/tmp"
+				DirAccess.make_dir_recursive_absolute(root.path_join("godot_soak"))
+				get_viewport().get_texture().get_image().save_png(root.path_join("godot_soak/round_%d.png" % int(g.state.round)))
 		if cfg.mode == "hotseat" and g._cover != null:
 			await _frames(2)
 			_press_text(g._cover, "Hazıram")
@@ -113,6 +139,19 @@ func _play_game(gi: int, cfg: Dictionary, max_rounds: int) -> void:
 		if g.busy:
 			_note("still busy after the round ended")
 		_check_state(g.state)
+		# every person lost: the defeat sheet must be up once; then watch the rest
+		if g.get("_shown_out") and not g.get("_watching"):
+			if g._screen == null:
+				_note("defeat sheet missing")
+			else:
+				await _frames(3)
+				await RenderingServer.frame_post_draw
+				var droot := OS.get_environment("TEMP").replace("\\", "/") if OS.get_name() == "Windows" else "/tmp"
+				DirAccess.make_dir_recursive_absolute(droot.path_join("godot_soak"))
+				get_viewport().get_texture().get_image().save_png(droot.path_join("godot_soak/defeat_%d.png" % int(g.state.round)))
+				print("defeated at round %d" % int(g.state.round))
+				_press_text(g._screen, "Sona qədər izlə")
+				await _frames(3)
 		# save and load again now and then, as a player who closes the app
 		if r % 17 == 9 and cfg.mode != "online":
 			ctx = "%s reload after round %d" % [cfg.name, int(g.state.round)]
@@ -127,7 +166,7 @@ func _play_game(gi: int, cfg: Dictionary, max_rounds: int) -> void:
 					_press_text(g._cover, "Hazıram")
 					await _frames(2)
 	ctx = "%s end" % cfg.name
-	print("%s: played to round %d, over=%s, errors so far %d" % [cfg.name, int(g.state.round), str(g.state.over), errors.size()])
+	print("%s: played to round %d, over=%s, winner=%s, errors so far %d" % [cfg.name, int(g.state.round), str(g.state.over), str(g.state.get("winner")), errors.size()])
 	await _frames(30)
 	g.queue_free()
 	await _frames(5)
@@ -269,6 +308,26 @@ func _check_state(s: Dictionary) -> void:
 		for r in ["food", "wood", "stone", "gold"]:
 			if p.resources.has(r) and float(p.resources[r]) < 0:
 				_note("%s has negative %s: %s" % [p.id, r, str(p.resources[r])])
+
+
+## The biggest Dictionary/Array members of a node (to find what keeps memory)
+func _sizes(n: Node, tag: String) -> void:
+	var out := []
+	for pr in n.get_property_list():
+		if pr.type == TYPE_DICTIONARY or pr.type == TYPE_ARRAY or pr.type >= TYPE_PACKED_BYTE_ARRAY:
+			var v = n.get(pr.name)
+			if v == null:
+				continue
+			var sz := 0
+			if v is Dictionary or v is Array:
+				sz = v.size()
+			out.append([sz, pr.name])
+	out.sort()
+	out.reverse()
+	print("  %s: %s" % [tag, str(out.slice(0, 8))])
+	for c in n.get_children():
+		if c.get_child_count() > 50:
+			print("  %s/%s has %d children" % [tag, c.name, c.get_child_count()])
 
 
 func _frames(n: int) -> void:

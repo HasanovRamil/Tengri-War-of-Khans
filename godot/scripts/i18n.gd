@@ -115,6 +115,25 @@ static func civ_strengths(id: String) -> Array:
 	return [r[5], r[6], r[7]] if r != null else Data.civs[id].strengths
 
 
+static func civ_weakness(id: String) -> String:
+	var r = _data("civs", id)
+	return String(r[8]) if r != null and r.size() > 8 else String(Data.civs[id].get("weakness", ""))
+
+
+## The civ's ruler levels ({level, title, hero, text}) in the chosen language (src/i18n/data.ts civLevels)
+static func civ_levels(id: String) -> Array:
+	var r = _data("civs", id)
+	var out: Array = []
+	var levels: Array = Data.civs[id].get("levels", [])
+	for i in levels.size():
+		var l: Dictionary = levels[i]
+		if r != null and r.size() > 11 + i * 3:
+			out.append({"level": l.get("level", i + 1), "title": r[9 + i * 3], "hero": r[10 + i * 3], "text": r[11 + i * 3]})
+		else:
+			out.append(l)
+	return out
+
+
 static func civ_short(id: String) -> String:
 	var r = _data("civs", id)
 	return r[1] if r != null else String(Data.civs[id].short)

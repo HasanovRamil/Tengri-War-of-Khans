@@ -268,10 +268,12 @@ func _set_filter(value: String) -> void:
 func _filtered_civs() -> Array:
 	var out: Array = []
 	var query := _search_text.strip_edges().to_lower()
+	# once every ruler is yours the store still shows them all (to look at), not an empty page
+	var all_mine := Data.civ_ids.all(func(c): return fully_owned(String(c)))
 	for civ in Data.civ_ids:
 		var id := String(civ)
 		# a state leaves the store once all three of its rulers are yours: the list shrinks as you buy
-		if fully_owned(id):
+		if fully_owned(id) and not all_mine:
 			continue
 		var name := I18n.civ_name(id).to_lower()
 		var short_name := I18n.civ_short(id).to_lower()
@@ -306,6 +308,11 @@ func _refresh_grid() -> void:
 	grid.add_theme_constant_override("h_separation", 9)
 	grid.add_theme_constant_override("v_separation", 9)
 	grid.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	if not ids.is_empty() and Data.civ_ids.all(func(c): return fully_owned(String(c))):
+		var done := PanelContainer.new()
+		done.add_theme_stylebox_override("panel", UiKit.box(UiKit.PANEL, 14, UiKit.GOLD))
+		done.add_child(UiKit.label("♛  " + I18n.t("Bütün krallıqlar artıq səndədir."), 18, UiKit.GOLD, true))
+		_grid_holder.add_child(done)
 	_grid_holder.add_child(grid)
 	for civ in ids:
 		grid.add_child(_card(String(civ)))
@@ -560,7 +567,7 @@ func _ruler_traits() -> Control:
 	var traits := VBoxContainer.new()
 	traits.add_theme_constant_override("separation", 4)
 	var civ_data: Dictionary = Data.civs.get(sel_civ, {})
-	var levels: Array = civ_data.get("levels", [])
+	var levels: Array = I18n.civ_levels(sel_civ) if civ_data.size() else []
 	if sel_lvl > 0 and sel_lvl <= levels.size():
 		var level_data: Dictionary = levels[sel_lvl - 1]
 		var trait_title := UiKit.label(String(level_data.get("title", "")), 15, UiKit.GOLD, true)
@@ -570,7 +577,7 @@ func _ruler_traits() -> Control:
 		traits.add_child(trait_text)
 		# this ruler's army: "11 fərqli əsgər" and his own soldiers with numbers and traits
 		traits.add_child(ArmyView.build(sel_civ, sel_lvl - 1, 1, true))
-	var strengths: Array = civ_data.get("strengths", [])
+	var strengths: Array = I18n.civ_strengths(sel_civ) if civ_data.size() else []
 	if not strengths.is_empty():
 		traits.add_child(UiKit.label(I18n.t("Dövlət üstünlükləri"), 13, UiKit.TURQ, true))
 		for strength in strengths:
@@ -804,7 +811,7 @@ static func _portrait(civ: String, lvl: int) -> Texture2D:
 
 
 static func _flag(civ: String) -> Texture2D:
-	for ext in ["png", "webp"]:
+	for ext in ["webp", "png"]:
 		var p := "res://art/flags/%s.%s" % [civ, ext]
 		if ResourceLoader.exists(p):
 			return load(p)
