@@ -260,7 +260,14 @@ export function resolveRound(prev: GameState, orders: Record<string, Order[]>, f
           const reach = reachable(s, u, leaving);
           const requestedTile = tileAt(s, o.x, o.y);
           const blockedByWarGrace = !!requestedTile?.owner && inWarGrace(s, p.id, requestedTile.owner);
-          const dest: [number, number] | undefined = !blockedByWarGrace && (reach.has(`${o.x},${o.y}`) || (phaseOccupancy.has(`${o.x},${o.y}`) && dist(u.x, u.y, o.x, o.y) <= unitStats(s, u).range)) ? [o.x, o.y] : undefined;
+          // An enemy now stands on the planned tile (trained there, or a ship built in the port): the move
+          // still goes if the tile would be in reach without it — the unit then marches up and strikes.
+          const foeThere = phaseOccupancy.get(`${o.x},${o.y}`);
+          const metFoe = !blockedByWarGrace && !reach.has(`${o.x},${o.y}`) && !!foeThere && foeThere.owner !== p.id && hostile(s, p.id, foeThere.owner) && (() => {
+            const { [foeThere.id]: _gone, ...rest } = s.units;
+            return reachable({ ...s, units: rest }, u, leaving).has(`${o.x},${o.y}`);
+          })();
+          const dest: [number, number] | undefined = !blockedByWarGrace && (reach.has(`${o.x},${o.y}`) || metFoe || (phaseOccupancy.has(`${o.x},${o.y}`) && dist(u.x, u.y, o.x, o.y) <= unitStats(s, u).range)) ? [o.x, o.y] : undefined;
           // No silent detour to another tile: the unit stays and the player is told why.
           if (!dest) {
             if (blockedByWarGrace) failUnit(ev, p, 'Yol bağlıdır', u.id);
@@ -315,14 +322,38 @@ export function resolveRound(prev: GameState, orders: Record<string, Order[]>, f
     const resolvedIds = new Set<string>();
     const waiting: { key: string; intent: MoveIntent }[] = [];
     const stillOn = (u: Unit, key: string) => { const now = s.units[u.id]; return !!now && `${now.x},${now.y}` === key; };
+    // The reachable tile nearest the enemy, but never one another move of this round still heads for.
+    const besideSpot = (key: string, intent: MoveIntent, target: Unit): [number, number] | undefined => {
+      const taken = new Set<string>();
+      for (const other of movementIntents) if (other.unit.id !== intent.unit.id && !resolvedIds.has(other.unit.id)) taken.add(`${other.to[0]},${other.to[1]}`);
+      let best: [number, number] | undefined;
+      let bd = Infinity;
+      for (const k of reachable(s, intent.unit).keys()) {
+        if (k === key || taken.has(k)) continue;
+        const [kx, ky] = k.split(',').map(Number);
+        const d = dist(kx, ky, target.x, target.y);
+        if (d > 0 && d < bd) { bd = d; best = [kx, ky]; }
+      }
+      return best;
+    };
     const resolveSingle = (key: string, intent: MoveIntent) => {
       resolvedIds.add(intent.unit.id);
       const occ = phaseOccupancy.get(key);
       const occupant = occ && occ.id !== intent.unit.id && stillOn(occ, key) ? occ : undefined;
       if (occupant) {
         if (!intent.ship && hostile(s, intent.p.id, occupant.owner)) {
-          intent.unit.moved = true;
-          doAttack(s, intent.p, intent.unit, occupant, ev, false);
+          // An enemy took the tile first (e.g. trained in its barracks): march up to it and strike.
+          // A blow that does not kill leaves the unit beside the enemy, not back where it set out.
+          const u = intent.unit;
+          if (dist(u.x, u.y, occupant.x, occupant.y) > unitStats(s, u).range) {
+            const spot = besideSpot(key, intent, occupant);
+            if (!spot) { failUnit(ev, intent.p, 'Hədəfə çatmaq olmur', u.id); snap(); return; }
+            moveUnit(s, intent.p, u, spot[0], spot[1], ev);
+            if (dist(u.x, u.y, occupant.x, occupant.y) <= unitStats(s, u).range) doAttack(s, intent.p, u, occupant, ev, false);
+          } else {
+            u.moved = true;
+            doAttack(s, intent.p, u, occupant, ev, false);
+          }
         } else if (occupant.owner !== intent.p.id) failUnit(ev, intent.p, intent.ship ? 'Sahildəki xana doludur' : 'Xana başqa vahid tərəfindən tutulub', intent.unit.id);
         else if (intent.ship) pend(intent.p, intent.o, intent.i, 'Sahildəki xana doludur');
         else pend(intent.p, intent.o, intent.i, 'Xana başqa vahid tərəfindən tutulub', intent.unit.id);
