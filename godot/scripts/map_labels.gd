@@ -1,6 +1,6 @@
 class_name MapLabels
 extends Node2D
-## Over the units (as on the phone): town name plates in the owner's colour (★ capital, a chain when
+## Over the units (as on the phone): town name plates (the name green / red / white as the soldiers' lights, the rim in the owner's colour (★ capital, a chain when
 ## joined to the capital by road, the level in a yellow badge) and a flame on hit buildings.
 ## Text is drawn three times larger and scaled down, so it stays sharp when the map is zoomed in.
 
@@ -46,10 +46,17 @@ func _draw() -> void:
 func _plate(c: Dictionary) -> void:
 	var p := map.to_px(Vector2i(int(c.x), int(c.y)))
 	var owned: bool = c.get("owner") != null
-	var bg := map._owner_color(c.owner) if owned else Color("6d5c45")
-	if owned and bg.a == 0.0:
-		bg = Color("555555")
-	var pale := bg.get_luminance() > 0.6 # a white or yellow people: white letters vanished on it
+	var rim := map._owner_color(c.owner) if owned else Color("6d5c45")
+	if owned and rim.a == 0.0:
+		rim = Color("555555")
+	# the name in the colour of the soldiers' lights: my towns green, at war red, at peace (and free
+	# villages) white; on a dark plate so every colour reads, the rim in the owner's colour
+	var side := "neutral"
+	if owned:
+		var sides: Dictionary = map.data.get("sides", {})
+		side = String(sides.get(String(c.owner), "me" if String(c.owner) == map.viewer_id and map.viewer_id != "" else "neutral"))
+	var name_col: Color = UnitView2D.SIDE_COLORS.get(side, Color.WHITE)
+	var bg := Color(0.05, 0.07, 0.12, 0.9)
 	var name := I18n.city_name(String(c.name))
 	var w := _text_w(name, 9)
 	var star := "★" if c.get("capital", false) else ""
@@ -69,16 +76,16 @@ func _plate(c: Dictionary) -> void:
 	var box := StyleBoxFlat.new()
 	box.bg_color = bg
 	box.set_corner_radius_all(6)
-	box.set_border_width_all(1)
-	box.border_color = Color(1, 1, 1, 0.6)
+	box.set_border_width_all(2)
+	box.border_color = rim
 	box.anti_aliasing = true
 	draw_style_box(box, r)
 	var x := r.position.x + 5.0
 	var base := r.position.y + 10.5
 	if star != "":
-		_text(Vector2(x, base), star, 9, Color("9a6a00") if pale else Color("ffe082"))
+		_text(Vector2(x, base), star, 9, Color("ffe082"))
 		x += sw
-	_text(Vector2(x, base), name, 9, Color("1b1410") if pale else Color.WHITE)
+	_text(Vector2(x, base), name, 9, name_col)
 	x += w + 3.0
 	if linked:
 		var ic := MapArt.icon("link")
