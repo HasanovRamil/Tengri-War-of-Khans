@@ -1167,7 +1167,25 @@
     "Düşmən torpağında: hərəkət +1": "In enemy land: move +1",
     "Fit oxu: hərəkət −1": "Whistling arrow: move −1",
     "bu tur yerindən tərpənə bilmir": "cannot move this round",
-    "Çıxara biləcəyin əsgərlər": "Soldiers you can train"
+    "Çıxara biləcəyin əsgərlər": "Soldiers you can train",
+    "Öz işlək e-poçtunu yaz: təsdiq kodu ora gələcək. Uydurma ünvanla qeydiyyat bitmir, şifrəni də bərpa edə bilməzsən.": "Use your own working e-mail: the confirmation code goes there. A made-up address can't finish sign-up, and you couldn't reset your password either.",
+    "Bəli, {email} yaz": "Yes, use {email}",
+    "Kod gəlmir? E-poçtu düzəlt": "No code? Fix your e-mail",
+    "Adı dəyiş": "Change name",
+    "E-poçtu dəyiş": "Change e-mail",
+    "3–20 simvol: hərf, rəqəm, _ və ya . Yeni ad dərhal hər yerdə görünür, davam edən oyunlarda da.": "3–20 characters: letters, digits, _ or . The new name shows everywhere at once, in running games too.",
+    "Yeni istifadəçi adı": "New username",
+    "Yeni ünvana 6 rəqəmli kod göndərəcəyik. Kodu yazana qədər köhnə e-poçt qalır.": "We'll send a 6-digit code to the new address. Your old e-mail stays until you enter the code.",
+    "İndiki şifrə": "Current password",
+    "E-poçtu və şifrəni yaz": "Enter the e-mail and password",
+    "E-poçtda səhv var. Bunu nəzərdə tutursan: {email}?": "There's a typo in the e-mail. Did you mean {email}?",
+    "Müvəqqəti (birdəfəlik) e-poçt qəbul olunmur. Öz Gmail ünvanını yaz.": "Temporary (throwaway) e-mail isn't accepted. Use your own Gmail address.",
+    "Belə Gmail ünvanı ola bilməz: Gmail adı 6–30 simvoldur, yalnız latın hərfi, rəqəm və nöqtə.": "That Gmail address can't exist: a Gmail name is 6–30 characters, only Latin letters, digits and dots.",
+    "{domain} ünvanı məktub qəbul etmir. E-poçtu yoxla.": "{domain} doesn't accept mail. Check the e-mail.",
+    "Bu cihazdan çox kod istənilib. 1 saat sonra yenidən cəhd et.": "Too many codes requested from this device. Try again in an hour.",
+    "Bu, onsuz da sənin e-poçtundur": "That's already your e-mail",
+    "Bu e-poçtla artıq hesab var": "An account with this e-mail already exists",
+    "E-poçt dəyişməyi yenidən başla": "Start the e-mail change again"
   },
   "data": {
     "civs": {

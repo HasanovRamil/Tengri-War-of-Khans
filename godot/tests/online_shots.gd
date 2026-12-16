@@ -43,10 +43,16 @@ func _run() -> void:
 	acc._go("signup")
 	await _frames(2)
 	acc._inputs.username.text = "Ramil" + stamp
-	acc._inputs.email.text = "ramil%s@example.com" % stamp
+	acc._inputs.email.text = "ramil%s@gmial.com" % stamp
 	acc._inputs.password.text = "gizli123"
 	acc._inputs.password2.text = "gizli123"
 	await _shot("2_signup")
+	# a typo in the domain: the server names the right address, the app offers it
+	await acc._submit()
+	await _frames(4)
+	check(acc.mode == "signup" and acc.suggestion == "ramil%s@gmail.com" % stamp, "e-mail typo: suggestion shown")
+	await _shot("2b_signup_typo")
+	acc._inputs.email.text = "ramil%s@example.com" % stamp
 	await acc._submit()
 	await _frames(4)
 	check(acc.mode == "signupCode" and acc.f.code.length() == 6, "sign-up code step (dev code filled)")
@@ -208,6 +214,32 @@ func _run() -> void:
 	var pf := _scene()
 	check(pf.me.stats.playing == 1 and pf.me.stats.friends == 1, "profile: 1 game playing, 1 friend")
 	await _shot("13_profile")
+	# change the name, then the e-mail with a code
+	pf._edit("name")
+	pf._edit_inputs.username.text = "Xaqan" + stamp
+	await _scroll_end(pf)
+	await _shot("13b_profile_name")
+	await pf._save_edit()
+	await _frames(2)
+	check(Net.user_name == "Xaqan" + stamp and pf.editing == "", "profile: name changed")
+	pf._edit("email")
+	pf._edit_inputs.email.text = "xaqan%s@gmail.con" % stamp
+	pf._edit_inputs.password.text = "gizli123"
+	await pf._save_edit()
+	check(pf.editing == "email" and pf._edit_inputs.email.text == "xaqan%s@gmail.com" % stamp, "profile: e-mail typo fixed in the field")
+	await _scroll_end(pf)
+	await _shot("13c_profile_email_typo")
+	pf._edit_inputs.email.text = "xaqan%s@example.com" % stamp
+	pf._edit_inputs.password.text = "gizli123"
+	await pf._save_edit()
+	check(pf.editing == "emailCode" and pf._edit_inputs.code.text.length() == 6, "profile: e-mail code step")
+	await _scroll_end(pf)
+	await _shot("13d_profile_email_code")
+	await pf._save_edit()
+	await _frames(2)
+	check(pf.editing == "" and pf.me.email == "xaqan%s@example.com" % stamp, "profile: e-mail changed")
+	await _scroll_end(pf)
+	await _shot("13e_profile_done")
 	pf.deleting = true
 	pf._build()
 	pf._pass.text = "yanlis999"
@@ -228,6 +260,17 @@ func _until(cond: Callable, max_frames := 600) -> void:
 			return
 		await get_tree().process_frame
 	check(false, "timed out waiting")
+
+
+## the account forms sit at the bottom of the profile: scroll there for the screenshot
+func _scroll_end(n: Node) -> void:
+	await _frames(2)
+	for sc in n.find_children("*", "ScrollContainer", true, false):
+		sc.scroll_vertical = 100000
+	# an achievement toast would cover the form
+	for layer in Awards.find_children("*", "CanvasLayer", true, false):
+		layer.visible = false
+	await _frames(2)
 
 
 func _frames(n: int) -> void:

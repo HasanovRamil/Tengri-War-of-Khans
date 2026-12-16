@@ -103,6 +103,28 @@ try {
   await expectFail('old token dead after reset', () => call('GET', '/api/games', a.token), 'Qeydiyyat');
   await expectFail('old password dead after reset', () => call('POST', '/api/auth/login', undefined, { login: 'ramil', password: 'gizli123' }), 'səhvdir');
   a.token = reset.token;
+  // e-mail checks before a code is mailed
+  await expectFail('gmail typo', () => call('POST', '/api/auth/register', undefined, { username: 'Yazi', email: 'yazi.sehv@gmial.com', password: '123456' }), 'yazi.sehv@gmail.com');
+  await expectFail('impossible gmail name', () => call('POST', '/api/auth/register', undefined, { username: 'Qisa', email: 'abc@gmail.com', password: '123456' }), 'Gmail');
+  await expectFail('throwaway mail', () => call('POST', '/api/auth/register', undefined, { username: 'Atma', email: 'x@mailinator.com', password: '123456' }), 'birdəfəlik');
+  // changing the username and the e-mail from the profile
+  const c0 = await signup('Deyis', 'deyis@example.com', 'parol000');
+  await expectFail('username change: taken', () => call('POST', '/api/me/username', c0.token, { username: 'dost' }), 'tutulub');
+  const renamed = await call('POST', '/api/me/username', c0.token, { username: 'Deyisen' });
+  if (renamed.user.name !== 'Deyisen') throw new Error('rename failed');
+  await call('POST', '/api/auth/login', undefined, { login: 'deyisen', password: 'parol000' });
+  await expectFail('old username freed', () => call('POST', '/api/auth/login', undefined, { login: 'deyis', password: 'parol000' }), 'səhvdir');
+  await expectFail('email change: wrong password', () => call('POST', '/api/me/email', c0.token, { email: 'yeni@example.com', password: 'yox' }), 'Şifrə səhvdir');
+  await expectFail('email change: taken', () => call('POST', '/api/me/email', c0.token, { email: 'dost@example.com', password: 'parol000' }), 'artıq hesab');
+  await expectFail('email change: typo', () => call('POST', '/api/me/email', c0.token, { email: 'deyisen1@gmail.con', password: 'parol000' }), 'gmail.com');
+  const ec = await call('POST', '/api/me/email', c0.token, { email: 'yeni@example.com', password: 'parol000' });
+  await expectFail('email change: wrong code', () => call('POST', '/api/me/email/verify', c0.token, { code: '000000' }), 'Kod səhvdir');
+  await call('POST', '/api/me/email/verify', c0.token, { code: ec.devCode });
+  const me0 = await call('GET', '/api/me', c0.token);
+  if (me0.email !== 'yeni@example.com') throw new Error('email not changed');
+  await call('POST', '/api/auth/login', undefined, { login: 'yeni@example.com', password: 'parol000' });
+  await expectFail('old email freed', () => call('POST', '/api/auth/login', undefined, { login: 'deyis@example.com', password: 'parol000' }), 'səhvdir');
+  console.log('ok: username and e-mail change');
   // store: a paid ruler is closed until bought or gifted; free level 1 is open; premium opens all
   await expectFail('paid ruler closed', () => call('POST', '/api/games', b.token, { civId: 'ottoman', ruler: 0, sizeId: 'small', aiCount: 1, maxHumans: 2, turnSeconds: 0 }), 'hökmdar');
   await expectFail('online needs one bought ruler', () => call('POST', '/api/games', b.token, { civId: 'mamluk', sizeId: 'small', aiCount: 1, maxHumans: 2, turnSeconds: 0 }), 'ən azı bir hökmdar');

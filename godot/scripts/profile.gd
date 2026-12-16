@@ -40,6 +40,12 @@ var deleting := false
 var del_error := ""
 var busy := false
 var _pass: LineEdit
+## Hesab → change the name or the e-mail: "" / "name" / "email" / "emailCode"
+var editing := ""
+var edit_error := ""
+var edit_info := ""
+var new_email := ""
+var _edit_inputs := {}
 var _body: VBoxContainer
 var _wide := false
 
@@ -317,14 +323,24 @@ func _build_content() -> void:
 		App.go("account"))
 	pw.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	actions.add_child(pw)
+	var ren := UiKit.button("✎  " + I18n.t("Adı dəyiş"), func(): _edit("name"))
+	ren.name = "ChangeName"
+	ren.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	actions.add_child(ren)
+	var mail := UiKit.button("✉  " + I18n.t("E-poçtu dəyiş"), func(): _edit("email"))
+	mail.name = "ChangeEmail"
+	mail.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	actions.add_child(mail)
 	# deleting the account comes last, away from the everyday buttons
 	if not deleting:
-		var del := UiKit.button("🗑  " + I18n.t("Hesabı sil"), func(): deleting = true; _build(), "danger")
+		var del := UiKit.button("🗑  " + I18n.t("Hesabı sil"), func(): deleting = true; editing = ""; _build(), "danger")
 		del.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		actions.add_child(del)
 	for b in actions.get_children():
 		b.custom_minimum_size.y = 54
 		b.add_theme_font_size_override("font_size", 19)
+	if editing != "":
+		_build_edit_form(ac)
 	if deleting:
 		_build_delete_form(ac)
 	if error != "":
@@ -440,3 +456,123 @@ func _delete() -> void:
 		return
 	Net.logout()
 	App.go("home")
+
+
+func _edit(what: String) -> void:
+	editing = what
+	_edit_inputs = {}
+	deleting = false
+	edit_error = ""
+	edit_info = ""
+	_build()
+
+
+## Hesab → a new name, or a new e-mail confirmed by a code mailed to it
+func _build_edit_form(parent: VBoxContainer) -> void:
+	# the page rebuilds itself (store, achievements, resize): keep what was typed
+	var typed := {}
+	for k in _edit_inputs:
+		if is_instance_valid(_edit_inputs[k]):
+			typed[k] = (_edit_inputs[k] as LineEdit).text
+	_edit_inputs = {}
+	var box := _panel(UiKit.PANEL, UiKit.GOLD, 14)
+	box.name = "EditAccountForm"
+	parent.add_child(box)
+	var v := VBoxContainer.new()
+	v.add_theme_constant_override("separation", 8)
+	box.add_child(v)
+	var add_input := func(key: String, placeholder: String, value := "", secret := false) -> LineEdit:
+		var e := UiKit.input(placeholder, typed.get(key, value), secret)
+		e.text_submitted.connect(func(_t): _save_edit())
+		_edit_inputs[key] = e
+		v.add_child(e)
+		return e
+	match editing:
+		"name":
+			v.add_child(UiKit.title(I18n.t("Adı dəyiş"), 22, UiKit.GOLD))
+			v.add_child(UiKit.label(I18n.t("3–20 simvol: hərf, rəqəm, _ və ya . Yeni ad dərhal hər yerdə görünür, davam edən oyunlarda da."), 15, UiKit.DIM))
+			add_input.call("username", I18n.t("Yeni istifadəçi adı"), str(me.get("name", Net.user_name)))
+		"email":
+			v.add_child(UiKit.title(I18n.t("E-poçtu dəyiş"), 22, UiKit.GOLD))
+			v.add_child(UiKit.label(I18n.t("Yeni ünvana 6 rəqəmli kod göndərəcəyik. Kodu yazana qədər köhnə e-poçt qalır."), 15, UiKit.DIM))
+			var e: LineEdit = add_input.call("email", "ad@gmail.com", new_email)
+			e.virtual_keyboard_type = LineEdit.KEYBOARD_TYPE_EMAIL_ADDRESS
+			add_input.call("password", I18n.t("İndiki şifrə"), "", true)
+		"emailCode":
+			v.add_child(UiKit.title(I18n.t("E-poçtu təsdiqlə"), 22, UiKit.GOLD))
+			var c: LineEdit = add_input.call("code", I18n.t("6 rəqəmli kod"), "")
+			c.max_length = 6
+			c.virtual_keyboard_type = LineEdit.KEYBOARD_TYPE_NUMBER
+	if edit_info != "":
+		v.add_child(UiKit.label(edit_info, 16, UiKit.GOLD, true))
+	if edit_error != "":
+		v.add_child(UiKit.label(edit_error, 16, Color("ff8a80"), true))
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 8)
+	v.add_child(row)
+	row.add_child(UiKit.button(I18n.t("Ləğv et"), func(): editing = ""; edit_error = ""; edit_info = ""; _build()))
+	var texts := {"name": "Yadda saxla", "email": "Kodu göndər", "emailCode": "Təsdiqlə"}
+	row.add_child(UiKit.button(I18n.t("Gözlə…") if busy else I18n.t(texts[editing]), _save_edit, "main", not busy))
+	if editing == "emailCode":
+		v.add_child(UiKit.button(I18n.t("Kod gəlmir? E-poçtu düzəlt"), func(): _edit("email"), "link"))
+
+
+func _save_edit() -> void:
+	if busy:
+		return
+	var val := {}
+	for k in _edit_inputs:
+		val[k] = (_edit_inputs[k] as LineEdit).text.strip_edges()
+	edit_error = ""
+	var r: Dictionary
+	match editing:
+		"name":
+			if val.username == str(me.get("name", "")):
+				editing = ""
+				_build()
+				return
+			busy = true
+			_build()
+			r = await Net.change_username(val.username)
+		"email":
+			new_email = val.email
+			if new_email == "" or val.password == "":
+				edit_error = I18n.t("E-poçtu və şifrəni yaz")
+				_build()
+				return
+			busy = true
+			_build()
+			r = await Net.start_email_change(new_email, val.password)
+		"emailCode":
+			busy = true
+			_build()
+			r = await Net.finish_email_change(val.code)
+	busy = false
+	if not is_inside_tree():
+		return
+	if not r.ok:
+		edit_error = r.error
+		# a typo the server recognised: put its guess in the field, one more tap sends it
+		var guess := str(r.get("params", {}).get("email", ""))
+		if editing == "email" and guess != "":
+			new_email = guess
+			if is_instance_valid(_edit_inputs.get("email")):
+				(_edit_inputs.email as LineEdit).text = guess
+		_build()
+		return
+	match editing:
+		"name":
+			me.name = Net.user_name
+			editing = ""
+		"email":
+			editing = "emailCode"
+			edit_info = I18n.t("{email} ünvanına 6 rəqəmli kod göndərdik. Görmürsənsə, Spam qovluğuna bax.", {"email": new_email})
+			if str(r.data.get("devCode", "")) != "":
+				_build()
+				(_edit_inputs.code as LineEdit).text = str(r.data.devCode)
+				return
+		"emailCode":
+			me.email = new_email
+			editing = ""
+			edit_info = ""
+	_build()

@@ -1167,7 +1167,25 @@
     "Düşmən torpağında: hərəkət +1": "Düşman topraklarında: hareket +1",
     "Fit oxu: hərəkət −1": "Islıklı ok: hareket −1",
     "bu tur yerindən tərpənə bilmir": "bu tur yerinden kıpırdayamaz",
-    "Çıxara biləcəyin əsgərlər": "Çıkarabileceğin askerler"
+    "Çıxara biləcəyin əsgərlər": "Çıkarabileceğin askerler",
+    "Öz işlək e-poçtunu yaz: təsdiq kodu ora gələcək. Uydurma ünvanla qeydiyyat bitmir, şifrəni də bərpa edə bilməzsən.": "Kendi çalışan e-postanı yaz: onay kodu oraya gelecek. Uydurma adresle kayıt tamamlanmaz, şifreni de sıfırlayamazsın.",
+    "Bəli, {email} yaz": "Evet, {email} yaz",
+    "Kod gəlmir? E-poçtu düzəlt": "Kod gelmedi mi? E-postayı düzelt",
+    "Adı dəyiş": "Adı değiştir",
+    "E-poçtu dəyiş": "E-postayı değiştir",
+    "3–20 simvol: hərf, rəqəm, _ və ya . Yeni ad dərhal hər yerdə görünür, davam edən oyunlarda da.": "3–20 karakter: harf, rakam, _ veya . Yeni ad hemen her yerde görünür, devam eden oyunlarda da.",
+    "Yeni istifadəçi adı": "Yeni kullanıcı adı",
+    "Yeni ünvana 6 rəqəmli kod göndərəcəyik. Kodu yazana qədər köhnə e-poçt qalır.": "Yeni adrese 6 haneli kod göndereceğiz. Kodu girene kadar eski e-posta kalır.",
+    "İndiki şifrə": "Mevcut şifre",
+    "E-poçtu və şifrəni yaz": "E-postayı ve şifreyi yaz",
+    "E-poçtda səhv var. Bunu nəzərdə tutursan: {email}?": "E-postada hata var. Bunu mu demek istedin: {email}?",
+    "Müvəqqəti (birdəfəlik) e-poçt qəbul olunmur. Öz Gmail ünvanını yaz.": "Geçici (tek kullanımlık) e-posta kabul edilmiyor. Kendi Gmail adresini yaz.",
+    "Belə Gmail ünvanı ola bilməz: Gmail adı 6–30 simvoldur, yalnız latın hərfi, rəqəm və nöqtə.": "Böyle bir Gmail adresi olamaz: Gmail adı 6–30 karakterdir, yalnızca Latin harfi, rakam ve nokta.",
+    "{domain} ünvanı məktub qəbul etmir. E-poçtu yoxla.": "{domain} e-posta kabul etmiyor. E-postayı kontrol et.",
+    "Bu cihazdan çox kod istənilib. 1 saat sonra yenidən cəhd et.": "Bu cihazdan çok fazla kod istendi. 1 saat sonra tekrar dene.",
+    "Bu, onsuz da sənin e-poçtundur": "Bu zaten senin e-postan",
+    "Bu e-poçtla artıq hesab var": "Bu e-postayla zaten bir hesap var",
+    "E-poçt dəyişməyi yenidən başla": "E-posta değişikliğini yeniden başlat"
   },
   "data": {
     "civs": {
