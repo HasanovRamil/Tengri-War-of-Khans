@@ -1185,7 +1185,13 @@
     "Bu cihazdan çox kod istənilib. 1 saat sonra yenidən cəhd et.": "Bu cihazdan çok fazla kod istendi. 1 saat sonra tekrar dene.",
     "Bu, onsuz da sənin e-poçtundur": "Bu zaten senin e-postan",
     "Bu e-poçtla artıq hesab var": "Bu e-postayla zaten bir hesap var",
-    "E-poçt dəyişməyi yenidən başla": "E-posta değişikliğini yeniden başlat"
+    "E-poçt dəyişməyi yenidən başla": "E-posta değişikliğini yeniden başlat",
+    "Hamısına bax": "Hepsini gör",
+    "Hökmdarın özəlliyi": "Hükümdarın özelliği",
+    "Əsgərlər ({n})": "Askerler ({n})",
+    "Şəhərdə çıxır və onu qoruyur.": "Şehirde çıkar ve onu korur.",
+    "Sərkərdələr: {rank} ({n})": "Komutanlar: {rank} ({n})",
+    "Bu hökmdarın {n} fərqli sərkərdəsi var.": "Bu hükümdarın {n} farklı komutanı var."
   },
   "data": {
     "civs": {

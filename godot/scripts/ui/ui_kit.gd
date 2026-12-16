@@ -613,7 +613,7 @@ static func _switch_row(text: String, icon: Texture2D, on: bool, cb: Callable) -
 
 ## A picture from res://art/ui (the menu icons, the logo, the menu background)
 static func art(name: String) -> Texture2D:
-	for ext in ["png", "webp"]:
+	for ext in ["webp"]:
 		var p := "res://art/ui/%s.%s" % [name, ext]
 		if ResourceLoader.exists(p):
 			return load(p)

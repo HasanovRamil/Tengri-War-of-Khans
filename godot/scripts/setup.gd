@@ -433,7 +433,14 @@ func _states() -> void:
 		own_names.append(I18n.unit_name(String(ut), sel))
 	var al := UiKit.label("⚔ " + ArmyView.count_text(sel, lvl) + (" · " + ", ".join(own_names) if own_names.size() else ""), 15, UiKit.GOLD, true)
 	al.name = "ArmyLine"
-	bv.add_child(al)
+	al.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	al.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	# beside the short line: the full-screen sheet of this ruler (pictures of every soldier, guard, commander)
+	var arow := HBoxContainer.new()
+	arow.add_theme_constant_override("separation", 8)
+	arow.add_child(al)
+	arow.add_child(RulerSheet.more_button(self, sel, lvl))
+	bv.add_child(arow)
 	# the shop for this state: single levels in order, or the pack (25% off)
 	var offers: Array = Store.offers_for(sel)
 	if not offers.is_empty():
@@ -635,6 +642,10 @@ func _show_civ_details(id: String) -> void:
 	if civ.has("startTech"):
 		var st := Data.civ_tech_id(id, Data.civ_start_tech(id, _ruler(id)))
 		hv.add_child(_icon_line("star", I18n.t("Başlanğıc: {tech}", {"tech": I18n.tech_name(st)}), 16, UiKit.TURQ, true))
+	# the chosen ruler on one full screen: every soldier, the city guard and the commanders with pictures
+	var more := RulerSheet.more_button(self, id, _ruler(id))
+	more.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+	hv.add_child(more)
 
 	# 2. Strengths & weakness
 	bv.add_child(UiKit.title(I18n.t("Güclü tərəflər"), 22, UiKit.GOLD))
@@ -880,10 +891,7 @@ func _start() -> void:
 func _portrait_tex(cid: String, ridx: int) -> Texture2D:
 	for path in [
 		"res://art/portraits/%s_%d.webp" % [cid, ridx],
-		"res://art/portraits/%s_%d.png" % [cid, ridx],
-		"res://art/portraits/%s_%d.jpg" % [cid, ridx],
 		"res://art/portraits/%s.webp" % cid,
-		"res://art/portraits/%s.png" % cid,
 	]:
 		if ResourceLoader.exists(path):
 			return load(path)

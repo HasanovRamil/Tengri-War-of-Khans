@@ -9,8 +9,8 @@ from PIL import Image
 DIR = "godot/art/map/baked/"
 pieces = json.load(open(DIR + "atlas.json", encoding="utf8"))["pieces"]
 S = 3  # pixels per board pixel
-for path in sorted(glob.glob(DIR + "u_*_a.png")):
-    info = pieces[path.replace("\\", "/").split("/")[-1][:-4]]
+for path in sorted(glob.glob(DIR + "u_*_a.webp")):
+    info = pieces[path.replace("\\", "/").split("/")[-1][:-5]]
     im = Image.open(path).convert("RGBA")
     px = im.load()
     # the colour-black render on top, the colour-white one in the lower half of the picture
@@ -32,4 +32,4 @@ for path in sorted(glob.glob(DIR + "u_*_a.png")):
             else:
                 continue
             px[x, y] = px[x, y + half] = col
-    im.save(path, optimize=True)
+    im.save(path, "WEBP", lossless=True, quality=100, method=6)

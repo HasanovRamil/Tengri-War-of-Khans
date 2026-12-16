@@ -1185,7 +1185,13 @@
     "Bu cihazdan çox kod istənilib. 1 saat sonra yenidən cəhd et.": "С этого устройства запрошено слишком много кодов. Попробуй через час.",
     "Bu, onsuz da sənin e-poçtundur": "Это и так твоя почта",
     "Bu e-poçtla artıq hesab var": "Аккаунт с этой почтой уже есть",
-    "E-poçt dəyişməyi yenidən başla": "Начни смену почты заново"
+    "E-poçt dəyişməyi yenidən başla": "Начни смену почты заново",
+    "Hamısına bax": "Смотреть всё",
+    "Hökmdarın özəlliyi": "Особенность правителя",
+    "Əsgərlər ({n})": "Воины ({n})",
+    "Şəhərdə çıxır və onu qoruyur.": "Появляется в городе и охраняет его.",
+    "Sərkərdələr: {rank} ({n})": "Полководцы: {rank} ({n})",
+    "Bu hökmdarın {n} fərqli sərkərdəsi var.": "У этого правителя {n} разных полководцев."
   },
   "data": {
     "civs": {
