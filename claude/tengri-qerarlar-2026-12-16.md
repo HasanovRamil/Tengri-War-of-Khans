@@ -20,3 +20,9 @@
 - `project.godot`: `boot_splash/image=res://art/brand/splash.png`, `boot_splash/stretch_mode=1` (Keep: ekrana sığdırır). `export_presets.cfg` (Android və Android AAB): `launcher_icons/*`, `splash_screen/background_color` açılışla eyni göy. Android 12+ sistem açılışı ön qatı götürür, o da artıq kəsilmir.
 - Yenidən qurmaq: `python3 scripts/make-android-icon.py`. Windows (`icon.ico`), Web və menyu loqosu dəyişmədi.
 - Real telefonda hələ yoxlanmayıb.
+
+## Rəqiblərin turunda oyundan çıxanda çökmə
+
+- 50 turluq oyunda tapıldı: kompüterlər düşünərkən "Əsas menyu" basılanda oyun ekranı silinirdi, AI thread-i isə işləməyə davam edirdi ("Thread destroyed without completion", sonra double free / Aborted).
+- Qərar: `game.gd` `_exit_tree`-də thread-i gözləyir (hər çıxış yolu üçün sığorta). "Əsas menyu" isə `_leave()` ilə əvvəl saxlayır, "Rəqiblər düşünür…" göstərib thread bitənə qədər ekranı açıq saxlayır, sonra çıxır. Həmin turun nəticəsi atılır; qayıdanda tur saxlanmış vəziyyətdən yenidən oynanır.
+- Test: `tests/leave_mid_round.tscn` (köhnə kodda 2 yoxlama düşür).

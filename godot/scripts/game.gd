@@ -84,6 +84,7 @@ var _rank_score: Label
 var _screen: Control
 var _screen_kind := ""
 var _thread: Thread
+var _leaving := false # the menu asked to leave while the computers think
 var _replay: Array = [] ## frames still to show
 var _replay_phase_events: Array = [] ## non-movement events collected inside each ruler's movement/combat/capture sequence
 var _replay_idx := 0 ## next replay frame; avoid O(n) pop_front shifts
@@ -241,6 +242,26 @@ func _enter_tree() -> void:
 func _exit_tree() -> void:
 	RenderingServer.set_default_clear_color(UiKit.BG)
 	Awards.hold_popups(false)
+	# the computers may still be thinking: a thread freed while it runs crashes the game
+	if _thread != null:
+		_thread.wait_to_finish()
+		_thread = null
+
+
+## Leave the game screen. While the computers think, wait for them first (the screen stays alive),
+## so the worker thread is never freed mid-run; the round they were playing is dropped and replayed on return.
+func _leave(scene: String) -> void:
+	if _leaving:
+		return # a second press while waiting
+	_save()
+	if _thread != null:
+		_leaving = true
+		say(I18n.t("Rəqiblər düşünür…"))
+		while _thread.is_alive():
+			await get_tree().process_frame
+		_thread.wait_to_finish()
+		_thread = null
+	App.go(scene)
 
 
 # ---------- the plan of this round ----------
@@ -699,7 +720,7 @@ func _process(delta: float) -> void:
 			load_online()
 		if _net_label != null and net.deadline != null and Engine.get_process_frames() % 30 == 0:
 			_refresh_net()
-	if _thread != null and not _thread.is_alive():
+	if _thread != null and not _leaving and not _thread.is_alive():
 		var res: Array = _thread.wait_to_finish()
 		_thread = null
 		_after_round(res)
@@ -2442,7 +2463,7 @@ func _open_menu() -> void:
 		UiKit.open_settings(_ui, _reopen))
 	sets.custom_minimum_size = Vector2(300, 60)
 	list.add_child(sets)
-	var home := UiKit.button("⌂ " + I18n.t("Əsas menyu"), func(): _save(); App.go("online" if mode == "online" else "home"))
+	var home := UiKit.button("⌂ " + I18n.t("Əsas menyu"), func(): _leave("online" if mode == "online" else "home"))
 	home.custom_minimum_size = Vector2(300, 60)
 	list.add_child(home)
 	# online: give up. The computer plays my empire from now on; if one person is left, they win

@@ -119,6 +119,8 @@ jobs:
           timeout 240 xvfb-run -a $GODOT --path godot --rendering-driver opengl3 res://tests/diplomacy_shots.tscn
           echo "Running tap_through (a tap on a town button must not reach the map)"
           timeout 240 xvfb-run -a $GODOT --path godot --rendering-driver opengl3 res://tests/tap_through.tscn
+          echo "Running leave_mid_round (leaving the game while the computers think must not crash)"
+          timeout 240 xvfb-run -a $GODOT --path godot --rendering-driver opengl3 res://tests/leave_mid_round.tscn
           echo "Running soak_play (4 games played like a restless person; fails on any script error)"
           SOAK_ROUNDS=10 timeout 600 xvfb-run -a $GODOT --path godot --rendering-driver opengl3 res://tests/soak_play.tscn
 
