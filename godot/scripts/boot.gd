@@ -10,6 +10,10 @@ extends Node
 ## A pack can only replace files. When a build changes the engine, the autoload list or the
 ## global classes, its "base" differs: then the bar offers the new installer instead.
 ##
+## Android cannot load packs: there a new build is a new APK/AAB. The game asks the server which build
+## players should have (/api/app-version) and offers "Yenilə": the Play Store page, or for the debug APK
+## (net.ocaq.tengri.godot, installed by hand) the newest APK of the android-latest release.
+##
 ## Keep this script free of class_name references: those would load the old scripts before
 ## the new pack is mounted.
 
@@ -44,6 +48,9 @@ func _init() -> void:
 
 
 func _ready() -> void:
+	if _android_notice():
+		_check_android.call_deferred()
+		return
 	if not _can_update():
 		return
 	# a reinstall (newer built-in game) makes downloaded packs useless
@@ -57,6 +64,43 @@ static func _can_update() -> bool:
 	if OS.get_environment("TENGRI_UPDATE_TEST") == "1":
 		return true
 	return OS.has_feature("pc") and OS.has_feature("template") and not OS.has_feature("web")
+
+
+## An exported Android game (not a dev run: CI stamps the build number) only shows a notice
+static func _android_notice() -> bool:
+	if OS.get_environment("TENGRI_UPDATE_TEST") == "android":
+		return true
+	return OS.has_feature("android") and OS.has_feature("template")
+
+
+const PLAY_URL := "https://play.google.com/store/apps/details?id=net.ocaq.tengri"
+const APK_URL := "https://github.com/HasanovRamil/Tengri-War-of-Khans/releases/download/android-latest/tengri.apk"
+
+
+## the debug APK (its own package, installed by hand next to the Play Store game)
+static func _is_debug_apk() -> bool:
+	var env := OS.get_environment("TENGRI_UPDATE_APK")
+	if env != "":
+		return env == "1"
+	return OS.get_user_data_dir().contains("net.ocaq.tengri.godot")
+
+
+func _check_android() -> void:
+	if build <= 0 and OS.get_environment("TENGRI_UPDATE_TEST") != "android":
+		return
+	var api := OS.get_environment("TENGRI_SERVER")
+	if api == "":
+		api = "https://api.ocaq.net/ramilisaugur"
+	var v = await _get_json(api + "/api/app-version?t=%d" % Time.get_unix_time_from_system())
+	if typeof(v) != TYPE_DICTIONARY:
+		return
+	var apk := _is_debug_apk()
+	# the APK follows every main build; the Play game only builds already published on Play
+	var want := int(v.get("latest", 0)) if apk else int(v.get("android", 0))
+	if want <= build:
+		return
+	_offer = {"kind": "update", "url": APK_URL if apk else PLAY_URL}
+	_show()
 
 
 func server() -> String:
@@ -147,10 +191,10 @@ static func _read_json(path: String) -> Dictionary:
 # ---------- the bar on top of every screen ----------
 
 const WORDS := {
-	"az": {"restart": "Yeni versiya hazırdır", "restart_btn": "Yenidən başlat", "installer": "Yeni versiya var", "installer_btn": "Yüklə"},
-	"tr": {"restart": "Yeni sürüm hazır", "restart_btn": "Yeniden başlat", "installer": "Yeni sürüm var", "installer_btn": "İndir"},
-	"en": {"restart": "A new version is ready", "restart_btn": "Restart", "installer": "A new version is out", "installer_btn": "Download"},
-	"ru": {"restart": "Новая версия готова", "restart_btn": "Перезапустить", "installer": "Есть новая версия", "installer_btn": "Скачать"},
+	"az": {"restart": "Yeni versiya hazırdır", "restart_btn": "Yenidən başlat", "installer": "Yeni versiya var", "installer_btn": "Yüklə", "update": "Yeni versiya var", "update_btn": "Yenilə"},
+	"tr": {"restart": "Yeni sürüm hazır", "restart_btn": "Yeniden başlat", "installer": "Yeni sürüm var", "installer_btn": "İndir", "update": "Yeni sürüm var", "update_btn": "Güncelle"},
+	"en": {"restart": "A new version is ready", "restart_btn": "Restart", "installer": "A new version is out", "installer_btn": "Download", "update": "A new version is out", "update_btn": "Update"},
+	"ru": {"restart": "Новая версия готова", "restart_btn": "Перезапустить", "installer": "Есть новая версия", "installer_btn": "Скачать", "update": "Есть новая версия", "update_btn": "Обновить"},
 }
 
 
@@ -214,7 +258,7 @@ func _show() -> void:
 
 
 func _act() -> void:
-	if _offer.get("kind") == "installer":
+	if _offer.get("kind") in ["installer", "update"]:
 		OS.shell_open(_offer.url)
 		return
 	# start the game again: Boot._init mounts the new pack before anything else loads
