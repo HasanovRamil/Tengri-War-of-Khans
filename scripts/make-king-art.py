@@ -10,6 +10,10 @@ def cutout(path):
     mx, mn = im.max(2), im.min(2)
     # fon və kölgə: az doymuş, mavimtıl-boz (b >= r), orta-açıq
     bgish = ((mx - mn) < 34) & (b >= r - 4) & (mx > 120)
+    # fondan açıq ağ (məs. Hollandiya bayrağının ağ zolağı) fon deyil: kölgə fondan tünd olur, açıq olmur
+    corner = np.concatenate([im[:8, :8].reshape(-1, 3), im[:8, -8:].reshape(-1, 3), im[-8:, -8:].reshape(-1, 3)])
+    bgmax = int(np.median(corner.max(1)))
+    bgish &= mx <= bgmax + 12
     mask = np.zeros((h + 2, w + 2), np.uint8)
     cand = np.where(bgish, 0, 1).astype(np.uint8)
     # kənarlardan sel: yalnız fona bitişik fon rəngli piksellər silinir
