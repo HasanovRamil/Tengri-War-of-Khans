@@ -1166,7 +1166,8 @@
     "Düşmən torpağında: hərəkət −1": "На вражеской земле: ход −1",
     "Düşmən torpağında: hərəkət +1": "На вражеской земле: ход +1",
     "Fit oxu: hərəkət −1": "Свистящая стрела: ход −1",
-    "bu tur yerindən tərpənə bilmir": "в этот ход не может сдвинуться"
+    "bu tur yerindən tərpənə bilmir": "в этот ход не может сдвинуться",
+    "Çıxara biləcəyin əsgərlər": "Кого можно нанять"
   },
   "data": {
     "civs": {

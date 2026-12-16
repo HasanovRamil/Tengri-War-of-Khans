@@ -106,7 +106,7 @@ func _ready() -> void:
 	await _frames(40)
 	await _shot("8_overview")
 
-	# The army screen: only my own soldiers and their barracks prices (no allied or rival tabs).
+	# The army screen: my ruler and his traits, then what I can train (no unit list, no allied or rival tabs).
 	g.open_screen("army")
 	await _frames(8)
 	if g._screen_kind != "army" or g._screen == null:
