@@ -341,6 +341,40 @@ try {
   const back = await call('GET', `/api/games/${tg2.id}/state`, b.token);
   if (back.view.players.find((p: any) => p.id === bId).controlledBy !== 'human' || !back.waitingFor.length) throw new Error('take back failed');
   console.log('ok: replace-with-bot + take back');
+  // "Təslim ol": the seat goes to the computer for good; when only one person is left playing, they win.
+  // Own accounts (not A): A's played-games count is checked further down.
+  {
+    const s1 = await signup('Besinci', 'besinci@example.com', 'parol555');
+    const s2 = await signup('Altinci', 'altinci@example.com', 'parol666');
+    const s3 = await signup('Yeddinci', 'yeddinci@example.com', 'parol777');
+    for (const [u, k] of [[s1, 'japan'], [s2, 'china'], [s3, 'rome']] as const) await call('POST', '/api/store/purchase', u.token, { productId: `king_${k}_1`, purchaseToken: `tok-${k}` });
+    const sg = await call('POST', '/api/games', s1.token, { civId: 'japan', sizeId: 'small', aiCount: 1, maxHumans: 2, turnSeconds: 0 });
+    await call('POST', '/api/games/join', s2.token, { code: sg.code, civId: 'china' });
+    await call('POST', `/api/games/${sg.id}/start`, s1.token);
+    const sa = await call('GET', `/api/games/${sg.id}/state`, s1.token);
+    const sb = await call('GET', `/api/games/${sg.id}/state`, s2.token);
+    const r = await call('POST', `/api/games/${sg.id}/surrender`, s2.token);
+    if (!r.over) throw new Error('2 people, one surrenders: the game should end');
+    const end = await call('GET', `/api/games/${sg.id}/state`, s1.token);
+    const bp = end.view.players.find((p: any) => p.id === sb.me);
+    if (!end.view.over || end.view.winner !== sa.me || !bp.surrendered || bp.controlledBy !== 'bot') throw new Error('surrender: wrong end ' + JSON.stringify({ over: end.view.over, winner: end.view.winner, b: bp }));
+    await expectFail('surrender in a finished game', () => call('POST', `/api/games/${sg.id}/surrender`, s1.token), 'bitib');
+    // three people: the first to give up leaves the game going; the second one leaves the winner
+    const tg3 = await call('POST', '/api/games', s1.token, { civId: 'japan', sizeId: 'small', aiCount: 0, maxHumans: 3, turnSeconds: 0 });
+    await call('POST', '/api/games/join', s2.token, { code: tg3.code, civId: 'china' });
+    await call('POST', '/api/games/join', s3.token, { code: tg3.code, civId: 'rome' });
+    await call('POST', `/api/games/${tg3.id}/start`, s1.token);
+    const ca = await call('GET', `/api/games/${tg3.id}/state`, s3.token);
+    const r1 = await call('POST', `/api/games/${tg3.id}/surrender`, s2.token);
+    if (r1.over) throw new Error('3 people, one surrenders: the game must go on');
+    await expectFail('a surrendered player takes back', () => call('POST', `/api/games/${tg3.id}/take-back`, s2.token), 'Təslim olmusan');
+    await expectFail('a surrendered seat sends orders', () => call('POST', `/api/games/${tg3.id}/orders`, s2.token, { round: 1, orders: [] }), 'kompüter idarə edir');
+    const r2 = await call('POST', `/api/games/${tg3.id}/surrender`, s1.token);
+    if (!r2.over) throw new Error('two of three surrendered: the game should end');
+    const end3 = await call('GET', `/api/games/${tg3.id}/state`, s3.token);
+    if (!end3.view.over || end3.view.winner !== ca.me) throw new Error('the last person playing did not win: ' + end3.view.winner);
+    console.log('ok: surrender — seat to the computer for good, the last one playing wins');
+  }
   await expectFail('replace yourself', () => call('POST', `/api/games/${og.id}/replace-with-bot`, a.token, { playerId: oa.me }), 'Öz yerini');
   const oc = await call('GET', `/api/games/${og.id}/state`, a.token);
   if (oc.view.turnOrder.join() !== oa.view.turnOrder.join()) throw new Error('turn order changed');

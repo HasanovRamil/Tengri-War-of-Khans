@@ -1249,7 +1249,7 @@ func _open_turn_order() -> void:
 		nm.autowrap_mode = TextServer.AUTOWRAP_OFF
 		nm.clip_text = true
 		row.add_child(nm)
-		var st_text := ("☠️ " + I18n.t("məğlub")) if not pl.alive else (("🤖 " + I18n.t("bot idarə edir")) if pl.get("controlledBy") == "bot" else (I18n.t("üsyanda") if int(pl.get("rebellion", 0)) > 0 else I18n.t("oynayır")))
+		var st_text := ("☠️ " + I18n.t("məğlub")) if not pl.alive else ("🏳 " + I18n.t("təslim olub")) if pl.get("surrendered", false) else (("🤖 " + I18n.t("bot idarə edir")) if pl.get("controlledBy") == "bot" else (I18n.t("üsyanda") if int(pl.get("rebellion", 0)) > 0 else I18n.t("oynayır")))
 		var st := UiKit.label(st_text, 14, UiKit.DIM)
 		st.autowrap_mode = TextServer.AUTOWRAP_OFF
 		row.add_child(st)
@@ -2445,6 +2445,13 @@ func _open_menu() -> void:
 	var home := UiKit.button("⌂ " + I18n.t("Əsas menyu"), func(): _save(); App.go("online" if mode == "online" else "home"))
 	home.custom_minimum_size = Vector2(300, 60)
 	list.add_child(home)
+	# online: give up. The computer plays my empire from now on; if one person is left, they win
+	if _can_surrender():
+		var give_up := UiKit.button("🏳 " + I18n.t("Təslim ol"), func():
+			cover.queue_free()
+			confirm(I18n.t("Təslim olursan?"), I18n.t("Xalqını kompüter idarə edəcək və onu geri ala bilməyəcəksən. Hamı təslim olsa, sonda qalan oyunçu qalib olur."), "🏳 " + I18n.t("Bəli, təslim ol"), _surrender), "danger")
+		give_up.custom_minimum_size = Vector2(300, 60)
+		list.add_child(give_up)
 	var back := UiKit.button(I18n.t("Bağla"), func(): cover.queue_free())
 	back.custom_minimum_size = Vector2(300, 60)
 	list.add_child(back)
@@ -3011,6 +3018,22 @@ func _bot_me() -> bool:
 	return mode == "online" and not plan.is_empty() and Rules.player(plan, ME).get("controlledBy") == "bot"
 
 
+## I gave up ("Təslim ol"): the computer plays my empire for good
+func _surrendered_me() -> bool:
+	return mode == "online" and not plan.is_empty() and bool(Rules.player(plan, ME).get("surrendered", false))
+
+
+func _can_surrender() -> bool:
+	return mode == "online" and game_id != "" and not plan.is_empty() and not state.get("over", false) and bool(Rules.player(plan, ME).get("alive", false)) and not _surrendered_me()
+
+
+func _surrender() -> void:
+	var r: Dictionary = await Net.call_api("POST", "/api/games/%s/surrender" % game_id)
+	if not r.ok:
+		say(r.error)
+	load_online()
+
+
 ## A plain screen while the game loads from the server (or cannot)
 func _wait_screen(text: String) -> void:
 	if _wait == null:
@@ -3235,7 +3258,10 @@ func _withdraw() -> void:
 func _on_bot_note(n: Dictionary) -> void:
 	if n.get("id") != game_id:
 		return
-	say(I18n.t("{name} oyunçusunun yeri bota verildi", {"name": n.name}) if n.get("bot") else I18n.t("{name} idarəni geri aldı", {"name": n.name}))
+	if n.get("surrender", false):
+		say("🏳 " + I18n.t("{name} təslim oldu — xalqını kompüter idarə edir", {"name": n.name}))
+	else:
+		say(I18n.t("{name} oyunçusunun yeri bota verildi", {"name": n.name}) if n.get("bot") else I18n.t("{name} idarəni geri aldı", {"name": n.name}))
 	load_online()
 
 
@@ -3264,7 +3290,7 @@ func _refresh_net() -> void:
 		var ap = Rules.find_player(plan, pid)
 		if not _away_closed.has(pid) and ap != null and ap.alive:
 			away_open.append(pid)
-	var sig := "" if busy or state.over or _replay_final.size() else ("bot" if _bot_me() else ",".join(PackedStringArray(away_open.slice(0, 1))))
+	var sig := "" if busy or state.over or _replay_final.size() else ("surrendered" if _surrendered_me() else ("bot" if _bot_me() else ",".join(PackedStringArray(away_open.slice(0, 1)))))
 	if sig == _banner_sig:
 		return
 	_banner_sig = sig
@@ -3274,6 +3300,10 @@ func _refresh_net() -> void:
 		return
 	var v := VBoxContainer.new()
 	_banner.add_child(v)
+	if _surrendered_me():
+		v.add_child(UiKit.label("🏳 " + I18n.t("Təslim oldun. Xalqını kompüter idarə edir."), 20, UiKit.TEXT, true))
+		_banner.visible = true
+		return
 	if _bot_me():
 		v.add_child(UiKit.label("🤖 " + I18n.t("Xalqını indi kompüter idarə edir."), 20, UiKit.TEXT, true))
 		v.add_child(UiKit.button(I18n.t("İdarəni geri al"), _take_back, "main"))

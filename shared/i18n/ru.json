@@ -1191,7 +1191,15 @@
     "Əsgərlər ({n})": "Воины ({n})",
     "Şəhərdə çıxır və onu qoruyur.": "Появляется в городе и охраняет его.",
     "Sərkərdələr: {rank} ({n})": "Полководцы: {rank} ({n})",
-    "Bu hökmdarın {n} fərqli sərkərdəsi var.": "У этого правителя {n} разных полководцев."
+    "Bu hökmdarın {n} fərqli sərkərdəsi var.": "У этого правителя {n} разных полководцев.",
+    "Təslim ol": "Сдаться",
+    "Təslim olursan?": "Сдаться?",
+    "Xalqını kompüter idarə edəcək və onu geri ala bilməyəcəksən. Hamı təslim olsa, sonda qalan oyunçu qalib olur.": "Вашим народом будет управлять компьютер, вернуть управление нельзя. Если сдадутся все остальные, победит последний оставшийся игрок.",
+    "Bəli, təslim ol": "Да, сдаться",
+    "Təslim oldun. Xalqını kompüter idarə edir.": "Вы сдались. Вашим народом управляет компьютер.",
+    "{name} təslim oldu — xalqını kompüter idarə edir": "{name} сдался — его народом управляет компьютер",
+    "təslim olub": "сдался",
+    "Təslim olmusan — idarəni geri almaq olmaz": "Вы сдались — вернуть управление нельзя"
   },
   "data": {
     "civs": {

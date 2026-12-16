@@ -200,6 +200,18 @@ func _run() -> void:
 	check(not g.net.submitted, "new round: free to plan")
 	await _shot("11_round2")
 
+	# ---- "Təslim ol": the menu offers it; A gives up, B is the last one playing and wins
+	g._open_menu()
+	await _frames(4)
+	await _shot("11b_menu_surrender")
+	check(g._can_surrender(), "menu: surrender offered")
+	await g._surrender()
+	await _until(func(): return g.state.get("over", false))
+	await _frames(6)
+	check(g.state.over and String(g.state.get("winner", "")) != g.ME and bool(Rules.player(g.plan, g.ME).get("surrendered", false)), "A surrendered: B wins, A's seat is the computer's")
+	check(not g._can_surrender(), "no surrender after the end")
+	await _shot("11c_after_surrender")
+
 	# ---- the list of my games
 	App.go("online")
 	await _frames(4)
@@ -212,7 +224,7 @@ func _run() -> void:
 	await _frames(4)
 	await _until(func(): return not _scene().me.is_empty())
 	var pf := _scene()
-	check(pf.me.stats.playing == 1 and pf.me.stats.friends == 1, "profile: 1 game playing, 1 friend")
+	check(pf.me.stats.played == 1 and pf.me.stats.playing == 0 and pf.me.stats.won == 0 and pf.me.stats.friends == 1, "profile: 1 game played (lost by surrender), 1 friend")
 	await _shot("13_profile")
 	# change the name, then the e-mail with a code
 	pf._edit("name")
