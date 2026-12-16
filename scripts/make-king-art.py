@@ -1,4 +1,4 @@
-"""Gemini hökmdar şəkli -> godot/art/kings/<civ>_<n>.png (256, şəffaf) və godot/art/portraits/<civ>_<n>.webp (256, dairəvi).
+"""Gemini hökmdar şəkli -> godot/art/kings/<civ>_<n>.webp (256, şəffaf, itkisiz) və godot/art/portraits/<civ>_<n>.webp (256, dairəvi).
 Fon (#c3ced6 ətrafında açıq boz-mavi) və ayaq altındakı kölgə silinir; hökmdar, bayraq, dirək və daş təpəcik qalır."""
 import sys, numpy as np, cv2
 from PIL import Image, ImageDraw, ImageFilter
@@ -68,5 +68,5 @@ def portrait(cut, size=256):
 if __name__ == '__main__':
     src, kpath, ppath = sys.argv[1:4]
     c = cutout(src)
-    fit(c).save(kpath)
+    fit(c).save(kpath, 'WEBP', lossless=True, quality=100, method=6)  # oyun yalnız webp oxuyur
     portrait(c).save(ppath, 'WEBP', quality=90)

@@ -1185,7 +1185,13 @@
     "Bu cihazdan çox kod istənilib. 1 saat sonra yenidən cəhd et.": "Too many codes requested from this device. Try again in an hour.",
     "Bu, onsuz da sənin e-poçtundur": "That's already your e-mail",
     "Bu e-poçtla artıq hesab var": "An account with this e-mail already exists",
-    "E-poçt dəyişməyi yenidən başla": "Start the e-mail change again"
+    "E-poçt dəyişməyi yenidən başla": "Start the e-mail change again",
+    "Hamısına bax": "See all",
+    "Hökmdarın özəlliyi": "Ruler's trait",
+    "Əsgərlər ({n})": "Soldiers ({n})",
+    "Şəhərdə çıxır və onu qoruyur.": "Appears in the city and guards it.",
+    "Sərkərdələr: {rank} ({n})": "Commanders: {rank} ({n})",
+    "Bu hökmdarın {n} fərqli sərkərdəsi var.": "This ruler has {n} different commanders."
   },
   "data": {
     "civs": {

@@ -3,7 +3,7 @@ extends Node2D
 ## One unit on the map, drawn as on the phone: the little figure of its kind (MapArt) in the owner's
 ## colour, with the ruler's face for nations that have one. A health bar only when wounded, the
 ## ruler's portrait under the king, the number of soldiers a ship carries.
-## Kings can have their own painted picture: res://art/units/king_<civ>.png (or .webp), transparent
+## Kings can have their own painted picture: res://art/units/king_<civ>.webp, transparent
 ## background. When it exists it replaces the little figure, the badge and the flag.
 ## Walks tile by tile with a small hop; back to rest on arrival.
 
@@ -108,7 +108,7 @@ static func king_art(civ_id: String) -> Texture2D:
 		return null
 	if not _king_art.has(civ_id):
 		var tex: Texture2D = null
-		for ext in ["png", "webp"]:
+		for ext in ["webp"]:
 			var p := "res://art/units/king_%s.%s" % [civ_id, ext]
 			if ResourceLoader.exists(p):
 				tex = load(p)
@@ -309,14 +309,8 @@ func _load_unit_flag(cid: String) -> Texture2D:
 	if cid == "":
 		return null
 	if not _unit_flag_cache.has(cid):
-		var p_png := "res://art/flags/%s.png" % cid
-		var p_webp := "res://art/flags/%s.webp" % cid
-		if ResourceLoader.exists(p_webp):
-			_unit_flag_cache[cid] = load(p_webp)
-		elif ResourceLoader.exists(p_png):
-			_unit_flag_cache[cid] = load(p_png)
-		else:
-			_unit_flag_cache[cid] = null
+		var p := "res://art/flags/%s.webp" % cid
+		_unit_flag_cache[cid] = load(p) if ResourceLoader.exists(p) else null
 	return _unit_flag_cache[cid]
 
 
@@ -365,8 +359,8 @@ static var _king_3d_cache := {}
 func _load_3d_king(cid: String, ridx: int) -> Texture2D:
 	var key := "%s_%d" % [cid, ridx]
 	if not _king_3d_cache.has(key):
-		var p1 := "res://art/kings/%s_%d.png" % [cid, ridx]
-		var p2 := "res://art/kings/%s.png" % cid
+		var p1 := "res://art/kings/%s_%d.webp" % [cid, ridx]
+		var p2 := "res://art/kings/%s.webp" % cid
 		if ResourceLoader.exists(p1):
 			_king_3d_cache[key] = load(p1)
 		elif ResourceLoader.exists(p2):

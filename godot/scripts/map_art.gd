@@ -45,7 +45,7 @@ static func has(name: String) -> bool:
 
 static func _texture(name: String) -> Texture2D:
 	if not _tex.has(name):
-		var p := DIR + name + ".png"
+		var p := DIR + name + ".webp"
 		_tex[name] = load(p) if ResourceLoader.exists(p) else null
 	return _tex[name]
 
@@ -127,16 +127,16 @@ static func portrait(civ: String) -> Texture2D:
 ## One of the phone's icons (res://art/icons, baked from src/components/icons.ts)
 static func icon(name: String) -> Texture2D:
 	if not _icons.has(name):
-		var p := "res://art/icons/%s.png" % name
+		var p := "res://art/icons/%s.webp" % name
 		_icons[name] = load(p) if ResourceLoader.exists(p) else null
 	return _icons[name]
 
 
-## A research's own picture (res://art/techs/<id>.png), or null when it has none
+## A research's own picture (res://art/techs/<id>.webp), or null when it has none
 static func tech_icon(id: String) -> Texture2D:
 	var key := "tech:" + id
 	if not _icons.has(key):
-		var p := "res://art/techs/%s.png" % id
+		var p := "res://art/techs/%s.webp" % id
 		_icons[key] = load(p) if ResourceLoader.exists(p) else null
 	return _icons[key]
 

@@ -1,7 +1,7 @@
 """Tengri — şəhər şəkilləri: Səlcuqlu, Böyük Hun, Teymurilər; adi şəhər və paytaxt, 1–12 səviyyə.
 İzometrik low-poly, işıq yuxarı-soldan. Sıfırdan çəkilir (nümunə/lisenziya yoxdur).
 
-  python3 scripts/make-city-art.py            -> godot/art/map/city/<civ>_<city|capital>_<NN>.png (oyun üçün, torpaqsız)
+  python3 scripts/make-city-art.py            -> godot/art/map/city/<civ>_<city|capital>_<NN>.webp (oyun üçün, torpaqsız)
   python3 scripts/make-city-art.py --preview  -> /tmp/city-preview/ (torpaq xanası ilə, 512x512)
 
 Lazım: rsvg-convert, Pillow.
@@ -587,7 +587,7 @@ def make_sprites(out):
                 hw = max(CX - x0, x1 - CX) + 2
                 hh = max(CY - y0, y1 - CY) + 2
                 im = im.crop((CX - hw, CY - hh, CX + hw, CY + hh))
-                im.resize((max(2, round(im.width * k)), max(2, round(im.height * k))), Image.LANCZOS).save(os.path.join(out, name), optimize=True)
+                im.resize((max(2, round(im.width * k)), max(2, round(im.height * k))), Image.LANCZOS).save(os.path.join(out, name[:-4] + '.webp'), 'WEBP', lossless=True, quality=100, method=6)
                 os.unlink(tmp)
                 n += 1
     K = 22.0

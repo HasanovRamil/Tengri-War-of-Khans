@@ -26,19 +26,20 @@ out.mkdir(parents=True, exist_ok=True)
 written = set()
 
 
-def import_file(png: Path) -> None:
+def import_file(pic: Path) -> None:
     """Godot import settings: mipmaps on (the map is zoomed out a lot); kept when they exist (uids)"""
-    imp = png.with_name(png.name + ".import")
+    imp = pic.with_name(pic.name + ".import")
     if imp.exists():
         imp.write_text(imp.read_text().replace("mipmaps/generate=false", "mipmaps/generate=true"))
     else:
         imp.write_text('[remap]\n\nimporter="texture"\ntype="CompressedTexture2D"\n\n[params]\n\nmipmaps/generate=true\n')
 
 
-def save(im: Image.Image, png: Path) -> None:
-    im.save(png, optimize=True)
-    import_file(png)
-    written.add(png.name)
+def save(im: Image.Image, pic: Path) -> None:
+    """Every game picture is lossless webp (as small as it gets, pixel for pixel the render)"""
+    im.save(pic, "WEBP", lossless=True, quality=100, method=6)
+    import_file(pic)
+    written.add(pic.name)
 
 
 def bbox(*ims):
@@ -70,7 +71,7 @@ for j in jobs["list"]:
         im = Image.open(src / f"{n}.png").convert("RGBA")
         box = bbox(im)
         im = im.crop(box)
-    save(im, out / f"{n}.png")
+    save(im, out / f"{n}.webp")
     pw, ph = box[2] - box[0], box[3] - box[1]
     atlas[n] = {
         "w": round(pw / S, 3),
@@ -83,13 +84,13 @@ for j in jobs["list"]:
 faces = {}
 for civ in jobs["faces"]:
     im = Image.open(src / f"face_{civ}.png").convert("RGBA")
-    save(im, out / f"face_{civ}.png")
+    save(im, out / f"face_{civ}.webp")
     faces[civ] = True
 
 (out / "atlas.json").write_text(json.dumps({"scale": S, "pieces": atlas, "faces": sorted(faces), "faceSpots": jobs["faceSpots"]}, indent=0, sort_keys=True))
 
 # pieces that are gone
-for old in out.glob("*.png"):
+for old in [*out.glob("*.png"), *out.glob("*.webp")]:
     if old.name not in written:
         old.unlink()
         old.with_name(old.name + ".import").unlink(missing_ok=True)
@@ -97,6 +98,5 @@ for old in out.glob("*.png"):
 icons = art / "icons"
 icons.mkdir(parents=True, exist_ok=True)
 for name in jobs["icons"]:
-    shutil.copy(src / f"icon_{name}.png", icons / f"{name}.png")
-    import_file(icons / f"{name}.png")
+    save(Image.open(src / f"icon_{name}.png").convert("RGBA"), icons / f"{name}.webp")
 print(f"baked {len(atlas)} map pieces, {len(faces)} faces, {len(jobs['icons'])} icons")

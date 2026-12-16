@@ -1,7 +1,7 @@
 // Bakes the phone app's map art and icons into PNGs for the Godot client, so both look the same.
 //   cd scripts/bake && npm ci && npm run bake
 // Source: src/components/MapArt.tsx (map), src/components/icons.ts (icons), assets/faces (rulers' faces).
-// Output: godot/art/map/baked/*.png + godot/art/map/baked/atlas.json, godot/art/icons/*.png.
+// Output: godot/art/map/baked/*.webp + godot/art/map/baked/atlas.json, godot/art/icons/*.webp (lossless).
 // The PNGs are trimmed and composed by scripts/bake/compose.py (Pillow).
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';

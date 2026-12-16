@@ -3,7 +3,7 @@ extends Node2D
 ## The map as on the phone (src/components/IsoMap.tsx): diamond tiles seen from an angle, land as
 ## low blocks, the phone's own pictures for forests, mountains, animals, buildings and towns (MapArt).
 ##
-## Painted tiles: res://art/map/tiles/<terrain>.png or <terrain>_0.png … <terrain>_5.png, where
+## Painted tiles: res://art/map/tiles/<terrain>.webp or <terrain>_0.webp … <terrain>_5.webp, where
 ## terrain is field / forest / mountain / water / ocean. A picture 2:1 wide is just the top diamond
 ## (the soil sides are still drawn); a taller one is a whole block with its sides.
 
@@ -78,7 +78,7 @@ static func _tile_pictures(terrain: String) -> Array:
 		for i in TILE_VARIANTS:
 			names.append("%s_%d" % [terrain, i])
 		for fname in names:
-			var path := "res://art/map/tiles/%s.png" % fname
+			var path := "res://art/map/tiles/%s.webp" % fname
 			if ResourceLoader.exists(path):
 				list.append(load(path))
 		_tile_tex[terrain] = list
@@ -512,7 +512,7 @@ func _city_picture(city: Dictionary) -> Texture2D:
 	var kind := "capital" if city.get("capital", false) else "city"
 	var key := "%s_%02d" % [kind, lvl]
 	if not _city_tex.has(key):
-		var path := "res://art/map/city_3d/%s.png" % key
+		var path := "res://art/map/city_3d/%s.webp" % key
 		_city_tex[key] = load(path) if ResourceLoader.exists(path) else null
 	return _city_tex[key]
 
@@ -618,14 +618,8 @@ func _flag_picture(civ_id: String) -> Texture2D:
 	if civ_id == "":
 		return null
 	if not _flag_tex.has(civ_id):
-		var p_png := "res://art/flags/%s.png" % civ_id
-		var p_webp := "res://art/flags/%s.webp" % civ_id
-		if ResourceLoader.exists(p_webp):
-			_flag_tex[civ_id] = load(p_webp)
-		elif ResourceLoader.exists(p_png):
-			_flag_tex[civ_id] = load(p_png)
-		else:
-			_flag_tex[civ_id] = null
+		var p := "res://art/flags/%s.webp" % civ_id
+		_flag_tex[civ_id] = load(p) if ResourceLoader.exists(p) else null
 	return _flag_tex[civ_id]
 
 
@@ -803,8 +797,8 @@ var _b3d_tex := {}
 func _building_3d(bt: String, lv: int) -> Texture2D:
 	var key := "%s_%d" % [bt, lv]
 	if not _b3d_tex.has(key):
-		var p_lv := "res://art/buildings/%s_%d.png" % [bt, lv]
-		var p_base := "res://art/buildings/%s.png" % bt
+		var p_lv := "res://art/buildings/%s_%d.webp" % [bt, lv]
+		var p_base := "res://art/buildings/%s.webp" % bt
 		if ResourceLoader.exists(p_lv):
 			_b3d_tex[key] = load(p_lv)
 		elif ResourceLoader.exists(p_base):

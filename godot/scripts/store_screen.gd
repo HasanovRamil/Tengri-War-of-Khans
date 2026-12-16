@@ -575,15 +575,16 @@ func _ruler_traits() -> Control:
 		var trait_text := UiKit.label(String(level_data.get("text", "")), 13, UiKit.TEXT)
 		trait_text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		traits.add_child(trait_text)
-		# this ruler's army: "11 fərqli əsgər" and his own soldiers with numbers and traits
-		traits.add_child(ArmyView.build(sel_civ, sel_lvl - 1, 1, true))
-	var strengths: Array = I18n.civ_strengths(sel_civ) if civ_data.size() else []
-	if not strengths.is_empty():
-		traits.add_child(UiKit.label(I18n.t("Dövlət üstünlükləri"), 13, UiKit.TURQ, true))
-		for strength in strengths:
-			var item := UiKit.label("• " + String(strength), 12, UiKit.DIM)
-			item.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-			traits.add_child(item)
+	# the short form: how many soldiers, and beside it the button to the full-screen sheet
+	# (every soldier, the city guard and the commanders with pictures, all the traits)
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 8)
+	traits.add_child(row)
+	var count := UiKit.label("⚔ " + ArmyView.count_text(sel_civ, sel_lvl - 1), 15, UiKit.GOLD, true)
+	count.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	count.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	row.add_child(count)
+	row.add_child(RulerSheet.more_button(self, sel_civ, sel_lvl - 1))
 	return traits
 
 
@@ -811,7 +812,7 @@ static func _portrait(civ: String, lvl: int) -> Texture2D:
 
 
 static func _flag(civ: String) -> Texture2D:
-	for ext in ["webp", "png"]:
+	for ext in ["webp"]:
 		var p := "res://art/flags/%s.%s" % [civ, ext]
 		if ResourceLoader.exists(p):
 			return load(p)
