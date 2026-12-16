@@ -2015,6 +2015,73 @@ for (const kingMoves of [false, true]) {
   check(after.lastEvents.some((e) => e.kind === 'attack' && e.unitId === boat.id && e.targetId === blocker.id), `and strikes the ship that took the tile${kingMoves ? ' (king gone)' : ''}`);
 }
 
+// --- one tile, one unit: two of a player's own moves to one tile (the plan let the second through
+//     after the first fell short) never stack them; the first in the player's order goes ---
+{
+  const g = fresh();
+  const [a] = g.players;
+  for (const id of Object.keys(g.units)) delete g.units[id];
+  for (let y = 4; y <= 8; y++) for (let x = 4; x <= 8; x++) {
+    const t = tileAt(g, x, y)!; t.terrain = 'field'; t.cityId = undefined; t.building = undefined; t.resource = undefined; t.road = false;
+  }
+  const put = (x: number, y: number) => { const u = spawnUnit(g, a, 'warrior', x, y); u.fresh = false; u.moved = false; u.attacked = false; return u; };
+  const one = put(5, 5);
+  const two = put(7, 7);
+  const after = round(g, { [a.id]: [{ kind: 'move', unitId: two.id, x: 6, y: 6 }, { kind: 'move', unitId: one.id, x: 6, y: 6 }] });
+  const at = Object.values(after.units).filter((u) => u.x === 6 && u.y === 6);
+  check(at.length === 1 && at[0].id === two.id, 'two own moves to one tile: only the first in the order arrives, no stacking');
+  check(after.units[one.id].x === 5 && after.units[one.id].y === 5, 'the later move stays where it was');
+  check(after.lastEvents.some((e) => e.kind === 'fail' && e.unitId === one.id), 'the player is told why the later move did not go');
+}
+
+// --- Vur-qaç: a Hun horse archer told to shoot and then ride off does both, as the plan shows ---
+{
+  const g = fresh();
+  const [a, b] = g.players;
+  a.civId = 'greatHuns' as CivId;
+  setRelation(g, a.id, b.id, 'war');
+  for (const id of Object.keys(g.units)) delete g.units[id];
+  for (let y = 3; y <= 9; y++) for (let x = 3; x <= 9; x++) {
+    const t = tileAt(g, x, y)!; t.terrain = 'field'; t.cityId = undefined; t.building = undefined; t.resource = undefined; t.road = false; t.owner = undefined; t.ownerCity = undefined;
+  }
+  const h = spawnUnit(g, a, 'horseArcher', 5, 6); h.fresh = false; h.moved = false; h.attacked = false;
+  const e = spawnUnit(g, b, 'warrior', 7, 6); e.fresh = false;
+  const orders: Order[] = [{ kind: 'attack', unitId: h.id, targetId: e.id, x: 7, y: 6 }, { kind: 'move', unitId: h.id, x: 3, y: 6 }];
+  check(planPreview(g, a.id, orders).failed.length === 0, 'vur-qaç: the plan takes the shot and the ride off');
+  const after = round(g, { [a.id]: orders, [b.id]: [] });
+  check(after.lastEvents.some((x) => x.kind === 'attack' && x.unitId === h.id), 'vur-qaç: the shot is fired before the ride off');
+  check(after.units[h.id].x === 3 && after.units[h.id].y === 6, 'vur-qaç: and the archer then rides off');
+}
+
+// --- Körpü and ships: a ship never stops on a bridge, and no bridge is built over a ship ---
+{
+  const g = newGame({ seed: 31, size: 14, players: [{ civId: 'ottoman', isAI: false }, { civId: 'mughal', isAI: true }] });
+  const p = g.players[0];
+  p.techs.push('horsemanship', 'roads', 'bridge', 'port');
+  for (const id of Object.keys(g.units)) delete g.units[id];
+  const set = (x: number, y: number, terrain: 'field' | 'water') => { const t = tileAt(g, x, y)!; t.owner = p.id; t.terrain = terrain as any; t.road = false; t.building = undefined; t.resource = undefined; t.cityId = undefined; };
+  for (let y = 4; y <= 8; y++) for (let x = 4; x <= 8; x++) set(x, y, 'field');
+  for (let y = 4; y <= 8; y++) set(6, y, 'water');
+  const ship = spawnUnit(g, p, 'ship', 6, 6);
+  ship.fresh = false; ship.moved = false; ship.attacked = false;
+  check(!buildableHere(g, p, tileAt(g, 6, 6)!).includes('road'), 'no bridge over a tile a ship stands on');
+  // the ship sails off; the bridge goes up; the ship may not sail back onto it
+  ship.y = 5;
+  check(buildableHere(g, p, tileAt(g, 6, 6)!).includes('road'), 'the bridge can be built once the ship has gone');
+  tileAt(g, 6, 6)!.road = true;
+  check(!reachable(g, ship).has('6,6'), 'a ship cannot sail onto a bridge');
+  check(!buildableHere(g, p, tileAt(g, 6, 6)!).includes('port'), 'no port on a bridge');
+  const soldier = spawnUnit(g, p, 'warrior', 5, 6);
+  soldier.fresh = false; soldier.moved = false;
+  check(reachable(g, soldier).has('6,6'), 'soldiers step onto the bridge');
+  // an old save with a ship left on a bridge: the ship is moved off it to free water
+  const old = JSON.parse(JSON.stringify(g)) as GameState;
+  old.units[ship.id].y = 6;
+  refloatShips(old);
+  const t = tileAt(old, old.units[ship.id].x, old.units[ship.id].y)!;
+  check(t.terrain === 'water' && !t.road, 'a ship found on a bridge is moved to free water');
+}
+
 // --- Bazar pays its +1 gold only in a city that has built a market ---
 {
   const g = fresh();
