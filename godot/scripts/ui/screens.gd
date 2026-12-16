@@ -677,74 +677,83 @@ static func soldiers(g) -> Control:
 	return parts[0]
 
 
-## Only my own army: my soldiers grouped by type with their strength, then what each soldier
-## costs in the barracks. Allied and rival armies are not listed (Ramil: the map shows them).
+## "Öz ordun": my ruler and his traits, then what the barracks can train (with the real
+## numbers of this game). The soldiers I already have are not listed (Ramil, 16 Dec: the map shows them).
 static func army(g) -> Control:
 	var parts := sheet(g, I18n.t("Öz ordun"))
 	var s: Dictionary = g.plan
 	var me: Dictionary = Rules.player(s, g.ME)
 	var list: VBoxContainer = parts[1]
-	var groups := {}
-	var order: Array = []
-	var n := 0
-	for unit in s.units.values():
-		if String(unit.get("owner", "")) != String(g.ME):
-			continue
-		for x in [unit] + Array(unit.get("cargo", [])):
-			n += 1
-			var ty := String(x.get("type", ""))
-			if not groups.has(ty):
-				groups[ty] = []
-				order.append(ty)
-			groups[ty].append(x)
-	# the head: how many, of how many the cities allow
-	var heading := PanelContainer.new()
-	heading.add_theme_stylebox_override("panel", UiKit.box(UiKit.PANEL, 12, Color(me.color).lightened(0.15)))
-	var head := HBoxContainer.new()
-	head.add_theme_constant_override("separation", 10)
-	heading.add_child(head)
-	head.add_child(Home._flag(me.civId, 34))
-	var names := VBoxContainer.new()
-	names.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	names.add_child(UiKit.label(I18n.player_name(me), 19, UiKit.TEXT, true))
-	names.add_child(UiKit.label(I18n.t("Ordu: {n} / {c}", {"n": Rules.army_count(s, g.ME), "c": Rules.army_cap(s, g.ME)}), 14, UiKit.DIM))
-	head.add_child(names)
-	list.add_child(heading)
-	if n == 0:
-		list.add_child(UiKit.label(I18n.t("Bu orduda hələ vahid yoxdur."), 18, UiKit.DIM))
-	# strongest kinds first
-	order.sort_custom(func(a, b):
-		var sa: Dictionary = Rules.unit_stats(s, groups[a][0])
-		var sb: Dictionary = Rules.unit_stats(s, groups[b][0])
-		return int(sa.attack) + int(sa.defense) > int(sb.attack) + int(sb.defense))
-	for ty in order:
-		_army_group_card(g, list, me, groups[ty])
-	# what the barracks asks for each soldier, with the real numbers of this game
-	list.add_child(UiKit.title(I18n.t("Əsgərlərin canı, qiyməti və özəllikləri"), 18, UiKit.GOLD))
+	list.add_child(_ruler_card(g, me))
+	list.add_child(UiKit.title(I18n.t("Çıxara biləcəyin əsgərlər"), 18, UiKit.GOLD))
 	list.add_child(ArmyView.build(String(me.civId), Rules.ruler_level(me), 1 if not g._wide else 2, false, s, g.ME))
 	return parts[0]
 
 
-## One kind of my soldiers: how many, their strength, their health together
-static func _army_group_card(g, parent: VBoxContainer, p: Dictionary, units_of: Array) -> void:
-	var unit: Dictionary = units_of[0]
-	var st: Dictionary = Rules.unit_stats(g.plan, unit)
+## My ruler: portrait, name and title, his strength now, the tech he starts with, the state's
+## strengths and weakness
+static func _ruler_card(g, me: Dictionary) -> Control:
+	var s: Dictionary = g.plan
+	var civ_id := String(me.civId)
+	var lvl := Rules.ruler_level(me)
 	var card := PanelContainer.new()
-	card.add_theme_stylebox_override("panel", UiKit.box(UiKit.PANEL2, 10, UiKit.LINE))
+	card.add_theme_stylebox_override("panel", UiKit.box(UiKit.PANEL, 12, Color(me.color).lightened(0.15)))
 	var body := VBoxContainer.new()
-	body.add_theme_constant_override("separation", 4)
+	body.add_theme_constant_override("separation", 6)
 	card.add_child(body)
-	var unit_type := String(unit.get("type", ""))
-	body.add_child(UiKit.label("%s  ×%d" % [I18n.unit_name(unit_type, p.civId), units_of.size()], 17, UiKit.GOLD, true))
-	var hp := 0
-	var max_hp := 0
-	for x in units_of:
-		var xs: Dictionary = Rules.unit_stats(g.plan, x)
-		hp += int(x.get("hp", xs.get("hp", 0)))
-		max_hp += int(xs.get("hp", 0))
-	body.add_child(UiKit.label("⚔ %d   🛡 %d   ↗ %d   ◎ %d" % [int(st.get("attack", 0)), int(st.get("defense", 0)), int(st.get("move", 0)), int(st.get("range", 0))], 15, UiKit.TEXT))
-	body.add_child(UiKit.label(I18n.t("Can: {hp}/{max}", {"hp": hp, "max": max_hp}), 14, UiKit.DIM))
-	parent.add_child(card)
+	# head: portrait, name, title / era, army count
+	var head := HBoxContainer.new()
+	head.add_theme_constant_override("separation", 12)
+	body.add_child(head)
+	var tex: Texture2D = Home._portrait(me)
+	if tex != null:
+		var pr := TextureRect.new()
+		pr.texture = tex
+		pr.custom_minimum_size = Vector2(84, 84)
+		pr.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		pr.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		head.add_child(pr)
+	var names := VBoxContainer.new()
+	names.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	names.add_theme_constant_override("separation", 2)
+	head.add_child(names)
+	var title := I18n.ruler_title(civ_id, lvl)
+	var rs: Dictionary = Data.rulers.get(civ_id, {})
+	var rname := String(rs.get(I18n.lang, rs.get("az", []))[lvl]) if rs.has("az") else I18n.ruler_name(me)
+	names.add_child(UiKit.label(rname + ((" · " + title) if title != "" else ""), 19, UiKit.GOLD, true))
+	var levels := I18n.civ_levels(civ_id)
+	if lvl < levels.size():
+		var era := UiKit.label(String(levels[lvl].get("text", "")), 14, UiKit.DIM)
+		era.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		names.add_child(era)
+	names.add_child(UiKit.label(I18n.t("Ordu: {n} / {c}", {"n": Rules.army_count(s, g.ME), "c": Rules.army_cap(s, g.ME)}), 14, UiKit.DIM))
+	# his strength now (techs and state bonuses counted); the king on the map, else a fresh one
+	var king := {}
+	for unit in s.units.values():
+		if String(unit.get("owner", "")) != String(g.ME):
+			continue
+		for x in [unit] + Array(unit.get("cargo", [])):
+			if String(x.get("type", "")) == "king":
+				king = x
+	var alive := not king.is_empty()
+	if not alive:
+		king = {"owner": g.ME, "type": "king"}
+	var st: Dictionary = Rules.unit_stats(s, king)
+	var hp_text := "%d/%d" % [int(king.get("hp", st.hp)), int(st.hp)] if alive else str(int(st.hp))
+	body.add_child(UiKit.label("❤ %s   ⚔ %d   🛡 %d   ➜ %d   🏹 %d" % [hp_text, int(st.get("attack", 0)), int(st.get("defense", 0)), int(st.get("move", 0)), int(st.get("range", 0))], 15, UiKit.TEXT))
+	if Data.civs[civ_id].has("startTech"):
+		var tech := Data.civ_tech_id(civ_id, Data.civ_start_tech(civ_id, lvl))
+		body.add_child(UiKit.label(I18n.t("Başlanğıc: {tech}", {"tech": I18n.tech_name(tech)}), 15, UiKit.TURQ))
+	for line in I18n.civ_strengths(civ_id):
+		var l := UiKit.label("✔ " + String(line), 15, UiKit.TEXT)
+		l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		body.add_child(l)
+	var weak := I18n.civ_weakness(civ_id)
+	if weak != "":
+		var w := UiKit.label("✖ " + weak, 15, Color("ff8a80"))
+		w.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		body.add_child(w)
+	return card
 
 
 static func game_statistics(state: Dictionary) -> Control:
