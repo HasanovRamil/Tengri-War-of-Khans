@@ -295,6 +295,8 @@ export interface Player {
   team?: number;
   /** Online: a person who left can hand their seat to the computer ('bot') and take it back. Missing = 'human'. */
   controlledBy?: 'human' | 'bot';
+  /** Online: this person gave up ("Təslim ol"). The computer plays the empire for the rest of the game and it can't be taken back. */
+  surrendered?: boolean;
   /** Which of the civ's three rulers leads (0, 1, 2 = rulers.ts order). Missing = the civ's default king. */
   ruler?: number;
   /** Cumulative match statistics; only revealed after the game ends. */

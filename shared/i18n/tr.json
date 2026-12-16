@@ -1191,7 +1191,15 @@
     "Əsgərlər ({n})": "Askerler ({n})",
     "Şəhərdə çıxır və onu qoruyur.": "Şehirde çıkar ve onu korur.",
     "Sərkərdələr: {rank} ({n})": "Komutanlar: {rank} ({n})",
-    "Bu hökmdarın {n} fərqli sərkərdəsi var.": "Bu hükümdarın {n} farklı komutanı var."
+    "Bu hökmdarın {n} fərqli sərkərdəsi var.": "Bu hükümdarın {n} farklı komutanı var.",
+    "Təslim ol": "Teslim ol",
+    "Təslim olursan?": "Teslim mi oluyorsun?",
+    "Xalqını kompüter idarə edəcək və onu geri ala bilməyəcəksən. Hamı təslim olsa, sonda qalan oyunçu qalib olur.": "Halkını bilgisayar yönetecek ve geri alamayacaksın. Herkes teslim olursa, sona kalan oyuncu kazanır.",
+    "Bəli, təslim ol": "Evet, teslim ol",
+    "Təslim oldun. Xalqını kompüter idarə edir.": "Teslim oldun. Halkını bilgisayar yönetiyor.",
+    "{name} təslim oldu — xalqını kompüter idarə edir": "{name} teslim oldu — halkını bilgisayar yönetiyor",
+    "təslim olub": "teslim oldu",
+    "Təslim olmusan — idarəni geri almaq olmaz": "Teslim oldun — kontrolü geri alamazsın"
   },
   "data": {
     "civs": {

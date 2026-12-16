@@ -1191,7 +1191,15 @@
     "Əsgərlər ({n})": "Soldiers ({n})",
     "Şəhərdə çıxır və onu qoruyur.": "Appears in the city and guards it.",
     "Sərkərdələr: {rank} ({n})": "Commanders: {rank} ({n})",
-    "Bu hökmdarın {n} fərqli sərkərdəsi var.": "This ruler has {n} different commanders."
+    "Bu hökmdarın {n} fərqli sərkərdəsi var.": "This ruler has {n} different commanders.",
+    "Təslim ol": "Surrender",
+    "Təslim olursan?": "Surrender?",
+    "Xalqını kompüter idarə edəcək və onu geri ala bilməyəcəksən. Hamı təslim olsa, sonda qalan oyunçu qalib olur.": "The computer will run your nation and you can't take it back. If everyone else surrenders, the last player left wins.",
+    "Bəli, təslim ol": "Yes, surrender",
+    "Təslim oldun. Xalqını kompüter idarə edir.": "You surrendered. The computer runs your nation.",
+    "{name} təslim oldu — xalqını kompüter idarə edir": "{name} surrendered — the computer runs their nation",
+    "təslim olub": "surrendered",
+    "Təslim olmusan — idarəni geri almaq olmaz": "You surrendered — you can't take control back"
   },
   "data": {
     "civs": {

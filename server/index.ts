@@ -25,7 +25,7 @@ import { DIFFICULTIES, MAP_SIZES, MAP_TYPES, SCORE_LIMITS, WIN_MODES, distinctCo
 import { score } from '../src/game/rules';
 import { RULERS, validRuler } from '../src/game/rulers';
 import { FREE_LEVEL1, RENAMED_CIVS, SALE_HOLD, bestOwnedRuler, buyBlocker, grant, revokePurchase, itchExternalId, itchMarketOf, itchPaidEnough, ownsLevel, parseItchExternalId, parseProduct } from '../src/game/store';
-import { removeOffer, refundOffer } from '../src/game/diplomacy';
+import { relation, removeOffer, refundOffer } from '../src/game/diplomacy';
 import { ensureTurnOrder, isBot } from '../src/game/order';
 import { refloatShips, resolveRound, type Frame } from '../src/game/turn';
 import type { CivId, Difficulty, DiplomacyMode, GameState, MapType, Order, WinMode } from '../src/game/types';
@@ -428,9 +428,9 @@ function ping(g: Game) {
 }
 
 /** Tell everyone in the game who the computer plays for now (or who took their empire back) */
-function pingBot(g: Game, playerId: string, bot: boolean, by: string) {
+function pingBot(g: Game, playerId: string, bot: boolean, by: string, surrender = false) {
   const p = g.state?.players.find((pp) => pp.id === playerId);
-  const msg = JSON.stringify({ type: 'bot', id: g.id, playerId, name: p?.name ?? playerId, bot, by });
+  const msg = JSON.stringify({ type: 'bot', id: g.id, playerId, name: p?.name ?? playerId, bot, by, surrender });
   for (const s of g.seats) for (const ws of sockets.get(s.userId) ?? []) if (ws.readyState === WebSocket.OPEN) ws.send(msg);
 }
 
@@ -719,6 +719,8 @@ function resolve(g: Game) {
   saveGame(g, true);
   if (g.status === 'over') creditOnlineGame(g, true);
   else creditOnlinePartial(g);
+  // the others surrendered or fell this round: the one person still playing wins
+  if (lastStandingWins(g)) return;
   if (closeAbandoned(g)) return;
   ping(g);
   // every human is gone: nobody can send orders, keep the game moving
@@ -1897,6 +1899,56 @@ app.post('/api/games/:id/replace-with-bot', auth, (req, res) => {
   res.json({ ok: true });
 });
 
+/** Everyone else gave up: when every other person in the game has surrendered (or is out of the game),
+ *  the one person still playing wins, with their allies. Computer rivals don't stop it: the people
+ *  surrendered to this player. Returns true when the game ended. */
+function lastStandingWins(g: Game): boolean {
+  const s = g.state;
+  if (!s || g.status !== 'playing' || g.seats.length < 2) return false;
+  const humans = g.seats.map((_, i) => s.players[i]).filter((p): p is NonNullable<typeof p> => !!p);
+  if (!humans.some((p) => p.surrendered)) return false;
+  const left = humans.filter((p) => p.alive && !p.surrendered);
+  if (left.length !== 1) return false;
+  const win = left[0];
+  s.over = true;
+  s.winner = win.id;
+  s.winners = [win.id, ...s.players.filter((p) => p.alive && p.id !== win.id && relation(s, win.id, p.id) === 'alliance').map((p) => p.id)];
+  g.status = 'over';
+  g.deadline = undefined;
+  g.orders = {};
+  g.drafts = {};
+  saveGame(g, true);
+  creditOnlineGame(g, true);
+  ping(g);
+  return true;
+}
+
+// "Təslim ol": the player gives up. The computer plays their empire from now on (units, cities and
+// treaties stay) and they can't take it back. If only one person is left playing, that person wins.
+app.post('/api/games/:id/surrender', auth, (req, res) => {
+  const u = (req as AuthedRequest).user;
+  const g = getGame(String(req.params.id));
+  const pid = g ? pidOf(g, u.id) : undefined;
+  if (!g || !pid || !g.state) return bad(res, 'Oyun tapılmadı', 404);
+  if (g.status !== 'playing') return bad(res, 'Oyun bitib');
+  const me = g.state.players.find((p) => p.id === pid);
+  if (!me || !me.alive) return bad(res, 'Bunu ancaq oyunda olan oyunçu edə bilər', 403);
+  if (me.surrendered) return void res.json({ ok: true });
+  me.surrendered = true;
+  me.controlledBy = 'bot';
+  delete g.orders[pid];
+  if (g.drafts) delete g.drafts[pid];
+  const seat = g.seats[Number(pid.slice(1))];
+  seat.missed = 0;
+  delete seat.awaySince;
+  pingBot(g, pid, true, me.name, true);
+  if (lastStandingWins(g)) return void res.json({ ok: true, over: true });
+  saveGame(g);
+  ping(g);
+  maybeResolve(g);
+  res.json({ ok: true });
+});
+
 // back in the game: take your empire back from the computer (from the next orders on)
 app.post('/api/games/:id/take-back', auth, (req, res) => {
   const u = (req as AuthedRequest).user;
@@ -1905,6 +1957,7 @@ app.post('/api/games/:id/take-back', auth, (req, res) => {
   if (!g || !pid || !g.state) return bad(res, 'Oyun tapılmadı', 404);
   if (g.status !== 'playing') return bad(res, 'Oyun bitib');
   const me = g.state.players.find((p) => p.id === pid)!;
+  if (me.surrendered) return bad(res, 'Təslim olmusan — idarəni geri almaq olmaz', 409);
   if (me.controlledBy === 'bot') {
     me.controlledBy = 'human';
     const seat = g.seats[Number(pid.slice(1))];
