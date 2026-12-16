@@ -20,3 +20,11 @@
 - `project.godot`: `boot_splash/image=res://art/brand/splash.png`, `boot_splash/stretch_mode=1` (Keep: ekrana sığdırır). `export_presets.cfg` (Android və Android AAB): `launcher_icons/*`, `splash_screen/background_color` açılışla eyni göy. Android 12+ sistem açılışı ön qatı götürür, o da artıq kəsilmir.
 - Yenidən qurmaq: `python3 scripts/make-android-icon.py`. Windows (`icon.ico`), Web və menyu loqosu dəyişmədi.
 - Real telefonda hələ yoxlanmayıb.
+
+## Şəhər adları hamıda eyni boz lövhədə, şəhərlərdə kiçik dalğalanan bayraq (Ramilin qərarı)
+- PR #25-dəki rəngli adlar (öz yaşıl, müharibə qırmızı, sülh ağ) geri götürüldü: Ramil adların hamıda bir rəngdə olmasını istədi.
+- İndi hər şəhərin adı eyni şəffaf boz lövhədədir (`MapLabels.PLATE_BG`), yazı ağ, yüngül tünd konturla; kənar zəif ağ xətdir. Ulduz, zəncir və səviyyə nişanı dəyişmədi.
+- Şəhərin kimə aid olduğunu bayraq göstərir: sahibi olan hər şəhərdə millətin bayrağı (`art/flags/<civ>.webp`) dalğalanır. Ramil əvvəl böyük bayraq gördü, "o boyda olmasın" dedi və üç variantdan "kiçik, dalğalanan"ı seçdi: köhnə üçbucaq bayraq ölçüsündə (dirək 26, parça 14×9.5, paytaxtda 1.2 qat), düzbucaqlı və tərpənən. Sahibsiz kəndlərdə bayraq yoxdur.
+- Necə: yeni `godot/scripts/map_flags.gd` (`MapFlags`, xəritənin uşağı, z 1: şəkillərin üstündə, əsgərlərin və adların altında). Dirəklər bu node-da, parça ayrıca uşaq node-da 10 zolağa bölünüb shader ilə (`TIME`) tərpənir, ona görə xəritə dalğa üçün yenidən çəkilmir. `map2d.gd`-dəki köhnə kiçik üçbucaq şəhər bayrağı silindi (binaların bayraqları qaldı).
+- Test: `tests/city_look_shots.tscn` (bayraq hər sahibli şəhərdə, paytaxtınkı bir az böyük, piksellər zamanla dəyişir, lövhə boz, rəng məntiqi yoxdur), CI-də `tests.yml` və `godot-build.yml`-a əlavə olundu.
+- Yalnız görünüşdür: qaydalar, server, conformance dəyişmir, deploy lazım deyil.

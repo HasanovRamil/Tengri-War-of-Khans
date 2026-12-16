@@ -63,6 +63,7 @@ var players := {}
 var cities := {}
 var linked := {}
 var labels: Node2D
+var flags: MapFlags ## the big waving town flags, over the map, under the units
 var _order: Array = []
 var _city_tex := {}
 var _drawn_bounds := Rect2i(0, 0, -1, -1) ## the cells the last _draw covered (only those are drawn)
@@ -94,6 +95,8 @@ func _paint_tile(pic: Texture2D, p: Vector2) -> void:
 func _ready() -> void:
 	material = MapArt.material()
 	texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+	flags = MapFlags.new(self)
+	add_child(flags)
 	labels = MapLabels.new(self)
 	add_child(labels)
 
@@ -132,6 +135,8 @@ func load_data(d: Dictionary) -> void:
 				if y >= 0 and y < grid.height:
 					_order.append(y * grid.width + x)
 	queue_redraw()
+	if flags != null:
+		flags.refresh()
 	if labels != null:
 		labels.queue_redraw()
 
@@ -530,12 +535,10 @@ func _town(city: Dictionary, p: Vector2) -> void:
 		var h := w * (float(pic.get_height()) / maxf(1.0, float(pic.get_width())))
 		var pos := Vector2(p.x - w * 0.5, p.y + TH * CITY_Y_ANCHOR - h)
 		draw_texture_rect(pic, Rect2(pos, Vector2(w, h)), false)
-		_draw_civ_flag(p + Vector2(14, -14), city.owner, 20.0, 14.0, 8.5, true)
 		return
 	var lvl := clampi(int(city.get("level", 1)), 1, 4)
 	var key := "town_%d%s%s" % [lvl, "_cap" if city.get("capital", false) else "", "_walls" if walls else ""]
 	MapArt.piece(self, key, p)
-	_draw_civ_flag(p + Vector2(14, -12), city.owner, 20.0, 14.0, 8.5, true)
 
 
 static func _closed(pts: PackedVector2Array) -> PackedVector2Array:
