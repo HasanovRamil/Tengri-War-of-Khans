@@ -61,4 +61,9 @@ static func to_map(s: Dictionary, me := "") -> Dictionary:
 	var players := []
 	for p in s.players:
 		players.append({"id": p.id, "civ": p.civId, "color": p.color, "name": p.name, "ai": p.isAI})
-	return {"format": 1, "seed": s.seed, "width": s.width, "height": s.height, "mapType": s.get("mapType"), "players": players, "tiles": tiles, "cities": cities, "units": []}
+	# how each people stands with the viewer, as the soldiers' lights: mine green, at war red, the rest white
+	var sides := {}
+	if me != "":
+		for p in s.players:
+			sides[p.id] = "me" if p.id == me else ("foe" if Diplomacy.relation(s, me, p.id) == "war" else "neutral")
+	return {"format": 1, "seed": s.seed, "width": s.width, "height": s.height, "mapType": s.get("mapType"), "players": players, "tiles": tiles, "cities": cities, "units": [], "sides": sides}
