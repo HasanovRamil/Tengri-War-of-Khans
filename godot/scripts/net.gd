@@ -97,7 +97,13 @@ func call_api(method: String, path: String, body = null) -> Dictionary:
 		if code == 401 and not path in ["/api/auth/login", "/api/me/delete"]:
 			logout()
 		var msg: String = data.get("error", "Server xətası ({n})") if data is Dictionary else "Server xətası ({n})"
-		return _fail(code, I18n.t(msg, {"n": code}))
+		# some errors carry values for the template, e.g. {"email": "ad@gmail.com"} after a typo
+		var params := {"n": code}
+		if data is Dictionary and data.get("params") is Dictionary:
+			params.merge(data.params, true)
+		var r := _fail(code, I18n.t(msg, params))
+		r["params"] = params
+		return r
 	return {"ok": true, "status": code, "data": data, "error": ""}
 
 
@@ -137,6 +143,21 @@ func start_reset(email: String) -> Dictionary:
 
 func finish_reset(email: String, code: String, password: String) -> Dictionary:
 	return _remember(await call_api("POST", "/api/auth/reset/verify", {"email": email, "code": code, "password": password}))
+
+
+## Profil: a new username (shown at once in lobbies and running games too)
+func change_username(username: String) -> Dictionary:
+	return _remember(await call_api("POST", "/api/me/username", {"username": username}))
+
+
+## Profil: a new e-mail, step 1 — the password, then a code goes to the new address
+func start_email_change(email: String, password: String) -> Dictionary:
+	return await call_api("POST", "/api/me/email", {"email": email, "password": password})
+
+
+## Profil: a new e-mail, step 2 — the code from the new address switches the account over
+func finish_email_change(code: String) -> Dictionary:
+	return await call_api("POST", "/api/me/email/verify", {"code": code})
 
 
 # ---------- live pings ----------

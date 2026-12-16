@@ -14,6 +14,8 @@ var mode := "login" ## login, signup, signupCode, reset, resetCode
 var f := {"login": "", "username": "", "email": "", "password": "", "password2": "", "code": ""}
 var error := ""
 var info := ""
+## the server's guess after a typo in the e-mail ("ad@gmial.com" → "ad@gmail.com"): one tap fixes it
+var suggestion := ""
 var busy := false
 var _inputs := {}
 
@@ -44,6 +46,7 @@ func _go(m: String) -> void:
 	mode = m
 	error = ""
 	info = ""
+	suggestion = ""
 	f.code = ""
 	_build()
 
@@ -93,6 +96,7 @@ func _build() -> void:
 		"signup":
 			_field(body, "username", I18n.t("İstifadəçi adı"), "xaqan")
 			_field(body, "email", I18n.t("E-poçt"), "ad@gmail.com")
+			body.add_child(UiKit.label("⚠  " + I18n.t("Öz işlək e-poçtunu yaz: təsdiq kodu ora gələcək. Uydurma ünvanla qeydiyyat bitmir, şifrəni də bərpa edə bilməzsən."), 16, UiKit.GOLD))
 			_field(body, "password", I18n.t("Şifrə (ən azı 6 simvol)"), "", true)
 			_field(body, "password2", I18n.t("Şifrəni təkrarla"), "", true)
 		"signupCode", "resetCode":
@@ -110,6 +114,12 @@ func _build() -> void:
 		body.add_child(UiKit.label(info, 21, UiKit.GOLD, true))
 	if error != "":
 		body.add_child(UiKit.label(error, 20, Color("ff8a80"), true))
+	if suggestion != "" and _inputs.has("email"):
+		var fix := suggestion
+		body.add_child(UiKit.button(I18n.t("Bəli, {email} yaz", {"email": fix}), func():
+			_inputs.email.text = fix
+			suggestion = ""
+			_submit(), "second"))
 	var texts := {"login": "Daxil ol", "signup": "Kodu göndər", "signupCode": "Təsdiqlə", "reset": "Kodu göndər", "resetCode": "Şifrəni yenilə"}
 	var gap := Control.new()
 	gap.custom_minimum_size.y = 6
@@ -119,6 +129,8 @@ func _build() -> void:
 		bottom.add_child(UiKit.button(I18n.t("Şifrəni unutmusan?"), func(): _go("reset"), "link"))
 	elif mode in ["signupCode", "resetCode"]:
 		bottom.add_child(UiKit.button(I18n.t("Kodu yenidən göndər"), _resend, "link"))
+	if mode == "signupCode":
+		bottom.add_child(UiKit.button(I18n.t("Kod gəlmir? E-poçtu düzəlt"), func(): _go("signup"), "link"))
 
 
 func _back() -> void:
@@ -186,10 +198,12 @@ func _authenticated() -> void:
 ## Awaits a Net call with the button showing "Gözlə…"; returns its data, or null after an error
 func _run(cb: Callable):
 	busy = true
+	suggestion = ""
 	_build()
 	var r: Dictionary = await cb.call()
 	busy = false
 	if not r.ok:
+		suggestion = str(r.get("params", {}).get("email", ""))
 		_err(r.error)
 		return null
 	_build()

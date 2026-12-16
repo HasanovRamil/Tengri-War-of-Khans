@@ -17,6 +17,7 @@ import compression from 'compression';
 import nodemailer from 'nodemailer';
 import geoip from 'geoip-country';
 import { WebSocket, WebSocketServer } from 'ws';
+import { checkEmail, ipLimiter, type EmailVerdict } from './email-check';
 
 import { planAI } from '../src/game/ai';
 import { CIV_LIST, CIVS } from '../src/game/civs';
@@ -805,6 +806,11 @@ function auth(req: Request, res: Response, next: NextFunction) {
 }
 
 const bad = (res: Response, msg: string, code = 400) => void res.status(code).json({ error: msg });
+/** an e-mail check failed: the template and its parameters, the app fills them in after translating */
+const badEmail = (res: Response, v: EmailVerdict) => void res.status(400).json({ error: v.error, params: v.params });
+/** codes mailed from one IP: 8 an hour (tests on one machine send more) */
+const codeIpOk = ipLimiter(DEV_SHOW_CODE ? 1000 : 8);
+const TOO_MANY_CODES = 'Bu cihazdan çox kod istənilib. 1 saat sonra yenidən cəhd et.';
 
 app.get('/api/health', (_req, res) => void res.json({ ok: true, name: 'Tengri: War of Khans', games: games.size, emailAuth: EMAIL_AUTH || DEV_SHOW_CODE, itch: Boolean(process.env.ITCH_SECRET && process.env.ITCH_GAME_URL) }));
 
@@ -825,7 +831,7 @@ function checkPassword(pw: string, stored?: string) {
   return a.length === b.length && crypto.timingSafeEqual(a, b);
 }
 
-type Purpose = 'register' | 'reset';
+type Purpose = 'register' | 'reset' | 'email';
 const codeKey = (purpose: Purpose, email: string) => `${purpose}:${email}`;
 /** sign-ups waiting for their e-mail code, by e-mail */
 const pendingSignups = new Map<string, { username: string; passHash: string }>();
@@ -839,7 +845,7 @@ async function sendCode(purpose: Purpose, email: string): Promise<{ error?: stri
   const code = String(crypto.randomInt(100000, 1000000));
   codes.set(key, { hash: hashCode(key, code), expires: Date.now() + 10 * 60_000, sentAt: Date.now(), tries: 0 });
   if (DEV_SHOW_CODE) return { devCode: code };
-  const what = purpose === 'register' ? 'Qeydiyyat kodun' : 'Şifrəni yeniləmək üçün kodun';
+  const what = purpose === 'register' ? 'Qeydiyyat kodun' : purpose === 'email' ? 'Yeni e-poçtu təsdiqləmək üçün kodun' : 'Şifrəni yeniləmək üçün kodun';
   try {
     await mailer!.sendMail({
       from: MAIL_FROM,
@@ -883,6 +889,9 @@ app.post('/api/auth/register', async (req, res) => {
   if (byEmail.has(email)) return bad(res, 'Bu e-poçtla artıq hesab var — daxil ol', 409);
   const taken = byUsername.get(username.toLowerCase());
   if (taken) return bad(res, 'Bu istifadəçi adı artıq tutulub', 409);
+  const v = await checkEmail(email, !DEV_SHOW_CODE);
+  if (v.error) return badEmail(res, v);
+  if (!codeIpOk(String(req.ip ?? ''))) return bad(res, TOO_MANY_CODES, 429);
   const r = await sendCode('register', email);
   if (r.error) return bad(res, r.error, r.status);
   pendingSignups.set(email, { username, passHash: hashPassword(password) });
@@ -940,6 +949,7 @@ app.post('/api/auth/reset', async (req, res) => {
   const email = normEmail(req.body?.email);
   if (!validEmail(email)) return bad(res, 'E-poçt ünvanı düzgün deyil');
   if (!byEmail.has(email)) return bad(res, 'Bu e-poçtla hesab yoxdur', 404);
+  if (!codeIpOk(String(req.ip ?? ''))) return bad(res, TOO_MANY_CODES, 429);
   const r = await sendCode('reset', email);
   if (r.error) return bad(res, r.error, r.status);
   res.json({ ok: true, devCode: r.devCode });
@@ -960,6 +970,71 @@ app.post('/api/auth/reset/verify', (req, res) => {
   byToken.set(u.token, u);
   loginFails.delete(email);
   if (u.username) loginFails.delete(u.username.toLowerCase());
+  saveUsers();
+  res.json(session(u));
+});
+
+// ---------- changing the username or the e-mail (Profil) ----------
+
+// A new username: shown everywhere at once, also in lobbies and running games
+app.post('/api/me/username', auth, (req, res) => {
+  const u = (req as AuthedRequest).user;
+  const username = String(req.body?.username ?? '').trim();
+  if (!validUsername(username)) return bad(res, 'İstifadəçi adı 3–20 simvol olmalıdır: hərf, rəqəm, _ və ya .');
+  if (username === u.username) return res.json(session(u));
+  const taken = byUsername.get(username.toLowerCase());
+  if (taken && taken !== u) return bad(res, 'Bu istifadəçi adı artıq tutulub', 409);
+  if (u.username) byUsername.delete(u.username.toLowerCase());
+  u.username = username;
+  u.name = username;
+  byUsername.set(username.toLowerCase(), u);
+  for (const g of games.values()) {
+    if (g.status === 'over') continue;
+    const i = g.seats.findIndex((st) => st.userId === u.id);
+    if (i < 0) continue;
+    g.seats[i].name = username;
+    const pl = g.state?.players[i];
+    if (pl) pl.name = username;
+    saveGame(g);
+    ping(g);
+  }
+  for (const f of u.friends ?? []) pingUser(f);
+  saveUsers();
+  res.json(session(u));
+});
+
+/** e-mail changes waiting for the code mailed to the new address, by user id */
+const pendingEmails = new Map<string, string>();
+
+// E-mail change step 1: the password and the new address -> a code goes to the new address
+app.post('/api/me/email', auth, async (req, res) => {
+  const u = (req as AuthedRequest).user;
+  const email = normEmail(req.body?.email);
+  if (!checkPassword(String(req.body?.password ?? ''), u.passHash)) return bad(res, 'Şifrə səhvdir', 403);
+  if (!validEmail(email)) return bad(res, 'E-poçt ünvanı düzgün deyil');
+  if (email === u.email) return bad(res, 'Bu, onsuz da sənin e-poçtundur');
+  if (byEmail.has(email)) return bad(res, 'Bu e-poçtla artıq hesab var', 409);
+  const v = await checkEmail(email, !DEV_SHOW_CODE);
+  if (v.error) return badEmail(res, v);
+  if (!codeIpOk(String(req.ip ?? ''))) return bad(res, TOO_MANY_CODES, 429);
+  const r = await sendCode('email', email);
+  if (r.error) return bad(res, r.error, r.status);
+  pendingEmails.set(u.id, email);
+  res.json({ ok: true, devCode: r.devCode });
+});
+
+// E-mail change step 2: the code from the new address switches the account over to it
+app.post('/api/me/email/verify', auth, (req, res) => {
+  const u = (req as AuthedRequest).user;
+  const email = pendingEmails.get(u.id);
+  if (!email) return bad(res, 'E-poçt dəyişməyi yenidən başla');
+  const err = useCode('email', email, String(req.body?.code ?? '').trim());
+  if (err) return bad(res, err);
+  if (byEmail.has(email)) return bad(res, 'Bu e-poçtla artıq hesab var', 409);
+  pendingEmails.delete(u.id);
+  if (u.email) byEmail.delete(u.email);
+  u.email = email;
+  byEmail.set(email, u);
   saveUsers();
   res.json(session(u));
 });
