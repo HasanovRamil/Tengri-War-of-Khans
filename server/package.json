@@ -7,7 +7,7 @@
   "scripts": {
     "start": "tsx index.ts",
     "dev": "tsx watch index.ts",
-    "test": "tsx smoke.ts"
+    "test": "tsx smoke.ts && tsx lobby-expiry.ts"
   },
   "dependencies": {
     "compression": "^1.8.1",

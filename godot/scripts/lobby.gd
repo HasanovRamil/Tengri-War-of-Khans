@@ -41,6 +41,10 @@ func refresh() -> void:
 		return
 	if not r.ok:
 		error = r.error
+		# the room is gone (closed after an hour without a start, or removed): stop asking, offer the way back
+		if int(r.get("status", 0)) in [404, 410]:
+			g = {}
+			_gone = true
 	else:
 		g = r.data
 		error = ""
@@ -49,6 +53,11 @@ func refresh() -> void:
 			App.open_online(game_id)
 			return
 	_build()
+
+## whole minutes (at least 1) before a waiting room closes by itself, from the server's closesIn
+static func minutes_left(room: Dictionary) -> int:
+	return maxi(1, ceili(float(room.get("closesIn", 0)) / 60000.0))
+
 
 func _size() -> Dictionary:
 	for m in Data.game.mapSizes:
@@ -70,6 +79,8 @@ func _build() -> void:
 	var bottom: VBoxContainer = parts[1]
 	if g.is_empty():
 		body.add_child(UiKit.label(error if error != "" else I18n.t("Yüklənir…"), 20, Color("ff8a80") if error != "" else UiKit.DIM))
+		if _gone and error != "":
+			bottom.add_child(UiKit.button(I18n.t("Onlayn oyunlara qayıt"), func(): App.go("online"), "main"))
 		return
 	var st: Dictionary = g.settings
 	var vis := UiKit.label("🌍 " + I18n.t("Hamıya açıq — açıq oyunlar siyahısındadır") if st.get("visibility") == "public" else "🔒 " + I18n.t("Gizli — yalnız otaq kodu ilə"), 20, UiKit.GOLD, true)
@@ -161,6 +172,11 @@ func _build() -> void:
 		body.add_child(UiKit.label(I18n.t("Boş yer — kodla qoşulmağı gözləyir…"), 18, UiKit.DIM.darkened(0.2)))
 	if error != "":
 		body.add_child(UiKit.label(error, 20, Color("ff8a80"), true))
+	# a room nobody starts closes by itself after an hour
+	if g.get("closesIn") != null:
+		var left := UiKit.label("⏳ " + I18n.t("Oyun başlamasa, {m} dəqiqə sonra bağlanacaq", {"m": Lobby.minutes_left(g)}), 18, UiKit.DIM)
+		left.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		body.add_child(left)
 
 	var host: bool = g.seats.size() > 0 and g.seats[0].isYou
 	if host:

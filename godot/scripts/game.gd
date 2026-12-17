@@ -1427,9 +1427,17 @@ func _hud() -> void:
 	chips.add_child(_btn_rank)
 	if true:
 		# the gear sits in the bar on every layout, at the very top right
-		var gs := 42 if _wide else 40
-		var gear_bar := UiKit.picture_button("gear", _open_menu, Vector2(gs, gs))
-		gear_bar.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		var gear_bar: Button
+		if _wide:
+			gear_bar = UiKit.picture_button("gear", _open_menu, Vector2(42, 42))
+			gear_bar.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		else:
+			# phone: a 46 px gear in a touch area as tall as the row and 64 px wide, which reaches on
+			# up to the screen's top edge, right to its side and down over the runic band (about
+			# 80 × 95 px, so at least 48 dp on a phone); a thumb no longer misses it
+			gear_bar = UiKit.picture_button("gear", _open_menu, Vector2(64, 0), 46.0)
+			gear_bar.size_flags_vertical = Control.SIZE_FILL
+			gear_bar.touch_pad = PackedFloat32Array([3, tb.content_margin_top, tb.content_margin_right, 6 + 20])
 		gear_bar.tooltip_text = I18n.t("Ayarlar")
 		chips.add_child(gear_bar)
 	_net_label = UiKit.label("", 15 if _wide else 17, UiKit.TURQ, true)
@@ -2431,55 +2439,18 @@ func _end_btn(text: String, cb: Callable) -> Button:
 	return b
 
 
-## The gear on the map: sound on/off and back to the menu
+## The gear in the top bar: one window with the settings (sound, text size, language) and, under
+## them, back to the menu and (online) surrender
 func _open_menu() -> void:
-	var cover := ColorRect.new()
-	cover.color = Color(0, 0, 0, 0.55)
-	cover.set_anchors_preset(Control.PRESET_FULL_RECT)
-	cover.gui_input.connect(func(e: InputEvent):
-		if (e is InputEventMouseButton or e is InputEventScreenTouch) and e.pressed:
-			cover.queue_free())
-	_ui.add_child(cover)
-	var center := CenterContainer.new()
-	center.set_anchors_preset(Control.PRESET_FULL_RECT)
-	center.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	cover.add_child(center)
-	var panel := PanelContainer.new()
-	panel.add_theme_stylebox_override("panel", UiKit.box(UiKit.PANEL, 18, UiKit.GOLD))
-	center.add_child(panel)
-	var m := MarginContainer.new()
-	for k in ["left", "right", "top", "bottom"]:
-		m.add_theme_constant_override("margin_" + k, 18)
-	panel.add_child(m)
-	var list := VBoxContainer.new()
-	list.add_theme_constant_override("separation", 10)
-	m.add_child(list)
-	list.add_child(UiKit.title(I18n.t("Ayarlar"), 28))
-	var snd := UiKit.button(("🔊 " if Sfx.all_on() else "🔇 ") + I18n.t("Səs"), func(): pass, "main" if Sfx.all_on() else "second")
-	snd.pressed.connect(func():
-		Sfx.set_all(not Sfx.all_on())
-		cover.queue_free()
-		_open_menu())
-	snd.custom_minimum_size = Vector2(300, 60)
-	list.add_child(snd)
-	var sets := UiKit.button("⚙ " + I18n.t("Ayarlar"), func():
-		cover.queue_free()
-		UiKit.open_settings(_ui, _reopen))
-	sets.custom_minimum_size = Vector2(300, 60)
-	list.add_child(sets)
-	var home := UiKit.button("⌂ " + I18n.t("Əsas menyu"), func(): _leave("online" if mode == "online" else "home"))
-	home.custom_minimum_size = Vector2(300, 60)
-	list.add_child(home)
+	var actions := [["⌂ " + I18n.t("Əsas menyu"), "second", func(): _leave("online" if mode == "online" else "home")]]
 	# online: give up. The computer plays my empire from now on; if one person is left, they win
 	if _can_surrender():
-		var give_up := UiKit.button("🏳 " + I18n.t("Təslim ol"), func():
-			cover.queue_free()
-			confirm(I18n.t("Təslim olursan?"), I18n.t("Xalqını kompüter idarə edəcək və onu geri ala bilməyəcəksən. Hamı təslim olsa, sonda qalan oyunçu qalib olur."), "🏳 " + I18n.t("Bəli, təslim ol"), _surrender), "danger")
-		give_up.custom_minimum_size = Vector2(300, 60)
-		list.add_child(give_up)
-	var back := UiKit.button(I18n.t("Bağla"), func(): cover.queue_free())
-	back.custom_minimum_size = Vector2(300, 60)
-	list.add_child(back)
+		actions.append(["🏳 " + I18n.t("Təslim ol"), "danger", func():
+			for c in _ui.get_children():
+				if c.has_meta("settings"):
+					c.queue_free()
+			confirm(I18n.t("Təslim olursan?"), I18n.t("Xalqını kompüter idarə edəcək və onu geri ala bilməyəcəksən. Hamı təslim olsa, sonda qalan oyunçu qalib olur."), "🏳 " + I18n.t("Bəli, təslim ol"), _surrender)])
+	UiKit.open_settings(_ui, _reopen, actions)
 
 
 ## Open this game again (after a new text size, so the whole screen is built with it)

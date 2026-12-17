@@ -16,6 +16,8 @@ const DANGER := Color("cf5145")
 const OK := Color("65b66a")
 const LINE := Color(0.91, 0.66, 0.22, 0.42)
 
+const HitButton := preload("res://scripts/ui/hit_button.gd")
+
 static var _fonts := {}
 static var _theme: Theme
 
@@ -347,9 +349,11 @@ static func plate_parts(kind: String) -> Array:
 	return [art(kind + "_l"), art(kind + "_m"), art(kind + "_r")]
 
 
-## A button that is just a picture from res://art/ui (gear, zoom, centre, globe); lighter on hover
-static func picture_button(name: String, cb: Callable, size: Vector2) -> Button:
-	var b := Button.new()
+## A button that is just a picture from res://art/ui (gear, zoom, centre, globe); lighter on hover.
+## `icon` > 0: the picture is drawn that many px wide, centred, and the button around it is only the
+## (larger) touch area; a soft gold glow behind the picture shows the press.
+static func picture_button(name: String, cb: Callable, size: Vector2, icon := 0.0) -> Button:
+	var b: Button = HitButton.new()
 	b.focus_mode = Control.FOCUS_NONE
 	b.flat = true
 	b.custom_minimum_size = size
@@ -363,8 +367,13 @@ static func picture_button(name: String, cb: Callable, size: Vector2) -> Button:
 		var mode := b.get_draw_mode()
 		var down := mode == BaseButton.DRAW_PRESSED or mode == BaseButton.DRAW_HOVER_PRESSED
 		var tint := Color(1.12, 1.12, 1.12) if mode == BaseButton.DRAW_HOVER else Color.WHITE
+		var r := Rect2(Vector2.ZERO, b.size)
+		if icon > 0.0:
+			r = Rect2((b.size - Vector2(icon, icon)) / 2.0, Vector2(icon, icon))
+			if down:
+				b.draw_circle(r.get_center(), icon * 0.72, Color(GOLD, 0.22))
 		if tex != null:
-			b.draw_texture_rect(tex, Rect2(Vector2(0, 1.5 if down else 0.0), b.size), false, tint))
+			b.draw_texture_rect(tex, Rect2(r.position + Vector2(0, 1.5 if down else 0.0), r.size), false, tint))
 	return b
 
 
@@ -404,78 +413,293 @@ static func round_icon_button(icon: Texture2D, cb: Callable, size := 64.0, tint 
 	return b
 
 
-## Settings: text size in five steps (the middle is the default) and the three sound switches.
-## `on_text` runs after the text size changed (the screen rebuilds itself with the new size).
-static func open_settings(host: Control, on_text: Callable) -> void:
+## Settings: the sound (one switch for all and one for each part), the text size in five steps (the
+## middle is the default) and the language, each in its own card. `on_text` runs after the text size
+## or the language changed (the screen rebuilds itself with them). `actions` are the game's own lines
+## under the cards ([text, kind, callable], e.g. back to the menu, surrender); with them, the gold
+## button at the bottom goes back to the game, without them it closes the window.
+static func open_settings(host: Control, on_text: Callable, actions: Array = []) -> void:
 	var cover := ColorRect.new()
-	cover.color = Color(0, 0, 0, 0.6)
+	cover.color = Color(0.01, 0.03, 0.07, 0.72)
 	cover.set_anchors_preset(Control.PRESET_FULL_RECT)
 	cover.gui_input.connect(func(e: InputEvent):
 		if (e is InputEventMouseButton or e is InputEventScreenTouch) and e.pressed:
 			cover.queue_free())
+	cover.set_meta("settings", true)
 	host.add_child(cover)
+	var close := func(): cover.queue_free()
+	var view := host.get_viewport_rect().size
 	var center := CenterContainer.new()
 	center.set_anchors_preset(Control.PRESET_FULL_RECT)
 	center.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	cover.add_child(center)
 	var panel := PanelContainer.new()
-	var ps := box(PANEL, 18, GOLD)
+	var ps := box(PANEL, 24, GOLD)
 	ps.set_border_width_all(2)
+	ps.set_content_margin_all(0)
+	ps.shadow_color = Color(0, 0, 0, 0.55)
+	ps.shadow_size = 18
+	ps.shadow_offset = Vector2(0, 6)
 	panel.add_theme_stylebox_override("panel", ps)
-	panel.custom_minimum_size.x = minf(560.0, host.get_viewport_rect().size.x - 40.0)
+	panel.custom_minimum_size.x = minf(600.0, view.x - 28.0)
 	panel.gui_input.connect(func(e: InputEvent): panel.accept_event())
 	center.add_child(panel)
+	# the inner gold line a few px inside the rim, as on the plates of the menus
+	var ins := StyleBoxFlat.new()
+	ins.bg_color = Color(0, 0, 0, 0)
+	ins.border_color = Color(GOLD, 0.22)
+	ins.set_border_width_all(1)
+	ins.set_corner_radius_all(19)
+	panel.draw.connect(func(): panel.draw_style_box(ins, Rect2(Vector2(6, 6), panel.size - Vector2(12, 12))))
+	var outer := VBoxContainer.new()
+	outer.add_theme_constant_override("separation", 0)
+	panel.add_child(outer)
+	# --- the head: a gear in a gold ring, the title, a round ✕; a gold rule with a diamond under it
+	var head := MarginContainer.new()
+	for k in ["left", "right"]:
+		head.add_theme_constant_override("margin_" + k, 18)
+	head.add_theme_constant_override("margin_top", 16)
+	head.add_theme_constant_override("margin_bottom", 4)
+	outer.add_child(head)
+	var hr := HBoxContainer.new()
+	hr.add_theme_constant_override("separation", 12)
+	head.add_child(hr)
+	var emblem := PanelContainer.new()
+	emblem.add_theme_stylebox_override("panel", disc(Color("0a1624"), 52, GOLD, 8))
+	emblem.custom_minimum_size = Vector2(52, 52)
+	emblem.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	var ge := TextureRect.new()
+	ge.texture = art("gear")
+	ge.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	ge.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	emblem.add_child(ge)
+	hr.add_child(emblem)
+	var t := title(I18n.t("Ayarlar"), 32)
+	t.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	t.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	hr.add_child(t)
+	var x := _close_button(close)
+	hr.add_child(x)
+	outer.add_child(_ornament_rule())
 	# a scroll inside: with large text on a low PC window the window is taller than the screen
 	var sc := ScrollContainer.new()
 	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	panel.add_child(sc)
+	outer.add_child(sc)
 	var m := MarginContainer.new()
 	m.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	for k in ["left", "right", "top", "bottom"]:
-		m.add_theme_constant_override("margin_" + k, 20)
+	for k in ["left", "right"]:
+		m.add_theme_constant_override("margin_" + k, 18)
+	m.add_theme_constant_override("margin_top", 6)
+	m.add_theme_constant_override("margin_bottom", 4)
 	sc.add_child(m)
-	var fit := func():
-		if is_instance_valid(sc):
-			sc.custom_minimum_size.y = minf(m.get_combined_minimum_size().y, host.get_viewport_rect().size.y - 40.0)
-	m.minimum_size_changed.connect(fit)
-	fit.call_deferred()
 	var v := VBoxContainer.new()
 	v.add_theme_constant_override("separation", 14)
 	m.add_child(v)
-	var t := title(I18n.t("Ayarlar"), 30)
-	t.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	v.add_child(t)
-	v.add_child(label(I18n.t("Yazı ölçüsü"), 20, GOLD, true))
-	var row := HBoxContainer.new()
-	row.add_theme_constant_override("separation", 8)
-	v.add_child(row)
-	for i in 5:
-		var n := i - 2
-		var on := n == App.text_size
-		var b := button("A", func():
-			App.set_text_size(n)
-			cover.queue_free()
-			on_text.call(), "main" if on else "second")
-		b.add_theme_font_override("font", font("Alegreya_800ExtraBold"))
-		b.add_theme_font_size_override("font_size", 16 + i * 5)
-		b.set_meta("ts", true)  # the five "A"s keep their own sizes
-		b.custom_minimum_size = Vector2(0, 64)
-		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		row.add_child(b)
-	var names := ["Çox kiçik", "Kiçik", "Orta", "Böyük", "Çox böyük"]
-	var cur := label(I18n.t(names[App.text_size + 2]) + " · " + I18n.t("Xaqanların Savaşı"), 20, DIM)
-	cur.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	v.add_child(cur)
-	v.add_child(label(I18n.t("Dil"), 20, GOLD, true))
-	v.add_child(lang_grid(2, func(): cover.queue_free(); retheme(); on_text.call(), 52.0))
-	v.add_child(label(I18n.t("Səs"), 20, GOLD, true))
-	for o in [["sfx", "Effektlər", "speaker"], ["music", "Musiqi", "note"], ["voice", "Səs cavabı", "speech"]]:
-		var key: String = o[0]
-		v.add_child(_switch_row(I18n.t(o[1]), art(o[2]), Sfx.get(key), func():
-			Sfx.set_option(key, not Sfx.get(key))
-			cover.queue_free()
-			open_settings(host, on_text)))
-	v.add_child(button(I18n.t("Bağla"), func(): cover.queue_free()))
+	# the gold button stays at the bottom, outside the scroll
+	var foot := MarginContainer.new()
+	for k in ["left", "right"]:
+		foot.add_theme_constant_override("margin_" + k, 18)
+	foot.add_theme_constant_override("margin_top", 12)
+	foot.add_theme_constant_override("margin_bottom", 18)
+	outer.add_child(foot)
+	var done := button(I18n.t("Davam et") if actions.size() else I18n.t("Bağla"), close, "main" if actions.size() else "second")
+	done.add_theme_font_override("font", font("Alegreya_800ExtraBold"))
+	done.add_theme_font_size_override("font_size", 26)
+	done.custom_minimum_size = Vector2(0, 66)
+	foot.add_child(done)
+	var fit := func():
+		if is_instance_valid(sc):
+			var room := host.get_viewport_rect().size.y - 40.0 - head.get_combined_minimum_size().y - foot.get_combined_minimum_size().y - 20.0
+			sc.custom_minimum_size.y = minf(m.get_combined_minimum_size().y, room)
+	m.minimum_size_changed.connect(fit)
+
+	# --- the cards; a switch only redraws them, the window stays open
+	var build := func(again: Callable):
+		for c in v.get_children():
+			c.queue_free()
+		# sound: one switch for all on the card's head, one line for each part
+		var snd := _card(v, I18n.t("Səs"), art("speaker"))
+		var all_on: bool = Sfx.all_on()
+		var master := Button.new()
+		master.flat = true
+		master.focus_mode = Control.FOCUS_NONE
+		master.custom_minimum_size = Vector2(80, 48)
+		master.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+		master.tooltip_text = I18n.t("Səs")
+		for st in ["normal", "hover", "pressed", "focus"]:
+			master.add_theme_stylebox_override(st, StyleBoxEmpty.new())
+		var msw := _switch(all_on)
+		msw.set_anchors_preset(Control.PRESET_FULL_RECT)
+		master.add_child(msw)
+		master.pressed.connect(_click)
+		master.pressed.connect(func():
+			Sfx.set_all(not Sfx.all_on())
+			again.call(again))
+		snd[0].add_child(master)
+		var opts := [["sfx", "Effektlər", "speaker"], ["music", "Musiqi", "note"], ["voice", "Səs cavabı", "speech"]]
+		for i in opts.size():
+			var o: Array = opts[i]
+			var key: String = o[0]
+			if i > 0:
+				snd[1].add_child(_hair())
+			snd[1].add_child(_switch_row(I18n.t(o[1]), art(o[2]), Sfx.get(key), func():
+				Sfx.set_option(key, not Sfx.get(key))
+				again.call(again)))
+		# the text size: five "A"s in a tray, the chosen one lit
+		var ts := _card(v, I18n.t("Yazı ölçüsü"), null, "Aa")
+		var tray := PanelContainer.new()
+		var tsb := box(Color(0, 0, 0, 0.3), 14, LINE)
+		tsb.set_content_margin_all(4)
+		tray.add_theme_stylebox_override("panel", tsb)
+		ts[1].add_child(tray)
+		var row := HBoxContainer.new()
+		row.add_theme_constant_override("separation", 4)
+		tray.add_child(row)
+		for i in 5:
+			var n := i - 2
+			var b := button("A", func():
+				if n == App.text_size:
+					return
+				App.set_text_size(n)
+				cover.queue_free()
+				on_text.call(), "tab_on" if n == App.text_size else "tab")
+			b.add_theme_font_override("font", font("Alegreya_800ExtraBold"))
+			b.add_theme_font_size_override("font_size", 16 + i * 6)
+			b.set_meta("ts", true)  # the five "A"s keep their own sizes
+			b.custom_minimum_size = Vector2(0, 60)
+			b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+			row.add_child(b)
+		var names := ["Çox kiçik", "Kiçik", "Orta", "Böyük", "Çox böyük"]
+		var cur := label(I18n.t(names[App.text_size + 2]), 18, DIM)
+		cur.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		ts[1].add_child(cur)
+		# the language
+		var lg := _card(v, I18n.t("Dil"), art("m_globe"))
+		lg[1].add_child(lang_grid(2, func(): cover.queue_free(); retheme(); on_text.call(), 56.0))
+		# the game's own lines (back to the menu, surrender) side by side
+		if actions.size():
+			var ar := HBoxContainer.new()
+			ar.add_theme_constant_override("separation", 10)
+			v.add_child(ar)
+			for a in actions:
+				var ab := button(a[0], a[2], a[1])
+				ab.custom_minimum_size = Vector2(0, 60)
+				ab.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+				ab.add_theme_font_size_override("font_size", 20)
+				ar.add_child(ab)
+		fit.call_deferred()
+	build.call(build)
+	# open with a short fade and grow, so the window does not just snap in
+	panel.modulate.a = 0.0
+	panel.pivot_offset = Vector2(panel.custom_minimum_size.x / 2.0, 300)
+	panel.scale = Vector2(0.94, 0.94)
+	var tw := panel.create_tween().set_parallel().set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	tw.tween_property(panel, "modulate:a", 1.0, 0.16)
+	tw.tween_property(panel, "scale", Vector2.ONE, 0.2)
+	panel.resized.connect(func(): panel.pivot_offset = panel.size / 2.0)
+
+
+## A card of the settings: a darker plate with a thin gold rim, its head (icon or a short glyph and
+## the name in gold) and a body under it. Returns [head row, body]: a switch can go on the head.
+static func _card(into: Control, text: String, icon: Texture2D, glyph := "") -> Array:
+	var card := PanelContainer.new()
+	var cs := box(Color("091826"), 18, Color(GOLD, 0.3))
+	cs.content_margin_left = 16
+	cs.content_margin_right = 16
+	cs.content_margin_top = 10
+	cs.content_margin_bottom = 14
+	cs.shadow_size = 0
+	card.add_theme_stylebox_override("panel", cs)
+	into.add_child(card)
+	var v := VBoxContainer.new()
+	v.add_theme_constant_override("separation", 8)
+	card.add_child(v)
+	var h := HBoxContainer.new()
+	h.add_theme_constant_override("separation", 10)
+	h.custom_minimum_size.y = 44
+	v.add_child(h)
+	if icon != null:
+		var ic := TextureRect.new()
+		ic.texture = icon
+		ic.custom_minimum_size = Vector2(28, 28)
+		ic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		ic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		ic.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		ic.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		h.add_child(ic)
+	elif glyph != "":
+		var gl := title(glyph, 22, GOLD)
+		gl.custom_minimum_size.x = 28
+		gl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		gl.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		h.add_child(gl)
+	var l := title(text, 23, GOLD)
+	l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	h.add_child(l)
+	var body := VBoxContainer.new()
+	body.add_theme_constant_override("separation", 6)
+	v.add_child(body)
+	return [h, body]
+
+
+## A hairline between the lines of a card
+static func _hair() -> ColorRect:
+	var r := ColorRect.new()
+	r.color = Color(GOLD, 0.14)
+	r.custom_minimum_size.y = 1
+	r.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	return r
+
+
+## A thin gold rule with a small diamond in the middle, fading out to both sides
+static func _ornament_rule() -> Control:
+	var c := Control.new()
+	c.custom_minimum_size = Vector2(0, 22)
+	c.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	c.draw.connect(func():
+		var y := c.size.y / 2.0
+		var mid := c.size.x / 2.0
+		var reach := c.size.x / 2.0 - 30.0
+		for i in 24:
+			var f0 := float(i) / 24.0
+			var f1 := float(i + 1) / 24.0
+			var col := Color(GOLD, 0.75 * (1.0 - f0))
+			c.draw_line(Vector2(mid + 14 + reach * f0, y), Vector2(mid + 14 + reach * f1, y), col, 1.5)
+			c.draw_line(Vector2(mid - 14 - reach * f0, y), Vector2(mid - 14 - reach * f1, y), col, 1.5)
+		c.draw_colored_polygon(PackedVector2Array([Vector2(mid, y - 6), Vector2(mid + 6, y), Vector2(mid, y + 6), Vector2(mid - 6, y)]), GOLD)
+		c.draw_circle(Vector2(mid - 14, y), 2.0, GOLD)
+		c.draw_circle(Vector2(mid + 14, y), 2.0, GOLD))
+	return c
+
+
+## A round ✕ (52 px, a comfortable thumb target) with a gold rim
+static func _close_button(cb: Callable) -> Button:
+	var b := Button.new()
+	b.focus_mode = Control.FOCUS_NONE
+	b.custom_minimum_size = Vector2(52, 52)
+	b.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	b.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	b.tooltip_text = I18n.t("Bağla")
+	for st in ["normal", "hover", "pressed", "focus"]:
+		var sb := disc(PANEL2 if st != "hover" else PANEL2.lightened(0.08), 52, Color(GOLD, 0.6))
+		if st == "pressed":
+			sb.bg_color = PANEL2.darkened(0.2)
+		if st == "focus":
+			sb = disc(Color(0, 0, 0, 0), 52)
+		b.add_theme_stylebox_override(st, sb)
+	b.pressed.connect(_click)
+	b.pressed.connect(cb)
+	var cross := Control.new()
+	cross.set_anchors_preset(Control.PRESET_FULL_RECT)
+	cross.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	cross.draw.connect(func():
+		var c := cross.size / 2.0
+		var d := 9.0
+		cross.draw_line(c + Vector2(-d, -d), c + Vector2(d, d), GOLD, 3.0, true)
+		cross.draw_line(c + Vector2(d, -d), c + Vector2(-d, d), GOLD, 3.0, true))
+	b.add_child(cross)
+	return b
 
 
 ## One language of App.LANGS as a row: a round code badge ("AZ"), the language's own name and a tick
@@ -557,58 +781,71 @@ static func lang_grid(columns: int, on_pick: Callable, height := 56.0) -> GridCo
 	return g
 
 
-## One on/off line of the settings: icon, name and a switch drawn on the right (the whole line is the button)
+## One on/off line of the settings: icon, name and a switch on the right (the whole line is the button).
+## Flat, so the lines sit inside one card with hairlines between them.
 static func _switch_row(text: String, icon: Texture2D, on: bool, cb: Callable) -> Button:
 	var b := Button.new()
 	b.focus_mode = Control.FOCUS_NONE
-	b.custom_minimum_size = Vector2(0, 56)
+	b.custom_minimum_size = Vector2(0, 58)
 	b.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 	for st in ["normal", "hover", "pressed", "focus"]:
-		var f := PANEL2 if st != "hover" else PANEL2.lightened(0.06)
-		b.add_theme_stylebox_override(st, box(f, 14, LINE) if st != "focus" else box(Color(0, 0, 0, 0), 14))
+		var sb := box(Color(1, 1, 1, 0.04) if st == "hover" else (Color(1, 1, 1, 0.07) if st == "pressed" else Color(0, 0, 0, 0)), 12)
+		b.add_theme_stylebox_override(st, sb)
 	b.pressed.connect(_click)
 	b.pressed.connect(cb)
 	var row := HBoxContainer.new()
 	row.set_anchors_preset(Control.PRESET_FULL_RECT)
-	row.offset_left = 14
-	row.offset_right = -14
-	row.add_theme_constant_override("separation", 12)
+	row.offset_left = 4
+	row.offset_right = -2
+	row.add_theme_constant_override("separation", 14)
 	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	b.add_child(row)
 	if icon != null:
+		var plate := PanelContainer.new()
+		plate.add_theme_stylebox_override("panel", disc(PANEL2 if on else Color("0b1726"), 40, Color(GOLD, 0.35) if on else LINE, 7))
+		plate.custom_minimum_size = Vector2(40, 40)
+		plate.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		plate.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		var ic := TextureRect.new()
 		ic.texture = icon
-		ic.custom_minimum_size = Vector2(28, 28)
 		ic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		ic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-		ic.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-		ic.modulate = Color.WHITE if on else Color(1, 1, 1, 0.45)
+		ic.modulate = Color.WHITE if on else Color(1, 1, 1, 0.4)
 		ic.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		row.add_child(ic)
-	var l := label(text, 20, TEXT if on else DIM, true)
+		plate.add_child(ic)
+		row.add_child(plate)
+	var l := label(text, 21, TEXT if on else DIM, true)
 	l.autowrap_mode = TextServer.AUTOWRAP_OFF
 	l.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	l.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	row.add_child(l)
+	var sw := _switch(on)
+	row.add_child(sw)
+	return b
+
+
+## An on/off switch: a gold track with a dark knob on the right when on, a dark one on the left when off
+static func _switch(on: bool) -> Control:
 	var sw := Control.new()
-	sw.custom_minimum_size = Vector2(56, 30)
+	sw.custom_minimum_size = Vector2(62, 34)
 	sw.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	sw.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	sw.draw.connect(func():
-		var r := Rect2(Vector2.ZERO, sw.size)
+		var r := Rect2(Vector2(sw.size.x - 62.0, (sw.size.y - 34.0) / 2.0), Vector2(62, 34))
 		var track := StyleBoxFlat.new()
 		track.bg_color = GOLD if on else Color("0b1726")
-		track.border_color = GOLD if on else Color(DIM, 0.5)
+		track.border_color = GOLD_DEEP if on else Color(DIM, 0.45)
 		track.set_border_width_all(2)
-		track.set_corner_radius_all(int(r.size.y / 2.0))
+		track.set_corner_radius_all(17)
 		sw.draw_style_box(track, r)
 		var d := r.size.y - 8.0
-		var x := r.size.x - d - 4.0 if on else 4.0
-		sw.draw_circle(Vector2(x + d / 2.0, r.size.y / 2.0), d / 2.0, ON_GOLD if on else DIM))
-	row.add_child(sw)
-	return b
+		var x := r.position.x + (r.size.x - d - 4.0 if on else 4.0)
+		var c := Vector2(x + d / 2.0, r.position.y + r.size.y / 2.0)
+		sw.draw_circle(c + Vector2(0, 1.5), d / 2.0, Color(0, 0, 0, 0.3))
+		sw.draw_circle(c, d / 2.0, ON_GOLD if on else DIM))
+	return sw
 
 
 ## A picture from res://art/ui (the menu icons, the logo, the menu background)

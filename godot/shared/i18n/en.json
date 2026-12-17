@@ -1209,7 +1209,11 @@
     "{p}: yol dağıdıldı": "{p}: road torn up",
     "{p}: körpü vuruldu (−{n})": "{p}: bridge hit (−{n})",
     "{p}: yol vuruldu (−{n})": "{p}: road hit (−{n})",
-    "Bunu buradan vurmaq olmaz": "You can't strike that from here"
+    "Bunu buradan vurmaq olmaz": "You can't strike that from here",
+    "Oyun {m} dəqiqə ərzində başlamadığı üçün bağlandı": "The game was closed because nobody started it within {m} minutes",
+    "Onlayn oyunlara qayıt": "Back to online games",
+    "Oyun başlamasa, {m} dəqiqə sonra bağlanacaq": "If nobody starts it, the game closes in {m} min",
+    "Oyunçular gözlənilir · {m} dəq sonra bağlanır": "Waiting for players · closes in {m} min"
   },
   "data": {
     "civs": {
