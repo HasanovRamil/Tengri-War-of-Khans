@@ -468,6 +468,7 @@
     "Kod artıq göndərilib, 1 dəqiqə sonra yenidən yoxla": "Код уже отправлен, попробуйте через 1 минуту",
     "Məktub göndərilmədi — serverin e-poçt ayarlarını yoxla": "Письмо не отправлено — проверьте настройки почты на сервере",
     "Admin icazəsi yoxdur": "Нет прав администратора",
+    "Yanlış versiya nömrəsi": "Неверный номер версии",
     "Kodun vaxtı bitib, yenisini istə": "Срок действия кода истёк, запросите новый",
     "Kod səhvdir": "Неверный код",
     "Oyunçu {n}": "Игрок {n}",
