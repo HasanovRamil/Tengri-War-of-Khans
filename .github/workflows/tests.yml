@@ -125,6 +125,8 @@ jobs:
           timeout 240 xvfb-run -a $GODOT --path godot --rendering-driver opengl3 res://tests/tap_through.tscn
           echo "Running leave_mid_round (leaving the game while the computers think must not crash)"
           timeout 240 xvfb-run -a $GODOT --path godot --rendering-driver opengl3 res://tests/leave_mid_round.tscn
+          echo "Running keep_orders (leaving the game by mistake keeps this round's orders)"
+          timeout 240 xvfb-run -a $GODOT --path godot --rendering-driver opengl3 res://tests/keep_orders.tscn
           echo "Running soak_play (4 games played like a restless person; fails on any script error)"
           SOAK_ROUNDS=10 timeout 600 xvfb-run -a $GODOT --path godot --rendering-driver opengl3 res://tests/soak_play.tscn
 
