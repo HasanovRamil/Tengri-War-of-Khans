@@ -191,8 +191,8 @@ async function start() {
 
 async function refresh() {
   try {
-    const [st, us, gs] = await Promise.all([api('/api/admin/stats'), api('/api/admin/users'), api('/api/admin/games')]);
-    users = us; games = gs;
+    const [st, us, gs, av] = await Promise.all([api('/api/admin/stats'), api('/api/admin/users'), api('/api/admin/games'), api('/api/admin/app-version')]);
+    users = us; games = gs; st.app = av;
     renderOverview(st); renderUsers(); renderGames();
   } catch (e) { console.warn(e); }
 }
@@ -214,6 +214,12 @@ function renderOverview(st) {
     <div class="card bars" style="padding:14px 16px">
       ${st.topCivs.length ? st.topCivs.map((c) => `<div class="row"><span>${esc(c.name)}</span><div class="bar" style="width:${Math.max(4, c.n / max * 70)}%"></div><b>${c.n}</b></div>`).join('') : '<span class="dim">Hələ oyun yoxdur</span>'}
     </div>
+    <h2>Yeniləmə bildirişi</h2>
+    <div class="card" style="padding:14px 16px">
+      <div>Ən yeni build: <b>${st.app.latest || '—'}</b> · Google Play-də: <b>${st.app.android || '—'}</b></div>
+      <div class="dim" style="margin:6px 0 10px">Kompüter və APK özü yenilənir. Play-dən quranlar build-i ${st.app.android || '—'}-dən köhnə olanda oyunda «Yeni versiya var» görür. Yeni AAB Play-də yayımlananda bu düyməni bas.</div>
+      ${st.app.latest && st.app.latest > st.app.android ? `<button onclick="playPublished(${st.app.latest})">Play-də ${st.app.latest} yayımlandı</button>` : '<span class="pill ok">Play ən yeni build-dədir</span>'}
+    </div>
     <h2>Server</h2>
     <div class="grid">
       <div class="stat"><div class="n" style="font-size:20px">${dur(st.server.uptime)}</div><div class="l">İşləmə müddəti</div></div>
@@ -221,6 +227,11 @@ function renderOverview(st) {
       <div class="stat"><div class="n" style="font-size:20px">${esc(st.server.node)}</div><div class="l">Node.js</div></div>
       <div class="stat"><div class="n" style="font-size:20px">${st.server.emailAuth ? '✓ Aktiv' : '✗ Yox'}</div><div class="l">E-poçt göndərmə</div></div>
     </div>`;
+}
+
+async function playPublished(n) {
+  if (!confirm('Build ' + n + ' Google Play-də artıq yayımlanıb? Köhnə versiyası olan oyunçular oyunda «Yeni versiya var» görəcək.')) return;
+  try { await api('/api/admin/app-version', { method: 'POST', body: { android: n } }); refresh(); } catch (e) { alert(e.message); }
 }
 
 let civs = null;

@@ -1127,6 +1127,21 @@ app.use(
   }),
 );
 
+// Which build players should have. `latest`: the newest main build (godot-dist version.json, put here by
+// deploy.sh) — the debug APK from the android-latest release follows it. `android`: the newest build already
+// on Google Play, set from the admin panel once Ramil publishes it there (Play's review timing is unknown).
+// The game compares its own build with these and shows "Yeni versiya var" (scripts/boot.gd).
+const APP_VERSION_FILE = path.join(DATA_DIR, 'app-version.json');
+function readBuildFile(file: string): Record<string, unknown> {
+  try { return JSON.parse(fs.readFileSync(file, 'utf8')) as Record<string, unknown>; } catch { return {}; }
+}
+const latestBuild = () => Number(readBuildFile(path.join(DATA_DIR, 'desktop', 'godot', 'version.json')).build) || 0;
+const playBuild = () => Number(readBuildFile(APP_VERSION_FILE).android) || 0;
+app.get('/api/app-version', (_req, res) => {
+  res.setHeader('Cache-Control', 'no-store');
+  res.json({ latest: latestBuild(), android: playBuild() });
+});
+
 // Playable Godot Web (HTML5) game at /tengriwarofkhans
 app.get('/tengriwarofkhans', (_req, res) => res.sendFile(path.join(DATA_DIR, 'desktop', 'godot', 'web', 'index.html')));
 app.use(
@@ -1147,7 +1162,7 @@ app.use(
 // a short link to the Windows installer: …/windows
 app.get('/windows', (_req, res) => res.redirect(302, 'desktop/godot/Tengri-Setup.exe'));
 // …/mac: the macOS game (a zipped .app over 100 MB, so a GitHub release asset made by CI; not notarized, so the first start is right-click → Open)
-app.get('/mac', (_req, res) => res.redirect(302, 'https://github.com/HRamil/tengri-rise-of-khans/releases/download/mac-latest/Tengri-macOS.zip'));
+app.get('/mac', (_req, res) => res.redirect(302, 'https://github.com/HasanovRamil/Tengri-War-of-Khans/releases/download/mac-latest/Tengri-macOS.zip'));
 
 app.get('/privacy', (_req, res) => {
   res.type('html').send(
@@ -2095,6 +2110,17 @@ app.get('/api/admin/stats', adminAuth, (_req, res) => {
       emailAuth: EMAIL_AUTH,
     },
   });
+});
+
+// Android update notice: "the newest build is on Google Play now" (players with an older Play build get the notice)
+app.get('/api/admin/app-version', adminAuth, (_req, res) => {
+  res.json({ latest: latestBuild(), android: playBuild() });
+});
+app.post('/api/admin/app-version', adminAuth, async (req, res) => {
+  const want = Number((req.body ?? {}).android ?? latestBuild());
+  if (!Number.isInteger(want) || want < 0) return void res.status(400).json({ error: 'Yanlış versiya nömrəsi' });
+  await atomicWrite(APP_VERSION_FILE, JSON.stringify({ android: want, at: Date.now() }));
+  res.json({ latest: latestBuild(), android: want });
 });
 
 app.get('/api/admin/users', adminAuth, (_req, res) => {

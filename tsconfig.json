@@ -20,6 +20,7 @@
     "scripts/store-products.ts",
     "scripts/play-create-products.ts",
     "scripts/bake",
-    "scripts/check-pack.ts"
+    "scripts/check-pack.ts",
+    "scripts/invariants.ts"
   ]
 }

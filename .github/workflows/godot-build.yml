@@ -38,6 +38,9 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
+      - name: Build number (Actions run + 2000, above the builds of the old repo)
+        shell: bash
+        run: echo "BUILD=$((2000 + ${{ github.run_number }}))" >> "$GITHUB_ENV"
       - name: Checkout
         uses: actions/checkout@v5
 
@@ -160,19 +163,19 @@ jobs:
         run: |
           # base: what a pack cannot change - the engine, project.godot (autoloads, settings), the global classes
           BASE=$( { echo "$GODOT_VERSION"; cat godot/project.godot; grep -rH --include='*.gd' '^class_name ' godot | sort; } | sha256sum | cut -c1-16)
-          echo "{\"build\": ${{ github.run_number }}, \"base\": \"$BASE\", \"commit\": \"${GITHUB_SHA::7}\"}" > godot/build.json
+          echo "{\"build\": $BUILD, \"base\": \"$BASE\", \"commit\": \"${GITHUB_SHA::7}\"}" > godot/build.json
           cat godot/build.json
-          N=${{ github.run_number }}
+          N=$BUILD
           sed -i "s/^application\/file_version=.*/application\/file_version=\"1.0.${N}.0\"/; s/^application\/product_version=.*/application\/product_version=\"1.0.${N}.0\"/" godot/export_presets.cfg
-          # Play Console already has versionCode 1282; keep future Android builds above it.
-          # Keep the Actions run number as the build number, but use an offset for Play versionCode.
-          VERSION_CODE=$((2000 + N))
+          # One build number everywhere (BUILD = run + 2000): Play Console already had versionCode 1282
+          # and the old repo's desktop builds went that high, so installed games only see newer builds above it.
+          VERSION_CODE=$N
           sed -i "s/^version\/code=.*/version\/code=${VERSION_CODE}/; s/^version\/name=.*/version\/name=\"1.0.${N}\"/" godot/export_presets.cfg
 
       - name: Export APK, Windows, macOS, Web
         run: |
           GODOT=~/godot/Godot_v${GODOT_VERSION}-stable_linux.x86_64
-          N=${{ github.run_number }}
+          N=$BUILD
           mkdir -p build/godot/web build/godot/windows build/godot/macos build/godot/dist
           sed -i "s/^application\/short_version=.*/application\/short_version=\"1.0.${N}\"/; s/^application\/version=.*/application\/version=\"1.0.${N}\"/" godot/export_presets.cfg
           $GODOT --headless --path godot --export-debug "Android" ../build/godot/tengri.apk
@@ -186,7 +189,7 @@ jobs:
 
       - name: Audit the exported builds (no dev files or secrets ship)
         run: |
-          N=${{ github.run_number }}
+          N=$BUILD
           npx -y tsx scripts/check-pack.ts \
             build/godot/tengri.apk \
             build/godot/windows/Tengri.exe \
@@ -286,6 +289,9 @@ jobs:
     runs-on: windows-latest
     timeout-minutes: 20
     steps:
+      - name: Build number (Actions run + 2000, above the builds of the old repo)
+        shell: bash
+        run: echo "BUILD=$((2000 + ${{ github.run_number }}))" >> "$GITHUB_ENV"
       - uses: actions/checkout@v5
       - uses: actions/cache/restore@v5
         with:
@@ -298,14 +304,14 @@ jobs:
         run: |
           Invoke-WebRequest -Uri "https://github.com/electron/rcedit/releases/download/v2.0.0/rcedit-x64.exe" -OutFile rcedit.exe
           .\rcedit.exe build\godot\windows\Tengri.exe --set-icon godot\icon.ico `
-            --set-file-version "1.0.${{ github.run_number }}.0" --set-product-version "1.0.${{ github.run_number }}.0" `
+            --set-file-version "1.0.$env:BUILD.0" --set-product-version "1.0.$env:BUILD.0" `
             --set-version-string ProductName "Tengri: War of Khans" --set-version-string FileDescription "Tengri: War of Khans" `
             --set-version-string CompanyName "Ocaq" --set-version-string LegalCopyright "© Ocaq"
           Get-ChildItem build\godot\windows
       - name: Build Tengri-Setup.exe
         shell: pwsh
         run: |
-          & "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe" /Q "/DBuild=${{ github.run_number }}" "/DSrc=$PWD\build\godot\windows" "/DOut=$PWD\build\godot\setup" godot\installer\tengri.iss
+          & "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe" /Q "/DBuild=$env:BUILD" "/DSrc=$PWD\build\godot\windows" "/DOut=$PWD\build\godot\setup" godot\installer\tengri.iss
           Get-ChildItem build\godot\setup
       - uses: actions/cache/save@v5
         with:
@@ -326,6 +332,9 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
+      - name: Build number (Actions run + 2000, above the builds of the old repo)
+        shell: bash
+        run: echo "BUILD=$((2000 + ${{ github.run_number }}))" >> "$GITHUB_ENV"
       # two main builds can run at once; publish only if this commit is still the newest on main,
       # so an older build finishing late never overwrites a newer one
       - name: Newest on main?
@@ -367,7 +376,7 @@ jobs:
       - name: Publish on godot-dist
         if: steps.newest.outputs.ok == 'true'
         run: |
-          N=${{ github.run_number }}
+          N=$BUILD
           mkdir -p dist
           mv build/godot/dist/tengri-$N.pck build/godot/setup/Tengri-Setup.exe dist/
           mv build/godot/web dist/web
@@ -398,6 +407,9 @@ jobs:
       BUTLER_API_KEY: ${{ secrets.BUTLER_API_KEY }}
       ITCH_TARGET: ramilhasanov00/tengri-war-of-khans
     steps:
+      - name: Build number (Actions run + 2000, above the builds of the old repo)
+        shell: bash
+        run: echo "BUILD=$((2000 + ${{ github.run_number }}))" >> "$GITHUB_ENV"
       # two main builds can run at once; publish only if this commit is still the newest on main,
       # so an older build finishing late never overwrites a newer one
       - name: Newest on main?
@@ -444,7 +456,7 @@ jobs:
           mv build/godot/web itch/html5
           curl -sSL -o butler.zip https://broth.itch.zone/butler/linux-amd64/LATEST/archive/default
           unzip -q butler.zip -d butler && chmod +x butler/butler
-          V="1.0.${{ github.run_number }}"
+          V="1.0.$BUILD"
           # the itch app starts Tengri.exe (manifest), and the game keeps its own packs up to date too
           printf '[[actions]]\nname = "play"\npath = "Tengri.exe"\n' > itch/windows/.itch.toml
           ls -la itch/windows
