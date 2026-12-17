@@ -465,6 +465,8 @@
     "Bu tur artıq bitib": "Bu tur zaten bitti",
     "Tapılmadı": "Bulunamadı",
     "Admini bloklamaq olmaz": "Yönetici engellenemez",
+    "Admin hesabını silmək olmaz": "Yönetici hesabı silinemez",
+    "Silmə təsdiqlənmədi": "Silme onaylanmadı",
     "Qeydiyyat lazımdır — hesabına daxil ol": "Kayıt gerekli — hesabına giriş yap",
     "Serverdə e-poçt qurulmayıb (SMTP_USER / SMTP_PASS)": "Sunucuda e-posta ayarlanmamış (SMTP_USER / SMTP_PASS)",
     "Kod artıq göndərilib, 1 dəqiqə sonra yenidən yoxla": "Kod zaten gönderildi, 1 dakika sonra tekrar dene",

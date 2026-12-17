@@ -465,6 +465,8 @@
     "Bu tur artıq bitib": "Этот ход уже завершён",
     "Tapılmadı": "Не найдено",
     "Admini bloklamaq olmaz": "Администратора блокировать нельзя",
+    "Admin hesabını silmək olmaz": "Учётную запись администратора удалить нельзя",
+    "Silmə təsdiqlənmədi": "Удаление не подтверждено",
     "Qeydiyyat lazımdır — hesabına daxil ol": "Нужна регистрация — войдите в аккаунт",
     "Serverdə e-poçt qurulmayıb (SMTP_USER / SMTP_PASS)": "На сервере не настроена почта (SMTP_USER / SMTP_PASS)",
     "Kod artıq göndərilib, 1 dəqiqə sonra yenidən yoxla": "Код уже отправлен, попробуйте через 1 минуту",
