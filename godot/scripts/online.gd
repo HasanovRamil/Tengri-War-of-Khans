@@ -277,6 +277,8 @@ func _map_labels(settings: Dictionary) -> Array:
 
 func _status(g: Dictionary) -> String:
 	if g.status == "lobby":
+		if g.get("closesIn") != null:
+			return I18n.t("Oyunçular gözlənilir · {m} dəq sonra bağlanır", {"m": Lobby.minutes_left(g)})
 		return I18n.t("Oyunçular gözlənilir")
 	if g.status == "over":
 		return I18n.t("Tamamlandı")

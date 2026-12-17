@@ -664,16 +664,41 @@ function closeAbandoned(g: Game): boolean {
   return true;
 }
 
-/** A game nobody started: removed after this long in the lobby */
-const LOBBY_MAX_MS = 24 * 60 * 60 * 1000;
+/** A game nobody started: closed after an hour in the waiting room (LOBBY_MAX_SECONDS overrides it, for tests) */
+const LOBBY_MAX_MS = (Number(process.env.LOBBY_MAX_SECONDS) > 0 ? Number(process.env.LOBBY_MAX_SECONDS) : 60 * 60) * 1000;
+/** How often waiting rooms are checked, so a room closes at most this much after its hour */
+const LOBBY_CHECK_MS = Math.max(1000, Math.min(60_000, Math.floor(LOBBY_MAX_MS / 4)));
+/** Why a waiting room that closed by itself is gone, shown to the people who sat in it */
+const LOBBY_CLOSED = 'Oyun {m} dəqiqə ərzində başlamadığı üçün bağlandı';
+const lobbyMinutes = () => Math.round(LOBBY_MAX_MS / 60_000);
+/** Waiting rooms that closed by themselves: id -> when and who sat there (kept a day, in RAM) */
+const closedLobbies = new Map<string, { at: number; users: string[] }>();
+
+/** Milliseconds left before a waiting room closes by itself */
+const lobbyClosesIn = (g: Game, now = Date.now()) => Math.max(0, g.createdAt + LOBBY_MAX_MS - now);
 
 function dropStaleLobbies() {
   const now = Date.now();
+  for (const [id, c] of closedLobbies) if (now - c.at > 24 * 60 * 60_000) closedLobbies.delete(id);
   for (const g of [...games.values()]) {
-    if (g.status !== 'lobby' || now - g.createdAt < LOBBY_MAX_MS) continue;
+    if (g.status !== 'lobby' || lobbyClosesIn(g, now) > 0) continue;
+    // a change saved a moment ago must not write the room back to disk after it is removed
+    const timer = gameSaveTimers.get(g.id);
+    if (timer) clearTimeout(timer);
+    gameSaveTimers.delete(g.id);
+    pendingGameObjects.delete(g.id);
     games.delete(g.id);
     removeGameFile(g.id);
+    closedLobbies.set(g.id, { at: now, users: g.seats.map((s) => s.userId) });
+    // friends invited to it: the invitation goes away
+    for (const u of users.values()) {
+      if (!u.invites?.some((iv) => iv.gameId === g.id)) continue;
+      u.invites = u.invites.filter((iv) => iv.gameId !== g.id);
+      usersDirty = true;
+      pingUser(u.id);
+    }
     ping(g);
+    console.log(`lobby ${g.id} (${g.code}) closed: not started in ${lobbyMinutes()} min`);
   }
 }
 
@@ -741,7 +766,7 @@ setInterval(() => {
   }
 }, 2000);
 // lobbies nobody started
-setInterval(dropStaleLobbies, 10 * 60_000);
+setInterval(dropStaleLobbies, LOBBY_CHECK_MS);
 
 /** How the viewer stands with another player: friends, a request sent, a request waiting for the viewer */
 function friendState(viewer: string | undefined, other: string): 'yes' | 'sent' | 'in' | undefined {
@@ -766,6 +791,8 @@ function summary(g: Game, userId?: string) {
     maxRounds: g.state?.maxRounds,
     yourTurn: !!(g.state && userId && g.status === 'playing' && waitingFor(g).includes(pidOf(g, userId) ?? '')),
     deadline: g.deadline,
+    /** waiting room: milliseconds left before it closes by itself if nobody starts it */
+    closesIn: g.status === 'lobby' ? lobbyClosesIn(g) : undefined,
   };
 }
 
@@ -1821,8 +1848,13 @@ app.get('/api/lobby', auth, (req, res) => {
 
 app.get('/api/games/:id', auth, (req, res) => {
   const u = (req as AuthedRequest).user;
-  const g = getGame(String(req.params.id));
-  if (!g || !g.seats.some((s) => s.userId === u.id)) return bad(res, 'Oyun tapılmadı', 404);
+  const id = String(req.params.id);
+  const g = getGame(id);
+  if (!g || !g.seats.some((s) => s.userId === u.id)) {
+    // a waiting room that closed by itself: say why, to the people who sat in it
+    if (!g && closedLobbies.get(id)?.users.includes(u.id)) return void res.status(410).json({ error: LOBBY_CLOSED, params: { m: lobbyMinutes() }, closed: true });
+    return bad(res, 'Oyun tapılmadı', 404);
+  }
   res.json(summary(g, u.id));
 });
 

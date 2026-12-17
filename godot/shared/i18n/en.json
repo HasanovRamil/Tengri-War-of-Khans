@@ -1200,7 +1200,11 @@
     "Təslim oldun. Xalqını kompüter idarə edir.": "You surrendered. The computer runs your nation.",
     "{name} təslim oldu — xalqını kompüter idarə edir": "{name} surrendered — the computer runs their nation",
     "təslim olub": "surrendered",
-    "Təslim olmusan — idarəni geri almaq olmaz": "You surrendered — you can't take control back"
+    "Təslim olmusan — idarəni geri almaq olmaz": "You surrendered — you can't take control back",
+    "Oyun {m} dəqiqə ərzində başlamadığı üçün bağlandı": "The game was closed because nobody started it within {m} minutes",
+    "Onlayn oyunlara qayıt": "Back to online games",
+    "Oyun başlamasa, {m} dəqiqə sonra bağlanacaq": "If nobody starts it, the game closes in {m} min",
+    "Oyunçular gözlənilir · {m} dəq sonra bağlanır": "Waiting for players · closes in {m} min"
   },
   "data": {
     "civs": {
