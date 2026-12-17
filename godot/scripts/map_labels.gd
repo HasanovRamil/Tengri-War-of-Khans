@@ -1,10 +1,15 @@
 class_name MapLabels
 extends Node2D
-## Over the units (as on the phone): town name plates (the name green / red / white as the soldiers' lights, the rim in the owner's colour (★ capital, a chain when
-## joined to the capital by road, the level in a yellow badge) and a flame on hit buildings.
+## Over the units (as on the phone): town name plates, the same for every town whoever owns it (Ramil,
+## 2026-12-16): a see-through grey plate with white text (★ capital, a chain when joined to the capital
+## by road, the level in a yellow badge) and a flame on hit buildings. Who owns a town shows by its flag.
 ## Text is drawn three times larger and scaled down, so it stays sharp when the map is zoomed in.
 
 const K := 3.0
+## one look for every town: see-through grey, white name, a faint light rim
+const PLATE_BG := Color(0.24, 0.26, 0.30, 0.62)
+const PLATE_RIM := Color(1, 1, 1, 0.28)
+const NAME_COL := Color.WHITE
 
 var map: GameMap2D
 var _font: Font
@@ -24,8 +29,11 @@ func _text_w(t: String, size: float) -> float:
 	return _font.get_string_size(t, HORIZONTAL_ALIGNMENT_LEFT, -1, int(size * K)).x / K
 
 
-func _text(at: Vector2, t: String, size: float, col: Color) -> void:
+func _text(at: Vector2, t: String, size: float, col: Color, outline := false) -> void:
 	draw_set_transform(at, 0.0, Vector2(1.0 / K, 1.0 / K))
+	if outline:
+		# a soft dark edge keeps the white name readable over light grass and snow
+		draw_string_outline(_font, Vector2.ZERO, t, HORIZONTAL_ALIGNMENT_LEFT, -1, int(size * K), int(2 * K), Color(0, 0, 0, 0.45))
 	draw_string(_font, Vector2.ZERO, t, HORIZONTAL_ALIGNMENT_LEFT, -1, int(size * K), col)
 	draw_set_transform(Vector2.ZERO)
 
@@ -46,17 +54,6 @@ func _draw() -> void:
 func _plate(c: Dictionary) -> void:
 	var p := map.to_px(Vector2i(int(c.x), int(c.y)))
 	var owned: bool = c.get("owner") != null
-	var rim := map._owner_color(c.owner) if owned else Color("6d5c45")
-	if owned and rim.a == 0.0:
-		rim = Color("555555")
-	# the name in the colour of the soldiers' lights: my towns green, at war red, at peace (and free
-	# villages) white; on a dark plate so every colour reads, the rim in the owner's colour
-	var side := "neutral"
-	if owned:
-		var sides: Dictionary = map.data.get("sides", {})
-		side = String(sides.get(String(c.owner), "me" if String(c.owner) == map.viewer_id and map.viewer_id != "" else "neutral"))
-	var name_col: Color = UnitView2D.SIDE_COLORS.get(side, Color.WHITE)
-	var bg := Color(0.05, 0.07, 0.12, 0.9)
 	var name := I18n.city_name(String(c.name))
 	var w := _text_w(name, 9)
 	var star := "★" if c.get("capital", false) else ""
@@ -74,10 +71,10 @@ func _plate(c: Dictionary) -> void:
 	var total := 10.0 + sw + w + kw + lw
 	var r := Rect2(p.x - total * 0.5, p.y + MapArt.TH * 0.5 - 2.0, total, 14.0)
 	var box := StyleBoxFlat.new()
-	box.bg_color = bg
+	box.bg_color = PLATE_BG
 	box.set_corner_radius_all(6)
-	box.set_border_width_all(2)
-	box.border_color = rim
+	box.set_border_width_all(1)
+	box.border_color = PLATE_RIM
 	box.anti_aliasing = true
 	draw_style_box(box, r)
 	var x := r.position.x + 5.0
@@ -85,7 +82,7 @@ func _plate(c: Dictionary) -> void:
 	if star != "":
 		_text(Vector2(x, base), star, 9, Color("ffe082"))
 		x += sw
-	_text(Vector2(x, base), name, 9, name_col)
+	_text(Vector2(x, base), name, 9, NAME_COL, true)
 	x += w + 3.0
 	if linked:
 		var ic := MapArt.icon("link")
