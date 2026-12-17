@@ -1129,14 +1129,17 @@ app.use(
 
 // Which build players should have. `latest`: the newest main build (godot-dist version.json, put here by
 // deploy.sh) — the debug APK from the android-latest release follows it. `android`: the newest build already
-// on Google Play, set from the admin panel once Ramil publishes it there (Play's review timing is unknown).
-// The game compares its own build with these and shows "Yeni versiya var" (scripts/boot.gd).
+// on Google Play: read from Google itself every few minutes (playTrackWatch below, the release track's
+// fully rolled out versionCodes), or set by hand in the admin panel when the Play API cannot be read.
+// The game asks this when it opens and shows "Yeni versiya var" (scripts/boot.gd): nobody presses anything.
 const APP_VERSION_FILE = path.join(DATA_DIR, 'app-version.json');
+/** what Google Play said last: the newest fully released versionCode on the track, or why it could not be read */
+const playAuto: { build: number; checkedAt: number; error: string; track: string } = { build: 0, checkedAt: 0, error: '', track: '' };
 function readBuildFile(file: string): Record<string, unknown> {
   try { return JSON.parse(fs.readFileSync(file, 'utf8')) as Record<string, unknown>; } catch { return {}; }
 }
 const latestBuild = () => Number(readBuildFile(path.join(DATA_DIR, 'desktop', 'godot', 'version.json')).build) || 0;
-const playBuild = () => Number(readBuildFile(APP_VERSION_FILE).android) || 0;
+const playBuild = () => Math.max(playAuto.build, Number(readBuildFile(APP_VERSION_FILE).android) || 0);
 app.get('/api/app-version', (_req, res) => {
   res.setHeader('Cache-Control', 'no-store');
   res.json({ latest: latestBuild(), android: playBuild() });
@@ -1240,6 +1243,55 @@ async function playAccessToken(): Promise<string> {
   if (!j.access_token) throw new Error('Google token');
   playToken = { value: j.access_token, until: Date.now() + (j.expires_in ?? 3600) * 1000 };
   return playToken.value;
+}
+
+// ---------- the newest build on Google Play (for the in-game update notice) ----------
+// Every PLAY_CHECK_MINUTES (default 10) the server opens a read-only edit, reads the release track
+// (PLAY_UPDATE_TRACK, default production) and throws the edit away. Only "completed" releases count:
+// a staged rollout or a draft would tell players about an update Play does not offer them yet.
+const PLAY_TRACK = process.env.PLAY_UPDATE_TRACK || 'production';
+const PLAY_API = process.env.PLAY_API_BASE || 'https://androidpublisher.googleapis.com'; // a test may point it elsewhere
+
+/** the newest versionCode of the fully rolled out releases of a track (Play API tracks resource) */
+function newestCompleted(track: { releases?: { status?: string; versionCodes?: (string | number)[] }[] }): number {
+  let best = 0;
+  for (const r of track.releases ?? []) {
+    if (r.status !== 'completed') continue;
+    for (const c of r.versionCodes ?? []) best = Math.max(best, Number(c) || 0);
+  }
+  return best;
+}
+
+async function readPlayTrack(): Promise<void> {
+  playAuto.track = PLAY_TRACK;
+  if (!PLAY_PACKAGE || !PLAY_SA_FILE) { playAuto.error = 'Google Play açarı qurulmayıb'; return; }
+  const base = `${PLAY_API}/androidpublisher/v3/applications/${encodeURIComponent(PLAY_PACKAGE)}/edits`;
+  try {
+    const headers = { Authorization: `Bearer ${await playAccessToken()}` };
+    const e = await fetch(base, { method: 'POST', headers });
+    const edit = (await e.json().catch(() => ({}))) as { id?: string; error?: { message?: string } };
+    if (!e.ok || !edit.id) throw new Error(`edits.insert ${e.status}: ${edit.error?.message ?? ''}`);
+    try {
+      const t = await fetch(`${base}/${encodeURIComponent(edit.id)}/tracks/${encodeURIComponent(PLAY_TRACK)}`, { headers });
+      const track = (await t.json().catch(() => ({}))) as Parameters<typeof newestCompleted>[0] & { error?: { message?: string } };
+      if (!t.ok) throw new Error(`tracks.get ${t.status}: ${track.error?.message ?? ''}`);
+      playAuto.build = Math.max(playAuto.build, newestCompleted(track));
+      playAuto.error = '';
+    } finally {
+      await fetch(`${base}/${encodeURIComponent(edit.id)}`, { method: 'DELETE', headers }).catch(() => undefined);
+    }
+  } catch (err) {
+    playAuto.error = String((err as Error).message ?? err).slice(0, 300);
+    console.warn('Play track check:', playAuto.error);
+  }
+  playAuto.checkedAt = Date.now();
+}
+
+function playTrackWatch(): void {
+  if (!PLAY_PACKAGE || !PLAY_SA_FILE) { playAuto.error = 'Google Play açarı qurulmayıb'; return; }
+  const minutes = Math.max(1, Number(process.env.PLAY_CHECK_MINUTES) || 10);
+  void readPlayTrack();
+  setInterval(() => void readPlayTrack(), minutes * 60_000).unref();
 }
 
 /** true = paid, false = not a real purchase, undefined = cannot check (not configured) */
@@ -2114,13 +2166,13 @@ app.get('/api/admin/stats', adminAuth, (_req, res) => {
 
 // Android update notice: "the newest build is on Google Play now" (players with an older Play build get the notice)
 app.get('/api/admin/app-version', adminAuth, (_req, res) => {
-  res.json({ latest: latestBuild(), android: playBuild() });
+  res.json({ latest: latestBuild(), android: playBuild(), play: playAuto });
 });
 app.post('/api/admin/app-version', adminAuth, async (req, res) => {
   const want = Number((req.body ?? {}).android ?? latestBuild());
   if (!Number.isInteger(want) || want < 0) return void res.status(400).json({ error: 'Yanlış versiya nömrəsi' });
   await atomicWrite(APP_VERSION_FILE, JSON.stringify({ android: want, at: Date.now() }));
-  res.json({ latest: latestBuild(), android: want });
+  res.json({ latest: latestBuild(), android: Math.max(want, playAuto.build), play: playAuto });
 });
 
 app.get('/api/admin/users', adminAuth, (_req, res) => {
@@ -2413,6 +2465,8 @@ setInterval(() => wss.clients.forEach((c) => c.readyState === WebSocket.OPEN && 
 server.listen(PORT, () =>
   console.log(`Tengri server on :${PORT}, data in ${DATA_DIR}, admins: ${ADMIN_EMAILS.size}, e-mail login: ${EMAIL_AUTH ? `SMTP (${SMTP_HOST}:${SMTP_PORT})` : DEV_SHOW_CODE ? 'dev codes' : 'OFF — configure SMTP_HOST / SMTP_USER / SMTP_PASS / MAIL_FROM'}`),
 );
+// the newest build on Google Play, for the in-game update notice
+playTrackWatch();
 
 // Finished games keep their last-round replay in RAM briefly; cold active games stay on disk.
 const GAME_IDLE_MS = 2 * 60 * 60_000;

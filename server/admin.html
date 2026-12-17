@@ -217,8 +217,10 @@ function renderOverview(st) {
     <h2>Yeniləmə bildirişi</h2>
     <div class="card" style="padding:14px 16px">
       <div>Ən yeni build: <b>${st.app.latest || '—'}</b> · Google Play-də: <b>${st.app.android || '—'}</b></div>
-      <div class="dim" style="margin:6px 0 10px">Kompüter və APK özü yenilənir. Play-dən quranlar build-i ${st.app.android || '—'}-dən köhnə olanda oyunda «Yeni versiya var» görür. Yeni AAB Play-də yayımlananda bu düyməni bas.</div>
-      ${st.app.latest && st.app.latest > st.app.android ? `<button onclick="playPublished(${st.app.latest})">Play-də ${st.app.latest} yayımlandı</button>` : '<span class="pill ok">Play ən yeni build-dədir</span>'}
+      <div class="dim" style="margin:6px 0 10px">Kompüter və APK özü yenilənir. Play-dən quranlar build-i ${st.app.android || '—'}-dən köhnə olanda oyunu açan kimi «Yeni versiya var» görür. Server Play-dəki versiyanı hər 10 dəqiqədən bir özü yoxlayır, heç nəyə basmaq lazım deyil.</div>
+      ${st.app.play && !st.app.play.error ? `<span class="pill ok">Play (${esc(st.app.play.track)}) avtomatik oxunur: ${st.app.play.build || '—'} · ${ago(st.app.play.checkedAt)}</span>`
+        : `<div><span class="pill bad">Play oxunmur: ${esc((st.app.play && st.app.play.error) || '—')}</span></div>
+           ${st.app.latest && st.app.latest > st.app.android ? `<div style="margin-top:8px"><button onclick="playPublished(${st.app.latest})">Əl ilə: Play-də ${st.app.latest} yayımlandı</button></div>` : ''}`}
     </div>
     <h2>Server</h2>
     <div class="grid">
