@@ -37,3 +37,8 @@
 - Tur oynanarkən çıxanda: "Turu bitir"də yazılan qeyd qalır, tur qayıdanda yenidən oynanır; replay vaxtı çıxanda növbəti tur əmrsiz yazılır. Əvvəl bu hallarda tur nailiyyətlər üçün iki dəfə sayıla, bir telefonda isə əmrlər başqa oyunçuya keçə bilərdi.
 - Onlayn: əmrlərin qaralaması serverdə artıq saxlanırdı, amma oyun ekranı yenidən açılanda göstərilmirdi. İndi ilk yükləmədə server qaralaması plana qoyulur (göndərilməyibsə və xalqı kompüter idarə etmirsə). Server dəyişmədi, deploy lazım deyil.
 - Fayllar: `godot/scripts/game.gd` (`_save`, `_flush_save`, `_notification`, `_restore_orders`, `undo`, `load_online`), `shared/i18n/*.json` (+ `godot/shared`). Testlər: yeni `godot/tests/keep_orders.tscn` (CI-yə əlavə olundu), `godot/tests/online_shots.gd` (2-ci turda əmr, çıxıb qayıtmaq).
+
+## Tur vaxtına 5 və 7 dəqiqə əlavə olundu (Ramilin istəyi)
+- Onlayn oyun yaradanda tur vaxtı seçimləri: 1, 3, **5**, **7**, 10 dəqiqə, 24 saat, Limitsiz. Seçimlər iki sıraya düşür (telefon ölçülü ekran şəklində yoxlandı).
+- Server `turnSeconds`-u istənilən müsbət ədəd kimi qəbul edir, ona görə serverdə dəyişiklik yoxdur, deploy lazım deyil.
+- Fayllar: `godot/scripts/net.gd` (`TURN_TIMES`: 300 və 420 saniyə), `shared/i18n/{en,tr,ru}.json` (+ `godot/shared`).

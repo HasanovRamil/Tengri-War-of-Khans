@@ -89,6 +89,8 @@
     "Serverə qoşulmaq olmadı. İnterneti yoxla və bir az sonra yenidən cəhd et.": "Couldn't reach the server. Check your internet and try again in a moment.",
     "1 dəq": "1 min",
     "3 dəq": "3 min",
+    "5 dəq": "5 min",
+    "7 dəq": "7 min",
     "10 dəq": "10 min",
     "24 saat": "24 hours",
     "Limitsiz": "Unlimited",

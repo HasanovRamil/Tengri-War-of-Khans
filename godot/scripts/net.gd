@@ -205,7 +205,7 @@ func _connect_ws() -> void:
 
 
 ## "1 dəq", "24 saat"… (labels translated with I18n.t)
-const TURN_TIMES := [[60, "1 dəq"], [180, "3 dəq"], [600, "10 dəq"], [86400, "24 saat"], [0, "Limitsiz"]]
+const TURN_TIMES := [[60, "1 dəq"], [180, "3 dəq"], [300, "5 dəq"], [420, "7 dəq"], [600, "10 dəq"], [86400, "24 saat"], [0, "Limitsiz"]]
 
 
 static func turn_time_label(sec: int) -> String:
