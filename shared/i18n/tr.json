@@ -1213,7 +1213,8 @@
     "Oyun {m} dəqiqə ərzində başlamadığı üçün bağlandı": "Oyun {m} dakika içinde başlatılmadığı için kapatıldı",
     "Onlayn oyunlara qayıt": "Çevrimiçi oyunlara dön",
     "Oyun başlamasa, {m} dəqiqə sonra bağlanacaq": "Başlatılmazsa oyun {m} dakika sonra kapanacak",
-    "Oyunçular gözlənilir · {m} dəq sonra bağlanır": "Oyuncular bekleniyor · {m} dk sonra kapanır"
+    "Oyunçular gözlənilir · {m} dəq sonra bağlanır": "Oyuncular bekleniyor · {m} dk sonra kapanır",
+    "Bu turun əmrləri bərpa olundu: {n}": "Bu turun emirleri geri yüklendi: {n}"
   },
   "data": {
     "civs": {
