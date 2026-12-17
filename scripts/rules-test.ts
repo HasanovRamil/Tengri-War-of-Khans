@@ -5,7 +5,7 @@ import { relation, setRelation } from '../src/game/diplomacy';
 import { CIVS } from '../src/game/civs';
 import { ALL_TECHS, lockedBy, techCost, techTreeFor } from '../src/game/techs';
 import { newGame } from '../src/game/mapgen';
-import { armyCount, availableTechs, reachable, buildableHere, buildingYield, mountainDefense, visibleTiles, previewCombat, navyCap, freePort, trainableUnits, upgradeCost, shipUpgradeInfo, raidTargets, unitCost, playerIncome, unitMaxHp, chargeBonus, intelTiles, mappedTiles, cannonBonus, unitStats, situationalAttack, caravanGold, CARAVAN_GOLD, citiesOf, isCoast, pearlGold, PEARL_GOLD, score, tileAt, unitAt, buildingCost, rebellionRounds, exchangeRate, raidDamage, upgradeBlocker, upgradeBlockerInfo, unitBarracksLevel } from '../src/game/rules';
+import { armyCount, availableTechs, reachable, buildableHere, buildingYield, mountainDefense, visibleTiles, previewCombat, navyCap, freePort, trainableUnits, upgradeCost, shipUpgradeInfo, raidTargets, unitCost, playerIncome, unitMaxHp, chargeBonus, intelTiles, mappedTiles, cannonBonus, unitStats, situationalAttack, caravanGold, CARAVAN_GOLD, citiesOf, isCoast, pearlGold, PEARL_GOLD, score, tileAt, unitAt, buildingCost, rebellionRounds, exchangeRate, raidDamage, roadDamage, roadMaxHp, isBridge, tileRepairCost, upgradeBlocker, upgradeBlockerInfo, unitBarracksLevel } from '../src/game/rules';
 import { framesFor } from '../src/game/replay';
 import { viewFor, type FogMemory } from '../src/game/view';
 import { applyOrder, refloatShips, resolveRound, spawnUnit, type Frame } from '../src/game/turn';
@@ -2107,6 +2107,114 @@ for (const kingMoves of [false, true]) {
   const a = start('bulgar', 0);
   const k = start('bulgar', 2);
   check(techCost(ALL_TECHS.roads, 1, 'bulgar', a.techs) === techCost(ALL_TECHS.roads, 1, 'bulgar', k.techs), 'research prices do not depend on which ruler leads');
+}
+
+
+// --- roads and bridges have health: enemies tear roads up and burn bridges (2026-12-17) ---
+{
+  const setup = () => {
+    const s = fresh();
+    const [a, b] = s.players;
+    setRelation(s, a.id, b.id, 'war');
+    for (const id of Object.keys(s.units)) delete s.units[id];
+    const home = citiesOf(s, b.id)[0];
+    // a row of b's land beside the city: bank, bridge (water), bank, and a road tile
+    const row = s.tiles.filter((t) => t.y === home.y + 2 && Math.abs(t.x - home.x) <= 3);
+    for (const t of row) { t.terrain = 'field'; t.resource = undefined; t.building = undefined; t.cityId = undefined; t.owner = b.id; t.ownerCity = home.id; t.road = undefined; }
+    const [w1, br, e1, rd] = [row[1], row[2], row[3], row[4]];
+    br.terrain = 'water';
+    br.road = true;
+    rd.road = true;
+    return { s, a, b, home, w1, br, e1, rd };
+  };
+
+  // a plain road: struck by a soldier standing on it, torn up in a few strikes, gone for good
+  {
+    let { s, a, rd } = setup();
+    check(!isBridge(rd) && roadMaxHp(rd) === 5, 'a road has 5 health');
+    const w = spawnUnit(s, a, 'warrior', rd.x - 1, rd.y); w.fresh = false;
+    check(!raidTargets(s, w, rd.x, rd.y).includes('road'), 'a soldier beside a road cannot tear it up');
+    w.x = rd.x;
+    check(raidTargets(s, w, rd.x, rd.y).includes('road'), 'a soldier standing on an enemy road can tear it up');
+    const dmg = roadDamage(s, w, rd);
+    s = round(s, { p0: [{ kind: 'raid', unitId: w.id, x: rd.x, y: rd.y, target: 'road' }] });
+    const t1 = tileAt(s, rd.x, rd.y)!;
+    check(t1.road === true && t1.roadHp === 5 - dmg, `the road lost health (${t1.roadHp})`);
+    let n = 0;
+    while (tileAt(s, rd.x, rd.y)!.road && n++ < 6) s = round(s, { p0: [{ kind: 'raid', unitId: w.id, x: rd.x, y: rd.y, target: 'road' }] });
+    const t2 = tileAt(s, rd.x, rd.y)!;
+    check(!t2.road && t2.roadHp === undefined, 'the road was torn up');
+    check(s.lastEvents.some((e) => e.kind === 'raid' && e.target === 'road' && e.destroyed && !e.bridge), 'the raid event says the road was destroyed');
+  }
+
+  // a building and a road on one tile: both can be struck, separately
+  {
+    const { s, a, rd } = setup();
+    rd.building = { type: 'farm', growIn: 0, worked: false, level: 1 };
+    const w = spawnUnit(s, a, 'warrior', rd.x, rd.y); w.fresh = false;
+    const can = raidTargets(s, w, rd.x, rd.y);
+    check(can.includes('building') && can.includes('road'), `a farm on a road: both can be struck (${can})`);
+    const after = round(s, { p0: [{ kind: 'raid', unitId: w.id, x: rd.x, y: rd.y, target: 'road' }] });
+    const t = tileAt(after, rd.x, rd.y)!;
+    check(t.building!.hp === undefined && t.roadHp !== undefined, 'striking the road leaves the farm whole');
+  }
+
+  // a bridge: struck from a bank (never by a soldier standing on it), burns like wood; once gone nobody crosses
+  {
+    let { s, a, b, w1, br, e1 } = setup();
+    check(isBridge(br) && roadMaxHp(br) === 10, 'a bridge has 10 health');
+    const w = spawnUnit(s, a, 'warrior', br.x, br.y); w.fresh = false;
+    check(!raidTargets(s, w, br.x, br.y).includes('road'), 'a soldier standing on a bridge cannot burn it under himself');
+    w.x = e1.x;
+    check(raidTargets(s, w, br.x, br.y).includes('road'), 'a soldier on the bank can burn the bridge');
+    const foe = spawnUnit(s, b, 'warrior', br.x, br.y); foe.fresh = false;
+    check(raidTargets(s, w, br.x, br.y).length === 0, 'an enemy soldier on the bridge must be beaten first');
+    delete s.units[foe.id];
+    const rd = { ...br, terrain: 'field' as const };
+    check(roadDamage(s, w, br) > roadDamage(s, w, rd), 'a wooden bridge burns faster than a road wears');
+    let n = 0;
+    while (tileAt(s, br.x, br.y)!.road && n++ < 8) s = round(s, { p0: [{ kind: 'raid', unitId: w.id, x: br.x, y: br.y, target: 'road' }] });
+    const t = tileAt(s, br.x, br.y)!;
+    check(!t.road && t.terrain === 'water', `the bridge burned down (${n + 1} strikes)`);
+    check(s.lastEvents.some((e) => e.kind === 'raid' && e.target === 'road' && e.destroyed && e.bridge === true), 'the raid event says the bridge burned');
+    const walker = spawnUnit(s, b, 'warrior', w1.x, w1.y); walker.fresh = false;
+    check(!reachable(s, walker).has(`${br.x},${br.y}`), 'no soldier can step onto the burned bridge');
+    // an archer shoots a bridge from range; a ship beside it can strike it too
+    ({ s, a, b, w1, br, e1 } = setup());
+    const arch = spawnUnit(s, a, 'archer', br.x + 2, br.y); arch.fresh = false;
+    check(raidTargets(s, arch, br.x, br.y).includes('road'), 'an archer can shoot a bridge from two tiles');
+  }
+
+  // a damaged road mends +2 a round, the owner can repair it for wood, and nothing is struck in peace
+  {
+    let { s, a, b, br } = setup();
+    br.roadHp = 4;
+    s = round(s, {});
+    check(tileAt(s, br.x, br.y)!.roadHp === 6, 'a damaged bridge mends +2 a round');
+    const cost = tileRepairCost(tileAt(s, br.x, br.y)!);
+    check(!!cost && cost.wood === 1 && cost.stone === undefined, `repairing a bridge costs wood (${JSON.stringify(cost)})`);
+    s = round(s, { [b.id]: [{ kind: 'repair', x: br.x, y: br.y }] });
+    check(tileAt(s, br.x, br.y)!.roadHp === undefined, 'repair mends the bridge to full');
+    setRelation(s, a.id, b.id, 'peace');
+    const w = spawnUnit(s, a, 'warrior', br.x + 1, br.y); w.fresh = false;
+    check(raidTargets(s, w, br.x, br.y).length === 0, 'no bridges are burned in peace');
+  }
+
+  // the city itself (and its walls) still cannot be struck: only taken
+  {
+    const { s, a, home } = setup();
+    home.walls = true;
+    const w = spawnUnit(s, a, 'catapult', home.x + 1, home.y); w.fresh = false;
+    check(raidTargets(s, w, home.x, home.y).length === 0, 'a city with walls is not a raid target');
+  }
+
+  // the computer burns an enemy bridge next to it
+  {
+    const { s, a, e1, br } = setup();
+    const w = spawnUnit(s, a, 'warrior', e1.x, e1.y); w.fresh = false;
+    const plan = planAI(s, a.id);
+    check(plan.some((o) => o.kind === 'raid' && o.target === 'road' && o.x === br.x && o.y === br.y), 'the computer burns an enemy bridge beside its soldier');
+  }
 }
 
 console.log(failed ? `${failed} FAILED` : 'all rules ok');

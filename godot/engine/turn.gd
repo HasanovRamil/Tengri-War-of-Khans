@@ -1061,7 +1061,7 @@ static func _apply_inner(s: Dictionary, p: Dictionary, o: Dictionary, ev: Array)
 				return _fail(ev, p, "Hücum mümkün deyil")
 			var t = Rules.tile_at(s, o.x, o.y)
 			var b = t.get("building") if t != null else null
-			if t == null or b == null or not t.get("owner"):
+			if t == null or (b == null and not t.get("road", false)) or not t.get("owner"):
 				return _fail(ev, p, "Burada vurulacaq bina yoxdur")
 			if not Diplomacy.hostile(s, p.id, t.owner):
 				return _fail(ev, p, "Bu xalqla sülh/ittifaq var — əvvəl müharibə elan et")
@@ -1069,10 +1069,28 @@ static func _apply_inner(s: Dictionary, p: Dictionary, o: Dictionary, ev: Array)
 			if can.is_empty():
 				return _fail(ev, p, "Hədəf uzaqdadır" if Rules.unit_stats(s, u).range >= 2 else "Binanı yandırmaq üçün onun xanasında dayanmaq lazımdır")
 			if not can.has(o.target):
-				return _fail(ev, p, "Burada kəndli yoxdur")
+				return _fail(ev, p, "Burada kəndli yoxdur" if o.target == "villager" else "Bunu buradan vurmaq olmaz")
 			var owner := Rules.player(s, t.owner)
 			u.attacked = true
 			u.moved = true
+			if o.target == "road":
+				# tear up the road / burn the bridge: nobody stands on a bridge that is struck (raid_targets)
+				var bridge := Rules.is_bridge(t)
+				var rdamage := Rules.road_damage(s, u, t)
+				var rhp := Rules.road_hp(t) - rdamage
+				var rdestroyed := rhp <= 0
+				if rdestroyed:
+					t.erase("road")
+					t.erase("roadHp")
+				else:
+					t.roadHp = rhp
+				if p.civId == "europeanHuns":
+					p.resources.gold += 2
+				var re := {"kind": "raid", "playerId": p.id, "unitId": u.id, "x": t.x, "y": t.y, "target": "road", "building": "road", "damage": rdamage, "destroyed": rdestroyed, "tileOwner": owner.id}
+				if bridge:
+					re.bridge = true
+				ev.append(re)
+				return
 			if o.target == "villager":
 				b.worked = false
 				owner.villagers = maxi(0, owner.villagers - 1)
@@ -1120,9 +1138,10 @@ static func _apply_inner(s: Dictionary, p: Dictionary, o: Dictionary, ev: Array)
 		"repair":
 			var t = Rules.tile_at(s, o.x, o.y)
 			var b = t.get("building") if t != null else null
-			if t == null or b == null or t.get("owner") != p.id:
+			if t == null or (b == null and not t.get("road", false)) or t.get("owner") != p.id:
 				return _fail(ev, p, "Burada bina yoxdur")
-			var cost = Rules.repair_cost(b)
+			# the building and the road / bridge on this tile are mended together
+			var cost = Rules.tile_repair_cost(t)
 			if cost == null:
 				return _fail(ev, p, "Bina salamatdır")
 			var occ = Rules.unit_at(s, t.x, t.y)
@@ -1131,7 +1150,9 @@ static func _apply_inner(s: Dictionary, p: Dictionary, o: Dictionary, ev: Array)
 			if not Rules.can_afford(p.resources, cost):
 				return _fail(ev, p, "Resurs çatmır")
 			_spend_resources(p, cost)
-			b.erase("hp")
+			if b != null:
+				b.erase("hp")
+			t.erase("roadHp")
 		"demolish":
 			var t = Rules.tile_at(s, o.x, o.y)
 			var b = t.get("building") if t != null else null
@@ -1535,16 +1556,24 @@ static func _end_of_round(s: Dictionary, ev: Array) -> void:
 		for c in u.get("cargo", []):
 			c.fresh = false
 
+	# damaged buildings, roads and bridges mend when no enemy stands on them
 	for t in s.tiles:
 		var b = t.get("building")
-		if b == null or b.get("hp") == null:
+		var hurt: bool = b != null and b.get("hp") != null
+		if not hurt and t.get("roadHp") == null:
 			continue
 		var occ = Rules.unit_at(s, t.x, t.y)
 		if occ != null and t.get("owner") and occ.owner != t.owner and Diplomacy.hostile(s, occ.owner, t.owner):
 			continue
-		b.hp = mini(Rules.building_max_hp(b), b.hp + 2)
-		if b.hp >= Rules.building_max_hp(b):
-			b.erase("hp")
+		if hurt:
+			b.hp = mini(Rules.building_max_hp(b), b.hp + 2)
+			if b.hp >= Rules.building_max_hp(b):
+				b.erase("hp")
+		if t.get("roadHp") != null:
+			if t.get("road", false):
+				t.roadHp = mini(Rules.road_max_hp(t), int(t.roadHp) + 2)
+			if not t.get("road", false) or t.roadHp >= Rules.road_max_hp(t):
+				t.erase("roadHp")
 
 	if s.get("diplomacy") != null:
 		for o in s.diplomacy.offers.duplicate():

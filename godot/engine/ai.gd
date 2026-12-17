@@ -302,10 +302,11 @@ static func plan(state: Dictionary, pid: String) -> Array:
 
 	for t in s.tiles:
 		var b = t.get("building")
-		if t.get("owner") == pid and b != null and b.get("hp") != null:
+		if t.get("owner") == pid and ((b != null and b.get("hp") != null) or t.get("roadHp") != null):
 			try_order.call({"kind": "repair", "x": t.x, "y": t.y})
 
-	var raid := func(u: Dictionary) -> bool:
+	# a bridge cuts the enemy's way across the water; a plain road only once there is nothing better to do
+	var raid := func(u: Dictionary, roads: bool) -> bool:
 		var me = s.units.get(u.id)
 		if me == null or me.attacked or me.type == "king" or (diff == "easy" and rnd.call() < 0.5):
 			return false
@@ -318,8 +319,11 @@ static func plan(state: Dictionary, pid: String) -> Array:
 				var opts := Rules.raid_targets(s, me, x, y)
 				if opts.is_empty():
 					continue
-				var target := "villager" if opts.has("villager") else "building"
-				var d := 0 if target == "villager" else 1
+				var bridge := Rules.is_bridge(s.tiles[y * w + x])
+				var target := "villager" if opts.has("villager") else ("building" if opts.has("building") else "road")
+				if target == "road" and not bridge and not roads:
+					continue
+				var d := 0 if target == "villager" else (1 if target == "building" or bridge else 2)
 				if best == null or d < best.d:
 					best = {"x": x, "y": y, "target": target, "d": d}
 		return best != null and try_order.call({"kind": "raid", "unitId": me.id, "x": best.x, "y": best.y, "target": best.target})
@@ -348,7 +352,7 @@ static func plan(state: Dictionary, pid: String) -> Array:
 			if c.damage >= target.hp or (bold and c.retaliation < u.hp - margin):
 				try_order.call({"kind": "attack", "unitId": u.id, "targetId": target.id})
 				continue
-		if raid.call(u):
+		if raid.call(u, false):
 			continue
 		if u.type == "king":
 			if here.get("cityId"):
@@ -425,7 +429,7 @@ static func plan(state: Dictionary, pid: String) -> Array:
 		var goal = nearest.call(u, goals)
 		if goal != null:
 			step_toward.call(u, goal)
-		raid.call(u)
+		raid.call(u, true)
 
 	# 4. train an army
 	var expanding := false

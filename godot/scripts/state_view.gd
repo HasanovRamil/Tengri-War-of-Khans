@@ -48,6 +48,8 @@ static func to_map(s: Dictionary, me := "") -> Dictionary:
 			"links": links.get("%d,%d" % [t.x, t.y], 0),
 			"mine": me != "" and t.get("owner") == me,
 			"hurt": b != null and b.has("hp") and (me == "" or vis.has(i)),
+			# a damaged road / bridge shows its health only while in sight
+			"roadHp": t.get("roadHp") if t.get("road", false) and (me == "" or vis.has(i)) else null,
 		})
 	var cities := []
 	var city_ids: Array = s.cities.keys()

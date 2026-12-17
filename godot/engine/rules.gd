@@ -697,10 +697,58 @@ static func is_flammable(type: String) -> bool:
 
 
 static func raid_damage(s: Dictionary, u: Dictionary, b: Dictionary) -> int:
+	return _strike_damage(s, u, is_flammable(b.type))
+
+
+static func _strike_damage(s: Dictionary, u: Dictionary, flammable: bool) -> int:
 	var st := unit_stats(s, u)
 	var siege := 2 if u.type == "catapult" else 1
 	var huns := 1.5 if player(s, u.owner).civId == "europeanHuns" else 1.0
-	return maxi(1, JS.jround(st.attack * (3 if is_flammable(b.type) else 2) * siege * huns))
+	return maxi(1, JS.jround(st.attack * (3 if flammable else 2) * siege * huns))
+
+
+# ---------- roads and bridges have health too ----------
+
+## A road over water
+static func is_bridge(t: Dictionary) -> bool:
+	return t.get("road", false) and not is_land(t)
+
+
+## A road 5, a wooden bridge 10 (shared/buildings.json)
+static func road_max_hp(t: Dictionary) -> int:
+	Data.ensure()
+	return int(Data.buildings.bridgeHp) if is_bridge(t) else int(Data.buildings.roadHp)
+
+
+static func road_hp(t: Dictionary) -> int:
+	return int(t.roadHp) if t.get("roadHp") != null else road_max_hp(t)
+
+
+## Health a unit knocks off a road / bridge in one strike: a wooden bridge burns like a field
+static func road_damage(s: Dictionary, u: Dictionary, t: Dictionary) -> int:
+	return _strike_damage(s, u, is_bridge(t))
+
+
+## Repairing a damaged road or bridge to full: wood
+static func road_repair_cost(t: Dictionary):
+	if t.get("roadHp") == null:
+		return null
+	return {"wood": maxi(1, ceili((road_max_hp(t) - int(t.roadHp)) / 4.0))}
+
+
+## Mending everything damaged on this tile (its building and its road / bridge) in one go
+static func tile_repair_cost(t: Dictionary):
+	var b = t.get("building")
+	var a = repair_cost(b) if b != null else null
+	var r = road_repair_cost(t) if t.get("road", false) else null
+	if a == null:
+		return r
+	if r == null:
+		return a
+	var out: Dictionary = a.duplicate()
+	for k in r:
+		out[k] = int(out.get(k, 0)) + int(r[k])
+	return out
 
 
 static func repair_cost(b: Dictionary):
@@ -715,25 +763,35 @@ static func is_raidable_extra(type: String) -> bool:
 	return type == "barracks" or type == "market"
 
 
+## What this unit may strike on that tile: the enemy building, the villager working it, and the road or
+## bridge. A bridge is struck from a bank or a ship beside it (or from range), and only while nobody stands
+## on it, so no soldier is ever left standing in the water.
 static func raid_targets(s: Dictionary, u: Dictionary, x: int, y: int) -> Array:
 	var t = tile_at(s, x, y)
-	var b = t.get("building") if t != null else null
+	if t == null or not t.get("owner") or t.owner == u.owner or not Diplomacy.hostile(s, u.owner, t.owner):
+		return []
+	var b = t.get("building")
 	var st := unit_stats(s, u)
-	# every building with health can be struck: workplaces, barracks, markets; a port on the water
-	# is hit by ships (any) or shot from land by archers, horse archers and siege — never by melee
-	var port: bool = b != null and b.type == "port" and (st.get("naval", false) or st.range >= 2)
-	if t == null or b == null or not (is_workplace(b.type) or is_raidable_extra(b.type) or port) or not t.get("owner") or t.owner == u.owner:
-		return []
-	if not Diplomacy.hostile(s, u.owner, t.owner):
-		return []
 	var d := idist(u.x, u.y, x, y)
-	var ok: bool = d <= st.range if st.range >= 2 else (d == 0 or (st.get("naval", false) and d == 1))
-	if not ok:
-		return []
 	var guard = unit_at(s, x, y)
 	if guard != null and guard.owner != u.owner:
 		return []
-	return ["building", "villager"] if b.worked else ["building"]
+	var out := []
+	# every building with health can be struck: workplaces, barracks, markets; a port on the water
+	# is hit by ships (any) or shot from land by archers, horse archers and siege — never by melee
+	var port: bool = b != null and b.type == "port" and (st.get("naval", false) or st.range >= 2)
+	if b != null and (is_workplace(b.type) or is_raidable_extra(b.type) or port):
+		var ok: bool = d <= st.range if st.range >= 2 else (d == 0 or (st.get("naval", false) and d == 1))
+		if ok:
+			out.append("building")
+			if b.worked:
+				out.append("villager")
+	if t.get("road", false):
+		var bridge := is_bridge(t)
+		var rok: bool = d <= st.range if st.range >= 2 else ((d == 1) if bridge else (d == 0 and not st.get("naval", false)))
+		if rok and not (bridge and guard != null):
+			out.append("road")
+	return out
 
 
 static func free_port(s: Dictionary, city: Dictionary, level := 1):

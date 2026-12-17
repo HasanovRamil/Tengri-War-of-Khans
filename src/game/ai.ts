@@ -22,6 +22,7 @@ import {
   player,
   previewCombat,
   raidTargets,
+  isBridge,
   reachable,
   trainableUnits,
   armyOf,
@@ -259,22 +260,25 @@ export function planAI(state: GameState, pid: string): Order[] {
   };
 
   // mend our burned fields and mines
-  for (const t of s.tiles) if (t.owner === pid && t.building?.hp !== undefined) tryOrder({ kind: 'repair', x: t.x, y: t.y });
+  for (const t of s.tiles) if (t.owner === pid && (t.building?.hp !== undefined || t.roadHp !== undefined)) tryOrder({ kind: 'repair', x: t.x, y: t.y });
 
-  // burn an enemy building or kill its villager: from the tile itself, or from range for archers and siege
-  const raid = (u: Unit): boolean => {
+  // burn an enemy building or kill its villager: from the tile itself, or from range for archers and siege;
+  // a bridge cuts the enemy's way across the water; a plain road only once there is nothing better to do
+  const raid = (u: Unit, roads: boolean): boolean => {
     const me = s.units[u.id];
     if (!me || me.attacked || me.type === 'king' || (diff === 'easy' && rnd() < 0.5)) return false;
     const r = unitStats(s, me).range;
-    let best: { x: number; y: number; target: 'building' | 'villager'; d: number } | undefined;
+    let best: { x: number; y: number; target: 'building' | 'villager' | 'road'; d: number } | undefined;
     for (let y = me.y - r; y <= me.y + r; y++)
       for (let x = me.x - r; x <= me.x + r; x++) {
         if (!vis.has(y * s.width + x)) continue;
         const opts = raidTargets(s, me, x, y);
         if (!opts.length) continue;
+        const bridge = isBridge(s.tiles[y * s.width + x]);
         // a worked building: killing the villager hurts most; otherwise wear the building down
-        const target = opts.includes('villager') ? 'villager' : 'building';
-        const d = target === 'villager' ? 0 : 1;
+        const target = opts.includes('villager') ? 'villager' : opts.includes('building') ? 'building' : 'road';
+        if (target === 'road' && !bridge && !roads) continue;
+        const d = target === 'villager' ? 0 : target === 'building' || bridge ? 1 : 2;
         if (!best || d < best.d) best = { x, y, target, d };
       }
     return !!best && tryOrder({ kind: 'raid', unitId: me.id, x: best.x, y: best.y, target: best.target });
@@ -304,7 +308,7 @@ export function planAI(state: GameState, pid: string): Order[] {
         continue;
       }
     }
-    if (raid(u)) continue;
+    if (raid(u, false)) continue;
     if (u.type === 'king') {
       // the king guards the capital but steps off the city tile so it can train units
       if (here.cityId) {
@@ -368,7 +372,7 @@ export function planAI(state: GameState, pid: string): Order[] {
     }
     const goal = nearest(u, goals);
     if (goal) stepToward(u, goal);
-    raid(u); // walked into an enemy field: burn it
+    raid(u, true); // walked into an enemy field: burn it (or tear up the road it stands on)
   }
 
   // 4. train an army

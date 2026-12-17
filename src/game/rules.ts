@@ -8,6 +8,7 @@ import type {
   City,
   GameState,
   Player,
+  ResourceKind,
   Resources,
   Tile,
   DiplomacyMode,
@@ -568,10 +569,52 @@ export function isFlammable(type: BuildingType): boolean {
 
 /** Health a unit knocks off a building in one strike. Siege engines are made for this. */
 export function raidDamage(s: GameState, u: Unit, b: Building): number {
+  return strikeDamage(s, u, isFlammable(b.type));
+}
+
+function strikeDamage(s: GameState, u: Unit, flammable: boolean): number {
   const st = unitStats(s, u);
   const siege = u.type === 'catapult' ? 2 : 1;
   const huns = player(s, u.owner).civId === 'europeanHuns' ? 1.5 : 1; // Atilla: raids +50%
-  return Math.max(1, Math.round(st.attack * (isFlammable(b.type) ? 3 : 2) * siege * huns));
+  return Math.max(1, Math.round(st.attack * (flammable ? 3 : 2) * siege * huns));
+}
+
+// ---------- roads and bridges have health too ----------
+
+/** A road over water */
+export function isBridge(t: Tile): boolean {
+  return !!t.road && !isLand(t);
+}
+
+/** A road 5, a wooden bridge 10 (shared/buildings.json) */
+export function roadMaxHp(t: Tile): number {
+  return isBridge(t) ? (buildings as any).bridgeHp : (buildings as any).roadHp;
+}
+
+export function roadHp(t: Tile): number {
+  return t.roadHp ?? roadMaxHp(t);
+}
+
+/** Health a unit knocks off a road / bridge in one strike: a wooden bridge burns like a field */
+export function roadDamage(s: GameState, u: Unit, t: Tile): number {
+  return strikeDamage(s, u, isBridge(t));
+}
+
+/** Repairing a damaged road or bridge to full: wood */
+export function roadRepairCost(t: Tile): Partial<Resources> | undefined {
+  if (t.roadHp === undefined) return undefined;
+  return { wood: Math.max(1, Math.ceil((roadMaxHp(t) - t.roadHp) / 4)) };
+}
+
+/** Mending everything damaged on this tile (its building and its road / bridge) in one go */
+export function tileRepairCost(t: Tile): Partial<Resources> | undefined {
+  const a = t.building ? repairCost(t.building) : undefined;
+  const b = t.road ? roadRepairCost(t) : undefined;
+  if (!a) return b;
+  if (!b) return a;
+  const out: Partial<Resources> = { ...a };
+  (Object.keys(b) as ResourceKind[]).forEach((k) => (out[k] = (out[k] ?? 0) + (b[k] ?? 0)));
+  return out;
 }
 
 /** Repairing a damaged building to full: wood for fields and huts, stone for quarries, mines and fisheries */
@@ -581,7 +624,7 @@ export function repairCost(b: Building): Partial<Resources> | undefined {
   return isFlammable(b.type) ? { wood: n } : { stone: n };
 }
 
-export type RaidTarget = 'building' | 'villager';
+export type RaidTarget = 'building' | 'villager' | 'road';
 
 /** Buildings that are not workplaces but still have health and can be struck down */
 export function isRaidableExtra(type: BuildingType): boolean {
@@ -589,26 +632,34 @@ export function isRaidableExtra(type: BuildingType): boolean {
 }
 
 /**
- * What this unit may strike on that tile: the enemy building and/or the villager working it.
- * Melee units must stand on the tile (in the enemy's field); archers and siege shoot from range.
- * Ships may hit a fishery next to them.
+ * What this unit may strike on that tile: the enemy building, the villager working it, and the road or
+ * bridge. Melee units must stand on the tile (in the enemy's field); archers and siege shoot from range.
+ * Ships may hit a fishery next to them. A bridge is struck from a bank or a ship beside it (or from range),
+ * and only while nobody stands on it, so no soldier is ever left standing in the water.
  */
 export function raidTargets(s: GameState, u: Unit, x: number, y: number): RaidTarget[] {
   const t = tileAt(s, x, y);
-  const b = t?.building;
+  if (!t || !t.owner || t.owner === u.owner || !hostile(s, u.owner, t.owner)) return [];
+  const b = t.building;
   const st = unitStats(s, u);
-  // every building with health can be struck: workplaces, barracks, markets; a port on the water
-  // is hit by ships (any) or shot from land by archers, horse archers and siege — never by melee
-  const port = b?.type === 'port' && (!!st.naval || st.range >= 2);
-  if (!t || !b || !(isWorkplace(b.type) || isRaidableExtra(b.type) || port) || !t.owner || t.owner === u.owner) return [];
-  if (!hostile(s, u.owner, t.owner)) return [];
   const d = dist(u.x, u.y, x, y);
-  const ok = st.range >= 2 ? d <= st.range : d === 0 || (!!st.naval && d === 1);
-  if (!ok) return [];
   // an enemy soldier standing there must be dealt with first
   const guard = unitAt(s, x, y);
   if (guard && guard.owner !== u.owner) return [];
-  return b.worked ? ['building', 'villager'] : ['building'];
+  const out: RaidTarget[] = [];
+  // every building with health can be struck: workplaces, barracks, markets; a port on the water
+  // is hit by ships (any) or shot from land by archers, horse archers and siege — never by melee
+  const port = b?.type === 'port' && (!!st.naval || st.range >= 2);
+  if (b && (isWorkplace(b.type) || isRaidableExtra(b.type) || port)) {
+    const ok = st.range >= 2 ? d <= st.range : d === 0 || (!!st.naval && d === 1);
+    if (ok) out.push(...(b.worked ? (['building', 'villager'] as RaidTarget[]) : (['building'] as RaidTarget[])));
+  }
+  if (t.road) {
+    const bridge = isBridge(t);
+    const ok = st.range >= 2 ? d <= st.range : bridge ? d === 1 : d === 0 && !st.naval;
+    if (ok && !(bridge && guard)) out.push('road');
+  }
+  return out;
 }
 
 /** An undamaged port tile of this city, of at least this level, with nobody standing on it */

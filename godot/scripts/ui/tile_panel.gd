@@ -259,7 +259,7 @@ static func build(g, c: Vector2i) -> Control:
 	if sel != null and sel.owner == g.ME and (unit_here == null or unit_here.id != sel.id):
 		var flow := _flow(box)
 		for target in Rules.raid_targets(s, sel, c.x, c.y):
-			var label := I18n.t("Kəndlini vur") if target == "villager" else (I18n.t("Yandır") if Rules.is_flammable(t.building.type) else I18n.t("Dağıt"))
+			var label := _raid_label(target, t)
 			flow.add_child(_action_btn("fire", label, {}, func(): g.order({"kind": "raid", "unitId": sel.id, "x": c.x, "y": c.y, "target": target}), "danger"))
 		if Rules.is_naval(sel.type) and sel.get("cargo", []).size() and Rules.idist(sel.x, sel.y, c.x, c.y) == 1 and (Rules.is_land(t) or t.get("road", false)) and unit_here == null:
 			for cu in sel.cargo:
@@ -479,7 +479,7 @@ static func _unit(g, box: VBoxContainer, u: Dictionary) -> void:
 		else:
 			box.add_child(UiKit.label(I18n.t("Kəndi tutmaq üçün bir tur orada qalmaq lazımdır"), 17, UiKit.GOLD))
 	for target in Rules.raid_targets(s, u, u.x, u.y):
-		var label := I18n.t("Kəndlini vur") if target == "villager" else (I18n.t("Yandır") if Rules.is_flammable(here.building.type) else I18n.t("Dağıt"))
+		var label := _raid_label(target, here)
 		flow.add_child(_action_btn("fire", label, {}, func(): g.order({"kind": "raid", "unitId": u.id, "x": u.x, "y": u.y, "target": target}), "danger"))
 	if not Rules.is_naval(u.type) and not u.moved and not u.fresh:
 		for sh in Rules.units_of(s, g.ME):
@@ -642,6 +642,15 @@ static func _market_panel(g, box: VBoxContainer, me: Dictionary, t: Dictionary) 
 		get_row.add_child(_action_btn(tk, "+1", {}, func(): g.order({"kind": "exchange", "give": gk2, "get": tk}), "second", can_give))
 
 
+## The button on an enemy tile: kill the villager, burn / tear down the building, burn the bridge, tear up the road
+static func _raid_label(target: String, t: Dictionary) -> String:
+	if target == "villager":
+		return I18n.t("Kəndlini vur")
+	if target == "road":
+		return I18n.t("Körpünü yandır") if Rules.is_bridge(t) else I18n.t("Yolu dağıt")
+	return I18n.t("Yandır") if Rules.is_flammable(t.building.type) else I18n.t("Dağıt")
+
+
 static func _land(g, box: VBoxContainer, t: Dictionary) -> void:
 	var s: Dictionary = g.plan
 	var me: Dictionary = Rules.player(s, g.ME)
@@ -679,9 +688,7 @@ static func _land(g, box: VBoxContainer, t: Dictionary) -> void:
 		if b.type == "market":
 			_market_panel(g, box, me, t)
 		if b.get("hp") != null:
-			var rc: Dictionary = Rules.repair_cost(b)
 			box.add_child(UiKit.label(I18n.t("Zədələnib: {a}/{b}", {"a": b.hp, "b": Rules.building_max_hp(b)}), 16, UiKit.DANGER))
-			flow.add_child(_action_btn("hammer", I18n.t("Təmir et"), rc, func(): g.order({"kind": "repair", "x": t.x, "y": t.y}), "second", Rules.can_afford(me.resources, rc), me.resources))
 		if Rules.is_workplace(b.type) or b.type == "port" or b.type == "barracks":
 			var why = Rules.upgrade_blocker_info(me, t)
 			if why == null:
@@ -691,6 +698,14 @@ static func _land(g, box: VBoxContainer, t: Dictionary) -> void:
 				box.add_child(UiKit.label(_clear_upgrade_hint(b, lvl, why), 15, UiKit.GOLD))
 		if t.get("owner") == g.ME:
 			flow.add_child(_action_btn("trash", I18n.t("Dağıt"), {}, func(): g.ask_demolish(t), "danger"))
+	if t.get("road", false) and t.get("roadHp") != null:
+		var hp_par := {"a": int(t.roadHp), "b": Rules.road_max_hp(t)}
+		var road_line := I18n.t("Körpü zədələnib: {a}/{b}", hp_par) if Rules.is_bridge(t) else I18n.t("Yol zədələnib: {a}/{b}", hp_par)
+		box.add_child(UiKit.label(road_line, 16, UiKit.DANGER))
+	# one button mends everything damaged here: the building and the road / bridge
+	var rc = Rules.tile_repair_cost(t)
+	if rc != null:
+		flow.add_child(_action_btn("hammer", I18n.t("Təmir et"), rc, func(): g.order({"kind": "repair", "x": t.x, "y": t.y}), "second", Rules.can_afford(me.resources, rc), me.resources))
 	for kind in Rules.buildable_here(s, me, t):
 		if kind == "road" and t.terrain == "water":
 			var bcost: Dictionary = Rules.building_cost(me, kind)

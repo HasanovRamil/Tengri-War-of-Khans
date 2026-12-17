@@ -89,6 +89,10 @@ export function describeEvent(e: GameEvent, before: GameState, after: GameState)
     case 'war':
       return `⚔️ ${t('{a} → {b}: müharibə elan olundu', { a: p, b: pname(e.target) })}`;
     case 'raid': {
+      if (e.target === 'road') {
+        if (e.destroyed) return e.bridge ? `🔥 ${t('{p}: körpü yandırıldı', { p })}` : `💥 ${t('{p}: yol dağıdıldı', { p })}`;
+        return e.bridge ? `🔥 ${t('{p}: körpü vuruldu (−{n})', { p, n: e.damage })}` : `💥 ${t('{p}: yol vuruldu (−{n})', { p, n: e.damage })}`;
+      }
       const b = buildingName(e.building);
       if (e.target === 'villager') return `🗡️ ${t('{p}: kəndli öldürüldü ({b})', { p, b })}`;
       if (e.destroyed) {
