@@ -6,6 +6,7 @@ import path from 'node:path';
 import { planAI } from '../src/game/ai';
 import { newGame, type NewGameOptions } from '../src/game/mapgen';
 import { FREE_LEVEL1, SALE_HOLD, SALE_HOLD_TEXT, buyBlocker, parseProduct } from '../src/game/store';
+import { turnOrder } from '../src/game/order';
 import { resolveRound } from '../src/game/turn';
 import type { Order } from '../src/game/types';
 
@@ -374,6 +375,17 @@ try {
     const r1 = await call('POST', `/api/games/${tg3.id}/surrender`, s2.token);
     if (r1.over) throw new Error('3 people, one surrenders: the game must go on');
     await expectFail('a surrendered player takes back', () => call('POST', `/api/games/${tg3.id}/take-back`, s2.token), 'Təslim olmusan');
+    // a reconnect must not hand a surrendered seat back either
+    {
+      const ws = new WebSocket(`ws://127.0.0.1:${PORT}/ws?token=${s2.token}`);
+      await new Promise((ok, fail) => { ws.onopen = ok; ws.onerror = () => fail(new Error('websocket failed')); });
+      await sleep(300);
+      const after = await call('GET', `/api/games/${tg3.id}/state`, s3.token);
+      const gaveUp = after.view.players.find((p: any) => p.surrendered);
+      ws.close();
+      if (!gaveUp || gaveUp.controlledBy !== 'bot') throw new Error('reconnect took a surrendered seat back from the computer');
+      console.log('ok: reconnect keeps a surrendered seat with the computer');
+    }
     await expectFail('a surrendered seat sends orders', () => call('POST', `/api/games/${tg3.id}/orders`, s2.token, { round: 1, orders: [] }), 'kompüter idarə edir');
     const r2 = await call('POST', `/api/games/${tg3.id}/surrender`, s1.token);
     if (!r2.over) throw new Error('two of three surrendered: the game should end');
@@ -385,6 +397,81 @@ try {
   const oc = await call('GET', `/api/games/${og.id}/state`, a.token);
   if (oc.view.turnOrder.join() !== oa.view.turnOrder.join()) throw new Error('turn order changed');
   console.log('ok: order unchanged after 3 rounds; away:', oc.away);
+  // Fair turn order online (docs/fair-turn-order.md): the server's saved schedule, the same for every seat,
+  // one step per round however often (or however many at once) a round is sent, kept across a restart;
+  // a knock-out mid-cycle starts a new schedule and a reconnect never brings that ruler back.
+  {
+    const fg = await call('POST', '/api/games', a.token, { civId: 'rome', sizeId: 'small', aiCount: 2, maxHumans: 2, turnSeconds: 0 });
+    await call('POST', '/api/games/join', b.token, { code: fg.code, civId: 'china' });
+    await call('POST', `/api/games/${fg.id}/start`, a.token);
+    const heard: Record<string, any[]> = { a: [], b: [] };
+    const listen = (who: 'a' | 'b', token: string) => new Promise<WebSocket>((ok, fail) => {
+      const ws = new WebSocket(`ws://127.0.0.1:${PORT}/ws?token=${token}`);
+      ws.onmessage = (e) => { const m = JSON.parse(String(e.data)); if (m.type === 'game' && m.id === fg.id) heard[who].push(m); };
+      ws.onopen = () => ok(ws);
+      ws.onerror = () => fail(new Error('websocket failed'));
+    });
+    const wsA = await listen('a', a.token);
+    const wsB = await listen('b', b.token);
+    const ids = (v: any) => turnOrder(v).map((p) => p.id).join();
+    const send = (token: string, round: number) => call('POST', `/api/games/${fg.id}/orders`, token, { round, orders: [] });
+    const va = await call('GET', `/api/games/${fg.id}/state`, a.token);
+    const vb = await call('GET', `/api/games/${fg.id}/state`, b.token);
+    const plan = va.view.turnPlan;
+    if (!plan || plan.rows.length !== 8 || JSON.stringify(plan) !== JSON.stringify(vb.view.turnPlan)) throw new Error('fair order: schedule missing or different per seat');
+    if (ids(va.view) !== plan.rows[0].join() || ids(vb.view) !== plan.rows[0].join()) throw new Error('fair order: round 1 is not row 1');
+    // round 1: A twice, then A and B together, B twice: the round is played once
+    await send(a.token, 1);
+    await send(a.token, 1);
+    await Promise.all([send(b.token, 1), send(b.token, 1), send(a.token, 1)].map((x) => x.catch((e) => e)));
+    const v2 = await call('GET', `/api/games/${fg.id}/state`, a.token);
+    if (v2.view.round !== 2 || ids(v2.view) !== plan.rows[1].join() || JSON.stringify(v2.view.turnPlan) !== JSON.stringify(plan)) throw new Error(`fair order: duplicate round moved the schedule (round ${v2.view.round})`);
+    await expectFail('fair order: a played round sent again is refused', () => send(b.token, 1), 'artıq bitib');
+    // round 2: both at once
+    await Promise.all([send(a.token, 2), send(b.token, 2)]);
+    const v3 = await call('GET', `/api/games/${fg.id}/state`, a.token);
+    if (v3.view.round !== 3 || ids(v3.view) !== plan.rows[2].join()) throw new Error('fair order: round 3 is not row 3');
+    await sleep(400);
+    const lastA = heard.a[heard.a.length - 1], lastB = heard.b[heard.b.length - 1];
+    if (!lastA || JSON.stringify(lastA) !== JSON.stringify(lastB) || lastA.round !== 3 || lastA.order.join() !== plan.rows[2].join()) throw new Error('fair order: seats heard different events ' + JSON.stringify([lastA, lastB]));
+    if (heard.a.some((m, i) => i > 0 && m.rev <= heard.a[i - 1].rev)) throw new Error('fair order: event numbers do not grow');
+    wsA.close();
+    wsB.close();
+    // restart in the middle of the cycle; meanwhile B loses every city (B is knocked out in round 3), and an
+    // older game file loses its schedule (it must get one again on load)
+    await sleep(1500);
+    const stopped = new Promise((r) => srv.once('exit', r));
+    srv.kill();
+    await stopped;
+    const file = path.join(dir, 'games', `${fg.id}.json`);
+    const saved = JSON.parse(fs.readFileSync(file, 'utf8'));
+    for (const c of Object.values<any>(saved.state.cities)) if (c.owner === vb.me) c.owner = va.me;
+    fs.writeFileSync(file, JSON.stringify(saved));
+    const oldFile = path.join(dir, 'games', `${og.id}.json`);
+    const oldGame = JSON.parse(fs.readFileSync(oldFile, 'utf8'));
+    delete oldGame.state.turnPlan;
+    fs.writeFileSync(oldFile, JSON.stringify(oldGame));
+    srv = startServer();
+    await waitHealthy();
+    const back = await call('GET', `/api/games/${fg.id}/state`, a.token);
+    if (back.view.round !== 3 || JSON.stringify(back.view.turnPlan) !== JSON.stringify(plan) || ids(back.view) !== plan.rows[2].join()) throw new Error('fair order: not the same after a restart');
+    const oldBack = await call('GET', `/api/games/${og.id}/state`, a.token);
+    if (!oldBack.view.turnPlan || oldBack.view.turnPlan.start !== oldBack.view.round || ids(oldBack.view) !== oa.view.turnOrder.join()) throw new Error('fair order: older game file did not get its schedule on load');
+    await Promise.all([send(a.token, 3), send(b.token, 3)]);
+    const v4 = await call('GET', `/api/games/${fg.id}/state`, a.token);
+    const due = plan.rows[3].filter((id: string) => id !== vb.me).join();
+    const p4 = v4.view.turnPlan;
+    if (v4.view.round !== 4 || v4.view.players.find((p: any) => p.id === vb.me).alive || p4.epoch !== 1 || p4.start !== 4 || p4.rows.length !== 6 || p4.rows.some((r: string[]) => r.includes(vb.me)) || ids(v4.view) !== due) throw new Error(`fair order: knock-out mid-cycle wrong: ${JSON.stringify({ round: v4.view.round, epoch: p4.epoch, start: p4.start, order: ids(v4.view), due })}`);
+    // B comes back (websocket and take-back): still out of the game and out of the order
+    const wsB2 = await listen('b', b.token);
+    await sleep(300);
+    await call('POST', `/api/games/${fg.id}/take-back`, b.token).catch(() => undefined);
+    const v5 = await call('GET', `/api/games/${fg.id}/state`, b.token);
+    const bp = v5.view.players.find((p: any) => p.id === vb.me);
+    if (bp.alive || ids(v5.view).includes(vb.me)) throw new Error('fair order: reconnect brought a knocked-out ruler back');
+    wsB2.close();
+    console.log('ok: fair turn order online — same for every seat, duplicate and parallel rounds played once, restart mid-cycle, knock-out starts a new schedule, no return after reconnect, older file gets a schedule');
+  }
   // achievements: kept on the server, earned only from games the server played or replayed itself
   {
     const c = await signup('Ucuncu', 'ucuncu@example.com', 'parol789');

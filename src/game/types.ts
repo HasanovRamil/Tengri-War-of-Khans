@@ -532,6 +532,18 @@ export interface WorldRelation {
  */
 export type DiplomacyMode = 'simple' | 'alliance' | 'noAlliance';
 
+/** Fair turn order: a saved schedule, see src/game/order.ts */
+export interface TurnPlan {
+  /** the stored lot order (s.turnOrder) this plan was made for; if the two differ the plan is out of date */
+  lot: string[];
+  /** round in which rows[0] is played */
+  start: number;
+  /** 0 for the first schedule, +1 after each knock-out */
+  epoch: number;
+  /** the whole cycle: 2N rows of ruler ids */
+  rows: string[][];
+}
+
 export interface GameState {
   /** View-only diplomatic matrix for peoples this viewer has met. */
   worldRelations?: WorldRelation[];
@@ -569,6 +581,8 @@ export interface GameState {
   turnOrder?: string[];
   /** The number (1…N) each player drew for the order; 1 acts first */
   turnDraw?: Record<string, number>;
+  /** The fair turn-order schedule of the current epoch (src/game/order.ts). Missing = older save, made once on load. */
+  turnPlan?: TurnPlan;
   /** Events of the last resolved round (for replay) */
   lastEvents: GameEvent[];
 }

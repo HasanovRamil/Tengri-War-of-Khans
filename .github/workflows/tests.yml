@@ -49,6 +49,10 @@ jobs:
         if: ${{ !cancelled() }}
         run: npx tsx scripts/rules-test.ts
 
+      - name: Turn order trace matches the Godot check
+        if: ${{ !cancelled() }}
+        run: npx tsx scripts/turn-order-check.ts
+
       - name: Achievements test
         if: ${{ !cancelled() }}
         run: npx tsx scripts/achievements-test.ts

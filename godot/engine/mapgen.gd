@@ -282,6 +282,7 @@ static func new_game(opts: Dictionary, pick = null) -> Dictionary:
 	var lot := TurnOrder.draw_turn_order(ids, picker)
 	s.turnOrder = lot.order
 	s.turnDraw = lot.draw
+	TurnOrder.ensure(s)  # the fair schedule, made once from the drawn order
 	return s
 
 
