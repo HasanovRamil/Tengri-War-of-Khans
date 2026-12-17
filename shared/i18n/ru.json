@@ -1200,7 +1200,16 @@
     "Təslim oldun. Xalqını kompüter idarə edir.": "Вы сдались. Вашим народом управляет компьютер.",
     "{name} təslim oldu — xalqını kompüter idarə edir": "{name} сдался — его народом управляет компьютер",
     "təslim olub": "сдался",
-    "Təslim olmusan — idarəni geri almaq olmaz": "Вы сдались — вернуть управление нельзя"
+    "Təslim olmusan — idarəni geri almaq olmaz": "Вы сдались — вернуть управление нельзя",
+    "Körpünü yandır": "Сжечь мост",
+    "Yolu dağıt": "Разрушить дорогу",
+    "Körpü zədələnib: {a}/{b}": "Мост повреждён: {a}/{b}",
+    "Yol zədələnib: {a}/{b}": "Дорога повреждена: {a}/{b}",
+    "{p}: körpü yandırıldı": "{p}: мост сожжён",
+    "{p}: yol dağıdıldı": "{p}: дорога разрушена",
+    "{p}: körpü vuruldu (−{n})": "{p}: мост — урон −{n}",
+    "{p}: yol vuruldu (−{n})": "{p}: дорога — урон −{n}",
+    "Bunu buradan vurmaq olmaz": "Отсюда это не ударить"
   },
   "data": {
     "civs": {

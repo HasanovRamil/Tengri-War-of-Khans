@@ -17,7 +17,7 @@ import { CIV_LIST } from '../src/game/civs';
 import { newGame, type NewGameOptions } from '../src/game/mapgen';
 import { clone, resolveRound } from '../src/game/turn';
 import { planOneMore } from '../src/game/preview';
-import { dist, reachable, unitAt } from '../src/game/rules';
+import { buildableHere, dist, raidTargets, reachable, unitAt } from '../src/game/rules';
 import type { CivId, Difficulty, GameState, MapType, Order } from '../src/game/types';
 
 export function canon(v: unknown): string {
@@ -88,6 +88,15 @@ function messyOrders(s: GameState, pid: string): Order[] {
     const foe = Object.values(plan.units).filter((v) => v.owner !== pid && hostile(plan, pid, v.owner) && dist(u.x, u.y, v.x, v.y) <= 3).sort((a, b) => (a.id < b.id ? -1 : 1))[0];
     if (r < 0.3 && foe) tryOrder({ kind: 'attack', unitId: id, targetId: foe.id, x: foe.x, y: foe.y });
     else if (r < 0.4) tryOrder({ kind: 'capture', unitId: id });
+    else if (r < 0.6) {
+      // tear up an enemy road or burn a bridge in reach
+      const rr = 2;
+      const me = plan.units[id];
+      if (me)
+        for (let y = me.y - rr; y <= me.y + rr; y++)
+          for (let x = me.x - rr; x <= me.x + rr; x++)
+            if (raidTargets(plan, me, x, y).includes('road')) { tryOrder({ kind: 'raid', unitId: id, x, y, target: 'road' }); y = me.y + rr + 1; break; }
+    }
     const v = plan.units[id];
     if (!v || rnd() < 0.2) continue;
     const free = [...reachable(plan, v).keys()].filter((k) => { const [x, y] = k.split(',').map(Number); return !unitAt(plan, x, y); }).sort();
@@ -98,6 +107,19 @@ function messyOrders(s: GameState, pid: string): Order[] {
     if (plan.units[id] && !free.includes(`${x},${y}`)) out.push({ kind: 'move', unitId: id, x, y });
     else tryOrder({ kind: 'move', unitId: id, x, y });
   }
+  out.push(...roadOrders(s, pid));
+  return out;
+}
+
+/** Roads and bridges (the computer never builds them): enemies tear them up, they mend and get repaired */
+function roadOrders(s: GameState, pid: string): Order[] {
+  const out: Order[] = [];
+  const p = s.players.find((x) => x.id === pid)!;
+  if (s.round % 2 !== 0) return out;
+  const spot = s.tiles.find((t) => buildableHere(s, p, t).includes('road') && (t.terrain === 'water' || s.round % 2 === 0));
+  if (spot) out.push({ kind: 'build', x: spot.x, y: spot.y, building: 'road' });
+  const hurt = s.tiles.find((t) => t.owner === pid && t.roadHp !== undefined);
+  if (hurt) out.push({ kind: 'repair', x: hurt.x, y: hurt.y });
   return out;
 }
 
@@ -121,6 +143,7 @@ function personOrders(s: GameState, pid: string): Order[] {
     const theirs = s.tiles.find((t) => t.owner && t.owner !== pid && t.building);
     if (theirs) out.push({ kind: 'demolish', x: theirs.x, y: theirs.y });
   }
+  out.push(...roadOrders(s, pid));
   out.push({ kind: 'move', unitId: 'nope', x: 0, y: 0 }, { kind: 'research', techId: 'gunpowder' }, { kind: 'respond', offerId: 'o0', accept: true });
   return out;
 }

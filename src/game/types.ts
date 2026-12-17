@@ -45,6 +45,9 @@ export interface Tile {
   ownerCity?: string;
   building?: Building;
   road?: boolean;
+  /** Health of the road / bridge on this tile; missing = full. Enemies tear roads up and burn bridges;
+   *  it mends +2 a round when no enemy stands on it. */
+  roadHp?: number;
 }
 
 export interface City {
@@ -436,9 +439,10 @@ export type Order =
   | { kind: 'declareWar'; target: string }
   /** At a market: give 3 of one resource for 1 of another */
   | { kind: 'exchange'; give: ResourceKind; get: ResourceKind }
-  /** Strike an enemy building (burn the field, shoot the mine) or kill the villager working it */
-  | { kind: 'raid'; unitId: string; x: number; y: number; target: 'building' | 'villager' }
-  /** Mend a damaged building of ours to full health */
+  /** Strike an enemy building (burn the field, shoot the mine), kill the villager working it, or tear up
+   *  the road / burn the bridge on that tile */
+  | { kind: 'raid'; unitId: string; x: number; y: number; target: 'building' | 'villager' | 'road' }
+  /** Mend whatever of ours is damaged on this tile (the building and the road / bridge) to full health */
   | { kind: 'repair'; x: number; y: number }
   /** Tear down a building of ours: the city loses the growth it gave (1 per level) */
   | { kind: 'demolish'; x: number; y: number };
@@ -490,8 +494,11 @@ export type GameEvent =
       unitId: string;
       x: number;
       y: number;
-      target: 'building' | 'villager';
+      target: 'building' | 'villager' | 'road';
+      /** 'road' when the road or bridge was struck */
       building: BuildingType;
+      /** the road struck was a bridge over water */
+      bridge?: boolean;
       /** health knocked off the building (0 when the villager was the target) */
       damage: number;
       /** the building burned down / was torn down */

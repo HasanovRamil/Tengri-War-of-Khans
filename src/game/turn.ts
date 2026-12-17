@@ -48,7 +48,11 @@ import {COMMANDER_LEVEL,
   buildingHp,
   buildingMaxHp,
   raidDamage,
-  repairCost,
+  isBridge,
+  roadDamage,
+  roadHp,
+  roadMaxHp,
+  tileRepairCost,
   marketsOf,
   exchangeRate,
   raidTargets,
@@ -946,15 +950,29 @@ function applyOrderInner(s: GameState, p: Player, o: Order, ev: GameEvent[]): vo
       const u = s.units[o.unitId];
       if (!u || u.owner !== p.id || u.fresh || u.attacked) return fail(ev, p, 'Hücum mümkün deyil');
       const t = tileAt(s, o.x, o.y);
-      const b = t?.building;
-      if (!t || !b || !t.owner) return fail(ev, p, 'Burada vurulacaq bina yoxdur');
+      if (!t || !(t.building || t.road) || !t.owner) return fail(ev, p, 'Burada vurulacaq bina yoxdur');
       if (!hostile(s, p.id, t.owner)) return fail(ev, p, 'Bu xalqla sülh/ittifaq var — əvvəl müharibə elan et');
       const can = raidTargets(s, u, o.x, o.y);
       if (!can.length) return fail(ev, p, unitStats(s, u).range >= 2 ? 'Hədəf uzaqdadır' : 'Binanı yandırmaq üçün onun xanasında dayanmaq lazımdır');
-      if (!can.includes(o.target)) return fail(ev, p, 'Burada kəndli yoxdur');
+      if (!can.includes(o.target)) return fail(ev, p, o.target === 'villager' ? 'Burada kəndli yoxdur' : 'Bunu buradan vurmaq olmaz');
       const owner = player(s, t.owner);
       u.attacked = true;
       u.moved = true;
+      if (o.target === 'road') {
+        // tear up the road / burn the bridge: nobody stands on a bridge that is struck (raidTargets)
+        const bridge = isBridge(t);
+        const damage = roadDamage(s, u, t);
+        const hp = roadHp(t) - damage;
+        const destroyed = hp <= 0;
+        if (destroyed) {
+          delete t.road;
+          delete t.roadHp;
+        } else t.roadHp = hp;
+        if (p.civId === 'europeanHuns') p.resources.gold += 2; // talan qızılı
+        ev.push({ kind: 'raid', playerId: p.id, unitId: u.id, x: t.x, y: t.y, target: 'road', building: 'road', damage, destroyed, tileOwner: owner.id, ...(bridge ? { bridge: true } : {}) });
+        return;
+      }
+      const b = t.building!;
       if (o.target === 'villager') {
         b.worked = false;
         owner.villagers = Math.max(0, owner.villagers - 1);
@@ -1002,14 +1020,16 @@ function applyOrderInner(s: GameState, p: Player, o: Order, ev: GameEvent[]): vo
     case 'repair': {
       const t = tileAt(s, o.x, o.y);
       const b = t?.building;
-      if (!t || !b || t.owner !== p.id) return fail(ev, p, 'Burada bina yoxdur');
-      const cost = repairCost(b);
+      if (!t || !(b || t.road) || t.owner !== p.id) return fail(ev, p, 'Burada bina yoxdur');
+      // the building and the road / bridge on this tile are mended together
+      const cost = tileRepairCost(t);
       if (!cost) return fail(ev, p, 'Bina salamatdır');
       const occ = unitAt(s, t.x, t.y);
       if (occ && occ.owner !== p.id && hostile(s, occ.owner, p.id)) return fail(ev, p, 'Düşmən binanın üstündədir — əvvəl onu qov');
       if (!canAfford(p.resources, cost)) return fail(ev, p, 'Resurs çatmır');
       spendResources(p, cost);
-      delete b.hp;
+      if (b) delete b.hp;
+      delete t.roadHp;
       return;
     }
     case 'demolish': {
@@ -1352,14 +1372,21 @@ function endOfRound(s: GameState, ev: GameEvent[]) {
     for (const c of u.cargo ?? []) c.fresh = false;
   }
 
-  // damaged buildings mend when no enemy stands on them
+  // damaged buildings, roads and bridges mend when no enemy stands on them
   for (const t of s.tiles) {
     const b = t.building;
-    if (!b || b.hp === undefined) continue;
+    const hurt = !!b && b.hp !== undefined;
+    if (!hurt && t.roadHp === undefined) continue;
     const occ = unitAt(s, t.x, t.y);
     if (occ && t.owner && occ.owner !== t.owner && hostile(s, occ.owner, t.owner)) continue;
-    b.hp = Math.min(buildingMaxHp(b), b.hp + 2);
-    if (b.hp >= buildingMaxHp(b)) delete b.hp;
+    if (b && b.hp !== undefined) {
+      b.hp = Math.min(buildingMaxHp(b), b.hp + 2);
+      if (b.hp >= buildingMaxHp(b)) delete b.hp;
+    }
+    if (t.roadHp !== undefined) {
+      if (t.road) t.roadHp = Math.min(roadMaxHp(t), t.roadHp + 2);
+      if (!t.road || t.roadHp >= roadMaxHp(t)) delete t.roadHp;
+    }
   }
 
   // the computer answers the offers it got this round; people answer next round

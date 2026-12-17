@@ -5,7 +5,7 @@ import { hasTech } from './techs';
 
 /** What one player last saw of tiles and cities now out of sight (kept by the server) */
 export interface FogMemory {
-  tiles: Record<number, Pick<Tile, 'building' | 'road' | 'owner' | 'ownerCity' | 'resource'>>;
+  tiles: Record<number, Pick<Tile, 'building' | 'road' | 'roadHp' | 'owner' | 'ownerCity' | 'resource'>>;
   cities: Record<string, City>;
 }
 
@@ -14,7 +14,7 @@ export function remember(s: GameState, pid: string, mem: FogMemory): void {
   const vis = visibleTiles(s, pid);
   for (const i of [...vis, ...mappedTiles(s, pid)]) {
     const t = s.tiles[i];
-    mem.tiles[i] = { building: t.building ? { ...t.building } : undefined, road: t.road, owner: t.owner, ownerCity: t.ownerCity, resource: t.resource };
+    mem.tiles[i] = { building: t.building ? { ...t.building } : undefined, road: t.road, roadHp: t.roadHp, owner: t.owner, ownerCity: t.ownerCity, resource: t.resource };
   }
   for (const c of Object.values(s.cities)) if (vis.has(c.y * s.width + c.x)) mem.cities[c.id] = { ...c };
 }
@@ -70,11 +70,12 @@ export function viewFor(s: GameState, pid: string, mem?: FogMemory): GameState {
       if (me.explored[i] || mapped.has(i)) {
         // explored but out of sight: show it the way this player last saw it
         const old = mem && !vis.has(i) && !mapped.has(i) ? mem.tiles[i] : undefined;
-        if (old) Object.assign(t, { building: old.building, road: old.road, owner: old.owner, ownerCity: old.ownerCity, resource: old.resource });
+        if (old) Object.assign(t, { building: old.building, road: old.road, roadHp: old.roadHp, owner: old.owner, ownerCity: old.ownerCity, resource: old.resource });
         continue;
       }
       t.building = undefined;
       t.road = undefined;
+      t.roadHp = undefined;
       t.resource = undefined;
     }
     if (mem)

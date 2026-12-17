@@ -276,6 +276,8 @@ func _draw() -> void:
 		var tile: Dictionary = tiles[i]
 		if tile.get("intel", false) and tile.terrain != "fog":
 			_eye(to_px(Vector2i(int(tile.x), int(tile.y))))
+		if tile.get("roadHp") != null and tile.terrain != "fog":
+			_draw_road_hp(to_px(Vector2i(int(tile.x), int(tile.y))), tile)
 
 
 func _cell(t: Dictionary) -> void:
@@ -667,13 +669,30 @@ func _draw_civ_flag(base_pos: Vector2, owner: Variant, pole_h := 22.0, flag_w :=
 func _draw_building_hp(p: Vector2, b: Dictionary) -> void:
 	if b == null or b.get("hp") == null:
 		return
-	var mhp: int = maxi(1, Rules.building_max_hp(b))
-	var chp: int = clampi(int(b.hp), 0, mhp)
+	_hp_bar(p + Vector2(0, 11.0), int(b.hp), Rules.building_max_hp(b))
+
+
+## A damaged road or bridge: the same bar, lower on the tile (under a building's own bar) with a road-coloured
+## notch at its left end, so it reads as the road's health and not the building's
+func _draw_road_hp(p: Vector2, t: Dictionary) -> void:
+	var mhp: int = maxi(1, Rules.road_max_hp(t))
+	var chp: int = clampi(int(t.roadHp), 0, mhp)
+	if chp >= mhp:
+		return
+	var land: bool = t.terrain != "water" and t.terrain != "ocean"
+	var at := p + Vector2(0, 15.0 if land else 4.0)
+	_hp_bar(at, chp, mhp)
+	draw_rect(Rect2(at + Vector2(-17.0, -1.0), Vector2(4.0, 5.5)), Color("c7a46d"))
+
+
+func _hp_bar(at: Vector2, cur: int, max_hp: int) -> void:
+	var mhp: int = maxi(1, max_hp)
+	var chp: int = clampi(cur, 0, mhp)
 	if chp >= mhp:
 		return
 	var w := 24.0
 	var h := 3.5
-	var pos := p + Vector2(-w * 0.5, 11.0)
+	var pos := at + Vector2(-w * 0.5, 0.0)
 	draw_rect(Rect2(pos - Vector2(1, 1), Vector2(w + 2, h + 2)), Color(0.08, 0.08, 0.08, 0.75))
 	var ratio := float(chp) / float(mhp)
 	var bar_col := Color("59c257") if ratio > 0.5 else (Color("e6b83c") if ratio > 0.25 else Color("d9453a"))

@@ -1101,6 +1101,10 @@ func _event_line(ev: Array, s := {}) -> String:
 			"levelUp":
 				return I18n.t("{c} böyüdü: səviyyə {n}", {"c": s.cities[e.cityId].name, "n": e.level})
 			"raid":
+				if e.get("target") == "road":
+					if e.get("destroyed"):
+						return I18n.t("{p}: körpü yandırıldı", {"p": who}) if e.get("bridge") else I18n.t("{p}: yol dağıdıldı", {"p": who})
+					return I18n.t("{p}: körpü vuruldu (−{n})", {"p": who, "n": e.damage}) if e.get("bridge") else I18n.t("{p}: yol vuruldu (−{n})", {"p": who, "n": e.damage})
 				return I18n.t("{p}: basqın", {"p": who})
 			"demolish":
 				var line := I18n.t("{p}: {b} dağıdıldı", {"p": who, "b": I18n.building_name(e.building)})

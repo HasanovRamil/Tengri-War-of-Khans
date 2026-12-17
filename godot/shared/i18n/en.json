@@ -1200,7 +1200,16 @@
     "Təslim oldun. Xalqını kompüter idarə edir.": "You surrendered. The computer runs your nation.",
     "{name} təslim oldu — xalqını kompüter idarə edir": "{name} surrendered — the computer runs their nation",
     "təslim olub": "surrendered",
-    "Təslim olmusan — idarəni geri almaq olmaz": "You surrendered — you can't take control back"
+    "Təslim olmusan — idarəni geri almaq olmaz": "You surrendered — you can't take control back",
+    "Körpünü yandır": "Burn the bridge",
+    "Yolu dağıt": "Tear up the road",
+    "Körpü zədələnib: {a}/{b}": "Bridge damaged: {a}/{b}",
+    "Yol zədələnib: {a}/{b}": "Road damaged: {a}/{b}",
+    "{p}: körpü yandırıldı": "{p}: bridge burned down",
+    "{p}: yol dağıdıldı": "{p}: road torn up",
+    "{p}: körpü vuruldu (−{n})": "{p}: bridge hit (−{n})",
+    "{p}: yol vuruldu (−{n})": "{p}: road hit (−{n})",
+    "Bunu buradan vurmaq olmaz": "You can't strike that from here"
   },
   "data": {
     "civs": {
