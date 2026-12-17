@@ -36,3 +36,9 @@
 - Necə: yeni `godot/scripts/map_flags.gd` (`MapFlags`, xəritənin uşağı, z 1: şəkillərin üstündə, əsgərlərin və adların altında). Dirəklər bu node-da, parça ayrıca uşaq node-da 10 zolağa bölünüb shader ilə (`TIME`) tərpənir, ona görə xəritə dalğa üçün yenidən çəkilmir. `map2d.gd`-dəki köhnə kiçik üçbucaq şəhər bayrağı silindi (binaların bayraqları qaldı).
 - Test: `tests/city_look_shots.tscn` (bayraq hər sahibli şəhərdə, paytaxtınkı bir az böyük, piksellər zamanla dəyişir, lövhə boz, rəng məntiqi yoxdur), CI-də `tests.yml` və `godot-build.yml`-a əlavə olundu.
 - Yalnız görünüşdür: qaydalar, server, conformance dəyişmir, deploy lazım deyil.
+
+## Rəqiblərin turunda oyundan çıxanda çökmə
+
+- 50 turluq oyunda tapıldı: kompüterlər düşünərkən "Əsas menyu" basılanda oyun ekranı silinirdi, AI thread-i isə işləməyə davam edirdi ("Thread destroyed without completion", sonra double free / Aborted).
+- Qərar: `game.gd` `_exit_tree`-də thread-i gözləyir (hər çıxış yolu üçün sığorta). "Əsas menyu" isə `_leave()` ilə əvvəl saxlayır, "Rəqiblər düşünür…" göstərib thread bitənə qədər ekranı açıq saxlayır, sonra çıxır. Həmin turun nəticəsi atılır; qayıdanda tur saxlanmış vəziyyətdən yenidən oynanır.
+- Test: `tests/leave_mid_round.tscn` (köhnə kodda 2 yoxlama düşür).
