@@ -48,7 +48,8 @@ var _moved := false
 var _cam_key := ""
 
 
-func setup(tree_: Array, known_: Array, available_: Array, civ_: String, cost_: Callable, cam_key: String) -> void:
+## `ruler_`: which of the state's three rulers leads (0…2): his own portrait goes in the centre
+func setup(tree_: Array, known_: Array, available_: Array, civ_: String, cost_: Callable, cam_key: String, ruler_ := 2) -> void:
 	tree = tree_
 	known = known_
 	available = available_
@@ -58,7 +59,8 @@ func setup(tree_: Array, known_: Array, available_: Array, civ_: String, cost_: 
 	clip_contents = true
 	mouse_filter = Control.MOUSE_FILTER_STOP
 	focus_mode = Control.FOCUS_NONE
-	for p in ["res://art/portraits/%s.webp" % civ, "res://art/flags/%s.webp" % civ]:
+	# the chosen ruler's portrait (portraits/<civ>.webp is an older picture for some states)
+	for p in ["res://art/portraits/%s_%d.webp" % [civ, ruler_], "res://art/portraits/%s.webp" % civ, "res://art/flags/%s.webp" % civ]:
 		if ResourceLoader.exists(p):
 			_portrait = load(p)
 			break
@@ -381,6 +383,9 @@ func _draw_node(n: Dictionary, font: Font) -> void:
 		if gold_tex != null:
 			draw_texture_rect(gold_tex, Rect2(Vector2(start_x, p.y + r * 0.54), Vector2(csz, csz)), false)
 		draw_string(font, Vector2(start_x + csz + 3.0 * z, p.y + r * 0.80), ctext, HORIZONTAL_ALIGNMENT_LEFT, -1, cfs, UiKit.GOLD)
+	if t.get("unique", false):
+		# the state's own research: a gold star, still seen when the whole tree is zoomed out
+		_draw_star_badge(p + Vector2(-r * 0.70, -r * 0.70), maxf(15.0 * z, 9.0))
 	if forked:
 		var ltex := MapArt.icon("lock")
 		if ltex != null:
@@ -391,6 +396,18 @@ func _draw_node(n: Dictionary, font: Font) -> void:
 		if otex != null:
 			var bsz := 20.0 * z
 			draw_texture_rect(otex, Rect2(p + Vector2(r * 0.42, -r * 0.85), Vector2(bsz, bsz)), false)
+
+
+## The state's own research: a gold star on a dark disc at the circle's top-left
+func _draw_star_badge(c: Vector2, r: float) -> void:
+	draw_circle(c, r + maxf(2.0 * _zoom, 1.0), UiKit.GOLD_DEEP)
+	draw_circle(c, r, UiKit.ON_GOLD)
+	var pts := PackedVector2Array()
+	for i in 10:
+		var a := -PI / 2 + TAU * i / 10.0
+		var rr := r * (0.78 if i % 2 == 0 else 0.34)
+		pts.append(c + Vector2(cos(a), sin(a)) * rr)
+	draw_colored_polygon(pts, UiKit.GOLD)
 
 
 ## a texture cut into a circle (a textured polygon)

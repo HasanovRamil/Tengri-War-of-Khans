@@ -105,9 +105,19 @@ static func _card(civ: String, ut: String, card_s: Dictionary, own: bool, newest
 	sb.content_margin_top = 8
 	sb.content_margin_bottom = 8
 	card.add_theme_stylebox_override("panel", sb)
+	# the soldier's picture on the left, its name and numbers beside it
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 10)
+	card.add_child(row)
+	var ruler := int(Rules.ruler_level(Rules.player(card_s, pid if pid != "" else "_card")))
+	var col_hex = Rules.player(card_s, pid).get("color") if pid != "" else null
+	var team := Color(String(col_hex)) if col_hex != null else Color(String(Data.civ(civ).get("color", "#e9b949")))
+	row.add_child(unit_picture(civ, ut, ruler, team, 64.0))
 	var cv := VBoxContainer.new()
 	cv.add_theme_constant_override("separation", 4)
-	card.add_child(cv)
+	cv.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	cv.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	row.add_child(cv)
 	var top := HBoxContainer.new()
 	top.add_theme_constant_override("separation", 6)
 	cv.add_child(top)
@@ -140,3 +150,26 @@ static func _card(civ: String, ut: String, card_s: Dictionary, own: bool, newest
 	if tt != "":
 		cv.add_child(UiKit.label("✦ " + tt, 13, UiKit.TURQ))
 	return card
+
+
+## A soldier's picture in a square of `sz`: the painted one of this state and ruler (art/units), or,
+## for a state without painted soldiers, the map's own little figure in the player's colour
+static func unit_picture(civ: String, ut: String, ruler: int, team: Color, sz := 64.0) -> Control:
+	var pic := Control.new()
+	pic.custom_minimum_size = Vector2(sz, sz)
+	pic.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	pic.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var art: Texture2D = UnitView2D.soldier_art(civ, ut, ruler + 1)
+	if art == null:
+		pic.material = MapArt.material()
+	pic.draw.connect(func():
+		pic.draw_circle(Vector2(sz, sz) / 2, sz / 2, Color(UiKit.PANEL2, 0.9))
+		if art != null:
+			pic.draw_texture_rect(art, Rect2(Vector2(sz * 0.04, sz * 0.02), Vector2(sz * 0.92, sz * 0.92)), false)
+		else:
+			# the little figures stand with their feet at the anchor and are about 40 px tall
+			var k := sz / 52.0
+			pic.draw_set_transform(Vector2(sz / 2, sz * 0.86), 0.0, Vector2(k, k))
+			MapArt.unit(pic, ut, civ, Vector2.ZERO, team)
+			pic.draw_set_transform(Vector2.ZERO))
+	return pic

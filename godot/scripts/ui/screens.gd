@@ -76,7 +76,7 @@ static func research(g) -> Control:
 	v.add_child(holder)
 	var tree := TechTree.new()
 	tree.set_anchors_preset(Control.PRESET_FULL_RECT)
-	tree.setup(Data.tree_for(me.civId, mode), me.techs, Rules.available_techs(me, mode), me.civId, tech_cost, "%s:%s" % [g.ME, str(s.get("seed", ""))])
+	tree.setup(Data.tree_for(me.civId, mode), me.techs, Rules.available_techs(me, mode), me.civId, tech_cost, "%s:%s" % [g.ME, str(s.get("seed", ""))], Rules.ruler_level(me))
 	holder.add_child(tree)
 	# zoom buttons over the tree
 	var cam := VBoxContainer.new()
