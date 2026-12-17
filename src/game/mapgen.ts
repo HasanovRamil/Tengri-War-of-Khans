@@ -2,7 +2,7 @@ import { startingTechs } from './techs';
 import { RULERS, validRuler } from './rulers';
 import { setRelation } from './diplomacy';
 import { CIVS } from './civs';
-import { drawTurnOrder, seededPick, type LotPick } from './order';
+import { drawTurnOrder, ensureTurnOrder, seededPick, type LotPick } from './order';
 import { claimTerritory, dist, hyp, rand, shuffle, tileAt, updateExplored } from './rules';
 import type { CivId, Difficulty, DiplomacyMode, GameState, MapType, Player, Tile, WinMode } from './types';
 import game from '../../shared/game.json';
@@ -309,6 +309,7 @@ export function newGame(opts: NewGameOptions): GameState {
   const lot = drawTurnOrder(s.players.map((p) => p.id), opts.pick ?? seededPick(seed));
   s.turnOrder = lot.order;
   s.turnDraw = lot.draw;
+  ensureTurnOrder(s); // the fair schedule, made once from the drawn order
   return s;
 }
 

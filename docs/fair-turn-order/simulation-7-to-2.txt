@@ -1,0 +1,81 @@
+round   1  epoch 0  p4 p3 p0 p1 p6 p2 p5
+round   2  epoch 0  p5 p2 p6 p1 p0 p3 p4
+round   3  epoch 0  p3 p0 p1 p6 p2 p5 p4
+round   4  epoch 0  p4 p5 p2 p6 p1 p0 p3
+round   5  epoch 0  p0 p1 p6 p2 p5 p4 p3
+round   6  epoch 0  p3 p4 p5 p2 p6 p1 p0
+round   7  epoch 0  p1 p6 p2 p5 p4 p3 p0
+round   8  epoch 0  p0 p3 p4 p5 p2 p6 p1
+round   9  epoch 0  p6 p2 p5 p4 p3 p0 p1
+round  10  epoch 0  p1 p0 p3 p4 p5 p2 p6   <- p6 knocked out
+  epoch 0 ended after 10 rounds (7 rulers, cycle 14): place gap 2, first-in-pair gap 0, points gap 0
+  lifetime average place share (0 = always first, 1 = always last): p0:0.500 p1:0.500 p2:0.500 p3:0.500 p4:0.500 p5:0.500 p6:0.500
+round  11  epoch 1  p2 p5 p4 p3 p0 p1   <- p5 knocked out
+  epoch 1 ended after 1 rounds (6 rulers, cycle 12): place gap 1, first-in-pair gap 1, points gap 5
+  lifetime average place share (0 = always first, 1 = always last): p0:0.527 p1:0.545 p2:0.455 p3:0.509 p4:0.491 p5:0.473 p6:0.500
+round  12  epoch 2  p1 p0 p3 p4 p2
+round  13  epoch 2  p2 p4 p3 p0 p1
+round  14  epoch 2  p0 p3 p4 p2 p1
+round  15  epoch 2  p1 p2 p4 p3 p0
+round  16  epoch 2  p3 p4 p2 p1 p0
+round  17  epoch 2  p0 p1 p2 p4 p3
+round  18  epoch 2  p4 p2 p1 p0 p3
+round  19  epoch 2  p3 p0 p1 p2 p4
+round  20  epoch 2  p2 p1 p0 p3 p4
+round  21  epoch 2  p4 p3 p0 p1 p2
+round  22  epoch 2  p1 p0 p3 p4 p2   <- p4 knocked out
+  epoch 2 ended after 11 rounds (5 rulers, cycle 10): place gap 1, first-in-pair gap 1, points gap 4
+  lifetime average place share (0 = always first, 1 = always last): p0:0.502 p1:0.500 p2:0.500 p3:0.505 p4:0.507 p5:0.473 p6:0.500
+round  23  epoch 3  p2 p3 p0 p1
+round  24  epoch 3  p1 p0 p3 p2
+round  25  epoch 3  p3 p0 p1 p2
+round  26  epoch 3  p2 p1 p0 p3
+round  27  epoch 3  p0 p1 p2 p3
+round  28  epoch 3  p3 p2 p1 p0
+round  29  epoch 3  p1 p2 p3 p0
+round  30  epoch 3  p0 p3 p2 p1   <- p2 knocked out
+  epoch 3 ended after 8 rounds (4 rulers, cycle 8): place gap 0, first-in-pair gap 0, points gap 0
+  lifetime average place share (0 = always first, 1 = always last): p0:0.502 p1:0.500 p2:0.500 p3:0.503 p4:0.507 p5:0.473 p6:0.500
+round  31  epoch 4  p3 p0 p1
+round  32  epoch 4  p1 p0 p3
+round  33  epoch 4  p0 p1 p3
+round  34  epoch 4  p3 p1 p0
+round  35  epoch 4  p1 p3 p0
+round  36  epoch 4  p0 p3 p1
+round  37  epoch 4  p3 p0 p1
+round  38  epoch 4  p1 p0 p3
+round  39  epoch 4  p0 p1 p3
+round  40  epoch 4  p3 p1 p0
+round  41  epoch 4  p1 p3 p0
+round  42  epoch 4  p0 p3 p1
+round  43  epoch 4  p3 p0 p1
+round  44  epoch 4  p1 p0 p3
+round  45  epoch 4  p0 p1 p3   <- p3 knocked out
+  epoch 4 ended after 15 rounds (3 rulers, cycle 6): place gap 2, first-in-pair gap 1, points gap 2
+  lifetime average place share (0 = always first, 1 = always last): p0:0.490 p1:0.500 p2:0.500 p3:0.513 p4:0.507 p5:0.473 p6:0.500
+round  46  epoch 5  p1 p0
+round  47  epoch 5  p0 p1
+round  48  epoch 5  p0 p1
+round  49  epoch 5  p1 p0
+round  50  epoch 5  p1 p0
+round  51  epoch 5  p0 p1
+round  52  epoch 5  p0 p1
+round  53  epoch 5  p1 p0
+round  54  epoch 5  p1 p0
+round  55  epoch 5  p0 p1
+round  56  epoch 5  p0 p1
+round  57  epoch 5  p1 p0
+round  58  epoch 5  p1 p0
+round  59  epoch 5  p0 p1
+round  60  epoch 5  p0 p1
+
+finished cycles: epoch 2 (5): fair, epoch 3 (4): fair, epoch 4 (3): fair, epoch 4 (3): fair, epoch 5 (2): fair, epoch 5 (2): fair, epoch 5 (2): fair
+worst first-in-pair gap inside an epoch: 1; wrong rulers: 0; next-starter breaks: 0
+lifetime per ruler (rounds, first, last, average place share):
+  p0: 60 rounds, first 19, last 17, share 0.484
+  p1: 60 rounds, first 19, last 20, share 0.508
+  p2: 30 rounds, first 5, last 5, share 0.500
+  p3: 45 rounds, first 11, last 12, share 0.513
+  p4: 22 rounds, first 4, last 4, share 0.507
+  p5: 11 rounds, first 1, last 1, share 0.473
+  p6: 10 rounds, first 1, last 1, share 0.500

@@ -19,8 +19,9 @@ func _initialize() -> void:
 	_pathing()
 	_fx()
 	_achievements()
+	_turn_order()
 	# a check section that crashed never reaches its checks: treat a short run as a failure
-	const EXPECTED := 17
+	const EXPECTED := 19
 	if checks < EXPECTED:
 		print("FAIL only %d of %d checks ran (a section crashed)" % [checks, EXPECTED])
 		failed += 1
@@ -74,3 +75,38 @@ func _achievements() -> void:
 			if not r in ["medal", "badge", "title"]:
 				every = false
 	check(every, "rewards are only medals, badges and titles (no gameplay advantage)")
+
+
+## Fair turn order (engine/order.gd): the same fixed order-only game as scripts/turn-order-lib.ts → orderTrace()
+func _turn_order() -> void:
+	var players := []
+	for i in 7:
+		players.append({"id": "p%d" % i, "alive": true, "isAI": true})
+	var s := {"players": players, "round": 1, "turnOrder": ["p3", "p0", "p5", "p1", "p6", "p2", "p4"]}
+	TurnOrder.ensure(s)
+	var drops := {5: 1, 6: 0, 13: 2, 20: 1, 28: 0}
+	var text := ""
+	for r in range(1, 41):
+		s.round = r
+		var order: Array = TurnOrder.turn_order(s).map(func(p): return p.id)
+		text += ",".join(order) + ";"
+		if drops.has(r):
+			var gone: String = order[drops[r]]
+			for p in players:
+				if p.id == gone:
+					p.alive = false
+			TurnOrder.drop(s, gone)
+	text += "epoch%d" % int(s.turnPlan.epoch)
+	var h := text.sha256_text().left(16)
+	check(h == "2e528ebd1036479e", "fixed order trace equals the TypeScript engine (%s)" % h)
+	var rows := TurnOrder.build_schedule(["a", "b", "c", "d", "e"])
+	var places_ok := true
+	for who in ["a", "b", "c", "d", "e"]:
+		for j in 5:
+			var n := 0
+			for row in rows:
+				if row[j] == who:
+					n += 1
+			if n != 2:
+				places_ok = false
+	check(rows.size() == 10 and places_ok, "5 rulers: 10-round schedule, everyone in every place twice")
