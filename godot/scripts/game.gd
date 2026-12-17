@@ -90,6 +90,8 @@ var _replay_phase_events: Array = [] ## non-movement events collected inside eac
 var _replay_idx := 0 ## next replay frame; avoid O(n) pop_front shifts
 var _replay_t := 0.0
 var _replay_final: Dictionary
+## the round just played, until its replay ends: a save made meanwhile keeps this (the new round, no orders)
+var _played := {}
 var _skip: Button
 # online
 var game_id := ""
@@ -151,8 +153,7 @@ func _ready() -> void:
 		pending_orders = sv.get("pending", {})
 		record = sv.get("record", {}) if mode == "ai" and typeof(sv.get("record")) == TYPE_DICTIONARY else {}
 		start(sv.state)
-		for o in sv.get("orders", []):
-			order(o)
+		_restore_orders(sv.get("orders", []))
 		if mode == "hotseat":
 			_show_cover()
 		return
@@ -219,15 +220,53 @@ func _humans(s: Dictionary) -> Array:
 func _save() -> void:
 	if mode == "online":
 		return # the server keeps online games
-	if state.over:
-		App.clear_save()
-		return
+	if _thread != null:
+		return # the round is being played: the save made at "Turu bitir" (with this round's orders) stands
 	if _save_timer != null:
 		_save_timer.stop()
 	var data := {"mode": mode, "state": state, "orders": orders, "me": ME, "pending": pending_orders}
+	if not _played.is_empty():
+		# played but its replay not over yet: the next round is saved, so the orders are not played twice
+		var hs := _humans(_played)
+		data = {"mode": mode, "state": _played, "orders": [], "me": hs[0] if mode == "hotseat" and hs.size() else ME, "pending": {}}
+	if data.state.over:
+		App.clear_save()
+		return
 	if not record.is_empty():
 		data["record"] = record
 	App.save_game(data)
+
+
+## Write the save now if an order is still waiting for the timer (the app goes to the background or closes)
+func _flush_save() -> void:
+	if _save_timer != null and not _save_timer.is_stopped():
+		_save()
+
+
+func _notification(what: int) -> void:
+	# a phone may close a game in the background without a word: the orders of this round are kept first
+	if what in [NOTIFICATION_APPLICATION_PAUSED, NOTIFICATION_APPLICATION_FOCUS_OUT, NOTIFICATION_WM_CLOSE_REQUEST]:
+		_flush_save()
+
+
+## Orders kept from before (a save, the server's draft) are put on the fresh plan again, quietly;
+## one that no longer works is dropped
+func _restore_orders(list) -> void:
+	if not (list is Array) or (list as Array).is_empty():
+		return
+	for o in list:
+		if typeof(o) != TYPE_DICTIONARY:
+			continue
+		var ev := []
+		var before := Turn.clone(plan)
+		Turn.apply_order(plan, Rules.player(plan, ME), o, ev)
+		if ev.any(func(e): return e.get("kind") == "fail"):
+			plan = before
+			continue
+		orders.append(o)
+	_redraw()
+	if orders.size():
+		say(I18n.t("Bu turun əmrləri bərpa olundu: {n}", {"n": orders.size()}))
 
 
 func _world() -> void:
@@ -240,6 +279,7 @@ func _enter_tree() -> void:
 
 
 func _exit_tree() -> void:
+	_flush_save()
 	RenderingServer.set_default_clear_color(UiKit.BG)
 	Awards.hold_popups(false)
 	# the computers may still be thinking: a thread freed while it runs crashes the game
@@ -427,6 +467,8 @@ func undo() -> void:
 	_redraw()
 	if mode == "online":
 		_sync_draft()
+	else:
+		_schedule_save()
 
 
 func train_villager(city_id: String) -> void:
@@ -835,6 +877,7 @@ func _defeated() -> void:
 
 
 func _after_round(res: Array) -> void:
+	_played = res[0]
 	if mode == "hotseat":
 		_show_cover(func(): _start_replay(res[0], res[1]))
 	else:
@@ -998,6 +1041,7 @@ func _finish_replay() -> void:
 	if _replay_final.is_empty():
 		return
 	state = _replay_final
+	_played = {}
 	_replay.clear()
 	_replay_phase_events.clear()
 	_replay_idx = 0
@@ -3112,6 +3156,8 @@ func load_online() -> void:
 			_wait = null
 		start(view)
 		say(_round_summary())
+		if not net.submitted and not _bot_me():
+			_restore_orders(d.get("draftOrders"))
 		# the opening draw: once per online game, in its first round
 		if int(view.round) == 1 and not view.over and view.get("turnDraw") != null and not App.seen_once("lot_" + game_id):
 			_show_draw(ME)

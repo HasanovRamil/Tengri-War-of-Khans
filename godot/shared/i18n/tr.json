@@ -1220,7 +1220,8 @@
     "Bəli, qır": "Evet, kes",
     "{p}: meşə qırıldı": "{p}: orman kesildi",
     "Burada qırılacaq meşən yoxdur": "Burada kesilecek ormanın yok",
-    "Düşmən meşədədir — əvvəl onu qov": "Düşman ormanda — önce onu kov"
+    "Düşmən meşədədir — əvvəl onu qov": "Düşman ormanda — önce onu kov",
+    "Bu turun əmrləri bərpa olundu: {n}": "Bu turun emirleri geri yüklendi: {n}"
   },
   "data": {
     "civs": {

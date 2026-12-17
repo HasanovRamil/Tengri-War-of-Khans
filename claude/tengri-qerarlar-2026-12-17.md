@@ -37,3 +37,10 @@
 - Ramil: meşəni odunçu tikmədən birbaşa qırmaq olsun. Yeni əmr `clearForest`: öz torpağında, üstündə bina olmayan meşə (şəhər yox) 2 ətə qırılır və tarla olur; meşədəki heyvan da gedir, yol qalır. Araşdırma lazım deyil. Düşmən meşədə dayanıbsa olmur. Müştəridə "Meşəni qır" düyməsi və təsdiq pəncərəsi var.
 - Kompüter (AI) nə sökür, nə meşə qırır: balans (`difficulty.ts`) dəyişmir.
 - Fayllar: `shared/buildings.json`, `src/game/{rules,turn,types,describe,replay}.ts`, `godot/engine/{rules,turn}.gd`, `godot/scripts/{game,sound}.gd`, `godot/scripts/ui/tile_panel.gd`, i18n, `scripts/rules-test.ts`, `scripts/conformance.ts`, yeni `godot/tests/demolish_shots.tscn`. Qayda dəyişikliyidir: birləşəndən sonra server deploy lazımdır.
+
+## Oyundan təsadüfən çıxanda turun əmrləri itmir (Ramilin istəyi)
+- Ramil: "birinin əli dəydi, səhvən oyundan çıxdı; oyuna girəndə turun əvvəlində etdikləri sıfırlanır". İndi qayıdan oyunçu bu turda verdiyi əmrləri yerində görür, altda "Bu turun əmrləri bərpa olundu: {n}" yazılır.
+- Kompüterə qarşı və bir telefonda: əmrlər əvvəl 1,5 san gecikmə ilə yazılırdı, tətbiq bu vaxtda bağlananda (telefon arxa plana keçəndə, pəncərə bağlananda) son əmrlər itirdi. İndi tətbiq arxa plana keçəndə, fokusu itirəndə, bağlananda və oyun ekranı bağlananda gözləyən yazı dərhal edilir. "Geri" də yadda saxlanır (əvvəl geri alınan əmr qayıdırdı).
+- Tur oynanarkən çıxanda: "Turu bitir"də yazılan qeyd qalır, tur qayıdanda yenidən oynanır; replay vaxtı çıxanda növbəti tur əmrsiz yazılır. Əvvəl bu hallarda tur nailiyyətlər üçün iki dəfə sayıla, bir telefonda isə əmrlər başqa oyunçuya keçə bilərdi.
+- Onlayn: əmrlərin qaralaması serverdə artıq saxlanırdı, amma oyun ekranı yenidən açılanda göstərilmirdi. İndi ilk yükləmədə server qaralaması plana qoyulur (göndərilməyibsə və xalqı kompüter idarə etmirsə). Server dəyişmədi, deploy lazım deyil.
+- Fayllar: `godot/scripts/game.gd` (`_save`, `_flush_save`, `_notification`, `_restore_orders`, `undo`, `load_online`), `shared/i18n/*.json` (+ `godot/shared`). Testlər: yeni `godot/tests/keep_orders.tscn` (CI-yə əlavə olundu), `godot/tests/online_shots.gd` (2-ci turda əmr, çıxıb qayıtmaq).

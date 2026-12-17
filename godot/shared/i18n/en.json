@@ -1220,7 +1220,8 @@
     "Bəli, qır": "Yes, cut it down",
     "{p}: meşə qırıldı": "{p}: forest cut down",
     "Burada qırılacaq meşən yoxdur": "You have no forest to cut down here",
-    "Düşmən meşədədir — əvvəl onu qov": "An enemy is in the forest — drive it out first"
+    "Düşmən meşədədir — əvvəl onu qov": "An enemy is in the forest — drive it out first",
+    "Bu turun əmrləri bərpa olundu: {n}": "This round's orders were restored: {n}"
   },
   "data": {
     "civs": {

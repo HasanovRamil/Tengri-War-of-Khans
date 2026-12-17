@@ -204,6 +204,23 @@ func _run() -> void:
 	check(not g.net.submitted, "new round: free to plan")
 	await _shot("11_round2")
 
+	# ---- left by mistake in the middle of the round: back in the game, the orders are still there
+	var cap := ""
+	for c in Rules.cities_of(g.plan, g.ME):
+		if c.isCapital:
+			cap = c.id
+	check(g.order({"kind": "trainVillager", "cityId": cap}), "round 2: order kept")
+	await _until(func(): return not g._draft_sync_running and not g._draft_sync_pending)
+	App.go("online")
+	await _frames(6)
+	App.open_online(gid)
+	await _frames(4)
+	await _until(func(): return _scene().get("state") is Dictionary and not _scene().state.is_empty())
+	g = _scene()
+	await _frames(4)
+	check(g.state.round == 2 and g.orders.size() == 1 and str(g.orders[0].get("cityId", "")) == cap, "back in the game: this round's order is kept")
+	await _shot("11a_back_orders_kept")
+
 	# ---- "Təslim ol": the menu offers it; A gives up, B is the last one playing and wins
 	g._open_menu()
 	await _frames(4)
