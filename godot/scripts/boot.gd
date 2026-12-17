@@ -28,6 +28,9 @@ var built_in := 0
 
 var _bar: CanvasLayer
 var _offer := {}
+## when the last check ran (ticks, ms): a game left open asks again when it comes back to the front
+var _checked_at := -1
+const RECHECK_MS := 15 * 60 * 1000
 
 
 func _init() -> void:
@@ -85,7 +88,20 @@ static func _is_debug_apk() -> bool:
 	return OS.get_user_data_dir().contains("net.ocaq.tengri.godot")
 
 
+## Back in front (a phone wakes the app, a PC window gets focus) after a while: look for a newer build again
+func _notification(what: int) -> void:
+	if what != NOTIFICATION_APPLICATION_RESUMED and what != NOTIFICATION_APPLICATION_FOCUS_IN:
+		return
+	if _checked_at < 0 or not _offer.is_empty() or Time.get_ticks_msec() - _checked_at < RECHECK_MS:
+		return
+	if _android_notice():
+		_check_android()
+	elif _can_update():
+		_check()
+
+
 func _check_android() -> void:
+	_checked_at = Time.get_ticks_msec()
 	if build <= 0 and OS.get_environment("TENGRI_UPDATE_TEST") != "android":
 		return
 	var api := OS.get_environment("TENGRI_SERVER")
@@ -109,6 +125,7 @@ func server() -> String:
 
 
 func _check() -> void:
+	_checked_at = Time.get_ticks_msec()
 	var v = await _get_json(server() + "/version.json?t=%d" % Time.get_unix_time_from_system())
 	if typeof(v) != TYPE_DICTIONARY or int(v.get("build", 0)) <= build:
 		return
