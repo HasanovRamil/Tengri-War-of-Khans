@@ -26,7 +26,7 @@ import { score } from '../src/game/rules';
 import { RULERS, validRuler } from '../src/game/rulers';
 import { FREE_LEVEL1, RENAMED_CIVS, SALE_HOLD, bestOwnedRuler, buyBlocker, grant, revokePurchase, itchExternalId, itchMarketOf, itchPaidEnough, ownsLevel, parseItchExternalId, parseProduct } from '../src/game/store';
 import { relation, removeOffer, refundOffer } from '../src/game/diplomacy';
-import { ensureTurnOrder, isBot } from '../src/game/order';
+import { ensureTurnOrder, isBot, turnOrder } from '../src/game/order';
 import { refloatShips, resolveRound, type Frame } from '../src/game/turn';
 import type { CivId, Difficulty, DiplomacyMode, GameState, MapType, Order, WinMode } from '../src/game/types';
 import { compactFrames, remember, viewFor, type FogMemory } from '../src/game/view';
@@ -306,7 +306,7 @@ function load() {
     if (g.state) {
       distinctColors(g.state.players);
       refloatShips(g.state);
-      // games from before the fixed turn order: make it once from the player list
+      // games saved before the fair turn order (turnOrder or turnPlan missing): make them once, keeping the current order
       ensureTurnOrder(g.state);
     }
     g.rev ??= 0;
@@ -423,7 +423,10 @@ function pingUser(userId: string, type = 'friends') {
 }
 
 function ping(g: Game) {
-  const msg = JSON.stringify({ type: 'game', id: g.id });
+  // Every seat gets the same message: the server's save number (grows with every change), the round and
+  // the order it is played in, read from the saved schedule (src/game/order.ts). Clients never make an order.
+  const s = g.state;
+  const msg = JSON.stringify({ type: 'game', id: g.id, rev: g.rev ?? 0, round: s?.round, order: s && g.status === 'playing' ? turnOrder(s).map((p) => p.id) : undefined });
   for (const s of g.seats) for (const ws of sockets.get(s.userId) ?? []) if (ws.readyState === WebSocket.OPEN) ws.send(msg);
 }
 
@@ -2460,7 +2463,8 @@ wss.on('connection', (ws, req) => {
       delete seat.awaySince;
       if (wasAway) changed = true;
       const player = g.state?.players[i];
-      if (g.status === 'playing' && player?.alive && player.controlledBy === 'bot') {
+      // never a knocked-out ruler (alive=false) and never a seat given up for good (surrendered)
+      if (g.status === 'playing' && player?.alive && !player.surrendered && player.controlledBy === 'bot') {
         player.controlledBy = 'human';
         seat.missed = 0;
         delete g.orders[player.id];

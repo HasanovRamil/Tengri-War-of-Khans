@@ -1,7 +1,7 @@
-import type { GameState, Player } from './types';
+import type { GameState, Player, TurnPlan } from './types';
 
 /**
- * Turn order: drawn by lot once, then rotated among surviving players each round.
+ * Turn order: drawn by lot once, then played as a fair schedule (see TurnPlan below).
  * With N rulers (people and computer) the numbers 1…N are shuffled and each ruler gets one;
  * nobody shares a number, so there are no ties. Number 1 acts first.
  */
@@ -38,36 +38,89 @@ export function drawTurnOrder(ids: string[], pick: LotPick): { order: string[]; 
   return { order: [...ids].sort((x, y) => draw[x] - draw[y]), draw };
 }
 
-/** Older saves have no order: make one, once, from the players as they are listed */
-export function ensureTurnOrder(s: GameState): void {
-  if (!s.turnOrder) s.turnOrder = s.players.filter((p) => p.alive).map((p) => p.id);
+/**
+ * Fair turn order (docs/fair-turn-order.md). Each "epoch" (the rulers alive between two knock-outs) plays a
+ * fixed schedule of 2N rounds, made once and saved in the game: base order rotated by r, then that row
+ * reversed, for r = 0…N-1. Over the 2N rounds every ruler takes every place equally often (twice) and every
+ * ruler acts before every other exactly N times; after any number of rounds two rulers differ by at most one
+ * "who went first", and each ruler is last-then-first (two moves in a row) exactly once per cycle.
+ * The round's row is rows[(round - start) mod 2N]: it comes from the round number, so it cannot be advanced
+ * twice by the same round. Knocking a ruler out starts a new epoch for the others; nothing is random.
+ */
+/** The 2N-round mirror schedule for the given base order (2N rows; 1 row for a single ruler) */
+export function buildSchedule(base: string[]): string[][] {
+  const n = base.length;
+  if (n < 2) return [[...base]];
+  const rows: string[][] = [];
+  for (let r = 0; r < n; r++) {
+    const f = [...base.slice(r), ...base.slice(0, r)];
+    rows.push(f, [...f].reverse());
+  }
+  return rows;
 }
 
-/** Players who act this round: surviving draw order, rotated left by (round - 1) modulo survivor count. */
-export function turnOrder(s: GameState): Player[] {
+const sameList = (a: string[] | undefined, b: string[]) => !!a && a.length === b.length && a.every((x, i) => x === b[i]);
+const modulo = (a: number, n: number) => ((a % n) + n) % n;
+
+/** Survivors as listed in the lot order, then anyone alive the list misses (never skipped) */
+function listed(s: GameState): Player[] {
   const ids = s.turnOrder ?? s.players.map((p) => p.id);
   const out: Player[] = [];
   for (const id of ids) {
     const p = s.players.find((pp) => pp.id === id);
     if (p?.alive) out.push(p);
   }
-  // Anyone missing from the saved list is appended deterministically and never skipped.
   for (const p of s.players) if (p.alive && !ids.includes(p.id)) out.push(p);
-  if (out.length < 2) return out;
-  const offset = Math.max(0, Math.floor((s.round ?? 1) - 1)) % out.length;
-  return [...out.slice(offset), ...out.slice(0, offset)];
+  return out;
+}
+
+/**
+ * The saved plan if it still belongs to the stored lot order, otherwise the plan an older save (or a hand-edited
+ * order) gets: it starts this round from the order the old rotation gave this round, so nothing jumps.
+ */
+function planOf(s: GameState): TurnPlan {
+  const lot = s.turnOrder ?? s.players.map((p) => p.id);
+  const saved = s.turnPlan;
+  if (saved && sameList(saved.lot, lot) && saved.rows.length > 0) return saved;
+  const round = Math.max(1, Math.floor(s.round ?? 1));
+  const alive = listed(s).map((p) => p.id);
+  const offset = alive.length ? (round - 1) % alive.length : 0;
+  const base = [...alive.slice(offset), ...alive.slice(0, offset)];
+  return { lot: [...lot], start: round, epoch: 0, rows: buildSchedule(base) };
+}
+
+/** Ids in the order they act in the given round (the plan's row, survivors only, missing survivors last) */
+function orderIds(s: GameState, plan: TurnPlan, round: number): string[] {
+  const row = plan.rows[modulo(Math.floor(round) - Math.floor(plan.start), plan.rows.length)];
+  const alive = listed(s);
+  const out = row.filter((id) => alive.some((p) => p.id === id));
+  for (const p of alive) if (!out.includes(p.id)) out.push(p.id);
+  return out;
+}
+
+/** Older saves: make the lot order once (from the player list) and the schedule once (from this round on) */
+export function ensureTurnOrder(s: GameState): void {
+  if (!s.turnOrder) s.turnOrder = s.players.filter((p) => p.alive).map((p) => p.id);
+  const plan = planOf(s);
+  if (plan !== s.turnPlan) s.turnPlan = plan;
+}
+
+/** Players who act this round, read from the saved schedule (the round number picks the row). */
+export function turnOrder(s: GameState): Player[] {
+  const ids = orderIds(s, planOf(s), s.round ?? 1);
+  return ids.map((id) => s.players.find((p) => p.id === id)!);
 }
 
 /**
  * A knocked-out ruler leaves the order (called at the end of a round, before the round number grows).
- * The others keep following one another as before. The list is re-anchored so that the rotation goes on
- * from where it was: without it a shorter list would let one ruler start twice in a row, or skip another.
+ * The others start a new schedule (epoch) next round. Its base is the order they would have had next round,
+ * so the next starter does not change; the lot order and the drawn numbers stay as drawn.
  */
 export function dropFromOrder(s: GameState, id: string): void {
-  const ids = s.turnOrder;
-  if (!ids || !ids.includes(id)) return;
-  const at = s.round % ids.length; // next round's starter
-  const next = [...ids.slice(at), ...ids.slice(0, at)].filter((x) => x !== id);
-  const back = next.length ? (next.length - (s.round % next.length)) % next.length : 0;
-  s.turnOrder = [...next.slice(back), ...next.slice(0, back)];
+  if (!s.turnOrder || !s.turnOrder.includes(id)) return;
+  const round = Math.floor(s.round ?? 1);
+  const plan = planOf(s);
+  const next = orderIds(s, plan, round + 1).filter((x) => x !== id);
+  s.turnOrder = s.turnOrder.filter((x) => x !== id);
+  s.turnPlan = { lot: [...s.turnOrder], start: round + 1, epoch: plan.epoch + 1, rows: buildSchedule(next) };
 }

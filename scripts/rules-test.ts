@@ -9,7 +9,8 @@ import { armyCount, availableTechs, reachable, buildableHere, buildingYield, mou
 import { framesFor } from '../src/game/replay';
 import { viewFor, type FogMemory } from '../src/game/view';
 import { applyOrder, refloatShips, resolveRound, spawnUnit, type Frame } from '../src/game/turn';
-import { drawTurnOrder, dropFromOrder, isBot, seededPick, turnOrder } from '../src/game/order';
+import { buildSchedule, drawTurnOrder, dropFromOrder, ensureTurnOrder, isBot, seededPick, turnOrder } from '../src/game/order';
+import { doubleMoves, simulateEliminations, turnFairness } from './turn-order-lib';
 import { planAI } from '../src/game/ai';
 import type { City, CivId, GameEvent, GameState, Order } from '../src/game/types';
 import { planPreview } from '../src/game/preview';
@@ -716,7 +717,7 @@ const withBarracks = (s: GameState, city: City, level = 3) => {
   check(broken.length === 0, `every tech hangs under a parent in its people's tree ${broken.slice(0, 4).join(' ')}`);
 }
 
-// --- turn order: drawn by lot once, then rotated each round ---
+// --- turn order: drawn by lot once, then a fair saved schedule (docs/fair-turn-order.md) ---
 {
   // N rulers draw the numbers 1…N: every number once, number 1 first
   for (const n of [2, 4, 8, 10, 16]) {
@@ -740,20 +741,20 @@ const withBarracks = (s: GameState, city: City, level = 3) => {
   const drawn = start.map((id) => s.turnDraw?.[id]);
   check(drawn.join() === '1,2,3,4', `the order follows the numbers drawn (${drawn.join(' ')})`);
   check(newGame({ seed: 21, size: 16, players: (['ottoman', 'rome', 'china', 'persia'] as const).map((civId, k) => ({ civId, isAI: k > 0 })) }).turnOrder!.join() === start.join(), 'same seed, same order');
-  const rotated = Array.from({ length: 4 }, (_, k) => {
+  // The fair schedule is made once at the lot draw: round r plays rows[(r - 1) mod 2N]
+  const plan0 = s.turnPlan!;
+  check(!!plan0 && plan0.start === 1 && plan0.epoch === 0 && plan0.rows.length === 8 && plan0.rows[0].join() === start.join() && plan0.rows[1].join() === [...start].reverse().join(), 'new game saves the 2N-round schedule: drawn order, then reversed');
+  const byRound = Array.from({ length: 8 }, (_, k) => {
     const copy = JSON.parse(JSON.stringify(s)) as GameState;
     copy.round = k + 1;
     return turnOrder(copy).map((p) => p.id).join();
   });
-  const expectedRotations = Array.from({ length: 4 }, (_, k) => [...start.slice(k), ...start.slice(0, k)].join());
-  check(rotated.join('|') === expectedRotations.join('|'), 'the starting draw rotates left by one player every round');
-  const eliminatedOrderState = JSON.parse(JSON.stringify(s)) as GameState;
-  eliminatedOrderState.round = 3;
-  eliminatedOrderState.players.find((p) => p.id === start[0])!.alive = false;
-  const survivors = start.slice(1);
-  const survivorOffset = (eliminatedOrderState.round - 1) % survivors.length;
-  const expectedSurvivors = [...survivors.slice(survivorOffset), ...survivors.slice(0, survivorOffset)];
-  check(turnOrder(eliminatedOrderState).map((p) => p.id).join() === expectedSurvivors.join(), 'eliminated rulers are removed before the round rotation is calculated');
+  check(byRound.every((o, k) => o === plan0.rows[k].join()), 'each round acts in its saved row');
+  check(turnFairness(byRound.map((o) => o.split(','))).fair, 'one 4-ruler cycle: every place and every pair equal');
+  const deadInRow = JSON.parse(JSON.stringify(s)) as GameState;
+  deadInRow.round = 3;
+  deadInRow.players.find((p) => p.id === start[0])!.alive = false;
+  check(turnOrder(deadInRow).map((p) => p.id).join() === plan0.rows[2].filter((id) => id !== start[0]).join(), 'a ruler out of the game is never in the order');
   // Movement and combat now resolve one ruler at a time; phase 1 remains shared.
   const wave = (st: GameState) => Object.fromEntries(st.players.filter((p) => p.alive).map((p) => {
     const u = Object.values(st.units).find((x) => x.owner === p.id)!;
@@ -774,7 +775,7 @@ const withBarracks = (s: GameState, city: City, level = 3) => {
   g = round(g, wave(g));
   check(!g.lastEvents.some((e) => e.kind === 'phase'), 'remaining rulers still move without turn-order announcements');
 
-  // Whoever is knocked out, whenever: the next starter is the one who followed the last starter.
+  // Whoever is knocked out, whenever: the next round's order stays (minus that ruler) and a new schedule starts.
   {
     let bad = 0;
     for (let n = 2; n <= 9; n++) for (let r = 1; r <= 20; r++) for (let k = 0; k < n; k++) {
@@ -782,16 +783,21 @@ const withBarracks = (s: GameState, city: City, level = 3) => {
       const ids = Array.from({ length: n }, (_, i) => `q${i}`);
       copy.players = ids.map((id) => ({ ...copy.players[0], id, alive: true }));
       copy.turnOrder = [...ids];
+      delete copy.turnPlan;
+      copy.round = 1;
+      ensureTurnOrder(copy);
+      copy.round = r + 1;
+      const want = turnOrder(copy).map((p) => p.id).filter((id) => id !== ids[k]);
       copy.round = r;
-      const now = turnOrder(copy).map((p) => p.id);
       const gone = ids[k];
       copy.players.find((p) => p.id === gone)!.alive = false;
       dropFromOrder(copy, gone);
       copy.round = r + 1;
-      const want = [...now.slice(1), now[0]].filter((id) => id !== gone);
-      if (turnOrder(copy).map((p) => p.id).join() !== want.join()) bad++;
+      const got = turnOrder(copy).map((p) => p.id);
+      const plan = copy.turnPlan!;
+      if (got.join() !== want.join() || plan.start !== r + 1 || plan.epoch !== 1 || plan.rows.length !== (n - 1 < 2 ? 1 : 2 * (n - 1)) || plan.rows.some((row) => row.includes(gone))) bad++;
     }
-    check(bad === 0, `the rotation goes on from its place when a ruler is knocked out (${bad} wrong)`);
+    check(bad === 0, `a knock-out keeps the next round's order and starts a new schedule (${bad} wrong)`);
   }
 
   // An old save without an order gets one once; the fallback is the saved player-list order.
@@ -801,6 +807,50 @@ const withBarracks = (s: GameState, city: City, level = 3) => {
   const after = round(old, wave(old));
   check(after.turnOrder!.join() === old.players.map((p) => p.id).join(), 'old save: order made from the player list');
   check(!after.lastEvents.some((e) => e.kind === 'phase'), 'old save: no player-by-player movement phase');
+  check(!!after.turnPlan && after.turnPlan.rows[0].join() === old.players.filter((p) => p.alive).map((p) => p.id).join(), 'old save: schedule made once, from the order it would have had');
+  // An older save mid-game (order drawn, no schedule): this round keeps the old rotation's order, then the schedule goes on.
+  {
+    const mid = JSON.parse(JSON.stringify(s)) as GameState;
+    delete mid.turnPlan;
+    mid.round = 6;
+    const was = [...start.slice(5 % 4), ...start.slice(0, 5 % 4)];
+    check(turnOrder(mid).map((p) => p.id).join() === was.join(), 'old save mid-game: this round\'s order does not jump');
+    const next = round(mid, wave(mid));
+    check(next.turnPlan!.start === 6 && next.turnPlan!.rows[0].join() === was.join(), 'old save mid-game: the schedule starts from this round');
+    const back = JSON.parse(JSON.stringify(next)) as GameState;
+    check(turnOrder(back).map((p) => p.id).join() === turnOrder(next).map((p) => p.id).join(), 'save and load: the next round\'s order is the same');
+    const handed = JSON.parse(JSON.stringify(next)) as GameState;
+    handed.players.forEach((p) => { p.controlledBy = 'bot'; });
+    check(turnOrder(handed).map((p) => p.id).join() === turnOrder(next).map((p) => p.id).join(), 'handing seats to the computer does not change the order');
+  }
+
+  // Every size of game: one 2N cycle is fair (place, pair, points), never more than one "who went first" apart
+  // after any round, and everyone is last-then-first exactly once per cycle.
+  {
+    let bad = 0;
+    for (let n = 2; n <= 16; n++) {
+      const rows = buildSchedule(Array.from({ length: n }, (_, i) => `r${i}`));
+      if (rows.length !== 2 * n || !turnFairness(rows).fair) bad++;
+      for (let k = 1; k <= rows.length; k++) if (turnFairness(rows.slice(0, k)).pairGap > 1) { bad++; break; }
+      if (Object.values(doubleMoves(rows)).some((c) => c !== 1)) bad++;
+    }
+    check(bad === 0, `fair schedule for 2…16 rulers (${bad} wrong)`);
+  }
+
+  // 7 rulers down to 2, over 1200 rounds: nobody knocked out ever acts again, the next starter is kept,
+  // every finished cycle of every epoch is fair, and the same seed gives the same orders.
+  {
+    const kos = [20, 40, 41, 80, 140]; // 41: two knock-outs in a row
+    const sim = simulateEliminations(7, 123, 1200, kos);
+    const again = simulateEliminations(7, 123, 1200, kos);
+    const sizes = [...new Set(sim.fullCycles.map((c) => c.size))].join();
+    check(sim.wrongRulers === 0 && sim.brokenContinuity === 0, `7 -> 2: right rulers every round, next starter kept (${sim.wrongRulers}, ${sim.brokenContinuity})`);
+    check(sim.fullCycles.length > 0 && sim.fullCycles.every((c) => c.fairness.fair) && sizes === '7,6,4,3,2', `7 -> 2: every finished cycle is fair (sizes ${sizes})`);
+    check(sim.worstEpochPairGap <= 1, `7 -> 2: never more than one "who went first" apart inside an epoch (${sim.worstEpochPairGap})`);
+    check(JSON.stringify(sim.steps) === JSON.stringify(again.steps), '7 -> 2: same seed, same orders');
+    const gone = new Set(sim.steps.filter((t) => t.eliminated).map((t) => t.eliminated));
+    check(gone.size === 5 && Object.values(sim.stats).reduce((a, st) => a + st.lifeRounds, 0) === sim.steps.reduce((a, t) => a + t.order.length, 0), '7 -> 2: lifetime counts kept for the knocked out');
+  }
 
   // Phase-1 economy orders still resolve for everyone before any movement.
   const orderBase = fresh();

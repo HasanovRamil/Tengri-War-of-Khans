@@ -1,6 +1,6 @@
 class_name TurnOrder
 extends RefCounted
-## Port of src/game/order.ts: drawn once, then rotated among surviving players each round.
+## Port of src/game/order.ts: drawn once, then played as a fair saved schedule (see build_schedule).
 
 
 static func is_bot(p: Dictionary) -> bool:
@@ -42,16 +42,35 @@ static func draw_turn_order(ids: Array, pick: Callable) -> Dictionary:
 	return {"order": order, "draw": draw}
 
 
-static func ensure(s: Dictionary) -> void:
-	if s.get("turnOrder") == null:
-		var ids := []
-		for p in s.players:
-			if p.alive:
-				ids.append(p.id)
-		s.turnOrder = ids
+## Fair turn order (src/game/order.ts, docs/fair-turn-order.md): each epoch plays a saved 2N-round schedule,
+## base order rotated by r then reversed; round r plays rows[(r - start) mod 2N]. Nothing is random.
+static func build_schedule(base: Array) -> Array:
+	var n := base.size()
+	if n < 2:
+		return [base.duplicate()]
+	var rows := []
+	for r in n:
+		var f := []
+		for i in n:
+			f.append(base[(i + r) % n])
+		rows.append(f)
+		var b := f.duplicate()
+		b.reverse()
+		rows.append(b)
+	return rows
 
 
-static func turn_order(s: Dictionary) -> Array:
+static func _same_list(a: Variant, b: Array) -> bool:
+	if not (a is Array) or a.size() != b.size():
+		return false
+	for i in b.size():
+		if a[i] != b[i]:
+			return false
+	return true
+
+
+## Survivors as listed in the lot order, then anyone alive the list misses (never skipped)
+static func _listed(s: Dictionary) -> Array:
 	var ids: Array
 	if s.get("turnOrder") != null:
 		ids = s.turnOrder
@@ -65,29 +84,69 @@ static func turn_order(s: Dictionary) -> Array:
 	for p in s.players:
 		if p.alive and not ids.has(p.id):
 			out.append(p)
-	if out.size() < 2:
-		return out
-	var offset := maxi(0, int(s.get("round", 1)) - 1) % out.size()
-	var rotated: Array = []
-	for i in out.size():
-		rotated.append(out[(i + offset) % out.size()])
-	return rotated
+	return out
 
 
-## A knocked-out ruler leaves the order (end of a round, before the round number grows). The list is
-## re-anchored so the rotation goes on from where it was (src/game/order.ts → dropFromOrder).
+## The saved plan if it still belongs to the lot order, else the one an older save gets (from this round's old rotation)
+static func _plan_of(s: Dictionary) -> Dictionary:
+	var lot: Array
+	if s.get("turnOrder") != null:
+		lot = s.turnOrder
+	else:
+		lot = s.players.map(func(p): return p.id)
+	var saved = s.get("turnPlan")
+	if saved != null and _same_list(saved.get("lot"), lot) and saved.rows.size() > 0:
+		return saved
+	var rnd := maxi(1, int(s.get("round", 1)))
+	var alive: Array = _listed(s).map(func(p): return p.id)
+	var offset := (rnd - 1) % alive.size() if alive.size() > 0 else 0
+	var base := []
+	for i in alive.size():
+		base.append(alive[(i + offset) % alive.size()])
+	return {"lot": lot.duplicate(), "start": rnd, "epoch": 0, "rows": build_schedule(base)}
+
+
+static func _order_ids(s: Dictionary, plan: Dictionary, rnd: int) -> Array:
+	var rows: Array = plan.rows
+	var row: Array = rows[posmod(rnd - int(plan.start), rows.size())]
+	var alive_ids: Array = _listed(s).map(func(p): return p.id)
+	var out := []
+	for id in row:
+		if alive_ids.has(id):
+			out.append(id)
+	for id in alive_ids:
+		if not out.has(id):
+			out.append(id)
+	return out
+
+
+## Older saves: the lot order once (from the player list) and the schedule once (from this round on)
+static func ensure(s: Dictionary) -> void:
+	if s.get("turnOrder") == null:
+		var ids := []
+		for p in s.players:
+			if p.alive:
+				ids.append(p.id)
+		s.turnOrder = ids
+	var plan := _plan_of(s)
+	if not is_same(plan, s.get("turnPlan")):
+		s.turnPlan = plan
+
+
+## Players who act this round, read from the saved schedule
+static func turn_order(s: Dictionary) -> Array:
+	var ids := _order_ids(s, _plan_of(s), int(s.get("round", 1)))
+	return ids.map(func(id): return Rules.find_player(s, id))
+
+
+## A knocked-out ruler leaves the order (end of a round, before the round number grows). The others start a
+## new schedule next round from the order they would have had, so the next starter does not change.
 static func drop(s: Dictionary, id: String) -> void:
 	var ids = s.get("turnOrder")
 	if ids == null or not ids.has(id):
 		return
-	var n: int = ids.size()
-	var next: Array = []
-	for i in n:
-		var x = ids[(i + int(s.round)) % n]
-		if x != id:
-			next.append(x)
-	var m: int = next.size()
-	var out: Array = []
-	for i in m:
-		out.append(next[posmod(i - int(s.round), m)])
-	s.turnOrder = out
+	var rnd := int(s.get("round", 1))
+	var plan := _plan_of(s)
+	var next := _order_ids(s, plan, rnd + 1).filter(func(x): return x != id)
+	s.turnOrder = ids.filter(func(x): return x != id)
+	s.turnPlan = {"lot": s.turnOrder.duplicate(), "start": rnd + 1, "epoch": int(plan.epoch) + 1, "rows": build_schedule(next)}
