@@ -49,3 +49,11 @@
 - Onlayn oyun yaradanda tur vaxtı seçimləri: 1, 3, **5**, **7**, 10 dəqiqə, 24 saat, Limitsiz. Seçimlər iki sıraya düşür (telefon ölçülü ekran şəklində yoxlandı).
 - Server `turnSeconds`-u istənilən müsbət ədəd kimi qəbul edir, ona görə serverdə dəyişiklik yoxdur, deploy lazım deyil.
 - Fayllar: `godot/scripts/net.gd` (`TURN_TIMES`: 300 və 420 saniyə), `shared/i18n/{en,tr,ru}.json` (+ `godot/shared`).
+
+## Admin paneldən hesab silmək (Ramilin istəyi)
+- Ramil: "Admin panelə elə bir şey gətir ki, hesabları silə bilim, amma «Dəqiq silmək istəyirsən?» yazısı gəlsin". İstifadəçinin kartında "🗑 Hesabı sil" düyməsi var. Basanda ayrıca pəncərə açılır: "Dəqiq silmək istəyirsən?", hesabın adı, istifadəçi adı və e-poçtu, nə baş verəcəyi və "Bunu geri qaytarmaq olmaz". Fokus "Ləğv et"dədir, silmək üçün "Bəli, hesabı sil" basılmalıdır.
+- Server: `POST /api/admin/users/:id/delete`, yalnız admin. Bədəndə `confirm` hesabın öz id-si olmalıdır, yoxdursa heç nə silinmir. Admin hesabı silinmir (düymə də görünmür).
+- Silmə oyunçunun özünün "Hesabı sil" etdiyi eyni `deleteUser`-dir: hesab, giriş, alınmış və hədiyyə hökmdarlar gedir; lobbidən çıxır (host başqasına keçir, boş lobbi silinir); davam edən oyunda imperiyanı kompüter oynayır, yerində "Silinmiş oyunçu" yazılır; dost siyahıları və dəvətlər təmizlənir. Bitmiş oyunların nəticə cədvəli olduğu kimi qalır. E-poçt və istifadəçi adı yenidən qeydiyyat üçün boşalır.
+- `deleteUser` indi RAM-dan çıxmış (2 saat boş qalan) bitməmiş oyunları da diskdən tapır (`gamesOf`), gözləyən e-poçt kodlarını da silir.
+- Geri qaytarmaq olmur: `users.json` dərhal yenidən yazılır, serverdə ehtiyat nüsxə yoxdur.
+- Fayllar: `server/index.ts`, `server/admin.html`, yeni `server/admin-delete.ts` (`npm test`-ə əlavə olundu). Server dəyişikliyidir: birləşəndən sonra deploy lazımdır.

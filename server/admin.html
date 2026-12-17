@@ -59,6 +59,17 @@
   #modal { position:fixed; inset:0; background:rgba(0,0,0,.6); display:none; align-items:flex-start; justify-content:center; padding:5vh 12px; z-index:10; overflow:auto; }
   #modal .box { background:var(--panel); border:1px solid var(--line); border-radius:16px; padding:20px; width:100%; max-width:820px; }
   #modal .close { float:right; background:none; border:0; color:var(--dim); font-size:26px; cursor:pointer; line-height:1; }
+  #confirmBox { position:fixed; inset:0; background:rgba(0,0,0,.75); align-items:center; justify-content:center; padding:16px; z-index:30; }
+  #confirmBox[hidden] { display:none; }
+  #confirmBox:not([hidden]) { display:flex; }
+  #confirmBox .box { background:var(--panel); border:1px solid var(--bad); border-radius:16px; padding:22px; width:100%; max-width:460px; }
+  #confirmBox h2 { margin:0 0 12px; color:var(--bad); font-size:20px; }
+  #confirmBox .who { background:var(--bg); border:1px solid var(--line); border-radius:10px; padding:10px 12px; margin-bottom:12px; }
+  #confirmBox ul { margin:8px 0 14px; padding-left:20px; color:var(--dim); font-size:14px; }
+  #confirmBox .btns { display:flex; gap:10px; justify-content:flex-end; flex-wrap:wrap; }
+  #confirmBox .btns button { padding:10px 16px; font-size:14px; }
+  button.solid-bad { background:#c0392b; color:#fff; border-color:#c0392b; }
+  button.solid-bad:hover { border-color:#fff; }
   .swatch { display:inline-block; width:12px; height:12px; border-radius:3px; margin-right:6px; vertical-align:-1px; }
   .scroll { overflow-x:auto; }
   @media (max-width:640px) { main { padding:12px; } .hide-sm { display:none; } th, td { padding:9px 8px; } }
@@ -109,6 +120,17 @@
 </div>
 
 <div id="modal"><div class="box"><button class="close" id="mclose">×</button><div id="mbody"></div></div></div>
+<div id="confirmBox" hidden role="alertdialog" aria-modal="true" aria-labelledby="confirmTitle">
+  <div class="box">
+    <h2 id="confirmTitle">Dəqiq silmək istəyirsən?</h2>
+    <div id="confirmBody"></div>
+    <p class="err" id="confirmErr" style="text-align:left"></p>
+    <div class="btns">
+      <button class="act" id="confirmNo">Ləğv et</button>
+      <button class="act solid-bad" id="confirmYes">Bəli, hesabı sil</button>
+    </div>
+  </div>
+</div>
 <div id="createUserModal" class="modal" hidden>
   <div class="box">
     <button class="close" id="createUserClose">×</button>
@@ -322,6 +344,7 @@ async function openUser(id) {
     ${row.admin ? '' : `<p>
       <button class="act ${u.banned ? '' : 'danger'}" id="ban">${u.banned ? 'Bloku aç' : 'Blokla'}</button>
       <button class="act" id="kick">Bütün cihazlardan çıxart</button>
+      <button class="act danger" id="udel">🗑 Hesabı sil</button>
     </p>`}
     <h2>İstifadə</h2>
     <p>Girişlər (login): <b>${u.usage.logins || 0}</b> · Tətbiqi açıb: <b>${u.usage.sessions || 0}</b> · Tətbiqdə vaxt: <b>${dur(u.usage.seconds || 0)}</b><br>
@@ -363,6 +386,8 @@ async function openUser(id) {
   });
   $('gift').onclick = () => giftCall(false);
   $('ungift').onclick = () => giftCall(true);
+  const udel = $('udel');
+  if (udel) udel.onclick = () => askDeleteUser(u);
   const kick = $('kick');
   if (kick) kick.onclick = async () => {
     if (!confirm(u.name + ' bütün cihazlardan çıxarılsın? Yenidən daxil olmalı olacaq.')) return;
@@ -370,6 +395,40 @@ async function openUser(id) {
     alert('Çıxarıldı');
   };
 }
+
+// Deleting an account asks first, in its own box: the account is named, and nothing is sent until "Bəli, hesabı sil".
+function askDeleteUser(u) {
+  const running = u.games.filter((g) => g.status === 'playing').length;
+  const lobbies = u.games.filter((g) => g.status === 'lobby').length;
+  $('confirmBody').innerHTML = `
+    <div class="who"><b>${esc(u.name)}</b>${u.username ? ' <span class="dim">@' + esc(u.username) + '</span>' : ''}<br><span class="dim">${esc(u.email || '—')}</span></div>
+    <ul>
+      <li>Hesab, giriş məlumatları və alınmış/hədiyyə hökmdarlar silinəcək.</li>
+      ${running ? `<li>Davam edən ${running} oyunda imperiyası kompüterə veriləcək.</li>` : ''}
+      ${lobbies ? `<li>${lobbies} lobbidən çıxarılacaq.</li>` : ''}
+      <li>Dost siyahılarından və dəvətlərdən çıxarılacaq.</li>
+    </ul>
+    <b>Bunu geri qaytarmaq olmaz.</b>`;
+  $('confirmErr').textContent = '';
+  $('confirmYes').disabled = false;
+  $('confirmBox').hidden = false;
+  $('confirmNo').focus();
+  $('confirmYes').onclick = async () => {
+    $('confirmYes').disabled = true;
+    try {
+      await api(`/api/admin/users/${encodeURIComponent(u.id)}/delete`, { method: 'POST', body: { confirm: u.id } });
+      $('confirmBox').hidden = true;
+      closeModal();
+      alert(u.name + ' hesabı silindi.');
+    } catch (e) {
+      $('confirmErr').textContent = e.message || 'Silinmədi';
+      $('confirmYes').disabled = false;
+    }
+  };
+}
+$('confirmNo').onclick = () => { $('confirmBox').hidden = true; };
+$('confirmBox').onclick = (e) => { if (e.target === $('confirmBox')) $('confirmBox').hidden = true; };
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('confirmBox').hidden) $('confirmBox').hidden = true; });
 
 async function openGame(id) {
   const g = await api('/api/admin/games/' + encodeURIComponent(id));
