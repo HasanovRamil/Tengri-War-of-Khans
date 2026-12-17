@@ -129,6 +129,10 @@ func _run() -> void:
 	var code: String = str(_scene().g.code)
 	check(code.length() == 6, "invite code " + code)
 	await _shot("6_lobby_alone")
+	# a room nobody starts closes by itself after an hour: the room says how long is left
+	var left: int = Lobby.minutes_left(_scene().g)
+	check(_scene().g.get("closesIn") != null and left >= 59 and left <= 60, "waiting room: closes in %d min" % left)
+	check(_has_text(_scene(), I18n.t("Oyun başlamasa, {m} dəqiqə sonra bağlanacaq", {"m": left})), "waiting room shows the closing time")
 
 	# ---- A invites B from the waiting room; B sees the invitation and joins with its code
 	Friends.invite_game = _scene().game_id
@@ -283,6 +287,16 @@ func _scroll_end(n: Node) -> void:
 	for layer in Awards.find_children("*", "CanvasLayer", true, false):
 		layer.visible = false
 	await _frames(2)
+
+
+## a Label anywhere under the node whose text contains this
+func _has_text(n: Node, text: String) -> bool:
+	if n is Label and (n as Label).text.contains(text):
+		return true
+	for c in n.get_children():
+		if _has_text(c, text):
+			return true
+	return false
 
 
 func _frames(n: int) -> void:

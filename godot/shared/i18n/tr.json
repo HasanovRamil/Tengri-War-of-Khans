@@ -1200,7 +1200,11 @@
     "Təslim oldun. Xalqını kompüter idarə edir.": "Teslim oldun. Halkını bilgisayar yönetiyor.",
     "{name} təslim oldu — xalqını kompüter idarə edir": "{name} teslim oldu — halkını bilgisayar yönetiyor",
     "təslim olub": "teslim oldu",
-    "Təslim olmusan — idarəni geri almaq olmaz": "Teslim oldun — kontrolü geri alamazsın"
+    "Təslim olmusan — idarəni geri almaq olmaz": "Teslim oldun — kontrolü geri alamazsın",
+    "Oyun {m} dəqiqə ərzində başlamadığı üçün bağlandı": "Oyun {m} dakika içinde başlatılmadığı için kapatıldı",
+    "Onlayn oyunlara qayıt": "Çevrimiçi oyunlara dön",
+    "Oyun başlamasa, {m} dəqiqə sonra bağlanacaq": "Başlatılmazsa oyun {m} dakika sonra kapanacak",
+    "Oyunçular gözlənilir · {m} dəq sonra bağlanır": "Oyuncular bekleniyor · {m} dk sonra kapanır"
   },
   "data": {
     "civs": {
