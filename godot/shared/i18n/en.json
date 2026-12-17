@@ -465,6 +465,8 @@
     "Bu tur artıq bitib": "This round is already over",
     "Tapılmadı": "Not found",
     "Admini bloklamaq olmaz": "An admin can't be blocked",
+    "Admin hesabını silmək olmaz": "An admin account can't be deleted",
+    "Silmə təsdiqlənmədi": "Deletion was not confirmed",
     "Qeydiyyat lazımdır — hesabına daxil ol": "Please sign up — log in to your account",
     "Serverdə e-poçt qurulmayıb (SMTP_USER / SMTP_PASS)": "E-mail isn't set up on the server (SMTP_USER / SMTP_PASS)",
     "Kod artıq göndərilib, 1 dəqiqə sonra yenidən yoxla": "A code was already sent, try again in 1 minute",

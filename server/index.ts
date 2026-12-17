@@ -1073,9 +1073,14 @@ app.post('/api/me/email/verify', auth, (req, res) => {
 
 // ---------- account deletion (Google Play requires it in the app and on the web) ----------
 
-/** Forget a user: login data is erased; in running games their empire is handed to the computer */
+/**
+ * Forget a user: login data is erased; in running games their empire is handed to the computer.
+ * Every unfinished game they sit in counts, also the ones that left RAM (gamesOf loads them back from disk).
+ * Finished games keep their seat as it was (name and result), like a scoreboard.
+ */
 function deleteUser(u: User) {
-  for (const g of games.values()) {
+  for (const g of gamesOf(u.id)) {
+    if (g.status === 'over') continue;
     const i = g.seats.findIndex((st) => st.userId === u.id);
     if (i < 0) continue;
     if (g.status === 'lobby') {
@@ -1107,7 +1112,11 @@ function deleteUser(u: User) {
   }
   users.delete(u.id);
   byToken.delete(u.token);
-  if (u.email) byEmail.delete(u.email);
+  if (u.email) {
+    byEmail.delete(u.email);
+    // e-mail codes still waiting (sign-up, password reset, new address) no longer lead anywhere
+    for (const purpose of ['register', 'reset', 'email'] as const) codes.delete(codeKey(purpose, u.email));
+  }
   if (u.username) byUsername.delete(u.username.toLowerCase());
   for (const ws of sockets.get(u.id) ?? []) ws.close(4001, 'deleted');
   sockets.delete(u.id);
@@ -2295,7 +2304,9 @@ app.get('/api/admin/users/:id', adminAuth, (req, res) => {
   res.json({
     id: u.id,
     name: u.name,
+    username: u.username,
     email: u.email,
+    admin: isAdmin(u),
     createdAt: u.createdAt,
     lastSeen: u.lastSeen,
     online: online(u.id),
@@ -2362,6 +2373,18 @@ app.post('/api/admin/users/:id/refund', adminAuth, (req, res) => {
     saveUsers();
   }
   res.json({ ok: true, owned: u.owned ?? [] });
+});
+
+// delete an account for good. The panel first asks "Dəqiq silmək istəyirsən?" naming the account, and only then
+// sends the account's own id back as `confirm`: a request without it (a stray click, an old page) deletes nothing.
+app.post('/api/admin/users/:id/delete', adminAuth, (req, res) => {
+  const u = users.get(String(req.params.id));
+  if (!u) return bad(res, 'Tapılmadı', 404);
+  if (isAdmin(u)) return bad(res, 'Admin hesabını silmək olmaz');
+  if (String(req.body?.confirm ?? '') !== u.id) return bad(res, 'Silmə təsdiqlənmədi');
+  deleteUser(u);
+  console.log(`admin ${(req as AuthedRequest).user.id} deleted account ${u.id}`);
+  res.json({ ok: true });
 });
 
 app.post('/api/admin/users/:id/ban', adminAuth, (req, res) => {
