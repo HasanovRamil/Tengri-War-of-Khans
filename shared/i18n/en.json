@@ -1213,7 +1213,14 @@
     "Oyun {m} dəqiqə ərzində başlamadığı üçün bağlandı": "The game was closed because nobody started it within {m} minutes",
     "Onlayn oyunlara qayıt": "Back to online games",
     "Oyun başlamasa, {m} dəqiqə sonra bağlanacaq": "If nobody starts it, the game closes in {m} min",
-    "Oyunçular gözlənilir · {m} dəq sonra bağlanır": "Waiting for players · closes in {m} min"
+    "Oyunçular gözlənilir · {m} dəq sonra bağlanır": "Waiting for players · closes in {m} min",
+    "Meşəni qır": "Cut down the forest",
+    "Meşə qırılacaq, yer tarlaya çevriləcək.": "The forest will be cut down and the land will become a field.",
+    "Heyvanlar da gedəcək.": "The animals will go too.",
+    "Bəli, qır": "Yes, cut it down",
+    "{p}: meşə qırıldı": "{p}: forest cut down",
+    "Burada qırılacaq meşən yoxdur": "You have no forest to cut down here",
+    "Düşmən meşədədir — əvvəl onu qov": "An enemy is in the forest — drive it out first"
   },
   "data": {
     "civs": {

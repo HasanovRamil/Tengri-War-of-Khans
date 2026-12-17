@@ -736,6 +736,39 @@ static func road_repair_cost(t: Dictionary):
 	return {"wood": maxi(1, ceili((road_max_hp(t) - int(t.roadHp)) / 4.0))}
 
 
+# ---------- tearing down is never free ----------
+
+## Tearing down a building of ours: half of what it cost to build, rounded up (shared/buildings.json)
+static func demolish_cost(b: Dictionary) -> Dictionary:
+	Data.ensure()
+	var c: Dictionary = Data.buildings.cost.get(b.type, {})
+	var out := {}
+	for k in ["food", "wood", "stone", "gold"]:
+		if int(c.get(k, 0)) > 0:
+			out[k] = ceili(int(c[k]) / 2.0)
+	return out
+
+
+## Cutting down a forest of ours to open field
+static func clear_forest_cost() -> Dictionary:
+	Data.ensure()
+	var out := {}
+	for k in Data.buildings.clearForestCost:
+		out[k] = int(Data.buildings.clearForestCost[k])
+	return out
+
+
+## What lies under a building and stays when we tear it down: a gold seam, fish, pearls (meyvə, heyvan go)
+static func kept_on_demolish(r) -> bool:
+	Data.ensure()
+	return r != null and Data.buildings.keepOnDemolish.has(r)
+
+
+## A forest of ours with nothing built on it (not a city) can be cut down
+static func can_clear_forest(p: Dictionary, t: Dictionary) -> bool:
+	return t.get("owner") == p.id and t.terrain == "forest" and t.get("building") == null and t.get("cityId") == null
+
+
 ## Mending everything damaged on this tile (its building and its road / bridge) in one go
 static func tile_repair_cost(t: Dictionary):
 	var b = t.get("building")

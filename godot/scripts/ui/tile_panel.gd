@@ -697,7 +697,8 @@ static func _land(g, box: VBoxContainer, t: Dictionary) -> void:
 			elif lvl < Rules.max_level():
 				box.add_child(UiKit.label(_clear_upgrade_hint(b, lvl, why), 15, UiKit.GOLD))
 		if t.get("owner") == g.ME:
-			flow.add_child(_action_btn("trash", I18n.t("Dağıt"), {}, func(): g.ask_demolish(t), "danger"))
+			var dcost: Dictionary = Rules.demolish_cost(b)
+			flow.add_child(_action_btn("trash", I18n.t("Dağıt"), dcost, func(): g.ask_demolish(t), "danger", Rules.can_afford(me.resources, dcost), me.resources))
 	if t.get("road", false) and t.get("roadHp") != null:
 		var hp_par := {"a": int(t.roadHp), "b": Rules.road_max_hp(t)}
 		var road_line := I18n.t("Körpü zədələnib: {a}/{b}", hp_par) if Rules.is_bridge(t) else I18n.t("Yol zədələnib: {a}/{b}", hp_par)
@@ -713,6 +714,10 @@ static func _land(g, box: VBoxContainer, t: Dictionary) -> void:
 			continue
 		var cost: Dictionary = Rules.building_cost(me, kind)
 		flow.add_child(_action_btn(_building_icon_name(String(kind)), I18n.building_name(kind), cost, func(): g.order({"kind": "build", "x": t.x, "y": t.y, "building": kind}), "second", Rules.can_afford(me.resources, cost), me.resources))
+	# a forest of ours with nothing on it can be cut down to open field (it costs food)
+	if Rules.can_clear_forest(me, t):
+		var fcost := Rules.clear_forest_cost()
+		flow.add_child(_action_btn(_building_icon_name("lumber"), I18n.t("Meşəni qır"), fcost, func(): g.ask_clear_forest(t), "danger", Rules.can_afford(me.resources, fcost), me.resources))
 
 
 ## One short line: what the building gives at its level now and what the next level gives

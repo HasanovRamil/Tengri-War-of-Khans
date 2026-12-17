@@ -151,7 +151,7 @@ func event(e: Dictionary, s: Dictionary, volume := 1.0) -> void:
 				pass
 			else:
 				play("step", volume * 0.5, 0.08)
-		"build", "upgrade", "repair", "demolish":
+		"build", "upgrade", "repair", "demolish", "clearForest":
 			play("build", volume * 0.7)
 		"levelUp":
 			play("levelup", volume * 0.8)
