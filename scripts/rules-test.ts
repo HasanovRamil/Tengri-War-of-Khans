@@ -5,7 +5,7 @@ import { relation, setRelation } from '../src/game/diplomacy';
 import { CIVS } from '../src/game/civs';
 import { ALL_TECHS, lockedBy, techCost, techTreeFor } from '../src/game/techs';
 import { newGame } from '../src/game/mapgen';
-import { armyCount, availableTechs, reachable, buildableHere, buildingYield, mountainDefense, visibleTiles, previewCombat, navyCap, freePort, trainableUnits, upgradeCost, shipUpgradeInfo, raidTargets, unitCost, playerIncome, unitMaxHp, chargeBonus, intelTiles, mappedTiles, cannonBonus, unitStats, situationalAttack, caravanGold, CARAVAN_GOLD, citiesOf, isCoast, pearlGold, PEARL_GOLD, score, tileAt, unitAt, buildingCost, rebellionRounds, exchangeRate, raidDamage, roadDamage, roadMaxHp, isBridge, tileRepairCost, upgradeBlocker, upgradeBlockerInfo, unitBarracksLevel } from '../src/game/rules';
+import { armyCount, availableTechs, reachable, buildableHere, buildingYield, mountainDefense, visibleTiles, previewCombat, navyCap, freePort, trainableUnits, upgradeCost, shipUpgradeInfo, raidTargets, unitCost, playerIncome, unitMaxHp, chargeBonus, intelTiles, mappedTiles, cannonBonus, unitStats, situationalAttack, caravanGold, CARAVAN_GOLD, citiesOf, isCoast, pearlGold, PEARL_GOLD, score, tileAt, unitAt, buildingCost, rebellionRounds, exchangeRate, raidDamage, roadDamage, roadMaxHp, isBridge, tileRepairCost, demolishCost, canClearForest, upgradeBlocker, upgradeBlockerInfo, unitBarracksLevel } from '../src/game/rules';
 import { framesFor } from '../src/game/replay';
 import { viewFor, type FogMemory } from '../src/game/view';
 import { applyOrder, refloatShips, resolveRound, spawnUnit, type Frame } from '../src/game/turn';
@@ -1512,6 +1512,7 @@ const withBarracks = (s: GameState, city: City, level = 3) => {
   const cap = citiesOf(g, p.id)[0];
   const t = g.tiles.find((x) => x.owner === p.id && x.ownerCity === cap.id && !x.cityId)!;
   t.building = { type: 'farm', growIn: 0, worked: true, level: 2 };
+  p.resources.wood = Math.max(p.resources.wood, 5);
   const pop = cap.pop;
   const lvl = cap.level;
   const ev: GameEvent[] = [];
@@ -1526,6 +1527,68 @@ const withBarracks = (s: GameState, city: City, level = 3) => {
   const ev2: GameEvent[] = [];
   applyOrder(g, p, { kind: 'demolish', x: theirs.x, y: theirs.y }, ev2);
   check(!!theirs.building && ev2.some((x) => x.kind === 'fail'), 'demolish: a rival building cannot be torn down');
+}
+
+// --- tearing down is never free; a gold seam stays gold; a forest can be cut down directly ---
+{
+  const g = newGame({ seed: 21, size: 14, players: [{ civId: 'ottoman', isAI: false }, { civId: 'rome', isAI: true }] });
+  const p = g.players[0];
+  const mine = g.tiles.filter((x) => x.owner === p.id && !x.cityId);
+  check(JSON.stringify(demolishCost({ type: 'farm' })) === '{"wood":1}', 'demolish cost: a farm (2 wood) costs 1 wood to tear down');
+  check(JSON.stringify(demolishCost({ type: 'goldmine' })) === '{"wood":2,"stone":1}', 'demolish cost: a gold mine (3 wood, 2 stone) costs 2 wood + 1 stone');
+  check(JSON.stringify(demolishCost({ type: 'lumber' })) === '{"food":1}', 'demolish cost: a lumber camp (2 food) costs 1 food');
+  // a gold mine on a gold mountain: torn down, the mountain is still a gold mountain
+  const gm = mine[0];
+  gm.terrain = 'mountain';
+  gm.resource = 'gold';
+  gm.building = { type: 'goldmine', growIn: 0, worked: false, level: 1 };
+  p.resources = { food: 0, wood: 2, stone: 1, gold: 0 };
+  let ev: GameEvent[] = [];
+  applyOrder(g, p, { kind: 'demolish', x: gm.x, y: gm.y }, ev);
+  check(!gm.building && gm.resource === 'gold' && gm.terrain === 'mountain', 'demolish: a gold mine leaves its gold mountain gold');
+  check(p.resources.wood === 0 && p.resources.stone === 0, 'demolish: the gold mine took 2 wood + 1 stone');
+  // no money, no tearing down
+  const farm = mine[1];
+  farm.terrain = 'field';
+  farm.building = { type: 'farm', growIn: 0, worked: false, level: 1 };
+  ev = [];
+  applyOrder(g, p, { kind: 'demolish', x: farm.x, y: farm.y }, ev);
+  check(!!farm.building && ev.some((x) => x.kind === 'fail'), 'demolish: without the wood the farm stays');
+  // fruit under a gatherer is used up with it
+  const gat = mine[2];
+  gat.terrain = 'field';
+  gat.resource = 'fruit';
+  gat.building = { type: 'gatherer', growIn: 0, worked: false, level: 1 };
+  p.resources.wood = 1;
+  ev = [];
+  applyOrder(g, p, { kind: 'demolish', x: gat.x, y: gat.y }, ev);
+  check(!gat.building && gat.resource === undefined && p.resources.wood === 0, 'demolish: a gatherer takes its fruit with it and costs 1 wood');
+  // cutting down a forest of ours: open field, its game gone, costs 2 food
+  const f = mine[3];
+  delete f.building;
+  f.terrain = 'forest';
+  f.resource = 'animal';
+  p.resources.food = 1;
+  ev = [];
+  applyOrder(g, p, { kind: 'clearForest', x: f.x, y: f.y }, ev);
+  check(f.terrain === 'forest' && ev.some((x) => x.kind === 'fail'), 'clear forest: without 2 food the forest stays');
+  p.resources.food = 2;
+  ev = [];
+  applyOrder(g, p, { kind: 'clearForest', x: f.x, y: f.y }, ev);
+  check((f.terrain as string) === 'field' && f.resource === undefined && p.resources.food === 0, 'clear forest: open field, the animals are gone, 2 food spent');
+  check(ev.some((x) => x.kind === 'clearForest' && x.x === f.x && x.y === f.y), 'clear forest: an event says so');
+  // only a bare forest of ours
+  const f2 = mine[4];
+  f2.terrain = 'forest';
+  f2.building = { type: 'lumber', growIn: 0, worked: false, level: 1 };
+  check(!canClearForest(p, f2), 'clear forest: not with a lumber camp on it');
+  const theirs = g.tiles.find((x) => x.owner && x.owner !== p.id && !x.cityId)!;
+  theirs.terrain = 'forest';
+  delete theirs.building;
+  p.resources.food = 9;
+  ev = [];
+  applyOrder(g, p, { kind: 'clearForest', x: theirs.x, y: theirs.y }, ev);
+  check(theirs.terrain === 'forest' && ev.some((x) => x.kind === 'fail'), 'clear forest: not a rival forest');
 }
 
 

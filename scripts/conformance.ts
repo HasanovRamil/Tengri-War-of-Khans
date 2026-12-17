@@ -143,6 +143,13 @@ function personOrders(s: GameState, pid: string): Order[] {
     const theirs = s.tiles.find((t) => t.owner && t.owner !== pid && t.building);
     if (theirs) out.push({ kind: 'demolish', x: theirs.x, y: theirs.y });
   }
+  // now and then cut down a forest of ours, and try one that isn't ours
+  if (s.round % 6 === 3) {
+    const wood = s.tiles.find((t) => t.owner === pid && t.terrain === 'forest' && !t.building && !t.cityId);
+    if (wood) out.push({ kind: 'clearForest', x: wood.x, y: wood.y });
+    const notOurs = s.tiles.find((t) => t.terrain === 'forest' && t.owner !== pid);
+    if (notOurs) out.push({ kind: 'clearForest', x: notOurs.x, y: notOurs.y });
+  }
   out.push(...roadOrders(s, pid));
   out.push({ kind: 'move', unitId: 'nope', x: 0, y: 0 }, { kind: 'research', techId: 'gunpowder' }, { kind: 'respond', offerId: 'o0', accept: true });
   return out;

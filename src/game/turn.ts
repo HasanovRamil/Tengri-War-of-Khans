@@ -53,6 +53,10 @@ import {COMMANDER_LEVEL,
   roadHp,
   roadMaxHp,
   tileRepairCost,
+  demolishCost,
+  clearForestCost,
+  keptOnDemolish,
+  canClearForest,
   marketsOf,
   exchangeRate,
   raidTargets,
@@ -98,7 +102,7 @@ export interface Frame {
 }
 
 /** Events that change tiles (buildings, borders) — only then the replay copies the tiles again */
-const TILE_EVENTS = new Set<GameEvent['kind']>(['build', 'upgrade', 'capture', 'levelUp', 'assign', 'deal', 'eliminated', 'demolish']);
+const TILE_EVENTS = new Set<GameEvent['kind']>(['build', 'upgrade', 'capture', 'levelUp', 'assign', 'deal', 'eliminated', 'demolish', 'clearForest']);
 
 export function resolveRound(prev: GameState, orders: Record<string, Order[]>, frames?: Frame[]): GameState {
   const s = clone(prev);
@@ -1036,17 +1040,35 @@ function applyOrderInner(s: GameState, p: Player, o: Order, ev: GameEvent[]): vo
       const t = tileAt(s, o.x, o.y);
       const b = t?.building;
       if (!t || !b || t.owner !== p.id) return fail(ev, p, 'Burada sənin binan yoxdur');
+      // tearing down is never free: half of what it cost to build
+      const cost = demolishCost(b);
+      if (!canAfford(p.resources, cost)) return fail(ev, p, 'Resurs çatmır');
+      spendResources(p, cost);
       // like a burned building: the villager goes back to the free pool, and the city loses the
       // growth the building gave it (1 per level) but never a level — growth may go below zero
       delete t.building;
-      // the land is left bare: whatever lay under the building (meyvə, heyvan, filiz…) is gone too
-      delete t.resource;
+      // meyvə and heyvan are used up with the building; a gold seam, fish and pearls stay where they are
+      if (!keptOnDemolish(t.resource)) delete t.resource;
       const c = t.ownerCity ? s.cities[t.ownerCity] : undefined;
       if (c && c.owner === p.id) {
         const growthLost = b.level ?? 1;
         c.pop -= growthLost;
         ev.push({ kind: 'demolish', playerId: p.id, x: t.x, y: t.y, building: b.type, cityId: c.id, growthLost });
       } else ev.push({ kind: 'demolish', playerId: p.id, x: t.x, y: t.y, building: b.type });
+      return;
+    }
+    case 'clearForest': {
+      const t = tileAt(s, o.x, o.y);
+      if (!t || !canClearForest(p, t)) return fail(ev, p, 'Burada qırılacaq meşən yoxdur');
+      const occ = unitAt(s, t.x, t.y);
+      if (occ && occ.owner !== p.id && hostile(s, occ.owner, p.id)) return fail(ev, p, 'Düşmən meşədədir — əvvəl onu qov');
+      const cost = clearForestCost();
+      if (!canAfford(p.resources, cost)) return fail(ev, p, 'Resurs çatmır');
+      spendResources(p, cost);
+      // open field now: the game in it (heyvan) is gone with the trees; a road through it stays
+      t.terrain = 'field';
+      if (t.resource === 'animal') delete t.resource;
+      ev.push({ kind: 'clearForest', playerId: p.id, x: t.x, y: t.y });
       return;
     }
     case 'research': {

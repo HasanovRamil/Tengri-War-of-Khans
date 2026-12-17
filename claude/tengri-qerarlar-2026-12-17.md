@@ -31,6 +31,13 @@
 - Fayllar: `godot/scripts/ui/ui_kit.gd` (`open_settings`, `_card`, `_switch`, `_switch_row`, `_close_button`, `_ornament_rule`, `picture_button`-un `icon` parametri), `godot/scripts/ui/hit_button.gd`, `godot/scripts/game.gd` (`_open_menu`), yeni test `godot/tests/settings_shots.tscn` (CI-yə əlavə olundu).
 - Yalnız tətbiqdir: qaydalar, server, conformance dəyişmir, deploy lazım deyil. Real telefonda hələ yoxlanmayıb.
 
+## Söküntü pulsuz deyil, qızıl dağı qızıl qalır, meşə birbaşa qırılır (Ramilin istəyi)
+- Ramil: qızıl dağında mədəni dağıdanda dağ daş dağına dönürdü. Səbəb: `demolish` binanın altındakı resursu həmişə silirdi. İndi qızıl filizi, balıq və mirvari yerində qalır (`buildings.json` → `keepOnDemolish`); meyvə və heyvan isə əvvəlki kimi binayla gedir. Talanla yanan bina resursu onsuz da silmirdi.
+- Ramil: "dağıtmaq istədiyim hər şey məndən nəsə alsın". Binanı sökmək indi tikinti qiymətinin yarısıdır, yuxarı yuvarlaqlaşdırılır (məs. tarla 1 taxta, qızıl mədəni 2 taxta + 1 daş, odunçu 1 ət, qışla 2 taxta + 1 daş). Resurs çatmasa "Dağıt" düyməsi sönükdür. Şəhərin artımını aparması əvvəlki kimi qalır.
+- Ramil: meşəni odunçu tikmədən birbaşa qırmaq olsun. Yeni əmr `clearForest`: öz torpağında, üstündə bina olmayan meşə (şəhər yox) 2 ətə qırılır və tarla olur; meşədəki heyvan da gedir, yol qalır. Araşdırma lazım deyil. Düşmən meşədə dayanıbsa olmur. Müştəridə "Meşəni qır" düyməsi və təsdiq pəncərəsi var.
+- Kompüter (AI) nə sökür, nə meşə qırır: balans (`difficulty.ts`) dəyişmir.
+- Fayllar: `shared/buildings.json`, `src/game/{rules,turn,types,describe,replay}.ts`, `godot/engine/{rules,turn}.gd`, `godot/scripts/{game,sound}.gd`, `godot/scripts/ui/tile_panel.gd`, i18n, `scripts/rules-test.ts`, `scripts/conformance.ts`, yeni `godot/tests/demolish_shots.tscn`. Qayda dəyişikliyidir: birləşəndən sonra server deploy lazımdır.
+
 ## Oyundan təsadüfən çıxanda turun əmrləri itmir (Ramilin istəyi)
 - Ramil: "birinin əli dəydi, səhvən oyundan çıxdı; oyuna girəndə turun əvvəlində etdikləri sıfırlanır". İndi qayıdan oyunçu bu turda verdiyi əmrləri yerində görür, altda "Bu turun əmrləri bərpa olundu: {n}" yazılır.
 - Kompüterə qarşı və bir telefonda: əmrlər əvvəl 1,5 san gecikmə ilə yazılırdı, tətbiq bu vaxtda bağlananda (telefon arxa plana keçəndə, pəncərə bağlananda) son əmrlər itirdi. İndi tətbiq arxa plana keçəndə, fokusu itirəndə, bağlananda və oyun ekranı bağlananda gözləyən yazı dərhal edilir. "Geri" də yadda saxlanır (əvvəl geri alınan əmr qayıdırdı).

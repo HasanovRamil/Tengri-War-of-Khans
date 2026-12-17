@@ -1216,6 +1216,13 @@
     "Onlayn oyunlara qayıt": "Çevrimiçi oyunlara dön",
     "Oyun başlamasa, {m} dəqiqə sonra bağlanacaq": "Başlatılmazsa oyun {m} dakika sonra kapanacak",
     "Oyunçular gözlənilir · {m} dəq sonra bağlanır": "Oyuncular bekleniyor · {m} dk sonra kapanır",
+    "Meşəni qır": "Ormanı kes",
+    "Meşə qırılacaq, yer tarlaya çevriləcək.": "Orman kesilecek, yer tarlaya dönecek.",
+    "Heyvanlar da gedəcək.": "Hayvanlar da gidecek.",
+    "Bəli, qır": "Evet, kes",
+    "{p}: meşə qırıldı": "{p}: orman kesildi",
+    "Burada qırılacaq meşən yoxdur": "Burada kesilecek ormanın yok",
+    "Düşmən meşədədir — əvvəl onu qov": "Düşman ormanda — önce onu kov",
     "Bu turun əmrləri bərpa olundu: {n}": "Bu turun emirleri geri yüklendi: {n}"
   },
   "data": {

@@ -11,6 +11,7 @@ import type {
   ResourceKind,
   Resources,
   Tile,
+  TileResource,
   DiplomacyMode,
   Unit,
   UnitStats,
@@ -604,6 +605,31 @@ export function roadDamage(s: GameState, u: Unit, t: Tile): number {
 export function roadRepairCost(t: Tile): Partial<Resources> | undefined {
   if (t.roadHp === undefined) return undefined;
   return { wood: Math.max(1, Math.ceil((roadMaxHp(t) - t.roadHp) / 4)) };
+}
+
+// ---------- tearing down is never free ----------
+
+/** Tearing down a building of ours: half of what it cost to build, rounded up (shared/buildings.json) */
+export function demolishCost(b: { type: BuildingType }): Partial<Resources> {
+  const out: Partial<Resources> = {};
+  const c = BUILDING_COST[b.type] ?? {};
+  for (const k of ['food', 'wood', 'stone', 'gold'] as const) if (c[k]) out[k] = Math.ceil(c[k]! / 2);
+  return out;
+}
+
+/** Cutting down a forest of ours to open field */
+export function clearForestCost(): Partial<Resources> {
+  return { ...((buildings as any).clearForestCost as Partial<Resources>) };
+}
+
+/** What lies under a building and stays when we tear it down: a gold seam, fish, pearls (meyvə, heyvan go) */
+export function keptOnDemolish(r: TileResource | undefined): boolean {
+  return !!r && ((buildings as any).keepOnDemolish as string[]).includes(r);
+}
+
+/** A forest of ours with nothing built on it (not a city) can be cut down */
+export function canClearForest(p: Player, t: Tile): boolean {
+  return t.owner === p.id && t.terrain === 'forest' && !t.building && !t.cityId;
 }
 
 /** Mending everything damaged on this tile (its building and its road / bridge) in one go */

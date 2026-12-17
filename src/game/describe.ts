@@ -107,6 +107,8 @@ export function describeEvent(e: GameEvent, before: GameState, after: GameState)
       const c = e.cityId ? after.cities[e.cityId] ?? before.cities[e.cityId] : undefined;
       return c && e.growthLost ? `${head} · ${t('{city}: inkişaf −{n}', { city: c.name, n: e.growthLost })}` : head;
     }
+    case 'clearForest':
+      return `🪓 ${t('{p}: meşə qırıldı', { p })}`;
     case 'miss':
       return `💨 ${t('{p}: zərbə boş xanaya düşdü', { p })}`;
     case 'notice':

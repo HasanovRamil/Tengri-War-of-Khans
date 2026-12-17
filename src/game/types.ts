@@ -444,8 +444,10 @@ export type Order =
   | { kind: 'raid'; unitId: string; x: number; y: number; target: 'building' | 'villager' | 'road' }
   /** Mend whatever of ours is damaged on this tile (the building and the road / bridge) to full health */
   | { kind: 'repair'; x: number; y: number }
-  /** Tear down a building of ours: the city loses the growth it gave (1 per level) */
-  | { kind: 'demolish'; x: number; y: number };
+  /** Tear down a building of ours: the city loses the growth it gave (1 per level); costs half its build price */
+  | { kind: 'demolish'; x: number; y: number }
+  /** Cut down a forest of ours: the tile becomes open field (costs food) */
+  | { kind: 'clearForest'; x: number; y: number };
 
 export type GameEvent =
   | { kind: 'movementBoundary'; playerId: string; boundary: 'start' | 'end' }
@@ -511,6 +513,8 @@ export type GameEvent =
     }
   /** we tore down a building of ours: the city loses its growth (1 per level, never a level) */
   | { kind: 'demolish'; playerId: string; x: number; y: number; building: BuildingType; cityId?: string; growthLost?: number }
+  /** we cut down a forest of ours: it is open field now */
+  | { kind: 'clearForest'; playerId: string; x: number; y: number }
   /** text = Azerbaijani template ("{city}: …"); the app translates it and fills in params */
   | { kind: 'notice'; playerId: string; text: string; params?: Record<string, string | number> }
   | { kind: 'fail'; playerId: string; text: string; params?: Record<string, string | number>; unitId?: string };

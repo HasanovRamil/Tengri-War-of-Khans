@@ -33,6 +33,7 @@ function eventSpots(e: GameEvent, f: Frame, prev: Frame): [number, number][] {
     case "upgrade":
     case "assign":
     case "demolish":
+    case "clearForest":
       return [[e.x, e.y]];
     case "commander":
       return list(at(e.unitId));

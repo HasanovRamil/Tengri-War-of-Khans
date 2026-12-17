@@ -3,7 +3,7 @@ extends RefCounted
 ## Port of src/game/turn.ts: movement, combat and capture resolve per ruler in rotating order.
 ## Other phases retain their shared rules and replay events (lastEvents).
 
-const TILE_EVENTS := ["build", "upgrade", "capture", "levelUp", "assign", "deal", "eliminated", "demolish"]
+const TILE_EVENTS := ["build", "upgrade", "capture", "levelUp", "assign", "deal", "eliminated", "demolish", "clearForest"]
 
 
 static func clone(s: Dictionary) -> Dictionary:
@@ -1158,10 +1158,16 @@ static func _apply_inner(s: Dictionary, p: Dictionary, o: Dictionary, ev: Array)
 			var b = t.get("building") if t != null else null
 			if t == null or b == null or t.get("owner") != p.id:
 				return _fail(ev, p, "Burada sənin binan yoxdur")
+			# tearing down is never free: half of what it cost to build
+			var dcost := Rules.demolish_cost(b)
+			if not Rules.can_afford(p.resources, dcost):
+				return _fail(ev, p, "Resurs çatmır")
+			_spend_resources(p, dcost)
 			# like a burned building: the villager goes back to the pool; the city loses 1 growth per level
 			t.erase("building")
-			# the land is left bare: whatever lay under the building (meyvə, heyvan, filiz…) is gone too
-			t.erase("resource")
+			# meyvə and heyvan are used up with the building; a gold seam, fish and pearls stay where they are
+			if not Rules.kept_on_demolish(t.get("resource")):
+				t.erase("resource")
 			var c = s.cities.get(t.ownerCity) if t.get("ownerCity") != null else null
 			var e := {"kind": "demolish", "playerId": p.id, "x": t.x, "y": t.y, "building": b.type}
 			if c != null and c.owner == p.id:
@@ -1170,6 +1176,22 @@ static func _apply_inner(s: Dictionary, p: Dictionary, o: Dictionary, ev: Array)
 				e.cityId = c.id
 				e.growthLost = lost
 			ev.append(e)
+		"clearForest":
+			var t = Rules.tile_at(s, o.x, o.y)
+			if t == null or not Rules.can_clear_forest(p, t):
+				return _fail(ev, p, "Burada qırılacaq meşən yoxdur")
+			var occ = Rules.unit_at(s, t.x, t.y)
+			if occ != null and occ.owner != p.id and Diplomacy.hostile(s, occ.owner, p.id):
+				return _fail(ev, p, "Düşmən meşədədir — əvvəl onu qov")
+			var fcost := Rules.clear_forest_cost()
+			if not Rules.can_afford(p.resources, fcost):
+				return _fail(ev, p, "Resurs çatmır")
+			_spend_resources(p, fcost)
+			# open field now: the game in it (heyvan) is gone with the trees; a road through it stays
+			t.terrain = "field"
+			if t.get("resource") == "animal":
+				t.erase("resource")
+			ev.append({"kind": "clearForest", "playerId": p.id, "x": t.x, "y": t.y})
 		"research":
 			var mode = s.get("diplomacyMode", "")
 			var fork = Data.locked_by(p.techs, p.civId, o.techId, mode)

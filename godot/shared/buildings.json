@@ -270,6 +270,15 @@
       "siege"
     ]
   ],
+  "_demolish": "Söküntü pulsuz deyil: bina tikinti qiymətinin yarısına (yuxarı yuvarlaqlaşdırılır) sökülür; meşəni qırıb tarlaya çevirmək clearForestCost tutur. Sökülən binanın altındakı qızıl filizi, balıq və mirvari yerində qalır (keepOnDemolish), meyvə və heyvan isə yox olur.",
+  "clearForestCost": {
+    "food": 2
+  },
+  "keepOnDemolish": [
+    "gold",
+    "fish",
+    "pearl"
+  ],
   "roadHp": 5,
   "bridgeHp": 10,
   "_roadHp": "Yol və körpünün canı. Düşmən onları vurub dağıda bilir; hər tur +2 sağalır. Körpü taxtadır: tarla kimi yanır (zərbə 3 qat)."
