@@ -171,6 +171,30 @@ static func resolve_round(prev: Dictionary, orders: Dictionary, frames = null) -
 			continue
 		ev.append({"kind": "movementBoundary", "playerId": "", "boundary": "start"})
 		snap.call()
+		# Vur-qaç (Böyük Hun horse archers, Əfşar Zənburək): a shot ordered before the same unit's own move
+		# is fired first, from where the unit stands, as the plan showed it; then the unit rides off.
+		var early := {}
+		var plist: Array = orders.get(active_player.id, [])
+		for i in plist.size():
+			var o: Dictionary = plist[i]
+			if o.kind != "attack" or lapsed.call(o):
+				continue
+			var u = s.units.get(o.unitId)
+			if u == null or u.owner != active_player.id or u.get("moved", false) or not ((u.type == "horseArcher" and active_player.civId == "greatHuns") or u.type == "zamburak"):
+				continue
+			var rides_off := false
+			for j in range(i + 1, plist.size()):
+				if plist[j].kind == "move" and plist[j].get("unitId") == o.unitId:
+					rides_off = true
+					break
+			if not rides_off:
+				continue
+			early[i] = true
+			var before: int = ev.size()
+			_strike(s, active_player, o, {u.id: {"unit": u, "hp": u.hp}}, aim, ev, false)
+			Rules.update_explored(s, active_player.id)
+			if ev.size() > before and ev[ev.size() - 1].kind != "fail":
+				snap.call()
 		# Faza 2: this player's movement uses the state left by all earlier rulers.
 		# This player's movement and combat orders use the current board state.
 		var phase_occupancy := {}
@@ -209,7 +233,7 @@ static func resolve_round(prev: Dictionary, orders: Dictionary, frames = null) -
 			var list: Array = orders.get(p.id, [])
 			for i in list.size():
 				var o: Dictionary = list[i]
-				if not action_kinds.has(o.kind) or lapsed.call(o):
+				if not action_kinds.has(o.kind) or lapsed.call(o) or early.has(i):
 					continue
 				if o.kind == "move":
 					var u = s.units.get(o.unitId)
@@ -330,7 +354,8 @@ static func resolve_round(prev: Dictionary, orders: Dictionary, frames = null) -
 		var resolve_single := func(key: String, intent: Dictionary) -> void:
 			resolved_ids[intent.unit.id] = true
 			var occ = phase_occupancy.get(key)
-			var occupant = occ if occ != null and occ.id != intent.unit.id and still_on.call(occ, key) else null
+			var live = Rules.unit_at(s, int(intent.to[0]), int(intent.to[1]))
+			var occupant = occ if occ != null and occ.id != intent.unit.id and still_on.call(occ, key) else (live if live != null and live.id != intent.unit.id else null)
 			if occupant != null:
 				if not intent.has("ship") and Diplomacy.hostile(s, intent.p.id, occupant.owner):
 					# An enemy took the tile first (e.g. trained in its barracks): march up to it and strike.
@@ -380,98 +405,19 @@ static func resolve_round(prev: Dictionary, orders: Dictionary, frames = null) -
 		# not a safe cross-engine ordering contract for replay events.
 		for key in group_keys:
 			var group: Array = groups[key]
-			if group.size() > 1:
-				for x in group:
-					resolved_ids[x.unit.id] = true
-				# Stable unit ordering keeps failure events identical to TypeScript.
-				group.sort_custom(func(a, b): return str(a.unit.id) < str(b.unit.id))
-				var all_allied := true
-				for a in group:
-					for b in group:
-						if a.p.id != b.p.id and Diplomacy.hostile(s, a.p.id, b.p.id):
-							all_allied = false
-				if all_allied:
-					# Allied armies may stack on the same destination. Stable unit order
-					# mirrors src/game/turn.ts for deterministic cross-engine replays.
-					for intent in group:
-						if intent.has("ship"):
-							var cargo: Array = intent.ship.get("cargo", [])
-							for ci in range(cargo.size() - 1, -1, -1):
-								if cargo[ci].id == intent.unit.id:
-									cargo.remove_at(ci)
-							if cargo.is_empty():
-								intent.ship.erase("cargo")
-							intent.unit.x = intent.to[0]
-							intent.unit.y = intent.to[1]
-							intent.unit.startX = intent.unit.x
-							intent.unit.startY = intent.unit.y
-							intent.unit.moved = true
-							intent.unit.attacked = true
-							s.units[intent.unit.id] = intent.unit
-							ev.append({"kind": "disembark", "playerId": intent.p.id, "unitId": intent.unit.id, "shipId": intent.ship.id, "x": intent.unit.x, "y": intent.unit.y})
-						else:
-							_move_unit(s, intent.p, intent.unit, intent.to[0], intent.to[1], ev)
-					snap.call()
-					continue
-				var first: Dictionary = group[0]
-				var opponent = null
-				for candidate in group:
-					if Diplomacy.hostile(s, first.p.id, candidate.p.id):
-						opponent = candidate
-						break
-				if opponent == null:
-					for intent in group:
-						_fail_unit(ev, intent.p, "Bu xanaya hərəkət etmək mümkün deyil", intent.unit.id)
-					continue
-				var attacker: Dictionary = first.unit
-				var target: Dictionary = opponent.unit
-				for intent in [first, opponent]:
-					if intent.has("ship"):
-						var cargo: Array = intent.ship.get("cargo", [])
-						for i in range(cargo.size() - 1, -1, -1):
-							if cargo[i].id == intent.unit.id:
-								cargo.remove_at(i)
-						if cargo.is_empty():
-							intent.ship.erase("cargo")
-						intent.unit.x = intent.from[0]
-						intent.unit.y = intent.from[1]
-						s.units[intent.unit.id] = intent.unit
-				# Resolve combat on the contested tile, even if both units marched several tiles.
-				attacker.x = first.to[0]
-				attacker.y = first.to[1]
-				target.x = opponent.to[0]
-				target.y = opponent.to[1]
-				attacker.moved = true
-				target.moved = true
-				target.attacked = true
-				_do_attack(s, first.p, attacker, target, ev, false)
-				var attacker_alive: bool = s.units.has(attacker.id)
-				var target_alive: bool = s.units.has(target.id)
-				# If both survive, neither wins the contested tile: both return to their origins.
-				if attacker_alive and target_alive:
-					attacker.x = first.from[0]
-					attacker.y = first.from[1]
-					target.x = opponent.from[0]
-					target.y = opponent.from[1]
-					for intent in [first, opponent]:
-						if intent.has("ship") and s.units.has(intent.unit.id):
-							s.units.erase(intent.unit.id)
-							intent.unit.x = intent.ship.x
-							intent.unit.y = intent.ship.y
-							if not intent.ship.has("cargo"):
-								intent.ship.cargo = []
-							intent.ship.cargo.append(intent.unit)
+			# One tile holds one unit. Only this ruler moves now, so several moves to one tile are all theirs
+			# (the plan let the later one through after an earlier move fell short): the first in the
+			# player's own order goes, the others wait for the second try, which finds the tile taken.
+			var by_order: Array = group.duplicate()
+			by_order.sort_custom(func(a, b): return int(a.i) < int(b.i))
+			for k in range(1, by_order.size()):
+				var extra: Dictionary = by_order[k]
+				resolved_ids[extra.unit.id] = true
+				if extra.has("ship"):
+					pend.call(extra.p, extra.o, extra.i, "Sahildəki xana doludur", "")
 				else:
-					for intent in [first, opponent]:
-						if intent.has("ship") and s.units.has(intent.unit.id):
-							ev.append({"kind": "disembark", "playerId": intent.p.id, "unitId": intent.unit.id, "shipId": intent.ship.id, "x": intent.to[0], "y": intent.to[1]})
-				for extra in group:
-					if extra != first and extra != opponent:
-						_fail_unit(ev, extra.p, "Bu xanada artıq döyüş baş verib", extra.unit.id)
-				snap.call()
-				continue
-	
-			var intent: Dictionary = group[0]
+					pend.call(extra.p, extra.o, extra.i, "Xana başqa vahid tərəfindən tutulub", extra.unit.id)
+			var intent: Dictionary = by_order[0]
 			var occ = phase_occupancy.get(key)
 			if occ != null and occ.id != intent.unit.id and intent_of.has(occ.id) and not resolved_ids.has(occ.id):
 				waiting.append({"key": key, "intent": intent})
@@ -730,12 +676,12 @@ static func refloat_ships(s: Dictionary) -> void:
 		if not Rules.is_naval(u.type):
 			continue
 		var here = Rules.tile_at(s, u.x, u.y)
-		if here != null and not Rules.is_land(here):
+		if here != null and not Rules.is_land(here) and not here.get("road", false):
 			continue
 		var best = null
 		var bd := INF
 		for t in s.tiles:
-			if Rules.is_land(t) or Rules.unit_at(s, t.x, t.y) != null:
+			if Rules.is_land(t) or t.get("road", false) or Rules.unit_at(s, t.x, t.y) != null:
 				continue
 			var d := Rules.idist(u.x, u.y, t.x, t.y)
 			if d < bd:
@@ -1478,7 +1424,7 @@ static func _reachable_or_adjacent(s: Dictionary, u: Dictionary, x: int, y: int)
 	var naval: bool = Rules.unit_stats(s, u).get("naval", false)
 	var ok: bool
 	if naval:
-		ok = t.terrain == "water" or t.terrain == "ocean"
+		ok = (t.terrain == "water" or t.terrain == "ocean") and not t.get("road", false)
 	else:
 		ok = (t.terrain != "water" and t.terrain != "ocean") or (t.terrain == "water" and t.get("road", false))
 	if ok and not naval and t.terrain == "mountain" and not t.get("cityId") and not Rules.can_climb(s, u, t):

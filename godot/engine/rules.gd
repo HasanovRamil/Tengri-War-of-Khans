@@ -764,9 +764,11 @@ static func buildable_here(s: Dictionary, p: Dictionary, t: Dictionary) -> Array
 	if is_land(t) and not road and t.terrain != "mountain" and unlocked.has("road"):
 		out.append("road")
 	# Körpü: a road over one tile of shallow water with land on both opposite sides (straight or diagonal)
-	if t.terrain == "water" and not road and t.get("building") == null and unlocked.has("road") and Data.has_tech(p.techs, p.civId, "bridge") and bridge_span(s, t) != Vector2i.ZERO:
+	# (not over a ship standing there: it would be left on the bridge)
+	if t.terrain == "water" and not road and t.get("building") == null and unlocked.has("road") and Data.has_tech(p.techs, p.civId, "bridge") and bridge_span(s, t) != Vector2i.ZERO and unit_at(s, t.x, t.y) == null:
 		out.append("road")
-	if t.get("building") != null:
+	# a bridge carries only its road: no port or fishery on it
+	if t.get("building") != null or (not is_land(t) and road):
 		return out
 	var res = t.get("resource")
 	if t.terrain == "field" and res == "fruit":
@@ -927,8 +929,9 @@ static func doctrine_move(s: Dictionary, u: Dictionary, st: Dictionary) -> int:
 static func can_enter(s: Dictionary, u: Dictionary, t: Dictionary, st = null) -> bool:
 	if st == null:
 		st = unit_stats(s, u)
+	# nor on a bridge (Körpü): a ship would stand in the way of the soldiers crossing it
 	if st.get("naval", false):
-		return not is_land(t)
+		return not is_land(t) and not t.get("road", false)
 	if t.terrain == "mountain" and not t.get("cityId"):
 		return can_climb(s, u, t)
 	return is_land(t) or (t.terrain == "water" and t.get("road", false))

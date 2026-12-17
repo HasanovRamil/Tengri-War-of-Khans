@@ -12,10 +12,12 @@ import path from 'node:path';
 
 import { planAI } from '../src/game/ai';
 import { applySummary, evaluate, gameSummary, newTracker, trackRound, type Tracker } from '../src/game/achievements';
-import { relation } from '../src/game/diplomacy';
+import { hostile, relation } from '../src/game/diplomacy';
 import { CIV_LIST } from '../src/game/civs';
 import { newGame, type NewGameOptions } from '../src/game/mapgen';
-import { resolveRound } from '../src/game/turn';
+import { clone, resolveRound } from '../src/game/turn';
+import { planOneMore } from '../src/game/preview';
+import { dist, reachable, unitAt } from '../src/game/rules';
 import type { CivId, Difficulty, GameState, MapType, Order } from '../src/game/types';
 
 export function canon(v: unknown): string {
@@ -42,8 +44,8 @@ const ids = CIV_LIST.map((c) => c.id as CivId);
 const MODE = (g: number): Partial<NewGameOptions> => (g % 3 === 1 ? { diplomacyMode: 'alliance' } : g % 3 === 2 ? { diplomacyMode: 'noAlliance' } : {});
 
 /** The fixed games: every map type, difficulty and (over the set) every state */
-function games(): { opts: NewGameOptions; rounds: number }[] {
-  const out: { opts: NewGameOptions; rounds: number }[] = [];
+function games(): { opts: NewGameOptions; rounds: number; messy?: boolean }[] {
+  const out: { opts: NewGameOptions; rounds: number; messy?: boolean }[] = [];
   for (let g = 0; g < 14; g++) {
     const n = 3 + (g % 6);
     const players = Array.from({ length: n }, (_, i) => ({ civId: ids[(g * 4 + i) % ids.length], isAI: true, ruler: (g + i) % 3 }));
@@ -56,6 +58,45 @@ function games(): { opts: NewGameOptions; rounds: number }[] {
   for (let g = 0; g < 4; g++) {
     const players = Array.from({ length: 5 + g * 2 }, (_, i) => ({ civId: ids[(g * 13 + i * 3) % ids.length], isAI: i !== 0, ruler: (g + i) % 3 }));
     out.push({ opts: { seed: 9100 + g * 17, size: 20 + (g % 2) * 6, mapType: TYPES[(g * 2 + 1) % TYPES.length], difficulty: DIFFS[(g + 1) % DIFFS.length], players, ...MODE(g) }, rounds: 70 });
+  }
+  // games where every seat taps soldiers about at random (each order checked on the plan, as the app does),
+  // also sending two of them to one tile: the paths the computer's own plans never take
+  const MESSY: CivId[][] = [['greatHuns', 'seljuk', 'saka', 'mughal'], ['afshar', 'macedon', 'russia', 'mongols'], ['france', 'prussia', 'akkoyunlu', 'uyghur']];
+  for (let g = 0; g < 3; g++) {
+    const players = MESSY[g].map((civId, i) => ({ civId, isAI: false, ruler: (g + i) % 3 }));
+    out.push({ opts: { seed: 9600 + g * 23, size: 14 + g * 2, mapType: TYPES[(g * 3) % TYPES.length], difficulty: DIFFS[g % DIFFS.length], players, ...MODE(g) }, rounds: 45, messy: true });
+  }
+  return out;
+}
+
+/** Soldiers' orders a person might tap in: random, but each one accepted by the plan first */
+const UNIT_ORDERS = new Set(['move', 'attack', 'capture', 'embark', 'disembark', 'raid']);
+function messyOrders(s: GameState, pid: string): Order[] {
+  let n = s.round * 7919 + Number(pid.slice(1)) * 104729 + s.seed;
+  const rnd = () => { n = (n * 1103515245 + 12345) % 2147483648; return n / 2147483648; };
+  const list = planAI(s, pid).filter((o) => !UNIT_ORDERS.has(o.kind) || rnd() < 0.3);
+  let plan = clone(s);
+  for (const o of list) plan = planOneMore(plan, pid, o).state;
+  const out = [...list];
+  const tryOrder = (o: Order) => { const r = planOneMore(plan, pid, o); if (!r.fail) { plan = r.state; out.push(o); } };
+  const mine = Object.values(s.units).filter((u) => u.owner === pid).map((u) => u.id).sort();
+  const targets: [number, number][] = [];
+  for (const id of mine) {
+    const u = plan.units[id];
+    if (!u) continue;
+    const r = rnd();
+    const foe = Object.values(plan.units).filter((v) => v.owner !== pid && hostile(plan, pid, v.owner) && dist(u.x, u.y, v.x, v.y) <= 3).sort((a, b) => (a.id < b.id ? -1 : 1))[0];
+    if (r < 0.3 && foe) tryOrder({ kind: 'attack', unitId: id, targetId: foe.id, x: foe.x, y: foe.y });
+    else if (r < 0.4) tryOrder({ kind: 'capture', unitId: id });
+    const v = plan.units[id];
+    if (!v || rnd() < 0.2) continue;
+    const free = [...reachable(plan, v).keys()].filter((k) => { const [x, y] = k.split(',').map(Number); return !unitAt(plan, x, y); }).sort();
+    if (!free.length) continue;
+    const [x, y] = rnd() < 0.25 && targets.length ? targets[Math.floor(rnd() * targets.length)] : free[Math.floor(rnd() * free.length)].split(',').map(Number);
+    targets.push([x, y]);
+    // a second move to a tile another unit already heads for goes in as is: the plan may let it through
+    if (plan.units[id] && !free.includes(`${x},${y}`)) out.push({ kind: 'move', unitId: id, x, y });
+    else tryOrder({ kind: 'move', unitId: id, x, y });
   }
   return out;
 }
@@ -84,7 +125,7 @@ function personOrders(s: GameState, pid: string): Order[] {
   return out;
 }
 
-function play(opts: NewGameOptions, rounds: number, upTo?: number) {
+function play(opts: NewGameOptions, rounds: number, upTo?: number, messy = false) {
   let s: GameState = newGame(opts);
   const log: { orders: Record<string, Order[]>; hash: string }[] = [];
   const tr: Tracker = newTracker();
@@ -92,7 +133,7 @@ function play(opts: NewGameOptions, rounds: number, upTo?: number) {
   const start = hash(s);
   for (let r = 0; r < rounds && !s.over; r++) {
     const orders: Record<string, Order[]> = {};
-    for (const p of s.players) if (p.alive) orders[p.id] = p.isAI ? planAI(s, p.id) : personOrders(s, p.id);
+    for (const p of s.players) if (p.alive) orders[p.id] = messy ? messyOrders(s, p.id) : p.isAI ? planAI(s, p.id) : personOrders(s, p.id);
     // Exercise reciprocal declarations in the cross-engine fixture, not only one-sided war.
     if (s.round % 13 === 0) {
       const pair = s.players.filter((p) => p.alive).slice(0, 2);
@@ -124,11 +165,11 @@ export function achievementCheck(s: GameState, tr: Tracker): string {
 
 if (process.argv[2] === 'dump') {
   const g = games()[Number(process.argv[3])];
-  const { s } = play(g.opts, g.rounds, Number(process.argv[4]));
+  const { s } = play(g.opts, g.rounds, Number(process.argv[4]), g.messy);
   console.log(canon(s));
 } else {
-  const out = games().map(({ opts, rounds }) => {
-    const { s, log, start, tr } = play(opts, rounds);
+  const out = games().map(({ opts, rounds, messy }) => {
+    const { s, log, start, tr } = play(opts, rounds, undefined, messy);
     return { opts, start, rounds: log, ach: crypto.createHash('sha256').update(achievementCheck(s, tr)).digest('hex').slice(0, 16) };
   });
   const file = path.join(__dirname, '..', 'godot', 'tests', 'conformance', 'games.json');

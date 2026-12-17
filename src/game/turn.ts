@@ -213,6 +213,24 @@ export function resolveRound(prev: GameState, orders: Record<string, Order[]>, f
     if (!activePlayer.alive) continue;
     ev.push({ kind: 'movementBoundary', playerId: '', boundary: 'start' });
     snap();
+    // Vur-qaç (Böyük Hun horse archers, Əfşar Zənburək): a shot ordered before the same unit's own move
+    // is fired first, from where the unit stands, as the plan showed it; then the unit rides off.
+    const early = new Set<number>();
+    {
+      const list = orders[activePlayer.id] ?? [];
+      for (let i = 0; i < list.length; i++) {
+        const o = list[i];
+        if (o.kind !== 'attack' || lapsed(o)) continue;
+        const u = s.units[o.unitId];
+        if (!u || u.owner !== activePlayer.id || u.moved || !((u.type === 'horseArcher' && activePlayer.civId === 'greatHuns') || u.type === 'zamburak')) continue;
+        if (!list.slice(i + 1).some((e) => e.kind === 'move' && e.unitId === o.unitId)) continue;
+        early.add(i);
+        const before = ev.length;
+        strike(s, activePlayer, o, new Map([[u.id, { unit: u, hp: u.hp }]]), aim, ev, false);
+        updateExplored(s, activePlayer.id);
+        if (ev.length > before && ev[ev.length - 1].kind !== 'fail') snap();
+      }
+    }
     // Faza 2: this player's movement uses the state left by all earlier rulers.
     type MoveIntent = { p: Player; o: Order; i: number; unit: Unit; from: [number, number]; to: [number, number]; ship?: Unit; cargoIndex?: number };
     const phaseOccupancy = new Map<string, Unit>();
@@ -246,7 +264,7 @@ export function resolveRound(prev: GameState, orders: Record<string, Order[]>, f
       const list = orders[p.id] ?? [];
       for (let i = 0; i < list.length; i++) {
         const o = list[i];
-        if (!ACTION_KINDS.has(o.kind) || lapsed(o)) continue;
+        if (!ACTION_KINDS.has(o.kind) || lapsed(o) || early.has(i)) continue;
         if (o.kind === 'move') {
           const u = s.units[o.unitId];
           if (!u || u.owner !== p.id || u.fresh || u.moved) { fail(ev, p, 'Vahid hərəkət edə bilmir'); continue; }
@@ -339,7 +357,8 @@ export function resolveRound(prev: GameState, orders: Record<string, Order[]>, f
     const resolveSingle = (key: string, intent: MoveIntent) => {
       resolvedIds.add(intent.unit.id);
       const occ = phaseOccupancy.get(key);
-      const occupant = occ && occ.id !== intent.unit.id && stillOn(occ, key) ? occ : undefined;
+      const live = unitAt(s, intent.to[0], intent.to[1]);
+      const occupant = occ && occ.id !== intent.unit.id && stillOn(occ, key) ? occ : live && live.id !== intent.unit.id ? live : undefined;
       if (occupant) {
         if (!intent.ship && hostile(s, intent.p.id, occupant.owner)) {
           // An enemy took the tile first (e.g. trained in its barracks): march up to it and strike.
@@ -371,68 +390,15 @@ export function resolveRound(prev: GameState, orders: Record<string, Order[]>, f
     };
   
     for (const [key, group] of groups) {
-      if (group.length > 1) {
-        for (const x of group) resolvedIds.add(x.unit.id);
-        // Keep event ordering identical across TypeScript and Godot, even when every contender fails.
-        const orderedGroup = [...group].sort((a, b) => a.unit.id < b.unit.id ? -1 : a.unit.id > b.unit.id ? 1 : 0);
-        const owners = [...new Set(orderedGroup.map(x => x.p.id))];
-        const allAllied = owners.every(id => owners.every(other => id === other || !hostile(s, id, other)));
-        if (allAllied) {
-          // Allied armies may stack on the same destination. Keep a stable order so
-          // TypeScript and Godot emit the same movement/replay sequence.
-          for (const x of orderedGroup) {
-            if (x.ship) {
-              removeCargo(x);
-              x.unit.x = x.to[0]; x.unit.y = x.to[1];
-              x.unit.startX = x.unit.x; x.unit.startY = x.unit.y;
-              x.unit.moved = true; x.unit.attacked = true;
-              ev.push({ kind: 'disembark', playerId: x.p.id, unitId: x.unit.id, shipId: x.ship.id, x: x.unit.x, y: x.unit.y });
-            } else moveUnit(s, x.p, x.unit, x.to[0], x.to[1], ev);
-          }
-          snap();
-          continue;
-        }
-        // Düşmənlər eyni boş xanaya gəlirsə, heç bir oyunçuya növbə üstünlüyü verilmir.
-        const first = orderedGroup[0];
-        const opponent = orderedGroup.find(x => hostile(s, first.p.id, x.p.id));
-        if (!opponent) {
-          for (const x of orderedGroup) failUnit(ev, x.p, 'Bu xanaya hərəkət etmək mümkün deyil', x.unit.id);
-          continue;
-        }
-        const defender = opponent;
-        removeCargo(first);
-        removeCargo(defender);
-        const attacker = first.unit;
-        const target = defender.unit;
-        // Resolve the clash on the contested tile, even when both units marched more than one tile.
-        attacker.x = first.to[0]; attacker.y = first.to[1];
-        target.x = defender.to[0]; target.y = defender.to[1];
-        attacker.moved = true; target.moved = true; target.attacked = true;
-        doAttack(s, first.p, attacker, target, ev, false);
-        const attackerAlive = !!s.units[attacker.id];
-        const targetAlive = !!s.units[target.id];
-        const returnToShip = (intent: MoveIntent) => {
-          if (!intent.ship || !s.units[intent.unit.id]) return;
-          delete s.units[intent.unit.id];
-          intent.unit.x = intent.ship.x; intent.unit.y = intent.ship.y;
-          (intent.ship.cargo ??= []).push(intent.unit);
-        };
-        // If both survive, neither wins the contested tile: both return to their origins.
-        if (attackerAlive && targetAlive) {
-          attacker.x = first.from[0]; attacker.y = first.from[1];
-          target.x = defender.from[0]; target.y = defender.from[1];
-          returnToShip(first); returnToShip(defender);
-        }
-        if (first.ship && attackerAlive && !targetAlive)
-          ev.push({ kind: 'disembark', playerId: first.p.id, unitId: attacker.id, shipId: first.ship.id, x: first.to[0], y: first.to[1] });
-        if (defender.ship && targetAlive && !(attackerAlive && targetAlive))
-          ev.push({ kind: 'disembark', playerId: defender.p.id, unitId: target.id, shipId: defender.ship.id, x: defender.to[0], y: defender.to[1] });
-        for (const extra of orderedGroup) if (extra !== first && extra !== defender) failUnit(ev, extra.p, 'Bu xanada artıq döyüş baş verib', extra.unit.id);
-        snap();
-        continue;
+      // One tile holds one unit. Only this ruler moves now, so several moves to one tile are all theirs
+      // (the plan let the later one through after an earlier move fell short): the first in the
+      // player's own order goes, the others wait for the second try, which finds the tile taken.
+      const byOrder = [...group].sort((a, b) => a.i - b.i);
+      for (const extra of byOrder.slice(1)) {
+        resolvedIds.add(extra.unit.id);
+        pend(extra.p, extra.o, extra.i, extra.ship ? 'Sahildəki xana doludur' : 'Xana başqa vahid tərəfindən tutulub', extra.ship ? undefined : extra.unit.id);
       }
-  
-      const intent = group[0];
+      const intent = byOrder[0];
       const occ = phaseOccupancy.get(key);
       if (occ && occ.id !== intent.unit.id && intentOf.has(occ.id) && !resolvedIds.has(occ.id)) {
         waiting.push({ key, intent });
@@ -654,18 +620,18 @@ function recordRoundStats(before: GameState, after: GameState, events: GameEvent
 }
 
 /**
- * Older rules let ships sail into their own cities, so old saves may have ships on land.
- * Each one is moved to the nearest free water tile (or lost if there is none).
+ * Older rules let ships sail into their own cities and stop on bridges, so old saves may have ships
+ * on land or on a bridge. Each one is moved to the nearest free water tile (or lost if there is none).
  */
 export function refloatShips(s: GameState) {
   for (const u of Object.values(s.units)) {
     if (!isNaval(u.type)) continue;
     const here = tileAt(s, u.x, u.y);
-    if (here && !isLand(here)) continue;
+    if (here && !isLand(here) && !here.road) continue;
     let best: Tile | undefined;
     let bd = Infinity;
     for (const t of s.tiles) {
-      if (isLand(t) || unitAt(s, t.x, t.y)) continue;
+      if (isLand(t) || t.road || unitAt(s, t.x, t.y)) continue;
       const d = dist(u.x, u.y, t.x, t.y);
       if (d < bd) {
         bd = d;
@@ -1281,7 +1247,7 @@ function doAttack(s: GameState, p: Player, u: Unit, target: Unit, ev: GameEvent[
 function reachableOrAdjacent(s: GameState, u: Unit, x: number, y: number) {
   const t = tileAt(s, x, y)!;
   const naval = unitStats(s, u).naval;
-  const ok = naval ? t.terrain === 'water' || t.terrain === 'ocean' : (t.terrain !== 'water' && t.terrain !== 'ocean') || (t.terrain === 'water' && !!t.road);
+  const ok = naval ? (t.terrain === 'water' || t.terrain === 'ocean') && !t.road : (t.terrain !== 'water' && t.terrain !== 'ocean') || (t.terrain === 'water' && !!t.road);
   // no stepping onto a mountain the unit could not climb (Dağçılıq)
   if (ok && !naval && t.terrain === 'mountain' && !t.cityId && !canClimb(s, u, t)) return false;
   return ok && dist(u.x, u.y, x, y) === 1;
