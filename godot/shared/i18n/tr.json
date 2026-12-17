@@ -89,6 +89,8 @@
     "Serverə qoşulmaq olmadı. İnterneti yoxla və bir az sonra yenidən cəhd et.": "Sunucuya bağlanılamadı. İnterneti kontrol et ve biraz sonra tekrar dene.",
     "1 dəq": "1 dk",
     "3 dəq": "3 dk",
+    "5 dəq": "5 dk",
+    "7 dəq": "7 dk",
     "10 dəq": "10 dk",
     "24 saat": "24 saat",
     "Limitsiz": "Sınırsız",
