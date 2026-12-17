@@ -208,6 +208,12 @@ try {
   const au = (await call('GET', '/api/admin/users', a.token)).find((x: { id: string }) => x.id === meB.id);
   if (au.sessions !== 1 || au.seconds !== 60 || au.offlineGames !== 1 || !au.premium) throw new Error('usage not counted ' + JSON.stringify(au));
   console.log('ok: gift, premium, usage counters');
+  // update notice: the build on Google Play is set by an admin and read by every game
+  if ((await call('GET', '/api/app-version')).android !== 0) throw new Error('Play build should start at 0');
+  await expectFail('non-admin cannot set the Play build', () => call('POST', '/api/admin/app-version', b.token, { android: 5 }), 'Admin');
+  await call('POST', '/api/admin/app-version', a.token, { android: 2117 });
+  if ((await call('GET', '/api/app-version')).android !== 2117) throw new Error('Play build not saved');
+  console.log('ok: app version (update notice)');
   // waiting room: change my state and ruler, the host changes the settings, add a friend, leave
   const room = await call('POST', '/api/games', a.token, { civId: 'mamluk', sizeId: 'small', aiCount: 0, maxHumans: 3, turnSeconds: 0 });
   await call('POST', '/api/games/join', b.token, { code: room.code, civId: 'aztec' });

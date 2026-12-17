@@ -21,6 +21,22 @@
 - Yenidən qurmaq: `python3 scripts/make-android-icon.py`. Windows (`icon.ico`), Web və menyu loqosu dəyişmədi.
 - Real telefonda hələ yoxlanmayıb.
 
+## Hərəkət xətaları: iki əsgər bir xanada, gəmi körpüdə, Hun vur-qaç
+- **İki əsgər bir xanada.** Səbəb `resolveRound`-dakı qrup budağı idi: eyni xanaya gedən bütün əmrlər bir hökmdarın olduğu üçün "hamısı müttəfiqdir" sayılırdı və hamısı xanaya yerləşirdi. Plan da ikinci əmri buraxırdı (birinci qısa düşəndə xana boş görünürdü). İndi bir xanaya oyunçunun öz sırasında birinci gələn əmr gedir, o biriləri ikinci cəhdə qalır və alınmasa "Xana başqa vahid tərəfindən tutulub" xətası alır. `resolveSingle` xanada canlı duran vahidi də yoxlayır.
+- **Gəmi körpüdə.** Dəniz vahidi yolu olan su xanasına (körpüyə) girə bilirdi, körpü də gəminin altında tikilə bilirdi. İndi gəmi körpüyə girmir (körpülü xanadan keçə də bilmir), körpü gəmi olan xanada tikilmir, körpüdə liman və balıqçılıq tikilmir, köhnə yaddaşda körpüdə qalan gəmi `refloatShips` ilə ən yaxın boş suya keçir.
+- **Hun / Zənburək vur-qaç.** Plan "vur, sonra get" göstərirdi, server isə əvvəl hərəkəti işlədib hücumu "Hədəf uzaqdadır" ilə ləğv edirdi. İndi həmin vahidin sonradan hərəkət əmri varsa hücum hökmdarın hərəkətindən əvvəl vurulur.
+- Testlər: `scripts/rules-test.ts`-ə yeni yoxlamalar; `scripts/conformance.ts`-ə 3 "qarışıq" oyun (təsadüfi insan əmrləri, eyni xanaya iki əmr). `scripts/invariants.ts`: oyunun vəziyyətini yoxlayan fuzz (iki vahid bir xanada, gəmi körpüdə, mənfi kəndli və s.), `PLANCHECK=1` planı turla müqayisə edir.
+- Fayllar: `src/game/turn.ts`, `src/game/rules.ts`, `godot/engine/turn.gd`, `godot/engine/rules.gd`. Qayda dəyişikliyidir: birləşəndən sonra deploy lazımdır.
+- Hələ düzəlməyib (plan ilə tur arasında fərq): plan bağlı yolda "mümkün qədər yaxına" gedir, server "Yol bağlıdır" deyir; hücumda yaxınlaşma yolu sıradan asılı olaraq başqa xana seçə bilir; zəncirvari hərəkətdə plan xananı dolu görür, server isə keçirir.
+
+## Şəhər adları hamıda eyni boz lövhədə, şəhərlərdə kiçik dalğalanan bayraq (Ramilin qərarı)
+- PR #25-dəki rəngli adlar (öz yaşıl, müharibə qırmızı, sülh ağ) geri götürüldü: Ramil adların hamıda bir rəngdə olmasını istədi.
+- İndi hər şəhərin adı eyni şəffaf boz lövhədədir (`MapLabels.PLATE_BG`), yazı ağ, yüngül tünd konturla; kənar zəif ağ xətdir. Ulduz, zəncir və səviyyə nişanı dəyişmədi.
+- Şəhərin kimə aid olduğunu bayraq göstərir: sahibi olan hər şəhərdə millətin bayrağı (`art/flags/<civ>.webp`) dalğalanır. Ramil əvvəl böyük bayraq gördü, "o boyda olmasın" dedi və üç variantdan "kiçik, dalğalanan"ı seçdi: köhnə üçbucaq bayraq ölçüsündə (dirək 26, parça 14×9.5, paytaxtda 1.2 qat), düzbucaqlı və tərpənən. Sahibsiz kəndlərdə bayraq yoxdur.
+- Necə: yeni `godot/scripts/map_flags.gd` (`MapFlags`, xəritənin uşağı, z 1: şəkillərin üstündə, əsgərlərin və adların altında). Dirəklər bu node-da, parça ayrıca uşaq node-da 10 zolağa bölünüb shader ilə (`TIME`) tərpənir, ona görə xəritə dalğa üçün yenidən çəkilmir. `map2d.gd`-dəki köhnə kiçik üçbucaq şəhər bayrağı silindi (binaların bayraqları qaldı).
+- Test: `tests/city_look_shots.tscn` (bayraq hər sahibli şəhərdə, paytaxtınkı bir az böyük, piksellər zamanla dəyişir, lövhə boz, rəng məntiqi yoxdur), CI-də `tests.yml` və `godot-build.yml`-a əlavə olundu.
+- Yalnız görünüşdür: qaydalar, server, conformance dəyişmir, deploy lazım deyil.
+
 ## Rəqiblərin turunda oyundan çıxanda çökmə
 
 - 50 turluq oyunda tapıldı: kompüterlər düşünərkən "Əsas menyu" basılanda oyun ekranı silinirdi, AI thread-i isə işləməyə davam edirdi ("Thread destroyed without completion", sonra double free / Aborted).

@@ -630,8 +630,10 @@ export function buildableHere(s: GameState, p: Player, t: Tile): BuildingType[] 
   // roads with Yol; never on mountains (like Polytopia)
   if (isLand(t) && !t.road && t.terrain !== 'mountain' && unlocked.has('road')) out.push('road');
   // Körpü: a road over one tile of shallow water with land on both opposite sides (straight or diagonal)
-  if (t.terrain === 'water' && !t.road && !t.building && unlocked.has('road') && hasTech(p.techs, p.civId, 'bridge') && bridgeSpan(s, t)) out.push('road');
-  if (t.building) return out;
+  // (not over a ship standing there: it would be left on the bridge)
+  if (t.terrain === 'water' && !t.road && !t.building && unlocked.has('road') && hasTech(p.techs, p.civId, 'bridge') && bridgeSpan(s, t) && !unitAt(s, t.x, t.y)) out.push('road');
+  // a bridge carries only its road: no port or fishery on it
+  if (t.building || (!isLand(t) && t.road)) return out;
   if (t.terrain === 'field' && t.resource === 'fruit') out.push('gatherer');
   if (t.terrain === 'forest' && t.resource === 'animal') out.push('hunter');
   if (t.terrain === 'field' && unlocked.has('farm')) out.push('farm');
@@ -757,8 +759,9 @@ function doctrineMove(s: GameState, u: Unit, st: UnitStats): number {
 }
 
 export function canEnter(s: GameState, u: Unit, t: Tile, st: UnitStats = unitStats(s, u)): boolean {
-  // ships stay on water: never on land, not even in a city (they dock at its port)
-  if (st.naval) return !isLand(t);
+  // ships stay on water: never on land, not even in a city (they dock at its port),
+  // nor on a bridge (Körpü): a ship would stand in the way of the soldiers crossing it
+  if (st.naval) return !isLand(t) && !t.road;
   if (t.terrain === 'mountain' && !t.cityId) return canClimb(s, u, t);
   return isLand(t) || (t.terrain === 'water' && !!t.road); // bridges
 }

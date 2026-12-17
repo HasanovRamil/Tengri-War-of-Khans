@@ -468,6 +468,7 @@
     "Kod artıq göndərilib, 1 dəqiqə sonra yenidən yoxla": "A code was already sent, try again in 1 minute",
     "Məktub göndərilmədi — serverin e-poçt ayarlarını yoxla": "The e-mail wasn't sent — check the server's e-mail settings",
     "Admin icazəsi yoxdur": "No admin permission",
+    "Yanlış versiya nömrəsi": "Invalid version number",
     "Kodun vaxtı bitib, yenisini istə": "The code has expired, ask for a new one",
     "Kod səhvdir": "Wrong code",
     "Oyunçu {n}": "Player {n}",
