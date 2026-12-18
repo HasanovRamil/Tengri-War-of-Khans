@@ -57,6 +57,35 @@ func _build() -> void:
 	v.add_theme_constant_override("separation", 10 if short else 16)
 	m.add_child(v)
 
+	# Imperial top bar: player identity opens Profile; Qut opens the redesigned store.
+	var top := HBoxContainer.new()
+	top.add_theme_constant_override("separation", 10)
+	top.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	var profile_btn := UiKit.button("", func():
+		Profile.return_to_scene = "home"
+		App.go("profile" if Net.logged_in() else "account"), "second")
+	profile_btn.name = "HomeProfile"
+	profile_btn.custom_minimum_size = Vector2(0, 58)
+	profile_btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	var profile_row := HBoxContainer.new()
+	profile_row.add_theme_constant_override("separation", 10)
+	profile_btn.add_child(profile_row)
+	profile_row.add_child(UiKit.round_face(Profile.face_texture(), 42.0))
+	var player_name := Net.user_name if Net.logged_in() else I18n.t("Qonaq")
+	var player_label := UiKit.label(player_name, 18, UiKit.TEXT, true)
+	player_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	player_label.clip_text = true
+	player_label.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	profile_row.add_child(player_label)
+	top.add_child(profile_btn)
+	var qut_btn := UiKit.button("◉  QUT  +", func():
+		StoreScreen.return_to_scene = "home"
+		App.go("store"), "main")
+	qut_btn.name = "HomeQutShop"
+	qut_btn.custom_minimum_size = Vector2(132, 58)
+	top.add_child(qut_btn)
+	v.add_child(top)
+
 	# the logo fills the room the buttons leave (the real logo, godot/icon.png without its square)
 	var logo := TextureRect.new()
 	logo.texture = UiKit.art("logo")
@@ -161,25 +190,6 @@ func _build() -> void:
 	note.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	v.add_child(note)
 
-	# one language button in the top-right corner; the list comes from App.LANGS (add a language there)
-	var lang_btn := UiKit.picture_button("m_globe", _open_langs, Vector2(62, 62))
-	lang_btn.tooltip_text = I18n.lang.to_upper()
-	var code := UiKit.label(I18n.lang.to_upper(), 13, UiKit.GOLD, true)
-	code.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	code.autowrap_mode = TextServer.AUTOWRAP_OFF
-	code.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	code.set_anchors_preset(Control.PRESET_BOTTOM_WIDE)
-	code.offset_top = 2
-	code.offset_bottom = 20
-	code.grow_vertical = Control.GROW_DIRECTION_END
-	lang_btn.add_child(code)
-	lang_btn.anchor_left = 1.0
-	lang_btn.anchor_right = 1.0
-	lang_btn.offset_left = -82
-	lang_btn.offset_right = -20
-	lang_btn.offset_top = 20
-	lang_btn.offset_bottom = 82
-	add_child(lang_btn)
 
 
 static func _rule() -> Control:
