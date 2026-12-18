@@ -17,7 +17,7 @@
 
 - **Nə idi:** Ramil (tur 25, Portuqaliya, sıra 3/15): gəmini dəniz xanasına göndərdi, planda gəmi orada görünürdü, tur bitəndən sonra yerində qaldı və yalnız "Keçən turun əmri icra olunmadı: Yol bağlıdır" yazıldı. Səbəb qayda idi: hərəkətlər sıra ilə icra olunur, səndən əvvəlki hökmdar gəmisini yolun yanına gətirəndə nəzarət zonası (düşmənin 8 qonşu xanasından birinə girən vahid orada dayanmalıdır) gəmini hədəfə çatmağa qoymurdu, əmr dolama yolsuz ləğv olunurdu. Ramil: "bunu ləğv edək".
 - **İndi:**
-  - Nəzarət zonası yoxdur: vahid düşmənin yanından keçib gedir, quruda da, dənizdə də. Yolu yalnız xananın özündə dayanan vahid bağlayır (qaya, meşə/dağ, müharibə möhləti qaydaları dəyişmir).
+  - Nəzarət zonası yoxdur: vahid düşmənin yanından keçib gedir, quruda da, dənizdə də. Yolu yalnız xananın özündə dayanan vahid bağlayır. Meşə/dağda dayanmaq, yollar və müharibə möhləti qaydaları dəyişmir.
   - Alınmayan hərəkət əmri səbəbini deyir (`blockedWhy` / `blocked_why`): "{who} vahidi səndən əvvəl hədəf xanaya girdi", "Hədəf xanada {who} vahidi dayanır", "Səndən əvvəl hərəkət edən {who} vahidi yolu kəsdi", "Yolu {who} vahidi kəsdi", "Yolu bir neçə yad vahid kəsdi", "Yolu öz vahidlərin kəsir", "Hədəf bu turda hərəkət məsafəsindən uzaqdır", müharibə möhləti üçün mövcud mətn.
 - **Balans:** `scripts/difficulty.ts` (24 oyun): asan 25% → 33% qələbə, normal/çətin/xaqan 0% dəyişmədi. Kiçik fərq, səs-küy həddində.
 - **PR:** #42.
