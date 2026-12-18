@@ -229,7 +229,7 @@ func _play_round() -> void:
 
 
 ## buttons that leave the game screen (main menu, settings, account, shop)
-const AVOID := ["Əsas menyu", "Ana ekran", "Ayarlar", "Oyundan çıx", "Hesab", "Online", "Mağaza"]
+const AVOID := ["Əsas menyu", "Ana ekran", "Ayarlar", "Oyundan çıx", "Hesab", "Onlayn", "Mağaza"]
 
 
 func _monkey(root: Node, n: int) -> void:

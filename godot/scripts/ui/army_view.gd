@@ -89,7 +89,7 @@ static func build(civ: String, level: int, columns := 2, compact := false, real_
 		var newest := own and army.find(ut) == level
 		grid.add_child(_card(civ, ut, real_s if pid != "" else card_s, own, newest, army.find(ut), pid))
 	if compact:
-		var rest := UiKit.label(I18n.t("+ 9 əsas əsgər: piyada, nizəçi, oxçu, atlı, atlı oxçu, mühasirə, 3 gəmi"), 14, UiKit.DIM)
+		var rest := UiKit.label(I18n.t("+ 9 adi əsgər: piyada, nizəçi, oxçu, atlı, atlı oxçu, mancanaq və 3 gəmi"), 14, UiKit.DIM)
 		v.add_child(rest)
 	return v
 

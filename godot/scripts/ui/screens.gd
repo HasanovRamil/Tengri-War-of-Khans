@@ -182,16 +182,16 @@ static func diplomacy(g) -> Control:
 		for o in outgoing:
 			grid.add_child(_dip_outgoing(g, s, o))
 	if met.is_empty():
-		action_body.add_child(_dip_note(I18n.t("Hələ heç bir xalqla qarşılaşmamısan. Kəşfə çıx!"), UiKit.DIM))
+		action_body.add_child(_dip_note(I18n.t("Hələ heç bir dövlətlə qarşılaşmamısan. Kəşfə çıx!"), UiKit.DIM))
 	else:
-		action_body.add_child(_dip_head("🏳", I18n.t("Tanıdığın xalqlar"), UiKit.GOLD))
+		action_body.add_child(_dip_head("🏳", I18n.t("Tanıdığın dövlətlər"), UiKit.GOLD))
 		var grid := _dip_grid(wide)
 		action_body.add_child(grid)
 		for p in s.players:
 			if p.id == g.ME or not met.has(p.id):
 				continue
 			grid.add_child(_dip_people_card(g, s, me, p, no_ally, can_talk, can_ally))
-	_world_relations_list(g, _dip_tab(tabs, I18n.t("Ölkələr arası")))
+	_world_relations_list(g, _dip_tab(tabs, I18n.t("Dövlətlər arası")))
 	return parts[0]
 
 
@@ -441,7 +441,7 @@ static func _world_relations_list(g, body: VBoxContainer) -> void:
 		if p.id != g.ME and met.has(p.id) and p.alive:
 			peoples.append(p)
 	if peoples.size() < 2:
-		body.add_child(_dip_note(I18n.t("Hələ heç bir xalqla qarşılaşmamısan. Kəşfə çıx!"), UiKit.DIM))
+		body.add_child(_dip_note(I18n.t("Hələ heç bir dövlətlə qarşılaşmamısan. Kəşfə çıx!"), UiKit.DIM))
 		return
 	body.add_child(_dip_note(I18n.t("Hər rəqibin kimlə döyüşdüyü, kimlə sülhdə və kimlə ittifaqda olduğu. ⏳ döyüşə neçə tur qaldığını göstərir."), UiKit.DIM))
 	var grid := _dip_grid(g._wide)

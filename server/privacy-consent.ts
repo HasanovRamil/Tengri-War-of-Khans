@@ -40,7 +40,7 @@ try {
 
   // without the box (an old app, or a hand-made request) no code is mailed and no account is made
   const none = await raw('POST', '/api/auth/register', undefined, { username: 'Qaydasiz', email: 'qaydasiz@example.com', password: 'parol123' });
-  check(none.status === 400 && String(none.json.error).includes('qaydaları qəbul edin') && !none.json.devCode, 'sign-up without consent is refused');
+  check(none.status === 400 && String(none.json.error).includes('qaydaları qəbul et') && !none.json.devCode, 'sign-up without consent is refused');
   const old = await raw('POST', '/api/auth/register', undefined, { username: 'Qaydasiz', email: 'qaydasiz@example.com', password: 'parol123', consentVersion: V - 1 });
   check(old.status === 400, 'sign-up with an older version of the rules is refused');
   // the field checks still answer first, so the player fixes the form before the box

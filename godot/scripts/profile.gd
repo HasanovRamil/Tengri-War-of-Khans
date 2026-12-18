@@ -429,7 +429,7 @@ func _build_delete_form(parent: VBoxContainer) -> void:
 	v.add_theme_constant_override("separation", 8)
 	box.add_child(v)
 	v.add_child(UiKit.title(I18n.t("Hesabı həmişəlik sil"), 22, Color("ff8a80")))
-	v.add_child(UiKit.label(I18n.t("İstifadəçi adın, e-poçtun və şifrən serverdən silinəcək. Davam edən online oyunlarda imperiyan kompüterə veriləcək. Bu geri qaytarılmır."), 15, UiKit.TEXT))
+	v.add_child(UiKit.label(I18n.t("İstifadəçi adın, e-poçtun və şifrən serverdən silinəcək. Davam edən onlayn oyunlarda imperiyan kompüterə veriləcək. Bu geri qaytarılmır."), 15, UiKit.TEXT))
 	_pass = UiKit.input(I18n.t("Şifrə"), "", true)
 	v.add_child(_pass)
 	if del_error != "":

@@ -206,14 +206,23 @@ func _build() -> void:
 			psc.scroll_deadzone = 12
 	else:
 		_build_frame(I18n.t(titles[mode]))
-	if mode == "create" and step == 0:
+	if step == 0 and mode in ["ai", "hotseat", "create"]:
+		# what this mode is, in plain words, above its settings
 		var intro := PanelContainer.new()
 		intro.add_theme_stylebox_override("panel", UiKit.box(Color("151d3a"), 15, UiKit.GOLD))
 		var iv := VBoxContainer.new()
 		iv.add_theme_constant_override("separation", 3)
 		intro.add_child(iv)
-		iv.add_child(UiKit.title("⚔  " + I18n.t("Yeni onlayn oyun"), 24, UiKit.GOLD))
-		iv.add_child(UiKit.label(I18n.t("Xəritəni və oyun qaydalarını seç. Növbəti addımda dövlətini və hökmdarını təyin edəcəksən."), 15, UiKit.DIM))
+		var head := I18n.t("Yeni onlayn oyun")
+		var about := I18n.t("Başqa oyunçularla internetlə oynayırsan, turları server hesablayır. Əvvəl xəritəni və qaydaları seç, növbəti addımda dövlətini və hökmdarını seçəcəksən.")
+		if mode == "ai":
+			head = I18n.t("Kompüterə qarşı")
+			about = I18n.t("Tək oynayırsan: bütün rəqiblərini kompüter idarə edir. İnternet lazım deyil.")
+		elif mode == "hotseat":
+			head = I18n.t(Layout.one_device())
+			about = I18n.t("2–8 nəfər bir cihazda növbə ilə oynayır: hər kəs öz növbəsində əmrlərini verir və cihazı növbəti oyunçuya ötürür. İstəsəniz, kompüter rəqiblər də əlavə edə bilərsiniz. İnternet lazım deyil.")
+		iv.add_child(UiKit.title("⚔  " + head, 24, UiKit.GOLD))
+		iv.add_child(UiKit.label(about, 15, UiKit.DIM))
 		_body.add_child(intro)
 	if step == 0:
 		_settings()
@@ -359,7 +368,7 @@ func _settings() -> void:
 
 
 func _states() -> void:
-	_section(I18n.t("Oyunçuların dövlətlərinə ardıcıllıqla toxun") if mode == "hotseat" else I18n.t("Dövlətini seç"))
+	_section(I18n.t("Hər oyunçu üçün növbə ilə bir dövlət seç") if mode == "hotseat" else I18n.t("Dövlətini seç"))
 	var vp := get_viewport().get_visible_rect().size
 	var cols := (8 if UiKit.is_wide(self) else 5) if vp.x > vp.y else 4
 	# only the states this player owns; the others are bought in the store (the line below)
@@ -451,7 +460,7 @@ func _states() -> void:
 		for p in offers:
 			var pp: Dictionary = p
 			var why: String = Store.buy_blocker(pp)
-			var what: String = I18n.t("{civ} – 3 hökmdar (Sv 1, 2, 3) −25%", {"civ": I18n.civ_name(sel)}) if pp.levels.size() == 3 else (I18n.t("{civ} – 2 hökmdar (Sv 2, 3) −25%", {"civ": I18n.civ_name(sel)}) if pp.levels.size() == 2 else I18n.t("{n}-ci hökmdar", {"n": pp.levels[0]}))
+			var what: String = I18n.t("{civ} – 3 hökmdar (səviyyə 1, 2, 3) −25%", {"civ": I18n.civ_name(sel)}) if pp.levels.size() == 3 else (I18n.t("{civ} – 2 hökmdar (səviyyə 2, 3) −25%", {"civ": I18n.civ_name(sel)}) if pp.levels.size() == 2 else I18n.t("{n}-ci hökmdar", {"n": pp.levels[0]}))
 			# the pack is lit (not gold: gold is the start button); long offers wrap instead of
 			# widening the panel past the edge of a phone screen
 			var sb := UiKit.button("🛒 %s · %s" % [what, Store.price_text(pp)], func(): Store.buy(pp), "tab_on" if pp.levels.size() > 1 else "second", why == "")
@@ -495,13 +504,13 @@ func _store_line(more: int) -> Control:
 	row.add_theme_constant_override("v_separation", 6)
 	row.mouse_filter = Control.MOUSE_FILTER_PASS
 	panel.add_child(row)
-	var l := UiKit.label(I18n.t("Daha {n} krallıq mağazadadır", {"n": more}), 17, UiKit.DIM)
+	var l := UiKit.label(I18n.t("Mağazada daha {n} dövlət var", {"n": more}), 17, UiKit.DIM)
 	l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	l.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	l.custom_minimum_size.x = 200
 	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	row.add_child(l)
-	var b := UiKit.button("🛒 " + I18n.t("Əlavə krallar üçün mağazaya keç"), _open_store, "second")
+	var b := UiKit.button("🛒 " + I18n.t("Başqa hökmdarlar üçün mağazaya keç"), _open_store, "second")
 	b.name = "StoreButton"
 	b.custom_minimum_size = Vector2(0, 50)
 	b.add_theme_font_size_override("font_size", 17)
@@ -658,7 +667,7 @@ func _show_civ_details(id: String) -> void:
 	# 3. Doctrine
 	var doc = civ.get("doctrine")
 	if doc is Array and doc.size() >= 2:
-		bv.add_child(UiKit.title(I18n.t("Doktrina"), 22, UiKit.GOLD))
+		bv.add_child(UiKit.title(I18n.t("Döyüş üslubu"), 22, UiKit.GOLD))
 		bv.add_child(_icon_line("ok", I18n.t(String(doc[0])), 17, Color("7ddc7d")))
 		bv.add_child(_icon_line("no", I18n.t(String(doc[1])), 17, Color("ff8a80")))
 
@@ -744,10 +753,10 @@ func _tap(id: String) -> void:
 
 ## Online game settings: people, alliances, turn time
 func _online_settings() -> void:
-	_section(I18n.t("Oyun növü"))
-	_pills([["public", I18n.t("Hamıya açıq")], ["private", I18n.t("Gizli")]], visibility, func(v): visibility = v)
-	_note(I18n.t("Oyun açıq oyunlar siyahısına düşür, istənilən oyunçu qoşula bilər.") if visibility == "public" else I18n.t("Oyun siyahıda görünmür, yalnız otaq kodu ilə girmək olar."))
-	_section(I18n.t("Neçə nəfər oynayacaq (insan)"))
+	_section(I18n.t("Kim qoşula bilər"))
+	_pills([["public", I18n.t("Açıq oyun")], ["private", I18n.t("Gizli oyun")]], visibility, func(v): visibility = v)
+	_note(I18n.t("Oyun «Açıq oyunlar» siyahısında görünür. İstənilən oyunçu oradan qoşula bilər.") if visibility == "public" else I18n.t("Oyun heç bir siyahıda görünmür. Yalnız 6 rəqəmli otaq kodunu göndərdiyin dostların qoşula bilər."))
+	_section(I18n.t("Neçə nəfər oynayır"))
 	var nums := []
 	for n in range(2, 9):
 		nums.append([n, str(n)])

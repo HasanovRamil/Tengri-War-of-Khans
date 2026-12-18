@@ -767,10 +767,10 @@ static func _apply_inner(s: Dictionary, p: Dictionary, o: Dictionary, ev: Array)
 			if c == null or c.get("owner") == p.id:
 				return _fail(ev, p, "Burada tutulacaq kənd yoxdur")
 			if not Diplomacy.hostile(s, p.id, c.get("owner")):
-				return _fail(ev, p, "Bu xalqla sülh var — şəhərini tutmaq üçün əvvəl müharibə elan et")
+				return _fail(ev, p, "Bu dövlətlə sülh var — şəhərini tutmaq üçün əvvəl müharibə elan et")
 			var stayed: bool = u.startX == u.x and u.startY == u.y and not u.fresh
 			if not stayed:
-				return _fail(ev, p, "Kəndi tutmaq üçün bir tur orada qalmaq lazımdır")
+				return _fail(ev, p, "Tutmaq üçün əsgər bir tur orada dayanmalıdır (gəldiyi tur tuta bilməz)")
 			_capture_city(s, p, c, ev)
 			u.moved = true
 			u.attacked = true
@@ -955,7 +955,7 @@ static func _apply_inner(s: Dictionary, p: Dictionary, o: Dictionary, ev: Array)
 			if to == null or not to.alive or to.id == p.id:
 				return _fail(ev, p, "Bu oyunçuya təklif göndərmək olmaz")
 			if not p.get("met", []).has(to.id):
-				return _fail(ev, p, "Bu xalqla hələ qarşılaşmamısan")
+				return _fail(ev, p, "Bu dövlətlə hələ qarşılaşmamısan")
 			if s.get("diplomacyMode") == "noAlliance":
 				return _fail(ev, p, "İttifaqsız modda təklif göndərmək olmur")
 			if not Data.has_tech(p.techs, p.civId, "embassy"):
@@ -979,7 +979,7 @@ static func _apply_inner(s: Dictionary, p: Dictionary, o: Dictionary, ev: Array)
 				if Diplomacy.power(s, p.id) < Diplomacy.power(s, to.id) * Diplomacy.DEMAND_RATIO:
 					return _fail(ev, p, "Tələb etmək üçün ordun ondan ən azı 1,5 qat güclü olmalıdır")
 			if treaty == "peace" and rel != "war":
-				return _fail(ev, p, "Bu xalqla onsuz da sülh var")
+				return _fail(ev, p, "Bu dövlətlə onsuz da sülh var")
 			if treaty == "alliance" and rel == "alliance":
 				return _fail(ev, p, "Onsuz da müttəfiqsiniz")
 			if treaty == "alliance" and rel == "war":
@@ -1073,7 +1073,7 @@ static func _apply_inner(s: Dictionary, p: Dictionary, o: Dictionary, ev: Array)
 			if t == null or (b == null and not t.get("road", false)) or not t.get("owner"):
 				return _fail(ev, p, "Burada vurulacaq bina yoxdur")
 			if not Diplomacy.hostile(s, p.id, t.owner):
-				return _fail(ev, p, "Bu xalqla sülh/ittifaq var — əvvəl müharibə elan et")
+				return _fail(ev, p, "Bu dövlətlə sülh/ittifaq var — əvvəl müharibə elan et")
 			var can := Rules.raid_targets(s, u, o.x, o.y)
 			if can.is_empty():
 				return _fail(ev, p, "Hədəf uzaqdadır" if Rules.unit_stats(s, u).range >= 2 else "Binanı yandırmaq üçün onun xanasında dayanmaq lazımdır")
@@ -1424,7 +1424,7 @@ static func _do_attack(s: Dictionary, p: Dictionary, u: Dictionary, target: Dict
 	if target.owner == p.id:
 		return _fail(ev, p, "Öz vahidinə hücum olmaz")
 	if not Diplomacy.hostile(s, p.id, target.owner):
-		return _fail(ev, p, "Bu xalqla sülh/ittifaq var — əvvəl müharibə elan et")
+		return _fail(ev, p, "Bu dövlətlə sülh/ittifaq var — əvvəl müharibə elan et")
 	var rng: int = Rules.unit_stats(s, u).range
 	if Rules.idist(u.x, u.y, target.x, target.y) > rng:
 		if not allow_approach or u.moved or fallen:

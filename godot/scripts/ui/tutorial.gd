@@ -247,7 +247,7 @@ func _show() -> void:
 				_skip_soon(I18n.t("Bina tikmək üçün indi resurs çatmır."))
 				return
 			var spot = _build_spot()
-			_say(I18n.t("Qızıl halqadakı xanaya toxun və aşağıda bir bina seç."), I18n.t("Tarla və meyvə bağı ət, odunçu taxta, daş ocağı daş verir. Hər bina şəhəri böyüdür."))
+			_say(I18n.t("Qızıl halqadakı xanaya toxun və aşağıda bir bina seç."), I18n.t("Tarla və meyvə bağı ət, odunçu daxması taxta, daş ocağı daş verir. Hər yeni bina şəhərin inkişafını artırır."))
 			if spot != null:
 				_point(Vector2i(spot.x, spot.y))
 		"villager":
@@ -271,40 +271,40 @@ func _show() -> void:
 		"practice_lumber":
 			var lumber = _practice_tile("lumber")
 			if lumber == null:
-				_skip_soon(I18n.t("Odunçu tikmək üçün uyğun boş xana və ya kifayət qədər taxta yoxdur."))
+				_skip_soon(I18n.t("Odunçu daxması tikmək üçün boş meşə xanası və ya taxta çatmır."))
 				return
-			_say(I18n.t("TƏCRÜBƏ 1/5 — Odunçu tik"), I18n.t("Qızıl halqalı xanaya toxun və Odunçu binasını seç. Tikinti əmrini verdikdə bu dərs tamamlanacaq."))
+			_say(I18n.t("TƏCRÜBƏ 1/5 — Odunçu daxması tik"), I18n.t("Qızıl halqalı xanaya toxun və «Odunçu daxması» seç. Tikinti əmrini verəndə bu addım bitir."))
 			_point(Vector2i(lumber.x, lumber.y))
 		"practice_assign":
 			var workplace = _practice_tile("lumber", "assign")
 			if workplace == null:
-				_skip_soon(I18n.t("İşləməyən odunçu və ya boş kəndli yoxdur."))
+				_skip_soon(I18n.t("Kəndlisi olmayan odunçu daxması və ya boş kəndli yoxdur."))
 				return
-			_say(I18n.t("TƏCRÜBƏ 2/5 — Kəndlini odunçuya göndər"), I18n.t("Odunçu binasını seç və Kəndli göndər düyməsinə bas."))
+			_say(I18n.t("TƏCRÜBƏ 2/5 — Kəndlini odunçu daxmasına göndər"), I18n.t("Odunçu daxmasına toxun və «Kəndli göndər» düyməsinə bas."))
 			_point(Vector2i(workplace.x, workplace.y))
 		"practice_upgrade":
 			var workplace = _practice_tile("lumber", "upgrade")
 			if workplace == null:
-				_skip_soon(I18n.t("Təkmilləşdirilə bilən odunçu yoxdur."))
+				_skip_soon(I18n.t("Yüksəldilə bilən odunçu daxması yoxdur."))
 				return
-			_say(I18n.t("TƏCRÜBƏ 3/5 — Odunçunu təkmilləşdir"), I18n.t("Odunçu binasını seç və Yüksəlt düyməsinə bas."))
+			_say(I18n.t("TƏCRÜBƏ 3/5 — Odunçu daxmasını yüksəlt"), I18n.t("Odunçu daxmasına toxun və «Yüksəlt» düyməsinə bas."))
 			_point(Vector2i(workplace.x, workplace.y))
 		"practice_barracks":
 			var barracks_tile = _practice_barracks_tile()
 			if barracks_tile == null:
 				_skip_soon(I18n.t("Paytaxtda qışla tikmək üçün uyğun xana və resurs yoxdur."))
 				return
-			_say(I18n.t("TƏCRÜBƏ 4/5 — Qışla tik"), I18n.t("Paytaxtın üzərindəki qızıl halqalı xanaya toxun və Qışla seç."))
+			_say(I18n.t("TƏCRÜBƏ 4/5 — Qışla tik"), I18n.t("Paytaxtın yanındakı qızıl halqalı xanaya toxun və «Qışla» seç."))
 			_point(Vector2i(barracks_tile.x, barracks_tile.y))
 		"practice_train":
 			var cap = _capital()
 			if cap == null or Rules.trainable_units(g.plan, _me(), cap).is_empty():
-				_skip_soon(I18n.t("Hazırda hazırlana bilən əsgər yoxdur. Qışla və uyğun resurs/texnologiya tələb oluna bilər."))
+				_skip_soon(I18n.t("İndi hazırlana bilən əsgər yoxdur. Qışla, resurs və ya lazım olan araşdırma çatmır."))
 				return
-			_say(I18n.t("TƏCRÜBƏ 5/5 — Əsgər hazırla"), I18n.t("Paytaxtı seç və açıq olan qoşun növlərindən birini hazırla."))
+			_say(I18n.t("TƏCRÜBƏ 5/5 — Əsgər hazırla"), I18n.t("Paytaxta toxun və açıq olan əsgərlərdən birini hazırla."))
 			_point(Vector2i(cap.x, cap.y))
 		"outro":
-			_say(I18n.t("Təlim tamamlandı"), I18n.t("Afərin! Hər tur resurs gəlir (yuxarıda). Ordu üçün şəhər torpağında Qışla tik. Onu böyütmək üçün araşdırma lazımdır: 2-ci səviyyəyə Dəmirçilik və Atçılıq, 3-cüyə Ox atma və Mühasirə. Şəhərlər böyüdükcə daha çox kəndli və əsgər yeri verir. Kəndləri tut, yol çək, diplomatiya qur. Bol uğurlar!"))
+			_say(I18n.t("Təlim tamamlandı"), I18n.t("Afərin! Hər tur resurs gəlir (yuxarıda görünür). Əsgər hazırlamaq üçün şəhər torpağında Qışla tik. Qışlanı 2-ci səviyyəyə qaldırmaq üçün Dəmirçilik və Atçılıq, 3-cü səviyyəyə qaldırmaq üçün Oxçuluq və Mühasirə araşdırmaları lazımdır. Şəhərlər böyüdükcə daha çox kəndli və əsgər yeri verir. Kəndləri tut, yol çək, qonşularla danış. Uğurlar!"))
 
 
 func _point(c: Vector2i) -> void:

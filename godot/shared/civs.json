@@ -128,7 +128,7 @@
     "strengths": [
       "Dözümlü atlılar (can 11)",
       "Güclü oxçular (hücum 3)",
-      "Onluq sistem: yan-yana dəstələr güclənir"
+      "Onluq sistem: yanında 2 öz əsgəri olan əsgər +1 hücum, +1 müdafiə alır"
     ],
     "weakness": "Zəif donanma",
     "cityNames": [
@@ -1939,7 +1939,7 @@
     "strengths": [
       "Türkmən axını: atlı və atlı oxçu dərhal",
       "Dözümlü atlılar (can 11)",
-      "Dağ qalaları: şəhərlər +1 müdafiə"
+      "Dağ qalaları: şəhərlərin müdafiəsi əlavə yarım qat artır"
     ],
     "weakness": "Zəif donanma",
     "cityNames": [
@@ -2667,7 +2667,7 @@
     },
     "shipName": "Xəzər gəmisi",
     "strengths": [
-      "Dağ qalaları: şəhərlər +1 müdafiə",
+      "Dağ qalaları: şəhərlərin müdafiəsi əlavə yarım qat artır",
       "İpək yolu: yolla bağlı şəhərlər +2 qızıl",
       "Möhkəm nizəçilər (can 12)"
     ],
@@ -2891,7 +2891,7 @@
     "shipName": "Neman qayığı",
     "strengths": [
       "Yüngül atlılar sürətli (hərəkət 3)",
-      "Təpə qalaları: divar və şəhərlər +1 müdafiə",
+      "Təpə qalaları: şəhərlərin müdafiəsi əlavə yarım qat artır",
       "Döyüşçülər dözümlü (can 11)"
     ],
     "weakness": "Zəif donanma",
@@ -2969,7 +2969,7 @@
     "strengths": [
       "Macar axını: atlı və atlı oxçu dərhal",
       "Sürətli atlı oxçular (hərəkət 3)",
-      "Dağ qalaları: şəhərlər +1 müdafiə"
+      "Dağ qalaları: şəhərlərin müdafiəsi əlavə yarım qat artır"
     ],
     "weakness": "Zəif donanma",
     "cityNames": [
@@ -3319,7 +3319,7 @@
     "strengths": [
       "Mühasirə mühəndisləri: mancanaq +2 hücum",
       "Güclü piyada (hücum 3)",
-      "Nizami ordu: yan-yana dəstələr güclənir"
+      "Nizami ordu: yanında 2 öz əsgəri olan əsgər +1 hücum, +1 müdafiə alır"
     ],
     "weakness": "Zəif donanma",
     "cityNames": [
@@ -3467,7 +3467,7 @@
     },
     "shipName": "Dunay gəmisi",
     "strengths": [
-      "Vyana qalası: şəhərlər +1 müdafiə",
+      "Vyana qalası: şəhərlərin müdafiəsi əlavə yarım qat artır",
       "Qrenadirlər",
       "Dözümlü toplar (can 10)"
     ],
@@ -3722,7 +3722,7 @@
     },
     "shipName": "Rion qayığı",
     "strengths": [
-      "Dağ qalaları: şəhərlər +1 müdafiə",
+      "Dağ qalaları: şəhərlərin müdafiəsi əlavə yarım qat artır",
       "Qızıl zireh: atlılar +2 can",
       "Möhkəm piyada (müdafiə 3)"
     ],
@@ -3797,7 +3797,7 @@
     "shipName": "Qayıq",
     "strengths": [
       "İmpi: sürətli piyada (hücum 3, hərəkət 2)",
-      "Camış buynuzu: yan-yana dəstələr güclənir",
+      "Camış buynuzu: yanında 2 öz əsgəri olan əsgər +1 hücum, +1 müdafiə alır",
       "Güclü nizəçilər (hücum 2)"
     ],
     "weakness": "Atlı və donanma yoxdur",
@@ -3953,7 +3953,7 @@
     "shipName": "Qamış qayığı",
     "strengths": [
       "Kapak Nyan: yol və yolla bağlı şəhər +1 qızıl",
-      "And qalaları: şəhərlər +1 müdafiə",
+      "And qalaları: şəhərlərin müdafiəsi əlavə yarım qat artır",
       "Dağ yolçuları: oxçular hərəkət 2"
     ],
     "weakness": "Atlı və donanma yoxdur",
@@ -4030,7 +4030,7 @@
     "strengths": [
       "Qartal döyüşçüləri: piyada hücum 3",
       "Çiçək müharibələri: kəndlərdən +4 qızıl",
-      "Yan-yana dəstələr güclənir"
+      "Yanında 2 öz əsgəri olan əsgər +1 hücum, +1 müdafiə alır"
     ],
     "weakness": "Atlı və donanma yoxdur",
     "villageReward": 4,

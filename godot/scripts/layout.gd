@@ -43,9 +43,9 @@ static func is_pc() -> bool:
 	return OS.has_feature("pc") and not OS.has_feature("web")
 
 
-## "Bir telefonda" on phones, "Bir kompüterdə" on a PC
+## "Dostlarla bir telefonda" on phones, "Dostlarla bir kompüterdə" on a PC
 static func one_device() -> String:
-	return "Bir kompüterdə" if is_pc() else "Bir telefonda"
+	return "Dostlarla bir kompüterdə" if is_pc() else "Dostlarla bir telefonda"
 
 
 func _input(e: InputEvent) -> void:
