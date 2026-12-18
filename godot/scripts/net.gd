@@ -151,9 +151,16 @@ func _remember(r: Dictionary) -> Dictionary:
 	return r
 
 
-## Sign-up step 1: the server checks the details and mails a 6-digit code (data.devCode on test servers)
-func start_signup(username: String, email: String, password: String) -> Dictionary:
-	return await call_api("POST", "/api/auth/register", {"username": username, "email": email, "password": password})
+## Sign-up step 1: the server checks the details and mails a 6-digit code (data.devCode on test servers).
+## `consent` is the version of the privacy rules the player ticked «Qaydaları oxudum və qəbul edirəm» for
+## (Privacy.version()); the server makes no account without it.
+func start_signup(username: String, email: String, password: String, consent: int) -> Dictionary:
+	return await call_api("POST", "/api/auth/register", {"username": username, "email": email, "password": password, "consentVersion": consent})
+
+
+## The player accepted this version of the privacy rules again (a new version, or an account from before them)
+func accept_privacy(version: int) -> Dictionary:
+	return await call_api("POST", "/api/me/consent", {"version": version})
 
 
 ## Sign-up step 2: the code creates the account and logs in

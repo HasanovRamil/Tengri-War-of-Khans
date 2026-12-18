@@ -3,6 +3,7 @@ extends Control
 ## Accounts for online play: log in with a username or e-mail + password; sign up with
 ## username + e-mail + password, confirmed by a 6-digit code mailed to the address; a forgotten
 ## password is reset the same way. Same server and accounts as the phone app.
+const Privacy := preload("res://scripts/ui/privacy.gd")
 
 static var return_to_scene := "online"
 static var login_notice := ""
@@ -18,6 +19,10 @@ var info := ""
 var suggestion := ""
 var busy := false
 var _inputs := {}
+## the box «Qaydaları oxudum və qəbul edirəm» on the sign-up form (it stays ticked across the steps)
+var consent := false
+var _meta_hit := false
+const NEEDS_CONSENT := "Davam etmək üçün qaydaları qəbul edin"
 
 
 static func open_for_store() -> void:
@@ -99,6 +104,7 @@ func _build() -> void:
 			body.add_child(UiKit.label("⚠  " + I18n.t("Öz işlək e-poçtunu yaz: təsdiq kodu ora gələcək. Uydurma ünvanla qeydiyyat bitmir, şifrəni də bərpa edə bilməzsən."), 16, UiKit.GOLD))
 			_field(body, "password", I18n.t("Şifrə (ən azı 6 simvol)"), "", true)
 			_field(body, "password2", I18n.t("Şifrəni təkrarla"), "", true)
+			_consent_row(body)
 		"signupCode", "resetCode":
 			_field(body, "code", I18n.t("6 rəqəmli kod"), "123456")
 			_inputs.code.max_length = 6
@@ -124,7 +130,12 @@ func _build() -> void:
 	var gap := Control.new()
 	gap.custom_minimum_size.y = 6
 	bottom.add_child(gap)
-	bottom.add_child(UiKit.button(I18n.t("Gözlə…") if busy else I18n.t(texts[mode]), _submit, "main", not busy))
+	var main := UiKit.button(I18n.t("Gözlə…") if busy else I18n.t(texts[mode]), _submit, "main", not busy)
+	# no account without the rules: the button looks off until the box is ticked (a tap says why)
+	if mode == "signup" and not consent:
+		main.modulate = Color(1, 1, 1, 0.45)
+		main.set_meta("needs_consent", true)
+	bottom.add_child(main)
 	if mode == "login":
 		bottom.add_child(UiKit.button(I18n.t("Şifrəni unutmusan?"), func(): _go("reset"), "link"))
 	elif mode in ["signupCode", "resetCode"]:
@@ -161,9 +172,11 @@ func _submit() -> void:
 			if await _run(func(): return await Net.login(f.login.strip_edges(), f.password)):
 				await _authenticated()
 		"signup":
+			if not consent:
+				return _err(I18n.t(NEEDS_CONSENT))
 			if f.password != f.password2:
 				return _err(I18n.t("Şifrələr eyni deyil"))
-			var r = await _run(func(): return await Net.start_signup(f.username.strip_edges(), email, f.password))
+			var r = await _run(func(): return await Net.start_signup(f.username.strip_edges(), email, f.password, Privacy.version()))
 			if r:
 				_go("signupCode")
 				info = I18n.t("{email} ünvanına 6 rəqəmli kod göndərdik. Görmürsənsə, Spam qovluğuna bax.", {"email": email})
@@ -221,10 +234,93 @@ func _resend() -> void:
 	var signup := mode == "signupCode"
 	var r = await _run(func():
 		if signup:
-			return await Net.start_signup(f.username.strip_edges(), email, f.password)
+			return await Net.start_signup(f.username.strip_edges(), email, f.password, Privacy.version())
 		return await Net.start_reset(email))
 	if r:
 		info = I18n.t("Yeni kod göndərildi.")
 		if r.get("devCode", "") != "":
 			f.code = str(r.devCode)
 		_build()
+
+
+## «☐ Qaydaları oxudum və qəbul edirəm». A tap on the box or on the words ticks it; the underlined
+## «Qaydaları» opens the rules, and «Oxudum, qəbul edirəm» there ticks the box too.
+func _consent_row(body: VBoxContainer) -> void:
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 12)
+	row.set_meta("consent_row", true)
+	body.add_child(row)
+	var tick := Button.new()
+	tick.toggle_mode = true
+	tick.button_pressed = consent
+	tick.focus_mode = Control.FOCUS_NONE
+	tick.custom_minimum_size = Vector2(52, 52)
+	tick.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	tick.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	tick.tooltip_text = I18n.t("Qaydaları oxudum və qəbul edirəm")
+	tick.set_meta("consent_box", true)
+	for st in ["normal", "hover", "pressed", "hover_pressed", "focus"]:
+		var on: bool = st in ["pressed", "hover_pressed"]
+		var sb := UiKit.box(UiKit.GOLD if on else UiKit.PANEL2, 10, UiKit.GOLD if on or st == "hover" else Color(UiKit.GOLD, 0.6))
+		sb.set_border_width_all(2)
+		tick.add_theme_stylebox_override(st, sb if st != "focus" else StyleBoxEmpty.new())
+	var mark := Control.new()
+	mark.set_anchors_preset(Control.PRESET_FULL_RECT)
+	mark.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	mark.draw.connect(func():
+		if tick.button_pressed:
+			var c := mark.size / 2.0
+			mark.draw_polyline(PackedVector2Array([c + Vector2(-11, 0), c + Vector2(-3, 8), c + Vector2(12, -9)]), UiKit.ON_GOLD, 4.0, true))
+	tick.add_child(mark)
+	tick.toggled.connect(func(on: bool): _set_consent.call_deferred(on))
+	row.add_child(tick)
+	var words := RichTextLabel.new()
+	words.bbcode_enabled = true
+	words.fit_content = true
+	words.scroll_active = false
+	words.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	words.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	words.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	words.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	words.add_theme_font_override("normal_font", UiKit.font("Commissioner_700Bold"))
+	words.add_theme_font_size_override("normal_font_size", 19)
+	words.add_theme_color_override("default_color", UiKit.TEXT)
+	# the translation keeps [url]…[/url] around the word for "rules", wherever it stands in the sentence
+	var line := I18n.t("[url]Qaydaları[/url] oxudum və qəbul edirəm")
+	words.text = line.replace("[url]", "[url=rules][color=#%s]" % UiKit.TURQ.to_html(false)).replace("[/url]", "[/color][/url]")
+	words.set_meta("consent_words", true)
+	words.meta_clicked.connect(func(_m):
+		_meta_hit = true
+		open_rules())
+	# a tap on the other words ticks the box; the link's own tap is reported after this, so wait a frame
+	words.gui_input.connect(func(e: InputEvent):
+		if e is InputEventMouseButton and e.button_index == MOUSE_BUTTON_LEFT:
+			if e.pressed:
+				_meta_hit = false
+			else:
+				_tap_words.call_deferred())
+	row.add_child(words)
+
+
+func _tap_words() -> void:
+	if _meta_hit:
+		_meta_hit = false
+		return
+	_set_consent(not consent)
+
+
+## The rules from the sign-up form: «Oxudum, qəbul edirəm» ticks the box
+func open_rules() -> Control:
+	return Privacy.open(self, "signup", func():
+		_set_consent(true)
+		return "")
+
+
+func _set_consent(on: bool) -> void:
+	if on == consent:
+		return
+	_read()
+	consent = on
+	if error == I18n.t(NEEDS_CONSENT):
+		error = ""
+	_build()

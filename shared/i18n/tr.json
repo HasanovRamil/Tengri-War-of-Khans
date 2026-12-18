@@ -1225,7 +1225,17 @@
     "{p}: meşə qırıldı": "{p}: orman kesildi",
     "Burada qırılacaq meşən yoxdur": "Burada kesilecek ormanın yok",
     "Düşmən meşədədir — əvvəl onu qov": "Düşman ormanda — önce onu kov",
-    "Bu turun əmrləri bərpa olundu: {n}": "Bu turun emirleri geri yüklendi: {n}"
+    "Bu turun əmrləri bərpa olundu: {n}": "Bu turun emirleri geri yüklendi: {n}",
+    "Qaydalar": "Kurallar",
+    "Məxfilik qaydaları yenilənib. Onlayn oynamağa davam etmək üçün oxu və qəbul et.": "Gizlilik kuralları güncellendi. Çevrim içi oynamaya devam etmek için oku ve kabul et.",
+    "Hesabdan çıx": "Hesaptan çık",
+    "Oxudum, qəbul edirəm": "Okudum, kabul ediyorum",
+    "Davam etmək üçün qaydaları qəbul edin": "Devam etmek için kuralları kabul edin",
+    "Qaydaları oxudum və qəbul edirəm": "Kuralları okudum ve kabul ediyorum",
+    "[url]Qaydaları[/url] oxudum və qəbul edirəm": "[url]Kuralları[/url] okudum ve kabul ediyorum",
+    "Məxfilik siyasəti": "Gizlilik politikası",
+    "Qaydaları oxu": "Kuralları oku",
+    "Davam etmək üçün qaydaları qəbul edin. Oyunun köhnə versiyasındasansa, oyunu yenilə.": "Devam etmek için kuralları kabul edin. Oyunun eski sürümündeysen oyunu güncelle."
   },
   "data": {
     "civs": {

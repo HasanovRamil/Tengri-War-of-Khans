@@ -3,6 +3,8 @@ extends Node
 ##   PORT=3998 DATA_DIR=$(mktemp -d) DEV_SHOW_CODE=1 ADMIN_EMAILS=ci-admin@example.com npx tsx server/index.ts &
 ##   TENGRI_SERVER=http://127.0.0.1:3998 xvfb-run -a godot --path godot --rendering-driver opengl3 res://tests/ui_shots.tscn
 ## One account with premium, a friend's public game in the open lobby and three own games.
+const Privacy := preload("res://scripts/ui/privacy.gd")
+
 var OUT := _tmp_dir("godot_ui")
 
 var fails := 0
@@ -26,7 +28,7 @@ func check(ok: bool, what: String) -> void:
 
 func _signup(name: String, email: String) -> String:
 	Net.token = ""
-	var r: Dictionary = await Net.start_signup(name, email, "parol456")
+	var r: Dictionary = await Net.start_signup(name, email, "parol456", Privacy.version())
 	if r.ok:
 		r = await Net.finish_signup(email, str(r.data.devCode))
 	else:

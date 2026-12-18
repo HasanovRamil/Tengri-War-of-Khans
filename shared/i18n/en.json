@@ -1225,7 +1225,17 @@
     "{p}: meşə qırıldı": "{p}: forest cut down",
     "Burada qırılacaq meşən yoxdur": "You have no forest to cut down here",
     "Düşmən meşədədir — əvvəl onu qov": "An enemy is in the forest — drive it out first",
-    "Bu turun əmrləri bərpa olundu: {n}": "This round's orders were restored: {n}"
+    "Bu turun əmrləri bərpa olundu: {n}": "This round's orders were restored: {n}",
+    "Qaydalar": "Rules",
+    "Məxfilik qaydaları yenilənib. Onlayn oynamağa davam etmək üçün oxu və qəbul et.": "The privacy rules have been updated. Read and accept them to keep playing online.",
+    "Hesabdan çıx": "Sign out",
+    "Oxudum, qəbul edirəm": "I have read and accept",
+    "Davam etmək üçün qaydaları qəbul edin": "Accept the rules to continue",
+    "Qaydaları oxudum və qəbul edirəm": "I have read and accept the Rules",
+    "[url]Qaydaları[/url] oxudum və qəbul edirəm": "I have read and accept the [url]Rules[/url]",
+    "Məxfilik siyasəti": "Privacy policy",
+    "Qaydaları oxu": "Read the rules",
+    "Davam etmək üçün qaydaları qəbul edin. Oyunun köhnə versiyasındasansa, oyunu yenilə.": "Accept the rules to continue. If you have an old version of the game, update it."
   },
   "data": {
     "civs": {

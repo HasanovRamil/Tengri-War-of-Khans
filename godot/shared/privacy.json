@@ -1,0 +1,444 @@
+{
+  "version": 1,
+  "updated": "2026-12-18",
+  "owner": "Ramil Hasanov",
+  "email": "ramilhasanov2000@gmail.com",
+  "texts": {
+    "az": {
+      "title": "Məxfilik siyasəti və fərdi məlumatların işlənməsinə razılıq",
+      "updated": "Son yenilənmə: 18 dekabr 2026",
+      "intro": [
+        "Bu sənəd «Tengri: War of Khans» oyununda (bundan sonra «Oyun») hesab yaratdığınız zaman hansı məlumatlarınızın toplandığını, onlardan necə istifadə edildiyini və necə qorunduğunu izah edir. Sənəd Azərbaycan Respublikasının 11 may 2010-cu il tarixli «Fərdi məlumatlar haqqında» Qanununa uyğun hazırlanıb.",
+        "Hesab yaratmazdan əvvəl bu mətni diqqətlə oxumağınızı xahiş edirik."
+      ],
+      "sections": [
+        {
+          "title": "1. Biz kimik",
+          "paras": [
+            "Oyunu hazırlayan və məlumatlarınıza cavabdeh olan şəxs: **Ramil Hasanov**.",
+            "Əlaqə üçün e-poçt: **ramilhasanov2000@gmail.com**."
+          ]
+        },
+        {
+          "title": "2. Hansı məlumatları toplayırıq",
+          "paras": [
+            "Yalnız Oyunun işləməsi üçün zəruri olan məlumatı toplayırıq:",
+            "• **E-poçt ünvanınız** (məsələn, Gmail ünvanı): hesabın təsdiqi, girişi və bərpası üçün.",
+            "• **İstifadəçi adınız**: digər oyunçuların Oyunda gördüyü ad.",
+            "• **Şifrəniz**: yalnız geri açılmayan şifrələnmiş formada (heş) saxlanılır. Onu heç kim, o cümlədən biz də oxuya bilmirik.",
+            "• **Oyun məlumatlarınız**: onlayn oyunların gedişi və verdiyiniz əmrlər, dost siyahınız və dəvətlər, nailiyyətlər və nəticələr.",
+            "• **Alışlarınız**: aldığınız hökmdar, mağazanın (Google Play və ya itch.io) alış kodu və alış tarixi. Bank kartınızın məlumatlarını biz görmürük və saxlamırıq.",
+            "• **İstifadə sayları**: tətbiqi neçə dəfə açdığınız, tətbiqdə keçirdiyiniz vaxt, girişlərin və oflayn oyunların sayı, sonuncu dəfə nə vaxt Oyunda olduğunuz.",
+            "• **Texniki məlumatlar**: girişin davam etməsi üçün giriş açarı (token) və Google Play-in tətbiqin orijinal olub-olmadığını yoxlamasının nəticəsi.",
+            "Hesabsız, kompüterə qarşı və ya bir cihazda oynanan oyunlar yalnız cihazınızda qalır və serverə göndərilmir.",
+            "Ölkəyə görə qiymət göstərmək üçün ölkəniz IP ünvanınızdan serverin öz bazası ilə təyin olunur. IP ünvanınız və ölkəniz saxlanılmır və heç kimə göndərilmir. Sui-istifadənin qarşısını almaq üçün (məsələn, bir cihazdan həddindən çox təsdiq kodu istənməsin deyə) IP ünvanı ən çox 1 saat serverin yaddaşında qalır və diskə yazılmır. Bu məhsul MaxMind-in GeoLite2 məlumatlarından istifadə edir (maxmind.com).",
+            "Biz sizin əsl adınızı, soyadınızı, telefon nömrənizi, ünvanınızı, şəxsiyyət vəsiqənizin məlumatlarını, bank kartı məlumatlarınızı və dəqiq yerləşdiyiniz məkanı **toplamırıq**."
+          ]
+        },
+        {
+          "title": "3. Məlumatlarınızdan nə üçün istifadə edirik",
+          "paras": [
+            "Məlumatlarınızdan yalnız bu məqsədlər üçün istifadə olunur:",
+            "• Hesabınızı yaratmaq və hesabınıza girişinizi təmin etmək.",
+            "• Hesabınıza girişi itirdikdə onu bərpa etmək.",
+            "• Onlayn oyunları, dostları və nailiyyətləri işlətmək.",
+            "• Aldığınız hökmdarları bütün cihazlarınızda açmaq.",
+            "• Oyunla bağlı vacib bildirişlər göndərmək (məsələn, təsdiq kodu və ya hesab təhlükəsizliyi ilə bağlı).",
+            "• Oyundakı xətaları aradan qaldırmaq, saxtakarlığın qarşısını almaq və ümumi saylara baxaraq Oyunu yaxşılaşdırmaq.",
+            "Məlumatlarınızdan reklam məqsədilə, sizin haqqınızda profil yaratmaq və ya sizi izləmək üçün **istifadə etmirik**. Sizin ayrıca razılığınız olmadan reklam xarakterli məktub göndərmirik."
+          ]
+        },
+        {
+          "title": "4. Məlumatlarınızı heç kimə vermirik",
+          "paras": [
+            "• Məlumatlarınızı heç bir şəxsə, şirkətə və ya təşkilata **satmırıq, icarəyə vermirik, dəyişmirik və bağışlamırıq**.",
+            "• Məlumatlarınızı reklam şirkətlərinə, məlumat alverçilərinə və digər üçüncü şəxslərə **ötürmürük**.",
+            "• Yeganə istisna, Azərbaycan Respublikasının qanunvericiliyinə əsasən səlahiyyətli dövlət orqanının qanuni tələbidir.",
+            "Oyunun işləməsi üçün bir neçə texniki xidmətdən istifadə edirik. Onlar məlumatı yalnız öz işini görmək üçün emal edir və ondan öz məqsədləri üçün istifadə etmir:",
+            "• **Hostinq provayderi**: Oyunun serveri onun avadanlığında işləyir.",
+            "• **E-poçt xidməti**: təsdiq və şifrə bərpası kodlarını e-poçtunuza çatdırır.",
+            "• **Google Play və itch.io**: alışlar onların ödəniş sistemi ilə edilir və ödəniş zamanı onların öz məxfilik siyasəti tətbiq olunur."
+          ]
+        },
+        {
+          "title": "5. Məlumatlarınızı necə qoruyuruq",
+          "paras": [
+            "• Tətbiqlə server arasındakı bütün əlaqə HTTPS ilə şifrələnir.",
+            "• Şifrələr scrypt üsulu ilə heşlənir və heç yerdə açıq mətn kimi saxlanılmır.",
+            "• Serverə yalnız Oyunun idarəçisinin girişi var.",
+            "• Məlumatların təsadüfən və ya icazəsiz məhv edilməsinin, itirilməsinin, dəyişdirilməsinin və ya başqalarının əlinə keçməsinin qarşısını almaq üçün texniki tədbirlər görürük."
+          ]
+        },
+        {
+          "title": "6. Məlumatlarınızı nə qədər saxlayırıq",
+          "paras": [
+            "Məlumatlarınız hesabınız aktiv olduğu müddətdə saxlanılır.",
+            "Hesabınızı Oyunda Profil bölməsindəki «Hesabı sil» düyməsi ilə və ya Oyunun saytındakı hesab silmə səhifəsində özünüz silə bilərsiniz. Silinəndə istifadəçi adınız, e-poçtunuz, şifrəniz və hesaba bağlı digər məlumatlar dərhal silinir. Davam edən onlayn oyunlarda imperiyanız kompüterə keçir, adınızın yerində «Silinmiş oyunçu» yazılır."
+          ]
+        },
+        {
+          "title": "7. Sizin hüquqlarınız",
+          "paras": [
+            "Qanuna əsasən sizin bu hüquqlarınız var:",
+            "• Hansı məlumatlarınızın saxlanıldığını öyrənmək.",
+            "• Səhv məlumatın düzəldilməsini tələb etmək.",
+            "• Hesabınızın və məlumatlarınızın silinməsini tələb etmək.",
+            "• Bu razılığı istənilən vaxt geri götürmək. Razılığı geri götürdükdə hesabınız silinir, çünki hesab e-poçt ünvanı olmadan işləyə bilmir.",
+            "• Hüquqlarınızın pozulduğunu düşündükdə səlahiyyətli dövlət orqanına və ya məhkəməyə müraciət etmək.",
+            "Bu hüquqlardan istifadə etmək üçün **ramilhasanov2000@gmail.com** ünvanına hesabınızın e-poçtundan yazın. Müraciətinizə ən qısa müddətdə cavab veririk."
+          ]
+        },
+        {
+          "title": "8. Uşaqlar",
+          "paras": [
+            "Oyunu 8 yaşdan yuxarı hər kəs oynaya bilər. 18 yaşından kiçik oyunçular hesabı valideyninin və ya qanuni nümayəndəsinin razılığı ilə yaratmalıdır.",
+            "Valideyn uşağının hesabının və məlumatlarının silinməsini istənilən vaxt **ramilhasanov2000@gmail.com** ünvanına yazaraq tələb edə bilər."
+          ]
+        },
+        {
+          "title": "9. Dəyişikliklər",
+          "paras": [
+            "Bu sənəd dəyişdikdə yeni mətni Oyunda göstəririk. Vacib dəyişikliklərdə növbəti girişdə sizdən yenidən razılıq istənilir. Yeni mətni qəbul etmədən hesabla onlayn oynamağa davam etmək olmur, amma hesabınızı istənilən vaxt silə bilərsiniz."
+          ]
+        },
+        {
+          "title": "10. Razılıq",
+          "paras": [
+            "«Qaydaları oxudum və qəbul edirəm» qutusunu işarələməklə və hesab yaratmaqla təsdiq edirəm ki:",
+            "• bu sənədi oxumuşam və başa düşmüşəm;",
+            "• 18 yaşından kiçiyəmsə, valideynimin və ya qanuni nümayəndəmin razılığı var;",
+            "• e-poçt ünvanımın və oyun məlumatlarımın yuxarıda yazılan məqsədlər üçün işlənməsinə könüllü olaraq razılıq verirəm;",
+            "• bu razılığı istənilən vaxt geri götürə biləcəyimi bilirəm."
+          ]
+        }
+      ]
+    },
+    "en": {
+      "title": "Privacy policy and consent to the processing of personal data",
+      "updated": "Last updated: 18 December 2026",
+      "intro": [
+        "This document explains which of your data are collected when you create an account in «Tengri: War of Khans» (the «Game»), how they are used and how they are protected. It follows the Law of the Republic of Azerbaijan «On Personal Data» of 11 May 2010.",
+        "Please read this text carefully before you create an account."
+      ],
+      "sections": [
+        {
+          "title": "1. Who we are",
+          "paras": [
+            "The Game is made by, and your data are the responsibility of: **Ramil Hasanov**.",
+            "Contact e-mail: **ramilhasanov2000@gmail.com**."
+          ]
+        },
+        {
+          "title": "2. What we collect",
+          "paras": [
+            "We collect only what the Game needs to work:",
+            "• **Your e-mail address** (for example, a Gmail address): to confirm the account, sign in and recover it.",
+            "• **Your username**: the name other players see in the Game.",
+            "• **Your password**: stored only in a one-way encrypted form (a hash). Nobody, including us, can read it.",
+            "• **Your game data**: the course of your online games and the orders you give, your friends list and invitations, achievements and results.",
+            "• **Your purchases**: the ruler you bought, the store's (Google Play or itch.io) purchase code and the date. We never see or store your bank card details.",
+            "• **Usage counts**: how many times you opened the app, the time you spent in it, the number of sign-ins and offline games, and when you were last in the Game.",
+            "• **Technical data**: the sign-in key (token) that keeps you signed in, and the result of Google Play's check that the app is genuine.",
+            "Games played without an account, against the computer or on one device, stay on your device and are not sent to the server.",
+            "To show prices for your country, your country is looked up from your IP address in the server's own database. Neither your IP address nor your country is stored or sent to anyone. To prevent abuse (for example, too many confirmation codes requested from one device), the IP address stays in the server's memory for at most 1 hour and is never written to disk. This product includes GeoLite2 data created by MaxMind (maxmind.com).",
+            "We do **not** collect your real first or last name, phone number, home address, identity document details, bank card details or your precise location."
+          ]
+        },
+        {
+          "title": "3. Why we use your data",
+          "paras": [
+            "Your data are used only for these purposes:",
+            "• To create your account and let you sign in.",
+            "• To recover your account if you lose access to it.",
+            "• To run online games, friends and achievements.",
+            "• To open the rulers you bought on all your devices.",
+            "• To send important messages about the Game (for example, a confirmation code or account security).",
+            "• To fix errors, prevent cheating and improve the Game by looking at overall counts.",
+            "We do **not** use your data for advertising, to build a profile of you or to track you. We do not send you marketing e-mails without your separate consent."
+          ]
+        },
+        {
+          "title": "4. We do not give your data to anyone",
+          "paras": [
+            "• We **do not sell, rent, trade or give away** your data to any person, company or organisation.",
+            "• We **do not pass** your data to advertisers, data brokers or other third parties.",
+            "• The only exception is a lawful demand of a competent state authority under the laws of the Republic of Azerbaijan.",
+            "The Game uses a few technical services to work. They process data only to do their job and do not use it for their own purposes:",
+            "• **Hosting provider**: the Game's server runs on its hardware.",
+            "• **E-mail service**: delivers confirmation and password reset codes to your e-mail.",
+            "• **Google Play and itch.io**: purchases go through their payment systems, and their own privacy policies apply to the payment."
+          ]
+        },
+        {
+          "title": "5. How we protect your data",
+          "paras": [
+            "• All traffic between the app and the server is encrypted with HTTPS.",
+            "• Passwords are hashed with scrypt and are never stored as plain text.",
+            "• Only the Game's administrator has access to the server.",
+            "• We take technical measures against accidental or unauthorised destruction, loss or alteration of data, and against it falling into other hands."
+          ]
+        },
+        {
+          "title": "6. How long we keep your data",
+          "paras": [
+            "Your data are kept while your account is active.",
+            "You can delete your account yourself with the «Delete account» button in the Profile section of the Game, or on the account deletion page of the Game's website. Your username, e-mail, password and the other data of the account are then deleted at once. In running online games your empire is handed to the computer and shown as «Deleted player»."
+          ]
+        },
+        {
+          "title": "7. Your rights",
+          "paras": [
+            "By law you have the right to:",
+            "• Learn which of your data are stored.",
+            "• Have wrong data corrected.",
+            "• Have your account and your data deleted.",
+            "• Withdraw this consent at any time. Withdrawing it deletes your account, because an account cannot work without an e-mail address.",
+            "• Complain to a competent state authority or a court if you believe your rights were violated.",
+            "To use these rights, write to **ramilhasanov2000@gmail.com** from your account's e-mail. We answer as soon as possible."
+          ]
+        },
+        {
+          "title": "8. Children",
+          "paras": [
+            "Anyone aged 8 or older can play the Game. Players under 18 must create the account with the consent of a parent or legal guardian.",
+            "A parent can ask at any time for their child's account and data to be deleted by writing to **ramilhasanov2000@gmail.com**."
+          ]
+        },
+        {
+          "title": "9. Changes",
+          "paras": [
+            "When this document changes, we show the new text in the Game. For important changes you are asked for your consent again at the next sign-in. Without accepting the new text you cannot keep playing online with the account, but you can delete your account at any time."
+          ]
+        },
+        {
+          "title": "10. Consent",
+          "paras": [
+            "By ticking «I have read and accept the Rules» and creating an account, I confirm that:",
+            "• I have read and understood this document;",
+            "• if I am under 18, my parent or legal guardian agrees;",
+            "• I freely consent to the processing of my e-mail address and game data for the purposes written above;",
+            "• I know that I can withdraw this consent at any time."
+          ]
+        }
+      ]
+    },
+    "tr": {
+      "title": "Gizlilik politikası ve kişisel verilerin işlenmesine onay",
+      "updated": "Son güncelleme: 18 Aralık 2026",
+      "intro": [
+        "Bu belge, «Tengri: War of Khans» oyununda (bundan sonra «Oyun») hesap oluşturduğunuzda hangi verilerinizin toplandığını, nasıl kullanıldığını ve nasıl korunduğunu açıklar. Belge, Azerbaycan Cumhuriyeti'nin 11 Mayıs 2010 tarihli «Kişisel Veriler Hakkında» Kanunu'na uygun olarak hazırlanmıştır.",
+        "Hesap oluşturmadan önce bu metni dikkatlice okumanızı rica ederiz."
+      ],
+      "sections": [
+        {
+          "title": "1. Biz kimiz",
+          "paras": [
+            "Oyunu geliştiren ve verilerinizden sorumlu olan kişi: **Ramil Hasanov**.",
+            "İletişim e-postası: **ramilhasanov2000@gmail.com**."
+          ]
+        },
+        {
+          "title": "2. Hangi verileri topluyoruz",
+          "paras": [
+            "Yalnızca Oyunun çalışması için gerekli olan verileri topluyoruz:",
+            "• **E-posta adresiniz** (örneğin bir Gmail adresi): hesabın onayı, girişi ve kurtarılması için.",
+            "• **Kullanıcı adınız**: diğer oyuncuların Oyunda gördüğü ad.",
+            "• **Şifreniz**: yalnızca geri çözülemeyen şifrelenmiş biçimde (hash) saklanır. Onu biz dahil kimse okuyamaz.",
+            "• **Oyun verileriniz**: çevrim içi oyunların gidişatı ve verdiğiniz emirler, arkadaş listeniz ve davetler, başarımlar ve sonuçlar.",
+            "• **Satın alımlarınız**: aldığınız hükümdar, mağazanın (Google Play veya itch.io) satın alma kodu ve tarih. Banka kartı bilgilerinizi görmeyiz ve saklamayız.",
+            "• **Kullanım sayıları**: uygulamayı kaç kez açtığınız, uygulamada geçirdiğiniz süre, giriş ve çevrim dışı oyun sayısı, Oyunda en son ne zaman olduğunuz.",
+            "• **Teknik veriler**: oturumun açık kalması için giriş anahtarı (token) ve Google Play'in uygulamanın orijinal olup olmadığını kontrol etmesinin sonucu.",
+            "Hesapsız, bilgisayara karşı veya tek cihazda oynanan oyunlar yalnızca cihazınızda kalır ve sunucuya gönderilmez.",
+            "Ülkenize göre fiyat göstermek için ülkeniz, IP adresinizden sunucunun kendi veritabanıyla belirlenir. IP adresiniz ve ülkeniz saklanmaz ve kimseye gönderilmez. Kötüye kullanımı önlemek için (örneğin bir cihazdan çok fazla onay kodu istenmesin diye) IP adresi en fazla 1 saat sunucunun belleğinde kalır ve diske yazılmaz. Bu ürün MaxMind'in GeoLite2 verilerini kullanır (maxmind.com).",
+            "Gerçek adınızı, soyadınızı, telefon numaranızı, adresinizi, kimlik belgesi bilgilerinizi, banka kartı bilgilerinizi ve tam konumunuzu **toplamayız**."
+          ]
+        },
+        {
+          "title": "3. Verilerinizi ne için kullanıyoruz",
+          "paras": [
+            "Verileriniz yalnızca şu amaçlarla kullanılır:",
+            "• Hesabınızı oluşturmak ve hesabınıza girişinizi sağlamak.",
+            "• Hesabınıza erişimi kaybettiğinizde onu kurtarmak.",
+            "• Çevrim içi oyunları, arkadaşları ve başarımları çalıştırmak.",
+            "• Satın aldığınız hükümdarları tüm cihazlarınızda açmak.",
+            "• Oyunla ilgili önemli bildirimler göndermek (örneğin onay kodu veya hesap güvenliği hakkında).",
+            "• Hataları gidermek, hileyi önlemek ve genel sayılara bakarak Oyunu geliştirmek.",
+            "Verilerinizi reklam amacıyla, hakkınızda profil oluşturmak veya sizi takip etmek için **kullanmayız**. Ayrı onayınız olmadan size reklam amaçlı e-posta göndermeyiz."
+          ]
+        },
+        {
+          "title": "4. Verilerinizi kimseye vermiyoruz",
+          "paras": [
+            "• Verilerinizi hiçbir kişiye, şirkete veya kuruluşa **satmayız, kiralamayız, takas etmeyiz ve bağışlamayız**.",
+            "• Verilerinizi reklam şirketlerine, veri simsarlarına ve diğer üçüncü kişilere **aktarmayız**.",
+            "• Tek istisna, Azerbaycan Cumhuriyeti mevzuatına göre yetkili bir devlet kurumunun yasal talebidir.",
+            "Oyunun çalışması için birkaç teknik hizmet kullanıyoruz. Bunlar verileri yalnızca kendi işlerini yapmak için işler ve kendi amaçları için kullanmaz:",
+            "• **Barındırma sağlayıcısı**: Oyunun sunucusu onun donanımında çalışır.",
+            "• **E-posta hizmeti**: onay ve şifre sıfırlama kodlarını e-postanıza ulaştırır.",
+            "• **Google Play ve itch.io**: satın alımlar onların ödeme sistemleriyle yapılır ve ödeme sırasında onların kendi gizlilik politikaları geçerlidir."
+          ]
+        },
+        {
+          "title": "5. Verilerinizi nasıl koruyoruz",
+          "paras": [
+            "• Uygulama ile sunucu arasındaki tüm bağlantı HTTPS ile şifrelenir.",
+            "• Şifreler scrypt yöntemiyle hash'lenir ve hiçbir yerde düz metin olarak saklanmaz.",
+            "• Sunucuya yalnızca Oyunun yöneticisi erişebilir.",
+            "• Verilerin kazara veya izinsiz yok edilmesini, kaybolmasını, değiştirilmesini veya başkalarının eline geçmesini önlemek için teknik önlemler alırız."
+          ]
+        },
+        {
+          "title": "6. Verilerinizi ne kadar süre saklıyoruz",
+          "paras": [
+            "Verileriniz hesabınız etkin olduğu sürece saklanır.",
+            "Hesabınızı Oyundaki Profil bölümünde «Hesabı sil» düğmesiyle veya Oyunun sitesindeki hesap silme sayfasında kendiniz silebilirsiniz. Silindiğinde kullanıcı adınız, e-postanız, şifreniz ve hesaba bağlı diğer veriler hemen silinir. Devam eden çevrim içi oyunlarda imparatorluğunuz bilgisayara geçer ve adınızın yerine «Silinmiş oyuncu» yazılır."
+          ]
+        },
+        {
+          "title": "7. Haklarınız",
+          "paras": [
+            "Kanuna göre şu haklara sahipsiniz:",
+            "• Hangi verilerinizin saklandığını öğrenmek.",
+            "• Yanlış verilerin düzeltilmesini istemek.",
+            "• Hesabınızın ve verilerinizin silinmesini istemek.",
+            "• Bu onayı istediğiniz zaman geri almak. Onayı geri aldığınızda hesabınız silinir, çünkü hesap e-posta adresi olmadan çalışamaz.",
+            "• Haklarınızın ihlal edildiğini düşünürseniz yetkili devlet kurumuna veya mahkemeye başvurmak.",
+            "Bu haklarınızı kullanmak için hesabınızın e-postasından **ramilhasanov2000@gmail.com** adresine yazın. Başvurunuza en kısa sürede yanıt veririz."
+          ]
+        },
+        {
+          "title": "8. Çocuklar",
+          "paras": [
+            "Oyunu 8 yaşından büyük herkes oynayabilir. 18 yaşından küçük oyuncular hesabı ebeveyninin veya yasal temsilcisinin onayıyla oluşturmalıdır.",
+            "Ebeveyn, çocuğunun hesabının ve verilerinin silinmesini istediği zaman **ramilhasanov2000@gmail.com** adresine yazarak isteyebilir."
+          ]
+        },
+        {
+          "title": "9. Değişiklikler",
+          "paras": [
+            "Bu belge değiştiğinde yeni metni Oyunda gösteririz. Önemli değişikliklerde bir sonraki girişte sizden yeniden onay istenir. Yeni metni kabul etmeden hesapla çevrim içi oynamaya devam edemezsiniz, ama hesabınızı istediğiniz zaman silebilirsiniz."
+          ]
+        },
+        {
+          "title": "10. Onay",
+          "paras": [
+            "«Kuralları okudum ve kabul ediyorum» kutusunu işaretleyip hesap oluşturarak şunları onaylıyorum:",
+            "• bu belgeyi okudum ve anladım;",
+            "• 18 yaşından küçüksem, ebeveynimin veya yasal temsilcimin onayı var;",
+            "• e-posta adresimin ve oyun verilerimin yukarıda yazılan amaçlarla işlenmesine gönüllü olarak onay veriyorum;",
+            "• bu onayı istediğim zaman geri alabileceğimi biliyorum."
+          ]
+        }
+      ]
+    },
+    "ru": {
+      "title": "Политика конфиденциальности и согласие на обработку персональных данных",
+      "updated": "Последнее обновление: 18 декабря 2026",
+      "intro": [
+        "Этот документ объясняет, какие ваши данные собираются, когда вы создаёте аккаунт в игре «Tengri: War of Khans» (далее «Игра»), как они используются и как защищаются. Документ составлен в соответствии с Законом Азербайджанской Республики «О персональных данных» от 11 мая 2010 года.",
+        "Пожалуйста, внимательно прочитайте этот текст, прежде чем создавать аккаунт."
+      ],
+      "sections": [
+        {
+          "title": "1. Кто мы",
+          "paras": [
+            "Разработчик Игры и лицо, отвечающее за ваши данные: **Ramil Hasanov**.",
+            "Почта для связи: **ramilhasanov2000@gmail.com**."
+          ]
+        },
+        {
+          "title": "2. Какие данные мы собираем",
+          "paras": [
+            "Мы собираем только то, что нужно для работы Игры:",
+            "• **Ваш адрес почты** (например, адрес Gmail): для подтверждения аккаунта, входа и его восстановления.",
+            "• **Ваше имя пользователя**: имя, которое видят другие игроки.",
+            "• **Ваш пароль**: хранится только в необратимо зашифрованном виде (хеш). Его не может прочитать никто, в том числе мы.",
+            "• **Ваши игровые данные**: ход сетевых партий и ваши приказы, список друзей и приглашения, достижения и результаты.",
+            "• **Ваши покупки**: купленный правитель, код покупки магазина (Google Play или itch.io) и дата. Данные вашей банковской карты мы не видим и не храним.",
+            "• **Счётчики использования**: сколько раз вы открывали приложение, сколько времени в нём провели, число входов и офлайн-партий, когда вы последний раз были в Игре.",
+            "• **Технические данные**: ключ входа (токен), чтобы вы оставались в аккаунте, и результат проверки Google Play, что приложение подлинное.",
+            "Партии без аккаунта, против компьютера или на одном устройстве, остаются только на вашем устройстве и на сервер не отправляются.",
+            "Чтобы показать цены для вашей страны, страна определяется по IP-адресу с помощью собственной базы сервера. Ни IP-адрес, ни страна не сохраняются и никому не передаются. Для защиты от злоупотреблений (например, чтобы с одного устройства не запрашивали слишком много кодов подтверждения) IP-адрес хранится в памяти сервера не дольше 1 часа и не записывается на диск. Этот продукт использует данные GeoLite2 компании MaxMind (maxmind.com).",
+            "Мы **не собираем** ваше настоящее имя и фамилию, номер телефона, адрес, данные удостоверения личности, данные банковской карты и ваше точное местоположение."
+          ]
+        },
+        {
+          "title": "3. Для чего мы используем данные",
+          "paras": [
+            "Ваши данные используются только для этих целей:",
+            "• Создать аккаунт и обеспечить вход в него.",
+            "• Восстановить доступ к аккаунту, если вы его потеряли.",
+            "• Обеспечить работу сетевых партий, друзей и достижений.",
+            "• Открыть купленных правителей на всех ваших устройствах.",
+            "• Отправлять важные сообщения об Игре (например, код подтверждения или о безопасности аккаунта).",
+            "• Исправлять ошибки, бороться с читерством и улучшать Игру по общим счётчикам.",
+            "Мы **не используем** ваши данные для рекламы, составления вашего профиля или слежки за вами. Без вашего отдельного согласия мы не присылаем рекламных писем."
+          ]
+        },
+        {
+          "title": "4. Мы никому не передаём ваши данные",
+          "paras": [
+            "• Мы **не продаём, не сдаём в аренду, не обмениваем и не дарим** ваши данные никаким лицам, компаниям или организациям.",
+            "• Мы **не передаём** ваши данные рекламным компаниям, брокерам данных и другим третьим лицам.",
+            "• Единственное исключение — законное требование уполномоченного государственного органа по законодательству Азербайджанской Республики.",
+            "Для работы Игры мы пользуемся несколькими техническими сервисами. Они обрабатывают данные только для выполнения своей работы и не используют их в своих целях:",
+            "• **Хостинг-провайдер**: сервер Игры работает на его оборудовании.",
+            "• **Почтовый сервис**: доставляет коды подтверждения и сброса пароля на вашу почту.",
+            "• **Google Play и itch.io**: покупки проходят через их платёжные системы, и при оплате действуют их собственные политики конфиденциальности."
+          ]
+        },
+        {
+          "title": "5. Как мы защищаем данные",
+          "paras": [
+            "• Всё соединение между приложением и сервером шифруется по HTTPS.",
+            "• Пароли хешируются методом scrypt и нигде не хранятся открытым текстом.",
+            "• Доступ к серверу есть только у администратора Игры.",
+            "• Мы принимаем технические меры против случайного или несанкционированного уничтожения, потери, изменения данных и их попадания в чужие руки."
+          ]
+        },
+        {
+          "title": "6. Как долго мы храним данные",
+          "paras": [
+            "Ваши данные хранятся, пока ваш аккаунт активен.",
+            "Вы можете сами удалить аккаунт кнопкой «Удалить аккаунт» в разделе Профиль в Игре или на странице удаления аккаунта на сайте Игры. При удалении ваше имя пользователя, почта, пароль и другие данные аккаунта удаляются сразу. В идущих сетевых партиях вашей империей начинает управлять компьютер, а вместо вашего имени показывается «Удалённый игрок»."
+          ]
+        },
+        {
+          "title": "7. Ваши права",
+          "paras": [
+            "По закону у вас есть право:",
+            "• Узнать, какие ваши данные хранятся.",
+            "• Потребовать исправить неверные данные.",
+            "• Потребовать удалить аккаунт и данные.",
+            "• Отозвать это согласие в любое время. При отзыве согласия аккаунт удаляется, потому что аккаунт не может работать без адреса почты.",
+            "• Обратиться в уполномоченный государственный орган или в суд, если вы считаете, что ваши права нарушены.",
+            "Чтобы воспользоваться этими правами, напишите на **ramilhasanov2000@gmail.com** с почты вашего аккаунта. Мы ответим как можно скорее."
+          ]
+        },
+        {
+          "title": "8. Дети",
+          "paras": [
+            "В Игру может играть любой человек старше 8 лет. Игроки младше 18 лет должны создавать аккаунт с согласия родителя или законного представителя.",
+            "Родитель в любое время может потребовать удалить аккаунт и данные ребёнка, написав на **ramilhasanov2000@gmail.com**."
+          ]
+        },
+        {
+          "title": "9. Изменения",
+          "paras": [
+            "Когда этот документ меняется, мы показываем новый текст в Игре. При важных изменениях при следующем входе вас снова попросят дать согласие. Не приняв новый текст, нельзя продолжать играть онлайн с этим аккаунтом, но удалить аккаунт можно в любое время."
+          ]
+        },
+        {
+          "title": "10. Согласие",
+          "paras": [
+            "Отмечая «Я прочитал(а) и принимаю Правила» и создавая аккаунт, я подтверждаю, что:",
+            "• я прочитал(а) и понял(а) этот документ;",
+            "• если мне меньше 18 лет, мой родитель или законный представитель согласен;",
+            "• я добровольно соглашаюсь на обработку моего адреса почты и игровых данных для целей, указанных выше;",
+            "• я знаю, что могу отозвать это согласие в любое время."
+          ]
+        }
+      ]
+    }
+  }
+}
