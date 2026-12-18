@@ -917,7 +917,7 @@ function useCode(purpose: Purpose, email: string, code: string): string | null {
 /** The privacy rules (shared/privacy.json): a sign-up must accept this version. When it goes up, the app asks
  *  every player whose consentVersion is lower to read and accept the new text before playing online again. */
 const PRIVACY_VERSION = privacy.version;
-const NEEDS_CONSENT = 'Davam etmək üçün qaydaları qəbul edin. Oyunun köhnə versiyasındasansa, oyunu yenilə.';
+const NEEDS_CONSENT = 'Davam etmək üçün qaydaları qəbul et. Oyunun köhnə versiyasındasansa, oyunu yenilə.';
 const consentOf = (u: User) => ({ consentVersion: u.consentVersion ?? 0, consentAt: u.consentAt ?? null, privacyVersion: PRIVACY_VERSION });
 const session = (u: User) => ({ token: u.token, user: { id: u.id, name: u.name, email: u.email, ...consentOf(u) } });
 
@@ -1761,7 +1761,7 @@ app.post('/api/games', auth, (req, res) => {
   const u = (req as AuthedRequest).user;
   const { civId } = req.body ?? {};
   if (!canPlayOnline(u)) return bad(res, ONLINE_LOCKED, 402);
-  if (!(civId in CIVS)) return bad(res, 'Xalq tapılmadı');
+  if (!(civId in CIVS)) return bad(res, 'Dövlət tapılmadı');
   const ruler = pickRuler(u, civId, req.body?.ruler);
   if (ruler === undefined) return bad(res, 'Bu hökmdar səndə yoxdur — mağazadan al');
   const settings = settingsFrom(req.body);
@@ -1790,8 +1790,8 @@ app.post('/api/games/join', auth, (req, res) => {
   if (g.seats.some((s) => s.userId === u.id)) return void res.json(summary(g, u.id));
   if (!canPlayOnline(u)) return bad(res, ONLINE_LOCKED, 402);
   if (g.seats.length >= g.settings.maxHumans) return bad(res, 'Oyun doludur');
-  if (!(civId in CIVS)) return bad(res, 'Xalq tapılmadı');
-  if (g.seats.some((s) => s.civId === civId)) return bad(res, `${CIVS[civId].short} artıq seçilib, başqa xalq seç`);
+  if (!(civId in CIVS)) return bad(res, 'Dövlət tapılmadı');
+  if (g.seats.some((s) => s.civId === civId)) return bad(res, `${CIVS[civId].short} artıq seçilib, başqa dövlət seç`);
   const ruler = pickRuler(u, civId, req.body?.ruler);
   if (ruler === undefined) return bad(res, 'Bu hökmdar səndə yoxdur — mağazadan al');
   g.seats.push({ userId: u.id, name: u.name, civId, ruler });
@@ -1810,8 +1810,8 @@ app.post('/api/games/:id/seat', auth, (req, res) => {
   const seat = g.seats.find((x) => x.userId === u.id);
   if (!seat) return bad(res, 'Bu otaqda deyilsən');
   const civId = req.body?.civId as CivId;
-  if (!(civId in CIVS)) return bad(res, 'Xalq tapılmadı');
-  if (g.seats.some((x) => x !== seat && x.civId === civId)) return bad(res, `${CIVS[civId].short} artıq seçilib, başqa xalq seç`);
+  if (!(civId in CIVS)) return bad(res, 'Dövlət tapılmadı');
+  if (g.seats.some((x) => x !== seat && x.civId === civId)) return bad(res, `${CIVS[civId].short} artıq seçilib, başqa dövlət seç`);
   const ruler = pickRuler(u, civId, req.body?.ruler);
   if (ruler === undefined) return bad(res, 'Bu hökmdar səndə yoxdur — mağazadan al');
   seat.civId = civId;
@@ -1962,7 +1962,7 @@ app.post('/api/games/:id/orders', auth, (req, res) => {
   if (!g || !pid || !g.state) return bad(res, 'Oyun tapılmadı', 404);
   if (g.status !== 'playing') return bad(res, 'Oyun bitib');
   if (Number(req.body?.round) !== g.state.round) return bad(res, 'Bu tur artıq bitib', 409);
-  if (isBot(g.state.players.find((p) => p.id === pid)!)) return bad(res, 'Xalqını indi kompüter idarə edir. Əvvəlcə idarəni geri al', 409);
+  if (isBot(g.state.players.find((p) => p.id === pid)!)) return bad(res, 'Dövlətini indi kompüter idarə edir. Əvvəlcə idarəni geri al', 409);
   const orders = Array.isArray(req.body?.orders) ? (req.body.orders as Order[]).slice(0, 300) : [];
   g.orders[pid] = orders;
   if (g.drafts) delete g.drafts[pid];
@@ -2387,7 +2387,7 @@ app.post('/api/admin/users/:id/gift', adminAuth, (req, res) => {
   const u = users.get(String(req.params.id));
   if (!u) return bad(res, 'Tapılmadı', 404);
   const civId = String(req.body?.civId ?? '');
-  if (!(civId in CIVS)) return bad(res, 'Xalq tapılmadı');
+  if (!(civId in CIVS)) return bad(res, 'Dövlət tapılmadı');
   const lv = req.body?.level;
   const levels = lv === 'all' ? [1, 2, 3] : [1, 2, 3].includes(Number(lv)) ? [Number(lv)] : [];
   if (!levels.length) return bad(res, 'Səviyyə səhvdir');

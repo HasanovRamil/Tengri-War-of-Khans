@@ -720,10 +720,10 @@ function applyOrderInner(s: GameState, p: Player, o: Order, ev: GameEvent[]): vo
       const t = tileAt(s, u.x, u.y)!;
       const c = t.cityId ? s.cities[t.cityId] : undefined;
       if (!c || c.owner === p.id) return fail(ev, p, 'Burada tutulacaq kənd yoxdur');
-      if (!hostile(s, p.id, c.owner)) return fail(ev, p, 'Bu xalqla sülh var — şəhərini tutmaq üçün əvvəl müharibə elan et');
+      if (!hostile(s, p.id, c.owner)) return fail(ev, p, 'Bu dövlətlə sülh var — şəhərini tutmaq üçün əvvəl müharibə elan et');
       const stayed = u.startX === u.x && u.startY === u.y && !u.fresh;
       // like Polytopia: arrive this round, capture next round
-      if (!stayed) return fail(ev, p, 'Kəndi tutmaq üçün bir tur orada qalmaq lazımdır');
+      if (!stayed) return fail(ev, p, 'Tutmaq üçün əsgər bir tur orada dayanmalıdır (gəldiyi tur tuta bilməz)');
       captureCity(s, p, c, ev);
       u.moved = true;
       u.attacked = true;
@@ -880,7 +880,7 @@ function applyOrderInner(s: GameState, p: Player, o: Order, ev: GameEvent[]): vo
     case 'offer': {
       const to = s.players.find((pp) => pp.id === o.to);
       if (!to || !to.alive || to.id === p.id) return fail(ev, p, 'Bu oyunçuya təklif göndərmək olmaz');
-      if (!(p.met ?? []).includes(to.id)) return fail(ev, p, 'Bu xalqla hələ qarşılaşmamısan');
+      if (!(p.met ?? []).includes(to.id)) return fail(ev, p, 'Bu dövlətlə hələ qarşılaşmamısan');
       if (s.diplomacyMode === 'noAlliance') return fail(ev, p, 'İttifaqsız modda təklif göndərmək olmur');
       // diplomacy is learned: Elçilik for trade and peace, Andlaşma for alliances
       if (!hasTech(p.techs, p.civId, 'embassy')) return fail(ev, p, 'Təklif göndərmək üçün "Elçilik" araşdırması lazımdır');
@@ -895,7 +895,7 @@ function applyOrderInner(s: GameState, p: Player, o: Order, ev: GameEvent[]): vo
         if (rel === 'alliance') return fail(ev, p, 'Müttəfiqdən tələb etmək olmaz');
         if (power(s, p.id) < power(s, to.id) * DEMAND_RATIO) return fail(ev, p, 'Tələb etmək üçün ordun ondan ən azı 1,5 qat güclü olmalıdır');
       }
-      if (o.treaty === 'peace' && rel !== 'war') return fail(ev, p, 'Bu xalqla onsuz da sülh var');
+      if (o.treaty === 'peace' && rel !== 'war') return fail(ev, p, 'Bu dövlətlə onsuz da sülh var');
       if (o.treaty === 'alliance' && rel === 'alliance') return fail(ev, p, 'Onsuz da müttəfiqsiniz');
       if (o.treaty === 'alliance' && rel === 'war') return fail(ev, p, 'İttifaqdan əvvəl sülh bağlamaq lazımdır');
       const why = dealBlocker(s, p.id, give);
@@ -963,7 +963,7 @@ function applyOrderInner(s: GameState, p: Player, o: Order, ev: GameEvent[]): vo
       if (!u || u.owner !== p.id || u.fresh || u.attacked) return fail(ev, p, 'Hücum mümkün deyil');
       const t = tileAt(s, o.x, o.y);
       if (!t || !(t.building || t.road) || !t.owner) return fail(ev, p, 'Burada vurulacaq bina yoxdur');
-      if (!hostile(s, p.id, t.owner)) return fail(ev, p, 'Bu xalqla sülh/ittifaq var — əvvəl müharibə elan et');
+      if (!hostile(s, p.id, t.owner)) return fail(ev, p, 'Bu dövlətlə sülh/ittifaq var — əvvəl müharibə elan et');
       const can = raidTargets(s, u, o.x, o.y);
       if (!can.length) return fail(ev, p, unitStats(s, u).range >= 2 ? 'Hədəf uzaqdadır' : 'Binanı yandırmaq üçün onun xanasında dayanmaq lazımdır');
       if (!can.includes(o.target)) return fail(ev, p, o.target === 'villager' ? 'Burada kəndli yoxdur' : 'Bunu buradan vurmaq olmaz');
@@ -1245,7 +1245,7 @@ function approach(s: GameState, p: Player, u: Unit, x: number, y: number, ev: Ga
 function doAttack(s: GameState, p: Player, u: Unit, target: Unit, ev: GameEvent[], allowApproach: boolean, strength?: { hp: number; fallen: boolean }) {
   const fallen = !!strength?.fallen;
   if (target.owner === p.id) return fail(ev, p, 'Öz vahidinə hücum olmaz');
-  if (!hostile(s, p.id, target.owner)) return fail(ev, p, 'Bu xalqla sülh/ittifaq var — əvvəl müharibə elan et');
+  if (!hostile(s, p.id, target.owner)) return fail(ev, p, 'Bu dövlətlə sülh/ittifaq var — əvvəl müharibə elan et');
   const range = unitStats(s, u).range;
   if (dist(u.x, u.y, target.x, target.y) > range) {
     if (!allowApproach || u.moved || fallen) return failUnit(ev, p, 'Hədəf uzaqdadır', u.id);

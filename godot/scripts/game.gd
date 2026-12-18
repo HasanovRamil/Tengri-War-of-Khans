@@ -337,7 +337,7 @@ func order(o: Dictionary) -> bool:
 	if busy:
 		return false
 	if mode == "online" and (net.submitted or _bot_me()):
-		say(I18n.t("Xalqını indi kompüter idarə edir.") if _bot_me() else I18n.t("Əmrlər göndərilib. Dəyişmək üçün ↩ ilə geri al."))
+		say(I18n.t("Dövlətini indi kompüter idarə edir.") if _bot_me() else I18n.t("Əmrlər göndərilib. Dəyişmək üçün ↩ ilə geri al."))
 		return false
 	var ev := []
 	var before := Turn.clone(plan)
@@ -386,7 +386,7 @@ func ask_demolish(t: Dictionary) -> void:
 
 ## "Meşəni qır" asks first too: the forest becomes open field for good (its game goes with it)
 func ask_clear_forest(t: Dictionary) -> void:
-	var body := I18n.t("Meşə qırılacaq, yer tarlaya çevriləcək.")
+	var body := I18n.t("Meşə qırılacaq, yer açıq çölə çevriləcək.")
 	if t.get("resource") == "animal":
 		body += " " + I18n.t("Heyvanlar da gedəcək.")
 	confirm(I18n.t("Əminsən?"), body, "🪓 " + I18n.t("Bəli, qır"), func(): order({"kind": "clearForest", "x": t.x, "y": t.y}))
@@ -1328,7 +1328,7 @@ func _open_turn_order() -> void:
 		nm.autowrap_mode = TextServer.AUTOWRAP_OFF
 		nm.clip_text = true
 		row.add_child(nm)
-		var st_text := ("☠️ " + I18n.t("məğlub")) if not pl.alive else ("🏳 " + I18n.t("təslim olub")) if pl.get("surrendered", false) else (("🤖 " + I18n.t("bot idarə edir")) if pl.get("controlledBy") == "bot" else (I18n.t("üsyanda") if int(pl.get("rebellion", 0)) > 0 else I18n.t("oynayır")))
+		var st_text := ("☠️ " + I18n.t("məğlub")) if not pl.alive else ("🏳 " + I18n.t("təslim olub")) if pl.get("surrendered", false) else (("🤖 " + I18n.t("kompüter oynayır")) if pl.get("controlledBy") == "bot" else (I18n.t("üsyanda") if int(pl.get("rebellion", 0)) > 0 else I18n.t("oynayır")))
 		var st := UiKit.label(st_text, 14, UiKit.DIM)
 		st.autowrap_mode = TextServer.AUTOWRAP_OFF
 		row.add_child(st)
@@ -2503,7 +2503,7 @@ func _open_menu() -> void:
 			for c in _ui.get_children():
 				if c.has_meta("settings"):
 					c.queue_free()
-			confirm(I18n.t("Təslim olursan?"), I18n.t("Xalqını kompüter idarə edəcək və onu geri ala bilməyəcəksən. Hamı təslim olsa, sonda qalan oyunçu qalib olur."), "🏳 " + I18n.t("Bəli, təslim ol"), _surrender)])
+			confirm(I18n.t("Təslim olursan?"), I18n.t("Dövlətini kompüter idarə edəcək və onu geri ala bilməyəcəksən. Hamı təslim olsa, sonda qalan oyunçu qalib olur."), "🏳 " + I18n.t("Bəli, təslim ol"), _surrender)])
 	UiKit.open_settings(_ui, _reopen, actions)
 
 
@@ -3311,9 +3311,9 @@ func _on_bot_note(n: Dictionary) -> void:
 	if n.get("id") != game_id:
 		return
 	if n.get("surrender", false):
-		say("🏳 " + I18n.t("{name} təslim oldu — xalqını kompüter idarə edir", {"name": n.name}))
+		say("🏳 " + I18n.t("{name} təslim oldu — dövlətini kompüter idarə edir", {"name": n.name}))
 	else:
-		say(I18n.t("{name} oyunçusunun yeri bota verildi", {"name": n.name}) if n.get("bot") else I18n.t("{name} idarəni geri aldı", {"name": n.name}))
+		say(I18n.t("{name} oyundan çıxdı, onun yerinə kompüter oynayır", {"name": n.name}) if n.get("bot") else I18n.t("{name} idarəni geri aldı", {"name": n.name}))
 	load_online()
 
 
@@ -3353,11 +3353,11 @@ func _refresh_net() -> void:
 	var v := VBoxContainer.new()
 	_banner.add_child(v)
 	if _surrendered_me():
-		v.add_child(UiKit.label("🏳 " + I18n.t("Təslim oldun. Xalqını kompüter idarə edir."), 20, UiKit.TEXT, true))
+		v.add_child(UiKit.label("🏳 " + I18n.t("Təslim oldun. Dövlətini kompüter idarə edir."), 20, UiKit.TEXT, true))
 		_banner.visible = true
 		return
 	if _bot_me():
-		v.add_child(UiKit.label("🤖 " + I18n.t("Xalqını indi kompüter idarə edir."), 20, UiKit.TEXT, true))
+		v.add_child(UiKit.label("🤖 " + I18n.t("Dövlətini indi kompüter idarə edir."), 20, UiKit.TEXT, true))
 		v.add_child(UiKit.button(I18n.t("İdarəni geri al"), _take_back, "main"))
 		_banner.visible = true
 		return
@@ -3371,7 +3371,7 @@ func _refresh_net() -> void:
 		x.custom_minimum_size = Vector2(56, 52)
 		h.add_child(x)
 		v.add_child(h)
-		v.add_child(UiKit.label(I18n.t("5 dəqiqə ərzində qayıtmasa, yerini bot avtomatik idarə edəcək."), 16, UiKit.GOLD))
+		v.add_child(UiKit.label(I18n.t("5 dəqiqəyə qayıtmasa, onun yerinə kompüter oynayacaq."), 16, UiKit.GOLD))
 		v.add_child(UiKit.button(I18n.t("Yerini kompüterə ver"), func(): _hand_to_bot(pid), "main"))
 		_banner.visible = true
 		return

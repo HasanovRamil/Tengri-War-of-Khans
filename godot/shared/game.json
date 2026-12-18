@@ -30,7 +30,7 @@
   },
   {
    "id": "massive",
-   "name": "Massiv",
+   "name": "Çox böyük",
    "size": 32,
    "maxRivals": 15,
    "defaultRivals": 8
@@ -60,7 +60,7 @@
   {
    "id": "archipelago",
    "name": "Arxipelaq",
-   "text": "Çoxlu orta adalar — gəmi lazımdır"
+   "text": "Çoxlu orta ölçülü adalar — gəmi lazımdır"
   },
   {
    "id": "waterWorld",
@@ -92,7 +92,7 @@
   {
    "id": "easy",
    "name": "Asan",
-   "text": "Kompüter az qazanır, ehtiyatla döyüşür və sülhə tez razı olur",
+   "text": "Kompüter 45% az qazanır, ehtiyatla döyüşür və sülhə tez razı olur",
    "income": 0.55,
    "start": {
     "food": 0,

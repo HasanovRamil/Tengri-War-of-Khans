@@ -311,7 +311,7 @@ func _refresh_grid() -> void:
 	if not ids.is_empty() and Data.civ_ids.all(func(c): return fully_owned(String(c))):
 		var done := PanelContainer.new()
 		done.add_theme_stylebox_override("panel", UiKit.box(UiKit.PANEL, 14, UiKit.GOLD))
-		done.add_child(UiKit.label("♛  " + I18n.t("Bütün krallıqlar artıq səndədir."), 18, UiKit.GOLD, true))
+		done.add_child(UiKit.label("♛  " + I18n.t("Bütün dövlətlər artıq səndədir."), 18, UiKit.GOLD, true))
 		_grid_holder.add_child(done)
 	_grid_holder.add_child(grid)
 	for civ in ids:
@@ -320,7 +320,7 @@ func _refresh_grid() -> void:
 		var empty := PanelContainer.new()
 		empty.add_theme_stylebox_override("panel", UiKit.box(UiKit.PANEL, 14, UiKit.LINE))
 		var all_mine := Data.civ_ids.all(func(c): return fully_owned(String(c)))
-		empty.add_child(UiKit.label(I18n.t("Bütün krallıqlar artıq səndədir.") if all_mine else I18n.t("Axtarışa uyğun dövlət tapılmadı."), 18, UiKit.DIM))
+		empty.add_child(UiKit.label(I18n.t("Bütün dövlətlər artıq səndədir.") if all_mine else I18n.t("Axtarışa uyğun dövlət tapılmadı."), 18, UiKit.DIM))
 		_grid_holder.add_child(empty)
 
 
@@ -494,7 +494,7 @@ func _slot(civ: String, lvl: int) -> Control:
 		lock.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		frame.add_child(lock)
 	# "Sv 2 · 11 ⚔": the level and how many soldiers that ruler leads
-	var lv := UiKit.label(I18n.t("Sv {n}", {"n": lvl}) + " · %d ⚔" % ArmyView.units_of(civ, lvl - 1).size(), 12, UiKit.TEXT, true)
+	var lv := UiKit.label(I18n.t("Səviyyə {n}", {"n": lvl}) + " · %d ⚔" % ArmyView.units_of(civ, lvl - 1).size(), 12, UiKit.TEXT, true)
 	lv.autowrap_mode = TextServer.AUTOWRAP_OFF
 	lv.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	lv.add_theme_color_override("font_outline_color", Color("0b1222"))
@@ -600,8 +600,8 @@ func _detail_wide() -> Control:
 		var pv := VBoxContainer.new()
 		pv.add_theme_constant_override("separation", 5)
 		bar.add_child(pv)
-		pv.add_child(UiKit.title(I18n.t("Krallıq paketi · 25% endirim"), 20, UiKit.GOLD))
-		var what: String = I18n.t("{civ} – 3 hökmdar (Sv 1, 2, 3)", {"civ": I18n.civ_name(sel_civ)}) if pack.levels.size() == 3 else I18n.t("{civ} – 2 hökmdar (Sv 2, 3)", {"civ": I18n.civ_name(sel_civ)})
+		pv.add_child(UiKit.title(I18n.t("Hökmdar paketi · 25% endirim"), 20, UiKit.GOLD))
+		var what: String = I18n.t("{civ} – 3 hökmdar (səviyyə 1, 2, 3)", {"civ": I18n.civ_name(sel_civ)}) if pack.levels.size() == 3 else I18n.t("{civ} – 2 hökmdar (səviyyə 2, 3)", {"civ": I18n.civ_name(sel_civ)})
 		pv.add_child(UiKit.label(what, 14, UiKit.TEXT))
 		pv.add_child(UiKit.label(I18n.t("25% endirim tətbiq olunub"), 13, UiKit.TURQ, true))
 		pv.add_child(UiKit.label(Store.price_text(pack), 22, UiKit.GOLD, true))
@@ -689,10 +689,10 @@ func _detail_mobile() -> Control:
 		var bundle_content := VBoxContainer.new()
 		bundle_content.add_theme_constant_override("separation", 5)
 		bar.add_child(bundle_content)
-		var tag := UiKit.title(I18n.t("Krallıq paketi · 25% endirim"), 20, UiKit.GOLD)
+		var tag := UiKit.title(I18n.t("Hökmdar paketi · 25% endirim"), 20, UiKit.GOLD)
 		tag.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		bundle_content.add_child(tag)
-		var what: String = I18n.t("{civ} – 3 hökmdar (Sv 1, 2, 3)", {"civ": I18n.civ_name(sel_civ)}) if pack.levels.size() == 3 else I18n.t("{civ} – 2 hökmdar (Sv 2, 3)", {"civ": I18n.civ_name(sel_civ)})
+		var what: String = I18n.t("{civ} – 3 hökmdar (səviyyə 1, 2, 3)", {"civ": I18n.civ_name(sel_civ)}) if pack.levels.size() == 3 else I18n.t("{civ} – 2 hökmdar (səviyyə 2, 3)", {"civ": I18n.civ_name(sel_civ)})
 		bundle_content.add_child(UiKit.label(what, 15, UiKit.TEXT))
 		bundle_content.add_child(UiKit.label(I18n.t("25% endirim tətbiq olunub"), 12, UiKit.TURQ, true))
 		var price := UiKit.label(Store.price_text(pack), 22, UiKit.GOLD, true)
@@ -751,7 +751,7 @@ func _detail_mobile() -> Control:
 		lk.custom_minimum_size = Vector2(22, 22)
 		lk.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		lv.add_child(lk)
-	var lvl_l := UiKit.label(I18n.t("Sv {n}", {"n": sel_lvl}), 20, UiKit.TEXT, true)
+	var lvl_l := UiKit.label(I18n.t("Səviyyə {n}", {"n": sel_lvl}), 20, UiKit.TEXT, true)
 	lvl_l.autowrap_mode = TextServer.AUTOWRAP_OFF
 	lv.add_child(lvl_l)
 	var status := (I18n.t("Pulsuz") if Store.is_free(sel_civ, sel_lvl) else I18n.t("Səndə")) if mine else Store.price_text(p)

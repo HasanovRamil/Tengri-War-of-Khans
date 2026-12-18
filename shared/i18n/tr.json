@@ -1,8 +1,8 @@
 {
   "ui": {
     "Münasibətlər cədvəli": "Dünya ilişkileri",
-    "Cədvəldə iki xalq seç": "Tabloda iki devlet seçin",
-    "Müharibə möhləti": "Savaş ertelemesi",
+    "Cədvəldə iki xalq seç": "Tabloda iki devlet seç",
+    "Müharibə möhləti": "Savaşa kalan süre",
     "Elçilik açıqdır": "Elçilik açık",
     "Möhlət: {n} tur": "Erteleme: {n} tur",
     "Gözləyir": "Bekliyor",
@@ -33,10 +33,10 @@
     "Mənim əlaqələrim": "İlişkilerim",
     "Səndən istəyir": "Senden istiyor",
     "Sənə verir": "Sana veriyor",
-    "Tanıdığın xalqlar": "Tanıdığın halklar",
+    "Tanıdığın dövlətlər": "Tanıdığın devletler",
     "müttəfiq": "müttefik",
     "sənin gücün": "senin gücün",
-    "Ölkələr arası": "Ülkeler arası",
+    "Dövlətlər arası": "Devletler arası",
     "Hər rəqibin kimlə döyüşdüyü, kimlə sülhdə və kimlə ittifaqda olduğu. ⏳ döyüşə neçə tur qaldığını göstərir.": "Her rakibin kiminle savaştığı, kiminle barışta ve kiminle ittifakta olduğu. ⏳ savaşın başlamasına kaç tur kaldığını gösterir.",
     "Səninlə": "Seninle",
     "Döyüşür": "Savaşıyor",
@@ -78,8 +78,8 @@
     "Bu e-poçt artıq istifadə olunur": "Bu e-posta zaten kullanılıyor",
     "Bu username artıq tutulub": "Bu kullanıcı adı zaten alınmış",
     "Bütün ordular eyni anda hərəkət edir": "Bütün ordular aynı anda hareket ediyor",
-    "{name} oyunçusunun yeri bota verildi": "{name} oyuncusunun yeri bota devredildi",
-    "5 dəqiqə ərzində qayıtmasa, yerini bot avtomatik idarə edəcək.": "5 dakika içinde dönmezse, bot otomatik olarak yerini devralacak.",
+    "{name} oyundan çıxdı, onun yerinə kompüter oynayır": "{name} oyundan çıktı, yerine bilgisayar oynuyor",
+    "5 dəqiqəyə qayıtmasa, onun yerinə kompüter oynayacaq.": "5 dakika içinde dönmezse, yerine bilgisayar oynayacak.",
     "Bağla": "Kapat",
     "Öyrənilib": "Öğrenildi",
     "Öyrən": "Öğren",
@@ -125,7 +125,7 @@
     "Gizlət": "Gizle",
     "Göstər": "Göster",
     "Gözləmə otağı": "Bekleme odası",
-    "Dəvət kodu — dostlarına göndər": "Davet kodu — arkadaşlarına gönder",
+    "Otaq kodu — dostlarına göndər": "Oda kodu — arkadaşlarına gönder",
     "{size} xəritə ({n}×{n}) · tur vaxtı: {time} · {ai} kompüter rəqib": "{size} harita ({n}×{n}) · tur süresi: {time} · {ai} bilgisayar rakip",
     "Qələbə: fəth": "Zafer: fetih",
     "Qələbə: 🏆 {n} xal": "Zafer: 🏆 {n} puan",
@@ -139,21 +139,21 @@
     "Bitib": "Bitti",
     "Sənin növbən!": "Senin sıran!",
     "Tur {n} · rəqiblər oynayır": "Tur {n} · rakipler oynuyor",
-    "Online": "Online",
+    "Onlayn": "Online",
     "Dostlar": "Arkadaşlar",
     "Oyun yarat": "Oyun kur",
-    "Dostunun kodu ilə qoşul": "Arkadaşının koduyla katıl",
+    "Otaq kodu ilə qoşul": "Oda koduyla katıl",
     "Qoşul": "Katıl",
     "Oyunlarım": "Oyunlarım",
     "Hələ oyun yoxdur.": "Henüz oyun yok.",
-    "Ən azı 2 oyunçu seç (hökmdarlara toxun)": "En az 2 oyuncu seç (hükümdarlara dokun)",
+    "Ən azı 2 oyunçu lazımdır: hökmdarlara toxunub seç": "En az 2 oyuncu gerekir: hükümdarlara dokunup seç",
     "Oyunu qur": "Oyunu kur",
-    "Bir kompüterdə": "Tek bilgisayarda",
-    "{n} xalq · kompüterə qarşı, bir kompüterdə və ya online": "{n} devlet · bilgisayara karşı, tek bilgisayarda veya online",
+    "Dostlarla bir kompüterdə": "Tek bilgisayarda birlikte",
+    "{n} dövlət · kompüterə qarşı, dostlarla bir kompüterdə və ya onlayn": "{n} devlet · bilgisayara karşı, arkadaşlarla tek bilgisayarda veya çevrimiçi",
     "Tengri-nin yeni Windows versiyası hazırdır": "Tengri'nin yeni Windows sürümü hazır",
     "Yüklə": "İndir",
     "Ağac hökmdardan altı tərəfə budaqlanır: bir araşdırma açılanda onun budaqları açılır. Siçanla sürüşdür, təkərlə böyüt-kiçilt, üstünə bas, öyrən.": "Ağaç hükümdardan altı yöne dallanır: bir araştırma açılınca dalları açılır. Fareyle sürükle, tekerlekle yakınlaştır-uzaklaştır, tıkla, öğren.",
-    "Bir telefonda": "Tek telefonda",
+    "Dostlarla bir telefonda": "Tek telefonda birlikte",
     "Online oyun yarat": "Online oyun kur",
     "Oyuna qoşul": "Oyuna katıl",
     "{king} ilə başla": "{king} ile başla",
@@ -162,10 +162,10 @@
     "{king} ilə qoşul": "{king} ile katıl",
     "Türk xaqanlıqları": "Türk kağanlıkları",
     "Dünya imperiyaları": "Dünya imparatorlukları",
-    "Oyunçuların hökmdarlarına ardıcıllıqla toxun": "Oyuncuların hükümdarlarına sırayla dokun",
+    "Hər oyunçu üçün növbə ilə bir hökmdar seç": "Her oyuncu için sırayla bir hükümdar seç",
     "Hökmdarını seç": "Hükümdarını seç",
     "Kod: {code}": "Kod: {code}",
-    "Neçə nəfər oynayacaq (insan)": "Kaç kişi oynayacak (insan)",
+    "Neçə nəfər oynayır": "Kaç kişi oynuyor",
     "Tur vaxtı": "Tur süresi",
     "Xəritə ölçüsü": "Harita boyutu",
     "Xəritə tipi": "Harita tipi",
@@ -202,7 +202,7 @@
     "Əmrlər artıq göndərilib — rəqiblər gözlənilir": "Emirler zaten gönderildi — rakipler bekleniyor",
     "Bu yer hələ kəşf olunmayıb": "Burası henüz keşfedilmedi",
     "Endirmə ləğv olundu": "Karaya çıkarma iptal edildi",
-    "Bu xalqla sülh var — hücum üçün əvvəl müharibə elan et (🤝)": "Bu milletle barış var — saldırmak için önce savaş ilan et (🤝)",
+    "Bu xalqla sülh var — hücum üçün əvvəl müharibə elan et (🤝)": "Bu devletle barış var — saldırmak için önce savaş ilan et (🤝)",
     "Rəqiblər düşünür… {i}/{n}": "Rakipler düşünüyor… {i}/{n}",
     "Tur hesablanır…": "Tur hesaplanıyor…",
     "Sənin əmrlərin icra olunur": "Senin emirlerin uygulanıyor",
@@ -327,14 +327,14 @@
     "Çıxış": "Çıkış",
     "Hesabı sil": "Hesabı sil",
     "Hesabı həmişəlik sil": "Hesabı kalıcı olarak sil",
-    "İstifadəçi adın, e-poçtun və şifrən serverdən silinəcək. Davam edən online oyunlarda imperiyan kompüterə veriləcək. Bu geri qaytarılmır.": "Kullanıcı adın, e-postan ve şifren sunucudan silinecek. Devam eden online oyunlarda imparatorluğun bilgisayara geçecek. Bu geri alınamaz.",
+    "İstifadəçi adın, e-poçtun və şifrən serverdən silinəcək. Davam edən onlayn oyunlarda imperiyan kompüterə veriləcək. Bu geri qaytarılmır.": "Kullanıcı adın, e-postan ve şifren sunucudan silinecek. Devam eden online oyunlarda imparatorluğun bilgisayara geçecek. Bu geri alınamaz.",
     "İmtina": "Vazgeç",
     "Xəta": "Hata",
     "Kiçik": "Küçük",
     "Orta": "Orta",
     "Böyük": "Büyük",
     "Nəhəng": "Devasa",
-    "Massiv": "Dev",
+    "Çox böyük": "Çok büyük",
     "Quraqlıq": "Kurak topraklar",
     "Göllər": "Göller",
     "Pangeya": "Pangea",
@@ -347,7 +347,7 @@
     "Böyük quru, içində göllər": "Büyük kara, içinde göller",
     "Bir böyük qitə, ətrafı dəniz": "Denizle çevrili tek büyük kıta",
     "Bir neçə qitə, aralarında dəniz": "Birkaç kıta, aralarında deniz",
-    "Çoxlu orta adalar — gəmi lazımdır": "Çok sayıda orta ada — gemi gerekli",
+    "Çoxlu orta ölçülü adalar — gəmi lazımdır": "Çok sayıda orta ada — gemi gerekli",
     "Kiçik adalar, hər yer su": "Küçük adalar, her yer su",
     "Xal limitinə ilk çatan qalib gəlir (ya da hamını fəth edən)": "Puan sınırına ilk ulaşan kazanır (ya da herkesi fetheden)",
     "Bütün rəqib şəhərləri alan qalib gəlir": "Bütün rakip şehirleri alan kazanır",
@@ -356,7 +356,8 @@
     "{name} hərəkət edir": "{name} hamle yapıyor",
     "{p}: {u} hərəkət etdi": "{p}: {u} hareket etti",
     "{u} öldü": "{u} öldü",
-    "cavab −{n}": "karşılık −{n}",
+    "cavab −{n}": "karşı darbe −{n}",
+    "geri zərbə −{n}": "karşı darbe −{n}",
     "{u} həlak oldu": "{u} şehit düştü",
     "{p} {city} tutdu": "{p} {city} şehrini aldı",
     "{p}: yeni kəndli hazırlandı": "{p}: yeni köylü hazırlandı",
@@ -395,8 +396,10 @@
     "Hədəf artıq yoxdur": "Hedef artık yok",
     "Tutmaq mümkün deyil": "Alınamıyor",
     "Burada tutulacaq kənd yoxdur": "Burada alınacak köy yok",
-    "Bu xalqla sülh var — şəhərini tutmaq üçün əvvəl müharibə elan et": "Bu milletle barış var — şehrini almak için önce savaş ilan et",
-    "Kəndi tutmaq üçün bir tur orada qalmaq lazımdır": "Köyü almak için bir tur orada kalmak gerekir",
+    "Bu xalqla sülh var — şəhərini tutmaq üçün əvvəl müharibə elan et": "Bu devletle barış var — şehrini almak için önce savaş ilan et",
+    "Bu dövlətlə sülh var — şəhərini tutmaq üçün əvvəl müharibə elan et": "Bu devletle barış var — şehrini almak için önce savaş ilan et",
+    "Kəndi tutmaq üçün bir tur orada qalmaq lazımdır": "Almak için asker orada bir tur durmalı (geldiği tur alamaz)",
+    "Tutmaq üçün əsgər bir tur orada dayanmalıdır (gəldiyi tur tuta bilməz)": "Almak için asker orada bir tur durmalı (geldiği tur alamaz)",
     "Şəhər sənin deyil": "Şehir senin değil",
     "{city}: boş liman yoxdur — dəniz kənarında liman tik": "{city}: boş liman yok — deniz kenarında liman kur",
     "{city}: şəhər xanası doludur": "{city}: şehir karesi dolu",
@@ -417,9 +420,11 @@
     "Əsgər yalnız gəminin yanındakı quruya düşə bilər": "Asker yalnızca geminin yanındaki karaya çıkabilir",
     "Sahildəki xana doludur": "Kıyıdaki kare dolu",
     "Bu oyunçuya təklif göndərmək olmaz": "Bu oyuncuya teklif gönderilemez",
-    "Bu xalqla hələ qarşılaşmamısan": "Bu milletle henüz karşılaşmadın",
+    "Bu xalqla hələ qarşılaşmamısan": "Bu devletle henüz karşılaşmadın",
+    "Bu dövlətlə hələ qarşılaşmamısan": "Bu devletle henüz karşılaşmadın",
     "Təklif boşdur": "Teklif boş",
-    "Bu xalqla onsuz da sülh var": "Bu milletle zaten barış var",
+    "Bu xalqla onsuz da sülh var": "Bu devletle zaten barış var",
+    "Bu dövlətlə onsuz da sülh var": "Bu devletle zaten barış var",
     "Onsuz da müttəfiqsiniz": "Zaten müttefiksiniz",
     "İttifaqdan əvvəl sülh bağlamaq lazımdır": "İttifaktan önce barış yapmak gerekir",
     "Bu şəhəri istəmək olmaz": "Bu şehir istenemez",
@@ -430,7 +435,8 @@
     "Bu araşdırma açıq deyil": "Bu araştırma açık değil",
     "Qızıl çatmır": "Altın yetmiyor",
     "Öz vahidinə hücum olmaz": "Kendi birliğine saldırılamaz",
-    "Bu xalqla sülh/ittifaq var — əvvəl müharibə elan et": "Bu milletle barış/ittifak var — önce savaş ilan et",
+    "Bu xalqla sülh/ittifaq var — əvvəl müharibə elan et": "Bu devletle barış/ittifak var — önce savaş ilan et",
+    "Bu dövlətlə sülh/ittifaq var — əvvəl müharibə elan et": "Bu devletle barış/ittifak var — önce savaş ilan et",
     "Hədəf uzaqdadır": "Hedef uzakta",
     "Hədəfə çatmaq olmur": "Hedefe ulaşılamıyor",
     "Razılaşma baş tutmadı: {why}": "Anlaşma gerçekleşmedi: {why}",
@@ -463,7 +469,8 @@
     "Oyun artıq başlayıb": "Oyun zaten başladı",
     "Yalnız dostlarını dəvət edə bilərsən": "Yalnızca arkadaşlarını davet edebilirsin",
     "Bu dost artıq oyundadır": "Bu arkadaş zaten oyunda",
-    "Xalq tapılmadı": "Millet bulunamadı",
+    "Xalq tapılmadı": "Devlet bulunamadı",
+    "Dövlət tapılmadı": "Devlet bulunamadı",
     "Xəritə ölçüsü səhvdir": "Harita boyutu hatalı",
     "Bu kodla gözləyən oyun tapılmadı": "Bu kodla bekleyen oyun bulunamadı",
     "Oyun doludur": "Oyun dolu",
@@ -492,7 +499,7 @@
     "Kompüterin çətinliyi": "Bilgisayar zorluğu",
     "Çətinlik: {name}": "Zorluk: {name}",
     "Asan": "Kolay",
-    "Kompüter az qazanır, ehtiyatla döyüşür və sülhə tez razı olur": "Bilgisayar az kazanır, temkinli savaşır ve barışa çabuk razı olur",
+    "Kompüter 45% az qazanır, ehtiyatla döyüşür və sülhə tez razı olur": "Bilgisayar %45 az kazanır, temkinli savaşır ve barışa çabuk razı olur",
     "Normal": "Normal",
     "Kompüter səninlə eyni şərtlərdə oynayır": "Bilgisayar seninle aynı şartlarda oynar",
     "Çətin": "Zor",
@@ -511,17 +518,17 @@
     "Tarlanı vur": "Tarlayı vur",
     "Bağı vur": "Bahçeyi vur",
     "Ovçu daxmasını vur": "Avcı kulübesini vur",
-    "Odunçunu vur": "Oduncuyu vur",
+    "Odunçu daxmasını vur": "Oduncu kulübesini vur",
     "Daş ocağını vur": "Taş ocağını vur",
     "Mədəni vur": "Madeni vur",
-    "Balıqçılığı vur": "Balıkçılığı vur",
+    "Balıqçı daxmasını vur": "Balıkçı kulübesini vur",
     "Tarlanı yandır": "Tarlayı yak",
     "Bağı yandır": "Bahçeyi yak",
     "Ovçu daxmasını yandır": "Avcı kulübesini yak",
-    "Odunçunu yandır": "Oduncuyu yak",
+    "Odunçu daxmasını yandır": "Oduncu kulübesini yak",
     "Daş ocağını dağıt": "Taş ocağını yık",
     "Mədəni dağıt": "Madeni yık",
-    "Balıqçılığı dağıt": "Balıkçılığı yık",
+    "Balıqçı daxmasını dağıt": "Balıkçı kulübesini yık",
     "rəqib bir kəndli itirir": "rakip bir köylü kaybeder",
     "tam dağılacaq": "tamamen yıkılacak",
     "{p}: kəndli öldürüldü ({b})": "{p}: köylü öldürüldü ({b})",
@@ -545,7 +552,7 @@
     "Hamınız bir ittifaqsınız: birlikdə kompüterə qarşı.": "Hepiniz tek ittifaksınız: birlikte bilgisayara karşı.",
     "Hər kəs özü üçün oynayır.": "Herkes kendisi için oynar.",
     "mirvari": "inci",
-    "Mirvari yatağı: gəmin burada dayandıqca hər tur +{g} qızıl. Düşmən gəmisi gəlib tuta bilər.": "İnci yatağı: geminiz burada durdukça her tur +{g} altın. Düşman gemisi gelip alabilir.",
+    "Mirvari yatağı: gəmin burada dayandıqca hər tur +{g} qızıl. Düşmən gəmisi gəlib tuta bilər.": "İnci yatağı: gemin burada durdukça her tur +{g} altın. Düşman gemisi gelip alabilir.",
     "İttifaq modu: {n} nəfərlik ittifaqlar. İstədiyin ittifaqa keç, ya da təsadüfi qal — oyun başlayanda yerləşdiriləcəksən. Sonda qalan ittifaq birlikdə qalib olur.": "İttifak modu: {n} kişilik ittifaklar. İstediğin ittifaka geç ya da rastgele kal, oyun başlarken yerleştirilirsin. Sonda kalan ittifak birlikte kazanır.",
     "{ord} ittifaq": "{n}. ittifak",
     "Bura keç": "Buraya geç",
@@ -576,7 +583,7 @@
     "{name} xalqını artıq kompüter idarə edir": "{name} artık bilgisayar tarafından yönetiliyor",
     "{name} idarəni geri aldı": "{name} yönetimi geri aldı",
     "Ayarlar": "Ayarlar",
-    "Xalqını indi kompüter idarə edir.": "Şu an halkını bilgisayar yönetiyor.",
+    "Dövlətini indi kompüter idarə edir.": "Şu an devletini bilgisayar yönetiyor.",
     "İdarəni geri al": "Yönetimi geri al",
     "{name} oyundan çıxıb": "{name} oyundan ayrıldı",
     "Yerini kompüterə ver": "Yerini bilgisayara ver",
@@ -584,14 +591,15 @@
     "Bütün səsləri aç": "Tüm sesleri aç",
     "Profildəki səs ayarları ilə eynidir.": "Profildeki ses ayarlarıyla aynıdır.",
     "Oyun dayanmır: tur vaxtı işləyir.": "Oyun durmaz: tur süresi işlemeye devam eder.",
-    "bot idarə edir": "bilgisayar yönetiyor",
+    "kompüter oynayır": "bilgisayar oynuyor",
     "üsyanda": "isyanda",
     "oynayır": "oynuyor",
     "Kompüter": "Bilgisayar",
     "Oyun sırası": "Oyun sırası",
     "Ötür": "Atla",
     "Oyuna başla": "Oyuna başla",
-    "Xalqını indi kompüter idarə edir. Əvvəlcə idarəni geri al": "Halkını şu an bilgisayar yönetiyor. Önce yönetimi geri al",
+    "Xalqını indi kompüter idarə edir. Əvvəlcə idarəni geri al": "Devletini şu an bilgisayar yönetiyor. Önce yönetimi geri al",
+    "Dövlətini indi kompüter idarə edir. Əvvəlcə idarəni geri al": "Devletini şu an bilgisayar yönetiyor. Önce yönetimi geri al",
     "Bunu ancaq oyunda olan oyunçu edə bilər": "Bunu yalnızca oyunda olan bir oyuncu yapabilir",
     "Oyunçu tapılmadı": "Oyuncu bulunamadı",
     "Öz yerini kompüterə verə bilməzsən": "Kendi yerini bilgisayara veremezsin",
@@ -603,7 +611,7 @@
     "{name} çəkir…": "{name} çekiyor…",
     "Püşk bitdi": "Kura bitti",
     "Gəmini böyüt": "Gemiyi büyüt",
-    "Körpü": "İskele",
+    "Körpü": "Köprü",
     "Liman": "Liman",
     "Tərsanə": "Tersane",
     "{n} gəmi yeri": "{n} gemi yeri",
@@ -619,9 +627,9 @@
     "Teppo hərəkət etdiyi tur atəş aça bilmir": "Teppo hareket ettiği tur ateş edemez",
     "Seçim: bunu öyrənsən \"{tech}\" oyunun sonuna qədər bağlanır": "Seçim: bunu öğrenirsen \"{tech}\" oyun sonuna kadar kapanır",
     "Bu yol bağlanıb — seçimin: \"{tech}\"": "Bu yol kapandı — seçimin: \"{tech}\"",
-    "Doktrina": "Doktrin",
+    "Döyüş üslubu": "Savaş tarzı",
     "Dövlətini seç": "Devletini seç",
-    "Oyunçuların dövlətlərinə ardıcıllıqla toxun": "Oyuncuların devletlerine sırayla dokun",
+    "Hər oyunçu üçün növbə ilə bir dövlət seç": "Her oyuncu için sırayla bir devlet seç",
     "Sıran": "Sıran",
     "Geri al": "Geri al",
     "Əmrlər geri alındı — dəyişib yenidən göndər": "Emirler geri alındı — değiştirip yeniden gönder",
@@ -650,12 +658,12 @@
     "Xal": "Puan",
     "Gözlə…": "Bekle…",
     "tezliklə": "yakında",
-    "{n} xalq · kompüter, bir telefonda və ya online": "{n} devlet · bilgisayara karşı, tek telefonda veya online",
+    "{n} dövlət · kompüterə qarşı, dostlarla bir telefonda və ya onlayn": "{n} devlet · bilgisayara karşı, arkadaşlarla tek telefonda veya çevrimiçi",
     "Tarla": "Tarla",
     "Kəşf olunmayıb": "Keşfedilmedi",
     "Qiymət şəhər sayı və araşdırmalarla artır": "Fiyat şehir ve araştırma sayısıyla artar",
     "Ticarət": "Ticaret",
-    "Hələ heç bir xalqla qarşılaşmamısan. Kəşfə çıx!": "Henüz kimseyle karşılaşmadın. Keşfe çık!",
+    "Hələ heç bir dövlətlə qarşılaşmamısan. Kəşfə çıx!": "Henüz hiçbir devletle karşılaşmadın. Keşfe çık!",
     "məğlub olub": "yenildi",
     "Güc": "Güç",
     "müharibə": "savaş",
@@ -728,17 +736,16 @@
     "Əmrlərini verdin. İndi \"Turu bitir\" düyməsinə bas. Bütün hökmdarlar eyni anda oynayır, sonra turun nəticəsini görəcəksən.": "Emirlerini verdin. Şimdi \"Turu bitir\" düğmesine bas. Bütün hükümdarlar aynı anda oynar, sonra turun sonucunu göreceksin.",
     "Afərin! Hər tur resurs gəlir (yuxarıda). Şəhərlər böyüdükcə daha çox kəndli və əsgər yeri verir, 4-cü səviyyədən sonra sərkərdə gəlir. Kəndləri tut, yol çək, diplomatiya qur. Bol uğurlar!": "Aferin! Her tur kaynak gelir (yukarıda). Şehirler büyüdükçe daha çok köylü ve asker yeri verir, 4. seviyeden sonra komutan gelir. Köyleri al, yol yap, diplomasi kur. Bol şans!",
     "Hələ qızıl çatmır — bir neçə turdan sonra qayıt. Bağla və \"Keç\" bas.": "Henüz altın yetmiyor; birkaç tur sonra dön. Kapat ve \"Geç\" bas.",
-    "Hamıya açıq — açıq oyunlar siyahısındadır": "Herkese açık — açık oyunlar listesinde",
-    "Gizli — yalnız otaq kodu ilə": "Gizli — yalnızca oda koduyla",
+    "Açıq oyun — siyahıda görünür, hər kəs qoşula bilər": "Açık oyun — listede görünür, herkes katılabilir",
+    "Gizli oyun — yalnız otaq kodu ilə": "Gizli oyun — sadece oda koduyla",
     "Açıq oyunlar": "Açık oyunlar",
     "İndi açıq oyun yoxdur — özün yarat.": "Şu an açık oyun yok — kendin kur.",
-    "Otaq kodu ilə qoşul": "Oda koduyla katıl",
     "{n} kompüter": "{n} bilgisayar",
-    "Oyun növü": "Oyun türü",
-    "Hamıya açıq": "Herkese açık",
-    "Gizli": "Gizli",
-    "Oyun açıq oyunlar siyahısına düşür, istənilən oyunçu qoşula bilər.": "Oyun açık oyunlar listesine düşer, herkes katılabilir.",
-    "Oyun siyahıda görünmür, yalnız otaq kodu ilə girmək olar.": "Oyun listede görünmez, yalnızca oda koduyla girilir.",
+    "Kim qoşula bilər": "Kim katılabilir",
+    "Açıq oyun": "Açık oyun",
+    "Gizli oyun": "Gizli oyun",
+    "Oyun «Açıq oyunlar» siyahısında görünür. İstənilən oyunçu oradan qoşula bilər.": "Oyun «Açık oyunlar» listesinde görünür. Herhangi bir oyuncu oradan katılabilir.",
+    "Oyun heç bir siyahıda görünmür. Yalnız 6 rəqəmli otaq kodunu göndərdiyin dostların qoşula bilər.": "Oyun hiçbir listede görünmez. Sadece 6 haneli oda kodunu gönderdiğin arkadaşların katılabilir.",
     "Əvvəl \"{a}\" və \"{b}\" araşdırılmalıdır": "Önce \"{a}\" ve \"{b}\" araştırılmalı",
     "{city}: bu vahid üçün Qışla {n}-ci səviyyədə olmalıdır": "{city}: bu birlik için {n}. seviye kışla gerekir",
     "Rəqəmlər bu dövlətin öz araşdırmaları ilə birlikdə göstərilir": "Rakamlar bu devletin kendi araştırmalarıyla birlikte gösterilir",
@@ -763,7 +770,8 @@
     "Hədiyyə yalnız müttəfiqə göndərilir": "Hediye yalnızca müttefike gönderilir",
     "Hədiyyə boşdur": "Hediye boş",
     "tələbini": "talebini",
-    "{a} {b} xalqına hədiyyə göndərdi": "{a}, {b} halkına hediye gönderdi",
+    "{a} {b} xalqına hədiyyə göndərdi": "{a}, {b} devletine hediye gönderdi",
+    "{a} {b} dövlətinə hədiyyə göndərdi": "{a}, {b} devletine hediye gönderdi",
     "Bütün hökmdarlar (−25%)": "Tüm hükümdarlar (−25%)",
     "2-ci və 3-cü hökmdar (−25%)": "2. ve 3. hükümdar (−25%)",
     "{n}-ci hökmdar": "{n}. hükümdar",
@@ -804,7 +812,7 @@
     "Şəhər kəndli və əsgər hazırlayır, yanında bina tikilir.": "Şehir köylü ve asker yetiştirir, yanına bina kurulur.",
     "Bina tikmək üçün indi resurs çatmır.": "Şu an bina için kaynak yetmiyor.",
     "Qızıl halqadakı xanaya toxun və aşağıda bir bina seç.": "Altın halkadaki kareye dokun ve aşağıdan bir bina seç.",
-    "Tarla və meyvə bağı ət, odunçu taxta, daş ocağı daş verir. Hər bina şəhəri böyüdür.": "Tarla ve meyve bahçesi yiyecek, oduncu odun, taş ocağı taş verir. Her bina şehri büyütür.",
+    "Tarla və meyvə bağı ət, odunçu daxması taxta, daş ocağı daş verir. Hər yeni bina şəhərin inkişafını artırır.": "Tarla ve meyve bahçesi yiyecek, oduncu kulübesi odun, taş ocağı taş verir. Her yeni bina şehrin gelişimini artırır.",
     "Kəndli üçün indi yer və ya ət çatmır.": "Şu an köylü için yer ya da yiyecek yok.",
     "Paytaxtına toxun və \"Kəndli\" düyməsinə bas.": "Başkentine dokun ve \"Köylü\" düğmesine bas.",
     "Bina kəndlisiz işləmir; kəndli boş binaya özü gedir.": "Bina köylüsüz çalışmaz; köylü boş binaya kendisi gider.",
@@ -813,7 +821,7 @@
     "Araşdırmalar qızılla açılır: yeni binalar, əsgərlər, güclər verir.": "Araştırmalar altınla açılır: yeni binalar, askerler, güçler verir.",
     "Parlayan \"Turu bitir\" düyməsinə bas.": "Parlayan \"Turu bitir\" düğmesine bas.",
     "Tur sıra ilə oynanır: solda kimin birinci olduğunu görürsən. Hər tur sıra dəyişir.": "Tur sırayla oynanır: solda kimin birinci olduğunu görürsün. Her tur sıra değişir.",
-    "Afərin! Hər tur resurs gəlir (yuxarıda). Ordu üçün şəhər torpağında Qışla tik. Onu böyütmək üçün araşdırma lazımdır: 2-ci səviyyəyə Dəmirçilik və Atçılıq, 3-cüyə Ox atma və Mühasirə. Şəhərlər böyüdükcə daha çox kəndli və əsgər yeri verir. Kəndləri tut, yol çək, diplomatiya qur. Bol uğurlar!": "Aferin! Her tur kaynak gelir (yukarıda). Ordu için şehir toprağında Kışla kur. Onu yükseltmek için araştırma gerekir: 2. seviyeye Demircilik ve Binicilik, 3. seviyeye Okçuluk ve Kuşatma. Şehirler büyüdükçe daha fazla köylü ve asker yeri verir. Köyleri al, yol yap, diplomasi kur. Bol şans!",
+    "Afərin! Hər tur resurs gəlir (yuxarıda görünür). Əsgər hazırlamaq üçün şəhər torpağında Qışla tik. Qışlanı 2-ci səviyyəyə qaldırmaq üçün Dəmirçilik və Atçılıq, 3-cü səviyyəyə qaldırmaq üçün Oxçuluq və Mühasirə araşdırmaları lazımdır. Şəhərlər böyüdükcə daha çox kəndli və əsgər yeri verir. Kəndləri tut, yol çək, qonşularla danış. Uğurlar!": "Aferin! Her tur kaynak gelir (yukarıda görünür). Asker eğitmek için şehir toprağında Kışla kur. Kışlayı 2. seviyeye çıkarmak için Demircilik ve Binicilik, 3. seviyeye çıkarmak için Okçuluk ve Kuşatma araştırmaları gerekir. Şehirler büyüdükçe daha çok köylü ve asker yeri verir. Köyleri al, yol yap, komşularınla konuş. Bol şans!",
     "Hələ qızıl çatmır — bir neçə turdan sonra qayıt. Pəncərəni bağla, təlim özü davam edəcək.": "Henüz altın yetmiyor — birkaç tur sonra dön. Pencereyi kapat, eğitim kendiliğinden devam eder.",
     "Onlayn oynamaq üçün ən azı bir hökmdar al": "Çevrim içi oynamak için en az bir hükümdar al",
     "Bir dəfə istənilən hökmdarı alandan sonra onlayn rejim həmişəlik açılır — istədiyin qədər oynaya bilərsən.": "Herhangi bir hükümdarı bir kez alınca çevrim içi mod kalıcı olarak açılır — istediğin kadar oyna.",
@@ -860,7 +868,7 @@
     "Növbəti səviyyədə yeni {title} gələcək · {k} inkişaf qalıb": "Sonraki seviyede yeni {title} gelecek · {k} gelişim kaldı",
     "Bağlı şəhərlər: {c}  ·  Bağlı bazarlar: {m}": "Bağlı şehirler: {c}  ·  Bağlı pazarlar: {m}",
     "Şəhərlər: {list}": "Şehirler: {list}",
-    "Takas ({n} ver → 1 al)": "Takas ({n} ver → 1 al)",
+    "Mübadilə: {n} ver, 1 al": "Takas: {n} ver, 1 al",
     "Yer boş qalacaq.": "Yer boş kalacak.",
     "Ver:": "Ver:",
     "Al:": "Al:",
@@ -872,9 +880,9 @@
     "Dənizçilik qolu": "Denizcilik dalı",
     "Sənətkarlıq qolu": "Zanaat dalı",
     "Dövlət və Elm qolu": "Devlet ve Bilim dalı",
-    "Elit ordu və yüksək bina canı açılır": "Elit ordu ve yüksek bina canı açılır",
-    "Ağır/mühasirə ordusu, +1 əsgər limiti və maksimum can açılır": "Ağır/kuşatma ordusu, +1 asker sınırı ve azami can açılır",
-    "Sv {n} üçün Araşdırma → «{t}» ({b}) açılmalıdır{e}": "Sv {n} için Araştırma → «{t}» ({b}) açılmalı{e}",
+    "Nizəçi, oxçu və atlılar açılır, qışlanın canı artır": "Mızrakçı, okçu ve atlılar açılır, kışlanın canı artar",
+    "Mancanaq və ağır əsgərlər açılır, şəhər +1 əsgər yeri alır, qışlanın canı ən yüksək olur": "Mancınık ve ağır askerler açılır, şehir +1 asker yeri alır, kışlanın canı en yüksek olur",
+    "Səviyyə {n} üçün «{t}» araşdırması lazımdır ({b} budağı){e}": "Seviye {n} için «{t}» araştırması gerekir ({b} dalı){e}",
     "Əsas menyu": "Ana menü",
     "Əsgərlər": "Askerler",
     "Kəndlilər": "Köylüler",
@@ -882,20 +890,19 @@
     "Mağaza": "Mağaza",
     "Ordu üçün şəhər torpağında Qışla tik": "Ordu için şehir toprağına Kışla inşa et",
     "Dövlətini seç. Taleyinə hökm et.": "Devletini seç. Kaderine hükmet.",
-    "Sv {n}": "Sv {n}",
+    "Səviyyə {n}": "Seviye {n}",
     "Pulsuz": "Ücretsiz",
     "Səndə": "Sende",
     "Paket −25%": "Paket −25%",
     "Paketi al": "Paketi al",
-    "{civ} – 3 hökmdar (Sv 1, 2, 3) −25%": "{civ} – 3 hükümdar (Sv 1, 2, 3) −%25",
-    "{civ} – 2 hökmdar (Sv 2, 3) −25%": "{civ} – 2 hükümdar (Sv 2, 3) −%25",
-    "{civ} – 3 hökmdar (Sv 1, 2, 3)": "{civ} – 3 hükümdar (Sv 1, 2, 3)",
-    "{civ} – 2 hökmdar (Sv 2, 3)": "{civ} – 2 hükümdar (Sv 2, 3)",
+    "{civ} – 3 hökmdar (səviyyə 1, 2, 3) −25%": "{civ} – 3 hükümdar (Sv 1, 2, 3) −%25",
+    "{civ} – 2 hökmdar (səviyyə 2, 3) −25%": "{civ} – 2 hükümdar (Sv 2, 3) −%25",
+    "{civ} – 3 hökmdar (səviyyə 1, 2, 3)": "{civ} – 3 hükümdar (Sv 1, 2, 3)",
+    "{civ} – 2 hökmdar (səviyyə 2, 3)": "{civ} – 2 hükümdar (Sv 2, 3)",
     "Yazı ölçüsü": "Yazı boyutu",
     "Çox kiçik": "Çok küçük",
-    "Çox böyük": "Çok büyük",
-    "Serverdə e-poçt xidməti qurulmayıb": "E-posta hizmeti geçici olarak kullanılamıyor. Lütfen daha sonra tekrar deneyin.",
-    "Təsdiq məktubu göndərilmədi — bir az sonra yenidən cəhd et": "Doğrulama e-postası gönderilemedi. Lütfen daha sonra tekrar deneyin.",
+    "Serverdə e-poçt xidməti qurulmayıb": "E-posta hizmeti şu an çalışmıyor. Biraz sonra tekrar dene.",
+    "Təsdiq məktubu göndərilmədi — bir az sonra yenidən cəhd et": "Doğrulama e-postası gönderilemedi. Biraz sonra tekrar dene.",
     "{who} ittifaqı pozdu — müharibə 3 tur sonra başlayacaq.": "{who} ittifakı bozdu — savaş 3 tur sonra başlayacak.",
     "{who} ilə müharibə 3 tur sonra başlayacaq.": "{who} ile savaş 3 tur sonra başlayacak.",
     "Müharibəyə {n} tur qalıb": "Savaşın başlamasına {n} tur kaldı",
@@ -918,54 +925,54 @@
     "Daş": "Taş",
     "Qızıl": "Altın",
     "Ən çox şəhər": "En fazla şehir",
-    "İQTİSADİYYAT — əsas resurslar": "EKONOMİ — temel kaynaklar",
-    "Ət kəndli və ordu hazırlamaq, taxta və daş tikinti, qızıl isə araşdırma və bəzi əməliyyatlar üçün lazımdır. Resurs ehtiyatını yuxarı paneldən, tur gəlirini isə gəlir göstəricilərindən izlə.": "Yiyecek köylü ve asker yetiştirmek, odun ve taş inşaat, altın ise araştırma ve bazı işlemler için gerekir. Kaynak stoklarını üst çubuktan, tur gelirini gelir göstergelerinden takip et.",
-    "İŞ YERLƏRİ — kəndliləri düzgün yerləşdir": "İŞ YERLERİ — köylüleri doğru görevlendir",
-    "Odunçu taxta, daş ocağı daş, qızıl mədəni qızıl, tarla və meyvə bağı ərzaq, ovçu daxması ərzaq, balıqçılıq binası balıq/ərzaq gəliri verir. İş yeri kəndlisiz işləməz: binaya toxun, kəndlini təyin et və ya geri götür.": "Kereste kampı odun, taş ocağı taş, altın madeni altın, tarlalar ve meyve bahçeleri yiyecek, avcı kulübesi yiyecek, balıkçılık binası balık/yiyecek geliri sağlar. İş yerleri köylüsüz çalışmaz: işçi atamak veya geri almak için binaya dokun.",
-    "BİNALAR — tikinti və təkmilləşdirmə": "BİNALAR — inşa et ve geliştir",
-    "Boş, sənə məxsus və uyğun xanada tikinti et. Odunçu, tarla, meyvə bağı, ovçu, daş ocağı, qızıl mədəni, balıqçılıq və liman iqtisadiyyat yaradır. Yol hərəkət və əlaqə, divar müdafiə, bazar ticarət, qışla isə əsgər hazırlamaq üçündür. Mövcud binanı seçərək mümkün olduqda təkmilləşdir, təmir et və ya sök.": "Boş, size ait ve uygun bir kareye inşa edin. Kereste kampları, tarlalar, meyve bahçeleri, avcı kulübeleri, taş ocakları, altın madenleri, balıkçılık yapıları ve limanlar ekonomiyi destekler. Yollar hareketi ve bağlantıları, surlar savunmayı, pazarlar ticareti, kışlalar asker eğitimini sağlar. Mevcut bir binayı seçerek uygunsa yükseltin, onarın veya yıkın.",
-    "ŞƏHƏR — böyümə və əhali": "ŞEHİR — büyüme ve nüfus",
-    "Şəhərin inkişaf göstəricisi dolduqca səviyyəsi yüksəlir. Şəhər səviyyəsi və əhali kəndli/əsgər hazırlamaq imkanlarına təsir edir. Paytaxtı qorumaq vacibdir; yeni neytral kəndə daxil olub bir tur dayanmaqla onu özünə birləşdirə bilərsən.": "Şehrin gelişim göstergesi doldukça seviyesi yükselir. Şehir seviyesi ve nüfus, köylü ve asker yetiştirme imkânlarını etkiler. Başkentinizi koruyun. Yeni bir tarafsız köye girip bir tur orada kalarak onu topraklarınıza katabilirsiniz.",
-    "QİŞLA — ordunun istehsal mərkəzi": "KIŞLA — ordunun üretim merkezi",
-    "Əsgər hazırlamaq üçün şəhər ərazisində qışla tik. Qışlanın səviyyəsi hansı qoşun növlərinin hazırlana biləcəyini müəyyən edir. Qışlanı təkmilləşdirmək üçün tələb olunan texnologiyaları araşdır; boş yer yoxdursa, mövcud qışladan əsgəri çıxar və ya əlavə qışla tik.": "Asker yetiştirmek için şehir bölgesine kışla inşa edin. Kışlanın seviyesi hangi birlik türlerinin eğitilebileceğini belirler. Kışlayı geliştirmek için gerekli teknolojileri araştırın. Boş yer yoksa mevcut kışladan bir birliği çıkarın veya yeni bir kışla kurun.",
-    "ORDU — qoşun növləri": "ORDU — birlik türleri",
-    "Şəhər panelində açıq olan qoşunları görəcəksən: piyada, nizəçi, oxçu, süvari, uzaqmənzilli və mühasirə dəstələri, həmçinin xalqına məxsus xüsusi birliklər. Hər birinin qiymətini və göstəricilərini yoxla. Bəzi qoşunlar yüksək səviyyəli qışla və araşdırma tələb edir.": "Şehir panelinde kullanılabilir birlikleri görürsünüz: piyade, mızraklılar, okçular, süvariler, menzilli ve kuşatma birlikleri ile devletinize özgü birlikler. Her birinin maliyetini ve özelliklerini inceleyin. Bazıları daha yüksek seviyeli kışla ve araştırma gerektirir.",
-    "SƏRKƏRDƏ — necə əldə edilir": "KOMUTAN — nasıl elde edilir",
-    "Sərkərdə adi əsgər kimi düymədən hazırlanmır. Şəhər 4-cü səviyyəyə çatanda oyun onu avtomatik verir. Sərkərdəni ordunun yanında saxla, hərəkət və döyüş imkanlarından düzgün istifadə et; sərkərdə itirilərsə yenidən dirilmir.": "Komutan normal asker düğmesiyle eğitilmez. Bir şehir 4. seviyeye ulaştığında oyun komutanı otomatik olarak verir. Komutanı ordunuzun yanında tutun ve hareket ile savaş yeteneklerini doğru kullanın; kaybedilen komutan yeniden diriltilemez.",
-    "TEXNOLOGİYA — inkişaf ağacı": "TEKNOLOJİ — araştırma ağacı",
-    "Araşdırma ekranını açaraq mövcud texnologiyalara bax. İqtisadiyyat və torpaq, atçılıq, meşəçilik, mədənçilik, donanma və dövlət istiqamətləri fərqli üstünlüklər açır. Texnologiyalar yeni binaları, qoşunları, qışla səviyyələrini və diplomatik imkanları aça bilər.": "Mevcut teknolojileri görmek için araştırma ekranını açın. Ekonomi ve toprak, binicilik, ormancılık, madencilik, donanma ve devlet dalları farklı avantajlar sağlar. Teknolojiler yeni binalar, birlikler, kışla seviyeleri ve diplomatik imkânlar açabilir.",
-    "HƏRƏKƏT — xəritəni idarə et": "HAREKET — haritayı yönet",
-    "Öz bölməni seçdikdə işıqlanan xanalar gedə biləcəyi yerlərdir. Dağlıq ərazi hərəkəti məhdudlaşdıra bilər; yollar və keçidlərdən yararlan. Düşmən ərazisinə girməzdən əvvəl münasibətləri və mümkün döyüş nəticəsini yoxla.": "Birliğinizi seçtiğinizde vurgulanan kareler gidebileceği yerleri gösterir. Dağlar hareketi kısıtlayabilir; yolları ve geçitleri kullanın. Düşman bölgesine girmeden önce ilişkileri ve olası savaş sonucunu kontrol edin.",
+    "RESURSLAR — nə nəyə lazımdır": "KAYNAKLAR — hangisi ne işe yarar",
+    "Oyunda 4 resurs var. Ət kəndli və əsgər hazırlamağa, taxta və daş bina tikməyə, qızıl araşdırmaya və güclü əsgərlərə gedir. Nə qədər resursun olduğunu və hər tur nə qədər gələcəyini ekranın yuxarısında görürsən.": "Oyunda 4 kaynak var. Yiyecek köylü ve asker eğitmeye, odun ve taş bina yapmaya, altın araştırmaya ve güçlü askerlere gider. Ne kadar kaynağın olduğunu ve her tur ne kadar geleceğini ekranın üstünde görürsün.",
+    "KƏNDLİLƏR — binada işləyənlər": "KÖYLÜLER — binada çalışanlar",
+    "Bina yalnız içində kəndli olanda resurs verir. Binaya toxun və «Kəndli göndər» düyməsinə bas, kəndlini başqa yerə aparmaq üçün geri çağır. Odunçu daxması taxta, daş ocağı daş, qızıl mədəni qızıl, tarla, meyvə bağı, ovçu və balıqçı daxması isə ət verir.": "Bina ancak içinde köylü varken kaynak verir. Binaya dokun ve «Köylü gönder» düğmesine bas; köylüyü başka yere götürmek için geri çağır. Oduncu kulübesi odun, taş ocağı taş, altın madeni altın; tarla, meyve bahçesi, avcı ve balıkçı kulübesi yiyecek verir.",
+    "BİNALAR — tikmək və yüksəltmək": "BİNALAR — yapmak ve yükseltmek",
+    "Bina yalnız öz torpağındakı boş xanaya tikilir. Xanaya toxun, açılan siyahıdan binanı seç. Hər binanı 3-cü səviyyəyə qədər yüksəltmək olar, amma çox vaxt əvvəl lazım olan araşdırmanı öyrənmək lazımdır. Yol əsgərləri sürətləndirir, divar şəhəri qoruyur, bazar resurs dəyişir, qışla əsgər hazırlayır.": "Bina yalnızca kendi toprağındaki boş kareye yapılır. Kareye dokun ve listeden binayı seç. Her bina 3. seviyeye kadar yükseltilebilir, ama çoğu zaman önce gereken araştırmayı öğrenmen lazım. Yol askerleri hızlandırır, sur şehri korur, pazar kaynak değiştirir, kışla asker eğitir.",
+    "ŞƏHƏR — necə böyüyür": "ŞEHİR — nasıl büyür",
+    "Hər yeni bina və yüksəltmə şəhərin inkişafını artırır. Zolaq dolanda şəhər bir səviyyə qalxır və torpağı genişlənir. Hər şəhər səviyyəsindən 1 artıq kəndli və o qədər də əsgər saxlaya bilər. Neytral kəndi tutmaq üçün əsgərini ora apar və bir tur orada saxla.": "Her yeni bina ve yükseltme şehrin gelişimini artırır. Çubuk dolunca şehir bir seviye atlar ve toprağı genişler. Her şehir seviyesinden 1 fazla köylü ve aynı sayıda asker barındırır. Tarafsız bir köyü almak için askerini oraya götür ve bir tur orada tut.",
+    "QIŞLA — əsgər haradan gəlir": "KIŞLA — asker nereden gelir",
+    "Əsgər hazırlamaq üçün şəhərin torpağında qışla tik, bunun üçün araşdırma lazım deyil. 1-ci səviyyəli qışla piyada verir. 2-ci səviyyə üçün Dəmirçilik və Atçılıq lazımdır: nizəçi, oxçu və atlılar açılır. 3-cü səviyyə üçün Oxçuluq və Mühasirə lazımdır: mancanaq açılır və şəhər +1 əsgər yeri alır.": "Asker eğitmek için şehrin toprağına kışla kur, bunun için araştırma gerekmez. 1. seviye kışla piyade verir. 2. seviye için Demircilik ve Binicilik gerekir: mızrakçı, okçu ve atlılar açılır. 3. seviye için Okçuluk ve Kuşatma gerekir: mancınık açılır ve şehir +1 asker yeri alır.",
+    "ORDU — əsgər növləri": "ORDU — asker türleri",
+    "Əsgəri şəhərə toxunub hazırlayırsan. Hər əsgərin beş göstəricisi var: can, hücum, müdafiə, hərəkət və məsafə. Nizəçi atlıya qarşı güclüdür, atlı oxçunu tez tutur, oxçu uzaqdan vurur. Hər dövlətin öz xüsusi əsgərləri də var.": "Askeri şehre dokunarak eğitirsin. Her askerin beş değeri var: can, saldırı, savunma, hareket ve menzil. Mızrakçı atlıya karşı güçlüdür, atlı okçuyu çabuk yakalar, okçu uzaktan vurur. Her devletin kendine özgü askerleri de var.",
+    "SƏRKƏRDƏ — necə gəlir": "KOMUTAN — nasıl gelir",
+    "Sərkərdəni qışlada hazırlamaq olmur. Şəhər 4-cü səviyyəyə çatanda, sonra da hər yeni səviyyədə oyun sənə bir sərkərdə verir. O, şəhərin özündə yaranır. Sərkərdə ölsə, bir daha qayıtmır, ona görə onu qoru.": "Komutan kışlada eğitilmez. Şehir 4. seviyeye ulaşınca ve sonra her yeni seviyede oyun sana bir komutan verir. Komutan şehrin kendisinde çıkar. Ölen komutan bir daha dönmez, o yüzden onu koru.",
+    "ARAŞDIRMA — yeni imkanlar": "ARAŞTIRMA — yeni imkânlar",
+    "Araşdırma qızılla öyrənilir. Ağacda 6 budaq var: Torpaq, At, Meşə, Dağ, Dəniz və Dövlət. Hər araşdırmanın altında nə verdiyi yazılır: yeni bina, əsgər, binanın növbəti səviyyəsi və ya bonus. Bəzi araşdırmalarda iki yoldan birini seçirsən, digəri oyunun sonuna qədər bağlanır.": "Araştırma altınla öğrenilir. Ağaçta 6 dal var: Toprak, At, Orman, Dağ, Deniz ve Devlet. Her araştırmanın altında ne verdiği yazar: yeni bina, asker, binanın sonraki seviyesi ya da bir bonus. Bazı araştırmalarda iki yoldan birini seçersin, öteki oyun sonuna kadar kapanır.",
+    "HƏRƏKƏT — xəritədə gəzmək": "HAREKET — haritada gezmek",
+    "Öz əsgərinə toxun: işıqlanan xanalar onun gedə biləcəyi yerlərdir. Yol əsgəri daha uzağa aparır. Dağa çıxmaq üçün Dağçılıq araşdırması lazımdır. Hamı əmrini eyni vaxtda verir, əsgərlər tur bitəndə birlikdə yeriyir.": "Kendi askerine dokun: ışıklanan kareler gidebileceği yerlerdir. Yol askeri daha uzağa götürür. Dağa çıkmak için Dağcılık araştırması gerekir. Herkes emrini aynı anda verir, askerler tur bitince birlikte yürür.",
     "DÖYÜŞ — hücum və müdafiə": "SAVAŞ — saldırı ve savunma",
-    "Düşmənin durduğu xananı seçilmiş öz qoşununla hədəflə. Hücum əsgərə yox, xanaya edilir: sıran çatanda orada hansı düşmən varsa, o vurulur. Hücumdan əvvəl paneldə təxmini vuracağın və alacağın zərəri yoxla. Can, hücum, müdafiə, hərəkət və məsafə göstəriciləri qoşunların rolunu müəyyən edir. Şəhər və ərazi müdafiəsini nəzərə al.": "Seçtiğiniz birlikle düşmanın durduğu kareyi hedef alın. Saldırı askere değil, kareye yapılır: sıranız geldiğinde orada hangi düşman varsa o vurulur. Saldırmadan önce panelde vereceğiniz ve alacağınız tahmini hasarı kontrol edin. Can, saldırı, savunma, hareket ve menzil değerleri birliklerin rolünü belirler. Şehir ve arazi savunmasını hesaba katın.",
-    "ŞƏHƏRİ TUT — zəbt qaydası": "ŞEHRİ ELE GEÇİR — ele geçirme kuralları",
-    "Düşmən şəhərinə daxil olmaq kifayət deyil: uyğun qoşun şəhərdə bir tur yerində qalmalı və həmin tur hücum etməməlidir. Şərt ödənəndə şəhəri tut əmri görünür. Zəbt edilmiş şəhər iqtisadiyyatını və müdafiəsini bərpa et.": "Düşman şehrine girmek yeterli değildir: uygun bir birlik şehirde bir tur kalmalı ve o tur saldırmamalıdır. Koşul sağlandığında şehri ele geçirme komutu görünür. Ele geçirilen şehrin ekonomisini ve savunmasını yeniden kurun.",
-    "DONANMA — liman və gəmilər": "DONANMA — limanlar ve gemiler",
-    "Dəniz xəritəsində liman və uyğun texnologiyalar donanma qurmağa kömək edir. Gəminin yük tutumunu yoxla; quru qoşununu yaxın gəmi ilə mindir, sahilə yaxınlaş və uyğun xanada endir. Gəmini təkmilləşdirmək mümkündürsə, gəmi panelində həmin əmri seç.": "Deniz haritalarında limanlar ve uygun teknolojiler donanma kurmanıza yardımcı olur. Geminin taşıma kapasitesini kontrol edin; kara birliklerini yakındaki gemiye bindirin, kıyıya yaklaşın ve uygun karede indirin. Gemi geliştirilebiliyorsa gemi panelinden bu komutu seçin.",
-    "BAZAR — resurs mübadiləsi": "PAZAR — kaynak takası",
-    "Bazar tikildikdən sonra onun panelində resursları bir-biri ilə dəyişə bilərsən. Mübadilə məzənnəsini panel göstərir. Bazarın digər bazar və şəhərlərlə yol/şəhər əlaqələri də vacibdir; şəbəkəni genişləndir.": "Pazarı kurduktan sonra panelinden kaynakları birbirleriyle takas edebilirsiniz. Takas oranı panelde gösterilir. Pazarın diğer pazarlar ve şehirlerle yol bağlantıları da önemlidir; ağınızı genişletin.",
-    "DİPLOMATİYA — xalqlarla münasibətlər": "DİPLOMASİ — diğer devletlerle ilişkiler",
-    "Diplomatiya ekranında tanıdığın xalqları və münasibətləri gör. Elçilik texnologiyası təkliflərə, Müqavilə/ittifaq texnologiyası ittifaqa imkan aça bilər. Sülh, ittifaq, ticarət təklifi, hədiyyə, tələb/ultimatum və müharibə elan etmə seçimləri mövcuddur. Təkliflər qarşı tərəfin cavabını gözləyir.": "Diplomasi ekranında keşfettiğiniz devletleri ve onlarla ilişkilerinizi görürsünüz. Elçilik teknolojisi teklifleri, Antlaşma/İttifak teknolojisi ise ittifakları açabilir. Barış, ittifak ve ticaret teklif edebilir, hediye gönderebilir, talep/ültimatom verebilir ve savaş ilan edebilirsiniz. Teklifler karşı tarafın yanıtını bekler.",
-    "BASQIN — kəndli və binalara zərbə": "BASKIN — köylü ve binalara saldırı",
-    "Uyğun mövqedə olan qoşunla düşmən kəndlisinə hücum edə, binanı yandıra və ya dağıda bilərsən. Basqın hədəfləri qoşunun mövqeyindən, məsafədən və binanın xüsusiyyətindən asılıdır. Bu əmrləri verməzdən əvvəl nəticəni və geri çəkilmə yolunu düşün.": "Uygun konumdaki bir birlikle düşman köylüsüne saldırabilir, binayı yakabilir veya yıkabilirsiniz. Baskın hedefleri birliğinizin konumuna, menziline ve binanın özelliklerine bağlıdır. Bu emirleri vermeden önce sonuçları ve geri çekilme yolunu düşünün.",
-    "QƏLƏBƏ — oyunun sonu": "ZAFER — oyunun sonu",
-    "Qələbə şərti seçilmiş oyun rejimindən asılıdır: xal hədəfi və ya fəth. Xal, şəhər, texnologiya, ordu və iqtisadiyyat göstəricilərini statistika ekranından izlə. Hamı planını verir, sonra hərəkət, hücum və zəbt sıra ilə baş verir. Sıra oyunun əvvəlində püşklə təyin olunur və hər tur bir addım dəyişir: A-B-C, B-C-A, C-A-B.": "Zafer koşulu seçilen moda bağlıdır: hedef puana ulaşmak veya rakiplerinizi fethetmek. Puan, şehir, teknoloji, ordu ve ekonomi değerlerini istatistik ekranından takip edin. Herkes planını verir, sonra hareket, saldırı ve fetih sırayla gerçekleşir. Sıra oyunun başında kurayla belirlenir ve her tur bir adım değişir: A-B-C, B-C-A, C-A-B.",
-    "Afərin! Təlimin əsas mərhələsini bitirdin. Bu Akademiya oyundakı iqtisadiyyat, tikinti, ordu, texnologiya, döyüş, diplomatiya və qələbə sistemlərini izah edir. İstənilən mövzunu yenidən oxumaq üçün Təlimi yenidən aç. Uğurlar!": "Tebrikler! Ana eğitimi tamamladınız. Bu Akademi oyunun ekonomi, inşaat, ordu, teknoloji, savaş, diplomasi ve zafer sistemlerini açıklar. Bir konuyu yeniden incelemek istediğinizde Eğitimi tekrar açın. Başarılar!",
-    "Odunçu tikmək üçün uyğun boş xana və ya kifayət qədər taxta yoxdur.": "Kereste kampı kurmak için uygun boş kare veya yeterli odun yok.",
-    "TƏCRÜBƏ 1/5 — Odunçu tik": "UYGULAMA 1/5 — Kereste kampı kur",
-    "Qızıl halqalı xanaya toxun və Odunçu binasını seç. Tikinti əmrini verdikdə bu dərs tamamlanacaq.": "Altın halkayla işaretli kareye dokun ve Kereste Kampı'nı seç. İnşa emrini verdiğinizde bu ders tamamlanır.",
-    "İşləməyən odunçu və ya boş kəndli yoxdur.": "Boşta bir kereste kampı veya müsait köylü yok.",
-    "TƏCRÜBƏ 2/5 — Kəndlini odunçuya göndər": "UYGULAMA 2/5 — Kereste kampına köylü ata",
-    "Odunçu binasını seç və Kəndli göndər düyməsinə bas.": "Kereste Kampı'nı seç ve Köylü Ata düğmesine bas.",
-    "Təkmilləşdirilə bilən odunçu yoxdur.": "Geliştirilebilecek bir kereste kampı yok.",
-    "TƏCRÜBƏ 3/5 — Odunçunu təkmilləşdir": "UYGULAMA 3/5 — Kereste kampını geliştir",
-    "Odunçu binasını seç və Yüksəlt düyməsinə bas.": "Kereste Kampı'nı seç ve Yükselt düğmesine bas.",
+    "Əsgərini seç, sonra düşmənin durduğu xanaya toxun. Hücum əsgərə yox, xanaya edilir: sıran çatanda orada hansı düşmən varsa, o vurulur. Hücumdan əvvəl panel nə qədər vuracağını və nə qədər geri zərbə alacağını göstərir. Meşə, dağ və divar müdafiəçini daha güclü edir.": "Askerini seç, sonra düşmanın durduğu kareye dokun. Saldırı askere değil kareye yapılır: sıran geldiğinde orada hangi düşman varsa o vurulur. Saldırıdan önce panel ne kadar vuracağını ve ne kadar karşı darbe alacağını gösterir. Orman, dağ ve sur savunanı güçlendirir.",
+    "ŞƏHƏRİ TUTMAQ — necə olur": "ŞEHİR ALMAK — nasıl olur",
+    "Düşmən şəhərinə girmək kifayət deyil. Əsgərin turu şəhərin içində başlamalı və həmin tur yerindən tərpənməməli, hücum etməməlidir. Onda «Tut» düyməsi çıxır. Sülh olan dövlətin şəhərini tutmaq üçün əvvəl müharibə elan etməlisən.": "Düşman şehrine girmek yetmez. Askerin tura şehrin içinde başlamalı ve o tur kıpırdamamalı, saldırmamalı. O zaman «Al» düğmesi çıkar. Barış içinde olduğun bir devletin şehrini almak için önce savaş ilan etmelisin.",
+    "DƏNİZ — liman və gəmilər": "DENİZ — liman ve gemiler",
+    "Gəmi limanda hazırlanır, hər liman səviyyəsi 1 gəmi yeri verir. Quru əsgərini sahildə gəminin yanına apar və gəmiyə mindir. Sonra gəmini sahilə yaxınlaşdır və əsgəri quruya endir. Daha böyük gəmi üçün liman yüksəlməli və dəniz araşdırmaları öyrənilməlidir.": "Gemi limanda yapılır, her liman seviyesi 1 gemi yeri verir. Kara askerini kıyıda geminin yanına götür ve gemiye bindir. Sonra gemiyi kıyıya yaklaştır ve askeri karaya indir. Daha büyük gemi için liman yükseltilmeli ve deniz araştırmaları öğrenilmeli.",
+    "BAZAR — resurs dəyişmək": "PAZAR — kaynak değiştirmek",
+    "Bazarda artıq resursunu lazım olanla dəyişə bilərsən: 3 ver, 1 al. Bazara toxun, nə verib nə alacağını seç. Şəhərlərini yolla paytaxta bağla: hər bağlı şəhər hər tur qızıl gətirir.": "Pazarda fazla kaynağını ihtiyacın olanla değiştirebilirsin: 3 ver, 1 al. Pazara dokun, ne verip ne alacağını seç. Şehirlerini yolla başkente bağla: bağlı her şehir her tur altın getirir.",
+    "DİPLOMATİYA — başqa dövlətlərlə": "DİPLOMASİ — diğer devletlerle",
+    "Diplomatiya ekranında tanıdığın dövlətləri və onlarla münasibətini görürsən. Sülh, ticarət və hədiyyə təklifi göndərmək üçün Elçilik araşdırması, ittifaq üçün Andlaşma araşdırması lazımdır. Təklif qarşı tərəf cavab verənə qədər gözləyir. Müharibə elan etmək həmişə mümkündür.": "Diplomasi ekranında tanıdığın devletleri ve onlarla ilişkini görürsün. Barış, ticaret ve hediye teklifi göndermek için Elçilik araştırması, ittifak için Antlaşma araştırması gerekir. Teklif karşı taraf cevap verene kadar bekler. Savaş ilan etmek her zaman mümkün.",
+    "BASQIN — düşmən binasına zərbə": "AKIN — düşman binasına darbe",
+    "Düşmən torpağında əsgərinlə binanı yandıra, dağıda və ya içindəki kəndlini vura bilərsən. Tarla, meyvə bağı, ovçu, odunçu daxması və bazar yanır, qalanları dağıdılır. Mancanaq binaya daha çox zərər vurur. Bina hər tur bir az özü bərpa olur.": "Düşman toprağında askerinle binayı yakabilir, yıkabilir ya da içindeki köylüyü vurabilirsin. Tarla, meyve bahçesi, avcı, oduncu kulübesi ve pazar yanar, gerisi yıkılır. Mancınık binaya daha çok hasar verir. Bina her tur biraz kendini onarır.",
+    "QƏLƏBƏ — oyun necə bitir": "ZAFER — oyun nasıl biter",
+    "Qələbə şərtini oyunun əvvəlində seçirsən: xal həddinə ilk çatan və ya bütün rəqibləri məğlub edən qalib gəlir. Xal şəhər, bina, araşdırma, ordu və xəzinədən gəlir. Hər tur hamı əmrini verir, sonra əmrlər sıra ilə yerinə yetirilir. Sıra hər tur bir addım dəyişir: A-B-C, B-C-A, C-A-B.": "Zafer koşulunu oyunun başında seçersin: puan sınırına ilk ulaşan ya da bütün rakipleri yenen kazanır. Puan şehir, bina, araştırma, ordu ve hazineden gelir. Her tur herkes emrini verir, sonra emirler sırayla yerine getirilir. Sıra her tur bir adım kayar: A-B-C, B-C-A, C-A-B.",
+    "Afərin! Təlimin əsas mərhələsini bitirdin. Bu Akademiya oyundakı iqtisadiyyat, tikinti, ordu, texnologiya, döyüş, diplomatiya və qələbə sistemlərini izah edir. İstənilən mövzunu yenidən oxumaq üçün Təlimi yenidən aç. Uğurlar!": "Tebrikler! Temel eğitimi bitirdin. Akademi oyunun ekonomi, inşaat, ordu, araştırma, savaş, diplomasi ve zafer kurallarını anlatır. Bir konuya yeniden bakmak istersen Eğitimi tekrar aç. Bol şans!",
+    "Odunçu daxması tikmək üçün boş meşə xanası və ya taxta çatmır.": "Oduncu kulübesi için boş orman karesi yok ya da odun yetmiyor.",
+    "TƏCRÜBƏ 1/5 — Odunçu daxması tik": "PRATİK 1/5 — Oduncu kulübesi kur",
+    "Qızıl halqalı xanaya toxun və «Odunçu daxması» seç. Tikinti əmrini verəndə bu addım bitir.": "Altın halkalı kareye dokun ve «Oduncu kulübesi» seç. İnşa emrini verince bu adım biter.",
+    "Kəndlisi olmayan odunçu daxması və ya boş kəndli yoxdur.": "Köylüsü olmayan oduncu kulübesi ya da boş köylü yok.",
+    "TƏCRÜBƏ 2/5 — Kəndlini odunçu daxmasına göndər": "PRATİK 2/5 — Köylüyü oduncu kulübesine gönder",
+    "Odunçu daxmasına toxun və «Kəndli göndər» düyməsinə bas.": "Oduncu kulübesine dokun ve «Köylü gönder» düğmesine bas.",
+    "Yüksəldilə bilən odunçu daxması yoxdur.": "Yükseltilebilecek oduncu kulübesi yok.",
+    "TƏCRÜBƏ 3/5 — Odunçu daxmasını yüksəlt": "PRATİK 3/5 — Oduncu kulübesini yükselt",
+    "Odunçu daxmasına toxun və «Yüksəlt» düyməsinə bas.": "Oduncu kulübesine dokun ve «Yükselt» düğmesine bas.",
     "Paytaxtda qışla tikmək üçün uyğun xana və resurs yoxdur.": "Başkentte kışla kurmak için uygun kare veya yeterli kaynak yok.",
     "TƏCRÜBƏ 4/5 — Qışla tik": "UYGULAMA 4/5 — Kışla kur",
-    "Paytaxtın üzərindəki qızıl halqalı xanaya toxun və Qışla seç.": "Başkentinizdeki altın halkalı kareye dokun ve Kışla'yı seç.",
-    "Hazırda hazırlana bilən əsgər yoxdur. Qışla və uyğun resurs/texnologiya tələb oluna bilər.": "Şu anda eğitilebilecek asker yok. Kışla, kaynak veya gerekli teknoloji gerekebilir.",
+    "Paytaxtın yanındakı qızıl halqalı xanaya toxun və «Qışla» seç.": "Başkentinin yanındaki altın halkalı kareye dokun ve «Kışla» seç.",
+    "İndi hazırlana bilən əsgər yoxdur. Qışla, resurs və ya lazım olan araşdırma çatmır.": "Şu an eğitilebilecek asker yok: kışla, kaynak ya da gereken araştırma eksik.",
     "TƏCRÜBƏ 5/5 — Əsgər hazırla": "UYGULAMA 5/5 — Birlik eğit",
-    "Paytaxtı seç və açıq olan qoşun növlərindən birini hazırla.": "Başkenti seç ve mevcut birlik türlerinden birini eğit.",
+    "Paytaxta toxun və açıq olan əsgərlərdən birini hazırla.": "Başkentine dokun ve açılmış askerlerden birini eğit.",
     "Xaqan göstəriciləri": "Kağan göstergeleri",
     "Qələbə faizi · bitmiş online oyunlara əsasən": "Galibiyet oranı · tamamlanan çevrimiçi oyunlara göre",
     "Premium oyunçu": "Premium oyuncu",
@@ -985,31 +992,29 @@
     "{n} / 3 açılıb": "{n} / 3 açıldı",
     "Qələbə qazan": "Zafer kazan",
     "Hələ hökmdar almamısan": "Henüz hükümdar satın almadın",
-    "Onlayn": "Çevrimiçi",
     "{n} oyunçu gözləyir": "{n} oyuncu bekliyor",
     "İndi açıq oyun yoxdur — öz oyununu yarat və dostlarını dəvət et.": "Şu anda açık oyun yok — kendi oyununu oluştur ve arkadaşlarını davet et.",
     "və daha {n} oyun…": "ve {n} oyun daha…",
-    "Dostunun göndərdiyi 6 rəqəmli kodu daxil et.": "Arkadaşının gönderdiği 6 haneli kodu gir.",
+    "Dostunun göndərdiyi 6 rəqəmli otaq kodunu yaz.": "Arkadaşının gönderdiği 6 haneli oda kodunu yaz.",
     "Bu bölmədə hələ oyun yoxdur.": "Bu bölümde henüz oyun yok.",
     "Adsız oyun": "İsimsiz oyun",
     "Yeni onlayn oyun": "Yeni çevrimiçi oyun",
-    "Xəritəni və oyun qaydalarını seç. Növbəti addımda dövlətini və hökmdarını təyin edəcəksən.": "Haritayı ve oyun kurallarını seç. Bir sonraki adımda devletini ve hükümdarını belirleyeceksin.",
+    "Xəritəni və oyun qaydalarını seç. Növbəti addımda dövlətini və hökmdarını seçəcəksən.": "Haritayı ve oyun kurallarını seç. Sonraki adımda devletini ve hükümdarını seçeceksin.",
     "Açıq oyun sayı: {n}": "Açık oyun sayısı: {n}",
     "Dövlət axtar…": "Devlet ara…",
-    "Axtarışa uyğun dövlət tapılmadı.": "Aramanızla eşleşen devlet bulunamadı.",
-    "Daha {n} krallıq mağazadadır": "{n} krallık daha mağazada",
-    "Əlavə krallar üçün mağazaya keç": "Ek krallar için mağazaya git",
-    "Bütün krallıqlar artıq səndədir.": "Tüm krallıklar zaten sende.",
+    "Axtarışa uyğun dövlət tapılmadı.": "Aramaya uyan devlet bulunamadı.",
+    "Mağazada daha {n} dövlət var": "Mağazada {n} devlet daha var",
+    "Başqa hökmdarlar üçün mağazaya keç": "Başka hükümdarlar için mağazaya git",
+    "Bütün dövlətlər artıq səndədir.": "Tüm devletler zaten sende.",
     "Seçilmiş hökmdar": "Seçilen hükümdar",
-    "Səviyyə {n}": "Seviye {n}",
     "Amerika": "Amerika",
     "Oyundan çıx": "Oyundan çık",
     "Tam ekran (F11)": "Tam ekran (F11)",
     "Pəncərə rejimi (Esc)": "Pencere modu (Esc)",
-    "Xan almaq üçün əvvəlcə hesaba daxil ol": "Han satın almak için önce hesabınıza giriş yapın",
+    "Xan almaq üçün əvvəlcə hesaba daxil ol": "Hükümdar satın almak için önce hesabına giriş yap",
     "Hökmdar almaq üçün əvvəlcə hesab aç. Hesabın varsa, «Daxil ol»-a keç.": "Hükümdar satın almak için önce hesap aç. Hesabın varsa «Giriş yap»a geç.",
-    "Dövlət üstünlükləri": "Medeniyetin güçlü yönleri",
-    "Krallıq paketi · 25% endirim": "Krallık paketi · %25 indirim",
+    "Dövlət üstünlükləri": "Devletin güçlü yönleri",
+    "Hökmdar paketi · 25% endirim": "Hükümdar paketi · %25 indirim",
     "25% endirim tətbiq olunub": "%25 indirim uygulandı",
     "Otaq kodunu daxil et…": "Oda kodunu gir…",
     "Hal-hazırda açıq oyun yoxdur.": "Şu anda açık oyun yok.",
@@ -1027,7 +1032,7 @@
     "Otağa daxil ol": "Odaya gir",
     "Nəticələr": "Sonuçlar",
     "{n} fərqli əsgər": "{n} farklı asker",
-    "+ 9 əsas əsgər: piyada, nizəçi, oxçu, atlı, atlı oxçu, mühasirə, 3 gəmi": "+ 9 temel asker: piyade, mızrakçı, okçu, atlı, atlı okçu, kuşatma, 3 gemi",
+    "+ 9 adi əsgər: piyada, nizəçi, oxçu, atlı, atlı oxçu, mancanaq və 3 gəmi": "+ 9 sıradan birlik: piyade, mızrakçı, okçu, atlı, atlı okçu, mancınık ve 3 gemi",
     "Açıq çöldəki düşmənə +1 hücum": "Açık alandaki düşmana +1 saldırı",
     "Meşədəki düşmənə +1 hücum": "Ormandaki düşmana +1 saldırı",
     "Şəhərdəki düşmənə +1 hücum": "Şehirdeki düşmana +1 saldırı",
@@ -1079,7 +1084,7 @@
     "Avropa": "Avrupa",
     "Afrika": "Afrika",
     "Türk xalqları": "Türk halkları",
-    "Online oynamaq, dostlarla oyun qurmaq və alışlarını hər cihazda saxlamaq üçün hesabına daxil ol.": "Çevrim içi oynamak, arkadaşlarınla oyun kurmak ve satın aldıklarını her cihazda saklamak için hesabına giriş yap.",
+    "Onlayn oynamaq, dostlarla oyun qurmaq və alışlarını hər cihazda saxlamaq üçün hesabına daxil ol.": "Çevrim içi oynamak, arkadaşlarınla oyun kurmak ve satın aldıklarını her cihazda saklamak için hesabına giriş yap.",
     "Hesab pulsuzdur. E-poçtuna 6 rəqəmli təsdiq kodu göndəririk.": "Hesap ücretsizdir. E-postana 6 haneli bir onay kodu göndeririz.",
     "E-poçtuna göndərdiyimiz 6 rəqəmli kodu yaz.": "E-postana gönderdiğimiz 6 haneli kodu yaz.",
     "Hesabının e-poçtunu yaz, şifrəni yeniləmək üçün kod göndərək.": "Hesabının e-postasını yaz, şifreni yenilemek için kod gönderelim.",
@@ -1093,10 +1098,10 @@
     "Ölkələrin münasibətləri": "Ülkelerin ilişkileri",
     "Bu kateqoriyada ölkə yoxdur": "Bu kategoride ülke yok",
     "Təklifin xülasəsi": "Teklif özeti",
-    "Veriləcək": "Vereceğiniz",
-    "İstəniləcək": "İsteyeceğiniz",
+    "Veriləcək": "Vereceğin",
+    "İstəniləcək": "İsteyeceğin",
     "Təklif tapılmadı": "Teklif bulunamadı",
-    "Təklif tapılmadı və ya sənə aid deyil": "Teklif bulunamadı veya size ait değil",
+    "Təklif tapılmadı və ya sənə aid deyil": "Teklif bulunamadı ya da sana ait değil",
     "Ordu və kəşfiyyat": "Ordu ve istihbarat",
     "Öz ordun": "Kendi ordun",
     "Müttəfiq orduları": "Müttefik orduları",
@@ -1149,7 +1154,7 @@
     "Torpaq": "Toprak",
     "Qoşun": "Ordu",
     "Ağır ordu, +1 əsgər yeri": "Ağır ordu, +1 asker yeri",
-    "Komandan": "Komutan",
+    "Sərkərdə": "Komutan",
     "Nailiyyət açıldı": "Başarım açıldı",
     "+{n} nailiyyət daha": "+{n} başarım daha",
     "Nailiyyətlər hesabında saxlanılır: hər cihazda eyni. Görmək üçün hesabına daxil ol.": "Başarımlar hesabında saklanır, her cihazda aynıdır. Görmek için hesabına giriş yap.",
@@ -1208,10 +1213,10 @@
     "Bu hökmdarın {n} fərqli sərkərdəsi var.": "Bu hükümdarın {n} farklı komutanı var.",
     "Təslim ol": "Teslim ol",
     "Təslim olursan?": "Teslim mi oluyorsun?",
-    "Xalqını kompüter idarə edəcək və onu geri ala bilməyəcəksən. Hamı təslim olsa, sonda qalan oyunçu qalib olur.": "Halkını bilgisayar yönetecek ve geri alamayacaksın. Herkes teslim olursa, sona kalan oyuncu kazanır.",
+    "Dövlətini kompüter idarə edəcək və onu geri ala bilməyəcəksən. Hamı təslim olsa, sonda qalan oyunçu qalib olur.": "Devletini bilgisayar yönetecek ve geri alamayacaksın. Herkes teslim olursa, sona kalan oyuncu kazanır.",
     "Bəli, təslim ol": "Evet, teslim ol",
-    "Təslim oldun. Xalqını kompüter idarə edir.": "Teslim oldun. Halkını bilgisayar yönetiyor.",
-    "{name} təslim oldu — xalqını kompüter idarə edir": "{name} teslim oldu — halkını bilgisayar yönetiyor",
+    "Təslim oldun. Dövlətini kompüter idarə edir.": "Teslim oldun. Devletini bilgisayar yönetiyor.",
+    "{name} təslim oldu — dövlətini kompüter idarə edir": "{name} teslim oldu — devletini bilgisayar yönetiyor",
     "təslim olub": "teslim oldu",
     "Təslim olmusan — idarəni geri almaq olmaz": "Teslim oldun — kontrolü geri alamazsın",
     "Körpünü yandır": "Köprüyü yak",
@@ -1228,7 +1233,7 @@
     "Oyun başlamasa, {m} dəqiqə sonra bağlanacaq": "Başlatılmazsa oyun {m} dakika sonra kapanacak",
     "Oyunçular gözlənilir · {m} dəq sonra bağlanır": "Oyuncular bekleniyor · {m} dk sonra kapanır",
     "Meşəni qır": "Ormanı kes",
-    "Meşə qırılacaq, yer tarlaya çevriləcək.": "Orman kesilecek, yer tarlaya dönecek.",
+    "Meşə qırılacaq, yer açıq çölə çevriləcək.": "Orman kesilecek, kare açık ovaya dönecek.",
     "Heyvanlar da gedəcək.": "Hayvanlar da gidecek.",
     "Bəli, qır": "Evet, kes",
     "{p}: meşə qırıldı": "{p}: orman kesildi",
@@ -1239,12 +1244,16 @@
     "Məxfilik qaydaları yenilənib. Onlayn oynamağa davam etmək üçün oxu və qəbul et.": "Gizlilik kuralları güncellendi. Çevrim içi oynamaya devam etmek için oku ve kabul et.",
     "Hesabdan çıx": "Hesaptan çık",
     "Oxudum, qəbul edirəm": "Okudum, kabul ediyorum",
-    "Davam etmək üçün qaydaları qəbul edin": "Devam etmek için kuralları kabul edin",
+    "Davam etmək üçün qaydaları qəbul et": "Devam etmek için kuralları kabul et",
     "Qaydaları oxudum və qəbul edirəm": "Kuralları okudum ve kabul ediyorum",
     "[url]Qaydaları[/url] oxudum və qəbul edirəm": "[url]Kuralları[/url] okudum ve kabul ediyorum",
     "Məxfilik siyasəti": "Gizlilik politikası",
     "Qaydaları oxu": "Kuralları oku",
-    "Davam etmək üçün qaydaları qəbul edin. Oyunun köhnə versiyasındasansa, oyunu yenilə.": "Devam etmek için kuralları kabul edin. Oyunun eski sürümündeysen oyunu güncelle."
+    "Davam etmək üçün qaydaları qəbul edin. Oyunun köhnə versiyasındasansa, oyunu yenilə.": "Devam etmek için kuralları kabul et. Oyunun eski sürümündeysen oyunu güncelle.",
+    "Davam etmək üçün qaydaları qəbul et. Oyunun köhnə versiyasındasansa, oyunu yenilə.": "Devam etmek için kuralları kabul et. Oyunun eski sürümündeysen oyunu güncelle.",
+    "Başqa oyunçularla internetlə oynayırsan, turları server hesablayır. Əvvəl xəritəni və qaydaları seç, növbəti addımda dövlətini və hökmdarını seçəcəksən.": "Başka oyuncularla internet üzerinden oynarsın, turları sunucu hesaplar. Önce haritayı ve kuralları seç, sonraki adımda devletini ve hükümdarını seçeceksin.",
+    "Tək oynayırsan: bütün rəqiblərini kompüter idarə edir. İnternet lazım deyil.": "Tek başına oynarsın: bütün rakiplerini bilgisayar yönetir. İnternet gerekmez.",
+    "2–8 nəfər bir cihazda növbə ilə oynayır: hər kəs öz növbəsində əmrlərini verir və cihazı növbəti oyunçuya ötürür. İstəsəniz, kompüter rəqiblər də əlavə edə bilərsiniz. İnternet lazım deyil.": "2–8 kişi tek cihazda sırayla oynar: herkes kendi sırasında emirlerini verir ve cihazı sonraki oyuncuya verir. İsterseniz bilgisayar rakipler de ekleyebilirsiniz. İnternet gerekmez."
   },
   "data": {
     "civs": {
@@ -1276,7 +1285,7 @@
         "Nehir gemisi",
         "Dayanıklı atlılar (can 11)",
         "Güçlü okçular (saldırı 3)",
-        "Onlu sistem: yan yana birlikler güçlenir",
+        "Onlu sistem: yanında 2 kendi askeri olan asker +1 saldırı, +1 savunma alır",
         "Zayıf donanma",
         "Teoman dönemi",
         "Teoman",
@@ -1716,7 +1725,7 @@
         "Van gemisi",
         "Türkmen akını: atlı ve atlı okçu hemen",
         "Dayanıklı atlılar (can 11)",
-        "Dağ kaleleri: şehirler +1 savunma",
+        "Dağ kaleleri: şehirlerin savunması yarım kat daha artar",
         "Zayıf donanma",
         "İlim sarayı",
         "Sultan Yakub",
@@ -1914,7 +1923,7 @@
         "Atabey",
         "Kızıl Arslan",
         "Hazar gemisi",
-        "Dağ kaleleri: şehirler +1 savunma",
+        "Dağ kaleleri: şehirlerin savunması yarım kat daha artar",
         "İpek Yolu: yolla bağlı şehirler +2 altın",
         "Sağlam mızrakçılar (can 12)",
         "Atlılar sıradan",
@@ -1975,7 +1984,7 @@
         "Vytautas",
         "Neman kayığı",
         "Hızlı hafif atlılar (hareket 3)",
-        "Tepe kaleleri: sur ve şehirler +1 savunma",
+        "Tepe kaleleri: şehirlerin savunması yarım kat daha artar",
         "Dayanıklı savaşçılar (can 11)",
         "Zayıf donanma",
         "Litvanya kralı",
@@ -1996,7 +2005,7 @@
         "Tuna gemisi",
         "Macar akını: atlı ve atlı okçu hemen",
         "Hızlı atlı okçular (hareket 3)",
-        "Dağ kaleleri: şehirler +1 savunma",
+        "Dağ kaleleri: şehirlerin savunması yarım kat daha artar",
         "Zayıf donanma",
         "I. István",
         "I. István",
@@ -2096,7 +2105,7 @@
         "Dicle kayığı",
         "Kuşatma mühendisleri: mancınık +2 saldırı",
         "Güçlü piyade (saldırı 3)",
-        "Daimi ordu: yan yana birlikler güçlenir",
+        "Daimi ordu: yanında 2 kendi askeri olan asker +1 saldırı, +1 savunma alır",
         "Zayıf donanma",
         "II. Sargon",
         "II. Sargon",
@@ -2134,7 +2143,7 @@
         "İmparator",
         "Maria Theresia",
         "Tuna gemisi",
-        "Viyana kalesi: şehirler +1 savunma",
+        "Viyana kalesi: şehirlerin savunması yarım kat daha artar",
         "Grenadiyerler",
         "Sağlam toplar (can 10)",
         "Zayıf donanma",
@@ -2214,7 +2223,7 @@
         "Mepe",
         "Kraliçe Tamar",
         "Rioni kayığı",
-        "Dağ kaleleri: şehirler +1 savunma",
+        "Dağ kaleleri: şehirlerin savunması yarım kat daha artar",
         "Altın zırh: atlılar +2 can",
         "Sağlam piyade (savunma 3)",
         "Zayıf donanma",
@@ -2235,7 +2244,7 @@
         "Şaka Zulu",
         "Kano",
         "İmpi: hızlı piyade (saldırı 3, hareket 2)",
-        "Manda boynuzu: yan yana birlikler güçlenir",
+        "Manda boynuzu: yanında 2 kendi askeri olan asker +1 saldırı, +1 savunma alır",
         "Güçlü mızrakçılar (saldırı 2)",
         "Atlı ve donanma neredeyse yok",
         "Dingane",
@@ -2275,7 +2284,7 @@
         "Pachacuti",
         "Saz kayığı",
         "Qhapaq Ñan: yol ve yolla bağlı şehir +1 altın",
-        "And kaleleri: şehirler +1 savunma",
+        "And kaleleri: şehirlerin savunması yarım kat daha artar",
         "Dağ ulakları: okçular hareket 2",
         "Atlı ve donanma neredeyse yok",
         "Huayna Capac",
@@ -2296,7 +2305,7 @@
         "Kano",
         "Kartal savaşçıları: piyade saldırı 3",
         "Çiçek savaşları: köylerden +4 altın",
-        "Yan yana birlikler güçlenir",
+        "Yanında 2 kendi askeri olan asker +1 saldırı, +1 savunma alır",
         "Atlı ve donanma neredeyse yok",
         "Itzcoatl",
         "Itzcoatl",
@@ -2372,439 +2381,439 @@
     "techs": {
       "farming": [
         "Tarım",
-        "Tarla kurulabilir (2 et)"
+        "Tarla kurabilirsin. Köylü çalışınca tarla her tur 2 yiyecek verir (ilk hasat 2 tur sonra)."
       ],
       "irrigation": [
         "Sulama",
-        "Tarla 2. seviye (3 et), meyve bahçesi 3. seviye (3 et)"
+        "Tarla 2. seviyeye yükseltilebilir: her tur 3 yiyecek. Meyve bahçesi 3. seviyeye yükseltilebilir: her tur 3 yiyecek."
       ],
       "plough": [
         "Demir saban",
-        "Tarla 3. seviye (5 et)"
+        "Tarla 3. seviyeye yükseltilebilir: her tur 5 yiyecek."
       ],
       "granary": [
         "Tahıl ambarı",
-        "Tarla kurmak şehri iki kat büyütür; tarla yükseltmesi 1 odun pahalı"
+        "Her yeni tarla şehre 2 kat gelişim verir. Tarlayı yükseltmek 1 odun pahalı olur."
       ],
       "orchard": [
         "Bahçecilik",
-        "Meyve bahçesi 2. seviye (2 et)"
+        "Meyve bahçesi 2. seviyeye yükseltilebilir: her tur 2 yiyecek."
       ],
       "market": [
         "Pazar",
-        "Pazar kurulabilir (takas 3→1, yolla bağlı pazarlar arasında kervan altını), pazarı olan şehir +1 altın"
+        "Pazar kurabilirsin. Pazarı olan şehir her tur +1 altın verir. Pazarda 3 kaynağı 1 başka kaynakla değiştirebilirsin. Yolla bağlı pazarlar kervanlardan ek altın kazanır."
       ],
       "embassy": [
         "Elçilik",
-        "Diğer halklara ticaret ve barış teklifi"
+        "Diğer devletlere barış ve ticaret teklifi gönderebilirsin."
       ],
       "covenant": [
         "Antlaşma",
-        "İttifak teklifi"
+        "Diğer devletlere ittifak teklifi gönderebilirsin."
       ],
       "trade": [
         "Ticaret yolu",
-        "Başkente yolla bağlı şehir +1 altın"
+        "Başkente yolla bağlı her şehir her tur +1 altın daha verir."
       ],
       "caravan": [
         "Kervansaray",
-        "Başkente yolla bağlı şehir +1 altın daha"
+        "Başkente yolla bağlı her şehir her tur +1 altın daha verir."
       ],
       "horsemanship": [
         "Binicilik",
-        "Atlı hazırlanabilir"
+        "Atlı hazırlayabilirsin."
       ],
       "roads": [
         "Yol",
-        "Yolda hareket 2 kat hızlı"
+        "Yol yapabilirsin. Yolda birlikler 2 kat hızlı gider, orman ve dağdan durmadan geçer."
       ],
       "bridge": [
         "Köprü",
-        "Tek karelik sığ suya köprü kurulabilir (iki tarafı da kara olmalı): kara birlikleri geçer"
+        "Tek karelik sığ suyun üstüne köprü kurabilirsin (iki yanı da kara olmalı). Kara birlikleri köprüden geçer."
       ],
       "courier": [
         "Ulaklar",
-        "Birlikler ve şehirler 1 kare uzağı görür"
+        "Atlı haberciler: birliklerin ve şehirlerin 1 kare daha uzağı görür."
       ],
       "mounted": [
         "Atlı okçuluk",
-        "Atlı okçu"
+        "Atlı okçu hazırlayabilirsin."
       ],
       "stirrup": [
         "Üzengi",
-        "Atlılar açık arazide saldırıda +1, Mızraklı süvari açılır (hareketten sonra açık arazide ×1.5)"
+        "Atlılar açık ovadaki düşmana +1 saldırıyla vurur. Mızraklı süvari açılır: hareket edip açık ovada saldırınca 1,5 kat vurur."
       ],
       "barding": [
         "Zırhlı at",
-        "Tüm atlılar +3 can"
+        "Bütün atlıların canı +3 (savaş fili hariç)."
       ],
       "nomad": [
         "Göçebe yaşam",
-        "Kendi topraklarından çıkan kara birlikleri +1 hareket"
+        "Kendi toprağından yola çıkan kara birlikleri 1 kare daha fazla gider."
       ],
       "camp": [
         "Ordugâh",
-        "Askerler 1 et ucuz"
+        "Yiyecek isteyen her asker 1 yiyecek ucuza hazırlanır."
       ],
       "forestry": [
         "Ormancılık",
-        "Oduncu kurulabilir (2 odun)"
+        "Oduncu kulübesi kurabilirsin: köylüyle her tur 2 odun."
       ],
       "saw": [
         "Hızar",
-        "Oduncu 2. seviye (3 odun)"
+        "Oduncu kulübesi 2. seviyeye yükseltilebilir: her tur 3 odun."
       ],
       "workshop": [
         "Atölye",
-        "Oduncu 3. seviye (4 odun)"
+        "Oduncu kulübesi 3. seviyeye yükseltilebilir: her tur 4 odun."
       ],
       "traps": [
-        "Tuzak",
-        "Avcı kulübesi 2. seviye (3 et)"
+        "Tuzaklar",
+        "Avcı kulübesi 2. seviyeye yükseltilebilir: her tur 3 yiyecek."
       ],
       "hounds": [
         "Av köpekleri",
-        "Avcı kulübesi 3. seviye (4 et)"
+        "Avcı kulübesi 3. seviyeye yükseltilebilir: her tur 4 yiyecek."
       ],
       "archery": [
         "Okçuluk",
-        "Okçu hazırlanabilir"
+        "Okçu hazırlayabilirsin."
       ],
       "siege": [
         "Kuşatma",
-        "Mancınık (şehre 2 kat hasar)"
+        "Mancınık hazırlayabilirsin. Mancınık şehre saldırınca şehrin savunmasını 2 kat zayıflatır."
       ],
       "gunpowder": [
         "Barut",
-        "Toplar +2 saldırı"
+        "Mancınık ve toplar +2 saldırı alır."
       ],
       "artillery": [
         "Topçuluk",
-        "Toplar şehre 3 kat hasar verir"
+        "Mancınık ve toplar şehrin savunmasını 3 kat zayıflatır (önce 2 kat)."
       ],
       "mountaineering": [
         "Dağcılık",
-        "Bütün kara birlikleri dağa çıkabilir: piyade, okçu, atlı, fil, mancınık, kral ve komutan"
+        "Bütün kara birlikleri dağa çıkabilir: piyade, okçu, atlı, fil, mancınık, hükümdar ve komutan. Dağda savunma 1,5 kat, görüş 2 karedir."
       ],
       "mountainWealth": [
         "Dağ zenginliği",
-        "Çalışan her taş ocağı +1 taş, her altın madeni +1 altın"
+        "Çalışan her taş ocağı +1 taş, çalışan her altın madeni +1 altın daha verir."
       ],
       "mining": [
         "Madencilik",
-        "Taş ocağı (2 taş) ve altın madeni (3 altın)"
+        "Taş ocağı (her tur 2 taş) ve altın madeni (her tur 3 altın) kurabilirsin."
       ],
       "masonry": [
         "Taş işçiliği",
-        "Taş ocağı 2. seviye (3 taş)"
+        "Taş ocağı 2. seviyeye yükseltilebilir: her tur 3 taş."
       ],
       "ironTools": [
         "Demir aletler",
-        "Taş ocağı 3. seviye (4 taş)"
+        "Taş ocağı 3. seviyeye yükseltilebilir: her tur 4 taş."
       ],
       "architecture": [
         "Mimarlık",
-        "Yapılar ve yükseltmeler 1 odun ucuz"
+        "Her yapı ve yükseltme 1 odun ucuza gelir."
       ],
       "deepShaft": [
-        "Derin kuyu",
-        "Altın madeni 2. seviye (4 altın)"
+        "Derin maden",
+        "Altın madeni 2. seviyeye yükseltilebilir: her tur 4 altın."
       ],
       "mint": [
         "Darphane",
-        "Altın madeni 3. seviye (6 altın)"
+        "Altın madeni 3. seviyeye yükseltilebilir: her tur 6 altın."
       ],
       "smithing": [
         "Demircilik",
-        "Mızrakçı (süvariye karşı 2 kat; file karşı tek başına 1,5 kat, yanında başka mızrakçı varken 2 kat)"
+        "Mızrakçı hazırlayabilirsin. Mızrakçı atlıya 2 kat, file 1,5 kat hasar verir (yanında başka mızrakçı varsa 2 kat)."
       ],
       "armor": [
         "Zırh",
-        "Tüm kara birlikleri +1 savunma; piyade ve atlı 1 taş pahalı"
+        "Bütün kara birliklerinin savunması +1. Ama piyade ve atlı hazırlamak 1 taş pahalı olur."
       ],
       "steel": [
         "Çelik",
-        "Piyadeler +1 saldırı, şehre saldırıda +2"
+        "Piyadelerin saldırısı +1, şehre saldırırken toplam +2."
       ],
       "walls": [
         "Sur",
-        "Şehir suru (3 kat savunma)"
+        "Şehir suru kurabilirsin. Surlu şehirde savunma 3 kat güçlüdür (sursuz 1,5 kat)."
       ],
       "castle": [
         "Kale",
-        "Surlu şehrin savunması +1 kat daha"
+        "Surlu şehrin savunması daha da artar: 3 kat yerine 4 kat."
       ],
       "fishing": [
         "Balıkçılık",
-        "Balıkçılık, liman (İskele, 1 gemi yeri) ve küçük kayık (1 asker taşır)"
+        "Balıkçı kulübesi (her tur 2 yiyecek), iskele (1 gemi yeri) ve küçük kayık (1 asker taşır) açılır."
       ],
       "nets": [
-        "Ağ",
-        "Balıkçı 2. seviye (3 et)"
+        "Balık ağı",
+        "Balıkçı kulübesi 2. seviyeye yükseltilebilir: her tur 3 yiyecek."
       ],
       "seaFishing": [
         "Deniz balıkçılığı",
-        "Balıkçı 3. seviye (4 et)"
+        "Balıkçı kulübesi 3. seviyeye yükseltilebilir: her tur 4 yiyecek."
       ],
       "sailing": [
         "Denizcilik",
-        "Savaş gemisi (2 asker taşır), liman 2. seviye (Liman: 2 gemi yeri, gemiler +2 iyileşir)"
+        "Savaş gemisi açılır (2 asker taşır). İskele Limana yükseltilebilir: 2 gemi yeri, limanda dinlenen gemi +2 fazla iyileşir."
       ],
       "navigation": [
         "Seyrüsefer",
-        "Büyük gemi (3 asker taşır), liman 3. seviye (Tersane: 3 gemi yeri, şehir +1 altın), gemiler +1 hareket"
+        "Büyük gemi açılır (3 asker taşır). Liman Tersaneye yükseltilebilir: 3 gemi yeri, şehir her tur +1 altın. Bütün gemiler +1 hareket."
       ],
       "cannonShips": [
         "Toplu gemi",
-        "Gemiler +1 saldırı"
+        "Bütün gemiler +1 saldırı."
       ],
       "harbourTrade": [
         "Liman ticareti",
-        "Limanlı her şehir liman seviyesi kadar altın alır (1 / 2 / 3)"
+        "Limanı olan her şehir her tur limanın seviyesi kadar altın verir: iskele 1, liman 2, tersane 3."
       ],
       "tore": [
         "Töre",
-        "Başkent +1 altın"
+        "Töre: eski Türk devletlerinin yasaları. Başkent her tur +1 altın verir."
       ],
       "writing": [
         "Yazı",
-        "Araştırmalar %10 ucuz"
+        "Bütün araştırmalar %10 ucuzlar."
       ],
       "madrasa": [
         "Medrese",
-        "Araştırmalar %15 daha ucuz (toplam %25)"
+        "Araştırmalar %15 daha ucuzlar (Yazı ile birlikte %25)."
       ],
       "observatory": [
         "Rasathane",
-        "Her 5 araştırma için tur başına +1 altın (en çok +4)"
+        "Öğrendiğin her 5 araştırma için her tur +1 altın (en fazla +4)."
       ],
       "spies": [
         "Casuslar",
-        "Rakip başkentler (ve çevresindeki 1 kare) görünür"
+        "Düşman başkentlerini ve çevresindeki 1 kareyi görürsün."
       ],
       "informers": [
-        "Hafiye",
-        "Rakibin bütün şehirleri (ve çevresindeki 1 kare) görünür"
+        "Hafiyeler",
+        "Düşmanın bütün şehirlerini ve çevresindeki 1 kareyi görürsün."
       ],
       "greatMap": [
         "Büyük harita",
-        "Rakibin bütün toprağı (arazi, binalar, yollar) görünür, birlikleri görünmez. Ulaklar da gerekir"
+        "Düşmanın bütün toprağını görürsün: arazi, binalar, yollar. Askerleri görünmez. Önce Ulaklar gerekir."
       ],
       "spyNetwork": [
         "Casus ağı",
-        "Rakip birlikler kendi topraklarında her turun başında görünür"
+        "Her turun başında düşmanın kendi toprağındaki askerlerini görürsün."
       ],
       "kurultai": [
         "Kurultay",
-        "Kral ölünce isyan 1 tur kısa sürer"
+        "Hanları seçen büyük meclis. Hükümdar ölünce isyan 1 tur az sürer."
       ],
       "divan": [
         "Divan",
-        "Her şehir +1 altın (vergi)"
+        "Devleti yöneten kurul: her şehir vergiyle her tur +1 altın verir."
       ],
       "yasa": [
         "Yasa",
-        "İsyan 1 tur daha kısa, komutanlar +2 can"
+        "Cengiz Han'ın yasaları: isyan bir tur daha az sürer, komutanların canı +2."
       ],
       "tengri": [
         "Yurt Savunması",
-        "Kendi topraklarındaki birlikler +0.5 savunma"
+        "Kendi toprağında savaşan askerlerin savunması +0,5."
       ],
       "shaman": [
-        "Kam-şaman",
-        "Dinlenen birlikler +2 fazla iyileşir"
+        "Şamanlar",
+        "Bu tur yerinden kıpırdamayan ve saldırmayan askerler +2 fazla iyileşir."
       ],
       "compositeBow": [
         "Kompozit yay",
-        "Okçu ve atlı okçu hemen açılır"
+        "Okçu ve atlı okçu hemen açılır."
       ],
       "nomadMarch": [
         "Göçebe akını",
-        "Yol + atlılar ovada yolsuz da hızlı"
+        "Yol yapabilirsin. Atlı ve atlı okçu açık ovada yolsuz da yoldaki kadar hızlı gider."
       ],
       "decimalArmy": [
         "Onlu sistem",
-        "Yanında 2+ dost olan birlik +1 saldırı, +1 savunma"
+        "Ordu onluk, yüzlük, binlik birliklere ayrılırdı. Yanında en az 2 kendi askeri olan asker +1 saldırı, +1 savunma alır."
       ],
       "whistlingArrow": [
         "Islıklı ok",
-        "Okçu açılır; okçu ve atlı okçunun vurduğu düşman sonraki tur 1 kare az gider"
+        "Okçu açılır. Okçu ve atlı okçunun vurduğu düşman sonraki tur 1 kare az gider."
       ],
       "janissaryCorps": [
         "Yeniçeri Ocağı",
-        "Yeniçeri: tüfekli seçkin piyade"
+        "Mızrakçı ve Yeniçeri açılır. Yeniçeri: tüfekli seçkin piyade."
       ],
       "shahiCannon": [
         "Şahi top",
-        "Toplar +3 saldırı, sura 3 kat hasar"
+        "Mancınık ve toplar +3 saldırı alır ve şehrin savunmasını 3 kat zayıflatır."
       ],
       "silkRoad": [
         "İpek Yolu",
-        "Yolla bağlı şehirler +2 altın"
+        "Başkente yolla bağlı her şehir her tur +2 altın daha verir."
       ],
       "ironForge": [
         "Demir ocağı",
-        "Börü atlısı: zırhlı seçkin atlı"
+        "Mızrakçı ve Börü atlısı (zırhlı seçkin atlı) açılır."
       ],
       "orkhonOath": [
         "Orhun andı",
-        "Zırh (+1 savunma) ve kahramanlar +5 can; piyade ve süvari +1 taş"
+        "Bütün kara birliklerinin savunması +1, hükümdar ve komutanların canı +5. Piyade ve atlı hazırlamak 1 taş pahalı olur."
       ],
       "turkmenRaid": [
         "Türkmen akını",
-        "Atlı ve atlı okçu hemen açılır"
+        "Atlı ve atlı okçu hemen açılır."
       ],
       "ghulamGuard": [
         "Gulam muhafızları",
-        "Zırh (+1 savunma) ve Gulam seçkin atlısı; piyade ve süvari +1 taş"
+        "Bütün kara birliklerinin savunması +1 ve Gulam (seçkin atlı) açılır. Piyade ve atlı hazırlamak 1 taş pahalı olur."
       ],
       "warElephants": [
         "Savaş filleri",
-        "Savaş fili ve atlı okçu"
+        "Savaş fili ve atlı okçu açılır."
       ],
       "registan": [
         "Registan",
-        "Sur ve her şehir +1 altın"
+        "Semerkant'ın büyük meydanı: sur kurabilirsin ve her şehir her tur +1 altın verir."
       ],
       "kipchakHost": [
         "Kıpçak ordusu",
-        "Atlı ve Kıpçak atlısı"
+        "Atlı ve Kıpçak atlısı açılır."
       ],
       "yam": [
         "Yam sistemi",
-        "Yol + başkente bağlı şehir +1 altın"
+        "Moğolların at değiştirme menzilleri: yol yapabilirsin ve başkente yolla bağlı her şehir +1 altın daha verir."
       ],
       "sakaHorse": [
         "Saka biniciliği",
-        "Atlı ve Saka atlı okçusu"
+        "Atlı ve Saka atlı okçusu açılır."
       ],
       "goldenArmor": [
         "Altın zırh",
-        "Zırh (+1 savunma), atlılar +2 can; piyade ve süvari +1 taş"
+        "Bütün kara birliklerinin savunması +1, atlıların canı +2. Piyade ve atlı hazırlamak 1 taş pahalı olur."
       ],
       "immortals": [
         "Ölümsüzler",
-        "Okçu ve Ölümsüzler"
+        "Okçu ve Ölümsüzler açılır."
       ],
       "royalRoad": [
         "Kral yolu",
-        "Yol + bağlı şehir +1 altın; yoldaki birlikler 1 kare uzağı görür, başkente yolla bağlı şehirler isyanda da gelir verir"
+        "Yol yapabilirsin ve başkente yolla bağlı her şehir +1 altın daha verir. Yolda duran asker 1 kare uzağı görür. İsyanda da başkente yolla bağlı şehirler gelir verir."
       ],
       "companions": [
         "Hetayroi",
-        "Hetayroi atlısı (saldırı 3)"
+        "İskender'in süvari yoldaşları. Hetayr atlısı açılır (saldırı 3)."
       ],
       "sarissa": [
         "Sarissa",
-        "Falanks: atlıya karşı 2 kat"
+        "Çok uzun bir mızrak. Falanks açılır: atlıya 2 kat hasar verir."
       ],
       "romanRoads": [
         "Roma yolları",
-        "Yol + yolla bağlı şehir +1 altın"
+        "Yol yapabilirsin ve başkente yolla bağlı her şehir +1 altın daha verir."
       ],
       "legion": [
         "Lejyon",
-        "Lejyoner: dayanıklı seçkin piyade"
+        "Mızrakçı ve Lejyoner (dayanıklı seçkin piyade) açılır."
       ],
       "imperialGuard": [
         "İmparatorluk Muhafızları",
-        "Tüfekli seçkin piyade"
+        "Mızrakçı ve İmparatorluk Muhafızı (tüfekli seçkin piyade) açılır."
       ],
       "artilleryCorps": [
         "Büyük batarya",
-        "Yanında başka top olan top +2 saldırı"
+        "Yanında başka top olan top +2 saldırı alır."
       ],
       "mansabdari": [
         "Mansabdarlık",
-        "Atlı ve savaş fili"
+        "Babür ordusunun rütbe sistemi. Atlı ve savaş fili açılır."
       ],
       "mughalArtillery": [
         "Fil topları",
-        "Savaş filinin yanındaki top +2 saldırı"
+        "Savaş filinin yanında duran top +2 saldırı alır."
       ],
       "bargiri": [
         "Bargiri",
-        "Bargir: çok hızlı hafif atlı"
+        "Atlı ve Bargir (çok hızlı hafif atlı) açılır."
       ],
       "hillForts": [
         "Dağ kaleleri",
-        "Sur + şehirler +1 savunma bonusu"
+        "Sur kurabilirsin. Şehirlerin savunması yarım kat daha artar (örneğin surla 3 kat yerine 3,5 kat)."
       ],
       "cossackHost": [
         "Kazak ordusu",
-        "Atlı ve kazak"
+        "Atlı ve Kazak açılır."
       ],
       "balticFleet": [
         "Baltık donanması",
-        "Gemiler +2 can"
+        "Savaş gemisi açılır. Bütün gemilerin canı +2."
       ],
       "tercio": [
         "Tersiyo",
-        "Mızrakçı ve konkistador"
+        "İspanyol mızrak-tüfek alayı. Mızrakçı ve Konkistador açılır."
       ],
       "armada": [
         "Armada",
-        "Gemiler +1 saldırı, +1 can"
+        "Savaş gemisi açılır. Bütün gemiler +1 saldırı ve +1 can alır."
       ],
       "prussianDrill": [
         "Prusya talimi",
-        "Mızrakçı ve grenadiyer"
+        "Mızrakçı ve Grenadiyer açılır."
       ],
       "obliqueOrder": [
         "Eğik düzen",
-        "Zırh (+1 savunma) ve grenadiyerler +1 saldırı; piyade ve süvari +1 taş"
+        "Bütün kara birliklerinin savunması +1, grenadiyerlerin saldırısı +1. Piyade ve atlı hazırlamak 1 taş pahalı olur."
       ],
       "longbow": [
         "Uzun yay",
-        "Uzun yaylı okçu (menzil 3)"
+        "Okçu ve uzun yaylı okçu açılır. Uzun yaylı okçu 3 kare uzağa atar."
       ],
       "royalNavy": [
         "Kraliyet donanması",
-        "Gemiler +1 hareket, +1 saldırı"
+        "Savaş gemisi açılır. Bütün gemiler +1 hareket ve +1 saldırı alır."
       ],
       "chukonuTech": [
         "Çukonu",
-        "Çok atışlı arbalet"
+        "Çok ok atan Çin arbaleti. Okçu ve Çukonu arbaletçisi açılır."
       ],
       "greatWall": [
         "Çin Seddi",
-        "Sur savunması 4 kat"
+        "Sur kurabilirsin. Surlu şehrin savunması 3 kat yerine 4 kat olur."
       ],
       "keshikGuard": [
         "Keşik",
-        "Atlı ve keşik (seçkin atlı okçu)"
+        "Cengiz Han'ın muhafız birliği. Atlı ve Keşik (seçkin atlı okçu) açılır."
       ],
       "siegeEngineers": [
         "Kuşatma mühendisleri",
-        "Mancınık +2 saldırı"
+        "Mancınık açılır. Mancınık ve toplar +2 saldırı alır."
       ],
       "bushido": [
         "Buşido",
-        "Mızrakçı ve samuray"
+        "Samurayların onur yolu. Mızrakçı ve Samuray açılır."
       ],
       "tanegashima": [
         "Tanegaşima",
-        "Teppo tüfekçisi: saldırı 3, menzil 2, hareket ettiği tur ateş edemez"
+        "Japonya'nın ilk tüfeği. Teppo tüfekçisi açılır: saldırı 3, menzil 2, ama hareket ettiği tur ateş edemez."
       ],
       "qizilbashOrder": [
         "Kızılbaş tarikatı",
-        "Kızılbaş seçkin atlısı"
+        "Atlı ve Kızılbaş (seçkin atlı) açılır."
       ],
       "agoge": [
         "Agoge eğitimi",
-        "Spartalı hoplitler ve mızrakçılar"
+        "Sparta'nın sert asker eğitimi. Spartalı Hoplit ve Mızrakçı açılır."
       ],
       "drakkar": [
         "Drakkar akını",
-        "Berserkerler ve uzun savaş gemileri"
+        "Drakkar: Vikinglerin uzun savaş gemisi. Berserker ve uzun savaş gemileri açılır."
       ],
       "zamburakCorps": [
         "Zenbûrekçiler",
-        "Mancınık ve Zenbûrek (deve topu: uzaktan vurur, ateşten sonra yer değiştirebilir, yanındaki düşman atlısı −1 saldırı)"
+        "Mancınık ve Zenbûrek açılır. Zenbûrek: deve üstünde küçük top; uzaktan vurur, ateşten sonra yer değiştirebilir, yanındaki düşman atlısının saldırısı −1."
       ],
       "allianceTrade": [
-        "İttifak Ticareti",
-        "İttifak teklifi"
+        "İttifak ticareti",
+        "Diğer devletlere ittifak teklifi gönderebilirsin."
       ]
     },
     "units": {
@@ -2971,14 +2980,15 @@
       "hunter": "Avcı kulübesi",
       "gatherer": "Meyve bahçesi",
       "farm": "Tarla",
-      "lumber": "Oduncu",
+      "lumber": "Oduncu kulübesi",
       "quarry": "Taş ocağı",
       "goldmine": "Altın madeni",
-      "fishery": "Balıkçı",
+      "fishery": "Balıkçı kulübesi",
       "port": "Liman",
       "road": "Yol",
       "walls": "Sur",
-      "market": "Pazar"
+      "market": "Pazar",
+      "barracks": "Kışla"
     },
     "branches": {
       "economy": "Toprak",

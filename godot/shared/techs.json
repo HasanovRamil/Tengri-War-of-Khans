@@ -16,7 +16,7 @@
       "unlocksBuildings": [
         "farm"
       ],
-      "text": "Tarla tikmək olar (2 ət)"
+      "text": "Tarla tikmək olar. Kəndli işləyəndə tarla hər tur 2 ət verir (ilk məhsul 2 turdan sonra)."
     },
     {
       "id": "irrigation",
@@ -24,7 +24,7 @@
       "branch": "economy",
       "tier": 2,
       "requires": "farming",
-      "text": "Tarla 2-ci səviyyə (3 ət), meyvə bağı 3-cü səviyyə (3 ət)"
+      "text": "Tarlanı 2-ci səviyyəyə qaldırmaq olar: hər tur 3 ət. Meyvə bağını 3-cü səviyyəyə qaldırmaq olar: hər tur 3 ət."
     },
     {
       "id": "plough",
@@ -32,7 +32,7 @@
       "branch": "economy",
       "tier": 3,
       "requires": "irrigation",
-      "text": "Tarla 3-cü səviyyə (5 ət)"
+      "text": "Tarlanı 3-cü səviyyəyə qaldırmaq olar: hər tur 5 ət."
     },
     {
       "id": "granary",
@@ -41,7 +41,7 @@
       "tier": 4,
       "requires": "plough",
       "excludes": "trade",
-      "text": "Tarla tikmək şəhəri 2 qat böyüdür; tarla yüksəltməsi 1 taxta bahalı"
+      "text": "Hər yeni tarla şəhərə 2 qat inkişaf verir. Tarlanı yüksəltmək 1 taxta baha olur."
     },
     {
       "id": "orchard",
@@ -49,7 +49,7 @@
       "branch": "economy",
       "tier": 2,
       "requires": "farming",
-      "text": "Meyvə bağı 2-ci səviyyə (2 ət)"
+      "text": "Meyvə bağını 2-ci səviyyəyə qaldırmaq olar: hər tur 2 ət."
     },
     {
       "id": "market",
@@ -60,7 +60,7 @@
       "unlocksBuildings": [
         "market"
       ],
-      "text": "Bazar tikmək olar (resurs mübadiləsi 3→1, yolla bağlı bazarlar arasında karvan qızılı), bazarı olan şəhər +1 qızıl"
+      "text": "Bazar tikmək olar. Bazarı olan şəhər hər tur +1 qızıl verir. Bazarda 3 resursu 1 başqa resursa dəyişmək olar. Bazarlar yolla bağlananda karvan əlavə qızıl gətirir."
     },
     {
       "id": "trade",
@@ -69,7 +69,7 @@
       "tier": 4,
       "requires": "market",
       "excludes": "granary",
-      "text": "Paytaxta yolla bağlı şəhər +1 qızıl"
+      "text": "Paytaxta yolla bağlı hər şəhər hər tur daha +1 qızıl verir."
     },
     {
       "id": "caravan",
@@ -77,7 +77,7 @@
       "branch": "economy",
       "tier": 5,
       "requires": "trade",
-      "text": "Paytaxta yolla bağlı şəhər daha +1 qızıl"
+      "text": "Paytaxta yolla bağlı hər şəhər hər tur daha +1 qızıl verir."
     },
     {
       "id": "horsemanship",
@@ -87,7 +87,7 @@
       "unlocksUnits": [
         "rider"
       ],
-      "text": "Atlı hazırlamaq olar"
+      "text": "Atlı hazırlamaq olar."
     },
     {
       "id": "roads",
@@ -98,7 +98,7 @@
       "unlocksBuildings": [
         "road"
       ],
-      "text": "Yolda hərəkət 2 qat sürətli"
+      "text": "Yol çəkmək olar. Yol ilə hərəkət 2 qat sürətlidir, meşədən və dağdan dayanmadan keçmək olar."
     },
     {
       "id": "bridge",
@@ -106,7 +106,7 @@
       "branch": "riding",
       "tier": 3,
       "requires": "roads",
-      "text": "Bir xanalıq dayaz suya körpü salmaq olar (hər iki tərəfi quru olmalıdır): quru vahidlər keçir"
+      "text": "Bir xanalıq dayaz suyun üstündən körpü salmaq olar (hər iki tərəfdə quru olmalıdır). Quru qoşunu körpüdən keçir."
     },
     {
       "id": "courier",
@@ -114,7 +114,7 @@
       "branch": "riding",
       "tier": 4,
       "requires": "bridge",
-      "text": "Vahidlər və şəhərlər 1 xana uzağı görür"
+      "text": "Çapar — at üstündə xəbər daşıyan. Əsgərlərin və şəhərlərin 1 xana daha uzağı görür."
     },
     {
       "id": "mounted",
@@ -125,7 +125,7 @@
       "unlocksUnits": [
         "horseArcher"
       ],
-      "text": "Atlı oxçu"
+      "text": "Atlı oxçu hazırlamaq olar."
     },
     {
       "id": "stirrup",
@@ -137,7 +137,7 @@
       "unlocksUnits": [
         "lancer"
       ],
-      "text": "Atlılar açıq tarlada hücumda +1, Nizəli atlı açılır (hərəkətdən sonra açıq tarlada hücum ×1.5)"
+      "text": "Atlılar açıq çöldəki düşmənə +1 hücumla vurur. Nizəli atlı açılır: yerindən hərəkət edib açıq çöldə hücum edəndə 1,5 qat vurur."
     },
     {
       "id": "barding",
@@ -145,7 +145,7 @@
       "branch": "riding",
       "tier": 4,
       "requires": "stirrup",
-      "text": "Bütün atlılar +3 can"
+      "text": "Bütün atlıların canı +3 (döyüş filindən başqa)."
     },
     {
       "id": "nomad",
@@ -153,7 +153,7 @@
       "branch": "riding",
       "tier": 2,
       "requires": "horsemanship",
-      "text": "Öz ərazindən çıxan quru vahidlər +1 hərəkət"
+      "text": "Öz torpağından yola çıxan quru qoşunu 1 xana daha çox gedir."
     },
     {
       "id": "camp",
@@ -162,7 +162,7 @@
       "tier": 3,
       "requires": "nomad",
       "excludes": "stirrup",
-      "text": "Əsgərlər 1 ət ucuz hazırlanır"
+      "text": "Ət tələb edən hər əsgər 1 ət ucuz hazırlanır."
     },
     {
       "id": "forestry",
@@ -172,15 +172,15 @@
       "unlocksBuildings": [
         "lumber"
       ],
-      "text": "Odunçu tikmək olar (2 taxta)"
+      "text": "Odunçu daxması tikmək olar: kəndli ilə hər tur 2 taxta."
     },
     {
       "id": "saw",
-      "name": "Bıçqı",
+      "name": "Mişar",
       "branch": "forest",
       "tier": 2,
       "requires": "forestry",
-      "text": "Odunçu 2-ci səviyyə (3 taxta)"
+      "text": "Odunçu daxmasını 2-ci səviyyəyə qaldırmaq olar: hər tur 3 taxta."
     },
     {
       "id": "workshop",
@@ -188,23 +188,23 @@
       "branch": "forest",
       "tier": 3,
       "requires": "saw",
-      "text": "Odunçu 3-cü səviyyə (4 taxta)"
+      "text": "Odunçu daxmasını 3-cü səviyyəyə qaldırmaq olar: hər tur 4 taxta."
     },
     {
       "id": "traps",
-      "name": "Tələ",
+      "name": "Tələlər",
       "branch": "forest",
       "tier": 2,
       "requires": "forestry",
-      "text": "Ovçu daxması 2-ci səviyyə (3 ət)"
+      "text": "Ovçu daxmasını 2-ci səviyyəyə qaldırmaq olar: hər tur 3 ət."
     },
     {
       "id": "hounds",
-      "name": "Ovçu itləri",
+      "name": "Ov itləri",
       "branch": "forest",
       "tier": 3,
       "requires": "traps",
-      "text": "Ovçu daxması 3-cü səviyyə (4 ət)"
+      "text": "Ovçu daxmasını 3-cü səviyyəyə qaldırmaq olar: hər tur 4 ət."
     },
     {
       "id": "archery",
@@ -215,7 +215,7 @@
       "unlocksUnits": [
         "archer"
       ],
-      "text": "Oxçu hazırlamaq olar"
+      "text": "Oxçu hazırlamaq olar."
     },
     {
       "id": "siege",
@@ -226,7 +226,7 @@
       "unlocksUnits": [
         "catapult"
       ],
-      "text": "Mancanaq (şəhərə 2 qat zərər)"
+      "text": "Mancanaq hazırlamaq olar. Mancanaq şəhərə hücumda şəhərin müdafiəsini 2 qat zəiflədir."
     },
     {
       "id": "gunpowder",
@@ -234,7 +234,7 @@
       "branch": "forest",
       "tier": 4,
       "requires": "siege",
-      "text": "Toplar +2 hücum"
+      "text": "Mancanaq və toplar +2 hücum alır."
     },
     {
       "id": "artillery",
@@ -242,14 +242,14 @@
       "branch": "forest",
       "tier": 5,
       "requires": "gunpowder",
-      "text": "Toplar şəhərə 3 qat zərər vurur"
+      "text": "Mancanaq və toplar şəhərin müdafiəsini 3 qat zəiflədir (əvvəl 2 qat)."
     },
     {
       "id": "mountaineering",
       "name": "Dağçılıq",
       "branch": "mining",
       "tier": 1,
-      "text": "Bütün quru qoşun dağa çıxa bilər: piyada, oxçu, atlı, fil, mancanaq, kral və sərkərdə"
+      "text": "Bütün quru qoşunu dağa çıxa bilər: piyada, oxçu, atlı, fil, mancanaq, hökmdar və sərkərdə. Dağda müdafiə 1,5 qat, görüş 2 xanadır."
     },
     {
       "id": "mountainWealth",
@@ -257,7 +257,7 @@
       "branch": "mining",
       "tier": 3,
       "requires": "mining",
-      "text": "Hər işləyən daş ocağı +1 daş, hər işləyən qızıl mədəni +1 qızıl"
+      "text": "İşləyən hər daş ocağı daha +1 daş, işləyən hər qızıl mədəni daha +1 qızıl verir."
     },
     {
       "id": "mining",
@@ -270,7 +270,7 @@
         "quarry",
         "goldmine"
       ],
-      "text": "Daş ocağı (2 daş) və qızıl mədəni (3 qızıl)"
+      "text": "Daş ocağı (hər tur 2 daş) və qızıl mədəni (hər tur 3 qızıl) tikmək olar."
     },
     {
       "id": "masonry",
@@ -278,7 +278,7 @@
       "branch": "mining",
       "tier": 2,
       "requires": "mining",
-      "text": "Daş ocağı 2-ci səviyyə (3 daş)"
+      "text": "Daş ocağını 2-ci səviyyəyə qaldırmaq olar: hər tur 3 daş."
     },
     {
       "id": "ironTools",
@@ -286,7 +286,7 @@
       "branch": "mining",
       "tier": 3,
       "requires": "masonry",
-      "text": "Daş ocağı 3-cü səviyyə (4 daş)"
+      "text": "Daş ocağını 3-cü səviyyəyə qaldırmaq olar: hər tur 4 daş."
     },
     {
       "id": "architecture",
@@ -294,15 +294,15 @@
       "branch": "mining",
       "tier": 4,
       "requires": "ironTools",
-      "text": "Tikinti və yüksəltmələr 1 taxta ucuz"
+      "text": "Hər tikinti və yüksəltmə 1 taxta ucuz başa gəlir."
     },
     {
       "id": "deepShaft",
-      "name": "Dərin şaxta",
+      "name": "Dərin mədən",
       "branch": "mining",
       "tier": 2,
       "requires": "mining",
-      "text": "Qızıl mədəni 2-ci səviyyə (4 qızıl)"
+      "text": "Qızıl mədənini 2-ci səviyyəyə qaldırmaq olar: hər tur 4 qızıl."
     },
     {
       "id": "mint",
@@ -310,7 +310,7 @@
       "branch": "mining",
       "tier": 3,
       "requires": "deepShaft",
-      "text": "Qızıl mədəni 3-cü səviyyə (6 qızıl)"
+      "text": "Zərbxana — sikkə kəsilən yer. Qızıl mədənini 3-cü səviyyəyə qaldırmaq olar: hər tur 6 qızıl."
     },
     {
       "id": "smithing",
@@ -321,7 +321,7 @@
       "unlocksUnits": [
         "spearman"
       ],
-      "text": "Nizəçi (atlıya qarşı 2 qat; filə qarşı tək 1,5 qat, yanında başqa nizəçi olanda 2 qat)"
+      "text": "Nizəçi hazırlamaq olar. Nizəçi atlıya 2 qat zərər vurur, filə 1,5 qat (yanında başqa nizəçi olanda 2 qat)."
     },
     {
       "id": "armor",
@@ -330,7 +330,7 @@
       "tier": 3,
       "requires": "smithing",
       "excludes": "castle",
-      "text": "Bütün quru vahidləri +1 müdafiə; piyada və atlı hazırlığı +1 daş"
+      "text": "Bütün quru qoşununun müdafiəsi +1. Amma piyada və atlı hazırlamaq 1 daş baha olur."
     },
     {
       "id": "steel",
@@ -338,7 +338,7 @@
       "branch": "mining",
       "tier": 4,
       "requires": "armor",
-      "text": "Piyadalar +1 hücum, şəhərə hücumda +2"
+      "text": "Piyadaların hücumu +1, şəhərə hücumda isə cəmi +2."
     },
     {
       "id": "walls",
@@ -349,7 +349,7 @@
       "unlocksBuildings": [
         "walls"
       ],
-      "text": "Şəhər divarı (müdafiə 3 qat)"
+      "text": "Şəhər divarı tikmək olar. Divarlı şəhərdə müdafiə 3 qat güclüdür (divarsız 1,5 qat)."
     },
     {
       "id": "castle",
@@ -358,7 +358,7 @@
       "tier": 3,
       "requires": "walls",
       "excludes": "armor",
-      "text": "Divarlı şəhərin müdafiəsi daha +1 qat"
+      "text": "Divarlı şəhərin müdafiəsi daha da artır: 3 qat əvəzinə 4 qat."
     },
     {
       "id": "fishing",
@@ -372,15 +372,15 @@
       "unlocksUnits": [
         "boat"
       ],
-      "text": "Balıqçılıq, liman (Körpü, 1 gəmi yeri) və kiçik qayıq (1 əsgər daşıyır)"
+      "text": "Balıqçı daxması (hər tur 2 ət), iskələ (1 gəmi yeri) və kiçik qayıq (1 əsgər daşıyır) açılır."
     },
     {
       "id": "nets",
-      "name": "Tor",
+      "name": "Balıq toru",
       "branch": "navy",
       "tier": 2,
       "requires": "fishing",
-      "text": "Balıqçılıq 2-ci səviyyə (3 ət)"
+      "text": "Balıqçı daxmasını 2-ci səviyyəyə qaldırmaq olar: hər tur 3 ət."
     },
     {
       "id": "seaFishing",
@@ -388,7 +388,7 @@
       "branch": "navy",
       "tier": 3,
       "requires": "nets",
-      "text": "Balıqçılıq 3-cü səviyyə (4 ət)"
+      "text": "Balıqçı daxmasını 3-cü səviyyəyə qaldırmaq olar: hər tur 4 ət."
     },
     {
       "id": "sailing",
@@ -399,7 +399,7 @@
       "unlocksUnits": [
         "ship"
       ],
-      "text": "Döyüş gəmisi (2 əsgər daşıyır), liman 2-ci səviyyə (Liman: 2 gəmi yeri, gəmilər +2 sağalır)"
+      "text": "Döyüş gəmisi açılır (2 əsgər daşıyır). İskələni Limana qaldırmaq olar: 2 gəmi yeri, limanda dincələn gəmi +2 əlavə sağalır."
     },
     {
       "id": "navigation",
@@ -410,7 +410,7 @@
       "unlocksUnits": [
         "bigShip"
       ],
-      "text": "Böyük gəmi (3 əsgər daşıyır), liman 3-cü səviyyə (Tərsanə: 3 gəmi yeri, şəhər +1 qızıl), gəmilər +1 hərəkət"
+      "text": "Böyük gəmi açılır (3 əsgər daşıyır). Limanı Tərsanəyə qaldırmaq olar: 3 gəmi yeri, şəhər hər tur +1 qızıl. Bütün gəmilər +1 hərəkət."
     },
     {
       "id": "cannonShips",
@@ -419,7 +419,7 @@
       "tier": 4,
       "requires": "navigation",
       "excludes": "harbourTrade",
-      "text": "Gəmilər +1 hücum"
+      "text": "Bütün gəmilər +1 hücum."
     },
     {
       "id": "harbourTrade",
@@ -428,14 +428,14 @@
       "tier": 3,
       "requires": "sailing",
       "excludes": "cannonShips",
-      "text": "Limanı olan hər şəhər limanın səviyyəsi qədər qızıl (1 / 2 / 3)"
+      "text": "Limanı olan hər şəhər hər tur limanın səviyyəsi qədər qızıl verir: iskələ 1, liman 2, tərsanə 3."
     },
     {
       "id": "tore",
       "name": "Törə",
       "branch": "state",
       "tier": 1,
-      "text": "Paytaxt +1 qızıl"
+      "text": "Törə — qədim türklərin dövlət qanunları. Paytaxt hər tur +1 qızıl verir."
     },
     {
       "id": "writing",
@@ -443,7 +443,7 @@
       "branch": "state",
       "tier": 2,
       "requires": "tore",
-      "text": "Araşdırmalar 10% ucuz"
+      "text": "Bütün araşdırmalar 10% ucuz olur."
     },
     {
       "id": "madrasa",
@@ -452,7 +452,7 @@
       "tier": 3,
       "requires": "writing",
       "excludes": "divan",
-      "text": "Araşdırmalar daha 15% ucuz (cəmi 25%)"
+      "text": "Araşdırmalar daha 15% ucuz olur (Yazı ilə birlikdə 25%)."
     },
     {
       "id": "observatory",
@@ -460,7 +460,7 @@
       "branch": "state",
       "tier": 4,
       "requires": "madrasa",
-      "text": "Hər 5 araşdırma üçün hər tur +1 qızıl (ən çox +4)"
+      "text": "Öyrəndiyin hər 5 araşdırma üçün hər tur +1 qızıl (ən çox +4)."
     },
     {
       "id": "embassy",
@@ -468,7 +468,7 @@
       "branch": "state",
       "tier": 2,
       "requires": "tore",
-      "text": "Başqa xalqlara ticarət və sülh təklifi göndərmək olar"
+      "text": "Başqa dövlətlərə sülh və ticarət təklifi göndərmək olar."
     },
     {
       "id": "covenant",
@@ -476,7 +476,7 @@
       "branch": "state",
       "tier": 3,
       "requires": "embassy",
-      "text": "İttifaq təklifi göndərmək olar"
+      "text": "Başqa dövlətlərə ittifaq təklifi göndərmək olar."
     },
     {
       "id": "spies",
@@ -485,16 +485,16 @@
       "tier": 3,
       "requires": "embassy",
       "costMult": 1.5,
-      "text": "Düşmən paytaxtları (və ətrafı 1 xana) görünür"
+      "text": "Düşmən paytaxtlarını və onların ətrafındakı 1 xananı görürsən."
     },
     {
       "id": "informers",
-      "name": "Xəfiyyə",
+      "name": "Xəfiyyələr",
       "branch": "state",
       "tier": 4,
       "requires": "spies",
       "costMult": 1.5,
-      "text": "Düşmənin bütün şəhərləri (və ətrafı 1 xana) görünür"
+      "text": "Xəfiyyə — gizli agent. Düşmənin bütün şəhərlərini və ətrafındakı 1 xananı görürsən."
     },
     {
       "id": "greatMap",
@@ -504,7 +504,7 @@
       "requires": "informers",
       "requires2": "courier",
       "costMult": 1.5,
-      "text": "Düşmənin bütün ərazisi (relyef, binalar, yollar) görünür, vahidləri görünmür. Çaparlar da lazımdır"
+      "text": "Düşmənin bütün torpağını görürsən: relyef, binalar, yollar. Əsgərləri görünmür. Əvvəl Çaparlar lazımdır."
     },
     {
       "id": "spyNetwork",
@@ -513,7 +513,7 @@
       "tier": 6,
       "requires": "greatMap",
       "costMult": 1.5,
-      "text": "Düşmənin öz ərazisindəki vahidlər hər turun əvvəlində görünür"
+      "text": "Hər turun əvvəlində düşmənin öz torpağındakı əsgərlərini görürsən."
     },
     {
       "id": "kurultai",
@@ -521,7 +521,7 @@
       "branch": "state",
       "tier": 2,
       "requires": "tore",
-      "text": "Kral öləndə üsyan 1 tur qısa olur"
+      "text": "Qurultay — xanları seçən böyük məclis. Hökmdar öləndə üsyan 1 tur az çəkir."
     },
     {
       "id": "divan",
@@ -530,7 +530,7 @@
       "tier": 3,
       "requires": "kurultai",
       "excludes": "madrasa",
-      "text": "Hər şəhər +1 qızıl (vergi)"
+      "text": "Divan — dövləti idarə edən şura. Hər şəhər vergi ilə hər tur +1 qızıl verir."
     },
     {
       "id": "yasa",
@@ -538,7 +538,7 @@
       "branch": "state",
       "tier": 4,
       "requires": "divan",
-      "text": "Üsyan daha 1 tur qısa, sərkərdələr +2 can"
+      "text": "Yasa — Çingiz xanın qanunlar toplusu. Üsyan daha 1 tur az çəkir, sərkərdələrin canı +2."
     },
     {
       "id": "tengri",
@@ -546,23 +546,23 @@
       "branch": "state",
       "tier": 2,
       "requires": "tore",
-      "text": "Öz ərazisində vahidlər +0.5 müdafiə"
+      "text": "Öz torpağında döyüşən əsgərlərin müdafiəsi +0,5."
     },
     {
       "id": "shaman",
-      "name": "Qam-şaman",
+      "name": "Şamanlar",
       "branch": "state",
       "tier": 3,
       "requires": "tengri",
-      "text": "Dincələn vahidlər +2 əlavə sağalır"
+      "text": "Bu tur yerindən tərpənməyən və hücum etməyən əsgərlər +2 əlavə sağalır."
     },
     {
       "id": "allianceTrade",
-      "name": "İttifaq Ticarəti",
+      "name": "İttifaq ticarəti",
       "branch": "state",
       "tier": 4,
       "requires": "covenant",
-      "text": "İttifaq təklifi göndərmək olar",
+      "text": "Başqa dövlətlərə ittifaq təklifi göndərmək olar.",
       "desc": "Müttəfiqlərə qızıl və şəhər göndərməyi açır"
     }
   ],
@@ -577,7 +577,7 @@
         "archer",
         "horseArcher"
       ],
-      "text": "Oxçu və atlı oxçu dərhal açılır"
+      "text": "Oxçu və atlı oxçu dərhal açılır."
     },
     {
       "id": "nomadMarch",
@@ -588,7 +588,7 @@
       "unlocksBuildings": [
         "road"
       ],
-      "text": "Yol + atlılar çöldə yolsuz da sürətli"
+      "text": "Yol çəkmək olar. Atlı və atlı oxçu açıq çöldə yol olmadan da yoldakı kimi sürətli gedir."
     },
     {
       "id": "decimalArmy",
@@ -597,7 +597,7 @@
       "tier": 3,
       "requires": "smithing",
       "unique": true,
-      "text": "Yanında 2+ dost olan vahid +1 hücum, +1 müdafiə",
+      "text": "Ordu onluq, yüzlük, minlik dəstələrə bölünürdü. Yanında ən azı 2 öz əsgəri olan əsgər +1 hücum, +1 müdafiə alır.",
       "noArmor": true
     },
     {
@@ -609,7 +609,7 @@
       "unlocksUnits": [
         "archer"
       ],
-      "text": "Oxçu açılır; oxçu və atlı oxçunun vurduğu düşmən növbəti tur 1 xana az gedir"
+      "text": "Oxçu açılır. Oxçu və atlı oxçunun vurduğu düşmən növbəti tur 1 xana az gedir."
     },
     {
       "id": "janissaryCorps",
@@ -621,7 +621,7 @@
         "spearman",
         "janissary"
       ],
-      "text": "Yeniçəri: tüfəngli elit piyada"
+      "text": "Nizəçi və Yeniçəri açılır. Yeniçəri — tüfəngli elit piyada."
     },
     {
       "id": "shahiCannon",
@@ -630,7 +630,7 @@
       "tier": 4,
       "requires": "siege",
       "unique": true,
-      "text": "Toplar +3 hücum, divara 3 qat zərər"
+      "text": "Mancanaq və toplar +3 hücum alır və şəhərin müdafiəsini 3 qat zəiflədir."
     },
     {
       "id": "silkRoad",
@@ -638,7 +638,7 @@
       "branch": "economy",
       "tier": 4,
       "unique": true,
-      "text": "Yolla bağlı şəhərlər +2 qızıl"
+      "text": "Paytaxta yolla bağlı hər şəhər hər tur daha +2 qızıl verir."
     },
     {
       "id": "ironForge",
@@ -650,7 +650,7 @@
         "spearman",
         "boru"
       ],
-      "text": "Börü atlısı: zirehli elit atlı"
+      "text": "Nizəçi və Börü atlısı (zirehli elit atlı) açılır."
     },
     {
       "id": "orkhonOath",
@@ -659,7 +659,7 @@
       "tier": 3,
       "requires": "ironForge",
       "unique": true,
-      "text": "Zireh (+1 müdafiə) və qəhrəmanlar +5 can; piyada və atlı hazırlığı +1 daş"
+      "text": "Bütün quru qoşununun müdafiəsi +1, hökmdar və sərkərdələrin canı +5. Piyada və atlı hazırlamaq 1 daş baha olur."
     },
     {
       "id": "turkmenRaid",
@@ -671,7 +671,7 @@
         "rider",
         "horseArcher"
       ],
-      "text": "Atlı və atlı oxçu dərhal açılır"
+      "text": "Atlı və atlı oxçu dərhal açılır."
     },
     {
       "id": "ghulamGuard",
@@ -683,7 +683,7 @@
       "unlocksUnits": [
         "ghulam"
       ],
-      "text": "Zireh (+1 müdafiə) və Qulam elit atlısı; piyada və atlı hazırlığı +1 daş"
+      "text": "Bütün quru qoşununun müdafiəsi +1 və Qulam (elit atlı) açılır. Piyada və atlı hazırlamaq 1 daş baha olur."
     },
     {
       "id": "warElephants",
@@ -696,7 +696,7 @@
         "horseArcher",
         "elephant"
       ],
-      "text": "Döyüş fili və atlı oxçu"
+      "text": "Döyüş fili və atlı oxçu açılır."
     },
     {
       "id": "registan",
@@ -708,7 +708,7 @@
       "unlocksBuildings": [
         "walls"
       ],
-      "text": "Divar və hər şəhər +1 qızıl"
+      "text": "Registan — Səmərqəndin baş meydanı. Divar tikmək olar və hər şəhər hər tur +1 qızıl verir."
     },
     {
       "id": "kipchakHost",
@@ -720,7 +720,7 @@
         "rider",
         "kipchak"
       ],
-      "text": "Atlı və Qıpçaq atlısı"
+      "text": "Atlı və Qıpçaq atlısı açılır."
     },
     {
       "id": "yam",
@@ -732,7 +732,7 @@
       "unlocksBuildings": [
         "road"
       ],
-      "text": "Yol + paytaxta bağlı şəhər +1 qızıl"
+      "text": "Yam — monqolların at dəyişmə poçt məntəqələri. Yol çəkmək olar və paytaxta yolla bağlı hər şəhər daha +1 qızıl verir."
     },
     {
       "id": "sakaHorse",
@@ -744,7 +744,7 @@
         "rider",
         "sakaArcher"
       ],
-      "text": "Atlı və Saka atlı oxçusu"
+      "text": "Atlı və Saka atlı oxçusu açılır."
     },
     {
       "id": "goldenArmor",
@@ -753,7 +753,7 @@
       "tier": 3,
       "requires": "smithing",
       "unique": true,
-      "text": "Zireh (+1 müdafiə), atlılar +2 can; piyada və atlı hazırlığı +1 daş"
+      "text": "Bütün quru qoşununun müdafiəsi +1, atlıların canı +2. Piyada və atlı hazırlamaq 1 daş baha olur."
     },
     {
       "id": "immortals",
@@ -765,7 +765,7 @@
         "archer",
         "immortal"
       ],
-      "text": "Oxçu və Ölümsüzlər"
+      "text": "Oxçu və Ölümsüzlər açılır."
     },
     {
       "id": "royalRoad",
@@ -777,7 +777,7 @@
       "unlocksBuildings": [
         "road"
       ],
-      "text": "Yol + paytaxta bağlı şəhər +1 qızıl; yolda dayanan vahid +1 görür, paytaxta yolla bağlı şəhərlər üsyanda da gəlir verir"
+      "text": "Yol çəkmək olar və paytaxta yolla bağlı hər şəhər daha +1 qızıl verir. Yolda dayanan əsgər 1 xana uzağı görür. Üsyan vaxtı da paytaxta yolla bağlı şəhərlər gəlir verir."
     },
     {
       "id": "companions",
@@ -788,7 +788,7 @@
       "unlocksUnits": [
         "rider"
       ],
-      "text": "Hetayr atlısı (hücum 3)"
+      "text": "Hetayr — İsgəndərin süvari dostları. Hetayr atlısı açılır (hücum 3)."
     },
     {
       "id": "sarissa",
@@ -800,7 +800,7 @@
         "spearman",
         "phalanx"
       ],
-      "text": "Falanqa: atlıya qarşı 2 qat"
+      "text": "Sarissa — çox uzun nizə. Falanqa açılır: atlıya 2 qat zərər vurur."
     },
     {
       "id": "romanRoads",
@@ -811,7 +811,7 @@
       "unlocksBuildings": [
         "road"
       ],
-      "text": "Yol + yolla bağlı şəhər +1 qızıl"
+      "text": "Yol çəkmək olar və paytaxta yolla bağlı hər şəhər daha +1 qızıl verir."
     },
     {
       "id": "legion",
@@ -823,7 +823,7 @@
         "spearman",
         "legionary"
       ],
-      "text": "Legioner: dözümlü elit piyada"
+      "text": "Nizəçi və Legioner (dözümlü elit piyada) açılır."
     },
     {
       "id": "imperialGuard",
@@ -835,7 +835,7 @@
         "spearman",
         "guard"
       ],
-      "text": "Tüfəngli elit piyada"
+      "text": "Nizəçi və İmperator qvardiyası (tüfəngli elit piyada) açılır."
     },
     {
       "id": "artilleryCorps",
@@ -844,7 +844,7 @@
       "tier": 4,
       "requires": "siege",
       "unique": true,
-      "text": "Yanında başqa top olan top +2 hücum"
+      "text": "Yanında başqa top olan top +2 hücum alır."
     },
     {
       "id": "mansabdari",
@@ -856,7 +856,7 @@
         "rider",
         "elephant"
       ],
-      "text": "Atlı və döyüş fili"
+      "text": "Mənsəbdar — Böyük Moğol ordusunda rütbəli komandir. Atlı və döyüş fili açılır."
     },
     {
       "id": "mughalArtillery",
@@ -864,7 +864,7 @@
       "branch": "forest",
       "tier": 4,
       "unique": true,
-      "text": "Döyüş filinin yanındakı top +2 hücum"
+      "text": "Döyüş filinin yanında dayanan top +2 hücum alır."
     },
     {
       "id": "bargiri",
@@ -876,7 +876,7 @@
         "rider",
         "bargir"
       ],
-      "text": "Bargir: çox sürətli yüngül atlı"
+      "text": "Atlı və Bargir (çox sürətli yüngül atlı) açılır."
     },
     {
       "id": "hillForts",
@@ -887,7 +887,7 @@
       "unlocksBuildings": [
         "walls"
       ],
-      "text": "Divar + şəhərlər +1 müdafiə bonusu"
+      "text": "Divar tikmək olar. Şəhərlərin müdafiəsi əlavə yarım qat artır (məsələn, divarla 3 qat əvəzinə 3,5 qat)."
     },
     {
       "id": "cossackHost",
@@ -899,7 +899,7 @@
         "rider",
         "cossack"
       ],
-      "text": "Atlı və kazak"
+      "text": "Atlı və Kazak açılır."
     },
     {
       "id": "balticFleet",
@@ -910,7 +910,7 @@
       "unlocksUnits": [
         "ship"
       ],
-      "text": "Gəmilər +2 can"
+      "text": "Döyüş gəmisi açılır. Bütün gəmilərin canı +2."
     },
     {
       "id": "tercio",
@@ -922,7 +922,7 @@
         "spearman",
         "conquistador"
       ],
-      "text": "Nizəçi və konkistador"
+      "text": "Tersio — ispan nizəçi-tüfəngçi alayı. Nizəçi və Konkistador açılır."
     },
     {
       "id": "armada",
@@ -933,7 +933,7 @@
       "unlocksUnits": [
         "ship"
       ],
-      "text": "Gəmilər +1 hücum, +1 can"
+      "text": "Döyüş gəmisi açılır. Bütün gəmilər +1 hücum və +1 can alır."
     },
     {
       "id": "prussianDrill",
@@ -945,7 +945,7 @@
         "spearman",
         "grenadier"
       ],
-      "text": "Nizəçi və qrenadir"
+      "text": "Nizəçi və Qrenadir açılır."
     },
     {
       "id": "obliqueOrder",
@@ -953,7 +953,7 @@
       "branch": "mining",
       "tier": 3,
       "unique": true,
-      "text": "Zireh (+1 müdafiə) və qrenadirlər +1 hücum; piyada və atlı hazırlığı +1 daş"
+      "text": "Bütün quru qoşununun müdafiəsi +1, qrenadirlərin hücumu +1. Piyada və atlı hazırlamaq 1 daş baha olur."
     },
     {
       "id": "longbow",
@@ -965,7 +965,7 @@
         "archer",
         "longbowman"
       ],
-      "text": "Uzun yaylı oxçu (məsafə 3)"
+      "text": "Oxçu və uzun yaylı oxçu açılır. Uzun yaylı oxçu 3 xana uzağa atır."
     },
     {
       "id": "royalNavy",
@@ -976,7 +976,7 @@
       "unlocksUnits": [
         "ship"
       ],
-      "text": "Gəmilər +1 hərəkət, +1 hücum"
+      "text": "Döyüş gəmisi açılır. Bütün gəmilər +1 hərəkət və +1 hücum alır."
     },
     {
       "id": "chukonuTech",
@@ -988,7 +988,7 @@
         "archer",
         "chukonu"
       ],
-      "text": "Çoxatımlı arbalet"
+      "text": "Çukonu — bir neçə ox atan Çin arbaleti. Oxçu və Çukonu arbaletçisi açılır."
     },
     {
       "id": "greatWall",
@@ -999,7 +999,7 @@
       "unlocksBuildings": [
         "walls"
       ],
-      "text": "Divar müdafiəsi 4 qat"
+      "text": "Divar tikmək olar. Divarlı şəhərin müdafiəsi 3 qat əvəzinə 4 qat olur."
     },
     {
       "id": "keshikGuard",
@@ -1011,7 +1011,7 @@
         "rider",
         "keshik"
       ],
-      "text": "Atlı və keşik (elit atlı oxçu)"
+      "text": "Keşik — Çingiz xanın şəxsi qvardiyası. Atlı və Keşik (elit atlı oxçu) açılır."
     },
     {
       "id": "siegeEngineers",
@@ -1022,7 +1022,7 @@
       "unlocksUnits": [
         "catapult"
       ],
-      "text": "Mancanaq +2 hücum"
+      "text": "Mancanaq açılır. Mancanaq və toplar +2 hücum alır."
     },
     {
       "id": "bushido",
@@ -1034,7 +1034,7 @@
         "spearman",
         "samurai"
       ],
-      "text": "Nizəçi və samuray"
+      "text": "Buşido — samurayların şərəf yolu. Nizəçi və Samuray açılır."
     },
     {
       "id": "tanegashima",
@@ -1045,7 +1045,7 @@
       "unlocksUnits": [
         "teppo"
       ],
-      "text": "Teppo tüfəngçisi: hücum 3, məsafə 2, hərəkət etdiyi tur atəş aça bilmir"
+      "text": "Tanegaşima — Yaponiyanın ilk tüfəngi. Teppo tüfəngçisi açılır: hücum 3, 2 xana uzağa atır, amma hərəkət etdiyi tur atəş aça bilmir."
     },
     {
       "id": "qizilbashOrder",
@@ -1057,7 +1057,7 @@
         "rider",
         "qizilbash"
       ],
-      "text": "Qızılbaş elit atlısı"
+      "text": "Atlı və Qızılbaş (elit atlı) açılır."
     },
     {
       "id": "agoge",
@@ -1069,7 +1069,7 @@
         "spearman",
         "spartan"
       ],
-      "text": "Spartalı Hoplit və nizəçilər açılır"
+      "text": "Aqoq — Spartanın sərt əsgər təlimi. Spartalı Hoplit və Nizəçi açılır."
     },
     {
       "id": "drakkar",
@@ -1081,7 +1081,7 @@
         "ship",
         "berserker"
       ],
-      "text": "Bersekr və uzun döyüş gəmiləri açılır"
+      "text": "Drakkar — vikinqlərin uzun döyüş gəmisi. Bersekr və uzun döyüş gəmiləri açılır."
     },
     {
       "id": "zamburakCorps",
@@ -1093,7 +1093,7 @@
         "catapult",
         "zamburak"
       ],
-      "text": "Mancanaq və Zənburək (dəvə topu: uzaqdan vurur, atəşdən sonra yerini dəyişə bilir, yanındakı düşmən atlısı −1 hücum)"
+      "text": "Mancanaq və Zənburək açılır. Zənburək — dəvə üstündə kiçik top: uzaqdan vurur, atəşdən sonra yerini dəyişə bilir, yanındakı düşmən atlısının hücumu −1."
     }
   ]
 }

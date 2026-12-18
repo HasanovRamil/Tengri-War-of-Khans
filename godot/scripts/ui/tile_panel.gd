@@ -53,7 +53,7 @@ static func _draw_module(p: Control) -> void:
 ## The caption of the unit's part of the band: the ruler or a commander, a ship, else a soldier
 static func unit_caption(u: Dictionary) -> String:
 	if u.type == "king" or u.type == "commander":
-		return I18n.upper(I18n.t("Komandan"))
+		return I18n.upper(I18n.t("Sərkərdə"))
 	if Rules.is_naval(String(u.type)):
 		return I18n.upper(I18n.t("Gəmi"))
 	return I18n.upper(I18n.t("Əsgər"))
@@ -303,7 +303,7 @@ static func _capture_row(g, s: Dictionary, box: Control, city: Dictionary, unit_
 	var ic := _icon("castle", 26)
 	ic.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	row.add_child(ic)
-	var txt := I18n.t("Kəndi tutmaq üçün bir tur orada qalmaq lazımdır") if mine != null else I18n.t("Əsgərin bir tur burada dayansa, kənd sənin olar")
+	var txt := I18n.t("Tutmaq üçün əsgər bir tur orada dayanmalıdır (gəldiyi tur tuta bilməz)") if mine != null else I18n.t("Əsgərin bir tur burada dayansa, kənd sənin olar")
 	var l := UiKit.label(txt, 17, UiKit.GOLD if mine != null else UiKit.TEXT)
 	l.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	l.autowrap_mode = TextServer.AUTOWRAP_OFF
@@ -477,7 +477,7 @@ static func _unit(g, box: VBoxContainer, u: Dictionary) -> void:
 			var take := I18n.t("Kəndi tut") if city.get("owner") == null else I18n.t("Şəhəri tut")
 			flow.add_child(_action_btn("castle", take, {}, func(): g.order({"kind": "capture", "unitId": u.id}), "main"))
 		else:
-			box.add_child(UiKit.label(I18n.t("Kəndi tutmaq üçün bir tur orada qalmaq lazımdır"), 17, UiKit.GOLD))
+			box.add_child(UiKit.label(I18n.t("Tutmaq üçün əsgər bir tur orada dayanmalıdır (gəldiyi tur tuta bilməz)"), 17, UiKit.GOLD))
 	for target in Rules.raid_targets(s, u, u.x, u.y):
 		var label := _raid_label(target, here)
 		flow.add_child(_action_btn("fire", label, {}, func(): g.order({"kind": "raid", "unitId": u.id, "x": u.x, "y": u.y, "target": target}), "danger"))
@@ -614,7 +614,7 @@ static func _market_panel(g, box: VBoxContainer, me: Dictionary, t: Dictionary) 
 		box.add_child(UiKit.label(I18n.t("Şəhərlər: {list}", {"list": ", ".join(links.city_names)}), 14, UiKit.DIM))
 
 	var rate := Rules.exchange_rate(me)
-	box.add_child(UiKit.label(I18n.t("Takas ({n} ver → 1 al)", {"n": rate}), 16, UiKit.TEXT, true))
+	box.add_child(UiKit.label(I18n.t("Mübadilə: {n} ver, 1 al", {"n": rate}), 16, UiKit.TEXT, true))
 	# Row 1: what to give (one is picked); row 2: what to take for it
 	var give_k: String = String(g.get_meta("market_give", ""))
 	if not RES.has(give_k):
@@ -828,16 +828,6 @@ static func _unit_face(p: Dictionary, u: Dictionary, sz := 76.0) -> Control:
 	return c
 
 
-static func _branch_label(branch: String) -> String:
-	match branch.to_lower():
-		"war", "military", "army", "combat": return I18n.t("Hərbi qol")
-		"economy", "econ", "farm", "food", "trade": return I18n.t("İqtisadiyyat qolu")
-		"sea", "naval", "water": return I18n.t("Dənizçilik qolu")
-		"craft", "industry", "build", "stone": return I18n.t("Sənətkarlıq qolu")
-		"science", "knowledge", "civic", "state": return I18n.t("Dövlət və Elm qolu")
-		_: return I18n.t("Araşdırma ağacı")
-
-
 static func _clear_upgrade_hint(b: Dictionary, lvl: int, why: Dictionary) -> String:
 	var next_lv := lvl + 1
 	var btype := str(b.get("type", ""))
@@ -847,7 +837,7 @@ static func _clear_upgrade_hint(b: Dictionary, lvl: int, why: Dictionary) -> Str
 		if lvl - 1 >= 0 and lvl - 1 < arr.size():
 			tech_id = str(arr[lvl - 1])
 	elif btype == "barracks":
-		var extra_b := " · " + (I18n.t("Elit ordu və yüksək bina canı açılır") if next_lv == 2 else I18n.t("Ağır/mühasirə ordusu, +1 əsgər limiti və maksimum can açılır"))
+		var extra_b := " · " + (I18n.t("Nizəçi, oxçu və atlılar açılır, qışlanın canı artır") if next_lv == 2 else I18n.t("Mancanaq və ağır əsgərlər açılır, şəhər +1 əsgər yeri alır, qışlanın canı ən yüksək olur"))
 		return I18n.t(why.text, why.get("params", {})) + extra_b
 	else:
 		var lt: Dictionary = Data.buildings.get("levelTech", {})
@@ -856,10 +846,11 @@ static func _clear_upgrade_hint(b: Dictionary, lvl: int, why: Dictionary) -> Str
 			tech_id = str(arr3[lvl - 1])
 	if tech_id != "" and Data.all_techs.has(tech_id):
 		var td: Dictionary = Data.all_techs[tech_id]
-		var tname := str(td.get("name", tech_id))
-		var bname := _branch_label(str(td.get("branch", "")))
+		# the research and its branch by the names the research tree shows, in the player's language
+		var tname := I18n.tech_name(tech_id)
+		var bname := I18n.branch_name(str(td.get("branch", "")))
 		var extra := ""
 		if btype == "barracks":
-			extra = " · " + (I18n.t("Elit ordu və yüksək bina canı açılır") if next_lv == 2 else I18n.t("Ağır/mühasirə ordusu, +1 əsgər limiti və maksimum can açılır"))
-		return I18n.t("Sv {n} üçün Araşdırma → «{t}» ({b}) açılmalıdır{e}", {"n": next_lv, "t": tname, "b": bname, "e": extra})
+			extra = " · " + (I18n.t("Nizəçi, oxçu və atlılar açılır, qışlanın canı artır") if next_lv == 2 else I18n.t("Mancanaq və ağır əsgərlər açılır, şəhər +1 əsgər yeri alır, qışlanın canı ən yüksək olur"))
+		return I18n.t("Səviyyə {n} üçün «{t}» araşdırması lazımdır ({b} budağı){e}", {"n": next_lv, "t": tname, "b": bname, "e": extra})
 	return I18n.t(why.text, why.get("params", {}))

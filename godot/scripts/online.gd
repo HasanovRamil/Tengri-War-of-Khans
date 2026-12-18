@@ -74,7 +74,7 @@ func refresh() -> void:
 func _build() -> void:
 	if _code_edit != null and is_instance_valid(_code_edit):
 		code = _code_edit.text
-	var parts := UiKit.nav_page(self, "online", I18n.t("Online"), func(): App.go("home"))
+	var parts := UiKit.nav_page(self, "online", I18n.t("Onlayn"), func(): App.go("home"))
 	var body: VBoxContainer = parts[0]
 	var wide := UiKit.is_wide(self)
 	body.add_theme_constant_override("separation", 16)

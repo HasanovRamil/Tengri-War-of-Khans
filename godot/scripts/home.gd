@@ -96,7 +96,7 @@ func _build() -> void:
 	else:
 		first = UiKit.menu_button(UiKit.art("m_swords"), I18n.t("Kompüterə qarşı"), func(): _setup("ai"), true)
 		col.add_child(first)
-	col.add_child(UiKit.menu_button(UiKit.art("m_people"), I18n.t("Online"), func(): App.go("online" if Net.logged_in() else "account")))
+	col.add_child(UiKit.menu_button(UiKit.art("m_people"), I18n.t("Onlayn"), func(): App.go("online" if Net.logged_in() else "account")))
 	col.add_child(UiKit.menu_button(UiKit.art("phone"), I18n.t(Layout.one_device()), func(): _setup("hotseat")))
 	if short:
 		for c in col.get_children():
@@ -151,7 +151,7 @@ func _build() -> void:
 		quit.tooltip_text = I18n.t("Oyundan çıx")
 		snd.add_child(quit)
 	v.add_child(snd)
-	var note_text := "{n} xalq · kompüterə qarşı, bir kompüterdə və ya online" if Layout.is_pc() else "{n} xalq · kompüter, bir telefonda və ya online"
+	var note_text := "{n} dövlət · kompüterə qarşı, dostlarla bir kompüterdə və ya onlayn" if Layout.is_pc() else "{n} dövlət · kompüterə qarşı, dostlarla bir telefonda və ya onlayn"
 	var note_line := I18n.t(note_text, {"n": Data.civ_ids.size()})
 	# the version the player runs (the build number, also after a background update); 0 = editor
 	var boot := get_node_or_null("/root/Boot")

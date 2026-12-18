@@ -134,7 +134,7 @@ static func _header(body: VBoxContainer, civ: String, level: int) -> void:
 	v.add_theme_constant_override("separation", 4)
 	row.add_child(v)
 	v.add_child(UiKit.label(I18n.civ_name(civ), 20, Color(Data.civs[civ].color).lightened(0.35), true))
-	var sub := I18n.t("Sv {n}", {"n": level + 1})
+	var sub := I18n.t("Səviyyə {n}", {"n": level + 1})
 	var rt := I18n.ruler_title(civ, level)
 	if rt != "":
 		sub += " · " + rt

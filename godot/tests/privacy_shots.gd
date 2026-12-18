@@ -53,7 +53,7 @@ func _ready() -> void:
 	await _shot("1_signup_empty")
 	acc._submit()
 	await _frames(3)
-	_check(acc.error == I18n.t("Davam etmək üçün qaydaları qəbul edin") and not acc.busy, "without the box: «Davam etmək üçün qaydaları qəbul edin», nothing is sent")
+	_check(acc.error == I18n.t("Davam etmək üçün qaydaları qəbul et") and not acc.busy, "without the box: «Davam etmək üçün qaydaları qəbul edin», nothing is sent")
 	_check(acc.f.username == "Yeni", "the typed fields stay")
 	await _shot("2_signup_needs_consent")
 

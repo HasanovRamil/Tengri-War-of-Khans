@@ -83,10 +83,10 @@ func _build() -> void:
 			bottom.add_child(UiKit.button(I18n.t("Onlayn oyunlara qayıt"), func(): App.go("online"), "main"))
 		return
 	var st: Dictionary = g.settings
-	var vis := UiKit.label("🌍 " + I18n.t("Hamıya açıq — açıq oyunlar siyahısındadır") if st.get("visibility") == "public" else "🔒 " + I18n.t("Gizli — yalnız otaq kodu ilə"), 20, UiKit.GOLD, true)
+	var vis := UiKit.label("🌍 " + I18n.t("Açıq oyun — siyahıda görünür, hər kəs qoşula bilər") if st.get("visibility") == "public" else "🔒 " + I18n.t("Gizli oyun — yalnız otaq kodu ilə"), 20, UiKit.GOLD, true)
 	vis.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	body.add_child(vis)
-	var l := UiKit.label(I18n.t("Dəvət kodu — dostlarına göndər"), 20, UiKit.DIM)
+	var l := UiKit.label(I18n.t("Otaq kodu — dostlarına göndər"), 20, UiKit.DIM)
 	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	body.add_child(l)
 	var code := UiKit.title(" ".join(PackedStringArray(Array(str(g.code).split("")))), 64)

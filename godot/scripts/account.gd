@@ -22,7 +22,7 @@ var _inputs := {}
 ## the box «Qaydaları oxudum və qəbul edirəm» on the sign-up form (it stays ticked across the steps)
 var consent := false
 var _meta_hit := false
-const NEEDS_CONSENT := "Davam etmək üçün qaydaları qəbul edin"
+const NEEDS_CONSENT := "Davam etmək üçün qaydaları qəbul et"
 
 
 static func open_for_store() -> void:
@@ -89,7 +89,7 @@ func _build() -> void:
 	body.add_theme_constant_override("separation", 10)
 	card.add_child(body)
 	var bottom := body
-	var leads := {"login": "Online oynamaq, dostlarla oyun qurmaq və alışlarını hər cihazda saxlamaq üçün hesabına daxil ol.", "signup": "Hesab pulsuzdur. E-poçtuna 6 rəqəmli təsdiq kodu göndəririk.", "signupCode": "E-poçtuna göndərdiyimiz 6 rəqəmli kodu yaz.", "reset": "Hesabının e-poçtunu yaz, şifrəni yeniləmək üçün kod göndərək.", "resetCode": "E-poçtuna gələn kodu və yeni şifrəni yaz."}
+	var leads := {"login": "Onlayn oynamaq, dostlarla oyun qurmaq və alışlarını hər cihazda saxlamaq üçün hesabına daxil ol.", "signup": "Hesab pulsuzdur. E-poçtuna 6 rəqəmli təsdiq kodu göndəririk.", "signupCode": "E-poçtuna göndərdiyimiz 6 rəqəmli kodu yaz.", "reset": "Hesabının e-poçtunu yaz, şifrəni yeniləmək üçün kod göndərək.", "resetCode": "E-poçtuna gələn kodu və yeni şifrəni yaz."}
 	var lead := UiKit.label(I18n.t(leads[mode]), 18, UiKit.DIM)
 	body.add_child(lead)
 	if mode == "login" or mode == "signup":

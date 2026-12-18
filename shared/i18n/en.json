@@ -2,7 +2,7 @@
   "ui": {
     "Münasibətlər cədvəli": "World relations",
     "Cədvəldə iki xalq seç": "Select two peoples in the table",
-    "Müharibə möhləti": "War grace",
+    "Müharibə möhləti": "War countdown",
     "Elçilik açıqdır": "Embassy established",
     "Möhlət: {n} tur": "Grace period: {n} turns",
     "Gözləyir": "Pending",
@@ -33,10 +33,10 @@
     "Mənim əlaqələrim": "My relations",
     "Səndən istəyir": "Asks of you",
     "Sənə verir": "Gives you",
-    "Tanıdığın xalqlar": "Peoples you know",
+    "Tanıdığın dövlətlər": "Nations you know",
     "müttəfiq": "allies",
     "sənin gücün": "your power",
-    "Ölkələr arası": "Between countries",
+    "Dövlətlər arası": "Between nations",
     "Hər rəqibin kimlə döyüşdüyü, kimlə sülhdə və kimlə ittifaqda olduğu. ⏳ döyüşə neçə tur qaldığını göstərir.": "Who each rival is fighting, at peace with and allied with. ⏳ shows how many turns are left before the fighting starts.",
     "Səninlə": "With you",
     "Döyüşür": "At war with",
@@ -51,10 +51,10 @@
     "Səndən istəyir:": "Wants from you:",
     "Qəbul et": "Accept",
     "Rədd et": "Decline",
-    "Cavabın tur bitəndə yerinə yetirilir.": "Your answer takes effect when the round ends.",
+    "Cavabın tur bitəndə yerinə yetirilir.": "Your answer takes effect when the turn ends.",
     "Xalqlar": "Nations",
     "Hələ heç bir xalqla qarşılaşmamısan. Kəşf et!": "You haven't met any nation yet. Explore!",
-    "{n} tur": "{n} rounds",
+    "{n} tur": "{n} turns",
     "{n} xal": "{n} pts",
     "Məğlub olub": "Defeated",
     "Sülh təklif et": "Offer peace",
@@ -78,8 +78,8 @@
     "Bu e-poçt artıq istifadə olunur": "This email is already in use",
     "Bu username artıq tutulub": "This username is already taken",
     "Bütün ordular eyni anda hərəkət edir": "All armies move at the same time",
-    "{name} oyunçusunun yeri bota verildi": "{name}'s seat has been handed over to the bot",
-    "5 dəqiqə ərzində qayıtmasa, yerini bot avtomatik idarə edəcək.": "If they do not return within 5 minutes, the bot will automatically take over.",
+    "{name} oyundan çıxdı, onun yerinə kompüter oynayır": "{name} left; the computer now plays for them",
+    "5 dəqiqəyə qayıtmasa, onun yerinə kompüter oynayacaq.": "If they don't come back within 5 minutes, the computer will play for them.",
     "Bağla": "Close",
     "Öyrənilib": "Researched",
     "Öyrən": "Research",
@@ -125,7 +125,7 @@
     "Gizlət": "Hide",
     "Göstər": "Show",
     "Gözləmə otağı": "Waiting room",
-    "Dəvət kodu — dostlarına göndər": "Invite code — send it to your friends",
+    "Otaq kodu — dostlarına göndər": "Room code — send it to your friends",
     "{size} xəritə ({n}×{n}) · tur vaxtı: {time} · {ai} kompüter rəqib": "{size} map ({n}×{n}) · turn time: {time} · {ai} computer rivals",
     "Qələbə: fəth": "Victory: conquest",
     "Qələbə: 🏆 {n} xal": "Victory: 🏆 {n} points",
@@ -138,34 +138,34 @@
     "Oyunçular gözlənilir": "Waiting for players",
     "Bitib": "Finished",
     "Sənin növbən!": "Your turn!",
-    "Tur {n} · rəqiblər oynayır": "Round {n} · rivals are playing",
-    "Online": "Online",
+    "Tur {n} · rəqiblər oynayır": "Turn {n} · rivals are playing",
+    "Onlayn": "Online",
     "Dostlar": "Friends",
     "Oyun yarat": "Create a game",
-    "Dostunun kodu ilə qoşul": "Join with a friend's code",
+    "Otaq kodu ilə qoşul": "Join with a room code",
     "Qoşul": "Join",
     "Oyunlarım": "My games",
     "Hələ oyun yoxdur.": "No games yet.",
-    "Ən azı 2 oyunçu seç (hökmdarlara toxun)": "Pick at least 2 players (tap the rulers)",
+    "Ən azı 2 oyunçu lazımdır: hökmdarlara toxunub seç": "You need at least 2 players: tap rulers to pick them",
     "Oyunu qur": "Set up the game",
-    "Bir kompüterdə": "One computer",
-    "{n} xalq · kompüterə qarşı, bir kompüterdə və ya online": "{n} nations · vs computer, on one computer or online",
+    "Dostlarla bir kompüterdə": "Pass and play",
+    "{n} dövlət · kompüterə qarşı, dostlarla bir kompüterdə və ya onlayn": "{n} nations · vs the computer, pass and play, or online",
     "Tengri-nin yeni Windows versiyası hazırdır": "The new Windows version of Tengri is ready",
     "Yüklə": "Download",
     "Ağac hökmdardan altı tərəfə budaqlanır: bir araşdırma açılanda onun budaqları açılır. Siçanla sürüşdür, təkərlə böyüt-kiçilt, üstünə bas, öyrən.": "The tree branches out from the ruler in six directions: learning a research opens its branches. Drag with the mouse, zoom with the wheel, click a research to learn it.",
-    "Bir telefonda": "One phone",
+    "Dostlarla bir telefonda": "Pass and play",
     "Online oyun yarat": "Create an online game",
     "Oyuna qoşul": "Join a game",
-    "{king} ilə başla": "Start with {king}",
+    "{king} ilə başla": "Start as {king}",
     "{n} oyunçu ilə başla": "Start with {n} players",
     "Oyunu yarat": "Create the game",
     "{king} ilə qoşul": "Join with {king}",
     "Türk xaqanlıqları": "Turkic khaganates",
     "Dünya imperiyaları": "World empires",
-    "Oyunçuların hökmdarlarına ardıcıllıqla toxun": "Tap the players' rulers in order",
+    "Hər oyunçu üçün növbə ilə bir hökmdar seç": "Pick a ruler for each player, one after another",
     "Hökmdarını seç": "Choose your ruler",
     "Kod: {code}": "Code: {code}",
-    "Neçə nəfər oynayacaq (insan)": "How many people will play",
+    "Neçə nəfər oynayır": "How many people are playing",
     "Tur vaxtı": "Turn time",
     "Xəritə ölçüsü": "Map size",
     "Xəritə tipi": "Map type",
@@ -198,22 +198,22 @@
     "indi müttəfiqsiniz": "you are allies now",
     "{a} təklifini rədd etdi": "{a} declined your offer",
     "Yeni sərkərdə: {name}": "New commander: {name}",
-    "{title} həlak olub — imperiya üsyandadır": "{title} has fallen — the empire is in rebellion",
+    "{title} həlak olub — imperiya üsyandadır": "{title} has fallen — the nation is in rebellion",
     "Əmrlər artıq göndərilib — rəqiblər gözlənilir": "Orders already sent — waiting for rivals",
     "Bu yer hələ kəşf olunmayıb": "This place hasn't been explored yet",
     "Endirmə ləğv olundu": "Unloading cancelled",
     "Bu xalqla sülh var — hücum üçün əvvəl müharibə elan et (🤝)": "You are at peace with this nation — declare war first to attack (🤝)",
     "Rəqiblər düşünür… {i}/{n}": "Rivals are thinking… {i}/{n}",
-    "Tur hesablanır…": "Working out the round…",
+    "Tur hesablanır…": "Working out the turn…",
     "Sənin əmrlərin icra olunur": "Your orders are being carried out",
     "üsyan davam edir": "rebellion goes on",
     "hərəkət edir": "is moving",
-    "Tur başlayır": "The round begins",
-    "Tur {n}": "Round {n}",
+    "Tur başlayır": "The turn begins",
+    "Tur {n}": "Turn {n}",
     "fəth": "conquest",
-    "{title} {king} həlak oldu! İmperiya üsyandadır: {n} tur heç nə idarə edə bilməzsən, qazanc yoxdur.": "{title} {king} has fallen! The empire is in rebellion: for {n} rounds you can't control anything and get no income.",
+    "{title} {king} həlak oldu! İmperiya üsyandadır: {n} tur heç nə idarə edə bilməzsən, qazanc yoxdur.": "{title} {king} has fallen! The nation is in rebellion: for {n} turns you can't control anything and get no income.",
     "Əsgəri endirmək üçün sahildə işarəli xanaya toxun": "Tap a marked shore tile to put the soldier ashore",
-    "Tur {n} nəticəsi": "Round {n} results",
+    "Tur {n} nəticəsi": "Turn {n} results",
     "Gözə görünən hadisə yoxdur…": "Nothing you could see happened…",
     "Keç": "Skip",
     "Araşdırma": "Research",
@@ -233,10 +233,10 @@
     "Bütün rəqib şəhərlər fəth olundu.": "Every rival city has been conquered.",
     "Qalan bütün xalqlar müttəfiqdir — birlikdə qələbə.": "All remaining nations are allies — a shared victory.",
     "{n} xal limitinə çatıldı.": "The {n}-point limit was reached.",
-    "Tur limiti bitdi — ən çox xal qazanan qalibdir.": "The round limit is over — the highest score wins.",
+    "Tur limiti bitdi — ən çox xal qazanan qalibdir.": "The turn limit is over — the highest score wins.",
     "Menyuya qayıt": "Back to menu",
     "Əmrlərin göndərildi. Gözlənilir:": "Your orders are sent. Waiting for:",
-    "tur həll olunur…": "working out the round…",
+    "tur həll olunur…": "working out the turn…",
     "Telefonu bu oyunçuya ver. Başqaları baxmasın": "Hand the phone to this player. No peeking",
     "Hazıram": "I'm ready",
     "Vahidə və ya şəhərə kliklə. Xəritəni siçanla sürüşdür.": "Click a unit or a city. Drag the map with the mouse.",
@@ -245,12 +245,12 @@
     "yeni hazırlanıb": "just trained",
     "hərəkət edib": "has moved",
     "hazırdır": "ready",
-    "{title} həlak olsa, 3 tur üsyan olur və heç nə idarə edə bilməzsən.": "If the {title} falls, 3 rounds of rebellion follow and you can't control anything.",
+    "{title} həlak olsa, 3 tur üsyan olur və heç nə idarə edə bilməzsən.": "If the {title} falls, 3 turns of rebellion follow and you can't control anything.",
     "Sərkərdə ölsə, geri qayıtmır.": "A fallen commander never returns.",
     "Yük: {a}/{b} əsgər": "Cargo: {a}/{b} soldiers",
     "əsgəri gəminin yanına gətir, seç və gəmiyə toxun": "bring a soldier next to the ship, select it and tap the ship",
     "{name} endir": "Unload {name}",
-    "Gəmini sahilə yaxınlaşdır, sonra əsgəri endir (o, bu tur hərəkət etməyəcək).": "Move the ship to the shore, then unload the soldier (it won't move this round).",
+    "Gəmini sahilə yaxınlaşdır, sonra əsgəri endir (o, bu tur hərəkət etməyəcək).": "Move the ship to the shore, then unload the soldier (it won't move this turn).",
     "Müharibədəsiniz": "You are at war",
     "Sülh var — hücum etmək olmaz": "At peace — no attacking",
     "Müttəfiqdir": "Ally",
@@ -268,7 +268,7 @@
     "şəhərləri böyüt və ya kənd tut.": "grow your cities or take villages.",
     "Gəmilər əsgər limitinə daxil deyil: hər liman 1 gəmi yeri verir ({a}/{b}). Kiçik qayıq 1, döyüş gəmisi 2, böyük gəmi 3 əsgər daşıyır.": "Ships don't count toward the soldier limit: every port gives room for 1 ship ({a}/{b}). A small boat carries 1 soldier, a warship 2, a big ship 3.",
     "Şəhər xanasında vahid dayanır — yeni əsgər üçün əvvəl onu çıxar (kəndli hazırlamaq olar).": "A unit is standing on the city tile — move it out first to train a soldier (villagers are fine).",
-    "boş kənd. Əsgəri bura apar, növbəti tur \"Tut\" bas.": "empty village. Bring a soldier here and press \"Capture\" next round.",
+    "boş kənd. Əsgəri bura apar, növbəti tur \"Tut\" bas.": "empty village. Bring a soldier here and press \"Capture\" next turn.",
     "Çöl": "Plains",
     "Meşə": "Forest",
     "Dağ": "Mountain",
@@ -278,16 +278,16 @@
     "heyvan": "game",
     "balıq": "fish",
     "qızıl damarı": "a gold vein",
-    "{n} tura yetişir": "ready in {n} rounds",
+    "{n} tura yetişir": "ready in {n} turns",
     "Burada {res} var. Qazanc üçün bina tik və ora kəndli göndər.": "There is {res} here. Build something and send a villager to earn from it.",
-    "Kəndli işləyir: hər tur +{y}": "A villager is working: +{y} every round",
+    "Kəndli işləyir: hər tur +{y}": "A villager is working: +{y} every turn",
     "Kəndli yoxdur — heç nə vermir (kəndli ilə: +{y})": "No villager — it gives nothing (with a villager: +{y})",
-    "İmperiyada boş kəndli:": "Free villagers in the empire:",
+    "İmperiyada boş kəndli:": "Free villagers in the nation:",
     "Kəndlini geri çağır": "Call the villager back",
     "Kəndli göndər": "Send a villager",
     "{ord} səviyyə": "Level {n}",
     "{tech} araşdırması lazımdır": "needs the \"{tech}\" research",
-    "hər tur +{y}": "+{y} every round",
+    "hər tur +{y}": "+{y} every turn",
     "Ən yüksək səviyyə": "Highest level",
     "Bu torpaq sənin deyil.": "This land isn't yours.",
     "Liman (gəmi yeri) üçün Balıqçılıq, gəmi üçün Gəmiçilik araşdırması lazımdır.": "A port (ship dock) needs Fishing; ships need Sailing.",
@@ -327,14 +327,14 @@
     "Çıxış": "Log out",
     "Hesabı sil": "Delete account",
     "Hesabı həmişəlik sil": "Delete the account forever",
-    "İstifadəçi adın, e-poçtun və şifrən serverdən silinəcək. Davam edən online oyunlarda imperiyan kompüterə veriləcək. Bu geri qaytarılmır.": "Your username, e-mail and password will be removed from the server. In running online games the computer will take over your empire. This can't be undone.",
+    "İstifadəçi adın, e-poçtun və şifrən serverdən silinəcək. Davam edən onlayn oyunlarda imperiyan kompüterə veriləcək. Bu geri qaytarılmır.": "Your username, e-mail and password will be removed from the server. In running online games the computer will take over your nation. This can't be undone.",
     "İmtina": "Cancel",
     "Xəta": "Error",
     "Kiçik": "Small",
     "Orta": "Medium",
     "Böyük": "Large",
     "Nəhəng": "Huge",
-    "Massiv": "Massive",
+    "Çox böyük": "Very large",
     "Quraqlıq": "Drylands",
     "Göllər": "Lakes",
     "Pangeya": "Pangea",
@@ -347,7 +347,7 @@
     "Böyük quru, içində göllər": "A big land with lakes inside",
     "Bir böyük qitə, ətrafı dəniz": "One big continent surrounded by sea",
     "Bir neçə qitə, aralarında dəniz": "Several continents with sea between them",
-    "Çoxlu orta adalar — gəmi lazımdır": "Many mid-sized islands — ships needed",
+    "Çoxlu orta ölçülü adalar — gəmi lazımdır": "Many mid-sized islands — ships needed",
     "Kiçik adalar, hər yer su": "Small islands, water everywhere",
     "Xal limitinə ilk çatan qalib gəlir (ya da hamını fəth edən)": "First to reach the score limit wins (or whoever conquers everyone)",
     "Bütün rəqib şəhərləri alan qalib gəlir": "Whoever takes every rival city wins",
@@ -356,7 +356,8 @@
     "{name} hərəkət edir": "{name} is moving",
     "{p}: {u} hərəkət etdi": "{p}: {u} moved",
     "{u} öldü": "{u} died",
-    "cavab −{n}": "counter −{n}",
+    "cavab −{n}": "hit back −{n}",
+    "geri zərbə −{n}": "hit back −{n}",
     "{u} həlak oldu": "{u} fell",
     "{p} {city} tutdu": "{p} took {city}",
     "{p}: yeni kəndli hazırlandı": "{p}: a new villager is ready",
@@ -369,7 +370,7 @@
     "{p}: {tech} öyrənildi": "{p}: {tech} researched",
     "{city} {ord} səviyyəyə çatdı": "{city} reached level {n}",
     "{p}: sərkərdə {name} ordaya qoşuldu": "{p}: commander {name} joined the army",
-    "{p}: {ruler} həlak oldu! İmperiyada üsyan başladı": "{p}: {ruler} has fallen! Rebellion breaks out in the empire",
+    "{p}: {ruler} həlak oldu! İmperiyada üsyan başladı": "{p}: {ruler} has fallen! Rebellion breaks out in the nation",
     "{p}: {ruler} {city} şəhərinə qayıtdı": "{p}: {ruler} returned to {city}",
     "{p}: üsyan davam edir": "{p}: the rebellion goes on",
     "{p}: {u} gəmiyə mindi": "{p}: {u} boarded a ship",
@@ -390,13 +391,15 @@
     "Yolu {who} vahidi kəsdi": "A unit of {who} cut the way",
     "Yolu bir neçə yad vahid kəsdi": "Several foreign units cut the way",
     "Yolu öz vahidlərin kəsir": "Your own units are in the way",
-    "Hədəf bu turda hərəkət məsafəsindən uzaqdır": "The target is out of this unit's move range this round",
+    "Hədəf bu turda hərəkət məsafəsindən uzaqdır": "The target is out of this unit's move range this turn",
     "Hücum mümkün deyil": "Attack isn't possible",
     "Hədəf artıq yoxdur": "The target is gone",
     "Tutmaq mümkün deyil": "Can't capture",
     "Burada tutulacaq kənd yoxdur": "There is no village to capture here",
     "Bu xalqla sülh var — şəhərini tutmaq üçün əvvəl müharibə elan et": "You are at peace with this nation — declare war first to take its city",
-    "Kəndi tutmaq üçün bir tur orada qalmaq lazımdır": "To capture a village you must stay there for a round",
+    "Bu dövlətlə sülh var — şəhərini tutmaq üçün əvvəl müharibə elan et": "You are at peace with this nation — declare war first to take its city",
+    "Kəndi tutmaq üçün bir tur orada qalmaq lazımdır": "To take it, the soldier must stay there one turn (not in the turn it arrived)",
+    "Tutmaq üçün əsgər bir tur orada dayanmalıdır (gəldiyi tur tuta bilməz)": "To take it, the soldier must stay there one turn (not in the turn it arrived)",
     "Şəhər sənin deyil": "This city isn't yours",
     "{city}: boş liman yoxdur — dəniz kənarında liman tik": "{city}: no free port — build a port by the sea",
     "{city}: şəhər xanası doludur": "{city}: the city tile is occupied",
@@ -406,7 +409,7 @@
     "Ət çatmır": "Not enough food",
     "Burada tikmək olmaz": "You can't build here",
     "Burada kəndli işləyə bilməz": "A villager can't work here",
-    "İmperiyada boş kəndli yoxdur — şəhərləri böyüt və ya kənd tut": "No free villagers in the empire — grow your cities or take villages",
+    "İmperiyada boş kəndli yoxdur — şəhərləri böyüt və ya kənd tut": "No free villagers in the nation — grow your cities or take villages",
     "Burada bina yoxdur": "There is no building here",
     "Bu əsgər indi gəmiyə minə bilməz": "This soldier can't board now",
     "Gəmi gəmiyə minmir": "Ships don't board ships",
@@ -418,8 +421,10 @@
     "Sahildəki xana doludur": "The shore tile is occupied",
     "Bu oyunçuya təklif göndərmək olmaz": "You can't send an offer to this player",
     "Bu xalqla hələ qarşılaşmamısan": "You haven't met this nation yet",
+    "Bu dövlətlə hələ qarşılaşmamısan": "You haven't met this nation yet",
     "Təklif boşdur": "The offer is empty",
     "Bu xalqla onsuz da sülh var": "You are already at peace with this nation",
+    "Bu dövlətlə onsuz da sülh var": "You are already at peace with this nation",
     "Onsuz da müttəfiqsiniz": "You are already allies",
     "İttifaqdan əvvəl sülh bağlamaq lazımdır": "Make peace before an alliance",
     "Bu şəhəri istəmək olmaz": "You can't ask for this city",
@@ -431,6 +436,7 @@
     "Qızıl çatmır": "Not enough gold",
     "Öz vahidinə hücum olmaz": "You can't attack your own unit",
     "Bu xalqla sülh/ittifaq var — əvvəl müharibə elan et": "You have peace/an alliance with this nation — declare war first",
+    "Bu dövlətlə sülh/ittifaq var — əvvəl müharibə elan et": "You have peace/an alliance with this nation — declare war first",
     "Hədəf uzaqdadır": "The target is too far",
     "Hədəfə çatmaq olmur": "Can't reach the target",
     "Razılaşma baş tutmadı: {why}": "The deal fell through: {why}",
@@ -464,6 +470,7 @@
     "Yalnız dostlarını dəvət edə bilərsən": "You can only invite your friends",
     "Bu dost artıq oyundadır": "This friend is already in the game",
     "Xalq tapılmadı": "Nation not found",
+    "Dövlət tapılmadı": "Nation not found",
     "Xəritə ölçüsü səhvdir": "Wrong map size",
     "Bu kodla gözləyən oyun tapılmadı": "No waiting game with this code",
     "Oyun doludur": "The game is full",
@@ -471,7 +478,7 @@
     "Ən azı 2 oyunçu lazımdır": "At least 2 players are needed",
     "Oyun hələ başlamayıb": "The game hasn't started yet",
     "Oyun bitib": "The game is over",
-    "Bu tur artıq bitib": "This round is already over",
+    "Bu tur artıq bitib": "This turn is already over",
     "Tapılmadı": "Not found",
     "Admini bloklamaq olmaz": "An admin can't be blocked",
     "Admin hesabını silmək olmaz": "An admin account can't be deleted",
@@ -492,7 +499,7 @@
     "Kompüterin çətinliyi": "Computer difficulty",
     "Çətinlik: {name}": "Difficulty: {name}",
     "Asan": "Easy",
-    "Kompüter az qazanır, ehtiyatla döyüşür və sülhə tez razı olur": "The computer earns less, fights carefully and agrees to peace quickly",
+    "Kompüter 45% az qazanır, ehtiyatla döyüşür və sülhə tez razı olur": "The computer earns 45% less, fights carefully and agrees to peace quickly",
     "Normal": "Normal",
     "Kompüter səninlə eyni şərtlərdə oynayır": "The computer plays on the same terms as you",
     "Çətin": "Hard",
@@ -504,24 +511,24 @@
     "Burada kəndli işləyir": "A villager works here",
     "Burada kəndli yoxdur": "No villager works here",
     "Ora get": "Go there",
-    "düşmən vurub — hər tur +2 bərpa olur": "hit by the enemy — mends +2 each round",
+    "düşmən vurub — hər tur +2 bərpa olur": "hit by the enemy — mends +2 each turn",
     "zədələnib": "damaged",
     "Kəndlini vur": "Shoot the villager",
     "Kəndlini öldür": "Kill the villager",
     "Tarlanı vur": "Shoot the field",
     "Bağı vur": "Shoot the orchard",
     "Ovçu daxmasını vur": "Shoot the hunter's hut",
-    "Odunçunu vur": "Shoot the lumber camp",
+    "Odunçu daxmasını vur": "Shoot the lumber camp",
     "Daş ocağını vur": "Shoot the quarry",
     "Mədəni vur": "Shoot the mine",
-    "Balıqçılığı vur": "Shoot the fishery",
+    "Balıqçı daxmasını vur": "Shoot the fishing hut",
     "Tarlanı yandır": "Burn the field",
     "Bağı yandır": "Burn the orchard",
     "Ovçu daxmasını yandır": "Burn the hunter's hut",
-    "Odunçunu yandır": "Burn the lumber camp",
+    "Odunçu daxmasını yandır": "Burn the lumber camp",
     "Daş ocağını dağıt": "Tear down the quarry",
     "Mədəni dağıt": "Tear down the mine",
-    "Balıqçılığı dağıt": "Wreck the fishery",
+    "Balıqçı daxmasını dağıt": "Wreck the fishing hut",
     "rəqib bir kəndli itirir": "the rival loses a villager",
     "tam dağılacaq": "will be destroyed",
     "{p}: kəndli öldürüldü ({b})": "{p}: a villager was killed ({b})",
@@ -545,7 +552,7 @@
     "Hamınız bir ittifaqsınız: birlikdə kompüterə qarşı.": "You are all one alliance: together against the computer.",
     "Hər kəs özü üçün oynayır.": "Everyone plays for themselves.",
     "mirvari": "pearls",
-    "Mirvari yatağı: gəmin burada dayandıqca hər tur +{g} qızıl. Düşmən gəmisi gəlib tuta bilər.": "Pearl bed: while your ship stays here, +{g} gold every round. An enemy ship can come and take it.",
+    "Mirvari yatağı: gəmin burada dayandıqca hər tur +{g} qızıl. Düşmən gəmisi gəlib tuta bilər.": "Pearl bed: while your ship stays here, +{g} gold every turn. An enemy ship can come and take it.",
     "İttifaq modu: {n} nəfərlik ittifaqlar. İstədiyin ittifaqa keç, ya da təsadüfi qal — oyun başlayanda yerləşdiriləcəksən. Sonda qalan ittifaq birlikdə qalib olur.": "Alliance mode: alliances of {n}. Join the one you want, or stay random and you'll be placed when the game starts. The last alliance standing wins together.",
     "{ord} ittifaq": "Alliance {n}",
     "Bura keç": "Join",
@@ -555,7 +562,7 @@
     "Komanda yoldaşın: ittifaq oyunun sonuna qədər qalır.": "Your teammate: the alliance lasts until the end of the game.",
     "Təklif göndərmək üçün \"Elçilik\" araşdırması lazımdır (Dövlət budağı, Törədən sonra). Müharibə elan etmək həmişə olar.": "Sending offers needs the \"Embassy\" research (State branch, after Töre). Declaring war is always possible.",
     "İttifaq: \"Andlaşma\" araşdırması lazımdır": "Alliance: needs the \"Covenant\" research",
-    "Karvan: yolla {n} bazara bağlıdır, hər tur +{g} qızıl": "Caravans: joined by road to {n} markets, +{g} gold every round",
+    "Karvan: yolla {n} bazara bağlıdır, hər tur +{g} qızıl": "Caravans: joined by road to {n} markets, +{g} gold every turn",
     "Karvan yoxdur: bu bazarı yol ilə başqa bazara (öz və ya müttəfiq) bağla, hər bağlantı +{g} qızıl": "No caravans: join this market by road to another market (yours or an ally's), +{g} gold for each link",
     "Mübadilə: {n} ver → 1 al": "Exchange: give {n} → get 1",
     "Ver": "Give",
@@ -570,28 +577,29 @@
     "Bu oyunda ittifaq modu yoxdur": "This game has no alliance mode",
     "Belə ittifaq yoxdur": "No such alliance",
     "Bu ittifaq doludur": "This alliance is full",
-    "Mirvari yığır: hər tur +{g} qızıl. Burada qaldıqca qazanır.": "Gathering pearls: +{g} gold every round while it stays here.",
-    "Paytaxta yolla bağlıdır: hər tur +{g} qızıl": "Joined to the capital by road: +{g} gold every round",
-    "Paytaxta yol çək: bağlı şəhər hər tur +{g} qızıl verir": "Build a road to the capital: a joined city gives +{g} gold every round",
+    "Mirvari yığır: hər tur +{g} qızıl. Burada qaldıqca qazanır.": "Gathering pearls: +{g} gold every turn while it stays here.",
+    "Paytaxta yolla bağlıdır: hər tur +{g} qızıl": "Joined to the capital by road: +{g} gold every turn",
+    "Paytaxta yol çək: bağlı şəhər hər tur +{g} qızıl verir": "Build a road to the capital: a joined city gives +{g} gold every turn",
     "{name} xalqını artıq kompüter idarə edir": "The computer now plays for {name}",
     "{name} idarəni geri aldı": "{name} took back control",
     "Ayarlar": "Settings",
-    "Xalqını indi kompüter idarə edir.": "The computer is playing your empire now.",
+    "Dövlətini indi kompüter idarə edir.": "The computer is playing your nation now.",
     "İdarəni geri al": "Take back control",
     "{name} oyundan çıxıb": "{name} has left the game",
     "Yerini kompüterə ver": "Hand their seat to the computer",
     "Bütün səsləri söndür": "Mute all sounds",
     "Bütün səsləri aç": "Turn all sounds on",
     "Profildəki səs ayarları ilə eynidir.": "Same as the sound settings in Profile.",
-    "Oyun dayanmır: tur vaxtı işləyir.": "The game doesn't pause: the round timer keeps running.",
-    "bot idarə edir": "computer-played",
+    "Oyun dayanmır: tur vaxtı işləyir.": "The game doesn't pause: the turn timer keeps running.",
+    "kompüter oynayır": "computer plays",
     "üsyanda": "in rebellion",
     "oynayır": "playing",
     "Kompüter": "Computer",
     "Oyun sırası": "Turn order",
     "Ötür": "Skip",
     "Oyuna başla": "Start the game",
-    "Xalqını indi kompüter idarə edir. Əvvəlcə idarəni geri al": "The computer is playing your empire. Take back control first",
+    "Xalqını indi kompüter idarə edir. Əvvəlcə idarəni geri al": "The computer is playing your nation. Take back control first",
+    "Dövlətini indi kompüter idarə edir. Əvvəlcə idarəni geri al": "The computer is playing your nation. Take back control first",
     "Bunu ancaq oyunda olan oyunçu edə bilər": "Only a player still in the game can do this",
     "Oyunçu tapılmadı": "Player not found",
     "Öz yerini kompüterə verə bilməzsən": "You can't hand your own seat to the computer",
@@ -599,11 +607,11 @@
     "Sıra oyunun əvvəlində püşklə (1–{n}) təyin olundu və oyunun sonuna qədər dəyişmir.": "The order was drawn by lot (1–{n}) at the start and stays the same until the game ends.",
     "Sıra püşklə təyin olunur": "Drawing the turn order",
     "Hər hökmdar 1-dən {n}-ə qədər bir rəqəm çəkir. 1 birinci oynayır.": "Every ruler draws a number from 1 to {n}. Number 1 goes first.",
-    "Bu, sizin başlanğıc turunuzdur. Bundan sonra hər tur sıra dəyişir: birinci olan axıra keçir.": "This is your starting round. After it the order changes every round: whoever was first goes last.",
+    "Bu, sizin başlanğıc turunuzdur. Bundan sonra hər tur sıra dəyişir: birinci olan axıra keçir.": "This is your starting turn. After it the order changes every turn: whoever was first goes last.",
     "{name} çəkir…": "{name} is drawing…",
     "Püşk bitdi": "The draw is done",
     "Gəmini böyüt": "Upgrade ship",
-    "Körpü": "Pier",
+    "Körpü": "Bridge",
     "Liman": "Harbour",
     "Tərsanə": "Shipyard",
     "{n} gəmi yeri": "{n} ship places",
@@ -619,9 +627,9 @@
     "Teppo hərəkət etdiyi tur atəş aça bilmir": "A Teppo can't fire in a turn it moved",
     "Seçim: bunu öyrənsən \"{tech}\" oyunun sonuna qədər bağlanır": "A choice: learn this and \"{tech}\" is closed for the rest of the game",
     "Bu yol bağlanıb — seçimin: \"{tech}\"": "This path is closed — your choice: \"{tech}\"",
-    "Doktrina": "Doctrine",
+    "Döyüş üslubu": "Fighting style",
     "Dövlətini seç": "Choose your state",
-    "Oyunçuların dövlətlərinə ardıcıllıqla toxun": "Tap the players' states in turn",
+    "Hər oyunçu üçün növbə ilə bir dövlət seç": "Pick a nation for each player, one after another",
     "Sıran": "Your place",
     "Geri al": "Take back",
     "Əmrlər geri alındı — dəyişib yenidən göndər": "Orders taken back — change them and send again",
@@ -631,7 +639,7 @@
     "Qələbə!": "Victory!",
     "Oyun bitdi: {p} qalib gəldi": "Game over: {p} won",
     "Ana ekran": "Home",
-    "Tur oynanır…": "Playing the round…",
+    "Tur oynanır…": "Playing the turn…",
     "{p}: hücum — {d} zərər": "{p}: attack — {d} damage",
     "düşmən həlak oldu": "the enemy fell",
     "{p} {c} şəhərini tutdu": "{p} took {c}",
@@ -650,26 +658,26 @@
     "Xal": "Score",
     "Gözlə…": "Wait…",
     "tezliklə": "soon",
-    "{n} xalq · kompüter, bir telefonda və ya online": "{n} nations · vs computer, on one phone or online",
+    "{n} dövlət · kompüterə qarşı, dostlarla bir telefonda və ya onlayn": "{n} nations · vs the computer, pass and play, or online",
     "Tarla": "Field",
     "Kəşf olunmayıb": "Unexplored",
     "Qiymət şəhər sayı və araşdırmalarla artır": "Prices rise with your cities and research",
     "Ticarət": "Trade",
-    "Hələ heç bir xalqla qarşılaşmamısan. Kəşfə çıx!": "You haven't met anyone yet. Go exploring!",
+    "Hələ heç bir dövlətlə qarşılaşmamısan. Kəşfə çıx!": "You haven't met any nation yet. Go exploring!",
     "məğlub olub": "defeated",
     "Güc": "Power",
     "müharibə": "war",
     "sülh": "peace",
     "ittifaq": "alliance",
     "Bu torpağı hələ heç kim görməyib.": "Nobody has seen this land yet.",
-    "Neytral kənd — bir tur orada dayanıb tut": "Neutral village — stand there one round to take it",
+    "Neytral kənd — bir tur orada dayanıb tut": "Neutral village — stand there one turn to take it",
     "Sahibi: {p}": "Owner: {p}",
     "Yandır": "Burn",
     "Dağıt": "Tear down",
     "Düş: {u}": "Land: {u}",
     "Hücum etsən: {d} zərər vurarsan, {r} zərər alarsan": "If you attack: you deal {d}, you take {r}",
-    "Yeni hazırlanıb — gələn tur hərəkət edər": "Just trained — moves next round",
-    "Bu tur artıq hərəkət edib": "Already acted this round",
+    "Yeni hazırlanıb — gələn tur hərəkət edər": "Just trained — moves next turn",
+    "Bu tur artıq hərəkət edib": "Already acted this turn",
     "Yaşıl xanaya toxun — get; düşmənə toxun — hücum et": "Tap a green tile to go; tap an enemy to attack",
     "Tut": "Take",
     "Gəmiyə min": "Board the ship",
@@ -725,20 +733,19 @@
     "Şəhərin yanındakı xanaya toxun və bina tik. Tarla və meyvə bağı ət, odunçu taxta, daş ocağı daş verir. Hər yeni bina şəhəri böyüdür.": "Tap the tile next to the city and build. Farms and orchards give food, a lumber camp wood, a quarry stone. Every new building grows the city.",
     "Bina kəndlisiz işləmir. Paytaxta toxun və \"Kəndli\" hazırla — o, boş binaya özü gedəcək.": "A building does nothing without a villager. Tap the capital and train a \"Villager\" — they go to the idle building by themselves.",
     "\"Araşdırma\" düyməsinə bas. Araşdırmalar qızılla açılır və yeni binalar, əsgərlər, güclər verir. Qızıl çatırsa birini seç.": "Press \"Research\". Research costs gold and unlocks new buildings, soldiers and powers. If you have the gold, pick one.",
-    "Əmrlərini verdin. İndi \"Turu bitir\" düyməsinə bas. Bütün hökmdarlar eyni anda oynayır, sonra turun nəticəsini görəcəksən.": "You've given your orders. Now press \"End turn\". All rulers play at the same time, then you'll see what happened in the round.",
-    "Afərin! Hər tur resurs gəlir (yuxarıda). Şəhərlər böyüdükcə daha çox kəndli və əsgər yeri verir, 4-cü səviyyədən sonra sərkərdə gəlir. Kəndləri tut, yol çək, diplomatiya qur. Bol uğurlar!": "Well done! Resources come in every round (at the top). Growing cities give more villager and soldier places, and from level 4 commanders come. Take villages, build roads, use diplomacy. Good luck!",
-    "Hələ qızıl çatmır — bir neçə turdan sonra qayıt. Bağla və \"Keç\" bas.": "Not enough gold yet — come back in a few rounds. Close this and press \"Skip\".",
-    "Hamıya açıq — açıq oyunlar siyahısındadır": "Open to all — listed in open games",
-    "Gizli — yalnız otaq kodu ilə": "Private — room code only",
+    "Əmrlərini verdin. İndi \"Turu bitir\" düyməsinə bas. Bütün hökmdarlar eyni anda oynayır, sonra turun nəticəsini görəcəksən.": "You've given your orders. Now press \"End turn\". All rulers play at the same time, then you'll see what happened in the turn.",
+    "Afərin! Hər tur resurs gəlir (yuxarıda). Şəhərlər böyüdükcə daha çox kəndli və əsgər yeri verir, 4-cü səviyyədən sonra sərkərdə gəlir. Kəndləri tut, yol çək, diplomatiya qur. Bol uğurlar!": "Well done! Resources come in every turn (at the top). Growing cities give more villager and soldier places, and from level 4 commanders come. Take villages, build roads, use diplomacy. Good luck!",
+    "Hələ qızıl çatmır — bir neçə turdan sonra qayıt. Bağla və \"Keç\" bas.": "Not enough gold yet — come back in a few turns. Close this and press \"Skip\".",
+    "Açıq oyun — siyahıda görünür, hər kəs qoşula bilər": "Public game — listed, anyone can join",
+    "Gizli oyun — yalnız otaq kodu ilə": "Private game — room code only",
     "Açıq oyunlar": "Open games",
     "İndi açıq oyun yoxdur — özün yarat.": "No open games right now — create one.",
-    "Otaq kodu ilə qoşul": "Join with a room code",
     "{n} kompüter": "{n} computer",
-    "Oyun növü": "Game type",
-    "Hamıya açıq": "Open to all",
-    "Gizli": "Private",
-    "Oyun açıq oyunlar siyahısına düşür, istənilən oyunçu qoşula bilər.": "The game goes into the open games list; any player can join.",
-    "Oyun siyahıda görünmür, yalnız otaq kodu ilə girmək olar.": "The game is not listed; players join only with the room code.",
+    "Kim qoşula bilər": "Who can join",
+    "Açıq oyun": "Public game",
+    "Gizli oyun": "Private game",
+    "Oyun «Açıq oyunlar» siyahısında görünür. İstənilən oyunçu oradan qoşula bilər.": "The game shows up in the «Open games» list. Any player can join from there.",
+    "Oyun heç bir siyahıda görünmür. Yalnız 6 rəqəmli otaq kodunu göndərdiyin dostların qoşula bilər.": "The game isn't listed anywhere. Only friends you send the 6-digit room code to can join.",
     "Əvvəl \"{a}\" və \"{b}\" araşdırılmalıdır": "Research \"{a}\" and \"{b}\" first",
     "{city}: bu vahid üçün Qışla {n}-ci səviyyədə olmalıdır": "{city}: this unit needs a level {n} barracks",
     "Rəqəmlər bu dövlətin öz araşdırmaları ilə birlikdə göstərilir": "Numbers include this state's own researches",
@@ -764,6 +771,7 @@
     "Hədiyyə boşdur": "The gift is empty",
     "tələbini": "demand",
     "{a} {b} xalqına hədiyyə göndərdi": "{a} sent a gift to {b}",
+    "{a} {b} dövlətinə hədiyyə göndərdi": "{a} sent a gift to {b}",
     "Bütün hökmdarlar (−25%)": "All rulers (−25%)",
     "2-ci və 3-cü hökmdar (−25%)": "Rulers 2 and 3 (−25%)",
     "{n}-ci hökmdar": "Ruler {n}",
@@ -804,7 +812,7 @@
     "Şəhər kəndli və əsgər hazırlayır, yanında bina tikilir.": "A city trains villagers and soldiers; buildings go up next to it.",
     "Bina tikmək üçün indi resurs çatmır.": "Not enough resources for a building right now.",
     "Qızıl halqadakı xanaya toxun və aşağıda bir bina seç.": "Tap the tile in the gold ring and pick a building below.",
-    "Tarla və meyvə bağı ət, odunçu taxta, daş ocağı daş verir. Hər bina şəhəri böyüdür.": "Farms and orchards give food, lumber camps wood, quarries stone. Every building grows the city.",
+    "Tarla və meyvə bağı ət, odunçu daxması taxta, daş ocağı daş verir. Hər yeni bina şəhərin inkişafını artırır.": "Farms and orchards give food, lumber camps wood, quarries stone. Every new building helps the city grow.",
     "Kəndli üçün indi yer və ya ət çatmır.": "No room or food for a villager right now.",
     "Paytaxtına toxun və \"Kəndli\" düyməsinə bas.": "Tap your capital and press \"Villager\".",
     "Bina kəndlisiz işləmir; kəndli boş binaya özü gedir.": "Buildings need villagers; a villager walks to an empty building by itself.",
@@ -812,8 +820,8 @@
     "Parlayan \"Araşdırma\" düyməsinə bas və bir araşdırma seç.": "Press the glowing \"Research\" button and pick a research.",
     "Araşdırmalar qızılla açılır: yeni binalar, əsgərlər, güclər verir.": "Research costs gold and gives new buildings, soldiers and powers.",
     "Parlayan \"Turu bitir\" düyməsinə bas.": "Press the glowing \"End turn\" button.",
-    "Tur sıra ilə oynanır: solda kimin birinci olduğunu görürsən. Hər tur sıra dəyişir.": "The round is played in order: on the left you see who goes first. The order changes every round.",
-    "Afərin! Hər tur resurs gəlir (yuxarıda). Ordu üçün şəhər torpağında Qışla tik. Onu böyütmək üçün araşdırma lazımdır: 2-ci səviyyəyə Dəmirçilik və Atçılıq, 3-cüyə Ox atma və Mühasirə. Şəhərlər böyüdükcə daha çox kəndli və əsgər yeri verir. Kəndləri tut, yol çək, diplomatiya qur. Bol uğurlar!": "Well done! Resources come in every turn (at the top). For an army, build Barracks on the city's land. Raising them needs research: Smithing and Horsemanship for level 2, Archery and Siege for level 3. Growing cities give more villager and soldier places. Take villages, build roads, use diplomacy. Good luck!",
+    "Tur sıra ilə oynanır: solda kimin birinci olduğunu görürsən. Hər tur sıra dəyişir.": "The turn is played in order: on the left you see who goes first. The order changes every turn.",
+    "Afərin! Hər tur resurs gəlir (yuxarıda görünür). Əsgər hazırlamaq üçün şəhər torpağında Qışla tik. Qışlanı 2-ci səviyyəyə qaldırmaq üçün Dəmirçilik və Atçılıq, 3-cü səviyyəyə qaldırmaq üçün Oxçuluq və Mühasirə araşdırmaları lazımdır. Şəhərlər böyüdükcə daha çox kəndli və əsgər yeri verir. Kəndləri tut, yol çək, qonşularla danış. Uğurlar!": "Well done! Resources come in every turn (shown at the top). To train soldiers, build Barracks on the city's land. To raise the barracks to level 2 you need Smithing and Horsemanship, for level 3 Archery and Siege. Bigger cities give room for more villagers and soldiers. Take villages, build roads, talk to your neighbours. Good luck!",
     "Hələ qızıl çatmır — bir neçə turdan sonra qayıt. Pəncərəni bağla, təlim özü davam edəcək.": "Not enough gold yet — come back in a few turns. Close the window and the lesson goes on by itself.",
     "Onlayn oynamaq üçün ən azı bir hökmdar al": "Buy at least one ruler to play online",
     "Bir dəfə istənilən hökmdarı alandan sonra onlayn rejim həmişəlik açılır — istədiyin qədər oynaya bilərsən.": "Once you buy any ruler, online mode opens for good — play as much as you like.",
@@ -826,7 +834,7 @@
     "Hökmdar açıldı!": "Ruler unlocked!",
     "{city}: bu şəhərin qışlası yoxdur – ordu üçün Qışla tik": "{city}: this city has no barracks – build Barracks to train an army",
     "{city}: boş qışla yoxdur – əsgəri qışladan çək və ya yeni qışla tik": "{city}: no free barracks – move the soldier off the barracks or build a new one",
-    "{who} sülhü pozdu! 1 tur sonra hücum edə bilər.": "{who} broke the peace! They can attack in 1 round.",
+    "{who} sülhü pozdu! 1 tur sonra hücum edə bilər.": "{who} broke the peace! They can attack in 1 turn.",
     "Səviyyə səhvdir": "Invalid level",
     "Yüklənir...": "Loading...",
     "Əmrlər göndərilib. Dəyişmək üçün ↩ ilə geri al.": "Orders sent. Undo with ↩ to change them.",
@@ -838,17 +846,17 @@
     "Gözlə...": "Wait...",
     "{p} liman · gəmi limiti": "{p} port · ship limit",
     "Əmrlər geri alındı – dəyişib yenidən göndər": "Orders taken back – change them and send again",
-    "tur həll olunur...": "resolving the round...",
+    "tur həll olunur...": "resolving the turn...",
     "Özəlliklər": "Traits",
     "Başlanğıc: {tech}": "Start: {tech}",
-    "Neytral kənd – bir tur orada dayanıb tut": "Neutral village – stay there one round to take it",
+    "Neytral kənd – bir tur orada dayanıb tut": "Neutral village – stay there one turn to take it",
     "Neytral kənd": "Neutral village",
     "Şəhəri tut": "Take city",
     "Kəndi tut": "Take village",
-    "Əsgərin bir tur burada dayansa, kənd sənin olar": "If your soldier stays here one round, the village is yours",
+    "Əsgərin bir tur burada dayansa, kənd sənin olar": "If your soldier stays here one turn, the village is yours",
     "{u} endir": "Land {u}",
     "Gəmini sahilə yaxınlaşdır, sonra əsgəri endir və ya birbaşa qonşu sahilə toxun.": "Bring the ship to the shore, then land the soldier, or tap the shore next to it.",
-    "Yeni hazırlanıb – gələn tur hərəkət edər": "Just trained – moves next round",
+    "Yeni hazırlanıb – gələn tur hərəkət edər": "Just trained – moves next turn",
     "Yaşıl xanaya toxun – get; düşmənə toxun – hücum et": "Tap a green tile to move; tap an enemy to attack",
     "Qışla {n}": "Barracks {n}",
     "Gəmi": "Ship",
@@ -860,7 +868,7 @@
     "Növbəti səviyyədə yeni {title} gələcək · {k} inkişaf qalıb": "A new {title} arrives at the next level · {k} growth to go",
     "Bağlı şəhərlər: {c}  ·  Bağlı bazarlar: {m}": "Linked cities: {c}  ·  Linked markets: {m}",
     "Şəhərlər: {list}": "Cities: {list}",
-    "Takas ({n} ver → 1 al)": "Barter (give {n} → get 1)",
+    "Mübadilə: {n} ver, 1 al": "Exchange: give {n}, get 1",
     "Yer boş qalacaq.": "The land will be left empty.",
     "Ver:": "Give:",
     "Al:": "Get:",
@@ -872,28 +880,27 @@
     "Dənizçilik qolu": "Seafaring branch",
     "Sənətkarlıq qolu": "Crafts branch",
     "Dövlət və Elm qolu": "State and Science branch",
-    "Elit ordu və yüksək bina canı açılır": "Unlocks elite army and higher building health",
-    "Ağır/mühasirə ordusu, +1 əsgər limiti və maksimum can açılır": "Unlocks heavy/siege army, +1 soldier limit and maximum health",
-    "Sv {n} üçün Araşdırma → «{t}» ({b}) açılmalıdır{e}": "Lv {n} needs Research → «{t}» ({b}){e}",
+    "Nizəçi, oxçu və atlılar açılır, qışlanın canı artır": "Unlocks spearmen, archers and riders; the barracks gets more health",
+    "Mancanaq və ağır əsgərlər açılır, şəhər +1 əsgər yeri alır, qışlanın canı ən yüksək olur": "Unlocks catapults and heavy soldiers, the city gets +1 soldier place, the barracks gets its highest health",
+    "Səviyyə {n} üçün «{t}» araşdırması lazımdır ({b} budağı){e}": "Level {n} needs the «{t}» research ({b} branch){e}",
     "Əsas menyu": "Main menu",
     "Əsgərlər": "Soldiers",
     "Kəndlilər": "Villagers",
     "Gəmilər": "Ships",
     "Mağaza": "Store",
     "Ordu üçün şəhər torpağında Qışla tik": "Build Barracks on the city's land to train an army",
-    "Dövlətini seç. Taleyinə hökm et.": "Choose your empire. Command your destiny.",
-    "Sv {n}": "Lv {n}",
+    "Dövlətini seç. Taleyinə hökm et.": "Choose your nation. Command your destiny.",
+    "Səviyyə {n}": "Level {n}",
     "Pulsuz": "Free",
     "Səndə": "Owned",
     "Paket −25%": "Bundle −25%",
     "Paketi al": "Buy bundle",
-    "{civ} – 3 hökmdar (Sv 1, 2, 3) −25%": "{civ} – 3 rulers (Lv 1, 2, 3) −25%",
-    "{civ} – 2 hökmdar (Sv 2, 3) −25%": "{civ} – 2 rulers (Lv 2, 3) −25%",
-    "{civ} – 3 hökmdar (Sv 1, 2, 3)": "{civ} – 3 rulers (Lv 1, 2, 3)",
-    "{civ} – 2 hökmdar (Sv 2, 3)": "{civ} – 2 rulers (Lv 2, 3)",
+    "{civ} – 3 hökmdar (səviyyə 1, 2, 3) −25%": "{civ} – 3 rulers (level 1, 2, 3) −25%",
+    "{civ} – 2 hökmdar (səviyyə 2, 3) −25%": "{civ} – 2 rulers (level 2, 3) −25%",
+    "{civ} – 3 hökmdar (səviyyə 1, 2, 3)": "{civ} – 3 rulers (level 1, 2, 3)",
+    "{civ} – 2 hökmdar (səviyyə 2, 3)": "{civ} – 2 rulers (level 2, 3)",
     "Yazı ölçüsü": "Text size",
     "Çox kiçik": "Very small",
-    "Çox böyük": "Very large",
     "Serverdə e-poçt xidməti qurulmayıb": "The email service is temporarily unavailable. Please try again later.",
     "Təsdiq məktubu göndərilmədi — bir az sonra yenidən cəhd et": "We couldn't send the verification email. Please try again later.",
     "{who} ittifaqı pozdu — müharibə 3 tur sonra başlayacaq.": "{who} broke the alliance — war begins in 3 turns.",
@@ -918,54 +925,54 @@
     "Daş": "Stone",
     "Qızıl": "Gold",
     "Ən çox şəhər": "Peak cities",
-    "İQTİSADİYYAT — əsas resurslar": "ECONOMY — core resources",
-    "Ət kəndli və ordu hazırlamaq, taxta və daş tikinti, qızıl isə araşdırma və bəzi əməliyyatlar üçün lazımdır. Resurs ehtiyatını yuxarı paneldən, tur gəlirini isə gəlir göstəricilərindən izlə.": "Food is used to train villagers and troops, wood and stone for construction, and gold for research and certain actions. Track your stockpiles in the top bar and your per-turn income in the income indicators.",
-    "İŞ YERLƏRİ — kəndliləri düzgün yerləşdir": "WORKPLACES — assign villagers wisely",
-    "Odunçu taxta, daş ocağı daş, qızıl mədəni qızıl, tarla və meyvə bağı ərzaq, ovçu daxması ərzaq, balıqçılıq binası balıq/ərzaq gəliri verir. İş yeri kəndlisiz işləməz: binaya toxun, kəndlini təyin et və ya geri götür.": "A lumber camp produces wood, a quarry stone, a gold mine gold, farms and orchards food, hunting lodges food, and fishing buildings fish/food income. Workplaces need villagers: tap a building to assign or remove a worker.",
-    "BİNALAR — tikinti və təkmilləşdirmə": "BUILDINGS — construct and upgrade",
-    "Boş, sənə məxsus və uyğun xanada tikinti et. Odunçu, tarla, meyvə bağı, ovçu, daş ocağı, qızıl mədəni, balıqçılıq və liman iqtisadiyyat yaradır. Yol hərəkət və əlaqə, divar müdafiə, bazar ticarət, qışla isə əsgər hazırlamaq üçündür. Mövcud binanı seçərək mümkün olduqda təkmilləşdir, təmir et və ya sök.": "Build on an empty, owned tile that supports the chosen structure. Lumber camps, farms, orchards, hunting lodges, quarries, gold mines, fisheries and ports support the economy. Roads improve movement and connections, walls defend, markets enable trade, and barracks train troops. Select an existing building to upgrade, repair or demolish it when available.",
-    "ŞƏHƏR — böyümə və əhali": "CITY — growth and population",
-    "Şəhərin inkişaf göstəricisi dolduqca səviyyəsi yüksəlir. Şəhər səviyyəsi və əhali kəndli/əsgər hazırlamaq imkanlarına təsir edir. Paytaxtı qorumaq vacibdir; yeni neytral kəndə daxil olub bir tur dayanmaqla onu özünə birləşdirə bilərsən.": "A city levels up as its growth meter fills. City level and population affect your ability to train villagers and troops. Protect your capital. You can annex a new neutral village by moving into it and staying there for one turn.",
-    "QİŞLA — ordunun istehsal mərkəzi": "BARRACKS — your army production hub",
-    "Əsgər hazırlamaq üçün şəhər ərazisində qışla tik. Qışlanın səviyyəsi hansı qoşun növlərinin hazırlana biləcəyini müəyyən edir. Qışlanı təkmilləşdirmək üçün tələb olunan texnologiyaları araşdır; boş yer yoxdursa, mövcud qışladan əsgəri çıxar və ya əlavə qışla tik.": "Build barracks within your city to train troops. Barracks level determines which unit types are available. Research the required technologies to upgrade them. If there is no free space, move a unit out of the existing barracks or build another one.",
-    "ORDU — qoşun növləri": "ARMY — unit types",
-    "Şəhər panelində açıq olan qoşunları görəcəksən: piyada, nizəçi, oxçu, süvari, uzaqmənzilli və mühasirə dəstələri, həmçinin xalqına məxsus xüsusi birliklər. Hər birinin qiymətini və göstəricilərini yoxla. Bəzi qoşunlar yüksək səviyyəli qışla və araşdırma tələb edir.": "The city panel shows available units: infantry, spearmen, archers, cavalry, ranged and siege units, as well as civilization-specific troops. Check each unit’s cost and stats. Some require higher-level barracks and research.",
-    "SƏRKƏRDƏ — necə əldə edilir": "COMMANDER — how to obtain one",
-    "Sərkərdə adi əsgər kimi düymədən hazırlanmır. Şəhər 4-cü səviyyəyə çatanda oyun onu avtomatik verir. Sərkərdəni ordunun yanında saxla, hərəkət və döyüş imkanlarından düzgün istifadə et; sərkərdə itirilərsə yenidən dirilmir.": "A commander is not trained with the regular unit button. The game grants one automatically when a city reaches level 4. Keep the commander with your army and use its movement and combat abilities wisely; a fallen commander cannot be revived.",
-    "TEXNOLOGİYA — inkişaf ağacı": "TECHNOLOGY — the research tree",
-    "Araşdırma ekranını açaraq mövcud texnologiyalara bax. İqtisadiyyat və torpaq, atçılıq, meşəçilik, mədənçilik, donanma və dövlət istiqamətləri fərqli üstünlüklər açır. Texnologiyalar yeni binaları, qoşunları, qışla səviyyələrini və diplomatik imkanları aça bilər.": "Open the research screen to review available technologies. Economy and land, riding, forestry, mining, navy and state branches unlock different advantages. Technologies can unlock buildings, units, barracks levels and diplomatic options.",
-    "HƏRƏKƏT — xəritəni idarə et": "MOVEMENT — navigate the map",
-    "Öz bölməni seçdikdə işıqlanan xanalar gedə biləcəyi yerlərdir. Dağlıq ərazi hərəkəti məhdudlaşdıra bilər; yollar və keçidlərdən yararlan. Düşmən ərazisinə girməzdən əvvəl münasibətləri və mümkün döyüş nəticəsini yoxla.": "When you select your unit, highlighted tiles show where it can move. Mountains may restrict movement; use roads and passes. Before entering enemy territory, check diplomatic relations and the likely outcome of combat.",
-    "DÖYÜŞ — hücum və müdafiə": "COMBAT — attack and defence",
-    "Düşmənin durduğu xananı seçilmiş öz qoşununla hədəflə. Hücum əsgərə yox, xanaya edilir: sıran çatanda orada hansı düşmən varsa, o vurulur. Hücumdan əvvəl paneldə təxmini vuracağın və alacağın zərəri yoxla. Can, hücum, müdafiə, hərəkət və məsafə göstəriciləri qoşunların rolunu müəyyən edir. Şəhər və ərazi müdafiəsini nəzərə al.": "Target the tile where the enemy stands with one of your selected troops. You attack the tile, not the soldier: whichever enemy stands there when your turn comes is hit. Before attacking, check the estimated damage dealt and received in the panel. Health, attack, defence, movement and range determine each unit’s role. Take city and terrain defence into account.",
-    "ŞƏHƏRİ TUT — zəbt qaydası": "CAPTURE A CITY — capture rules",
-    "Düşmən şəhərinə daxil olmaq kifayət deyil: uyğun qoşun şəhərdə bir tur yerində qalmalı və həmin tur hücum etməməlidir. Şərt ödənəndə şəhəri tut əmri görünür. Zəbt edilmiş şəhər iqtisadiyyatını və müdafiəsini bərpa et.": "Entering an enemy city is not enough: an eligible unit must remain in the city for one turn without attacking during that turn. Once the condition is met, the capture command appears. Rebuild the captured city’s economy and defences.",
-    "DONANMA — liman və gəmilər": "NAVY — ports and ships",
-    "Dəniz xəritəsində liman və uyğun texnologiyalar donanma qurmağa kömək edir. Gəminin yük tutumunu yoxla; quru qoşununu yaxın gəmi ilə mindir, sahilə yaxınlaş və uyğun xanada endir. Gəmini təkmilləşdirmək mümkündürsə, gəmi panelində həmin əmri seç.": "On sea maps, ports and the right technologies help you build a navy. Check a ship’s carrying capacity; embark land units onto a nearby ship, sail close to shore and disembark on a suitable tile. If an upgrade is available, select it in the ship panel.",
-    "BAZAR — resurs mübadiləsi": "MARKET — resource exchange",
-    "Bazar tikildikdən sonra onun panelində resursları bir-biri ilə dəyişə bilərsən. Mübadilə məzənnəsini panel göstərir. Bazarın digər bazar və şəhərlərlə yol/şəhər əlaqələri də vacibdir; şəbəkəni genişləndir.": "After building a market, use its panel to exchange one resource for another. The panel shows the exchange rate. Road and city connections to other markets and cities also matter; expand your network.",
-    "DİPLOMATİYA — xalqlarla münasibətlər": "DIPLOMACY — relations with other nations",
-    "Diplomatiya ekranında tanıdığın xalqları və münasibətləri gör. Elçilik texnologiyası təkliflərə, Müqavilə/ittifaq texnologiyası ittifaqa imkan aça bilər. Sülh, ittifaq, ticarət təklifi, hədiyyə, tələb/ultimatum və müharibə elan etmə seçimləri mövcuddur. Təkliflər qarşı tərəfin cavabını gözləyir.": "The diplomacy screen shows the nations you have discovered and your relations with them. Embassy technology can unlock proposals, while Treaty/Alliance technology can enable alliances. You can offer peace, alliances or trade, send gifts, make demands/ultimatums and declare war. Proposals wait for the other side’s response.",
-    "BASQIN — kəndli və binalara zərbə": "RAIDS — strike villagers and buildings",
-    "Uyğun mövqedə olan qoşunla düşmən kəndlisinə hücum edə, binanı yandıra və ya dağıda bilərsən. Basqın hədəfləri qoşunun mövqeyindən, məsafədən və binanın xüsusiyyətindən asılıdır. Bu əmrləri verməzdən əvvəl nəticəni və geri çəkilmə yolunu düşün.": "With a unit in a suitable position, you can attack an enemy villager, burn a building or demolish it. Available raid targets depend on your unit’s position, range and the building’s properties. Consider the consequences and your retreat route before issuing these orders.",
-    "QƏLƏBƏ — oyunun sonu": "VICTORY — ending the game",
-    "Qələbə şərti seçilmiş oyun rejimindən asılıdır: xal hədəfi və ya fəth. Xal, şəhər, texnologiya, ordu və iqtisadiyyat göstəricilərini statistika ekranından izlə. Hamı planını verir, sonra hərəkət, hücum və zəbt sıra ilə baş verir. Sıra oyunun əvvəlində püşklə təyin olunur və hər tur bir addım dəyişir: A-B-C, B-C-A, C-A-B.": "The victory condition depends on the selected mode: reach the score target or conquer your rivals. Track score, cities, technology, army and economy in the statistics screen. Everyone submits a plan, then moves, attacks and captures happen in order. The order is drawn by lot at the start and moves one step every round: A-B-C, B-C-A, C-A-B.",
+    "RESURSLAR — nə nəyə lazımdır": "RESOURCES — what each one is for",
+    "Oyunda 4 resurs var. Ət kəndli və əsgər hazırlamağa, taxta və daş bina tikməyə, qızıl araşdırmaya və güclü əsgərlərə gedir. Nə qədər resursun olduğunu və hər tur nə qədər gələcəyini ekranın yuxarısında görürsən.": "There are 4 resources. Food trains villagers and soldiers, wood and stone pay for buildings, gold pays for research and strong soldiers. The top of the screen shows how much you have and how much comes in each turn.",
+    "KƏNDLİLƏR — binada işləyənlər": "VILLAGERS — who works in buildings",
+    "Bina yalnız içində kəndli olanda resurs verir. Binaya toxun və «Kəndli göndər» düyməsinə bas, kəndlini başqa yerə aparmaq üçün geri çağır. Odunçu daxması taxta, daş ocağı daş, qızıl mədəni qızıl, tarla, meyvə bağı, ovçu və balıqçı daxması isə ət verir.": "A building only gives resources when a villager works in it. Tap the building and press «Send a villager»; call the villager back to move them elsewhere. Lumber camps give wood, quarries stone, gold mines gold, and farms, orchards, hunting lodges and fishing huts give food.",
+    "BİNALAR — tikmək və yüksəltmək": "BUILDINGS — building and upgrading",
+    "Bina yalnız öz torpağındakı boş xanaya tikilir. Xanaya toxun, açılan siyahıdan binanı seç. Hər binanı 3-cü səviyyəyə qədər yüksəltmək olar, amma çox vaxt əvvəl lazım olan araşdırmanı öyrənmək lazımdır. Yol əsgərləri sürətləndirir, divar şəhəri qoruyur, bazar resurs dəyişir, qışla əsgər hazırlayır.": "You can only build on a free tile of your own land. Tap the tile and pick a building from the list. Every building can go up to level 3, but usually you first need the right research. Roads make soldiers faster, walls protect a city, a market swaps resources, barracks train soldiers.",
+    "ŞƏHƏR — necə böyüyür": "CITY — how it grows",
+    "Hər yeni bina və yüksəltmə şəhərin inkişafını artırır. Zolaq dolanda şəhər bir səviyyə qalxır və torpağı genişlənir. Hər şəhər səviyyəsindən 1 artıq kəndli və o qədər də əsgər saxlaya bilər. Neytral kəndi tutmaq üçün əsgərini ora apar və bir tur orada saxla.": "Every new building and upgrade adds to the city's growth. When the bar fills, the city goes up a level and its land gets bigger. Each city holds one more villager than its level, and the same number of soldiers. To take a neutral village, move a soldier there and keep it there for one turn.",
+    "QIŞLA — əsgər haradan gəlir": "BARRACKS — where soldiers come from",
+    "Əsgər hazırlamaq üçün şəhərin torpağında qışla tik, bunun üçün araşdırma lazım deyil. 1-ci səviyyəli qışla piyada verir. 2-ci səviyyə üçün Dəmirçilik və Atçılıq lazımdır: nizəçi, oxçu və atlılar açılır. 3-cü səviyyə üçün Oxçuluq və Mühasirə lazımdır: mancanaq açılır və şəhər +1 əsgər yeri alır.": "To train soldiers, build barracks on the city's land; it needs no research. A level 1 barracks gives warriors. Level 2 needs Smithing and Horsemanship and unlocks spearmen, archers and riders. Level 3 needs Archery and Siege, unlocks catapults and gives the city +1 soldier place.",
+    "ORDU — əsgər növləri": "ARMY — kinds of soldiers",
+    "Əsgəri şəhərə toxunub hazırlayırsan. Hər əsgərin beş göstəricisi var: can, hücum, müdafiə, hərəkət və məsafə. Nizəçi atlıya qarşı güclüdür, atlı oxçunu tez tutur, oxçu uzaqdan vurur. Hər dövlətin öz xüsusi əsgərləri də var.": "You train soldiers by tapping a city. Every soldier has five numbers: health, attack, defence, movement and range. Spearmen are strong against riders, riders catch archers fast, archers shoot from a distance. Every nation also has its own special soldiers.",
+    "SƏRKƏRDƏ — necə gəlir": "COMMANDER — how you get one",
+    "Sərkərdəni qışlada hazırlamaq olmur. Şəhər 4-cü səviyyəyə çatanda, sonra da hər yeni səviyyədə oyun sənə bir sərkərdə verir. O, şəhərin özündə yaranır. Sərkərdə ölsə, bir daha qayıtmır, ona görə onu qoru.": "Commanders can't be trained in barracks. When a city reaches level 4, and again at every new level after that, the game gives you a commander. It appears in the city itself. A commander who dies never comes back, so keep them safe.",
+    "ARAŞDIRMA — yeni imkanlar": "RESEARCH — new options",
+    "Araşdırma qızılla öyrənilir. Ağacda 6 budaq var: Torpaq, At, Meşə, Dağ, Dəniz və Dövlət. Hər araşdırmanın altında nə verdiyi yazılır: yeni bina, əsgər, binanın növbəti səviyyəsi və ya bonus. Bəzi araşdırmalarda iki yoldan birini seçirsən, digəri oyunun sonuna qədər bağlanır.": "Research is paid with gold. The tree has 6 branches: Land, Horse, Forest, Mountain, Sea and State. Each research says what it gives: a new building, a soldier, the next building level or a bonus. Some research makes you choose one of two paths, and the other stays closed for the rest of the game.",
+    "HƏRƏKƏT — xəritədə gəzmək": "MOVEMENT — moving on the map",
+    "Öz əsgərinə toxun: işıqlanan xanalar onun gedə biləcəyi yerlərdir. Yol əsgəri daha uzağa aparır. Dağa çıxmaq üçün Dağçılıq araşdırması lazımdır. Hamı əmrini eyni vaxtda verir, əsgərlər tur bitəndə birlikdə yeriyir.": "Tap your soldier: the lit tiles are where it can go. Roads take soldiers further. To climb mountains you need the Mountaineering research. Everyone gives orders at the same time, and soldiers all move together when the turn ends.",
+    "DÖYÜŞ — hücum və müdafiə": "BATTLE — attack and defence",
+    "Əsgərini seç, sonra düşmənin durduğu xanaya toxun. Hücum əsgərə yox, xanaya edilir: sıran çatanda orada hansı düşmən varsa, o vurulur. Hücumdan əvvəl panel nə qədər vuracağını və nə qədər geri zərbə alacağını göstərir. Meşə, dağ və divar müdafiəçini daha güclü edir.": "Pick your soldier, then tap the tile where the enemy stands. You attack the tile, not the soldier: whichever enemy is there when your turn in the order comes gets hit. Before you attack, the panel shows how hard you'll hit and how much you'll get hit back. Forests, mountains and walls make defenders stronger.",
+    "ŞƏHƏRİ TUTMAQ — necə olur": "TAKING A CITY — how it works",
+    "Düşmən şəhərinə girmək kifayət deyil. Əsgərin turu şəhərin içində başlamalı və həmin tur yerindən tərpənməməli, hücum etməməlidir. Onda «Tut» düyməsi çıxır. Sülh olan dövlətin şəhərini tutmaq üçün əvvəl müharibə elan etməlisən.": "Walking into an enemy city isn't enough. Your soldier must start the turn inside the city and not move or attack in that turn. Then the «Take» button appears. To take a city from a nation you're at peace with, you first have to declare war.",
+    "DƏNİZ — liman və gəmilər": "SEA — ports and ships",
+    "Gəmi limanda hazırlanır, hər liman səviyyəsi 1 gəmi yeri verir. Quru əsgərini sahildə gəminin yanına apar və gəmiyə mindir. Sonra gəmini sahilə yaxınlaşdır və əsgəri quruya endir. Daha böyük gəmi üçün liman yüksəlməli və dəniz araşdırmaları öyrənilməlidir.": "Ships are built in a port, and each port level gives 1 ship place. Move a land soldier to the shore next to the ship and put it on board. Then sail close to the coast and land the soldier. Bigger ships need a higher port and sea research.",
+    "BAZAR — resurs dəyişmək": "MARKET — swapping resources",
+    "Bazarda artıq resursunu lazım olanla dəyişə bilərsən: 3 ver, 1 al. Bazara toxun, nə verib nə alacağını seç. Şəhərlərini yolla paytaxta bağla: hər bağlı şəhər hər tur qızıl gətirir.": "At a market you can swap a resource you have too much of for one you need: give 3, get 1. Tap the market and choose what to give and what to get. Connect your cities to the capital by road: every connected city brings gold each turn.",
+    "DİPLOMATİYA — başqa dövlətlərlə": "DIPLOMACY — dealing with other nations",
+    "Diplomatiya ekranında tanıdığın dövlətləri və onlarla münasibətini görürsən. Sülh, ticarət və hədiyyə təklifi göndərmək üçün Elçilik araşdırması, ittifaq üçün Andlaşma araşdırması lazımdır. Təklif qarşı tərəf cavab verənə qədər gözləyir. Müharibə elan etmək həmişə mümkündür.": "The diplomacy screen shows the nations you know and how you stand with them. To send peace, trade or gift offers you need the Embassy research, and for an alliance the Covenant research. An offer waits until the other side answers. You can always declare war.",
+    "BASQIN — düşmən binasına zərbə": "RAIDS — hitting enemy buildings",
+    "Düşmən torpağında əsgərinlə binanı yandıra, dağıda və ya içindəki kəndlini vura bilərsən. Tarla, meyvə bağı, ovçu, odunçu daxması və bazar yanır, qalanları dağıdılır. Mancanaq binaya daha çox zərər vurur. Bina hər tur bir az özü bərpa olur.": "On enemy land your soldier can burn or wreck a building, or hit the villager working inside. Farms, orchards, hunting lodges, lumber camps and markets burn; the rest get wrecked. Catapults do more damage to buildings. A building repairs itself a little each turn.",
+    "QƏLƏBƏ — oyun necə bitir": "VICTORY — how the game ends",
+    "Qələbə şərtini oyunun əvvəlində seçirsən: xal həddinə ilk çatan və ya bütün rəqibləri məğlub edən qalib gəlir. Xal şəhər, bina, araşdırma, ordu və xəzinədən gəlir. Hər tur hamı əmrini verir, sonra əmrlər sıra ilə yerinə yetirilir. Sıra hər tur bir addım dəyişir: A-B-C, B-C-A, C-A-B.": "You choose the win condition at the start: the first to reach the score limit wins, or whoever defeats all rivals. Score comes from cities, buildings, research, army and treasury. Every turn everyone gives orders, then the orders are carried out in order. The order shifts by one each turn: A-B-C, B-C-A, C-A-B.",
     "Afərin! Təlimin əsas mərhələsini bitirdin. Bu Akademiya oyundakı iqtisadiyyat, tikinti, ordu, texnologiya, döyüş, diplomatiya və qələbə sistemlərini izah edir. İstənilən mövzunu yenidən oxumaq üçün Təlimi yenidən aç. Uğurlar!": "Well done! You have completed the main tutorial. This Academy explains the game’s economy, construction, army, technology, combat, diplomacy and victory systems. Open the Tutorial again whenever you want to revisit a topic. Good luck!",
-    "Odunçu tikmək üçün uyğun boş xana və ya kifayət qədər taxta yoxdur.": "No suitable empty tile or enough wood is available to build a lumber camp.",
-    "TƏCRÜBƏ 1/5 — Odunçu tik": "PRACTICE 1/5 — Build a lumber camp",
-    "Qızıl halqalı xanaya toxun və Odunçu binasını seç. Tikinti əmrini verdikdə bu dərs tamamlanacaq.": "Tap the tile marked with the gold ring and choose the Lumber Camp. This lesson completes when you issue the build order.",
-    "İşləməyən odunçu və ya boş kəndli yoxdur.": "There is no idle lumber camp or available villager.",
-    "TƏCRÜBƏ 2/5 — Kəndlini odunçuya göndər": "PRACTICE 2/5 — Assign a villager to the lumber camp",
-    "Odunçu binasını seç və Kəndli göndər düyməsinə bas.": "Select the Lumber Camp and press Assign Villager.",
-    "Təkmilləşdirilə bilən odunçu yoxdur.": "There is no lumber camp available to upgrade.",
-    "TƏCRÜBƏ 3/5 — Odunçunu təkmilləşdir": "PRACTICE 3/5 — Upgrade the lumber camp",
-    "Odunçu binasını seç və Yüksəlt düyməsinə bas.": "Select the Lumber Camp and press Upgrade.",
+    "Odunçu daxması tikmək üçün boş meşə xanası və ya taxta çatmır.": "There's no free forest tile or not enough wood for a lumber camp.",
+    "TƏCRÜBƏ 1/5 — Odunçu daxması tik": "PRACTICE 1/5 — Build a lumber camp",
+    "Qızıl halqalı xanaya toxun və «Odunçu daxması» seç. Tikinti əmrini verəndə bu addım bitir.": "Tap the tile in the gold ring and pick «Lumber camp». The step is done once you give the build order.",
+    "Kəndlisi olmayan odunçu daxması və ya boş kəndli yoxdur.": "There's no lumber camp without a villager, or no free villager.",
+    "TƏCRÜBƏ 2/5 — Kəndlini odunçu daxmasına göndər": "PRACTICE 2/5 — Send a villager to the lumber camp",
+    "Odunçu daxmasına toxun və «Kəndli göndər» düyməsinə bas.": "Tap the lumber camp and press «Send a villager».",
+    "Yüksəldilə bilən odunçu daxması yoxdur.": "There's no lumber camp that can be upgraded.",
+    "TƏCRÜBƏ 3/5 — Odunçu daxmasını yüksəlt": "PRACTICE 3/5 — Upgrade the lumber camp",
+    "Odunçu daxmasına toxun və «Yüksəlt» düyməsinə bas.": "Tap the lumber camp and press «Upgrade».",
     "Paytaxtda qışla tikmək üçün uyğun xana və resurs yoxdur.": "There is no suitable tile or enough resources to build barracks in the capital.",
     "TƏCRÜBƏ 4/5 — Qışla tik": "PRACTICE 4/5 — Build barracks",
-    "Paytaxtın üzərindəki qızıl halqalı xanaya toxun və Qışla seç.": "Tap the gold-ringed tile on your capital and choose Barracks.",
-    "Hazırda hazırlana bilən əsgər yoxdur. Qışla və uyğun resurs/texnologiya tələb oluna bilər.": "No troops can be trained right now. Barracks, resources or the required technology may be needed.",
+    "Paytaxtın yanındakı qızıl halqalı xanaya toxun və «Qışla» seç.": "Tap the tile in the gold ring next to your capital and pick «Barracks».",
+    "İndi hazırlana bilən əsgər yoxdur. Qışla, resurs və ya lazım olan araşdırma çatmır.": "No soldier can be trained right now: a barracks, resources or the needed research is missing.",
     "TƏCRÜBƏ 5/5 — Əsgər hazırla": "PRACTICE 5/5 — Train a unit",
-    "Paytaxtı seç və açıq olan qoşun növlərindən birini hazırla.": "Select the capital and train one of the available unit types.",
+    "Paytaxta toxun və açıq olan əsgərlərdən birini hazırla.": "Tap your capital and train one of the soldiers you have unlocked.",
     "Xaqan göstəriciləri": "Khan rating",
     "Qələbə faizi · bitmiş online oyunlara əsasən": "Win rate · based on completed online games",
     "Premium oyunçu": "Premium player",
@@ -985,31 +992,29 @@
     "{n} / 3 açılıb": "{n} / 3 unlocked",
     "Qələbə qazan": "Win a game",
     "Hələ hökmdar almamısan": "You haven't bought a ruler yet",
-    "Onlayn": "Online",
     "{n} oyunçu gözləyir": "{n} players waiting",
     "İndi açıq oyun yoxdur — öz oyununu yarat və dostlarını dəvət et.": "No public games are open right now — create your own and invite friends.",
     "və daha {n} oyun…": "and {n} more game(s)…",
-    "Dostunun göndərdiyi 6 rəqəmli kodu daxil et.": "Enter the 6-digit code your friend sent you.",
+    "Dostunun göndərdiyi 6 rəqəmli otaq kodunu yaz.": "Enter the 6-digit room code your friend sent you.",
     "Bu bölmədə hələ oyun yoxdur.": "There are no games in this section yet.",
     "Adsız oyun": "Untitled game",
     "Yeni onlayn oyun": "New online game",
-    "Xəritəni və oyun qaydalarını seç. Növbəti addımda dövlətini və hökmdarını təyin edəcəksən.": "Choose the map and game rules. In the next step, you’ll select your civilization and ruler.",
+    "Xəritəni və oyun qaydalarını seç. Növbəti addımda dövlətini və hökmdarını seçəcəksən.": "Choose the map and game rules. In the next step you'll pick your nation and ruler.",
     "Açıq oyun sayı: {n}": "Open games: {n}",
-    "Dövlət axtar…": "Search civilizations…",
-    "Axtarışa uyğun dövlət tapılmadı.": "No civilizations match your search.",
-    "Daha {n} krallıq mağazadadır": "{n} more kingdoms in the store",
-    "Əlavə krallar üçün mağazaya keç": "Go to the store for more kings",
-    "Bütün krallıqlar artıq səndədir.": "You already own every kingdom.",
+    "Dövlət axtar…": "Search nations…",
+    "Axtarışa uyğun dövlət tapılmadı.": "No nation matches your search.",
+    "Mağazada daha {n} dövlət var": "{n} more nations in the store",
+    "Başqa hökmdarlar üçün mağazaya keç": "Go to the store for more rulers",
+    "Bütün dövlətlər artıq səndədir.": "You already own every nation.",
     "Seçilmiş hökmdar": "Selected ruler",
-    "Səviyyə {n}": "Level {n}",
     "Amerika": "Americas",
     "Oyundan çıx": "Quit game",
     "Tam ekran (F11)": "Fullscreen (F11)",
     "Pəncərə rejimi (Esc)": "Windowed (Esc)",
     "Xan almaq üçün əvvəlcə hesaba daxil ol": "Sign in to your account before buying a khan",
     "Hökmdar almaq üçün əvvəlcə hesab aç. Hesabın varsa, «Daxil ol»-a keç.": "Create an account first to buy a ruler. Already have one? Switch to “Sign in”.",
-    "Dövlət üstünlükləri": "Civilization strengths",
-    "Krallıq paketi · 25% endirim": "Kingdom bundle · 25% off",
+    "Dövlət üstünlükləri": "Nation strengths",
+    "Hökmdar paketi · 25% endirim": "Ruler bundle · 25% off",
     "25% endirim tətbiq olunub": "25% discount applied",
     "Otaq kodunu daxil et…": "Enter room code…",
     "Hal-hazırda açıq oyun yoxdur.": "No open games right now.",
@@ -1027,7 +1032,7 @@
     "Otağa daxil ol": "Enter the room",
     "Nəticələr": "Results",
     "{n} fərqli əsgər": "{n} different soldiers",
-    "+ 9 əsas əsgər: piyada, nizəçi, oxçu, atlı, atlı oxçu, mühasirə, 3 gəmi": "+ 9 common soldiers: warrior, spearman, archer, rider, horse archer, siege, 3 ships",
+    "+ 9 adi əsgər: piyada, nizəçi, oxçu, atlı, atlı oxçu, mancanaq və 3 gəmi": "+ 9 common units: warrior, spearman, archer, rider, horse archer, catapult and 3 ships",
     "Açıq çöldəki düşmənə +1 hücum": "+1 attack against an enemy on open field",
     "Meşədəki düşmənə +1 hücum": "+1 attack against an enemy in a forest",
     "Şəhərdəki düşmənə +1 hücum": "+1 attack against an enemy in a city",
@@ -1049,14 +1054,14 @@
     "Elçilik və ittifaq yoxdur, təklif göndərmək olmur: yalnız müharibə. Casusluq Törədən açılır.": "No Embassy, no alliances, no offers: war only. Spying opens from Töre.",
     "Araşdırma ağacı olduğu kimi: Elçilik və Andlaşma araşdırılır.": "The research tree as it is: Embassy and Covenant are researched.",
     "İttifaqsız mod: təklif göndərmək olmur, yalnız müharibə.": "No-alliance mode: no offers, war only.",
-    "Diqqət: tur sonunda əvvəl hərəkət, sonra hücum olur. Bu xanadakı düşmən o vaxt hələ yerində olacaq.": "Careful: at the end of the round armies move first and attack after. The enemy on this tile will still be there then.",
-    "Hər tur sıra bir addım dəyişir: birinci olan axıra keçir. Hərəkət, hücum və zəbt bu sıra ilə baş verir.": "Every round the order moves one step: whoever was first goes last. Moves, attacks and captures happen in this order.",
+    "Diqqət: tur sonunda əvvəl hərəkət, sonra hücum olur. Bu xanadakı düşmən o vaxt hələ yerində olacaq.": "Careful: at the end of the turn armies move first and attack after. The enemy on this tile will still be there then.",
+    "Hər tur sıra bir addım dəyişir: birinci olan axıra keçir. Hərəkət, hücum və zəbt bu sıra ilə baş verir.": "Every turn the order moves one step: whoever was first goes last. Moves, attacks and captures happen in this order.",
     "Hərəkət, hücum və zəbt bu sıra ilə baş verir. Hücum əsgərə yox, xanaya edilir: sıran çatanda orada hansı düşmən varsa, o vurulur.": "Moves, attacks and captures happen in this order. You attack a tile, not a soldier: whichever enemy stands there when your turn comes is hit.",
     "Hücum xanaya edilir: sıran çatanda orada hansı düşmən varsa, o vurulur.": "You attack the tile: whichever enemy stands there when your turn comes is hit.",
-    "Tur {n} · birinci başlayır": "Round {n} · goes first",
-    "Tur {n} · birinci: {p}": "Round {n} · first: {p}",
+    "Tur {n} · birinci başlayır": "Turn {n} · goes first",
+    "Tur {n} · birinci: {p}": "Turn {n} · first: {p}",
     "{p}: zərbə boş xanaya düşdü": "{p}: the blow fell on an empty tile",
-    "Keçən turun əmri icra olunmadı: {why}": "Last round's order was not carried out: {why}",
+    "Keçən turun əmri icra olunmadı: {why}": "Last turn's order was not carried out: {why}",
     "1 əmr icra olunmadı: {why}": "1 order was not carried out: {why}",
     "Yol bağlı idi: əsgər mümkün qədər yaxına getdi": "The path was blocked: the soldier went as close as it could",
     "Hədəfə çatmadı: əsgər ona doğru getdi": "Out of reach: the soldier went towards the target",
@@ -1079,7 +1084,7 @@
     "Avropa": "Europe",
     "Afrika": "Africa",
     "Türk xalqları": "Turkic peoples",
-    "Online oynamaq, dostlarla oyun qurmaq və alışlarını hər cihazda saxlamaq üçün hesabına daxil ol.": "Sign in to play online, set up games with friends and keep your purchases on every device.",
+    "Onlayn oynamaq, dostlarla oyun qurmaq və alışlarını hər cihazda saxlamaq üçün hesabına daxil ol.": "Sign in to play online, set up games with friends and keep your purchases on every device.",
     "Hesab pulsuzdur. E-poçtuna 6 rəqəmli təsdiq kodu göndəririk.": "An account is free. We send a 6-digit confirmation code to your e-mail.",
     "E-poçtuna göndərdiyimiz 6 rəqəmli kodu yaz.": "Enter the 6-digit code we sent to your e-mail.",
     "Hesabının e-poçtunu yaz, şifrəni yeniləmək üçün kod göndərək.": "Enter your account e-mail and we will send a code to reset your password.",
@@ -1149,7 +1154,7 @@
     "Torpaq": "Land",
     "Qoşun": "Army",
     "Ağır ordu, +1 əsgər yeri": "Heavy army, +1 soldier slot",
-    "Komandan": "Commander",
+    "Sərkərdə": "Commander",
     "Nailiyyət açıldı": "Achievement unlocked",
     "+{n} nailiyyət daha": "+{n} more achievements",
     "Nailiyyətlər hesabında saxlanılır: hər cihazda eyni. Görmək üçün hesabına daxil ol.": "Achievements are kept in your account, the same on every device. Log in to see them.",
@@ -1180,7 +1185,7 @@
     "Düşmən torpağında: hərəkət −1": "In enemy land: move −1",
     "Düşmən torpağında: hərəkət +1": "In enemy land: move +1",
     "Fit oxu: hərəkət −1": "Whistling arrow: move −1",
-    "bu tur yerindən tərpənə bilmir": "cannot move this round",
+    "bu tur yerindən tərpənə bilmir": "cannot move this turn",
     "Çıxara biləcəyin əsgərlər": "Soldiers you can train",
     "Öz işlək e-poçtunu yaz: təsdiq kodu ora gələcək. Uydurma ünvanla qeydiyyat bitmir, şifrəni də bərpa edə bilməzsən.": "Use your own working e-mail: the confirmation code goes there. A made-up address can't finish sign-up, and you couldn't reset your password either.",
     "Bəli, {email} yaz": "Yes, use {email}",
@@ -1208,10 +1213,10 @@
     "Bu hökmdarın {n} fərqli sərkərdəsi var.": "This ruler has {n} different commanders.",
     "Təslim ol": "Surrender",
     "Təslim olursan?": "Surrender?",
-    "Xalqını kompüter idarə edəcək və onu geri ala bilməyəcəksən. Hamı təslim olsa, sonda qalan oyunçu qalib olur.": "The computer will run your nation and you can't take it back. If everyone else surrenders, the last player left wins.",
+    "Dövlətini kompüter idarə edəcək və onu geri ala bilməyəcəksən. Hamı təslim olsa, sonda qalan oyunçu qalib olur.": "The computer will run your nation and you can't take it back. If everyone else surrenders, the last player left wins.",
     "Bəli, təslim ol": "Yes, surrender",
-    "Təslim oldun. Xalqını kompüter idarə edir.": "You surrendered. The computer runs your nation.",
-    "{name} təslim oldu — xalqını kompüter idarə edir": "{name} surrendered — the computer runs their nation",
+    "Təslim oldun. Dövlətini kompüter idarə edir.": "You surrendered. The computer runs your nation.",
+    "{name} təslim oldu — dövlətini kompüter idarə edir": "{name} surrendered — the computer runs their nation",
     "təslim olub": "surrendered",
     "Təslim olmusan — idarəni geri almaq olmaz": "You surrendered — you can't take control back",
     "Körpünü yandır": "Burn the bridge",
@@ -1228,23 +1233,27 @@
     "Oyun başlamasa, {m} dəqiqə sonra bağlanacaq": "If nobody starts it, the game closes in {m} min",
     "Oyunçular gözlənilir · {m} dəq sonra bağlanır": "Waiting for players · closes in {m} min",
     "Meşəni qır": "Cut down the forest",
-    "Meşə qırılacaq, yer tarlaya çevriləcək.": "The forest will be cut down and the land will become a field.",
+    "Meşə qırılacaq, yer açıq çölə çevriləcək.": "The forest will be cut down and the tile will become open plains.",
     "Heyvanlar da gedəcək.": "The animals will go too.",
     "Bəli, qır": "Yes, cut it down",
     "{p}: meşə qırıldı": "{p}: forest cut down",
     "Burada qırılacaq meşən yoxdur": "You have no forest to cut down here",
     "Düşmən meşədədir — əvvəl onu qov": "An enemy is in the forest — drive it out first",
-    "Bu turun əmrləri bərpa olundu: {n}": "This round's orders were restored: {n}",
+    "Bu turun əmrləri bərpa olundu: {n}": "This turn's orders were restored: {n}",
     "Qaydalar": "Rules",
     "Məxfilik qaydaları yenilənib. Onlayn oynamağa davam etmək üçün oxu və qəbul et.": "The privacy rules have been updated. Read and accept them to keep playing online.",
     "Hesabdan çıx": "Sign out",
     "Oxudum, qəbul edirəm": "I have read and accept",
-    "Davam etmək üçün qaydaları qəbul edin": "Accept the rules to continue",
+    "Davam etmək üçün qaydaları qəbul et": "Accept the rules to continue",
     "Qaydaları oxudum və qəbul edirəm": "I have read and accept the Rules",
     "[url]Qaydaları[/url] oxudum və qəbul edirəm": "I have read and accept the [url]Rules[/url]",
     "Məxfilik siyasəti": "Privacy policy",
     "Qaydaları oxu": "Read the rules",
-    "Davam etmək üçün qaydaları qəbul edin. Oyunun köhnə versiyasındasansa, oyunu yenilə.": "Accept the rules to continue. If you have an old version of the game, update it."
+    "Davam etmək üçün qaydaları qəbul edin. Oyunun köhnə versiyasındasansa, oyunu yenilə.": "Accept the rules to continue. If you have an old version of the game, update it.",
+    "Davam etmək üçün qaydaları qəbul et. Oyunun köhnə versiyasındasansa, oyunu yenilə.": "Accept the rules to continue. If you have an old version of the game, update it.",
+    "Başqa oyunçularla internetlə oynayırsan, turları server hesablayır. Əvvəl xəritəni və qaydaları seç, növbəti addımda dövlətini və hökmdarını seçəcəksən.": "You play with other people over the internet, and the server works out each turn. First pick the map and the rules; in the next step you'll pick your nation and ruler.",
+    "Tək oynayırsan: bütün rəqiblərini kompüter idarə edir. İnternet lazım deyil.": "You play alone: the computer runs all your rivals. No internet needed.",
+    "2–8 nəfər bir cihazda növbə ilə oynayır: hər kəs öz növbəsində əmrlərini verir və cihazı növbəti oyunçuya ötürür. İstəsəniz, kompüter rəqiblər də əlavə edə bilərsiniz. İnternet lazım deyil.": "2–8 people play in turns on one device: each gives their orders on their turn and hands the device to the next player. You can add computer rivals too. No internet needed."
   },
   "data": {
     "civs": {
@@ -1276,7 +1285,7 @@
         "River ship",
         "Tough riders (health 11)",
         "Strong archers (attack 3)",
-        "Decimal system: side-by-side troops grow stronger",
+        "Decimal system: a unit with 2 of your units beside it gets +1 attack, +1 defence",
         "Weak navy",
         "Age of Touman",
         "Touman",
@@ -1716,7 +1725,7 @@
         "Van boat",
         "Turkmen raid: riders and horse archers at once",
         "Tough riders (health 11)",
-        "Hill forts: cities +1 defence",
+        "Hill forts: cities defend half a step better",
         "Weak navy",
         "Court of learning",
         "Sultan Yaqub",
@@ -1914,7 +1923,7 @@
         "Atabeg",
         "Qizil Arslan",
         "Caspian ship",
-        "Hill forts: cities +1 defence",
+        "Hill forts: cities defend half a step better",
         "Silk Road: road-linked cities +2 gold",
         "Sturdy spearmen (health 12)",
         "Ordinary riders",
@@ -1975,7 +1984,7 @@
         "Vytautas",
         "Neman boat",
         "Fast light riders (move 3)",
-        "Hill forts: walls and cities +1 defence",
+        "Hill forts: cities defend half a step better",
         "Hardy warriors (health 11)",
         "Weak navy",
         "King of Lithuania",
@@ -1996,7 +2005,7 @@
         "Danube ship",
         "Magyar raids: riders and horse archers at once",
         "Fast horse archers (move 3)",
-        "Hill forts: cities +1 defence",
+        "Hill forts: cities defend half a step better",
         "Weak navy",
         "Stephen I",
         "Stephen I",
@@ -2096,7 +2105,7 @@
         "Tigris boat",
         "Siege engineers: catapults +2 attack",
         "Strong infantry (attack 3)",
-        "Standing army: side-by-side troops grow stronger",
+        "Standing army: a unit with 2 of your units beside it gets +1 attack, +1 defence",
         "Weak navy",
         "Sargon II",
         "Sargon II",
@@ -2134,7 +2143,7 @@
         "Emperor",
         "Maria Theresa",
         "Danube ship",
-        "Fortress Vienna: cities +1 defence",
+        "Fortress Vienna: cities defend half a step better",
         "Grenadiers",
         "Sturdy cannons (health 10)",
         "Weak navy",
@@ -2214,7 +2223,7 @@
         "Mepe",
         "Queen Tamar",
         "Rioni boat",
-        "Hill forts: cities +1 defence",
+        "Hill forts: cities defend half a step better",
         "Golden armour: riders +2 health",
         "Sturdy infantry (defence 3)",
         "Weak navy",
@@ -2235,7 +2244,7 @@
         "Shaka Zulu",
         "Canoe",
         "Impi: fast infantry (attack 3, move 2)",
-        "Buffalo horns: side-by-side troops grow stronger",
+        "Buffalo horns: a unit with 2 of your units beside it gets +1 attack, +1 defence",
         "Strong spearmen (attack 2)",
         "No riders or navy to speak of",
         "Dingane",
@@ -2275,7 +2284,7 @@
         "Pachacuti",
         "Reed boat",
         "Qhapaq Ñan: roads and +1 gold for road-linked cities",
-        "Andean forts: cities +1 defence",
+        "Andean forts: cities defend half a step better",
         "Mountain runners: archers move 2",
         "No riders or navy to speak of",
         "Huayna Capac",
@@ -2296,7 +2305,7 @@
         "Canoe",
         "Eagle warriors: infantry attack 3",
         "Flower wars: +4 gold from villages",
-        "Side-by-side troops grow stronger",
+        "A unit with 2 of your units beside it gets +1 attack, +1 defence",
         "No riders or navy to speak of",
         "Itzcoatl",
         "Itzcoatl",
@@ -2372,439 +2381,439 @@
     "techs": {
       "farming": [
         "Farming",
-        "Build farms (2 food)"
+        "You can build Farms. With a villager a farm gives 2 food every turn (first harvest after 2 turns)."
       ],
       "irrigation": [
         "Irrigation",
-        "Farm level 2 (3 food), orchard level 3 (3 food)"
+        "Farms can be upgraded to level 2: 3 food every turn. Orchards can be upgraded to level 3: 3 food every turn."
       ],
       "plough": [
         "Iron plough",
-        "Farm level 3 (5 food)"
+        "Farms can be upgraded to level 3: 5 food every turn."
       ],
       "granary": [
         "Granary",
-        "Building a farm grows the city twice as much; farm upgrades cost 1 wood more"
+        "Every new farm gives the city double growth. Upgrading a farm costs 1 more wood."
       ],
       "orchard": [
         "Orchards",
-        "Orchard level 2 (2 food)"
+        "Orchards can be upgraded to level 2: 2 food every turn."
       ],
       "market": [
         "Market",
-        "Market: build a market (trade 3→1, caravan gold between markets joined by road), every city with a market +1 gold"
+        "You can build a Market. A city with a market gives +1 gold every turn. At the market you can swap 3 of one resource for 1 of another. Markets joined by road earn extra gold from caravans."
       ],
       "embassy": [
         "Embassy",
-        "Trade and peace offers to other nations"
+        "You can send peace and trade offers to other nations."
       ],
       "covenant": [
         "Covenant",
-        "Alliance offers"
+        "You can send alliance offers to other nations."
       ],
       "trade": [
         "Trade route",
-        "City linked to the capital by road +1 gold"
+        "Every city joined to the capital by road gives +1 more gold every turn."
       ],
       "caravan": [
         "Caravanserai",
-        "City linked to the capital by road another +1 gold"
+        "Every city joined to the capital by road gives another +1 gold every turn."
       ],
       "horsemanship": [
         "Horsemanship",
-        "Train riders"
+        "You can train Riders."
       ],
       "roads": [
         "Roads",
-        "Movement on roads is twice as fast"
+        "You can build roads. Units move twice as fast on roads and can cross forests and mountains without stopping."
       ],
       "bridge": [
         "Bridge",
-        "A bridge over one tile of shallow water (land on both sides): land units can cross"
+        "You can build a bridge over one tile of shallow water (with land on both sides). Land units can cross it."
       ],
       "courier": [
         "Couriers",
-        "Units and cities see 1 tile farther"
+        "Mounted messengers: your units and cities see 1 tile farther."
       ],
       "mounted": [
         "Horse archery",
-        "Horse archer"
+        "You can train Horse archers."
       ],
       "stirrup": [
         "Stirrup",
-        "Riders +1 attack on open field, unlocks the Lancer (×1.5 on open field after moving)"
+        "Riders get +1 attack against enemies on open plains. Unlocks the Lancer: after moving it hits 1.5 times harder on open plains."
       ],
       "barding": [
         "Barding",
-        "All riders +3 health"
+        "All riders get +3 health (war elephants excluded)."
       ],
       "nomad": [
         "Nomadic life",
-        "Land units leaving your land +1 move"
+        "Land units that set out from your own land move 1 tile farther."
       ],
       "camp": [
         "Army camp",
-        "Soldiers cost 1 food less"
+        "Every soldier that costs food costs 1 food less."
       ],
       "forestry": [
         "Forestry",
-        "Build lumber camps (2 wood)"
+        "You can build a Lumber camp: 2 wood every turn with a villager."
       ],
       "saw": [
-        "Saw",
-        "Lumber camp level 2 (3 wood)"
+        "Sawmill",
+        "Lumber camps can be upgraded to level 2: 3 wood every turn."
       ],
       "workshop": [
         "Workshop",
-        "Lumber camp level 3 (4 wood)"
+        "Lumber camps can be upgraded to level 3: 4 wood every turn."
       ],
       "traps": [
         "Traps",
-        "Hunting lodge level 2 (3 food)"
+        "Hunting lodges can be upgraded to level 2: 3 food every turn."
       ],
       "hounds": [
         "Hounds",
-        "Hunting lodge level 3 (4 food)"
+        "Hunting lodges can be upgraded to level 3: 4 food every turn."
       ],
       "archery": [
         "Archery",
-        "Train archers"
+        "You can train Archers."
       ],
       "siege": [
         "Siege",
-        "Catapult (double damage to cities)"
+        "You can train Catapults. A catapult attacking a city halves the city's defence bonus."
       ],
       "gunpowder": [
         "Gunpowder",
-        "Cannons +2 attack"
+        "Catapults and cannons get +2 attack."
       ],
       "artillery": [
         "Artillery",
-        "Cannons do triple damage to cities"
+        "Catapults and cannons cut a city's defence bonus to a third (instead of half)."
       ],
       "mountaineering": [
         "Mountaineering",
-        "Every land unit can climb mountains: foot, archers, riders, elephants, catapults, the king and commanders"
+        "All land units can climb mountains: foot soldiers, archers, riders, elephants, catapults, the ruler and commanders. On a mountain defence is ×1.5 and sight is 2 tiles."
       ],
       "mountainWealth": [
         "Mountain wealth",
-        "Every working quarry +1 stone, every working gold mine +1 gold"
+        "Every worked quarry gives +1 more stone and every worked gold mine +1 more gold."
       ],
       "mining": [
         "Mining",
-        "Quarry (2 stone) and gold mine (3 gold)"
+        "You can build Quarries (2 stone every turn) and Gold mines (3 gold every turn)."
       ],
       "masonry": [
         "Masonry",
-        "Quarry level 2 (3 stone)"
+        "Quarries can be upgraded to level 2: 3 stone every turn."
       ],
       "ironTools": [
         "Iron tools",
-        "Quarry level 3 (4 stone)"
+        "Quarries can be upgraded to level 3: 4 stone every turn."
       ],
       "architecture": [
         "Architecture",
-        "Buildings and upgrades cost 1 wood less"
+        "Every building and upgrade costs 1 wood less."
       ],
       "deepShaft": [
         "Deep shaft",
-        "Gold mine level 2 (4 gold)"
+        "Gold mines can be upgraded to level 2: 4 gold every turn."
       ],
       "mint": [
         "Mint",
-        "Gold mine level 3 (6 gold)"
+        "Gold mines can be upgraded to level 3: 6 gold every turn."
       ],
       "smithing": [
         "Smithing",
-        "Spearman (×2 against riders; against elephants ×1.5 alone, ×2 with another spearman next to it)"
+        "You can train Spearmen. A spearman deals double damage to riders and 1.5× to elephants (double with another spearman beside it)."
       ],
       "armor": [
         "Armour",
-        "All land units +1 defence; foot soldiers and riders cost 1 stone more"
+        "All land units get +1 defence. Foot soldiers and riders cost 1 more stone to train."
       ],
       "steel": [
         "Steel",
-        "Foot soldiers +1 attack, +2 when attacking a city"
+        "Foot soldiers get +1 attack, and +2 in total when attacking a city."
       ],
       "walls": [
         "Walls",
-        "City walls (triple defence)"
+        "You can build city walls. Defence in a walled city is ×3 (×1.5 without walls)."
       ],
       "castle": [
         "Castle",
-        "Walled cities defend another +1×"
+        "Walled cities defend even better: ×4 instead of ×3."
       ],
       "fishing": [
         "Fishing",
-        "Fishery, port (Pier, 1 ship place) and boat (carries 1 soldier)"
+        "Unlocks the Fishing hut (2 food every turn), the Pier (room for 1 ship) and the Small boat (carries 1 soldier)."
       ],
       "nets": [
         "Nets",
-        "Fishery level 2 (3 food)"
+        "Fishing huts can be upgraded to level 2: 3 food every turn."
       ],
       "seaFishing": [
         "Sea fishing",
-        "Fishery level 3 (4 food)"
+        "Fishing huts can be upgraded to level 3: 4 food every turn."
       ],
       "sailing": [
         "Sailing",
-        "War ship (carries 2 soldiers), port level 2 (Harbour: 2 ship places, ships heal +2)"
+        "Unlocks the Warship (carries 2 soldiers). The Pier can be upgraded to a Harbour: room for 2 ships, and ships resting there heal +2 more."
       ],
       "navigation": [
         "Navigation",
-        "Big ship (carries 3 soldiers), port level 3 (Shipyard: 3 ship places, city +1 gold), ships +1 move"
+        "Unlocks the Big ship (carries 3 soldiers). The Harbour can be upgraded to a Shipyard: room for 3 ships and +1 gold every turn for the city. All ships get +1 move."
       ],
       "cannonShips": [
         "Gun ships",
-        "Ships +1 attack"
+        "All ships get +1 attack."
       ],
       "harbourTrade": [
         "Harbour trade",
-        "Each city with a port gets as much gold as its port level (1 / 2 / 3)"
+        "Every city with a port gives as much gold every turn as the port's level: Pier 1, Harbour 2, Shipyard 3."
       ],
       "tore": [
         "Töre",
-        "Capital +1 gold"
+        "Töre: the law of the old Turkic states. Your capital gives +1 gold every turn."
       ],
       "writing": [
         "Writing",
-        "Research 10% cheaper"
+        "All research costs 10% less."
       ],
       "madrasa": [
         "Madrasa",
-        "Research another 15% cheaper (25% in total)"
+        "Research costs another 15% less (25% together with Writing)."
       ],
       "observatory": [
         "Observatory",
-        "+1 gold per round for every 5 techs (at most +4)"
+        "+1 gold every turn for every 5 researches you know (at most +4)."
       ],
       "spies": [
         "Spies",
-        "Rival capitals (and 1 tile around) are visible"
+        "You see enemy capitals and 1 tile around them."
       ],
       "informers": [
         "Informers",
-        "Every rival city (and 1 tile around) is visible"
+        "You see all enemy cities and 1 tile around them."
       ],
       "greatMap": [
         "Great map",
-        "All rival land (terrain, buildings, roads) is visible, but not their units. Also needs Couriers"
+        "You see all enemy land: terrain, buildings and roads, but not their units. Needs Couriers first."
       ],
       "spyNetwork": [
         "Spy network",
-        "Rival units on their own land are visible at the start of every turn"
+        "At the start of every turn you see the enemy units that are on their own land."
       ],
       "kurultai": [
         "Kurultai",
-        "Rebellion after the king dies is 1 round shorter"
+        "The great council that chose the khans. When your ruler dies, the rebellion lasts 1 turn less."
       ],
       "divan": [
         "Divan",
-        "Every city +1 gold (tax)"
+        "The council that ran the state: every city pays +1 gold in taxes every turn."
       ],
       "yasa": [
         "Yasa",
-        "Rebellion another round shorter, commanders +2 health"
+        "Genghis Khan's law code: the rebellion lasts another turn less and commanders get +2 health."
       ],
       "tengri": [
         "Homeland Defence",
-        "Units on your own land +0.5 defence"
+        "Your units fighting on your own land get +0.5 defence."
       ],
       "shaman": [
-        "Shaman",
-        "Resting units heal +2 more"
+        "Shamans",
+        "Units that neither move nor attack this turn heal +2 more."
       ],
       "compositeBow": [
         "Composite bow",
-        "Archer and horse archer at once"
+        "Unlocks Archers and Horse archers at once."
       ],
       "nomadMarch": [
         "Nomad march",
-        "Roads + riders are fast on open fields too"
+        "You can build roads. Riders and horse archers move as fast on open plains as on a road."
       ],
       "decimalArmy": [
         "Decimal system",
-        "A unit with 2+ friends beside it +1 attack, +1 defence"
+        "The army was split into tens, hundreds and thousands. A unit with at least 2 of your units beside it gets +1 attack and +1 defence."
       ],
       "whistlingArrow": [
         "Whistling arrow",
-        "Archers unlocked; units hit by archers and horse archers move 1 tile less next turn"
+        "Unlocks Archers. An enemy hit by your archers or horse archers moves 1 tile less next turn."
       ],
       "janissaryCorps": [
         "Janissary corps",
-        "Janissary: elite musket infantry"
+        "Unlocks Spearmen and Janissaries, elite foot soldiers with muskets."
       ],
       "shahiCannon": [
         "Shahi cannon",
-        "Cannons +3 attack, triple damage to walls"
+        "Catapults and cannons get +3 attack and cut a city's defence bonus to a third."
       ],
       "silkRoad": [
         "Silk Road",
-        "Road-linked cities +2 gold"
+        "Every city joined to the capital by road gives +2 more gold every turn."
       ],
       "ironForge": [
         "Iron forge",
-        "Börü rider: armoured elite cavalry"
+        "Unlocks Spearmen and the Börü rider, an armoured elite rider."
       ],
       "orkhonOath": [
         "Orkhon oath",
-        "Armour (+1 defence) and heroes +5 health; foot and riders cost +1 stone"
+        "All land units get +1 defence, the ruler and commanders +5 health. Foot soldiers and riders cost 1 more stone."
       ],
       "turkmenRaid": [
         "Turkmen raid",
-        "Rider and horse archer at once"
+        "Unlocks Riders and Horse archers at once."
       ],
       "ghulamGuard": [
         "Ghulam guard",
-        "Armour (+1 defence) and the Ghulam elite rider; foot and riders cost +1 stone"
+        "All land units get +1 defence and the Ghulam elite rider is unlocked. Foot soldiers and riders cost 1 more stone."
       ],
       "warElephants": [
         "War elephants",
-        "War elephant and horse archer"
+        "Unlocks War elephants and Horse archers."
       ],
       "registan": [
         "Registan",
-        "Walls and every city +1 gold"
+        "Samarkand's great square: you can build walls and every city gives +1 gold every turn."
       ],
       "kipchakHost": [
         "Kipchak host",
-        "Rider and Kipchak rider"
+        "Unlocks Riders and Kipchak riders."
       ],
       "yam": [
         "Yam system",
-        "Roads + city linked to the capital +1 gold"
+        "The Mongol relay posts: you can build roads, and every city joined to the capital by road gives +1 more gold."
       ],
       "sakaHorse": [
         "Saka horsemanship",
-        "Rider and Saka horse archer"
+        "Unlocks Riders and Saka horse archers."
       ],
       "goldenArmor": [
         "Golden armour",
-        "Armour (+1 defence), riders +2 health; foot and riders cost +1 stone"
+        "All land units get +1 defence and riders +2 health. Foot soldiers and riders cost 1 more stone."
       ],
       "immortals": [
         "Immortals",
-        "Archer and Immortals"
+        "Unlocks Archers and the Immortals."
       ],
       "royalRoad": [
         "Royal Road",
-        "Roads + linked city +1 gold; units on roads see 1 tile farther, towns linked to the capital keep paying in rebellion"
+        "You can build roads, and every city joined to the capital by road gives +1 more gold. A unit standing on a road sees 1 tile farther. Road-linked cities keep paying even during a rebellion."
       ],
       "companions": [
         "Companions",
-        "Companion rider (attack 3)"
+        "Alexander's cavalry. Unlocks the Hetairoi rider (attack 3)."
       ],
       "sarissa": [
         "Sarissa",
-        "Phalanx: double against riders"
+        "A very long pike. Unlocks the Phalanx, which deals double damage to riders."
       ],
       "romanRoads": [
         "Roman roads",
-        "Roads + road-linked city +1 gold"
+        "You can build roads, and every city joined to the capital by road gives +1 more gold."
       ],
       "legion": [
         "Legion",
-        "Legionary: tough elite infantry"
+        "Unlocks Spearmen and the Legionary, a tough elite foot soldier."
       ],
       "imperialGuard": [
         "Imperial Guard",
-        "Elite musket infantry"
+        "Unlocks Spearmen and the Imperial Guard, elite foot soldiers with muskets."
       ],
       "artilleryCorps": [
         "Grand battery",
-        "A cannon with another cannon next to it +2 attack"
+        "A cannon with another cannon beside it gets +2 attack."
       ],
       "mansabdari": [
         "Mansabdari",
-        "Rider and war elephant"
+        "The Mughal rank system. Unlocks Riders and War elephants."
       ],
       "mughalArtillery": [
         "Elephant cannons",
-        "A cannon next to a war elephant +2 attack"
+        "A cannon standing next to a war elephant gets +2 attack."
       ],
       "bargiri": [
         "Bargiri",
-        "Bargir: very fast light rider"
+        "Unlocks Riders and the Bargir, a very fast light rider."
       ],
       "hillForts": [
         "Hill forts",
-        "Walls + cities +1 defence bonus"
+        "You can build walls. Your cities defend half a step better (for example ×3.5 instead of ×3 with walls)."
       ],
       "cossackHost": [
         "Cossack host",
-        "Rider and Cossack"
+        "Unlocks Riders and Cossacks."
       ],
       "balticFleet": [
         "Baltic fleet",
-        "Ships +2 health"
+        "Unlocks the Warship. All ships get +2 health."
       ],
       "tercio": [
         "Tercio",
-        "Spearman and conquistador"
+        "The Spanish pike-and-shot regiment. Unlocks Spearmen and Conquistadors."
       ],
       "armada": [
         "Armada",
-        "Ships +1 attack, +1 health"
+        "Unlocks the Warship. All ships get +1 attack and +1 health."
       ],
       "prussianDrill": [
         "Prussian drill",
-        "Spearman and grenadier"
+        "Unlocks Spearmen and Grenadiers."
       ],
       "obliqueOrder": [
         "Oblique order",
-        "Armour (+1 defence) and grenadiers +1 attack; foot and riders cost +1 stone"
+        "All land units get +1 defence and Grenadiers +1 attack. Foot soldiers and riders cost 1 more stone."
       ],
       "longbow": [
         "Longbow",
-        "Longbowman (range 3)"
+        "Unlocks Archers and the Longbowman, who shoots 3 tiles away."
       ],
       "royalNavy": [
         "Royal Navy",
-        "Ships +1 move, +1 attack"
+        "Unlocks the Warship. All ships get +1 move and +1 attack."
       ],
       "chukonuTech": [
         "Chu-ko-nu",
-        "Repeating crossbow"
+        "A Chinese repeating crossbow. Unlocks Archers and the Chu-ko-nu crossbowman."
       ],
       "greatWall": [
         "Great Wall",
-        "Walls defend 4×"
+        "You can build walls. Walled cities defend at ×4 instead of ×3."
       ],
       "keshikGuard": [
         "Keshik",
-        "Rider and Keshik (elite horse archer)"
+        "Genghis Khan's own guard. Unlocks Riders and the Keshik, an elite horse archer."
       ],
       "siegeEngineers": [
         "Siege engineers",
-        "Catapult +2 attack"
+        "Unlocks Catapults. Catapults and cannons get +2 attack."
       ],
       "bushido": [
         "Bushido",
-        "Spearman and samurai"
+        "The samurai's way of honour. Unlocks Spearmen and Samurai."
       ],
       "tanegashima": [
         "Tanegashima",
-        "Teppo musketeer: attack 3, range 2, cannot fire in a turn it moved"
+        "Japan's first musket. Unlocks the Teppo musketeer: attack 3, range 2, but it can't fire in a turn it moved."
       ],
       "qizilbashOrder": [
         "Qizilbash order",
-        "Qizilbash elite rider"
+        "Unlocks Riders and the Qizilbash elite rider."
       ],
       "agoge": [
         "Agoge",
-        "Spartan hoplites and spearmen"
+        "Sparta's hard soldier training. Unlocks the Spartan Hoplite and Spearmen."
       ],
       "drakkar": [
         "Longship raid",
-        "Berserkers and long warships"
+        "Unlocks the Berserker and Viking longships."
       ],
       "zamburakCorps": [
         "Zamburak corps",
-        "Catapult and Zamburak (camel gun: fires from range, can still move after firing, adjacent enemy riders −1 attack)"
+        "Unlocks Catapults and the Zamburak, a small cannon on a camel: it shoots from afar, can move after firing, and enemy riders next to it get −1 attack."
       ],
       "allianceTrade": [
-        "Alliance Trade",
-        "Alliance offers"
+        "Alliance trade",
+        "You can send alliance offers to other nations."
       ]
     },
     "units": {
@@ -2974,11 +2983,12 @@
       "lumber": "Lumber camp",
       "quarry": "Quarry",
       "goldmine": "Gold mine",
-      "fishery": "Fishery",
+      "fishery": "Fishing hut",
       "port": "Port",
       "road": "Road",
       "walls": "Walls",
-      "market": "Market"
+      "market": "Market",
+      "barracks": "Barracks"
     },
     "branches": {
       "economy": "Land",

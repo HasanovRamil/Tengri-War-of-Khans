@@ -926,7 +926,7 @@ static func input(placeholder: String, text := "", secret := false) -> LineEdit:
 ## The main screens of the side menu: [id, title, icon in res://art/ui]. "settings" opens the settings window.
 const NAV := [
 	["home", "Ana menyu", "m_home"],
-	["online", "Online", "l_swords"],
+	["online", "Onlayn", "l_swords"],
 	["profile", "Profil", "m_profile"],
 	["store", "Mağaza", "m_crown"],
 	["settings", "Ayarlar", "gear"],

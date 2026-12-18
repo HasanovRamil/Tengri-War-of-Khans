@@ -2,7 +2,7 @@
   "ui": {
     "Münasibətlər cədvəli": "Отношения держав",
     "Cədvəldə iki xalq seç": "Выберите две державы в таблице",
-    "Müharibə möhləti": "Перемирие",
+    "Müharibə möhləti": "До начала войны",
     "Elçilik açıqdır": "Посольство открыто",
     "Möhlət: {n} tur": "Перемирие: {n} ход.",
     "Gözləyir": "Ожидает",
@@ -31,14 +31,14 @@
     "Müharibələr": "Войны",
     "İttifaqlar": "Союзы",
     "Mənim əlaqələrim": "Мои отношения",
-    "Səndən istəyir": "Просит у тебя",
-    "Sənə verir": "Даёт тебе",
-    "Tanıdığın xalqlar": "Знакомые народы",
+    "Səndən istəyir": "Просит у вас",
+    "Sənə verir": "Даёт вам",
+    "Tanıdığın dövlətlər": "Знакомые державы",
     "müttəfiq": "союзн.",
-    "sənin gücün": "твоя сила",
-    "Ölkələr arası": "Между странами",
+    "sənin gücün": "ваша сила",
+    "Dövlətlər arası": "Между державами",
     "Hər rəqibin kimlə döyüşdüyü, kimlə sülhdə və kimlə ittifaqda olduğu. ⏳ döyüşə neçə tur qaldığını göstərir.": "С кем каждый соперник воюет, с кем в мире и с кем в союзе. ⏳ показывает, через сколько ходов начнутся бои.",
-    "Səninlə": "С тобой",
+    "Səninlə": "С вами",
     "Döyüşür": "Воюет с",
     "Sülhdə": "В мире с",
     "İttifaqda": "В союзе с",
@@ -78,8 +78,8 @@
     "Bu e-poçt artıq istifadə olunur": "Этот адрес электронной почты уже используется",
     "Bu username artıq tutulub": "Это имя пользователя уже занято",
     "Bütün ordular eyni anda hərəkət edir": "Все армии движутся одновременно",
-    "{name} oyunçusunun yeri bota verildi": "Место игрока {name} передано боту",
-    "5 dəqiqə ərzində qayıtmasa, yerini bot avtomatik idarə edəcək.": "Если игрок не вернётся в течение 5 минут, бот автоматически возьмёт управление на себя.",
+    "{name} oyundan çıxdı, onun yerinə kompüter oynayır": "{name} вышел, за него теперь играет компьютер",
+    "5 dəqiqəyə qayıtmasa, onun yerinə kompüter oynayacaq.": "Если он не вернётся за 5 минут, за него будет играть компьютер.",
     "Bağla": "Закрыть",
     "Öyrənilib": "Изучено",
     "Öyrən": "Изучить",
@@ -125,7 +125,7 @@
     "Gizlət": "Скрыть",
     "Göstər": "Показать",
     "Gözləmə otağı": "Комната ожидания",
-    "Dəvət kodu — dostlarına göndər": "Код приглашения — отправьте друзьям",
+    "Otaq kodu — dostlarına göndər": "Код комнаты — отправьте друзьям",
     "{size} xəritə ({n}×{n}) · tur vaxtı: {time} · {ai} kompüter rəqib": "Карта: {size} ({n}×{n}) · время хода: {time} · компьютерных соперников: {ai}",
     "Qələbə: fəth": "Победа: завоевание",
     "Qələbə: 🏆 {n} xal": "Победа: 🏆 {n} очков",
@@ -139,21 +139,21 @@
     "Bitib": "Окончена",
     "Sənin növbən!": "Ваш ход!",
     "Tur {n} · rəqiblər oynayır": "Ход {n} · соперники играют",
-    "Online": "Онлайн",
+    "Onlayn": "Онлайн",
     "Dostlar": "Друзья",
     "Oyun yarat": "Создать игру",
-    "Dostunun kodu ilə qoşul": "Войти по коду друга",
+    "Otaq kodu ilə qoşul": "Войти по коду комнаты",
     "Qoşul": "Войти",
     "Oyunlarım": "Мои игры",
     "Hələ oyun yoxdur.": "Игр пока нет.",
-    "Ən azı 2 oyunçu seç (hökmdarlara toxun)": "Выберите хотя бы 2 игроков (нажмите на правителей)",
+    "Ən azı 2 oyunçu lazımdır: hökmdarlara toxunub seç": "Нужно минимум 2 игрока: нажмите на правителей, чтобы выбрать",
     "Oyunu qur": "Настройка игры",
-    "Bir kompüterdə": "На одном компьютере",
-    "{n} xalq · kompüterə qarşı, bir kompüterdə və ya online": "{n} народ · против компьютера, на одном компьютере или онлайн",
+    "Dostlarla bir kompüterdə": "Вместе на компьютере",
+    "{n} dövlət · kompüterə qarşı, dostlarla bir kompüterdə və ya onlayn": "{n} держав · против компьютера, вместе на одном компьютере или онлайн",
     "Tengri-nin yeni Windows versiyası hazırdır": "Новая версия Tengri для Windows готова",
     "Yüklə": "Скачать",
-    "Ağac hökmdardan altı tərəfə budaqlanır: bir araşdırma açılanda onun budaqları açılır. Siçanla sürüşdür, təkərlə böyüt-kiçilt, üstünə bas, öyrən.": "Дерево расходится от правителя в шесть сторон: изученное исследование открывает свои ветви. Тяни мышью, колёсиком приближай и отдаляй, нажми на исследование, чтобы изучить.",
-    "Bir telefonda": "На одном телефоне",
+    "Ağac hökmdardan altı tərəfə budaqlanır: bir araşdırma açılanda onun budaqları açılır. Siçanla sürüşdür, təkərlə böyüt-kiçilt, üstünə bas, öyrən.": "Дерево расходится от правителя в шесть сторон: изученное исследование открывает свои ветви. Тяните мышью, колёсиком приближайте и отдаляйте, нажмите на исследование, чтобы изучить его.",
+    "Dostlarla bir telefonda": "Вместе на телефоне",
     "Online oyun yarat": "Создать онлайн-игру",
     "Oyuna qoşul": "Войти в игру",
     "{king} ilə başla": "Начать игру — {king}",
@@ -162,10 +162,10 @@
     "{king} ilə qoşul": "Войти за {king}",
     "Türk xaqanlıqları": "Тюркские каганаты",
     "Dünya imperiyaları": "Мировые империи",
-    "Oyunçuların hökmdarlarına ardıcıllıqla toxun": "Нажмите на правителей игроков по очереди",
+    "Hər oyunçu üçün növbə ilə bir hökmdar seç": "Выберите правителя для каждого игрока по очереди",
     "Hökmdarını seç": "Выберите правителя",
     "Kod: {code}": "Код: {code}",
-    "Neçə nəfər oynayacaq (insan)": "Сколько людей будет играть",
+    "Neçə nəfər oynayır": "Сколько человек играет",
     "Tur vaxtı": "Время хода",
     "Xəritə ölçüsü": "Размер карты",
     "Xəritə tipi": "Тип карты",
@@ -202,7 +202,7 @@
     "Əmrlər artıq göndərilib — rəqiblər gözlənilir": "Приказы уже отправлены — ждём соперников",
     "Bu yer hələ kəşf olunmayıb": "Это место ещё не исследовано",
     "Endirmə ləğv olundu": "Высадка отменена",
-    "Bu xalqla sülh var — hücum üçün əvvəl müharibə elan et (🤝)": "С этим народом мир — чтобы напасть, сначала объявите войну (🤝)",
+    "Bu xalqla sülh var — hücum üçün əvvəl müharibə elan et (🤝)": "С этой державой мир — чтобы напасть, сначала объявите войну (🤝)",
     "Rəqiblər düşünür… {i}/{n}": "Соперники думают… {i}/{n}",
     "Tur hesablanır…": "Ход рассчитывается…",
     "Sənin əmrlərin icra olunur": "Выполняются ваши приказы",
@@ -226,8 +226,8 @@
     "{name} qalib gəldi!": "{name} победил!",
     "Oyun bitdi": "Игра окончена",
     "Məğlub oldun": "Поражение",
-    "Bütün şəhərlərini itirdin.": "Все твои города потеряны.",
-    "{p} son şəhərini aldı.": "{p} захватывает твой последний город.",
+    "Bütün şəhərlərini itirdin.": "Вы потеряли все свои города.",
+    "{p} son şəhərini aldı.": "{p} захватил ваш последний город.",
     "Oyunun qalanını izləyə və ya ana ekrana qayıda bilərsən.": "Можешь досмотреть игру до конца или вернуться в главное меню.",
     "Sona qədər izlə": "Смотреть до конца",
     "Bütün rəqib şəhərlər fəth olundu.": "Все города соперников завоёваны.",
@@ -327,14 +327,14 @@
     "Çıxış": "Выйти",
     "Hesabı sil": "Удалить аккаунт",
     "Hesabı həmişəlik sil": "Удалить аккаунт навсегда",
-    "İstifadəçi adın, e-poçtun və şifrən serverdən silinəcək. Davam edən online oyunlarda imperiyan kompüterə veriləcək. Bu geri qaytarılmır.": "Ваше имя пользователя, e-mail и пароль будут удалены с сервера. В идущих онлайн-играх вашей империей будет управлять компьютер. Это нельзя отменить.",
+    "İstifadəçi adın, e-poçtun və şifrən serverdən silinəcək. Davam edən onlayn oyunlarda imperiyan kompüterə veriləcək. Bu geri qaytarılmır.": "Ваше имя пользователя, e-mail и пароль будут удалены с сервера. В идущих онлайн-играх вашей державой будет управлять компьютер. Это нельзя отменить.",
     "İmtina": "Отмена",
     "Xəta": "Ошибка",
     "Kiçik": "Малая",
     "Orta": "Средняя",
     "Böyük": "Большая",
     "Nəhəng": "Огромная",
-    "Massiv": "Гигантская",
+    "Çox böyük": "Очень большая",
     "Quraqlıq": "Засушливые земли",
     "Göllər": "Озёра",
     "Pangeya": "Пангея",
@@ -347,7 +347,7 @@
     "Böyük quru, içində göllər": "Большая суша с озёрами",
     "Bir böyük qitə, ətrafı dəniz": "Один большой континент среди моря",
     "Bir neçə qitə, aralarında dəniz": "Несколько континентов, между ними море",
-    "Çoxlu orta adalar — gəmi lazımdır": "Много средних островов — нужны корабли",
+    "Çoxlu orta ölçülü adalar — gəmi lazımdır": "Много средних островов — нужны корабли",
     "Kiçik adalar, hər yer su": "Маленькие острова, всюду вода",
     "Xal limitinə ilk çatan qalib gəlir (ya da hamını fəth edən)": "Побеждает первый, кто наберёт лимит очков (или завоюет всех)",
     "Bütün rəqib şəhərləri alan qalib gəlir": "Побеждает тот, кто захватит все города соперников",
@@ -356,7 +356,8 @@
     "{name} hərəkət edir": "{name} делает ход",
     "{p}: {u} hərəkət etdi": "{p}: {u} переместился",
     "{u} öldü": "{u} погиб",
-    "cavab −{n}": "ответ −{n}",
+    "cavab −{n}": "ответный удар −{n}",
+    "geri zərbə −{n}": "ответный удар −{n}",
     "{u} həlak oldu": "{u} пал",
     "{p} {city} tutdu": "{p} захватил {city}",
     "{p}: yeni kəndli hazırlandı": "{p}: подготовлен новый крестьянин",
@@ -395,8 +396,10 @@
     "Hədəf artıq yoxdur": "Цели уже нет",
     "Tutmaq mümkün deyil": "Захват невозможен",
     "Burada tutulacaq kənd yoxdur": "Здесь нет деревни для захвата",
-    "Bu xalqla sülh var — şəhərini tutmaq üçün əvvəl müharibə elan et": "С этим народом мир — чтобы взять его город, сначала объявите войну",
-    "Kəndi tutmaq üçün bir tur orada qalmaq lazımdır": "Чтобы захватить деревню, нужно простоять там один ход",
+    "Bu xalqla sülh var — şəhərini tutmaq üçün əvvəl müharibə elan et": "С этой державой мир — чтобы взять его город, сначала объявите войну",
+    "Bu dövlətlə sülh var — şəhərini tutmaq üçün əvvəl müharibə elan et": "С этой державой мир — чтобы взять его город, сначала объявите войну",
+    "Kəndi tutmaq üçün bir tur orada qalmaq lazımdır": "Чтобы захватить, воин должен простоять там один ход (не в тот ход, когда пришёл)",
+    "Tutmaq üçün əsgər bir tur orada dayanmalıdır (gəldiyi tur tuta bilməz)": "Чтобы захватить, воин должен простоять там один ход (не в тот ход, когда пришёл)",
     "Şəhər sənin deyil": "Это не ваш город",
     "{city}: boş liman yoxdur — dəniz kənarında liman tik": "{city}: нет свободного порта — постройте порт у моря",
     "{city}: şəhər xanası doludur": "{city}: клетка города занята",
@@ -417,9 +420,11 @@
     "Əsgər yalnız gəminin yanındakı quruya düşə bilər": "Воин может высадиться только на сушу рядом с кораблём",
     "Sahildəki xana doludur": "Клетка на берегу занята",
     "Bu oyunçuya təklif göndərmək olmaz": "Этому игроку нельзя отправить предложение",
-    "Bu xalqla hələ qarşılaşmamısan": "Вы ещё не встречали этот народ",
+    "Bu xalqla hələ qarşılaşmamısan": "Вы ещё не встречали эту державу",
+    "Bu dövlətlə hələ qarşılaşmamısan": "Вы ещё не встречали эту державу",
     "Təklif boşdur": "Предложение пустое",
-    "Bu xalqla onsuz da sülh var": "С этим народом уже мир",
+    "Bu xalqla onsuz da sülh var": "С этой державой уже мир",
+    "Bu dövlətlə onsuz da sülh var": "С этой державой уже мир",
     "Onsuz da müttəfiqsiniz": "Вы уже союзники",
     "İttifaqdan əvvəl sülh bağlamaq lazımdır": "Перед союзом нужно заключить мир",
     "Bu şəhəri istəmək olmaz": "Этот город просить нельзя",
@@ -430,7 +435,8 @@
     "Bu araşdırma açıq deyil": "Это исследование ещё не открыто",
     "Qızıl çatmır": "Не хватает золота",
     "Öz vahidinə hücum olmaz": "Нельзя атаковать своё войско",
-    "Bu xalqla sülh/ittifaq var — əvvəl müharibə elan et": "С этим народом мир/союз — сначала объявите войну",
+    "Bu xalqla sülh/ittifaq var — əvvəl müharibə elan et": "С этой державой мир/союз — сначала объявите войну",
+    "Bu dövlətlə sülh/ittifaq var — əvvəl müharibə elan et": "С этой державой мир/союз — сначала объявите войну",
     "Hədəf uzaqdadır": "Цель слишком далеко",
     "Hədəfə çatmaq olmur": "До цели не добраться",
     "Razılaşma baş tutmadı: {why}": "Сделка не состоялась: {why}",
@@ -463,7 +469,8 @@
     "Oyun artıq başlayıb": "Игра уже началась",
     "Yalnız dostlarını dəvət edə bilərsən": "Приглашать можно только друзей",
     "Bu dost artıq oyundadır": "Этот друг уже в игре",
-    "Xalq tapılmadı": "Народ не найден",
+    "Xalq tapılmadı": "Держава не найдена",
+    "Dövlət tapılmadı": "Держава не найдена",
     "Xəritə ölçüsü səhvdir": "Неверный размер карты",
     "Bu kodla gözləyən oyun tapılmadı": "Ожидающая игра с этим кодом не найдена",
     "Oyun doludur": "Игра заполнена",
@@ -492,7 +499,7 @@
     "Kompüterin çətinliyi": "Сложность компьютера",
     "Çətinlik: {name}": "Сложность: {name}",
     "Asan": "Лёгкая",
-    "Kompüter az qazanır, ehtiyatla döyüşür və sülhə tez razı olur": "Компьютер зарабатывает меньше, воюет осторожно и быстро соглашается на мир",
+    "Kompüter 45% az qazanır, ehtiyatla döyüşür və sülhə tez razı olur": "Компьютер зарабатывает на 45% меньше, воюет осторожно и быстро соглашается на мир",
     "Normal": "Обычная",
     "Kompüter səninlə eyni şərtlərdə oynayır": "Компьютер играет на тех же условиях, что и вы",
     "Çətin": "Сложная",
@@ -511,17 +518,17 @@
     "Tarlanı vur": "Стрелять по полю",
     "Bağı vur": "Стрелять по саду",
     "Ovçu daxmasını vur": "Стрелять по хижине охотника",
-    "Odunçunu vur": "Стрелять по лесопилке",
+    "Odunçu daxmasını vur": "Обстрелять лесопилку",
     "Daş ocağını vur": "Стрелять по каменоломне",
     "Mədəni vur": "Стрелять по руднику",
-    "Balıqçılığı vur": "Стрелять по рыбацкой пристани",
+    "Balıqçı daxmasını vur": "Обстрелять рыбацкую хижину",
     "Tarlanı yandır": "Сжечь поле",
     "Bağı yandır": "Сжечь сад",
     "Ovçu daxmasını yandır": "Сжечь хижину охотника",
-    "Odunçunu yandır": "Сжечь лесопилку",
+    "Odunçu daxmasını yandır": "Сжечь лесопилку",
     "Daş ocağını dağıt": "Разрушить каменоломню",
     "Mədəni dağıt": "Разрушить рудник",
-    "Balıqçılığı dağıt": "Разрушить рыбацкую пристань",
+    "Balıqçı daxmasını dağıt": "Разрушить рыбацкую хижину",
     "rəqib bir kəndli itirir": "соперник теряет крестьянина",
     "tam dağılacaq": "будет разрушено",
     "{p}: kəndli öldürüldü ({b})": "{p}: убит крестьянин ({b})",
@@ -576,7 +583,7 @@
     "{name} xalqını artıq kompüter idarə edir": "Империей {name} теперь управляет компьютер",
     "{name} idarəni geri aldı": "{name} вернул себе управление",
     "Ayarlar": "Настройки",
-    "Xalqını indi kompüter idarə edir.": "Сейчас вашей империей управляет компьютер.",
+    "Dövlətini indi kompüter idarə edir.": "Сейчас вашей державой управляет компьютер.",
     "İdarəni geri al": "Вернуть управление",
     "{name} oyundan çıxıb": "{name} покинул игру",
     "Yerini kompüterə ver": "Передать место компьютеру",
@@ -584,14 +591,15 @@
     "Bütün səsləri aç": "Включить все звуки",
     "Profildəki səs ayarları ilə eynidir.": "Те же настройки звука, что и в профиле.",
     "Oyun dayanmır: tur vaxtı işləyir.": "Игра не останавливается: таймер хода идёт.",
-    "bot idarə edir": "играет компьютер",
+    "kompüter oynayır": "играет компьютер",
     "üsyanda": "в мятеже",
     "oynayır": "играет",
     "Kompüter": "Компьютер",
     "Oyun sırası": "Порядок ходов",
     "Ötür": "Пропустить",
     "Oyuna başla": "Начать игру",
-    "Xalqını indi kompüter idarə edir. Əvvəlcə idarəni geri al": "Вашей империей управляет компьютер. Сначала верните управление",
+    "Xalqını indi kompüter idarə edir. Əvvəlcə idarəni geri al": "Вашей державой управляет компьютер. Сначала верните управление",
+    "Dövlətini indi kompüter idarə edir. Əvvəlcə idarəni geri al": "Вашей державой управляет компьютер. Сначала верните управление",
     "Bunu ancaq oyunda olan oyunçu edə bilər": "Это может сделать только игрок, который ещё в игре",
     "Oyunçu tapılmadı": "Игрок не найден",
     "Öz yerini kompüterə verə bilməzsən": "Нельзя передать компьютеру своё место",
@@ -603,7 +611,7 @@
     "{name} çəkir…": "{name} тянет…",
     "Püşk bitdi": "Жеребьёвка окончена",
     "Gəmini böyüt": "Улучшить корабль",
-    "Körpü": "Причал",
+    "Körpü": "Мост",
     "Liman": "Гавань",
     "Tərsanə": "Верфь",
     "{n} gəmi yeri": "мест для кораблей: {n}",
@@ -619,12 +627,12 @@
     "Teppo hərəkət etdiyi tur atəş aça bilmir": "Тэппо не может стрелять в ход, когда двигался",
     "Seçim: bunu öyrənsən \"{tech}\" oyunun sonuna qədər bağlanır": "Выбор: изучите это — и «{tech}» закроется до конца игры",
     "Bu yol bağlanıb — seçimin: \"{tech}\"": "Этот путь закрыт — ваш выбор: «{tech}»",
-    "Doktrina": "Доктрина",
-    "Dövlətini seç": "Выбери государство",
-    "Oyunçuların dövlətlərinə ardıcıllıqla toxun": "Нажимайте на государства игроков по очереди",
-    "Sıran": "Твоё место",
+    "Döyüş üslubu": "Стиль боя",
+    "Dövlətini seç": "Выберите державу",
+    "Hər oyunçu üçün növbə ilə bir dövlət seç": "Выберите державу для каждого игрока по очереди",
+    "Sıran": "Ваше место",
     "Geri al": "Вернуть",
-    "Əmrlər geri alındı — dəyişib yenidən göndər": "Приказы возвращены — измени и отправь снова",
+    "Əmrlər geri alındı — dəyişib yenidən göndər": "Приказы возвращены — измените их и отправьте снова",
     "Geri alındı": "Отменено",
     "Rəqiblər düşünür…": "Соперники думают…",
     "Telefonu bu oyunçuya ver. Başqaları baxmasın!": "Передай телефон этому игроку. Остальным не смотреть!",
@@ -648,14 +656,14 @@
     "Təklif rədd edildi": "Предложение отклонено",
     "Yeni sərkərdə: {n}": "Новый полководец: {n}",
     "Xal": "Очки",
-    "Gözlə…": "Подожди…",
+    "Gözlə…": "Подождите…",
     "tezliklə": "скоро",
-    "{n} xalq · kompüter, bir telefonda və ya online": "{n} народ · против компьютера, на одном телефоне или онлайн",
+    "{n} dövlət · kompüterə qarşı, dostlarla bir telefonda və ya onlayn": "{n} держав · против компьютера, вместе на одном телефоне или онлайн",
     "Tarla": "Поле",
     "Kəşf olunmayıb": "Не исследовано",
     "Qiymət şəhər sayı və araşdırmalarla artır": "Цена растёт с числом городов и исследований",
     "Ticarət": "Торговля",
-    "Hələ heç bir xalqla qarşılaşmamısan. Kəşfə çıx!": "Ты ещё никого не встретил. Отправляйся в разведку!",
+    "Hələ heç bir dövlətlə qarşılaşmamısan. Kəşfə çıx!": "Вы ещё не встретили ни одной державы. Отправляйтесь в разведку!",
     "məğlub olub": "побеждён",
     "Güc": "Сила",
     "müharibə": "война",
@@ -670,10 +678,10 @@
     "Hücum etsən: {d} zərər vurarsan, {r} zərər alarsan": "Если атакуешь: нанесёшь {d}, получишь {r}",
     "Yeni hazırlanıb — gələn tur hərəkət edər": "Только что обучен — ходит со следующего хода",
     "Bu tur artıq hərəkət edib": "В этом ходу уже действовал",
-    "Yaşıl xanaya toxun — get; düşmənə toxun — hücum et": "Нажми зелёную клетку — идти; врага — атаковать",
+    "Yaşıl xanaya toxun — get; düşmənə toxun — hücum et": "Нажмите на зелёную клетку — идти; на врага — атаковать",
     "Tut": "Захватить",
     "Gəmiyə min": "Сесть на корабль",
-    "Gəmidə: {u} — sahilə toxun, düşsün": "На борту: {u} — нажми на берег для высадки",
+    "Gəmidə: {u} — sahilə toxun, düşsün": "На борту: {u} — нажмите на берег, чтобы высадиться",
     "İnkişaf {a}/{b}": "Рост {a}/{b}",
     "Hazırla": "Обучить",
     "Şəhər xanası doludur — əsgər hazırlamaq üçün oranı boşalt": "Клетка города занята — освободи её, чтобы обучать воинов",
@@ -688,57 +696,56 @@
     "Şifrə (ən azı 6 simvol)": "Пароль (не меньше 6 символов)",
     "6 rəqəmli kod": "6-значный код",
     "Server": "Сервер",
-    "Adı və şifrəni yaz": "Введи имя и пароль",
+    "Adı və şifrəni yaz": "Введите имя и пароль",
     "Yüklənir…": "Загрузка…",
-    "Əmrlər göndərilib. Dəyişmək üçün ↶ ilə geri al.": "Приказы отправлены. Нажми ↶, чтобы вернуть и изменить их.",
+    "Əmrlər göndərilib. Dəyişmək üçün ↶ ilə geri al.": "Приказы отправлены. Нажмите ↶, чтобы вернуть и изменить их.",
     "Gözlənilir:": "Ждём:",
     "saat": "ч",
     "Kodu kopyala": "Скопировать код",
     "Kod 6 rəqəmdir": "Код из 6 цифр",
     "Kodu göndər": "Отправить код",
     "Təsdiqlə": "Подтвердить",
-    "Şifrəni yaz": "Введи пароль",
+    "Şifrəni yaz": "Введите пароль",
     "{p}: ordaya yeni sərkərdə qoşuldu": "{p}: в армию вступил новый полководец",
     "Yeni sərkərdə": "Новый полководец",
     "{b} dağıdılacaq.": "{b} будет снесено.",
     "{city} şəhəri −{n} inkişaf itirəcək.": "{city} потеряет −{n} роста.",
-    "Əminsən?": "Ты уверен?",
+    "Əminsən?": "Вы уверены?",
     "Bəli, dağıt": "Да, снести",
-    "Burada sənin binan yoxdur": "Здесь нет твоего здания",
-    "Bunu casusların vasitəsilə görürsən.": "Ты видишь это через своих шпионов.",
+    "Burada sənin binan yoxdur": "Здесь нет вашего здания",
+    "Bunu casusların vasitəsilə görürsən.": "Вы видите это благодаря своим шпионам.",
     "Paytaxt": "Столица",
     "+{n} kəndli və əsgər yeri": "+{n} мест для крестьян и солдат",
     "binalar: {n}": "здания: {n}",
     "🎖️ {title}: şəhər {n}-cü səviyyəyə çatanda gəlir": "🎖️ {title}: появится, когда город достигнет уровня {n}",
     "🎖️ Növbəti səviyyədə yeni {title} gələcək · {k} inkişaf qalıb": "🎖️ На следующем уровне придёт новый {title} · осталось {k} роста",
-    "Ordunda {n} {title} var. Ölən geri qayıtmır.": "В твоей армии {n} {title}. Павшие не возвращаются.",
+    "Ordunda {n} {title} var. Ölən geri qayıtmır.": "В вашей армии {n} {title}. Павшие не возвращаются.",
     "Effektlər": "Эффекты",
     "Musiqi": "Музыка",
     "Səs cavabı": "Голос",
     "Təlim": "Обучение",
     "Davam": "Далее",
     "Başlayaq!": "Начнём!",
-    "Xoş gəldin, {ruler}! Bu, sənin paytaxtındır. Məqsədin: şəhərləri böyütmək, torpaq tutmaq və qalib gəlmək. Gəl, ilk addımları birlikdə ataq.": "Добро пожаловать, {ruler}! Это твоя столица. Твоя цель: растить города, захватывать земли и победить. Сделаем первые шаги вместе.",
-    "Bu, sənin hökmdarındır. Ona toxun.": "Это твой правитель. Нажми на него.",
-    "İşıqlanan xanalar onun gedə biləcəyi yerlərdir. Birinə toxun — hökmdar ora gedəcək. Hər əmri \"↶\" ilə geri ala bilərsən.": "Подсвеченные клетки — куда он может пойти. Нажми на одну — правитель пойдёт туда. Любой приказ можно отменить кнопкой «↶».",
-    "İndi paytaxtına toxun. Şəhər əsgər və kəndli hazırlayır.": "Теперь нажми на столицу. Город готовит солдат и крестьян.",
-    "Şəhərin yanındakı xanaya toxun və bina tik. Tarla və meyvə bağı ət, odunçu taxta, daş ocağı daş verir. Hər yeni bina şəhəri böyüdür.": "Нажми на клетку рядом с городом и построй здание. Поле и сад дают еду, лесопилка — дерево, каменоломня — камень. Каждое новое здание растит город.",
-    "Bina kəndlisiz işləmir. Paytaxta toxun və \"Kəndli\" hazırla — o, boş binaya özü gedəcək.": "Здание не работает без крестьянина. Нажми на столицу и подготовь «Крестьянина» — он сам пойдёт в свободное здание.",
-    "\"Araşdırma\" düyməsinə bas. Araşdırmalar qızılla açılır və yeni binalar, əsgərlər, güclər verir. Qızıl çatırsa birini seç.": "Нажми «Исследования». Исследования стоят золота и открывают новые здания, солдат и способности. Если хватает золота — выбери одно.",
-    "Əmrlərini verdin. İndi \"Turu bitir\" düyməsinə bas. Bütün hökmdarlar eyni anda oynayır, sonra turun nəticəsini görəcəksən.": "Ты отдал приказы. Теперь нажми «Завершить ход». Все правители ходят одновременно, потом ты увидишь итог хода.",
+    "Xoş gəldin, {ruler}! Bu, sənin paytaxtındır. Məqsədin: şəhərləri böyütmək, torpaq tutmaq və qalib gəlmək. Gəl, ilk addımları birlikdə ataq.": "Добро пожаловать, {ruler}! Это ваша столица. Ваша цель: растить города, захватывать земли и победить. Сделаем первые шаги вместе.",
+    "Bu, sənin hökmdarındır. Ona toxun.": "Это ваш правитель. Нажмите на него.",
+    "İşıqlanan xanalar onun gedə biləcəyi yerlərdir. Birinə toxun — hökmdar ora gedəcək. Hər əmri \"↶\" ilə geri ala bilərsən.": "Подсвеченные клетки — куда он может пойти. Нажмите на одну — правитель пойдёт туда. Любой приказ можно отменить кнопкой «↶».",
+    "İndi paytaxtına toxun. Şəhər əsgər və kəndli hazırlayır.": "Теперь нажмите на столицу. Город готовит воинов и крестьян.",
+    "Şəhərin yanındakı xanaya toxun və bina tik. Tarla və meyvə bağı ət, odunçu taxta, daş ocağı daş verir. Hər yeni bina şəhəri böyüdür.": "Нажмите на клетку рядом с городом и постройте здание. Поле и сад дают еду, лесопилка — дерево, каменоломня — камень. Каждое новое здание помогает городу расти.",
+    "Bina kəndlisiz işləmir. Paytaxta toxun və \"Kəndli\" hazırla — o, boş binaya özü gedəcək.": "Здание не работает без крестьянина. Нажмите на столицу и подготовьте «Крестьянина» — он сам пойдёт в свободное здание.",
+    "\"Araşdırma\" düyməsinə bas. Araşdırmalar qızılla açılır və yeni binalar, əsgərlər, güclər verir. Qızıl çatırsa birini seç.": "Нажмите «Исследования». Исследования стоят золота и открывают новые здания, воинов и умения. Если золота хватает — выберите одно.",
+    "Əmrlərini verdin. İndi \"Turu bitir\" düyməsinə bas. Bütün hökmdarlar eyni anda oynayır, sonra turun nəticəsini görəcəksən.": "Вы отдали приказы. Теперь нажмите «Завершить ход». Все правители ходят одновременно, потом вы увидите итог хода.",
     "Afərin! Hər tur resurs gəlir (yuxarıda). Şəhərlər böyüdükcə daha çox kəndli və əsgər yeri verir, 4-cü səviyyədən sonra sərkərdə gəlir. Kəndləri tut, yol çək, diplomatiya qur. Bol uğurlar!": "Молодец! Каждый ход приходят ресурсы (вверху). Растущие города дают больше мест для крестьян и солдат, а с 4-го уровня приходят полководцы. Захватывай деревни, строй дороги, веди дипломатию. Удачи!",
-    "Hələ qızıl çatmır — bir neçə turdan sonra qayıt. Bağla və \"Keç\" bas.": "Пока не хватает золота — вернись через несколько ходов. Закрой и нажми «Пропустить».",
-    "Hamıya açıq — açıq oyunlar siyahısındadır": "Открыта для всех — в списке открытых игр",
-    "Gizli — yalnız otaq kodu ilə": "Закрытая — только по коду комнаты",
+    "Hələ qızıl çatmır — bir neçə turdan sonra qayıt. Bağla və \"Keç\" bas.": "Пока не хватает золота — вернитесь через несколько ходов. Закройте окно и нажмите «Пропустить».",
+    "Açıq oyun — siyahıda görünür, hər kəs qoşula bilər": "Открытая игра — в списке, войти может любой",
+    "Gizli oyun — yalnız otaq kodu ilə": "Закрытая игра — только по коду комнаты",
     "Açıq oyunlar": "Открытые игры",
-    "İndi açıq oyun yoxdur — özün yarat.": "Сейчас открытых игр нет — создай свою.",
-    "Otaq kodu ilə qoşul": "Войти по коду комнаты",
+    "İndi açıq oyun yoxdur — özün yarat.": "Сейчас открытых игр нет — создайте свою.",
     "{n} kompüter": "{n} компьютер",
-    "Oyun növü": "Тип игры",
-    "Hamıya açıq": "Открытая",
-    "Gizli": "Закрытая",
-    "Oyun açıq oyunlar siyahısına düşür, istənilən oyunçu qoşula bilər.": "Игра попадает в список открытых игр, войти может любой игрок.",
-    "Oyun siyahıda görünmür, yalnız otaq kodu ilə girmək olar.": "Игры нет в списке, войти можно только по коду комнаты.",
+    "Kim qoşula bilər": "Кто может войти",
+    "Açıq oyun": "Открытая игра",
+    "Gizli oyun": "Закрытая игра",
+    "Oyun «Açıq oyunlar» siyahısında görünür. İstənilən oyunçu oradan qoşula bilər.": "Игра видна в списке «Открытые игры». Любой игрок может присоединиться оттуда.",
+    "Oyun heç bir siyahıda görünmür. Yalnız 6 rəqəmli otaq kodunu göndərdiyin dostların qoşula bilər.": "Игры нет ни в одном списке. Присоединиться могут только друзья, которым вы отправите 6-значный код комнаты.",
     "Əvvəl \"{a}\" və \"{b}\" araşdırılmalıdır": "Сначала изучите «{a}» и «{b}»",
     "{city}: bu vahid üçün Qışla {n}-ci səviyyədə olmalıdır": "{city}: для этого отряда нужна казарма {n}-го уровня",
     "Rəqəmlər bu dövlətin öz araşdırmaları ilə birlikdə göstərilir": "Цифры показаны с собственными исследованиями этого государства",
@@ -756,31 +763,32 @@
     "Tələb qəbul edildi: {t}": "Требование принято: {t}",
     "Tələb rədd edildi — müharibə!": "Требование отклонено — война!",
     "🎁 {p}: hədiyyə — {t}": "🎁 {p}: подарок — {t}",
-    "Tələbdə yalnız istədiyini yaz": "В требовании укажи только то, что хочешь",
+    "Tələbdə yalnız istədiyini yaz": "В требовании укажите только то, что хотите",
     "Müttəfiqdən tələb etmək olmaz": "Нельзя требовать у союзника",
-    "Tələb etmək üçün ordun ondan ən azı 1,5 qat güclü olmalıdır": "Чтобы требовать, твоя армия должна быть сильнее хотя бы в 1,5 раза",
+    "Tələb etmək üçün ordun ondan ən azı 1,5 qat güclü olmalıdır": "Чтобы требовать, ваша армия должна быть хотя бы в 1,5 раза сильнее",
     "Bu oyunçuya hədiyyə göndərmək olmaz": "Этому игроку нельзя отправить подарок",
     "Hədiyyə yalnız müttəfiqə göndərilir": "Подарки — только союзникам",
     "Hədiyyə boşdur": "Подарок пуст",
     "tələbini": "требование",
     "{a} {b} xalqına hədiyyə göndərdi": "{a} отправил подарок {b}",
+    "{a} {b} dövlətinə hədiyyə göndərdi": "{a} отправил подарок {b}",
     "Bütün hökmdarlar (−25%)": "Все правители (−25%)",
     "2-ci və 3-cü hökmdar (−25%)": "2-й и 3-й правители (−25%)",
     "{n}-ci hökmdar": "{n}-й правитель",
-    "{c}: bu hökmdar alınmayıb — mağazadan al və ya başqasını seç": "{c}: этот правитель не куплен — купи его или выбери другого",
-    "Əvvəl {n}-ci səviyyəni al": "Сначала купи {n}-й уровень",
-    "Bu artıq səndədir": "Это у тебя уже есть",
+    "{c}: bu hökmdar alınmayıb — mağazadan al və ya başqasını seç": "{c}: этот правитель не куплен — купите его или выберите другого",
+    "Əvvəl {n}-ci səviyyəni al": "Сначала купите {n}-й уровень",
+    "Bu artıq səndədir": "Это у вас уже есть",
     "Satış müvəqqəti dayandırılıb": "Продажи временно приостановлены",
     "Paketi almaq üçün heç bir səviyyə alınmamalıdır": "Пакет — только если ни один уровень ещё не куплен",
-    "Əvvəl 1-ci səviyyəni al": "Сначала купи 1-й уровень",
-    "Qalan səviyyəni ayrıca al": "Купи оставшийся уровень отдельно",
+    "Əvvəl 1-ci səviyyəni al": "Сначала купите 1-й уровень",
+    "Qalan səviyyəni ayrıca al": "Купите оставшийся уровень отдельно",
     "Ödəniş alınmadı ({n})": "Оплата не прошла ({n})",
     "Ödəniş gözləmədədir — təsdiqlənəndə hökmdar açılacaq": "Оплата в ожидании — правитель откроется после подтверждения",
     "Hökmdarları Google Play-dən Android telefonda almaq olar": "Правителей можно купить в Google Play на Android-телефоне",
     "Ödəniş açılmadı ({n})": "Не удалось открыть оплату ({n})",
-    "Bu hökmdar səndə yoxdur — mağazadan al": "У тебя нет этого правителя — купи в магазине",
+    "Bu hökmdar səndə yoxdur — mağazadan al": "У вас нет этого правителя — купите его в магазине",
     "Məhsul tapılmadı": "Товар не найден",
-    "Ödənişi yoxlamaq olmadı, bir az sonra yenidən cəhd et": "Не удалось проверить оплату, попробуй чуть позже",
+    "Ödənişi yoxlamaq olmadı, bir az sonra yenidən cəhd et": "Не удалось проверить оплату, попробуйте чуть позже",
     "Ödəniş təsdiqlənmədi": "Оплата не подтверждена",
     "Yoxlama alınmadı": "Проверку не удалось выполнить",
     "Tətbiq Google Play tərəfindən tanınmadı": "Приложение не распознано Google Play",
@@ -790,39 +798,39 @@
     "Otaqdan çıx": "Выйти из комнаты",
     "İstək göndərilib": "Запрос отправлен",
     "Dostluğu qəbul et": "Принять в друзья",
-    "Bu otaqda deyilsən": "Тебя нет в этой комнате",
+    "Bu otaqda deyilsən": "Вас нет в этой комнате",
     "Ayarları yalnız otağı quran dəyişə bilər": "Настройки меняет только создатель комнаты",
     "Otaqda artıq çox oyunçu var": "В комнате уже слишком много игроков",
-    "Xoş gəldin, {ruler}! Bu, sənin paytaxtındır. Məqsəd: şəhərləri böyütmək, torpaq tutmaq və qalib gəlmək.": "Добро пожаловать, {ruler}! Это твоя столица. Цель: растить города, захватывать земли и победить.",
-    "Hər addımda nə etməli olduğun yazılacaq. Onu edəndə təlim özü növbəti addıma keçir.": "На каждом шаге написано, что делать. Сделай это — и обучение само перейдёт дальше.",
+    "Xoş gəldin, {ruler}! Bu, sənin paytaxtındır. Məqsəd: şəhərləri böyütmək, torpaq tutmaq və qalib gəlmək.": "Добро пожаловать, {ruler}! Это ваша столица. Цель: растить города, захватывать земли и победить.",
+    "Hər addımda nə etməli olduğun yazılacaq. Onu edəndə təlim özü növbəti addıma keçir.": "На каждом шаге написано, что делать. Сделайте это — и обучение само пойдёт дальше.",
     "Bu addımı sonra edəcəksən — təlim özü davam edir…": "Этот шаг сделаешь позже — обучение продолжается само…",
-    "Qızıl halqadakı hökmdarına toxun.": "Нажми на своего правителя в золотом кольце.",
+    "Qızıl halqadakı hökmdarına toxun.": "Нажмите на своего правителя в золотом кольце.",
     "Əsgərləri və hökmdarı toxunaraq seçirsən.": "Воинов и правителя выбирают нажатием.",
-    "İşıqlanan xanalardan birinə toxun — hökmdar ora gedəcək.": "Нажми на одну из подсвеченных клеток — правитель пойдёт туда.",
-    "Səhv etsən, \"↶\" ilə geri ala bilərsən.": "Ошибся — отмени через \"↶\".",
-    "Qızıl halqadakı paytaxtına toxun.": "Нажми на свою столицу в золотом кольце.",
+    "İşıqlanan xanalardan birinə toxun — hökmdar ora gedəcək.": "Нажмите на одну из подсвеченных клеток — правитель пойдёт туда.",
+    "Səhv etsən, \"↶\" ilə geri ala bilərsən.": "Ошиблись — отмените кнопкой «↶».",
+    "Qızıl halqadakı paytaxtına toxun.": "Нажмите на свою столицу в золотом кольце.",
     "Şəhər kəndli və əsgər hazırlayır, yanında bina tikilir.": "Город готовит крестьян и воинов, рядом с ним строят здания.",
     "Bina tikmək üçün indi resurs çatmır.": "Сейчас не хватает ресурсов на здание.",
-    "Qızıl halqadakı xanaya toxun və aşağıda bir bina seç.": "Нажми на клетку в золотом кольце и выбери здание внизу.",
-    "Tarla və meyvə bağı ət, odunçu taxta, daş ocağı daş verir. Hər bina şəhəri böyüdür.": "Поля и сады дают еду, лесопилки — дерево, каменоломни — камень. Каждое здание растит город.",
+    "Qızıl halqadakı xanaya toxun və aşağıda bir bina seç.": "Нажмите на клетку в золотом кольце и выберите здание внизу.",
+    "Tarla və meyvə bağı ət, odunçu daxması taxta, daş ocağı daş verir. Hər yeni bina şəhərin inkişafını artırır.": "Поля и сады дают еду, лесопилки — дерево, каменоломни — камень. Каждое новое здание помогает городу расти.",
     "Kəndli üçün indi yer və ya ət çatmır.": "Сейчас нет места или еды для крестьянина.",
-    "Paytaxtına toxun və \"Kəndli\" düyməsinə bas.": "Нажми на столицу и кнопку \"Крестьянин\".",
+    "Paytaxtına toxun və \"Kəndli\" düyməsinə bas.": "Нажмите на столицу и кнопку «Крестьянин».",
     "Bina kəndlisiz işləmir; kəndli boş binaya özü gedir.": "Здание не работает без крестьянина; он сам идёт в пустое здание.",
     "Araşdırma üçün hələ qızıl çatmır. \"Araşdırma\" düyməsi aşağıdadır — qızıl yığılanda ora bax.": "Пока не хватает золота на исследование. Кнопка \"Исследования\" внизу — загляни туда, когда накопится золото.",
-    "Parlayan \"Araşdırma\" düyməsinə bas və bir araşdırma seç.": "Нажми светящуюся кнопку \"Исследования\" и выбери исследование.",
+    "Parlayan \"Araşdırma\" düyməsinə bas və bir araşdırma seç.": "Нажмите светящуюся кнопку «Исследования» и выберите исследование.",
     "Araşdırmalar qızılla açılır: yeni binalar, əsgərlər, güclər verir.": "Исследования стоят золота и дают новые здания, воинов и силы.",
-    "Parlayan \"Turu bitir\" düyməsinə bas.": "Нажми светящуюся кнопку \"Завершить ход\".",
+    "Parlayan \"Turu bitir\" düyməsinə bas.": "Нажмите светящуюся кнопку «Завершить ход».",
     "Tur sıra ilə oynanır: solda kimin birinci olduğunu görürsən. Hər tur sıra dəyişir.": "Ход играется по очереди: слева видно, кто первый. Порядок меняется каждый ход.",
-    "Afərin! Hər tur resurs gəlir (yuxarıda). Ordu üçün şəhər torpağında Qışla tik. Onu böyütmək üçün araşdırma lazımdır: 2-ci səviyyəyə Dəmirçilik və Atçılıq, 3-cüyə Ox atma və Mühasirə. Şəhərlər böyüdükcə daha çox kəndli və əsgər yeri verir. Kəndləri tut, yol çək, diplomatiya qur. Bol uğurlar!": "Отлично! Ресурсы приходят каждый ход (вверху). Для армии постройте Казарму на земле города. Чтобы улучшить её, нужны исследования: для 2-го уровня — Кузнечное дело и Верховая езда, для 3-го — Стрельба из лука и Осада. Растущие города дают больше мест для крестьян и воинов. Захватывайте деревни, стройте дороги, ведите дипломатию. Удачи!",
-    "Hələ qızıl çatmır — bir neçə turdan sonra qayıt. Pəncərəni bağla, təlim özü davam edəcək.": "Пока не хватает золота — вернись через несколько ходов. Закрой окно, обучение продолжится само.",
-    "Onlayn oynamaq üçün ən azı bir hökmdar al": "Купи хотя бы одного правителя, чтобы играть онлайн",
-    "Bir dəfə istənilən hökmdarı alandan sonra onlayn rejim həmişəlik açılır — istədiyin qədər oynaya bilərsən.": "Купив любого правителя один раз, ты навсегда открываешь онлайн — играй сколько хочешь.",
+    "Afərin! Hər tur resurs gəlir (yuxarıda görünür). Əsgər hazırlamaq üçün şəhər torpağında Qışla tik. Qışlanı 2-ci səviyyəyə qaldırmaq üçün Dəmirçilik və Atçılıq, 3-cü səviyyəyə qaldırmaq üçün Oxçuluq və Mühasirə araşdırmaları lazımdır. Şəhərlər böyüdükcə daha çox kəndli və əsgər yeri verir. Kəndləri tut, yol çək, qonşularla danış. Uğurlar!": "Отлично! Ресурсы приходят каждый ход (видно вверху). Чтобы готовить воинов, постройте Казарму на земле города. Для 2-го уровня казармы нужны Кузнечное дело и Верховая езда, для 3-го — Стрельба из лука и Осада. Чем больше город, тем больше мест для крестьян и воинов. Захватывайте деревни, стройте дороги, договаривайтесь с соседями. Удачи!",
+    "Hələ qızıl çatmır — bir neçə turdan sonra qayıt. Pəncərəni bağla, təlim özü davam edəcək.": "Пока не хватает золота — вернитесь через несколько ходов. Закройте окно, обучение продолжится само.",
+    "Onlayn oynamaq üçün ən azı bir hökmdar al": "Купите хотя бы одного правителя, чтобы играть онлайн",
+    "Bir dəfə istənilən hökmdarı alandan sonra onlayn rejim həmişəlik açılır — istədiyin qədər oynaya bilərsən.": "Купив любого правителя один раз, вы навсегда открываете онлайн — играйте сколько хотите.",
     "Hökmdarlara bax": "Посмотреть правителей",
-    "Onlayn oynamaq üçün ən azı bir hökmdar almalısan — bir dəfə alandan sonra istədiyin qədər oynaya bilərsən": "Чтобы играть онлайн, нужно купить хотя бы одного правителя — после одной покупки играй сколько хочешь",
-    "Google Play-ə qoşulur — bir neçə saniyədən sonra yenidən bas": "Подключение к Google Play — нажми ещё раз через несколько секунд",
+    "Onlayn oynamaq üçün ən azı bir hökmdar almalısan — bir dəfə alandan sonra istədiyin qədər oynaya bilərsən": "Чтобы играть онлайн, нужно купить хотя бы одного правителя — после одной покупки играйте сколько хотите",
+    "Google Play-ə qoşulur — bir neçə saniyədən sonra yenidən bas": "Подключение к Google Play — нажмите ещё раз через несколько секунд",
     "Bu hökmdar hələ Google Play-də satışa çıxmayıb": "Этот правитель ещё не продаётся в Google Play",
-    "Bu versiyada ödəniş yoxdur — oyunu Play Store-dan yenilə": "В этой версии нет оплаты — обнови игру из Play Store",
-    "Brauzer yeni pəncərəni blokladı — düyməni bir də bas": "Браузер заблокировал новое окно — нажми кнопку ещё раз",
+    "Bu versiyada ödəniş yoxdur — oyunu Play Store-dan yenilə": "В этой версии нет оплаты — обновите игру из Play Store",
+    "Brauzer yeni pəncərəni blokladı — düyməni bir də bas": "Браузер заблокировал новое окно — нажмите кнопку ещё раз",
     "Hökmdar açıldı!": "Правитель открыт!",
     "{city}: bu şəhərin qışlası yoxdur – ordu üçün Qışla tik": "{city}: в этом городе нет казармы – постройте Казарму, чтобы набирать войско",
     "{city}: boş qışla yoxdur – əsgəri qışladan çək və ya yeni qışla tik": "{city}: нет свободной казармы – уведите солдата с казармы или постройте новую",
@@ -860,7 +868,7 @@
     "Növbəti səviyyədə yeni {title} gələcək · {k} inkişaf qalıb": "На следующем уровне появится новый {title} · осталось {k} роста",
     "Bağlı şəhərlər: {c}  ·  Bağlı bazarlar: {m}": "Связанные города: {c}  ·  Связанные рынки: {m}",
     "Şəhərlər: {list}": "Города: {list}",
-    "Takas ({n} ver → 1 al)": "Обмен (отдай {n} → получи 1)",
+    "Mübadilə: {n} ver, 1 al": "Обмен: отдать {n}, получить 1",
     "Yer boş qalacaq.": "Клетка останется пустой.",
     "Ver:": "Отдать:",
     "Al:": "Получить:",
@@ -872,28 +880,27 @@
     "Dənizçilik qolu": "Морская ветвь",
     "Sənətkarlıq qolu": "Ремесленная ветвь",
     "Dövlət və Elm qolu": "Ветвь государства и науки",
-    "Elit ordu və yüksək bina canı açılır": "Открывает элитную армию и прочность зданий выше",
-    "Ağır/mühasirə ordusu, +1 əsgər limiti və maksimum can açılır": "Открывает тяжёлую/осадную армию, +1 к лимиту солдат и максимальную прочность",
-    "Sv {n} üçün Araşdırma → «{t}» ({b}) açılmalıdır{e}": "Для ур. {n} нужно Исследование → «{t}» ({b}){e}",
+    "Nizəçi, oxçu və atlılar açılır, qışlanın canı artır": "Открывает копейщиков, лучников и всадников; у казармы больше здоровья",
+    "Mancanaq və ağır əsgərlər açılır, şəhər +1 əsgər yeri alır, qışlanın canı ən yüksək olur": "Открывает катапульты и тяжёлых воинов, город получает +1 место для воина, у казармы максимум здоровья",
+    "Səviyyə {n} üçün «{t}» araşdırması lazımdır ({b} budağı){e}": "Для уровня {n} нужно исследование «{t}» (ветвь «{b}»){e}",
     "Əsas menyu": "Главное меню",
     "Əsgərlər": "Солдаты",
     "Kəndlilər": "Крестьяне",
     "Gəmilər": "Корабли",
     "Mağaza": "Магазин",
     "Ordu üçün şəhər torpağında Qışla tik": "Для армии постройте Казарму на земле города",
-    "Dövlətini seç. Taleyinə hökm et.": "Выбери державу. Вершь свою судьбу.",
-    "Sv {n}": "Ур. {n}",
+    "Dövlətini seç. Taleyinə hökm et.": "Выберите державу. Вершите свою судьбу.",
+    "Səviyyə {n}": "Уровень {n}",
     "Pulsuz": "Бесплатно",
     "Səndə": "Есть",
     "Paket −25%": "Набор −25%",
     "Paketi al": "Купить набор",
-    "{civ} – 3 hökmdar (Sv 1, 2, 3) −25%": "{civ} – 3 правителя (ур. 1, 2, 3) −25%",
-    "{civ} – 2 hökmdar (Sv 2, 3) −25%": "{civ} – 2 правителя (ур. 2, 3) −25%",
-    "{civ} – 3 hökmdar (Sv 1, 2, 3)": "{civ} – 3 правителя (ур. 1, 2, 3)",
-    "{civ} – 2 hökmdar (Sv 2, 3)": "{civ} – 2 правителя (ур. 2, 3)",
+    "{civ} – 3 hökmdar (səviyyə 1, 2, 3) −25%": "{civ} – 3 правителя (ур. 1, 2, 3) −25%",
+    "{civ} – 2 hökmdar (səviyyə 2, 3) −25%": "{civ} – 2 правителя (ур. 2, 3) −25%",
+    "{civ} – 3 hökmdar (səviyyə 1, 2, 3)": "{civ} – 3 правителя (ур. 1, 2, 3)",
+    "{civ} – 2 hökmdar (səviyyə 2, 3)": "{civ} – 2 правителя (ур. 2, 3)",
     "Yazı ölçüsü": "Размер текста",
     "Çox kiçik": "Очень мелкий",
-    "Çox böyük": "Очень крупный",
     "Serverdə e-poçt xidməti qurulmayıb": "Сервис электронной почты временно недоступен. Попробуйте позже.",
     "Təsdiq məktubu göndərilmədi — bir az sonra yenidən cəhd et": "Не удалось отправить письмо с подтверждением. Попробуйте позже.",
     "{who} ittifaqı pozdu — müharibə 3 tur sonra başlayacaq.": "{who} разорвал союз — война начнётся через 3 хода.",
@@ -918,54 +925,54 @@
     "Daş": "Камень",
     "Qızıl": "Золото",
     "Ən çox şəhər": "Максимум городов",
-    "İQTİSADİYYAT — əsas resurslar": "ЭКОНОМИКА — основные ресурсы",
-    "Ət kəndli və ordu hazırlamaq, taxta və daş tikinti, qızıl isə araşdırma və bəzi əməliyyatlar üçün lazımdır. Resurs ehtiyatını yuxarı paneldən, tur gəlirini isə gəlir göstəricilərindən izlə.": "Еда нужна для найма крестьян и войск, дерево и камень — для строительства, золото — для исследований и некоторых действий. Следите за запасами на верхней панели, а за доходом за ход — в показателях дохода.",
-    "İŞ YERLƏRİ — kəndliləri düzgün yerləşdir": "РАБОЧИЕ МЕСТА — правильно распределяйте крестьян",
-    "Odunçu taxta, daş ocağı daş, qızıl mədəni qızıl, tarla və meyvə bağı ərzaq, ovçu daxması ərzaq, balıqçılıq binası balıq/ərzaq gəliri verir. İş yeri kəndlisiz işləməz: binaya toxun, kəndlini təyin et və ya geri götür.": "Лесопилка производит дерево, каменоломня — камень, золотой рудник — золото, поля и сады — еду, охотничья хижина — еду, рыбацкое здание — рыбу/еду. Для работы нужны крестьяне: нажмите на здание, чтобы назначить или снять работника.",
-    "BİNALAR — tikinti və təkmilləşdirmə": "ЗДАНИЯ — строительство и улучшения",
-    "Boş, sənə məxsus və uyğun xanada tikinti et. Odunçu, tarla, meyvə bağı, ovçu, daş ocağı, qızıl mədəni, balıqçılıq və liman iqtisadiyyat yaradır. Yol hərəkət və əlaqə, divar müdafiə, bazar ticarət, qışla isə əsgər hazırlamaq üçündür. Mövcud binanı seçərək mümkün olduqda təkmilləşdir, təmir et və ya sök.": "Стройте на свободной принадлежащей вам клетке, подходящей для здания. Лесопилки, поля, сады, охотничьи хижины, каменоломни, золотые рудники, рыбные хозяйства и порты развивают экономику. Дороги улучшают передвижение и связь, стены защищают, рынки обеспечивают торговлю, казармы обучают войска. Выберите существующее здание, чтобы при возможности улучшить, починить или снести его.",
-    "ŞƏHƏR — böyümə və əhali": "ГОРОД — рост и население",
-    "Şəhərin inkişaf göstəricisi dolduqca səviyyəsi yüksəlir. Şəhər səviyyəsi və əhali kəndli/əsgər hazırlamaq imkanlarına təsir edir. Paytaxtı qorumaq vacibdir; yeni neytral kəndə daxil olub bir tur dayanmaqla onu özünə birləşdirə bilərsən.": "Город повышает уровень по мере заполнения шкалы развития. Уровень и население влияют на возможность обучать крестьян и войска. Защищайте столицу. Нейтральную деревню можно присоединить, войдя в неё и оставаясь там один ход.",
-    "QİŞLA — ordunun istehsal mərkəzi": "КАЗАРМЫ — центр подготовки армии",
-    "Əsgər hazırlamaq üçün şəhər ərazisində qışla tik. Qışlanın səviyyəsi hansı qoşun növlərinin hazırlana biləcəyini müəyyən edir. Qışlanı təkmilləşdirmək üçün tələb olunan texnologiyaları araşdır; boş yer yoxdursa, mövcud qışladan əsgəri çıxar və ya əlavə qışla tik.": "Постройте казармы на территории города, чтобы обучать войска. Уровень казарм определяет доступные типы отрядов. Изучите необходимые технологии для улучшения казарм. Если свободного места нет, выведите отряд из существующих казарм или постройте ещё одни.",
-    "ORDU — qoşun növləri": "АРМИЯ — типы войск",
-    "Şəhər panelində açıq olan qoşunları görəcəksən: piyada, nizəçi, oxçu, süvari, uzaqmənzilli və mühasirə dəstələri, həmçinin xalqına məxsus xüsusi birliklər. Hər birinin qiymətini və göstəricilərini yoxla. Bəzi qoşunlar yüksək səviyyəli qışla və araşdırma tələb edir.": "В панели города показаны доступные отряды: пехота, копейщики, лучники, кавалерия, дальнобойные и осадные войска, а также уникальные отряды вашей державы. Проверяйте стоимость и характеристики каждого отряда. Для некоторых нужны казармы более высокого уровня и исследования.",
-    "SƏRKƏRDƏ — necə əldə edilir": "ПОЛКОВОДЕЦ — как его получить",
-    "Sərkərdə adi əsgər kimi düymədən hazırlanmır. Şəhər 4-cü səviyyəyə çatanda oyun onu avtomatik verir. Sərkərdəni ordunun yanında saxla, hərəkət və döyüş imkanlarından düzgün istifadə et; sərkərdə itirilərsə yenidən dirilmir.": "Полководец не обучается обычной кнопкой найма. Игра автоматически выдаёт его, когда город достигает 4-го уровня. Держите полководца рядом с армией и грамотно используйте его возможности передвижения и боя: павшего полководца нельзя возродить.",
-    "TEXNOLOGİYA — inkişaf ağacı": "ТЕХНОЛОГИИ — дерево исследований",
-    "Araşdırma ekranını açaraq mövcud texnologiyalara bax. İqtisadiyyat və torpaq, atçılıq, meşəçilik, mədənçilik, donanma və dövlət istiqamətləri fərqli üstünlüklər açır. Texnologiyalar yeni binaları, qoşunları, qışla səviyyələrini və diplomatik imkanları aça bilər.": "Откройте экран исследований, чтобы просмотреть доступные технологии. Ветки экономики и земледелия, коневодства, лесного дела, горного дела, флота и государства дают разные преимущества. Технологии открывают здания, отряды, уровни казарм и дипломатические возможности.",
-    "HƏRƏKƏT — xəritəni idarə et": "ПЕРЕДВИЖЕНИЕ — управляйте картой",
-    "Öz bölməni seçdikdə işıqlanan xanalar gedə biləcəyi yerlərdir. Dağlıq ərazi hərəkəti məhdudlaşdıra bilər; yollar və keçidlərdən yararlan. Düşmən ərazisinə girməzdən əvvəl münasibətləri və mümkün döyüş nəticəsini yoxla.": "При выборе своего отряда подсвеченные клетки показывают возможные перемещения. Горы могут ограничивать движение — используйте дороги и перевалы. Перед входом на вражескую территорию проверьте отношения и возможный исход боя.",
+    "RESURSLAR — nə nəyə lazımdır": "РЕСУРСЫ — что для чего нужно",
+    "Oyunda 4 resurs var. Ət kəndli və əsgər hazırlamağa, taxta və daş bina tikməyə, qızıl araşdırmaya və güclü əsgərlərə gedir. Nə qədər resursun olduğunu və hər tur nə qədər gələcəyini ekranın yuxarısında görürsən.": "В игре 4 ресурса. Еда идёт на крестьян и воинов, дерево и камень — на постройки, золото — на исследования и сильных воинов. Вверху экрана видно, сколько у вас ресурсов и сколько придёт за ход.",
+    "KƏNDLİLƏR — binada işləyənlər": "КРЕСТЬЯНЕ — кто работает в зданиях",
+    "Bina yalnız içində kəndli olanda resurs verir. Binaya toxun və «Kəndli göndər» düyməsinə bas, kəndlini başqa yerə aparmaq üçün geri çağır. Odunçu daxması taxta, daş ocağı daş, qızıl mədəni qızıl, tarla, meyvə bağı, ovçu və balıqçı daxması isə ət verir.": "Здание даёт ресурсы, только когда в нём работает крестьянин. Нажмите на здание и затем «Отправить крестьянина»; чтобы перевести крестьянина, отзовите его. Лесопилка даёт дерево, каменоломня — камень, рудник — золото, а поле, сад, охотничий домик и рыбацкая хижина — еду.",
+    "BİNALAR — tikmək və yüksəltmək": "ЗДАНИЯ — постройка и улучшение",
+    "Bina yalnız öz torpağındakı boş xanaya tikilir. Xanaya toxun, açılan siyahıdan binanı seç. Hər binanı 3-cü səviyyəyə qədər yüksəltmək olar, amma çox vaxt əvvəl lazım olan araşdırmanı öyrənmək lazımdır. Yol əsgərləri sürətləndirir, divar şəhəri qoruyur, bazar resurs dəyişir, qışla əsgər hazırlayır.": "Строить можно только на свободной клетке своей земли. Нажмите на клетку и выберите здание из списка. Любое здание можно улучшить до 3-го уровня, но обычно сначала нужно нужное исследование. Дорога ускоряет воинов, стены защищают город, рынок меняет ресурсы, казарма готовит воинов.",
+    "ŞƏHƏR — necə böyüyür": "ГОРОД — как он растёт",
+    "Hər yeni bina və yüksəltmə şəhərin inkişafını artırır. Zolaq dolanda şəhər bir səviyyə qalxır və torpağı genişlənir. Hər şəhər səviyyəsindən 1 artıq kəndli və o qədər də əsgər saxlaya bilər. Neytral kəndi tutmaq üçün əsgərini ora apar və bir tur orada saxla.": "Каждое новое здание и улучшение добавляет городу рост. Когда полоска заполнится, город поднимается на уровень и его земля расширяется. Каждый город вмещает на одного крестьянина больше, чем его уровень, и столько же воинов. Чтобы занять нейтральную деревню, приведите туда воина и оставьте его там на ход.",
+    "QIŞLA — əsgər haradan gəlir": "КАЗАРМА — откуда берутся воины",
+    "Əsgər hazırlamaq üçün şəhərin torpağında qışla tik, bunun üçün araşdırma lazım deyil. 1-ci səviyyəli qışla piyada verir. 2-ci səviyyə üçün Dəmirçilik və Atçılıq lazımdır: nizəçi, oxçu və atlılar açılır. 3-cü səviyyə üçün Oxçuluq və Mühasirə lazımdır: mancanaq açılır və şəhər +1 əsgər yeri alır.": "Чтобы готовить воинов, постройте казарму на земле города; исследование для этого не нужно. Казарма 1-го уровня даёт пехотинцев. Для 2-го уровня нужны Кузнечное дело и Верховая езда: открываются копейщики, лучники и всадники. Для 3-го уровня нужны Стрельба из лука и Осада: открывается катапульта, а город получает +1 место для воина.",
+    "ORDU — əsgər növləri": "АРМИЯ — виды воинов",
+    "Əsgəri şəhərə toxunub hazırlayırsan. Hər əsgərin beş göstəricisi var: can, hücum, müdafiə, hərəkət və məsafə. Nizəçi atlıya qarşı güclüdür, atlı oxçunu tez tutur, oxçu uzaqdan vurur. Hər dövlətin öz xüsusi əsgərləri də var.": "Воинов готовят, нажав на город. У каждого воина пять показателей: здоровье, атака, защита, движение и дальность. Копейщик силён против всадников, всадник быстро настигает лучников, лучник бьёт издалека. У каждой державы есть и свои особые воины.",
+    "SƏRKƏRDƏ — necə gəlir": "ПОЛКОВОДЕЦ — как его получить",
+    "Sərkərdəni qışlada hazırlamaq olmur. Şəhər 4-cü səviyyəyə çatanda, sonra da hər yeni səviyyədə oyun sənə bir sərkərdə verir. O, şəhərin özündə yaranır. Sərkərdə ölsə, bir daha qayıtmır, ona görə onu qoru.": "Полководца нельзя подготовить в казарме. Когда город достигает 4-го уровня, а затем на каждом новом уровне, игра даёт вам полководца. Он появляется прямо в городе. Погибший полководец не возвращается, поэтому берегите его.",
+    "ARAŞDIRMA — yeni imkanlar": "ИССЛЕДОВАНИЯ — новые возможности",
+    "Araşdırma qızılla öyrənilir. Ağacda 6 budaq var: Torpaq, At, Meşə, Dağ, Dəniz və Dövlət. Hər araşdırmanın altında nə verdiyi yazılır: yeni bina, əsgər, binanın növbəti səviyyəsi və ya bonus. Bəzi araşdırmalarda iki yoldan birini seçirsən, digəri oyunun sonuna qədər bağlanır.": "Исследования оплачиваются золотом. В дереве 6 ветвей: Земля, Конь, Лес, Горы, Море и Государство. У каждого исследования написано, что оно даёт: новое здание, воина, следующий уровень здания или бонус. В некоторых исследованиях нужно выбрать один из двух путей, а второй закроется до конца игры.",
+    "HƏRƏKƏT — xəritədə gəzmək": "ДВИЖЕНИЕ — передвижение по карте",
+    "Öz əsgərinə toxun: işıqlanan xanalar onun gedə biləcəyi yerlərdir. Yol əsgəri daha uzağa aparır. Dağa çıxmaq üçün Dağçılıq araşdırması lazımdır. Hamı əmrini eyni vaxtda verir, əsgərlər tur bitəndə birlikdə yeriyir.": "Нажмите на своего воина: подсвеченные клетки — это куда он может пойти. Дорога позволяет уйти дальше. Чтобы подняться в горы, нужно исследование Альпинизм. Все отдают приказы одновременно, а воины двигаются вместе, когда ход заканчивается.",
     "DÖYÜŞ — hücum və müdafiə": "БОЙ — атака и защита",
-    "Düşmənin durduğu xananı seçilmiş öz qoşununla hədəflə. Hücum əsgərə yox, xanaya edilir: sıran çatanda orada hansı düşmən varsa, o vurulur. Hücumdan əvvəl paneldə təxmini vuracağın və alacağın zərəri yoxla. Can, hücum, müdafiə, hərəkət və məsafə göstəriciləri qoşunların rolunu müəyyən edir. Şəhər və ərazi müdafiəsini nəzərə al.": "Выбранным войском укажите клетку, где стоит враг. Атакуется клетка, а не воин: удар получит тот враг, кто стоит там, когда придёт ваша очередь. Перед атакой проверьте в панели предполагаемый наносимый и получаемый урон. Здоровье, атака, защита, движение и дальность определяют роль отряда. Учитывайте защиту города и местности.",
-    "ŞƏHƏRİ TUT — zəbt qaydası": "ЗАХВАТ ГОРОДА — правила захвата",
-    "Düşmən şəhərinə daxil olmaq kifayət deyil: uyğun qoşun şəhərdə bir tur yerində qalmalı və həmin tur hücum etməməlidir. Şərt ödənəndə şəhəri tut əmri görünür. Zəbt edilmiş şəhər iqtisadiyyatını və müdafiəsini bərpa et.": "Недостаточно просто войти во вражеский город: подходящий отряд должен оставаться в городе один ход и не атаковать в течение этого хода. После выполнения условия появится команда захвата. Восстановите экономику и защиту захваченного города.",
-    "DONANMA — liman və gəmilər": "ФЛОТ — порты и корабли",
-    "Dəniz xəritəsində liman və uyğun texnologiyalar donanma qurmağa kömək edir. Gəminin yük tutumunu yoxla; quru qoşununu yaxın gəmi ilə mindir, sahilə yaxınlaş və uyğun xanada endir. Gəmini təkmilləşdirmək mümkündürsə, gəmi panelində həmin əmri seç.": "На морских картах порты и нужные технологии помогают создать флот. Проверяйте вместимость корабля: посадите сухопутные войска на ближайший корабль, подойдите к берегу и высадите их на подходящей клетке. Если улучшение доступно, выберите его в панели корабля.",
-    "BAZAR — resurs mübadiləsi": "РЫНОК — обмен ресурсами",
-    "Bazar tikildikdən sonra onun panelində resursları bir-biri ilə dəyişə bilərsən. Mübadilə məzənnəsini panel göstərir. Bazarın digər bazar və şəhərlərlə yol/şəhər əlaqələri də vacibdir; şəbəkəni genişləndir.": "Построив рынок, вы сможете обменивать ресурсы в его панели. Там же указан курс обмена. Важны и дорожные связи рынка с другими рынками и городами — расширяйте сеть.",
-    "DİPLOMATİYA — xalqlarla münasibətlər": "ДИПЛОМАТИЯ — отношения с державами",
-    "Diplomatiya ekranında tanıdığın xalqları və münasibətləri gör. Elçilik texnologiyası təkliflərə, Müqavilə/ittifaq texnologiyası ittifaqa imkan aça bilər. Sülh, ittifaq, ticarət təklifi, hədiyyə, tələb/ultimatum və müharibə elan etmə seçimləri mövcuddur. Təkliflər qarşı tərəfin cavabını gözləyir.": "На экране дипломатии отображаются известные вам державы и отношения с ними. Технология посольства может открыть предложения, а технология договора/союза — возможность заключать союзы. Можно предлагать мир, союз и торговлю, отправлять подарки, выдвигать требования/ультиматумы и объявлять войну. Предложения ожидают ответа другой стороны.",
-    "BASQIN — kəndli və binalara zərbə": "НАЛЁТЫ — атаки на крестьян и здания",
-    "Uyğun mövqedə olan qoşunla düşmən kəndlisinə hücum edə, binanı yandıra və ya dağıda bilərsən. Basqın hədəfləri qoşunun mövqeyindən, məsafədən və binanın xüsusiyyətindən asılıdır. Bu əmrləri verməzdən əvvəl nəticəni və geri çəkilmə yolunu düşün.": "Находясь в подходящей позиции, вы можете атаковать вражеского крестьянина, поджечь или разрушить здание. Доступные цели налёта зависят от позиции и дальности отряда, а также свойств здания. Перед приказом оцените последствия и путь отхода.",
-    "QƏLƏBƏ — oyunun sonu": "ПОБЕДА — завершение игры",
-    "Qələbə şərti seçilmiş oyun rejimindən asılıdır: xal hədəfi və ya fəth. Xal, şəhər, texnologiya, ordu və iqtisadiyyat göstəricilərini statistika ekranından izlə. Hamı planını verir, sonra hərəkət, hücum və zəbt sıra ilə baş verir. Sıra oyunun əvvəlində püşklə təyin olunur və hər tur bir addım dəyişir: A-B-C, B-C-A, C-A-B.": "Условие победы зависит от выбранного режима: набрать нужное количество очков или завоевать соперников. Следите за очками, городами, технологиями, армией и экономикой на экране статистики. Все отдают приказы, затем движение, атаки и захваты идут по очереди. Порядок определяется жребием в начале и каждый ход сдвигается на шаг: A-B-C, B-C-A, C-A-B.",
+    "Əsgərini seç, sonra düşmənin durduğu xanaya toxun. Hücum əsgərə yox, xanaya edilir: sıran çatanda orada hansı düşmən varsa, o vurulur. Hücumdan əvvəl panel nə qədər vuracağını və nə qədər geri zərbə alacağını göstərir. Meşə, dağ və divar müdafiəçini daha güclü edir.": "Выберите воина, затем нажмите на клетку с врагом. Атакуют клетку, а не воина: удар получит тот враг, кто стоит там, когда придёт ваша очередь. Перед атакой панель показывает, сколько урона вы нанесёте и сколько получите в ответ. Лес, горы и стены делают защитника сильнее.",
+    "ŞƏHƏRİ TUTMAQ — necə olur": "ЗАХВАТ ГОРОДА — как это работает",
+    "Düşmən şəhərinə girmək kifayət deyil. Əsgərin turu şəhərin içində başlamalı və həmin tur yerindən tərpənməməli, hücum etməməlidir. Onda «Tut» düyməsi çıxır. Sülh olan dövlətin şəhərini tutmaq üçün əvvəl müharibə elan etməlisən.": "Войти во вражеский город мало. Ваш воин должен начать ход внутри города и в этот ход не двигаться и не атаковать. Тогда появится кнопка «Захватить». Чтобы захватить город державы, с которой у вас мир, сначала объявите войну.",
+    "DƏNİZ — liman və gəmilər": "МОРЕ — порты и корабли",
+    "Gəmi limanda hazırlanır, hər liman səviyyəsi 1 gəmi yeri verir. Quru əsgərini sahildə gəminin yanına apar və gəmiyə mindir. Sonra gəmini sahilə yaxınlaşdır və əsgəri quruya endir. Daha böyük gəmi üçün liman yüksəlməli və dəniz araşdırmaları öyrənilməlidir.": "Корабли строят в порту, каждый уровень порта даёт 1 место для корабля. Подведите сухопутного воина к берегу рядом с кораблём и посадите его на борт. Затем подплывите к берегу и высадите воина. Для больших кораблей нужен порт выше уровнем и морские исследования.",
+    "BAZAR — resurs dəyişmək": "РЫНОК — обмен ресурсов",
+    "Bazarda artıq resursunu lazım olanla dəyişə bilərsən: 3 ver, 1 al. Bazara toxun, nə verib nə alacağını seç. Şəhərlərini yolla paytaxta bağla: hər bağlı şəhər hər tur qızıl gətirir.": "На рынке лишний ресурс можно обменять на нужный: отдать 3, получить 1. Нажмите на рынок и выберите, что отдать и что получить. Соедините города со столицей дорогой: каждый соединённый город приносит золото каждый ход.",
+    "DİPLOMATİYA — başqa dövlətlərlə": "ДИПЛОМАТИЯ — отношения с другими державами",
+    "Diplomatiya ekranında tanıdığın dövlətləri və onlarla münasibətini görürsən. Sülh, ticarət və hədiyyə təklifi göndərmək üçün Elçilik araşdırması, ittifaq üçün Andlaşma araşdırması lazımdır. Təklif qarşı tərəf cavab verənə qədər gözləyir. Müharibə elan etmək həmişə mümkündür.": "На экране дипломатии видны знакомые державы и ваши отношения с ними. Чтобы предлагать мир, торговлю или подарки, нужно исследование Посольство, а для союза — Договор. Предложение ждёт, пока другая сторона ответит. Объявить войну можно всегда.",
+    "BASQIN — düşmən binasına zərbə": "НАБЕГ — удар по вражеским зданиям",
+    "Düşmən torpağında əsgərinlə binanı yandıra, dağıda və ya içindəki kəndlini vura bilərsən. Tarla, meyvə bağı, ovçu, odunçu daxması və bazar yanır, qalanları dağıdılır. Mancanaq binaya daha çox zərər vurur. Bina hər tur bir az özü bərpa olur.": "На вражеской земле ваш воин может сжечь или разрушить здание или ударить работающего там крестьянина. Поля, сады, охотничьи домики, лесопилки и рынки горят, остальное рушится. Катапульта наносит зданиям больше урона. Здание понемногу чинится само каждый ход.",
+    "QƏLƏBƏ — oyun necə bitir": "ПОБЕДА — как заканчивается игра",
+    "Qələbə şərtini oyunun əvvəlində seçirsən: xal həddinə ilk çatan və ya bütün rəqibləri məğlub edən qalib gəlir. Xal şəhər, bina, araşdırma, ordu və xəzinədən gəlir. Hər tur hamı əmrini verir, sonra əmrlər sıra ilə yerinə yetirilir. Sıra hər tur bir addım dəyişir: A-B-C, B-C-A, C-A-B.": "Условие победы выбирается в начале: побеждает тот, кто первым наберёт нужные очки, или тот, кто разобьёт всех соперников. Очки дают города, здания, исследования, армия и казна. Каждый ход все отдают приказы, затем они выполняются по очереди. Очередь каждый ход сдвигается на одного: A-B-C, B-C-A, C-A-B.",
     "Afərin! Təlimin əsas mərhələsini bitirdin. Bu Akademiya oyundakı iqtisadiyyat, tikinti, ordu, texnologiya, döyüş, diplomatiya və qələbə sistemlərini izah edir. İstənilən mövzunu yenidən oxumaq üçün Təlimi yenidən aç. Uğurlar!": "Отлично! Вы завершили основную часть обучения. Эта академия объясняет экономику, строительство, армию, технологии, бои, дипломатию и условия победы. Вновь откройте обучение, чтобы повторить любую тему. Удачи!",
-    "Odunçu tikmək üçün uyğun boş xana və ya kifayət qədər taxta yoxdur.": "Нет подходящей свободной клетки или недостаточно дерева для строительства лесопилки.",
-    "TƏCRÜBƏ 1/5 — Odunçu tik": "ПРАКТИКА 1/5 — Постройте лесопилку",
-    "Qızıl halqalı xanaya toxun və Odunçu binasını seç. Tikinti əmrini verdikdə bu dərs tamamlanacaq.": "Нажмите на клетку с золотым кольцом и выберите лесопилку. Урок завершится после отправки приказа на строительство.",
-    "İşləməyən odunçu və ya boş kəndli yoxdur.": "Нет неработающей лесопилки или свободного крестьянина.",
-    "TƏCRÜBƏ 2/5 — Kəndlini odunçuya göndər": "ПРАКТИКА 2/5 — Назначьте крестьянина на лесопилку",
-    "Odunçu binasını seç və Kəndli göndər düyməsinə bas.": "Выберите лесопилку и нажмите «Назначить крестьянина».",
-    "Təkmilləşdirilə bilən odunçu yoxdur.": "Нет лесопилки, которую можно улучшить.",
-    "TƏCRÜBƏ 3/5 — Odunçunu təkmilləşdir": "ПРАКТИКА 3/5 — Улучшите лесопилку",
-    "Odunçu binasını seç və Yüksəlt düyməsinə bas.": "Выберите лесопилку и нажмите «Улучшить».",
+    "Odunçu daxması tikmək üçün boş meşə xanası və ya taxta çatmır.": "Для лесопилки нет свободной лесной клетки или не хватает дерева.",
+    "TƏCRÜBƏ 1/5 — Odunçu daxması tik": "ПРАКТИКА 1/5 — Постройте лесопилку",
+    "Qızıl halqalı xanaya toxun və «Odunçu daxması» seç. Tikinti əmrini verəndə bu addım bitir.": "Нажмите на клетку в золотом кольце и выберите «Лесопилка». Шаг завершится, когда вы отдадите приказ строить.",
+    "Kəndlisi olmayan odunçu daxması və ya boş kəndli yoxdur.": "Нет лесопилки без крестьянина или нет свободного крестьянина.",
+    "TƏCRÜBƏ 2/5 — Kəndlini odunçu daxmasına göndər": "ПРАКТИКА 2/5 — Отправьте крестьянина на лесопилку",
+    "Odunçu daxmasına toxun və «Kəndli göndər» düyməsinə bas.": "Нажмите на лесопилку и затем «Отправить крестьянина».",
+    "Yüksəldilə bilən odunçu daxması yoxdur.": "Нет лесопилки, которую можно улучшить.",
+    "TƏCRÜBƏ 3/5 — Odunçu daxmasını yüksəlt": "ПРАКТИКА 3/5 — Улучшите лесопилку",
+    "Odunçu daxmasına toxun və «Yüksəlt» düyməsinə bas.": "Нажмите на лесопилку и затем «Улучшить».",
     "Paytaxtda qışla tikmək üçün uyğun xana və resurs yoxdur.": "В столице нет подходящей клетки или ресурсов для строительства казарм.",
     "TƏCRÜBƏ 4/5 — Qışla tik": "ПРАКТИКА 4/5 — Постройте казармы",
-    "Paytaxtın üzərindəki qızıl halqalı xanaya toxun və Qışla seç.": "Нажмите на клетку с золотым кольцом в столице и выберите казармы.",
-    "Hazırda hazırlana bilən əsgər yoxdur. Qışla və uyğun resurs/texnologiya tələb oluna bilər.": "Сейчас нельзя обучить ни одного отряда. Возможно, нужны казармы, ресурсы или соответствующая технология.",
+    "Paytaxtın yanındakı qızıl halqalı xanaya toxun və «Qışla» seç.": "Нажмите на клетку в золотом кольце рядом со столицей и выберите «Казарма».",
+    "İndi hazırlana bilən əsgər yoxdur. Qışla, resurs və ya lazım olan araşdırma çatmır.": "Сейчас нельзя подготовить ни одного воина: не хватает казармы, ресурсов или нужного исследования.",
     "TƏCRÜBƏ 5/5 — Əsgər hazırla": "ПРАКТИКА 5/5 — Обучите отряд",
-    "Paytaxtı seç və açıq olan qoşun növlərindən birini hazırla.": "Выберите столицу и обучите один из доступных типов войск.",
+    "Paytaxta toxun və açıq olan əsgərlərdən birini hazırla.": "Нажмите на столицу и подготовьте одного из доступных воинов.",
     "Xaqan göstəriciləri": "Показатели кагана",
     "Qələbə faizi · bitmiş online oyunlara əsasən": "Процент побед · по завершённым онлайн-играм",
     "Premium oyunçu": "Премиум-игрок",
@@ -985,36 +992,34 @@
     "{n} / 3 açılıb": "{n} / 3 открыто",
     "Qələbə qazan": "Одержи победу",
     "Hələ hökmdar almamısan": "Вы ещё не приобрели правителя",
-    "Onlayn": "В сети",
     "{n} oyunçu gözləyir": "Ожидают игроков: {n}",
     "İndi açıq oyun yoxdur — öz oyununu yarat və dostlarını dəvət et.": "Сейчас нет открытых игр — создайте свою и пригласите друзей.",
     "və daha {n} oyun…": "и ещё игр: {n}…",
-    "Dostunun göndərdiyi 6 rəqəmli kodu daxil et.": "Введите 6-значный код, который отправил вам друг.",
+    "Dostunun göndərdiyi 6 rəqəmli otaq kodunu yaz.": "Введите 6-значный код комнаты, который прислал друг.",
     "Bu bölmədə hələ oyun yoxdur.": "В этом разделе пока нет игр.",
     "Adsız oyun": "Игра без названия",
     "Yeni onlayn oyun": "Новая онлайн-игра",
-    "Xəritəni və oyun qaydalarını seç. Növbəti addımda dövlətini və hökmdarını təyin edəcəksən.": "Выберите карту и правила игры. На следующем шаге вы выберете державу и правителя.",
+    "Xəritəni və oyun qaydalarını seç. Növbəti addımda dövlətini və hökmdarını seçəcəksən.": "Выберите карту и правила. На следующем шаге вы выберете державу и правителя.",
     "Açıq oyun sayı: {n}": "Открытых игр: {n}",
-    "Dövlət axtar…": "Поиск держав…",
-    "Axtarışa uyğun dövlət tapılmadı.": "По вашему запросу держав не найдено.",
-    "Daha {n} krallıq mağazadadır": "Ещё королевств в магазине: {n}",
-    "Əlavə krallar üçün mağazaya keç": "Больше королей в магазине",
-    "Bütün krallıqlar artıq səndədir.": "У тебя уже есть все королевства.",
+    "Dövlət axtar…": "Поиск державы…",
+    "Axtarışa uyğun dövlət tapılmadı.": "Нет держав по такому запросу.",
+    "Mağazada daha {n} dövlət var": "В магазине ещё держав: {n}",
+    "Başqa hökmdarlar üçün mağazaya keç": "Другие правители — в магазине",
+    "Bütün dövlətlər artıq səndədir.": "У вас уже есть все державы.",
     "Seçilmiş hökmdar": "Выбранный правитель",
-    "Səviyyə {n}": "Уровень {n}",
     "Amerika": "Америка",
     "Oyundan çıx": "Выйти из игры",
     "Tam ekran (F11)": "Полный экран (F11)",
     "Pəncərə rejimi (Esc)": "Оконный режим (Esc)",
     "Xan almaq üçün əvvəlcə hesaba daxil ol": "Войдите в аккаунт, чтобы купить хана",
     "Hökmdar almaq üçün əvvəlcə hesab aç. Hesabın varsa, «Daxil ol»-a keç.": "Чтобы купить правителя, сначала создайте аккаунт. Если он уже есть, перейдите во «Вход».",
-    "Dövlət üstünlükləri": "Преимущества цивилизации",
-    "Krallıq paketi · 25% endirim": "Пакет королевства · скидка 25%",
+    "Dövlət üstünlükləri": "Сильные стороны державы",
+    "Hökmdar paketi · 25% endirim": "Набор правителей · скидка 25%",
     "25% endirim tətbiq olunub": "Применена скидка 25%",
-    "Otaq kodunu daxil et…": "Введи код комнаты…",
+    "Otaq kodunu daxil et…": "Введите код комнаты…",
     "Hal-hazırda açıq oyun yoxdur.": "Сейчас открытых игр нет.",
     "Tamamlandı": "Завершена",
-    "Sənin növbən": "Твой ход",
+    "Sənin növbən": "Ваш ход",
     "Standart": "Стандарт",
     "Şifrəni dəyiş": "Сменить пароль",
     "Hamısı": "Все",
@@ -1027,7 +1032,7 @@
     "Otağa daxil ol": "Войти в комнату",
     "Nəticələr": "Итоги",
     "{n} fərqli əsgər": "{n} разных воинов",
-    "+ 9 əsas əsgər: piyada, nizəçi, oxçu, atlı, atlı oxçu, mühasirə, 3 gəmi": "+ 9 обычных воинов: пехота, копейщик, лучник, всадник, конный лучник, осада, 3 корабля",
+    "+ 9 adi əsgər: piyada, nizəçi, oxçu, atlı, atlı oxçu, mancanaq və 3 gəmi": "+ 9 обычных отрядов: пехотинец, копейщик, лучник, всадник, конный лучник, катапульта и 3 корабля",
     "Açıq çöldəki düşmənə +1 hücum": "+1 атака по врагу в открытом поле",
     "Meşədəki düşmənə +1 hücum": "+1 атака по врагу в лесу",
     "Şəhərdəki düşmənə +1 hücum": "+1 атака по врагу в городе",
@@ -1051,8 +1056,8 @@
     "İttifaqsız mod: təklif göndərmək olmur, yalnız müharibə.": "Режим «Без союзов»: предложений нет, только война.",
     "Diqqət: tur sonunda əvvəl hərəkət, sonra hücum olur. Bu xanadakı düşmən o vaxt hələ yerində olacaq.": "Внимание: в конце хода сначала все передвигаются, а потом атакуют. Враг на этой клетке тогда ещё будет на месте.",
     "Hər tur sıra bir addım dəyişir: birinci olan axıra keçir. Hərəkət, hücum və zəbt bu sıra ilə baş verir.": "Каждый ход порядок сдвигается на шаг: первый становится последним. Движение, атаки и захваты идут в этом порядке.",
-    "Hərəkət, hücum və zəbt bu sıra ilə baş verir. Hücum əsgərə yox, xanaya edilir: sıran çatanda orada hansı düşmən varsa, o vurulur.": "Движение, атаки и захваты идут в этом порядке. Атакуют клетку, а не воина: удар получит тот враг, кто стоит там, когда придёт твоя очередь.",
-    "Hücum xanaya edilir: sıran çatanda orada hansı düşmən varsa, o vurulur.": "Атакуется клетка: удар получит тот враг, кто стоит там, когда придёт твоя очередь.",
+    "Hərəkət, hücum və zəbt bu sıra ilə baş verir. Hücum əsgərə yox, xanaya edilir: sıran çatanda orada hansı düşmən varsa, o vurulur.": "Движение, атаки и захваты идут в этом порядке. Атакуют клетку, а не воина: удар получит тот враг, кто стоит там, когда придёт ваша очередь.",
+    "Hücum xanaya edilir: sıran çatanda orada hansı düşmən varsa, o vurulur.": "Атакуют клетку: удар получит тот враг, кто стоит там, когда придёт ваша очередь.",
     "Tur {n} · birinci başlayır": "Ход {n} · начинает",
     "Tur {n} · birinci: {p}": "Ход {n} · первый: {p}",
     "{p}: zərbə boş xanaya düşdü": "{p}: удар пришёлся в пустую клетку",
@@ -1060,7 +1065,7 @@
     "1 əmr icra olunmadı: {why}": "1 приказ не выполнен: {why}",
     "Yol bağlı idi: əsgər mümkün qədər yaxına getdi": "Путь был перекрыт: воин подошёл как можно ближе",
     "Hədəfə çatmadı: əsgər ona doğru getdi": "Цель не достигнута: воин двинулся к ней",
-    "{n} əmr icra olunmadı. Əsgərə toxun, səbəbini görərsən.": "{n} приказов не выполнено. Нажми на воина, чтобы узнать причину.",
+    "{n} əmr icra olunmadı. Əsgərə toxun, səbəbini görərsən.": "{n} приказов не выполнено. Нажмите на воина, чтобы узнать причину.",
     "Xana başqa vahid tərəfindən tutulub": "Клетка занята другим отрядом",
     "Müttəfiq vahidlər eyni xanaya hərəkət edə bilməz": "Союзные отряды не могут идти на одну клетку",
     "Bu xanaya hərəkət etmək mümkün deyil": "На эту клетку пройти нельзя",
@@ -1070,7 +1075,7 @@
     "Oyun bələdçisi": "Справочник",
     "Rəhbərli ilk oyun": "Первая игра с подсказками",
     "Oyunu addım-addım öyrən": "Освой игру шаг за шагом",
-    "Kiçik xəritədə bir rəqibə qarşı oynayırsan. Hər addımda nə etməli olduğun yazılır; onu edəndə təlim özü davam edir.": "Ты играешь против одного соперника на маленькой карте. На каждом шаге написано, что делать; сделай это, и обучение само пойдёт дальше.",
+    "Kiçik xəritədə bir rəqibə qarşı oynayırsan. Hər addımda nə etməli olduğun yazılır; onu edəndə təlim özü davam edir.": "Вы играете против одного соперника на маленькой карте. На каждом шаге написано, что делать; сделайте это, и обучение пойдёт дальше само.",
     "{n} addım · istənilən an dayandıra bilərsən": "{n} шагов · можно остановиться в любой момент",
     "Əvvəlki": "Назад",
     "Növbəti": "Далее",
@@ -1079,7 +1084,7 @@
     "Avropa": "Европа",
     "Afrika": "Африка",
     "Türk xalqları": "Тюркские народы",
-    "Online oynamaq, dostlarla oyun qurmaq və alışlarını hər cihazda saxlamaq üçün hesabına daxil ol.": "Войдите, чтобы играть онлайн, создавать игры с друзьями и сохранять покупки на всех устройствах.",
+    "Onlayn oynamaq, dostlarla oyun qurmaq və alışlarını hər cihazda saxlamaq üçün hesabına daxil ol.": "Войдите, чтобы играть онлайн, создавать игры с друзьями и сохранять покупки на всех устройствах.",
     "Hesab pulsuzdur. E-poçtuna 6 rəqəmli təsdiq kodu göndəririk.": "Аккаунт бесплатный. Мы отправим 6-значный код подтверждения на вашу почту.",
     "E-poçtuna göndərdiyimiz 6 rəqəmli kodu yaz.": "Введите 6-значный код, который мы отправили на вашу почту.",
     "Hesabının e-poçtunu yaz, şifrəni yeniləmək üçün kod göndərək.": "Введите почту аккаунта, и мы отправим код для смены пароля.",
@@ -1138,7 +1143,7 @@
     "Qiymət": "Цена",
     "Mühafizəçi şəhərin öz torpağında çıxır: əvvəlcə oradakı əsgəri çək": "Стражник появляется на клетке города: сначала уведите оттуда воина",
     "İndi": "Сейчас",
-    "Boş kəndlilər: binaya göndər": "Свободные крестьяне: отправь их в здание",
+    "Boş kəndlilər: binaya göndər": "Свободные крестьяне: отправьте их в здание",
     "Əsas ordu": "Основная армия",
     "Bina": "Здание",
     "Boş işçi": "Свободные рабочие",
@@ -1149,7 +1154,7 @@
     "Torpaq": "Земля",
     "Qoşun": "Войско",
     "Ağır ordu, +1 əsgər yeri": "Тяжёлая армия, +1 место для солдата",
-    "Komandan": "Командир",
+    "Sərkərdə": "Командир",
     "Nailiyyət açıldı": "Достижение получено",
     "+{n} nailiyyət daha": "Ещё достижений: {n}",
     "Nailiyyətlər hesabında saxlanılır: hər cihazda eyni. Görmək üçün hesabına daxil ol.": "Достижения хранятся в аккаунте и одинаковы на всех устройствах. Войдите, чтобы их увидеть.",
@@ -1182,7 +1187,7 @@
     "Fit oxu: hərəkət −1": "Свистящая стрела: ход −1",
     "bu tur yerindən tərpənə bilmir": "в этот ход не может сдвинуться",
     "Çıxara biləcəyin əsgərlər": "Кого можно нанять",
-    "Öz işlək e-poçtunu yaz: təsdiq kodu ora gələcək. Uydurma ünvanla qeydiyyat bitmir, şifrəni də bərpa edə bilməzsən.": "Укажи свою рабочую почту: туда придёт код подтверждения. С выдуманным адресом регистрацию не завершить, и пароль потом не восстановить.",
+    "Öz işlək e-poçtunu yaz: təsdiq kodu ora gələcək. Uydurma ünvanla qeydiyyat bitmir, şifrəni də bərpa edə bilməzsən.": "Укажите свою настоящую почту: туда придёт код подтверждения. С выдуманным адресом регистрацию не завершить, и пароль потом не восстановить.",
     "Bəli, {email} yaz": "Да, указать {email}",
     "Kod gəlmir? E-poçtu düzəlt": "Код не пришёл? Исправь почту",
     "Adı dəyiş": "Изменить имя",
@@ -1191,15 +1196,15 @@
     "Yeni istifadəçi adı": "Новое имя пользователя",
     "Yeni ünvana 6 rəqəmli kod göndərəcəyik. Kodu yazana qədər köhnə e-poçt qalır.": "Мы отправим 6-значный код на новый адрес. Пока код не введён, остаётся старая почта.",
     "İndiki şifrə": "Текущий пароль",
-    "E-poçtu və şifrəni yaz": "Введи почту и пароль",
-    "E-poçtda səhv var. Bunu nəzərdə tutursan: {email}?": "В почте опечатка. Ты имел в виду {email}?",
-    "Müvəqqəti (birdəfəlik) e-poçt qəbul olunmur. Öz Gmail ünvanını yaz.": "Временная (одноразовая) почта не принимается. Укажи свой адрес Gmail.",
+    "E-poçtu və şifrəni yaz": "Введите почту и пароль",
+    "E-poçtda səhv var. Bunu nəzərdə tutursan: {email}?": "В адресе опечатка. Вы имели в виду {email}?",
+    "Müvəqqəti (birdəfəlik) e-poçt qəbul olunmur. Öz Gmail ünvanını yaz.": "Временная (одноразовая) почта не принимается. Укажите свой адрес Gmail.",
     "Belə Gmail ünvanı ola bilməz: Gmail adı 6–30 simvoldur, yalnız latın hərfi, rəqəm və nöqtə.": "Такого адреса Gmail не бывает: имя в Gmail — 6–30 символов, только латинские буквы, цифры и точки.",
-    "{domain} ünvanı məktub qəbul etmir. E-poçtu yoxla.": "{domain} не принимает почту. Проверь адрес.",
-    "Bu cihazdan çox kod istənilib. 1 saat sonra yenidən cəhd et.": "С этого устройства запрошено слишком много кодов. Попробуй через час.",
-    "Bu, onsuz da sənin e-poçtundur": "Это и так твоя почта",
+    "{domain} ünvanı məktub qəbul etmir. E-poçtu yoxla.": "{domain} не принимает почту. Проверьте адрес.",
+    "Bu cihazdan çox kod istənilib. 1 saat sonra yenidən cəhd et.": "С этого устройства запрошено слишком много кодов. Попробуйте через час.",
+    "Bu, onsuz da sənin e-poçtundur": "Это и так ваша почта",
     "Bu e-poçtla artıq hesab var": "Аккаунт с этой почтой уже есть",
-    "E-poçt dəyişməyi yenidən başla": "Начни смену почты заново",
+    "E-poçt dəyişməyi yenidən başla": "Начните смену почты заново",
     "Hamısına bax": "Смотреть всё",
     "Hökmdarın özəlliyi": "Особенность правителя",
     "Əsgərlər ({n})": "Воины ({n})",
@@ -1208,10 +1213,10 @@
     "Bu hökmdarın {n} fərqli sərkərdəsi var.": "У этого правителя {n} разных полководцев.",
     "Təslim ol": "Сдаться",
     "Təslim olursan?": "Сдаться?",
-    "Xalqını kompüter idarə edəcək və onu geri ala bilməyəcəksən. Hamı təslim olsa, sonda qalan oyunçu qalib olur.": "Вашим народом будет управлять компьютер, вернуть управление нельзя. Если сдадутся все остальные, победит последний оставшийся игрок.",
+    "Dövlətini kompüter idarə edəcək və onu geri ala bilməyəcəksən. Hamı təslim olsa, sonda qalan oyunçu qalib olur.": "Вашей державой будет управлять компьютер, вернуть управление нельзя. Если сдадутся все остальные, победит последний оставшийся игрок.",
     "Bəli, təslim ol": "Да, сдаться",
-    "Təslim oldun. Xalqını kompüter idarə edir.": "Вы сдались. Вашим народом управляет компьютер.",
-    "{name} təslim oldu — xalqını kompüter idarə edir": "{name} сдался — его народом управляет компьютер",
+    "Təslim oldun. Dövlətini kompüter idarə edir.": "Вы сдались. Вашей державой управляет компьютер.",
+    "{name} təslim oldu — dövlətini kompüter idarə edir": "{name} сдался — его державой управляет компьютер",
     "təslim olub": "сдался",
     "Təslim olmusan — idarəni geri almaq olmaz": "Вы сдались — вернуть управление нельзя",
     "Körpünü yandır": "Сжечь мост",
@@ -1228,7 +1233,7 @@
     "Oyun başlamasa, {m} dəqiqə sonra bağlanacaq": "Если игру не начать, она закроется через {m} мин.",
     "Oyunçular gözlənilir · {m} dəq sonra bağlanır": "Ждём игроков · закроется через {m} мин.",
     "Meşəni qır": "Вырубить лес",
-    "Meşə qırılacaq, yer tarlaya çevriləcək.": "Лес будет вырублен, а земля станет полем.",
+    "Meşə qırılacaq, yer açıq çölə çevriləcək.": "Лес будет вырублен, клетка станет открытой равниной.",
     "Heyvanlar da gedəcək.": "Звери тоже уйдут.",
     "Bəli, qır": "Да, вырубить",
     "{p}: meşə qırıldı": "{p}: лес вырублен",
@@ -1239,12 +1244,16 @@
     "Məxfilik qaydaları yenilənib. Onlayn oynamağa davam etmək üçün oxu və qəbul et.": "Правила конфиденциальности обновлены. Прочитай и прими их, чтобы продолжать играть онлайн.",
     "Hesabdan çıx": "Выйти из аккаунта",
     "Oxudum, qəbul edirəm": "Прочитал(а), принимаю",
-    "Davam etmək üçün qaydaları qəbul edin": "Чтобы продолжить, примите правила",
+    "Davam etmək üçün qaydaları qəbul et": "Чтобы продолжить, примите правила",
     "Qaydaları oxudum və qəbul edirəm": "Я прочитал(а) и принимаю Правила",
     "[url]Qaydaları[/url] oxudum və qəbul edirəm": "Я прочитал(а) и принимаю [url]Правила[/url]",
     "Məxfilik siyasəti": "Политика конфиденциальности",
     "Qaydaları oxu": "Прочитать правила",
-    "Davam etmək üçün qaydaları qəbul edin. Oyunun köhnə versiyasındasansa, oyunu yenilə.": "Чтобы продолжить, примите правила. Если у тебя старая версия игры, обнови её."
+    "Davam etmək üçün qaydaları qəbul edin. Oyunun köhnə versiyasındasansa, oyunu yenilə.": "Чтобы продолжить, примите правила. Если у вас старая версия игры, обновите её.",
+    "Davam etmək üçün qaydaları qəbul et. Oyunun köhnə versiyasındasansa, oyunu yenilə.": "Чтобы продолжить, примите правила. Если у вас старая версия игры, обновите её.",
+    "Başqa oyunçularla internetlə oynayırsan, turları server hesablayır. Əvvəl xəritəni və qaydaları seç, növbəti addımda dövlətini və hökmdarını seçəcəksən.": "Вы играете с другими людьми через интернет, ходы считает сервер. Сначала выберите карту и правила, на следующем шаге — державу и правителя.",
+    "Tək oynayırsan: bütün rəqiblərini kompüter idarə edir. İnternet lazım deyil.": "Вы играете один: всеми соперниками управляет компьютер. Интернет не нужен.",
+    "2–8 nəfər bir cihazda növbə ilə oynayır: hər kəs öz növbəsində əmrlərini verir və cihazı növbəti oyunçuya ötürür. İstəsəniz, kompüter rəqiblər də əlavə edə bilərsiniz. İnternet lazım deyil.": "2–8 человек играют по очереди на одном устройстве: каждый в свой черёд отдаёт приказы и передаёт устройство следующему. Можно добавить и компьютерных соперников. Интернет не нужен."
   },
   "data": {
     "civs": {
@@ -1276,7 +1285,7 @@
         "Речной корабль",
         "Выносливые всадники (здоровье 11)",
         "Сильные лучники (атака 3)",
-        "Десятичная система: соседние отряды сильнее",
+        "Десятичная система: воин, рядом с которым 2 ваших воина, получает +1 к атаке и +1 к защите",
         "Слабый флот",
         "Эпоха Тумана",
         "Тумань",
@@ -1716,7 +1725,7 @@
         "Ванская лодка",
         "Туркменский набег: всадники и конные лучники сразу",
         "Стойкие всадники (здоровье 11)",
-        "Горные крепости: города +1 защита",
+        "Горные крепости: защита городов выше ещё на полшага",
         "Слабый флот",
         "Двор учёных",
         "Султан Якуб",
@@ -1914,7 +1923,7 @@
         "Атабек",
         "Кызыл-Арслан",
         "Каспийский корабль",
-        "Горные крепости: города +1 защита",
+        "Горные крепости: защита городов выше ещё на полшага",
         "Шёлковый путь: города на дорогах +2 золота",
         "Крепкие копейщики (здоровье 12)",
         "Обычные всадники",
@@ -1975,7 +1984,7 @@
         "Витовт",
         "Неманская ладья",
         "Быстрые лёгкие всадники (ход 3)",
-        "Городища: стены и города +1 защита",
+        "Городища: защита городов выше ещё на полшага",
         "Стойкие воины (здоровье 11)",
         "Слабый флот",
         "Король Литвы",
@@ -1996,7 +2005,7 @@
         "Дунайский корабль",
         "Мадьярские набеги: всадники и конные лучники сразу",
         "Быстрые конные лучники (ход 3)",
-        "Горные крепости: города +1 защита",
+        "Горные крепости: защита городов выше ещё на полшага",
         "Слабый флот",
         "Иштван I",
         "Иштван I",
@@ -2096,7 +2105,7 @@
         "Тигрская лодка",
         "Осадные инженеры: катапульты +2 атака",
         "Сильная пехота (атака 3)",
-        "Постоянное войско: отряды рядом сильнее",
+        "Постоянное войско: воин, рядом с которым 2 ваших воина, получает +1 к атаке и +1 к защите",
         "Слабый флот",
         "Саргон II",
         "Саргон II",
@@ -2134,7 +2143,7 @@
         "Император",
         "Мария Терезия",
         "Дунайский корабль",
-        "Крепость Вена: города +1 защита",
+        "Крепость Вена: защита городов выше ещё на полшага",
         "Гренадеры",
         "Крепкие пушки (здоровье 10)",
         "Слабый флот",
@@ -2214,7 +2223,7 @@
         "Мепе",
         "Царица Тамара",
         "Рионская лодка",
-        "Горные крепости: города +1 защита",
+        "Горные крепости: защита городов выше ещё на полшага",
         "Золотая броня: всадники +2 здоровья",
         "Крепкая пехота (защита 3)",
         "Слабый флот",
@@ -2235,7 +2244,7 @@
         "Чака",
         "Каноэ",
         "Импи: быстрая пехота (атака 3, ход 2)",
-        "Рога буйвола: отряды рядом сильнее",
+        "Рога буйвола: воин, рядом с которым 2 ваших воина, получает +1 к атаке и +1 к защите",
         "Сильные копейщики (атака 2)",
         "Почти нет всадников и флота",
         "Дингаан",
@@ -2275,7 +2284,7 @@
         "Пачакутек",
         "Тростниковая лодка",
         "Капак-Ньян: дороги и +1 золото городам на дорогах",
-        "Андские крепости: города +1 защита",
+        "Андские крепости: защита городов выше ещё на полшага",
         "Горные гонцы: лучники ход 2",
         "Почти нет всадников и флота",
         "Уайна Капак",
@@ -2296,7 +2305,7 @@
         "Каноэ",
         "Воины-орлы: пехота атака 3",
         "Цветочные войны: +4 золота с деревень",
-        "Отряды рядом сильнее",
+        "Воин, рядом с которым 2 ваших воина, получает +1 к атаке и +1 к защите",
         "Почти нет всадников и флота",
         "Ицкоатль",
         "Ицкоатль",
@@ -2372,439 +2381,439 @@
     "techs": {
       "farming": [
         "Земледелие",
-        "Можно строить поля (2 еды)"
+        "Можно строить поля. С крестьянином поле даёт 2 еды за ход (первый урожай через 2 хода)."
       ],
       "irrigation": [
         "Орошение",
-        "Поле 2-го уровня (3 еды), сад 3-го уровня (3 еды)"
+        "Поле можно улучшить до 2-го уровня: 3 еды за ход. Сад можно улучшить до 3-го уровня: 3 еды за ход."
       ],
       "plough": [
         "Железный плуг",
-        "Поле 3-го уровня (5 еды)"
+        "Поле можно улучшить до 3-го уровня: 5 еды за ход."
       ],
       "granary": [
         "Амбар",
-        "Поле растит город вдвое быстрее; улучшение полей на 1 дерево дороже"
+        "Каждое новое поле даёт городу двойной рост. Улучшение поля стоит на 1 дерево больше."
       ],
       "orchard": [
         "Садоводство",
-        "Сад 2-го уровня (2 еды)"
+        "Сад можно улучшить до 2-го уровня: 2 еды за ход."
       ],
       "market": [
         "Рынок",
-        "Рынок: обмен 3→1 и золото караванов между рынками, связанными дорогой; каждый город с рынком +1 золото"
+        "Можно строить рынок. Город с рынком даёт +1 золото за ход. На рынке можно обменять 3 единицы одного ресурса на 1 другого. Рынки, связанные дорогой, приносят доп. золото от караванов."
       ],
       "embassy": [
         "Посольство",
-        "Можно предлагать торговлю и мир"
+        "Можно отправлять другим державам предложения мира и торговли."
       ],
       "covenant": [
         "Договор",
-        "Можно предлагать союз"
+        "Можно предлагать другим державам союз."
       ],
       "trade": [
         "Торговый путь",
-        "Город, связанный дорогой со столицей, +1 золото"
+        "Каждый город, связанный дорогой со столицей, даёт ещё +1 золото за ход."
       ],
       "caravan": [
         "Караван-сарай",
-        "Город, связанный дорогой со столицей, ещё +1 золото"
+        "Каждый город, связанный дорогой со столицей, даёт ещё +1 золото за ход."
       ],
       "horsemanship": [
         "Верховая езда",
-        "Можно готовить всадников"
+        "Можно готовить всадников."
       ],
       "roads": [
         "Дороги",
-        "По дорогам ход вдвое быстрее"
+        "Можно строить дороги. По дороге войска идут вдвое быстрее и проходят лес и горы без остановки."
       ],
       "bridge": [
         "Мост",
-        "Мост через одну клетку мелководья (с обеих сторон суша): сухопутные войска проходят"
+        "Можно построить мост через одну клетку мелководья (с сушей по обе стороны). Сухопутные войска проходят по мосту."
       ],
       "courier": [
         "Гонцы",
-        "Войска и города видят на 1 клетку дальше"
+        "Конные вестники: ваши войска и города видят на 1 клетку дальше."
       ],
       "mounted": [
         "Конная стрельба",
-        "Конный лучник"
+        "Можно готовить конных лучников."
       ],
       "stirrup": [
         "Стремя",
-        "Конница +1 к атаке в открытом поле, открывает улана (×1.5 в поле после движения)"
+        "Всадники получают +1 к атаке против врага на открытой равнине. Открывается улан: после движения бьёт на равнине в 1,5 раза сильнее."
       ],
       "barding": [
         "Конская броня",
-        "Все всадники +3 здоровья"
+        "Все всадники получают +3 к здоровью (кроме боевых слонов)."
       ],
       "nomad": [
         "Кочевая жизнь",
-        "Сухопутные войска со своей земли +1 ход"
+        "Сухопутные войска, выходящие со своей земли, проходят на 1 клетку больше."
       ],
       "camp": [
         "Военный лагерь",
-        "Воины дешевле на 1 еду"
+        "Каждый воин, требующий еды, стоит на 1 еду меньше."
       ],
       "forestry": [
         "Лесное дело",
-        "Можно строить лесопилку (2 дерева)"
+        "Можно строить лесопилку: 2 дерева за ход с крестьянином."
       ],
       "saw": [
         "Пила",
-        "Лесопилка 2-го уровня (3 дерева)"
+        "Лесопилку можно улучшить до 2-го уровня: 3 дерева за ход."
       ],
       "workshop": [
         "Мастерская",
-        "Лесопилка 3-го уровня (4 дерева)"
+        "Лесопилку можно улучшить до 3-го уровня: 4 дерева за ход."
       ],
       "traps": [
         "Капканы",
-        "Охотничий домик 2-го уровня (3 еды)"
+        "Охотничий домик можно улучшить до 2-го уровня: 3 еды за ход."
       ],
       "hounds": [
         "Охотничьи собаки",
-        "Охотничий домик 3-го уровня (4 еды)"
+        "Охотничий домик можно улучшить до 3-го уровня: 4 еды за ход."
       ],
       "archery": [
         "Стрельба из лука",
-        "Можно готовить лучников"
+        "Можно готовить лучников."
       ],
       "siege": [
         "Осада",
-        "Катапульта (двойной урон городам)"
+        "Можно готовить катапульты. При атаке города катапульта вдвое ослабляет его защиту."
       ],
       "gunpowder": [
         "Порох",
-        "Пушки +2 атака"
+        "Катапульты и пушки получают +2 к атаке."
       ],
       "artillery": [
         "Артиллерия",
-        "Пушки наносят городам тройной урон"
+        "Катапульты и пушки ослабляют защиту города в 3 раза (вместо 2)."
       ],
       "mountaineering": [
         "Альпинизм",
-        "Все сухопутные войска могут подниматься в горы: пехота, лучники, конница, слоны, катапульты, король и полководцы"
+        "Все сухопутные войска могут подниматься в горы: пехота, лучники, всадники, слоны, катапульты, правитель и полководцы. В горах защита ×1,5, обзор 2 клетки."
       ],
       "mountainWealth": [
         "Богатство гор",
-        "Каждая работающая каменоломня +1 камень, каждый работающий рудник +1 золото"
+        "Каждая работающая каменоломня даёт ещё +1 камень, каждый работающий рудник — ещё +1 золото."
       ],
       "mining": [
         "Горное дело",
-        "Каменоломня (2 камня) и золотой рудник (3 золота)"
+        "Можно строить каменоломни (2 камня за ход) и золотые рудники (3 золота за ход)."
       ],
       "masonry": [
         "Каменная кладка",
-        "Каменоломня 2-го уровня (3 камня)"
+        "Каменоломню можно улучшить до 2-го уровня: 3 камня за ход."
       ],
       "ironTools": [
         "Железные инструменты",
-        "Каменоломня 3-го уровня (4 камня)"
+        "Каменоломню можно улучшить до 3-го уровня: 4 камня за ход."
       ],
       "architecture": [
         "Архитектура",
-        "Постройки и улучшения на 1 дерево дешевле"
+        "Каждая постройка и улучшение стоят на 1 дерево меньше."
       ],
       "deepShaft": [
         "Глубокая шахта",
-        "Золотой рудник 2-го уровня (4 золота)"
+        "Золотой рудник можно улучшить до 2-го уровня: 4 золота за ход."
       ],
       "mint": [
         "Монетный двор",
-        "Золотой рудник 3-го уровня (6 золота)"
+        "Золотой рудник можно улучшить до 3-го уровня: 6 золота за ход."
       ],
       "smithing": [
         "Кузнечное дело",
-        "Копейщик (×2 против конницы; против слонов ×1,5 в одиночку, ×2 рядом с другим копейщиком)"
+        "Можно готовить копейщиков. Копейщик наносит всадникам двойной урон, слонам — 1,5× (двойной, если рядом другой копейщик)."
       ],
       "armor": [
         "Доспехи",
-        "Все сухопутные отряды +1 к защите; пехота и конница на 1 камень дороже"
+        "Все сухопутные войска получают +1 к защите. Пехота и всадники стоят на 1 камень больше."
       ],
       "steel": [
         "Сталь",
-        "Пехота +1 к атаке, +2 при атаке города"
+        "Пехота получает +1 к атаке, а при штурме города всего +2."
       ],
       "walls": [
         "Стены",
-        "Городская стена (тройная защита)"
+        "Можно строить городские стены. Защита в городе со стенами ×3 (без стен ×1,5)."
       ],
       "castle": [
         "Замок",
-        "Защита города со стенами ещё +1"
+        "Город со стенами защищается ещё лучше: ×4 вместо ×3."
       ],
       "fishing": [
         "Рыболовство",
-        "Рыболовство, порт (причал, 1 место для корабля) и лодка (везёт 1 воина)"
+        "Открывает рыбацкую хижину (2 еды за ход), пристань (место для 1 корабля) и малую лодку (везёт 1 воина)."
       ],
       "nets": [
         "Сети",
-        "Рыбный промысел 2-го уровня (3 еды)"
+        "Рыбацкую хижину можно улучшить до 2-го уровня: 3 еды за ход."
       ],
       "seaFishing": [
         "Морской промысел",
-        "Рыбный промысел 3-го уровня (4 еды)"
+        "Рыбацкую хижину можно улучшить до 3-го уровня: 4 еды за ход."
       ],
       "sailing": [
         "Мореплавание",
-        "Боевой корабль (везёт 2 воинов), порт 2-го уровня (Гавань: 2 места, корабли лечатся +2)"
+        "Открывает военный корабль (везёт 2 воинов). Пристань можно улучшить до гавани: место для 2 кораблей, отдыхающие там корабли лечатся на 2 больше."
       ],
       "navigation": [
         "Навигация",
-        "Большой корабль (везёт 3 воинов), порт 3-го уровня (Верфь: 3 места, город +1 золото), корабли +1 ход"
+        "Открывает большой корабль (везёт 3 воинов). Гавань можно улучшить до верфи: место для 3 кораблей и +1 золото за ход городу. Все корабли получают +1 к ходу."
       ],
       "cannonShips": [
         "Пушечные корабли",
-        "Корабли +1 атака"
+        "Все корабли получают +1 к атаке."
       ],
       "harbourTrade": [
         "Портовая торговля",
-        "Каждый город с портом получает столько золота, каков уровень порта (1 / 2 / 3)"
+        "Каждый город с портом даёт за ход столько золота, каков уровень порта: пристань 1, гавань 2, верфь 3."
       ],
       "tore": [
         "Тёре",
-        "Столица +1 золото"
+        "Тёре — законы древних тюркских государств. Столица даёт +1 золото за ход."
       ],
       "writing": [
         "Письменность",
-        "Исследования на 10% дешевле"
+        "Все исследования дешевле на 10%."
       ],
       "madrasa": [
         "Медресе",
-        "Исследования ещё на 15% дешевле (всего 25%)"
+        "Исследования дешевле ещё на 15% (вместе с письменностью — на 25%)."
       ],
       "observatory": [
         "Обсерватория",
-        "+1 золото за ход за каждые 5 исследований (не больше +4)"
+        "+1 золото за ход за каждые 5 изученных исследований (не больше +4)."
       ],
       "spies": [
         "Шпионы",
-        "Видны столицы соперников (и 1 клетка вокруг)"
+        "Вы видите вражеские столицы и 1 клетку вокруг них."
       ],
       "informers": [
         "Осведомители",
-        "Видны все города соперников (и 1 клетка вокруг)"
+        "Вы видите все вражеские города и 1 клетку вокруг них."
       ],
       "greatMap": [
         "Великая карта",
-        "Видна вся земля соперников (рельеф, постройки, дороги), но не их отряды. Нужны и Гонцы"
+        "Вы видите всю землю врага: рельеф, постройки, дороги, но не его войска. Сначала нужны «Гонцы»."
       ],
       "spyNetwork": [
         "Шпионская сеть",
-        "Отряды соперников на их земле видны в начале каждого хода"
+        "В начале каждого хода вы видите вражеские войска на их собственной земле."
       ],
       "kurultai": [
         "Курултай",
-        "Восстание после смерти царя на 1 ход короче"
+        "Большой совет, избиравший ханов. После гибели правителя восстание длится на 1 ход меньше."
       ],
       "divan": [
         "Диван",
-        "Каждый город +1 золото (налог)"
+        "Совет, управлявший государством: каждый город платит +1 золото налога за ход."
       ],
       "yasa": [
         "Яса",
-        "Восстание ещё на 1 ход короче, полководцы +2 здоровья"
+        "Свод законов Чингисхана: восстание ещё на 1 ход короче, полководцы получают +2 к здоровью."
       ],
       "tengri": [
         "Защита родины",
-        "Отряды на своей земле +0.5 к защите"
+        "Ваши войска на своей земле получают +0,5 к защите."
       ],
       "shaman": [
-        "Шаман",
-        "Отдыхающие войска лечатся ещё на +2"
+        "Шаманы",
+        "Войска, которые в этот ход не двигались и не атаковали, лечатся на 2 больше."
       ],
       "compositeBow": [
         "Составной лук",
-        "Лучник и конный лучник сразу"
+        "Сразу открывает лучников и конных лучников."
       ],
       "nomadMarch": [
         "Кочевой поход",
-        "Дороги + всадники быстры и в поле без дорог"
+        "Можно строить дороги. Всадники и конные лучники идут по открытой равнине так же быстро, как по дороге."
       ],
       "decimalArmy": [
         "Десятичная система",
-        "Отряд с 2+ союзниками рядом +1 атака, +1 защита"
+        "Войско делилось на десятки, сотни и тысячи. Воин, рядом с которым не меньше 2 своих, получает +1 к атаке и +1 к защите."
       ],
       "whistlingArrow": [
         "Свистящая стрела",
-        "Открывает лучников; цель лучников и конных лучников в следующий ход идёт на 1 клетку меньше"
+        "Открывает лучников. Враг, по которому попали ваши лучники или конные лучники, в следующий ход проходит на 1 клетку меньше."
       ],
       "janissaryCorps": [
         "Янычарский корпус",
-        "Янычар: элитная пехота с мушкетами"
+        "Открывает копейщиков и янычар — элитную пехоту с ружьями."
       ],
       "shahiCannon": [
         "Шахская пушка",
-        "Пушки +3 атака, тройной урон стенам"
+        "Катапульты и пушки получают +3 к атаке и ослабляют защиту города в 3 раза."
       ],
       "silkRoad": [
         "Шёлковый путь",
-        "Города с дорогой +2 золота"
+        "Каждый город, связанный дорогой со столицей, даёт ещё +2 золота за ход."
       ],
       "ironForge": [
         "Железная кузня",
-        "Всадник Бёрю: бронированная элитная конница"
+        "Открывает копейщиков и всадника Бёрю — элитного всадника в доспехах."
       ],
       "orkhonOath": [
         "Орхонская клятва",
-        "Броня (+1 защита) и герои +5 здоровья; пехота и конница стоят +1 камень"
+        "Все сухопутные войска получают +1 к защите, правитель и полководцы +5 к здоровью. Пехота и всадники стоят на 1 камень больше."
       ],
       "turkmenRaid": [
         "Туркменский набег",
-        "Всадник и конный лучник сразу"
+        "Сразу открывает всадников и конных лучников."
       ],
       "ghulamGuard": [
         "Гвардия гулямов",
-        "Броня (+1 защита) и элитный всадник-гулям; пехота и конница стоят +1 камень"
+        "Все сухопутные войска получают +1 к защите, открывается гулям — элитный всадник. Пехота и всадники стоят на 1 камень больше."
       ],
       "warElephants": [
         "Боевые слоны",
-        "Боевой слон и конный лучник"
+        "Открывает боевых слонов и конных лучников."
       ],
       "registan": [
         "Регистан",
-        "Стены и каждый город +1 золото"
+        "Главная площадь Самарканда: можно строить стены, и каждый город даёт +1 золото за ход."
       ],
       "kipchakHost": [
         "Кыпчакское войско",
-        "Всадник и кыпчакский всадник"
+        "Открывает всадников и кыпчакских всадников."
       ],
       "yam": [
         "Ямская система",
-        "Дороги + город, связанный со столицей, +1 золото"
+        "Монгольские почтовые станции: можно строить дороги, и каждый город, связанный дорогой со столицей, даёт ещё +1 золото."
       ],
       "sakaHorse": [
         "Сакская конница",
-        "Всадник и сакский конный лучник"
+        "Открывает всадников и сакских конных лучников."
       ],
       "goldenArmor": [
         "Золотая броня",
-        "Броня (+1 защита), всадники +2 здоровья; пехота и конница стоят +1 камень"
+        "Все сухопутные войска получают +1 к защите, всадники +2 к здоровью. Пехота и всадники стоят на 1 камень больше."
       ],
       "immortals": [
         "Бессмертные",
-        "Лучник и Бессмертные"
+        "Открывает лучников и Бессмертных."
       ],
       "royalRoad": [
         "Царская дорога",
-        "Дороги + связанный город +1 золото; отряды на дорогах видят на 1 клетку дальше, связанные со столицей города платят и во время мятежа"
+        "Можно строить дороги, и каждый город, связанный дорогой со столицей, даёт ещё +1 золото. Воин на дороге видит на 1 клетку дальше. Связанные дорогой города платят даже во время восстания."
       ],
       "companions": [
         "Гетайры",
-        "Всадник-гетайр (атака 3)"
+        "Конница Александра. Открывает всадника-гетайра (атака 3)."
       ],
       "sarissa": [
         "Сарисса",
-        "Фаланга: вдвое сильнее против всадников"
+        "Очень длинная пика. Открывает фалангу: наносит всадникам двойной урон."
       ],
       "romanRoads": [
         "Римские дороги",
-        "Дороги + город с дорогой +1 золото"
+        "Можно строить дороги, и каждый город, связанный дорогой со столицей, даёт ещё +1 золото."
       ],
       "legion": [
         "Легион",
-        "Легионер: стойкая элитная пехота"
+        "Открывает копейщиков и легионера — стойкую элитную пехоту."
       ],
       "imperialGuard": [
         "Императорская гвардия",
-        "Элитная пехота с мушкетами"
+        "Открывает копейщиков и императорскую гвардию — элитную пехоту с ружьями."
       ],
       "artilleryCorps": [
         "Большая батарея",
-        "Пушка рядом с другой пушкой +2 к атаке"
+        "Пушка, рядом с которой стоит другая пушка, получает +2 к атаке."
       ],
       "mansabdari": [
         "Мансабдари",
-        "Всадник и боевой слон"
+        "Система чинов армии Великих Моголов. Открывает всадников и боевых слонов."
       ],
       "mughalArtillery": [
         "Слоновые пушки",
-        "Пушка рядом с боевым слоном +2 к атаке"
+        "Пушка рядом с боевым слоном получает +2 к атаке."
       ],
       "bargiri": [
         "Баргири",
-        "Баргир: очень быстрый лёгкий всадник"
+        "Открывает всадников и баргира — очень быструю лёгкую конницу."
       ],
       "hillForts": [
         "Горные крепости",
-        "Стены + города +1 к защите"
+        "Можно строить стены. Защита ваших городов растёт ещё на половину (например, ×3,5 вместо ×3 со стенами)."
       ],
       "cossackHost": [
         "Казачье войско",
-        "Всадник и казак"
+        "Открывает всадников и казаков."
       ],
       "balticFleet": [
         "Балтийский флот",
-        "Корабли +2 здоровья"
+        "Открывает военный корабль. Все корабли получают +2 к здоровью."
       ],
       "tercio": [
         "Терция",
-        "Копейщик и конкистадор"
+        "Испанский полк пикинёров и стрелков. Открывает копейщиков и конкистадоров."
       ],
       "armada": [
         "Армада",
-        "Корабли +1 атака, +1 здоровье"
+        "Открывает военный корабль. Все корабли получают +1 к атаке и +1 к здоровью."
       ],
       "prussianDrill": [
         "Прусская муштра",
-        "Копейщик и гренадер"
+        "Открывает копейщиков и гренадеров."
       ],
       "obliqueOrder": [
         "Косой строй",
-        "Броня (+1 защита) и гренадеры +1 атака; пехота и конница стоят +1 камень"
+        "Все сухопутные войска получают +1 к защите, гренадеры +1 к атаке. Пехота и всадники стоят на 1 камень больше."
       ],
       "longbow": [
         "Длинный лук",
-        "Лучник с длинным луком (дальность 3)"
+        "Открывает лучников и лучника с длинным луком, который стреляет на 3 клетки."
       ],
       "royalNavy": [
         "Королевский флот",
-        "Корабли +1 ход, +1 атака"
+        "Открывает военный корабль. Все корабли получают +1 к ходу и +1 к атаке."
       ],
       "chukonuTech": [
         "Чо-ко-ну",
-        "Многозарядный арбалет"
+        "Китайский многозарядный арбалет. Открывает лучников и арбалетчика чо-ко-ну."
       ],
       "greatWall": [
         "Великая стена",
-        "Стены защищают в 4 раза"
+        "Можно строить стены. Город со стенами защищается с ×4 вместо ×3."
       ],
       "keshikGuard": [
         "Кешик",
-        "Всадник и кешик (элитный конный лучник)"
+        "Личная гвардия Чингисхана. Открывает всадников и кешик — элитного конного лучника."
       ],
       "siegeEngineers": [
         "Осадные инженеры",
-        "Катапульта +2 атака"
+        "Открывает катапульты. Катапульты и пушки получают +2 к атаке."
       ],
       "bushido": [
         "Бусидо",
-        "Копейщик и самурай"
+        "Кодекс чести самураев. Открывает копейщиков и самураев."
       ],
       "tanegashima": [
         "Танэгасима",
-        "Стрелок тэппо: атака 3, дальность 2, не стреляет в ход, когда двигался"
+        "Первое японское ружьё. Открывает стрелка тэппо: атака 3, дальность 2, но в ход, когда он двигался, стрелять не может."
       ],
       "qizilbashOrder": [
         "Орден кызылбашей",
-        "Элитный всадник-кызылбаш"
+        "Открывает всадников и кызылбаша — элитного всадника."
       ],
       "agoge": [
         "Агогэ",
-        "Спартанские гоплиты и копейщики"
+        "Суровая спартанская школа воинов. Открывает спартанского гоплита и копейщиков."
       ],
       "drakkar": [
         "Набег на драккарах",
-        "Берсерки и длинные боевые корабли"
+        "Драккар — длинный боевой корабль викингов. Открывает берсерка и драккары."
       ],
       "zamburakCorps": [
         "Замбуракчи",
-        "Катапульта и замбурак (верблюжья пушка: бьёт издалека, после выстрела может отойти, соседние вражеские всадники −1 атака)"
+        "Открывает катапульты и замбурак — маленькую пушку на верблюде: стреляет издалека, может сменить место после выстрела, а вражеские всадники рядом получают −1 к атаке."
       ],
       "allianceTrade": [
         "Союзная торговля",
-        "Можно предлагать союз"
+        "Можно предлагать другим державам союз."
       ]
     },
     "units": {
@@ -2974,11 +2983,12 @@
       "lumber": "Лесопилка",
       "quarry": "Каменоломня",
       "goldmine": "Золотой рудник",
-      "fishery": "Рыбный промысел",
+      "fishery": "Рыбацкая хижина",
       "port": "Порт",
       "road": "Дорога",
       "walls": "Стены",
-      "market": "Рынок"
+      "market": "Рынок",
+      "barracks": "Казарма"
     },
     "branches": {
       "economy": "Земля",

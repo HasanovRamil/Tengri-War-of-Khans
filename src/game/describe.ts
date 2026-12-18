@@ -38,7 +38,7 @@ export function describeEvent(e: GameEvent, before: GameState, after: GameState)
       const d = unitLabel(findUnit(e.targetId));
       let s = `⚔️ ${p}: ${a} → ${d} (−${e.damage})`;
       if (e.killed) s += ', ' + t('{u} öldü', { u: d });
-      else if (e.retaliation) s += ', ' + t('cavab −{n}', { n: e.retaliation });
+      else if (e.retaliation) s += ', ' + t('geri zərbə −{n}', { n: e.retaliation });
       if (e.attackerDied) s += ', ' + t('{u} həlak oldu', { u: a });
       return s;
     }
@@ -85,7 +85,7 @@ export function describeEvent(e: GameEvent, before: GameState, after: GameState)
         : `✋ ${t('{a} {b} tərəfindən gələn {what} rədd etdi', { a: p, b: pname(e.from), what })}`;
     }
     case 'gift':
-      return `🎁 ${t('{a} {b} xalqına hədiyyə göndərdi', { a: p, b: pname(e.to) })} (${e.text})`;
+      return `🎁 ${t('{a} {b} dövlətinə hədiyyə göndərdi', { a: p, b: pname(e.to) })} (${e.text})`;
     case 'war':
       return `⚔️ ${t('{a} → {b}: müharibə elan olundu', { a: p, b: pname(e.target) })}`;
     case 'raid': {
