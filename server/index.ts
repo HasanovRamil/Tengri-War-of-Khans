@@ -829,8 +829,10 @@ type AuthedRequest = Request & { user: User };
 function auth(req: Request, res: Response, next: NextFunction) {
   const token = (req.headers.authorization ?? '').replace(/^Bearer /, '');
   const u = byToken.get(token);
-  // only accounts confirmed by an e-mail code can play
-  if (!u || !u.email) return void res.status(401).json({ error: 'Qeydiyyat lazımdır — hesabına daxil ol' });
+  // only accounts confirmed by an e-mail code can play. signedOut tells the app that this saved sign-in is
+  // really gone (deleted account, new password, admin's sign-out): only then does it forget the token. Any other
+  // 401 (a wrong password, or a proxy / hotel Wi-Fi page that answers 401) keeps the player signed in.
+  if (!u || !u.email) return void res.status(401).json({ error: 'Qeydiyyat lazımdır — hesabına daxil ol', signedOut: true });
   if (u.banned) return void res.status(403).json({ error: 'Hesabın bloklanıb' });
   touch(u);
   (req as AuthedRequest).user = u;
