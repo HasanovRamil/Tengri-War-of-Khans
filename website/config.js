@@ -1,5 +1,5 @@
-// Official outbound links. Add the published itch.io project URL here when ready.
+// Official outbound links for the TENGRI website.
 window.TENGRI_SITE_CONFIG = {
-  itchUrl: "",
+  itchUrl: "https://ramilhasanov00.itch.io/tengri-war-of-khans",
   playStoreUrl: "https://play.google.com/store/apps/details?id=net.ocaq.tengri"
 };
