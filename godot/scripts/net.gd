@@ -22,23 +22,52 @@ var _ws_retry := 0.0
 
 
 func _ready() -> void:
-	var cfg := ConfigFile.new()
-	if cfg.load(CFG) == OK:
-		server = cfg.get_value("net", "server", DEFAULT_SERVER)
-		token = cfg.get_value("net", "token", "")
-		user_name = cfg.get_value("net", "name", "")
+	load_cfg()
 	# tests and a local server: TENGRI_SERVER=http://127.0.0.1:1313
 	var env := OS.get_environment("TENGRI_SERVER")
 	if env != "":
 		server = env
 
 
-func _save() -> void:
+## The saved sign-in. The server's token does not expire, so it lasts until the player signs out, sets a new
+## password or the account is deleted. If the app was closed in the middle of a save, the copy that was being
+## written (.tmp) is used.
+func load_cfg(file := CFG) -> void:
+	var cfg := ConfigFile.new()
+	if cfg.load(file) != OK and cfg.load(file + ".tmp") != OK:
+		return
+	server = cfg.get_value("net", "server", DEFAULT_SERVER)
+	token = cfg.get_value("net", "token", "")
+	user_name = cfg.get_value("net", "name", "")
+
+
+## Written to a .tmp file first and then put in place, so a phone that closes the app mid-write
+## never leaves a half-written file that forgets the sign-in.
+func save_cfg(file := CFG) -> void:
 	var cfg := ConfigFile.new()
 	cfg.set_value("net", "server", server)
 	cfg.set_value("net", "token", token)
 	cfg.set_value("net", "name", user_name)
-	cfg.save(CFG)
+	var tmp := file + ".tmp"
+	if cfg.save(tmp) != OK:
+		cfg.save(file)
+		return
+	if DirAccess.rename_absolute(tmp, file) != OK:
+		cfg.save(file)
+		DirAccess.remove_absolute(tmp)
+
+
+func _save() -> void:
+	save_cfg()
+
+
+## Only the game server's own answer that the saved sign-in is gone signs the player out (account deleted,
+## new password, signed out by the admin). A wrong password, or a 401 page from a proxy or a hotel Wi-Fi,
+## keeps the sign-in. Older servers send no signedOut, only their error text.
+static func ends_session(code: int, data) -> bool:
+	if code != 401 or not data is Dictionary:
+		return false
+	return data.get("signedOut", false) == true or str(data.get("error", "")) == "Qeydiyyat lazımdır — hesabına daxil ol"
 
 
 func logged_in() -> bool:
@@ -93,8 +122,7 @@ func call_api(method: String, path: String, body = null) -> Dictionary:
 	if needs_int_conversion and not (data is Dictionary and data.get("unchanged", false)):
 		data = JS.ints(data)
 	if code < 200 or code >= 300:
-		# 401 = the saved login is gone; a wrong password (login, deleting the account) is not that
-		if code == 401 and not path in ["/api/auth/login", "/api/me/delete"]:
+		if ends_session(code, data):
 			logout()
 		var msg: String = data.get("error", "Server xətası ({n})") if data is Dictionary else "Server xətası ({n})"
 		# some errors carry values for the template, e.g. {"email": "ad@gmail.com"} after a typo

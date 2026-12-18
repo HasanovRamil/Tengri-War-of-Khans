@@ -6,7 +6,8 @@ name: Godot build (Android APK/AAB, Windows, macOS, Web)
 # or shared tables, and by hand. CI-generated fixture commits use GITHUB_TOKEN and do not
 # trigger workflows themselves, so this workflow can also be dispatched manually.
 # ("Run workflow" in the Actions tab). Android files: release android-latest (main).
-# - tengri.apk: debug build (net.ocaq.tengri.godot), installs next to the Play Store app.
+# - tengri.apk: debug build (net.ocaq.tengri.godot), installs next to the Play Store app. Signed with the
+#   same key every build (the game keystore secrets), so "Yenilə" updates it in place and keeps the sign-in.
 # - tengri.aab: Play Store release bundle (built automatically when ANDROID_KEYSTORE_BASE64,
 #   ANDROID_KEYSTORE_USER, ANDROID_KEYSTORE_PASS and ANDROID_KEY_PASS secrets are set).
 #
@@ -143,10 +144,41 @@ jobs:
           if-no-files-found: ignore
 
 
-      - name: Android SDK and debug key for Godot
+      - name: Android SDK and signing key for the APK
+        env:
+          KEYSTORE_B64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          KEYSTORE_USER: ${{ secrets.ANDROID_KEYSTORE_USER }}
+          KEYSTORE_PASS: ${{ secrets.ANDROID_KEYSTORE_PASS }}
+          KEY_PASS: ${{ secrets.ANDROID_KEY_PASS }}
         run: |
-          keytool -keyalg RSA -genkeypair -alias androiddebugkey -keypass android -keystore ~/debug.keystore \
-            -storepass android -dname "CN=Android Debug,O=Android,C=US" -validity 9999 -deststoretype pkcs12
+          # The APK (android-latest) must be signed with the SAME key every build. Android refuses to install an
+          # update signed with another key, so the player had to uninstall the game, and that erased the saved
+          # sign-in (user://net.cfg), the settings and the offline save. A key made fresh on every run did exactly
+          # that. So the APK is signed with the game's own keystore (the secrets the Play bundle uses below).
+          if [ -n "$KEYSTORE_B64" ]; then
+            KEYSTORE_USER="$(printf '%s' "$KEYSTORE_USER" | tr -d '\r\n ')"
+            KEYSTORE_PASS="$(printf '%s' "$KEYSTORE_PASS" | tr -d '\r\n')"
+            KEY_PASS="$(printf '%s' "$KEY_PASS" | tr -d '\r\n')"
+            printf '%s' "$KEYSTORE_B64" | tr -d '\r\n ' | base64 -d > ~/apk.keystore
+            ALIAS=$(LC_ALL=C keytool -list -v -keystore ~/apk.keystore -storepass "$KEYSTORE_PASS" | awk -F': ' '/^Alias name:/{print $2; exit}' | tr -d '\r\n ')
+            [ -n "$ALIAS" ] && KEYSTORE_USER="$ALIAS"
+            # Godot signs with one password: give the key the keystore's password in this temporary copy
+            if [ -n "$KEY_PASS" ] && [ "$KEY_PASS" != "$KEYSTORE_PASS" ]; then
+              keytool -keypasswd -keystore ~/apk.keystore -alias "$KEYSTORE_USER" -storepass "$KEYSTORE_PASS" -keypass "$KEY_PASS" -new "$KEYSTORE_PASS"
+            fi
+            KS="$HOME/apk.keystore"
+            KS_USER="$KEYSTORE_USER"
+            KS_PASS="$KEYSTORE_PASS"
+            echo "APK signed with the game's own keystore (same key every build)."
+          else
+            keytool -keyalg RSA -genkeypair -alias androiddebugkey -keypass android -keystore ~/debug.keystore \
+              -storepass android -dname "CN=Android Debug,O=Android,C=US" -validity 9999 -deststoretype pkcs12
+            KS="$HOME/debug.keystore"
+            KS_USER="androiddebugkey"
+            KS_PASS="android"
+            echo "::warning::ANDROID_KEYSTORE_BASE64 is not set: the APK gets a new key, so it cannot update over the installed one."
+          fi
+          esc() { printf '%s' "$1" | sed 's/\\/\\\\/g; s/"/\\"/g'; }
           mkdir -p ~/.config/godot
           cat > ~/.config/godot/editor_settings-${GODOT_VERSION}.tres <<TRES
           [gd_resource type="EditorSettings" format=3]
@@ -154,9 +186,9 @@ jobs:
           [resource]
           export/android/android_sdk_path = "$ANDROID_SDK_ROOT"
           export/android/java_sdk_path = "$JAVA_HOME"
-          export/android/debug_keystore = "$HOME/debug.keystore"
-          export/android/debug_keystore_user = "androiddebugkey"
-          export/android/debug_keystore_pass = "android"
+          export/android/debug_keystore = "$(esc "$KS")"
+          export/android/debug_keystore_user = "$(esc "$KS_USER")"
+          export/android/debug_keystore_pass = "$(esc "$KS_PASS")"
           TRES
 
       - name: Stamp the build (number and base)

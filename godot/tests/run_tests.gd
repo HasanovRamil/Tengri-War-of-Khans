@@ -20,8 +20,9 @@ func _initialize() -> void:
 	_fx()
 	_achievements()
 	_turn_order()
+	_net()
 	# a check section that crashed never reaches its checks: treat a short run as a failure
-	const EXPECTED := 19
+	const EXPECTED := 27
 	if checks < EXPECTED:
 		print("FAIL only %d of %d checks ran (a section crashed)" % [checks, EXPECTED])
 		failed += 1
@@ -110,3 +111,37 @@ func _turn_order() -> void:
 			if n != 2:
 				places_ok = false
 	check(rows.size() == 10 and places_ok, "5 rulers: 10-round schedule, everyone in every place twice")
+
+
+## The saved sign-in lasts: only the server's own "signed out" answer forgets it, and a save survives a reload.
+func _net() -> void:
+	var net_script: GDScript = load("res://scripts/net.gd")
+	check(net_script.ends_session(401, {"error": "x", "signedOut": true}), "server says the sign-in is gone: sign out")
+	check(net_script.ends_session(401, {"error": "Qeydiyyat lazımdır — hesabına daxil ol"}), "older server's sign-in error: sign out")
+	check(not net_script.ends_session(401, {"error": "İstifadəçi adı / e-poçt və ya şifrə səhvdir"}), "wrong password: stay signed in")
+	check(not net_script.ends_session(401, {}), "401 page from a proxy or Wi-Fi (not our JSON): stay signed in")
+	check(not net_script.ends_session(502, {"signedOut": true}) and not net_script.ends_session(0, {}), "server down or no internet: stay signed in")
+	var file := "user://net-test.cfg"
+	var a: Node = net_script.new()
+	a.server = "https://example.test"
+	a.token = "tok-123"
+	a.user_name = "Xaqan"
+	a.save_cfg(file)
+	var b: Node = net_script.new()
+	b.load_cfg(file)
+	check(b.token == "tok-123" and b.user_name == "Xaqan" and b.server == "https://example.test", "the saved sign-in is read back")
+	check(not FileAccess.file_exists(file + ".tmp"), "no half-written copy is left behind")
+	# the app closed in the middle of a save: the file being written is used
+	DirAccess.remove_absolute(file)
+	a.token = "tok-456"
+	var cfg := ConfigFile.new()
+	cfg.set_value("net", "token", "tok-456")
+	cfg.set_value("net", "name", "Xaqan")
+	cfg.save(file + ".tmp")
+	var c: Node = net_script.new()
+	c.load_cfg(file)
+	check(c.token == "tok-456", "a save cut short still keeps the sign-in")
+	DirAccess.remove_absolute(file + ".tmp")
+	a.free()
+	b.free()
+	c.free()
