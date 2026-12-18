@@ -71,7 +71,7 @@
         "level": 3,
         "title": "Atillanın sarayı",
         "hero": "Atilla",
-        "text": "Xərac sarayı, German müttəfiq piyadası"
+        "text": "Xərac sarayı, German piyadası"
       }
     ],
     "army": [
@@ -699,7 +699,7 @@
       "steppeArcher": {
         "az": "Ordu atlı oxçusu",
         "en": "Horde horse archer",
-        "ru": "Ордынский конный лучник",
+        "ru": "Ордынский лучник",
         "tr": "Ordu atlı okçusu"
       }
     },
@@ -793,7 +793,7 @@
       "steppeArcher": {
         "az": "Bulqar atlı oxçusu",
         "en": "Bulgar horse archer",
-        "ru": "Булгарский конный лучник",
+        "ru": "Булгарский лучник",
         "tr": "Bulgar atlı okçusu"
       }
     },
@@ -834,7 +834,7 @@
     "strengths": [
       "Üzəngi: nizəli atlılar dözümlü (can 13)",
       "Atlı oxçular güclü (hücum 3)",
-      "Mühasirə mühəndisləri: mancanaq +2 hücum"
+      "Mühasirə ustaları: mancanaq +2 hücum"
     ],
     "weakness": "Zəif donanma",
     "villageReward": 3,
@@ -879,7 +879,7 @@
       "steppeArcher": {
         "az": "Avar atlı oxçusu",
         "en": "Avar horse archer",
-        "ru": "Аварский конный лучник",
+        "ru": "Аварский лучник",
         "tr": "Avar atlı okçusu"
       }
     },
@@ -1653,7 +1653,7 @@
         "range": 3
       }
     },
-    "shipName": "Kral donanması gəmisi",
+    "shipName": "Kral gəmisi",
     "strengths": [
       "Uzun yaylı oxçu (məsafə 3)",
       "Kral donanması: gəmilər +1 hərəkət, +1 hücum",
@@ -1798,7 +1798,7 @@
     "strengths": [
       "Keşik: elit atlı oxçu (hərəkət 3)",
       "Ən sürətli ordu",
-      "Mühasirə mühəndisləri: toplar +2 hücum"
+      "Mühasirə ustaları: toplar +2 hücum"
     ],
     "weakness": "Zəif donanma",
     "cityNames": [
@@ -2259,13 +2259,13 @@
       "kipchak": {
         "az": "Arsiya ağır atlısı",
         "en": "Arsiya heavy rider",
-        "ru": "Тяжёлый всадник арсии",
+        "ru": "Всадник арсии",
         "tr": "Arsiya ağır atlısı"
       },
       "steppeArcher": {
         "az": "Xəzər atlı oxçusu",
         "en": "Khazar horse archer",
-        "ru": "Хазарский конный лучник",
+        "ru": "Хазарский лучник",
         "tr": "Hazar atlı okçusu"
       }
     }
@@ -2404,9 +2404,9 @@
       },
       "steppeArcher": {
         "az": "Qaraxani atlı oxçusu",
-        "en": "Karakhanid horse archer",
-        "ru": "Караханидский конный лучник",
-        "tr": "Karahanlı atlı okçusu"
+        "en": "Karakhanid archer",
+        "ru": "Караханидский лучник",
+        "tr": "Karahanlı okçusu"
       }
     }
   },
@@ -2477,13 +2477,13 @@
       "kipchak": {
         "az": "Qanqlı-Qıpçaq atlısı",
         "en": "Kangly-Kipchak rider",
-        "ru": "Канглы-кыпчакский всадник",
+        "ru": "Всадник-канглы",
         "tr": "Kanglı-Kıpçak atlısı"
       },
       "steppeArcher": {
         "az": "Türkmən atlı oxçusu",
         "en": "Turkmen horse archer",
-        "ru": "Туркменский конный лучник",
+        "ru": "Туркменский лучник",
         "tr": "Türkmen atlı okçusu"
       }
     }
@@ -2634,8 +2634,8 @@
     "unitNames": {
       "sakaArcher": {
         "az": "Eftalit atlı oxçusu",
-        "en": "Hephthalite horse archer",
-        "ru": "Эфталитский конный лучник",
+        "en": "Hephthalite archer",
+        "ru": "Эфталитский лучник",
         "tr": "Eftalit atlı okçusu"
       }
     },
@@ -2710,8 +2710,8 @@
     "unitNames": {
       "steppeArcher": {
         "az": "Eldəniz atlı oxçusu",
-        "en": "Eldiguzid horse archer",
-        "ru": "Конный лучник Ильдегизидов",
+        "en": "Eldiguzid archer",
+        "ru": "Лучник Ильдегизидов",
         "tr": "İldeniz atlı okçusu"
       }
     }
@@ -2739,7 +2739,7 @@
     "strengths": [
       "Güclü oxçular (hücum 3)",
       "Kompozit yay: döyüş arabası oxçuları",
-      "Mühasirə mühəndisləri: mancanaq +2 hücum"
+      "Mühasirə ustaları: mancanaq +2 hücum"
     ],
     "weakness": "Zəif atlılar",
     "cityNames": [
@@ -2933,10 +2933,10 @@
     ],
     "unitNames": {
       "steppeArcher": {
-        "az": "Lipka tatar atlı oxçusu",
-        "en": "Lipka Tatar horse archer",
+        "az": "Lipka tatar oxçusu",
+        "en": "Lipka Tatar archer",
         "ru": "Конный лучник липков",
-        "tr": "Lipka Tatar atlı okçusu"
+        "tr": "Lipka Tatar okçusu"
       }
     },
     "unitCost": {
@@ -3105,7 +3105,7 @@
         "attack": 3
       }
     },
-    "shipName": "Dromon (yunan atəşi)",
+    "shipName": "Dromon",
     "strengths": [
       "Feodosi divarları: divar müdafiəsi 4 qat",
       "Yunan atəşi: gəmilər hücum 3",
@@ -3213,10 +3213,10 @@
     ],
     "unitNames": {
       "immortal": {
-        "az": "Ölümsüzlər (Zhayedan)",
-        "en": "Immortals (Zhayedan)",
-        "ru": "Бессмертные (Жайедан)",
-        "tr": "Ölümsüzler (Zhayedan)"
+        "az": "Ölümsüzlər",
+        "en": "Immortals",
+        "ru": "Бессмертные",
+        "tr": "Ölümsüzler"
       }
     }
   },
@@ -3317,7 +3317,7 @@
     },
     "shipName": "Dəclə qayığı",
     "strengths": [
-      "Mühasirə mühəndisləri: mancanaq +2 hücum",
+      "Mühasirə ustaları: mancanaq +2 hücum",
       "Güclü piyada (hücum 3)",
       "Nizami ordu: yanında 2 öz əsgəri olan əsgər +1 hücum, +1 müdafiə alır"
     ],
@@ -3764,10 +3764,10 @@
     ],
     "unitNames": {
       "kipchak": {
-        "az": "Qıpçaq müttəfiq atlısı",
-        "en": "Kipchak allied rider",
-        "ru": "Кыпчакский союзный всадник",
-        "tr": "Kıpçak müttefik atlısı"
+        "az": "Qıpçaq atlısı",
+        "en": "Kipchak rider",
+        "ru": "Кыпчакский всадник",
+        "tr": "Kıpçak atlısı"
       }
     }
   },
@@ -3845,8 +3845,8 @@
       },
       "horseArcher": {
         "az": "Qaçan nizə atan",
-        "en": "Running javelin thrower",
-        "ru": "Бегущий метатель дротиков",
+        "en": "Javelin runner",
+        "ru": "Метатель дротиков",
         "tr": "Koşan cirit atıcı"
       },
       "phalanx": {
@@ -4078,8 +4078,8 @@
       },
       "horseArcher": {
         "az": "Qaçan nizə atan",
-        "en": "Running javelin thrower",
-        "ru": "Бегущий метатель дротиков",
+        "en": "Javelin runner",
+        "ru": "Метатель дротиков",
         "tr": "Koşan cirit atıcı"
       }
     }

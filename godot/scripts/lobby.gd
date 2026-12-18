@@ -80,7 +80,7 @@ func _build() -> void:
 	if g.is_empty():
 		body.add_child(UiKit.label(error if error != "" else I18n.t("Yüklənir…"), 20, Color("ff8a80") if error != "" else UiKit.DIM))
 		if _gone and error != "":
-			bottom.add_child(UiKit.button(I18n.t("Onlayn oyunlara qayıt"), func(): App.go("online"), "main"))
+			bottom.add_child(UiKit.button(I18n.t("Onlayn oyunlar"), func(): App.go("online"), "main"))
 		return
 	var st: Dictionary = g.settings
 	var vis := UiKit.label("🌍 " + I18n.t("Açıq oyun — siyahıda görünür, hər kəs qoşula bilər") if st.get("visibility") == "public" else "🔒 " + I18n.t("Gizli oyun — yalnız otaq kodu ilə"), 20, UiKit.GOLD, true)
@@ -99,13 +99,13 @@ func _build() -> void:
 	acts.add_theme_constant_override("h_separation", 8)
 	acts.add_theme_constant_override("v_separation", 8)
 	body.add_child(acts)
-	acts.add_child(UiKit.button("🏳 " + I18n.t("Dövlətimi / hökmdarımı dəyiş"), func(): _open_setup("seat"), "main"))
+	acts.add_child(UiKit.button("🏳 " + I18n.t("Dövləti dəyiş"), func(): _open_setup("seat"), "main"))
 	var i_host := false
 	for s0 in g.seats:
 		if s0.get("isYou", false) and s0.get("host", false):
 			i_host = true
 	if i_host:
-		acts.add_child(UiKit.button("⚙ " + I18n.t("Otaq ayarlarını dəyiş"), func(): _open_setup("room")))
+		acts.add_child(UiKit.button("⚙ " + I18n.t("Otaq ayarları"), func(): _open_setup("room")))
 	acts.add_child(UiKit.button("🚪 " + I18n.t("Otaqdan çıx"), _leave, "danger"))
 	var sz := _size()
 	var lines := [
@@ -123,7 +123,7 @@ func _build() -> void:
 
 	body.add_child(UiKit.title("%s %d/%d" % [I18n.t("Oyunçular"), g.seats.size(), st.maxHumans], 26, UiKit.TEXT))
 	if g.seats.size() < int(st.maxHumans):
-		body.add_child(UiKit.button("👥 " + I18n.t("Dostu oyuna dəvət et"), func():
+		body.add_child(UiKit.button("👥 " + I18n.t("Dost dəvət et"), func():
 			Friends.invite_game = game_id
 			_gone = true
 			App.go("friends")))

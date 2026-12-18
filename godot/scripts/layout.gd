@@ -43,9 +43,9 @@ static func is_pc() -> bool:
 	return OS.has_feature("pc") and not OS.has_feature("web")
 
 
-## "Dostlarla bir telefonda" on phones, "Dostlarla bir kompüterdə" on a PC
+## the name of the mode where friends take turns on one phone or PC
 static func one_device() -> String:
-	return "Dostlarla bir kompüterdə" if is_pc() else "Dostlarla bir telefonda"
+	return "Bir cihazda"
 
 
 func _input(e: InputEvent) -> void:

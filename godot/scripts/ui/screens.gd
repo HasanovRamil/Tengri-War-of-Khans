@@ -170,13 +170,13 @@ static func diplomacy(g) -> Control:
 			elif o.from == g.ME:
 				outgoing.append(o)
 	if not incoming.is_empty():
-		action_body.add_child(_dip_head("📨", I18n.t("Sənə gələn təkliflər"), UiKit.GOLD))
+		action_body.add_child(_dip_head("📨", I18n.t("Gələn təkliflər"), UiKit.GOLD))
 		var grid := _dip_grid(wide)
 		action_body.add_child(grid)
 		for o in incoming:
 			grid.add_child(_dip_incoming(g, s, o))
 	if not outgoing.is_empty():
-		action_body.add_child(_dip_head("📤", I18n.t("Göndərdiyim gözləyən təkliflər"), UiKit.DIM))
+		action_body.add_child(_dip_head("📤", I18n.t("Göndərdiklərim"), UiKit.DIM))
 		var grid := _dip_grid(wide)
 		action_body.add_child(grid)
 		for o in outgoing:
@@ -398,7 +398,7 @@ static func _dip_deal(v: VBoxContainer, s: Dictionary, give_label: String, give:
 static func _dip_incoming(g, s: Dictionary, o: Dictionary) -> Control:
 	var from := Rules.player(s, o.from)
 	var is_demand: bool = o.get("demand", false)
-	var what: String = I18n.t("Tələb (ultimatum)") if is_demand else {"peace": I18n.t("Sülh"), "alliance": I18n.t("İttifaq")}.get(o.get("treaty"), I18n.t("Ticarət"))
+	var what: String = I18n.t("Tələb") if is_demand else {"peace": I18n.t("Sülh"), "alliance": I18n.t("İttifaq")}.get(o.get("treaty"), I18n.t("Ticarət"))
 	var parts := _dip_card(UiKit.DANGER if is_demand else UiKit.GOLD, UiKit.PANEL2)
 	var v: VBoxContainer = parts[1]
 	var head := _dip_people_head(s, g.ME, from, 36)
@@ -426,7 +426,7 @@ static func _dip_outgoing(g, s: Dictionary, o: Dictionary) -> Control:
 	head.add_child(_dip_chip("⏳ " + I18n.t("cavab gözlənilir"), UiKit.DIM))
 	v.add_child(head)
 	_dip_deal(v, s, I18n.t("Verilən"), o.give, I18n.t("İstənilən"), o.want)
-	v.add_child(UiKit.button(I18n.t("Təklifi geri götür"), func(): g.withdraw_trade_offer(String(o.id)), "danger"))
+	v.add_child(UiKit.button(I18n.t("Geri götür"), func(): g.withdraw_trade_offer(String(o.id)), "danger"))
 	return parts[0]
 
 
@@ -560,7 +560,7 @@ static func composer(g, p: Dictionary, mode: String) -> void:
 	var head := HBoxContainer.new()
 	head.add_theme_constant_override("separation", 8)
 	shell.add_child(head)
-	var title: String = {"trade": I18n.t("Təklif"), "demand": I18n.t("Tələb (ultimatum)"), "gift": I18n.t("Hədiyyə")}[mode]
+	var title: String = {"trade": I18n.t("Təklif"), "demand": I18n.t("Tələb"), "gift": I18n.t("Hədiyyə")}[mode]
 	var heading := UiKit.label("%s → %s" % [title, I18n.player_name(p)], 21, UiKit.GOLD, true)
 	heading.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	head.add_child(heading)
