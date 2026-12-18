@@ -12,3 +12,14 @@
 - **PR:** #40.
 - **Fayllar:** `.github/workflows/godot-build.yml`, `server/index.ts` (`auth`), `godot/scripts/net.gd`. Testlər: `server/stay-signed-in.ts` (`npm test`), `godot/tests/run_tests.gd` (`_net`).
 - **Deploy:** server deploy lazımdır (`signedOut`), amma onsuz da yeni tətbiq köhnə serverlə düzgün işləyir.
+
+## Düşmən nəzarət zonası ləğv olundu; alınmayan hərəkət əmri səbəbini deyir
+
+- **Nə idi:** Ramil (tur 25, Portuqaliya, sıra 3/15): gəmini dəniz xanasına göndərdi, planda gəmi orada görünürdü, tur bitəndən sonra yerində qaldı və yalnız "Keçən turun əmri icra olunmadı: Yol bağlıdır" yazıldı. Səbəb qayda idi: hərəkətlər sıra ilə icra olunur, səndən əvvəlki hökmdar gəmisini yolun yanına gətirəndə nəzarət zonası (düşmənin 8 qonşu xanasından birinə girən vahid orada dayanmalıdır) gəmini hədəfə çatmağa qoymurdu, əmr dolama yolsuz ləğv olunurdu. Ramil: "bunu ləğv edək".
+- **İndi:**
+  - Nəzarət zonası yoxdur: vahid düşmənin yanından keçib gedir, quruda da, dənizdə də. Yolu yalnız xananın özündə dayanan vahid bağlayır. Meşə/dağda dayanmaq, yollar və müharibə möhləti qaydaları dəyişmir.
+  - Alınmayan hərəkət əmri səbəbini deyir (`blockedWhy` / `blocked_why`): "{who} vahidi səndən əvvəl hədəf xanaya girdi", "Hədəf xanada {who} vahidi dayanır", "Səndən əvvəl hərəkət edən {who} vahidi yolu kəsdi", "Yolu {who} vahidi kəsdi", "Yolu bir neçə yad vahid kəsdi", "Yolu öz vahidlərin kəsir", "Hədəf bu turda hərəkət məsafəsindən uzaqdır", müharibə möhləti üçün mövcud mətn.
+- **Balans:** `scripts/difficulty.ts` (24 oyun): asan 25% → 33% qələbə, normal/çətin/xaqan 0% dəyişmədi. Kiçik fərq, səs-küy həddində.
+- **PR:** #42.
+- **Fayllar:** `src/game/rules.ts` (`reachable`, `blockedWhy`), `src/game/turn.ts`, `godot/engine/rules.gd`, `godot/engine/turn.gd`, `shared/i18n/*.json`, testlər `scripts/rules-test.ts`, `godot/tests/conformance/games.json`.
+- **Deploy:** onlayn oyunda turu server hesablayır, qayda dəyişikliyi üçün server deploy lazımdır. Tətbiqin də yeni build-i lazımdır: köhnə tətbiq planda hələ zonanı göstərir (qısa yol göstərmir), server isə artıq icazə verir.

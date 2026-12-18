@@ -1045,31 +1045,13 @@ static func occupancy(s: Dictionary) -> Dictionary:
 	return m
 
 
-## Reachable tiles: "x,y" -> moves left (insertion order kept, like the JS Map)
+## Reachable tiles: "x,y" -> moves left (insertion order kept, like the JS Map). No zone of control
+## (2026-12-18): a unit passes right by an enemy; only a unit standing on a tile blocks it.
 ## free: tile indices (y*width+x) to treat as empty — own units that leave this round
 static func reachable(s: Dictionary, u: Dictionary, free := {}) -> Dictionary:
 	var st := unit_stats(s, u)
 	var occ := occupancy(s)
 	var w: int = s.width
-	var h: int = s.height
-	var foe := {}
-	var is_foe := func(owner: String) -> bool:
-		if not foe.has(owner):
-			foe[owner] = Diplomacy.hostile(s, u.owner, owner)
-		return foe[owner]
-	var enemy_adjacent := func(x: int, y: int) -> bool:
-		for dy in range(-1, 2):
-			for dx in range(-1, 2):
-				if dx == 0 and dy == 0:
-					continue
-				var xx := x + dx
-				var yy := y + dy
-				if xx < 0 or yy < 0 or xx >= w or yy >= h:
-					continue
-				var o = occ.get(yy * w + xx)
-				if o != null and o != u.owner and is_foe.call(o):
-					return true
-		return false
 	var p := player(s, u.owner)
 	var nomad: bool = p.techs.has("nomadMarch")
 	var naval: bool = st.get("naval", false)
@@ -1102,8 +1084,6 @@ static func reachable(s: Dictionary, u: Dictionary, free := {}) -> Dictionary:
 				continue
 			if not naval and (t.terrain == "forest" or t.terrain == "mountain") and not t.get("road", false):
 				remain = 0
-			if remain > 0 and enemy_adjacent.call(t.x, t.y):
-				remain = 0
 			var k := "%d,%d" % [t.x, t.y]
 			if best.get(k, -1.0) >= remain:
 				continue
@@ -1112,6 +1092,67 @@ static func reachable(s: Dictionary, u: Dictionary, free := {}) -> Dictionary:
 				queue.append([int(t.x), int(t.y), remain])
 	best.erase("%d,%d" % [u.x, u.y])
 	return best
+
+
+## Why a move to (x, y) cannot go now (the order fails, no detour): {"text": template, "params"?: …}, so the
+## player learns what closed the way — mostly a unit that a ruler earlier in the round's order moved there.
+## free: as in reachable (own units that leave this round). Mirrors blockedWhy in rules.ts.
+static func blocked_why(s: Dictionary, u: Dictionary, x: int, y: int, free := {}) -> Dictionary:
+	var st := unit_stats(s, u)
+	var t = tile_at(s, x, y)
+	if t == null or not can_enter(s, u, t, st):
+		return {"text": "Bu vahid o xanaya gedə bilməz"}
+	if t.get("owner") != null and Diplomacy.in_war_grace(s, u.owner, t.owner):
+		return {"text": "Müharibə möhləti bitənədək qarşı tərəfin ərazisinə girmək olmaz"}
+	var key := "%d,%d" % [x, y]
+	var w: int = s.width
+	var there = unit_at(s, x, y)
+	if there != null and there.id != u.id and not free.has(y * w + x):
+		if there.owner == u.owner:
+			return {"text": "Hədəf xanada öz vahidin dayanır"}
+		var who: String = player(s, there.owner).name
+		if there.get("moved", false):
+			return {"text": "{who} vahidi səndən əvvəl hədəf xanaya girdi", "params": {"who": who}}
+		return {"text": "Hədəf xanada {who} vahidi dayanır", "params": {"who": who}}
+	# one rival unit standing on the only way through: the nearest to the target (then by row, column)
+	var span: int = int(st.move) + 2
+	var near: Array = []
+	for id in s.units:
+		var v: Dictionary = s.units[id]
+		if v.owner != u.owner and idist(v.x, v.y, u.x, u.y) <= span:
+			near.append(v)
+	JS.stable_sort(near, func(a, b):
+		var d: int = idist(a.x, a.y, x, y) - idist(b.x, b.y, x, y)
+		if d != 0:
+			return d
+		if int(a.y) != int(b.y):
+			return int(a.y) - int(b.y)
+		return int(a.x) - int(b.x))
+	for v in near:
+		var rest: Dictionary = s.units.duplicate()
+		rest.erase(v.id)
+		var without: Dictionary = s.duplicate()
+		without.units = rest
+		if not reachable(without, u, free).has(key):
+			continue
+		var who: String = player(s, v.owner).name
+		if v.get("moved", false):
+			return {"text": "Səndən əvvəl hərəkət edən {who} vahidi yolu kəsdi", "params": {"who": who}}
+		return {"text": "Yolu {who} vahidi kəsdi", "params": {"who": who}}
+	if not near.is_empty():
+		var own: Dictionary = {}
+		for id in s.units:
+			if s.units[id].owner == u.owner:
+				own[id] = s.units[id]
+		var without_rivals: Dictionary = s.duplicate()
+		without_rivals.units = own
+		if reachable(without_rivals, u, free).has(key):
+			return {"text": "Yolu bir neçə yad vahid kəsdi"}
+	var alone: Dictionary = s.duplicate()
+	alone.units = {u.id: u}
+	if reachable(alone, u, free).has(key):
+		return {"text": "Yolu öz vahidlərin kəsir"}
+	return {"text": "Hədəf bu turda hərəkət məsafəsindən uzaqdır"}
 
 
 # ---------- combat ----------
