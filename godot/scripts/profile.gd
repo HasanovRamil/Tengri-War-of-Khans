@@ -291,16 +291,6 @@ func _build_content() -> void:
 	var bottom_cols: BoxContainer = HBoxContainer.new() if _wide else VBoxContainer.new()
 	bottom_cols.add_theme_constant_override("separation", 14)
 	_body.add_child(bottom_cols)
-	var language_panel := _panel(Color("151d35"), UiKit.LINE, 17)
-	language_panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	bottom_cols.add_child(language_panel)
-	var lv := VBoxContainer.new()
-	lv.add_theme_constant_override("separation", 10)
-	language_panel.add_child(lv)
-	lv.add_child(_section_title("Dil", "🌐"))
-	# two columns also on a PC: the panel is half the width there and 4 columns cut the names
-	lv.add_child(UiKit.lang_grid(2, _build, 52.0))
-
 	var account_panel := _panel(Color("151d35"), UiKit.LINE, 17)
 	account_panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	bottom_cols.add_child(account_panel)
