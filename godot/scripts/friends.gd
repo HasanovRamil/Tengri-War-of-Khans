@@ -85,7 +85,7 @@ func _build() -> void:
 	if _name_edit != null and is_instance_valid(_name_edit):
 		_name = _name_edit.text
 	_name_edit = null
-	var parts := UiKit.nav_page(self, "online", I18n.t("Dostu oyuna dəvət et") if invite_game != "" else I18n.t("Dostlar"), _back)
+	var parts := UiKit.nav_page(self, "online", I18n.t("Dost dəvət et") if invite_game != "" else I18n.t("Dostlar"), _back)
 	var body: VBoxContainer = parts[0]
 	if invite_game == "":
 		body.add_child(UiKit.title(I18n.t("Dost əlavə et"), 24, UiKit.TEXT))
@@ -136,7 +136,7 @@ func _build() -> void:
 			btn = [I18n.t("Sil"), func(): act("POST", "/api/friends/remove", {"id": f.id}), "second"]
 		body.add_child(_item(f.name, seen(f), [btn], false, true))
 	if invite_game == "" and data.outgoing.size():
-		body.add_child(UiKit.title("⏳ " + I18n.t("Cavab gözləyən istəklər"), 24, UiKit.TEXT))
+		body.add_child(UiKit.title("⏳ " + I18n.t("Gözləyən istəklər"), 24, UiKit.TEXT))
 		for f in data.outgoing:
 			body.add_child(_item(f.name, "", [[I18n.t("Ləğv et"), func(): act("POST", "/api/friends/remove", {"id": f.id}), "second"]]))
 

@@ -3372,7 +3372,7 @@ func _refresh_net() -> void:
 		h.add_child(x)
 		v.add_child(h)
 		v.add_child(UiKit.label(I18n.t("5 dəqiqəyə qayıtmasa, onun yerinə kompüter oynayacaq."), 16, UiKit.GOLD))
-		v.add_child(UiKit.button(I18n.t("Yerini kompüterə ver"), func(): _hand_to_bot(pid), "main"))
+		v.add_child(UiKit.button(I18n.t("Kompüterə ver"), func(): _hand_to_bot(pid), "main"))
 		_banner.visible = true
 		return
 

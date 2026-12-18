@@ -194,7 +194,7 @@ func _on_store_message(t: String) -> void:
 
 
 func _build() -> void:
-	var titles := {"ai": "Oyunu qur", "hotseat": Layout.one_device(), "create": "Oyun yarat", "join": "Oyuna qoşul", "seat": "Dövlətimi / hökmdarımı dəyiş", "room": "Otaq ayarlarını dəyiş"}
+	var titles := {"ai": "Oyunu qur", "hotseat": Layout.one_device(), "create": "Oyun yarat", "join": "Oyuna qoşul", "seat": "Dövləti dəyiş", "room": "Otaq ayarları"}
 	if UiKit.is_wide(self):
 		# PC / tablet: the side menu and the whole window
 		var parts := UiKit.nav_page(self, UiKit.nav_section(self), I18n.t(titles[mode]), _back)
@@ -510,7 +510,7 @@ func _store_line(more: int) -> Control:
 	l.custom_minimum_size.x = 200
 	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	row.add_child(l)
-	var b := UiKit.button("🛒 " + I18n.t("Başqa hökmdarlar üçün mağazaya keç"), _open_store, "second")
+	var b := UiKit.button("🛒 " + I18n.t("Daha çox hökmdar"), _open_store, "second")
 	b.name = "StoreButton"
 	b.custom_minimum_size = Vector2(0, 50)
 	b.add_theme_font_size_override("font_size", 17)

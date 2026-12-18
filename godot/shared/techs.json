@@ -744,7 +744,7 @@
         "rider",
         "sakaArcher"
       ],
-      "text": "Atlı və Saka atlı oxçusu açılır."
+      "text": "Atlı və Saka oxçusu açılır."
     },
     {
       "id": "goldenArmor",
@@ -1015,7 +1015,7 @@
     },
     {
       "id": "siegeEngineers",
-      "name": "Mühasirə mühəndisləri",
+      "name": "Mühasirə ustaları",
       "branch": "forest",
       "tier": 3,
       "unique": true,

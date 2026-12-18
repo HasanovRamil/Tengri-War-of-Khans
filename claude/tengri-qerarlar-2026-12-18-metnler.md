@@ -12,3 +12,15 @@
 - **Fayllar:** `shared/i18n/*`, `shared/techs.json`, `shared/buildings.json`, `shared/civs.json`, `shared/game.json`, `godot/scripts/{setup,home,online,lobby,account,game,profile,store_screen,layout}.gd`, `godot/scripts/ui/{academy,tutorial,tile_panel,screens,ruler_sheet,army_view,ui_kit}.gd`, `godot/engine/turn.gd`, `src/game/{turn,describe}.ts`, `server/index.ts`, `server/privacy-consent.ts`.
 - **Deploy:** serverin göndərdiyi bir neçə mətn dəyişib, birləşəndən sonra deploy lazımdır. Qaydalar dəyişməyib.
 - **Növbəti:** rejimləri və açıq/gizli oyunu izah edən video (ayrıca tapşırıq).
+
+## Qısa adlar (PR: claude/short-names)
+
+Ramil "Dostlarla bir telefonda" adını uzun bildi və "Bir cihazda" seçdi. Eyni qayda ilə digər uzun adlar da qısaldıldı: ad qısa olur, izah kiçik yazıda və ya kartda qalır.
+
+- Rejim: "Dostlarla bir telefonda" / "Dostlarla bir kompüterdə" → **Bir cihazda** (TR Tek cihazda, EN Pass & Play, RU Одно устройство). Telefon və kompüter üçün artıq ayrı ad yoxdur (`Layout.one_device()`).
+- Əsgər adları (`shared/units.json` + tərcümələr): 52 ad ≤20 hərfə endirildi, məs. "Mali zəhərli ox oxçusu" → "Zəhərli oxçu", "Zənburək (dəvə topu)" → "Zənburək", "Avar zirehli nizəli atlısı" → "Avar nizəli atlısı". Mötərizədəki izahlar adlardan çıxdı.
+- Dövlətə xas əsgər adları (`civs.json` `unitNames`): 15 ad, əsasən rusca "конный лучник" → "лучник".
+- Gəmilər: İngiltərə "Kral donanması gəmisi" → "Kral gəmisi", Bizans "Dromon (yunan atəşi)" → "Dromon".
+- Araşdırmalar: "Mühasirə mühəndisləri" → "Mühasirə ustaları" (TR Kuşatma ustaları), TR "İmparatorluk Muhafızları" → "İmparator muhafızı", RU "Железные инструменты" → "Железные орудия".
+- Düymə və başlıqlar: "Dövlətimi / hökmdarımı dəyiş" → "Dövləti dəyiş", "Otaq ayarlarını dəyiş" → "Otaq ayarları", "Dostu oyuna dəvət et" → "Dost dəvət et", "Təklifi geri götür" → "Geri götür", "Tələb (ultimatum)" → "Tələb", "Sənə gələn təkliflər" → "Gələn təkliflər", "Göndərdiyim gözləyən təkliflər" → "Göndərdiklərim", "Cavab gözləyən istəklər" → "Gözləyən istəklər", "Onlayn oyunlara qayıt" → "Onlayn oyunlar", "Yerini kompüterə ver" → "Kompüterə ver", "Başqa hökmdarlar üçün mağazaya keç" → "Daha çox hökmdar"; EN "Against the computer" → "Vs Computer".
+- Qaydalar və rəqəmlər dəyişməyib.
