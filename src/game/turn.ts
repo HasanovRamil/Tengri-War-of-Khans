@@ -65,7 +65,7 @@ import {COMMANDER_LEVEL,
   isNaval,
   unitStats,
   unitsOf,
-  updateExplored, cityBarracksLevel, unitBarracksLevel, freeBarracks } from './rules';
+  updateExplored, cityBarracksLevel, unitBarracksLevel, freeBarracks, blockedWhy } from './rules';
 import { dropFromOrder, ensureTurnOrder, isBot, turnOrder } from './order';
 import type { City, GameEvent, GameState, Order, Player, ResourceKind, Resources, Tile, Unit } from './types';
 
@@ -251,9 +251,9 @@ export function resolveRound(prev: GameState, orders: Record<string, Order[]>, f
     // sonra oyunçunun yazdığı sıra ilə bir də sınanır. Səbəb həqiqətən varsa, son səbəb bildirilir.
     // `i` – əmrin oyunçunun siyahısındakı yeri; `fail` – indiyə qədərki səbəb.
     const retries: { p: Player; o: Order; i: number; fail?: GameEvent }[] = [];
-    const pend = (p: Player, o: Order, i: number, text: string, unitId?: string) => {
+    const pend = (p: Player, o: Order, i: number, text: string, unitId?: string, params?: Record<string, string | number>) => {
       const tmp: GameEvent[] = [];
-      if (unitId) failUnit(tmp, p, text, unitId); else fail(tmp, p, text);
+      if (unitId) failUnit(tmp, p, text, unitId, params); else fail(tmp, p, text, params);
       retries.push({ p, o, i, fail: tmp[0] });
     };
   
@@ -296,8 +296,9 @@ export function resolveRound(prev: GameState, orders: Record<string, Order[]>, f
           const dest: [number, number] | undefined = !blockedByWarGrace && (reach.has(`${o.x},${o.y}`) || metFoe || (phaseOccupancy.has(`${o.x},${o.y}`) && dist(u.x, u.y, o.x, o.y) <= unitStats(s, u).range)) ? [o.x, o.y] : undefined;
           // No silent detour to another tile: the unit stays and the player is told why.
           if (!dest) {
-            if (blockedByWarGrace) failUnit(ev, p, 'Yol bağlıdır', u.id);
-            else pend(p, o, i, 'Yol bağlıdır', u.id);
+            const why = blockedWhy(s, u, o.x, o.y, leaving);
+            if (blockedByWarGrace) failUnit(ev, p, why.text, u.id, why.params);
+            else pend(p, o, i, why.text, u.id, why.params);
             continue;
           }
           plannedUnitIds.add(u.id);
@@ -381,7 +382,14 @@ export function resolveRound(prev: GameState, orders: Record<string, Order[]>, f
             u.moved = true;
             doAttack(s, intent.p, u, occupant, ev, false);
           }
-        } else if (occupant.owner !== intent.p.id) failUnit(ev, intent.p, intent.ship ? 'Sahildəki xana doludur' : 'Xana başqa vahid tərəfindən tutulub', intent.unit.id);
+        } else if (occupant.owner !== intent.p.id) {
+          if (intent.ship) failUnit(ev, intent.p, 'Sahildəki xana doludur', intent.unit.id);
+          else {
+            // whose unit took the tile (often one that moved earlier in the round's order)
+            const why = blockedWhy(s, intent.unit, intent.to[0], intent.to[1]);
+            failUnit(ev, intent.p, why.text, intent.unit.id, why.params);
+          }
+        }
         else if (intent.ship) pend(intent.p, intent.o, intent.i, 'Sahildəki xana doludur');
         else pend(intent.p, intent.o, intent.i, 'Xana başqa vahid tərəfindən tutulub', intent.unit.id);
         snap();
@@ -659,8 +667,8 @@ function fail(ev: GameEvent[], p: Player, text: string, params?: Record<string, 
 }
 
 /** A failed order of one unit: the screen marks that unit after the round */
-function failUnit(ev: GameEvent[], p: Player, text: string, unitId: string) {
-  ev.push({ kind: 'fail', playerId: p.id, text, unitId });
+function failUnit(ev: GameEvent[], p: Player, text: string, unitId: string, params?: Record<string, string | number>) {
+  ev.push(params ? { kind: 'fail', playerId: p.id, text, params, unitId } : { kind: 'fail', playerId: p.id, text, unitId });
 }
 
 export function applyOrder(s: GameState, p: Player, o: Order, ev: GameEvent[]): void {
@@ -1175,9 +1183,13 @@ function retryMove(s: GameState, p: Player, o: Extract<Order, { kind: 'move' }>,
   const u = s.units[o.unitId];
   if (!u || u.owner !== p.id || u.fresh || u.moved) return fail(ev, p, 'Vahid hərəkət edə bilmir');
   const t = tileAt(s, o.x, o.y);
-  if (t?.owner && inWarGrace(s, p.id, t.owner)) return failUnit(ev, p, 'Yol bağlıdır', u.id);
-  if (unitAt(s, o.x, o.y)) return failUnit(ev, p, 'Xana başqa vahid tərəfindən tutulub', u.id);
-  if (!reachable(s, u, later).has(`${o.x},${o.y}`)) return failUnit(ev, p, 'Yol bağlıdır', u.id);
+  const there = unitAt(s, o.x, o.y);
+  if (there?.owner === p.id && !(t?.owner && inWarGrace(s, p.id, t.owner))) return failUnit(ev, p, 'Xana başqa vahid tərəfindən tutulub', u.id);
+  if ((t?.owner && inWarGrace(s, p.id, t.owner)) || there || !reachable(s, u, later).has(`${o.x},${o.y}`)) {
+    // say what closed the way: a truce, a rival unit (often one that moved earlier in the round's order), the distance
+    const why = blockedWhy(s, u, o.x, o.y, later);
+    return failUnit(ev, p, why.text, u.id, why.params);
+  }
   moveUnit(s, p, u, o.x, o.y, ev);
   updateExplored(s, p.id);
 }

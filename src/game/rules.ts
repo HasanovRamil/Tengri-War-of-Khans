@@ -924,6 +924,48 @@ export function reachable(s: GameState, u: Unit, free?: Set<number>): Map<string
   return best;
 }
 
+/**
+ * Why a move to (x, y) cannot go now (the order fails, no detour): a message template + params, so the
+ * player learns what closed the way — mostly a unit that a ruler earlier in the round's order moved there.
+ * free: as in reachable (own units that leave this round).
+ */
+export function blockedWhy(s: GameState, u: Unit, x: number, y: number, free?: Set<number>): { text: string; params?: Record<string, string | number> } {
+  const st = unitStats(s, u);
+  const t = tileAt(s, x, y);
+  if (!t || !canEnter(s, u, t, st)) return { text: 'Bu vahid o xanaya gedə bilməz' };
+  if (t.owner && inWarGrace(s, u.owner, t.owner)) return { text: 'Müharibə möhləti bitənədək qarşı tərəfin ərazisinə girmək olmaz' };
+  const key = `${x},${y}`;
+  const there = unitAt(s, x, y);
+  if (there && there.id !== u.id && !free?.has(y * s.width + x)) {
+    if (there.owner === u.owner) return { text: 'Hədəf xanada öz vahidin dayanır' };
+    const who = player(s, there.owner).name;
+    return there.moved ? { text: '{who} vahidi səndən əvvəl hədəf xanaya girdi', params: { who } } : { text: 'Hədəf xanada {who} vahidi dayanır', params: { who } };
+  }
+  const without = (keep: (v: Unit) => boolean): GameState => {
+    const kept: Record<string, Unit> = {};
+    for (const id in s.units) if (keep(s.units[id])) kept[id] = s.units[id];
+    return { ...s, units: kept };
+  };
+  // one rival unit whose absence would open the way: the nearest to the target (then by row, column)
+  const span = st.move + 3;
+  const near = Object.values(s.units)
+    .filter((v) => v.owner !== u.owner && dist(v.x, v.y, u.x, u.y) <= span)
+    .sort((a, b) => dist(a.x, a.y, x, y) - dist(b.x, b.y, x, y) || a.y - b.y || a.x - b.x);
+  for (const v of near) {
+    if (!reachable(without((w) => w.id !== v.id), u, free).has(key)) continue;
+    const who = player(s, v.owner).name;
+    if (hostile(s, u.owner, v.owner)) {
+      return v.moved
+        ? { text: 'Səndən əvvəl hərəkət edən {who} qoşunu yolu kəsdi: düşmənin yanından keçmək olmur', params: { who } }
+        : { text: 'Yolu {who} qoşunu kəsdi: düşmənin yanından keçmək olmur', params: { who } };
+    }
+    return v.moved ? { text: 'Səndən əvvəl hərəkət edən {who} vahidi yolu kəsdi', params: { who } } : { text: 'Yolu {who} vahidi kəsdi', params: { who } };
+  }
+  if (near.length && reachable(without((w) => w.owner === u.owner), u, free).has(key)) return { text: 'Yolu bir neçə yad vahid kəsdi' };
+  if (reachable(without((w) => w.id === u.id), u, free).has(key)) return { text: 'Yolu öz vahidlərin kəsir' };
+  return { text: 'Hədəf bu turda hərəkət məsafəsindən uzaqdır' };
+}
+
 // ---------- combat (Polytopia formula) ----------
 
 export const CAVALRY = units.cavalry as UnitType[];

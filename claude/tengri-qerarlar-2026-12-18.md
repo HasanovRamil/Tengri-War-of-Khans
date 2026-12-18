@@ -12,3 +12,10 @@
 - **PR:** #40.
 - **Fayllar:** `.github/workflows/godot-build.yml`, `server/index.ts` (`auth`), `godot/scripts/net.gd`. Testlər: `server/stay-signed-in.ts` (`npm test`), `godot/tests/run_tests.gd` (`_net`).
 - **Deploy:** server deploy lazımdır (`signedOut`), amma onsuz da yeni tətbiq köhnə serverlə düzgün işləyir.
+
+## Alınmayan hərəkət əmri səbəbini deyir ("Yol bağlıdır" əvəzinə)
+
+- **Nə idi:** Ramil (tur 25, Portuqaliya, sıra 3/15): gəmini dəniz xanasına göndərdi, planda gəmi orada görünürdü, tur bitəndən sonra yerində qaldı və yalnız "Keçən turun əmri icra olunmadı: Yol bağlıdır" yazıldı. Bu bug deyil, qaydadır: hərəkətlər sıra ilə icra olunur, səndən əvvəl gələn hökmdarlar öz vahidlərini artıq yeritmiş olur. Onların gəmisi yolun üstünə və ya yanına (düşmənin yanındakı xanada dayanmaq lazımdır) gəlsə, ya da hədəf xananı tutsa, əmr dolama yolsuz ləğv olunur. Onlayn oyunda görünməyən (dumandakı) vahid də eyni şəkildə yolu kəsə bilər. Problem mesajın heç nə izah etməməsi idi.
+- **İndi:** mühərrik səbəbi tapır və adını çəkir (`blockedWhy` / `blocked_why`): "Səndən əvvəl hərəkət edən {who} qoşunu yolu kəsdi: düşmənin yanından keçmək olmur", "{who} vahidi səndən əvvəl hədəf xanaya girdi", "Yolu {who} vahidi kəsdi", "Yolu bir neçə yad vahid kəsdi", "Yolu öz vahidlərin kəsir", "Hədəf bu turda hərəkət məsafəsindən uzaqdır", müharibə möhləti üçün mövcud mətn. Qayda dəyişmir, yalnız mesaj.
+- **Fayllar:** `src/game/rules.ts`, `src/game/turn.ts`, `godot/engine/rules.gd`, `godot/engine/turn.gd`, `shared/i18n/*.json`, testlər `scripts/rules-test.ts`, `godot/tests/conformance/games.json`.
+- **Deploy:** onlayn oyunda turu server hesablayır, ona görə yeni mesaj üçün server deploy lazımdır. Tərcümələr tətbiqin yeni build-i ilə gəlir (köhnə tətbiq mətni azərbaycanca göstərir).

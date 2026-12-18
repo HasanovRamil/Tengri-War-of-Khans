@@ -1849,6 +1849,56 @@ const withBarracks = (s: GameState, city: City, level = 3) => {
   check(!planAI(war, wb.id).some((o) => o.kind === 'offer'), 'İttifaqsız: the computer sends no offers');
 }
 
+// --- a move that fails says what closed the way (2026-12-18: gəmi "Yol bağlıdır" deyib yerində qaldı) ---
+{
+  const sea = () => {
+    const g = fresh();
+    for (const id of Object.keys(g.units)) delete g.units[id];
+    for (let y = 2; y <= 10; y++) for (let x = 2; x <= 10; x++) {
+      const t = tileAt(g, x, y)!; t.terrain = 'water'; t.cityId = undefined; t.building = undefined; t.resource = undefined; t.owner = undefined; t.road = undefined;
+    }
+    const [first, later] = turnOrder(g);
+    return { g, first, later };
+  };
+  const put = (g: GameState, owner: GameState['players'][number], x: number, y: number) => {
+    const u = spawnUnit(g, owner, 'ship', x, y);
+    u.fresh = false; u.moved = false; u.attacked = false;
+    return u;
+  };
+  const failOf = (r: GameState, id: string) => r.lastEvents.find((e) => e.kind === 'fail' && e.unitId === id) as Extract<GameEvent, { kind: 'fail' }> | undefined;
+  // an enemy who moves earlier in the round sails onto the way: the ship stays and is told who and why
+  {
+    const { g, first, later } = sea();
+    setRelation(g, first.id, later.id, 'war');
+    const mine = put(g, later, 4, 6);
+    const foe = put(g, first, 7, 4);
+    const r = round(g, { [later.id]: [{ kind: 'move', unitId: mine.id, x: 6, y: 6 }], [first.id]: [{ kind: 'move', unitId: foe.id, x: 5, y: 6 }] });
+    const f = failOf(r, mine.id);
+    check(r.units[mine.id].x === 4 && r.units[mine.id].y === 6, 'blocked way: the ship stays where it was');
+    check(f?.text === 'Səndən əvvəl hərəkət edən {who} qoşunu yolu kəsdi: düşmənin yanından keçmək olmur' && f.params?.who === first.name, `blocked way: an enemy that moved first is named (${JSON.stringify(f)})`);
+  }
+  // a ruler at peace who moves first takes the planned tile
+  {
+    const { g, first, later } = sea();
+    setRelation(g, first.id, later.id, 'peace');
+    const mine = put(g, later, 4, 6);
+    const other = put(g, first, 7, 4);
+    const r = round(g, { [later.id]: [{ kind: 'move', unitId: mine.id, x: 6, y: 6 }], [first.id]: [{ kind: 'move', unitId: other.id, x: 6, y: 6 }] });
+    const f = failOf(r, mine.id);
+    check(f?.text === '{who} vahidi səndən əvvəl hədəf xanaya girdi' && f.params?.who === first.name, `blocked way: a unit that took the tile first is named (${JSON.stringify(f)})`);
+  }
+  // a rival unit standing still (the plan could not see it, e.g. out of sight online) cuts the way
+  {
+    const { g, first, later } = sea();
+    setRelation(g, first.id, later.id, 'war');
+    const mine = put(g, later, 4, 6);
+    put(g, first, 5, 6);
+    const r = round(g, { [later.id]: [{ kind: 'move', unitId: mine.id, x: 6, y: 6 }] });
+    const f = failOf(r, mine.id);
+    check(f?.text === 'Yolu {who} qoşunu kəsdi: düşmənin yanından keçmək olmur' && f.params?.who === first.name, `blocked way: an enemy already there is named (${JSON.stringify(f)})`);
+  }
+}
+
 // --- zəncirli hərəkət: a unit may step into a tile its own neighbour leaves this round ---
 {
   const g = fresh();
@@ -1891,7 +1941,7 @@ const withBarracks = (s: GameState, city: City, level = 3) => {
   // an unreachable destination: no silent detour to another tile
   const far = round(g, { [a.id]: [{ kind: 'move', unitId: front.id, x: 9, y: 9 }] });
   check(far.units[front.id].x === 5 && far.units[front.id].y === 5, 'no detour: a unit that cannot reach its tile stays where it was');
-  check(far.lastEvents.some((e) => e.kind === 'fail' && e.text === 'Yol bağlıdır' && e.unitId === front.id), 'no detour: the player is told the road is closed');
+  check(far.lastEvents.some((e) => e.kind === 'fail' && e.text === 'Hədəf bu turda hərəkət məsafəsindən uzaqdır' && e.unitId === front.id), 'no detour: the player is told the tile is too far this round');
   // a unit that stops on the way says why (move event "short"); a full move says nothing
   const foe = put(b, 9, 5);
   const p0 = a;

@@ -206,12 +206,12 @@ static func resolve_round(prev: Dictionary, orders: Dictionary, frames = null) -
 		# İkinci cəhd: oyunçunun öz digər əmrindən asılı olduğu üçün indi alınmayan əmrlər döyüşdən sonra
 		# oyunçunun yazdığı sıra ilə bir də sınanır (src/game/turn.ts ilə eyni). "i" – əmrin siyahıdakı yeri.
 		var retries: Array = []
-		var pend := func(p: Dictionary, o: Dictionary, i: int, text: String, unit_id: String) -> void:
+		var pend := func(p: Dictionary, o: Dictionary, i: int, text: String, unit_id: String, params = null) -> void:
 			var tmp: Array = []
 			if unit_id != "":
-				_fail_unit(tmp, p, text, unit_id)
+				_fail_unit(tmp, p, text, unit_id, params)
 			else:
-				_fail(tmp, p, text)
+				_fail(tmp, p, text, params)
 			retries.append({"p": p, "o": o, "i": i, "fail": tmp[0]})
 		for p in [active_player]:
 			if not p.alive:
@@ -270,10 +270,11 @@ static func resolve_round(prev: Dictionary, orders: Dictionary, frames = null) -
 					var dest = [o.x, o.y] if not blocked_by_war_grace and (reach.has("%d,%d" % [o.x, o.y]) or met_foe or (phase_occupancy.has("%d,%d" % [o.x, o.y]) and Rules.idist(u.x, u.y, o.x, o.y) <= int(Rules.unit_stats(s, u).range))) else null
 					# No silent detour to another tile: the unit stays and the player is told why.
 					if dest == null:
+						var why := Rules.blocked_why(s, u, o.x, o.y, leaving)
 						if blocked_by_war_grace:
-							_fail_unit(ev, p, "Yol bağlıdır", u.id)
+							_fail_unit(ev, p, why.text, u.id, why.get("params"))
 						else:
-							pend.call(p, o, i, "Yol bağlıdır", u.id)
+							pend.call(p, o, i, why.text, u.id, why.get("params"))
 						continue
 					planned_unit_ids[u.id] = true
 					movement_intents.append({"p": p, "o": o, "i": i, "unit": u, "from": [u.x, u.y], "to": dest})
@@ -374,7 +375,12 @@ static func resolve_round(prev: Dictionary, orders: Dictionary, frames = null) -
 						mu.moved = true
 						_do_attack(s, intent.p, mu, occupant, ev, false)
 				elif occupant.owner != intent.p.id:
-					_fail_unit(ev, intent.p, "Sahildəki xana doludur" if intent.has("ship") else "Xana başqa vahid tərəfindən tutulub", intent.unit.id)
+					if intent.has("ship"):
+						_fail_unit(ev, intent.p, "Sahildəki xana doludur", intent.unit.id)
+					else:
+						# whose unit took the tile (often one that moved earlier in the round's order)
+						var why := Rules.blocked_why(s, intent.unit, intent.to[0], intent.to[1])
+						_fail_unit(ev, intent.p, why.text, intent.unit.id, why.get("params"))
 				elif intent.has("ship"):
 					pend.call(intent.p, intent.o, intent.i, "Sahildəki xana doludur", "")
 				else:
@@ -702,8 +708,11 @@ static func _fail(ev: Array, p: Dictionary, text: String, params = null) -> void
 
 
 ## A failed order of one unit: the screen marks that unit after the round
-static func _fail_unit(ev: Array, p: Dictionary, text: String, unit_id: String) -> void:
-	ev.append({"kind": "fail", "playerId": p.id, "text": text, "unitId": unit_id})
+static func _fail_unit(ev: Array, p: Dictionary, text: String, unit_id: String, params = null) -> void:
+	if params != null:
+		ev.append({"kind": "fail", "playerId": p.id, "text": text, "params": params, "unitId": unit_id})
+	else:
+		ev.append({"kind": "fail", "playerId": p.id, "text": text, "unitId": unit_id})
 
 
 static func apply_order(s: Dictionary, p: Dictionary, o: Dictionary, ev: Array) -> void:
@@ -1344,14 +1353,15 @@ static func _retry_move(s: Dictionary, p: Dictionary, o: Dictionary, ev: Array, 
 		_fail(ev, p, "Vahid hərəkət edə bilmir")
 		return
 	var t = Rules.tile_at(s, o.x, o.y)
-	if t != null and t.get("owner") != null and Diplomacy.in_war_grace(s, p.id, t.owner):
-		_fail_unit(ev, p, "Yol bağlıdır", u.id)
-		return
-	if Rules.unit_at(s, o.x, o.y) != null:
+	var there = Rules.unit_at(s, o.x, o.y)
+	var grace: bool = t != null and t.get("owner") != null and Diplomacy.in_war_grace(s, p.id, t.owner)
+	if there != null and there.owner == p.id and not grace:
 		_fail_unit(ev, p, "Xana başqa vahid tərəfindən tutulub", u.id)
 		return
-	if not Rules.reachable(s, u, later).has("%d,%d" % [o.x, o.y]):
-		_fail_unit(ev, p, "Yol bağlıdır", u.id)
+	if grace or there != null or not Rules.reachable(s, u, later).has("%d,%d" % [o.x, o.y]):
+		# say what closed the way: a truce, a rival unit (often one that moved earlier in the round's order), the distance
+		var why := Rules.blocked_why(s, u, o.x, o.y, later)
+		_fail_unit(ev, p, why.text, u.id, why.get("params"))
 		return
 	_move_unit(s, p, u, o.x, o.y, ev)
 	Rules.update_explored(s, p.id)
