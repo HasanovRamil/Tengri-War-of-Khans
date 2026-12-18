@@ -9,5 +9,6 @@
   - `net.cfg` əvvəl `.tmp`-yə yazılır, sonra yerinə qoyulur: yazı yarımçıq qalsa da giriş itmir.
 - **Giriş hələ də bitir (qəsdən):** yeni şifrə (bütün cihazlar), admin paneldə "hər yerdən çıxart", hesab silinməsi, "Çıxış" düyməsi (yalnız o cihazda).
 - **Bir dəfəlik:** köhnə açarlar itib, ona görə APK istifadəçiləri bu yeniləmədə **son dəfə** oyunu silib yenisini qurur və bir dəfə daxil olur. Play Store oyunçularına aid deyil.
+- **PR:** #40.
 - **Fayllar:** `.github/workflows/godot-build.yml`, `server/index.ts` (`auth`), `godot/scripts/net.gd`. Testlər: `server/stay-signed-in.ts` (`npm test`), `godot/tests/run_tests.gd` (`_net`).
 - **Deploy:** server deploy lazımdır (`signedOut`), amma onsuz da yeni tətbiq köhnə serverlə düzgün işləyir.
