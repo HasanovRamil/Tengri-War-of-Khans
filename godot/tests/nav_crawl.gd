@@ -5,6 +5,7 @@ extends Node
 ## With TENGRI_SERVER (a local server with DEV_SHOW_CODE=1) the logged-in screens are visited too.
 ## NAV_WIDE=1 uses a 1280×800 PC window. Screenshots of each screen go to <tmp>/godot_nav[_wide]/.
 ## Exit 1 when a button caused a script error.
+const Privacy := preload("res://scripts/ui/privacy.gd")
 
 var OUT := ""
 var errors: Array = []
@@ -92,7 +93,7 @@ func _ready() -> void:
 
 func _login() -> bool:
 	var stamp := str(Time.get_ticks_usec() % 100000)
-	var r: Dictionary = await Net.start_signup("Nav" + stamp, "nav%s@example.com" % stamp, "parol123")
+	var r: Dictionary = await Net.start_signup("Nav" + stamp, "nav%s@example.com" % stamp, "parol123", Privacy.version())
 	if not r.ok:
 		print("login failed: ", r)
 		return false

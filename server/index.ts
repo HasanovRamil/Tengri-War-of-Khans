@@ -18,6 +18,7 @@ import nodemailer from 'nodemailer';
 import geoip from 'geoip-country';
 import { WebSocket, WebSocketServer } from 'ws';
 import { checkEmail, ipLimiter, type EmailVerdict } from './email-check';
+import privacy from '../shared/privacy.json';
 
 import { planAI } from '../src/game/ai';
 import { CIV_LIST, CIVS } from '../src/game/civs';
@@ -134,6 +135,9 @@ interface User {
   usage?: { logins?: number; sessions?: number; seconds?: number; offlineGames?: number; lastSession?: number };
   /** achievements: progress, unlocks, credited games, chosen cosmetics (server/achievements.ts) */
   ach?: AccountAch;
+  /** when the player accepted the privacy rules (shared/privacy.json) and which version; missing = never */
+  consentAt?: number;
+  consentVersion?: number;
 }
 
 interface Seat {
@@ -868,7 +872,7 @@ function checkPassword(pw: string, stored?: string) {
 type Purpose = 'register' | 'reset' | 'email';
 const codeKey = (purpose: Purpose, email: string) => `${purpose}:${email}`;
 /** sign-ups waiting for their e-mail code, by e-mail */
-const pendingSignups = new Map<string, { username: string; passHash: string }>();
+const pendingSignups = new Map<string, { username: string; passHash: string; consentVersion: number }>();
 
 /** Make, store and mail a 6-digit code. Returns an error text, or the dev code / null on success. */
 async function sendCode(purpose: Purpose, email: string): Promise<{ error?: string; status?: number; devCode?: string }> {
@@ -910,13 +914,20 @@ function useCode(purpose: Purpose, email: string, code: string): string | null {
   return null;
 }
 
-const session = (u: User) => ({ token: u.token, user: { id: u.id, name: u.name, email: u.email } });
+/** The privacy rules (shared/privacy.json): a sign-up must accept this version. When it goes up, the app asks
+ *  every player whose consentVersion is lower to read and accept the new text before playing online again. */
+const PRIVACY_VERSION = privacy.version;
+const NEEDS_CONSENT = 'Davam etmək üçün qaydaları qəbul edin. Oyunun köhnə versiyasındasansa, oyunu yenilə.';
+const consentOf = (u: User) => ({ consentVersion: u.consentVersion ?? 0, consentAt: u.consentAt ?? null, privacyVersion: PRIVACY_VERSION });
+const session = (u: User) => ({ token: u.token, user: { id: u.id, name: u.name, email: u.email, ...consentOf(u) } });
 
 // Sign-up step 1: username, e-mail, password -> a code is mailed
 app.post('/api/auth/register', async (req, res) => {
   const username = String(req.body?.username ?? '').trim();
   const email = normEmail(req.body?.email);
   const password = String(req.body?.password ?? '');
+  // the box «Qaydaları oxudum və qəbul edirəm»: the app sends the version of the rules the player accepted
+  const consentVersion = Math.floor(Number(req.body?.consentVersion) || 0);
   if (!validUsername(username)) return bad(res, 'İstifadəçi adı 3–20 simvol olmalıdır: hərf, rəqəm, _ və ya .');
   if (!validEmail(email)) return bad(res, 'E-poçt ünvanı düzgün deyil');
   if (password.length < PASS_MIN) return bad(res, `Şifrə ən azı ${PASS_MIN} simvol olmalıdır`);
@@ -925,10 +936,11 @@ app.post('/api/auth/register', async (req, res) => {
   if (taken) return bad(res, 'Bu istifadəçi adı artıq tutulub', 409);
   const v = await checkEmail(email, !DEV_SHOW_CODE);
   if (v.error) return badEmail(res, v);
+  if (consentVersion < PRIVACY_VERSION) return bad(res, NEEDS_CONSENT);
   if (!codeIpOk(String(req.ip ?? ''))) return bad(res, TOO_MANY_CODES, 429);
   const r = await sendCode('register', email);
   if (r.error) return bad(res, r.error, r.status);
-  pendingSignups.set(email, { username, passHash: hashPassword(password) });
+  pendingSignups.set(email, { username, passHash: hashPassword(password), consentVersion: Math.min(consentVersion, PRIVACY_VERSION) });
   res.json({ ok: true, devCode: r.devCode });
 });
 
@@ -949,6 +961,8 @@ app.post('/api/auth/register/verify', (req, res) => {
     passHash: pending.passHash,
     token: crypto.randomBytes(24).toString('base64url'),
     createdAt: Date.now(),
+    consentAt: Date.now(),
+    consentVersion: pending.consentVersion,
   };
   users.set(u.id, u);
   byToken.set(u.token, u);
@@ -1142,7 +1156,6 @@ app.post('/api/auth/delete', (req, res) => {
   res.json({ ok: true });
 });
 
-const CONTACT_EMAIL = process.env.CONTACT_EMAIL ?? process.env.MAIL_FROM ?? process.env.SMTP_USER ?? '';
 const PAGE = (title: string, body: string) => `<!doctype html><html lang="az"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${title}</title>
 <style>body{font-family:system-ui,sans-serif;background:#1b1410;color:#f4e9d8;max-width:720px;margin:0 auto;padding:24px;line-height:1.6}h1,h2{color:#e8b64c}a{color:#e8b64c}input,button{font:inherit;padding:10px;border-radius:8px;border:1px solid #5b4a3c;width:100%;box-sizing:border-box;margin:6px 0}button{background:#c0392b;color:#fff;border:0;cursor:pointer}#msg{margin-top:12px}</style></head><body>${body}</body></html>`;
 
@@ -1208,28 +1221,54 @@ app.get('/windows', (_req, res) => res.redirect(302, 'desktop/godot/Tengri-Setup
 // …/mac: the macOS game (a zipped .app over 100 MB, so a GitHub release asset made by CI; not notarized, so the first start is right-click → Open)
 app.get('/mac', (_req, res) => res.redirect(302, 'https://github.com/HasanovRamil/Tengri-War-of-Khans/releases/download/mac-latest/Tengri-macOS.zip'));
 
+/** The privacy text (shared/privacy.json, the same text the game shows) as HTML: **bold**, "• " = a list line */
+const esc = (t: string) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+function privacyHtml(): string {
+  const names: Record<string, string> = { az: 'Azərbaycanca', en: 'English', tr: 'Türkçe', ru: 'Русский' };
+  const texts = privacy.texts as Record<string, { title: string; updated: string; intro: string[]; sections: { title: string; paras: string[] }[] }>;
+  const line = (t: string) => esc(t).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
+  const paras = (list: string[]) => {
+    let html = '';
+    let open = false;
+    for (const t of list) {
+      const item = t.startsWith('• ');
+      if (item && !open) html += '<ul>';
+      if (!item && open) html += '</ul>';
+      open = item;
+      html += item ? `<li>${line(t.slice(2))}</li>` : `<p>${line(t)}</p>`;
+    }
+    return html + (open ? '</ul>' : '');
+  };
+  const langs = Object.keys(texts);
+  let html = `<p>${langs.map((l) => `<a href="#${l}">${names[l] ?? l}</a>`).join(' · ')}</p>`;
+  for (const l of langs) {
+    const t = texts[l];
+    html += `<section id="${l}" lang="${l}"><h1>${esc(t.title)}</h1><p><i>${esc(t.updated)}</i></p>${paras(t.intro)}`;
+    for (const sec of t.sections) html += `<h2>${esc(sec.title)}</h2>${paras(sec.paras)}`;
+    html += '</section><hr>';
+  }
+  return html + '<p><a href="delete-account">Hesabı sil / Delete account / Удалить аккаунт</a> · <a href="https://www.maxmind.com">maxmind.com</a></p>';
+}
+
 app.get('/privacy', (_req, res) => {
-  res.type('html').send(
-    PAGE(
-      'Məxfilik siyasəti — Tengri: War of Khans',
-      `<h1>Məxfilik siyasəti</h1><p>Son yenilənmə: 8 dekabr 2026</p>
-<h2>Hansı məlumatları toplayırıq</h2><p>Kompüterə qarşı və bir telefonda oynanan oyunun özü cihazında qalır. Hesaba daxil olmusansa, oyunu yaxşılaşdırmaq üçün yalnız saylar saxlanılır: tətbiqi neçə dəfə açdığın, tətbiqdə keçirdiyin vaxt və neçə oflayn oyuna başladığın. Online oyun üçün hesab yaradanda istifadəçi adı, e-poçt ünvanı və şifrə (yalnız şifrələnmiş heş kimi) saxlanılır. Online oyunların vəziyyəti və göndərdiyin əmrlər serverdə saxlanılır.</p>
-<h2>Ödənişlər</h2><p>Hökmdarlar Google Play vasitəsilə alınır. Kart məlumatlarını biz görmürük; serverdə yalnız alınan məhsul, Google Play-in alış kodu (token) və tarix saxlanılır ki, aldığın hökmdarlar başqa cihazda da açılsın. Windows və veb versiyada ödəniş itch.io-da olur; serverdə itch-in alış nömrəsi saxlanılır. Ölkəyə görə qiymət üçün ölkən IP ünvanından serverin öz bazası ilə təyin olunur; IP və ölkə saxlanılmır və heç kimə göndərilmir. Bu məhsul MaxMind-in GeoLite2 məlumatlarını istifadə edir (<a href="https://www.maxmind.com">maxmind.com</a>).</p>
-<h2>Nə üçün istifadə edirik</h2><p>E-poçt yalnız hesabı təsdiqləmək və şifrəni bərpa etmək üçün kod göndərməyə istifadə olunur. Məlumatlar satılmır, reklam üçün istifadə olunmur və üçüncü tərəflərə verilmir.</p>
-<h2>Saxlama və silmə</h2><p>Məlumatlar hesab silinənə qədər saxlanılır. Hesabı tətbiqdə (Əsas ekran → Hesabı sil) və ya <a href="delete-account">bu səhifədə</a> silə bilərsən. Silinəndə istifadəçi adı, e-poçt və şifrə dərhal silinir.</p>
-<h2>Təhlükəsizlik</h2><p>Bütün əlaqə HTTPS ilə şifrələnir, şifrələr scrypt ilə heşlənir.</p>
-<h2>Uşaqlar</h2><p>Oyun 13 yaşdan kiçik uşaqlardan bilərəkdən məlumat toplamır.</p>
-<h2>Əlaqə</h2><p>Suallar üçün: ${CONTACT_EMAIL}</p>
-<hr><h2>Privacy policy (English)</h2><p>Offline games stay on your device; if you are signed in we keep only counts (app opens, time in the app, offline games started). Purchases go through Google Play (or itch.io on Windows and the web): we never see card details and store only the product, the store's purchase token or id and the date, so your rulers open on other devices. For country prices your country is looked up from your IP address in the server's own database; neither the IP nor the country is stored or sent anywhere. This product includes GeoLite2 data created by MaxMind, available from <a href="https://www.maxmind.com">maxmind.com</a>. For online play we store your username, e-mail and a hashed password, plus the state of your online games. E-mail is used only to send confirmation and password-reset codes. Data is never sold, used for ads or shared. You can delete your account in the app or on <a href="delete-account">this page</a>; your login data is erased immediately. All traffic uses HTTPS.</p>`,
-    ),
-  );
+  res.type('html').send(PAGE('Məxfilik siyasəti — Tengri: War of Khans', privacyHtml()));
 });
 
 app.get('/api/me', auth, (req, res) => {
   const u = (req as AuthedRequest).user;
   // profile numbers: every online game this account sat in (also ones no longer in memory) and its verified offline games
   const { played, won, playing } = profileStats(gamesOf(u.id), u.id, u.ach);
-  res.json({ id: u.id, name: u.name, email: u.email, createdAt: u.createdAt, stats: { played, won, playing, friends: u.friends?.length ?? 0 }, owned: u.owned ?? [], premium: hasPremium(u), saleHold: SALE_HOLD });
+  res.json({ id: u.id, name: u.name, email: u.email, createdAt: u.createdAt, stats: { played, won, playing, friends: u.friends?.length ?? 0 }, owned: u.owned ?? [], premium: hasPremium(u), saleHold: SALE_HOLD, ...consentOf(u) });
+});
+
+// The player accepted the privacy rules again (a new version, or an account made before the rules existed)
+app.post('/api/me/consent', auth, (req, res) => {
+  const u = (req as AuthedRequest).user;
+  if (Math.floor(Number(req.body?.version) || 0) !== PRIVACY_VERSION) return bad(res, NEEDS_CONSENT);
+  u.consentAt = Date.now();
+  u.consentVersion = PRIVACY_VERSION;
+  saveUsers();
+  res.json({ ok: true, ...consentOf(u) });
 });
 
 // ---------- usage (app opens, time in the app, offline games) ----------

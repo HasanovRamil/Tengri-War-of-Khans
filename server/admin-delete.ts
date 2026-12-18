@@ -34,7 +34,7 @@ const check = (ok: boolean, what: string) => { if (!ok) throw new Error(what); c
 try {
   await waitHealthy();
   const signup = async (username: string, email: string) => {
-    const st = await call('POST', '/api/auth/register', undefined, { username, email, password: 'parol123' });
+    const st = await call('POST', '/api/auth/register', undefined, { username, email, password: 'parol123', consentVersion: 1 });
     return call('POST', '/api/auth/register/verify', undefined, { email, code: st.devCode });
   };
   const admin = await signup('Xaqan', 'admin@example.com');

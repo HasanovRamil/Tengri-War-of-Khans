@@ -2,6 +2,7 @@ class_name UiKit
 extends RefCounted
 ## Unified Tengri strategy HUD: deep midnight navy, warm imperial gold, turquoise status,
 ## parchment text and restrained shadows. Shared tokens keep every screen visually consistent.
+const Privacy := preload("res://scripts/ui/privacy.gd")
 
 const BG := Color("071522")
 const PANEL := Color("0c1d2c")
@@ -414,8 +415,8 @@ static func round_icon_button(icon: Texture2D, cb: Callable, size := 64.0, tint 
 
 
 ## Settings: the sound (one switch for all and one for each part), the text size in five steps (the
-## middle is the default) and the language, each in its own card. `on_text` runs after the text size
-## or the language changed (the screen rebuilds itself with them). `actions` are the game's own lines
+## middle is the default), the language and the privacy rules, each in its own card. `on_text` runs
+## after the text size or the language changed (the screen rebuilds itself with them). `actions` are the game's own lines
 ## under the cards ([text, kind, callable], e.g. back to the menu, surrender); with them, the gold
 ## button at the bottom goes back to the game, without them it closes the window.
 static func open_settings(host: Control, on_text: Callable, actions: Array = []) -> void:
@@ -576,6 +577,11 @@ static func open_settings(host: Control, on_text: Callable, actions: Array = [])
 		# the language
 		var lg := _card(v, I18n.t("Dil"), art("m_globe"))
 		lg[1].add_child(lang_grid(2, func(): cover.queue_free(); retheme(); on_text.call(), 56.0))
+		# the privacy rules: the same text the player accepted at sign-up (scripts/ui/privacy.gd)
+		var pv := _card(v, I18n.t("Məxfilik siyasəti"), art("b_scroll"))
+		var read := button(I18n.t("Qaydaları oxu"), func(): Privacy.open(host, "read"), "second")
+		read.set_meta("privacy_open", true)
+		pv[1].add_child(read)
 		# the game's own lines (back to the menu, surrender) side by side
 		if actions.size():
 			var ar := HBoxContainer.new()

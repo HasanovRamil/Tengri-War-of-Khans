@@ -6,6 +6,7 @@ extends Node
 ## Owned levels come from three places, kept together in user://store.cfg:
 ##   Google Play purchases on this phone · the account on the server (purchases, admin gifts) · premium.
 ## Google Play needs the "GodotGooglePlayBilling" plugin (Godot AssetLib) on Android; elsewhere buying is off.
+const Privacy := preload("res://scripts/ui/privacy.gd")
 
 signal changed
 signal message(text: String)
@@ -243,6 +244,16 @@ func _grant(p: Dictionary) -> void:
 # ---------- account ----------
 
 
+## The account has not accepted this version of the privacy rules (an account from before them, or the rules
+## went up): ask again. A server that knows nothing of the rules (no privacyVersion), or that does not know this
+## version yet, asks nothing.
+static func needs_privacy(me) -> bool:
+	if not me is Dictionary or not me.has("privacyVersion"):
+		return false
+	var want := Privacy.version()
+	return int(me.privacyVersion) >= want and int(me.get("consentVersion", 0)) < want
+
+
 ## Bring in what the account holds on the server (purchases on other phones, admin gifts, premium)
 func sync_account() -> void:
 	if not Net.logged_in():
@@ -250,6 +261,8 @@ func sync_account() -> void:
 	var r: Dictionary = await Net.call_api("GET", "/api/me")
 	if not r.ok:
 		return
+	if needs_privacy(r.data):
+		Privacy.ask_again(get_tree())
 	# screens redraw on `changed` (closing open windows, scrolling to the top), and this runs
 	# every 10 s while an itch purchase is open and whenever the window gets focus: only say so
 	# when the account really holds something new

@@ -5,6 +5,8 @@ extends Node
 ## Two people: A signs up through the account screen, B through Net. A creates a game (setup screen),
 ## B joins with the code, A starts it in the waiting room, both send orders, the round is played
 ## and A's screen shows the replay and round 2. Then "↶" after "Turu bitir" takes the orders back.
+const Privacy := preload("res://scripts/ui/privacy.gd")
+
 var OUT := _tmp_dir("godot_online")
 
 var fails := 0
@@ -46,6 +48,7 @@ func _run() -> void:
 	acc._inputs.email.text = "ramil%s@gmial.com" % stamp
 	acc._inputs.password.text = "gizli123"
 	acc._inputs.password2.text = "gizli123"
+	acc._set_consent(true) # the rules box: no account without it
 	await _shot("2_signup")
 	# a typo in the domain: the server names the right address, the app offers it
 	await acc._submit()
@@ -66,7 +69,7 @@ func _run() -> void:
 
 	# ---- B: an account through Net only
 	Net.token = ""
-	var r: Dictionary = await Net.start_signup("Dost" + stamp, "dost%s@example.com" % stamp, "parol456")
+	var r: Dictionary = await Net.start_signup("Dost" + stamp, "dost%s@example.com" % stamp, "parol456", Privacy.version())
 	r = await Net.finish_signup("dost%s@example.com" % stamp, str(r.data.devCode))
 	check(r.ok, "B signed up")
 	var tok_b := Net.token
@@ -75,7 +78,7 @@ func _run() -> void:
 	check(r.ok, "B sent a friend request")
 	# ---- online play needs a bought ruler: the CI admin (ADMIN_EMAILS=ci-admin@example.com) gives A and B premium
 	Net.token = ""
-	r = await Net.start_signup("CiAdmin", "ci-admin@example.com", "parol789")
+	r = await Net.start_signup("CiAdmin", "ci-admin@example.com", "parol789", Privacy.version())
 	if r.ok:
 		r = await Net.finish_signup("ci-admin@example.com", str(r.data.devCode))
 	else:

@@ -1225,7 +1225,17 @@
     "{p}: meşə qırıldı": "{p}: лес вырублен",
     "Burada qırılacaq meşən yoxdur": "Здесь нет вашего леса для вырубки",
     "Düşmən meşədədir — əvvəl onu qov": "В лесу враг — сначала прогоните его",
-    "Bu turun əmrləri bərpa olundu: {n}": "Приказы этого хода восстановлены: {n}"
+    "Bu turun əmrləri bərpa olundu: {n}": "Приказы этого хода восстановлены: {n}",
+    "Qaydalar": "Правила",
+    "Məxfilik qaydaları yenilənib. Onlayn oynamağa davam etmək üçün oxu və qəbul et.": "Правила конфиденциальности обновлены. Прочитай и прими их, чтобы продолжать играть онлайн.",
+    "Hesabdan çıx": "Выйти из аккаунта",
+    "Oxudum, qəbul edirəm": "Прочитал(а), принимаю",
+    "Davam etmək üçün qaydaları qəbul edin": "Чтобы продолжить, примите правила",
+    "Qaydaları oxudum və qəbul edirəm": "Я прочитал(а) и принимаю Правила",
+    "[url]Qaydaları[/url] oxudum və qəbul edirəm": "Я прочитал(а) и принимаю [url]Правила[/url]",
+    "Məxfilik siyasəti": "Политика конфиденциальности",
+    "Qaydaları oxu": "Прочитать правила",
+    "Davam etmək üçün qaydaları qəbul edin. Oyunun köhnə versiyasındasansa, oyunu yenilə.": "Чтобы продолжить, примите правила. Если у тебя старая версия игры, обнови её."
   },
   "data": {
     "civs": {
