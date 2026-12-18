@@ -81,7 +81,7 @@ func _build() -> void:
 
 	# Who is logged in, friends and the bell (invitations + friend requests)
 	var profile := PanelContainer.new()
-	var pbox := UiKit.box(Color("151d3a"), 18, UiKit.LINE)
+	var pbox := UiKit.box(Color("24180f"), 18, Color("d4af37"))
 	pbox.content_margin_top = 12
 	pbox.content_margin_bottom = 12
 	profile.add_theme_stylebox_override("panel", pbox)
@@ -94,7 +94,7 @@ func _build() -> void:
 	who.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	who.alignment = BoxContainer.ALIGNMENT_CENTER
 	who.add_theme_constant_override("separation", 2)
-	var nm := UiKit.title(Net.user_name, 28 if wide else 24, UiKit.TEXT)
+	var nm := UiKit.title(Net.user_name, 28 if wide else 24, Color("f3dfb5"))
 	nm.clip_text = true
 	nm.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	who.add_child(nm)
@@ -249,7 +249,7 @@ func _pill(text: String, on: bool, cb: Callable) -> Button:
 
 func _section_card(title_text: String) -> PanelContainer:
 	var card := PanelContainer.new()
-	var sb := UiKit.box(UiKit.PANEL, 16, UiKit.LINE)
+	var sb := UiKit.box(Color("21170f"), 16, Color("a77a35"))
 	sb.content_margin_left = 20
 	sb.content_margin_right = 20
 	sb.content_margin_top = 16
@@ -297,7 +297,7 @@ func _map_thumb(settings: Dictionary, seed_text: String, size: Vector2) -> Contr
 	holder.custom_minimum_size = size
 	holder.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	holder.clip_children = CanvasItem.CLIP_CHILDREN_AND_DRAW
-	var bg := UiKit.box(Color("1f5e9e"), 12)
+	var bg := UiKit.box(Color("342414"), 12, Color("d4af37"))
 	holder.add_theme_stylebox_override("panel", bg)
 	var pic := TextureRect.new()
 	pic.texture = UiKit.map_preview(str(settings.get("mapType", "pangea")), n, absi(hash(seed_text)) % 100000)
@@ -310,7 +310,7 @@ func _map_thumb(settings: Dictionary, seed_text: String, size: Vector2) -> Contr
 	var ring := Panel.new()
 	ring.set_anchors_preset(Control.PRESET_FULL_RECT)
 	ring.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var rs := UiKit.box(Color(0, 0, 0, 0), 12, Color(UiKit.GOLD, 0.6))
+	var rs := UiKit.box(Color(0, 0, 0, 0), 12, Color("d4af37"))
 	rs.set_border_width_all(2)
 	ring.add_theme_stylebox_override("panel", rs)
 	holder.add_child(ring)
@@ -324,7 +324,7 @@ func _game_row(g: Dictionary, wide := true) -> Control:
 	var status := str(g.get("status", ""))
 	var card := PanelContainer.new()
 	card.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	var sb := UiKit.box(Color("18213f"), 16, UiKit.GOLD if is_turn else UiKit.LINE)
+	var sb := UiKit.box(Color("24190f"), 16, Color("e0b84f") if is_turn else Color("8a642f"))
 	sb.content_margin_top = 12
 	sb.content_margin_bottom = 12
 	card.add_theme_stylebox_override("panel", sb)
@@ -339,7 +339,7 @@ func _game_row(g: Dictionary, wide := true) -> Control:
 	details.add_theme_constant_override("separation", 6)
 	row.add_child(details)
 	var head := " · ".join(PackedStringArray([str(labels[0]), str(labels[1])].filter(func(x): return x != "")))
-	var t := UiKit.title(head if head != "" else I18n.t("Adsız oyun"), 24 if wide else 20, UiKit.TEXT)
+	var t := UiKit.title(head if head != "" else I18n.t("Adsız oyun"), 24 if wide else 20, Color("f3dfb5"))
 	t.clip_text = true
 	t.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	details.add_child(t)
@@ -348,7 +348,7 @@ func _game_row(g: Dictionary, wide := true) -> Control:
 	status_row.add_theme_constant_override("v_separation", 3)
 	details.add_child(status_row)
 	status_row.add_child(_nowrap(UiKit.label("👥  %d / %d" % [g.get("seats", []).size(), int(settings.get("maxHumans", 0))], 17, UiKit.TEXT)))
-	var st_col := UiKit.GOLD if is_turn else (UiKit.OK if status == "over" else UiKit.DIM)
+	var st_col := Color("f0c96a") if is_turn else (Color("9cc58a") if status == "over" else Color("d1b995"))
 	var st_icon := "✔" if status == "over" else "⌛"
 	status_row.add_child(_nowrap(UiKit.label(st_icon + "  " + _status(g), 17, st_col, is_turn)))
 
@@ -376,7 +376,7 @@ func _open_row(g: Dictionary) -> Control:
 	var settings: Dictionary = g.get("settings", {})
 	var labels := _map_labels(settings)
 	var card := PanelContainer.new()
-	var sb := UiKit.box(UiKit.PANEL2, 12, UiKit.LINE)
+	var sb := UiKit.box(Color("302012"), 12, Color("d4af37"))
 	sb.content_margin_left = 10
 	sb.content_margin_right = 10
 	sb.content_margin_top = 8
