@@ -865,32 +865,13 @@ function occupancy(s: GameState): Map<number, string> {
 }
 
 /**
- * Reachable tiles (Polytopia-like): 8 directions, forest/mountain stop movement,
- * roads cost half, entering a tile next to an enemy stops (zone of control).
+ * Reachable tiles (Polytopia-like): 8 directions, forest/mountain stop movement, roads cost half.
+ * No zone of control (2026-12-18): a unit passes right by an enemy; only a unit standing on a tile blocks it.
  */
 /** free: tile indices (y*width+x) to treat as empty — own units that leave this round */
 export function reachable(s: GameState, u: Unit, free?: Set<number>): Map<string, number> {
   const st = unitStats(s, u);
   const occ = occupancy(s);
-  // zone of control: only units we are at war with stop us
-  const foe = new Map<string, boolean>();
-  const isFoe = (owner: string) => {
-    let f = foe.get(owner);
-    if (f === undefined) foe.set(owner, (f = hostile(s, u.owner, owner)));
-    return f;
-  };
-  const enemyAdjacent = (x: number, y: number) => {
-    for (let dy = -1; dy <= 1; dy++)
-      for (let dx = -1; dx <= 1; dx++) {
-        if (!dx && !dy) continue;
-        const xx = x + dx;
-        const yy = y + dy;
-        if (xx < 0 || yy < 0 || xx >= s.width || yy >= s.height) continue;
-        const o = occ.get(yy * s.width + xx);
-        if (o && o !== u.owner && isFoe(o)) return true;
-      }
-    return false;
-  };
   const p = player(s, u.owner);
   const nomad = p.techs.includes('nomadMarch');
   // Köçəri həyat: land units setting out from their own land move one tile farther
@@ -913,7 +894,6 @@ export function reachable(s: GameState, u: Unit, free?: Set<number>): Map<string
       let remain = left - cost;
       if (remain < 0) continue;
       if (!st.naval && (t.terrain === 'forest' || t.terrain === 'mountain') && !t.road) remain = 0;
-      if (remain > 0 && enemyAdjacent(t.x, t.y)) remain = 0;
       const k = key(t.x, t.y);
       if ((best.get(k) ?? -1) >= remain) continue;
       best.set(k, remain);
@@ -946,19 +926,14 @@ export function blockedWhy(s: GameState, u: Unit, x: number, y: number, free?: S
     for (const id in s.units) if (keep(s.units[id])) kept[id] = s.units[id];
     return { ...s, units: kept };
   };
-  // one rival unit whose absence would open the way: the nearest to the target (then by row, column)
-  const span = st.move + 3;
+  // one rival unit standing on the only way through: the nearest to the target (then by row, column)
+  const span = st.move + 2;
   const near = Object.values(s.units)
     .filter((v) => v.owner !== u.owner && dist(v.x, v.y, u.x, u.y) <= span)
     .sort((a, b) => dist(a.x, a.y, x, y) - dist(b.x, b.y, x, y) || a.y - b.y || a.x - b.x);
   for (const v of near) {
     if (!reachable(without((w) => w.id !== v.id), u, free).has(key)) continue;
     const who = player(s, v.owner).name;
-    if (hostile(s, u.owner, v.owner)) {
-      return v.moved
-        ? { text: 'Səndən əvvəl hərəkət edən {who} qoşunu yolu kəsdi: düşmənin yanından keçmək olmur', params: { who } }
-        : { text: 'Yolu {who} qoşunu kəsdi: düşmənin yanından keçmək olmur', params: { who } };
-    }
     return v.moved ? { text: 'Səndən əvvəl hərəkət edən {who} vahidi yolu kəsdi', params: { who } } : { text: 'Yolu {who} vahidi kəsdi', params: { who } };
   }
   if (near.length && reachable(without((w) => w.owner === u.owner), u, free).has(key)) return { text: 'Yolu bir neçə yad vahid kəsdi' };

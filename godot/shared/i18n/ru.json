@@ -386,8 +386,6 @@
     "Hədəf xanada öz vahidin dayanır": "На целевой клетке стоит ваш собственный отряд",
     "{who} vahidi səndən əvvəl hədəf xanaya girdi": "Отряд {who} занял целевую клетку раньше вас",
     "Hədəf xanada {who} vahidi dayanır": "На целевой клетке стоит отряд {who}",
-    "Səndən əvvəl hərəkət edən {who} qoşunu yolu kəsdi: düşmənin yanından keçmək olmur": "Войско {who}, ходившее раньше вас, перекрыло путь: мимо врага пройти нельзя",
-    "Yolu {who} qoşunu kəsdi: düşmənin yanından keçmək olmur": "Войско {who} перекрыло путь: мимо врага пройти нельзя",
     "Səndən əvvəl hərəkət edən {who} vahidi yolu kəsdi": "Отряд {who}, ходивший раньше вас, перекрыл путь",
     "Yolu {who} vahidi kəsdi": "Отряд {who} перекрыл путь",
     "Yolu bir neçə yad vahid kəsdi": "Путь перекрыли несколько чужих отрядов",
