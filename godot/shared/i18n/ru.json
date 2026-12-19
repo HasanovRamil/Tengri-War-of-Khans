@@ -1648,7 +1648,11 @@
     "Xüsusi birlik": "Особый отряд",
     "Belə mesaj yoxdur": "Такого сообщения нет",
     "Bir az gözlə": "Подождите немного",
-    "Başlıq lazımdır": "Нужен заголовок"
+    "Başlıq lazımdır": "Нужен заголовок",
+    "Məğlubiyyət kimi sayılacaq: +{q} Qut.": "Это засчитается как поражение: +{q} Qut.",
+    "İndi çıxsanız Qut qazanmayacaqsınız. Təslim olmaq {m} dəqiqədən sonra məğlubiyyət kimi sayılır (daha {n} dəqiqə).": "Если выйдете сейчас, Qut не получите. Сдача засчитывается как поражение после {m} минут (ещё {n} мин.).",
+    "Bu gün: {n} oyun": "Сегодня: {n} игр",
+    "Qələbə +{w} Qut, məğlubiyyət +{l} Qut": "Победа +{w} Qut, поражение +{l} Qut"
   },
   "data": {
     "civs": {

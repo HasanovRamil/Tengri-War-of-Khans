@@ -178,6 +178,9 @@ interface Seat {
   ready?: boolean;
   /** rounds this person sent orders for themselves (online Qut needs most of the game played in person) */
   ownRounds?: number;
+  /** when this person surrendered, and in which round (a surrender after 15 minutes counts as a loss) */
+  surrenderedAt?: number;
+  surrenderRound?: number;
 }
 
 interface Game {
@@ -533,6 +536,8 @@ function creditOnlineGame(g: Game, live: boolean): number {
           humans: g.seats.length,
           won: Number(sum.won) > 0,
           surrendered: !!p?.surrendered,
+          surrenderMinutes: seat.surrenderedAt ? (seat.surrenderedAt - (g.startedAt ?? g.createdAt)) / 60_000 : 0,
+          surrenderRound: seat.surrenderRound ?? s.round,
           rounds: s.round,
           ownRounds: seat.ownRounds ?? 0,
           minutes: (Date.now() - (g.startedAt ?? g.createdAt)) / 60_000,
@@ -2691,12 +2696,24 @@ app.post('/api/games/:id/surrender', auth, (req, res) => {
   const seat = g.seats[Number(pid.slice(1))];
   seat.missed = 0;
   delete seat.awaySince;
+  seat.surrenderedAt = Date.now();
+  seat.surrenderRound = g.state.round;
   pingBot(g, pid, true, me.name, true);
   if (lastStandingWins(g)) return void res.json({ ok: true, over: true });
   saveGame(g);
   ping(g);
   maybeResolve(g);
   res.json({ ok: true });
+});
+
+// Before the "Təslim ol" question: would giving up now still count as a loss (Qut, a point), or pay nothing?
+app.get('/api/games/:id/surrender', auth, (req, res) => {
+  const u = (req as AuthedRequest).user;
+  const g = getGame(String(req.params.id));
+  if (!g || !pidOf(g, u.id) || !g.state) return bad(res, 'Oyun tapılmadı', 404);
+  const minutes = (Date.now() - (g.startedAt ?? g.createdAt)) / 60_000;
+  const min = QUT.online.surrenderMinMinutes;
+  res.json({ minutes: Math.floor(minutes), minMinutes: min, counts: minutes >= min, minutesLeft: Math.max(0, Math.ceil(min - minutes)), lossQut: QUT.online.loss });
 });
 
 // back in the game: take your empire back from the computer (from the next orders on)

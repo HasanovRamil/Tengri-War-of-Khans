@@ -1648,7 +1648,11 @@
     "Xüsusi birlik": "Özel birlik",
     "Belə mesaj yoxdur": "Böyle bir mesaj yok",
     "Bir az gözlə": "Biraz bekle",
-    "Başlıq lazımdır": "Başlık gerekli"
+    "Başlıq lazımdır": "Başlık gerekli",
+    "Məğlubiyyət kimi sayılacaq: +{q} Qut.": "Yenilgi sayılacak: +{q} Qut.",
+    "İndi çıxsanız Qut qazanmayacaqsınız. Təslim olmaq {m} dəqiqədən sonra məğlubiyyət kimi sayılır (daha {n} dəqiqə).": "Şimdi çıkarsanız Qut kazanamazsınız. Teslim olmak {m} dakikadan sonra yenilgi sayılır ({n} dakika daha).",
+    "Bu gün: {n} oyun": "Bugün: {n} oyun",
+    "Qələbə +{w} Qut, məğlubiyyət +{l} Qut": "Galibiyet +{w} Qut, yenilgi +{l} Qut"
   },
   "data": {
     "civs": {
