@@ -301,7 +301,7 @@ func _tile_specs() -> Array:
 	return [
 		["Store", "Mağaza", "lp_i_chest", func(): StoreScreen.return_to_scene = "home"; StoreScreen.tab = "chests"; App.go("store")],
 		["Collection", "Kolleksiya", "lp_i_collection", func(): CollectionScreen.return_to_scene = "home"; App.go("collection")],
-		["Leaderboard", "Liderlik", "lp_i_trophy", func(): StoreScreen.return_to_scene = "home"; StoreScreen.tab = "free"; App.go("store")],
+		["Leaderboard", "Liderlik", "lp_i_trophy", func(): LeaderboardScreen.return_to_scene = "home"; App.go("leaderboard")],
 		["Academy", "Akademiya", "lp_i_book", func(): App.go("academy")],
 	]
 
@@ -409,7 +409,7 @@ func _tile(spec: Array, r: Rect2, size_px: float, label_inside := false) -> void
 
 ## The daily chain: the account's 7-day login calendar (the server's rewards); a tap opens the free tab
 func _daily_chain(r: Rect2, wide: bool) -> void:
-	var b := _bare_button(r, func(): StoreScreen.return_to_scene = "home"; StoreScreen.tab = "free"; App.go("store"))
+	var b := _bare_button(r, func(): StreakScreen.return_to_scene = "home"; App.go("streak"))
 	b.name = "DailyChain"
 	b.tooltip_text = I18n.t("Gündəlik zəncir")
 	_nine("yt_panel_s", 43, Rect2(Vector2.ZERO, r.size), b)

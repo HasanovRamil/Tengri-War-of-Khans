@@ -813,7 +813,13 @@ func _tab_free() -> void:
 	var gift := _gift_text(up[0]) if not up.is_empty() else ""
 	var in_week := posmod(int(st.get("count", 0)), 7)
 	var sub := I18n.t("Bu günün mükafatı: {g} · {n}-ci gün", {"g": gift, "n": day}) if today else I18n.t("Zəncir: {n} gün ard-arda · 365 günə qədər", {"n": int(st.get("count", 0))})
-	var daily := _free_row("lp_f_daily", I18n.t("Gündəlik zəncir"), sub, float(in_week) / 7.0, I18n.t("Götür") if today else I18n.t("Sabah"), today, func(): _claim_daily(true, false), "DailyRow", "%d / 7" % in_week, false, 7)
+	var daily := _free_row("lp_f_daily", I18n.t("Gündəlik zəncir"), sub, float(in_week) / 7.0, I18n.t("Götür") if today else I18n.t("Bax"), today, func(): _claim_daily(true, false), "DailyRow", "%d / 7" % in_week, false, 7)
+	if not today:
+		var tb: Button = daily.find_child("Take", true, false)
+		for c in tb.pressed.get_connections():
+			tb.pressed.disconnect(c.callable)
+		tb.pressed.connect(UiKit._click)
+		tb.pressed.connect(func(): StreakScreen.return_to_scene = "store"; App.go("streak"))
 	g.add_child(daily)
 	if int(st.get("missed", 0)) > 0 and bool(st.get("restorable", false)):
 		var cost := int(st.get("restoreCost", 0))
@@ -836,7 +842,7 @@ func _tab_free() -> void:
 	g.add_child(_free_row("lp_f_online", I18n.t("Onlayn oyna"), I18n.t("Qələbə +{w} Qut, məğlubiyyət +{l} Qut · Bu gün {a} / {b}", {"w": int(on.get("win", 10)), "l": int(on.get("loss", 5)), "a": onn, "b": onmax}), float(onn) / maxf(1.0, float(onmax)), I18n.t("Oyna"), true, func(): App.go("online"), "OnlineRow", I18n.t("{a} / {b} oyun", {"a": onn, "b": onmax})))
 	# the week's leaderboard
 	var lb: Dictionary = w.get("leaderboard", {}) if w.get("leaderboard") is Dictionary else {}
-	g.add_child(_free_row("lp_f_trophy", I18n.t("Həftəlik liderlik"), I18n.t("{p} xal · {g} oyun", {"p": int(lb.get("pts", 0)), "g": int(lb.get("games", 0))}) + " · " + _week_left_text(), 0.0, I18n.t("Bax"), true, _leaderboard, "LeaderboardRow"))
+	g.add_child(_free_row("lp_f_trophy", I18n.t("Həftəlik liderlik"), I18n.t("{p} xal · {g} oyun", {"p": int(lb.get("pts", 0)), "g": int(lb.get("games", 0))}) + " · " + _week_left_text(), 0.0, I18n.t("Bax"), true, func(): LeaderboardScreen.return_to_scene = "store"; App.go("leaderboard"), "LeaderboardRow"))
 	# the level and the day's missions
 	var level := int(w.get("level", 1))
 	var pending := int(w.get("levelPending", 0))
@@ -848,7 +854,7 @@ func _tab_free() -> void:
 		var mid := String(m.id)
 		var can := not bool(m.claimed) and int(m.progress) >= int(m.target)
 		g.add_child(_free_row("lp_i_swords", I18n.t("Günlük tapşırıq"), "%s (+%d Qut)" % [I18n.t(String(m.text)), int(m.qut)], float(m.progress) / maxf(1.0, float(m.target)), I18n.t("Alındı") if bool(m.claimed) else I18n.t("Al"), can, func(): _claim("mission", {"id": mid}), "Mission_" + mid, "%d / %d" % [int(m.progress), int(m.target)]))
-	g.add_child(_free_row("st_coin", I18n.t("Qut tarixçəsi"), I18n.t("Qut tarixçəsi: hər qazanc və xərc"), 0.0, I18n.t("Bax"), Net.logged_in(), _ledger, "LedgerRow"))
+	g.add_child(_free_row("st_coin", I18n.t("Qut tarixçəsi"), I18n.t("Qut tarixçəsi: hər qazanc və xərc"), 0.0, I18n.t("Bax"), Net.logged_in(), func(): LedgerScreen.return_to_scene = "store"; App.go("ledger"), "LedgerRow"))
 	if not Net.logged_in():
 		_content.add_child(_tc(I18n.t("Mükafatları almaq üçün hesaba daxil ol"), 17.0, LABEL_GOLD, true))
 	_content.add_child(_foot(I18n.t("Pulsuz mükafatlar hər gün Bakı vaxtı ilə 00:00-da yenilənir")))
