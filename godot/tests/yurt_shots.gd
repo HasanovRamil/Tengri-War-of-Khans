@@ -63,6 +63,11 @@ func _screens() -> Array:
 		["friends_list", true, func(): Friends.invite_game = "", func(s): s.error = ""; s.data = _friends(); s._build()],
 		["friends_requests", true, func(): Friends.invite_game = "", func(s): s.error = ""; s.data = _friends(); s.tab = "requests"; s._build()],
 		["lobby_room", false, func(): Lobby.code_hidden = false, func(s): s.g = _room(); s._build()],
+		["collection", true, func(): CollectionScreen.detail_id = ""; Store.owned = ["seljuk.alp-arslan", "europeanHuns.attila", "ottoman.osman-qazi", "gokturk.bilge-qaghan"], null],
+		["ruler_detail", true, func(): CollectionScreen.detail_id = "europeanHuns.attila", null],
+		["ruler_detail_locked", true, func(): CollectionScreen.detail_id = "ottoman.fatih-sultan-mehmed", null],
+		["crate_open", true, func(): StoreScreen.tab = "chests", func(s): s._show_drops("", [{"rulerId": "europeanHuns.attila", "civId": "europeanHuns", "rarity": "epic"}], "epic")],
+		["crate_reveal", true, func(): StoreScreen.tab = "chests", func(s): s._reveal("", [{"rulerId": "europeanHuns.attila", "civId": "europeanHuns", "rarity": "epic", "duplicate": true, "qut": 1500}], "epic")],
 		["lobby_hidden", false, func(): Lobby.code_hidden = true, func(s): s.g = _room(); s._build()],
 	]
 
@@ -86,6 +91,7 @@ func _run() -> void:
 				Net.user_name = ""
 			s[2].call()
 			var scene: String = s[0].split("_")[0]
+			scene = {"ruler": "collection", "crate": "store"}.get(scene, scene)
 			if scene == "settings":
 				get_tree().change_scene_to_file("res://scenes/home.tscn")
 				await _frames(8)

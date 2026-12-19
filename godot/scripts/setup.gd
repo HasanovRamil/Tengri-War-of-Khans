@@ -10,6 +10,7 @@ extends Control
 static var invite_after: Array = []
 static var mode := "ai" ## ai, hotseat, create, join; in a waiting room: seat (my state/ruler), room (host: settings)
 static var join_code := ""
+static var preselect := "" ## a roster ruler id to start with (the ruler page's "Bu hökmdarla oyna")
 static var room := {} ## the waiting room (Lobby's game summary) for the seat / room modes
 ## what the page held when the player went to the store from it; put back on return (same mode / code)
 static var _resume := {}
@@ -62,6 +63,14 @@ func _ready() -> void:
 		sel = String(mine[0])
 	if mode == "hotseat":
 		picked = picked.filter(func(c): return mine.has(c))
+	if preselect != "" and Data.roster.has(preselect) and Store.owns_ruler(preselect):
+		var pr: Dictionary = Data.roster[preselect]
+		sel = String(pr.civId)
+		roster_pick[sel] = preselect
+		var leg = pr.get("legacy")
+		if leg is String:
+			ruler_pick[sel] = int(String(leg).split(":")[1]) - 1
+	preselect = ""
 	# a purchase (or the account's gifts) arriving redraws the rulers; store messages show under them
 	Store.changed.connect(_on_store_changed)
 	Store.message.connect(_on_store_message)

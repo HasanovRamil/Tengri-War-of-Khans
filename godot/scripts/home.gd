@@ -300,7 +300,7 @@ func _plank_specs() -> Array:
 func _tile_specs() -> Array:
 	return [
 		["Store", "Mağaza", "lp_i_chest", func(): StoreScreen.return_to_scene = "home"; StoreScreen.tab = "chests"; App.go("store")],
-		["Collection", "Kolleksiya", "lp_i_collection", func(): RulerStore.return_to_scene = "home"; App.go("rulers")],
+		["Collection", "Kolleksiya", "lp_i_collection", func(): CollectionScreen.return_to_scene = "home"; App.go("collection")],
 		["Leaderboard", "Liderlik", "lp_i_trophy", func(): StoreScreen.return_to_scene = "home"; StoreScreen.tab = "free"; App.go("store")],
 		["Academy", "Akademiya", "lp_i_book", func(): App.go("academy")],
 	]

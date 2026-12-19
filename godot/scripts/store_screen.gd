@@ -991,7 +991,7 @@ func _ask_chest(id: String) -> void:
 		if not r.ok:
 			_say(r.error)
 			return
-		_show_drops(I18n.t("Sandıq açıldı!"), r.result.get("drops", [])))
+		_show_drops(I18n.t("Sandıq açıldı!"), r.result.get("drops", []), id))
 
 
 ## This opening's chances: they change with every opening, so they are shown before each one
@@ -1022,7 +1022,7 @@ func _ask_weekly() -> void:
 			_say(r.error)
 			return
 		var drop = r.result.get("drop")
-		_show_drops(I18n.t("Sandıq açıldı!"), [drop] if drop is Dictionary else []))
+		_show_drops(I18n.t("Sandıq açıldı!"), [drop] if drop is Dictionary else [], "weekly"))
 
 
 func _claim_starter() -> void:
@@ -1030,7 +1030,7 @@ func _claim_starter() -> void:
 	if not r.ok:
 		_say(r.error)
 		return
-	_show_drops(I18n.t("İlk hökmdarın!"), r.result.get("drops", []))
+	_show_drops(I18n.t("İlk hökmdarın!"), r.result.get("drops", []), "starter")
 
 
 # ---------- Qut al ----------
@@ -1412,49 +1412,6 @@ func _confirm(text: String, ok_text: String, cb: Callable) -> void:
 	_label_on(no, I18n.upper(I18n.t("Ləğv et")), Vector2(no.get_meta("tex_w", 140.0) / 2.0, no.get_meta("tex_h", 56.0) / 2.0), 18, CREAM, 120)
 
 
-## What came out: each ruler with its portrait (or "?"), name, rarity and state; a duplicate shows its Qut
-func _show_drops(title: String, drops: Array) -> void:
-	var o := _overlay()
-	var cols := clampi(drops.size(), 1, 5)
-	var h := 380.0 if not drops.is_empty() else 220.0
-	var at := _modal_panel(o, h)
-	var t := Home.outlined(I18n.upper(title), 26.0 * _u, LABEL_GOLD, 600.0 * _u)
-	t.position = at + Vector2(338 * _u - t.size.x / 2.0, 46 * _u - t.size.y / 2.0)
-	o.add_child(t)
-	var cw := minf(150.0, 600.0 / cols)
-	var x0 := 338.0 - cw * cols / 2.0
-	for i in drops.size():
-		var dr: Dictionary = drops[i]
-		var r := _ruler(String(dr.get("rulerId", "")))
-		var ri := maxi(0, RARITIES.find(String(dr.get("rarity", r.get("rarity", "standard")))))
-		var cx := x0 + cw * (i + 0.5)
-		var box := Control.new()
-		box.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		box.position = at + Vector2(cx - cw / 2.0 + 8, 76) * _u
-		box.size = Vector2(cw - 16, cw - 16) * _u
-		o.add_child(box)
-		_portrait_at(box, r, Rect2(Vector2.ZERO, box.size))
-		var nm := Home.outlined(_rname(r) if not r.is_empty() else "?", 14.0 * _u, CREAM, (cw - 6) * _u, 2)
-		nm.position = at + Vector2(cx * _u - nm.size.x / 2.0, (76 + cw - 8) * _u)
-		o.add_child(nm)
-		var rn := Home.outlined(I18n.upper(I18n.t(RARITY_NAMES[ri])), 13.0 * _u, RARITY_COLORS[ri], (cw - 6) * _u)
-		rn.position = at + Vector2(cx * _u - rn.size.x / 2.0, (76 + cw + 30) * _u)
-		o.add_child(rn)
-		var sub := _civ_name(String(dr.get("civId", r.get("civId", ""))))
-		if bool(dr.get("duplicate", false)):
-			sub = I18n.t("Dublikat: +{n} Qut", {"n": _num(int(dr.get("qut", 0)))})
-		var cn := Home.outlined(sub, 13.0 * _u, TURQ if bool(dr.get("duplicate", false)) else SOFT, (cw - 6) * _u, 2)
-		cn.position = at + Vector2(cx * _u - cn.size.x / 2.0, (76 + cw + 50) * _u)
-		o.add_child(cn)
-	if drops.is_empty():
-		var nl := Home.outlined(I18n.t("Hökmdar qalmadı"), 16.0 * _u, TURQ, 600.0 * _u)
-		nl.position = at + Vector2(338 * _u - nl.size.x / 2.0, (h - 120) * _u)
-		o.add_child(nl)
-	var ok := _picture_button(o, "on_gold", Rect2(at + Vector2(233, h - 78) * _u, Vector2(210, 64) * _u), _close_modal)
-	ok.name = "Done"
-	_label_on(ok, I18n.upper(I18n.t("Oldu")), Vector2(105, 32), 23, CREAM, 160)
-
-
 ## A new account's first ruler: offered once when the store opens and the starter crate is still closed
 func _offer_starter() -> void:
 	if _starter_offered or not is_inside_tree() or (_modal != null and is_instance_valid(_modal)):
@@ -1590,3 +1547,162 @@ func _icon_in(b: Control, tex: Texture2D, part: float, at := Rect2()) -> void:
 		t.position = (b.size - t.size) / 2.0
 	b.add_child(t)
 
+
+
+# ---------- a chest opens (mock-up 11) ----------
+
+
+const OPENING := {"standard": "Standart sandıq açılır…", "rare": "Nadir sandıq açılır…", "epic": "Epik sandıq açılır…", "weekly": "Həftəlik sandıq açılır…", "starter": "Başlanğıc sandığı açılır…"}
+
+
+## The whole screen for an opening: the yurt behind, a column in the middle
+func _stage() -> VBoxContainer:
+	var o := _overlay()
+	var vs := size if size.x > 0.0 else get_viewport_rect().size
+	var bg := Yurt.picture(o, "lp_bg_pc" if _wide else "lp_bg", Rect2(Vector2.ZERO, vs))
+	bg.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+	bg.modulate = Color(0.85, 0.8, 0.76)
+	var v := _v(18)
+	v.name = "Stage"
+	v.alignment = BoxContainer.ALIGNMENT_CENTER
+	v.set_anchors_preset(Control.PRESET_FULL_RECT)
+	v.offset_left = 20 * _u
+	v.offset_right = -20 * _u
+	v.offset_top = 30 * _u
+	v.offset_bottom = -30 * _u
+	v.mouse_filter = Control.MOUSE_FILTER_PASS
+	o.add_child(v)
+	return v
+
+
+## What came out. chest: the kind that was opened ("standard", "weekly", …): first the closed chest
+## ("… açılır", tap to open), then the rulers; without it the rulers at once (a ruler bought, a collection)
+func _show_drops(title: String, drops: Array, chest := "") -> void:
+	if chest == "":
+		_reveal(title, drops, chest)
+		return
+	var v := _stage()
+	v.add_child(_plank(I18n.t(OPENING.get(chest, "Sandıq açılır…"))))
+	var pic := _img("lp_weekly" if chest == "weekly" else "lp_chest_" + (chest if chest in RARITIES else "standard"), Vector2(420, 330) if not _wide else Vector2(380, 290))
+	pic.name = "Chest"
+	pic.pivot_offset = pic.custom_minimum_size / 2.0
+	v.add_child(pic)
+	var tap := _plate(30.0)
+	tap.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	tap.add_child(_tc(I18n.t("Açılmaq üçün toxun…"), 22.0, CREAM))
+	v.add_child(tap)
+	# the chest breathes, a tap shakes it open
+	var tw := pic.create_tween().set_loops()
+	tw.tween_property(pic, "scale", Vector2(1.05, 1.05), 0.6).set_trans(Tween.TRANS_SINE)
+	tw.tween_property(pic, "scale", Vector2.ONE, 0.6).set_trans(Tween.TRANS_SINE)
+	var opened := [false]
+	var go := func():
+		if opened[0]:
+			return
+		opened[0] = true
+		tw.kill()
+		var sh := pic.create_tween()
+		for i in 4:
+			sh.tween_property(pic, "rotation", 0.06 if i % 2 == 0 else -0.06, 0.06)
+		sh.tween_property(pic, "rotation", 0.0, 0.05)
+		sh.tween_property(pic, "modulate", Color(2.2, 2.0, 1.4, 0.0), 0.25)
+		await sh.finished
+		if is_instance_valid(v):
+			_close_modal_now()
+			_reveal(title, drops, chest)
+	var hit := Button.new()
+	hit.name = "TapToOpen"
+	hit.flat = true
+	hit.focus_mode = Control.FOCUS_NONE
+	hit.set_anchors_preset(Control.PRESET_FULL_RECT)
+	hit.pressed.connect(go)
+	v.get_parent().add_child(hit)
+
+
+## Closes the dialog without building the page again (one dialog follows another)
+func _close_modal_now() -> void:
+	if _modal != null and is_instance_valid(_modal):
+		_modal.queue_free()
+	_modal = null
+
+
+## "YENİ HÖKMDAR!": each ruler's card (portrait or "?", name, state, rarity); a duplicate says the Qut it paid;
+## "Kolleksiyaya bax" and, after a chest, "Yenə aç" at the price of the chest just opened
+func _reveal(title: String, drops: Array, chest: String) -> void:
+	var v := _stage()
+	var all_dup := not drops.is_empty() and drops.all(func(d): return bool(d.get("duplicate", false)))
+	var head := title
+	if chest != "" and not drops.is_empty():
+		head = I18n.t("Təkrar hökmdar!") if all_dup else (I18n.t("Yeni hökmdar!") if drops.size() == 1 else I18n.t("Yeni hökmdarlar!"))
+	v.add_child(_plank(head))
+	if drops.is_empty():
+		v.add_child(_tc(I18n.t("Hökmdar qalmadı"), 18.0, TURQ))
+	var row := _h(16)
+	row.alignment = BoxContainer.ALIGNMENT_CENTER
+	var big := drops.size() == 1
+	for dr in drops:
+		var r := _ruler(String(dr.get("rulerId", "")))
+		var ri := maxi(0, RARITIES.find(String(dr.get("rarity", r.get("rarity", "standard")))))
+		var card := _card(CHEST_TINT[ri], 16.0)
+		card.name = "Drop_" + String(dr.get("rulerId", "")).replace(".", "_")
+		var cv := _v(6)
+		var sz := (300.0 if big else 150.0) if not _wide else (230.0 if big else 140.0)
+		cv.add_child(_face(r, sz, false))
+		var nm := _tc(I18n.upper(_rname(r)) if not r.is_empty() else "?", 24.0 if big else 16.0, CREAM)
+		nm.custom_minimum_size.x = sz * _u
+		nm.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		cv.add_child(nm)
+		cv.add_child(_tc(_civ_name(String(dr.get("civId", r.get("civId", "")))), 16.0 if big else 13.0, SOFT))
+		var chip := _plate(14.0)
+		chip.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+		chip.add_child(_tc(I18n.upper(I18n.t(RARITY_NAMES[ri])), 15.0, RARITY_COLORS[ri]))
+		cv.add_child(chip)
+		if bool(dr.get("duplicate", false)):
+			var dup := _plate(12.0)
+			dup.name = "Duplicate"
+			dup.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+			var dv := _v(2)
+			dv.add_child(_tc(I18n.upper(I18n.t("Təkrar hökmdar")) + ":", 13.0, SOFT))
+			dv.add_child(_tc(I18n.t("+{n} Qut qaytarıldı", {"n": _num(int(dr.get("qut", 0)))}), 16.0, LABEL_GOLD))
+			dup.add_child(dv)
+			cv.add_child(dup)
+		card.add_child(cv)
+		row.add_child(card)
+	var scroll := ScrollContainer.new()
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_AUTO
+	scroll.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	scroll.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	var center := CenterContainer.new()
+	center.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	center.add_child(row)
+	scroll.add_child(center)
+	scroll.custom_minimum_size.y = row.get_combined_minimum_size().y
+	v.add_child(scroll)
+	var btns := _h(16)
+	btns.alignment = BoxContainer.ALIGNMENT_CENTER
+	var coll := _wood(I18n.t("Kolleksiyaya bax"), func():
+		_close_modal()
+		CollectionScreen.return_to_scene = "store"
+		App.go("collection"), 56.0)
+	coll.name = "ToCollection"
+	btns.add_child(coll)
+	var cost := 0
+	if chest in RARITIES:
+		cost = int(_chest(chest).get("cost", 0))
+	elif chest == "weekly":
+		var wk = Store.wallet.get("weekly")
+		cost = int(wk.get("cost", 1000)) if wk is Dictionary else 1000
+	if cost > 0:
+		var again := _gold(I18n.t("Yenə aç") + " (" + _num(cost) + " QUT)", func():
+			_close_modal()
+			if chest == "weekly":
+				_ask_weekly()
+			else:
+				_ask_chest(chest), 56.0)
+		again.name = "OpenAgain"
+		btns.add_child(again)
+	else:
+		var ok := _gold(I18n.t("Oldu"), _close_modal, 56.0)
+		ok.name = "Done"
+		btns.add_child(ok)
+	v.add_child(btns)
