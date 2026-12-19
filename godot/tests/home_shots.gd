@@ -3,7 +3,7 @@ extends Node
 ## four languages; checks that every button is there, on the screen, and opens its screen:
 ## xvfb-run -a godot --path godot --rendering-driver opengl3 res://tests/home_shots.tscn
 var OUT := _tmp_dir("godot_home")
-const SIZES := [["phone", Vector2i(720, 1280)], ["tall", Vector2i(720, 1600)], ["tablet", Vector2i(900, 1200)], ["pc", Vector2i(1280, 800)]]
+const SIZES := [["phone", Vector2i(720, 1280)], ["tall", Vector2i(540, 1170)], ["tablet", Vector2i(900, 1200)], ["pc", Vector2i(1280, 800)]]
 var fails := 0
 
 
@@ -17,7 +17,7 @@ func _ready() -> void:
 
 
 func _run() -> void:
-	await _sizes("new", ["MedallionAi", "MedallionOnline", "MedallionHotseat"], ["MedallionContinue"])
+	await _sizes("new", ["MedallionNew", "MedallionAi", "MedallionOnline", "MedallionHotseat"], ["MedallionContinue"])
 	# a saved game: start one against the computer and play a round
 	Setup.mode = "ai"
 	App.go("setup")
@@ -38,7 +38,7 @@ func _run() -> void:
 		await _frames(1)
 	g.skip_replay()
 	await _frames(3)
-	await _sizes("saved", ["MedallionContinue", "MedallionAi", "MedallionOnline", "MedallionHotseat"], [])
+	await _sizes("saved", ["MedallionContinue", "MedallionAi", "MedallionOnline", "MedallionHotseat"], ["MedallionNew"])
 	for l in ["en", "tr", "ru"]:
 		App.set_lang(l)
 		get_window().size = Vector2i(720, 1280)
@@ -48,7 +48,7 @@ func _run() -> void:
 	App.set_lang("az")
 	# the taps go where they should
 	get_window().size = Vector2i(720, 1280)
-	for t in [["MedallionHotseat", "setup"], ["PlateAcademy", "academy"], ["PlateStore", "store"], ["Achievements", "achievements"], ["MedallionContinue", "game"]]:
+	for t in [["MedallionHotseat", "setup"], ["PlateAcademy", "academy"], ["PlateStore", "store"], ["RulerPill", "store"], ["Achievements", "achievements"], ["Friends", "account"], ["Guide", "academy"], ["MedallionContinue", "game"]]:
 		App.go("home")
 		await _frames(8)
 		var b := get_tree().current_scene.find_child(t[0], true, false) as BaseButton
@@ -58,9 +58,18 @@ func _run() -> void:
 		_check(now == t[1], "%s opens %s (got %s)" % [t[0], t[1], now])
 	App.go("home")
 	await _frames(8)
-	get_tree().current_scene.find_child("LanguagePill", true, false).pressed.emit()
-	await _frames(6)
-	await _shot("lang_open")
+	# the "i" opens the rule guide itself, not the Təlim card
+	get_tree().current_scene.find_child("Guide", true, false).pressed.emit()
+	await _frames(10)
+	_check(get_tree().current_scene.get("_selected") == 0, "the i button opens the rule guide")
+	# the online count shows once the server answers
+	App.go("home")
+	await _frames(4)
+	Home.online_players = 12
+	get_tree().current_scene._show_online()
+	await _frames(4)
+	_check(get_tree().current_scene.find_child("OnlineCount", true, false).visible, "the online count shows")
+	await _shot("saved_phone_online12")
 	App.clear_save()
 	print("home_shots: %d failed" % fails)
 	get_tree().quit(1 if fails else 0)
@@ -74,7 +83,7 @@ func _sizes(tag: String, want: Array, not_want: Array) -> void:
 		await _frames(12)
 		var home := get_tree().current_scene as Control
 		var view := home.get_viewport_rect()
-		for n in want + ["PlateAcademy", "PlateStore", "PlateProfile", "PlayerCard", "LanguagePill", "Achievements", "Settings"]:
+		for n in want + ["PlateAcademy", "PlateStore", "PlateProfile", "PlayerCard", "RulerPill", "Friends", "Settings", "Sound", "Music", "Achievements", "Guide"]:
 			var b := home.find_child(n, true, false) as Control
 			_check(b != null, "%s %s: %s is there" % [tag, s[0], n])
 			if b != null:
@@ -87,7 +96,9 @@ func _sizes(tag: String, want: Array, not_want: Array) -> void:
 		for n in want:
 			var m := home.find_child(n, true, false) as Control
 			if m != null:
-				_check(m.get_global_rect().end.y <= plates.position.y + 4, "%s %s: %s stays above the plates" % [tag, s[0], n])
+				# the pictures carry a little glow round the ring: the ring itself stays above the plates
+				var ring := m.get_global_rect().grow(-m.get_global_rect().size.x * 0.09)
+				_check(ring.end.y <= plates.position.y + 4, "%s %s: %s stays above the plates" % [tag, s[0], n])
 		await _shot("%s_%s" % [tag, s[0]])
 
 

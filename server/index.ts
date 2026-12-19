@@ -1797,6 +1797,13 @@ const brief = (id: string) => {
 };
 const without = (list: string[] | undefined, id: string) => (list ?? []).filter((x) => x !== id);
 
+// how many players are online now (the home screen shows it under "Onlayn"); a count, no names
+app.get('/api/online', (_req, res) => {
+  let players = 0;
+  for (const u of users.values()) if (isOnline(u)) players++;
+  res.json({ players });
+});
+
 app.get('/api/friends', auth, (req, res) => {
   const u = (req as AuthedRequest).user;
   const invites = (u.invites ?? [])

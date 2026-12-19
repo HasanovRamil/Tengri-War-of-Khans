@@ -9,3 +9,14 @@
 - **Test:** `godot/tests/home_shots.tscn` (4 ölçü, saxlanmış oyunla və oyunsuz, 4 dil, düymələrin ekranda olması və hara apardığı); CI siyahısına əlavə olundu.
 - **Fayllar:** `godot/scripts/home.gd`, `godot/art/ui/hm_*.webp`, `godot/tests/home_shots.*`, `.github/workflows/tests.yml`.
 - **Deploy:** server dəyişməyib. Yeni build (Android, Windows, Web) lazımdır.
+
+## Bir-birə eyni (PR: claude/ana-menyu-birebir)
+Ramil telefonundakı görünüşü göndərdi: «oxşayır, amma tam eyni deyil, birebir eynisini et».
+- **Həmişə 4 medalyon** şəkildəki yerlərdə. Saxlanmış oyun yoxdursa böyük medalyon «Yeni oyun» olur (kompüterə qarşı oyun qurmağa aparır).
+- **Nisbət:** hər şey ekranın enindən ölçülür (şəkildəki nisbət). Uzun telefonda şəkil aşağıda durur, yuxarıda yurdun damı uzanır, üst sıra ekranın başındadır (`hm_bg` 460 px dam əlavəsi ilə).
+- **İkonlar şəkildəki kimi:** sağ üstdə məktub (Dostlar) və dişli (Ayarlar); alt zolaqda səs, musiqi, kubok (Nailiyyətlər), «i» (Oyun bələdçisi). PC-də + tam ekran, çıxış. Səs cavabı və dil Ayarlarda qalır.
+- **Sikkə kapsulu:** sahib olunan hökmdarlar / hamısı, «+» mağazaya aparır. Kartda «Level» yerinə nailiyyətlər (★ N/M + zolaq).
+- **«12 Oyunçu»:** serverdə yeni `GET /api/online` (yalnız say, ad yoxdur). Medalyonda yaşıl nöqtə və altda say kapsulu. Server deploy olunana qədər kapsul görünmür.
+- **İşıq:** medalyonların ətrafındakı narıncı/mavi işıq və qığılcımlar şəkildən götürüldü.
+- **Fayllar:** `godot/scripts/home.gd`, `godot/scripts/ui/academy.gd` (`open_guide`), `godot/art/ui/hm_*.webp`, `server/index.ts`, `server/smoke.ts`, `shared/i18n/*` («Yeni oyun», «{n} oyunçu»).
+- **Deploy:** server deploy lazımdır (oyunçu sayı üçün).

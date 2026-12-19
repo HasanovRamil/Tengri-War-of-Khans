@@ -1,20 +1,24 @@
 class_name Home
 extends Control
-## The home screen, drawn like the mock-up: inside a yurt with the curtains open onto the steppe camp
-## at sunrise. Top: the player's card (face, name, ruler collection), the language pill, achievements
-## and settings. The logo, then the ways to play as round medallions on the ground: a big one
-## (continue the saved game, or a new game against the computer), "Kompüterə qarşı", "Onlayn",
-## "Bir cihazda". Below: Təlim / Mağaza / Profil plates, the sound switches on a braided band, one line.
+## The home screen, drawn one to one like the mock-up: inside a yurt with the curtains open onto the
+## steppe camp at sunrise. Top: the player's card (face, name, achievements as the level bar), the coin
+## pill (rulers owned of all, "+" opens the store), the letter (friends) and the gear (settings). Our
+## logo, then four round medallions on the ground: the big one (continue the saved game, or a new game),
+## "Kompüterə qarşı", "Onlayn" (with how many play online now) and "Bir cihazda". Below: Təlim / Mağaza /
+## Profil plates, the round buttons on the braided band (sound, music, achievements, the rule guide) and
+## one line.
 ##
-## The pictures (art/ui/hm_*.webp) are cut from the mock-up and laid out in its own pixels (756×1344):
-## the backdrop covers the screen and the logo and the medallions keep their place in it; the top row
-## keeps to the top edge and the plates and the band to the bottom edge. A wide PC window shows the
-## same tall screen in the middle, over a dim, blurred copy of the backdrop.
+## The pictures (art/ui/hm_*.webp) are cut from the mock-up and laid out in its own pixels (756×1344),
+## scaled to the screen's width. The mock-up sits at the bottom; a taller phone shows more of the yurt's
+## roof above it, with the top row at the top. A wider or shorter screen (a tablet, a PC window) shows
+## it as a 9:16 column over a dim, blurred copy of the backdrop.
 
 const REF := Vector2(756.0, 1344.0)
 const CREAM := Color("f6ead0")
 const LABEL_GOLD := Color("f7d78b")
 const OUTLINE := Color("1b1006")
+## roof in the backdrop above the mock-up's own top (a taller phone shows more of it)
+const ROOF := 460.0
 ## a round face (the player's ruler) inside the gold ring of the card
 const ROUND_SHADER := "shader_type canvas_item;\nvoid fragment() {\n\tCOLOR = texture(TEXTURE, UV);\n\tCOLOR.a *= smoothstep(0.5, 0.47, length(UV - vec2(0.5)));\n}\n"
 
@@ -26,6 +30,12 @@ var _sw := 0.0
 var _u := 1.0
 var _mid_s := 1.0
 var _mid_o := Vector2.ZERO
+## players online, from the server (-1 = not known yet); kept between builds
+static var online_players := -1
+var _asking := false
+var _online_pill: TextureRect
+var _online_dot: Control
+var _online_label: Label
 
 
 func _ready() -> void:
@@ -49,8 +59,10 @@ func _build() -> void:
 	UiKit.clear(self)
 	var vs := size if size.x > 0.0 and size.y > 0.0 else get_viewport_rect().size
 	_built_for = size
-	# the tall screen: the whole width on a phone, a 9:16 column in the middle of a wide window
-	_sw = vs.x if vs.x <= vs.y * REF.x / REF.y * 1.02 else vs.y * REF.x / REF.y
+	# a phone (9:16 or taller): the mock-up across the whole width; anything wider or shorter (a tablet,
+	# a PC window) shows it as a 9:16 column in the middle
+	var tall := vs.y >= vs.x * REF.y / REF.x - 1.0
+	_sw = vs.x if tall else vs.y * REF.x / REF.y
 	_sx = (vs.x - _sw) / 2.0
 	_u = _sw / REF.x
 	var dark := ColorRect.new()
@@ -58,25 +70,18 @@ func _build() -> void:
 	dark.set_anchors_preset(Control.PRESET_FULL_RECT)
 	dark.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(dark)
-	if _sx > 1.0:
-		# a wide window: a dim, blurred backdrop at the sides
+	if not tall:
+		# a dim, blurred backdrop at the sides
 		var ss := maxf(vs.x / REF.x, vs.y / REF.y)
 		var side := _picture("hm_bg_blur", Rect2(vs / 2.0 - REF * ss / 2.0, REF * ss))
 		side.modulate = Color(0.55, 0.5, 0.46)
-	# the backdrop covers the tall screen
-	var bg_s := maxf(_sw / REF.x, vs.y / REF.y)
-	var bg_o := Vector2(_sx + _sw / 2.0 - REF.x / 2.0 * bg_s, vs.y / 2.0 - REF.y / 2.0 * bg_s)
-	_picture("hm_bg", Rect2(bg_o, REF * bg_s))
-	if _sx > 1.0:
+	# the mock-up sits at the bottom; a taller phone shows more of the yurt's roof above it (the
+	# backdrop has 460 px of roof over the mock-up's own top)
+	_mid_s = _u
+	_mid_o = Vector2(_sx, vs.y - REF.y * _u)
+	_picture("hm_bg", Rect2(_mid_o - Vector2(0, ROOF * _u), Vector2(REF.x, REF.y + ROOF) * _u))
+	if not tall:
 		_edge_shade(vs)
-	var plates_top := _bottom(1094.0, vs)
-	if bg_o.y + 1094.0 * bg_s <= plates_top + 1.0:
-		_mid_s = bg_s
-		_mid_o = bg_o
-	else:
-		# a short screen (a tablet): the middle shrinks to fit between the top row and the plates
-		_mid_s = maxf(0.45 * _u, (plates_top - 175.0 * _u) / (1094.0 - 150.0))
-		_mid_o = Vector2(_sx + _sw / 2.0 - REF.x / 2.0 * _mid_s, plates_top - 1094.0 * _mid_s)
 
 	# our own logo where the mock-up has its logo (godot/icon.png's emblem, without the square)
 	var logo := TextureRect.new()
@@ -85,49 +90,95 @@ func _build() -> void:
 	logo.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	logo.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	logo.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_place(logo, _mid(Rect2(223, 146, 310, 318)))
+	_place(logo, _mid(Rect2(218, 148, 320, 312)))
 	add_child(logo)
 
 	_medallions()
-	_top_row(vs)
+	_top_row()
 	_bottom_rows(vs)
+	_ask_online()
 
 
 # ---------- the medallions ----------
 
 
 func _medallions() -> void:
+	# the big one: the saved game, or a new game against the computer
 	var saved = App.load_save()
 	if saved != null:
-		var st: Dictionary = saved.state
-		var big := _medallion("hm_continue", Rect2(96, 778, 311, 311), App.continue_game, "Continue")
+		var big := _medallion("hm_continue", Rect2(66, 748, 371, 371), App.continue_game, "Continue")
 		big.tooltip_text = I18n.t("Davam et")
-		_text_on(big, I18n.upper(I18n.t("Davam et")), Vector2(155.5, 196), 38, LABEL_GOLD, 240.0)
+		_text_on(big, I18n.upper(I18n.t("Davam et")), Vector2(185.5, 226), 38, LABEL_GOLD, 240.0)
 		# "Tur 44" in the laurel: the word on top, the number under it, in whatever order the language has
 		var word := " ".join(I18n.t("Tur {n}", {"n": "#"}).split("#")).strip_edges()
-		_text_on(big, word, Vector2(155.5, 236), 16, CREAM, 64.0)
-		_text_on(big, str(int(st.round)), Vector2(155.5, 262), 30, CREAM, 74.0)
-		_small_medallion("hm_komp", Rect2(330, 626, 172, 172), "Kompüterə qarşı", func(): _setup("ai"), Vector2(86, 151), "Ai")
-		_small_medallion("hm_online", Rect2(505, 724, 172, 172), "Onlayn", _online, Vector2(86, 138), "Online")
-		_small_medallion("hm_device", Rect2(440, 910, 162, 168), Layout.one_device(), func(): _setup("hotseat"), Vector2(81, 142), "Hotseat")
+		_text_on(big, word, Vector2(185.5, 266), 16, CREAM, 64.0)
+		_text_on(big, str(int(saved.state.round)), Vector2(185.5, 292), 30, CREAM, 74.0)
 	else:
-		# no saved game: the big medallion starts a game against the computer, the other two move up
-		var big := _medallion("hm_big", Rect2(96, 778, 311, 311), func(): _setup("ai"), "Ai")
-		big.tooltip_text = I18n.t("Kompüterə qarşı")
-		_text_on(big, I18n.upper(I18n.t("Kompüterə qarşı")), Vector2(155.5, 210), 32, LABEL_GOLD, 220.0, 2)
-		_small_medallion("hm_online", Rect2(330, 626, 172, 172), "Onlayn", _online, Vector2(86, 138), "Online")
-		_small_medallion("hm_device", Rect2(510, 726, 162, 168), Layout.one_device(), func(): _setup("hotseat"), Vector2(81, 142), "Hotseat")
+		var big := _medallion("hm_big", Rect2(66, 748, 371, 371), func(): _setup("ai"), "New")
+		big.tooltip_text = I18n.t("Yeni oyun")
+		_text_on(big, I18n.upper(I18n.t("Yeni oyun")), Vector2(185.5, 244), 38, LABEL_GOLD, 230.0, 2)
+	_small_medallion("hm_komp", Rect2(316, 612, 200, 200), "Kompüterə qarşı", func(): _setup("ai"), Vector2(100, 165), "Ai")
+	var online := _small_medallion("hm_online", Rect2(491, 710, 200, 200), "Onlayn", _online, Vector2(100, 152), "Online")
+	_small_medallion("hm_device", Rect2(430, 900, 182, 188), Layout.one_device(), func(): _setup("hotseat"), Vector2(91, 152), "Hotseat")
+	# how many play online now: a green dot on the ring and "12 Oyunçu" under it (shown once known)
+	var k := online.size.x / 200.0
+	_online_dot = Control.new()
+	_online_dot.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_online_dot.position = Vector2(151, 47) * k - Vector2(9, 9) * k
+	_online_dot.size = Vector2(18, 18) * k
+	_online_dot.draw.connect(func():
+		var c := _online_dot.size / 2.0
+		_online_dot.draw_circle(c, c.x, Color("1d5a24"))
+		_online_dot.draw_circle(c, c.x * 0.78, Color("47d65a"))
+		_online_dot.draw_circle(c - Vector2(c.x, c.x) * 0.25, c.x * 0.25, Color(1, 1, 1, 0.55)))
+	online.add_child(_online_dot)
+	_online_pill = _picture("hm_count", _mid(Rect2(527, 874, 121, 32)))
+	_online_pill.name = "OnlineCount"
+	var dot := Control.new()
+	dot.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	dot.position = Vector2(13, 9) * _u
+	dot.size = Vector2(14, 14) * _u
+	dot.draw.connect(func(): dot.draw_circle(dot.size / 2.0, dot.size.x / 2.0, Color("47d65a")))
+	_online_pill.add_child(dot)
+	_online_label = _plain("", 15.0 * _u, CREAM, 88.0 * _u)
+	_online_label.position = Vector2(31 * _u, 16 * _u - _online_label.size.y / 2.0)
+	_online_pill.add_child(_online_label)
+	_show_online()
 
 
 func _online() -> void:
 	App.go("online" if Net.logged_in() else "account")
 
 
+## the online count from the server; an older server without it leaves the pill hidden
+func _ask_online() -> void:
+	if _asking:
+		return
+	_asking = true
+	var r: Dictionary = await Net.call_api("GET", "/api/online")
+	_asking = false
+	if r.get("ok", false) and r.data is Dictionary and r.data.has("players"):
+		online_players = int(r.data.players)
+	if is_inside_tree():
+		_show_online()
+
+
+func _show_online() -> void:
+	if not is_instance_valid(_online_pill):
+		return
+	var known := online_players >= 0
+	_online_pill.visible = known
+	_online_dot.visible = online_players > 0
+	if known:
+		_online_label.text = I18n.t("{n} oyunçu", {"n": online_players})
+
+
 ## A small medallion with its name low on the ring (the mock-up's place for it)
-func _small_medallion(pic: String, r: Rect2, text: String, cb: Callable, at: Vector2, id: String) -> void:
+func _small_medallion(pic: String, r: Rect2, text: String, cb: Callable, at: Vector2, id: String) -> TextureButton:
 	var b := _medallion(pic, r, cb, id)
 	b.tooltip_text = I18n.t(text)
-	_text_on(b, I18n.upper(I18n.t(text)), at, 19, CREAM, r.size.x * 0.86, 2)
+	_text_on(b, I18n.upper(I18n.t(text)), at, 19, CREAM, 150.0, 2)
+	return b
 
 
 ## A round picture button laid out in the backdrop's pixels; only its round part takes taps
@@ -137,7 +188,7 @@ func _medallion(pic: String, r: Rect2, cb: Callable, id: String) -> TextureButto
 	var img := b.texture_normal.get_image() if b.texture_normal != null else null
 	if img != null:
 		var mask := BitMap.new()
-		mask.create_from_image_alpha(img, 0.4)
+		mask.create_from_image_alpha(img, 0.6)
 		b.texture_click_mask = mask
 	return b
 
@@ -177,14 +228,11 @@ static func outlined(text: String, size_px: float, color: Color, width: float, l
 		if widest <= width and rows.size() <= lines:
 			break
 		fs -= 1
-	# one line when it fits on one
-	if f.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x <= width:
-		rows = PackedStringArray([text])
 	l.text = "\n".join(rows)
 	l.add_theme_font_size_override("font_size", fs)
 	# two lines sit close, as in the picture
-	l.add_theme_constant_override("line_spacing", -roundi(fs * 0.22))
-	l.size = Vector2(width, f.get_height(fs) * rows.size() - roundi(fs * 0.22) * (rows.size() - 1))
+	l.add_theme_constant_override("line_spacing", -roundi(fs * 0.34))
+	l.size = Vector2(width, f.get_height(fs) * rows.size() - roundi(fs * 0.34) * (rows.size() - 1))
 	return l
 
 
@@ -206,9 +254,9 @@ static func _wrap(words: PackedStringArray, f: Font, fs: int, width: float) -> P
 # ---------- the top row ----------
 
 
-func _top_row(vs: Vector2) -> void:
+func _top_row() -> void:
 	var top := 70.0 * _u
-	# the player's card: face, name ("Daxil ol" without an account), the ruler collection as a bar
+	# the player's card: face, name ("Daxil ol" without an account), achievements as the level bar
 	var card := _picture_button("hm_card", Rect2(_sx, top, 302 * _u, 104 * _u), func():
 		Profile.return_to_scene = "home"
 		App.go("profile" if Net.logged_in() else "account"))
@@ -228,9 +276,29 @@ func _top_row(vs: Vector2) -> void:
 	face.size = Vector2(82, 82) * _u
 	card.add_child(face)
 	var who := Net.user_name if Net.logged_in() and Net.user_name != "" else I18n.t("Daxil ol")
-	var name_l := _plain(who, 19.0 * _u, CREAM, 166.0 * _u)
-	name_l.position = Vector2(114 * _u, 37 * _u - name_l.size.y / 2.0)
+	var name_l := _plain(who, 19.0 * _u, Color.WHITE, 166.0 * _u)
+	name_l.position = Vector2(118 * _u, 36 * _u - name_l.size.y / 2.0)
 	card.add_child(name_l)
+	var got: int = Awards.unlocked_ids().size()
+	var all: int = maxi(1, Achievements.data().achievements.size())
+	var count := _plain("★ %d/%d" % [got, all], 15.0 * _u, Color(CREAM, 0.9), 70.0 * _u)
+	count.position = Vector2(118 * _u, 58 * _u - count.size.y / 2.0)
+	card.add_child(count)
+	var bar := Control.new()
+	bar.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	bar.position = Vector2(186, 51) * _u
+	bar.size = Vector2(90, 14) * _u
+	var part := float(got) / float(all)
+	bar.draw.connect(func():
+		var bs := UiKit.box(Color(0.08, 0.05, 0.02, 0.9), int(bar.size.y / 2.0), Color("8a6a3a"))
+		bs.set_border_width_all(1)
+		bar.draw_style_box(bs, Rect2(Vector2.ZERO, bar.size))
+		if part > 0.0:
+			var fr := Rect2(Vector2(2, 2), Vector2(maxf(bar.size.y - 4.0, (bar.size.x - 4.0) * part), bar.size.y - 4.0))
+			bar.draw_style_box(UiKit.box(Color("e9b949"), int(fr.size.y / 2.0)), fr))
+	card.add_child(bar)
+
+	# the coin pill in the middle: the rulers the player has of all there are; "+" (and the pill) → store
 	var owned := 0
 	var total := 0
 	for civ in Data.civ_ids:
@@ -238,66 +306,27 @@ func _top_row(vs: Vector2) -> void:
 			total += 1
 			if Store.owns(civ, lvl + 1):
 				owned += 1
-	var count := _plain("♛ %d/%d" % [owned, total], 13.0 * _u, Color(CREAM, 0.88), 80.0 * _u)
-	count.position = Vector2(114 * _u, 61 * _u - count.size.y / 2.0)
-	card.add_child(count)
-	var bar := Control.new()
-	bar.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	bar.position = Vector2(198, 55) * _u
-	bar.size = Vector2(78, 12) * _u
-	var part := float(owned) / float(maxi(total, 1))
-	bar.draw.connect(func():
-		var bs := UiKit.box(Color(0.06, 0.04, 0.02, 0.85), int(bar.size.y / 2.0), Color(LABEL_GOLD, 0.6))
-		bs.set_border_width_all(1)
-		bar.draw_style_box(bs, Rect2(Vector2.ZERO, bar.size))
-		if part > 0.0:
-			var fr := Rect2(Vector2(2, 2), Vector2(maxf(bar.size.y - 4.0, (bar.size.x - 4.0) * part), bar.size.y - 4.0))
-			bar.draw_style_box(UiKit.box(UiKit.GOLD, int(fr.size.y / 2.0)), fr))
-	card.add_child(bar)
+	var pill := _picture_button("hm_pill", Rect2(_sx + 388 * _u, top + 18 * _u, 204 * _u, 53 * _u), func():
+		StoreScreen.return_to_scene = "home"
+		App.go("store"))
+	pill.name = "RulerPill"
+	pill.tooltip_text = I18n.t("Hökmdar kolleksiyası")
+	var pl := _plain("%d/%d" % [owned, total], 19.0 * _u, Color.WHITE, 104.0 * _u)
+	pl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	pl.position = Vector2(48 * _u, 26.5 * _u - pl.size.y / 2.0)
+	pill.add_child(pl)
 
-	# the language in the middle: the globe in the coin, the language's name, ▾ in the round button
-	var pill := _picture_button("hm_pill", Rect2(_sx + _sw / 2.0 - 102 * _u + 12 * _u, top + 18 * _u, 204 * _u, 53 * _u), _open_langs)
-	pill.name = "LanguagePill"
-	pill.tooltip_text = I18n.t("Dil")
-	var globe := TextureRect.new()
-	globe.texture = UiKit.art("m_globe")
-	globe.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	globe.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	globe.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	globe.position = Vector2(8, 8) * _u
-	globe.size = Vector2(38, 38) * _u
-	pill.add_child(globe)
-	var lang_name := I18n.lang.to_upper()
-	for x in App.LANGS:
-		if x[0] == I18n.lang:
-			lang_name = x[1]
-	var ln := _plain(lang_name, 17.0 * _u, CREAM, 104.0 * _u)
-	ln.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	ln.position = Vector2(48 * _u, 26.5 * _u - ln.size.y / 2.0)
-	pill.add_child(ln)
-	var chev := Control.new()
-	chev.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	chev.position = Vector2(159, 9) * _u
-	chev.size = Vector2(36, 36) * _u
-	chev.draw.connect(func():
-		var c := chev.size / 2.0 + Vector2(0, chev.size.y * 0.06)
-		var w := chev.size.x * 0.2
-		chev.draw_polyline(PackedVector2Array([c + Vector2(-w, -w * 0.5), c + Vector2(0, w * 0.5), c + Vector2(w, -w * 0.5)]), Color("4a2a08"), maxf(2.0, chev.size.x * 0.11), true))
-	pill.add_child(chev)
-
-	# achievements and settings in the frame at the right edge
+	# the frame at the right edge: the letter (friends and their invitations) and the gear (settings)
 	var fx := _sx + _sw - 146 * _u
 	_picture("hm_frame", Rect2(fx, top - 2 * _u, 146 * _u, 100 * _u))
-	var ach := _bare_button(Rect2(fx + 32 * _u, top + 25 * _u, 46 * _u, 46 * _u), func():
-		AchievementsScreen.return_to_scene = "home"
-		App.go("achievements"))
-	ach.name = "Achievements"
-	ach.tooltip_text = I18n.t("Nailiyyətlər")
-	_icon_in(ach, load("res://art/icons/medal.webp"), 0.92)
-	var gear := _bare_button(Rect2(fx + 83 * _u, top + 23 * _u, 48 * _u, 48 * _u), func(): UiKit.open_settings(self, func(): App.go("home")))
+	var mail := _bare_button(Rect2(fx + 26 * _u, top + 22 * _u, 56 * _u, 52 * _u), func():
+		Friends.invite_game = ""
+		App.go("friends" if Net.logged_in() else "account"))
+	mail.name = "Friends"
+	mail.tooltip_text = I18n.t("Dostlar")
+	var gear := _bare_button(Rect2(fx + 82 * _u, top + 20 * _u, 50 * _u, 54 * _u), func(): UiKit.open_settings(self, func(): App.go("home")))
 	gear.name = "Settings"
 	gear.tooltip_text = I18n.t("Ayarlar")
-	_icon_in(gear, UiKit.art("gear"), 1.0)
 
 
 func _plain(text: String, size_px: float, color: Color, width: float) -> Label:
@@ -311,7 +340,7 @@ func _plain(text: String, size_px: float, color: Color, width: float) -> Label:
 
 
 func _bottom_rows(vs: Vector2) -> void:
-	var y := _bottom(1094.0, vs)
+	var y := _mid_o.y + 1094.0 * _u
 	var plates := _picture("hm_plates", Rect2(_sx + 50 * _u, y, 658 * _u, 134 * _u))
 	# three tap areas over the three plates, each with its name low on the plate
 	var items := [
@@ -327,7 +356,8 @@ func _bottom_rows(vs: Vector2) -> void:
 		l.position = Vector2(b.size.x / 2.0, 101 * _u) - l.size / 2.0
 		b.add_child(l)
 
-	# the braided band with the round switches: sound effects, music, voice; on a PC also fullscreen, quit
+	# the braided band with the mock-up's round buttons: sound effects, music, achievements, the rule
+	# guide; on a PC also fullscreen and quit
 	var band := NinePatchRect.new()
 	band.texture = UiKit.art("hm_band")
 	band.patch_margin_left = 110
@@ -335,48 +365,52 @@ func _bottom_rows(vs: Vector2) -> void:
 	band.axis_stretch_horizontal = NinePatchRect.AXIS_STRETCH_MODE_TILE_FIT
 	band.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	# drawn at the mock-up's own scale, so the ends keep their shape and the middle tiles
-	band.position = Vector2(_sx, _bottom(1238.0, vs))
+	band.position = Vector2(_sx, _mid_o.y + 1238.0 * _u)
 	band.size = Vector2(REF.x, 74.0)
 	band.scale = Vector2(_u, _u)
 	add_child(band)
-	var specs: Array = []
-	for o in [["sfx", "speaker", "Effektlər"], ["music", "note", "Musiqi"], ["voice", "speech", "Səs cavabı"]]:
-		specs.append([o[1], o[2], func(): Sfx.set_option(o[0], not Sfx.get(o[0])); _build(), not Sfx.get(o[0]), ""])
+	var specs: Array = [
+		["hm_r_sound", "", "Effektlər", func(): Sfx.set_option("sfx", not Sfx.get("sfx")); _build(), not Sfx.get("sfx"), "Sound"],
+		["hm_r_music", "", "Musiqi", func(): Sfx.set_option("music", not Sfx.get("music")); _build(), not Sfx.get("music"), "Music"],
+		["hm_r_board", "", "Nailiyyətlər", func(): AchievementsScreen.return_to_scene = "home"; App.go("achievements"), false, "Achievements"],
+		["hm_r_info", "", "Oyun bələdçisi", func(): AcademyScreen.open_guide = true; App.go("academy"), false, "Guide"],
+	]
 	if Layout.is_pc():
 		var fs := Layout.is_fullscreen()
-		specs.append(["windowed" if fs else "fullscreen", "Pəncərə rejimi (Esc)" if fs else "Tam ekran (F11)", Layout.toggle_fullscreen, false, ""])
-		specs.append(["m_exit", "Oyundan çıx", Layout.quit_game, false, "Quit"])
+		specs.append(["hm_round", "windowed" if fs else "fullscreen", "Pəncərə rejimi (Esc)" if fs else "Tam ekran (F11)", Layout.toggle_fullscreen, false, "Fullscreen"])
+		specs.append(["hm_round", "m_exit", "Oyundan çıx", Layout.quit_game, false, "Quit"])
 	var gap := 90.0 * _u
-	var d := 66.0 * _u
-	var cy := band.position.y + 37.0 * _u
-	var x0 := _sx + _sw / 2.0 - gap * (specs.size() - 1) / 2.0
+	var d := 73.0 * _u
+	var cy := _mid_o.y + 1273.0 * _u
+	var x0 := _sx + _sw / 2.0 - gap * (specs.size() - 1) / 2.0 + (0.0 if specs.size() == 4 else 0.0)
+	if specs.size() == 4:
+		x0 = _sx + 242.0 * _u
 	for i in specs.size():
 		var s: Array = specs[i]
-		var b := _picture_button("hm_round", Rect2(x0 + gap * i - d / 2.0, cy - d / 2.0, d, d), s[2])
-		b.tooltip_text = I18n.t(s[1])
-		if s[4] != "":
-			b.name = s[4]
-		_icon_in(b, UiKit.art(s[0]), 0.56)
-		if s[3]:
+		var b := _picture_button(s[0], Rect2(x0 + gap * i - d / 2.0, cy - d / 2.0, d, d), s[3])
+		b.tooltip_text = I18n.t(s[2])
+		b.name = s[5]
+		if s[1] != "":
+			_icon_in(b, UiKit.art(s[1]), 0.5)
+		if s[4]:
 			# switched off: dim, with a red slash
-			for c in b.get_children():
-				c.modulate = Color(1, 1, 1, 0.4)
+			b.self_modulate = Color(0.62, 0.6, 0.58)
 			var slash := Control.new()
 			slash.set_anchors_preset(Control.PRESET_FULL_RECT)
 			slash.mouse_filter = Control.MOUSE_FILTER_IGNORE
-			slash.draw.connect(func(): slash.draw_line(slash.size * 0.28, slash.size * 0.72, UiKit.DANGER, maxf(2.0, 3.0 * _u), true))
+			slash.draw.connect(func(): slash.draw_line(slash.size * 0.3, slash.size * 0.7, UiKit.DANGER, maxf(2.0, 3.0 * _u), true))
 			b.add_child(slash)
 
-	# one line: how many states and the ways to play, and the version the player runs
+	# one line: the version the player runs, how many states and the ways to play
 	var note_text := "{n} dövlət · kompüterə qarşı, dostlarla bir kompüterdə və ya onlayn" if Layout.is_pc() else "{n} dövlət · kompüterə qarşı, dostlarla bir telefonda və ya onlayn"
 	var note_line := I18n.t(note_text, {"n": Data.civ_ids.size()})
 	# the build number, also after a background update; 0 = the editor
 	var boot := get_node_or_null("/root/Boot")
 	if boot != null and int(boot.build) > 0:
 		note_line += " · v1.0.%d" % int(boot.build)
-	var note := outlined(note_line, 14.0 * _u, Color(CREAM, 0.9), _sw - 24.0 * _u)
+	var note := outlined(note_line, 15.0 * _u, Color(CREAM, 0.92), _sw - 24.0 * _u)
 	note.add_theme_constant_override("outline_size", maxi(2, roundi(3.0 * _u)))
-	note.position = Vector2(_sx + 12.0 * _u, _bottom(1328.0, vs) - note.size.y / 2.0)
+	note.position = Vector2(_sx + 12.0 * _u, _mid_o.y + 1327.0 * _u - note.size.y / 2.0)
 	add_child(note)
 
 
@@ -484,53 +518,6 @@ func _edge_shade(vs: Vector2) -> void:
 static func _portrait(p: Dictionary) -> Texture2D:
 	var path := "res://art/portraits/%s_%d.webp" % [p.civId, int(p.get("ruler", 2))]
 	return load(path) if ResourceLoader.exists(path) else MapArt.portrait(p.civId)
-
-
-## The language list: a dim cover with a window of the languages; tapping outside or ✕ closes it
-func _open_langs() -> void:
-	var cover := ColorRect.new()
-	cover.color = Color(0, 0, 0, 0.62)
-	cover.set_anchors_preset(Control.PRESET_FULL_RECT)
-	cover.gui_input.connect(func(e: InputEvent):
-		if (e is InputEventMouseButton or e is InputEventScreenTouch) and e.pressed:
-			cover.queue_free())
-	add_child(cover)
-	var center := CenterContainer.new()
-	center.set_anchors_preset(Control.PRESET_FULL_RECT)
-	center.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	cover.add_child(center)
-	var panel := PanelContainer.new()
-	var ps := UiKit.box(UiKit.PANEL, 18, UiKit.GOLD)
-	ps.set_border_width_all(2)
-	panel.add_theme_stylebox_override("panel", ps)
-	panel.custom_minimum_size.x = minf(420.0, get_viewport_rect().size.x - 40.0)
-	panel.gui_input.connect(func(_e: InputEvent): panel.accept_event())
-	center.add_child(panel)
-	var m := MarginContainer.new()
-	for k in ["left", "right", "top", "bottom"]:
-		m.add_theme_constant_override("margin_" + k, 14)
-	panel.add_child(m)
-	var list := VBoxContainer.new()
-	list.add_theme_constant_override("separation", 12)
-	m.add_child(list)
-	var head := HBoxContainer.new()
-	list.add_child(head)
-	var globe := TextureRect.new()
-	globe.texture = UiKit.art("m_globe")
-	globe.custom_minimum_size = Vector2(34, 34)
-	globe.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	globe.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	globe.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	head.add_child(globe)
-	var t := UiKit.title(I18n.t("Dil"), 28)
-	t.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	t.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	head.add_child(t)
-	var close := UiKit.button("✕", func(): cover.queue_free(), "tab")
-	close.custom_minimum_size = Vector2(48, 48)
-	close.tooltip_text = I18n.t("Bağla")
-	head.add_child(close)
-	list.add_child(UiKit.lang_grid(1, func(): cover.queue_free(); _build(), 60.0))
 
 
 func _setup(mode: String) -> void:

@@ -26,12 +26,17 @@ const LESSONS := [
 
 ## -1 = the start card; 0… = the guide's chapter being read
 var _selected := -1
+## set before App.go("academy") to open the rule guide at once (the home screen's "i" button)
+static var open_guide := false
 
 
 func _ready() -> void:
 	Data.ensure()
 	theme = UiKit.theme()
 	set_anchors_preset(Control.PRESET_FULL_RECT)
+	if open_guide:
+		open_guide = false
+		_selected = 0
 	_build()
 
 
