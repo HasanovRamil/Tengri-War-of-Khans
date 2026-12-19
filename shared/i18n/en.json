@@ -1483,7 +1483,9 @@
     "Bir dövlətin bütün hökmdarlarını topla. Çatmayan Epikləri bir düymə ilə al, Standart və Nadirlər sandıqdan çıxır.": "Collect all rulers of a state. Buy the missing Epics with one button; Standard and Rare ones come from chests.",
     "{civ}: çatmayan {k} Epik hökmdar alınsın? {n} Qut.": "{civ}: buy the {k} missing Epic rulers? {n} Qut.",
     "Ən populyar": "Most popular",
-    "Bu açılışda: Standart {s}% · Nadir {r}% · Epik {e}%": "This opening: Standard {s}% · Rare {r}% · Epic {e}%"
+    "Bu açılışda: Standart {s}% · Nadir {r}% · Epik {e}%": "This opening: Standard {s}% · Rare {r}% · Epic {e}%",
+    "Məğlubiyyət kimi sayılacaq: +{q} Qut.": "It will count as a loss: +{q} Qut.",
+    "İndi çıxsanız Qut qazanmayacaqsınız. Təslim olmaq {m} dəqiqədən sonra məğlubiyyət kimi sayılır (daha {n} dəqiqə).": "If you leave now you will earn no Qut. A surrender counts as a loss after {m} minutes ({n} more minutes)."
   },
   "data": {
     "civs": {

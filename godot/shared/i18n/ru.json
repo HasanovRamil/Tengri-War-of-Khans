@@ -1483,7 +1483,9 @@
     "Bir dövlətin bütün hökmdarlarını topla. Çatmayan Epikləri bir düymə ilə al, Standart və Nadirlər sandıqdan çıxır.": "Собери всех правителей державы. Недостающих эпических купи одной кнопкой, обычные и редкие выпадают из сундуков.",
     "{civ}: çatmayan {k} Epik hökmdar alınsın? {n} Qut.": "{civ}: купить {k} недостающих эпических правителей? {n} Кут.",
     "Ən populyar": "Самый популярный",
-    "Bu açılışda: Standart {s}% · Nadir {r}% · Epik {e}%": "Это открытие: Стандарт {s}% · Редкий {r}% · Эпический {e}%"
+    "Bu açılışda: Standart {s}% · Nadir {r}% · Epik {e}%": "Это открытие: Стандарт {s}% · Редкий {r}% · Эпический {e}%",
+    "Məğlubiyyət kimi sayılacaq: +{q} Qut.": "Это засчитается как поражение: +{q} Qut.",
+    "İndi çıxsanız Qut qazanmayacaqsınız. Təslim olmaq {m} dəqiqədən sonra məğlubiyyət kimi sayılır (daha {n} dəqiqə).": "Если выйдете сейчас, Qut не получите. Сдача засчитывается как поражение после {m} минут (ещё {n} мин.)."
   },
   "data": {
     "civs": {

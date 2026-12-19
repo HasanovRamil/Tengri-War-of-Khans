@@ -1483,7 +1483,9 @@
     "Bir dövlətin bütün hökmdarlarını topla. Çatmayan Epikləri bir düymə ilə al, Standart və Nadirlər sandıqdan çıxır.": "Bir devletin tüm hükümdarlarını topla. Eksik Epikleri tek tuşla al, Standart ve Nadirler sandıktan çıkar.",
     "{civ}: çatmayan {k} Epik hökmdar alınsın? {n} Qut.": "{civ}: eksik {k} Epik hükümdar alınsın mı? {n} Kut.",
     "Ən populyar": "En popüler",
-    "Bu açılışda: Standart {s}% · Nadir {r}% · Epik {e}%": "Bu açılışta: Standart {s}% · Nadir {r}% · Epik {e}%"
+    "Bu açılışda: Standart {s}% · Nadir {r}% · Epik {e}%": "Bu açılışta: Standart {s}% · Nadir {r}% · Epik {e}%",
+    "Məğlubiyyət kimi sayılacaq: +{q} Qut.": "Yenilgi sayılacak: +{q} Qut.",
+    "İndi çıxsanız Qut qazanmayacaqsınız. Təslim olmaq {m} dəqiqədən sonra məğlubiyyət kimi sayılır (daha {n} dəqiqə).": "Şimdi çıkarsanız Qut kazanamazsınız. Teslim olmak {m} dakikadan sonra yenilgi sayılır ({n} dakika daha)."
   },
   "data": {
     "civs": {

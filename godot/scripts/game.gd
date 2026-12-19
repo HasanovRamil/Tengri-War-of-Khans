@@ -2503,7 +2503,7 @@ func _open_menu() -> void:
 			for c in _ui.get_children():
 				if c.has_meta("settings"):
 					c.queue_free()
-			confirm(I18n.t("Təslim olursan?"), I18n.t("Dövlətini kompüter idarə edəcək və onu geri ala bilməyəcəksən. Hamı təslim olsa, sonda qalan oyunçu qalib olur."), "🏳 " + I18n.t("Bəli, təslim ol"), _surrender)])
+			_ask_surrender()])
 	UiKit.open_settings(_ui, _reopen, actions)
 
 
@@ -3075,6 +3075,22 @@ func _surrendered_me() -> bool:
 
 func _can_surrender() -> bool:
 	return mode == "online" and game_id != "" and not plan.is_empty() and not state.get("over", false) and bool(Rules.player(plan, ME).get("alive", false)) and not _surrendered_me()
+
+
+## Ask before giving up, and say what it pays: after 15 minutes of the game it counts as a loss
+## (the server decides); before that, leaving earns no Qut
+func _ask_surrender() -> void:
+	var body := I18n.t("Dövlətini kompüter idarə edəcək və onu geri ala bilməyəcəksən. Hamı təslim olsa, sonda qalan oyunçu qalib olur.")
+	var r: Dictionary = await Net.call_api("GET", "/api/games/%s/surrender" % game_id)
+	if r.ok and r.data is Dictionary:
+		var c: Dictionary = r.data
+		if bool(c.get("counts", false)):
+			body += "\n\n" + I18n.t("Məğlubiyyət kimi sayılacaq: +{q} Qut.", {"q": int(c.get("lossQut", 5))})
+		else:
+			body += "\n\n⚠ " + I18n.t("İndi çıxsanız Qut qazanmayacaqsınız. Təslim olmaq {m} dəqiqədən sonra məğlubiyyət kimi sayılır (daha {n} dəqiqə).", {"m": int(c.get("minMinutes", 15)), "n": int(c.get("minutesLeft", 0))})
+	if not is_inside_tree() or not _can_surrender():
+		return
+	confirm(I18n.t("Təslim olursan?"), body, "🏳 " + I18n.t("Bəli, təslim ol"), _surrender)
 
 
 func _surrender() -> void:

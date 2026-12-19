@@ -268,7 +268,16 @@ ok(ROSTER.filter((r) => r.rarity === 'standard').every((r) => priceOf(r) === 500
   const w = ensureWallet({});
   ok(creditOnline(w, g(), T).qut === 10 && w.qut === 10, 'an online win: 10 Qut');
   ok(creditOnline(w, g({ won: false, opponents: ['y'] }), T).qut === 5 && w.qut === 15, 'an online loss: 5 Qut');
-  ok(creditOnline(w, g({ surrendered: true, opponents: ['z'] }), T).qut === 0, 'a surrender pays nothing');
+  ok(creditOnline(w, g({ surrendered: true, surrenderMinutes: 9, surrenderRound: 12, opponents: ['z'] }), T).qut === 0, 'a surrender before 15 minutes pays nothing');
+  {
+    const w2 = ensureWallet({});
+    const early = creditOnline(w2, g({ surrendered: true, surrenderMinutes: 14.9, surrenderRound: 20 }), T);
+    ok(early.qut === 0 && early.points === 0 && !w2.lb?.games && !w2.online?.n, 'an early surrender: no Qut, no point, not one of the 5 a day');
+    const late = creditOnline(w2, g({ surrendered: true, won: true, surrenderMinutes: 15, surrenderRound: 20 }), T);
+    ok(late.qut === QUT.online.loss && late.points === QUT.leaderboard.loss && w2.lb!.games === 1 && w2.lb!.wins === 0 && w2.online!.n === 1, 'a surrender after 15 minutes counts as a loss: 5 Qut, 1 point, one of the 5 a day');
+    ok(creditOnline(w2, g({ surrendered: true, surrenderMinutes: 30, surrenderRound: 4, ownRounds: 4, opponents: ['k'] }), T).blocker === 'short', 'a late surrender is judged by the rounds played until then');
+    ok(creditOnline(w2, g({ surrendered: true, surrenderMinutes: 30, surrenderRound: 20, ownRounds: 20, rounds: 60, opponents: ['m'] }), T).qut === QUT.online.loss, 'the rounds after the surrender do not count as absent');
+  }
   ok(creditOnline(w, g({ humans: 1 }), T).qut === 0, 'a game without another person pays nothing');
   ok(creditOnline(w, g({ rounds: 3, minutes: 2, opponents: ['z'] }), T).blocker === 'short', 'a game ended at once pays nothing');
   ok(creditOnline(w, g({ ownRounds: 5, opponents: ['z'] }), T).blocker === 'absent', 'a game left to the computer pays nothing');

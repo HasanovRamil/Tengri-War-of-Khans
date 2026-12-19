@@ -374,6 +374,8 @@ try {
     await call('POST', `/api/games/${sg.id}/start`, s1.token);
     const sa = await call('GET', `/api/games/${sg.id}/state`, s1.token);
     const sb = await call('GET', `/api/games/${sg.id}/state`, s2.token);
+    const chk = await call('GET', `/api/games/${sg.id}/surrender`, s2.token);
+    if (chk.counts !== false || chk.minMinutes !== 15 || chk.minutesLeft < 14) throw new Error('surrender check at the start: ' + JSON.stringify(chk));
     const r = await call('POST', `/api/games/${sg.id}/surrender`, s2.token);
     if (!r.over) throw new Error('2 people, one surrenders: the game should end');
     const end = await call('GET', `/api/games/${sg.id}/state`, s1.token);
