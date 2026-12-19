@@ -229,6 +229,25 @@ try {
   await call('POST', '/api/admin/app-version', a.token, { android: 2117 });
   if ((await call('GET', '/api/app-version')).android !== 2117) throw new Error('Play build not saved');
   console.log('ok: app version (update notice)');
+  // the mailbox: the welcome letter, an admin's Qut gift taken once, a reward cannot be deleted before
+  const box0 = await call('GET', '/api/mail', b.token);
+  if (!box0.mail.some((m: any) => m.kind === 'system' && m.key && m.params?.name) || box0.unread < 1) throw new Error('welcome letter missing ' + JSON.stringify(box0));
+  await expectFail('mail: only admins send', () => call('POST', '/api/admin/mail', b.token, { to: 'all', title: 'x' }), 'Admin');
+  const bid = (await call('GET', '/api/me', b.token)).id;
+  await call('POST', '/api/admin/mail', a.token, { to: bid, title: 'Bağışla', body: 'Server xətası üçün', qut: 150 });
+  const box1 = await call('GET', '/api/mail', b.token);
+  const gift = box1.mail.find((m: any) => m.title === 'Bağışla');
+  if (!gift || gift.kind !== 'reward' || gift.qut !== 150 || box1.rewards !== 1) throw new Error('gift letter wrong ' + JSON.stringify(box1));
+  await expectFail('mail: reward not deleted before taken', () => call('POST', '/api/mail/delete', b.token, { id: gift.id }), 'mükafatı götür');
+  const before = (await call('GET', '/api/wallet', b.token)).qut;
+  const took = await call('POST', '/api/mail/claim', b.token, { id: gift.id });
+  if (took.got !== 150 || took.wallet.qut !== before + 150) throw new Error('claim did not credit ' + JSON.stringify(took.wallet?.qut) + ' vs ' + before);
+  await expectFail('mail: taken once', () => call('POST', '/api/mail/claim', b.token, { id: gift.id }), 'mükafat yoxdur');
+  const all = await call('POST', '/api/mail/claim-all', b.token);
+  if (all.got !== 0) throw new Error('claim-all took again');
+  const del = await call('POST', '/api/mail/delete', b.token, { id: gift.id });
+  if (del.mail.some((m: any) => m.id === gift.id)) throw new Error('letter not deleted');
+  console.log('ok: mailbox');
   // waiting room: change my state and ruler, the host changes the settings, add a friend, leave
   const room = await call('POST', '/api/games', a.token, { civId: 'mamluk', sizeId: 'small', aiCount: 0, maxHumans: 3, turnSeconds: 0 });
   await call('POST', '/api/games/join', b.token, { code: room.code, civId: 'aztec' });
@@ -240,8 +259,30 @@ try {
   if (set.settings.maxHumans !== 4 || set.settings.mapType !== 'archipelago' || set.settings.sizeId !== 'small') throw new Error('settings change failed');
   const seen = await call('GET', `/api/games/${room.id}`, a.token);
   if (!seen.seats.some((x: any) => x.isYou && x.host)) throw new Error('host state missing ' + JSON.stringify(seen.seats));
+  // "Hazıram" and the quick messages: a preset phrase or an emoji by index, never free text
+  const rdy = await call('POST', `/api/games/${room.id}/ready`, b.token, { ready: true });
+  if (!rdy.seats.some((x: any) => x.isYou && x.ready) || !rdy.seats.some((x: any) => x.host && x.ready)) throw new Error('ready failed ' + JSON.stringify(rdy.seats));
+  const unr = await call('POST', `/api/games/${room.id}/ready`, b.token, { ready: false });
+  if (unr.seats.some((x: any) => x.isYou && x.ready)) throw new Error('unready failed');
+  const said = await call('POST', `/api/games/${room.id}/say`, b.token, { kind: 'p', i: 0 });
+  if (said.talk?.length !== 1 || said.talk[0].kind !== 'p' || said.talk[0].i !== 0 || !said.talk[0].isYou) throw new Error('say failed ' + JSON.stringify(said.talk));
+  await expectFail('say: too soon', () => call('POST', `/api/games/${room.id}/say`, b.token, { kind: 'e', i: 1 }), 'gözlə');
+  await expectFail('say: no free text', () => call('POST', `/api/games/${room.id}/say`, a.token, { kind: 'p', i: 99 }), 'mesaj yoxdur');
+  await expectFail('say: no free text (text)', () => call('POST', `/api/games/${room.id}/say`, a.token, { text: 'salam' }), 'mesaj yoxdur');
+  const heard = await call('POST', `/api/games/${room.id}/say`, a.token, { kind: 'e', i: 3 });
+  if (heard.talk?.length !== 2 || heard.talk[1].kind !== 'e' || JSON.stringify(heard.talk).includes('userId')) throw new Error('talk list wrong ' + JSON.stringify(heard.talk));
+  console.log('ok: ready / quick messages');
   await call('POST', `/api/games/${room.id}/leave`, b.token);
   if ((await call('GET', `/api/games/${room.id}`, a.token)).seats.length !== 1) throw new Error('leave failed');
+  if ((await call('GET', `/api/games/${room.id}`, a.token)).talk.length !== 1) throw new Error('quick messages of who left stayed');
+  // the room takes as many people as the map (bots included): small 4, massive 16
+  const big = await call('POST', '/api/games', a.token, { civId: 'rome', sizeId: 'massive', aiCount: 0, maxHumans: 16, turnSeconds: 0 });
+  if (big.settings.maxHumans !== 16) throw new Error('massive map should take 16 people, got ' + big.settings.maxHumans);
+  const tiny = await call('POST', '/api/games', a.token, { civId: 'persia', sizeId: 'small', aiCount: 0, maxHumans: 9, turnSeconds: 0 });
+  if (tiny.settings.maxHumans !== 4) throw new Error('small map should take 4 people, got ' + tiny.settings.maxHumans);
+  await call('POST', `/api/games/${big.id}/leave`, a.token);
+  await call('POST', `/api/games/${tiny.id}/leave`, a.token);
+  console.log('ok: room size by map');
   console.log('ok: room seat / settings / leave');
   const g = await call('POST', '/api/games', a.token, { civId: 'ottoman', sizeId: 'small', aiCount: 1, maxHumans: 2, turnSeconds: 0 });
   // private by default: not in the open lobby

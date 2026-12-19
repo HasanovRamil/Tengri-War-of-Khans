@@ -103,7 +103,7 @@ static func build(civ: String, level: int, columns := 2, compact := false, real_
 static func _card(civ: String, ut: String, card_s: Dictionary, own: bool, newest: bool, slot: int, pid := "") -> Control:
 	var card := PanelContainer.new()
 	card.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	var sb := UiKit.box(Color("1e2447") if own else UiKit.PANEL, 12, UiKit.GOLD if own else UiKit.LINE)
+	var sb := UiKit.box(Color("3f342b") if own else UiKit.PANEL, 12, UiKit.GOLD if own else UiKit.LINE)
 	if newest:
 		sb.set_border_width_all(2)
 	sb.content_margin_left = 12

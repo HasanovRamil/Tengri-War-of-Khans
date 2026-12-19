@@ -1,21 +1,22 @@
 class_name UiKit
 extends RefCounted
-## Unified Tengri strategy HUD: deep midnight navy, warm imperial gold, turquoise status,
-## parchment text and restrained shadows. Shared tokens keep every screen visually consistent.
+## Unified Tengri look, as in the yurt mock-ups: dark leather brown panels with bronze frames, warm
+## imperial gold, parchment text and restrained shadows. Shared tokens keep every screen consistent;
+## the menu screens' frame, panels, buttons and fields are drawn by Yurt (scripts/ui/yurt.gd).
 const Privacy := preload("res://scripts/ui/privacy.gd")
 
-const BG := Color("071522")
-const PANEL := Color("0c1d2c")
-const PANEL2 := Color("142b3d")
+const BG := Color("140e0a")
+const PANEL := Color("201913")
+const PANEL2 := Color("2e241a")
 const GOLD := Color("e9aa32")
 const GOLD_DEEP := Color("a96d1d")
 const ON_GOLD := Color("241707")
 const TURQ := Color("45c6bc")
 const TEXT := Color("f4e8cc")
-const DIM := Color("a8b5c2")
+const DIM := Color("bcae92")
 const DANGER := Color("cf5145")
 const OK := Color("65b66a")
-const LINE := Color(0.91, 0.66, 0.22, 0.42)
+const LINE := Color(0.80, 0.62, 0.38, 0.45)
 
 const HitButton := preload("res://scripts/ui/hit_button.gd")
 
@@ -45,7 +46,7 @@ static func theme() -> Theme:
 	t.default_font = font("Commissioner_500Medium")
 	t.default_font_size = roundi(22 * App.text_factor())
 	t.set_color("font_color", "Label", TEXT)
-	t.set_stylebox("panel", "PanelContainer", box(PANEL, 18))
+	t.set_stylebox("panel", "PanelContainer", box(PANEL, 14, LINE))
 	var sb := StyleBoxFlat.new()
 	sb.bg_color = Color(1, 1, 1, 0.25)
 	sb.set_corner_radius_all(4)
@@ -153,6 +154,17 @@ static func title(text: String, size := 30, color := GOLD) -> Label:
 ## kind: "main" (gold), "second" (navy), "danger", "link" (turquoise text, no plate),
 ## "tab" / "tab_on" (one part of a segmented switch: the chosen one is navy with gold text and rim)
 static func button(text: String, cb: Callable, kind := "second", enabled := true) -> Button:
+	# the yurt plates: gold with diamond ends (main), the dark framed plate (second, danger)
+	if kind == "main":
+		return Yurt.gold_button(text, cb, enabled)
+	if kind in ["second", "danger"]:
+		var pb := Yurt.plate_button(text, cb, null, enabled, 60.0)
+		pb.autowrap_mode = TextServer.AUTOWRAP_OFF
+		pb.add_theme_font_size_override("font_size", 21)
+		if kind == "danger":
+			for st in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color"]:
+				pb.add_theme_color_override(st, Color("ff8a7a"))
+		return pb
 	var b := Button.new()
 	b.text = text
 	b.focus_mode = Control.FOCUS_NONE
@@ -174,7 +186,7 @@ static func button(text: String, cb: Callable, kind := "second", enabled := true
 			if on:
 				sb.set_border_width_all(2)
 			b.add_theme_stylebox_override(st, sb)
-		var col := TURQ if kind == "link" else (GOLD if on else DIM)
+		var col := Yurt.LINK if kind == "link" else (GOLD if on else DIM)
 		for st in ["font_color", "font_pressed_color", "font_focus_color"]:
 			b.add_theme_color_override(st, col)
 		b.add_theme_color_override("font_hover_color", col.lightened(0.15) if kind == "link" else TEXT if not on else GOLD)
@@ -202,131 +214,12 @@ static func button(text: String, cb: Callable, kind := "second", enabled := true
 	return b
 
 
-## A menu button in the look of the home screen mock-up: a gold (main) or navy plate with a gold rim,
-## an icon on the left behind a thin divider, the label in the title font, and an optional
-## turquoise note on the right ("Tur 31"). `icon` is a texture (a gold menu icon or a portrait).
-static func menu_button(icon: Texture2D, text: String, cb: Callable, main := false, note := "") -> Button:
-	var b := Button.new()
-	b.focus_mode = Control.FOCUS_NONE
-	b.flat = true
-	b.custom_minimum_size = Vector2(0, 64)
-	b.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
-	for st in ["normal", "hover", "pressed", "focus", "disabled"]:
-		b.add_theme_stylebox_override(st, StyleBoxEmpty.new())
-	b.pressed.connect(_click)
-	b.pressed.connect(cb)
-	# the plate from the mock-up: its two carved ends and a plain middle that stretches
-	var parts := plate_parts("plate_gold" if main else "plate_navy")
-	b.draw.connect(func():
-		var mode := b.get_draw_mode()
-		var down := mode == BaseButton.DRAW_PRESSED or mode == BaseButton.DRAW_HOVER_PRESSED
-		var tint := Color(1.08, 1.08, 1.08) if mode == BaseButton.DRAW_HOVER else Color.WHITE
-		draw_plate(b, parts, Rect2(Vector2(0, 2.0 if down else 0.0), b.size), tint))
-	var fg := ON_GOLD if main else TEXT
-	var line_col := Color("6b4c16") if main else Color(GOLD, 0.7)
-	var h := HBoxContainer.new()
-	h.set_anchors_preset(Control.PRESET_FULL_RECT)
-	h.offset_left = 30
-	h.offset_right = -30
-	h.add_theme_constant_override("separation", 14)
-	h.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	b.add_child(h)
-	var ic := TextureRect.new()
-	ic.texture = icon
-	ic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	ic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	ic.custom_minimum_size = Vector2(60, 52)
-	ic.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	ic.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	h.add_child(ic)
-	h.add_child(_vline(line_col))
-	var l := label(text, 27, fg)
-	l.name = "Text"
-	l.add_theme_font_override("font", font("Alegreya_800ExtraBold"))
-	l.autowrap_mode = TextServer.AUTOWRAP_OFF
-	l.clip_text = true
-	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	l.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	h.add_child(l)
-	if note != "":
-		h.add_child(_vline(line_col))
-		var n := label(note, 20, TURQ if not main else ON_GOLD)
-		n.add_theme_font_override("font", font("Alegreya_800ExtraBold"))
-		n.autowrap_mode = TextServer.AUTOWRAP_OFF
-		n.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-		n.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		h.add_child(n)
-	else:
-		# keep the label centred on the plate: as wide on the right as the icon on the left
-		var pad := Control.new()
-		pad.custom_minimum_size.x = 60 + 16
-		pad.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		h.add_child(pad)
-	return b
-
-
 ## A segmented switch: [[id, text], ...] in a dark rounded tray, the chosen one lit
 static func segmented(items: Array, chosen: String, cb: Callable) -> PanelContainer:
 	var tray := PanelContainer.new()
-	var ts := box(Color(0, 0, 0, 0.28), 14, LINE)
-	ts.set_content_margin_all(4)
-	tray.add_theme_stylebox_override("panel", ts)
-	var h := HBoxContainer.new()
-	h.add_theme_constant_override("separation", 4)
-	tray.add_child(h)
-	for it in items:
-		var id: String = it[0]
-		var b := button(it[1], func(): cb.call(id), "tab_on" if id == chosen else "tab")
-		b.custom_minimum_size = Vector2(0, 52)
-		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		h.add_child(b)
+	tray.add_theme_stylebox_override("panel", StyleBoxEmpty.new())
+	tray.add_child(Yurt.tabs(items, chosen, cb, 52.0))
 	return tray
-
-
-## A compact square-ish tile (icon over a short label) for the less used menu items, three in a row
-static func tile_button(icon: Texture2D, text: String, cb: Callable) -> Button:
-	var b := Button.new()
-	b.focus_mode = Control.FOCUS_NONE
-	b.custom_minimum_size = Vector2(0, 96)
-	b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	b.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
-	b.add_theme_stylebox_override("normal", box(Color(PANEL, 0.88), 16, Color(GOLD, 0.45), 3))
-	b.add_theme_stylebox_override("hover", box(Color(PANEL2, 0.95), 16, Color(GOLD, 0.8), 3))
-	b.add_theme_stylebox_override("pressed", box(Color(PANEL2, 0.95), 16, GOLD, 1))
-	b.add_theme_stylebox_override("focus", StyleBoxEmpty.new())
-	b.pressed.connect(_click)
-	b.pressed.connect(cb)
-	var v := VBoxContainer.new()
-	v.set_anchors_preset(Control.PRESET_FULL_RECT)
-	v.alignment = BoxContainer.ALIGNMENT_CENTER
-	v.add_theme_constant_override("separation", 6)
-	v.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	b.add_child(v)
-	var ic := TextureRect.new()
-	ic.texture = icon
-	ic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	ic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	ic.custom_minimum_size = Vector2(0, 40)
-	ic.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	v.add_child(ic)
-	var l := title(text, 19, TEXT)
-	l.name = "Text"
-	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	l.clip_text = true
-	l.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	v.add_child(l)
-	return b
-
-
-static func _vline(c: Color) -> ColorRect:
-	var r := ColorRect.new()
-	r.color = c
-	r.custom_minimum_size = Vector2(2, 34)
-	r.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	r.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	return r
 
 
 ## A plate in three parts (res://art/ui/<kind>_l / _m / _r, cut from the mock-ups, see plate_parts): the ends keep
@@ -386,7 +279,7 @@ static func round_icon_button(icon: Texture2D, cb: Callable, size := 64.0, tint 
 	b.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 	for st in ["normal", "hover", "pressed", "focus", "disabled"]:
 		var sb := StyleBoxFlat.new()
-		sb.bg_color = Color(0.071, 0.09, 0.2, 0.92) if st != "hover" else Color(0.11, 0.14, 0.28, 0.95)
+		sb.bg_color = Color(0.11, 0.085, 0.06, 0.92) if st != "hover" else Color(0.17, 0.13, 0.09, 0.95)
 		if st == "pressed":
 			sb.bg_color = PANEL2
 		sb.set_corner_radius_all(int(size / 2.0))
@@ -421,7 +314,7 @@ static func round_icon_button(icon: Texture2D, cb: Callable, size := 64.0, tint 
 ## button at the bottom goes back to the game, without them it closes the window.
 static func open_settings(host: Control, on_text: Callable, actions: Array = []) -> void:
 	var cover := ColorRect.new()
-	cover.color = Color(0.01, 0.03, 0.07, 0.72)
+	cover.color = Color(0.04, 0.03, 0.02, 0.72)
 	cover.set_anchors_preset(Control.PRESET_FULL_RECT)
 	cover.gui_input.connect(func(e: InputEvent):
 		if (e is InputEventMouseButton or e is InputEventScreenTouch) and e.pressed:
@@ -435,12 +328,8 @@ static func open_settings(host: Control, on_text: Callable, actions: Array = [])
 	center.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	cover.add_child(center)
 	var panel := PanelContainer.new()
-	var ps := box(PANEL, 24, GOLD)
-	ps.set_border_width_all(2)
-	ps.set_content_margin_all(0)
-	ps.shadow_color = Color(0, 0, 0, 0.55)
-	ps.shadow_size = 18
-	ps.shadow_offset = Vector2(0, 6)
+	# the carved low-poly frame of the menus (mock-up 25)
+	var ps := Yurt.small_box("yt_panel", int(Yurt.PANEL_CORNER), 0.62, Vector4(10, 10, 10, 10))
 	panel.add_theme_stylebox_override("panel", ps)
 	panel.custom_minimum_size.x = minf(600.0, view.x - 28.0)
 	panel.gui_input.connect(func(e: InputEvent): panel.accept_event())
@@ -451,7 +340,6 @@ static func open_settings(host: Control, on_text: Callable, actions: Array = [])
 	ins.border_color = Color(GOLD, 0.22)
 	ins.set_border_width_all(1)
 	ins.set_corner_radius_all(19)
-	panel.draw.connect(func(): panel.draw_style_box(ins, Rect2(Vector2(6, 6), panel.size - Vector2(12, 12))))
 	var outer := VBoxContainer.new()
 	outer.add_theme_constant_override("separation", 0)
 	panel.add_child(outer)
@@ -466,20 +354,20 @@ static func open_settings(host: Control, on_text: Callable, actions: Array = [])
 	hr.add_theme_constant_override("separation", 12)
 	head.add_child(hr)
 	var emblem := PanelContainer.new()
-	emblem.add_theme_stylebox_override("panel", disc(Color("0a1624"), 52, GOLD, 8))
+	emblem.add_theme_stylebox_override("panel", StyleBoxEmpty.new())
 	emblem.custom_minimum_size = Vector2(52, 52)
 	emblem.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	var ge := TextureRect.new()
-	ge.texture = art("gear")
+	ge.texture = art("yt_gear_cap")
 	ge.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	ge.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	emblem.add_child(ge)
 	hr.add_child(emblem)
-	var t := title(I18n.t("Ayarlar"), 32)
+	var t := title(I18n.upper(I18n.t("Ayarlar")), 30, Yurt.LABEL_GOLD)
 	t.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	t.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	hr.add_child(t)
-	var x := _close_button(close)
+	var x := Screens.close_btn(close)
 	hr.add_child(x)
 	outer.add_child(_ornament_rule())
 	# a scroll inside: with large text on a low PC window the window is taller than the screen
@@ -503,10 +391,7 @@ static func open_settings(host: Control, on_text: Callable, actions: Array = [])
 	foot.add_theme_constant_override("margin_top", 12)
 	foot.add_theme_constant_override("margin_bottom", 18)
 	outer.add_child(foot)
-	var done := button(I18n.t("Davam et") if actions.size() else I18n.t("Bağla"), close, "main" if actions.size() else "second")
-	done.add_theme_font_override("font", font("Alegreya_800ExtraBold"))
-	done.add_theme_font_size_override("font_size", 26)
-	done.custom_minimum_size = Vector2(0, 66)
+	var done := Yurt.gold_button(I18n.upper(I18n.t("Davam et") if actions.size() else I18n.t("Bağla")), close, true, 62.0)
 	foot.add_child(done)
 	var fit := func():
 		if is_instance_valid(sc):
@@ -619,12 +504,8 @@ static func open_settings(host: Control, on_text: Callable, actions: Array = [])
 ## the name in gold) and a body under it. Returns [head row, body]: a switch can go on the head.
 static func _card(into: Control, text: String, icon: Texture2D, glyph := "") -> Array:
 	var card := PanelContainer.new()
-	var cs := box(Color("091826"), 18, Color(GOLD, 0.3))
-	cs.content_margin_left = 16
-	cs.content_margin_right = 16
-	cs.content_margin_top = 10
-	cs.content_margin_bottom = 14
-	cs.shadow_size = 0
+	# the carved yurt box of the menus, its corners drawn small
+	var cs := Yurt.box_of("yt_panel_s", 43, 0.5, Vector4(16, 10, 16, 14))
 	card.add_theme_stylebox_override("panel", cs)
 	into.add_child(card)
 	var v := VBoxContainer.new()
@@ -754,7 +635,7 @@ static func lang_button(code: String, name: String, on: bool, cb: Callable, heig
 	badge.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	badge.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	badge.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	badge.add_theme_stylebox_override("normal", disc(GOLD if on else Color("0b1726"), int(height - 18.0), Color(0, 0, 0, 0) if on else LINE))
+	badge.add_theme_stylebox_override("normal", disc(GOLD if on else Color("201913"), int(height - 18.0), Color(0, 0, 0, 0) if on else LINE))
 	badge.add_theme_font_override("font", font("Commissioner_700Bold"))
 	badge.add_theme_font_size_override("font_size", 14)
 	badge.add_theme_color_override("font_color", ON_GOLD if on else DIM)
@@ -818,7 +699,7 @@ static func _switch_row(text: String, icon: Texture2D, on: bool, cb: Callable) -
 	b.add_child(row)
 	if icon != null:
 		var plate := PanelContainer.new()
-		plate.add_theme_stylebox_override("panel", disc(PANEL2 if on else Color("0b1726"), 40, Color(GOLD, 0.35) if on else LINE, 7))
+		plate.add_theme_stylebox_override("panel", disc(PANEL2 if on else Color("201913"), 40, Color(GOLD, 0.35) if on else LINE, 7))
 		plate.custom_minimum_size = Vector2(40, 40)
 		plate.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		plate.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -851,7 +732,7 @@ static func _switch(on: bool) -> Control:
 	sw.draw.connect(func():
 		var r := Rect2(Vector2(sw.size.x - 62.0, (sw.size.y - 34.0) / 2.0), Vector2(62, 34))
 		var track := StyleBoxFlat.new()
-		track.bg_color = GOLD if on else Color("0b1726")
+		track.bg_color = GOLD if on else Color("201913")
 		track.border_color = GOLD_DEEP if on else Color(DIM, 0.45)
 		track.set_border_width_all(2)
 		track.set_corner_radius_all(17)
@@ -907,8 +788,11 @@ static func input(placeholder: String, text := "", secret := false) -> LineEdit:
 	e.add_theme_color_override("font_color", TEXT)
 	e.add_theme_color_override("font_placeholder_color", DIM.darkened(0.2))
 	e.add_theme_color_override("caret_color", GOLD)
-	e.add_theme_stylebox_override("normal", box(PANEL, 12, LINE))
-	e.add_theme_stylebox_override("focus", box(PANEL2, 12, GOLD))
+	var nb := Yurt.field_box(16)
+	var fb := Yurt.field_box(16)
+	fb.modulate_color = Color(1.25, 1.18, 1.05)
+	e.add_theme_stylebox_override("normal", nb)
+	e.add_theme_stylebox_override("focus", fb)
 	e.virtual_keyboard_enabled = true
 	e.virtual_keyboard_type = LineEdit.KEYBOARD_TYPE_PASSWORD if secret else LineEdit.KEYBOARD_TYPE_DEFAULT
 	e.set("virtual_keyboard_show_on_focus", true)
@@ -933,244 +817,19 @@ static func input(placeholder: String, text := "", secret := false) -> LineEdit:
 	return e
 
 
-## The main screens of the side menu: [id, title, icon in res://art/ui]. "settings" opens the settings window.
-const NAV := [
-	["home", "Ana menyu", "m_home"],
-	["online", "Onlayn", "l_swords"],
-	["profile", "Profil", "m_profile"],
-	["store", "Mağaza", "m_crown"],
-	["settings", "Ayarlar", "gear"],
-]
-const SIDE_BG := Color("0d1330")
-
-
 ## A landscape window wide enough for the side menu (PC, tablet on its side)
 static func is_wide(c: Control) -> bool:
 	var s := c.get_viewport_rect().size
 	return s.x > s.y and s.x >= 1100.0
 
 
-## The frame of the main menu screens (Online, Profil, Kolleksiya, Dostlar): the side menu on the left
-## in a wide window, a tab bar at the bottom on a phone. Returns the box the screen fills.
-## The screen takes the whole window (Layout keeps other menus in a centred column).
+## The frame of a menu screen that draws its own header (Kolleksiya): the yurt, the gear, the panel and
+## the braided band (Yurt.frame). Returns the box in the panel the screen fills. It takes the whole window.
 static func nav_frame(root: Control, active: String) -> VBoxContainer:
-	clear(root)
-	root.set_meta("full_width", true)
-	root.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	var bg := ColorRect.new()
-	bg.color = BG
-	bg.set_anchors_preset(Control.PRESET_FULL_RECT)
-	root.add_child(bg)
-	var content := VBoxContainer.new()
-	content.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	content.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	content.add_theme_constant_override("separation", 0)
-	if is_wide(root):
-		var h := HBoxContainer.new()
-		h.set_anchors_preset(Control.PRESET_FULL_RECT)
-		h.add_theme_constant_override("separation", 0)
-		root.add_child(h)
-		h.add_child(_sidebar(root, active))
-		h.add_child(content)
-	else:
-		var v := VBoxContainer.new()
-		v.set_anchors_preset(Control.PRESET_FULL_RECT)
-		v.add_theme_constant_override("separation", 0)
-		root.add_child(v)
-		v.add_child(content)
-		v.add_child(_tab_bar(root, active))
-	return content
-
-
-static func _nav_go(root: Control, id: String) -> void:
-	var here := root.scene_file_path.get_file().get_basename()
-	if id == "settings":
-		open_settings(root, func(): retheme(); root.get_tree().change_scene_to_file(root.scene_file_path))
-		return
-	if id == here:
-		return
-	var tree := root.get_tree()
-	# the screens' "back" goes where the menu came from
-	if id == "profile":
-		Profile.return_to_scene = here if here != "store" else "home"
-	elif id == "store":
-		StoreScreen.return_to_scene = here if here != "profile" else "home"
-	tree.change_scene_to_file("res://scenes/%s.tscn" % id)
-
-
-static func _sidebar(root: Control, active: String) -> Control:
-	var side := PanelContainer.new()
-	side.custom_minimum_size.x = 262
-	var sb := StyleBoxFlat.new()
-	sb.bg_color = SIDE_BG
-	sb.border_color = Color(GOLD, 0.35)
-	sb.border_width_right = 2
-	side.add_theme_stylebox_override("panel", sb)
-	var layer := Control.new()
-	side.add_child(layer)
-	# the steppe from the home screen fades in at the bottom, as in the mock-ups
-	var pic := TextureRect.new()
-	pic.texture = art("menu_bg")
-	pic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	pic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
-	pic.modulate = Color(0.8, 0.8, 0.85)
-	pic.anchor_left = 0.0
-	pic.anchor_right = 1.0
-	pic.anchor_top = 0.55
-	pic.anchor_bottom = 1.0
-	pic.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	layer.add_child(pic)
-	var fade := TextureRect.new()
-	var g := Gradient.new()
-	g.set_color(0, SIDE_BG)
-	g.set_color(1, Color(SIDE_BG, 0.0))
-	var gt := GradientTexture2D.new()
-	gt.gradient = g
-	gt.fill_from = Vector2(0, 0)
-	gt.fill_to = Vector2(0, 1)
-	gt.width = 4
-	gt.height = 64
-	fade.texture = gt
-	fade.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	fade.stretch_mode = TextureRect.STRETCH_SCALE
-	fade.anchor_right = 1.0
-	fade.anchor_top = 0.55
-	fade.anchor_bottom = 0.75
-	fade.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	layer.add_child(fade)
-	var m := MarginContainer.new()
-	m.set_anchors_preset(Control.PRESET_FULL_RECT)
-	for k in ["left", "right"]:
-		m.add_theme_constant_override("margin_" + k, 14)
-	m.add_theme_constant_override("margin_top", 18)
-	layer.add_child(m)
-	var v := VBoxContainer.new()
-	v.add_theme_constant_override("separation", 8)
-	m.add_child(v)
-	var logo := TextureRect.new()
-	logo.texture = art("logo")
-	logo.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	logo.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	logo.custom_minimum_size = Vector2(0, 150)
-	logo.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	v.add_child(logo)
-	var rule := ColorRect.new()
-	rule.color = Color(GOLD, 0.4)
-	rule.custom_minimum_size = Vector2(0, 1)
-	v.add_child(rule)
-	var gap := Control.new()
-	gap.custom_minimum_size.y = 6
-	v.add_child(gap)
-	for n in NAV:
-		v.add_child(_side_item(root, n[0], I18n.t(n[1]), n[2], n[0] == active))
-	return side
-
-
-static func _side_item(root: Control, id: String, text: String, icon: String, on: bool) -> Button:
-	var b := Button.new()
-	b.name = "Nav_" + id
-	b.focus_mode = Control.FOCUS_NONE
-	b.custom_minimum_size = Vector2(0, 58)
-	b.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
-	var normal: StyleBox = box(GOLD, 12, Color(0, 0, 0, 0), 3) if on else StyleBoxEmpty.new()
-	var hover: StyleBox = box(GOLD.lightened(0.06), 12, Color(0, 0, 0, 0), 3) if on else box(Color(PANEL2, 0.6), 12)
-	b.add_theme_stylebox_override("normal", normal)
-	b.add_theme_stylebox_override("hover", hover)
-	b.add_theme_stylebox_override("pressed", hover)
-	b.add_theme_stylebox_override("focus", StyleBoxEmpty.new())
-	b.pressed.connect(_click)
-	b.pressed.connect(func(): _nav_go(root, id))
-	var h := HBoxContainer.new()
-	h.set_anchors_preset(Control.PRESET_FULL_RECT)
-	h.offset_left = 14
-	h.offset_right = -10
-	h.add_theme_constant_override("separation", 14)
-	h.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	b.add_child(h)
-	var ic := TextureRect.new()
-	ic.texture = art(icon)
-	ic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	ic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	ic.custom_minimum_size = Vector2(36, 36)
-	ic.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	ic.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	if on:
-		ic.modulate = Color(0.25, 0.17, 0.08)
-	h.add_child(ic)
-	var l := title(text, 23, ON_GOLD if on else TEXT)
-	l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	l.clip_text = true
-	l.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	h.add_child(l)
-	if on:
-		var arrow := label("›", 24, ON_GOLD, true)
-		arrow.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-		arrow.autowrap_mode = TextServer.AUTOWRAP_OFF
-		arrow.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		h.add_child(arrow)
-	return b
-
-
-static func _tab_bar(root: Control, active: String) -> Control:
-	var bar := PanelContainer.new()
-	var sb := StyleBoxFlat.new()
-	sb.bg_color = SIDE_BG
-	sb.border_color = Color(GOLD, 0.45)
-	sb.border_width_top = 2
-	sb.content_margin_left = 6
-	sb.content_margin_right = 6
-	sb.content_margin_top = 6
-	sb.content_margin_bottom = 10
-	bar.add_theme_stylebox_override("panel", sb)
-	var h := HBoxContainer.new()
-	h.add_theme_constant_override("separation", 2)
-	bar.add_child(h)
-	for n in NAV:
-		var id: String = n[0]
-		var on: bool = id == active
-		var b := Button.new()
-		b.name = "Nav_" + id
-		b.focus_mode = Control.FOCUS_NONE
-		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		b.custom_minimum_size = Vector2(0, 84)
-		for st in ["normal", "hover", "pressed", "focus"]:
-			b.add_theme_stylebox_override(st, StyleBoxEmpty.new())
-		b.pressed.connect(_click)
-		b.pressed.connect(func(): _nav_go(root, id))
-		var v := VBoxContainer.new()
-		v.set_anchors_preset(Control.PRESET_FULL_RECT)
-		v.alignment = BoxContainer.ALIGNMENT_CENTER
-		v.add_theme_constant_override("separation", 3)
-		v.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		b.add_child(v)
-		var pill := PanelContainer.new()
-		pill.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-		pill.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		var ps := box(GOLD if on else Color(0, 0, 0, 0), 16)
-		ps.content_margin_left = 14
-		ps.content_margin_right = 14
-		ps.content_margin_top = 4
-		ps.content_margin_bottom = 4
-		pill.add_theme_stylebox_override("panel", ps)
-		v.add_child(pill)
-		var ic := TextureRect.new()
-		ic.texture = art(n[2])
-		ic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-		ic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-		ic.custom_minimum_size = Vector2(34, 34)
-		ic.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		if on:
-			ic.modulate = Color(0.25, 0.17, 0.08)
-		pill.add_child(ic)
-		var l := label(I18n.t(n[1]), 15, GOLD if on else DIM, on)
-		l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		l.autowrap_mode = TextServer.AUTOWRAP_OFF
-		l.clip_text = true
-		l.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		v.add_child(l)
-		h.add_child(b)
-	return bar
+	var f := Yurt.frame(root, "", Callable(), {"scroll": false})
+	var body: VBoxContainer = f.body
+	body.add_theme_constant_override("separation", 0)
+	return body
 
 
 ## Which side-menu item a screen belongs to (lobby, setup, account → Online; setting up a game
@@ -1189,71 +848,33 @@ static func nav_section(root: Control) -> String:
 	return "online"
 
 
-## The round "←" of the mock-ups (gold rim on navy)
-static func back_button(cb: Callable, size := 60.0) -> Button:
+## The carved "‹" cap of the mock-ups (forward: the mirrored "›", to open a screen from a card)
+static func back_button(cb: Callable, size := 60.0, forward := false) -> Button:
 	var b := Button.new()
 	b.name = "Back"
-	b.text = "←"
 	b.focus_mode = Control.FOCUS_NONE
-	b.custom_minimum_size = Vector2(size, size)
+	b.custom_minimum_size = Vector2(size * 90.0 / 69.0, size)
 	b.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	b.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
-	b.add_theme_font_override("font", font("Commissioner_700Bold"))
-	b.add_theme_font_size_override("font_size", 28)
+	b.tooltip_text = "" if forward else I18n.t("Geri")
 	for st in ["normal", "hover", "pressed", "focus"]:
-		var s := StyleBoxFlat.new()
-		s.bg_color = PANEL if st != "hover" else PANEL2
-		s.set_corner_radius_all(int(size / 2.0))
-		s.set_border_width_all(2)
-		s.border_color = Color(GOLD, 0.8)
+		var s := StyleBoxTexture.new()
+		s.texture = art("yt_fwd_cap" if forward else "on_back")
+		if st == "hover":
+			s.modulate_color = Color(1.12, 1.1, 1.05)
+		elif st == "pressed":
+			s.modulate_color = Color(0.82, 0.8, 0.78)
 		b.add_theme_stylebox_override(st, s)
-	for st in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color"]:
-		b.add_theme_color_override(st, TEXT)
 	b.pressed.connect(_click)
 	b.pressed.connect(cb)
 	return b
 
 
-## A screen in the menu frame: "←" and the title, a scrolling body and a bottom bar, all inside nav_frame.
+## A menu screen in the yurt frame: "‹", the title, a scrolling body and a bottom bar in the panel.
 ## Returns [body: VBoxContainer, bottom: VBoxContainer, header: HBoxContainer (room for buttons on the right)]
-static func nav_page(root: Control, active: String, title_text: String, back: Callable) -> Array:
-	var keep := _scroll_of(root)
-	var holder := nav_frame(root, active)
-	var wide := is_wide(root)
-	var pad := 28 if wide else 16
-	var m := MarginContainer.new()
-	m.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	m.add_theme_constant_override("margin_left", pad)
-	m.add_theme_constant_override("margin_right", pad)
-	m.add_theme_constant_override("margin_top", 18 if wide else 20)
-	m.add_theme_constant_override("margin_bottom", 12)
-	holder.add_child(m)
-	var v := VBoxContainer.new()
-	v.add_theme_constant_override("separation", 14)
-	m.add_child(v)
-	var head := HBoxContainer.new()
-	head.add_theme_constant_override("separation", 18)
-	v.add_child(head)
-	head.add_child(back_button(back))
-	var tl := title(title_text, 44 if wide else 38)
-	tl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	tl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	head.add_child(tl)
-	var sc := ScrollContainer.new()
-	sc.name = "PageScroll"
-	sc.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	v.add_child(sc)
-	var body := VBoxContainer.new()
-	body.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	body.add_theme_constant_override("separation", 14)
-	sc.add_child(body)
-	if keep > 0:
-		_restore_scroll(sc, keep)
-	var bottom := VBoxContainer.new()
-	bottom.add_theme_constant_override("separation", 8)
-	v.add_child(bottom)
-	return [body, bottom, head]
+static func nav_page(root: Control, active: String, title_text: String, back: Callable, opts := {}) -> Array:
+	var f := Yurt.frame(root, title_text, back, opts)
+	return [f.body, f.bottom, f.head]
 
 
 ## Screens with the "keep_scroll" meta rebuild themselves (a poll, a switch): they stay where the
@@ -1272,52 +893,10 @@ static func _restore_scroll(sc: ScrollContainer, y: int) -> void:
 	sc.scroll_vertical = y
 
 
-## A full screen: background, header with "‹" and a title, a scrolling body and a bottom bar.
-## Returns [body: VBoxContainer, bottom: VBoxContainer]
+## A full screen in the yurt frame (the same as nav_page). Returns [body: VBoxContainer, bottom: VBoxContainer]
 static func page(root: Control, title_text: String, back: Callable) -> Array:
-	# a PC / tablet window: the same side menu as the main screens, the screen takes the whole window
-	if is_wide(root):
-		var parts := nav_page(root, nav_section(root), title_text, back)
-		return [parts[0], parts[1]]
-	var keep := _scroll_of(root)
-	clear(root)
-	var bg := ColorRect.new()
-	bg.color = BG
-	bg.set_anchors_preset(Control.PRESET_FULL_RECT)
-	root.add_child(bg)
-	var m := MarginContainer.new()
-	m.set_anchors_preset(Control.PRESET_FULL_RECT)
-	for k in ["left", "right"]:
-		m.add_theme_constant_override("margin_" + k, 18)
-	m.add_theme_constant_override("margin_top", 24)
-	m.add_theme_constant_override("margin_bottom", 18)
-	root.add_child(m)
-	var v := VBoxContainer.new()
-	v.add_theme_constant_override("separation", 10)
-	m.add_child(v)
-	var head := HBoxContainer.new()
-	head.add_theme_constant_override("separation", 14)
-	v.add_child(head)
-	head.add_child(back_button(back, 56.0))
-	var tl := title(title_text, 36)
-	tl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	tl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	head.add_child(tl)
-	var sc := ScrollContainer.new()
-	sc.name = "PageScroll"
-	sc.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	v.add_child(sc)
-	var body := VBoxContainer.new()
-	body.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	body.add_theme_constant_override("separation", 10)
-	sc.add_child(body)
-	if keep > 0:
-		_restore_scroll(sc, keep)
-	var bottom := VBoxContainer.new()
-	bottom.add_theme_constant_override("separation", 8)
-	v.add_child(bottom)
-	return [body, bottom]
+	var f := Yurt.frame(root, title_text, back)
+	return [f.body, f.bottom]
 
 
 ## A portrait in a gold ring (the face is clipped to the circle)

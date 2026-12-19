@@ -117,7 +117,6 @@ func _build() -> void:
 
 	# the menu frame: side menu (wide) or bottom tabs (phone); the store fills the rest
 	var holder := UiKit.nav_frame(self, "store")
-	holder.draw.connect(func(): holder.draw_rect(Rect2(Vector2.ZERO, holder.size), Color8(10, 16, 36)))
 	var root := VBoxContainer.new()
 	root.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	root.add_theme_constant_override("separation", 0)
@@ -359,7 +358,7 @@ func _paint_slot(civ: String, lvl: int) -> void:
 func _card(civ: String) -> Control:
 	var card := PanelContainer.new()
 	card.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	var sb := UiKit.box(Color("16204a"), 8, _card_rim(civ))
+	var sb := UiKit.box(Color("3f3126"), 8, _card_rim(civ))
 	sb.set_border_width_all(2)
 	_card_rims[civ] = sb
 	sb.content_margin_left = 0
@@ -387,7 +386,7 @@ func _card(civ: String) -> Control:
 	var flag := _flag(civ)
 	if flag != null:
 		var fr := PanelContainer.new()
-		var fs := UiKit.box(Color("0c1230"), 4, UiKit.GOLD)
+		var fs := UiKit.box(Color("281f17"), 4, UiKit.GOLD)
 		fs.set_border_width_all(2)
 		for k in ["left", "right", "top", "bottom"]:
 			fs.set("content_margin_" + k, 2)
@@ -404,7 +403,7 @@ func _card(civ: String) -> Control:
 		layers.add_child(fr)
 	# the name on a dark ribbon along the top
 	var ribbon := PanelContainer.new()
-	var rs := UiKit.box(Color(0.06, 0.08, 0.2, 0.88), 0)
+	var rs := UiKit.box(Color(0.1, 0.075, 0.05, 0.88), 0)
 	rs.content_margin_left = 8
 	rs.content_margin_right = 8
 	rs.content_margin_top = 2
@@ -463,7 +462,7 @@ func _slot(civ: String, lvl: int) -> Control:
 	b.add_child(v)
 	var frame := PanelContainer.new()
 	var rim: Color = UiKit.GOLD if chosen else (UiKit.TURQ if mine else Color(UiKit.GOLD, 0.45))
-	var fs := UiKit.box(Color("0c1230"), 6, rim)
+	var fs := UiKit.box(Color("281f17"), 6, rim)
 	fs.set_border_width_all(3 if chosen else 2)
 	_slot_rims["%s:%d" % [civ, lvl]] = fs
 	fs.content_margin_left = 2
@@ -497,7 +496,7 @@ func _slot(civ: String, lvl: int) -> Control:
 	var lv := UiKit.label(I18n.t("Səviyyə {n}", {"n": lvl}) + " · %d ⚔" % ArmyView.units_of(civ, lvl - 1).size(), 12, UiKit.TEXT, true)
 	lv.autowrap_mode = TextServer.AUTOWRAP_OFF
 	lv.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	lv.add_theme_color_override("font_outline_color", Color("0b1222"))
+	lv.add_theme_color_override("font_outline_color", Color("1d1712"))
 	lv.add_theme_constant_override("outline_size", 4)
 	v.add_child(lv)
 	var chip_text: String
@@ -517,7 +516,7 @@ func _slot(civ: String, lvl: int) -> Control:
 
 static func _chip(text: String, c: Color) -> Control:
 	var p := PanelContainer.new()
-	var s := UiKit.box(Color(0.03, 0.05, 0.14, 0.9), 9, c)
+	var s := UiKit.box(Color(0.07, 0.05, 0.035, 0.9), 9, c)
 	s.set_border_width_all(1)
 	s.content_margin_left = 4
 	s.content_margin_right = 4
@@ -535,7 +534,7 @@ static func _chip(text: String, c: Color) -> Control:
 
 func _make_detail_dock() -> Control:
 	var panel := PanelContainer.new()
-	var ps := UiKit.box(Color("0f1430"), 14, UiKit.GOLD)
+	var ps := UiKit.box(Color("292019"), 14, UiKit.GOLD)
 	ps.set_border_width_all(2)
 	ps.content_margin_left = 12
 	ps.content_margin_right = 12
@@ -611,7 +610,7 @@ func _detail_wide() -> Control:
 
 	if _wide_layout:
 		var wide_panel := PanelContainer.new()
-		var wide_style := UiKit.box(Color("0f1430"), 10, UiKit.GOLD)
+		var wide_style := UiKit.box(Color("292019"), 10, UiKit.GOLD)
 		wide_style.content_margin_left = 10
 		wide_style.content_margin_right = 10
 		wide_style.content_margin_top = 10
@@ -627,7 +626,7 @@ func _detail_wide() -> Control:
 		var why: String = "" if mine else Store.buy_blocker(p)
 		body.add_child(UiKit.title(I18n.t("Seçilmiş hökmdar"), 20, UiKit.GOLD))
 		var portrait_frame := PanelContainer.new()
-		var pfs := UiKit.box(Color("0c1230"), 8, UiKit.GOLD)
+		var pfs := UiKit.box(Color("281f17"), 8, UiKit.GOLD)
 		pfs.set_border_width_all(2)
 		pfs.content_margin_left = 2
 		pfs.content_margin_right = 2
@@ -703,7 +702,7 @@ func _detail_mobile() -> Control:
 		bundle_content.add_child(bundle_buy)
 
 	var panel := PanelContainer.new()
-	var ps := UiKit.box(Color("0f1430"), 0, UiKit.GOLD)
+	var ps := UiKit.box(Color("292019"), 0, UiKit.GOLD)
 	ps.border_width_top = 2
 	ps.content_margin_left = 14
 	ps.content_margin_right = 14
@@ -718,7 +717,7 @@ func _detail_mobile() -> Control:
 	row.add_theme_constant_override("separation", 14)
 	panel_content.add_child(row)
 	var frame := PanelContainer.new()
-	var fs := UiKit.box(Color("0c1230"), 8, UiKit.GOLD)
+	var fs := UiKit.box(Color("281f17"), 8, UiKit.GOLD)
 	fs.set_border_width_all(2)
 	for k in ["left", "right", "top", "bottom"]:
 		fs.set("content_margin_" + k, 2)

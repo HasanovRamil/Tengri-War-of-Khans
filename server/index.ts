@@ -29,6 +29,7 @@ import { FREE_LEVEL1, RENAMED_CIVS, SALE_HOLD, bestOwnedRuler, buyBlocker, grant
 import { Economy, type TxOptions } from './economy';
 import { QUT, addGame, buyRotation, buyRuler, claimLevel, claimMission, claimStarter, claimStreak, claimVideo, collectionState, completeCollection, creditOnline, creditPack, creditVideo, openChest, openWeekly, parseQutPack, payLeaderboard, refundPack, restoreStreak, rotationOf, rulerPrice, snapshot as walletSnapshot, standings, weekEnds, weekNumber, type OnlineResult, type Wallet } from '../src/game/wallet';
 import { COLLECTIONS, ROSTER, RULER_BY_ID, ownsRuler, onSale, playable } from '../src/game/roster';
+import { sendMail, mailOut, readMail, claimMail, claimAllMail, deleteMail, MAIL_MAX_QUT, type Mail } from './mail';
 import { relation, removeOffer, refundOffer } from '../src/game/diplomacy';
 import { ensureTurnOrder, isBot, turnOrder } from '../src/game/order';
 import { refloatShips, resolveRound, type Frame } from '../src/game/turn';
@@ -155,6 +156,8 @@ interface User {
   minAgeApplied?: number;
   /** Qut: balance, levels, the login calendar, missions (src/game/wallet.ts) */
   wallet?: Wallet;
+  /** the mailbox: rewards to take and notes from the game (server/mail.ts) */
+  mail?: Mail[];
 }
 
 interface Seat {
@@ -171,6 +174,8 @@ interface Seat {
   missed?: number;
   /** when their last connection closed (missing = connected, or not known since a restart) */
   awaySince?: number;
+  /** waiting room: this player pressed "Hazıram" */
+  ready?: boolean;
   /** rounds this person sent orders for themselves (online Qut needs most of the game played in person) */
   ownRounds?: number;
 }
@@ -218,9 +223,26 @@ interface Game {
   memoryBefore?: Record<string, FogMemory>;
   /** achievements: what every player did, counted round by round (server/achievements.ts) */
   ach?: OnlineAch;
+  /** waiting room: the last quick messages. No free text: only the index of a preset phrase or an emoji */
+  talk?: LobbyTalk[];
   /** when the game left the lobby */
   startedAt?: number;
 }
+
+/** One quick message in a waiting room: a preset phrase (p) or an emoji (e), by index into the client's lists */
+interface LobbyTalk {
+  userId: string;
+  name: string;
+  kind: 'p' | 'e';
+  i: number;
+  at: number;
+}
+/** How many preset phrases and emoji the clients offer (godot/scripts/lobby.gd PHRASES / EMOJI) */
+const LOBBY_PHRASES = 5;
+const LOBBY_EMOJI = 8;
+const LOBBY_TALK_KEEP = 20;
+/** one quick message per player at most this often */
+const LOBBY_TALK_GAP_MS = 1500;
 
 /** Update every player's fog memory with what they see now */
 function rememberAll(g: Game) {
@@ -844,7 +866,7 @@ function summary(g: Game, userId?: string) {
     status: g.status,
     hostId: g.hostId,
     settings: g.settings,
-    seats: g.seats.map((s) => ({ name: s.name, civId: s.civId, ruler: s.ruler, rulerId: s.rulerId, isYou: s.userId === userId, team: s.team, host: s.userId === g.hostId, friend: friendState(userId, s.userId), friendId: friendState(userId, s.userId) === 'in' ? s.userId : undefined })),
+    seats: g.seats.map((s) => ({ name: s.name, civId: s.civId, ruler: s.ruler, rulerId: s.rulerId, isYou: s.userId === userId, team: s.team, host: s.userId === g.hostId, ready: !!s.ready || s.userId === g.hostId, friend: friendState(userId, s.userId), friendId: friendState(userId, s.userId) === 'in' ? s.userId : undefined })),
     teams: teamCount(g),
     round: g.state?.round,
     maxRounds: g.state?.maxRounds,
@@ -852,6 +874,8 @@ function summary(g: Game, userId?: string) {
     deadline: g.deadline,
     /** waiting room: milliseconds left before it closes by itself if nobody starts it */
     closesIn: g.status === 'lobby' ? lobbyClosesIn(g) : undefined,
+    /** waiting room: the quick messages (phrase / emoji indexes), oldest first */
+    talk: g.status === 'lobby' ? (g.talk ?? []).map((t) => ({ name: t.name, kind: t.kind, i: t.i, at: t.at, isYou: t.userId === userId })) : undefined,
   };
 }
 
@@ -1124,6 +1148,8 @@ app.post('/api/auth/register/verify', (req, res) => {
     freeLevel1: false,
   };
   setAge(u, pending.minor, pending.minAge);
+  // the first letter: a welcome (no reward: the free starter chest is in the store)
+  sendMail(u, { kind: 'system', key: 'Xoş gəldin, {name}!', bodyKey: 'Tengri yurduna xoş gəldin. Akademiyada oyunu addım-addım öyrən, sonra dostlarınla onlayn döyüşə çıx. Mükafatlar və xəbərlər bura gələcək.', params: { name: pending.username } }, Date.now());
   users.set(u.id, u);
   byToken.set(u.token, u);
   byEmail.set(email, u);
@@ -1288,6 +1314,8 @@ function deleteUser(u: User) {
         continue;
       }
       if (g.hostId === u.id) g.hostId = g.seats[0].userId;
+      // their quick messages go with them
+      if (g.talk) g.talk = g.talk.filter((t) => t.userId !== u.id);
     } else {
       g.seats[i] = { ...g.seats[i], userId: `deleted-${crypto.randomBytes(6).toString('hex')}`, name: 'Silinmiş oyunçu' };
       const pl = g.state?.players[i];
@@ -1372,6 +1400,7 @@ function exportOf(u: User) {
     integrityCheck: u.integrity ?? null,
     achievements: u.ach ?? null,
     qut: u.wallet ?? null,
+    mail: (u.mail ?? []).map((m) => ({ at: m.at, kind: m.kind, title: m.title ?? m.key, qut: m.qut ?? 0, read: !!m.read, claimed: !!m.claimed })),
     qutLedger: ECONOMY.ledgerAll(u.id).map((r) => ({ at: r.at, kind: r.kind, delta: r.delta, balance: r.balance, note: r.note })),
     onlineGames: games,
     reportsFiled: reports.filter((r) => r.reporterId === u.id).map((r) => ({ at: r.at, about: r.targetName, reason: r.reason, note: r.note, status: r.status })),
@@ -1965,6 +1994,57 @@ app.get('/api/store/rotation', (_req, res) => {
   const now = Date.now();
   res.json({ rulers: rotationOf(now).map((id) => ({ id, price: rulerPrice(RULER_BY_ID.get(id)!, now) })), ends: weekEnds(now), discount: QUT.rotation.discount });
 });
+// ---------- the mailbox (server/mail.ts) ----------
+
+/** Qut from a letter into the wallet: one economy transaction per letter, its once-only key the letter
+ *  (server/economy.ts), so a letter can never pay twice; true when it paid or had already paid */
+function mailPay(u: User, m: Mail): boolean {
+  const q = m.qut ?? 0;
+  const r = econTx(u, { kind: 'mail', once: [['mail', `${u.id}:${m.id}`]] }, (w) => {
+    w.qut += q;
+    (w.log ??= []).push({ at: Date.now(), what: 'mail', qut: q, note: m.id });
+    return { qut: q };
+  });
+  return r.ok || !!(r as { already?: boolean }).already;
+}
+/** claimMail / claimAllMail's credit: the letter is marked taken only after the transaction committed */
+const mailCredit = (u: User) => (_qut: number, id: string) => {
+  const m = (u.mail ?? []).find((x) => x.id === id)!;
+  if (!mailPay(u, m)) throw new Error('mail credit failed');
+};
+app.get('/api/mail', auth, (req, res) => void res.json(mailOut((req as AuthedRequest).user)));
+app.post('/api/mail/read', auth, (req, res) => {
+  const u = (req as AuthedRequest).user;
+  const r = readMail(u, String(req.body?.id ?? ''));
+  if ('error' in r) return bad(res, r.error, 404);
+  saveUsers();
+  res.json(mailOut(u));
+});
+app.post('/api/mail/claim', auth, (req, res) => {
+  const u = (req as AuthedRequest).user;
+  const r = claimMail(u, String(req.body?.id ?? ''), mailCredit(u));
+  if ('error' in r) return bad(res, r.error);
+  saveUsers();
+  pingUser(u.id, 'wallet');
+  res.json({ ...mailOut(u), got: r.qut, wallet: walletOut(u, req) });
+});
+app.post('/api/mail/claim-all', auth, (req, res) => {
+  const u = (req as AuthedRequest).user;
+  const r = claimAllMail(u, mailCredit(u));
+  if (r.n) {
+    saveUsers();
+    pingUser(u.id, 'wallet');
+  }
+  res.json({ ...mailOut(u), got: r.qut, wallet: walletOut(u, req) });
+});
+app.post('/api/mail/delete', auth, (req, res) => {
+  const u = (req as AuthedRequest).user;
+  const r = deleteMail(u, String(req.body?.id ?? ''));
+  if ('error' in r) return bad(res, r.error);
+  saveUsers();
+  res.json(mailOut(u));
+});
+
 app.get('/api/wallet', auth, (req, res) => void res.json(walletOut((req as AuthedRequest).user, req)));
 // the account's Qut history, newest first (?before=<id> for older rows)
 app.get('/api/wallet/ledger', auth, (req, res) => {
@@ -2218,8 +2298,10 @@ function settingsFrom(body: any, minHumans = 2): Game['settings'] | string {
   const mode: DiplomacyMode | undefined = diplomacyMode === 'alliance' || diplomacyMode === 'noAlliance' ? diplomacyMode : undefined;
   const size = MAP_SIZES.find((m) => m.id === sizeId);
   if (!size) return 'Xəritə ölçüsü səhvdir';
-  const humans = Math.max(2, minHumans, Math.min(8, Number(maxHumans) || 2));
-  if (humans > 8) return 'Otaqda artıq çox oyunçu var';
+  // as many people as the map takes (bots included): small 4 … massive 16
+  const cap = size.maxRivals + 1;
+  const humans = Math.max(2, minHumans, Math.min(cap, Number(maxHumans) || 2));
+  if (humans > cap) return 'Otaqda artıq çox oyunçu var';
   const ai = Math.max(0, Math.min(size.maxRivals + 1 - humans, Number(aiCount) || 0));
   return {
     sizeId: size.id,
@@ -2333,6 +2415,7 @@ app.post('/api/games/:id/leave', auth, (req, res) => {
     removeGameFile(g.id);
     return void res.json({ ok: true, closed: true });
   }
+  if (g.talk) g.talk = g.talk.filter((t) => t.userId !== u.id);
   if (g.hostId === u.id) g.hostId = g.seats[0].userId;
   saveGame(g);
   ping(g);
@@ -2355,6 +2438,39 @@ app.post('/api/games/:id/team', auth, (req, res) => {
     if (seat.team !== team && g.seats.filter((s) => s.team === team).length >= g.settings.teamSize) return bad(res, 'Bu ittifaq doludur');
     seat.team = team;
   }
+  saveGame(g);
+  ping(g);
+  res.json(summary(g, u.id));
+});
+
+// waiting room: "Hazıram" on or off (the host counts as ready; the host can start at any time)
+app.post('/api/games/:id/ready', auth, (req, res) => {
+  const u = (req as AuthedRequest).user;
+  const g = getGame(String(req.params.id));
+  const seat = g?.seats.find((s) => s.userId === u.id);
+  if (!g || !seat) return bad(res, 'Oyun tapılmadı', 404);
+  if (g.status !== 'lobby') return bad(res, 'Oyun artıq başlayıb');
+  if (req.body?.ready === false) delete seat.ready;
+  else seat.ready = true;
+  saveGame(g);
+  ping(g);
+  res.json(summary(g, u.id));
+});
+
+// waiting room: a quick message. There is no free text: only a preset phrase or an emoji, by index
+app.post('/api/games/:id/say', auth, (req, res) => {
+  const u = (req as AuthedRequest).user;
+  const g = getGame(String(req.params.id));
+  const seat = g?.seats.find((s) => s.userId === u.id);
+  if (!g || !seat) return bad(res, 'Oyun tapılmadı', 404);
+  if (g.status !== 'lobby') return bad(res, 'Oyun artıq başlayıb');
+  const kind = req.body?.kind === 'e' ? 'e' : req.body?.kind === 'p' ? 'p' : undefined;
+  const i = Number(req.body?.i);
+  if (!kind || !Number.isInteger(i) || i < 0 || i >= (kind === 'p' ? LOBBY_PHRASES : LOBBY_EMOJI)) return bad(res, 'Belə mesaj yoxdur');
+  const now = Date.now();
+  const last = [...(g.talk ?? [])].reverse().find((t) => t.userId === u.id);
+  if (last && now - last.at < LOBBY_TALK_GAP_MS) return bad(res, 'Bir az gözlə', 429);
+  g.talk = [...(g.talk ?? []), { userId: u.id, name: seat.name, kind, i, at: now }].slice(-LOBBY_TALK_KEEP);
   saveGame(g);
   ping(g);
   res.json(summary(g, u.id));
@@ -2400,6 +2516,7 @@ app.post('/api/games/:id/start', auth, (req, res) => {
   if (g.status !== 'lobby') return bad(res, 'Oyun artıq başlayıb');
   if (g.seats.length + g.settings.aiCount < 2) return bad(res, 'Ən azı 2 oyunçu lazımdır');
   startGame(g);
+  delete g.talk;
   saveGame(g, true);
   ping(g);
   res.json(summary(g, u.id));
@@ -2958,6 +3075,25 @@ app.get('/api/admin/civs', adminAuth, (_req, res) => {
 });
 
 // premium: every ruler open for this account
+// an admin's letter to one player or to everyone ("all"), with an optional Qut gift
+app.post('/api/admin/mail', adminAuth, (req, res) => {
+  const title = String(req.body?.title ?? '').trim().slice(0, 120);
+  const body = String(req.body?.body ?? '').trim().slice(0, 2000);
+  const qut = Math.floor(Number(req.body?.qut) || 0);
+  if (!title) return bad(res, 'Başlıq lazımdır');
+  if (qut < 0 || qut > MAIL_MAX_QUT) return bad(res, `Qut 0–${MAIL_MAX_QUT} olmalıdır`);
+  const to = String(req.body?.to ?? '');
+  const list = to === 'all' ? [...users.values()].filter((x) => !x.banned) : [users.get(to)].filter((x): x is User => !!x);
+  if (!list.length) return bad(res, 'Tapılmadı', 404);
+  const now = Date.now();
+  for (const x of list) {
+    sendMail(x, { kind: qut > 0 ? 'reward' : 'system', title, body, qut: qut > 0 ? qut : undefined }, now);
+    pingUser(x.id, 'mail');
+  }
+  saveUsers();
+  res.json({ ok: true, sent: list.length });
+});
+
 app.post('/api/admin/users/:id/premium', adminAuth, (req, res) => {
   const u = users.get(String(req.params.id));
   if (!u) return bad(res, 'Tapılmadı', 404);
