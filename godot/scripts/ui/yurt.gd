@@ -345,6 +345,37 @@ static func box_of(pic: String, m: int, scale := 1.0, pad := Vector4(14, 10, 14,
 	return sb
 
 
+## A 9-patch box of a kit picture drawn at `scale` (corners and all), for low bars where the
+## full-size corners would not fit; the scaled picture is made once and kept
+static var _small := {}
+
+
+static func small_box(pic: String, m: int, scale: float, pad := Vector4(10, 6, 10, 6)) -> StyleBoxTexture:
+	var key := "%s@%.2f" % [pic, scale]
+	if not _small.has(key):
+		var src: Texture2D = UiKit.art(pic)
+		var tex: Texture2D = src
+		if src != null and scale != 1.0:
+			var img := src.get_image()
+			if img.is_compressed():
+				img.decompress()
+			img.resize(maxi(3, roundi(img.get_width() * scale)), maxi(3, roundi(img.get_height() * scale)), Image.INTERPOLATE_LANCZOS)
+			tex = ImageTexture.create_from_image(img)
+		_small[key] = tex
+	var sb := StyleBoxTexture.new()
+	sb.texture = _small[key]
+	var mm := maxi(1, roundi(m * scale))
+	sb.texture_margin_left = mm
+	sb.texture_margin_right = mm
+	sb.texture_margin_top = mm
+	sb.texture_margin_bottom = mm
+	sb.content_margin_left = pad.x
+	sb.content_margin_top = pad.y
+	sb.content_margin_right = pad.z
+	sb.content_margin_bottom = pad.w
+	return sb
+
+
 ## The small framed plate (cards, rows, the second buttons)
 static func plate_box(pad := 14.0) -> StyleBoxTexture:
 	return box_of("yt_plate", 17, 1.0, Vector4(pad, pad * 0.7, pad, pad * 0.7))
