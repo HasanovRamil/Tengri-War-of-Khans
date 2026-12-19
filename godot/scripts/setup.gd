@@ -204,22 +204,31 @@ func _build() -> void:
 	_body.mouse_filter = Control.MOUSE_FILTER_PASS
 	_bottom = parts[1]
 	if step == 0 and mode in ["ai", "hotseat", "create"]:
-		# what this mode is, in plain words, above its settings
-		var intro := PanelContainer.new()
-		intro.add_theme_stylebox_override("panel", UiKit.box(Color("322921"), 15, UiKit.GOLD))
-		var iv := VBoxContainer.new()
-		iv.add_theme_constant_override("separation", 3)
-		intro.add_child(iv)
-		var head := I18n.t("Yeni onlayn oyun")
+		# a game here: against the computer or friends on one device (the home screen's "Yeni oyun"
+		# opens this screen); what the mode is, in plain words, under the switch
 		var about := I18n.t("Başqa oyunçularla internetlə oynayırsan, turları server hesablayır. Əvvəl xəritəni və qaydaları seç, növbəti addımda dövlətini və hökmdarını seçəcəksən.")
 		if mode == "ai":
-			head = I18n.t("Kompüterə qarşı")
 			about = I18n.t("Tək oynayırsan: bütün rəqiblərini kompüter idarə edir. İnternet lazım deyil.")
 		elif mode == "hotseat":
-			head = I18n.t(Layout.one_device())
 			about = I18n.t("2–8 nəfər bir cihazda növbə ilə oynayır: hər kəs öz növbəsində əmrlərini verir və cihazı növbəti oyunçuya ötürür. İstəsəniz, kompüter rəqiblər də əlavə edə bilərsiniz. İnternet lazım deyil.")
-		iv.add_child(UiKit.title("⚔  " + head, 24, UiKit.GOLD))
-		iv.add_child(UiKit.label(about, 15, UiKit.DIM))
+		var intro := PanelContainer.new()
+		intro.name = "ModeBox"
+		intro.add_theme_stylebox_override("panel", Yurt.section_box(18.0))
+		var iv := VBoxContainer.new()
+		iv.add_theme_constant_override("separation", 8)
+		intro.add_child(iv)
+		if mode == "create":
+			iv.add_child(Yurt.section(I18n.t("Yeni onlayn oyun"), 22.0))
+		else:
+			var sw := Yurt.tabs([["ai", I18n.t("Kompüterə qarşı")], ["hotseat", I18n.t(Layout.one_device())]], mode, func(id):
+				if id != mode:
+					mode = id
+					step = 0
+					App.go("setup"), 50.0)
+			sw.name = "ModeSwitch"
+			iv.add_child(sw)
+		var al := UiKit.label(about, 15, Yurt.SOFT)
+		iv.add_child(al)
 		_body.add_child(intro)
 	if step == 0:
 		_settings()
