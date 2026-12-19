@@ -95,6 +95,14 @@ static func unit_name(type: String, civ := "") -> String:
 	return r if r != null else String(Data.units.names.get(type, type))
 
 
+## A roster ruler's name (shared/roster.json id): the translation when there is one, else the catalogue's own
+static func roster_name(id: String, az: String) -> String:
+	if lang == "az":
+		return az
+	var r = _data("roster", id)
+	return String(r) if r != null else az
+
+
 static func building_name(type: String) -> String:
 	var r = _data("buildings", type)
 	return r if r != null else String(Data.buildings.names.get(type, type))
@@ -162,6 +170,12 @@ static func ruler_title(civ: String, i: int) -> String:
 
 
 static func ruler_name(p: Dictionary) -> String:
+	# a roster ruler (the 10+1 army) leads: its own name
+	var rid = p.get("rulerId")
+	if rid is String and Data.roster.has(rid):
+		var rr: Dictionary = Data.roster[rid]
+		if not (rr.get("legacy") is String):
+			return roster_name(rid, String(rr.name))
 	var r = p.get("ruler")
 	if r != null:
 		var rs: Dictionary = Data.rulers[p.civId]

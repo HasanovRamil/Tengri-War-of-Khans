@@ -8,7 +8,7 @@
 - Bütün rəqəmlər `shared/store.json → qut` bölməsindədir, dəyişmək üçün kod lazım deyil (server deploy lazımdır).
 
 ## Paketlər (Qut al)
-- 8 paket: `qut_500 … qut_100000` (10k-dan bonuslu). Google Play-də istehlak məhsuludur: server yoxlayıb hesaba yazandan sonra tətbiq alışı «consume» edir; server əlçatmazsa alış qalır, növbəti açılışda yenidən göndərilir. Hər token bir dəfə yazılır.
+- 6 paket (dizayna görə): `qut_500` $0.99, `qut_1200` $1.99, `qut_3000` $4.99 (ən populyar), `qut_7000` $9.99, `qut_15000` $19.99, `qut_40000` $49.99 (ən sərfəli), bonussuz. Google Play-də istehlak məhsuludur: server yoxlayıb hesaba yazandan sonra tətbiq alışı «consume» edir; server əlçatmazsa alış qalır, növbəti açılışda yenidən göndərilir. Hər token bir dəfə yazılır.
 - itch.io: `qut_<n>` və `qut_<n>_high` sub-məhsulları, hökmdarlarla eyni yol (imzalı link, ölkə yoxlaması, bir dəfə).
 - Geri qaytarılan (refund) paket: Qut balansdan çıxır (mənfiyə düşə bilər).
 - `store/play-products.csv` və `store/itch-products.csv`-də 8 yeni sətir; `scripts/play-create-products.ts` onları da yaradır (Qut üçün ayrı təsvir).

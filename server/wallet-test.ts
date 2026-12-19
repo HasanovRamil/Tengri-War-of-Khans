@@ -1,9 +1,13 @@
-// Qut rules (src/game/wallet.ts): chests, the rotation, the login calendar, videos, levels, missions.
+// Qut rules (src/game/wallet.ts): chests, rulers for Qut, collections, the login streak, videos, online games,
+// the leaderboard, levels, missions.
 // npx tsx wallet-test.ts
-import { FREE_LEVEL1, revokePurchase, parseProduct } from '../src/game/store';
+import { revokePurchase, parseProduct, ownsLevel } from '../src/game/store';
+import { ROSTER, RULER_BY_ID, SHOP_CONFIG, collectionOf, onSale, ownsRuler, priceOf } from '../src/game/roster';
 import {
-  QUT, addGame, buyRotation, chestBlocker, claimDaily, claimLevel, claimMission, claimVideo, creditPack, dayKey,
-  ensureWallet, levelOf, missionsOf, openChest, parseQutPack, refundPack, rollChest, rotationOf, snapshot, weekEnds, weekNumber, xpForLevel,
+  QUT, addGame, buyRotation, buyRuler, chestBlocker, claimLevel, claimMission, claimStarter, claimStreak, claimVideo, collectionState,
+  completeCollection, creditOnline, openWeekly, weeklyPool, weeklyLeft, weeklyEpicChance, weeklyOdds, creditPack, dayKey, dayNumber, ensureWallet, leaderboardPrize, levelOf, missionsOf, openChest,
+  parseQutPack, refundPack, restoreCost, restoreStreak, rollChest, rotationOf, snapshot, standings, streakGift, streakState, weekEnds,
+  weekNumber, xpForLevel, type OnlineResult,
 } from '../src/game/wallet';
 
 let fails = 0;
@@ -33,33 +37,69 @@ ok(rot.length === QUT.rotation.count && new Set(rot).size === rot.length, 'three
 ok(JSON.stringify(rotationOf(T + 86_400_000)) === JSON.stringify(rot), 'the rotation stays the whole week');
 ok(JSON.stringify(rotationOf(T + 7 * 86_400_000)) !== JSON.stringify(rot), 'the rotation changes next week');
 
+const AZ = { country: 'AZ', minor: false };
+const DAY = 86_400_000;
+
+// --- the roster
+ok(ROSTER.length === 358 && new Set(ROSTER.map((r) => r.id)).size === 358, '358 rulers, each with its own id');
+ok(ROSTER.filter((r) => r.legacy).length === 168, 'every old ruler has its place in the roster');
+ok(priceOf(RULER_BY_ID.get('mongols.cingiz-xan')!) === 14000 && priceOf(RULER_BY_ID.get('bulgar.krum')!) === 10000, 'Epic prices by fame tier');
+ok(ROSTER.filter((r) => r.rarity === 'epic').every((r) => priceOf(r) >= 4 * QUT.chests.find((c) => c.id === 'epic')!.cost), 'every Epic costs at least 4 Epic chests');
+ok(ROSTER.filter((r) => r.rarity === 'standard').every((r) => priceOf(r) === 500), 'a Standard ruler is 500 Qut');
+// no pay-to-win: every 11th unit in one power band, and no rarity stronger on average
+{
+  const power = (u: { hp: number; attack: number; defense: number; move: number; range?: number }) => u.hp + 3 * u.attack + 3 * u.defense + 3 * u.move + 3 * ((u.range ?? 1) - 1);
+  ok(ROSTER.every((r) => power(r.unique) >= 32 && power(r.unique) <= 34), 'every 11th unit is within the power band 32–34');
+  const mean = (rar: string) => { const l = ROSTER.filter((r) => r.rarity === rar).map((r) => power(r.unique)); return l.reduce((a, b) => a + b, 0) / l.length; };
+  ok(mean('epic') - mean('standard') <= 1 && mean('rare') - mean('standard') <= 1, `Epic and Rare are not stronger (${mean('standard').toFixed(1)} / ${mean('rare').toFixed(1)} / ${mean('epic').toFixed(1)})`);
+  ok(new Set(ROSTER.map((r) => r.unique.name)).size === ROSTER.length, 'every 11th unit has its own name');
+}
+
 // --- chests
 {
-  const e = { owned: [] as string[] };
+  const e = { owned: [] as string[], freeLevel1: false };
   const w = ensureWallet({});
-  ok('error' in openChest(w, e, 'small', { country: 'AZ', minor: false }, rng(), T), 'no Qut: the chest does not open');
+  ok('error' in openChest(w, e, 'standard', AZ, rng(), T), 'no Qut: the chest does not open');
   w.qut = 5000;
-  ok('error' in openChest(w, e, 'small', { country: 'BE', minor: false }, rng(), T), 'paid chests are closed in Belgium');
+  ok('error' in openChest(w, e, 'standard', { country: 'BE', minor: false }, rng(), T), 'paid chests are closed in Belgium');
   ok(chestBlocker({ country: 'AZ', minor: true }) !== '', 'paid chests are closed for minors');
-  const r = openChest(w, e, 'legend', { country: 'AZ', minor: false }, rng(3), T);
-  ok(!('error' in r) && r.drops.length === 5, 'the legendary chest gives five rulers');
-  if (!('error' in r)) {
-    ok(r.drops.some((d) => d.level === 3), 'the legendary chest gives at least one Epik (3rd) ruler');
-    ok(new Set(r.drops.map((d) => `${d.civId}:${d.level}`)).size === 5, 'no ruler comes twice');
-    ok(r.drops.every((d) => e.owned.includes(`${d.civId}:${d.level}`)), 'the rulers are on the account');
-    ok(w.qut === 5000 - 2300, 'the chest took its Qut');
-    ok(r.drops.every((d) => !(d.level === 1 && FREE_LEVEL1.includes(d.civId))), 'a free 1st ruler never comes out');
+  ok(QUT.chests.map((c) => `${c.id}:${c.cost}`).join() === 'standard:500,rare:1200,epic:2500', 'three chests: 500, 1 200, 2 500 Qut');
+  const r = openChest(w, e, 'standard', AZ, rng(3), T);
+  ok(!('error' in r) && r.drops.length === 1 && w.qut === 4500, 'the standard chest takes 500 Qut and gives one ruler');
+  if (!('error' in r)) ok(ownsRuler(e, RULER_BY_ID.get(r.drops[0].rulerId)!), 'the ruler is on the account');
+  // odds about 75 / 20 / 5, 0 / 85 / 15, 0 / 60 / 40
+  for (const [id, want] of [['standard', [75, 20, 5]], ['rare', [0, 85, 15]], ['epic', [0, 60, 40]]] as const) {
+    const n = { standard: 0, rare: 0, epic: 0 };
+    const r2 = rng(9);
+    for (let i = 0; i < 4000; i++) for (const d of rollChest({ owned: [], freeLevel1: false }, QUT.chests.find((c) => c.id === id)!, r2).drops) n[d.rarity]++;
+    const got = [n.standard, n.rare, n.epic].map((x) => x / 40);
+    ok(got.every((g, i) => Math.abs(g - want[i]) < 3), `${id} chest odds ${got.map((g) => g.toFixed(1)).join(' / ')}`);
   }
-  // the odds: about 75 / 20 / 5 for the small chest
-  const counts = [0, 0, 0];
-  const r2 = rng(9);
-  for (let i = 0; i < 4000; i++) for (const d of rollChest({ owned: [] }, QUT.chests[0], r2).drops) counts[d.level - 1]++;
-  ok(Math.abs(counts[0] / 40 - 75) < 3 && Math.abs(counts[1] / 40 - 20) < 3 && Math.abs(counts[2] / 40 - 5) < 2, `small chest odds ${counts.map((c) => (c / 40).toFixed(1)).join(' / ')}`);
-  // everything owned: the Qut comes back
-  const all = { premium: true };
-  const w2 = ensureWallet({}); w2.qut = 1400;
-  const r3 = openChest(w2, all, 'khan', { country: '', minor: false }, rng(), T);
-  ok(!('error' in r3) && r3.drops.length === 0 && w2.qut === 1400 - 1400 + r3.refund && r3.refund > 0, 'nothing left to give: the Qut comes back');
+  // a duplicate: not a second entry, its rarity's Qut instead
+  const e2 = { owned: [] as string[], freeLevel1: false };
+  const w2 = ensureWallet({}); w2.qut = 1_000_000;
+  const r3 = rng(5);
+  let dups = 0;
+  let dupOk = true;
+  for (let i = 0; i < 600; i++) {
+    const q0 = w2.qut;
+    const x = openChest(w2, e2, 'standard', AZ, r3, T);
+    if ('error' in x) break;
+    for (const d of x.drops) if (d.duplicate) { dups++; if (d.qut !== { standard: 250, rare: 600, epic: 1500 }[d.rarity]) dupOk = false; }
+    if (w2.qut !== q0 - 500 + x.dupQut) dupOk = false;
+  }
+  ok(dups > 0 && dupOk, 'a duplicate pays 250 / 600 / 1 500 Qut by rarity');
+  ok(new Set(e2.owned).size === e2.owned.length, 'the inventory never holds a ruler twice');
+}
+
+// --- the starter chest
+{
+  const e = { owned: [] as string[], freeLevel1: false };
+  const w = ensureWallet({});
+  const r = claimStarter(w, e, AZ, rng(), T);
+  ok(!('error' in r) && r.drops.length === 1 && w.qut === 0, 'the starter chest gives a ruler for free');
+  ok('error' in claimStarter(w, e, AZ, rng(), T), 'the starter chest opens once');
+  ok(!ownsLevel({ freeLevel1: false }, 'mamluk', 1) && ownsLevel({}, 'mamluk', 1), 'a new account has no free 1st rulers, an older one keeps them');
 }
 
 // --- a chest ruler stays when a store purchase of the same level is refunded
@@ -70,44 +110,180 @@ ok(JSON.stringify(rotationOf(T + 7 * 86_400_000)) !== JSON.stringify(rot), 'the 
   ok(u.owned.includes('ottoman:3'), 'a ruler from a chest survives a refund');
 }
 
-// --- rotation purchase
+// --- rulers for Qut, collections, the weekly sale
 {
-  const e = { owned: [] as string[] };
-  const w = ensureWallet({}); w.qut = QUT.rotation.price;
-  const civ = rotationOf(T)[0];
-  ok('error' in buyRotation(w, e, 'not-in-rotation', T), 'only this week\'s states are sold');
-  const r = buyRotation(w, e, civ, T);
-  ok(!('error' in r) && e.owned.includes(`${civ}:${QUT.rotation.level}`) && w.qut === 0, 'the rotation ruler is bought with Qut');
-  ok('error' in buyRotation(w, e, civ, T), 'it cannot be bought twice');
+  const e = { owned: [] as string[], freeLevel1: false };
+  const epic = RULER_BY_ID.get('europeanHuns.attila')!;
+  const price = priceOf(epic);
+  const w = ensureWallet({}); w.qut = price + 100;
+  ok('error' in buyRuler(w, e, 'nobody.at-all', T), 'an unknown ruler is refused');
+  ok('error' in buyRuler(w, e, 'europeanHuns.uldin', T) && w.qut === price + 100, 'a Standard ruler is not sold for Qut: it comes from chests');
+  ok(ROSTER.filter((x) => x.rarity === 'rare').every((x) => 'error' in buyRuler(w, e, x.id, T)) && w.qut === price + 100, 'nor a Rare one');
+  const r = buyRuler(w, e, epic.id, T);
+  ok(!('error' in r) && w.qut === 100 && e.owned.includes(epic.id) && (!epic.legacy || e.owned.includes(epic.legacy)), `an Epic ruler for ${price} Qut`);
+  ok('error' in buyRuler(w, e, epic.id, T) && w.qut === 100, 'it cannot be bought twice');
+  ok('error' in buyRuler(w, e, 'ottoman.qanuni-sultan-suleyman', T) && w.qut === 100, 'not enough Qut: refused, nothing taken');
+  const hidden = ROSTER.find((x) => x.civId === 'jerusalem')!;
+  w.qut = 100_000;
+  ok('error' in buyRuler(w, e, hidden.id, T), 'a ruler of a state not on the map yet is not sold');
+  const fresh = ROSTER.find((x) => !x.legacy && x.civId !== 'jerusalem' && x.rarity === 'epic')!;
+  ok(!('error' in buyRuler(w, e, fresh.id, T)) && e.owned.includes(fresh.id), 'a new Epic ruler with its own soldier is sold (the 10+1 army)');
+  // a collection
+  const civ = 'avar';
+  const all = collectionOf(civ);
+  const st = collectionState(e, 'greatHuns', T);
+  ok(st.total === 8 && st.owned === 0, 'a collection shows its rulers');
+  const e2 = { owned: ['europeanHuns:1'], freeLevel1: false };
+  const st2 = collectionState(e2, 'europeanHuns', T);
+  ok(st2.owned === 1 && !st2.buyable.includes('europeanHuns.uldin'), 'an owned ruler is never charged');
+  ok(st2.buyable.length > 0 && st2.buyable.every((id) => RULER_BY_ID.get(id)!.rarity === 'epic'), 'a collection sells only its missing Epic rulers');
+  ok('error' in completeCollection(w, e2, 'europeanHuns', st2.cost + 1, T), 'a different price than seen is refused');
+  const q0 = w.qut;
+  const done = completeCollection(w, e2, 'europeanHuns', st2.cost, T);
+  ok(!('error' in done) && w.qut === q0 - st2.cost && collectionState(e2, 'europeanHuns', T).buyable.length === 0, 'completing a collection pays for the missing Epic rulers only');
+  ok(all.length === 4, 'Avars have four rulers in the roster');
+  // the weekly sale: three Epic rulers
+  const rot = rotationOf(T);
+  ok(rot.length === 3 && rot.every((id) => RULER_BY_ID.get(id)!.rarity === 'epic'), 'three Epic rulers on sale each week');
+  ok(JSON.stringify(rotationOf(T + DAY)) === JSON.stringify(rot) && JSON.stringify(rotationOf(T + 7 * DAY)) !== JSON.stringify(rot), 'the same all week, new the next');
+  ok('error' in buyRotation(w, e, 'europeanHuns.uldin', T), 'only this week\'s rulers are in the sale');
 }
 
-// --- the login calendar
+// --- the week's chest
 {
-  const e = { owned: [] as string[] };
+  const pool = weeklyPool(T);
+  const n = (rar: string) => pool.filter((id) => RULER_BY_ID.get(id)!.rarity === rar).length;
+  const avail = (rar: string) => ROSTER.filter((r) => r.rarity === rar && onSale(r)).length;
+  const want = { standard: Math.min(20, avail('standard')), rare: Math.min(7, avail('rare')), epic: Math.min(3, avail('epic')) };
+  ok(n('standard') === want.standard && n('rare') === want.rare && n('epic') === want.epic, `the week's chest: 20 / 7 / 3 (as many as are on sale: ${want.standard} / ${want.rare} / ${want.epic})`);
+  ok(JSON.stringify(weeklyPool(T + DAY)) === JSON.stringify(pool) && JSON.stringify(weeklyPool(T + 7 * DAY)) !== JSON.stringify(pool), 'the same all week, new the next');
+  const cost = QUT.weeklyChest.cost;
+  ok(cost === 1000, 'the week\'s chest costs 1000 Qut');
+  const QUT_DUP = SHOP_CONFIG.duplicateQut;
+  const e = { owned: [] as string[], freeLevel1: false };
+  const w = ensureWallet({}); w.qut = pool.length * cost;
+  const got = new Set<string>();
+  for (let i = 0; i < pool.length; i++) {
+    const r = openWeekly(w, e, AZ, rng(i + 3), T);
+    if (!('error' in r)) got.add(r.drop.rulerId);
+  }
+  ok(got.size === pool.length && w.qut === 0, 'opening it all gives every ruler in it, none twice');
+  ok(pool.filter((id) => RULER_BY_ID.get(id)!.rarity === 'epic').every((id) => got.has(id)), 'opening it all gives all three Epics');
+  w.qut = cost;
+  ok('error' in openWeekly(w, e, AZ, rng(), T) && w.qut === cost, 'an empty chest takes nothing');
+  // Epics are weighted lower (3 : 2 : 1): about 3.9% on the first opening, more as the chest empties
+  const first = weeklyEpicChance(pool);
+  { const o = weeklyOdds(pool); ok(Math.abs(o.standard + o.rare + o.epic - 1) < 1e-9 && o.epic === first, 'the weekly odds of all three rarities add up to 100%'); }
+  ok(Math.abs(first - 3 / 77) < 1e-9, `the first opening gives an Epic at ${(first * 100).toFixed(1)}%`);
+  let epicsFirst = 0;
+  for (let i = 0; i < 4000; i++) {
+    const w2 = ensureWallet({}); w2.qut = cost;
+    const r = openWeekly(w2, { owned: [] as string[], freeLevel1: false }, AZ, rng(1000 + i), T);
+    if (!('error' in r) && r.drop.rarity === 'epic') epicsFirst++;
+  }
+  ok(epicsFirst / 4000 > 0.025 && epicsFirst / 4000 < 0.055, `drawn by weight: ${(epicsFirst / 40).toFixed(1)}% Epic on a first opening`);
+  // a ruler the player already held stays in the chest: drawn, it pays its duplicate Qut and leaves
+  const held = pool[0];
+  const e3 = { owned: [held] as string[], freeLevel1: false };
+  const w3 = ensureWallet({}); w3.qut = pool.length * cost;
+  let dups = 0;
+  const got3: string[] = [];
+  for (let i = 0; i < pool.length; i++) {
+    const r = openWeekly(w3, e3, AZ, rng(i + 50), T);
+    if (!('error' in r)) { got3.push(r.drop.rulerId); if (r.drop.duplicate) dups += r.dupQut; }
+  }
+  const dupWant = QUT_DUP[RULER_BY_ID.get(held)!.rarity];
+  ok(got3.includes(held) && got3.length === pool.length && dups === dupWant && w3.qut === dupWant, `a ruler already held still comes out, as its duplicate Qut (${dups})`);
+  ok(weeklyLeft(w3, T).length === 0, 'then the chest is empty');
+  ok(!('error' in openWeekly(w, e, AZ, rng(), T + 7 * DAY)), 'next week the chest is full again');
+}
+
+// --- the login streak
+{
+  ok([1, 2, 3, 4, 5, 6, 7].map((d) => streakGift(d).qut).join() === '10,10,15,15,20,20,60', 'the first week: 10 … 60 Qut');
+  ok(streakGift(14).chest === 'rare' && streakGift(30).chest === 'epic' && streakGift(365).chest === 'epic', 'day 14 a Rare chest, day 30 and 365 an Epic chest');
+  ok(streakGift(60).chest === 'standard' && streakGift(90).chest === 'rare' && streakGift(100).chest === 'rare', 'monthly chests, milestones');
+  ok(streakGift(31).qut === 30 && streakGift(200).qut === 35, 'every day after the first month');
+  const e = { owned: [] as string[], freeLevel1: false };
   const w = ensureWallet({});
   let day = T;
-  let total = 0;
-  for (let i = 0; i < 7; i++) {
-    const r = claimDaily(w, e, { country: 'AZ', minor: false }, rng(i + 1), day);
-    ok(!('error' in r), `day ${i + 1} can be taken`);
-    if (!('error' in r)) total += r.qut;
-    ok('error' in claimDaily(w, e, { country: 'AZ', minor: false }, rng(), day), `day ${i + 1} only once`);
-    day += 86_400_000;
+  let qut14 = 0;
+  for (let i = 1; i <= 30; i++) {
+    const r = claimStreak(w, e, AZ, rng(i), day);
+    ok(!('error' in r) && r.day === i, `day ${i} of the streak`);
+    if (i <= 13 && !('error' in r)) qut14 += r.qut;
+    if (i === 1) ok('error' in claimStreak(w, e, AZ, rng(), day), 'a day is taken once');
+    day += DAY;
   }
-  ok(total >= QUT.daily.reduce((a, b) => a + b, 0), 'seven days pay the calendar');
-  ok(e.owned.length === 1, 'day 7 opens a free small chest');
-  const w2 = ensureWallet({}); w2.daily = { count: 6, last: '2000-01-01' };
-  const r = claimDaily(w2, { owned: [] }, { country: 'BE', minor: false }, rng(), T);
-  ok(!('error' in r) && r.drops.length === 0 && r.qut === QUT.daily[6] + QUT.dailyChestQut, 'where chests are closed, day 7 pays Qut instead');
+  ok(qut14 === 10 + 10 + 15 + 15 + 20 + 20 + 60 + 25 + 25 + 30 + 30 + 35 + 35, 'thirteen days of Qut, then the Rare chest');
+  ok(e.owned.length >= 2, 'the day-14 and day-30 chests gave rulers');
+  // a missed day: restore within the window, or start again
+  const skip = day + DAY; // day 31 missed, this is day 32's calendar day
+  const st = streakState(w, skip);
+  ok(st.missed === 1 && st.restorable && st.restoreCost === restoreCost(30) && restoreCost(30) === 110, 'one missed day after 30: 110 Qut to restore');
+  ok('error' in claimStreak(w, e, AZ, rng(), skip), 'a restorable streak is not thrown away by a tap');
+  w.qut = 50;
+  ok('error' in restoreStreak(w, 110, skip), 'restore needs the Qut');
+  w.qut = 500;
+  ok('error' in restoreStreak(w, 100, skip), 'restore at a different price than seen is refused');
+  const rs = restoreStreak(w, 110, skip);
+  ok(!('error' in rs) && w.qut === 390 && rs.count === 31, 'restored: the missed day counts');
+  ok('error' in restoreStreak(w, 110, skip), 'the same day cannot be restored twice');
+  const c = claimStreak(w, e, AZ, rng(), skip);
+  ok(!('error' in c) && c.day === 32, 'the streak goes on');
+  ok(restoreCost(1000) === 500, 'restoring is capped at 500 Qut');
+  // too late: the streak starts again
+  const late = skip + 5 * DAY;
+  ok(!streakState(w, late).restorable, 'after the window it cannot be restored');
+  const again = claimStreak(w, e, AZ, rng(), late);
+  ok(!('error' in again) && again.day === 1, 'it starts again from day 1');
+  // the server's day: Baku, whatever the phone says
+  ok(dayNumber(Date.UTC(2026, 11, 19, 20, 0)) === dayNumber(Date.UTC(2026, 11, 20, 19, 59)), 'a streak day is a Baku day');
+  // a year: 365 days run without an error
+  const w3 = ensureWallet({});
+  const e3 = { owned: [] as string[], freeLevel1: false };
+  let d3 = T;
+  let fine = true;
+  for (let i = 1; i <= 366; i++) { const r = claimStreak(w3, e3, AZ, rng(i), d3); if ('error' in r || r.day !== i) fine = false; d3 += DAY; }
+  ok(fine && w3.streak!.count === 366, 'a 365-day streak (and beyond) runs day by day');
+  // a chest day where chests are closed pays Qut
+  const w4 = ensureWallet({}); w4.streak = { count: 13, last: dayNumber(T) - 1 };
+  const r4 = claimStreak(w4, { owned: [] }, { country: 'BE', minor: false }, rng(), T);
+  ok(!('error' in r4) && r4.drops.length === 0 && r4.qut === 1200, 'where chests are closed, a chest day pays its price in Qut');
 }
 
 // --- videos
 {
   const w = ensureWallet({});
   for (let i = 0; i < QUT.video.perDay; i++) claimVideo(w, T);
-  ok(w.qut === QUT.video.qut * QUT.video.perDay, 'videos pay up to the day\'s limit');
+  ok(QUT.video.qut === 10 && QUT.video.perDay === 10 && w.qut === 100, 'ten videos a day, 10 Qut each');
   ok('error' in claimVideo(w, T), 'no more videos today');
-  ok(!('error' in claimVideo(w, T + 86_400_000)), 'tomorrow the videos open again');
+  ok(!('error' in claimVideo(w, T + DAY)), 'tomorrow the videos open again');
+  ok(5 * 100 === QUT.chests.find((c) => c.id === 'standard')!.cost, 'five days of videos open a standard chest');
+}
+
+// --- online games and the leaderboard
+{
+  const g = (over: Partial<OnlineResult> = {}): OnlineResult => ({ gameId: 'g', humans: 2, won: true, surrendered: false, rounds: 30, ownRounds: 30, minutes: 40, opponents: ['x'], ...over });
+  const w = ensureWallet({});
+  ok(creditOnline(w, g(), T).qut === 10 && w.qut === 10, 'an online win: 10 Qut');
+  ok(creditOnline(w, g({ won: false, opponents: ['y'] }), T).qut === 5 && w.qut === 15, 'an online loss: 5 Qut');
+  ok(creditOnline(w, g({ surrendered: true, opponents: ['z'] }), T).qut === 0, 'a surrender pays nothing');
+  ok(creditOnline(w, g({ humans: 1 }), T).qut === 0, 'a game without another person pays nothing');
+  ok(creditOnline(w, g({ rounds: 3, minutes: 2, opponents: ['z'] }), T).blocker === 'short', 'a game ended at once pays nothing');
+  ok(creditOnline(w, g({ ownRounds: 5, opponents: ['z'] }), T).blocker === 'absent', 'a game left to the computer pays nothing');
+  ok(creditOnline(w, g({ opponents: ['x'] }), T).qut === 10, 'a second game with the same rival still pays');
+  ok(creditOnline(w, g({ opponents: ['x'] }), T).blocker === 'same-opponent', 'a third with the same rival the same day does not');
+  creditOnline(w, g({ opponents: ['p'] }), T);
+  creditOnline(w, g({ opponents: ['q'] }), T);
+  ok(creditOnline(w, g({ opponents: ['r'] }), T).blocker === 'daily', 'five paid games a day at most');
+  ok(creditOnline(w, g({ opponents: ['r'] }), T + DAY).qut === 10, 'the next day pays again');
+  ok(w.lb!.pts > 0, 'games bring leaderboard points');
+  const rows = standings([{ id: 'a', name: 'A', w: { qut: 0, xp: 0, levelPaid: 1, lb: { week: 5, pts: 9, games: 3, wins: 3 } } }, { id: 'b', name: 'B', w: { qut: 0, xp: 0, levelPaid: 1, lb: { week: 5, pts: 12, games: 6, wins: 3 } } }, { id: 'c', name: 'C', w: { qut: 0, xp: 0, levelPaid: 1, lbPrev: { week: 5, pts: 9, games: 4, wins: 3 } } }], 5);
+  ok(rows.map((r) => r.id).join() === 'b,a,c', 'standings: points, then wins, then fewer games');
+  ok(leaderboardPrize(1, 1) === 1000 && leaderboardPrize(2, 1) === 750 && leaderboardPrize(3, 1) === 600 && leaderboardPrize(10, 1) === 300 && leaderboardPrize(11, 1) === 150 && leaderboardPrize(100, 1) === 150, 'prizes by place: 1000 / 750 / 600 / 300 / 150');
+  ok(leaderboardPrize(101, 1) === 50 && leaderboardPrize(1000, 1) === 50, 'places 101–1000: 50 Qut');
+  ok(leaderboardPrize(1001, 3) === 20 && leaderboardPrize(1001, 2) === 0, 'past the places: 20 Qut for three games');
 }
 
 // --- levels and missions
@@ -134,9 +310,11 @@ ok(JSON.stringify(rotationOf(T + 7 * 86_400_000)) !== JSON.stringify(rot), 'the 
 // --- packs
 {
   const w = ensureWallet({});
-  const p = parseQutPack('qut_10000')!;
+  ok(QUT.packs.map((x) => x.id).join() === 'qut_500,qut_1200,qut_3000,qut_7000,qut_15000,qut_40000', 'the six Qut packs');
+  ok(QUT.packs.every((x, i) => i === 0 || x.qut / x.usd >= 0.99 * QUT.packs[i - 1].qut / QUT.packs[i - 1].usd), 'a bigger pack never gives less Qut per dollar (within 1%)');
+  const p = parseQutPack('qut_7000')!;
   creditPack(w, p, T);
-  ok(w.qut === 11000, 'a pack with its bonus');
+  ok(w.qut === 7000 && p.usd === 9.99, 'a pack credits its Qut');
   refundPack(w, p, T);
   ok(w.qut === 0, 'a refunded pack leaves the balance');
   ok(!parseQutPack('qut_7'), 'an unknown pack is refused');

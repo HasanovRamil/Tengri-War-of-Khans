@@ -224,7 +224,9 @@ export type UnitType =
   | 'lithuanianRider'
   | 'samogitian'
   | 'king' // kral
-  | 'commander'; // sərkərdə
+  | 'commander' // sərkərdə
+  // a ruler's 11th soldier (shared/units.json royal_*, scripts/build-roster.py)
+  | `royal_${string}`;
 
 export interface UnitStats {
   hp: number;
@@ -302,6 +304,8 @@ export interface Player {
   surrendered?: boolean;
   /** Which of the civ's three rulers leads (0, 1, 2 = rulers.ts order). Missing = the civ's default king. */
   ruler?: number;
+  /** The roster ruler that leads (shared/roster.json id). Set = the 10+1 army: the shared units and this ruler's own soldier, not the civ's old army. */
+  rulerId?: string;
   /** Cumulative match statistics; only revealed after the game ends. */
   stats?: PlayerStats;
 }

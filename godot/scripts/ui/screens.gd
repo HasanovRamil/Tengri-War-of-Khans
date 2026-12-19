@@ -787,7 +787,7 @@ static func soldiers(g) -> Control:
 	var more := RulerSheet.more_button(g._ui, String(me.civId), Rules.ruler_level(me))
 	more.size_flags_horizontal = Control.SIZE_SHRINK_END
 	parts[1].add_child(more)
-	parts[1].add_child(ArmyView.build(String(me.civId), Rules.ruler_level(me), 3, false, g.plan, g.ME))
+	parts[1].add_child(ArmyView.build(String(me.civId), Rules.ruler_level(me), 3, false, g.plan, g.ME, Rules.royal_unit_of(me)))
 	return parts[0]
 
 
@@ -800,7 +800,7 @@ static func army(g) -> Control:
 	var list: VBoxContainer = parts[1]
 	list.add_child(_ruler_card(g, me))
 	list.add_child(UiKit.title(I18n.t("Çıxara biləcəyin əsgərlər"), 18, UiKit.GOLD))
-	list.add_child(ArmyView.build(String(me.civId), Rules.ruler_level(me), 1 if not g._wide else 2, false, s, g.ME))
+	list.add_child(ArmyView.build(String(me.civId), Rules.ruler_level(me), 1 if not g._wide else 2, false, s, g.ME, Rules.royal_unit_of(me)))
 	return parts[0]
 
 

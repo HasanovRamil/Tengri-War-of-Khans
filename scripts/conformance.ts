@@ -6,6 +6,7 @@
 //
 // Canonical form (same in godot/engine/canon.gd): object keys sorted, null/undefined left out,
 // whole numbers without a fraction, other numbers with 6 decimals.
+import roster from '../shared/roster.json';
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -65,6 +66,15 @@ function games(): { opts: NewGameOptions; rounds: number; messy?: boolean }[] {
   for (let g = 0; g < 3; g++) {
     const players = MESSY[g].map((civId, i) => ({ civId, isAI: false, ruler: (g + i) % 3 }));
     out.push({ opts: { seed: 9600 + g * 23, size: 14 + g * 2, mapType: TYPES[(g * 3) % TYPES.length], difficulty: DIFFS[g % DIFFS.length], players, ...MODE(g) }, rounds: 45, messy: true });
+  }
+  // the 10+1 army: every seat led by a roster ruler (old and new ones), with its own 11th soldier
+  const ROSTER_RULERS = (roster as unknown as { rulers: { id: string; civId: string; unitType?: string }[] }).rulers.filter((r) => r.unitType && ids.includes(r.civId as CivId));
+  for (let g = 0; g < 4; g++) {
+    const players = Array.from({ length: 4 + g }, (_, i) => {
+      const r = ROSTER_RULERS[(g * 89 + i * 37) % ROSTER_RULERS.length];
+      return { civId: r.civId as CivId, isAI: true, rulerId: r.id };
+    }).filter((p, i, all) => all.findIndex((o) => o.civId === p.civId) === i);
+    out.push({ opts: { seed: 9900 + g * 29, size: 16 + (g % 2) * 4, mapType: TYPES[(g * 2) % TYPES.length], difficulty: DIFFS[(g + 2) % DIFFS.length], players, ...MODE(g) }, rounds: 60 });
   }
   return out;
 }

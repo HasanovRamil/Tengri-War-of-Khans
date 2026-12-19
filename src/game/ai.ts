@@ -26,6 +26,7 @@ import {
   reachable,
   trainableUnits,
   armyOf,
+  royalUnitOf,
   rulerLevel,
   freeVillagers,
   isWorkplace,
@@ -380,7 +381,7 @@ export function planAI(state: GameState, pid: string): Order[] {
   const expanding = citiesOf(s, pid).length < 4 && Object.values(s.cities).some((c) => c.owner === null && p.explored[c.y * s.width + c.x]);
   const pref: UnitType[] = expanding
     ? ['bargir', 'kipchak', 'keshik', 'cossack', 'sakaArcher', 'rider', 'horseArcher', 'warrior', 'archer', 'spearman', 'militia']
-    : [...armyOf(p.civId).slice(0, rulerLevel(p) + 1).reverse().filter((t) => !isNaval(t)), 'samurai', 'teppo', 'grenadier', 'conquistador', 'keshik', 'cossack', 'longbowman', 'chukonu', 'legionary', 'guard', 'phalanx', 'spartan', 'berserker', 'immortal', 'sakaArcher', 'boru', 'ghulam', 'elephant', 'kipchak', 'qizilbash', 'janissary', 'lancer', 'horseArcher', 'rider', 'archer', 'zamburak', 'catapult', 'spearman', 'warrior'];
+    : [...(royalUnitOf(p) && !isNaval(royalUnitOf(p)!) ? [royalUnitOf(p)!] : []), ...(p.rulerId ? [] : armyOf(p.civId).slice(0, rulerLevel(p) + 1).reverse().filter((t) => !isNaval(t))), 'samurai', 'teppo', 'grenadier', 'conquistador', 'keshik', 'cossack', 'longbowman', 'chukonu', 'legionary', 'guard', 'phalanx', 'spartan', 'berserker', 'immortal', 'sakaArcher', 'boru', 'ghulam', 'elephant', 'kipchak', 'qizilbash', 'janissary', 'lancer', 'horseArcher', 'rider', 'archer', 'zamburak', 'catapult', 'spearman', 'warrior'];
   const fleetRoom = unitsOf(s, pid).filter((u) => isNaval(u.type)).reduce((a, u) => a + cargoRoom(u), 0);
   for (const c of citiesOf(s, pid)) {
     const can = trainableUnits(s, p, c);
