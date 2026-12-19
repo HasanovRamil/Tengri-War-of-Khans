@@ -365,6 +365,11 @@ func _on_sale(r: Dictionary) -> bool:
 	return r.has("unitType") and Data.civs.has(String(r.civId)) and not Store.sale_hold().has(String(r.civId))
 
 
+## Sold on its own for Qut: only the rarities in shop.directSale (Epic); Standard and Rare come from crates
+func _direct(r: Dictionary) -> bool:
+	return _on_sale(r) and (Store.data.get("shop", {}).get("directSale", RARITIES) as Array).has(String(r.get("rarity", "")))
+
+
 ## The ruler's Qut price (src/game/roster.ts priceOf): the week's sale price when it is one of the week's rulers
 func _price(id: String) -> int:
 	for x in _rot().get("rulers", []):
@@ -765,7 +770,8 @@ func _roster_row(y: float, id: String) -> void:
 	unit.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
 	unit.position = Vector2(102 * _u, 74 * _u - unit.size.y / 2.0)
 	row.add_child(unit)
-	var b := _wide_button(row, "st_btn_gray" if mine else "st_btn_gold", Rect2(Vector2(538, 24) * _u, Vector2(126, 48) * _u), I18n.upper(I18n.t("Səndə")) if mine else _num(_price(id)) + " QUT", 14, func(): _ask_ruler(id), TURQ if mine else CREAM)
+	var label := I18n.upper(I18n.t("Səndə")) if mine else (_num(_price(id)) + " QUT" if _direct(r) else I18n.upper(I18n.t("Sandıqdan")))
+	var b := _wide_button(row, "st_btn_gold" if not mine and _direct(r) else "st_btn_gray", Rect2(Vector2(538, 24) * _u, Vector2(126, 48) * _u), label, 14, func(): _ask_ruler(id), TURQ if mine else CREAM)
 	b.name = "Buy"
 
 
@@ -800,14 +806,14 @@ func _ruler_sheet(id: String) -> void:
 	t2.position = at + Vector2(338 * _u - t2.size.x / 2.0, 330 * _u)
 	o.add_child(t2)
 	var mine := Store.owns_ruler(id)
-	var note := I18n.t("Bu hökmdar səndədir: oyuna başlayanda onu seç.") if mine else (I18n.t("Qiymət: {n} Qut", {"n": _num(_price(id))}) if _on_sale(r) else I18n.t("Bu hökmdar hələ satışda deyil"))
+	var note := I18n.t("Bu hökmdar səndədir: oyuna başlayanda onu seç.") if mine else (I18n.t("Qiymət: {n} Qut", {"n": _num(_price(id))}) if _direct(r) else (I18n.t("Bu hökmdar yalnız sandıqdan çıxır") if _on_sale(r) else I18n.t("Bu hökmdar hələ satışda deyil")))
 	var t3 := Home.outlined(note, 17.0 * _u, TURQ if mine else LABEL_GOLD, 600.0 * _u, 2)
 	t3.position = at + Vector2(338 * _u - t3.size.x / 2.0, 384 * _u)
 	o.add_child(t3)
 	var close := _picture_button(o, "on_join", Rect2(at + Vector2(110, h - 90) * _u, Vector2(180, 56) * _u), _close_modal)
 	close.name = "Close"
 	_label_on(close, I18n.upper(I18n.t("Bağla")), Vector2(close.get_meta("tex_w", 140.0) / 2.0, close.get_meta("tex_h", 56.0) / 2.0), 18, CREAM, 120)
-	if not mine and _on_sale(r):
+	if not mine and _direct(r):
 		var buy := _picture_button(o, "on_gold", Rect2(at + Vector2(356, h - 94) * _u, Vector2(210, 64) * _u), func():
 			_close_modal()
 			_ask_ruler(id))
@@ -822,6 +828,10 @@ func _ask_ruler(id: String) -> void:
 		return
 	if not _on_sale(r):
 		_say(I18n.t("Bu hökmdar hələ satışda deyil"))
+		return
+	if not _direct(r):
+		_say(I18n.t("Bu hökmdar yalnız sandıqdan çıxır"))
+		set_tab("chests")
 		return
 	if not Net.logged_in():
 		Store.login_required.emit()
@@ -850,7 +860,7 @@ func _load_collections() -> void:
 
 
 func _collections_list(y: float) -> float:
-	_text(I18n.t("Bir dövlətin bütün hökmdarlarını topla. Çatmayanları bir düymə ilə al."), Vector2(378, y + 10), 16, CREAM, 640, 2)
+	_text(I18n.t("Bir dövlətin bütün hökmdarlarını topla. Çatmayan Epikləri bir düymə ilə al, Standart və Nadirlər sandıqdan çıxır."), Vector2(378, y + 10), 16, CREAM, 640, 2)
 	y += 50.0
 	if not Net.logged_in():
 		_text(I18n.t("Kolleksiyanı görmək üçün hesaba daxil ol"), Vector2(378, y + 30), 17, LABEL_GOLD, 600)
@@ -878,7 +888,7 @@ func _ask_collection(c: Dictionary) -> void:
 		set_tab("qut")
 		return
 	var n := (c.get("buyable", []) as Array).size()
-	_confirm(I18n.t("{civ} kolleksiyası tamamlansın? {k} hökmdar, {n} Qut.", {"civ": _civ_name(String(c.civId)), "k": n, "n": _num(cost)}), I18n.t("Al"), func():
+	_confirm(I18n.t("{civ}: çatmayan {k} Epik hökmdar alınsın? {n} Qut.", {"civ": _civ_name(String(c.civId)), "k": n, "n": _num(cost)}), I18n.t("Al"), func():
 		var r: Dictionary = await Store.wallet_act("/api/collections/%s/complete" % String(c.civId), {"cost": cost})
 		if not r.ok:
 			_say(r.error)

@@ -1428,11 +1428,9 @@
     "Hökmdarları real pulla almaq": "Buy rulers with real money",
     "Bu hökmdar səndədir: oyuna başlayanda onu seç.": "You own this ruler: pick it when you start a game.",
     "Qiymət: {n} Qut": "Price: {n} Qut",
-    "Bir dövlətin bütün hökmdarlarını topla. Çatmayanları bir düymə ilə al.": "Collect all rulers of a state. Buy the missing ones with one button.",
     "Kolleksiyanı görmək üçün hesaba daxil ol": "Sign in to see your collection",
     "Tamamdır": "Complete",
     "{a} / {b} hökmdar": "{a} / {b} rulers",
-    "{civ} kolleksiyası tamamlansın? {k} hökmdar, {n} Qut.": "Complete the {civ} collection? {k} rulers, {n} Qut.",
     "Kolleksiya tamamlandı!": "Collection complete!",
     "Zəncir: {n} gün ard-arda · 365 günə qədər": "Streak: {n} days in a row · up to 365 days",
     "Sabah": "Tomorrow",
@@ -1479,7 +1477,11 @@
     "Dublikat": "Duplicate",
     "Mağazada daha {n} hökmdar var": "{n} more rulers in the store",
     "Bütün dövlətlər": "All states",
-    "Dövlət": "State"
+    "Dövlət": "State",
+    "Bu hökmdar yalnız sandıqdan çıxır": "This ruler only comes from chests",
+    "Sandıqdan": "From chests",
+    "Bir dövlətin bütün hökmdarlarını topla. Çatmayan Epikləri bir düymə ilə al, Standart və Nadirlər sandıqdan çıxır.": "Collect all rulers of a state. Buy the missing Epics with one button; Standard and Rare ones come from chests.",
+    "{civ}: çatmayan {k} Epik hökmdar alınsın? {n} Qut.": "{civ}: buy the {k} missing Epic rulers? {n} Qut."
   },
   "data": {
     "civs": {

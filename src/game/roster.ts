@@ -32,6 +32,7 @@ const SHOP = (store as unknown as { shop: {
   epicTiers: Record<string, number>;
   duplicateQut: Record<Rarity, number>;
   playableOnly: boolean;
+  directSale?: Rarity[];
 } }).shop;
 export const SHOP_CONFIG = SHOP;
 const SALE_HOLD: string[] = (store as { saleHold?: string[] }).saleHold ?? [];
@@ -45,6 +46,10 @@ export function priceOf(r: RosterRuler): number {
 
 /** Can this ruler be played? It needs its own soldier (the 10+1 army) and a state the game has on the map. */
 export const playable = (r: RosterRuler) => !!r.unitType && r.civId in (civs as Record<string, unknown>);
+
+/** Can this ruler be bought for Qut on its own (the shop, the weekly sale, a collection)? Only the rarities in
+ *  shop.directSale (Epic); Standard and Rare rulers come from crates and rewards. */
+export const directSale = (r: RosterRuler) => onSale(r) && (SHOP.directSale ?? RARITIES).includes(r.rarity);
 
 /** Can this ruler come out of a crate or be bought now? */
 export function onSale(r: RosterRuler): boolean {

@@ -1428,11 +1428,9 @@
     "Hökmdarları real pulla almaq": "Купить правителей за деньги",
     "Bu hökmdar səndədir: oyuna başlayanda onu seç.": "Этот правитель твой: выбери его при начале игры.",
     "Qiymət: {n} Qut": "Цена: {n} Кут",
-    "Bir dövlətin bütün hökmdarlarını topla. Çatmayanları bir düymə ilə al.": "Собери всех правителей державы. Недостающих купи одной кнопкой.",
     "Kolleksiyanı görmək üçün hesaba daxil ol": "Войди, чтобы увидеть коллекцию",
     "Tamamdır": "Собрано",
     "{a} / {b} hökmdar": "{a} / {b} правителей",
-    "{civ} kolleksiyası tamamlansın? {k} hökmdar, {n} Qut.": "Собрать коллекцию «{civ}»? {k} правителей, {n} Кут.",
     "Kolleksiya tamamlandı!": "Коллекция собрана!",
     "Zəncir: {n} gün ard-arda · 365 günə qədər": "Серия: {n} дн. подряд · до 365 дней",
     "Sabah": "Завтра",
@@ -1479,7 +1477,11 @@
     "Dublikat": "Дубликат",
     "Mağazada daha {n} hökmdar var": "В магазине ещё {n} правителей",
     "Bütün dövlətlər": "Все державы",
-    "Dövlət": "Держава"
+    "Dövlət": "Держава",
+    "Bu hökmdar yalnız sandıqdan çıxır": "Этот правитель выпадает только из сундуков",
+    "Sandıqdan": "Из сундуков",
+    "Bir dövlətin bütün hökmdarlarını topla. Çatmayan Epikləri bir düymə ilə al, Standart və Nadirlər sandıqdan çıxır.": "Собери всех правителей державы. Недостающих эпических купи одной кнопкой, обычные и редкие выпадают из сундуков.",
+    "{civ}: çatmayan {k} Epik hökmdar alınsın? {n} Qut.": "{civ}: купить {k} недостающих эпических правителей? {n} Кут."
   },
   "data": {
     "civs": {

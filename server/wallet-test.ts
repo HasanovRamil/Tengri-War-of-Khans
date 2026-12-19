@@ -113,17 +113,21 @@ ok(ROSTER.filter((r) => r.rarity === 'standard').every((r) => priceOf(r) === 500
 // --- rulers for Qut, collections, the weekly sale
 {
   const e = { owned: [] as string[], freeLevel1: false };
-  const w = ensureWallet({}); w.qut = 600;
+  const epic = RULER_BY_ID.get('europeanHuns.attila')!;
+  const price = priceOf(epic);
+  const w = ensureWallet({}); w.qut = price + 100;
   ok('error' in buyRuler(w, e, 'nobody.at-all', T), 'an unknown ruler is refused');
-  const r = buyRuler(w, e, 'europeanHuns.uldin', T);
-  ok(!('error' in r) && w.qut === 100 && e.owned.includes('europeanHuns.uldin') && e.owned.includes('europeanHuns:1'), 'a Standard ruler for 500 Qut');
-  ok('error' in buyRuler(w, e, 'europeanHuns.uldin', T) && w.qut === 100, 'it cannot be bought twice');
+  ok('error' in buyRuler(w, e, 'europeanHuns.uldin', T) && w.qut === price + 100, 'a Standard ruler is not sold for Qut: it comes from chests');
+  ok(ROSTER.filter((x) => x.rarity === 'rare').every((x) => 'error' in buyRuler(w, e, x.id, T)) && w.qut === price + 100, 'nor a Rare one');
+  const r = buyRuler(w, e, epic.id, T);
+  ok(!('error' in r) && w.qut === 100 && e.owned.includes(epic.id) && (!epic.legacy || e.owned.includes(epic.legacy)), `an Epic ruler for ${price} Qut`);
+  ok('error' in buyRuler(w, e, epic.id, T) && w.qut === 100, 'it cannot be bought twice');
   ok('error' in buyRuler(w, e, 'ottoman.qanuni-sultan-suleyman', T) && w.qut === 100, 'not enough Qut: refused, nothing taken');
   const hidden = ROSTER.find((x) => x.civId === 'jerusalem')!;
   w.qut = 100_000;
   ok('error' in buyRuler(w, e, hidden.id, T), 'a ruler of a state not on the map yet is not sold');
-  const fresh = ROSTER.find((x) => !x.legacy && x.civId !== 'jerusalem')!;
-  ok(!('error' in buyRuler(w, e, fresh.id, T)) && e.owned.includes(fresh.id), 'a new ruler with its own soldier is sold (the 10+1 army)');
+  const fresh = ROSTER.find((x) => !x.legacy && x.civId !== 'jerusalem' && x.rarity === 'epic')!;
+  ok(!('error' in buyRuler(w, e, fresh.id, T)) && e.owned.includes(fresh.id), 'a new Epic ruler with its own soldier is sold (the 10+1 army)');
   // a collection
   const civ = 'avar';
   const all = collectionOf(civ);
@@ -132,10 +136,11 @@ ok(ROSTER.filter((r) => r.rarity === 'standard').every((r) => priceOf(r) === 500
   const e2 = { owned: ['europeanHuns:1'], freeLevel1: false };
   const st2 = collectionState(e2, 'europeanHuns', T);
   ok(st2.owned === 1 && !st2.buyable.includes('europeanHuns.uldin'), 'an owned ruler is never charged');
+  ok(st2.buyable.length > 0 && st2.buyable.every((id) => RULER_BY_ID.get(id)!.rarity === 'epic'), 'a collection sells only its missing Epic rulers');
   ok('error' in completeCollection(w, e2, 'europeanHuns', st2.cost + 1, T), 'a different price than seen is refused');
   const q0 = w.qut;
   const done = completeCollection(w, e2, 'europeanHuns', st2.cost, T);
-  ok(!('error' in done) && w.qut === q0 - st2.cost && collectionState(e2, 'europeanHuns', T).buyable.length === 0, 'completing a collection pays for the missing rulers only');
+  ok(!('error' in done) && w.qut === q0 - st2.cost && collectionState(e2, 'europeanHuns', T).buyable.length === 0, 'completing a collection pays for the missing Epic rulers only');
   ok(all.length === 4, 'Avars have four rulers in the roster');
   // the weekly sale: three Epic rulers
   const rot = rotationOf(T);

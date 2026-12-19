@@ -444,7 +444,7 @@
       }
     }
   },
-  "_shop": "Hökmdar mağazası (shared/roster.json hökmdarları, src/game/roster.ts). rulerPrice: Standart və Nadir bir qiymət, Epik şöhrət pilləsinə görə (epicTiers: 1 = ən məşhur, siyahıda olmayan Epik = 3; Epik sandığın 4 qatı minimumdur). duplicateQut: sandıqdan artıq səndə olan hökmdar çıxanda onun yerinə verilən Qut. playableOnly: yalnız oynana bilən hökmdarlar satılır və sandıqdan çıxır: öz 11-ci əsgəri olan və dövləti xəritədə olan (10+1 ordu; Qüds hələ dövlət kimi oyunda yoxdur).",
+  "_shop": "Hökmdar mağazası (shared/roster.json hökmdarları, src/game/roster.ts). rulerPrice: Standart və Nadir bir qiymət, Epik şöhrət pilləsinə görə (epicTiers: 1 = ən məşhur, siyahıda olmayan Epik = 3; Epik sandığın 4 qatı minimumdur). duplicateQut: sandıqdan artıq səndə olan hökmdar çıxanda onun yerinə verilən Qut. playableOnly: yalnız oynana bilən hökmdarlar satılır və sandıqdan çıxır: öz 11-ci əsgəri olan və dövləti xəritədə olan (10+1 ordu; Qüds hələ dövlət kimi oyunda yoxdur). directSale: Qut ilə birbaşa satılan nadirliklər (yalnız Epik); Standart və Nadir hökmdarlar yalnız sandıqlardan və mükafatlardan çıxır. Kolleksiyada bir düymə ilə yalnız çatmayan Epiklər alınır.",
   "shop": {
     "rulerPrice": {
       "standard": 500,
@@ -501,6 +501,9 @@
       "standard": 250,
       "rare": 600,
       "epic": 1500
-    }
+    },
+    "directSale": [
+      "epic"
+    ]
   }
 }

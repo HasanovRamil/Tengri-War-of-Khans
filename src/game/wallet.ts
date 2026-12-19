@@ -13,7 +13,7 @@
 // Every function here is pure: the server gives the time and the dice.
 import store from '../../shared/store.json';
 import type { Entitlements } from './store';
-import { COLLECTIONS, RARITIES, ROSTER, RULER_BY_ID, SHOP_CONFIG, collectionOf, giveRuler, onSale, ownsRuler, priceOf, type Rarity, type RosterRuler } from './roster';
+import { COLLECTIONS, RARITIES, ROSTER, RULER_BY_ID, SHOP_CONFIG, collectionOf, directSale, giveRuler, onSale, ownsRuler, priceOf, type Rarity, type RosterRuler } from './roster';
 
 export interface QutPack { id: string; qut: number; bonus: number; usd: number; best?: boolean }
 export interface Chest { id: string; cost: number; rulers: number; odds: number[]; popular?: boolean; epicAtLeast?: number }
@@ -259,6 +259,7 @@ export function buyRuler(w: Wallet, e: Entitlements, rulerId: string, now: numbe
   if (!r) return { error: 'Hökmdar tapılmadı' };
   if (ownsRuler(e, r)) return { error: 'Bu artıq səndədir' };
   if (!onSale(r)) return { error: 'Bu hökmdar hələ satışda deyil' };
+  if (!directSale(r)) return { error: 'Bu hökmdar yalnız sandıqdan çıxır' };
   const price = rulerPrice(r, now);
   if (w.qut < price) return { error: 'Qut çatmır' };
   w.qut -= price;
@@ -273,11 +274,12 @@ export function rulerPrice(r: RosterRuler, now: number): number {
   return rotationOf(now).includes(r.id) ? Math.round(base * (1 - (Q.rotation.discount ?? 0))) : base;
 }
 
-/** A collection (one state's rulers): what is missing and what it costs to complete */
+/** A collection (one state's rulers): what is missing, and what of it can be bought at once (its Epic rulers;
+ *  the missing Standard and Rare ones come from crates) */
 export function collectionState(e: Entitlements, civId: string, now: number) {
   const all = collectionOf(civId);
   const missing = all.filter((r) => !ownsRuler(e, r));
-  const buyable = missing.filter(onSale);
+  const buyable = missing.filter(directSale);
   return {
     civId,
     total: all.length,
@@ -288,7 +290,7 @@ export function collectionState(e: Entitlements, civId: string, now: number) {
   };
 }
 
-/** Complete a collection: pay for every missing ruler on sale, at once. `expect` = the cost the player saw
+/** Buy a collection's missing Epic rulers at once. `expect` = the cost the player saw
  *  (a price that changed in between refuses instead of charging something else). */
 export function completeCollection(w: Wallet, e: Entitlements, civId: string, expect: number, now: number): Result<{ rulers: string[]; cost: number }> {
   if (!COLLECTIONS.includes(civId)) return { error: 'Kolleksiya tapılmadı' };

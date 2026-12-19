@@ -1428,11 +1428,9 @@
     "Hökmdarları real pulla almaq": "Hükümdarları gerçek parayla al",
     "Bu hökmdar səndədir: oyuna başlayanda onu seç.": "Bu hükümdar sende: oyuna başlarken onu seç.",
     "Qiymət: {n} Qut": "Fiyat: {n} Kut",
-    "Bir dövlətin bütün hökmdarlarını topla. Çatmayanları bir düymə ilə al.": "Bir devletin tüm hükümdarlarını topla. Eksikleri tek tuşla al.",
     "Kolleksiyanı görmək üçün hesaba daxil ol": "Koleksiyonu görmek için giriş yap",
     "Tamamdır": "Tamam",
     "{a} / {b} hökmdar": "{a} / {b} hükümdar",
-    "{civ} kolleksiyası tamamlansın? {k} hökmdar, {n} Qut.": "{civ} koleksiyonu tamamlansın mı? {k} hükümdar, {n} Kut.",
     "Kolleksiya tamamlandı!": "Koleksiyon tamamlandı!",
     "Zəncir: {n} gün ard-arda · 365 günə qədər": "Seri: {n} gün üst üste · 365 güne kadar",
     "Sabah": "Yarın",
@@ -1479,7 +1477,11 @@
     "Dublikat": "Kopya",
     "Mağazada daha {n} hökmdar var": "Mağazada {n} hükümdar daha var",
     "Bütün dövlətlər": "Tüm devletler",
-    "Dövlət": "Devlet"
+    "Dövlət": "Devlet",
+    "Bu hökmdar yalnız sandıqdan çıxır": "Bu hükümdar yalnızca sandıktan çıkar",
+    "Sandıqdan": "Sandıktan",
+    "Bir dövlətin bütün hökmdarlarını topla. Çatmayan Epikləri bir düymə ilə al, Standart və Nadirlər sandıqdan çıxır.": "Bir devletin tüm hükümdarlarını topla. Eksik Epikleri tek tuşla al, Standart ve Nadirler sandıktan çıkar.",
+    "{civ}: çatmayan {k} Epik hökmdar alınsın? {n} Qut.": "{civ}: eksik {k} Epik hükümdar alınsın mı? {n} Kut."
   },
   "data": {
     "civs": {
