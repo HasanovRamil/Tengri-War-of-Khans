@@ -1428,7 +1428,15 @@
     "Kodu gizlət": "Скрыть код",
     "Oyun ayarları": "Настройки игры",
     "İstəklər": "Заявки",
-    "Hələ istək yoxdur": "Заявок пока нет"
+    "Hələ istək yoxdur": "Заявок пока нет",
+    "Gündəlik zəncir": "Ежедневная цепочка",
+    "{n}/{all} gün": "День {n}/{all}",
+    "Bu günün mükafatı: +{n} QUT": "Награда дня: +{n} QUT",
+    "Bu günün mükafatı alındı": "Награда дня получена",
+    "Mükafat üçün hesaba daxil ol": "Войдите, чтобы получать награды",
+    "Onlayn oyun": "Онлайн-игра",
+    "Liderlik": "Лидеры",
+    "Akademiya": "Академия"
   },
   "data": {
     "civs": {

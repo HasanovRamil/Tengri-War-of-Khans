@@ -1428,7 +1428,15 @@
     "Kodu gizlət": "Kodu gizle",
     "Oyun ayarları": "Oyun ayarları",
     "İstəklər": "İstekler",
-    "Hələ istək yoxdur": "Henüz istek yok"
+    "Hələ istək yoxdur": "Henüz istek yok",
+    "Gündəlik zəncir": "Günlük zincir",
+    "{n}/{all} gün": "{n}/{all} gün",
+    "Bu günün mükafatı: +{n} QUT": "Bugünün ödülü: +{n} QUT",
+    "Bu günün mükafatı alındı": "Bugünün ödülü alındı",
+    "Mükafat üçün hesaba daxil ol": "Ödüller için giriş yap",
+    "Onlayn oyun": "Çevrimiçi oyun",
+    "Liderlik": "Liderlik",
+    "Akademiya": "Akademi"
   },
   "data": {
     "civs": {

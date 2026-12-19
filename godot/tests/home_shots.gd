@@ -17,7 +17,7 @@ func _ready() -> void:
 
 
 func _run() -> void:
-	await _sizes("new", ["MedallionNew", "MedallionAi", "MedallionOnline", "MedallionHotseat"], ["MedallionContinue"])
+	await _sizes("new", ["NewGame", "Online"], ["Continue"])
 	# a saved game: start one against the computer and play a round
 	Setup.mode = "ai"
 	App.go("setup")
@@ -38,7 +38,7 @@ func _run() -> void:
 		await _frames(1)
 	g.skip_replay()
 	await _frames(3)
-	await _sizes("saved", ["MedallionContinue", "MedallionAi", "MedallionOnline", "MedallionHotseat"], ["MedallionNew"])
+	await _sizes("saved", ["Continue", "NewGame", "Online"], [])
 	for l in ["en", "tr", "ru"]:
 		App.set_lang(l)
 		get_window().size = Vector2i(720, 1280)
@@ -48,7 +48,7 @@ func _run() -> void:
 	App.set_lang("az")
 	# the taps go where they should
 	get_window().size = Vector2i(720, 1280)
-	for t in [["MedallionHotseat", "setup"], ["PlateAcademy", "academy"], ["PlateStore", "store"], ["RulerPill", "store"], ["Achievements", "achievements"], ["Friends", "account"], ["Guide", "academy"], ["MedallionContinue", "game"]]:
+	for t in [["NewGame", "setup"], ["Academy", "academy"], ["Store", "store"], ["QutPill", "store"], ["Collection", "rulers"], ["Leaderboard", "store"], ["DailyChain", "store"], ["Achievements", "achievements"], ["Friends", "account"], ["Guide", "academy"], ["Continue", "game"]]:
 		App.go("home")
 		await _frames(8)
 		var b := get_tree().current_scene.find_child(t[0], true, false) as BaseButton
@@ -83,7 +83,7 @@ func _sizes(tag: String, want: Array, not_want: Array) -> void:
 		await _frames(12)
 		var home := get_tree().current_scene as Control
 		var view := home.get_viewport_rect()
-		for n in want + ["PlateAcademy", "PlateStore", "PlateProfile", "PlayerCard", "RulerPill", "Friends", "Settings", "Sound", "Music", "Achievements", "Guide"]:
+		for n in want + ["Store", "Collection", "Leaderboard", "Academy", "DailyChain", "PlayerCard", "QutPill", "Friends", "Settings", "Sound", "Music", "Achievements", "Guide"]:
 			var b := home.find_child(n, true, false) as Control
 			_check(b != null, "%s %s: %s is there" % [tag, s[0], n])
 			if b != null:
@@ -91,14 +91,15 @@ func _sizes(tag: String, want: Array, not_want: Array) -> void:
 				_check(view.grow(2).encloses(r), "%s %s: %s is on the screen %s" % [tag, s[0], n, r])
 		for n in not_want:
 			_check(home.find_child(n, true, false) == null, "%s %s: no %s" % [tag, s[0], n])
-		# the medallions and the plates do not overlap each other
-		var plates := (home.find_child("PlateAcademy", true, false) as Control).get_global_rect()
+		# the planks stay above the tiles, the tiles above the daily chain, and none overlap the logo
+		var tiles := (home.find_child("Store", true, false) as Control).get_global_rect()
+		var logo := (home.find_child("Logo", true, false) as Control).get_global_rect()
 		for n in want:
 			var m := home.find_child(n, true, false) as Control
 			if m != null:
-				# the pictures carry a little glow round the ring: the ring itself stays above the plates
-				var ring := m.get_global_rect().grow(-m.get_global_rect().size.x * 0.09)
-				_check(ring.end.y <= plates.position.y + 4, "%s %s: %s stays above the plates" % [tag, s[0], n])
+				var r := m.get_global_rect()
+				_check(r.end.y <= tiles.position.y + 2, "%s %s: %s stays above the tiles" % [tag, s[0], n])
+				_check(r.position.y >= logo.end.y - logo.size.y * 0.12, "%s %s: %s stays under the logo" % [tag, s[0], n])
 		await _shot("%s_%s" % [tag, s[0]])
 
 

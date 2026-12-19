@@ -43,6 +43,7 @@ func _ready() -> void:
 func _screens() -> Array:
 	return [
 		["home", false, func(): pass, null],
+		["home_account", true, func(): Store.wallet = {"qut": 1250, "level": 44, "daily": {"next": 3, "claimedToday": false, "rewards": [10, 15, 20, 25, 35, 50, 100]}}, func(s): s._build()],
 		["account", false, func(): AccountScreen.return_to_scene = "home", null],
 		["account_signup", false, func(): AccountScreen.start_mode = "signup", null],
 		["account_code", false, func(): AccountScreen.start_mode = "signupCode"; AccountScreen.start_email = "ad@gmail.com", null],
