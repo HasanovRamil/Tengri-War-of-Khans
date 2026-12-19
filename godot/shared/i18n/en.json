@@ -1445,7 +1445,20 @@
     "Hələ dostun yoxdur": "No friends yet",
     "Gündəlik tapşırıqlar": "Daily missions",
     "Götür": "Take",
-    "növbə": "turn"
+    "növbə": "turn",
+    "Hazır": "Ready",
+    "Ev sahibi": "Host",
+    "Boş yer": "Free seat",
+    "Otaq mesajları": "Room messages",
+    "Başlat": "Start",
+    "Hazıra vur": "Press ready",
+    "Salam": "Hello",
+    "Uğurlar": "Good luck",
+    "Bir dəqiqə": "One minute",
+    "Yaxşı oyun": "Good game",
+    "Hələ mesaj yoxdur": "No messages yet",
+    "Xəritə": "Map",
+    "Çətinlik": "Difficulty"
   },
   "data": {
     "civs": {

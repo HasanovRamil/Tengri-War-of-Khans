@@ -127,8 +127,10 @@ static func _tmp_dir(name: String) -> String:
 
 ## A waiting room as the server sends it (no server in this test)
 static func _room() -> Dictionary:
-	return {"code": "K7X29Q", "status": "lobby", "settings": {"sizeId": "medium", "turnSeconds": 180, "aiCount": 1, "maxHumans": 3, "visibility": "private", "mapType": "pangea", "winMode": "score", "scoreLimit": 5000, "difficulty": "normal"},
-		"seats": [{"name": "Ramil", "civId": "ottoman", "ruler": 0, "isYou": true, "host": true}, {"name": "Orxan", "civId": "safavid", "ruler": 1, "isYou": false}]}
+	return {"code": "K7X29Q", "status": "lobby", "settings": {"sizeId": "medium", "turnSeconds": 180, "aiCount": 1, "maxHumans": 4, "visibility": "private", "mapType": "pangea", "winMode": "score", "scoreLimit": 5000, "difficulty": "normal"},
+		"seats": [{"name": "Ramil", "civId": "ottoman", "ruler": 0, "isYou": true, "host": true, "ready": true}, {"name": "Orxan", "civId": "safavid", "ruler": 1, "isYou": false, "ready": true, "friend": "yes"}, {"name": "Tural", "civId": "gokturk", "ruler": 2, "isYou": false, "ready": false}],
+		"closesIn": 3000000,
+		"talk": [{"name": "Orxan", "kind": "p", "i": 0, "isYou": false}, {"name": "Tural", "kind": "p", "i": 3, "isYou": false}, {"name": "Ramil", "kind": "e", "i": 1, "isYou": true}]}
 
 
 ## The friends list as the server sends it

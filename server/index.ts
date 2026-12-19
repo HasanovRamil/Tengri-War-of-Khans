@@ -162,6 +162,8 @@ interface Seat {
   missed?: number;
   /** when their last connection closed (missing = connected, or not known since a restart) */
   awaySince?: number;
+  /** waiting room: this player pressed "Hazıram" */
+  ready?: boolean;
 }
 
 interface Game {
@@ -207,7 +209,24 @@ interface Game {
   memoryBefore?: Record<string, FogMemory>;
   /** achievements: what every player did, counted round by round (server/achievements.ts) */
   ach?: OnlineAch;
+  /** waiting room: the last quick messages. No free text: only the index of a preset phrase or an emoji */
+  talk?: LobbyTalk[];
 }
+
+/** One quick message in a waiting room: a preset phrase (p) or an emoji (e), by index into the client's lists */
+interface LobbyTalk {
+  userId: string;
+  name: string;
+  kind: 'p' | 'e';
+  i: number;
+  at: number;
+}
+/** How many preset phrases and emoji the clients offer (godot/scripts/lobby.gd PHRASES / EMOJI) */
+const LOBBY_PHRASES = 5;
+const LOBBY_EMOJI = 8;
+const LOBBY_TALK_KEEP = 20;
+/** one quick message per player at most this often */
+const LOBBY_TALK_GAP_MS = 1500;
 
 /** Update every player's fog memory with what they see now */
 function rememberAll(g: Game) {
@@ -810,7 +829,7 @@ function summary(g: Game, userId?: string) {
     status: g.status,
     hostId: g.hostId,
     settings: g.settings,
-    seats: g.seats.map((s) => ({ name: s.name, civId: s.civId, ruler: s.ruler, isYou: s.userId === userId, team: s.team, host: s.userId === g.hostId, friend: friendState(userId, s.userId), friendId: friendState(userId, s.userId) === 'in' ? s.userId : undefined })),
+    seats: g.seats.map((s) => ({ name: s.name, civId: s.civId, ruler: s.ruler, isYou: s.userId === userId, team: s.team, host: s.userId === g.hostId, ready: !!s.ready || s.userId === g.hostId, friend: friendState(userId, s.userId), friendId: friendState(userId, s.userId) === 'in' ? s.userId : undefined })),
     teams: teamCount(g),
     round: g.state?.round,
     maxRounds: g.state?.maxRounds,
@@ -818,6 +837,8 @@ function summary(g: Game, userId?: string) {
     deadline: g.deadline,
     /** waiting room: milliseconds left before it closes by itself if nobody starts it */
     closesIn: g.status === 'lobby' ? lobbyClosesIn(g) : undefined,
+    /** waiting room: the quick messages (phrase / emoji indexes), oldest first */
+    talk: g.status === 'lobby' ? (g.talk ?? []).map((t) => ({ name: t.name, kind: t.kind, i: t.i, at: t.at, isYou: t.userId === userId })) : undefined,
   };
 }
 
@@ -1201,6 +1222,8 @@ function deleteUser(u: User) {
         continue;
       }
       if (g.hostId === u.id) g.hostId = g.seats[0].userId;
+      // their quick messages go with them
+      if (g.talk) g.talk = g.talk.filter((t) => t.userId !== u.id);
     } else {
       g.seats[i] = { ...g.seats[i], userId: `deleted-${crypto.randomBytes(6).toString('hex')}`, name: 'Silinmiş oyunçu' };
       const pl = g.state?.players[i];
@@ -2017,8 +2040,10 @@ function settingsFrom(body: any, minHumans = 2): Game['settings'] | string {
   const mode: DiplomacyMode | undefined = diplomacyMode === 'alliance' || diplomacyMode === 'noAlliance' ? diplomacyMode : undefined;
   const size = MAP_SIZES.find((m) => m.id === sizeId);
   if (!size) return 'Xəritə ölçüsü səhvdir';
-  const humans = Math.max(2, minHumans, Math.min(8, Number(maxHumans) || 2));
-  if (humans > 8) return 'Otaqda artıq çox oyunçu var';
+  // as many people as the map takes (bots included): small 4 … massive 16
+  const cap = size.maxRivals + 1;
+  const humans = Math.max(2, minHumans, Math.min(cap, Number(maxHumans) || 2));
+  if (humans > cap) return 'Otaqda artıq çox oyunçu var';
   const ai = Math.max(0, Math.min(size.maxRivals + 1 - humans, Number(aiCount) || 0));
   return {
     sizeId: size.id,
@@ -2131,6 +2156,7 @@ app.post('/api/games/:id/leave', auth, (req, res) => {
     removeGameFile(g.id);
     return void res.json({ ok: true, closed: true });
   }
+  if (g.talk) g.talk = g.talk.filter((t) => t.userId !== u.id);
   if (g.hostId === u.id) g.hostId = g.seats[0].userId;
   saveGame(g);
   ping(g);
@@ -2153,6 +2179,39 @@ app.post('/api/games/:id/team', auth, (req, res) => {
     if (seat.team !== team && g.seats.filter((s) => s.team === team).length >= g.settings.teamSize) return bad(res, 'Bu ittifaq doludur');
     seat.team = team;
   }
+  saveGame(g);
+  ping(g);
+  res.json(summary(g, u.id));
+});
+
+// waiting room: "Hazıram" on or off (the host counts as ready; the host can start at any time)
+app.post('/api/games/:id/ready', auth, (req, res) => {
+  const u = (req as AuthedRequest).user;
+  const g = getGame(String(req.params.id));
+  const seat = g?.seats.find((s) => s.userId === u.id);
+  if (!g || !seat) return bad(res, 'Oyun tapılmadı', 404);
+  if (g.status !== 'lobby') return bad(res, 'Oyun artıq başlayıb');
+  if (req.body?.ready === false) delete seat.ready;
+  else seat.ready = true;
+  saveGame(g);
+  ping(g);
+  res.json(summary(g, u.id));
+});
+
+// waiting room: a quick message. There is no free text: only a preset phrase or an emoji, by index
+app.post('/api/games/:id/say', auth, (req, res) => {
+  const u = (req as AuthedRequest).user;
+  const g = getGame(String(req.params.id));
+  const seat = g?.seats.find((s) => s.userId === u.id);
+  if (!g || !seat) return bad(res, 'Oyun tapılmadı', 404);
+  if (g.status !== 'lobby') return bad(res, 'Oyun artıq başlayıb');
+  const kind = req.body?.kind === 'e' ? 'e' : req.body?.kind === 'p' ? 'p' : undefined;
+  const i = Number(req.body?.i);
+  if (!kind || !Number.isInteger(i) || i < 0 || i >= (kind === 'p' ? LOBBY_PHRASES : LOBBY_EMOJI)) return bad(res, 'Belə mesaj yoxdur');
+  const now = Date.now();
+  const last = [...(g.talk ?? [])].reverse().find((t) => t.userId === u.id);
+  if (last && now - last.at < LOBBY_TALK_GAP_MS) return bad(res, 'Bir az gözlə', 429);
+  g.talk = [...(g.talk ?? []), { userId: u.id, name: seat.name, kind, i, at: now }].slice(-LOBBY_TALK_KEEP);
   saveGame(g);
   ping(g);
   res.json(summary(g, u.id));
@@ -2198,6 +2257,7 @@ app.post('/api/games/:id/start', auth, (req, res) => {
   if (g.status !== 'lobby') return bad(res, 'Oyun artıq başlayıb');
   if (g.seats.length + g.settings.aiCount < 2) return bad(res, 'Ən azı 2 oyunçu lazımdır');
   startGame(g);
+  delete g.talk;
   saveGame(g, true);
   ping(g);
   res.json(summary(g, u.id));

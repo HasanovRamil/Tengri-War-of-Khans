@@ -727,8 +727,11 @@ func _online_settings() -> void:
 	_pills([["public", I18n.t("Açıq oyun")], ["private", I18n.t("Gizli oyun")]], visibility, func(v): visibility = v)
 	_note(I18n.t("Oyun «Açıq oyunlar» siyahısında görünür. İstənilən oyunçu oradan qoşula bilər.") if visibility == "public" else I18n.t("Oyun heç bir siyahıda görünmür. Yalnız 6 rəqəmli otaq kodunu göndərdiyin dostların qoşula bilər."))
 	_section(I18n.t("Neçə nəfər oynayır"))
+	# as many people as the map takes, bots included (small 4 … massive 16), as the server allows
+	var cap := int(_size().maxRivals) + 1
+	humans = clampi(humans, 2, cap)
 	var nums := []
-	for n in range(2, 9):
+	for n in range(2, cap + 1):
 		nums.append([n, str(n)])
 	_pills(nums, humans, func(n):
 		humans = n

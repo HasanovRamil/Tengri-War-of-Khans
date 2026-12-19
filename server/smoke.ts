@@ -229,8 +229,30 @@ try {
   if (set.settings.maxHumans !== 4 || set.settings.mapType !== 'archipelago' || set.settings.sizeId !== 'small') throw new Error('settings change failed');
   const seen = await call('GET', `/api/games/${room.id}`, a.token);
   if (!seen.seats.some((x: any) => x.isYou && x.host)) throw new Error('host state missing ' + JSON.stringify(seen.seats));
+  // "Hazıram" and the quick messages: a preset phrase or an emoji by index, never free text
+  const rdy = await call('POST', `/api/games/${room.id}/ready`, b.token, { ready: true });
+  if (!rdy.seats.some((x: any) => x.isYou && x.ready) || !rdy.seats.some((x: any) => x.host && x.ready)) throw new Error('ready failed ' + JSON.stringify(rdy.seats));
+  const unr = await call('POST', `/api/games/${room.id}/ready`, b.token, { ready: false });
+  if (unr.seats.some((x: any) => x.isYou && x.ready)) throw new Error('unready failed');
+  const said = await call('POST', `/api/games/${room.id}/say`, b.token, { kind: 'p', i: 0 });
+  if (said.talk?.length !== 1 || said.talk[0].kind !== 'p' || said.talk[0].i !== 0 || !said.talk[0].isYou) throw new Error('say failed ' + JSON.stringify(said.talk));
+  await expectFail('say: too soon', () => call('POST', `/api/games/${room.id}/say`, b.token, { kind: 'e', i: 1 }), 'gözlə');
+  await expectFail('say: no free text', () => call('POST', `/api/games/${room.id}/say`, a.token, { kind: 'p', i: 99 }), 'mesaj yoxdur');
+  await expectFail('say: no free text (text)', () => call('POST', `/api/games/${room.id}/say`, a.token, { text: 'salam' }), 'mesaj yoxdur');
+  const heard = await call('POST', `/api/games/${room.id}/say`, a.token, { kind: 'e', i: 3 });
+  if (heard.talk?.length !== 2 || heard.talk[1].kind !== 'e' || JSON.stringify(heard.talk).includes('userId')) throw new Error('talk list wrong ' + JSON.stringify(heard.talk));
+  console.log('ok: ready / quick messages');
   await call('POST', `/api/games/${room.id}/leave`, b.token);
   if ((await call('GET', `/api/games/${room.id}`, a.token)).seats.length !== 1) throw new Error('leave failed');
+  if ((await call('GET', `/api/games/${room.id}`, a.token)).talk.length !== 1) throw new Error('quick messages of who left stayed');
+  // the room takes as many people as the map (bots included): small 4, massive 16
+  const big = await call('POST', '/api/games', a.token, { civId: 'rome', sizeId: 'massive', aiCount: 0, maxHumans: 16, turnSeconds: 0 });
+  if (big.settings.maxHumans !== 16) throw new Error('massive map should take 16 people, got ' + big.settings.maxHumans);
+  const tiny = await call('POST', '/api/games', a.token, { civId: 'persia', sizeId: 'small', aiCount: 0, maxHumans: 9, turnSeconds: 0 });
+  if (tiny.settings.maxHumans !== 4) throw new Error('small map should take 4 people, got ' + tiny.settings.maxHumans);
+  await call('POST', `/api/games/${big.id}/leave`, a.token);
+  await call('POST', `/api/games/${tiny.id}/leave`, a.token);
+  console.log('ok: room size by map');
   console.log('ok: room seat / settings / leave');
   const g = await call('POST', '/api/games', a.token, { civId: 'ottoman', sizeId: 'small', aiCount: 1, maxHumans: 2, turnSeconds: 0 });
   // private by default: not in the open lobby
