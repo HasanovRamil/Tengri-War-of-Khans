@@ -1648,7 +1648,23 @@
     "Xüsusi birlik": "Özel birlik",
     "Belə mesaj yoxdur": "Böyle bir mesaj yok",
     "Bir az gözlə": "Biraz bekle",
-    "Başlıq lazımdır": "Başlık gerekli"
+    "Başlıq lazımdır": "Başlık gerekli",
+    "Kupon kodu": "Kupon kodu",
+    "Sosial şəbəkələrdə paylaşılan kodu yaz, Qut qazan": "Sosyal medyada paylaşılan kodu yaz, Qut kazan",
+    "Kodu yaz…": "Kodu yaz…",
+    "Kupon kodunu yaz": "Kupon kodunu yaz",
+    "Kupon qəbul olundu: +{q} Qut": "Kupon kabul edildi: +{q} Qut",
+    "Belə kupon yoxdur": "Böyle bir kupon yok",
+    "Bu kuponun vaxtı bitib": "Bu kuponun süresi doldu",
+    "Bu kupon hələ aktiv deyil": "Bu kupon henüz aktif değil",
+    "Bu kupon tükənib": "Bu kuponun kullanım hakkı bitti",
+    "Bu kuponu artıq istifadə etmisən": "Bu kuponu zaten kullandın",
+    "Çox səhv kupon yazıldı. 1 saat sonra yenidən yoxla": "Çok fazla yanlış kod girildi. 1 saat sonra tekrar dene",
+    "Kod 3–32 hərf, rəqəm, - və ya _ olmalıdır": "Kod 3–32 harf, rakam, - veya _ olmalıdır",
+    "Qut 1 ilə 100 000 arasında olmalıdır": "Qut 1 ile 100.000 arasında olmalıdır",
+    "Say ən az 1 olmalıdır": "Sayı en az 1 olmalıdır",
+    "Tarix səhvdir": "Tarih hatalı",
+    "Bitmə tarixi başlanğıcdan sonra olmalıdır": "Bitiş tarihi başlangıçtan sonra olmalıdır"
   },
   "data": {
     "civs": {
