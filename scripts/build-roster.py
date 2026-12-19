@@ -334,10 +334,11 @@ def _soldier_into(units, uid, a, u):
 
 used = collections.Counter()
 REPLACED = []
+plain = {r['id']: plain_reason(r) for r in rulers if r['civId'] in civs}  # a state not on the map yet: not playable
+# every 11th keeps a name of its own (shop and collection tell them apart by it)
+taken = {r['unique']['name'].lower() for r in rulers if not plain.get(r['id'])}
 for r in rulers:
-    if r['civId'] not in civs:
-        continue  # a state not on the map yet: not playable
-    why = plain_reason(r)
+    why = plain.get(r['id'])
     if not why:
         continue
     own = [a for a in civs[r['civId']].get('army', []) if is_soldier(a)]
@@ -345,12 +346,22 @@ for r in rulers:
         sys.exit(f"{r['id']}: its 11th is only a {why}, and its state has no soldier of its own to lead with")
     lvl = int(r['legacy'].split(':')[1]) if r['legacy'] else 0
     army = civs[r['civId']]['army']
-    pick = army[lvl - 1] if lvl and army[lvl - 1] in own else min(own, key=lambda a: (used[(r['civId'], a)], own.index(a)))
+    free = lambda a: soldier_name(r['civId'], a).lower() not in taken
+    # a state's soldier that only repeats a common soldier's name (Ağır döyüş arabası) is the last choice
+    plainish = lambda a: any(n in soldier_name(r['civId'], a).lower() for n in common_names(r['civId']))
+    if lvl and army[lvl - 1] in own and free(army[lvl - 1]) and not plainish(army[lvl - 1]):
+        pick = army[lvl - 1]
+    else:
+        pick = min(own, key=lambda a: (plainish(a), not free(a), used[(r['civId'], a)], own.index(a)))
     used[(r['civId'], pick)] += 1
-    old = r['unique']
+    name = soldier_name(r['civId'], pick)
+    if name.lower() in taken:
+        # every soldier of the state is someone's 11th already: this ruler's own company of them
+        name = f"{name} ({r['name']})"
+    taken.add(name.lower())
     src_row = next(x for x in src['rulers'] if civ_of[x['faction']] == r['civId'] and f"{r['civId']}.{slug(x['name'])}" == r['id'])
     b = balance({k: units_tbl['base'][pick].get(k, 1) for k in ('hp', 'attack', 'defense', 'move', 'range')})
-    r['unique'] = {'name': soldier_name(r['civId'], pick), 'role': role_of(pick), **b, 'basedOn': pick,
+    r['unique'] = {'name': name, 'role': role_of(pick), **b, 'basedOn': pick,
                    'pdf': {'name': src_row['unit'], **{k: src_row[k] for k in ('hp', 'attack', 'defense', 'move')}}}
     REPLACED.append((r['id'], src_row['unit'], why, r['unique']['name']))
 
