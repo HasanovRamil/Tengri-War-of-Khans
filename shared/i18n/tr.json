@@ -1292,7 +1292,17 @@
     "Dekabr": "Aralık",
     "Əməliyyat səhvdir": "Geçersiz işlem",
     "Yeni oyun": "Yeni oyun",
-    "{n} oyunçu": "{n} oyuncu"
+    "{n} oyunçu": "{n} oyuncu",
+    "Sürətli oyun": "Hızlı oyun",
+    "Açıq oyunlardan birinə dərhal qoşul": "Açık bir oyuna hemen katıl",
+    "Açıq oyun yoxdur: öz açıq oyununu yarat, başqaları qoşulsun": "Açık oyun yok: kendi açık oyununu kur, başkaları katılsın",
+    "Oyun axtar": "Oyun bul",
+    "Açıq oyun yarat": "Açık oyun kur",
+    "Otaq yarat": "Oda kur",
+    "Öz otağını qur və dostlarını dəvət et": "Kendi odanı kur ve arkadaşlarını davet et",
+    "Yarat": "Kur",
+    "Otağa qoşul": "Odaya katıl",
+    "Yenilə": "Yenile"
   },
   "data": {
     "civs": {

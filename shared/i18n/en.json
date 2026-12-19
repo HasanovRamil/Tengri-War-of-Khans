@@ -1292,7 +1292,17 @@
     "Dekabr": "December",
     "Əməliyyat səhvdir": "Invalid action",
     "Yeni oyun": "New game",
-    "{n} oyunçu": "{n} players"
+    "{n} oyunçu": "{n} players",
+    "Sürətli oyun": "Quick game",
+    "Açıq oyunlardan birinə dərhal qoşul": "Join an open game right away",
+    "Açıq oyun yoxdur: öz açıq oyununu yarat, başqaları qoşulsun": "No open games: create one and others can join",
+    "Oyun axtar": "Find a game",
+    "Açıq oyun yarat": "Create an open game",
+    "Otaq yarat": "Create a room",
+    "Öz otağını qur və dostlarını dəvət et": "Set up your own room and invite your friends",
+    "Yarat": "Create",
+    "Otağa qoşul": "Join a room",
+    "Yenilə": "Refresh"
   },
   "data": {
     "civs": {
