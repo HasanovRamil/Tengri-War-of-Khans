@@ -1290,7 +1290,9 @@
     "Oktyabr": "Ekim",
     "Noyabr": "Kasım",
     "Dekabr": "Aralık",
-    "Əməliyyat səhvdir": "Geçersiz işlem"
+    "Əməliyyat səhvdir": "Geçersiz işlem",
+    "Yeni oyun": "Yeni oyun",
+    "{n} oyunçu": "{n} oyuncu"
   },
   "data": {
     "civs": {

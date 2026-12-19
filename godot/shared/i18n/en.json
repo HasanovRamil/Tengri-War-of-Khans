@@ -1290,7 +1290,9 @@
     "Oktyabr": "October",
     "Noyabr": "November",
     "Dekabr": "December",
-    "Əməliyyat səhvdir": "Invalid action"
+    "Əməliyyat səhvdir": "Invalid action",
+    "Yeni oyun": "New game",
+    "{n} oyunçu": "{n} players"
   },
   "data": {
     "civs": {

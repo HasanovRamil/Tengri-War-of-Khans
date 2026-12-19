@@ -94,6 +94,8 @@ try {
   await expectFail('bad username', () => call('POST', '/api/auth/register', undefined, { username: 'a b', email: 'r@example.com', password: '123456' }), 'İstifadəçi adı');
   const a = await signup('Ramil', 'ramil@example.com', 'gizli123');
   const b = await signup('Dost', 'dost@example.com', 'parol456');
+  const online = await call('GET', '/api/online');
+  if (typeof online.players !== 'number' || online.players < 0 || Object.keys(online).length !== 1) throw new Error('online count: ' + JSON.stringify(online));
   await expectFail('username taken (any case)', () => call('POST', '/api/auth/register', undefined, { username: 'RAMIL', email: 'x@example.com', password: '123456' }), 'tutulub');
   await expectFail('email taken', () => call('POST', '/api/auth/register', undefined, { username: 'Yeni', email: 'ramil@example.com', password: '123456' }), 'artıq hesab');
   await expectFail('wrong password', () => call('POST', '/api/auth/login', undefined, { login: 'ramil', password: 'yanlis' }), 'səhvdir');
