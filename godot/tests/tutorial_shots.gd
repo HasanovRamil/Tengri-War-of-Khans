@@ -119,7 +119,8 @@ func _run() -> void:
 			if chapter in txt:
 				listed += 1
 	check(listed == 0, "no guide chapters on the way in (%d shown)" % listed)
-	check(I18n.t("Başlayaq!") in shown, "the start card has Başlayaq!")
+	var go_text := I18n.t("Başlayaq!")
+	check(go_text in shown or I18n.upper(go_text) in shown, "the start card has Başlayaq!")  # the gold button is in capitals
 	await _shot("10_academy")
 	# the guide is read chapter by chapter
 	academy._selected = 0
