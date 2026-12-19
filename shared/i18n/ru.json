@@ -1402,7 +1402,8 @@
     "Zəncir qırılmayıb": "Серия не прервана",
     "Bərpa müddəti bitib": "Время на восстановление истекло",
     "Zəncir qırılıb: bərpa et və ya yenidən başla": "Серия прервана: восстанови её или начни заново",
-    "Bu artıq qeydə alınıb": "Это уже учтено"
+    "Bu artıq qeydə alınıb": "Это уже учтено",
+    "Bu həftənin sandığı bitdi": "Сундук этой недели пуст"
   },
   "data": {
     "civs": {

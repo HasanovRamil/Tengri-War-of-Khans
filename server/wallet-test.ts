@@ -5,7 +5,7 @@ import { revokePurchase, parseProduct, ownsLevel } from '../src/game/store';
 import { ROSTER, RULER_BY_ID, collectionOf, onSale, ownsRuler, priceOf } from '../src/game/roster';
 import {
   QUT, addGame, buyRotation, buyRuler, chestBlocker, claimLevel, claimMission, claimStarter, claimStreak, claimVideo, collectionState,
-  completeCollection, creditOnline, creditPack, dayKey, dayNumber, ensureWallet, leaderboardPrize, levelOf, missionsOf, openChest,
+  completeCollection, creditOnline, openWeekly, weeklyPool, creditPack, dayKey, dayNumber, ensureWallet, leaderboardPrize, levelOf, missionsOf, openChest,
   parseQutPack, refundPack, restoreCost, restoreStreak, rollChest, rotationOf, snapshot, standings, streakGift, streakState, weekEnds,
   weekNumber, xpForLevel, type OnlineResult,
 } from '../src/game/wallet';
@@ -140,6 +140,28 @@ ok(ROSTER.filter((r) => r.rarity === 'standard').every((r) => priceOf(r) === 500
   ok(rot.length === 3 && rot.every((id) => RULER_BY_ID.get(id)!.rarity === 'epic'), 'three Epic rulers on sale each week');
   ok(JSON.stringify(rotationOf(T + DAY)) === JSON.stringify(rot) && JSON.stringify(rotationOf(T + 7 * DAY)) !== JSON.stringify(rot), 'the same all week, new the next');
   ok('error' in buyRotation(w, e, 'europeanHuns.uldin', T), 'only this week\'s rulers are in the sale');
+}
+
+// --- the week's chest
+{
+  const pool = weeklyPool(T);
+  const n = (rar: string) => pool.filter((id) => RULER_BY_ID.get(id)!.rarity === rar).length;
+  const avail = (rar: string) => ROSTER.filter((r) => r.rarity === rar && onSale(r)).length;
+  const want = { standard: Math.min(20, avail('standard')), rare: Math.min(7, avail('rare')), epic: Math.min(3, avail('epic')) };
+  ok(n('standard') === want.standard && n('rare') === want.rare && n('epic') === want.epic, `the week's chest: 20 / 7 / 3 (as many as are on sale: ${want.standard} / ${want.rare} / ${want.epic})`);
+  ok(JSON.stringify(weeklyPool(T + DAY)) === JSON.stringify(pool) && JSON.stringify(weeklyPool(T + 7 * DAY)) !== JSON.stringify(pool), 'the same all week, new the next');
+  const e = { owned: [] as string[], freeLevel1: false };
+  const w = ensureWallet({}); w.qut = pool.length * 750;
+  const got = new Set<string>();
+  for (let i = 0; i < pool.length; i++) {
+    const r = openWeekly(w, e, AZ, rng(i + 3), T);
+    if (!('error' in r)) got.add(r.drop.rulerId);
+  }
+  ok(got.size === pool.length && w.qut === 0, 'opening it all gives every ruler in it, none twice');
+  ok(pool.filter((id) => RULER_BY_ID.get(id)!.rarity === 'epic').every((id) => got.has(id)), 'opening it all gives all three Epics');
+  w.qut = 750;
+  ok('error' in openWeekly(w, e, AZ, rng(), T) && w.qut === 750, 'an empty chest takes nothing');
+  ok(!('error' in openWeekly(w, e, AZ, rng(), T + 7 * DAY)), 'next week the chest is full again');
 }
 
 // --- the login streak

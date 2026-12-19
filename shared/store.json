@@ -428,6 +428,15 @@
         "qut": 20
       },
       "show": 100
+    },
+    "weeklyChest": {
+      "_doc": "Həftənin sandığı (eFootball kimi): hər həftə (Bakı vaxtı bazar ertəsi) hamı üçün eyni hökmdarlar (size), hər açılış qalanlardan birini verir və o, bu həftə həmin oyunçunun sandığından bir daha çıxmır. Səndə olan çıxsa, dublikat Qutu verilir.",
+      "cost": 750,
+      "size": {
+        "standard": 20,
+        "rare": 7,
+        "epic": 3
+      }
     }
   },
   "_shop": "Hökmdar mağazası (shared/roster.json hökmdarları, src/game/roster.ts). rulerPrice: Standart və Nadir bir qiymət, Epik şöhrət pilləsinə görə (epicTiers: 1 = ən məşhur, siyahıda olmayan Epik = 3; Epik sandığın 4 qatı minimumdur). duplicateQut: sandıqdan artıq səndə olan hökmdar çıxanda onun yerinə verilən Qut. playableOnly: 10+1 ordu mühərrikə girənə qədər yalnız oynana bilən (köhnə id-si olan) hökmdarlar satılır və sandıqdan çıxır.",

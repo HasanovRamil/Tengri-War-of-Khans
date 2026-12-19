@@ -27,7 +27,7 @@ import { score } from '../src/game/rules';
 import { RULERS, validRuler } from '../src/game/rulers';
 import { FREE_LEVEL1, RENAMED_CIVS, SALE_HOLD, bestOwnedRuler, buyBlocker, grant, revokePurchase, type Entitlements, type Sources, itchExternalId, itchMarketOf, itchPaidEnough, ownsLevel, parseItchExternalId, parseItchQut, parseProduct } from '../src/game/store';
 import { Economy, type TxOptions } from './economy';
-import { QUT, addGame, buyRotation, buyRuler, claimLevel, claimMission, claimStarter, claimStreak, claimVideo, collectionState, completeCollection, creditOnline, creditPack, creditVideo, openChest, parseQutPack, payLeaderboard, refundPack, restoreStreak, rotationOf, rulerPrice, snapshot as walletSnapshot, standings, weekEnds, weekNumber, type OnlineResult, type Wallet } from '../src/game/wallet';
+import { QUT, addGame, buyRotation, buyRuler, claimLevel, claimMission, claimStarter, claimStreak, claimVideo, collectionState, completeCollection, creditOnline, creditPack, creditVideo, openChest, openWeekly, parseQutPack, payLeaderboard, refundPack, restoreStreak, rotationOf, rulerPrice, snapshot as walletSnapshot, standings, weekEnds, weekNumber, type OnlineResult, type Wallet } from '../src/game/wallet';
 import { COLLECTIONS, ROSTER, RULER_BY_ID, ownsRuler, onSale, playable } from '../src/game/roster';
 import { relation, removeOffer, refundOffer } from '../src/game/diplomacy';
 import { ensureTurnOrder, isBot, turnOrder } from '../src/game/order';
@@ -1990,6 +1990,11 @@ app.post('/api/shop/ruler', auth, (req, res) => walletAction(req, res, (u, w, e)
 app.post('/api/shop/crate', auth, (req, res) => walletAction(req, res, (u, w, e) => {
   if (hasPremium(u)) return { error: 'Bütün hökmdarlar artıq səndədir' };
   return openChest(w, e, String(req.body?.id ?? ''), walletGate(u, req), dice, Date.now());
+}));
+// the week's chest: each opening takes one ruler out of this player's chest for the week
+app.post('/api/shop/weekly', auth, (req, res) => walletAction(req, res, (u, w, e) => {
+  if (hasPremium(u)) return { error: 'Bütün hökmdarlar artıq səndədir' };
+  return openWeekly(w, e, walletGate(u, req), dice, Date.now());
 }));
 // complete a collection: { cost } = the total the player saw
 app.post('/api/collections/:civId/complete', auth, (req, res) => walletAction(req, res, (u, w, e) => {

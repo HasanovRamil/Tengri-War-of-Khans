@@ -1402,7 +1402,8 @@
     "Zəncir qırılmayıb": "Your streak is not broken",
     "Bərpa müddəti bitib": "The time to restore has passed",
     "Zəncir qırılıb: bərpa et və ya yenidən başla": "Your streak is broken: restore it or start again",
-    "Bu artıq qeydə alınıb": "This has already been recorded"
+    "Bu artıq qeydə alınıb": "This has already been recorded",
+    "Bu həftənin sandığı bitdi": "This week's chest is empty"
   },
   "data": {
     "civs": {
