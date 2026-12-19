@@ -529,7 +529,7 @@ export function onlineBlocker(w: Wallet, g: OnlineResult, now: number): string {
   if (rounds < O.minRounds || minutes < O.minMinutes) return 'short';
   if (g.ownRounds < rounds * O.minOwnRoundsShare) return 'absent';
   const d = todayOnline(w, now);
-  if (d.n >= O.perDay) return 'daily';
+  if (O.perDay > 0 && d.n >= O.perDay) return 'daily';
   if (g.opponents.length && g.opponents.every((o) => (d.vs[o] ?? 0) >= O.perOpponentPerDay)) return 'same-opponent';
   return '';
 }

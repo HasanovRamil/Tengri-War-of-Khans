@@ -1485,7 +1485,8 @@
     "Ən populyar": "Most popular",
     "Bu açılışda: Standart {s}% · Nadir {r}% · Epik {e}%": "This opening: Standard {s}% · Rare {r}% · Epic {e}%",
     "Məğlubiyyət kimi sayılacaq: +{q} Qut.": "It will count as a loss: +{q} Qut.",
-    "İndi çıxsanız Qut qazanmayacaqsınız. Təslim olmaq {m} dəqiqədən sonra məğlubiyyət kimi sayılır (daha {n} dəqiqə).": "If you leave now you will earn no Qut. A surrender counts as a loss after {m} minutes ({n} more minutes)."
+    "İndi çıxsanız Qut qazanmayacaqsınız. Təslim olmaq {m} dəqiqədən sonra məğlubiyyət kimi sayılır (daha {n} dəqiqə).": "If you leave now you will earn no Qut. A surrender counts as a loss after {m} minutes ({n} more minutes).",
+    "Bu gün: {n} oyun": "Today: {n} games"
   },
   "data": {
     "civs": {

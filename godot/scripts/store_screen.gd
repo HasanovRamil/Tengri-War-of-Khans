@@ -1033,8 +1033,9 @@ func _tab_free() -> float:
 	qy += 76.0
 	var on: Dictionary = w.get("online", {}) if w.get("online") is Dictionary else {}
 	var onn := int(on.get("n", 0))
-	var onmax := int(on.get("perDay", 5))
-	_row(qy, "st_swords", "", I18n.t("Onlayn oyun: qələbə +{w}, məğlubiyyət +{l} Qut", {"w": int(on.get("win", 10)), "l": int(on.get("loss", 5))}), "%d / %d" % [onn, onmax], float(onn) / maxf(1.0, float(onmax)), true, func(): App.go("online"), "OnlineRow", I18n.upper(I18n.t("Oyna")))
+	var onmax := int(on.get("perDay", 0))
+	var oncount := ("%d / %d" % [onn, onmax]) if onmax > 0 else I18n.t("Bu gün: {n} oyun", {"n": onn})
+	_row(qy, "st_swords", "", I18n.t("Onlayn oyun: qələbə +{w}, məğlubiyyət +{l} Qut", {"w": int(on.get("win", 25)), "l": int(on.get("loss", 5))}), oncount, float(onn) / maxf(1.0, float(onmax)) if onmax > 0 else 0.0, true, func(): App.go("online"), "OnlineRow", I18n.upper(I18n.t("Oyna")))
 	qy += 76.0
 	var lb: Dictionary = w.get("leaderboard", {}) if w.get("leaderboard") is Dictionary else {}
 	_row(qy, "st_ti_crown", "", I18n.t("Həftənin liderləri: {p} xal · {g} oyun", {"p": int(lb.get("pts", 0)), "g": int(lb.get("games", 0))}), "", 0.0, true, _leaderboard, "LeaderboardRow", I18n.upper(I18n.t("Bax")))

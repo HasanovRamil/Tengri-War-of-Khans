@@ -383,11 +383,11 @@
       }
     },
     "online": {
-      "_doc": "Onlayn oyun Qutu: yalnız serverdə bitən, ən az 2 insanın oynadığı oyun; oflayn oyun almır. Təslim olma: oyunun başlanğıcından surrenderMinMinutes (15) dəqiqə keçəndən sonra təslim olan məğlub sayılır (loss Qut, leaderboard.loss xal, gündəlik 5 oyuna sayılır); ondan əvvəl təslim olan heç nə almır. Qısa oyun və iştirak yoxlamaları təslim anına qədərki raundlara görə edilir.",
-      "win": 10,
+      "_doc": "Onlayn oyun Qutu: yalnız serverdə bitən, ən az 2 insanın oynadığı oyun; oflayn oyun almır. Qələbə win (25: 20 qələbə = 1 Standart sandıq), məğlubiyyət loss (5). Gündəlik limit yoxdur (perDay 0 = limitsiz); qəsdən uduzub Qut yığmasınlar deyə eyni rəqiblə gündə yalnız ilk perOpponentPerDay (3) oyun Qut verir. Təslim olma: oyunun başlanğıcından surrenderMinMinutes (15) dəqiqə keçəndən sonra təslim olan məğlub sayılır (loss Qut, leaderboard.loss xal); ondan əvvəl təslim olan heç nə almır. Qısa oyun və iştirak yoxlamaları təslim anına qədərki raundlara görə edilir.",
+      "win": 25,
       "loss": 5,
-      "perDay": 5,
-      "perOpponentPerDay": 2,
+      "perDay": 0,
+      "perOpponentPerDay": 3,
       "minRounds": 10,
       "minMinutes": 10,
       "minOwnRoundsShare": 0.6,

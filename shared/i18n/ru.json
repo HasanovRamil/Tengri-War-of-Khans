@@ -1485,7 +1485,8 @@
     "Ən populyar": "Самый популярный",
     "Bu açılışda: Standart {s}% · Nadir {r}% · Epik {e}%": "Это открытие: Стандарт {s}% · Редкий {r}% · Эпический {e}%",
     "Məğlubiyyət kimi sayılacaq: +{q} Qut.": "Это засчитается как поражение: +{q} Qut.",
-    "İndi çıxsanız Qut qazanmayacaqsınız. Təslim olmaq {m} dəqiqədən sonra məğlubiyyət kimi sayılır (daha {n} dəqiqə).": "Если выйдете сейчас, Qut не получите. Сдача засчитывается как поражение после {m} минут (ещё {n} мин.)."
+    "İndi çıxsanız Qut qazanmayacaqsınız. Təslim olmaq {m} dəqiqədən sonra məğlubiyyət kimi sayılır (daha {n} dəqiqə).": "Если выйдете сейчас, Qut не получите. Сдача засчитывается как поражение после {m} минут (ещё {n} мин.).",
+    "Bu gün: {n} oyun": "Сегодня: {n} игр"
   },
   "data": {
     "civs": {

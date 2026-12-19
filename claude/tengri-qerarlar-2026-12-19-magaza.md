@@ -28,7 +28,8 @@
 ## Pulsuz
 - 7 günlük giriş: 10, 15, 20, 25, 35, 50, 100 Qut, 7-ci gün üstəlik pulsuz kiçik sandıq (sandıq bağlı olan yerdə +400 Qut). Gün Bakı vaxtı ilə dəyişir, buraxılan gün sıranı sıfırlamır.
 - Səviyyə: XP yalnız serverin saydığı oyunlardan (onlayn oyunlar, serverdə yenidən oynanan oflayn oyunlar, nailiyyətlərlə eyni yol). L→L+1 üçün 100×L XP, hər səviyyə +50 Qut («AL»).
-- Təslim olma: oyunun başlanğıcından 15 dəqiqə keçəndən sonra təslim olan məğlub sayılır (5 Qut, 1 liderlik xalı, gündəlik 5 oyuna sayılır). 15 dəqiqədən əvvəl təslim olan heç nə almır; oyunda «Təslim ol» sualı bunu əvvəlcədən deyir (`GET /api/games/:id/surrender`). Qısa oyun və iştirak yoxlamaları təslim anına qədərki raundlara görə edilir.
+- Təslim olma: oyunun başlanğıcından 15 dəqiqə keçəndən sonra təslim olan məğlub sayılır (5 Qut, 1 liderlik xalı). 15 dəqiqədən əvvəl təslim olan heç nə almır; oyunda «Təslim ol» sualı bunu əvvəlcədən deyir (`GET /api/games/:id/surrender`). Qısa oyun və iştirak yoxlamaları təslim anına qədərki raundlara görə edilir.
+- Onlayn mükafat (yenilənib): qələbə 25 Qut (20 qələbə = 1 Standart sandıq), məğlubiyyət 5 Qut. Gündəlik limit yoxdur; qəsdən uduzub Qut yığmasınlar deyə eyni rəqiblə gündə yalnız ilk 3 oyun Qut verir. Liderlik xalları dəyişmir (qələbə 3, məğlubiyyət 1).
 - Gündəlik 2 tapşırıq (hamı üçün eyni, 6-lıq siyahıdan): oyun bitir, qazan, əsgər məhv et, şəhər fəth et, tur oyna.
 - Mükafatlı video: server tərəfi hazırdır (`/api/wallet/video`, +12 Qut, gündə 10), amma reklam SDK-sı (AdMob plugin) qoşulmayıb, ona görə ekranda video bölməsi yoxdur. Qoşmaq üçün AdMob hesabı, plugin və məxfilik siyasətinin yenilənməsi lazımdır.
 

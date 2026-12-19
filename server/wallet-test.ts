@@ -266,27 +266,27 @@ ok(ROSTER.filter((r) => r.rarity === 'standard').every((r) => priceOf(r) === 500
 {
   const g = (over: Partial<OnlineResult> = {}): OnlineResult => ({ gameId: 'g', humans: 2, won: true, surrendered: false, rounds: 30, ownRounds: 30, minutes: 40, opponents: ['x'], ...over });
   const w = ensureWallet({});
-  ok(creditOnline(w, g(), T).qut === 10 && w.qut === 10, 'an online win: 10 Qut');
-  ok(creditOnline(w, g({ won: false, opponents: ['y'] }), T).qut === 5 && w.qut === 15, 'an online loss: 5 Qut');
+  ok(creditOnline(w, g(), T).qut === 25 && w.qut === 25, 'an online win: 25 Qut');
+  ok(20 * QUT.online.win === QUT.chests.find((c) => c.id === 'standard')!.cost, '20 wins open a Standard chest');
+  ok(creditOnline(w, g({ won: false, opponents: ['y'] }), T).qut === 5 && w.qut === 30, 'an online loss: 5 Qut');
   ok(creditOnline(w, g({ surrendered: true, surrenderMinutes: 9, surrenderRound: 12, opponents: ['z'] }), T).qut === 0, 'a surrender before 15 minutes pays nothing');
   {
     const w2 = ensureWallet({});
     const early = creditOnline(w2, g({ surrendered: true, surrenderMinutes: 14.9, surrenderRound: 20 }), T);
     ok(early.qut === 0 && early.points === 0 && !w2.lb?.games && !w2.online?.n, 'an early surrender: no Qut, no point, not one of the 5 a day');
     const late = creditOnline(w2, g({ surrendered: true, won: true, surrenderMinutes: 15, surrenderRound: 20 }), T);
-    ok(late.qut === QUT.online.loss && late.points === QUT.leaderboard.loss && w2.lb!.games === 1 && w2.lb!.wins === 0 && w2.online!.n === 1, 'a surrender after 15 minutes counts as a loss: 5 Qut, 1 point, one of the 5 a day');
+    ok(late.qut === QUT.online.loss && late.points === QUT.leaderboard.loss && w2.lb!.games === 1 && w2.lb!.wins === 0 && w2.online!.n === 1, 'a surrender after 15 minutes counts as a loss: 5 Qut, 1 point');
     ok(creditOnline(w2, g({ surrendered: true, surrenderMinutes: 30, surrenderRound: 4, ownRounds: 4, opponents: ['k'] }), T).blocker === 'short', 'a late surrender is judged by the rounds played until then');
     ok(creditOnline(w2, g({ surrendered: true, surrenderMinutes: 30, surrenderRound: 20, ownRounds: 20, rounds: 60, opponents: ['m'] }), T).qut === QUT.online.loss, 'the rounds after the surrender do not count as absent');
   }
   ok(creditOnline(w, g({ humans: 1 }), T).qut === 0, 'a game without another person pays nothing');
   ok(creditOnline(w, g({ rounds: 3, minutes: 2, opponents: ['z'] }), T).blocker === 'short', 'a game ended at once pays nothing');
   ok(creditOnline(w, g({ ownRounds: 5, opponents: ['z'] }), T).blocker === 'absent', 'a game left to the computer pays nothing');
-  ok(creditOnline(w, g({ opponents: ['x'] }), T).qut === 10, 'a second game with the same rival still pays');
-  ok(creditOnline(w, g({ opponents: ['x'] }), T).blocker === 'same-opponent', 'a third with the same rival the same day does not');
-  creditOnline(w, g({ opponents: ['p'] }), T);
-  creditOnline(w, g({ opponents: ['q'] }), T);
-  ok(creditOnline(w, g({ opponents: ['r'] }), T).blocker === 'daily', 'five paid games a day at most');
-  ok(creditOnline(w, g({ opponents: ['r'] }), T + DAY).qut === 10, 'the next day pays again');
+  ok(creditOnline(w, g({ opponents: ['x'] }), T).qut === 25 && creditOnline(w, g({ opponents: ['x'] }), T).qut === 25, 'the second and third game with the same rival still pay');
+  ok(creditOnline(w, g({ opponents: ['x'] }), T).blocker === 'same-opponent', 'a fourth with the same rival the same day does not');
+  for (const o of ['p', 'q', 'r', 's', 't', 'u']) creditOnline(w, g({ opponents: [o] }), T);
+  ok(creditOnline(w, g({ opponents: ['v'] }), T).qut === 25, 'no daily cap: the tenth game of the day against a new rival pays');
+  ok(creditOnline(w, g({ opponents: ['x'] }), T + DAY).qut === 25, 'the next day the same rival pays again');
   ok(w.lb!.pts > 0, 'games bring leaderboard points');
   const rows = standings([{ id: 'a', name: 'A', w: { qut: 0, xp: 0, levelPaid: 1, lb: { week: 5, pts: 9, games: 3, wins: 3 } } }, { id: 'b', name: 'B', w: { qut: 0, xp: 0, levelPaid: 1, lb: { week: 5, pts: 12, games: 6, wins: 3 } } }, { id: 'c', name: 'C', w: { qut: 0, xp: 0, levelPaid: 1, lbPrev: { week: 5, pts: 9, games: 4, wins: 3 } } }], 5);
   ok(rows.map((r) => r.id).join() === 'b,a,c', 'standings: points, then wins, then fewer games');
