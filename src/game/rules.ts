@@ -20,6 +20,7 @@ import type {
 import buildings from '../../shared/buildings.json';
 import game from '../../shared/game.json';
 import units from '../../shared/units.json';
+import roster from '../../shared/roster.json';
 
 // ---------- costs ----------
 
@@ -473,6 +474,17 @@ function startTechUnlocksUnit(civId: string, ut: UnitType, ruler?: number): bool
   return (ALL_TECHS[st]?.unlocksUnits ?? []).includes(ut);
 }
 
+const ROYAL_UNIT: Record<string, UnitType> = Object.fromEntries(
+  ((roster as unknown as { rulers: { id: string; unitType?: string }[] }).rulers)
+    .filter((r) => r.unitType)
+    .map((r) => [r.id, r.unitType as UnitType]),
+);
+
+/** The 11th soldier of the player's roster ruler, if one leads */
+export function royalUnitOf(p: Pick<Player, 'rulerId'>): UnitType | undefined {
+  return p.rulerId ? ROYAL_UNIT[p.rulerId] : undefined;
+}
+
 export function trainableUnits(s: GameState, p: Player, city: City): UnitType[] {
   const bLvl = cityBarracksLevel(s, city.id);
   const list: UnitType[] = bLvl === 0 ? ['militia'] : ['militia', 'warrior'];
@@ -480,6 +492,18 @@ export function trainableUnits(s: GameState, p: Player, city: City): UnitType[] 
     for (const ut of ALL_TECHS[id]?.unlocksUnits ?? []) {
       if (!list.includes(ut)) list.push(ut);
     }
+  }
+  // the 10+1 army: a roster ruler brings its own soldier and none of the civ's old army
+  const royal = royalUnitOf(p);
+  if (royal) {
+    if (!list.includes(royal)) list.push(royal);
+    const banned: UnitType[] = armyOf(p.civId).filter((u) => u !== royal);
+    return list.filter((ut) => {
+      if (banned.includes(ut)) return false;
+      if (isNaval(ut)) return !!freePort(s, city, SHIP_PORT_LEVEL[ut] ?? 1);
+      if (ut === 'militia') return true;
+      return bLvl > 0 && !!freeBarracks(s, city, unitBarracksLevel(ut, p.civId, p.ruler));
+    });
   }
   // the ruler's army: ruler 1 → army[0], ruler 2 → + army[1], ruler 3 → + army[2] (shared/civs.json)
   const army = armyOf(p.civId);

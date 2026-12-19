@@ -15,6 +15,8 @@ static var techs: Dictionary  # branches, common, unique
 static var game: Dictionary  # mapSizes, mapTypes, winModes, scoreLimits, difficulties, numbers...
 static var all_techs: Dictionary  # id -> tech
 static var common: Array
+## the ruler roster (shared/roster.json): id -> {id, civId, name, rarity, legacy, unitType...}
+static var roster: Dictionary
 static var _trees := {}  # civId -> research tree
 
 
@@ -30,6 +32,8 @@ static func ensure() -> void:
 	buildings = JS.load_json("res://shared/buildings.json")
 	techs = JS.load_json("res://shared/techs.json")
 	game = JS.load_json("res://shared/game.json")
+	for r in JS.load_json("res://shared/roster.json").rulers:
+		roster[r.id] = r
 	common = techs.common
 	for t in techs.common:
 		all_techs[t.id] = t

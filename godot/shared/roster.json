@@ -82,7 +82,8 @@
      "defense": 3,
      "move": 2
     }
-   }
+   },
+   "unitType": "royal_europeanhuns_attila"
   },
   {
    "id": "europeanHuns.rua",
@@ -106,7 +107,8 @@
      "defense": 1,
      "move": 3
     }
-   }
+   },
+   "unitType": "royal_europeanhuns_rua"
   },
   {
    "id": "europeanHuns.ernek",
@@ -130,7 +132,8 @@
      "defense": 1,
      "move": 2
     }
-   }
+   },
+   "unitType": "royal_europeanhuns_ernek"
   },
   {
    "id": "europeanHuns.uldin",
@@ -154,7 +157,8 @@
      "defense": 1,
      "move": 2
     }
-   }
+   },
+   "unitType": "royal_europeanhuns_uldin"
   },
   {
    "id": "europeanHuns.munzuq",
@@ -178,7 +182,8 @@
      "defense": 3,
      "move": 1
     }
-   }
+   },
+   "unitType": "royal_europeanhuns_munzuq"
   },
   {
    "id": "europeanHuns.oktar",
@@ -202,7 +207,8 @@
      "defense": 2,
      "move": 1
     }
-   }
+   },
+   "unitType": "royal_europeanhuns_oktar"
   },
   {
    "id": "europeanHuns.ellak",
@@ -219,7 +225,8 @@
     "defense": 2,
     "move": 2,
     "range": 1
-   }
+   },
+   "unitType": "royal_europeanhuns_ellak"
   },
   {
    "id": "europeanHuns.dengizik",
@@ -243,7 +250,8 @@
      "defense": 1,
      "move": 3
     }
-   }
+   },
+   "unitType": "royal_europeanhuns_dengizik"
   },
   {
    "id": "greatHuns.mete-xan",
@@ -267,7 +275,8 @@
      "defense": 2,
      "move": 3
     }
-   }
+   },
+   "unitType": "royal_greathuns_mete_xan"
   },
   {
    "id": "greatHuns.ho-han-ye",
@@ -284,7 +293,8 @@
     "defense": 2,
     "move": 2,
     "range": 1
-   }
+   },
+   "unitType": "royal_greathuns_ho_han_ye"
   },
   {
    "id": "greatHuns.panu",
@@ -308,7 +318,8 @@
      "defense": 3,
      "move": 2
     }
-   }
+   },
+   "unitType": "royal_greathuns_panu"
   },
   {
    "id": "greatHuns.teoman",
@@ -332,7 +343,8 @@
      "defense": 1,
      "move": 2
     }
-   }
+   },
+   "unitType": "royal_greathuns_teoman"
   },
   {
    "id": "greatHuns.kiyuk-laosan",
@@ -356,7 +368,8 @@
      "defense": 1,
      "move": 3
     }
-   }
+   },
+   "unitType": "royal_greathuns_kiyuk_laosan"
   },
   {
    "id": "greatHuns.guclu",
@@ -380,7 +393,8 @@
      "defense": 3,
      "move": 1
     }
-   }
+   },
+   "unitType": "royal_greathuns_guclu"
   },
   {
    "id": "greatHuns.ixsil",
@@ -404,7 +418,8 @@
      "defense": 1,
      "move": 2
     }
-   }
+   },
+   "unitType": "royal_greathuns_ixsil"
   },
   {
    "id": "greatHuns.uculyu",
@@ -428,7 +443,8 @@
      "defense": 3,
      "move": 1
     }
-   }
+   },
+   "unitType": "royal_greathuns_uculyu"
   },
   {
    "id": "ottoman.fatih-sultan-mehmed",
@@ -445,7 +461,8 @@
     "defense": 0,
     "move": 1,
     "range": 3
-   }
+   },
+   "unitType": "royal_ottoman_fatih_sultan_mehmed"
   },
   {
    "id": "ottoman.yavuz-sultan-selim",
@@ -469,7 +486,8 @@
      "defense": 2,
      "move": 1
     }
-   }
+   },
+   "unitType": "royal_ottoman_yavuz_sultan_selim"
   },
   {
    "id": "ottoman.qanuni-sultan-suleyman",
@@ -493,7 +511,8 @@
      "defense": 3,
      "move": 2
     }
-   }
+   },
+   "unitType": "royal_ottoman_qanuni_sultan_suleyman"
   },
   {
    "id": "ottoman.osman-qazi",
@@ -510,7 +529,8 @@
     "defense": 2,
     "move": 2,
     "range": 1
-   }
+   },
+   "unitType": "royal_ottoman_osman_qazi"
   },
   {
    "id": "ottoman.orxan-qazi",
@@ -527,7 +547,8 @@
     "defense": 2,
     "move": 1,
     "range": 2
-   }
+   },
+   "unitType": "royal_ottoman_orxan_qazi"
   },
   {
    "id": "ottoman.i-murad",
@@ -551,7 +572,8 @@
      "defense": 3,
      "move": 1
     }
-   }
+   },
+   "unitType": "royal_ottoman_i_murad"
   },
   {
    "id": "ottoman.yildirim-beyazid",
@@ -575,7 +597,8 @@
      "defense": 1,
      "move": 3
     }
-   }
+   },
+   "unitType": "royal_ottoman_yildirim_beyazid"
   },
   {
    "id": "ottoman.ii-murad",
@@ -599,7 +622,8 @@
      "defense": 2,
      "move": 1
     }
-   }
+   },
+   "unitType": "royal_ottoman_ii_murad"
   },
   {
    "id": "ottoman.iv-murad",
@@ -616,7 +640,8 @@
     "defense": 1,
     "move": 1,
     "range": 3
-   }
+   },
+   "unitType": "royal_ottoman_iv_murad"
   },
   {
    "id": "ottoman.ii-ebdulhemid",
@@ -633,7 +658,8 @@
     "defense": 2,
     "move": 2,
     "range": 1
-   }
+   },
+   "unitType": "royal_ottoman_ii_ebdulhemid"
   },
   {
    "id": "ottoman.i-ehmed",
@@ -657,7 +683,8 @@
      "defense": 3,
      "move": 1
     }
-   }
+   },
+   "unitType": "royal_ottoman_i_ehmed"
   },
   {
    "id": "ottoman.iii-osman",
@@ -681,7 +708,8 @@
      "defense": 3,
      "move": 1
     }
-   }
+   },
+   "unitType": "royal_ottoman_iii_osman"
   },
   {
    "id": "ottoman.iii-mustafa",
@@ -698,7 +726,8 @@
     "defense": 1,
     "move": 2,
     "range": 3
-   }
+   },
+   "unitType": "royal_ottoman_iii_mustafa"
   },
   {
    "id": "ottoman.i-ebdulhemid",
@@ -722,7 +751,8 @@
      "defense": 3,
      "move": 1
     }
-   }
+   },
+   "unitType": "royal_ottoman_i_ebdulhemid"
   },
   {
    "id": "safavid.sah-ismayil",
@@ -746,7 +776,8 @@
      "defense": 2,
      "move": 2
     }
-   }
+   },
+   "unitType": "royal_safavid_sah_ismayil"
   },
   {
    "id": "safavid.sah-abbas",
@@ -770,7 +801,8 @@
      "defense": 3,
      "move": 2
     }
-   }
+   },
+   "unitType": "royal_safavid_sah_abbas"
   },
   {
    "id": "safavid.sah-tehmasib",
@@ -794,7 +826,8 @@
      "defense": 2,
      "move": 1
     }
-   }
+   },
+   "unitType": "royal_safavid_sah_tehmasib"
   },
   {
    "id": "safavid.ii-sah-ismayil",
@@ -818,7 +851,8 @@
      "defense": 2,
      "move": 1
     }
-   }
+   },
+   "unitType": "royal_safavid_ii_sah_ismayil"
   },
   {
    "id": "safavid.ii-sah-abbas",
@@ -835,7 +869,8 @@
     "defense": 2,
     "move": 2,
     "range": 1
-   }
+   },
+   "unitType": "royal_safavid_ii_sah_abbas"
   },
   {
    "id": "safavid.i-suleyman-sefevi",
@@ -859,7 +894,8 @@
      "defense": 3,
      "move": 1
     }
-   }
+   },
+   "unitType": "royal_safavid_i_suleyman_sefevi"
   },
   {
    "id": "safavid.sultan-huseyn",
@@ -883,7 +919,8 @@
      "defense": 3,
      "move": 1
     }
-   }
+   },
+   "unitType": "royal_safavid_sultan_huseyn"
   },
   {
    "id": "safavid.ii-tehmasib",
@@ -907,7 +944,8 @@
      "defense": 1,
      "move": 1
     }
-   }
+   },
+   "unitType": "royal_safavid_ii_tehmasib"
   },
   {
    "id": "safavid.sam-mirze",
@@ -931,7 +969,8 @@
      "defense": 1,
      "move": 2
     }
-   }
+   },
+   "unitType": "royal_safavid_sam_mirze"
   },
   {
    "id": "gokturk.bilge-xaqan",
@@ -955,7 +994,8 @@
      "defense": 3,
      "move": 2
     }
-   }
+   },
+   "unitType": "royal_gokturk_bilge_xaqan"
   },
   {
    "id": "gokturk.bumin-xaqan",
@@ -972,7 +1012,8 @@
     "defense": 3,
     "move": 1,
     "range": 1
-   }
+   },
+   "unitType": "royal_gokturk_bumin_xaqan"
   },
   {
    "id": "gokturk.mugan-xaqan",
@@ -996,7 +1037,8 @@
      "defense": 1,
      "move": 2
     }
-   }
+   },
+   "unitType": "royal_gokturk_mugan_xaqan"
   },
   {
    "id": "gokturk.qutluq-ilteris",
@@ -1013,7 +1055,8 @@
     "defense": 2,
     "move": 2,
     "range": 1
-   }
+   },
+   "unitType": "royal_gokturk_qutluq_ilteris"
   },
   {
    "id": "gokturk.isbara-xaqan",
@@ -1037,7 +1080,8 @@
      "defense": 3,
      "move": 1
     }
-   }
+   },
+   "unitType": "royal_gokturk_isbara_xaqan"
   },
   {
    "id": "gokturk.tardu",
@@ -1061,7 +1105,8 @@
      "defense": 1,
      "move": 2
     }
-   }
+   },
+   "unitType": "royal_gokturk_tardu"
   },
   {
    "id": "gokturk.qara-curin",
@@ -1085,7 +1130,8 @@
      "defense": 3,
      "move": 1
     }
-   }
+   },
+   "unitType": "royal_gokturk_qara_curin"
   },
   {
    "id": "seljuk.alp-arslan",
@@ -1109,7 +1155,8 @@
      "defense": 2,
      "move": 2
     }
-   }
+   },
+   "unitType": "royal_seljuk_alp_arslan"
   },
   {
    "id": "seljuk.meliksah",
@@ -1133,7 +1180,8 @@
      "defense": 3,
      "move": 2
     }
-   }
+   },
+   "unitType": "royal_seljuk_meliksah"
   },
   {
    "id": "seljuk.togrul-bey",
@@ -1157,7 +1205,8 @@
      "defense": 2,
      "move": 3
     }
-   }
+   },
+   "unitType": "royal_seljuk_togrul_bey"
   },
   {
    "id": "seljuk.i-elaeddin-keyqubad",
@@ -1174,7 +1223,8 @@
     "defense": 2,
     "move": 2,
     "range": 1
-   }
+   },
+   "unitType": "royal_seljuk_i_elaeddin_keyqubad"
   },
   {
    "id": "seljuk.i-qilinc-arslan",
@@ -1198,7 +1248,8 @@
      "defense": 1,
      "move": 2
     }
-   }
+   },
+   "unitType": "royal_seljuk_i_qilinc_arslan"
   },
   {
    "id": "seljuk.i-rukneddin",
@@ -1222,7 +1273,8 @@
      "defense": 3,
      "move": 1
     }
-   }
+   },
+   "unitType": "royal_seljuk_i_rukneddin"
   },
   {
    "id": "seljuk.ii-qilinc-arslan",
@@ -1246,7 +1298,8 @@
      "defense": 1,
      "move": 1
     }
-   }
+   },
+   "unitType": "royal_seljuk_ii_qilinc_arslan"
   },
   {
    "id": "seljuk.i-mehemmed-teper",
@@ -1263,7 +1316,8 @@
     "defense": 2,
     "move": 2,
     "range": 1
-   }
+   },
+   "unitType": "royal_seljuk_i_mehemmed_teper"
   },
   {
    "id": "timurid.emir-teymur",
@@ -1287,7 +1341,8 @@
      "defense": 2,
      "move": 1
     }
-   }
+   },
+   "unitType": "royal_timurid_emir_teymur"
   },
   {
    "id": "timurid.ulug-bey",
@@ -1304,7 +1359,8 @@
     "defense": 3,
     "move": 1,
     "range": 3
-   }
+   },
+   "unitType": "royal_timurid_ulug_bey"
   },
   {
    "id": "timurid.sahrux",
@@ -1328,7 +1384,8 @@
      "defense": 3,
      "move": 2
     }
-   }
+   },
+   "unitType": "royal_timurid_sahrux"
   },
   {
    "id": "timurid.xelil-sultan",
@@ -1352,7 +1409,8 @@
      "defense": 0,
      "move": 2
     }
-   }
+   },
+   "unitType": "royal_timurid_xelil_sultan"
   },
   {
    "id": "timurid.ebu-seid",
@@ -1376,7 +1434,8 @@
      "defense": 1,
      "move": 2
     }
-   }
+   },
+   "unitType": "royal_timurid_ebu_seid"
   },
   {
    "id": "timurid.huseyn-bayqara",
@@ -1400,7 +1459,8 @@
      "defense": 3,
      "move": 1
     }
-   }
+   },
+   "unitType": "royal_timurid_huseyn_bayqara"
   },
   {
    "id": "timurid.miransah",
@@ -1424,7 +1484,8 @@
      "defense": 1,
      "move": 3
     }
-   }
+   },
+   "unitType": "royal_timurid_miransah"
   },
   {
    "id": "goldenHorde.batu-xan",
@@ -1441,7 +1502,8 @@
     "defense": 2,
     "move": 2,
     "range": 1
-   }
+   },
+   "unitType": "royal_goldenhorde_batu_xan"
   },
   {
    "id": "goldenHorde.toxtamis",
@@ -1465,7 +1527,8 @@
      "defense": 1,
      "move": 3
     }
-   }
+   },
+   "unitType": "royal_goldenhorde_toxtamis"
   },
   {
    "id": "goldenHorde.ozbek-xan",
@@ -1482,7 +1545,8 @@
     "defense": 3,
     "move": 1,
     "range": 1
-   }
+   },
+   "unitType": "royal_goldenhorde_ozbek_xan"
   },
   {
    "id": "goldenHorde.berke",
@@ -1506,7 +1570,8 @@
      "defense": 1,
      "move": 2
     }
-   }
+   },
+   "unitType": "royal_goldenhorde_berke"
   },
   {
    "id": "goldenHorde.canibey",
@@ -1530,7 +1595,8 @@
      "defense": 2,
      "move": 2
     }
-   }
+   },
+   "unitType": "royal_goldenhorde_canibey"
   },
   {
    "id": "goldenHorde.berdibey",
@@ -1554,7 +1620,8 @@
      "defense": 3,
      "move": 1
     }
-   }
+   },
+   "unitType": "royal_goldenhorde_berdibey"
   },
   {
    "id": "goldenHorde.mamay",
@@ -1578,7 +1645,8 @@
      "defense": 1,
      "move": 1
     }
-   }
+   },
+   "unitType": "royal_goldenhorde_mamay"
   },
   {
    "id": "goldenHorde.edige",
@@ -1602,7 +1670,8 @@
      "defense": 1,
      "move": 3
     }
-   }
+   },
+   "unitType": "royal_goldenhorde_edige"
   },
   {
    "id": "bulgar.krum",
@@ -1626,7 +1695,8 @@
      "defense": 3,
      "move": 2
     }
-   }
+   },
+   "unitType": "royal_bulgar_krum"
   },
   {
    "id": "bulgar.asparux",
@@ -1650,7 +1720,8 @@
      "defense": 1,
      "move": 2
     }
-   }
+   },
+   "unitType": "royal_bulgar_asparux"
   },
   {
    "id": "bulgar.i-simeon",
@@ -1674,7 +1745,8 @@
      "defense": 2,
      "move": 1
     }
-   }
+   },
+   "unitType": "royal_bulgar_i_simeon"
   },
   {
    "id": "bulgar.tervel",
@@ -1698,7 +1770,8 @@
      "defense": 2,
      "move": 1
     }
-   }
+   },
+   "unitType": "royal_bulgar_tervel"
   },
   {
    "id": "bulgar.omurtag",
@@ -1722,7 +1795,8 @@
      "defense": 3,
      "move": 1
     }
-   }
+   },
+   "unitType": "royal_bulgar_omurtag"
   },
   {
    "id": "bulgar.i-boris",
@@ -1746,7 +1820,8 @@
      "defense": 2,
      "move": 1
     }
-   }
+   },
+   "unitType": "royal_bulgar_i_boris"
   },
   {
    "id": "bulgar.malamir",
@@ -1770,7 +1845,8 @@
      "defense": 1,
      "move": 2
     }
-   }
+   },
+   "unitType": "royal_bulgar_malamir"
   },
   {
    "id": "avar.bayan-i",
@@ -1794,7 +1870,8 @@
      "defense": 3,
      "move": 2
     }
-   }
+   },
+   "unitType": "royal_avar_bayan_i"
   },
   {
    "id": "avar.xaqan-avraam",
@@ -1818,7 +1895,8 @@
      "defense": 1,
      "move": 2
     }
-   }
+   },
+   "unitType": "royal_avar_xaqan_avraam"
   },
   {
    "id": "avar.bayan-ii",
@@ -1842,7 +1920,8 @@
      "defense": 2,
      "move": 1
     }
-   }
+   },
+   "unitType": "royal_avar_bayan_ii"
   },
   {
    "id": "avar.yuqrus",
@@ -1866,7 +1945,8 @@
      "defense": 1,
      "move": 2
     }
-   }
+   },
+   "unitType": "royal_avar_yuqrus"
   },
   {
    "id": "persia.ii-kir",
@@ -1890,7 +1970,8 @@
      "defense": 2,
      "move": 1
     }
-   }
+   },
+   "unitType": "royal_persia_ii_kir"
   },
   {
    "id": "persia.i-dara",
@@ -1907,7 +1988,8 @@
     "defense": 2,
     "move": 2,
     "range": 1
-   }
+   },
+   "unitType": "royal_persia_i_dara"
   },
   {
    "id": "persia.kserks",
@@ -1931,7 +2013,8 @@
      "defense": 1,
      "move": 2
     }
-   }
+   },
+   "unitType": "royal_persia_kserks"
   },
   {
    "id": "persia.i-kambiz",
@@ -1955,7 +2038,8 @@
      "defense": 2,
      "move": 1
     }
-   }
+   },
+   "unitType": "royal_persia_i_kambiz"
   },
   {
    "id": "persia.artakserks-i",
@@ -1979,7 +2063,8 @@
      "defense": 1,
      "move": 1
     }
-   }
+   },
+   "unitType": "royal_persia_artakserks_i"
   },
   {
    "id": "persia.artakserks-ii",
@@ -2003,7 +2088,8 @@
      "defense": 3,
      "move": 1
     }
-   }
+   },
+   "unitType": "royal_persia_artakserks_ii"
   },
   {
    "id": "persia.iii-dara",
@@ -2027,7 +2113,8 @@
      "defense": 2,
      "move": 2
     }
-   }
+   },
+   "unitType": "royal_persia_iii_dara"
   },
   {
    "id": "macedon.boyuk-isgender",
@@ -2044,7 +2131,8 @@
     "defense": 2,
     "move": 2,
     "range": 1
-   }
+   },
+   "unitType": "royal_macedon_boyuk_isgender"
   },
   {
    "id": "macedon.ii-filipp",
@@ -2068,7 +2156,8 @@
      "defense": 3,
      "move": 1
     }
-   }
+   },
+   "unitType": "royal_macedon_ii_filipp"
   },
   {
    "id": "macedon.ii-antiqon-qonat",
@@ -2085,7 +2174,8 @@
     "defense": 3,
     "move": 1,
     "range": 1
-   }
+   },
+   "unitType": "royal_macedon_ii_antiqon_qonat"
   },
   {
    "id": "macedon.perdikka",
@@ -2109,7 +2199,8 @@
      "defense": 1,
      "move": 2
     }
-   }
+   },
+   "unitType": "royal_macedon_perdikka"
   },
   {
    "id": "macedon.kassandr",
@@ -2133,7 +2224,8 @@
      "defense": 3,
      "move": 1
     }
-   }
+   },
+   "unitType": "royal_macedon_kassandr"
   },
   {
    "id": "macedon.v-filipp",
@@ -2157,7 +2249,8 @@
      "defense": 1,
      "move": 1
     }
-   }
+   },
+   "unitType": "royal_macedon_v_filipp"
   },
   {
    "id": "macedon.persey",
@@ -2181,7 +2274,8 @@
      "defense": 3,
      "move": 1
     }
-   }
+   },
+   "unitType": "royal_macedon_persey"
   },
   {
    "id": "rome.sezar",
@@ -2198,7 +2292,8 @@
     "defense": 3,
     "move": 1,
     "range": 1
-   }
+   },
+   "unitType": "royal_rome_sezar"
   },
   {
    "id": "rome.avqust",
@@ -2215,7 +2310,8 @@
     "defense": 3,
     "move": 1,
     "range": 1
-   }
+   },
+   "unitType": "royal_rome_avqust"
   },
   {
    "id": "rome.i-konstantin",
@@ -2232,7 +2328,8 @@
     "defense": 2,
     "move": 2,
     "range": 1
-   }
+   },
+   "unitType": "royal_rome_i_konstantin"
   },
   {
    "id": "rome.trayan",
@@ -2256,7 +2353,8 @@
      "defense": 0,
      "move": 1
     }
-   }
+   },
+   "unitType": "royal_rome_trayan"
   },
   {
    "id": "rome.hadrian",
@@ -2280,7 +2378,8 @@
      "defense": 3,
      "move": 1
     }
-   }
+   },
+   "unitType": "royal_rome_hadrian"
   },
   {
    "id": "rome.tiberi",
@@ -2304,7 +2403,8 @@
      "defense": 3,
      "move": 1
     }
-   }
+   },
+   "unitType": "royal_rome_tiberi"
   },
   {
    "id": "rome.klavdi",
@@ -2328,7 +2428,8 @@
      "defense": 1,
      "move": 1
     }
-   }
+   },
+   "unitType": "royal_rome_klavdi"
   },
   {
    "id": "rome.vespasian",
@@ -2352,7 +2453,8 @@
      "defense": 1,
      "move": 1
     }
-   }
+   },
+   "unitType": "royal_rome_vespasian"
   },
   {
    "id": "rome.mark-avreli",
@@ -2376,7 +2478,8 @@
      "defense": 3,
      "move": 1
     }
-   }
+   },
+   "unitType": "royal_rome_mark_avreli"
   },
   {
    "id": "rome.diokletian",
@@ -2400,7 +2503,8 @@
      "defense": 3,
      "move": 1
     }
-   }
+   },
+   "unitType": "royal_rome_diokletian"
   },
   {
    "id": "mughal.babur",
@@ -2417,7 +2521,8 @@
     "defense": 1,
     "move": 1,
     "range": 3
-   }
+   },
+   "unitType": "royal_mughal_babur"
   },
   {
    "id": "mughal.ekber",
@@ -2441,7 +2546,8 @@
      "defense": 2,
      "move": 1
     }
-   }
+   },
+   "unitType": "royal_mughal_ekber"
   },
   {
    "id": "mughal.ovrengzib",
@@ -2465,7 +2571,8 @@
      "defense": 2,
      "move": 1
     }
-   }
+   },
+   "unitType": "royal_mughal_ovrengzib"
   },
   {
    "id": "mughal.cehangir",
@@ -2489,7 +2596,8 @@
      "defense": 3,
      "move": 2
     }
-   }
+   },
+   "unitType": "royal_mughal_cehangir"
   },
   {
    "id": "mughal.humayun",
@@ -2513,7 +2621,8 @@
      "defense": 3,
      "move": 1
     }
-   }
+   },
+   "unitType": "royal_mughal_humayun"
   },
   {
    "id": "mughal.sah-cahan",
@@ -2537,7 +2646,8 @@
      "defense": 3,
      "move": 1
     }
-   }
+   },
+   "unitType": "royal_mughal_sah_cahan"
   },
   {
    "id": "mughal.behadur-sah",
@@ -2561,7 +2671,8 @@
      "defense": 2,
      "move": 2
     }
-   }
+   },
+   "unitType": "royal_mughal_behadur_sah"
   },
   {
    "id": "maratha.sivaji",
@@ -2585,7 +2696,8 @@
      "defense": 2,
      "move": 2
     }
-   }
+   },
+   "unitType": "royal_maratha_sivaji"
   },
   {
    "id": "maratha.i-baji-rao",
@@ -2609,7 +2721,8 @@
      "defense": 2,
      "move": 3
     }
-   }
+   },
+   "unitType": "royal_maratha_i_baji_rao"
   },
   {
    "id": "maratha.sambhaji",
@@ -2633,7 +2746,8 @@
      "defense": 1,
      "move": 3
     }
-   }
+   },
+   "unitType": "royal_maratha_sambhaji"
   },
   {
    "id": "maratha.madhavrao-i",
@@ -2657,7 +2771,8 @@
      "defense": 0,
      "move": 1
     }
-   }
+   },
+   "unitType": "royal_maratha_madhavrao_i"
   },
   {
    "id": "maratha.rajaram",
@@ -2681,7 +2796,8 @@
      "defense": 3,
      "move": 1
     }
-   }
+   },
+   "unitType": "royal_maratha_rajaram"
   },
   {
    "id": "maratha.i-sahu",
@@ -2705,7 +2821,8 @@
      "defense": 2,
      "move": 1
     }
-   }
+   },
+   "unitType": "royal_maratha_i_sahu"
   },
   {
    "id": "maratha.balaji-visvanath",
@@ -2729,7 +2846,8 @@
      "defense": 1,
      "move": 1
     }
-   }
+   },
+   "unitType": "royal_maratha_balaji_visvanath"
   },
   {
    "id": "france.napoleon",
@@ -2753,7 +2871,8 @@
      "defense": 1,
      "move": 2
     }
-   }
+   },
+   "unitType": "royal_france_napoleon"
   },
   {
    "id": "france.sarlman",
@@ -2777,7 +2896,8 @@
      "defense": 3,
      "move": 2
     }
-   }
+   },
+   "unitType": "royal_france_sarlman"
   },
   {
    "id": "france.xiv-ludovik",
@@ -2801,7 +2921,8 @@
      "defense": 2,
      "move": 1
     }
-   }
+   },
+   "unitType": "royal_france_xiv_ludovik"
   },
   {
    "id": "france.iv-filipp",
@@ -2818,7 +2939,8 @@
     "defense": 2,
     "move": 2,
     "range": 1
-   }
+   },
+   "unitType": "royal_france_iv_filipp"
   },
   {
    "id": "france.i-fransisk",
@@ -2835,7 +2957,8 @@
     "defense": 2,
     "move": 2,
     "range": 1
-   }
+   },
+   "unitType": "royal_france_i_fransisk"
   },
   {
    "id": "france.iv-henri",
@@ -2859,7 +2982,8 @@
      "defense": 1,
      "move": 1
     }
-   }
+   },
+   "unitType": "royal_france_iv_henri"
   },
   {
    "id": "france.iii-napoleon",
@@ -2883,7 +3007,8 @@
      "defense": 2,
      "move": 1
     }
-   }
+   },
+   "unitType": "royal_france_iii_napoleon"
   },
   {
    "id": "prussia.boyuk-fridrix",
@@ -2900,7 +3025,8 @@
     "defense": 3,
     "move": 1,
     "range": 1
-   }
+   },
+   "unitType": "royal_prussia_boyuk_fridrix"
   },
   {
    "id": "prussia.fridrix-vilhelm-i",
@@ -2924,7 +3050,8 @@
      "defense": 1,
      "move": 3
     }
-   }
+   },
+   "unitType": "royal_prussia_fridrix_vilhelm_i"
   },
   {
    "id": "prussia.i-vilhelm",
@@ -2941,7 +3068,8 @@
     "defense": 2,
     "move": 2,
     "range": 1
-   }
+   },
+   "unitType": "royal_prussia_i_vilhelm"
   },
   {
    "id": "prussia.boyuk-kurfurst-fridrix-vilhelm",
@@ -2965,7 +3093,8 @@
      "defense": 1,
      "move": 1
     }
-   }
+   },
+   "unitType": "royal_prussia_boyuk_kurfurst_fridrix_vilhelm"
   },
   {
    "id": "prussia.i-fridrix",
@@ -2989,7 +3118,8 @@
      "defense": 3,
      "move": 1
     }
-   }
+   },
+   "unitType": "royal_prussia_i_fridrix"
   },
   {
    "id": "prussia.ii-fridrix-vilhelm",
@@ -3013,7 +3143,8 @@
      "defense": 1,
      "move": 2
     }
-   }
+   },
+   "unitType": "royal_prussia_ii_fridrix_vilhelm"
   },
   {
    "id": "russia.i-pyotr",
@@ -3037,7 +3168,8 @@
      "defense": 2,
      "move": 1
     }
-   }
+   },
+   "unitType": "royal_russia_i_pyotr"
   },
   {
    "id": "russia.ii-yekaterina",
@@ -3054,7 +3186,8 @@
     "defense": 1,
     "move": 3,
     "range": 1
-   }
+   },
+   "unitType": "royal_russia_ii_yekaterina"
   },
   {
    "id": "russia.iv-ivan",
@@ -3078,7 +3211,8 @@
      "defense": 2,
      "move": 1
     }
-   }
+   },
+   "unitType": "royal_russia_iv_ivan"
   },
   {
    "id": "russia.iii-ivan",
@@ -3102,7 +3236,8 @@
      "defense": 3,
      "move": 1
     }
-   }
+   },
+   "unitType": "royal_russia_iii_ivan"
   },
   {
    "id": "russia.aleksey-mixaylovic",
@@ -3126,7 +3261,8 @@
      "defense": 2,
      "move": 2
     }
-   }
+   },
+   "unitType": "royal_russia_aleksey_mixaylovic"
   },
   {
    "id": "russia.i-aleksandr",
@@ -3150,7 +3286,8 @@
      "defense": 2,
      "move": 1
     }
-   }
+   },
+   "unitType": "royal_russia_i_aleksandr"
   },
   {
    "id": "russia.ii-aleksandr",
@@ -3174,7 +3311,8 @@
      "defense": 1,
      "move": 1
     }
-   }
+   },
+   "unitType": "royal_russia_ii_aleksandr"
   },
   {
    "id": "china.qin-si-huanq",
@@ -3191,7 +3329,8 @@
     "defense": 3,
     "move": 1,
     "range": 1
-   }
+   },
+   "unitType": "royal_china_qin_si_huanq"
   },
   {
    "id": "china.han-vudi",
@@ -3208,7 +3347,8 @@
     "defense": 2,
     "move": 1,
     "range": 2
-   }
+   },
+   "unitType": "royal_china_han_vudi"
   },
   {
    "id": "china.kansi",
@@ -3232,7 +3372,8 @@
      "defense": 0,
      "move": 1
     }
-   }
+   },
+   "unitType": "royal_china_kansi"
   },
   {
    "id": "china.tayzong-tan",
@@ -3249,7 +3390,8 @@
     "defense": 2,
     "move": 2,
     "range": 1
-   }
+   },
+   "unitType": "royal_china_tayzong_tan"
   },
   {
    "id": "china.honvu-min",
@@ -3266,7 +3408,8 @@
     "defense": 2,
     "move": 1,
     "range": 1
-   }
+   },
+   "unitType": "royal_china_honvu_min"
   },
   {
    "id": "china.yonqle",
@@ -3283,7 +3426,8 @@
     "defense": 2,
     "move": 2,
     "range": 1
-   }
+   },
+   "unitType": "royal_china_yonqle"
   },
   {
    "id": "china.ven-di",
@@ -3307,7 +3451,8 @@
      "defense": 3,
      "move": 1
     }
-   }
+   },
+   "unitType": "royal_china_ven_di"
   },
   {
    "id": "japan.oda-nobunaqa",
@@ -3331,7 +3476,8 @@
      "defense": 1,
      "move": 1
     }
-   }
+   },
+   "unitType": "royal_japan_oda_nobunaqa"
   },
   {
    "id": "japan.toyotomi-hideyosi",
@@ -3348,7 +3494,8 @@
     "defense": 2,
     "move": 1,
     "range": 1
-   }
+   },
+   "unitType": "royal_japan_toyotomi_hideyosi"
   },
   {
    "id": "japan.tokuqava-ieyasu",
@@ -3372,7 +3519,8 @@
      "defense": 2,
      "move": 1
     }
-   }
+   },
+   "unitType": "royal_japan_tokuqava_ieyasu"
   },
   {
    "id": "japan.minamoto-yoritomo",
@@ -3396,7 +3544,8 @@
      "defense": 1,
      "move": 2
     }
-   }
+   },
+   "unitType": "royal_japan_minamoto_yoritomo"
   },
   {
    "id": "japan.asikaga-takauci",
@@ -3420,7 +3569,8 @@
      "defense": 3,
      "move": 1
     }
-   }
+   },
+   "unitType": "royal_japan_asikaga_takauci"
   },
   {
    "id": "japan.meyci",
@@ -3444,7 +3594,8 @@
      "defense": 2,
      "move": 1
     }
-   }
+   },
+   "unitType": "royal_japan_meyci"
   },
   {
    "id": "mongols.cingiz-xan",
@@ -3468,7 +3619,8 @@
      "defense": 2,
      "move": 3
     }
-   }
+   },
+   "unitType": "royal_mongols_cingiz_xan"
   },
   {
    "id": "mongols.ogedey",
@@ -3492,7 +3644,8 @@
      "defense": 3,
      "move": 2
     }
-   }
+   },
+   "unitType": "royal_mongols_ogedey"
   },
   {
    "id": "mongols.xubilay",
@@ -3509,7 +3662,8 @@
     "defense": 3,
     "move": 1,
     "range": 1
-   }
+   },
+   "unitType": "royal_mongols_xubilay"
   },
   {
    "id": "mongols.guyuk",
@@ -3533,7 +3687,8 @@
      "defense": 1,
      "move": 2
     }
-   }
+   },
+   "unitType": "royal_mongols_guyuk"
   },
   {
    "id": "mongols.mongke",
@@ -3557,7 +3712,8 @@
      "defense": 0,
      "move": 1
     }
-   }
+   },
+   "unitType": "royal_mongols_mongke"
   },
   {
    "id": "mongols.ariq-boke",
@@ -3581,7 +3737,8 @@
      "defense": 1,
      "move": 3
     }
-   }
+   },
+   "unitType": "royal_mongols_ariq_boke"
   },
   {
    "id": "spain.v-karl",
@@ -3605,7 +3762,8 @@
      "defense": 4,
      "move": 1
     }
-   }
+   },
+   "unitType": "royal_spain_v_karl"
   },
   {
    "id": "spain.izabella-i",
@@ -3622,7 +3780,8 @@
     "defense": 2,
     "move": 2,
     "range": 1
-   }
+   },
+   "unitType": "royal_spain_izabella_i"
   },
   {
    "id": "spain.ii-filipp",
@@ -3646,7 +3805,8 @@
      "defense": 2,
      "move": 1
     }
-   }
+   },
+   "unitType": "royal_spain_ii_filipp"
   },
   {
    "id": "spain.ferdinand-araqonlu",
@@ -3670,7 +3830,8 @@
      "defense": 1,
      "move": 2
     }
-   }
+   },
+   "unitType": "royal_spain_ferdinand_araqonlu"
   },
   {
    "id": "spain.iii-filipp",
@@ -3687,7 +3848,8 @@
     "defense": 2,
     "move": 2,
     "range": 1
-   }
+   },
+   "unitType": "royal_spain_iii_filipp"
   },
   {
    "id": "spain.iii-karl",
@@ -3711,7 +3873,8 @@
      "defense": 2,
      "move": 1
     }
-   }
+   },
+   "unitType": "royal_spain_iii_karl"
   },
   {
    "id": "england.viktoriya",
@@ -3728,7 +3891,8 @@
     "defense": 2,
     "move": 1,
     "range": 1
-   }
+   },
+   "unitType": "royal_england_viktoriya"
   },
   {
    "id": "england.boyuk-alfred",
@@ -3752,7 +3916,8 @@
      "defense": 3,
      "move": 1
     }
-   }
+   },
+   "unitType": "royal_england_boyuk_alfred"
   },
   {
    "id": "england.i-elizabet",
@@ -3776,7 +3941,8 @@
      "defense": 1,
      "move": 1
     }
-   }
+   },
+   "unitType": "royal_england_i_elizabet"
   },
   {
    "id": "england.i-edvard",
@@ -3793,7 +3959,8 @@
     "defense": 2,
     "move": 1,
     "range": 1
-   }
+   },
+   "unitType": "royal_england_i_edvard"
   },
   {
    "id": "england.iii-edvard",
@@ -3817,7 +3984,8 @@
      "defense": 1,
      "move": 1
     }
-   }
+   },
+   "unitType": "royal_england_iii_edvard"
   },
   {
    "id": "england.v-henri",
@@ -3841,7 +4009,8 @@
      "defense": 3,
      "move": 1
     }
-   }
+   },
+   "unitType": "royal_england_v_henri"
   },
   {
    "id": "england.viii-henri",
@@ -3865,7 +4034,8 @@
      "defense": 2,
      "move": 1
     }
-   }
+   },
+   "unitType": "royal_england_viii_henri"
   },
   {
    "id": "akkoyunlu.uzun-hesen",
@@ -3889,7 +4059,8 @@
      "defense": 3,
      "move": 2
     }
-   }
+   },
+   "unitType": "royal_akkoyunlu_uzun_hesen"
   },
   {
    "id": "akkoyunlu.sultan-yaqub",
@@ -3913,7 +4084,8 @@
      "defense": 2,
      "move": 1
     }
-   }
+   },
+   "unitType": "royal_akkoyunlu_sultan_yaqub"
   },
   {
    "id": "akkoyunlu.qara-yuluq-osman",
@@ -3937,7 +4109,8 @@
      "defense": 1,
      "move": 2
     }
-   }
+   },
+   "unitType": "royal_akkoyunlu_qara_yuluq_osman"
   },
   {
    "id": "akkoyunlu.qara-osman-oglu-eli-bey",
@@ -3961,7 +4134,8 @@
      "defense": 3,
      "move": 1
     }
-   }
+   },
+   "unitType": "royal_akkoyunlu_qara_osman_oglu_eli_bey"
   },
   {
    "id": "akkoyunlu.elvend-mirze",
@@ -3985,7 +4159,8 @@
      "defense": 1,
      "move": 1
     }
-   }
+   },
+   "unitType": "royal_akkoyunlu_elvend_mirze"
   },
   {
    "id": "akkoyunlu.murad-bey",
@@ -4009,7 +4184,8 @@
      "defense": 1,
      "move": 2
     }
-   }
+   },
+   "unitType": "royal_akkoyunlu_murad_bey"
   },
   {
    "id": "karakoyunlu.cahan-sah",
@@ -4026,7 +4202,8 @@
     "defense": 2,
     "move": 2,
     "range": 1
-   }
+   },
+   "unitType": "royal_karakoyunlu_cahan_sah"
   },
   {
    "id": "karakoyunlu.qara-yusif",
@@ -4050,7 +4227,8 @@
      "defense": 1,
      "move": 3
     }
-   }
+   },
+   "unitType": "royal_karakoyunlu_qara_yusif"
   },
   {
    "id": "karakoyunlu.isgender-bey",
@@ -4074,7 +4252,8 @@
      "defense": 2,
      "move": 1
     }
-   }
+   },
+   "unitType": "royal_karakoyunlu_isgender_bey"
   },
   {
    "id": "karakoyunlu.bayram-xoca",
@@ -4098,7 +4277,8 @@
      "defense": 3,
      "move": 1
     }
-   }
+   },
+   "unitType": "royal_karakoyunlu_bayram_xoca"
   },
   {
    "id": "karakoyunlu.pirbudaq",
@@ -4122,7 +4302,8 @@
      "defense": 1,
      "move": 2
     }
-   }
+   },
+   "unitType": "royal_karakoyunlu_pirbudaq"
   },
   {
    "id": "karakoyunlu.heseneli",
@@ -4146,7 +4327,8 @@
      "defense": 1,
      "move": 2
     }
-   }
+   },
+   "unitType": "royal_karakoyunlu_heseneli"
   },
   {
    "id": "afshar.nadir-sah",
@@ -4163,7 +4345,8 @@
     "defense": 0,
     "move": 2,
     "range": 3
-   }
+   },
+   "unitType": "royal_afshar_nadir_sah"
   },
   {
    "id": "afshar.adil-sah",
@@ -4187,7 +4370,8 @@
      "defense": 2,
      "move": 1
     }
-   }
+   },
+   "unitType": "royal_afshar_adil_sah"
   },
   {
    "id": "afshar.sahrux-sah",
@@ -4211,7 +4395,8 @@
      "defense": 3,
      "move": 2
     }
-   }
+   },
+   "unitType": "royal_afshar_sahrux_sah"
   },
   {
    "id": "afshar.ibrahim-sah-efsar",
@@ -4235,7 +4420,8 @@
      "defense": 3,
      "move": 1
     }
-   }
+   },
+   "unitType": "royal_afshar_ibrahim_sah_efsar"
   },
   {
    "id": "ghaznavid.qezneli-mahmud",
@@ -4259,7 +4445,8 @@
      "defense": 2,
      "move": 1
     }
-   }
+   },
+   "unitType": "royal_ghaznavid_qezneli_mahmud"
   },
   {
    "id": "ghaznavid.i-mesud",
@@ -4283,7 +4470,8 @@
      "defense": 3,
      "move": 2
     }
-   }
+   },
+   "unitType": "royal_ghaznavid_i_mesud"
   },
   {
    "id": "ghaznavid.sebuktekin",
@@ -4307,7 +4495,8 @@
      "defense": 2,
      "move": 1
     }
-   }
+   },
+   "unitType": "royal_ghaznavid_sebuktekin"
   },
   {
    "id": "ghaznavid.mesud-i",
@@ -4331,7 +4520,8 @@
      "defense": 1,
      "move": 2
     }
-   }
+   },
+   "unitType": "royal_ghaznavid_mesud_i"
   },
   {
    "id": "ghaznavid.medud",
@@ -4355,7 +4545,8 @@
      "defense": 3,
      "move": 1
     }
-   }
+   },
+   "unitType": "royal_ghaznavid_medud"
   },
   {
    "id": "ghaznavid.ibrahimi-qeznevi",
@@ -4379,7 +4570,8 @@
      "defense": 1,
      "move": 1
     }
-   }
+   },
+   "unitType": "royal_ghaznavid_ibrahimi_qeznevi"
   },
   {
    "id": "ghaznavid.behram-sah",
@@ -4403,7 +4595,8 @@
      "defense": 3,
      "move": 1
     }
-   }
+   },
+   "unitType": "royal_ghaznavid_behram_sah"
   },
   {
    "id": "khazar.yosef-xaqan",
@@ -4427,7 +4620,8 @@
      "defense": 1,
      "move": 3
     }
-   }
+   },
+   "unitType": "royal_khazar_yosef_xaqan"
   },
   {
    "id": "khazar.xaqan-bulan",
@@ -4444,7 +4638,8 @@
     "defense": 3,
     "move": 1,
     "range": 1
-   }
+   },
+   "unitType": "royal_khazar_xaqan_bulan"
   },
   {
    "id": "khazar.busir-xaqan",
@@ -4468,7 +4663,8 @@
      "defense": 1,
      "move": 2
     }
-   }
+   },
+   "unitType": "royal_khazar_busir_xaqan"
   },
   {
    "id": "khazar.barcil",
@@ -4492,7 +4688,8 @@
      "defense": 3,
      "move": 1
     }
-   }
+   },
+   "unitType": "royal_khazar_barcil"
   },
   {
    "id": "uyghur.qutluq-bilge-kul-xaqan",
@@ -4509,7 +4706,8 @@
     "defense": 2,
     "move": 2,
     "range": 1
-   }
+   },
+   "unitType": "royal_uyghur_qutluq_bilge_kul_xaqan"
   },
   {
    "id": "uyghur.moyun-cor",
@@ -4533,7 +4731,8 @@
      "defense": 1,
      "move": 1
     }
-   }
+   },
+   "unitType": "royal_uyghur_moyun_cor"
   },
   {
    "id": "uyghur.bogu-xaqan",
@@ -4550,7 +4749,8 @@
     "defense": 2,
     "move": 2,
     "range": 1
-   }
+   },
+   "unitType": "royal_uyghur_bogu_xaqan"
   },
   {
    "id": "uyghur.alp-qutluq",
@@ -4574,7 +4774,8 @@
      "defense": 1,
      "move": 2
     }
-   }
+   },
+   "unitType": "royal_uyghur_alp_qutluq"
   },
   {
    "id": "uyghur.baga-tarkan",
@@ -4598,7 +4799,8 @@
      "defense": 3,
      "move": 1
     }
-   }
+   },
+   "unitType": "royal_uyghur_baga_tarkan"
   },
   {
    "id": "uyghur.idiqut-baurchuk",
@@ -4622,7 +4824,8 @@
      "defense": 3,
      "move": 1
     }
-   }
+   },
+   "unitType": "royal_uyghur_idiqut_baurchuk"
   },
   {
    "id": "karakhanid.satuq-bugra-xan",
@@ -4646,7 +4849,8 @@
      "defense": 2,
      "move": 1
     }
-   }
+   },
+   "unitType": "royal_karakhanid_satuq_bugra_xan"
   },
   {
    "id": "karakhanid.tamgac-bugra-xan",
@@ -4670,7 +4874,8 @@
      "defense": 3,
      "move": 2
     }
-   }
+   },
+   "unitType": "royal_karakhanid_tamgac_bugra_xan"
   },
   {
    "id": "karakhanid.yusif-qedir-xan",
@@ -4694,7 +4899,8 @@
      "defense": 1,
      "move": 2
     }
-   }
+   },
+   "unitType": "royal_karakhanid_yusif_qedir_xan"
   },
   {
    "id": "karakhanid.eli-arslan-xan",
@@ -4718,7 +4924,8 @@
      "defense": 3,
      "move": 1
     }
-   }
+   },
+   "unitType": "royal_karakhanid_eli_arslan_xan"
   },
   {
    "id": "karakhanid.i-ibrahim-tamgac",
@@ -4742,7 +4949,8 @@
      "defense": 3,
      "move": 1
     }
-   }
+   },
+   "unitType": "royal_karakhanid_i_ibrahim_tamgac"
   },
   {
    "id": "karakhanid.mahmud-bugra",
@@ -4766,7 +4974,8 @@
      "defense": 2,
      "move": 2
     }
-   }
+   },
+   "unitType": "royal_karakhanid_mahmud_bugra"
   },
   {
    "id": "khwarazm.celaleddin-menguberdi",
@@ -4783,7 +4992,8 @@
     "defense": 1,
     "move": 3,
     "range": 1
-   }
+   },
+   "unitType": "royal_khwarazm_celaleddin_menguberdi"
   },
   {
    "id": "khwarazm.atsiz",
@@ -4807,7 +5017,8 @@
      "defense": 1,
      "move": 2
     }
-   }
+   },
+   "unitType": "royal_khwarazm_atsiz"
   },
   {
    "id": "khwarazm.elaeddin-tekis",
@@ -4831,7 +5042,8 @@
      "defense": 3,
      "move": 2
     }
-   }
+   },
+   "unitType": "royal_khwarazm_elaeddin_tekis"
   },
   {
    "id": "khwarazm.ilarslan",
@@ -4855,7 +5067,8 @@
      "defense": 3,
      "move": 1
     }
-   }
+   },
+   "unitType": "royal_khwarazm_ilarslan"
   },
   {
    "id": "khwarazm.sultansah",
@@ -4879,7 +5092,8 @@
      "defense": 1,
      "move": 1
     }
-   }
+   },
+   "unitType": "royal_khwarazm_sultansah"
   },
   {
    "id": "khwarazm.qutbeddin-mehemmed",
@@ -4903,7 +5117,8 @@
      "defense": 2,
      "move": 2
     }
-   }
+   },
+   "unitType": "royal_khwarazm_qutbeddin_mehemmed"
   },
   {
    "id": "mamluk.sultan-baybars",
@@ -4920,7 +5135,8 @@
     "defense": 2,
     "move": 2,
     "range": 1
-   }
+   },
+   "unitType": "royal_mamluk_sultan_baybars"
   },
   {
    "id": "mamluk.qutuz",
@@ -4944,7 +5160,8 @@
      "defense": 3,
      "move": 2
     }
-   }
+   },
+   "unitType": "royal_mamluk_qutuz"
   },
   {
    "id": "mamluk.qalavun",
@@ -4968,7 +5185,8 @@
      "defense": 0,
      "move": 1
     }
-   }
+   },
+   "unitType": "royal_mamluk_qalavun"
   },
   {
    "id": "mamluk.aybek",
@@ -4992,7 +5210,8 @@
      "defense": 3,
      "move": 1
     }
-   }
+   },
+   "unitType": "royal_mamluk_aybek"
   },
   {
    "id": "mamluk.nesr-mehemmed",
@@ -5016,7 +5235,8 @@
      "defense": 3,
      "move": 1
     }
-   }
+   },
+   "unitType": "royal_mamluk_nesr_mehemmed"
   },
   {
    "id": "mamluk.barsbay",
@@ -5040,7 +5260,8 @@
      "defense": 2,
      "move": 2
     }
-   }
+   },
+   "unitType": "royal_mamluk_barsbay"
   },
   {
    "id": "hephthalite.mihirakula",
@@ -5064,7 +5285,8 @@
      "defense": 2,
      "move": 1
     }
-   }
+   },
+   "unitType": "royal_hephthalite_mihirakula"
   },
   {
    "id": "hephthalite.toramana",
@@ -5088,7 +5310,8 @@
      "defense": 1,
      "move": 2
     }
-   }
+   },
+   "unitType": "royal_hephthalite_toramana"
   },
   {
    "id": "hephthalite.axsunvar",
@@ -5105,7 +5328,8 @@
     "defense": 2,
     "move": 2,
     "range": 1
-   }
+   },
+   "unitType": "royal_hephthalite_axsunvar"
   },
   {
    "id": "hephthalite.khingila",
@@ -5129,7 +5353,8 @@
      "defense": 1,
      "move": 1
     }
-   }
+   },
+   "unitType": "royal_hephthalite_khingila"
   },
   {
    "id": "hephthalite.lakhana",
@@ -5153,7 +5378,8 @@
      "defense": 2,
      "move": 2
     }
-   }
+   },
+   "unitType": "royal_hephthalite_lakhana"
   },
   {
    "id": "eldiguzid.qizil-arslan",
@@ -5177,7 +5403,8 @@
      "defense": 3,
      "move": 2
     }
-   }
+   },
+   "unitType": "royal_eldiguzid_qizil_arslan"
   },
   {
    "id": "eldiguzid.semseddin-eldeniz",
@@ -5201,7 +5428,8 @@
      "defense": 3,
      "move": 1
     }
-   }
+   },
+   "unitType": "royal_eldiguzid_semseddin_eldeniz"
   },
   {
    "id": "eldiguzid.mehemmed-cahan-pehlevan",
@@ -5225,7 +5453,8 @@
      "defense": 1,
      "move": 2
     }
-   }
+   },
+   "unitType": "royal_eldiguzid_mehemmed_cahan_pehlevan"
   },
   {
    "id": "eldiguzid.nusreteddin-ebu-bekr",
@@ -5249,7 +5478,8 @@
      "defense": 3,
      "move": 1
     }
-   }
+   },
+   "unitType": "royal_eldiguzid_nusreteddin_ebu_bekr"
   },
   {
    "id": "eldiguzid.muzaffereddin-ozbek",
@@ -5273,7 +5503,8 @@
      "defense": 3,
      "move": 1
     }
-   }
+   },
+   "unitType": "royal_eldiguzid_muzaffereddin_ozbek"
   },
   {
    "id": "egypt.ii-ramses",
@@ -5290,7 +5521,8 @@
     "defense": 2,
     "move": 2,
     "range": 1
-   }
+   },
+   "unitType": "royal_egypt_ii_ramses"
   },
   {
    "id": "egypt.iii-tutmos",
@@ -5314,7 +5546,8 @@
      "defense": 2,
      "move": 1
     }
-   }
+   },
+   "unitType": "royal_egypt_iii_tutmos"
   },
   {
    "id": "egypt.xatsepsut",
@@ -5338,7 +5571,8 @@
      "defense": 2,
      "move": 2
     }
-   }
+   },
+   "unitType": "royal_egypt_xatsepsut"
   },
   {
    "id": "egypt.xufu",
@@ -5362,7 +5596,8 @@
      "defense": 1,
      "move": 1
     }
-   }
+   },
+   "unitType": "royal_egypt_xufu"
   },
   {
    "id": "egypt.menkaure",
@@ -5386,7 +5621,8 @@
      "defense": 3,
      "move": 1
     }
-   }
+   },
+   "unitType": "royal_egypt_menkaure"
   },
   {
    "id": "egypt.coser",
@@ -5410,7 +5646,8 @@
      "defense": 2,
      "move": 1
     }
-   }
+   },
+   "unitType": "royal_egypt_coser"
   },
   {
    "id": "egypt.tutanxamon",
@@ -5434,7 +5671,8 @@
      "defense": 3,
      "move": 1
     }
-   }
+   },
+   "unitType": "royal_egypt_tutanxamon"
   },
   {
    "id": "egypt.akhenaton",
@@ -5458,7 +5696,8 @@
      "defense": 1,
      "move": 1
     }
-   }
+   },
+   "unitType": "royal_egypt_akhenaton"
   },
   {
    "id": "poland.iii-yan-sobieski",
@@ -5482,7 +5721,8 @@
      "defense": 3,
      "move": 2
     }
-   }
+   },
+   "unitType": "royal_poland_iii_yan_sobieski"
   },
   {
    "id": "poland.i-boleslav",
@@ -5506,7 +5746,8 @@
      "defense": 3,
      "move": 2
     }
-   }
+   },
+   "unitType": "royal_poland_i_boleslav"
   },
   {
    "id": "poland.ii-vladislav-yagello",
@@ -5530,7 +5771,8 @@
      "defense": 1,
      "move": 2
     }
-   }
+   },
+   "unitType": "royal_poland_ii_vladislav_yagello"
   },
   {
    "id": "poland.mieszko-i",
@@ -5554,7 +5796,8 @@
      "defense": 3,
      "move": 1
     }
-   }
+   },
+   "unitType": "royal_poland_mieszko_i"
   },
   {
    "id": "poland.kazimir-iii-boyuk",
@@ -5578,7 +5821,8 @@
      "defense": 3,
      "move": 1
     }
-   }
+   },
+   "unitType": "royal_poland_kazimir_iii_boyuk"
   },
   {
    "id": "poland.stefan-batory",
@@ -5602,7 +5846,8 @@
      "defense": 2,
      "move": 1
     }
-   }
+   },
+   "unitType": "royal_poland_stefan_batory"
   },
   {
    "id": "lithuania.vitovt",
@@ -5619,7 +5864,8 @@
     "defense": 1,
     "move": 2,
     "range": 2
-   }
+   },
+   "unitType": "royal_lithuania_vitovt"
   },
   {
    "id": "lithuania.mindaugas",
@@ -5643,7 +5889,8 @@
      "defense": 1,
      "move": 3
     }
-   }
+   },
+   "unitType": "royal_lithuania_mindaugas"
   },
   {
    "id": "lithuania.gediminas",
@@ -5667,7 +5914,8 @@
      "defense": 2,
      "move": 1
     }
-   }
+   },
+   "unitType": "royal_lithuania_gediminas"
   },
   {
    "id": "lithuania.algirdas",
@@ -5691,7 +5939,8 @@
      "defense": 3,
      "move": 1
     }
-   }
+   },
+   "unitType": "royal_lithuania_algirdas"
   },
   {
    "id": "lithuania.kestutis",
@@ -5715,7 +5964,8 @@
      "defense": 1,
      "move": 2
     }
-   }
+   },
+   "unitType": "royal_lithuania_kestutis"
   },
   {
    "id": "lithuania.jogaila",
@@ -5739,7 +5989,8 @@
      "defense": 3,
      "move": 1
     }
-   }
+   },
+   "unitType": "royal_lithuania_jogaila"
   },
   {
    "id": "hungary.matyas-korvin",
@@ -5763,7 +6014,8 @@
      "defense": 3,
      "move": 2
     }
-   }
+   },
+   "unitType": "royal_hungary_matyas_korvin"
   },
   {
    "id": "hungary.i-istvan",
@@ -5787,7 +6039,8 @@
      "defense": 1,
      "move": 3
     }
-   }
+   },
+   "unitType": "royal_hungary_i_istvan"
   },
   {
    "id": "hungary.boyuk-layos",
@@ -5811,7 +6064,8 @@
      "defense": 2,
      "move": 1
     }
-   }
+   },
+   "unitType": "royal_hungary_boyuk_layos"
   },
   {
    "id": "hungary.bela-iv",
@@ -5835,7 +6089,8 @@
      "defense": 3,
      "move": 1
     }
-   }
+   },
+   "unitType": "royal_hungary_bela_iv"
   },
   {
    "id": "hungary.ziqmund",
@@ -5859,7 +6114,8 @@
      "defense": 2,
      "move": 1
     }
-   }
+   },
+   "unitType": "royal_hungary_ziqmund"
   },
   {
    "id": "hungary.i-andre",
@@ -5883,7 +6139,8 @@
      "defense": 1,
      "move": 1
     }
-   }
+   },
+   "unitType": "royal_hungary_i_andre"
   },
   {
    "id": "ayyubid.selaheddin",
@@ -5907,7 +6164,8 @@
      "defense": 0,
      "move": 1
     }
-   }
+   },
+   "unitType": "royal_ayyubid_selaheddin"
   },
   {
    "id": "ayyubid.el-adil",
@@ -5931,7 +6189,8 @@
      "defense": 3,
      "move": 2
     }
-   }
+   },
+   "unitType": "royal_ayyubid_el_adil"
   },
   {
    "id": "ayyubid.el-kamil",
@@ -5955,7 +6214,8 @@
      "defense": 1,
      "move": 2
     }
-   }
+   },
+   "unitType": "royal_ayyubid_el_kamil"
   },
   {
    "id": "ayyubid.el-efzel",
@@ -5979,7 +6239,8 @@
      "defense": 3,
      "move": 1
     }
-   }
+   },
+   "unitType": "royal_ayyubid_el_efzel"
   },
   {
    "id": "ayyubid.turansah",
@@ -6003,7 +6264,8 @@
      "defense": 2,
      "move": 2
     }
-   }
+   },
+   "unitType": "royal_ayyubid_turansah"
   },
   {
    "id": "byzantium.i-yustinian",
@@ -6020,7 +6282,8 @@
     "defense": 3,
     "move": 1,
     "range": 1
-   }
+   },
+   "unitType": "royal_byzantium_i_yustinian"
   },
   {
    "id": "byzantium.i-herakli",
@@ -6037,7 +6300,8 @@
     "defense": 2,
     "move": 2,
     "range": 1
-   }
+   },
+   "unitType": "royal_byzantium_i_herakli"
   },
   {
    "id": "byzantium.ii-vasili",
@@ -6054,7 +6318,8 @@
     "defense": 2,
     "move": 1,
     "range": 1
-   }
+   },
+   "unitType": "royal_byzantium_ii_vasili"
   },
   {
    "id": "byzantium.i-bazil",
@@ -6078,7 +6343,8 @@
      "defense": 3,
      "move": 1
     }
-   }
+   },
+   "unitType": "royal_byzantium_i_bazil"
   },
   {
    "id": "byzantium.i-aleksey-komnen",
@@ -6102,7 +6368,8 @@
      "defense": 1,
      "move": 2
     }
-   }
+   },
+   "unitType": "royal_byzantium_i_aleksey_komnen"
   },
   {
    "id": "byzantium.xi-konstantin",
@@ -6126,7 +6393,8 @@
      "defense": 3,
      "move": 1
     }
-   }
+   },
+   "unitType": "royal_byzantium_xi_konstantin"
   },
   {
    "id": "sassanid.i-xosrov-enusirevan",
@@ -6150,7 +6418,8 @@
      "defense": 3,
      "move": 2
     }
-   }
+   },
+   "unitType": "royal_sassanid_i_xosrov_enusirevan"
   },
   {
    "id": "sassanid.i-erdesir",
@@ -6174,7 +6443,8 @@
      "defense": 2,
      "move": 1
     }
-   }
+   },
+   "unitType": "royal_sassanid_i_erdesir"
   },
   {
    "id": "sassanid.i-sapur",
@@ -6198,7 +6468,8 @@
      "defense": 2,
      "move": 1
     }
-   }
+   },
+   "unitType": "royal_sassanid_i_sapur"
   },
   {
    "id": "sassanid.ii-sapur",
@@ -6222,7 +6493,8 @@
      "defense": 1,
      "move": 2
     }
-   }
+   },
+   "unitType": "royal_sassanid_ii_sapur"
   },
   {
    "id": "sassanid.ii-yezdegird",
@@ -6246,7 +6518,8 @@
      "defense": 3,
      "move": 1
     }
-   }
+   },
+   "unitType": "royal_sassanid_ii_yezdegird"
   },
   {
    "id": "sassanid.ii-xosrov-perviz",
@@ -6270,7 +6543,8 @@
      "defense": 1,
      "move": 1
     }
-   }
+   },
+   "unitType": "royal_sassanid_ii_xosrov_perviz"
   },
   {
    "id": "babylon.ii-navuxodonosor",
@@ -6287,7 +6561,8 @@
     "defense": 2,
     "move": 2,
     "range": 1
-   }
+   },
+   "unitType": "royal_babylon_ii_navuxodonosor"
   },
   {
    "id": "babylon.hammurapi",
@@ -6311,7 +6586,8 @@
      "defense": 3,
      "move": 1
     }
-   }
+   },
+   "unitType": "royal_babylon_hammurapi"
   },
   {
    "id": "babylon.nabopalassar",
@@ -6335,7 +6611,8 @@
      "defense": 1,
      "move": 1
     }
-   }
+   },
+   "unitType": "royal_babylon_nabopalassar"
   },
   {
    "id": "babylon.belsassar",
@@ -6359,7 +6636,8 @@
      "defense": 3,
      "move": 1
     }
-   }
+   },
+   "unitType": "royal_babylon_belsassar"
   },
   {
    "id": "assyria.assurbanipal",
@@ -6383,7 +6661,8 @@
      "defense": 1,
      "move": 1
     }
-   }
+   },
+   "unitType": "royal_assyria_assurbanipal"
   },
   {
    "id": "assyria.ii-sarqon",
@@ -6400,7 +6679,8 @@
     "defense": 2,
     "move": 2,
     "range": 1
-   }
+   },
+   "unitType": "royal_assyria_ii_sarqon"
   },
   {
    "id": "assyria.iii-tiqlatpalasar",
@@ -6424,7 +6704,8 @@
      "defense": 2,
      "move": 1
     }
-   }
+   },
+   "unitType": "royal_assyria_iii_tiqlatpalasar"
   },
   {
    "id": "assyria.i-tiqlatpalasar",
@@ -6448,7 +6729,8 @@
      "defense": 3,
      "move": 1
     }
-   }
+   },
+   "unitType": "royal_assyria_i_tiqlatpalasar"
   },
   {
    "id": "assyria.salmaneser-iii",
@@ -6472,7 +6754,8 @@
      "defense": 2,
      "move": 2
     }
-   }
+   },
+   "unitType": "royal_assyria_salmaneser_iii"
   },
   {
    "id": "assyria.sinxerib",
@@ -6496,7 +6779,8 @@
      "defense": 1,
      "move": 1
     }
-   }
+   },
+   "unitType": "royal_assyria_sinxerib"
   },
   {
    "id": "hittite.i-suppiluliuma",
@@ -6520,7 +6804,8 @@
      "defense": 3,
      "move": 2
     }
-   }
+   },
+   "unitType": "royal_hittite_i_suppiluliuma"
   },
   {
    "id": "hittite.i-mursili",
@@ -6544,7 +6829,8 @@
      "defense": 2,
      "move": 1
     }
-   }
+   },
+   "unitType": "royal_hittite_i_mursili"
   },
   {
    "id": "hittite.ii-muvatalli",
@@ -6568,7 +6854,8 @@
      "defense": 3,
      "move": 1
     }
-   }
+   },
+   "unitType": "royal_hittite_ii_muvatalli"
   },
   {
    "id": "hittite.i-hattusili",
@@ -6592,7 +6879,8 @@
      "defense": 3,
      "move": 1
     }
-   }
+   },
+   "unitType": "royal_hittite_i_hattusili"
   },
   {
    "id": "hittite.tudhaliya-i",
@@ -6616,7 +6904,8 @@
      "defense": 1,
      "move": 1
     }
-   }
+   },
+   "unitType": "royal_hittite_tudhaliya_i"
   },
   {
    "id": "hittite.iii-hattusili",
@@ -6640,7 +6929,8 @@
      "defense": 2,
      "move": 2
     }
-   }
+   },
+   "unitType": "royal_hittite_iii_hattusili"
   },
   {
    "id": "austria.mariya-tereza",
@@ -6657,7 +6947,8 @@
     "defense": 2,
     "move": 2,
     "range": 1
-   }
+   },
+   "unitType": "royal_austria_mariya_tereza"
   },
   {
    "id": "austria.i-maksimilian",
@@ -6674,7 +6965,8 @@
     "defense": 3,
     "move": 1,
     "range": 1
-   }
+   },
+   "unitType": "royal_austria_i_maksimilian"
   },
   {
    "id": "austria.i-leopold",
@@ -6698,7 +6990,8 @@
      "defense": 2,
      "move": 2
     }
-   }
+   },
+   "unitType": "royal_austria_i_leopold"
   },
   {
    "id": "austria.i-ferdinand",
@@ -6722,7 +7015,8 @@
      "defense": 3,
      "move": 1
     }
-   }
+   },
+   "unitType": "royal_austria_i_ferdinand"
   },
   {
    "id": "austria.ii-iosif",
@@ -6746,7 +7040,8 @@
      "defense": 2,
      "move": 1
     }
-   }
+   },
+   "unitType": "royal_austria_ii_iosif"
   },
   {
    "id": "austria.i-frans-iosif",
@@ -6770,7 +7065,8 @@
      "defense": 1,
      "move": 2
     }
-   }
+   },
+   "unitType": "royal_austria_i_frans_iosif"
   },
   {
    "id": "sweden.qustav-adolf",
@@ -6787,7 +7083,8 @@
     "defense": 1,
     "move": 2,
     "range": 3
-   }
+   },
+   "unitType": "royal_sweden_qustav_adolf"
   },
   {
    "id": "sweden.xii-karl",
@@ -6804,7 +7101,8 @@
     "defense": 3,
     "move": 1,
     "range": 1
-   }
+   },
+   "unitType": "royal_sweden_xii_karl"
   },
   {
    "id": "sweden.x-karl-qustav",
@@ -6821,7 +7119,8 @@
     "defense": 2,
     "move": 2,
     "range": 1
-   }
+   },
+   "unitType": "royal_sweden_x_karl_qustav"
   },
   {
    "id": "sweden.i-qustav-vasa",
@@ -6845,7 +7144,8 @@
      "defense": 3,
      "move": 1
     }
-   }
+   },
+   "unitType": "royal_sweden_i_qustav_vasa"
   },
   {
    "id": "sweden.iii-qustav",
@@ -6862,7 +7162,8 @@
     "defense": 2,
     "move": 2,
     "range": 1
-   }
+   },
+   "unitType": "royal_sweden_iii_qustav"
   },
   {
    "id": "sweden.xiv-karl-yohan",
@@ -6886,7 +7187,8 @@
      "defense": 1,
      "move": 2
     }
-   }
+   },
+   "unitType": "royal_sweden_xiv_karl_yohan"
   },
   {
    "id": "portugal.i-manuel",
@@ -6903,7 +7205,8 @@
     "defense": 2,
     "move": 2,
     "range": 1
-   }
+   },
+   "unitType": "royal_portugal_i_manuel"
   },
   {
    "id": "portugal.i-afonso",
@@ -6920,7 +7223,8 @@
     "defense": 2,
     "move": 2,
     "range": 1
-   }
+   },
+   "unitType": "royal_portugal_i_afonso"
   },
   {
    "id": "portugal.ii-juan",
@@ -6944,7 +7248,8 @@
      "defense": 2,
      "move": 1
     }
-   }
+   },
+   "unitType": "royal_portugal_ii_juan"
   },
   {
    "id": "portugal.i-sebastiao",
@@ -6968,7 +7273,8 @@
      "defense": 3,
      "move": 1
     }
-   }
+   },
+   "unitType": "royal_portugal_i_sebastiao"
   },
   {
    "id": "portugal.i-pedro",
@@ -6992,7 +7298,8 @@
      "defense": 3,
      "move": 1
     }
-   }
+   },
+   "unitType": "royal_portugal_i_pedro"
   },
   {
    "id": "netherlands.iii-vilhelm",
@@ -7016,7 +7323,8 @@
      "defense": 3,
      "move": 3
     }
-   }
+   },
+   "unitType": "royal_netherlands_iii_vilhelm"
   },
   {
    "id": "netherlands.susqun-vilhelm",
@@ -7033,7 +7341,8 @@
     "defense": 3,
     "move": 1,
     "range": 1
-   }
+   },
+   "unitType": "royal_netherlands_susqun_vilhelm"
   },
   {
    "id": "netherlands.oranjli-moris",
@@ -7057,7 +7366,8 @@
      "defense": 2,
      "move": 1
     }
-   }
+   },
+   "unitType": "royal_netherlands_oranjli_moris"
   },
   {
    "id": "netherlands.frederik-hendrik",
@@ -7074,7 +7384,8 @@
     "defense": 3,
     "move": 1,
     "range": 3
-   }
+   },
+   "unitType": "royal_netherlands_frederik_hendrik"
   },
   {
    "id": "netherlands.jan-de-witt",
@@ -7098,7 +7409,8 @@
      "defense": 2,
      "move": 2
     }
-   }
+   },
+   "unitType": "royal_netherlands_jan_de_witt"
   },
   {
    "id": "netherlands.i-vilhelm-oranjli",
@@ -7122,7 +7434,8 @@
      "defense": 3,
      "move": 1
     }
-   }
+   },
+   "unitType": "royal_netherlands_i_vilhelm_oranjli"
   },
   {
    "id": "georgia.kralica-tamara",
@@ -7146,7 +7459,8 @@
      "defense": 3,
      "move": 2
     }
-   }
+   },
+   "unitType": "royal_georgia_kralica_tamara"
   },
   {
    "id": "georgia.iv-david-quruculu",
@@ -7170,7 +7484,8 @@
      "defense": 1,
      "move": 3
     }
-   }
+   },
+   "unitType": "royal_georgia_iv_david_quruculu"
   },
   {
    "id": "georgia.v-georgi",
@@ -7194,7 +7509,8 @@
      "defense": 1,
      "move": 1
     }
-   }
+   },
+   "unitType": "royal_georgia_v_georgi"
   },
   {
    "id": "georgia.i-vaqtanq-qorqasali",
@@ -7218,7 +7534,8 @@
      "defense": 3,
      "move": 1
     }
-   }
+   },
+   "unitType": "royal_georgia_i_vaqtanq_qorqasali"
   },
   {
    "id": "georgia.ii-irakli",
@@ -7242,7 +7559,8 @@
      "defense": 3,
      "move": 1
     }
-   }
+   },
+   "unitType": "royal_georgia_ii_irakli"
   },
   {
    "id": "zulu.saka-zulu",
@@ -7266,7 +7584,8 @@
      "defense": 2,
      "move": 2
     }
-   }
+   },
+   "unitType": "royal_zulu_saka_zulu"
   },
   {
    "id": "zulu.dingane",
@@ -7290,7 +7609,8 @@
      "defense": 3,
      "move": 1
     }
-   }
+   },
+   "unitType": "royal_zulu_dingane"
   },
   {
    "id": "zulu.setsivayo",
@@ -7314,7 +7634,8 @@
      "defense": 2,
      "move": 1
     }
-   }
+   },
+   "unitType": "royal_zulu_setsivayo"
   },
   {
    "id": "zulu.mpande",
@@ -7338,7 +7659,8 @@
      "defense": 1,
      "move": 2
     }
-   }
+   },
+   "unitType": "royal_zulu_mpande"
   },
   {
    "id": "mali.mansa-musa",
@@ -7362,7 +7684,8 @@
      "defense": 3,
      "move": 2
     }
-   }
+   },
+   "unitType": "royal_mali_mansa_musa"
   },
   {
    "id": "mali.sundiata-keyta",
@@ -7379,7 +7702,8 @@
     "defense": 2,
     "move": 2,
     "range": 1
-   }
+   },
+   "unitType": "royal_mali_sundiata_keyta"
   },
   {
    "id": "mali.mansa-suleyman",
@@ -7403,7 +7727,8 @@
      "defense": 2,
      "move": 1
     }
-   }
+   },
+   "unitType": "royal_mali_mansa_suleyman"
   },
   {
    "id": "mali.sakura",
@@ -7427,7 +7752,8 @@
      "defense": 1,
      "move": 2
     }
-   }
+   },
+   "unitType": "royal_mali_sakura"
   },
   {
    "id": "mali.abu-bakr-ii",
@@ -7451,7 +7777,8 @@
      "defense": 2,
      "move": 2
     }
-   }
+   },
+   "unitType": "royal_mali_abu_bakr_ii"
   },
   {
    "id": "inca.pacakuti",
@@ -7468,7 +7795,8 @@
     "defense": 3,
     "move": 1,
     "range": 1
-   }
+   },
+   "unitType": "royal_inca_pacakuti"
   },
   {
    "id": "inca.tupak-inka-yupanki",
@@ -7492,7 +7820,8 @@
      "defense": 1,
      "move": 1
     }
-   }
+   },
+   "unitType": "royal_inca_tupak_inka_yupanki"
   },
   {
    "id": "inca.huayna-kapak",
@@ -7516,7 +7845,8 @@
      "defense": 2,
      "move": 1
     }
-   }
+   },
+   "unitType": "royal_inca_huayna_kapak"
   },
   {
    "id": "inca.viracocha",
@@ -7540,7 +7870,8 @@
      "defense": 3,
      "move": 1
     }
-   }
+   },
+   "unitType": "royal_inca_viracocha"
   },
   {
    "id": "inca.atahualpa",
@@ -7564,7 +7895,8 @@
      "defense": 2,
      "move": 1
     }
-   }
+   },
+   "unitType": "royal_inca_atahualpa"
   },
   {
    "id": "aztec.ahuitsotl",
@@ -7581,7 +7913,8 @@
     "defense": 2,
     "move": 2,
     "range": 1
-   }
+   },
+   "unitType": "royal_aztec_ahuitsotl"
   },
   {
    "id": "aztec.itskoatl",
@@ -7605,7 +7938,8 @@
      "defense": 1,
      "move": 2
     }
-   }
+   },
+   "unitType": "royal_aztec_itskoatl"
   },
   {
    "id": "aztec.i-montesuma",
@@ -7622,7 +7956,8 @@
     "defense": 3,
     "move": 1,
     "range": 1
-   }
+   },
+   "unitType": "royal_aztec_i_montesuma"
   },
   {
    "id": "aztec.acamapichtli",
@@ -7646,7 +7981,8 @@
      "defense": 3,
      "move": 1
     }
-   }
+   },
+   "unitType": "royal_aztec_acamapichtli"
   },
   {
    "id": "aztec.ii-montesuma",
@@ -7670,7 +8006,8 @@
      "defense": 1,
      "move": 2
     }
-   }
+   },
+   "unitType": "royal_aztec_ii_montesuma"
   },
   {
    "id": "aztec.cuauhtemoc",
@@ -7694,7 +8031,8 @@
      "defense": 3,
      "move": 1
     }
-   }
+   },
+   "unitType": "royal_aztec_cuauhtemoc"
   },
   {
    "id": "sparta.i-leonid",
@@ -7718,7 +8056,8 @@
      "defense": 4,
      "move": 1
     }
-   }
+   },
+   "unitType": "royal_sparta_i_leonid"
   },
   {
    "id": "sparta.i-kleomen",
@@ -7742,7 +8081,8 @@
      "defense": 1,
      "move": 2
     }
-   }
+   },
+   "unitType": "royal_sparta_i_kleomen"
   },
   {
    "id": "sparta.ii-agesilay",
@@ -7759,7 +8099,8 @@
     "defense": 3,
     "move": 1,
     "range": 1
-   }
+   },
+   "unitType": "royal_sparta_ii_agesilay"
   },
   {
    "id": "sparta.pausanias",
@@ -7783,7 +8124,8 @@
      "defense": 3,
      "move": 1
     }
-   }
+   },
+   "unitType": "royal_sparta_pausanias"
   },
   {
    "id": "vikings.boyuk-knud",
@@ -7800,7 +8142,8 @@
     "defense": 3,
     "move": 1,
     "range": 1
-   }
+   },
+   "unitType": "royal_vikings_boyuk_knud"
   },
   {
    "id": "vikings.harald-hardrada",
@@ -7824,7 +8167,8 @@
      "defense": 1,
      "move": 2
     }
-   }
+   },
+   "unitType": "royal_vikings_harald_hardrada"
   },
   {
    "id": "vikings.sumuksuz-ivar",
@@ -7848,7 +8192,8 @@
      "defense": 1,
      "move": 2
     }
-   }
+   },
+   "unitType": "royal_vikings_sumuksuz_ivar"
   },
   {
    "id": "vikings.rollo",
@@ -7865,7 +8210,8 @@
     "defense": 2,
     "move": 2,
     "range": 1
-   }
+   },
+   "unitType": "royal_vikings_rollo"
   },
   {
    "id": "vikings.erik-qirmizi",
@@ -7889,7 +8235,8 @@
      "defense": 2,
      "move": 2
     }
-   }
+   },
+   "unitType": "royal_vikings_erik_qirmizi"
   },
   {
    "id": "vikings.leif-erikson",
@@ -7913,7 +8260,8 @@
      "defense": 2,
      "move": 3
     }
-   }
+   },
+   "unitType": "royal_vikings_leif_erikson"
   },
   {
    "id": "saka.tomris",
@@ -7937,7 +8285,8 @@
      "defense": 3,
      "move": 2
     }
-   }
+   },
+   "unitType": "royal_saka_tomris"
   },
   {
    "id": "saka.skunxa",
@@ -7961,7 +8310,8 @@
      "defense": 1,
      "move": 1
     }
-   }
+   },
+   "unitType": "royal_saka_skunxa"
   },
   {
    "id": "saka.madi",
@@ -7978,7 +8328,8 @@
     "defense": 2,
     "move": 2,
     "range": 1
-   }
+   },
+   "unitType": "royal_saka_madi"
   },
   {
    "id": "jerusalem.iv-balduin-maskali-kral",
@@ -8002,7 +8353,8 @@
      "defense": 4,
      "move": 2
     }
-   }
+   },
+   "unitType": "royal_jerusalem_iv_balduin_maskali_kral"
   },
   {
    "id": "jerusalem.i-balduin",
@@ -8026,7 +8378,8 @@
      "defense": 3,
      "move": 1
     }
-   }
+   },
+   "unitType": "royal_jerusalem_i_balduin"
   },
   {
    "id": "jerusalem.ii-balduin",
@@ -8050,7 +8403,8 @@
      "defense": 3,
      "move": 1
     }
-   }
+   },
+   "unitType": "royal_jerusalem_ii_balduin"
   },
   {
    "id": "jerusalem.iii-balduin",
@@ -8074,7 +8428,8 @@
      "defense": 1,
      "move": 1
     }
-   }
+   },
+   "unitType": "royal_jerusalem_iii_balduin"
   },
   {
    "id": "jerusalem.fulk",
@@ -8098,7 +8453,8 @@
      "defense": 1,
      "move": 2
     }
-   }
+   },
+   "unitType": "royal_jerusalem_fulk"
   },
   {
    "id": "jerusalem.amalrik",
@@ -8122,7 +8478,8 @@
      "defense": 1,
      "move": 1
     }
-   }
+   },
+   "unitType": "royal_jerusalem_amalrik"
   },
   {
    "id": "jerusalem.luzinyanli-qay",
@@ -8146,7 +8503,8 @@
      "defense": 3,
      "move": 1
     }
-   }
+   },
+   "unitType": "royal_jerusalem_luzinyanli_qay"
   }
  ]
 }
