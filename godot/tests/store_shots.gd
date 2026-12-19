@@ -76,11 +76,13 @@ func _ready() -> void:
 		if mine.size() != expected.size() or not mine.all(func(c): return expected.has(c)):
 			_fail("owned states %s, expected %s" % [mine, expected])
 			return
-		var cards := 0
-		for g in st.find_children("*", "GridContainer", true, false):
-			cards += g.get_child_count()
-		if cards != mine.size():
-			_fail("state pick shows %d cards, owns %d" % [cards, mine.size()])
+		# the player picks a ruler (the state comes with it): one card per owned ruler
+		var grid := st.find_child("RulerGrid", true, false) as GridContainer
+		var want := 0
+		for c in mine:
+			want += Store.owned_rulers(c).size()
+		if grid == null or grid.get_child_count() != want:
+			_fail("ruler pick shows %d cards, owns %d rulers" % [grid.get_child_count() if grid != null else -1, want])
 			return
 		var btn := st.find_child("StoreButton", true, false) as Button
 		if btn == null:

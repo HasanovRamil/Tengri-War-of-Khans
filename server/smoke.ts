@@ -133,13 +133,24 @@ try {
   await expectFail('paid ruler closed', () => call('POST', '/api/games', b.token, { civId: 'ottoman', ruler: 0, sizeId: 'small', aiCount: 1, maxHumans: 2, turnSeconds: 0 }), 'hökmdar');
   await expectFail('online needs one bought ruler', () => call('POST', '/api/games', b.token, { civId: 'mamluk', sizeId: 'small', aiCount: 1, maxHumans: 2, turnSeconds: 0 }), 'ən azı bir hökmdar');
   await call('POST', '/api/store/purchase', b.token, { productId: 'king_ottoman_1', purchaseToken: 'tok-1' });
-  const free = await call('POST', '/api/games', b.token, { civId: 'mamluk', sizeId: 'small', aiCount: 1, maxHumans: 2, turnSeconds: 0 });
-  if (free.seats?.[0] && free.seats[0].ruler !== undefined && free.seats[0].ruler !== 0) throw new Error('free civ should sit with ruler 1');
-  console.log('ok: after one purchase, online opens (free level 1 too)');
+  // a new account has no free 1st rulers (it starts from the starter chest): the old free states stay closed
+  await expectFail('no free 1st ruler for a new account', () => call('POST', '/api/games', b.token, { civId: 'mamluk', sizeId: 'small', aiCount: 1, maxHumans: 2, turnSeconds: 0 }), 'səndə yoxdur');
+  const first = await call('POST', '/api/games', b.token, { civId: 'ottoman', ruler: 0, sizeId: 'small', aiCount: 1, maxHumans: 2, turnSeconds: 0 });
+  if (first.seats?.[0] && first.seats[0].ruler !== undefined && first.seats[0].ruler !== 0) throw new Error('the bought ruler should sit');
+  console.log('ok: after one purchase, online opens with that ruler; no free rulers for new accounts');
   await expectFail('level 3 not owned after buying level 1', () => call('POST', '/api/games', b.token, { civId: 'ottoman', ruler: 2, sizeId: 'small', aiCount: 1, maxHumans: 2, turnSeconds: 0 }), 'səndə yoxdur');
   const bought = await call('POST', '/api/store/purchase', b.token, { productId: 'pack_ottoman_23', purchaseToken: 'tok-2' });
   if (!bought.owned.includes('ottoman:3')) throw new Error('pack 2+3 not granted');
   console.log('ok: purchases grant levels');
+  // the 10+1 army: a seat takes an owned roster ruler of its state (Yavuz = the old ottoman:1), never one not owned
+  {
+    const seat = await call('POST', `/api/games/${first.id}/seat`, b.token, { civId: 'ottoman', rulerId: 'ottoman.yavuz-sultan-selim' });
+    const me = seat.seats.find((x: any) => x.isYou);
+    if (me.rulerId !== 'ottoman.yavuz-sultan-selim' || me.ruler !== 0) throw new Error(`roster ruler should sit: ${JSON.stringify(me)}`);
+    await expectFail('a roster ruler not owned', () => call('POST', `/api/games/${first.id}/seat`, b.token, { civId: 'ottoman', rulerId: 'ottoman.osman-qazi' }), 'səndə yoxdur');
+    await expectFail('a roster ruler of another state', () => call('POST', `/api/games/${first.id}/seat`, b.token, { civId: 'rome', rulerId: 'ottoman.yavuz-sultan-selim' }), 'səndə yoxdur');
+    console.log('ok: a seat leads with an owned roster ruler (10+1 army)');
+  }
   // Play Integrity: with no service account configured, the endpoint answers configured:false (never blocks)
   {
     const iv = await call('POST', '/api/integrity', b.token, { token: 'dummy' });

@@ -588,6 +588,16 @@ static func trainable_units(s: Dictionary, p: Dictionary, city: Dictionary) -> A
 		for ut in tech.get("unlocksUnits", []):
 			if not list.has(ut):
 				list.append(ut)
+	# the 10+1 army: a roster ruler brings its own soldier and none of the civ's old army (rules.ts)
+	var royal := royal_unit_of(p)
+	if royal != "":
+		if not list.has(royal):
+			list.append(royal)
+		var closed := []
+		for ut in army_of(p.civId):
+			if ut != royal:
+				closed.append(ut)
+		return _trainable_filter(s, p, city, list, closed, b_lvl)
 	# the ruler's army: ruler 1 → army[0], ruler 2 → + army[1], ruler 3 → + army[2]
 	var army := army_of(p.civId)
 	var lead := ruler_level(p)
@@ -601,6 +611,19 @@ static func trainable_units(s: Dictionary, p: Dictionary, city: Dictionary) -> A
 	var banned := ["horseArcher"] if p.civId == "persia" else []
 	for i in range(lead + 1, army.size()):
 		banned.append(army[i])
+	return _trainable_filter(s, p, city, list, banned, b_lvl)
+
+
+## The 11th soldier of the player's roster ruler, or "" (royalUnitOf)
+static func royal_unit_of(p: Dictionary) -> String:
+	Data.ensure()
+	var id = p.get("rulerId")
+	if not (id is String) or not Data.roster.has(id):
+		return ""
+	return str(Data.roster[id].get("unitType", ""))
+
+
+static func _trainable_filter(s: Dictionary, p: Dictionary, city: Dictionary, list: Array, banned: Array, b_lvl: int) -> Array:
 	var out := []
 	for ut in list:
 		if banned.has(ut):

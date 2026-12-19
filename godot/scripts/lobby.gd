@@ -615,7 +615,11 @@ func _seat(s: Dictionary, host: bool, index := -1) -> Control:
 	v.add_child(name_label)
 	var names: Array = Data.rulers[s.civId].get(I18n.lang, Data.rulers[s.civId].az)
 	var rt := I18n.ruler_title(s.civId, ruler)
-	var detail := _text("%s%s · %s" % [names[ruler], " (" + rt + ")" if rt != "" else "", I18n.civ_short(s.civId)], 14, Color(Data.civs[s.civId].color).lightened(0.45))
+	var who: String = names[ruler] + (" (" + rt + ")" if rt != "" else "")
+	if s.get("rulerId") is String:
+		# a roster ruler (the 10+1 army) sits: its own name
+		who = I18n.ruler_name({"civId": s.civId, "rulerId": s.rulerId, "ruler": ruler})
+	var detail := _text("%s · %s" % [who, I18n.civ_short(s.civId)], 14, Color(Data.civs[s.civId].color).lightened(0.45))
 	detail.clip_text = true
 	detail.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	v.add_child(detail)

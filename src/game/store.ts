@@ -31,6 +31,8 @@ export function marketOf(country: string): Market {
 export interface Entitlements {
   owned?: string[];
   premium?: boolean;
+  /** false for accounts made after the starter crate: they get no free 1st rulers (undefined = older account, keeps them) */
+  freeLevel1?: boolean;
 }
 
 const civByLower = new Map(CIV_LIST.map((c) => [c.id.toLowerCase(), c.id as string]));
@@ -40,7 +42,7 @@ export const RENAMED_CIVS: Record<string, string> = { massagetae: 'saka' };
 
 export function ownsLevel(e: Entitlements, civId: string, level: number): boolean {
   if (e.premium) return true;
-  if (level === 1 && FREE_LEVEL1.includes(civId)) return true;
+  if (level === 1 && e.freeLevel1 !== false && FREE_LEVEL1.includes(civId)) return true;
   return (e.owned ?? []).includes(`${civId}:${level}`);
 }
 

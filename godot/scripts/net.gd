@@ -91,13 +91,15 @@ func set_server(url: String) -> void:
 
 
 ## One request. The server answers errors in Azerbaijani; they come back translated.
-func call_api(method: String, path: String, body = null) -> Dictionary:
+func call_api(method: String, path: String, body = null, extra_headers := {}) -> Dictionary:
 	var req := HTTPRequest.new()
 	req.timeout = 20.0
 	add_child(req)
 	var headers := PackedStringArray(["Content-Type: application/json"])
 	if token != "":
 		headers.append("Authorization: Bearer " + token)
+	for k in extra_headers:
+		headers.append("%s: %s" % [k, extra_headers[k]])
 	var m := HTTPClient.METHOD_POST if method == "POST" else HTTPClient.METHOD_GET
 	var err := req.request(server + path, headers, m, "" if body == null else JSON.stringify(body))
 	if err != OK:

@@ -94,7 +94,7 @@ static func _land_mask(s: Dictionary, size: int, type: String, players: int) -> 
 	return _smooth(land, size, 3, 5)
 
 
-## opts: {seed, size, maxRounds, mapType, winMode, scoreLimit, difficulty, players: [{civId, isAI, name, team, ruler}], teamMode, diplomacyMode}
+## opts: {seed, size, maxRounds, mapType, winMode, scoreLimit, difficulty, players: [{civId, isAI, name, team, ruler, rulerId}], teamMode, diplomacyMode}
 static func new_game(opts: Dictionary, pick = null) -> Dictionary:
 	Data.ensure()
 	var size: int = opts.get("size", 14)
@@ -193,6 +193,8 @@ static func new_game(opts: Dictionary, pick = null) -> Dictionary:
 	for i in players.size():
 		var po: Dictionary = players[i]
 		var civ: Dictionary = Data.civs[po.civId]
+		var lead := _roster_lead(po.civId, po.get("rulerId"))
+		var level = lead.get("ruler") if not lead.is_empty() else po.get("ruler")
 		var p := {
 			"id": "p%d" % i,
 			"civId": po.civId,
@@ -200,16 +202,18 @@ static func new_game(opts: Dictionary, pick = null) -> Dictionary:
 			"color": civ.color,
 			"isAI": po.isAI,
 			"resources": {"food": 6, "wood": 4, "stone": 2, "gold": 4},
-			"techs": Data.starting_techs(po.civId, mode, po.get("ruler")),
+			"techs": Data.starting_techs(po.civId, mode, level),
 			"rebellion": 0,
 			"alive": true,
 			"commandersUsed": 0,
 			"explored": [],
 			"villagers": 0,
 		}
-		var ruler = po.get("ruler")
+		var ruler = level
 		if ruler is int and ruler >= 0 and ruler <= 2:
 			p.ruler = ruler
+		if not lead.is_empty():
+			p.rulerId = lead.id
 		if po.isAI:
 			for dd in Data.game.difficulties:
 				if dd.id == s.difficulty:
@@ -228,7 +232,7 @@ static func new_game(opts: Dictionary, pick = null) -> Dictionary:
 		s.nextId += 1
 		s.units[kid] = {
 			"id": kid, "owner": p.id, "type": "king",
-			"name": Data.rulers[civ.id].az[p.ruler] if p.has("ruler") else civ.king,
+			"name": lead.name if not lead.is_empty() else (Data.rulers[civ.id].az[p.ruler] if p.has("ruler") else civ.king),
 			"x": spot.x, "y": spot.y, "hp": 20, "startX": spot.x, "startY": spot.y,
 			"moved": false, "attacked": false, "fresh": false,
 		}
@@ -387,3 +391,17 @@ static func _pick_spots(size: int, count: int, is_land_at: Callable) -> Array:
 				best = t
 		spots.append(best)
 	return spots
+
+## A roster ruler that leads this civ, or {}; its old id ("ottoman:3") gives the ruler level (rosterLead)
+static func _roster_lead(civ_id: String, ruler_id) -> Dictionary:
+	if not (ruler_id is String) or not Data.roster.has(ruler_id):
+		return {}
+	var r: Dictionary = Data.roster[ruler_id]
+	if r.civId != civ_id or not r.has("unitType"):
+		return {}
+	var out := {"id": r.id, "name": r.name}
+	if r.get("legacy") is String:
+		var lvl := int(str(r.legacy).split(":")[1]) - 1
+		if lvl >= 0 and lvl <= 2:
+			out.ruler = lvl
+	return out
