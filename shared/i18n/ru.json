@@ -1481,7 +1481,8 @@
     "Bu hökmdar yalnız sandıqdan çıxır": "Этот правитель выпадает только из сундуков",
     "Sandıqdan": "Из сундуков",
     "Bir dövlətin bütün hökmdarlarını topla. Çatmayan Epikləri bir düymə ilə al, Standart və Nadirlər sandıqdan çıxır.": "Собери всех правителей державы. Недостающих эпических купи одной кнопкой, обычные и редкие выпадают из сундуков.",
-    "{civ}: çatmayan {k} Epik hökmdar alınsın? {n} Qut.": "{civ}: купить {k} недостающих эпических правителей? {n} Кут."
+    "{civ}: çatmayan {k} Epik hökmdar alınsın? {n} Qut.": "{civ}: купить {k} недостающих эпических правителей? {n} Кут.",
+    "Ən populyar": "Самый популярный"
   },
   "data": {
     "civs": {

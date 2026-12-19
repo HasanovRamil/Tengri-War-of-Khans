@@ -80,10 +80,10 @@ try {
   check(vw.video.n === 10 && vw.qut === 110, 'ten videos a day at most: 100 Qut');
 
   // a Play pack (no Play service account in tests: accepted unchecked), credited once per token
-  const p1 = await call('POST', '/api/wallet/purchase', T, { productId: 'qut_1000', purchaseToken: 'tok-1' }, AZ);
-  check(p1.credited && p1.wallet.qut === 1110, 'a 1,000 Qut pack');
-  const p2 = await call('POST', '/api/wallet/purchase', T, { productId: 'qut_1000', purchaseToken: 'tok-1' }, AZ);
-  check(!p2.credited && p2.wallet.qut === 1110, 'the same purchase twice: credited once');
+  const p1 = await call('POST', '/api/wallet/purchase', T, { productId: 'qut_1200', purchaseToken: 'tok-1' }, AZ);
+  check(p1.credited && p1.wallet.qut === 1310, 'a 1,200 Qut pack');
+  const p2 = await call('POST', '/api/wallet/purchase', T, { productId: 'qut_1200', purchaseToken: 'tok-1' }, AZ);
+  check(!p2.credited && p2.wallet.qut === 1310, 'the same purchase twice: credited once');
   check((await raw('POST', '/api/wallet/purchase', T, { productId: 'king_ottoman_1', purchaseToken: 'tok-2' }, AZ)).status === 400, 'a ruler is not a Qut pack');
 
   check((await raw('POST', '/api/wallet/chest', T, { id: 'standard' }, { 'CF-IPCountry': 'BE' })).status === 400, 'paid chests are closed in Belgium');
@@ -92,7 +92,7 @@ try {
   const c = await call('POST', '/api/shop/crate', T, { id: 'standard' }, key);
   const c2 = await call('POST', '/api/shop/crate', T, { id: 'standard' }, key);
   const drop = c.result.drops[0];
-  check(c.wallet.qut === 610 + c.result.dupQut && drop && c.wallet.owned.includes(drop.rulerId), 'a standard chest: 500 Qut, one ruler on the account');
+  check(c.wallet.qut === 810 + c.result.dupQut && drop && c.wallet.owned.includes(drop.rulerId), 'a standard chest: 500 Qut, one ruler on the account');
   check(c2.replayed && c2.wallet.qut === c.wallet.qut && c2.result.drops[0].rulerId === drop.rulerId, 'the same request again: the first answer, no second charge');
   const meNow = await call('GET', '/api/me', T);
   check(meNow.owned.includes(drop.rulerId), 'the account (and so every phone) holds it');

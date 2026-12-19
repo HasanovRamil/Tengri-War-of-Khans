@@ -309,9 +309,11 @@ ok(ROSTER.filter((r) => r.rarity === 'standard').every((r) => priceOf(r) === 500
 // --- packs
 {
   const w = ensureWallet({});
-  const p = parseQutPack('qut_10000')!;
+  ok(QUT.packs.map((x) => x.id).join() === 'qut_500,qut_1200,qut_3000,qut_7000,qut_15000,qut_40000', 'the six Qut packs');
+  ok(QUT.packs.every((x, i) => i === 0 || x.qut / x.usd >= 0.99 * QUT.packs[i - 1].qut / QUT.packs[i - 1].usd), 'a bigger pack never gives less Qut per dollar (within 1%)');
+  const p = parseQutPack('qut_7000')!;
   creditPack(w, p, T);
-  ok(w.qut === 11000, 'a pack with its bonus');
+  ok(w.qut === 7000 && p.usd === 9.99, 'a pack credits its Qut');
   refundPack(w, p, T);
   ok(w.qut === 0, 'a refunded pack leaves the balance');
   ok(!parseQutPack('qut_7'), 'an unknown pack is refused');

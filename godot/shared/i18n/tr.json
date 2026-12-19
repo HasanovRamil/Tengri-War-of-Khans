@@ -1481,7 +1481,8 @@
     "Bu hökmdar yalnız sandıqdan çıxır": "Bu hükümdar yalnızca sandıktan çıkar",
     "Sandıqdan": "Sandıktan",
     "Bir dövlətin bütün hökmdarlarını topla. Çatmayan Epikləri bir düymə ilə al, Standart və Nadirlər sandıqdan çıxır.": "Bir devletin tüm hükümdarlarını topla. Eksik Epikleri tek tuşla al, Standart ve Nadirler sandıktan çıkar.",
-    "{civ}: çatmayan {k} Epik hökmdar alınsın? {n} Qut.": "{civ}: eksik {k} Epik hükümdar alınsın mı? {n} Kut."
+    "{civ}: çatmayan {k} Epik hökmdar alınsın? {n} Qut.": "{civ}: eksik {k} Epik hükümdar alınsın mı? {n} Kut.",
+    "Ən populyar": "En popüler"
   },
   "data": {
     "civs": {

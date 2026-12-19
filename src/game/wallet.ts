@@ -15,7 +15,7 @@ import store from '../../shared/store.json';
 import type { Entitlements } from './store';
 import { COLLECTIONS, RARITIES, ROSTER, RULER_BY_ID, SHOP_CONFIG, collectionOf, directSale, giveRuler, onSale, ownsRuler, priceOf, type Rarity, type RosterRuler } from './roster';
 
-export interface QutPack { id: string; qut: number; bonus: number; usd: number; best?: boolean }
+export interface QutPack { id: string; qut: number; bonus: number; usd: number; best?: boolean; popular?: boolean }
 export interface Chest { id: string; cost: number; rulers: number; odds: number[]; popular?: boolean; epicAtLeast?: number }
 export interface Mission { id: string; stat: string; target: number; qut: number; text: string }
 

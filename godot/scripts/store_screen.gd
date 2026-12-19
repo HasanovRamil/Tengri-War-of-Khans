@@ -4,7 +4,7 @@ extends Control
 ## daily badge, four tabs, the band with the sound switches at the bottom.
 ##   Sandıqlar: Standart / Nadir / Epik crates for Qut (one roster ruler each, a duplicate pays Qut), the odds
 ##              of the chosen crate, the starter crate once per account, the week's crate (30 rulers, each once)
-##   Qut al:    eight Qut packs (Google Play consumables, itch.io sub-products)
+##   Qut al:    six Qut packs (Google Play consumables, itch.io sub-products)
 ##   Krallar:   the week's three Epic rulers, every ruler of the roster (filters, "?" where there is no
 ##              portrait yet, the ruler's 11th soldier) and every state's collection
 ##   Pulsuz:    the login chain (365 days, restore with Qut), level and missions, videos, online games,
@@ -602,11 +602,27 @@ func _tab_qut() -> float:
 		_content.add_child(st)
 		if best:
 			_text(I18n.upper(I18n.t("Ən sərfəli")), Vector2(x + 166, y + 6), 14, CREAM, 112)
+		elif bool(p.get("popular", false)):
+			var rib := Panel.new()
+			var sb := StyleBoxFlat.new()
+			sb.bg_color = Color(0.62, 0.12, 0.1)
+			sb.border_color = Color(0.86, 0.68, 0.36)
+			sb.set_border_width_all(maxi(1, int(2.0 * _u)))
+			sb.set_corner_radius_all(int(4.0 * _u))
+			rib.add_theme_stylebox_override("panel", sb)
+			var rr := _c(Rect2(x + 84, y - 12, 180, 30))
+			rib.position = rr.position
+			rib.size = rr.size
+			rib.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			_content.add_child(rib)
+			rib.name = "Popular_" + String(p.id)
+			_label_on(rib, I18n.upper(I18n.t("Ən populyar")), Vector2(90, 15), 14, CREAM, 166)
 		var b := _bare(_content, _c(Rect2(x + 64, y + 141, 218, 48)), func(): Store.buy(p))
 		b.name = "Buy_" + String(p.id)
 		_label_on(b, Store.qut_price_text(p), b.size / 2.0 / _u, 22, CREAM, 180)
-	_text("✓ " + I18n.t("Təhlükəsiz ödəniş: Google Play və ya itch.io · Qut hesabına dərhal əlavə olunur"), Vector2(378, 1262), 14, SOFT, 680, 2)
-	return 1290.0
+	var foot := 380.0 + float((packs.size() + 1) / 2) * 218.0 + 10.0
+	_text("✓ " + I18n.t("Təhlükəsiz ödəniş: Google Play və ya itch.io · Qut hesabına dərhal əlavə olunur"), Vector2(378, foot), 14, SOFT, 680, 2)
+	return foot + 30.0
 
 
 # ---------- Krallar ----------
