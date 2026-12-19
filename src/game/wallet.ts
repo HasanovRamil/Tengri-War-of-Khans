@@ -32,7 +32,7 @@ const Q = (store as unknown as { qut: {
     restore: { windowDays: number; base: number; perDay: number; cap: number };
   };
   video: { qut: number; perDay: number }; level: { xpPerLevel: number; qut: number };
-  online: { win: number; loss: number; perDay: number; perOpponentPerDay: number; minRounds: number; minMinutes: number; minOwnRoundsShare: number };
+  online: { win: number; loss: number; perDay: number; perOpponentPerDay: number; minRounds: number; minMinutes: number; minOwnRoundsShare: number; surrenderMinMinutes: number };
   leaderboard: { win: number; loss: number; rewards: { from: number; to: number; qut: number }[]; participation: { minGames: number; qut: number }; show: number };
   xp: { played: number; won: number; perRound: number; maxRounds: number; perKill: number; maxKills: number };
   missions: Mission[]; missionsPerDay: number; dayOffsetHours: number;
@@ -502,6 +502,10 @@ export interface OnlineResult {
   humans: number;
   won: boolean;
   surrendered: boolean;
+  /** minutes from the game's start to this person's surrender (surrendered only) */
+  surrenderMinutes?: number;
+  /** the round they surrendered in (surrendered only): the rounds they could have played */
+  surrenderRound?: number;
   rounds: number;
   /** rounds this person sent orders for themselves (not the computer in their place) */
   ownRounds: number;
@@ -511,14 +515,21 @@ export interface OnlineResult {
 }
 
 /** Why this game pays no Qut ('' = it pays) */
+/** A surrender counts as a loss once the game has run surrenderMinMinutes (15); before that it pays nothing */
+export const surrenderCounts = (g: Pick<OnlineResult, 'surrendered' | 'surrenderMinutes'>) =>
+  !g.surrendered || (g.surrenderMinutes ?? 0) >= Q.online.surrenderMinMinutes;
+
 export function onlineBlocker(w: Wallet, g: OnlineResult, now: number): string {
   const O = Q.online;
   if (g.humans < 2) return 'solo';
-  if (g.surrendered) return 'surrendered';
-  if (g.rounds < O.minRounds || g.minutes < O.minMinutes) return 'short';
-  if (g.ownRounds < g.rounds * O.minOwnRoundsShare) return 'absent';
+  if (!surrenderCounts(g)) return 'surrendered';
+  // a surrender is judged by the game up to that moment
+  const rounds = g.surrendered ? (g.surrenderRound ?? g.rounds) : g.rounds;
+  const minutes = g.surrendered ? (g.surrenderMinutes ?? 0) : g.minutes;
+  if (rounds < O.minRounds || minutes < O.minMinutes) return 'short';
+  if (g.ownRounds < rounds * O.minOwnRoundsShare) return 'absent';
   const d = todayOnline(w, now);
-  if (d.n >= O.perDay) return 'daily';
+  if (O.perDay > 0 && d.n >= O.perDay) return 'daily';
   if (g.opponents.length && g.opponents.every((o) => (d.vs[o] ?? 0) >= O.perOpponentPerDay)) return 'same-opponent';
   return '';
 }
@@ -541,7 +552,8 @@ function thisWeek(w: Wallet, now: number) {
 export function creditOnline(w: Wallet, g: OnlineResult, now: number): { qut: number; points: number; blocker: string } {
   const lb = thisWeek(w, now);
   let points = 0;
-  if (!g.surrendered && g.humans >= 2) {
+  if (g.surrendered) g = { ...g, won: false };
+  if (surrenderCounts(g) && g.humans >= 2) {
     points = g.won ? Q.leaderboard.win : Q.leaderboard.loss;
     lb.pts += points;
     lb.games++;
@@ -653,7 +665,7 @@ export function snapshot(w: Wallet | undefined, e: Entitlements, gate: ChestGate
     streak: { ...st, gift: streakGift(st.next), upcoming: Array.from({ length: 7 }, (_, i) => ({ day: st.next + i, ...streakGift(st.next + i) })) },
     starter: { available: !wl.starter, chest: Q.starterChest },
     video: { n: wl.video?.day === today ? wl.video.n : 0, perDay: Q.video.perDay, qut: Q.video.qut },
-    online: { n: onl.n, perDay: Q.online.perDay, win: Q.online.win, loss: Q.online.loss },
+    online: { n: onl.n, perDay: Q.online.perDay, win: Q.online.win, loss: Q.online.loss, surrenderMinMinutes: Q.online.surrenderMinMinutes },
     leaderboard: { week: weekNumber(now), pts: wl.lb?.week === weekNumber(now) ? wl.lb.pts : 0, games: wl.lb?.week === weekNumber(now) ? wl.lb.games : 0 },
     missions: missionsOf(now).map((m) => ({ id: m.id, text: m.text, target: m.target, qut: m.qut, progress: Math.min(m.target, mDay.progress[m.id] ?? 0), claimed: mDay.claimed.includes(m.id) })),
     weekly: { cost: Q.weeklyChest.cost, pool: weeklyPool(now), opened: wl.weekly?.week === weekNumber(now) ? wl.weekly.opened : [], left: weeklyLeft(wl as Wallet, now), epicChance: weeklyEpicChance(weeklyLeft(wl as Wallet, now)), odds: weeklyOdds(weeklyLeft(wl as Wallet, now)) },

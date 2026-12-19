@@ -1665,6 +1665,8 @@
     "Say ən az 1 olmalıdır": "The count must be at least 1",
     "Tarix səhvdir": "The date is wrong",
     "Bitmə tarixi başlanğıcdan sonra olmalıdır": "The end date must be after the start",
+    "Məğlubiyyət kimi sayılacaq: +{q} Qut.": "It will count as a loss: +{q} Qut.",
+    "İndi çıxsanız Qut qazanmayacaqsınız. Təslim olmaq {m} dəqiqədən sonra məğlubiyyət kimi sayılır (daha {n} dəqiqə).": "If you leave now you will earn no Qut. A surrender counts as a loss after {m} minutes ({n} more minutes).",
     "Bu gün: {n} oyun": "Today: {n} games",
     "Qələbə +{w} Qut, məğlubiyyət +{l} Qut": "Win +{w} Qut, loss +{l} Qut"
   },
