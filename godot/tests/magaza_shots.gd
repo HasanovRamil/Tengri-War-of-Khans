@@ -59,7 +59,7 @@ func _run() -> void:
 	for sz in SIZES:
 		get_window().size = sz[1]
 		await _frames(4)
-		for t in ["chests", "qut", "kings", "free"]:
+		for t in ["chests", "weekly", "kings", "qut", "free"]:
 			StoreScreen.tab = t
 			Store.wallet = _wallet(1250)
 			App.go("store")
@@ -72,24 +72,25 @@ func _run() -> void:
 			st._build()
 			await _frames(6)
 			_check(st.find_child("Page_" + t, true, false) != null, "%s %s: the tab's page is there" % [sz[0], t])
-			for id in ["Back", "QutPill", "DailyBadge", "Tab_chests", "Tab_qut", "Tab_kings", "Tab_free", "Home", "AllRulers"]:
+			for id in ["Back", "QutPill", "Settings", "Tab_chests", "Tab_weekly", "Tab_qut", "Tab_kings", "Tab_free", "Home"]:
 				_on_screen(st, id, "%s %s" % [sz[0], t])
 			match t:
 				"chests":
-					for id in ["Open_standard", "Open_rare", "Open_epic", "OpenChosen", "Odds0", "Odds2", "StarterRow", "OpenWeekly", "WeeklyOdds"]:
+					for id in ["Open_standard", "Open_rare", "Open_epic", "Odds_standard", "Odds_epic", "StarterRow", "ChestNote"]:
 						_present(st, id, "%s chests" % sz[0])
+				"weekly":
+					for id in ["OpenWeekly", "WeeklyOdds", "WeeklyLeft", "WeeklyRulers"]:
+						_present(st, id, "%s weekly" % sz[0])
 				"qut":
 					for p in Store.data.qut.packs:
 						_present(st, "Buy_" + String(p.id), "%s qut" % sz[0])
 				"kings":
 					for c in ["ottoman.fatih-sultan-mehmed", "europeanHuns.attila", "seljuk.alp-arslan"]:
 						_present(st, "BuyKing_" + c.replace(".", "_"), "%s kings" % sz[0])
-					for id in ["ToRulers", "Mode_rulers", "Mode_collections", "Filter_epic", "NextPage"]:
+					for id in ["ToRulers", "Filter_all", "Filter_missing", "Mode_collections", "NextPage"]:
 						_present(st, id, "%s kings" % sz[0])
 				"free":
-					for d in range(5, 12):
-						_present(st, "Day%d" % d, "%s free" % sz[0])
-					for id in ["LevelRow", "Mission_play1", "VideoRow", "OnlineRow", "LeaderboardRow", "LedgerRow", "StarterFree"]:
+					for id in ["DailyRow", "LevelRow", "Mission_play1", "VideoRow", "OnlineRow", "LeaderboardRow", "LedgerRow", "StarterFree"]:
 						_present(st, id, "%s free" % sz[0])
 			await _shot("%s_%s" % [sz[0], t])
 			# the lower part of the page, a screen at a time
@@ -161,10 +162,11 @@ func _run() -> void:
 	await _shot("ref_ruler_sheet_chest_only")
 	s._close_modal()
 	await _frames(2)
-	(s.find_child("Filter_epic", true, false) as BaseButton).pressed.emit()
+	(s.find_child("Filter_missing", true, false) as BaseButton).pressed.emit()
 	await _frames(4)
-	_check(StoreScreen.roster_filter == "epic", "the Epic filter")
-	await _shot("ref_kings_epic")
+	_check(StoreScreen.roster_filter == "missing", "the filter: the ones not owned")
+	_check(s.find_child("King_seljuk_alp-arslan", true, false) == null, "an owned ruler is not in the missing filter")
+	await _shot("ref_kings_missing")
 	(s.find_child("NextPage", true, false) as BaseButton).pressed.emit()
 	await _frames(4)
 	_check(StoreScreen.roster_page == 1, "the next page")
