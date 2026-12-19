@@ -27,7 +27,7 @@ func _ready() -> void:
 	_bg = CanvasLayer.new()
 	_bg.layer = -100
 	var c := ColorRect.new()
-	c.color = Color("121733")
+	c.color = Color("100a06")
 	c.set_anchors_preset(Control.PRESET_FULL_RECT)
 	c.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_bg.add_child(c)

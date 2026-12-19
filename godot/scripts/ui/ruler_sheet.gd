@@ -33,7 +33,7 @@ static func art(civ: String, type: String, level: int, variant := 0) -> Texture2
 ## A square picture, or a big "?" where there is none yet
 static func picture(tex: Texture2D, size := 112.0) -> Control:
 	var frame := PanelContainer.new()
-	var fs := UiKit.box(Color("0a1426"), 12, UiKit.LINE)
+	var fs := UiKit.box(Color("201913"), 12, UiKit.LINE)
 	fs.content_margin_left = 4
 	fs.content_margin_right = 4
 	fs.content_margin_top = 4
@@ -175,7 +175,7 @@ static func _card_state(civ: String, level: int) -> Dictionary:
 static func _card(tex: Texture2D, name: String, type: String, st_s: Dictionary, own := false, badge := "") -> Control:
 	var card := PanelContainer.new()
 	card.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	var sb := UiKit.box(Color("1e2447") if own else UiKit.PANEL, 12, UiKit.GOLD if own else UiKit.LINE)
+	var sb := UiKit.box(Color("3f342b") if own else UiKit.PANEL, 12, UiKit.GOLD if own else UiKit.LINE)
 	sb.content_margin_left = 8
 	sb.content_margin_right = 8
 	sb.content_margin_top = 8

@@ -176,7 +176,7 @@ func _build_content() -> void:
 	var premium := bool(me.get("premium", Store.premium))
 
 	# Who: the face of the best ruler, name, e-mail, joined; "Premium" on the right for premium accounts
-	var hero := _panel(Color("151d3a"), UiKit.GOLD, 18)
+	var hero := _panel(Color("322921"), UiKit.GOLD, 18)
 	_body.add_child(hero)
 	var hm := MarginContainer.new()
 	for edge in ["left", "right", "top", "bottom"]:
@@ -239,7 +239,7 @@ func _build_content() -> void:
 	_body.add_child(_achievements_panel())
 
 	# The ruler collection (opens the store)
-	var collection := _panel(Color("151d35"), UiKit.LINE, 17)
+	var collection := _panel(Color("2e261f"), UiKit.LINE, 17)
 	collection.name = "RulerCollectionSection"
 	_body.add_child(collection)
 	var cv := VBoxContainer.new()
@@ -250,9 +250,8 @@ func _build_content() -> void:
 	var ct := _section_title("Hökmdar kolleksiyası", "♛")
 	ct.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	ch.add_child(ct)
-	var go := UiKit.back_button(func(): StoreScreen.return_to_scene = "profile"; App.go("store"), 52.0)
+	var go := UiKit.back_button(func(): StoreScreen.return_to_scene = "profile"; App.go("store"), 52.0, true)
 	go.name = "OpenStore"
-	go.text = "→"
 	ch.add_child(go)
 	var owned := 0
 	var total := 0
@@ -269,7 +268,7 @@ func _build_content() -> void:
 	bar.value = owned
 	bar.show_percentage = false
 	bar.custom_minimum_size.y = 8
-	bar.add_theme_stylebox_override("background", UiKit.box(Color("0f1530"), 4))
+	bar.add_theme_stylebox_override("background", UiKit.box(Color("292019"), 4))
 	var fill := UiKit.box(UiKit.GOLD, 4)
 	fill.content_margin_top = 0
 	fill.content_margin_bottom = 0
@@ -291,7 +290,7 @@ func _build_content() -> void:
 	var bottom_cols: BoxContainer = HBoxContainer.new() if _wide else VBoxContainer.new()
 	bottom_cols.add_theme_constant_override("separation", 14)
 	_body.add_child(bottom_cols)
-	var language_panel := _panel(Color("151d35"), UiKit.LINE, 17)
+	var language_panel := _panel(Color("2e261f"), UiKit.LINE, 17)
 	language_panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	bottom_cols.add_child(language_panel)
 	var lv := VBoxContainer.new()
@@ -301,7 +300,7 @@ func _build_content() -> void:
 	# two columns also on a PC: the panel is half the width there and 4 columns cut the names
 	lv.add_child(UiKit.lang_grid(2, _build, 52.0))
 
-	var account_panel := _panel(Color("151d35"), UiKit.LINE, 17)
+	var account_panel := _panel(Color("2e261f"), UiKit.LINE, 17)
 	account_panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	bottom_cols.add_child(account_panel)
 	var ac := VBoxContainer.new()
@@ -361,9 +360,8 @@ func _achievements_panel() -> PanelContainer:
 	var ct := _section_title("Nailiyyətlər", "🏆")
 	ct.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	ch.add_child(ct)
-	var go := UiKit.back_button(func(): AchievementsScreen.return_to_scene = "profile"; App.go("achievements"), 52.0)
+	var go := UiKit.back_button(func(): AchievementsScreen.return_to_scene = "profile"; App.go("achievements"), 52.0, true)
 	go.name = "OpenAchievements"
-	go.text = "→"
 	ch.add_child(go)
 	var prof: Dictionary = Awards.data.get("profile", {}) if Awards.mine() else {}
 	if str(prof.get("title", "")) != "" and not Achievements.by_id(str(prof.title)).is_empty():
@@ -396,7 +394,7 @@ func _ruler_tile(civ: String, level: int) -> Control:
 	p.custom_minimum_size = Vector2(72, 112) if _wide else Vector2(56, 96)
 	p.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	p.clip_children = CanvasItem.CLIP_CHILDREN_AND_DRAW
-	p.add_theme_stylebox_override("panel", UiKit.box(Color("10172b"), 12))
+	p.add_theme_stylebox_override("panel", UiKit.box(Color("251e19"), 12))
 	var ring := Panel.new()
 	ring.set_anchors_preset(Control.PRESET_FULL_RECT)
 	ring.mouse_filter = Control.MOUSE_FILTER_IGNORE

@@ -426,7 +426,7 @@ func _divider(text: String, cy: float, with_refresh: bool) -> void:
 
 
 func _pill(text: String, on: bool, cb: Callable) -> Button:
-	var b := UiKit.button(text, cb, "tab_on" if on else "second")
+	var b := UiKit.button(text, cb, "tab_on" if on else "tab")
 	b.set_meta("ts", true)
 	b.custom_minimum_size = Vector2(0, 42 * _u)
 	b.add_theme_font_size_override("font_size", int(16 * _u))

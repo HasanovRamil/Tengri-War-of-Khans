@@ -1390,7 +1390,26 @@
     "Bu alış başqa hesaba yazılıb": "Bu satın alma başka bir hesaba ait",
     "Qut almaq üçün əvvəlcə hesab aç. Hesabın varsa, «Daxil ol»-a keç.": "Kut almak için önce hesap aç. Hesabın varsa «Giriş yap»a geç.",
     "itch.io-da ödə, sonra oyuna qayıt — Qut özü əlavə olunacaq": "itch.io'da öde, sonra oyuna dön — Kut kendiliğinden eklenecek",
-    "Ödəniş alınmadı": "Ödeme alınamadı"
+    "Ödəniş alınmadı": "Ödeme alınamadı",
+    "Artıq hesabın var?": "Zaten hesabın var mı?",
+    "E-poçt ünvanı": "E-posta adresi",
+    "E-poçt ünvanını daxil et": "E-posta adresini gir",
+    "Giriş": "Giriş",
+    "Giriş et": "Giriş yap",
+    "Hesab yarat": "Hesap oluştur",
+    "Hesaba giriş": "Hesaba giriş",
+    "Hesaba giriş et": "Giriş yap",
+    "Hesabın yoxdur?": "Hesabın yok mu?",
+    "Qeydiyyatdan keç": "Kayıt ol",
+    "Qonaq kimi oyna": "Misafir olarak oyna",
+    "Və ya": "Veya",
+    "İstifadəçi adı / e-poçt": "Kullanıcı adı / e-posta",
+    "İstifadəçi adı və ya e-poçt daxil et": "Kullanıcı adını veya e-postanı gir",
+    "İstifadəçi adını daxil et": "Kullanıcı adını gir",
+    "Şifrə təyin et (min. 6 simvol)": "Şifre belirle (en az 6 karakter)",
+    "Şifrəni göstər": "Şifreyi göster",
+    "Şifrəni yenidən daxil et": "Şifreyi tekrar gir",
+    "Şifrənin təkrarı": "Şifre tekrarı"
   },
   "data": {
     "civs": {

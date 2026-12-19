@@ -1390,7 +1390,26 @@
     "Bu alış başqa hesaba yazılıb": "Эта покупка записана на другой аккаунт",
     "Qut almaq üçün əvvəlcə hesab aç. Hesabın varsa, «Daxil ol»-a keç.": "Чтобы купить Кут, сначала создайте аккаунт. Если он есть, нажмите «Войти».",
     "itch.io-da ödə, sonra oyuna qayıt — Qut özü əlavə olunacaq": "Оплатите на itch.io и вернитесь в игру — Кут зачислится сам",
-    "Ödəniş alınmadı": "Оплата не прошла"
+    "Ödəniş alınmadı": "Оплата не прошла",
+    "Artıq hesabın var?": "Уже есть аккаунт?",
+    "E-poçt ünvanı": "Адрес эл. почты",
+    "E-poçt ünvanını daxil et": "Введите адрес эл. почты",
+    "Giriş": "Вход",
+    "Giriş et": "Войти",
+    "Hesab yarat": "Создать аккаунт",
+    "Hesaba giriş": "Вход в аккаунт",
+    "Hesaba giriş et": "Войти",
+    "Hesabın yoxdur?": "Нет аккаунта?",
+    "Qeydiyyatdan keç": "Зарегистрироваться",
+    "Qonaq kimi oyna": "Играть как гость",
+    "Və ya": "Или",
+    "İstifadəçi adı / e-poçt": "Имя пользователя / эл. почта",
+    "İstifadəçi adı və ya e-poçt daxil et": "Введите имя или эл. почту",
+    "İstifadəçi adını daxil et": "Введите имя пользователя",
+    "Şifrə təyin et (min. 6 simvol)": "Придумайте пароль (мин. 6 символов)",
+    "Şifrəni göstər": "Показать пароль",
+    "Şifrəni yenidən daxil et": "Введите пароль ещё раз",
+    "Şifrənin təkrarı": "Повтор пароля"
   },
   "data": {
     "civs": {

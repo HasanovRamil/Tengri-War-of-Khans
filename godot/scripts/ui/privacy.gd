@@ -123,7 +123,7 @@ static func open(host: Control, mode := "read", on_accept := Callable(), on_leav
 	hr.add_theme_constant_override("separation", 12)
 	head.add_child(hr)
 	var emblem := PanelContainer.new()
-	emblem.add_theme_stylebox_override("panel", UiKit.disc(Color("0a1624"), 52, UiKit.GOLD, 8))
+	emblem.add_theme_stylebox_override("panel", UiKit.disc(Color("1e1812"), 52, UiKit.GOLD, 8))
 	emblem.custom_minimum_size = Vector2(52, 52)
 	emblem.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	var ic := TextureRect.new()

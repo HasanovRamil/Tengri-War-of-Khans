@@ -196,21 +196,15 @@ func _on_store_message(t: String) -> void:
 
 func _build() -> void:
 	var titles := {"ai": "Oyunu qur", "hotseat": Layout.one_device(), "create": "Oyun yarat", "join": "Oyuna qoşul", "seat": "Dövləti dəyiş", "room": "Otaq ayarları"}
-	if UiKit.is_wide(self):
-		# PC / tablet: the side menu and the whole window
-		var parts := UiKit.nav_page(self, UiKit.nav_section(self), I18n.t(titles[mode]), _back)
-		_body = parts[0]
-		_body.mouse_filter = Control.MOUSE_FILTER_PASS
-		_bottom = parts[1]
-		var psc := find_child("PageScroll", true, false) as ScrollContainer
-		if psc != null:
-			psc.scroll_deadzone = 12
-	else:
-		_build_frame(I18n.t(titles[mode]))
+	# the yurt frame on a phone and a PC alike
+	var parts := UiKit.nav_page(self, UiKit.nav_section(self), I18n.t(titles[mode]), _back)
+	_body = parts[0]
+	_body.mouse_filter = Control.MOUSE_FILTER_PASS
+	_bottom = parts[1]
 	if step == 0 and mode in ["ai", "hotseat", "create"]:
 		# what this mode is, in plain words, above its settings
 		var intro := PanelContainer.new()
-		intro.add_theme_stylebox_override("panel", UiKit.box(Color("151d3a"), 15, UiKit.GOLD))
+		intro.add_theme_stylebox_override("panel", UiKit.box(Color("322921"), 15, UiKit.GOLD))
 		var iv := VBoxContainer.new()
 		iv.add_theme_constant_override("separation", 3)
 		intro.add_child(iv)
@@ -231,48 +225,6 @@ func _build() -> void:
 		_states()
 
 
-## The phone frame: "‹", the title, a scrolling body and the bottom buttons
-func _build_frame(title_text: String) -> void:
-	UiKit.clear(self)
-	var bg := ColorRect.new()
-	bg.color = UiKit.BG
-	bg.set_anchors_preset(Control.PRESET_FULL_RECT)
-	add_child(bg)
-	var m := MarginContainer.new()
-	m.set_anchors_preset(Control.PRESET_FULL_RECT)
-	for k in ["left", "right"]:
-		m.add_theme_constant_override("margin_" + k, 16)
-	m.add_theme_constant_override("margin_top", 20)
-	m.add_theme_constant_override("margin_bottom", 16)
-	add_child(m)
-	var v := VBoxContainer.new()
-	v.add_theme_constant_override("separation", 10)
-	m.add_child(v)
-	var head := HBoxContainer.new()
-	head.add_theme_constant_override("separation", 14)
-	v.add_child(head)
-	head.add_child(UiKit.back_button(_back, 56.0))
-	var tl := UiKit.title(title_text, 36)
-	tl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	tl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	head.add_child(tl)
-	var sc := ScrollContainer.new()
-	sc.name = "PageScroll"
-	sc.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	# Smooth vertical touch scrolling on Android/iOS even when starting drag over a button
-	sc.scroll_deadzone = 12
-	v.add_child(sc)
-	_body = VBoxContainer.new()
-	_body.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	_body.add_theme_constant_override("separation", 10)
-	_body.mouse_filter = Control.MOUSE_FILTER_PASS
-	sc.add_child(_body)
-	_bottom = VBoxContainer.new()
-	_bottom.add_theme_constant_override("separation", 8)
-	v.add_child(_bottom)
-
-
 func _back() -> void:
 	if mode == "seat" or mode == "room":
 		App.go("lobby")
@@ -286,7 +238,7 @@ func _back() -> void:
 func _section(text: String) -> void:
 	var card := PanelContainer.new()
 	card.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	card.add_theme_stylebox_override("panel", UiKit.box(Color("171f3c"), 15, UiKit.LINE))
+	card.add_theme_stylebox_override("panel", UiKit.box(Color("342b23"), 15, UiKit.LINE))
 	var margin := MarginContainer.new()
 	for edge in ["left", "right", "top", "bottom"]:
 		margin.add_theme_constant_override("margin_" + edge, 12)
