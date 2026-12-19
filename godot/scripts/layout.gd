@@ -46,6 +46,14 @@ static func is_pc() -> bool:
 	return OS.has_feature("pc") and not OS.has_feature("web")
 
 
+## Rewarded video ads run only in the phone apps (AdMob on Android and iOS). The PC, browser and
+## itch.io builds show no ads and no "watch a video" offer. TENGRI_AS_PHONE=1 counts as a phone.
+static func has_ads() -> bool:
+	if OS.get_environment("TENGRI_AS_PHONE") == "1":
+		return true
+	return OS.has_feature("android") or OS.has_feature("ios")
+
+
 ## the name of the mode where friends take turns on one phone or PC
 static func one_device() -> String:
 	return "Bir cihazda"

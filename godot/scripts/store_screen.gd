@@ -796,11 +796,12 @@ func _tab_free() -> void:
 	var w: Dictionary = Store.wallet
 	var g := _grid(2 if _wide else 1, 14)
 	_content.add_child(g)
-	# a video: +10 Qut
+	# a video: +10 Qut (phone apps only: the PC and itch.io builds have no ads)
 	var v: Dictionary = w.get("video", {}) if w.get("video") is Dictionary else {}
 	var vn := int(v.get("n", 0))
 	var vmax := int(v.get("perDay", 10))
-	g.add_child(_free_row("lp_f_video", I18n.t("Video izlə"), I18n.t("+{q} Qut · Bu gün {a} / {b}", {"q": int(v.get("qut", 10)), "a": vn, "b": vmax}), float(vn) / maxf(1.0, float(vmax)), I18n.t("İzlə"), false, _watch_video, "VideoRow", "%d / %d" % [vn, vmax], true))
+	if Layout.has_ads():
+		g.add_child(_free_row("lp_f_video", I18n.t("Video izlə"), I18n.t("+{q} Qut · Bu gün {a} / {b}", {"q": int(v.get("qut", 10)), "a": vn, "b": vmax}), float(vn) / maxf(1.0, float(vmax)), I18n.t("İzlə"), false, _watch_video, "VideoRow", "%d / %d" % [vn, vmax], true))
 	# the starter gift: once per account
 	var starter = w.get("starter")
 	if starter is Dictionary and bool(starter.get("available", false)):
@@ -1235,6 +1236,8 @@ func _restore_streak(cost: int) -> void:
 ## A rewarded video pays only when the ad network tells the server it was watched to its end
 ## (/api/ads/ssv). This build has no ad player yet, so it says so instead of pretending.
 func _watch_video() -> void:
+	if not Layout.has_ads():
+		return
 	if not Net.logged_in():
 		Store.login_required.emit()
 		return
