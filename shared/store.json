@@ -94,5 +94,175 @@
       "KG",
       "TM"
     ]
+  },
+  "_qut": "Qut: mağazanın valyutası, balansı serverdə hesabdadır (src/game/wallet.ts, godot/scripts/store.gd). packs = Google Play istehlak məhsulları (qut_<miqdar>) və itch.io sub-məhsulları; usd yalnız göstərmək üçündür, real qiyməti Play Console və itch qoyur. chests: odds = hər hökmdar üçün Sıradan/Nadir/Epik faizi (Sıradan = 1-ci, Nadir = 2-ci, Epik = 3-cü səviyyə hökmdar); səndə olan hökmdar çıxmır, heç biri qalmayıbsa Qut qaytarılır. chestBanCountries: pullu sandıq bağlı olan ölkələr; chestMinAge: bu yaşdan kiçik hesablara sandıq bağlıdır. rotation: hər həftə (Bakı vaxtı bazar ertəsi 00:00) 3 dövlətin 3-cü hökmdarı Qut ilə. daily: 7 günlük giriş mükafatları, 7-ci gün üstəlik pulsuz kiçik sandıq. video: mükafatlı reklam (reklam SDK-sı qoşulanda). level: səviyyə L→L+1 üçün xpPerLevel×L XP, hər səviyyə qut. missions: hər gün 2 tapşırıq, oyun xülasəsinin stat-ı ilə sayılır.",
+  "qut": {
+    "packs": [
+      {
+        "id": "qut_500",
+        "qut": 500,
+        "bonus": 0,
+        "usd": 0.99
+      },
+      {
+        "id": "qut_1000",
+        "qut": 1000,
+        "bonus": 0,
+        "usd": 1.49
+      },
+      {
+        "id": "qut_1500",
+        "qut": 1500,
+        "bonus": 0,
+        "usd": 1.99
+      },
+      {
+        "id": "qut_3000",
+        "qut": 3000,
+        "bonus": 0,
+        "usd": 3.99
+      },
+      {
+        "id": "qut_5000",
+        "qut": 5000,
+        "bonus": 0,
+        "usd": 5.99
+      },
+      {
+        "id": "qut_10000",
+        "qut": 10000,
+        "bonus": 1000,
+        "usd": 10.99
+      },
+      {
+        "id": "qut_25000",
+        "qut": 25000,
+        "bonus": 3000,
+        "usd": 24.99
+      },
+      {
+        "id": "qut_100000",
+        "qut": 100000,
+        "bonus": 15000,
+        "usd": 89.99,
+        "best": true
+      }
+    ],
+    "chests": [
+      {
+        "id": "small",
+        "cost": 500,
+        "rulers": 1,
+        "odds": [
+          75,
+          20,
+          5
+        ]
+      },
+      {
+        "id": "khan",
+        "cost": 1400,
+        "rulers": 3,
+        "odds": [
+          60,
+          30,
+          10
+        ],
+        "popular": true
+      },
+      {
+        "id": "legend",
+        "cost": 2300,
+        "rulers": 5,
+        "odds": [
+          45,
+          35,
+          20
+        ],
+        "epicAtLeast": 1
+      }
+    ],
+    "chestBanCountries": [
+      "BE"
+    ],
+    "chestMinAge": 18,
+    "rotation": {
+      "count": 3,
+      "level": 3,
+      "price": 2500
+    },
+    "daily": [
+      10,
+      15,
+      20,
+      25,
+      35,
+      50,
+      100
+    ],
+    "dailyChest": "small",
+    "dailyChestQut": 400,
+    "video": {
+      "qut": 12,
+      "perDay": 10
+    },
+    "level": {
+      "xpPerLevel": 100,
+      "qut": 50
+    },
+    "xp": {
+      "played": 50,
+      "won": 100,
+      "perRound": 2,
+      "maxRounds": 100,
+      "perKill": 5,
+      "maxKills": 40
+    },
+    "missions": [
+      {
+        "id": "play1",
+        "stat": "played",
+        "target": 1,
+        "qut": 25,
+        "text": "1 oyun bitir"
+      },
+      {
+        "id": "win1",
+        "stat": "won",
+        "target": 1,
+        "qut": 40,
+        "text": "1 oyun qazan"
+      },
+      {
+        "id": "kills10",
+        "stat": "kills",
+        "target": 10,
+        "qut": 25,
+        "text": "10 düşmən əsgəri məhv et"
+      },
+      {
+        "id": "capture2",
+        "stat": "captures",
+        "target": 2,
+        "qut": 30,
+        "text": "2 şəhər fəth et"
+      },
+      {
+        "id": "rounds50",
+        "stat": "roundsAlive",
+        "target": 50,
+        "qut": 25,
+        "text": "50 tur oyna"
+      },
+      {
+        "id": "play3",
+        "stat": "played",
+        "target": 3,
+        "qut": 50,
+        "text": "3 oyun bitir"
+      }
+    ],
+    "missionsPerDay": 2,
+    "dayOffsetHours": 4
   }
 }

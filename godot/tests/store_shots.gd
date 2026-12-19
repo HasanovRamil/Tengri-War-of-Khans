@@ -1,5 +1,5 @@
 extends Node
-## Desktop + portrait smoke test for the khans store.
+## Desktop + portrait smoke test for every ruler for real money (RulerStore, from the store's Krallar tab).
 ## xvfb-run -a godot --path godot --rendering-driver opengl3 res://tests/store_shots.tscn
 var OUT := _tmp_dir("godot_store")
 
@@ -10,11 +10,11 @@ func _ready() -> void:
 	get_parent().remove_child.call_deferred(self)
 	get_tree().root.add_child.call_deferred(self)
 	await _frames(3)
-	App.go("store")
+	App.go("rulers")
 	await _frames(15)
 	var store = get_tree().current_scene
-	if not store is StoreScreen:
-		_fail("store scene did not open")
+	if not store is RulerStore:
+		_fail("rulers scene did not open")
 		return
 	store._filter = "america"
 	var americas: Array = store._filtered_civs()
@@ -32,7 +32,7 @@ func _ready() -> void:
 	get_window().size = Vector2i(900, 1400)
 	await _frames(15)
 	store = get_tree().current_scene
-	if not store is StoreScreen or not _check_grid(store, 2):
+	if not store is RulerStore or not _check_grid(store, 2):
 		_fail("store did not adapt to portrait size")
 		return
 	await _shot("portrait")
@@ -41,7 +41,7 @@ func _ready() -> void:
 	get_window().size = Vector2i(390, 844)
 	await _frames(15)
 	store = get_tree().current_scene
-	if not store is StoreScreen or not _check_grid(store, 2):
+	if not store is RulerStore or not _check_grid(store, 2):
 		_fail("store did not adapt to narrow phone size")
 		return
 	await _shot("phone")
@@ -112,7 +112,7 @@ func _ready() -> void:
 	get_tree().quit()
 
 
-func _check_grid(store: StoreScreen, expected_columns: int) -> bool:
+func _check_grid(store: RulerStore, expected_columns: int) -> bool:
 	if store._scroll == null or not is_instance_valid(store._scroll):
 		_fail("store scroll container is missing")
 		return false

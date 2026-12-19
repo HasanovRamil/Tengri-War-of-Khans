@@ -223,3 +223,11 @@ king_vikings_2,"Vikinqlər: Harald Hardrada","Vikings: Harald Hardrada",2,1.50,0
 king_vikings_3,"Vikinqlər: Böyük Knud","Vikings: Cnut the Great",3,2.00,1.00,3.00
 pack_vikings_all,"Vikinqlər: bütün hökmdarlar","Vikings: all rulers",1+2+3,3.38,1.69,5.06
 pack_vikings_23,"Vikinqlər: 2-ci və 3-cü hökmdar","Vikings: rulers 2 and 3",2+3,2.63,1.31,3.94
+qut_500,"500 Qut","500 Qut",qut,0.99,0.50,1.49
+qut_1000,"1,000 Qut","1,000 Qut",qut,1.49,0.75,2.24
+qut_1500,"1,500 Qut","1,500 Qut",qut,1.99,1.00,2.99
+qut_3000,"3,000 Qut","3,000 Qut",qut,3.99,2.00,5.99
+qut_5000,"5,000 Qut","5,000 Qut",qut,5.99,3.00,8.99
+qut_10000,"11,000 Qut","11,000 Qut",qut,10.99,5.50,16.49
+qut_25000,"28,000 Qut","28,000 Qut",qut,24.99,12.50,37.48
+qut_100000,"115,000 Qut","115,000 Qut",qut,89.99,45.00,134.99

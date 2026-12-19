@@ -102,6 +102,8 @@ export function grant(e: Entitlements, levels: number[], civId: string): void {
 export interface Sources {
   purchases?: { productId: string; revoked?: number }[];
   gifts?: { civId: string; levels: number[] }[];
+  /** rulers that came from Qut (chests, the weekly rotation): src/game/wallet.ts */
+  wallet?: { rulers?: string[] };
 }
 
 /** Take back the levels of a refunded purchase. A level stays when another purchase that was not
@@ -114,6 +116,7 @@ export function revokePurchase(e: Entitlements & Sources, p: Product): number[] 
     if (q) for (const l of q.levels) kept.add(`${q.civId}:${l}`);
   }
   for (const g of e.gifts ?? []) for (const l of g.levels) kept.add(`${g.civId}:${l}`);
+  for (const k of e.wallet?.rulers ?? []) kept.add(k);
   const gone = p.levels.filter((l) => !kept.has(`${p.civId}:${l}`) && (e.owned ?? []).includes(`${p.civId}:${l}`));
   e.owned = (e.owned ?? []).filter((k) => !gone.some((l) => k === `${p.civId}:${l}`));
   return gone;
@@ -147,6 +150,13 @@ export function parseItchExternalId(ext: string): { product: Product; market: Ma
   const m = /^(.+?)(?:_(az|high))?$/.exec(String(ext));
   const product = m ? parseProduct(m[1]) : undefined;
   return product ? { product, market: (m![2] as Market | undefined) ?? 'world' } : undefined;
+}
+
+/** A Qut pack's itch External ID: qut_<amount> (world) or qut_<amount>_high */
+export function parseItchQut(ext: string): { id: string; market: Market } | undefined {
+  const m = /^(qut_\d+)(?:_(high))?$/.exec(String(ext));
+  const packs = (store as unknown as { qut?: { packs?: { id: string }[] } }).qut?.packs ?? [];
+  return m && packs.some((p) => p.id === m[1]) ? { id: m[1], market: (m[2] as Market | undefined) ?? 'world' } : undefined;
 }
 
 /** True when a price paid in market `paid` is at least the one of market `due` (az < world < high) */

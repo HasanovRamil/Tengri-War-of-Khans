@@ -8,6 +8,7 @@ signal game_changed(id: String)
 signal friends_changed
 signal bot_note(note: Dictionary)
 signal achievements_changed ## the server credited a game: ask Awards for the news
+signal wallet_changed ## Qut changed on the server (a game credited, an itch payment): ask the store
 
 const CFG := "user://net.cfg"
 ## the game's server, behind the ocaq.net HTTPS proxy (the proxy strips /ramilisaugur)
@@ -238,6 +239,8 @@ func _process(delta: float) -> void:
 						bot_note.emit(d)
 					"achievements":
 						achievements_changed.emit()
+					"wallet":
+						wallet_changed.emit()
 		WebSocketPeer.STATE_CLOSED:
 			_ws = null
 			_ws_retry = 3.0

@@ -11,6 +11,8 @@ const Privacy := preload("res://scripts/ui/privacy.gd")
 signal changed
 signal message(text: String)
 signal login_required
+## Qut changed (the wallet below came back from the server)
+signal wallet_changed
 # CI validation: guest purchase access is guarded before platform billing starts.
 
 const CFG := "user://store.cfg"
@@ -39,6 +41,9 @@ var _billing: Node = null
 var _usage_left := 60.0
 var _itch_market := "world" ## Windows / web: the price market the server found from the IP
 var _was_logged_in := false
+## Qut: the account's wallet as the server sent it (GET /api/wallet, src/game/wallet.ts); {} = not loaded
+var wallet: Dictionary = {}
+var wallet_loading := false
 
 
 func _ready() -> void:
@@ -60,6 +65,8 @@ func _ready() -> void:
 	if Net.logged_in():
 		Net.call_api("POST", "/api/me/session")
 		sync_account()
+	Net.wallet_changed.connect(load_wallet)
+	Net.achievements_changed.connect(load_wallet)
 
 
 func _process(delta: float) -> void:
@@ -75,6 +82,7 @@ func _process(delta: float) -> void:
 
 
 func _clear_guest_entitlements() -> void:
+	wallet = {}
 	if owned.is_empty() and not premium:
 		return
 	owned.clear()
@@ -217,7 +225,7 @@ func price_text(p: Dictionary) -> String:
 
 
 func all_product_ids() -> Array:
-	var out := []
+	var out := qut_pack_ids()
 	for c in Data.civs:
 		for part in ["1", "2", "3"]:
 			if not is_free(c, int(part)):
@@ -358,6 +366,12 @@ func _on_purchases(res: Dictionary, full := false) -> void:
 		if state != PURCHASED:
 			continue
 		var token := String(pur.get("purchase_token", ""))
+		# a Qut pack: the server credits it once, then it is consumed (so it can be bought again);
+		# if the server can't be reached it stays unconsumed and comes back at the next start
+		var qut_ids: Array = (pur.get("product_ids", []) as Array).filter(func(x): return qut_pack(String(x)).size() > 0)
+		if not qut_ids.is_empty():
+			_credit_qut(String(qut_ids[0]), token)
+			continue
 		for pid in pur.get("product_ids", []):
 			var p := parse(String(pid))
 			if p.is_empty():
@@ -386,13 +400,13 @@ func _on_purchases(res: Dictionary, full := false) -> void:
 			changed.emit()
 
 
-## Start the Google Play purchase screen
+## Start the Google Play purchase screen (a ruler product, or a Qut pack from qut_pack())
 func buy(p: Dictionary) -> void:
 	if not Net.logged_in():
-		message.emit(I18n.t("Hökmdar almaq üçün əvvəlcə hesab aç. Hesabın varsa, «Daxil ol»-a keç."))
+		message.emit(I18n.t("Hökmdar almaq üçün əvvəlcə hesab aç. Hesabın varsa, «Daxil ol»-a keç." if not p.has("qut") else "Qut almaq üçün əvvəlcə hesab aç. Hesabın varsa, «Daxil ol»-a keç."))
 		login_required.emit()
 		return
-	var why := buy_blocker(p)
+	var why := buy_blocker(p) if not p.has("qut") else ""
 	if why != "":
 		message.emit(I18n.t(why))
 		return
@@ -406,7 +420,7 @@ func buy(p: Dictionary) -> void:
 	var r: Dictionary = _billing.purchase(String(p.id))
 	var code := int(r.get("response_code", -1))
 	if code == 4: # ITEM_UNAVAILABLE: the product is not (yet) active in Play Console
-		message.emit(I18n.t("Bu hökmdar hələ Google Play-də satışa çıxmayıb"))
+		message.emit(I18n.t("Bu məhsul hələ Google Play-də satışa çıxmayıb"))
 	elif code != RC_OK:
 		message.emit(I18n.t("Ödəniş açılmadı ({n})", {"n": code}))
 
@@ -453,7 +467,7 @@ func _buy_itch(p: Dictionary) -> void:
 	if not _open_url(url):
 		message.emit(I18n.t("Brauzer yeni pəncərəni blokladı — düyməni bir də bas"))
 		return
-	message.emit(I18n.t("itch.io-da ödə, sonra oyuna qayıt — hökmdar özü açılacaq"))
+	message.emit(I18n.t("itch.io-da ödə, sonra oyuna qayıt — hökmdar özü açılacaq" if not p.has("qut") else "itch.io-da ödə, sonra oyuna qayıt — Qut özü əlavə olunacaq"))
 	_itch_wait_until = Time.get_ticks_msec() + 15 * 60 * 1000.0
 	_poll_itch()
 
@@ -471,13 +485,111 @@ func _poll_itch() -> void:
 	while Time.get_ticks_msec() < _itch_wait_until:
 		await get_tree().create_timer(10.0).timeout
 		var before := owned.size()
+		var qut_before := qut()
 		await sync_account()
+		await load_wallet()
 		if owned.size() > before:
 			_itch_wait_until = 0.0
 			message.emit(I18n.t("Hökmdar açıldı!"))
+		elif qut() > qut_before:
+			_itch_wait_until = 0.0
+			message.emit(I18n.t("Qut əlavə olundu!"))
 
 
 ## Back from the browser: fetch what the account now holds
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_APPLICATION_FOCUS_IN and Time.get_ticks_msec() < _itch_wait_until:
 		sync_account()
+		load_wallet()
+
+
+# ---------- Qut (the server keeps it: src/game/wallet.ts) ----------
+
+
+func qut() -> int:
+	return int(wallet.get("qut", 0))
+
+
+func qut_pack_ids() -> Array:
+	var out := []
+	for p in data.get("qut", {}).get("packs", []):
+		out.append(String(p.id))
+	return out
+
+
+## The pack {id, qut, bonus, usd, best} of a product id, {} for any other id
+func qut_pack(id: String) -> Dictionary:
+	for p in data.get("qut", {}).get("packs", []):
+		if String(p.id) == id:
+			return p
+	return {}
+
+
+## The pack's price: Google Play's text once loaded, else the list price of this market (itch: +50% abroad)
+func qut_price_text(p: Dictionary) -> String:
+	if prices.has(p.id):
+		return prices[p.id]
+	var usd := float(p.get("usd", 0.0))
+	match market():
+		"az":
+			usd = maxf(0.3, round(usd * 50.0) / 100.0)
+		"high":
+			usd = round(usd * 150.0) / 100.0
+	return "$%.2f" % usd
+
+
+func load_wallet() -> void:
+	if not Net.logged_in() or wallet_loading:
+		return
+	wallet_loading = true
+	var r: Dictionary = await Net.call_api("GET", "/api/wallet")
+	wallet_loading = false
+	if r.ok and r.data is Dictionary:
+		_take_wallet(r.data)
+
+
+## A Qut action (daily, level, mission, chest, rotation, video): {ok, result, error}
+func wallet_act(path: String, body := {}) -> Dictionary:
+	if not Net.logged_in():
+		login_required.emit()
+		return {"ok": false, "error": I18n.t("Qut üçün hesaba daxil ol")}
+	var r: Dictionary = await Net.call_api("POST", "/api/wallet/" + path, body)
+	if not r.ok:
+		var params: Dictionary = r.get("params", {}) if r.get("params") is Dictionary else {}
+		return {"ok": false, "error": I18n.t(str(r.get("error", "Xəta")), params)}
+	if r.data is Dictionary and r.data.get("wallet") is Dictionary:
+		_take_wallet(r.data.wallet)
+	return {"ok": true, "result": r.data.get("result", {}) if r.data is Dictionary else {}}
+
+
+func _take_wallet(w: Dictionary) -> void:
+	wallet = w
+	# rulers from a chest or the rotation are on the account: bring them in
+	if w.get("owned") is Array:
+		var now: Array = []
+		for k in (w.owned as Array) + _play_owned:
+			if not now.has(k):
+				now.append(k)
+		now.sort()
+		var before := owned.duplicate()
+		before.sort()
+		if now != before:
+			owned = now
+			_save()
+			changed.emit()
+	wallet_changed.emit()
+
+
+func _credit_qut(pid: String, token: String) -> void:
+	if not Net.logged_in():
+		return
+	var r: Dictionary = await Net.call_api("POST", "/api/wallet/purchase", {"productId": pid, "purchaseToken": token})
+	if not r.ok:
+		message.emit(I18n.t(str(r.get("error", "Ödəniş alınmadı"))))
+		return
+	if _billing != null:
+		_billing.consume_purchase(token)
+	if r.data is Dictionary and r.data.get("wallet") is Dictionary:
+		_take_wallet(r.data.wallet)
+	if r.data is Dictionary and bool(r.data.get("credited", false)):
+		message.emit(I18n.t("Qut əlavə olundu!"))

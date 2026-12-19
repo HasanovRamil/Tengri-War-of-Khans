@@ -10,6 +10,7 @@ import { RULERS } from '../src/game/rulers';
 import { allProducts, itchExternalId, listPrice, MARKETS, type Market } from '../src/game/store';
 import type { CivId } from '../src/game/types';
 import en from '../shared/i18n/en.json';
+import { QUT, packQut } from '../src/game/wallet';
 
 const enShort = (id: string) => ((en as any).data.civs[id]?.[1] as string) ?? id;
 
@@ -27,6 +28,13 @@ for (const p of allProducts()) {
   const titleEn = p.levels.length === 1 ? `${enShort(p.civId)}: ${enR[p.levels[0] - 1]}` : p.levels.length === 3 ? `${enShort(p.civId)}: all rulers` : `${enShort(p.civId)}: rulers 2 and 3`;
   rows.push([p.id, q(titleAz), q(titleEn), p.levels.join('+'), listPrice(p, 'world').toFixed(2), listPrice(p, 'az').toFixed(2), listPrice(p, 'high').toFixed(2)].join(','));
   for (const m of ['world', 'high'] as Market[]) itch.push([itchExternalId(p.id, m), q(titleEn), listPrice(p, m).toFixed(2), m].join(','));
+}
+// Qut packs: consumables (the app consumes each purchase once the server has credited it), the same markets
+for (const p of QUT.packs) {
+  const n = packQut(p).toLocaleString('en-US');
+  const price = (m: Market) => (m === 'az' ? Math.max(0.3, Math.round(p.usd * 50) / 100) : m === 'high' ? Math.round(p.usd * 150) / 100 : p.usd);
+  rows.push([p.id, q(`${n} Qut`), q(`${n} Qut`), 'qut', price('world').toFixed(2), price('az').toFixed(2), price('high').toFixed(2)].join(','));
+  for (const m of ['world', 'high'] as Market[]) itch.push([itchExternalId(p.id, m), q(`${n} Qut`), price(m).toFixed(2), m].join(','));
 }
 fs.mkdirSync('store', { recursive: true });
 fs.writeFileSync('store/play-products.csv', rows.join('\n') + '\n');

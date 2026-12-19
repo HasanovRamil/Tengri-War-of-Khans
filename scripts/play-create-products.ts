@@ -119,7 +119,9 @@ async function main() {
   let failed = 0;
   for (const row of rows) {
     const tiers = { world: await regionPrices(row.world), az: await regionPrices(row.az$), high: await regionPrices(row.high) };
-    const description = `Unlocks ${row.en} in Tengri: War of Khans. A one-time purchase that stays on your account.`;
+    const description = row.levels === 'qut'
+      ? `${row.en} for the store of Tengri: War of Khans: royal chests and the rulers of the week. Added to your account balance.`
+      : `Unlocks ${row.en} in Tengri: War of Khans. A one-time purchase that stays on your account.`;
     const q = () => new URLSearchParams({ allowMissing: 'true', updateMask: 'listings,purchaseOptions', 'regionsVersion.version': REGIONS_VERSION });
     const body = () => ({
       packageName: PACKAGE,

@@ -538,6 +538,7 @@ func _quick() -> void:
 
 func _to_store() -> void:
 	StoreScreen.return_to_scene = "online"
+	StoreScreen.tab = "kings"
 	App.go("store")
 
 
