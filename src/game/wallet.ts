@@ -570,6 +570,19 @@ export function creditOnline(w: Wallet, g: OnlineResult, now: number): { qut: nu
   return { qut, points, blocker: '' };
 }
 
+/** A promo code from the admin: its Qut, on the ledger as promo:<CODE> */
+export function creditPromo(w: Wallet, code: string, qut: number, now: number): { qut: number } {
+  w.qut += qut;
+  log(w, now, 'promo', qut, code);
+  return { qut };
+}
+
+/** A promo code as typed: trimmed, upper case; null when it cannot be a code */
+export const normPromo = (s: unknown): string | null => {
+  const c = String(s ?? '').trim().toUpperCase();
+  return /^[A-Z0-9_-]{3,32}$/.test(c) ? c : null;
+};
+
 /** A week's standings from every account's wallet: best points first, then more wins, then fewer games */
 export function standings(wallets: { id: string; name: string; w?: Wallet }[], week: number) {
   const rows = wallets

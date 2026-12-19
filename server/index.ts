@@ -27,7 +27,7 @@ import { score } from '../src/game/rules';
 import { RULERS, validRuler } from '../src/game/rulers';
 import { FREE_LEVEL1, RENAMED_CIVS, SALE_HOLD, bestOwnedRuler, buyBlocker, grant, revokePurchase, type Entitlements, type Sources, itchExternalId, itchMarketOf, itchPaidEnough, ownsLevel, parseItchExternalId, parseItchQut, parseProduct } from '../src/game/store';
 import { Economy, type TxOptions } from './economy';
-import { QUT, addGame, buyRotation, buyRuler, claimLevel, claimMission, claimStarter, claimStreak, claimVideo, collectionState, completeCollection, creditOnline, creditPack, creditVideo, openChest, openWeekly, parseQutPack, payLeaderboard, refundPack, restoreStreak, rotationOf, rulerPrice, snapshot as walletSnapshot, standings, weekEnds, weekNumber, type OnlineResult, type Wallet } from '../src/game/wallet';
+import { QUT, creditPromo, normPromo, addGame, buyRotation, buyRuler, claimLevel, claimMission, claimStarter, claimStreak, claimVideo, collectionState, completeCollection, creditOnline, creditPack, creditVideo, openChest, openWeekly, parseQutPack, payLeaderboard, refundPack, restoreStreak, rotationOf, rulerPrice, snapshot as walletSnapshot, standings, weekEnds, weekNumber, type OnlineResult, type Wallet } from '../src/game/wallet';
 import { COLLECTIONS, ROSTER, RULER_BY_ID, ownsRuler, onSale, playable } from '../src/game/roster';
 import { sendMail, mailOut, readMail, claimMail, claimAllMail, deleteMail, MAIL_MAX_QUT, type Mail } from './mail';
 import { relation, removeOffer, refundOffer } from '../src/game/diplomacy';
@@ -2056,6 +2056,29 @@ app.get('/api/wallet/ledger', auth, (req, res) => {
   const u = (req as AuthedRequest).user;
   res.json({ rows: ECONOMY.ledger(u.id, Number(req.query.limit) || 50, Number(req.query.before) || undefined) });
 });
+// A promo code (Instagram etc.): its Qut once per account, within the admin's dates and total uses.
+// Ten wrong codes an hour per account at most, so codes can't be guessed.
+const promoMisses = new Map<string, number[]>();
+app.post('/api/wallet/promo', auth, (req, res) => {
+  const u = (req as AuthedRequest).user;
+  const now = Date.now();
+  const misses = (promoMisses.get(u.id) ?? []).filter((t) => now - t < 3_600_000);
+  promoMisses.set(u.id, misses);
+  if (misses.length >= 10) return bad(res, 'Çox səhv kupon yazıldı. 1 saat sonra yenidən yoxla', 429);
+  const code = normPromo(req.body?.code);
+  const p = code ? ECONOMY.promoGet(code) : undefined;
+  if (!code || !p) { misses.push(now); return bad(res, 'Belə kupon yoxdur', 404); }
+  if (ECONOMY.claimed(`promo:${code}`, u.id)) return bad(res, 'Bu kuponu artıq istifadə etmisən', 409);
+  if (p.disabled || (p.ends && now > p.ends)) return bad(res, 'Bu kuponun vaxtı bitib');
+  if (p.starts && now < p.starts) return bad(res, 'Bu kupon hələ aktiv deyil');
+  if (p.maxUses && p.uses >= p.maxUses) return bad(res, 'Bu kupon tükənib');
+  const r = econTx(u, { kind: 'promo', once: [[`promo:${code}`, u.id]] }, (w) => creditPromo(w, code, p.qut, now));
+  if (!r.ok) return bad(res, r.already ? 'Bu kuponu artıq istifadə etmisən' : r.error, 409);
+  void saveUsers();
+  pingUser(u.id, 'wallet');
+  res.json({ result: { qut: p.qut, code }, wallet: walletOut(u, req) });
+});
+
 // the login streak: today's gift (body { restart: true } to start again when a broken streak could still be restored)
 app.post('/api/wallet/daily', auth, (req, res) => walletAction(req, res, (u, w, e) => claimStreak(w, e, walletGate(u, req), dice, Date.now(), req.body?.restart === true)));
 // keep a broken streak: { cost } = the price the player saw
@@ -3142,6 +3165,24 @@ app.post('/api/admin/users/:id/gift', adminAuth, (req, res) => {
   }
   saveUsers();
   res.json({ ok: true, owned: u.owned ?? [] });
+});
+
+// ---------- promo codes in the admin panel ----------
+app.get('/api/admin/promos', adminAuth, (_req, res) => void res.json(ECONOMY.promoList()));
+// make or change a code: { code, qut, maxUses?, starts?, ends? (ms), disabled?, note? }
+app.post('/api/admin/promos', adminAuth, (req, res) => {
+  const b = req.body ?? {};
+  const code = normPromo(b.code);
+  if (!code) return bad(res, 'Kod 3–32 hərf, rəqəm, - və ya _ olmalıdır');
+  const qut = Math.floor(Number(b.qut));
+  if (!(qut >= 1 && qut <= 100_000)) return bad(res, 'Qut 1 ilə 100 000 arasında olmalıdır');
+  const opt = (v: unknown) => (v === undefined || v === null || v === '' ? undefined : Math.floor(Number(v)));
+  const maxUses = opt(b.maxUses), starts = opt(b.starts), ends = opt(b.ends);
+  if (maxUses !== undefined && !(maxUses >= 1)) return bad(res, 'Say ən az 1 olmalıdır');
+  if ([starts, ends].some((t) => t !== undefined && !Number.isFinite(t))) return bad(res, 'Tarix səhvdir');
+  if (starts !== undefined && ends !== undefined && ends <= starts) return bad(res, 'Bitmə tarixi başlanğıcdan sonra olmalıdır');
+  const note = b.note ? String(b.note).slice(0, 200) : undefined;
+  res.json(ECONOMY.promoSave({ code, qut, maxUses, starts, ends, disabled: !!b.disabled, note }, (req as AuthedRequest).user.email ?? ''));
 });
 
 // ---------- reports in the admin panel ----------

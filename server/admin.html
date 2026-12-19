@@ -97,6 +97,7 @@
       <button data-tab="users">İstifadəçilər</button>
       <button data-tab="games">Oyunlar</button>
       <button data-tab="reports">Şikayətlər <span id="rcount" class="pill bad" hidden></span></button>
+      <button data-tab="promos">Kuponlar</button>
     </nav>
     <div class="who"><span id="who"></span> · <a href="#" id="logout" style="color:var(--dim)">Çıxış</a></div>
   </header>
@@ -122,6 +123,22 @@
       <div class="card scroll"><table><thead><tr>
         <th>Vaxt</th><th>Kim haqqında</th><th>Səbəb</th><th>Qeyd</th><th class="hide-sm">Kim göndərdi</th><th>Qərar</th>
       </tr></thead><tbody id="rbody"></tbody></table></div>
+    </section>
+    <section id="promos" hidden>
+      <div class="dim" style="margin:4px 0 10px">Kupon kodu (məs. Instagram üçün): oyunçu mağazanın «Pulsuz» bölməsində yazır və Qut alır. Hər hesab bir kodu bir dəfə işlədə bilər. Say və tarixlər istəyə bağlıdır; boş qalsa, limit yoxdur.</div>
+      <form id="promoForm" class="card" style="padding:12px;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;align-items:end">
+        <label>Kod<input class="search" name="code" required minlength="3" maxlength="32" pattern="[A-Za-z0-9_\-]+" placeholder="INSTA100" style="text-transform:uppercase;margin:0"></label>
+        <label>Qut<input class="search" name="qut" type="number" min="1" max="100000" required style="margin:0"></label>
+        <label>Neçə nəfər<input class="search" name="maxUses" type="number" min="1" placeholder="limitsiz" style="margin:0"></label>
+        <label>Başlayır (istəyə bağlı)<input class="search" name="starts" type="datetime-local" style="margin:0"></label>
+        <label>Bitir (istəyə bağlı)<input class="search" name="ends" type="datetime-local" style="margin:0"></label>
+        <label>Qeyd<input class="search" name="note" maxlength="200" placeholder="Instagram, 20 dekabr" style="margin:0"></label>
+        <button class="act" type="submit">Yadda saxla</button>
+        <span id="promoErr" class="dim"></span>
+      </form>
+      <div class="card scroll"><table><thead><tr>
+        <th>Kod</th><th>Qut</th><th>İşlədilib</th><th>Tarix</th><th class="hide-sm">Qeyd</th><th>Status</th><th></th>
+      </tr></thead><tbody id="pbody"></tbody></table></div>
     </section>
   </main>
 </div>
@@ -159,7 +176,7 @@ const BASE = location.pathname.replace(/\/(admin\/?)?$/, ''); // '/ramilisaugur/
 const $ = (id) => document.getElementById(id);
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 let token = localStorage.getItem('tengri_admin_token');
-let users = [], games = [], reports = [], tab = 'overview';
+let users = [], games = [], reports = [], promos = [], tab = 'overview';
 
 async function api(path, opts = {}) {
   const r = await fetch(BASE + path, {
@@ -206,7 +223,7 @@ $('logout').onclick = (e) => { e.preventDefault(); showLogin(); };
 document.querySelectorAll('nav button').forEach((b) => b.onclick = () => {
   tab = b.dataset.tab;
   document.querySelectorAll('nav button').forEach((x) => x.classList.toggle('on', x === b));
-  ['overview', 'users', 'games', 'reports'].forEach((id) => $(id).hidden = id !== tab);
+  ['overview', 'users', 'games', 'reports', 'promos'].forEach((id) => $(id).hidden = id !== tab);
 });
 
 async function start() {
@@ -220,9 +237,9 @@ async function start() {
 
 async function refresh() {
   try {
-    const [st, us, gs, av, rs] = await Promise.all([api('/api/admin/stats'), api('/api/admin/users'), api('/api/admin/games'), api('/api/admin/app-version'), api('/api/admin/reports')]);
-    users = us; games = gs; reports = rs; st.app = av;
-    renderOverview(st); renderUsers(); renderGames(); renderReports();
+    const [st, us, gs, av, rs, ps] = await Promise.all([api('/api/admin/stats'), api('/api/admin/users'), api('/api/admin/games'), api('/api/admin/app-version'), api('/api/admin/reports'), api('/api/admin/promos')]);
+    users = us; games = gs; reports = rs; promos = ps; st.app = av;
+    renderOverview(st); renderUsers(); renderGames(); renderReports(); renderPromos();
   } catch (e) { console.warn(e); }
 }
 setInterval(() => { if (token && !document.hidden && $('modal').style.display !== 'flex') refresh(); }, 15000);
@@ -315,6 +332,49 @@ function renderReports() {
         : r.status === 'open' ? `<button onclick="reportAction('${esc(r.id)}','dismiss')">Bağla</button>` : `<span class="pill ok">${ACTIONS[r.action] || 'Bağlandı'}</span> <span class="dim">${ago(r.doneAt)}</span>`}</td>
     </tr>`).join('') : '<tr><td colspan="6" class="dim">Şikayət yoxdur</td></tr>';
 }
+// ---------- promo codes ----------
+const localDT = (t) => { if (!t) return ''; const d = new Date(t); return new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 16); };
+function promoStatus(p) {
+  const now = Date.now();
+  if (p.disabled) return '<span class="pill">Söndürülüb</span>';
+  if (p.ends && now > p.ends) return '<span class="pill">Vaxtı bitib</span>';
+  if (p.starts && now < p.starts) return '<span class="pill gold">Gözləyir</span>';
+  if (p.maxUses && p.uses >= p.maxUses) return '<span class="pill">Tükənib</span>';
+  return '<span class="pill ok">Aktiv</span>';
+}
+function renderPromos() {
+  $('pbody').innerHTML = promos.length ? promos.map((p, i) => `
+    <tr>
+      <td><b>${esc(p.code)}</b></td>
+      <td>${p.qut}</td>
+      <td>${p.uses}${p.maxUses ? ' / ' + p.maxUses : ''}</td>
+      <td class="dim">${p.starts ? date(p.starts) : '—'} → ${p.ends ? date(p.ends) : '—'}</td>
+      <td class="hide-sm dim">${esc(p.note || '')}</td>
+      <td>${promoStatus(p)}</td>
+      <td><button class="act" onclick="editPromo(${i})">Dəyiş</button> <button class="act" onclick="togglePromo(${i})">${p.disabled ? 'Aç' : 'Söndür'}</button></td>
+    </tr>`).join('') : '<tr><td colspan="7" class="dim">Hələ kupon yoxdur</td></tr>';
+}
+function editPromo(i) {
+  const p = promos[i], f = $('promoForm');
+  f.code.value = p.code; f.qut.value = p.qut; f.maxUses.value = p.maxUses ?? ''; f.starts.value = localDT(p.starts); f.ends.value = localDT(p.ends); f.note.value = p.note ?? '';
+  f.dataset.disabled = p.disabled ? '1' : '';
+  f.scrollIntoView({ behavior: 'smooth' });
+}
+async function savePromo(body) {
+  try { await api('/api/admin/promos', { method: 'POST', body }); $('promoErr').textContent = ''; refresh(); return true; } catch (e) { $('promoErr').textContent = e.message; return false; }
+}
+async function togglePromo(i) {
+  const p = promos[i];
+  await savePromo({ ...p, disabled: !p.disabled });
+}
+$('promoForm').onsubmit = async (e) => {
+  e.preventDefault();
+  const f = e.currentTarget;
+  const t = (v) => v ? new Date(v).getTime() : undefined;
+  const ok = await savePromo({ code: f.code.value.trim().toUpperCase(), qut: Number(f.qut.value), maxUses: f.maxUses.value ? Number(f.maxUses.value) : undefined, starts: t(f.starts.value), ends: t(f.ends.value), note: f.note.value.trim() || undefined, disabled: f.dataset.disabled === '1' });
+  if (ok) { f.reset(); f.dataset.disabled = ''; }
+};
+
 async function reportAction(id, action) {
   const ask = { rename: 'Bu oyunçunun adı silinsin və yerinə «Oyuncu123456» kimi ad qoyulsun?', ban: 'Bu hesab bloklansın? Oyunçu daha onlayn oynaya bilməyəcək.', dismiss: 'Şikayət əsassız sayılıb bağlansın?' }[action];
   if (!confirm(ask)) return;

@@ -25,6 +25,9 @@ export interface TxOptions {
   /** once-only claims made by this action, [scope, key] (e.g. ["online", "<gameId>:<userId>"]) */
   once?: [string, string][];
 }
+/** A promo code: qut for each account that types it; optional limits on how many accounts and when */
+export interface PromoCode { code: string; qut: number; maxUses?: number; starts?: number; ends?: number; disabled: boolean; note?: string; createdAt: number; uses: number }
+interface PromoRow { code: string; qut: number; max_uses: number | null; starts: number | null; ends: number | null; disabled: number; note: string | null; created_at: number; created_by: string | null }
 export type TxResult<T> = { ok: true; result: T; replayed: boolean } | { ok: false; error: string; already?: boolean };
 
 const freshWallet = (): Wallet => ({ qut: 0, xp: 0, levelPaid: 1 });
@@ -77,10 +80,49 @@ export class Economy {
         at INTEGER NOT NULL,
         PRIMARY KEY (scope, key)
       );
+      CREATE TABLE IF NOT EXISTS promo_codes (
+        code TEXT PRIMARY KEY,
+        qut INTEGER NOT NULL,
+        max_uses INTEGER,
+        starts INTEGER,
+        ends INTEGER,
+        disabled INTEGER NOT NULL DEFAULT 0,
+        note TEXT,
+        created_at INTEGER NOT NULL,
+        created_by TEXT
+      );
     `);
   }
 
   close() { this.db.close(); }
+
+  // ---------- promo codes (the admin makes them; each account uses one once: once_keys scope "promo:<CODE>") ----------
+
+  promoGet(code: string): PromoCode | undefined {
+    const r = this.db.prepare('SELECT * FROM promo_codes WHERE code = ?').get(code) as PromoRow | undefined;
+    return r && this.promoOf(r);
+  }
+
+  promoList(): PromoCode[] {
+    return (this.db.prepare('SELECT * FROM promo_codes ORDER BY created_at DESC').all() as PromoRow[]).map((r) => this.promoOf(r));
+  }
+
+  /** Make a code or change one (the uses so far stay) */
+  promoSave(p: Omit<PromoCode, 'uses' | 'createdAt'>, by: string, now = Date.now()) {
+    this.db.prepare(`INSERT INTO promo_codes (code, qut, max_uses, starts, ends, disabled, note, created_at, created_by) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+      ON CONFLICT(code) DO UPDATE SET qut = excluded.qut, max_uses = excluded.max_uses, starts = excluded.starts, ends = excluded.ends, disabled = excluded.disabled, note = excluded.note`)
+      .run(p.code, p.qut, p.maxUses ?? null, p.starts ?? null, p.ends ?? null, p.disabled ? 1 : 0, p.note ?? null, now, by);
+    return this.promoGet(p.code)!;
+  }
+
+  /** How many accounts have used the code */
+  promoUses(code: string): number {
+    return (this.db.prepare('SELECT COUNT(*) AS n FROM once_keys WHERE scope = ?').get(`promo:${code}`) as { n: number }).n;
+  }
+
+  private promoOf(r: PromoRow): PromoCode {
+    return { code: r.code, qut: r.qut, maxUses: r.max_uses ?? undefined, starts: r.starts ?? undefined, ends: r.ends ?? undefined, disabled: !!r.disabled, note: r.note ?? undefined, createdAt: r.created_at, uses: this.promoUses(r.code) };
+  }
 
   /** Startup: an account the file already knows gets its wallet and rulers from here; a new one is moved in
    *  (its users.json copy becomes the first record, with a "migrate" ledger row for the balance). */
