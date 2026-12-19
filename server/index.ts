@@ -25,7 +25,8 @@ import { CIV_LIST, CIVS } from '../src/game/civs';
 import { DIFFICULTIES, MAP_SIZES, MAP_TYPES, SCORE_LIMITS, WIN_MODES, distinctColors, newGame } from '../src/game/mapgen';
 import { score } from '../src/game/rules';
 import { RULERS, validRuler } from '../src/game/rulers';
-import { FREE_LEVEL1, RENAMED_CIVS, SALE_HOLD, bestOwnedRuler, buyBlocker, grant, revokePurchase, itchExternalId, itchMarketOf, itchPaidEnough, ownsLevel, parseItchExternalId, parseItchQut, parseProduct } from '../src/game/store';
+import { FREE_LEVEL1, RENAMED_CIVS, SALE_HOLD, bestOwnedRuler, buyBlocker, grant, revokePurchase, type Entitlements, type Sources, itchExternalId, itchMarketOf, itchPaidEnough, ownsLevel, parseItchExternalId, parseItchQut, parseProduct } from '../src/game/store';
+import { Economy, type TxOptions } from './economy';
 import { QUT, addGame, buyRotation, rotationOf, weekEnds, claimDaily, claimLevel, claimMission, claimVideo, creditPack, ensureWallet, openChest, parseQutPack, refundPack, snapshot as walletSnapshot, type Wallet } from '../src/game/wallet';
 import { relation, removeOffer, refundOffer } from '../src/game/diplomacy';
 import { ensureTurnOrder, isBot, turnOrder } from '../src/game/order';
@@ -65,6 +66,9 @@ for (const file of [path.join(process.cwd(), '.env'), path.join(process.cwd(), '
 const PORT = Number(process.env.PORT ?? 1313);
 const DATA_DIR = process.env.DATA_DIR ?? path.join(process.cwd(), 'data');
 fs.mkdirSync(path.join(DATA_DIR, 'games'), { recursive: true });
+
+// The economy's record (Qut wallets, rulers, ledger): server/economy.ts. users.json keeps a copy.
+const ECONOMY = new Economy(path.join(DATA_DIR, 'economy.sqlite'));
 
 // ---------- e-mail (verification codes) ----------
 // Gmail SMTP: port 587 uses STARTTLS; port 465 uses implicit TLS.
@@ -303,7 +307,11 @@ function load() {
   }
   if (fs.existsSync(USERS_FILE)) {
     for (const u of JSON.parse(fs.readFileSync(USERS_FILE, 'utf8')) as User[]) {
-      renameOwned(u);
+      ECONOMY.attach(u);
+      // rulers of a merged state move to the state that took it in (recorded like any other change)
+      const moved = { owned: [...(u.owned ?? [])] } as User;
+      renameOwned(moved);
+      if ((moved.owned ?? []).join() !== (u.owned ?? []).join()) ECONOMY.tx(u, { kind: 'rename' }, (d) => { d.owned = moved.owned ?? []; return {}; });
       users.set(u.id, u);
       byToken.set(u.token, u);
       if (u.email) byEmail.set(u.email, u);
@@ -486,7 +494,7 @@ function creditOnlineGame(g: Game, live: boolean): number {
     try {
       const sum = onlineSummary(g, s, `p${i}`, s.over && !!s.winner);
       const r = creditGame(a, `online:${g.id}`, sum);
-      if (r.credited && live) addGame(ensureWallet(u), sum, Date.now());
+      if (r.credited && live) econTx(u, { kind: 'game', once: [['game-xp', `online:${g.id}:${u.id}`]] }, (w) => ({ xp: addGame(w, sum, Date.now()) }));
       if (r.credited) n++;
       if (r.fresh.length) changed.push(u.id);
     } catch (e) { console.error(`achievements: credit ${g.id} failed`, e); }
@@ -551,7 +559,7 @@ async function runAchQueue() {
           const r = await replayRecord(job.rec, job.pid);
           const sum = offlineSummary(r, job.pid);
           const res = creditGame(ensureAch(u), job.key, sum);
-          if (res.credited) { usersDirty = true; addGame(ensureWallet(u), sum, Date.now()); pingUser(u.id, 'wallet'); }
+          if (res.credited) { usersDirty = true; econTx(u, { kind: 'game', once: [['game-xp', `${job.key}:${u.id}`]] }, (w) => ({ xp: addGame(w, sum, Date.now()) })); pingUser(u.id, 'wallet'); }
           achievementsChanged(res.fresh.length ? [u.id] : []);
           if (res.credited && !res.fresh.length) pingUser(u.id, 'achievements');
           if (res.credited) await flushUsers();
@@ -1223,6 +1231,7 @@ function deleteUser(u: User) {
     o.invites = o.invites?.filter((x) => x.from !== u.id);
     if (had) pingUser(o.id);
   }
+  ECONOMY.forget(u.id);
   users.delete(u.id);
   byToken.delete(u.token);
   if (u.email) {
@@ -1597,13 +1606,14 @@ function applyVoided(list: { purchaseToken: string; voidedTimeMillis?: string }[
       x.revoked = voided.get(x.token)!;
       const pack = parseQutPack(x.productId);
       if (pack) {
-        refundPack(ensureWallet(u), pack, Date.now());
+        econTx(u, { kind: 'refund', once: [['refund', x.token]] }, (w) => { refundPack(w, pack, Date.now()); return {}; });
         console.log('refund: Qut taken back', { user: u.id, product: x.productId });
         n++;
         continue;
       }
       const p = parseProduct(x.productId);
-      const gone = p ? revokePurchase(u, p) : [];
+      let gone: number[] = [];
+      if (p) econTx(u, { kind: 'refund', once: [['refund', x.token]] }, (_w, e) => { gone = revokePurchase(e, p); return {}; });
       console.log('refund: purchase taken back', { user: u.id, product: x.productId, levels: gone });
       n++;
     }
@@ -1685,8 +1695,9 @@ app.post('/api/store/purchase', auth, async (req, res) => {
   }
   if (verified === false) return bad(res, 'Ödəniş təsdiqlənmədi', 402);
   if (INTEGRITY_ENFORCE && integrityTampered(u.integrity)) return bad(res, 'Tətbiq Google Play tərəfindən tanınmadı', 403);
+  const done = econTx(u, { kind: 'play', once: [['store', token]] }, (_w, e) => { grant(e, p.levels, p.civId); return {}; });
+  if (!done.ok) return void res.json({ owned: u.owned ?? [], premium: hasPremium(u) });
   (u.purchases ??= []).push({ productId, token, at: Date.now(), verified: verified === true });
-  grant(u, p.levels, p.civId);
   saveUsers();
   res.json({ owned: u.owned ?? [], premium: hasPremium(u) });
 });
@@ -1799,8 +1810,10 @@ app.get('/api/store/itch-redeem', (req, res) => {
   if ([...users.values()].some((o) => (o.purchases ?? []).some((x) => x.token === token))) {
     return void res.send(itchPage('Artıq alınıb', 'Bu alış hesabına əlavə olunub. Oyuna qayıt.'));
   }
+  if (!econTx(u, { kind: 'itch', once: [['store', token]] }, (_w, e) => { grant(e, prod.levels, prod.civId); return {}; }).ok) {
+    return void res.send(itchPage('Artıq alınıb', 'Bu alış hesabına əlavə olunub. Oyuna qayıt.'));
+  }
   (u.purchases ??= []).push({ productId: prod.id, token, at: Date.now(), verified: true, store: 'itch' });
-  grant(u, prod.levels, prod.civId);
   saveUsers();
   res.send(itchPage('Təşəkkürlər!', 'Hökmdar hesabına əlavə olundu. Oyuna qayıt.'));
 });
@@ -1822,8 +1835,10 @@ function redeemItchQut(req: Request, res: Response, u: User, p: Record<string, a
     return void res.send(itchPage('Artıq alınıb', 'Bu alış hesabına əlavə olunub. Oyuna qayıt.'));
   }
   const pack = parseQutPack(bought.id)!;
+  if (!econTx(u, { kind: 'itch', once: [['store', token]] }, (w) => { creditPack(w, pack, Date.now(), token); return {}; }).ok) {
+    return void res.send(itchPage('Artıq alınıb', 'Bu alış hesabına əlavə olunub. Oyuna qayıt.'));
+  }
   (u.purchases ??= []).push({ productId: pack.id, token, at: Date.now(), verified: true, store: 'itch' });
-  creditPack(ensureWallet(u), pack, Date.now(), token);
   saveUsers();
   pingUser(u.id, 'wallet');
   res.send(itchPage('Təşəkkürlər!', 'Qut hesabına əlavə olundu. Oyuna qayıt.'));
@@ -1835,13 +1850,34 @@ const walletGate = (u: User, req: Request) => ({ country: countryOf(req), minor:
 const walletOut = (u: User, req: Request) => ({ ...walletSnapshot(u.wallet, { ...u, premium: hasPremium(u) }, walletGate(u, req), Date.now()), owned: u.owned ?? [], premium: hasPremium(u) });
 const dice = (n: number) => crypto.randomInt(0, Math.max(1, n));
 /** Run a Qut action: an error answers 400 (with {age} for the age rule), otherwise the result and the new wallet */
-function walletAction(req: Request, res: Response, act: (u: User, w: Wallet) => { error: string } | object) {
+function walletAction(req: Request, res: Response, act: (u: User, w: Wallet, e: Held) => { error: string } | object) {
   const u = (req as AuthedRequest).user;
-  const w = ensureWallet(u);
-  const r = act(u, w);
-  if ('error' in r) return void res.status(400).json({ error: r.error, params: { age: QUT.chestMinAge } });
+  const key = idemKeyOf(req);
+  if (key === null) return bad(res, 'Sorğu açarı səhvdir');
+  const r = econTx(u, { kind: `wallet:${req.path.split('/').pop()}`, idemKey: key }, (w, e) => act(u, w, e));
+  if (!r.ok) return void res.status(400).json({ error: r.error, params: { age: QUT.chestMinAge } });
   saveUsers();
-  res.json({ result: r, wallet: walletOut(u, req) });
+  res.json({ result: r.result, wallet: walletOut(u, req), replayed: r.replayed || undefined });
+}
+
+/** What an economic action may read and change: the draft wallet, the draft rulers, and where purchases came from */
+type Held = Entitlements & Sources & { wallet: Wallet };
+/** Run one economic action on an account atomically (server/economy.ts); users.json follows */
+function econTx<T>(u: User, opts: TxOptions, act: (w: Wallet, e: Held) => T | { error: string }) {
+  const r = ECONOMY.tx<T>(u, opts, (d) => {
+    const e: Held = { owned: d.owned, premium: hasPremium(u), wallet: d.wallet, purchases: u.purchases, gifts: u.gifts };
+    const out = act(d.wallet, e);
+    d.owned = e.owned ?? [];
+    return out;
+  });
+  if (r.ok && !r.replayed) usersDirty = true;
+  return r;
+}
+/** The request's Idempotency-Key: undefined when none was sent, null when it is malformed */
+function idemKeyOf(req: Request): string | undefined | null {
+  const k = req.get('Idempotency-Key');
+  if (k === undefined || k === '') return undefined;
+  return /^[\w.:-]{8,100}$/.test(k) ? k : null;
 }
 
 // the week's rulers, for everyone (a signed-out visitor sees them too)
@@ -1850,14 +1886,19 @@ app.get('/api/store/rotation', (_req, res) => {
   res.json({ civs: rotationOf(now), ends: weekEnds(now), price: QUT.rotation.price, level: QUT.rotation.level });
 });
 app.get('/api/wallet', auth, (req, res) => void res.json(walletOut((req as AuthedRequest).user, req)));
-app.post('/api/wallet/daily', auth, (req, res) => walletAction(req, res, (u, w) => claimDaily(w, u, walletGate(u, req), dice, Date.now())));
+// the account's Qut history, newest first (?before=<id> for older rows)
+app.get('/api/wallet/ledger', auth, (req, res) => {
+  const u = (req as AuthedRequest).user;
+  res.json({ rows: ECONOMY.ledger(u.id, Number(req.query.limit) || 50, Number(req.query.before) || undefined) });
+});
+app.post('/api/wallet/daily', auth, (req, res) => walletAction(req, res, (u, w, e) => claimDaily(w, e, walletGate(u, req), dice, Date.now())));
 app.post('/api/wallet/level', auth, (req, res) => walletAction(req, res, (_u, w) => claimLevel(w, Date.now())));
 app.post('/api/wallet/mission', auth, (req, res) => walletAction(req, res, (_u, w) => claimMission(w, String(req.body?.id ?? ''), Date.now())));
-app.post('/api/wallet/chest', auth, (req, res) => walletAction(req, res, (u, w) => {
+app.post('/api/wallet/chest', auth, (req, res) => walletAction(req, res, (u, w, e) => {
   if (hasPremium(u)) return { error: 'Bütün hökmdarlar artıq səndədir' };
-  return openChest(w, u, String(req.body?.id ?? ''), walletGate(u, req), dice, Date.now());
+  return openChest(w, e, String(req.body?.id ?? ''), walletGate(u, req), dice, Date.now());
 }));
-app.post('/api/wallet/rotation', auth, (req, res) => walletAction(req, res, (u, w) => buyRotation(w, { ...u, premium: hasPremium(u) }, String(req.body?.civId ?? ''), Date.now())));
+app.post('/api/wallet/rotation', auth, (req, res) => walletAction(req, res, (_u, w, e) => buyRotation(w, e, String(req.body?.civId ?? ''), Date.now())));
 // a rewarded video watched to its end (the app calls this from the ad network's reward callback; the day's limit caps it)
 app.post('/api/wallet/video', auth, (req, res) => walletAction(req, res, (_u, w) => claimVideo(w, Date.now())));
 
@@ -1881,8 +1922,9 @@ app.post('/api/wallet/purchase', auth, async (req, res) => {
   }
   if (verified === false) return bad(res, 'Ödəniş təsdiqlənmədi', 402);
   if (INTEGRITY_ENFORCE && integrityTampered(u.integrity)) return bad(res, 'Tətbiq Google Play tərəfindən tanınmadı', 403);
+  const done = econTx(u, { kind: 'play', once: [['store', token]] }, (w) => { creditPack(w, pack, Date.now(), verified === true ? 'play' : 'play-unchecked'); return {}; });
+  if (!done.ok) return void res.json({ credited: false, wallet: walletOut(u, req) });
   (u.purchases ??= []).push({ productId, token, at: Date.now(), verified: verified === true });
-  creditPack(ensureWallet(u), pack, Date.now(), verified === true ? 'play' : 'play-unchecked');
   saveUsers();
   res.json({ credited: true, wallet: walletOut(u, req) });
 });
@@ -2777,9 +2819,9 @@ app.post('/api/admin/users/:id/gift', adminAuth, (req, res) => {
   const levels = lv === 'all' ? [1, 2, 3] : [1, 2, 3].includes(Number(lv)) ? [Number(lv)] : [];
   if (!levels.length) return bad(res, 'Səviyyə səhvdir');
   if (req.body?.revoke) {
-    u.owned = (u.owned ?? []).filter((x) => !levels.some((l) => x === `${civId}:${l}`));
+    econTx(u, { kind: 'admin:revoke' }, (_w, e) => { e.owned = (e.owned ?? []).filter((x) => !levels.some((l) => x === `${civId}:${l}`)); return {}; });
   } else {
-    grant(u, levels, civId);
+    econTx(u, { kind: 'admin:gift' }, (_w, e) => { grant(e, levels, civId); return {}; });
     (u.gifts ??= []).push({ civId, levels, at: Date.now(), by: (req as AuthedRequest).user.email ?? '' });
   }
   saveUsers();
@@ -2838,7 +2880,7 @@ app.post('/api/admin/users/:id/refund', adminAuth, (req, res) => {
   if (!x.revoked) {
     x.revoked = Date.now();
     const p = parseProduct(x.productId);
-    if (p) revokePurchase(u, p);
+    if (p) econTx(u, { kind: 'admin:refund', once: [['refund', x.token]] }, (_w, e) => { revokePurchase(e, p); return {}; });
     saveUsers();
   }
   res.json({ ok: true, owned: u.owned ?? [] });
