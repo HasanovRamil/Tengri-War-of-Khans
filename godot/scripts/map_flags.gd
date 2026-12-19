@@ -32,8 +32,10 @@ void vertex() {
 }
 
 void fragment() {
-	vec4 c = texture(TEXTURE, UV) * COLOR;
-	c.rgb *= 0.88 + 0.16 * fold;
+	// COLOR already holds the flag picture times the vertex colour here; sampling TEXTURE again and
+	// multiplying would square the colours and turn a red flag almost black.
+	vec4 c = COLOR;
+	c.rgb *= 0.94 + 0.10 * fold;
 	COLOR = c;
 }
 """
