@@ -107,7 +107,7 @@ try {
   check((await raw('POST', '/api/wallet/rotation', T, { rulerId: w.rotation.rulers[0].id }, AZ)).status === 400, 'the weekly Epic needs its Qut');
   check((await raw('POST', '/api/shop/ruler', T, { rulerId: drop.rulerId }, AZ)).status === 400, 'an owned ruler cannot be bought');
   const lb = await call('GET', '/api/leaderboard', T);
-  check(Array.isArray(lb.rows) && lb.rewards.length === 4, 'the weekly leaderboard');
+  check(Array.isArray(lb.rows) && lb.rewards.length === 6 && lb.rewards[1].qut === 750, 'the weekly leaderboard with its prizes');
   const led = await call('GET', '/api/wallet/ledger', T);
   check(led.rows.length >= 3 && led.rows.some((r: any) => r.kind === 'chest:standard' && r.delta === -500), 'the Qut history has every move');
 

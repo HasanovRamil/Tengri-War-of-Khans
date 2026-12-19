@@ -1132,7 +1132,8 @@ func _leaderboard() -> void:
 		if d.get("me") != null:
 			lines.append([I18n.t("Sənin yerin: {n}", {"n": int(d.me)}), LABEL_GOLD])
 		for x in d.get("rows", []):
-			lines.append(["%d. %s — %s" % [int(x.rank), String(x.name), I18n.t("{p} xal · {w}/{g} qələbə", {"p": int(x.pts), "w": int(x.wins), "g": int(x.games)})], TURQ if x.get("me") else CREAM])
+			var prize := _prize(d, int(x.rank), int(x.games))
+			lines.append(["%d. %s — %s%s" % [int(x.rank), String(x.name), I18n.t("{p} xal · {w}/{g} qələbə", {"p": int(x.pts), "w": int(x.wins), "g": int(x.games)}), "  ·  +%s Qut" % _num(prize) if prize > 0 else ""], TURQ if x.get("me") else CREAM])
 		if (d.get("rows", []) as Array).is_empty():
 			lines.append(I18n.t("Bu həftə hələ heç kim oynamayıb"))
 		lines.append(["", CREAM])
@@ -1144,6 +1145,15 @@ func _leaderboard() -> void:
 		if part is Dictionary:
 			lines.append(I18n.t("Ən az {g} oyun oynayan hər kəs: {n} Qut", {"g": int(part.minGames), "n": int(part.qut)}))
 	_fill_list(o, lines)
+
+
+## The Qut a place pays at the week's end (wallet.ts leaderboardPrize): the place's prize, else the participation one
+func _prize(d: Dictionary, rank: int, games: int) -> int:
+	for p in d.get("rewards", []):
+		if rank >= int(p.from) and rank <= int(p.to):
+			return int(p.qut)
+	var part = d.get("participation")
+	return int(part.qut) if part is Dictionary and games >= int(part.minGames) else 0
 
 
 ## The account's Qut history, newest first (GET /api/wallet/ledger)

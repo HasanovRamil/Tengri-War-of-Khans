@@ -280,8 +280,9 @@ ok(ROSTER.filter((r) => r.rarity === 'standard').every((r) => priceOf(r) === 500
   ok(w.lb!.pts > 0, 'games bring leaderboard points');
   const rows = standings([{ id: 'a', name: 'A', w: { qut: 0, xp: 0, levelPaid: 1, lb: { week: 5, pts: 9, games: 3, wins: 3 } } }, { id: 'b', name: 'B', w: { qut: 0, xp: 0, levelPaid: 1, lb: { week: 5, pts: 12, games: 6, wins: 3 } } }, { id: 'c', name: 'C', w: { qut: 0, xp: 0, levelPaid: 1, lbPrev: { week: 5, pts: 9, games: 4, wins: 3 } } }], 5);
   ok(rows.map((r) => r.id).join() === 'b,a,c', 'standings: points, then wins, then fewer games');
-  ok(leaderboardPrize(1, 1) === 1000 && leaderboardPrize(3, 1) === 600 && leaderboardPrize(10, 1) === 300 && leaderboardPrize(100, 1) === 100, 'prizes by place');
-  ok(leaderboardPrize(101, 3) === 20 && leaderboardPrize(101, 2) === 0, 'past the places: 20 Qut for three games');
+  ok(leaderboardPrize(1, 1) === 1000 && leaderboardPrize(2, 1) === 750 && leaderboardPrize(3, 1) === 600 && leaderboardPrize(10, 1) === 300 && leaderboardPrize(11, 1) === 150 && leaderboardPrize(100, 1) === 150, 'prizes by place: 1000 / 750 / 600 / 300 / 150');
+  ok(leaderboardPrize(101, 1) === 50 && leaderboardPrize(1000, 1) === 50, 'places 101–1000: 50 Qut');
+  ok(leaderboardPrize(1001, 3) === 20 && leaderboardPrize(1001, 2) === 0, 'past the places: 20 Qut for three games');
 }
 
 // --- levels and missions
