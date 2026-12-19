@@ -99,7 +99,7 @@ func _section_title(text: String, icon: String = "") -> Label:
 
 
 func _stat_card(value: String, caption: String, symbol: String, accent: Color = UiKit.GOLD, gold_rim := false) -> PanelContainer:
-	var p := _panel(UiKit.PANEL, UiKit.GOLD if gold_rim else Color(0.4, 0.45, 0.65, 0.45), 15)
+	var p := _panel(Color("291b12"), Color("c69a45") if gold_rim else Color(0.4, 0.45, 0.65, 0.45), 15)
 	p.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	var row := HBoxContainer.new()
 	row.alignment = BoxContainer.ALIGNMENT_CENTER
@@ -176,7 +176,7 @@ func _build_content() -> void:
 	var premium := bool(me.get("premium", Store.premium))
 
 	# Who: the face of the best ruler, name, e-mail, joined; "Premium" on the right for premium accounts
-	var hero := _panel(Color("151d3a"), UiKit.GOLD, 18)
+	var hero := _panel(Color("291b12"), UiKit.GOLD, 18)
 	_body.add_child(hero)
 	var hm := MarginContainer.new()
 	for edge in ["left", "right", "top", "bottom"]:
@@ -239,7 +239,7 @@ func _build_content() -> void:
 	_body.add_child(_achievements_panel())
 
 	# The ruler collection (opens the store)
-	var collection := _panel(Color("151d35"), UiKit.LINE, 17)
+	var collection := _panel(Color("291b12"), UiKit.LINE, 17)
 	collection.name = "RulerCollectionSection"
 	_body.add_child(collection)
 	var cv := VBoxContainer.new()
@@ -269,7 +269,7 @@ func _build_content() -> void:
 	bar.value = owned
 	bar.show_percentage = false
 	bar.custom_minimum_size.y = 8
-	bar.add_theme_stylebox_override("background", UiKit.box(Color("0f1530"), 4))
+	bar.add_theme_stylebox_override("background", UiKit.box(Color("17100b"), 4))
 	var fill := UiKit.box(UiKit.GOLD, 4)
 	fill.content_margin_top = 0
 	fill.content_margin_bottom = 0
@@ -291,7 +291,7 @@ func _build_content() -> void:
 	var bottom_cols: BoxContainer = HBoxContainer.new() if _wide else VBoxContainer.new()
 	bottom_cols.add_theme_constant_override("separation", 14)
 	_body.add_child(bottom_cols)
-	var account_panel := _panel(Color("151d35"), UiKit.LINE, 17)
+	var account_panel := _panel(Color("291b12"), UiKit.LINE, 17)
 	account_panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	bottom_cols.add_child(account_panel)
 	var ac := VBoxContainer.new()
@@ -386,7 +386,7 @@ func _ruler_tile(civ: String, level: int) -> Control:
 	p.custom_minimum_size = Vector2(72, 112) if _wide else Vector2(56, 96)
 	p.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	p.clip_children = CanvasItem.CLIP_CHILDREN_AND_DRAW
-	p.add_theme_stylebox_override("panel", UiKit.box(Color("10172b"), 12))
+	p.add_theme_stylebox_override("panel", UiKit.box(Color("1b120c"), 12))
 	var ring := Panel.new()
 	ring.set_anchors_preset(Control.PRESET_FULL_RECT)
 	ring.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -465,7 +465,7 @@ func _build_edit_form(parent: VBoxContainer) -> void:
 		if is_instance_valid(_edit_inputs[k]):
 			typed[k] = (_edit_inputs[k] as LineEdit).text
 	_edit_inputs = {}
-	var box := _panel(UiKit.PANEL, UiKit.GOLD, 14)
+	var box := _panel(Color("291b12"), Color("c69a45"), 14)
 	box.name = "EditAccountForm"
 	parent.add_child(box)
 	var v := VBoxContainer.new()
