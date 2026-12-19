@@ -72,8 +72,16 @@
     "role": "Elit süvari",
     "hp": 13,
     "attack": 3,
-    "defense": 3,
-    "move": 2
+    "defense": 2,
+    "move": 2,
+    "range": 1,
+    "pdf": {
+     "name": "Loqad Mühafizəsi",
+     "hp": 13,
+     "attack": 3,
+     "defense": 3,
+     "move": 2
+    }
    }
   },
   {
@@ -86,10 +94,18 @@
    "unique": {
     "name": "Tuna Kəməndçisi",
     "role": "Sürətli atlı",
-    "hp": 11,
+    "hp": 12,
     "attack": 3,
     "defense": 1,
-    "move": 3
+    "move": 3,
+    "range": 1,
+    "pdf": {
+     "name": "Tuna Kəməndçisi",
+     "hp": 11,
+     "attack": 3,
+     "defense": 1,
+     "move": 3
+    }
    }
   },
   {
@@ -102,10 +118,18 @@
    "unique": {
     "name": "Qara dəniz Akınçısı",
     "role": "Atlı oxçu",
-    "hp": 11,
+    "hp": 12,
     "attack": 3,
     "defense": 1,
-    "move": 2
+    "move": 2,
+    "range": 2,
+    "pdf": {
+     "name": "Qara dəniz Akınçısı",
+     "hp": 11,
+     "attack": 3,
+     "defense": 1,
+     "move": 2
+    }
    }
   },
   {
@@ -118,10 +142,18 @@
    "unique": {
     "name": "Kəməndçi Atlı",
     "role": "Yüngül süvari",
-    "hp": 10,
-    "attack": 2,
+    "hp": 12,
+    "attack": 3,
     "defense": 1,
-    "move": 2
+    "move": 3,
+    "range": 1,
+    "pdf": {
+     "name": "Kəməndçi Atlı",
+     "hp": 10,
+     "attack": 2,
+     "defense": 1,
+     "move": 2
+    }
    }
   },
   {
@@ -136,8 +168,16 @@
     "role": "Piyada",
     "hp": 12,
     "attack": 2,
-    "defense": 3,
-    "move": 1
+    "defense": 4,
+    "move": 1,
+    "range": 1,
+    "pdf": {
+     "name": "Oba Mühafizəçisi",
+     "hp": 12,
+     "attack": 2,
+     "defense": 3,
+     "move": 1
+    }
    }
   },
   {
@@ -148,12 +188,20 @@
    "legacy": null,
    "portrait": null,
    "unique": {
-    "name": "Sərhəd Nizəçisi",
+    "name": "Hun Sərhəd Nizəçisi",
     "role": "Piyada",
-    "hp": 12,
+    "hp": 15,
     "attack": 3,
     "defense": 2,
-    "move": 1
+    "move": 1,
+    "range": 1,
+    "pdf": {
+     "name": "Sərhəd Nizəçisi",
+     "hp": 12,
+     "attack": 3,
+     "defense": 2,
+     "move": 1
+    }
    }
   },
   {
@@ -169,7 +217,8 @@
     "hp": 12,
     "attack": 3,
     "defense": 2,
-    "move": 2
+    "move": 2,
+    "range": 1
    }
   },
   {
@@ -180,12 +229,20 @@
    "legacy": null,
    "portrait": null,
    "unique": {
-    "name": "Bozqır Kəşfiyyatçısı",
+    "name": "Hun Bozqır Kəşfiyyatçısı",
     "role": "Kəşfiyyat",
-    "hp": 10,
-    "attack": 2,
+    "hp": 12,
+    "attack": 3,
     "defense": 1,
-    "move": 3
+    "move": 3,
+    "range": 1,
+    "pdf": {
+     "name": "Bozqır Kəşfiyyatçısı",
+     "hp": 10,
+     "attack": 2,
+     "defense": 1,
+     "move": 3
+    }
    }
   },
   {
@@ -198,10 +255,18 @@
    "unique": {
     "name": "Fitli Oxçu Qvardiyası",
     "role": "Elit atlı oxçu",
-    "hp": 12,
+    "hp": 10,
     "attack": 3,
-    "defense": 2,
-    "move": 3
+    "defense": 1,
+    "move": 3,
+    "range": 2,
+    "pdf": {
+     "name": "Fitli Oxçu Qvardiyası",
+     "hp": 12,
+     "attack": 3,
+     "defense": 2,
+     "move": 3
+    }
    }
   },
   {
@@ -217,7 +282,8 @@
     "hp": 13,
     "attack": 3,
     "defense": 2,
-    "move": 2
+    "move": 2,
+    "range": 1
    }
   },
   {
@@ -232,8 +298,16 @@
     "role": "Ağır süvari",
     "hp": 13,
     "attack": 3,
-    "defense": 3,
-    "move": 2
+    "defense": 2,
+    "move": 2,
+    "range": 1,
+    "pdf": {
+     "name": "Hun Zirehlisi",
+     "hp": 13,
+     "attack": 3,
+     "defense": 3,
+     "move": 2
+    }
    }
   },
   {
@@ -246,10 +320,18 @@
    "unique": {
     "name": "Bozqır Yayçısı",
     "role": "Oxçu",
-    "hp": 10,
+    "hp": 12,
     "attack": 2,
     "defense": 1,
-    "move": 2
+    "move": 3,
+    "range": 2,
+    "pdf": {
+     "name": "Bozqır Yayçısı",
+     "hp": 10,
+     "attack": 2,
+     "defense": 1,
+     "move": 2
+    }
    }
   },
   {
@@ -262,10 +344,18 @@
    "unique": {
     "name": "Çöl Çaparı",
     "role": "Sürətli atlı",
-    "hp": 11,
-    "attack": 2,
+    "hp": 12,
+    "attack": 3,
     "defense": 1,
-    "move": 3
+    "move": 3,
+    "range": 1,
+    "pdf": {
+     "name": "Çöl Çaparı",
+     "hp": 11,
+     "attack": 2,
+     "defense": 1,
+     "move": 3
+    }
    }
   },
   {
@@ -280,8 +370,16 @@
     "role": "Piyada",
     "hp": 12,
     "attack": 2,
-    "defense": 3,
-    "move": 1
+    "defense": 4,
+    "move": 1,
+    "range": 1,
+    "pdf": {
+     "name": "Ordu Nizəçisi",
+     "hp": 12,
+     "attack": 2,
+     "defense": 3,
+     "move": 1
+    }
    }
   },
   {
@@ -294,10 +392,18 @@
    "unique": {
     "name": "Qərb Atlısı",
     "role": "Süvari",
-    "hp": 11,
-    "attack": 3,
+    "hp": 12,
+    "attack": 4,
     "defense": 1,
-    "move": 2
+    "move": 2,
+    "range": 1,
+    "pdf": {
+     "name": "Qərb Atlısı",
+     "hp": 11,
+     "attack": 3,
+     "defense": 1,
+     "move": 2
+    }
    }
   },
   {
@@ -312,8 +418,16 @@
     "role": "Müdafiəçi",
     "hp": 12,
     "attack": 2,
-    "defense": 3,
-    "move": 1
+    "defense": 4,
+    "move": 1,
+    "range": 1,
+    "pdf": {
+     "name": "Sərhəd Qaravulu",
+     "hp": 12,
+     "attack": 2,
+     "defense": 3,
+     "move": 1
+    }
    }
   },
   {
@@ -329,7 +443,8 @@
     "hp": 9,
     "attack": 5,
     "defense": 0,
-    "move": 1
+    "move": 1,
+    "range": 3
    }
   },
   {
@@ -344,8 +459,16 @@
     "role": "Elit tüfəngçi",
     "hp": 13,
     "attack": 4,
-    "defense": 2,
-    "move": 1
+    "defense": 1,
+    "move": 1,
+    "range": 2,
+    "pdf": {
+     "name": "Çaldıran Yeniçərisi",
+     "hp": 13,
+     "attack": 4,
+     "defense": 2,
+     "move": 1
+    }
    }
   },
   {
@@ -360,8 +483,16 @@
     "role": "Elit süvari",
     "hp": 13,
     "attack": 3,
-    "defense": 3,
-    "move": 2
+    "defense": 2,
+    "move": 2,
+    "range": 1,
+    "pdf": {
+     "name": "Qapıqulu Sipahisi",
+     "hp": 13,
+     "attack": 3,
+     "defense": 3,
+     "move": 2
+    }
    }
   },
   {
@@ -377,7 +508,8 @@
     "hp": 12,
     "attack": 3,
     "defense": 2,
-    "move": 2
+    "move": 2,
+    "range": 1
    }
   },
   {
@@ -393,7 +525,8 @@
     "hp": 12,
     "attack": 3,
     "defense": 2,
-    "move": 1
+    "move": 1,
+    "range": 2
    }
   },
   {
@@ -408,8 +541,16 @@
     "role": "Müdafiəçi",
     "hp": 12,
     "attack": 2,
-    "defense": 3,
-    "move": 1
+    "defense": 4,
+    "move": 1,
+    "range": 1,
+    "pdf": {
+     "name": "Acəmi Ocağı Nizəçisi",
+     "hp": 12,
+     "attack": 2,
+     "defense": 3,
+     "move": 1
+    }
    }
   },
   {
@@ -422,10 +563,18 @@
    "unique": {
     "name": "Dəli Akınçı",
     "role": "Sürətli süvari",
-    "hp": 11,
+    "hp": 12,
     "attack": 3,
     "defense": 1,
-    "move": 3
+    "move": 3,
+    "range": 1,
+    "pdf": {
+     "name": "Dəli Akınçı",
+     "hp": 11,
+     "attack": 3,
+     "defense": 1,
+     "move": 3
+    }
    }
   },
   {
@@ -438,10 +587,18 @@
    "unique": {
     "name": "Varna Azabı",
     "role": "Yüngül hücum",
-    "hp": 11,
-    "attack": 3,
+    "hp": 12,
+    "attack": 4,
     "defense": 2,
-    "move": 1
+    "move": 1,
+    "range": 1,
+    "pdf": {
+     "name": "Varna Azabı",
+     "hp": 11,
+     "attack": 3,
+     "defense": 2,
+     "move": 1
+    }
    }
   },
   {
@@ -457,7 +614,8 @@
     "hp": 9,
     "attack": 4,
     "defense": 1,
-    "move": 1
+    "move": 1,
+    "range": 3
    }
   },
   {
@@ -473,7 +631,8 @@
     "hp": 12,
     "attack": 3,
     "defense": 2,
-    "move": 2
+    "move": 2,
+    "range": 1
    }
   },
   {
@@ -488,8 +647,16 @@
     "role": "Mühafizə",
     "hp": 12,
     "attack": 2,
-    "defense": 3,
-    "move": 1
+    "defense": 4,
+    "move": 1,
+    "range": 1,
+    "pdf": {
+     "name": "Saray Bostançısı",
+     "hp": 12,
+     "attack": 2,
+     "defense": 3,
+     "move": 1
+    }
    }
   },
   {
@@ -504,8 +671,16 @@
     "role": "Müdafiəçi",
     "hp": 12,
     "attack": 2,
-    "defense": 3,
-    "move": 1
+    "defense": 4,
+    "move": 1,
+    "range": 1,
+    "pdf": {
+     "name": "Qala Mühafizəçisi",
+     "hp": 12,
+     "attack": 2,
+     "defense": 3,
+     "move": 1
+    }
    }
   },
   {
@@ -521,7 +696,8 @@
     "hp": 9,
     "attack": 3,
     "defense": 1,
-    "move": 2
+    "move": 2,
+    "range": 3
    }
   },
   {
@@ -536,8 +712,16 @@
     "role": "Piyada",
     "hp": 12,
     "attack": 2,
-    "defense": 3,
-    "move": 1
+    "defense": 4,
+    "move": 1,
+    "range": 1,
+    "pdf": {
+     "name": "Nizam Qalxançısı",
+     "hp": 12,
+     "attack": 2,
+     "defense": 3,
+     "move": 1
+    }
    }
   },
   {
@@ -552,8 +736,16 @@
     "role": "Elit süvari",
     "hp": 13,
     "attack": 4,
-    "defense": 2,
-    "move": 2
+    "defense": 1,
+    "move": 2,
+    "range": 1,
+    "pdf": {
+     "name": "Qızılbaş Fədaisi",
+     "hp": 13,
+     "attack": 4,
+     "defense": 2,
+     "move": 2
+    }
    }
   },
   {
@@ -568,8 +760,16 @@
     "role": "Elit mühafizə",
     "hp": 13,
     "attack": 3,
-    "defense": 3,
-    "move": 2
+    "defense": 2,
+    "move": 2,
+    "range": 1,
+    "pdf": {
+     "name": "Qorçu Mühafizəçisi",
+     "hp": 13,
+     "attack": 3,
+     "defense": 3,
+     "move": 2
+    }
    }
   },
   {
@@ -582,10 +782,18 @@
    "unique": {
     "name": "Tüfəngçi Alayı",
     "role": "Uzaqmənzilli",
-    "hp": 11,
+    "hp": 12,
     "attack": 3,
     "defense": 2,
-    "move": 1
+    "move": 1,
+    "range": 2,
+    "pdf": {
+     "name": "Tüfəngçi Alayı",
+     "hp": 11,
+     "attack": 3,
+     "defense": 2,
+     "move": 1
+    }
    }
   },
   {
@@ -598,10 +806,18 @@
    "unique": {
     "name": "Qəzvin Mühafizi",
     "role": "Piyada",
-    "hp": 12,
+    "hp": 15,
     "attack": 3,
     "defense": 2,
-    "move": 1
+    "move": 1,
+    "range": 1,
+    "pdf": {
+     "name": "Qəzvin Mühafizi",
+     "hp": 12,
+     "attack": 3,
+     "defense": 2,
+     "move": 1
+    }
    }
   },
   {
@@ -617,7 +833,8 @@
     "hp": 12,
     "attack": 3,
     "defense": 2,
-    "move": 2
+    "move": 2,
+    "range": 1
    }
   },
   {
@@ -632,8 +849,16 @@
     "role": "Müdafiəçi",
     "hp": 12,
     "attack": 2,
-    "defense": 3,
-    "move": 1
+    "defense": 4,
+    "move": 1,
+    "range": 1,
+    "pdf": {
+     "name": "Saray Qulamı",
+     "hp": 12,
+     "attack": 2,
+     "defense": 3,
+     "move": 1
+    }
    }
   },
   {
@@ -648,8 +873,16 @@
     "role": "Qala müdafiəsi",
     "hp": 12,
     "attack": 2,
-    "defense": 3,
-    "move": 1
+    "defense": 4,
+    "move": 1,
+    "range": 1,
+    "pdf": {
+     "name": "İsfahan Qalaçısı",
+     "hp": 12,
+     "attack": 2,
+     "defense": 3,
+     "move": 1
+    }
    }
   },
   {
@@ -662,10 +895,18 @@
    "unique": {
     "name": "Təbriz Oxçusu",
     "role": "Oxçu",
-    "hp": 10,
-    "attack": 3,
+    "hp": 12,
+    "attack": 4,
     "defense": 1,
-    "move": 1
+    "move": 1,
+    "range": 2,
+    "pdf": {
+     "name": "Təbriz Oxçusu",
+     "hp": 10,
+     "attack": 3,
+     "defense": 1,
+     "move": 1
+    }
    }
   },
   {
@@ -678,10 +919,18 @@
    "unique": {
     "name": "Gəncə Atlısı",
     "role": "Kəşfiyyat",
-    "hp": 11,
-    "attack": 2,
+    "hp": 12,
+    "attack": 3,
     "defense": 1,
-    "move": 2
+    "move": 3,
+    "range": 1,
+    "pdf": {
+     "name": "Gəncə Atlısı",
+     "hp": 11,
+     "attack": 2,
+     "defense": 1,
+     "move": 2
+    }
    }
   },
   {
@@ -696,8 +945,16 @@
     "role": "Elit süvari",
     "hp": 13,
     "attack": 3,
-    "defense": 3,
-    "move": 2
+    "defense": 2,
+    "move": 2,
+    "range": 1,
+    "pdf": {
+     "name": "Börü Elit Atlısı",
+     "hp": 13,
+     "attack": 3,
+     "defense": 3,
+     "move": 2
+    }
    }
   },
   {
@@ -713,7 +970,8 @@
     "hp": 12,
     "attack": 3,
     "defense": 3,
-    "move": 1
+    "move": 1,
+    "range": 1
    }
   },
   {
@@ -726,10 +984,18 @@
    "unique": {
     "name": "Tarxan Oxçusu",
     "role": "Atlı oxçu",
-    "hp": 11,
+    "hp": 12,
     "attack": 3,
     "defense": 1,
-    "move": 2
+    "move": 2,
+    "range": 2,
+    "pdf": {
+     "name": "Tarxan Oxçusu",
+     "hp": 11,
+     "attack": 3,
+     "defense": 1,
+     "move": 2
+    }
    }
   },
   {
@@ -745,7 +1011,8 @@
     "hp": 12,
     "attack": 3,
     "defense": 2,
-    "move": 2
+    "move": 2,
+    "range": 1
    }
   },
   {
@@ -760,8 +1027,16 @@
     "role": "Piyada",
     "hp": 12,
     "attack": 2,
-    "defense": 3,
-    "move": 1
+    "defense": 4,
+    "move": 1,
+    "range": 1,
+    "pdf": {
+     "name": "Altay Nizəçisi",
+     "hp": 12,
+     "attack": 2,
+     "defense": 3,
+     "move": 1
+    }
    }
   },
   {
@@ -774,10 +1049,18 @@
    "unique": {
     "name": "Qərb Göytürk Atlısı",
     "role": "Süvari",
-    "hp": 11,
-    "attack": 3,
+    "hp": 12,
+    "attack": 4,
     "defense": 1,
-    "move": 2
+    "move": 2,
+    "range": 1,
+    "pdf": {
+     "name": "Qərb Göytürk Atlısı",
+     "hp": 11,
+     "attack": 3,
+     "defense": 1,
+     "move": 2
+    }
    }
   },
   {
@@ -792,8 +1075,16 @@
     "role": "Müdafiəçi",
     "hp": 12,
     "attack": 2,
-    "defense": 3,
-    "move": 1
+    "defense": 4,
+    "move": 1,
+    "range": 1,
+    "pdf": {
+     "name": "Bozqır Mühafizi",
+     "hp": 12,
+     "attack": 2,
+     "defense": 3,
+     "move": 1
+    }
    }
   },
   {
@@ -808,8 +1099,16 @@
     "role": "Elit atlı oxçu",
     "hp": 12,
     "attack": 3,
-    "defense": 2,
-    "move": 2
+    "defense": 1,
+    "move": 2,
+    "range": 2,
+    "pdf": {
+     "name": "Malazgird Oxçusu",
+     "hp": 12,
+     "attack": 3,
+     "defense": 2,
+     "move": 2
+    }
    }
   },
   {
@@ -824,8 +1123,16 @@
     "role": "Elit süvari",
     "hp": 13,
     "attack": 3,
-    "defense": 3,
-    "move": 2
+    "defense": 2,
+    "move": 2,
+    "range": 1,
+    "pdf": {
+     "name": "Böyük Qulam Qvardiyası",
+     "hp": 13,
+     "attack": 3,
+     "defense": 3,
+     "move": 2
+    }
    }
   },
   {
@@ -838,10 +1145,18 @@
    "unique": {
     "name": "Türkmən Axıncısı",
     "role": "Sürətli atlı",
-    "hp": 10,
+    "hp": 12,
     "attack": 2,
     "defense": 2,
-    "move": 3
+    "move": 3,
+    "range": 1,
+    "pdf": {
+     "name": "Türkmən Axıncısı",
+     "hp": 10,
+     "attack": 2,
+     "defense": 2,
+     "move": 3
+    }
    }
   },
   {
@@ -857,7 +1172,8 @@
     "hp": 12,
     "attack": 3,
     "defense": 2,
-    "move": 2
+    "move": 2,
+    "range": 1
    }
   },
   {
@@ -870,10 +1186,18 @@
    "unique": {
     "name": "İznik Süvarisi",
     "role": "Süvari",
-    "hp": 11,
-    "attack": 3,
+    "hp": 12,
+    "attack": 4,
     "defense": 1,
-    "move": 2
+    "move": 2,
+    "range": 1,
+    "pdf": {
+     "name": "İznik Süvarisi",
+     "hp": 11,
+     "attack": 3,
+     "defense": 1,
+     "move": 2
+    }
    }
   },
   {
@@ -888,8 +1212,16 @@
     "role": "Piyada",
     "hp": 12,
     "attack": 2,
-    "defense": 3,
-    "move": 1
+    "defense": 4,
+    "move": 1,
+    "range": 1,
+    "pdf": {
+     "name": "Anadolu Nizəçisi",
+     "hp": 12,
+     "attack": 2,
+     "defense": 3,
+     "move": 1
+    }
    }
   },
   {
@@ -902,10 +1234,18 @@
    "unique": {
     "name": "Miryokefalon Oxçusu",
     "role": "Oxçu",
-    "hp": 11,
-    "attack": 3,
+    "hp": 12,
+    "attack": 4,
     "defense": 1,
-    "move": 1
+    "move": 1,
+    "range": 2,
+    "pdf": {
+     "name": "Miryokefalon Oxçusu",
+     "hp": 11,
+     "attack": 3,
+     "defense": 1,
+     "move": 1
+    }
    }
   },
   {
@@ -921,7 +1261,8 @@
     "hp": 12,
     "attack": 3,
     "defense": 2,
-    "move": 2
+    "move": 2,
+    "range": 1
    }
   },
   {
@@ -936,8 +1277,16 @@
     "role": "Ağır zərbə",
     "hp": 16,
     "attack": 4,
-    "defense": 2,
-    "move": 1
+    "defense": 1,
+    "move": 1,
+    "range": 1,
+    "pdf": {
+     "name": "Teymuri Döyüş Fili",
+     "hp": 16,
+     "attack": 4,
+     "defense": 2,
+     "move": 1
+    }
    }
   },
   {
@@ -953,7 +1302,8 @@
     "hp": 10,
     "attack": 2,
     "defense": 3,
-    "move": 1
+    "move": 1,
+    "range": 3
    }
   },
   {
@@ -968,8 +1318,16 @@
     "role": "Ağır süvari",
     "hp": 13,
     "attack": 3,
-    "defense": 3,
-    "move": 2
+    "defense": 2,
+    "move": 2,
+    "range": 1,
+    "pdf": {
+     "name": "Tavaçi Qvardiyası",
+     "hp": 13,
+     "attack": 3,
+     "defense": 3,
+     "move": 2
+    }
    }
   },
   {
@@ -982,10 +1340,18 @@
    "unique": {
     "name": "Od Dəvəsi",
     "role": "Xüsusi hücum",
-    "hp": 8,
-    "attack": 4,
+    "hp": 12,
+    "attack": 5,
     "defense": 0,
-    "move": 2
+    "move": 2,
+    "range": 1,
+    "pdf": {
+     "name": "Od Dəvəsi",
+     "hp": 8,
+     "attack": 4,
+     "defense": 0,
+     "move": 2
+    }
    }
   },
   {
@@ -998,10 +1364,18 @@
    "unique": {
     "name": "Mavəraünnəhr Atlısı",
     "role": "Süvari",
-    "hp": 11,
-    "attack": 3,
+    "hp": 12,
+    "attack": 4,
     "defense": 1,
-    "move": 2
+    "move": 2,
+    "range": 1,
+    "pdf": {
+     "name": "Mavəraünnəhr Atlısı",
+     "hp": 11,
+     "attack": 3,
+     "defense": 1,
+     "move": 2
+    }
    }
   },
   {
@@ -1016,8 +1390,16 @@
     "role": "Piyada",
     "hp": 12,
     "attack": 2,
-    "defense": 3,
-    "move": 1
+    "defense": 4,
+    "move": 1,
+    "range": 1,
+    "pdf": {
+     "name": "Herat Mühafizi",
+     "hp": 12,
+     "attack": 2,
+     "defense": 3,
+     "move": 1
+    }
    }
   },
   {
@@ -1030,10 +1412,18 @@
    "unique": {
     "name": "Qərb Yürüş Atlısı",
     "role": "Kəşfiyyat",
-    "hp": 10,
-    "attack": 2,
+    "hp": 12,
+    "attack": 3,
     "defense": 1,
-    "move": 3
+    "move": 3,
+    "range": 1,
+    "pdf": {
+     "name": "Qərb Yürüş Atlısı",
+     "hp": 10,
+     "attack": 2,
+     "defense": 1,
+     "move": 3
+    }
    }
   },
   {
@@ -1049,7 +1439,8 @@
     "hp": 13,
     "attack": 3,
     "defense": 2,
-    "move": 2
+    "move": 2,
+    "range": 1
    }
   },
   {
@@ -1062,10 +1453,18 @@
    "unique": {
     "name": "Qıpçaq Akınçısı",
     "role": "Sürətli atlı",
-    "hp": 11,
+    "hp": 12,
     "attack": 3,
     "defense": 1,
-    "move": 3
+    "move": 3,
+    "range": 1,
+    "pdf": {
+     "name": "Qıpçaq Akınçısı",
+     "hp": 11,
+     "attack": 3,
+     "defense": 1,
+     "move": 3
+    }
    }
   },
   {
@@ -1081,7 +1480,8 @@
     "hp": 13,
     "attack": 3,
     "defense": 3,
-    "move": 1
+    "move": 1,
+    "range": 1
    }
   },
   {
@@ -1094,10 +1494,18 @@
    "unique": {
     "name": "Ordu Atlı Oxçusu",
     "role": "Atlı oxçu",
-    "hp": 11,
+    "hp": 12,
     "attack": 3,
     "defense": 1,
-    "move": 2
+    "move": 2,
+    "range": 2,
+    "pdf": {
+     "name": "Ordu Atlı Oxçusu",
+     "hp": 11,
+     "attack": 3,
+     "defense": 1,
+     "move": 2
+    }
    }
   },
   {
@@ -1110,10 +1518,18 @@
    "unique": {
     "name": "Volqa Süvarisi",
     "role": "Süvari",
-    "hp": 11,
+    "hp": 12,
     "attack": 2,
     "defense": 2,
-    "move": 2
+    "move": 3,
+    "range": 1,
+    "pdf": {
+     "name": "Volqa Süvarisi",
+     "hp": 11,
+     "attack": 2,
+     "defense": 2,
+     "move": 2
+    }
    }
   },
   {
@@ -1128,8 +1544,16 @@
     "role": "Piyada",
     "hp": 12,
     "attack": 2,
-    "defense": 3,
-    "move": 1
+    "defense": 4,
+    "move": 1,
+    "range": 1,
+    "pdf": {
+     "name": "Qışlaq Qoruyucusu",
+     "hp": 12,
+     "attack": 2,
+     "defense": 3,
+     "move": 1
+    }
    }
   },
   {
@@ -1142,10 +1566,18 @@
    "unique": {
     "name": "Muzdlu Oxçu",
     "role": "Oxçu",
-    "hp": 10,
-    "attack": 2,
+    "hp": 12,
+    "attack": 4,
     "defense": 1,
-    "move": 1
+    "move": 1,
+    "range": 2,
+    "pdf": {
+     "name": "Muzdlu Oxçu",
+     "hp": 10,
+     "attack": 2,
+     "defense": 1,
+     "move": 1
+    }
    }
   },
   {
@@ -1158,10 +1590,18 @@
    "unique": {
     "name": "Noqay Kəşfiyyatçısı",
     "role": "Kəşfiyyat",
-    "hp": 10,
-    "attack": 2,
+    "hp": 12,
+    "attack": 3,
     "defense": 1,
-    "move": 3
+    "move": 3,
+    "range": 1,
+    "pdf": {
+     "name": "Noqay Kəşfiyyatçısı",
+     "hp": 10,
+     "attack": 2,
+     "defense": 1,
+     "move": 3
+    }
    }
   },
   {
@@ -1176,8 +1616,16 @@
     "role": "Elit süvari",
     "hp": 13,
     "attack": 3,
-    "defense": 3,
-    "move": 2
+    "defense": 2,
+    "move": 2,
+    "range": 1,
+    "pdf": {
+     "name": "Bolyar Ağır Atlısı",
+     "hp": 13,
+     "attack": 3,
+     "defense": 3,
+     "move": 2
+    }
    }
   },
   {
@@ -1190,10 +1638,18 @@
    "unique": {
     "name": "Bulqar Atlı Oxçusu",
     "role": "Atlı oxçu",
-    "hp": 11,
+    "hp": 12,
     "attack": 3,
     "defense": 1,
-    "move": 2
+    "move": 2,
+    "range": 2,
+    "pdf": {
+     "name": "Bulqar Atlı Oxçusu",
+     "hp": 11,
+     "attack": 3,
+     "defense": 1,
+     "move": 2
+    }
    }
   },
   {
@@ -1206,10 +1662,18 @@
    "unique": {
     "name": "Preslav Mühafizi",
     "role": "Ağır piyada",
-    "hp": 12,
+    "hp": 15,
     "attack": 3,
     "defense": 2,
-    "move": 1
+    "move": 1,
+    "range": 1,
+    "pdf": {
+     "name": "Preslav Mühafizi",
+     "hp": 12,
+     "attack": 3,
+     "defense": 2,
+     "move": 1
+    }
    }
   },
   {
@@ -1220,12 +1684,20 @@
    "legacy": "bulgar:2",
    "portrait": "bulgar_1",
    "unique": {
-    "name": "Slavyan Piyadası",
+    "name": "Bulqar Slavyan Piyadası",
     "role": "Piyada",
-    "hp": 12,
+    "hp": 18,
     "attack": 2,
     "defense": 2,
-    "move": 1
+    "move": 1,
+    "range": 1,
+    "pdf": {
+     "name": "Slavyan Piyadası",
+     "hp": 12,
+     "attack": 2,
+     "defense": 2,
+     "move": 1
+    }
    }
   },
   {
@@ -1240,8 +1712,16 @@
     "role": "Müdafiəçi",
     "hp": 12,
     "attack": 2,
-    "defense": 3,
-    "move": 1
+    "defense": 4,
+    "move": 1,
+    "range": 1,
+    "pdf": {
+     "name": "Pliska Qalaçısı",
+     "hp": 12,
+     "attack": 2,
+     "defense": 3,
+     "move": 1
+    }
    }
   },
   {
@@ -1254,10 +1734,18 @@
    "unique": {
     "name": "Tuna Nizəçisi",
     "role": "Piyada",
-    "hp": 11,
+    "hp": 12,
     "attack": 2,
-    "defense": 2,
-    "move": 1
+    "defense": 4,
+    "move": 1,
+    "range": 1,
+    "pdf": {
+     "name": "Tuna Nizəçisi",
+     "hp": 11,
+     "attack": 2,
+     "defense": 2,
+     "move": 1
+    }
    }
   },
   {
@@ -1270,10 +1758,18 @@
    "unique": {
     "name": "Balkan Kəşfiyyatçısı",
     "role": "Kəşfiyyat",
-    "hp": 10,
-    "attack": 2,
+    "hp": 12,
+    "attack": 3,
     "defense": 1,
-    "move": 2
+    "move": 3,
+    "range": 1,
+    "pdf": {
+     "name": "Balkan Kəşfiyyatçısı",
+     "hp": 10,
+     "attack": 2,
+     "defense": 1,
+     "move": 2
+    }
    }
   },
   {
@@ -1288,8 +1784,16 @@
     "role": "Ağır süvari",
     "hp": 13,
     "attack": 3,
-    "defense": 3,
-    "move": 2
+    "defense": 2,
+    "move": 2,
+    "range": 1,
+    "pdf": {
+     "name": "Avar Nizəli Atlısı",
+     "hp": 13,
+     "attack": 3,
+     "defense": 3,
+     "move": 2
+    }
    }
   },
   {
@@ -1302,10 +1806,18 @@
    "unique": {
     "name": "Avar Atlı Oxçusu",
     "role": "Atlı oxçu",
-    "hp": 11,
+    "hp": 12,
     "attack": 3,
     "defense": 1,
-    "move": 2
+    "move": 2,
+    "range": 2,
+    "pdf": {
+     "name": "Avar Atlı Oxçusu",
+     "hp": 11,
+     "attack": 3,
+     "defense": 1,
+     "move": 2
+    }
    }
   },
   {
@@ -1316,12 +1828,20 @@
    "legacy": "avar:2",
    "portrait": "avar_1",
    "unique": {
-    "name": "Slavyan Piyadası",
+    "name": "Avar Slavyan Piyadası",
     "role": "Piyada",
-    "hp": 12,
+    "hp": 18,
     "attack": 2,
     "defense": 2,
-    "move": 1
+    "move": 1,
+    "range": 1,
+    "pdf": {
+     "name": "Slavyan Piyadası",
+     "hp": 12,
+     "attack": 2,
+     "defense": 2,
+     "move": 1
+    }
    }
   },
   {
@@ -1334,10 +1854,18 @@
    "unique": {
     "name": "Pannoniya Kəşfiyyatçısı",
     "role": "Kəşfiyyat",
-    "hp": 10,
-    "attack": 2,
+    "hp": 12,
+    "attack": 3,
     "defense": 1,
-    "move": 2
+    "move": 3,
+    "range": 1,
+    "pdf": {
+     "name": "Pannoniya Kəşfiyyatçısı",
+     "hp": 10,
+     "attack": 2,
+     "defense": 1,
+     "move": 2
+    }
    }
   },
   {
@@ -1350,10 +1878,18 @@
    "unique": {
     "name": "Ölümsüzlər Qvardiyası",
     "role": "Elit piyada",
-    "hp": 13,
+    "hp": 15,
     "attack": 3,
     "defense": 2,
-    "move": 1
+    "move": 1,
+    "range": 1,
+    "pdf": {
+     "name": "Ölümsüzlər Qvardiyası",
+     "hp": 13,
+     "attack": 3,
+     "defense": 2,
+     "move": 1
+    }
    }
   },
   {
@@ -1369,7 +1905,8 @@
     "hp": 13,
     "attack": 3,
     "defense": 2,
-    "move": 2
+    "move": 2,
+    "range": 1
    }
   },
   {
@@ -1382,10 +1919,18 @@
    "unique": {
     "name": "Dəvəli Oxçu",
     "role": "Səhra oxçusu",
-    "hp": 11,
+    "hp": 12,
     "attack": 3,
     "defense": 1,
-    "move": 2
+    "move": 2,
+    "range": 2,
+    "pdf": {
+     "name": "Dəvəli Oxçu",
+     "hp": 11,
+     "attack": 3,
+     "defense": 1,
+     "move": 2
+    }
    }
   },
   {
@@ -1398,10 +1943,18 @@
    "unique": {
     "name": "Səhra Nizəçisi",
     "role": "Piyada",
-    "hp": 12,
+    "hp": 18,
     "attack": 2,
     "defense": 2,
-    "move": 1
+    "move": 1,
+    "range": 1,
+    "pdf": {
+     "name": "Səhra Nizəçisi",
+     "hp": 12,
+     "attack": 2,
+     "defense": 2,
+     "move": 1
+    }
    }
   },
   {
@@ -1414,10 +1967,18 @@
    "unique": {
     "name": "Saray Oxçusu",
     "role": "Oxçu",
-    "hp": 10,
-    "attack": 2,
+    "hp": 12,
+    "attack": 4,
     "defense": 1,
-    "move": 1
+    "move": 1,
+    "range": 2,
+    "pdf": {
+     "name": "Saray Oxçusu",
+     "hp": 10,
+     "attack": 2,
+     "defense": 1,
+     "move": 1
+    }
    }
   },
   {
@@ -1432,8 +1993,16 @@
     "role": "Müdafiəçi",
     "hp": 12,
     "attack": 2,
-    "defense": 3,
-    "move": 1
+    "defense": 4,
+    "move": 1,
+    "range": 1,
+    "pdf": {
+     "name": "Şah Yolu Qoruyucusu",
+     "hp": 12,
+     "attack": 2,
+     "defense": 3,
+     "move": 1
+    }
    }
   },
   {
@@ -1446,10 +2015,18 @@
    "unique": {
     "name": "Satraplıq Atlısı",
     "role": "Süvari",
-    "hp": 11,
+    "hp": 12,
     "attack": 2,
     "defense": 2,
-    "move": 2
+    "move": 3,
+    "range": 1,
+    "pdf": {
+     "name": "Satraplıq Atlısı",
+     "hp": 11,
+     "attack": 2,
+     "defense": 2,
+     "move": 2
+    }
    }
   },
   {
@@ -1465,7 +2042,8 @@
     "hp": 13,
     "attack": 3,
     "defense": 2,
-    "move": 2
+    "move": 2,
+    "range": 1
    }
   },
   {
@@ -1480,8 +2058,16 @@
     "role": "Elit nizəçi",
     "hp": 12,
     "attack": 2,
-    "defense": 3,
-    "move": 1
+    "defense": 4,
+    "move": 1,
+    "range": 1,
+    "pdf": {
+     "name": "Sarissa Falanqası",
+     "hp": 12,
+     "attack": 2,
+     "defense": 3,
+     "move": 1
+    }
    }
   },
   {
@@ -1497,7 +2083,8 @@
     "hp": 13,
     "attack": 3,
     "defense": 3,
-    "move": 1
+    "move": 1,
+    "range": 1
    }
   },
   {
@@ -1510,10 +2097,18 @@
    "unique": {
     "name": "Pella Süvarisi",
     "role": "Süvari",
-    "hp": 11,
-    "attack": 3,
+    "hp": 12,
+    "attack": 4,
     "defense": 1,
-    "move": 2
+    "move": 2,
+    "range": 1,
+    "pdf": {
+     "name": "Pella Süvarisi",
+     "hp": 11,
+     "attack": 3,
+     "defense": 1,
+     "move": 2
+    }
    }
   },
   {
@@ -1528,8 +2123,16 @@
     "role": "Müdafiəçi",
     "hp": 12,
     "attack": 2,
-    "defense": 3,
-    "move": 1
+    "defense": 4,
+    "move": 1,
+    "range": 1,
+    "pdf": {
+     "name": "Qarnizon Hopliti",
+     "hp": 12,
+     "attack": 2,
+     "defense": 3,
+     "move": 1
+    }
    }
   },
   {
@@ -1542,10 +2145,18 @@
    "unique": {
     "name": "Kinoskefalay Oxçusu",
     "role": "Oxçu",
-    "hp": 10,
-    "attack": 2,
+    "hp": 12,
+    "attack": 4,
     "defense": 1,
-    "move": 1
+    "move": 1,
+    "range": 2,
+    "pdf": {
+     "name": "Kinoskefalay Oxçusu",
+     "hp": 10,
+     "attack": 2,
+     "defense": 1,
+     "move": 1
+    }
    }
   },
   {
@@ -1560,8 +2171,16 @@
     "role": "Müdafiəçi",
     "hp": 12,
     "attack": 2,
-    "defense": 3,
-    "move": 1
+    "defense": 4,
+    "move": 1,
+    "range": 1,
+    "pdf": {
+     "name": "Son Falanqa",
+     "hp": 12,
+     "attack": 2,
+     "defense": 3,
+     "move": 1
+    }
    }
   },
   {
@@ -1577,7 +2196,8 @@
     "hp": 13,
     "attack": 3,
     "defense": 3,
-    "move": 1
+    "move": 1,
+    "range": 1
    }
   },
   {
@@ -1593,7 +2213,8 @@
     "hp": 13,
     "attack": 3,
     "defense": 3,
-    "move": 1
+    "move": 1,
+    "range": 1
    }
   },
   {
@@ -1609,7 +2230,8 @@
     "hp": 13,
     "attack": 3,
     "defense": 2,
-    "move": 2
+    "move": 2,
+    "range": 1
    }
   },
   {
@@ -1622,10 +2244,18 @@
    "unique": {
     "name": "Dakiya Ballistası",
     "role": "Artilleriya",
-    "hp": 8,
+    "hp": 12,
     "attack": 4,
     "defense": 0,
-    "move": 1
+    "move": 1,
+    "range": 3,
+    "pdf": {
+     "name": "Dakiya Ballistası",
+     "hp": 8,
+     "attack": 4,
+     "defense": 0,
+     "move": 1
+    }
    }
   },
   {
@@ -1638,10 +2268,18 @@
    "unique": {
     "name": "Limes Mühəndisi",
     "role": "İnşa/Müdafiə",
-    "hp": 11,
+    "hp": 12,
     "attack": 2,
-    "defense": 3,
-    "move": 1
+    "defense": 4,
+    "move": 1,
+    "range": 1,
+    "pdf": {
+     "name": "Limes Mühəndisi",
+     "hp": 11,
+     "attack": 2,
+     "defense": 3,
+     "move": 1
+    }
    }
   },
   {
@@ -1656,8 +2294,16 @@
     "role": "Piyada",
     "hp": 12,
     "attack": 2,
-    "defense": 3,
-    "move": 1
+    "defense": 4,
+    "move": 1,
+    "range": 1,
+    "pdf": {
+     "name": "Alman Sərhədçisi",
+     "hp": 12,
+     "attack": 2,
+     "defense": 3,
+     "move": 1
+    }
    }
   },
   {
@@ -1670,10 +2316,18 @@
    "unique": {
     "name": "Britaniya Köməkçisi",
     "role": "Oxçu",
-    "hp": 10,
-    "attack": 2,
+    "hp": 12,
+    "attack": 4,
     "defense": 1,
-    "move": 1
+    "move": 1,
+    "range": 2,
+    "pdf": {
+     "name": "Britaniya Köməkçisi",
+     "hp": 10,
+     "attack": 2,
+     "defense": 1,
+     "move": 1
+    }
    }
   },
   {
@@ -1686,10 +2340,18 @@
    "unique": {
     "name": "Flavi Mühasirəçisi",
     "role": "Mühasirə",
-    "hp": 10,
+    "hp": 12,
     "attack": 3,
     "defense": 1,
-    "move": 1
+    "move": 1,
+    "range": 3,
+    "pdf": {
+     "name": "Flavi Mühasirəçisi",
+     "hp": 10,
+     "attack": 3,
+     "defense": 1,
+     "move": 1
+    }
    }
   },
   {
@@ -1704,8 +2366,16 @@
     "role": "Müdafiəçi",
     "hp": 12,
     "attack": 2,
-    "defense": 3,
-    "move": 1
+    "defense": 4,
+    "move": 1,
+    "range": 1,
+    "pdf": {
+     "name": "Dunay Legioneri",
+     "hp": 12,
+     "attack": 2,
+     "defense": 3,
+     "move": 1
+    }
    }
   },
   {
@@ -1720,8 +2390,16 @@
     "role": "Qala müdafiəsi",
     "hp": 12,
     "attack": 2,
-    "defense": 3,
-    "move": 1
+    "defense": 4,
+    "move": 1,
+    "range": 1,
+    "pdf": {
+     "name": "Limitanei Qoruyucusu",
+     "hp": 12,
+     "attack": 2,
+     "defense": 3,
+     "move": 1
+    }
    }
   },
   {
@@ -1737,7 +2415,8 @@
     "hp": 9,
     "attack": 4,
     "defense": 1,
-    "move": 1
+    "move": 1,
+    "range": 3
    }
   },
   {
@@ -1752,8 +2431,16 @@
     "role": "Ağır zərbə",
     "hp": 16,
     "attack": 4,
-    "defense": 2,
-    "move": 1
+    "defense": 1,
+    "move": 1,
+    "range": 1,
+    "pdf": {
+     "name": "Şahi Döyüş Fili",
+     "hp": 16,
+     "attack": 4,
+     "defense": 2,
+     "move": 1
+    }
    }
   },
   {
@@ -1766,10 +2453,18 @@
    "unique": {
     "name": "Bərqəndaz Tüfəngçi",
     "role": "Uzaqmənzilli",
-    "hp": 11,
+    "hp": 12,
     "attack": 3,
     "defense": 2,
-    "move": 1
+    "move": 1,
+    "range": 2,
+    "pdf": {
+     "name": "Bərqəndaz Tüfəngçi",
+     "hp": 11,
+     "attack": 3,
+     "defense": 2,
+     "move": 1
+    }
    }
   },
   {
@@ -1784,8 +2479,16 @@
     "role": "Ağır süvari",
     "hp": 13,
     "attack": 3,
-    "defense": 3,
-    "move": 2
+    "defense": 2,
+    "move": 2,
+    "range": 1,
+    "pdf": {
+     "name": "Mənsəbdar Atlısı",
+     "hp": 13,
+     "attack": 3,
+     "defense": 3,
+     "move": 2
+    }
    }
   },
   {
@@ -1800,8 +2503,16 @@
     "role": "Piyada",
     "hp": 12,
     "attack": 2,
-    "defense": 3,
-    "move": 1
+    "defense": 4,
+    "move": 1,
+    "range": 1,
+    "pdf": {
+     "name": "Dehli Qvardiyaçısı",
+     "hp": 12,
+     "attack": 2,
+     "defense": 3,
+     "move": 1
+    }
    }
   },
   {
@@ -1816,8 +2527,16 @@
     "role": "Müdafiəçi",
     "hp": 12,
     "attack": 2,
-    "defense": 3,
-    "move": 1
+    "defense": 4,
+    "move": 1,
+    "range": 1,
+    "pdf": {
+     "name": "Aqra Mühafizi",
+     "hp": 12,
+     "attack": 2,
+     "defense": 3,
+     "move": 1
+    }
    }
   },
   {
@@ -1830,10 +2549,18 @@
    "unique": {
     "name": "Dekkan Süvarisi",
     "role": "Süvari",
-    "hp": 11,
+    "hp": 12,
     "attack": 2,
     "defense": 2,
-    "move": 2
+    "move": 3,
+    "range": 1,
+    "pdf": {
+     "name": "Dekkan Süvarisi",
+     "hp": 11,
+     "attack": 2,
+     "defense": 2,
+     "move": 2
+    }
    }
   },
   {
@@ -1846,10 +2573,18 @@
    "unique": {
     "name": "Mavala Dağ Piyadası",
     "role": "Elit dağ piyadası",
-    "hp": 11,
+    "hp": 12,
     "attack": 3,
     "defense": 2,
-    "move": 2
+    "move": 2,
+    "range": 1,
+    "pdf": {
+     "name": "Mavala Dağ Piyadası",
+     "hp": 11,
+     "attack": 3,
+     "defense": 2,
+     "move": 2
+    }
    }
   },
   {
@@ -1864,8 +2599,16 @@
     "role": "Sürətli elit atlı",
     "hp": 13,
     "attack": 3,
-    "defense": 2,
-    "move": 3
+    "defense": 1,
+    "move": 3,
+    "range": 1,
+    "pdf": {
+     "name": "Peşva Süvarisi",
+     "hp": 13,
+     "attack": 3,
+     "defense": 2,
+     "move": 3
+    }
    }
   },
   {
@@ -1878,10 +2621,18 @@
    "unique": {
     "name": "Bargir Atlısı",
     "role": "Süvari",
-    "hp": 10,
-    "attack": 2,
+    "hp": 12,
+    "attack": 3,
     "defense": 1,
-    "move": 3
+    "move": 3,
+    "range": 1,
+    "pdf": {
+     "name": "Bargir Atlısı",
+     "hp": 10,
+     "attack": 2,
+     "defense": 1,
+     "move": 3
+    }
    }
   },
   {
@@ -1894,10 +2645,18 @@
    "unique": {
     "name": "Puna Topçusu",
     "role": "Artilleriya",
-    "hp": 9,
+    "hp": 12,
     "attack": 4,
     "defense": 0,
-    "move": 1
+    "move": 1,
+    "range": 3,
+    "pdf": {
+     "name": "Puna Topçusu",
+     "hp": 9,
+     "attack": 4,
+     "defense": 0,
+     "move": 1
+    }
    }
   },
   {
@@ -1908,12 +2667,20 @@
    "legacy": null,
    "portrait": null,
    "unique": {
-    "name": "Qala Müdafiəçisi",
+    "name": "Maratha Qala Müdafiəçisi",
     "role": "Müdafiəçi",
     "hp": 12,
     "attack": 2,
-    "defense": 3,
-    "move": 1
+    "defense": 4,
+    "move": 1,
+    "range": 1,
+    "pdf": {
+     "name": "Qala Müdafiəçisi",
+     "hp": 12,
+     "attack": 2,
+     "defense": 3,
+     "move": 1
+    }
    }
   },
   {
@@ -1926,10 +2693,18 @@
    "unique": {
     "name": "Satara Nizəçisi",
     "role": "Piyada",
-    "hp": 12,
+    "hp": 18,
     "attack": 2,
     "defense": 2,
-    "move": 1
+    "move": 1,
+    "range": 1,
+    "pdf": {
+     "name": "Satara Nizəçisi",
+     "hp": 12,
+     "attack": 2,
+     "defense": 2,
+     "move": 1
+    }
    }
   },
   {
@@ -1942,10 +2717,18 @@
    "unique": {
     "name": "Sərhəd Oxçusu",
     "role": "Oxçu",
-    "hp": 10,
-    "attack": 2,
+    "hp": 12,
+    "attack": 4,
     "defense": 1,
-    "move": 1
+    "move": 1,
+    "range": 2,
+    "pdf": {
+     "name": "Sərhəd Oxçusu",
+     "hp": 10,
+     "attack": 2,
+     "defense": 1,
+     "move": 1
+    }
    }
   },
   {
@@ -1961,7 +2744,15 @@
     "hp": 10,
     "attack": 4,
     "defense": 1,
-    "move": 2
+    "move": 1,
+    "range": 3,
+    "pdf": {
+     "name": "Atlı Topçu",
+     "hp": 10,
+     "attack": 4,
+     "defense": 1,
+     "move": 2
+    }
    }
   },
   {
@@ -1976,8 +2767,16 @@
     "role": "Elit süvari",
     "hp": 13,
     "attack": 3,
-    "defense": 3,
-    "move": 2
+    "defense": 2,
+    "move": 2,
+    "range": 1,
+    "pdf": {
+     "name": "Paladin Süvarisi",
+     "hp": 13,
+     "attack": 3,
+     "defense": 3,
+     "move": 2
+    }
    }
   },
   {
@@ -1990,10 +2789,18 @@
    "unique": {
     "name": "İmperator Qvardiyası",
     "role": "Ağır piyada",
-    "hp": 12,
+    "hp": 15,
     "attack": 3,
     "defense": 2,
-    "move": 1
+    "move": 1,
+    "range": 1,
+    "pdf": {
+     "name": "İmperator Qvardiyası",
+     "hp": 12,
+     "attack": 3,
+     "defense": 2,
+     "move": 1
+    }
    }
   },
   {
@@ -2009,7 +2816,8 @@
     "hp": 13,
     "attack": 3,
     "defense": 2,
-    "move": 2
+    "move": 2,
+    "range": 1
    }
   },
   {
@@ -2025,7 +2833,8 @@
     "hp": 12,
     "attack": 3,
     "defense": 2,
-    "move": 2
+    "move": 2,
+    "range": 1
    }
   },
   {
@@ -2038,10 +2847,18 @@
    "unique": {
     "name": "Qaskon Arkebuzçusu",
     "role": "Uzaqmənzilli",
-    "hp": 10,
-    "attack": 3,
+    "hp": 12,
+    "attack": 4,
     "defense": 1,
-    "move": 1
+    "move": 1,
+    "range": 2,
+    "pdf": {
+     "name": "Qaskon Arkebuzçusu",
+     "hp": 10,
+     "attack": 3,
+     "defense": 1,
+     "move": 1
+    }
    }
   },
   {
@@ -2054,10 +2871,18 @@
    "unique": {
     "name": "Zuvaf Piyadası",
     "role": "Piyada",
-    "hp": 12,
+    "hp": 15,
     "attack": 3,
     "defense": 2,
-    "move": 1
+    "move": 1,
+    "range": 1,
+    "pdf": {
+     "name": "Zuvaf Piyadası",
+     "hp": 12,
+     "attack": 3,
+     "defense": 2,
+     "move": 1
+    }
    }
   },
   {
@@ -2073,7 +2898,8 @@
     "hp": 13,
     "attack": 3,
     "defense": 3,
-    "move": 1
+    "move": 1,
+    "range": 1
    }
   },
   {
@@ -2086,10 +2912,18 @@
    "unique": {
     "name": "Ölü Başı Husarı",
     "role": "Sürətli süvari",
-    "hp": 11,
+    "hp": 12,
     "attack": 3,
     "defense": 1,
-    "move": 3
+    "move": 3,
+    "range": 1,
+    "pdf": {
+     "name": "Ölü Başı Husarı",
+     "hp": 11,
+     "attack": 3,
+     "defense": 1,
+     "move": 3
+    }
    }
   },
   {
@@ -2105,7 +2939,8 @@
     "hp": 13,
     "attack": 3,
     "defense": 2,
-    "move": 2
+    "move": 2,
+    "range": 1
    }
   },
   {
@@ -2118,10 +2953,18 @@
    "unique": {
     "name": "Brandenburq Müşketyoru",
     "role": "Uzaqmənzilli",
-    "hp": 11,
-    "attack": 3,
+    "hp": 12,
+    "attack": 4,
     "defense": 1,
-    "move": 1
+    "move": 1,
+    "range": 2,
+    "pdf": {
+     "name": "Brandenburq Müşketyoru",
+     "hp": 11,
+     "attack": 3,
+     "defense": 1,
+     "move": 1
+    }
    }
   },
   {
@@ -2136,8 +2979,16 @@
     "role": "Müdafiəçi",
     "hp": 12,
     "attack": 2,
-    "defense": 3,
-    "move": 1
+    "defense": 4,
+    "move": 1,
+    "range": 1,
+    "pdf": {
+     "name": "Berlin Qvardiyaçısı",
+     "hp": 12,
+     "attack": 2,
+     "defense": 3,
+     "move": 1
+    }
    }
   },
   {
@@ -2150,10 +3001,18 @@
    "unique": {
     "name": "Sileziya Yageri",
     "role": "Kəşfiyyat",
-    "hp": 10,
-    "attack": 2,
+    "hp": 12,
+    "attack": 3,
     "defense": 1,
-    "move": 2
+    "move": 3,
+    "range": 1,
+    "pdf": {
+     "name": "Sileziya Yageri",
+     "hp": 10,
+     "attack": 2,
+     "defense": 1,
+     "move": 2
+    }
    }
   },
   {
@@ -2166,10 +3025,18 @@
    "unique": {
     "name": "Preobrajenski Alayı",
     "role": "Elit piyada",
-    "hp": 13,
+    "hp": 15,
     "attack": 3,
     "defense": 2,
-    "move": 1
+    "move": 1,
+    "range": 1,
+    "pdf": {
+     "name": "Preobrajenski Alayı",
+     "hp": 13,
+     "attack": 3,
+     "defense": 2,
+     "move": 1
+    }
    }
   },
   {
@@ -2185,7 +3052,8 @@
     "hp": 12,
     "attack": 3,
     "defense": 1,
-    "move": 3
+    "move": 3,
+    "range": 1
    }
   },
   {
@@ -2198,10 +3066,18 @@
    "unique": {
     "name": "Strelets Alayı",
     "role": "Uzaqmənzilli",
-    "hp": 11,
+    "hp": 12,
     "attack": 3,
     "defense": 2,
-    "move": 1
+    "move": 1,
+    "range": 2,
+    "pdf": {
+     "name": "Strelets Alayı",
+     "hp": 11,
+     "attack": 3,
+     "defense": 2,
+     "move": 1
+    }
    }
   },
   {
@@ -2216,8 +3092,16 @@
     "role": "Müdafiəçi",
     "hp": 12,
     "attack": 2,
-    "defense": 3,
-    "move": 1
+    "defense": 4,
+    "move": 1,
+    "range": 1,
+    "pdf": {
+     "name": "Moskva Nizəçisi",
+     "hp": 12,
+     "attack": 2,
+     "defense": 3,
+     "move": 1
+    }
    }
   },
   {
@@ -2230,10 +3114,18 @@
    "unique": {
     "name": "Reytar Atlısı",
     "role": "Süvari",
-    "hp": 11,
+    "hp": 12,
     "attack": 2,
     "defense": 2,
-    "move": 2
+    "move": 3,
+    "range": 1,
+    "pdf": {
+     "name": "Reytar Atlısı",
+     "hp": 11,
+     "attack": 2,
+     "defense": 2,
+     "move": 2
+    }
    }
   },
   {
@@ -2246,10 +3138,18 @@
    "unique": {
     "name": "Qrenadir Qalxançısı",
     "role": "Piyada",
-    "hp": 12,
+    "hp": 15,
     "attack": 3,
     "defense": 2,
-    "move": 1
+    "move": 1,
+    "range": 1,
+    "pdf": {
+     "name": "Qrenadir Qalxançısı",
+     "hp": 12,
+     "attack": 3,
+     "defense": 2,
+     "move": 1
+    }
    }
   },
   {
@@ -2262,10 +3162,18 @@
    "unique": {
     "name": "Sibir Oxçusu",
     "role": "Oxçu",
-    "hp": 10,
-    "attack": 3,
+    "hp": 12,
+    "attack": 4,
     "defense": 1,
-    "move": 1
+    "move": 1,
+    "range": 2,
+    "pdf": {
+     "name": "Sibir Oxçusu",
+     "hp": 10,
+     "attack": 3,
+     "defense": 1,
+     "move": 1
+    }
    }
   },
   {
@@ -2281,7 +3189,8 @@
     "hp": 13,
     "attack": 3,
     "defense": 3,
-    "move": 1
+    "move": 1,
+    "range": 1
    }
   },
   {
@@ -2297,7 +3206,8 @@
     "hp": 12,
     "attack": 3,
     "defense": 2,
-    "move": 1
+    "move": 1,
+    "range": 2
    }
   },
   {
@@ -2310,10 +3220,18 @@
    "unique": {
     "name": "Od Oxu Arabası",
     "role": "Artilleriya",
-    "hp": 9,
+    "hp": 12,
     "attack": 4,
     "defense": 0,
-    "move": 1
+    "move": 1,
+    "range": 3,
+    "pdf": {
+     "name": "Od Oxu Arabası",
+     "hp": 9,
+     "attack": 4,
+     "defense": 0,
+     "move": 1
+    }
    }
   },
   {
@@ -2329,7 +3247,8 @@
     "hp": 12,
     "attack": 3,
     "defense": 2,
-    "move": 2
+    "move": 2,
+    "range": 1
    }
   },
   {
@@ -2345,7 +3264,8 @@
     "hp": 12,
     "attack": 4,
     "defense": 2,
-    "move": 1
+    "move": 1,
+    "range": 1
    }
   },
   {
@@ -2361,7 +3281,8 @@
     "hp": 13,
     "attack": 3,
     "defense": 2,
-    "move": 2
+    "move": 2,
+    "range": 1
    }
   },
   {
@@ -2376,8 +3297,16 @@
     "role": "Müdafiəçi",
     "hp": 12,
     "attack": 2,
-    "defense": 3,
-    "move": 1
+    "defense": 4,
+    "move": 1,
+    "range": 1,
+    "pdf": {
+     "name": "Sədd Qoruyucusu",
+     "hp": 12,
+     "attack": 2,
+     "defense": 3,
+     "move": 1
+    }
    }
   },
   {
@@ -2390,10 +3319,18 @@
    "unique": {
     "name": "Teppo Tüfəngçisi",
     "role": "Elit uzaqmənzilli",
-    "hp": 11,
+    "hp": 12,
     "attack": 4,
     "defense": 1,
-    "move": 1
+    "move": 1,
+    "range": 2,
+    "pdf": {
+     "name": "Teppo Tüfəngçisi",
+     "hp": 11,
+     "attack": 4,
+     "defense": 1,
+     "move": 1
+    }
    }
   },
   {
@@ -2409,7 +3346,8 @@
     "hp": 13,
     "attack": 4,
     "defense": 2,
-    "move": 1
+    "move": 1,
+    "range": 1
    }
   },
   {
@@ -2422,10 +3360,18 @@
    "unique": {
     "name": "Sohei Rahib Döyüşçü",
     "role": "Yaxın hücum",
-    "hp": 12,
+    "hp": 15,
     "attack": 3,
     "defense": 2,
-    "move": 1
+    "move": 1,
+    "range": 1,
+    "pdf": {
+     "name": "Sohei Rahib Döyüşçü",
+     "hp": 12,
+     "attack": 3,
+     "defense": 2,
+     "move": 1
+    }
    }
   },
   {
@@ -2438,10 +3384,18 @@
    "unique": {
     "name": "Kamakura Atlısı",
     "role": "Süvari",
-    "hp": 11,
-    "attack": 3,
+    "hp": 12,
+    "attack": 4,
     "defense": 1,
-    "move": 2
+    "move": 2,
+    "range": 1,
+    "pdf": {
+     "name": "Kamakura Atlısı",
+     "hp": 11,
+     "attack": 3,
+     "defense": 1,
+     "move": 2
+    }
    }
   },
   {
@@ -2456,8 +3410,16 @@
     "role": "Müdafiəçi",
     "hp": 12,
     "attack": 2,
-    "defense": 3,
-    "move": 1
+    "defense": 4,
+    "move": 1,
+    "range": 1,
+    "pdf": {
+     "name": "Aşiqaru Nizəçisi",
+     "hp": 12,
+     "attack": 2,
+     "defense": 3,
+     "move": 1
+    }
    }
   },
   {
@@ -2470,10 +3432,18 @@
    "unique": {
     "name": "Müasir Piyada",
     "role": "Piyada",
-    "hp": 12,
+    "hp": 15,
     "attack": 3,
     "defense": 2,
-    "move": 1
+    "move": 1,
+    "range": 1,
+    "pdf": {
+     "name": "Müasir Piyada",
+     "hp": 12,
+     "attack": 3,
+     "defense": 2,
+     "move": 1
+    }
    }
   },
   {
@@ -2486,10 +3456,18 @@
    "unique": {
     "name": "Keşik Qvardiyası",
     "role": "Elit sürətli atlı",
-    "hp": 12,
+    "hp": 10,
     "attack": 3,
     "defense": 2,
-    "move": 3
+    "move": 3,
+    "range": 1,
+    "pdf": {
+     "name": "Keşik Qvardiyası",
+     "hp": 12,
+     "attack": 3,
+     "defense": 2,
+     "move": 3
+    }
    }
   },
   {
@@ -2504,8 +3482,16 @@
     "role": "Ağır süvari",
     "hp": 13,
     "attack": 3,
-    "defense": 3,
-    "move": 2
+    "defense": 2,
+    "move": 2,
+    "range": 1,
+    "pdf": {
+     "name": "Minqan Atlısı",
+     "hp": 13,
+     "attack": 3,
+     "defense": 3,
+     "move": 2
+    }
    }
   },
   {
@@ -2521,7 +3507,8 @@
     "hp": 13,
     "attack": 3,
     "defense": 3,
-    "move": 1
+    "move": 1,
+    "range": 1
    }
   },
   {
@@ -2534,10 +3521,18 @@
    "unique": {
     "name": "Qaraqorum Oxçusu",
     "role": "Atlı oxçu",
-    "hp": 11,
+    "hp": 12,
     "attack": 3,
     "defense": 1,
-    "move": 2
+    "move": 2,
+    "range": 2,
+    "pdf": {
+     "name": "Qaraqorum Oxçusu",
+     "hp": 11,
+     "attack": 3,
+     "defense": 1,
+     "move": 2
+    }
    }
   },
   {
@@ -2550,10 +3545,18 @@
    "unique": {
     "name": "Mühasirə Ustası",
     "role": "Mühasirə",
-    "hp": 9,
+    "hp": 12,
     "attack": 4,
     "defense": 0,
-    "move": 1
+    "move": 1,
+    "range": 3,
+    "pdf": {
+     "name": "Mühasirə Ustası",
+     "hp": 9,
+     "attack": 4,
+     "defense": 0,
+     "move": 1
+    }
    }
   },
   {
@@ -2564,12 +3567,20 @@
    "legacy": null,
    "portrait": null,
    "unique": {
-    "name": "Bozqır Kəşfiyyatçısı",
+    "name": "Monqol Bozqır Kəşfiyyatçısı",
     "role": "Kəşfiyyat",
-    "hp": 10,
-    "attack": 2,
+    "hp": 12,
+    "attack": 3,
     "defense": 1,
-    "move": 3
+    "move": 3,
+    "range": 1,
+    "pdf": {
+     "name": "Bozqır Kəşfiyyatçısı",
+     "hp": 10,
+     "attack": 2,
+     "defense": 1,
+     "move": 3
+    }
    }
   },
   {
@@ -2582,10 +3593,18 @@
    "unique": {
     "name": "Tersio Pikineri",
     "role": "Elit müdafiə",
-    "hp": 13,
+    "hp": 12,
     "attack": 2,
     "defense": 4,
-    "move": 1
+    "move": 1,
+    "range": 1,
+    "pdf": {
+     "name": "Tersio Pikineri",
+     "hp": 13,
+     "attack": 2,
+     "defense": 4,
+     "move": 1
+    }
    }
   },
   {
@@ -2601,7 +3620,8 @@
     "hp": 13,
     "attack": 3,
     "defense": 2,
-    "move": 2
+    "move": 2,
+    "range": 1
    }
   },
   {
@@ -2614,10 +3634,18 @@
    "unique": {
     "name": "Arkebuzçu Alayı",
     "role": "Uzaqmənzilli",
-    "hp": 11,
+    "hp": 12,
     "attack": 3,
     "defense": 2,
-    "move": 1
+    "move": 1,
+    "range": 2,
+    "pdf": {
+     "name": "Arkebuzçu Alayı",
+     "hp": 11,
+     "attack": 3,
+     "defense": 2,
+     "move": 1
+    }
    }
   },
   {
@@ -2630,10 +3658,18 @@
    "unique": {
     "name": "Rekonkista Atlısı",
     "role": "Süvari",
-    "hp": 11,
-    "attack": 3,
+    "hp": 12,
+    "attack": 4,
     "defense": 1,
-    "move": 2
+    "move": 2,
+    "range": 1,
+    "pdf": {
+     "name": "Rekonkista Atlısı",
+     "hp": 11,
+     "attack": 3,
+     "defense": 1,
+     "move": 2
+    }
    }
   },
   {
@@ -2649,7 +3685,8 @@
     "hp": 12,
     "attack": 3,
     "defense": 2,
-    "move": 2
+    "move": 2,
+    "range": 1
    }
   },
   {
@@ -2662,10 +3699,18 @@
    "unique": {
     "name": "Qvardiya Qrenadiri",
     "role": "Piyada",
-    "hp": 12,
+    "hp": 15,
     "attack": 3,
     "defense": 2,
-    "move": 1
+    "move": 1,
+    "range": 1,
+    "pdf": {
+     "name": "Qvardiya Qrenadiri",
+     "hp": 12,
+     "attack": 3,
+     "defense": 2,
+     "move": 1
+    }
    }
   },
   {
@@ -2681,7 +3726,8 @@
     "hp": 12,
     "attack": 4,
     "defense": 2,
-    "move": 1
+    "move": 1,
+    "range": 1
    }
   },
   {
@@ -2696,8 +3742,16 @@
     "role": "Müdafiəçi",
     "hp": 12,
     "attack": 2,
-    "defense": 3,
-    "move": 1
+    "defense": 4,
+    "move": 1,
+    "range": 1,
+    "pdf": {
+     "name": "Fyrd Qalxan Divarı",
+     "hp": 12,
+     "attack": 2,
+     "defense": 3,
+     "move": 1
+    }
    }
   },
   {
@@ -2710,10 +3764,18 @@
    "unique": {
     "name": "Uzun Yaylı Oxçu",
     "role": "Uzaqmənzilli",
-    "hp": 10,
-    "attack": 3,
+    "hp": 12,
+    "attack": 4,
     "defense": 1,
-    "move": 1
+    "move": 1,
+    "range": 2,
+    "pdf": {
+     "name": "Uzun Yaylı Oxçu",
+     "hp": 10,
+     "attack": 3,
+     "defense": 1,
+     "move": 1
+    }
    }
   },
   {
@@ -2729,7 +3791,8 @@
     "hp": 12,
     "attack": 4,
     "defense": 2,
-    "move": 1
+    "move": 1,
+    "range": 1
    }
   },
   {
@@ -2742,10 +3805,18 @@
    "unique": {
     "name": "Kresi Oxçusu",
     "role": "Oxçu",
-    "hp": 10,
-    "attack": 3,
+    "hp": 12,
+    "attack": 4,
     "defense": 1,
-    "move": 1
+    "move": 1,
+    "range": 2,
+    "pdf": {
+     "name": "Kresi Oxçusu",
+     "hp": 10,
+     "attack": 3,
+     "defense": 1,
+     "move": 1
+    }
    }
   },
   {
@@ -2760,8 +3831,16 @@
     "role": "Müdafiəçi",
     "hp": 12,
     "attack": 2,
-    "defense": 3,
-    "move": 1
+    "defense": 4,
+    "move": 1,
+    "range": 1,
+    "pdf": {
+     "name": "Azenkur Nizəçisi",
+     "hp": 12,
+     "attack": 2,
+     "defense": 3,
+     "move": 1
+    }
    }
   },
   {
@@ -2774,10 +3853,18 @@
    "unique": {
     "name": "Tüdor Qvardiyası",
     "role": "Piyada",
-    "hp": 12,
+    "hp": 15,
     "attack": 3,
     "defense": 2,
-    "move": 1
+    "move": 1,
+    "range": 1,
+    "pdf": {
+     "name": "Tüdor Qvardiyası",
+     "hp": 12,
+     "attack": 3,
+     "defense": 2,
+     "move": 1
+    }
    }
   },
   {
@@ -2792,8 +3879,16 @@
     "role": "Elit süvari",
     "hp": 13,
     "attack": 3,
-    "defense": 3,
-    "move": 2
+    "defense": 2,
+    "move": 2,
+    "range": 1,
+    "pdf": {
+     "name": "Ağqoyunlu Ağır Atlısı",
+     "hp": 13,
+     "attack": 3,
+     "defense": 3,
+     "move": 2
+    }
    }
   },
   {
@@ -2806,10 +3901,18 @@
    "unique": {
     "name": "Bəy Oğlanları",
     "role": "Ağır piyada",
-    "hp": 12,
+    "hp": 15,
     "attack": 3,
     "defense": 2,
-    "move": 1
+    "move": 1,
+    "range": 1,
+    "pdf": {
+     "name": "Bəy Oğlanları",
+     "hp": 12,
+     "attack": 3,
+     "defense": 2,
+     "move": 1
+    }
    }
   },
   {
@@ -2822,10 +3925,18 @@
    "unique": {
     "name": "Türkmən Atlısı",
     "role": "Süvari",
-    "hp": 11,
-    "attack": 3,
+    "hp": 12,
+    "attack": 4,
     "defense": 1,
-    "move": 2
+    "move": 2,
+    "range": 1,
+    "pdf": {
+     "name": "Türkmən Atlısı",
+     "hp": 11,
+     "attack": 3,
+     "defense": 1,
+     "move": 2
+    }
    }
   },
   {
@@ -2840,8 +3951,16 @@
     "role": "Müdafiəçi",
     "hp": 12,
     "attack": 2,
-    "defense": 3,
-    "move": 1
+    "defense": 4,
+    "move": 1,
+    "range": 1,
+    "pdf": {
+     "name": "Diyarbəkir Mühafizi",
+     "hp": 12,
+     "attack": 2,
+     "defense": 3,
+     "move": 1
+    }
    }
   },
   {
@@ -2854,10 +3973,18 @@
    "unique": {
     "name": "Azərbaycan Oxçusu",
     "role": "Oxçu",
-    "hp": 10,
-    "attack": 2,
+    "hp": 12,
+    "attack": 4,
     "defense": 1,
-    "move": 1
+    "move": 1,
+    "range": 2,
+    "pdf": {
+     "name": "Azərbaycan Oxçusu",
+     "hp": 10,
+     "attack": 2,
+     "defense": 1,
+     "move": 1
+    }
    }
   },
   {
@@ -2870,10 +3997,18 @@
    "unique": {
     "name": "Kəşfiyyat Süvarisi",
     "role": "Kəşfiyyat",
-    "hp": 10,
-    "attack": 2,
+    "hp": 12,
+    "attack": 3,
     "defense": 1,
-    "move": 2
+    "move": 3,
+    "range": 1,
+    "pdf": {
+     "name": "Kəşfiyyat Süvarisi",
+     "hp": 10,
+     "attack": 2,
+     "defense": 1,
+     "move": 2
+    }
    }
   },
   {
@@ -2889,7 +4024,8 @@
     "hp": 13,
     "attack": 3,
     "defense": 2,
-    "move": 2
+    "move": 2,
+    "range": 1
    }
   },
   {
@@ -2902,10 +4038,18 @@
    "unique": {
     "name": "Türkmən Basqınçısı",
     "role": "Sürətli atlı",
-    "hp": 11,
+    "hp": 12,
     "attack": 3,
     "defense": 1,
-    "move": 3
+    "move": 3,
+    "range": 1,
+    "pdf": {
+     "name": "Türkmən Basqınçısı",
+     "hp": 11,
+     "attack": 3,
+     "defense": 1,
+     "move": 3
+    }
    }
   },
   {
@@ -2918,10 +4062,18 @@
    "unique": {
     "name": "Qaraqoyunlu Oxçusu",
     "role": "Oxçu",
-    "hp": 11,
+    "hp": 12,
     "attack": 3,
     "defense": 2,
-    "move": 1
+    "move": 1,
+    "range": 2,
+    "pdf": {
+     "name": "Qaraqoyunlu Oxçusu",
+     "hp": 11,
+     "attack": 3,
+     "defense": 2,
+     "move": 1
+    }
    }
   },
   {
@@ -2936,8 +4088,16 @@
     "role": "Müdafiəçi",
     "hp": 12,
     "attack": 2,
-    "defense": 3,
-    "move": 1
+    "defense": 4,
+    "move": 1,
+    "range": 1,
+    "pdf": {
+     "name": "Van Qalaçısı",
+     "hp": 12,
+     "attack": 2,
+     "defense": 3,
+     "move": 1
+    }
    }
   },
   {
@@ -2950,10 +4110,18 @@
    "unique": {
     "name": "Bağdad Süvarisi",
     "role": "Süvari",
-    "hp": 11,
-    "attack": 3,
+    "hp": 12,
+    "attack": 4,
     "defense": 1,
-    "move": 2
+    "move": 2,
+    "range": 1,
+    "pdf": {
+     "name": "Bağdad Süvarisi",
+     "hp": 11,
+     "attack": 3,
+     "defense": 1,
+     "move": 2
+    }
    }
   },
   {
@@ -2966,10 +4134,18 @@
    "unique": {
     "name": "Çöl Kəşfiyyatçısı",
     "role": "Kəşfiyyat",
-    "hp": 10,
-    "attack": 2,
+    "hp": 12,
+    "attack": 3,
     "defense": 1,
-    "move": 2
+    "move": 3,
+    "range": 1,
+    "pdf": {
+     "name": "Çöl Kəşfiyyatçısı",
+     "hp": 10,
+     "attack": 2,
+     "defense": 1,
+     "move": 2
+    }
    }
   },
   {
@@ -2985,7 +4161,8 @@
     "hp": 9,
     "attack": 4,
     "defense": 0,
-    "move": 2
+    "move": 2,
+    "range": 3
    }
   },
   {
@@ -2998,10 +4175,18 @@
    "unique": {
     "name": "Cəzayirçi Tüfəngçi",
     "role": "Uzaqmənzilli",
-    "hp": 11,
+    "hp": 12,
     "attack": 3,
     "defense": 2,
-    "move": 1
+    "move": 1,
+    "range": 2,
+    "pdf": {
+     "name": "Cəzayirçi Tüfəngçi",
+     "hp": 11,
+     "attack": 3,
+     "defense": 2,
+     "move": 1
+    }
    }
   },
   {
@@ -3016,8 +4201,16 @@
     "role": "Ağır süvari",
     "hp": 13,
     "attack": 3,
-    "defense": 3,
-    "move": 2
+    "defense": 2,
+    "move": 2,
+    "range": 1,
+    "pdf": {
+     "name": "Nəsəqçi Qvardiyası",
+     "hp": 13,
+     "attack": 3,
+     "defense": 3,
+     "move": 2
+    }
    }
   },
   {
@@ -3032,8 +4225,16 @@
     "role": "Piyada",
     "hp": 12,
     "attack": 2,
-    "defense": 3,
-    "move": 1
+    "defense": 4,
+    "move": 1,
+    "range": 1,
+    "pdf": {
+     "name": "Xorasan Mühafizi",
+     "hp": 12,
+     "attack": 2,
+     "defense": 3,
+     "move": 1
+    }
    }
   },
   {
@@ -3047,9 +4248,17 @@
     "name": "Qəznəli Döyüş Fili",
     "role": "Ağır zərbə",
     "hp": 18,
-    "attack": 4,
-    "defense": 2,
-    "move": 1
+    "attack": 3,
+    "defense": 1,
+    "move": 1,
+    "range": 1,
+    "pdf": {
+     "name": "Qəznəli Döyüş Fili",
+     "hp": 18,
+     "attack": 4,
+     "defense": 2,
+     "move": 1
+    }
    }
   },
   {
@@ -3064,8 +4273,16 @@
     "role": "Ağır süvari",
     "hp": 13,
     "attack": 3,
-    "defense": 3,
-    "move": 2
+    "defense": 2,
+    "move": 2,
+    "range": 1,
+    "pdf": {
+     "name": "Qulam Süvarisi",
+     "hp": 13,
+     "attack": 3,
+     "defense": 3,
+     "move": 2
+    }
    }
   },
   {
@@ -3078,10 +4295,18 @@
    "unique": {
     "name": "Hind Alayı",
     "role": "Piyada",
-    "hp": 12,
+    "hp": 15,
     "attack": 3,
     "defense": 2,
-    "move": 1
+    "move": 1,
+    "range": 1,
+    "pdf": {
+     "name": "Hind Alayı",
+     "hp": 12,
+     "attack": 3,
+     "defense": 2,
+     "move": 1
+    }
    }
   },
   {
@@ -3094,10 +4319,18 @@
    "unique": {
     "name": "Sərhəd Atlısı",
     "role": "Süvari",
-    "hp": 11,
-    "attack": 3,
+    "hp": 12,
+    "attack": 4,
     "defense": 1,
-    "move": 2
+    "move": 2,
+    "range": 1,
+    "pdf": {
+     "name": "Sərhəd Atlısı",
+     "hp": 11,
+     "attack": 3,
+     "defense": 1,
+     "move": 2
+    }
    }
   },
   {
@@ -3112,8 +4345,16 @@
     "role": "Müdafiəçi",
     "hp": 12,
     "attack": 2,
-    "defense": 3,
-    "move": 1
+    "defense": 4,
+    "move": 1,
+    "range": 1,
+    "pdf": {
+     "name": "Qala Qoruyucusu",
+     "hp": 12,
+     "attack": 2,
+     "defense": 3,
+     "move": 1
+    }
    }
   },
   {
@@ -3126,10 +4367,18 @@
    "unique": {
     "name": "Oxçu Bölüyü",
     "role": "Oxçu",
-    "hp": 10,
-    "attack": 2,
+    "hp": 12,
+    "attack": 4,
     "defense": 1,
-    "move": 1
+    "move": 1,
+    "range": 2,
+    "pdf": {
+     "name": "Oxçu Bölüyü",
+     "hp": 10,
+     "attack": 2,
+     "defense": 1,
+     "move": 1
+    }
    }
   },
   {
@@ -3144,8 +4393,16 @@
     "role": "Piyada",
     "hp": 12,
     "attack": 2,
-    "defense": 3,
-    "move": 1
+    "defense": 4,
+    "move": 1,
+    "range": 1,
+    "pdf": {
+     "name": "Lahor Mühafizi",
+     "hp": 12,
+     "attack": 2,
+     "defense": 3,
+     "move": 1
+    }
    }
   },
   {
@@ -3158,10 +4415,18 @@
    "unique": {
     "name": "Arsiya Ağır Atlısı",
     "role": "Sürətli süvari",
-    "hp": 11,
+    "hp": 12,
     "attack": 3,
     "defense": 1,
-    "move": 3
+    "move": 3,
+    "range": 1,
+    "pdf": {
+     "name": "Arsiya Ağır Atlısı",
+     "hp": 11,
+     "attack": 3,
+     "defense": 1,
+     "move": 3
+    }
    }
   },
   {
@@ -3177,7 +4442,8 @@
     "hp": 13,
     "attack": 3,
     "defense": 3,
-    "move": 1
+    "move": 1,
+    "range": 1
    }
   },
   {
@@ -3190,10 +4456,18 @@
    "unique": {
     "name": "Xəzər Atlı Oxçusu",
     "role": "Atlı oxçu",
-    "hp": 11,
+    "hp": 12,
     "attack": 3,
     "defense": 1,
-    "move": 2
+    "move": 2,
+    "range": 2,
+    "pdf": {
+     "name": "Xəzər Atlı Oxçusu",
+     "hp": 11,
+     "attack": 3,
+     "defense": 1,
+     "move": 2
+    }
    }
   },
   {
@@ -3208,8 +4482,16 @@
     "role": "Müdafiəçi",
     "hp": 12,
     "attack": 2,
-    "defense": 3,
-    "move": 1
+    "defense": 4,
+    "move": 1,
+    "range": 1,
+    "pdf": {
+     "name": "İtil Qalaçısı",
+     "hp": 12,
+     "attack": 2,
+     "defense": 3,
+     "move": 1
+    }
    }
   },
   {
@@ -3225,7 +4507,8 @@
     "hp": 13,
     "attack": 3,
     "defense": 2,
-    "move": 2
+    "move": 2,
+    "range": 1
    }
   },
   {
@@ -3238,10 +4521,18 @@
    "unique": {
     "name": "Xaqan Oxçuları",
     "role": "Oxçu",
-    "hp": 11,
-    "attack": 3,
+    "hp": 12,
+    "attack": 4,
     "defense": 1,
-    "move": 1
+    "move": 1,
+    "range": 2,
+    "pdf": {
+     "name": "Xaqan Oxçuları",
+     "hp": 11,
+     "attack": 3,
+     "defense": 1,
+     "move": 1
+    }
    }
   },
   {
@@ -3257,7 +4548,8 @@
     "hp": 13,
     "attack": 3,
     "defense": 2,
-    "move": 2
+    "move": 2,
+    "range": 1
    }
   },
   {
@@ -3270,10 +4562,18 @@
    "unique": {
     "name": "Orxon Atlısı",
     "role": "Süvari",
-    "hp": 11,
-    "attack": 3,
+    "hp": 12,
+    "attack": 4,
     "defense": 1,
-    "move": 2
+    "move": 2,
+    "range": 1,
+    "pdf": {
+     "name": "Orxon Atlısı",
+     "hp": 11,
+     "attack": 3,
+     "defense": 1,
+     "move": 2
+    }
    }
   },
   {
@@ -3284,12 +4584,20 @@
    "legacy": null,
    "portrait": null,
    "unique": {
-    "name": "Sərhəd Nizəçisi",
+    "name": "Uyğur Sərhəd Nizəçisi",
     "role": "Piyada",
     "hp": 12,
     "attack": 2,
-    "defense": 3,
-    "move": 1
+    "defense": 4,
+    "move": 1,
+    "range": 1,
+    "pdf": {
+     "name": "Sərhəd Nizəçisi",
+     "hp": 12,
+     "attack": 2,
+     "defense": 3,
+     "move": 1
+    }
    }
   },
   {
@@ -3304,8 +4612,16 @@
     "role": "Müdafiəçi",
     "hp": 12,
     "attack": 2,
-    "defense": 3,
-    "move": 1
+    "defense": 4,
+    "move": 1,
+    "range": 1,
+    "pdf": {
+     "name": "Karvan Qoruyucusu",
+     "hp": 12,
+     "attack": 2,
+     "defense": 3,
+     "move": 1
+    }
    }
   },
   {
@@ -3318,10 +4634,18 @@
    "unique": {
     "name": "Buğra Xan Qvardiyası",
     "role": "Ağır piyada",
-    "hp": 12,
+    "hp": 15,
     "attack": 3,
     "defense": 2,
-    "move": 1
+    "move": 1,
+    "range": 1,
+    "pdf": {
+     "name": "Buğra Xan Qvardiyası",
+     "hp": 12,
+     "attack": 3,
+     "defense": 2,
+     "move": 1
+    }
    }
   },
   {
@@ -3336,8 +4660,16 @@
     "role": "Ağır süvari",
     "hp": 13,
     "attack": 3,
-    "defense": 3,
-    "move": 2
+    "defense": 2,
+    "move": 2,
+    "range": 1,
+    "pdf": {
+     "name": "Qaraxani Qulamı",
+     "hp": 13,
+     "attack": 3,
+     "defense": 3,
+     "move": 2
+    }
    }
   },
   {
@@ -3350,10 +4682,18 @@
    "unique": {
     "name": "Qaraxani Atlı Oxçusu",
     "role": "Atlı oxçu",
-    "hp": 11,
+    "hp": 12,
     "attack": 3,
     "defense": 1,
-    "move": 2
+    "move": 2,
+    "range": 2,
+    "pdf": {
+     "name": "Qaraxani Atlı Oxçusu",
+     "hp": 11,
+     "attack": 3,
+     "defense": 1,
+     "move": 2
+    }
    }
   },
   {
@@ -3368,8 +4708,16 @@
     "role": "Piyada",
     "hp": 12,
     "attack": 2,
-    "defense": 3,
-    "move": 1
+    "defense": 4,
+    "move": 1,
+    "range": 1,
+    "pdf": {
+     "name": "Balasaqun Mühafizi",
+     "hp": 12,
+     "attack": 2,
+     "defense": 3,
+     "move": 1
+    }
    }
   },
   {
@@ -3384,8 +4732,16 @@
     "role": "Müdafiəçi",
     "hp": 12,
     "attack": 2,
-    "defense": 3,
-    "move": 1
+    "defense": 4,
+    "move": 1,
+    "range": 1,
+    "pdf": {
+     "name": "Səmərqənd Nizəçisi",
+     "hp": 12,
+     "attack": 2,
+     "defense": 3,
+     "move": 1
+    }
    }
   },
   {
@@ -3398,10 +4754,18 @@
    "unique": {
     "name": "Kaşğar Atlısı",
     "role": "Süvari",
-    "hp": 11,
+    "hp": 12,
     "attack": 2,
     "defense": 2,
-    "move": 2
+    "move": 3,
+    "range": 1,
+    "pdf": {
+     "name": "Kaşğar Atlısı",
+     "hp": 11,
+     "attack": 2,
+     "defense": 2,
+     "move": 2
+    }
    }
   },
   {
@@ -3417,7 +4781,8 @@
     "hp": 12,
     "attack": 3,
     "defense": 1,
-    "move": 3
+    "move": 3,
+    "range": 1
    }
   },
   {
@@ -3430,10 +4795,18 @@
    "unique": {
     "name": "Türkmən Atlı Oxçusu",
     "role": "Atlı oxçu",
-    "hp": 11,
+    "hp": 12,
     "attack": 3,
     "defense": 1,
-    "move": 2
+    "move": 2,
+    "range": 2,
+    "pdf": {
+     "name": "Türkmən Atlı Oxçusu",
+     "hp": 11,
+     "attack": 3,
+     "defense": 1,
+     "move": 2
+    }
    }
   },
   {
@@ -3448,8 +4821,16 @@
     "role": "Ağır süvari",
     "hp": 13,
     "attack": 3,
-    "defense": 3,
-    "move": 2
+    "defense": 2,
+    "move": 2,
+    "range": 1,
+    "pdf": {
+     "name": "Xarəzm Qulamı",
+     "hp": 13,
+     "attack": 3,
+     "defense": 3,
+     "move": 2
+    }
    }
   },
   {
@@ -3464,8 +4845,16 @@
     "role": "Müdafiəçi",
     "hp": 12,
     "attack": 2,
-    "defense": 3,
-    "move": 1
+    "defense": 4,
+    "move": 1,
+    "range": 1,
+    "pdf": {
+     "name": "Ürgənc Qalaçısı",
+     "hp": 12,
+     "attack": 2,
+     "defense": 3,
+     "move": 1
+    }
    }
   },
   {
@@ -3478,10 +4867,18 @@
    "unique": {
     "name": "Mərv Oxçusu",
     "role": "Oxçu",
-    "hp": 10,
-    "attack": 2,
+    "hp": 12,
+    "attack": 4,
     "defense": 1,
-    "move": 1
+    "move": 1,
+    "range": 2,
+    "pdf": {
+     "name": "Mərv Oxçusu",
+     "hp": 10,
+     "attack": 2,
+     "defense": 1,
+     "move": 1
+    }
    }
   },
   {
@@ -3494,10 +4891,18 @@
    "unique": {
     "name": "Amu-Dərya Süvarisi",
     "role": "Süvari",
-    "hp": 11,
+    "hp": 12,
     "attack": 2,
     "defense": 2,
-    "move": 2
+    "move": 3,
+    "range": 1,
+    "pdf": {
+     "name": "Amu-Dərya Süvarisi",
+     "hp": 11,
+     "attack": 2,
+     "defense": 2,
+     "move": 2
+    }
    }
   },
   {
@@ -3513,7 +4918,8 @@
     "hp": 13,
     "attack": 3,
     "defense": 2,
-    "move": 2
+    "move": 2,
+    "range": 1
    }
   },
   {
@@ -3528,8 +4934,16 @@
     "role": "Ağır süvari",
     "hp": 13,
     "attack": 3,
-    "defense": 3,
-    "move": 2
+    "defense": 2,
+    "move": 2,
+    "range": 1,
+    "pdf": {
+     "name": "Eyn-Calut Atlısı",
+     "hp": 13,
+     "attack": 3,
+     "defense": 3,
+     "move": 2
+    }
    }
   },
   {
@@ -3542,10 +4956,18 @@
    "unique": {
     "name": "Nəffat (Neft Atan)",
     "role": "Mühasirə",
-    "hp": 9,
+    "hp": 12,
     "attack": 4,
     "defense": 0,
-    "move": 1
+    "move": 1,
+    "range": 3,
+    "pdf": {
+     "name": "Nəffat (Neft Atan)",
+     "hp": 9,
+     "attack": 4,
+     "defense": 0,
+     "move": 1
+    }
    }
   },
   {
@@ -3560,8 +4982,16 @@
     "role": "Piyada",
     "hp": 12,
     "attack": 2,
-    "defense": 3,
-    "move": 1
+    "defense": 4,
+    "move": 1,
+    "range": 1,
+    "pdf": {
+     "name": "Qahirə Mühafizi",
+     "hp": 12,
+     "attack": 2,
+     "defense": 3,
+     "move": 1
+    }
    }
   },
   {
@@ -3576,8 +5006,16 @@
     "role": "Müdafiəçi",
     "hp": 12,
     "attack": 2,
-    "defense": 3,
-    "move": 1
+    "defense": 4,
+    "move": 1,
+    "range": 1,
+    "pdf": {
+     "name": "Furusiyyə Nizəçisi",
+     "hp": 12,
+     "attack": 2,
+     "defense": 3,
+     "move": 1
+    }
    }
   },
   {
@@ -3590,10 +5028,18 @@
    "unique": {
     "name": "Kipr Dənizçisi",
     "role": "Dənizçilər",
-    "hp": 11,
+    "hp": 12,
     "attack": 3,
     "defense": 2,
-    "move": 2
+    "move": 2,
+    "range": 1,
+    "pdf": {
+     "name": "Kipr Dənizçisi",
+     "hp": 11,
+     "attack": 3,
+     "defense": 2,
+     "move": 2
+    }
    }
   },
   {
@@ -3608,8 +5054,16 @@
     "role": "Ağır zərbə",
     "hp": 16,
     "attack": 4,
-    "defense": 2,
-    "move": 1
+    "defense": 1,
+    "move": 1,
+    "range": 1,
+    "pdf": {
+     "name": "Ağ Hun Döyüş Fili",
+     "hp": 16,
+     "attack": 4,
+     "defense": 2,
+     "move": 1
+    }
    }
   },
   {
@@ -3622,10 +5076,18 @@
    "unique": {
     "name": "Eftalit Atlı Oxçusu",
     "role": "Atlı oxçu",
-    "hp": 11,
+    "hp": 12,
     "attack": 3,
     "defense": 1,
-    "move": 2
+    "move": 2,
+    "range": 2,
+    "pdf": {
+     "name": "Eftalit Atlı Oxçusu",
+     "hp": 11,
+     "attack": 3,
+     "defense": 1,
+     "move": 2
+    }
    }
   },
   {
@@ -3641,7 +5103,8 @@
     "hp": 13,
     "attack": 3,
     "defense": 2,
-    "move": 2
+    "move": 2,
+    "range": 1
    }
   },
   {
@@ -3654,10 +5117,18 @@
    "unique": {
     "name": "Dağ Keçidi Oxçusu",
     "role": "Oxçu",
-    "hp": 10,
-    "attack": 2,
+    "hp": 12,
+    "attack": 4,
     "defense": 1,
-    "move": 1
+    "move": 1,
+    "range": 2,
+    "pdf": {
+     "name": "Dağ Keçidi Oxçusu",
+     "hp": 10,
+     "attack": 2,
+     "defense": 1,
+     "move": 1
+    }
    }
   },
   {
@@ -3670,10 +5141,18 @@
    "unique": {
     "name": "Sərhəd Süvarisi",
     "role": "Süvari",
-    "hp": 11,
+    "hp": 12,
     "attack": 2,
     "defense": 2,
-    "move": 2
+    "move": 3,
+    "range": 1,
+    "pdf": {
+     "name": "Sərhəd Süvarisi",
+     "hp": 11,
+     "attack": 2,
+     "defense": 2,
+     "move": 2
+    }
    }
   },
   {
@@ -3688,8 +5167,16 @@
     "role": "Ağır süvari",
     "hp": 13,
     "attack": 3,
-    "defense": 3,
-    "move": 2
+    "defense": 2,
+    "move": 2,
+    "range": 1,
+    "pdf": {
+     "name": "Atabəy Qulamı",
+     "hp": 13,
+     "attack": 3,
+     "defense": 3,
+     "move": 2
+    }
    }
   },
   {
@@ -3704,8 +5191,16 @@
     "role": "Müdafiəçi",
     "hp": 12,
     "attack": 2,
-    "defense": 3,
-    "move": 1
+    "defense": 4,
+    "move": 1,
+    "range": 1,
+    "pdf": {
+     "name": "Naxçıvan Qalaçısı",
+     "hp": 12,
+     "attack": 2,
+     "defense": 3,
+     "move": 1
+    }
    }
   },
   {
@@ -3718,10 +5213,18 @@
    "unique": {
     "name": "Eldəniz Atlı Oxçusu",
     "role": "Atlı oxçu",
-    "hp": 11,
+    "hp": 12,
     "attack": 3,
     "defense": 1,
-    "move": 2
+    "move": 2,
+    "range": 2,
+    "pdf": {
+     "name": "Eldəniz Atlı Oxçusu",
+     "hp": 11,
+     "attack": 3,
+     "defense": 1,
+     "move": 2
+    }
    }
   },
   {
@@ -3736,8 +5239,16 @@
     "role": "Piyada",
     "hp": 12,
     "attack": 2,
-    "defense": 3,
-    "move": 1
+    "defense": 4,
+    "move": 1,
+    "range": 1,
+    "pdf": {
+     "name": "Təbriz Mühafizi",
+     "hp": 12,
+     "attack": 2,
+     "defense": 3,
+     "move": 1
+    }
    }
   },
   {
@@ -3748,12 +5259,20 @@
    "legacy": null,
    "portrait": null,
    "unique": {
-    "name": "Sərhəd Nizəçisi",
+    "name": "Atabəy Sərhəd Nizəçisi",
     "role": "Müdafiəçi",
     "hp": 12,
     "attack": 2,
-    "defense": 3,
-    "move": 1
+    "defense": 4,
+    "move": 1,
+    "range": 1,
+    "pdf": {
+     "name": "Sərhəd Nizəçisi",
+     "hp": 12,
+     "attack": 2,
+     "defense": 3,
+     "move": 1
+    }
    }
   },
   {
@@ -3769,7 +5288,8 @@
     "hp": 13,
     "attack": 3,
     "defense": 2,
-    "move": 2
+    "move": 2,
+    "range": 1
    }
   },
   {
@@ -3782,10 +5302,18 @@
    "unique": {
     "name": "Nubiya Oxçusu",
     "role": "Uzaqmənzilli",
-    "hp": 11,
+    "hp": 12,
     "attack": 3,
     "defense": 2,
-    "move": 1
+    "move": 1,
+    "range": 2,
+    "pdf": {
+     "name": "Nubiya Oxçusu",
+     "hp": 11,
+     "attack": 3,
+     "defense": 2,
+     "move": 1
+    }
    }
   },
   {
@@ -3798,10 +5326,18 @@
    "unique": {
     "name": "Punt Ticarət Gəmisi",
     "role": "Dəniz gəmisi",
-    "hp": 12,
+    "hp": 15,
     "attack": 2,
     "defense": 2,
-    "move": 2
+    "move": 2,
+    "range": 1,
+    "pdf": {
+     "name": "Punt Ticarət Gəmisi",
+     "hp": 12,
+     "attack": 2,
+     "defense": 2,
+     "move": 2
+    }
    }
   },
   {
@@ -3814,10 +5350,18 @@
    "unique": {
     "name": "Medjay Qoruyucusu",
     "role": "Piyada",
-    "hp": 11,
-    "attack": 3,
+    "hp": 12,
+    "attack": 5,
     "defense": 1,
-    "move": 1
+    "move": 1,
+    "range": 1,
+    "pdf": {
+     "name": "Medjay Qoruyucusu",
+     "hp": 11,
+     "attack": 3,
+     "defense": 1,
+     "move": 1
+    }
    }
   },
   {
@@ -3832,8 +5376,16 @@
     "role": "Müdafiəçi",
     "hp": 12,
     "attack": 2,
-    "defense": 3,
-    "move": 1
+    "defense": 4,
+    "move": 1,
+    "range": 1,
+    "pdf": {
+     "name": "Nil Qalaçısı",
+     "hp": 12,
+     "attack": 2,
+     "defense": 3,
+     "move": 1
+    }
    }
   },
   {
@@ -3846,10 +5398,18 @@
    "unique": {
     "name": "Memfis Nizəçisi",
     "role": "Piyada",
-    "hp": 12,
+    "hp": 18,
     "attack": 2,
     "defense": 2,
-    "move": 1
+    "move": 1,
+    "range": 1,
+    "pdf": {
+     "name": "Memfis Nizəçisi",
+     "hp": 12,
+     "attack": 2,
+     "defense": 2,
+     "move": 1
+    }
    }
   },
   {
@@ -3864,8 +5424,16 @@
     "role": "Müdafiəçi",
     "hp": 12,
     "attack": 2,
-    "defense": 3,
-    "move": 1
+    "defense": 4,
+    "move": 1,
+    "range": 1,
+    "pdf": {
+     "name": "Tebes Mühafizi",
+     "hp": 12,
+     "attack": 2,
+     "defense": 3,
+     "move": 1
+    }
    }
   },
   {
@@ -3878,10 +5446,18 @@
    "unique": {
     "name": "Amarna Oxçusu",
     "role": "Oxçu",
-    "hp": 10,
-    "attack": 2,
+    "hp": 12,
+    "attack": 4,
     "defense": 1,
-    "move": 1
+    "move": 1,
+    "range": 2,
+    "pdf": {
+     "name": "Amarna Oxçusu",
+     "hp": 10,
+     "attack": 2,
+     "defense": 1,
+     "move": 1
+    }
    }
   },
   {
@@ -3896,8 +5472,16 @@
     "role": "Elit şok atlısı",
     "hp": 13,
     "attack": 3,
-    "defense": 3,
-    "move": 2
+    "defense": 2,
+    "move": 2,
+    "range": 1,
+    "pdf": {
+     "name": "Qanadlı Husar",
+     "hp": 13,
+     "attack": 3,
+     "defense": 3,
+     "move": 2
+    }
    }
   },
   {
@@ -3912,8 +5496,16 @@
     "role": "Ağır süvari",
     "hp": 13,
     "attack": 3,
-    "defense": 3,
-    "move": 2
+    "defense": 2,
+    "move": 2,
+    "range": 1,
+    "pdf": {
+     "name": "Pansirni Atlısı",
+     "hp": 13,
+     "attack": 3,
+     "defense": 3,
+     "move": 2
+    }
    }
   },
   {
@@ -3926,10 +5518,18 @@
    "unique": {
     "name": "Qrunvald Kazakı",
     "role": "Sürətli atlı",
-    "hp": 11,
-    "attack": 3,
+    "hp": 12,
+    "attack": 4,
     "defense": 1,
-    "move": 2
+    "move": 2,
+    "range": 1,
+    "pdf": {
+     "name": "Qrunvald Kazakı",
+     "hp": 11,
+     "attack": 3,
+     "defense": 1,
+     "move": 2
+    }
    }
   },
   {
@@ -3944,8 +5544,16 @@
     "role": "Piyada",
     "hp": 12,
     "attack": 2,
-    "defense": 3,
-    "move": 1
+    "defense": 4,
+    "move": 1,
+    "range": 1,
+    "pdf": {
+     "name": "Drujina Piyadası",
+     "hp": 12,
+     "attack": 2,
+     "defense": 3,
+     "move": 1
+    }
    }
   },
   {
@@ -3960,8 +5568,16 @@
     "role": "Müdafiəçi",
     "hp": 12,
     "attack": 2,
-    "defense": 3,
-    "move": 1
+    "defense": 4,
+    "move": 1,
+    "range": 1,
+    "pdf": {
+     "name": "Krakov Qalaçısı",
+     "hp": 12,
+     "attack": 2,
+     "defense": 3,
+     "move": 1
+    }
    }
   },
   {
@@ -3974,10 +5590,18 @@
    "unique": {
     "name": "Hayduk Piyadası",
     "role": "Yaxın hücum",
-    "hp": 12,
+    "hp": 15,
     "attack": 3,
     "defense": 2,
-    "move": 1
+    "move": 1,
+    "range": 1,
+    "pdf": {
+     "name": "Hayduk Piyadası",
+     "hp": 12,
+     "attack": 3,
+     "defense": 2,
+     "move": 1
+    }
    }
   },
   {
@@ -3993,7 +5617,8 @@
     "hp": 12,
     "attack": 3,
     "defense": 1,
-    "move": 2
+    "move": 2,
+    "range": 2
    }
   },
   {
@@ -4006,10 +5631,18 @@
    "unique": {
     "name": "Litva Atlısı",
     "role": "Sürətli süvari",
-    "hp": 11,
+    "hp": 12,
     "attack": 3,
     "defense": 1,
-    "move": 3
+    "move": 3,
+    "range": 1,
+    "pdf": {
+     "name": "Litva Atlısı",
+     "hp": 11,
+     "attack": 3,
+     "defense": 1,
+     "move": 3
+    }
    }
   },
   {
@@ -4022,10 +5655,18 @@
    "unique": {
     "name": "Jemayt Piyadası",
     "role": "Ağır piyada",
-    "hp": 12,
+    "hp": 15,
     "attack": 3,
     "defense": 2,
-    "move": 1
+    "move": 1,
+    "range": 1,
+    "pdf": {
+     "name": "Jemayt Piyadası",
+     "hp": 12,
+     "attack": 3,
+     "defense": 2,
+     "move": 1
+    }
    }
   },
   {
@@ -4040,8 +5681,16 @@
     "role": "Piyada",
     "hp": 12,
     "attack": 2,
-    "defense": 3,
-    "move": 1
+    "defense": 4,
+    "move": 1,
+    "range": 1,
+    "pdf": {
+     "name": "Vilna Nizəçisi",
+     "hp": 12,
+     "attack": 2,
+     "defense": 3,
+     "move": 1
+    }
    }
   },
   {
@@ -4054,10 +5703,18 @@
    "unique": {
     "name": "Meşə Kəşfiyyatçısı",
     "role": "Kəşfiyyat",
-    "hp": 10,
-    "attack": 2,
+    "hp": 12,
+    "attack": 3,
     "defense": 1,
-    "move": 2
+    "move": 3,
+    "range": 1,
+    "pdf": {
+     "name": "Meşə Kəşfiyyatçısı",
+     "hp": 10,
+     "attack": 2,
+     "defense": 1,
+     "move": 2
+    }
    }
   },
   {
@@ -4072,8 +5729,16 @@
     "role": "Müdafiəçi",
     "hp": 12,
     "attack": 2,
-    "defense": 3,
-    "move": 1
+    "defense": 4,
+    "move": 1,
+    "range": 1,
+    "pdf": {
+     "name": "Sərhəd Qalaçısı",
+     "hp": 12,
+     "attack": 2,
+     "defense": 3,
+     "move": 1
+    }
    }
   },
   {
@@ -4088,8 +5753,16 @@
     "role": "Elit süvari",
     "hp": 13,
     "attack": 3,
-    "defense": 3,
-    "move": 2
+    "defense": 2,
+    "move": 2,
+    "range": 1,
+    "pdf": {
+     "name": "Qara Ordu Atlısı",
+     "hp": 13,
+     "attack": 3,
+     "defense": 3,
+     "move": 2
+    }
    }
   },
   {
@@ -4102,10 +5775,18 @@
    "unique": {
     "name": "Macar Husarı",
     "role": "Sürətli süvari",
-    "hp": 11,
+    "hp": 12,
     "attack": 3,
     "defense": 1,
-    "move": 3
+    "move": 3,
+    "range": 1,
+    "pdf": {
+     "name": "Macar Husarı",
+     "hp": 11,
+     "attack": 3,
+     "defense": 1,
+     "move": 3
+    }
    }
   },
   {
@@ -4118,10 +5799,18 @@
    "unique": {
     "name": "Qara Ordu Tüfəngçisi",
     "role": "Uzaqmənzilli",
-    "hp": 11,
+    "hp": 12,
     "attack": 3,
     "defense": 2,
-    "move": 1
+    "move": 1,
+    "range": 2,
+    "pdf": {
+     "name": "Qara Ordu Tüfəngçisi",
+     "hp": 11,
+     "attack": 3,
+     "defense": 2,
+     "move": 1
+    }
    }
   },
   {
@@ -4136,8 +5825,16 @@
     "role": "Müdafiəçi",
     "hp": 12,
     "attack": 2,
-    "defense": 3,
-    "move": 1
+    "defense": 4,
+    "move": 1,
+    "range": 1,
+    "pdf": {
+     "name": "Buda Qalaçısı",
+     "hp": 12,
+     "attack": 2,
+     "defense": 3,
+     "move": 1
+    }
    }
   },
   {
@@ -4150,10 +5847,18 @@
    "unique": {
     "name": "Dunay Nizəçisi",
     "role": "Piyada",
-    "hp": 12,
+    "hp": 18,
     "attack": 2,
     "defense": 2,
-    "move": 1
+    "move": 1,
+    "range": 1,
+    "pdf": {
+     "name": "Dunay Nizəçisi",
+     "hp": 12,
+     "attack": 2,
+     "defense": 2,
+     "move": 1
+    }
    }
   },
   {
@@ -4166,10 +5871,18 @@
    "unique": {
     "name": "Çöl Oxçusu",
     "role": "Oxçu",
-    "hp": 10,
-    "attack": 2,
+    "hp": 12,
+    "attack": 4,
     "defense": 1,
-    "move": 1
+    "move": 1,
+    "range": 2,
+    "pdf": {
+     "name": "Çöl Oxçusu",
+     "hp": 10,
+     "attack": 2,
+     "defense": 1,
+     "move": 1
+    }
    }
   },
   {
@@ -4182,10 +5895,18 @@
    "unique": {
     "name": "Trebuşet Ustası",
     "role": "Elit mühasirə",
-    "hp": 8,
+    "hp": 9,
     "attack": 5,
     "defense": 0,
-    "move": 1
+    "move": 1,
+    "range": 3,
+    "pdf": {
+     "name": "Trebuşet Ustası",
+     "hp": 8,
+     "attack": 5,
+     "defense": 0,
+     "move": 1
+    }
    }
   },
   {
@@ -4200,8 +5921,16 @@
     "role": "Ağır süvari",
     "hp": 13,
     "attack": 3,
-    "defense": 3,
-    "move": 2
+    "defense": 2,
+    "move": 2,
+    "range": 1,
+    "pdf": {
+     "name": "Əyyubi Məmlük Atlısı",
+     "hp": 13,
+     "attack": 3,
+     "defense": 3,
+     "move": 2
+    }
    }
   },
   {
@@ -4214,10 +5943,18 @@
    "unique": {
     "name": "Kürd Atlısı",
     "role": "Süvari",
-    "hp": 11,
-    "attack": 3,
+    "hp": 12,
+    "attack": 4,
     "defense": 1,
-    "move": 2
+    "move": 2,
+    "range": 1,
+    "pdf": {
+     "name": "Kürd Atlısı",
+     "hp": 11,
+     "attack": 3,
+     "defense": 1,
+     "move": 2
+    }
    }
   },
   {
@@ -4232,8 +5969,16 @@
     "role": "Piyada",
     "hp": 12,
     "attack": 2,
-    "defense": 3,
-    "move": 1
+    "defense": 4,
+    "move": 1,
+    "range": 1,
+    "pdf": {
+     "name": "Dəməşq Mühafizi",
+     "hp": 12,
+     "attack": 2,
+     "defense": 3,
+     "move": 1
+    }
    }
   },
   {
@@ -4246,10 +5991,18 @@
    "unique": {
     "name": "Nil Qayıqçısı",
     "role": "Dəniz/Çay",
-    "hp": 11,
+    "hp": 12,
     "attack": 2,
     "defense": 2,
-    "move": 2
+    "move": 3,
+    "range": 1,
+    "pdf": {
+     "name": "Nil Qayıqçısı",
+     "hp": 11,
+     "attack": 2,
+     "defense": 2,
+     "move": 2
+    }
    }
   },
   {
@@ -4265,7 +6018,8 @@
     "hp": 13,
     "attack": 3,
     "defense": 3,
-    "move": 1
+    "move": 1,
+    "range": 1
    }
   },
   {
@@ -4281,7 +6035,8 @@
     "hp": 12,
     "attack": 3,
     "defense": 2,
-    "move": 2
+    "move": 2,
+    "range": 1
    }
   },
   {
@@ -4297,7 +6052,8 @@
     "hp": 12,
     "attack": 4,
     "defense": 2,
-    "move": 1
+    "move": 1,
+    "range": 1
    }
   },
   {
@@ -4312,8 +6068,16 @@
     "role": "Müdafiəçi",
     "hp": 12,
     "attack": 2,
-    "defense": 3,
-    "move": 1
+    "defense": 4,
+    "move": 1,
+    "range": 1,
+    "pdf": {
+     "name": "Tema Nizəçisi",
+     "hp": 12,
+     "attack": 2,
+     "defense": 3,
+     "move": 1
+    }
    }
   },
   {
@@ -4326,10 +6090,18 @@
    "unique": {
     "name": "Stratiot Atlısı",
     "role": "Süvari",
-    "hp": 11,
-    "attack": 3,
+    "hp": 12,
+    "attack": 4,
     "defense": 1,
-    "move": 2
+    "move": 2,
+    "range": 1,
+    "pdf": {
+     "name": "Stratiot Atlısı",
+     "hp": 11,
+     "attack": 3,
+     "defense": 1,
+     "move": 2
+    }
    }
   },
   {
@@ -4340,12 +6112,20 @@
    "legacy": null,
    "portrait": null,
    "unique": {
-    "name": "Qala Müdafiəçisi",
+    "name": "Bizans Qala Müdafiəçisi",
     "role": "Müdafiəçi",
     "hp": 12,
     "attack": 2,
-    "defense": 3,
-    "move": 1
+    "defense": 4,
+    "move": 1,
+    "range": 1,
+    "pdf": {
+     "name": "Qala Müdafiəçisi",
+     "hp": 12,
+     "attack": 2,
+     "defense": 3,
+     "move": 1
+    }
    }
   },
   {
@@ -4360,8 +6140,16 @@
     "role": "Elit süvari",
     "hp": 13,
     "attack": 3,
-    "defense": 3,
-    "move": 2
+    "defense": 2,
+    "move": 2,
+    "range": 1,
+    "pdf": {
+     "name": "Klibanari Zirehlisi",
+     "hp": 13,
+     "attack": 3,
+     "defense": 3,
+     "move": 2
+    }
    }
   },
   {
@@ -4374,10 +6162,18 @@
    "unique": {
     "name": "Ölümsüzlər",
     "role": "Ağır piyada",
-    "hp": 12,
+    "hp": 18,
     "attack": 2,
     "defense": 2,
-    "move": 1
+    "move": 1,
+    "range": 1,
+    "pdf": {
+     "name": "Ölümsüzlər",
+     "hp": 12,
+     "attack": 2,
+     "defense": 2,
+     "move": 1
+    }
    }
   },
   {
@@ -4392,8 +6188,16 @@
     "role": "Ağır zərbə",
     "hp": 16,
     "attack": 4,
-    "defense": 2,
-    "move": 1
+    "defense": 1,
+    "move": 1,
+    "range": 1,
+    "pdf": {
+     "name": "Sasani Döyüş Fili",
+     "hp": 16,
+     "attack": 4,
+     "defense": 2,
+     "move": 1
+    }
    }
   },
   {
@@ -4406,10 +6210,18 @@
    "unique": {
     "name": "Səhra Atlısı",
     "role": "Süvari",
-    "hp": 11,
-    "attack": 3,
+    "hp": 12,
+    "attack": 4,
     "defense": 1,
-    "move": 2
+    "move": 2,
+    "range": 1,
+    "pdf": {
+     "name": "Səhra Atlısı",
+     "hp": 11,
+     "attack": 3,
+     "defense": 1,
+     "move": 2
+    }
    }
   },
   {
@@ -4424,8 +6236,16 @@
     "role": "Piyada",
     "hp": 12,
     "attack": 2,
-    "defense": 3,
-    "move": 1
+    "defense": 4,
+    "move": 1,
+    "range": 1,
+    "pdf": {
+     "name": "Ktesifon Nizəçisi",
+     "hp": 12,
+     "attack": 2,
+     "defense": 3,
+     "move": 1
+    }
    }
   },
   {
@@ -4438,10 +6258,18 @@
    "unique": {
     "name": "Oxçu Alayı",
     "role": "Oxçu",
-    "hp": 10,
-    "attack": 2,
+    "hp": 12,
+    "attack": 4,
     "defense": 1,
-    "move": 1
+    "move": 1,
+    "range": 2,
+    "pdf": {
+     "name": "Oxçu Alayı",
+     "hp": 10,
+     "attack": 2,
+     "defense": 1,
+     "move": 1
+    }
    }
   },
   {
@@ -4457,7 +6285,8 @@
     "hp": 13,
     "attack": 3,
     "defense": 2,
-    "move": 2
+    "move": 2,
+    "range": 1
    }
   },
   {
@@ -4472,8 +6301,16 @@
     "role": "Ağır müdafiə",
     "hp": 12,
     "attack": 2,
-    "defense": 3,
-    "move": 1
+    "defense": 4,
+    "move": 1,
+    "range": 1,
+    "pdf": {
+     "name": "Babil Mühafizəçisi",
+     "hp": 12,
+     "attack": 2,
+     "defense": 3,
+     "move": 1
+    }
    }
   },
   {
@@ -4486,10 +6323,18 @@
    "unique": {
     "name": "Sapandçı Bölüyü",
     "role": "Uzaqmənzilli",
-    "hp": 11,
-    "attack": 3,
+    "hp": 12,
+    "attack": 4,
     "defense": 1,
-    "move": 1
+    "move": 1,
+    "range": 2,
+    "pdf": {
+     "name": "Sapandçı Bölüyü",
+     "hp": 11,
+     "attack": 3,
+     "defense": 1,
+     "move": 1
+    }
    }
   },
   {
@@ -4504,8 +6349,16 @@
     "role": "Müdafiəçi",
     "hp": 12,
     "attack": 2,
-    "defense": 3,
-    "move": 1
+    "defense": 4,
+    "move": 1,
+    "range": 1,
+    "pdf": {
+     "name": "Fərat Qalaçısı",
+     "hp": 12,
+     "attack": 2,
+     "defense": 3,
+     "move": 1
+    }
    }
   },
   {
@@ -4518,10 +6371,18 @@
    "unique": {
     "name": "Assur Taranı",
     "role": "Elit mühasirə",
-    "hp": 12,
-    "attack": 5,
+    "hp": 10,
+    "attack": 4,
     "defense": 1,
-    "move": 1
+    "move": 1,
+    "range": 3,
+    "pdf": {
+     "name": "Assur Taranı",
+     "hp": 12,
+     "attack": 5,
+     "defense": 1,
+     "move": 1
+    }
    }
   },
   {
@@ -4537,7 +6398,8 @@
     "hp": 13,
     "attack": 3,
     "defense": 2,
-    "move": 2
+    "move": 2,
+    "range": 1
    }
   },
   {
@@ -4550,10 +6412,18 @@
    "unique": {
     "name": "Qalxan və Oxçu",
     "role": "Müdafiə/Oxçu",
-    "hp": 12,
+    "hp": 15,
     "attack": 2,
     "defense": 2,
-    "move": 1
+    "move": 1,
+    "range": 2,
+    "pdf": {
+     "name": "Qalxan və Oxçu",
+     "hp": 12,
+     "attack": 2,
+     "defense": 2,
+     "move": 1
+    }
    }
   },
   {
@@ -4568,8 +6438,16 @@
     "role": "Piyada",
     "hp": 12,
     "attack": 2,
-    "defense": 3,
-    "move": 1
+    "defense": 4,
+    "move": 1,
+    "range": 1,
+    "pdf": {
+     "name": "Nineviya Nizəçisi",
+     "hp": 12,
+     "attack": 2,
+     "defense": 3,
+     "move": 1
+    }
    }
   },
   {
@@ -4582,10 +6460,18 @@
    "unique": {
     "name": "Dəclə Süvarisi",
     "role": "Süvari",
-    "hp": 11,
+    "hp": 12,
     "attack": 2,
     "defense": 2,
-    "move": 2
+    "move": 3,
+    "range": 1,
+    "pdf": {
+     "name": "Dəclə Süvarisi",
+     "hp": 11,
+     "attack": 2,
+     "defense": 2,
+     "move": 2
+    }
    }
   },
   {
@@ -4598,10 +6484,18 @@
    "unique": {
     "name": "Mühasirə Oxçusu",
     "role": "Oxçu",
-    "hp": 10,
+    "hp": 12,
     "attack": 3,
     "defense": 1,
-    "move": 1
+    "move": 1,
+    "range": 3,
+    "pdf": {
+     "name": "Mühasirə Oxçusu",
+     "hp": 10,
+     "attack": 3,
+     "defense": 1,
+     "move": 1
+    }
    }
   },
   {
@@ -4616,8 +6510,16 @@
     "role": "Elit araba",
     "hp": 13,
     "attack": 3,
-    "defense": 3,
-    "move": 2
+    "defense": 2,
+    "move": 2,
+    "range": 1,
+    "pdf": {
+     "name": "Ağır Döyüş Arabası",
+     "hp": 13,
+     "attack": 3,
+     "defense": 3,
+     "move": 2
+    }
    }
   },
   {
@@ -4630,10 +6532,18 @@
    "unique": {
     "name": "Dəmir Qılınclı",
     "role": "Ağır piyada",
-    "hp": 12,
+    "hp": 15,
     "attack": 3,
     "defense": 2,
-    "move": 1
+    "move": 1,
+    "range": 1,
+    "pdf": {
+     "name": "Dəmir Qılınclı",
+     "hp": 12,
+     "attack": 3,
+     "defense": 2,
+     "move": 1
+    }
    }
   },
   {
@@ -4648,8 +6558,16 @@
     "role": "Müdafiəçi",
     "hp": 12,
     "attack": 2,
-    "defense": 3,
-    "move": 1
+    "defense": 4,
+    "move": 1,
+    "range": 1,
+    "pdf": {
+     "name": "Hitt Nizəçisi",
+     "hp": 12,
+     "attack": 2,
+     "defense": 3,
+     "move": 1
+    }
    }
   },
   {
@@ -4664,8 +6582,16 @@
     "role": "Piyada",
     "hp": 12,
     "attack": 2,
-    "defense": 3,
-    "move": 1
+    "defense": 4,
+    "move": 1,
+    "range": 1,
+    "pdf": {
+     "name": "Hattuşa Mühafizi",
+     "hp": 12,
+     "attack": 2,
+     "defense": 3,
+     "move": 1
+    }
    }
   },
   {
@@ -4678,10 +6604,18 @@
    "unique": {
     "name": "Anadolu Oxçusu",
     "role": "Oxçu",
-    "hp": 10,
-    "attack": 2,
+    "hp": 12,
+    "attack": 4,
     "defense": 1,
-    "move": 1
+    "move": 1,
+    "range": 2,
+    "pdf": {
+     "name": "Anadolu Oxçusu",
+     "hp": 10,
+     "attack": 2,
+     "defense": 1,
+     "move": 1
+    }
    }
   },
   {
@@ -4694,10 +6628,18 @@
    "unique": {
     "name": "Sərhəd Arabası",
     "role": "Araba",
-    "hp": 12,
+    "hp": 15,
     "attack": 2,
     "defense": 2,
-    "move": 2
+    "move": 2,
+    "range": 1,
+    "pdf": {
+     "name": "Sərhəd Arabası",
+     "hp": 12,
+     "attack": 2,
+     "defense": 2,
+     "move": 2
+    }
    }
   },
   {
@@ -4713,7 +6655,8 @@
     "hp": 13,
     "attack": 3,
     "defense": 2,
-    "move": 2
+    "move": 2,
+    "range": 1
    }
   },
   {
@@ -4729,7 +6672,8 @@
     "hp": 13,
     "attack": 3,
     "defense": 3,
-    "move": 1
+    "move": 1,
+    "range": 1
    }
   },
   {
@@ -4742,10 +6686,18 @@
    "unique": {
     "name": "Pandur Yüngül Piyadası",
     "role": "Kəşfiyyat/Hücum",
-    "hp": 10,
+    "hp": 12,
     "attack": 2,
     "defense": 2,
-    "move": 2
+    "move": 3,
+    "range": 1,
+    "pdf": {
+     "name": "Pandur Yüngül Piyadası",
+     "hp": 10,
+     "attack": 2,
+     "defense": 2,
+     "move": 2
+    }
    }
   },
   {
@@ -4760,8 +6712,16 @@
     "role": "Müdafiəçi",
     "hp": 12,
     "attack": 2,
-    "defense": 3,
-    "move": 1
+    "defense": 4,
+    "move": 1,
+    "range": 1,
+    "pdf": {
+     "name": "Vyana Qalaçısı",
+     "hp": 12,
+     "attack": 2,
+     "defense": 3,
+     "move": 1
+    }
    }
   },
   {
@@ -4774,10 +6734,18 @@
    "unique": {
     "name": "Xətt Piyadası",
     "role": "Piyada",
-    "hp": 12,
+    "hp": 18,
     "attack": 2,
     "defense": 2,
-    "move": 1
+    "move": 1,
+    "range": 1,
+    "pdf": {
+     "name": "Xətt Piyadası",
+     "hp": 12,
+     "attack": 2,
+     "defense": 2,
+     "move": 1
+    }
    }
   },
   {
@@ -4790,10 +6758,18 @@
    "unique": {
     "name": "Dunay Ulanı",
     "role": "Süvari",
-    "hp": 11,
-    "attack": 3,
+    "hp": 12,
+    "attack": 4,
     "defense": 1,
-    "move": 2
+    "move": 2,
+    "range": 1,
+    "pdf": {
+     "name": "Dunay Ulanı",
+     "hp": 11,
+     "attack": 3,
+     "defense": 1,
+     "move": 2
+    }
    }
   },
   {
@@ -4809,7 +6785,8 @@
     "hp": 10,
     "attack": 3,
     "defense": 1,
-    "move": 2
+    "move": 2,
+    "range": 3
    }
   },
   {
@@ -4825,7 +6802,8 @@
     "hp": 13,
     "attack": 3,
     "defense": 3,
-    "move": 1
+    "move": 1,
+    "range": 1
    }
   },
   {
@@ -4841,7 +6819,8 @@
     "hp": 13,
     "attack": 3,
     "defense": 2,
-    "move": 2
+    "move": 2,
+    "range": 1
    }
   },
   {
@@ -4856,8 +6835,16 @@
     "role": "Müdafiəçi",
     "hp": 12,
     "attack": 2,
-    "defense": 3,
-    "move": 1
+    "defense": 4,
+    "move": 1,
+    "range": 1,
+    "pdf": {
+     "name": "Dalarna Nizəçisi",
+     "hp": 12,
+     "attack": 2,
+     "defense": 3,
+     "move": 1
+    }
    }
   },
   {
@@ -4873,7 +6860,8 @@
     "hp": 12,
     "attack": 3,
     "defense": 2,
-    "move": 2
+    "move": 2,
+    "range": 1
    }
   },
   {
@@ -4886,10 +6874,18 @@
    "unique": {
     "name": "Stokholm Yageri",
     "role": "Kəşfiyyat",
-    "hp": 10,
-    "attack": 2,
+    "hp": 12,
+    "attack": 3,
     "defense": 1,
-    "move": 2
+    "move": 3,
+    "range": 1,
+    "pdf": {
+     "name": "Stokholm Yageri",
+     "hp": 10,
+     "attack": 2,
+     "defense": 1,
+     "move": 2
+    }
    }
   },
   {
@@ -4905,7 +6901,8 @@
     "hp": 13,
     "attack": 3,
     "defense": 2,
-    "move": 2
+    "move": 2,
+    "range": 1
    }
   },
   {
@@ -4921,7 +6918,8 @@
     "hp": 13,
     "attack": 3,
     "defense": 2,
-    "move": 2
+    "move": 2,
+    "range": 1
    }
   },
   {
@@ -4934,10 +6932,18 @@
    "unique": {
     "name": "Arkebuzçu Dənizçisi",
     "role": "Uzaqmənzilli",
-    "hp": 11,
+    "hp": 12,
     "attack": 3,
     "defense": 2,
-    "move": 1
+    "move": 1,
+    "range": 2,
+    "pdf": {
+     "name": "Arkebuzçu Dənizçisi",
+     "hp": 11,
+     "attack": 3,
+     "defense": 2,
+     "move": 1
+    }
    }
   },
   {
@@ -4952,8 +6958,16 @@
     "role": "Piyada",
     "hp": 12,
     "attack": 2,
-    "defense": 3,
-    "move": 1
+    "defense": 4,
+    "move": 1,
+    "range": 1,
+    "pdf": {
+     "name": "Lissabon Nizəçisi",
+     "hp": 12,
+     "attack": 2,
+     "defense": 3,
+     "move": 1
+    }
    }
   },
   {
@@ -4968,8 +6982,16 @@
     "role": "Müdafiəçi",
     "hp": 12,
     "attack": 2,
-    "defense": 3,
-    "move": 1
+    "defense": 4,
+    "move": 1,
+    "range": 1,
+    "pdf": {
+     "name": "Sahil Qalaçısı",
+     "hp": 12,
+     "attack": 2,
+     "defense": 3,
+     "move": 1
+    }
    }
   },
   {
@@ -4984,8 +7006,16 @@
     "role": "Elit dəniz gəmisi",
     "hp": 10,
     "attack": 5,
-    "defense": 3,
-    "move": 3
+    "defense": 1,
+    "move": 2,
+    "range": 1,
+    "pdf": {
+     "name": "Geuzen Döyüş Gəmisi",
+     "hp": 10,
+     "attack": 5,
+     "defense": 3,
+     "move": 3
+    }
    }
   },
   {
@@ -5001,7 +7031,8 @@
     "hp": 13,
     "attack": 3,
     "defense": 3,
-    "move": 1
+    "move": 1,
+    "range": 1
    }
   },
   {
@@ -5014,10 +7045,18 @@
    "unique": {
     "name": "Dəniz Piyadası",
     "role": "Piyada/Dəniz",
-    "hp": 11,
-    "attack": 3,
+    "hp": 12,
+    "attack": 4,
     "defense": 2,
-    "move": 1
+    "move": 1,
+    "range": 1,
+    "pdf": {
+     "name": "Dəniz Piyadası",
+     "hp": 11,
+     "attack": 3,
+     "defense": 2,
+     "move": 1
+    }
    }
   },
   {
@@ -5033,7 +7072,8 @@
     "hp": 10,
     "attack": 2,
     "defense": 3,
-    "move": 1
+    "move": 1,
+    "range": 3
    }
   },
   {
@@ -5046,10 +7086,18 @@
    "unique": {
     "name": "Ticarət Fregatı",
     "role": "Dəniz gəmisi",
-    "hp": 12,
+    "hp": 15,
     "attack": 2,
     "defense": 2,
-    "move": 2
+    "move": 2,
+    "range": 1,
+    "pdf": {
+     "name": "Ticarət Fregatı",
+     "hp": 12,
+     "attack": 2,
+     "defense": 2,
+     "move": 2
+    }
    }
   },
   {
@@ -5064,8 +7112,16 @@
     "role": "Müdafiəçi",
     "hp": 12,
     "attack": 2,
-    "defense": 3,
-    "move": 1
+    "defense": 4,
+    "move": 1,
+    "range": 1,
+    "pdf": {
+     "name": "Qala Mühafizi",
+     "hp": 12,
+     "attack": 2,
+     "defense": 3,
+     "move": 1
+    }
    }
   },
   {
@@ -5080,8 +7136,16 @@
     "role": "Elit süvari",
     "hp": 13,
     "attack": 3,
-    "defense": 3,
-    "move": 2
+    "defense": 2,
+    "move": 2,
+    "range": 1,
+    "pdf": {
+     "name": "Monaspa Qvardiyası",
+     "hp": 13,
+     "attack": 3,
+     "defense": 3,
+     "move": 2
+    }
    }
   },
   {
@@ -5094,10 +7158,18 @@
    "unique": {
     "name": "Qıpçaq Atlısı",
     "role": "Sürətli süvari",
-    "hp": 11,
+    "hp": 12,
     "attack": 3,
     "defense": 1,
-    "move": 3
+    "move": 3,
+    "range": 1,
+    "pdf": {
+     "name": "Qıpçaq Atlısı",
+     "hp": 11,
+     "attack": 3,
+     "defense": 1,
+     "move": 3
+    }
    }
   },
   {
@@ -5110,10 +7182,18 @@
    "unique": {
     "name": "Gürcü Dağ Oxçusu",
     "role": "Uzaqmənzilli",
-    "hp": 11,
-    "attack": 3,
+    "hp": 12,
+    "attack": 4,
     "defense": 1,
-    "move": 1
+    "move": 1,
+    "range": 2,
+    "pdf": {
+     "name": "Gürcü Dağ Oxçusu",
+     "hp": 11,
+     "attack": 3,
+     "defense": 1,
+     "move": 1
+    }
    }
   },
   {
@@ -5128,8 +7208,16 @@
     "role": "Müdafiəçi",
     "hp": 12,
     "attack": 2,
-    "defense": 3,
-    "move": 1
+    "defense": 4,
+    "move": 1,
+    "range": 1,
+    "pdf": {
+     "name": "Qafqaz Nizəçisi",
+     "hp": 12,
+     "attack": 2,
+     "defense": 3,
+     "move": 1
+    }
    }
   },
   {
@@ -5144,8 +7232,16 @@
     "role": "Müdafiəçi",
     "hp": 12,
     "attack": 2,
-    "defense": 3,
-    "move": 1
+    "defense": 4,
+    "move": 1,
+    "range": 1,
+    "pdf": {
+     "name": "Tiflis Qalaçısı",
+     "hp": 12,
+     "attack": 2,
+     "defense": 3,
+     "move": 1
+    }
    }
   },
   {
@@ -5158,10 +7254,18 @@
    "unique": {
     "name": "Uthulwana Alayı",
     "role": "Elit hücum piyadası",
-    "hp": 12,
+    "hp": 10,
     "attack": 4,
     "defense": 2,
-    "move": 2
+    "move": 2,
+    "range": 1,
+    "pdf": {
+     "name": "Uthulwana Alayı",
+     "hp": 12,
+     "attack": 4,
+     "defense": 2,
+     "move": 2
+    }
    }
   },
   {
@@ -5176,8 +7280,16 @@
     "role": "Piyada",
     "hp": 12,
     "attack": 2,
-    "defense": 3,
-    "move": 1
+    "defense": 4,
+    "move": 1,
+    "range": 1,
+    "pdf": {
+     "name": "İmpi Döyüşçüsü",
+     "hp": 12,
+     "attack": 2,
+     "defense": 3,
+     "move": 1
+    }
    }
   },
   {
@@ -5190,10 +7302,18 @@
    "unique": {
     "name": "Ağ Qalxanlılar",
     "role": "Müdafiəçi",
-    "hp": 12,
+    "hp": 15,
     "attack": 3,
     "defense": 2,
-    "move": 1
+    "move": 1,
+    "range": 1,
+    "pdf": {
+     "name": "Ağ Qalxanlılar",
+     "hp": 12,
+     "attack": 3,
+     "defense": 2,
+     "move": 1
+    }
    }
   },
   {
@@ -5206,10 +7326,18 @@
    "unique": {
     "name": "Sərhəd Qaçağı",
     "role": "Kəşfiyyat",
-    "hp": 10,
-    "attack": 2,
+    "hp": 12,
+    "attack": 3,
     "defense": 1,
-    "move": 2
+    "move": 3,
+    "range": 1,
+    "pdf": {
+     "name": "Sərhəd Qaçağı",
+     "hp": 10,
+     "attack": 2,
+     "defense": 1,
+     "move": 2
+    }
    }
   },
   {
@@ -5222,10 +7350,18 @@
    "unique": {
     "name": "Qızıl Karvan Dəvəlisi",
     "role": "Elit dəvəli birlik",
-    "hp": 12,
+    "hp": 10,
     "attack": 3,
     "defense": 3,
-    "move": 2
+    "move": 2,
+    "range": 1,
+    "pdf": {
+     "name": "Qızıl Karvan Dəvəlisi",
+     "hp": 12,
+     "attack": 3,
+     "defense": 3,
+     "move": 2
+    }
    }
   },
   {
@@ -5241,7 +7377,8 @@
     "hp": 13,
     "attack": 3,
     "defense": 2,
-    "move": 2
+    "move": 2,
+    "range": 1
    }
   },
   {
@@ -5254,10 +7391,18 @@
    "unique": {
     "name": "Zəhərli Oxçu",
     "role": "Oxçu",
-    "hp": 11,
+    "hp": 12,
     "attack": 3,
     "defense": 2,
-    "move": 1
+    "move": 1,
+    "range": 2,
+    "pdf": {
+     "name": "Zəhərli Oxçu",
+     "hp": 11,
+     "attack": 3,
+     "defense": 2,
+     "move": 1
+    }
    }
   },
   {
@@ -5270,10 +7415,18 @@
    "unique": {
     "name": "Səhra Kəşfiyyatçısı",
     "role": "Kəşfiyyat",
-    "hp": 10,
-    "attack": 2,
+    "hp": 12,
+    "attack": 3,
     "defense": 1,
-    "move": 2
+    "move": 3,
+    "range": 1,
+    "pdf": {
+     "name": "Səhra Kəşfiyyatçısı",
+     "hp": 10,
+     "attack": 2,
+     "defense": 1,
+     "move": 2
+    }
    }
   },
   {
@@ -5286,10 +7439,18 @@
    "unique": {
     "name": "Atlantik Qayıqçısı",
     "role": "Dənizçilər",
-    "hp": 11,
+    "hp": 12,
     "attack": 2,
     "defense": 2,
-    "move": 2
+    "move": 3,
+    "range": 1,
+    "pdf": {
+     "name": "Atlantik Qayıqçısı",
+     "hp": 11,
+     "attack": 2,
+     "defense": 2,
+     "move": 2
+    }
    }
   },
   {
@@ -5305,7 +7466,8 @@
     "hp": 13,
     "attack": 3,
     "defense": 3,
-    "move": 1
+    "move": 1,
+    "range": 1
    }
   },
   {
@@ -5318,10 +7480,18 @@
    "unique": {
     "name": "Antisuyu Oxçusu",
     "role": "Oxçu",
-    "hp": 11,
-    "attack": 3,
+    "hp": 12,
+    "attack": 4,
     "defense": 1,
-    "move": 1
+    "move": 1,
+    "range": 2,
+    "pdf": {
+     "name": "Antisuyu Oxçusu",
+     "hp": 11,
+     "attack": 3,
+     "defense": 1,
+     "move": 1
+    }
    }
   },
   {
@@ -5334,10 +7504,18 @@
    "unique": {
     "name": "Huaraca Sapandçısı",
     "role": "Uzaqmənzilli",
-    "hp": 11,
+    "hp": 12,
     "attack": 3,
     "defense": 2,
-    "move": 1
+    "move": 1,
+    "range": 2,
+    "pdf": {
+     "name": "Huaraca Sapandçısı",
+     "hp": 11,
+     "attack": 3,
+     "defense": 2,
+     "move": 1
+    }
    }
   },
   {
@@ -5352,8 +7530,16 @@
     "role": "Müdafiəçi",
     "hp": 12,
     "attack": 2,
-    "defense": 3,
-    "move": 1
+    "defense": 4,
+    "move": 1,
+    "range": 1,
+    "pdf": {
+     "name": "Kuzko Qalaçısı",
+     "hp": 12,
+     "attack": 2,
+     "defense": 3,
+     "move": 1
+    }
    }
   },
   {
@@ -5366,10 +7552,18 @@
    "unique": {
     "name": "And Dağlısı",
     "role": "Piyada",
-    "hp": 12,
+    "hp": 18,
     "attack": 2,
     "defense": 2,
-    "move": 1
+    "move": 1,
+    "range": 1,
+    "pdf": {
+     "name": "And Dağlısı",
+     "hp": 12,
+     "attack": 2,
+     "defense": 2,
+     "move": 1
+    }
    }
   },
   {
@@ -5385,7 +7579,8 @@
     "hp": 13,
     "attack": 3,
     "defense": 2,
-    "move": 2
+    "move": 2,
+    "range": 1
    }
   },
   {
@@ -5398,10 +7593,18 @@
    "unique": {
     "name": "Qartal Döyüşçüsü",
     "role": "Sürətli piyada",
-    "hp": 11,
-    "attack": 3,
+    "hp": 12,
+    "attack": 4,
     "defense": 1,
-    "move": 2
+    "move": 2,
+    "range": 1,
+    "pdf": {
+     "name": "Qartal Döyüşçüsü",
+     "hp": 11,
+     "attack": 3,
+     "defense": 1,
+     "move": 2
+    }
    }
   },
   {
@@ -5417,7 +7620,8 @@
     "hp": 13,
     "attack": 3,
     "defense": 3,
-    "move": 1
+    "move": 1,
+    "range": 1
    }
   },
   {
@@ -5432,8 +7636,16 @@
     "role": "Piyada",
     "hp": 12,
     "attack": 2,
-    "defense": 3,
-    "move": 1
+    "defense": 4,
+    "move": 1,
+    "range": 1,
+    "pdf": {
+     "name": "Tenoçtitlan Nizəçisi",
+     "hp": 12,
+     "attack": 2,
+     "defense": 3,
+     "move": 1
+    }
    }
   },
   {
@@ -5446,10 +7658,18 @@
    "unique": {
     "name": "Göl Qayıqçısı",
     "role": "Çay/Dəniz",
-    "hp": 10,
-    "attack": 2,
+    "hp": 12,
+    "attack": 3,
     "defense": 1,
-    "move": 2
+    "move": 3,
+    "range": 1,
+    "pdf": {
+     "name": "Göl Qayıqçısı",
+     "hp": 10,
+     "attack": 2,
+     "defense": 1,
+     "move": 2
+    }
    }
   },
   {
@@ -5464,8 +7684,16 @@
     "role": "Müdafiəçi",
     "hp": 12,
     "attack": 2,
-    "defense": 3,
-    "move": 1
+    "defense": 4,
+    "move": 1,
+    "range": 1,
+    "pdf": {
+     "name": "Son Müdafiəçi",
+     "hp": 12,
+     "attack": 2,
+     "defense": 3,
+     "move": 1
+    }
    }
   },
   {
@@ -5478,10 +7706,18 @@
    "unique": {
     "name": "Spartalı Hoplit",
     "role": "Elit müdafiəçi",
-    "hp": 13,
+    "hp": 10,
     "attack": 3,
     "defense": 4,
-    "move": 1
+    "move": 1,
+    "range": 1,
+    "pdf": {
+     "name": "Spartalı Hoplit",
+     "hp": 13,
+     "attack": 3,
+     "defense": 4,
+     "move": 1
+    }
    }
   },
   {
@@ -5494,10 +7730,18 @@
    "unique": {
     "name": "Skirit Kəşfiyyatçısı",
     "role": "Kəşfiyyat",
-    "hp": 11,
-    "attack": 3,
+    "hp": 12,
+    "attack": 4,
     "defense": 1,
-    "move": 2
+    "move": 2,
+    "range": 1,
+    "pdf": {
+     "name": "Skirit Kəşfiyyatçısı",
+     "hp": 11,
+     "attack": 3,
+     "defense": 1,
+     "move": 2
+    }
    }
   },
   {
@@ -5513,7 +7757,8 @@
     "hp": 13,
     "attack": 3,
     "defense": 3,
-    "move": 1
+    "move": 1,
+    "range": 1
    }
   },
   {
@@ -5528,8 +7773,16 @@
     "role": "Müdafiəçi",
     "hp": 12,
     "attack": 2,
-    "defense": 3,
-    "move": 1
+    "defense": 4,
+    "move": 1,
+    "range": 1,
+    "pdf": {
+     "name": "Plateya Nizəçisi",
+     "hp": 12,
+     "attack": 2,
+     "defense": 3,
+     "move": 1
+    }
    }
   },
   {
@@ -5545,7 +7798,8 @@
     "hp": 13,
     "attack": 3,
     "defense": 3,
-    "move": 1
+    "move": 1,
+    "range": 1
    }
   },
   {
@@ -5558,10 +7812,18 @@
    "unique": {
     "name": "Bersekr Alayı",
     "role": "Zərbə piyadası",
-    "hp": 11,
+    "hp": 12,
     "attack": 4,
     "defense": 1,
-    "move": 2
+    "move": 2,
+    "range": 1,
+    "pdf": {
+     "name": "Bersekr Alayı",
+     "hp": 11,
+     "attack": 4,
+     "defense": 1,
+     "move": 2
+    }
    }
   },
   {
@@ -5574,10 +7836,18 @@
    "unique": {
     "name": "Ulfhednar",
     "role": "Sürətli hücum",
-    "hp": 11,
+    "hp": 12,
     "attack": 4,
     "defense": 1,
-    "move": 2
+    "move": 2,
+    "range": 1,
+    "pdf": {
+     "name": "Ulfhednar",
+     "hp": 11,
+     "attack": 4,
+     "defense": 1,
+     "move": 2
+    }
    }
   },
   {
@@ -5593,7 +7863,8 @@
     "hp": 12,
     "attack": 3,
     "defense": 2,
-    "move": 2
+    "move": 2,
+    "range": 1
    }
   },
   {
@@ -5606,10 +7877,18 @@
    "unique": {
     "name": "Qrenlandiya Dənizçisi",
     "role": "Dənizçilər",
-    "hp": 11,
+    "hp": 12,
     "attack": 2,
     "defense": 2,
-    "move": 2
+    "move": 3,
+    "range": 1,
+    "pdf": {
+     "name": "Qrenlandiya Dənizçisi",
+     "hp": 11,
+     "attack": 2,
+     "defense": 2,
+     "move": 2
+    }
    }
   },
   {
@@ -5622,10 +7901,18 @@
    "unique": {
     "name": "Kəşfiyyat Uzunqayığı",
     "role": "Dəniz kəşfiyyatı",
-    "hp": 11,
+    "hp": 12,
     "attack": 2,
     "defense": 2,
-    "move": 3
+    "move": 3,
+    "range": 1,
+    "pdf": {
+     "name": "Kəşfiyyat Uzunqayığı",
+     "hp": 11,
+     "attack": 2,
+     "defense": 2,
+     "move": 3
+    }
    }
   },
   {
@@ -5640,8 +7927,16 @@
     "role": "Elit süvari",
     "hp": 13,
     "attack": 3,
-    "defense": 3,
-    "move": 2
+    "defense": 2,
+    "move": 2,
+    "range": 1,
+    "pdf": {
+     "name": "Qızıl Döyüşçü",
+     "hp": 13,
+     "attack": 3,
+     "defense": 3,
+     "move": 2
+    }
    }
   },
   {
@@ -5654,10 +7949,18 @@
    "unique": {
     "name": "Tiqraxauda Oxçusu",
     "role": "Oxçu",
-    "hp": 11,
-    "attack": 3,
+    "hp": 12,
+    "attack": 4,
     "defense": 1,
-    "move": 1
+    "move": 1,
+    "range": 2,
+    "pdf": {
+     "name": "Tiqraxauda Oxçusu",
+     "hp": 11,
+     "attack": 3,
+     "defense": 1,
+     "move": 1
+    }
    }
   },
   {
@@ -5673,7 +7976,8 @@
     "hp": 13,
     "attack": 3,
     "defense": 2,
-    "move": 2
+    "move": 2,
+    "range": 1
    }
   },
   {
@@ -5686,10 +7990,18 @@
    "unique": {
     "name": "Məbəd Cəngavəri (Templar)",
     "role": "Elit ağır süvari",
-    "hp": 13,
+    "hp": 10,
     "attack": 3,
     "defense": 4,
-    "move": 2
+    "move": 1,
+    "range": 1,
+    "pdf": {
+     "name": "Məbəd Cəngavəri (Templar)",
+     "hp": 13,
+     "attack": 3,
+     "defense": 4,
+     "move": 2
+    }
    }
   },
   {
@@ -5704,8 +8016,16 @@
     "role": "Müdafiəçi",
     "hp": 12,
     "attack": 2,
-    "defense": 3,
-    "move": 1
+    "defense": 4,
+    "move": 1,
+    "range": 1,
+    "pdf": {
+     "name": "Səlib Nizəçisi",
+     "hp": 12,
+     "attack": 2,
+     "defense": 3,
+     "move": 1
+    }
    }
   },
   {
@@ -5720,8 +8040,16 @@
     "role": "Piyada",
     "hp": 12,
     "attack": 2,
-    "defense": 3,
-    "move": 1
+    "defense": 4,
+    "move": 1,
+    "range": 1,
+    "pdf": {
+     "name": "Hospitalyer Qoruyucusu",
+     "hp": 12,
+     "attack": 2,
+     "defense": 3,
+     "move": 1
+    }
    }
   },
   {
@@ -5734,10 +8062,18 @@
    "unique": {
     "name": "Askalon Mühasirəçisi",
     "role": "Mühasirə",
-    "hp": 10,
+    "hp": 12,
     "attack": 3,
     "defense": 1,
-    "move": 1
+    "move": 1,
+    "range": 3,
+    "pdf": {
+     "name": "Askalon Mühasirəçisi",
+     "hp": 10,
+     "attack": 3,
+     "defense": 1,
+     "move": 1
+    }
    }
   },
   {
@@ -5750,10 +8086,18 @@
    "unique": {
     "name": "Anju Süvarisi",
     "role": "Süvari",
-    "hp": 11,
-    "attack": 3,
+    "hp": 12,
+    "attack": 4,
     "defense": 1,
-    "move": 2
+    "move": 2,
+    "range": 1,
+    "pdf": {
+     "name": "Anju Süvarisi",
+     "hp": 11,
+     "attack": 3,
+     "defense": 1,
+     "move": 2
+    }
    }
   },
   {
@@ -5766,10 +8110,18 @@
    "unique": {
     "name": "Sahil Arbaletçisi",
     "role": "Oxçu",
-    "hp": 10,
-    "attack": 3,
+    "hp": 12,
+    "attack": 4,
     "defense": 1,
-    "move": 1
+    "move": 1,
+    "range": 2,
+    "pdf": {
+     "name": "Sahil Arbaletçisi",
+     "hp": 10,
+     "attack": 3,
+     "defense": 1,
+     "move": 1
+    }
    }
   },
   {
@@ -5784,8 +8136,16 @@
     "role": "Müdafiəçi",
     "hp": 12,
     "attack": 2,
-    "defense": 3,
-    "move": 1
+    "defense": 4,
+    "move": 1,
+    "range": 1,
+    "pdf": {
+     "name": "Hattin Qalxançısı",
+     "hp": 12,
+     "attack": 2,
+     "defense": 3,
+     "move": 1
+    }
    }
   }
  ]

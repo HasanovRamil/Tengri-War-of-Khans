@@ -46,6 +46,14 @@ ok(ROSTER.filter((r) => r.legacy).length === 168, 'every old ruler has its place
 ok(priceOf(RULER_BY_ID.get('mongols.cingiz-xan')!) === 14000 && priceOf(RULER_BY_ID.get('bulgar.krum')!) === 10000, 'Epic prices by fame tier');
 ok(ROSTER.filter((r) => r.rarity === 'epic').every((r) => priceOf(r) >= 4 * QUT.chests.find((c) => c.id === 'epic')!.cost), 'every Epic costs at least 4 Epic chests');
 ok(ROSTER.filter((r) => r.rarity === 'standard').every((r) => priceOf(r) === 500), 'a Standard ruler is 500 Qut');
+// no pay-to-win: every 11th unit in one power band, and no rarity stronger on average
+{
+  const power = (u: { hp: number; attack: number; defense: number; move: number; range?: number }) => u.hp + 3 * u.attack + 3 * u.defense + 3 * u.move + 3 * ((u.range ?? 1) - 1);
+  ok(ROSTER.every((r) => power(r.unique) >= 32 && power(r.unique) <= 34), 'every 11th unit is within the power band 32–34');
+  const mean = (rar: string) => { const l = ROSTER.filter((r) => r.rarity === rar).map((r) => power(r.unique)); return l.reduce((a, b) => a + b, 0) / l.length; };
+  ok(mean('epic') - mean('standard') <= 1 && mean('rare') - mean('standard') <= 1, `Epic and Rare are not stronger (${mean('standard').toFixed(1)} / ${mean('rare').toFixed(1)} / ${mean('epic').toFixed(1)})`);
+  ok(new Set(ROSTER.map((r) => r.unique.name)).size === ROSTER.length, 'every 11th unit has its own name');
+}
 
 // --- chests
 {
