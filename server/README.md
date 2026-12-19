@@ -87,3 +87,10 @@ Every game endpoint needs a token from an e-mail-confirmed account; there is no 
 | WS | /ws?token= | `{type:'game',id}` pings when something changes |
 
 `npm test` runs an end-to-end smoke test (two players, four rounds).
+
+## Qut qeydi (economy.sqlite)
+
+Qut balansları, hökmdar inventarı və hər Qut hərəkəti (ledger) `DATA_DIR/economy.sqlite`-dədir (`server/economy.ts`).
+Bu fayl həqiqətdir; `users.json`-dakı `wallet` və `owned` onun surətidir. İlk açılışda köhnə hesablar avtomatik köçürülür
+(`migrate` sətri). Hər əməliyyat bir SQLite tranzaksiyasıdır; `Idempotency-Key` başlığı ilə gələn təkrar sorğu ikinci dəfə
+ödənmir. Yedəkləmədə `economy.sqlite`, `economy.sqlite-wal` və `users.json`-u birlikdə götürün. Test: `npx tsx economy-test.ts`.

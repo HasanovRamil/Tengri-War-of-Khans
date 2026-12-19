@@ -286,7 +286,11 @@ func _seat(s: Dictionary, host: bool, index := -1) -> Control:
 	var names: Array = Data.rulers[s.civId].get(I18n.lang, Data.rulers[s.civId].az)
 	var ruler := int(s.get("ruler", Setup.default_ruler(s.civId)))
 	var rt := I18n.ruler_title(s.civId, clampi(ruler, 0, 2))
-	var detail := UiKit.label("%s%s · %s" % [names[clampi(ruler, 0, 2)], " (" + rt + ")" if rt != "" else "", I18n.civ_short(s.civId)], 14, Color(Data.civs[s.civId].color).lightened(0.35))
+	var who: String = names[clampi(ruler, 0, 2)] + (" (" + rt + ")" if rt != "" else "")
+	if s.get("rulerId") is String:
+		# a roster ruler (the 10+1 army) sits: its own name
+		who = I18n.ruler_name({"civId": s.civId, "rulerId": s.rulerId, "ruler": clampi(ruler, 0, 2)})
+	var detail := UiKit.label("%s · %s" % [who, I18n.civ_short(s.civId)], 14, Color(Data.civs[s.civId].color).lightened(0.35))
 	detail.autowrap_mode = TextServer.AUTOWRAP_OFF
 	detail.clip_text = true
 	v.add_child(detail)

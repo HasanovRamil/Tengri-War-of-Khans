@@ -11,8 +11,16 @@ const PORT = 3994;
 const base = `http://127.0.0.1:${PORT}`;
 const SECRET = 'itch-wallet-secret';
 const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'tengri-wallet-'));
+// an ad network key of our own: the server checks the callback's signature with it
+const adKey = crypto.generateKeyPairSync('ec', { namedCurve: 'prime256v1' });
+const ADMOB_TEST_KEYS = JSON.stringify({ keys: [{ keyId: 42, pem: adKey.publicKey.export({ type: 'spki', format: 'pem' }) }] });
+const adCallback = (userId: string, tx: string) => {
+  const data = `ad_network=5450213213286189855&ad_unit=1234&custom_data=${userId}&reward_amount=10&reward_item=qut&timestamp=${Date.now()}&transaction_id=${tx}`;
+  const sig = crypto.sign('sha256', Buffer.from(data), adKey.privateKey).toString('base64url');
+  return `/api/ads/ssv?${data}&signature=${sig}&key_id=42`;
+};
 const srv = spawn(process.execPath, ['--import', 'tsx', 'index.ts'], {
-  env: { ...process.env, PORT: String(PORT), DATA_DIR: dir, DEV_SHOW_CODE: '1', ITCH_SECRET: SECRET, ITCH_GAME_URL: 'https://example.itch.io/tengri' },
+  env: { ...process.env, ADMOB_TEST_KEYS, PORT: String(PORT), DATA_DIR: dir, DEV_SHOW_CODE: '1', ITCH_SECRET: SECRET, ITCH_GAME_URL: 'https://example.itch.io/tengri' },
   stdio: 'inherit',
 });
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
@@ -48,44 +56,77 @@ try {
   const T = me.token;
 
   let w = await call('GET', '/api/wallet', T, undefined, AZ);
-  check(w.qut === 0 && w.level === 1 && w.rotation.civs.length === 3 && w.chests.list.length === 3, 'a new account: 0 Qut, level 1, three rotation states, three chests');
+  check(w.qut === 0 && w.level === 1 && w.rotation.rulers.length === 3 && w.chests.list.length === 3 && w.starter.available, 'a new account: 0 Qut, level 1, three Epic rulers on sale, three chests, a starter chest');
   check(w.chests.blocker === '', 'chests are open in Azerbaijan for an adult');
 
+  const sc = await call('POST', '/api/wallet/starter', T, {}, AZ);
+  check(sc.result.drops.length === 1 && sc.wallet.qut === 0 && !sc.wallet.starter.available, 'the starter chest: one ruler, free, once');
+  check((await raw('POST', '/api/wallet/starter', T, {}, AZ)).status === 400, 'the starter chest opens once');
+
   const d = await call('POST', '/api/wallet/daily', T, {}, AZ);
-  check(d.wallet.qut === 10 && d.wallet.daily.claimedToday, 'day 1 of the calendar: +10 Qut');
+  check(d.wallet.qut === 10 && d.wallet.streak.claimedToday && d.wallet.streak.count === 1, 'day 1 of the streak: +10 Qut');
   check((await raw('POST', '/api/wallet/daily', T, {}, AZ)).status === 400, 'the day is taken once');
 
-  check((await raw('POST', '/api/wallet/chest', T, { id: 'small' }, AZ)).status === 400, 'no chest without the Qut');
+  check((await raw('POST', '/api/wallet/chest', T, { id: 'standard' }, AZ)).status === 400, 'no chest without the Qut');
+  check((await raw('POST', '/api/wallet/video', T, {}, AZ)).status === 403, 'the app alone cannot claim a video reward');
+  const meId = (await call('GET', '/api/me', T)).id;
+  const forged = adCallback(meId, 'tx-forged').replace(/signature=[^&]+/, 'signature=AAAA');
+  check((await raw('GET', forged, undefined, undefined, AZ)).status === 403, 'an ad callback with a wrong signature pays nothing');
+  const v1 = await call('GET', adCallback(meId, 'tx-1'), undefined, undefined, AZ);
+  const v2 = await call('GET', adCallback(meId, 'tx-1'), undefined, undefined, AZ);
+  check(v1.credited && !v2.credited, 'a signed ad callback pays 10 Qut, the same transaction once');
+  for (let i = 2; i <= 11; i++) await call('GET', adCallback(meId, `tx-${i}`), undefined, undefined, AZ);
+  const vw = await call('GET', '/api/wallet', T, undefined, AZ);
+  check(vw.video.n === 10 && vw.qut === 110, 'ten videos a day at most: 100 Qut');
 
   // a Play pack (no Play service account in tests: accepted unchecked), credited once per token
-  const p1 = await call('POST', '/api/wallet/purchase', T, { productId: 'qut_1000', purchaseToken: 'tok-1' }, AZ);
-  check(p1.credited && p1.wallet.qut === 1010, 'a 1,000 Qut pack');
-  const p2 = await call('POST', '/api/wallet/purchase', T, { productId: 'qut_1000', purchaseToken: 'tok-1' }, AZ);
-  check(!p2.credited && p2.wallet.qut === 1010, 'the same purchase twice: credited once');
+  const p1 = await call('POST', '/api/wallet/purchase', T, { productId: 'qut_1200', purchaseToken: 'tok-1' }, AZ);
+  check(p1.credited && p1.wallet.qut === 1310, 'a 1,200 Qut pack');
+  const p2 = await call('POST', '/api/wallet/purchase', T, { productId: 'qut_1200', purchaseToken: 'tok-1' }, AZ);
+  check(!p2.credited && p2.wallet.qut === 1310, 'the same purchase twice: credited once');
   check((await raw('POST', '/api/wallet/purchase', T, { productId: 'king_ottoman_1', purchaseToken: 'tok-2' }, AZ)).status === 400, 'a ruler is not a Qut pack');
 
-  check((await raw('POST', '/api/wallet/chest', T, { id: 'small' }, { 'CF-IPCountry': 'BE' })).status === 400, 'paid chests are closed in Belgium');
-  const c = await call('POST', '/api/wallet/chest', T, { id: 'small' }, AZ);
+  check((await raw('POST', '/api/wallet/chest', T, { id: 'standard' }, { 'CF-IPCountry': 'BE' })).status === 400, 'paid chests are closed in Belgium');
+  // the same request twice (a lost answer): one chest, one charge
+  const key = { ...AZ, 'Idempotency-Key': 'chest-0001-abcd' };
+  const c = await call('POST', '/api/shop/crate', T, { id: 'standard' }, key);
+  const c2 = await call('POST', '/api/shop/crate', T, { id: 'standard' }, key);
   const drop = c.result.drops[0];
-  check(c.wallet.qut === 510 && drop && c.wallet.owned.includes(`${drop.civId}:${drop.level}`), 'a small chest: one ruler on the account');
+  check(c.wallet.qut === 810 + c.result.dupQut && drop && c.wallet.owned.includes(drop.rulerId), 'a standard chest: 500 Qut, one ruler on the account');
+  check(c2.replayed && c2.wallet.qut === c.wallet.qut && c2.result.drops[0].rulerId === drop.rulerId, 'the same request again: the first answer, no second charge');
   const meNow = await call('GET', '/api/me', T);
-  check(meNow.owned.includes(`${drop.civId}:${drop.level}`), 'the account (and so every phone) holds it');
+  check(meNow.owned.includes(drop.rulerId), 'the account (and so every phone) holds it');
+  // two chests at once on Qut for one: exactly one opens
+  const both = await Promise.all([raw('POST', '/api/shop/crate', T, { id: 'standard' }, { ...AZ, 'Idempotency-Key': 'chest-0002-abcd' }), raw('POST', '/api/shop/crate', T, { id: 'standard' }, { ...AZ, 'Idempotency-Key': 'chest-0003-abcd' })]);
+  check(both.filter((r) => r.status === 200).length === 1, 'two chests at once on Qut for one: exactly one opens');
 
-  check((await raw('POST', '/api/wallet/rotation', T, { civId: w.rotation.civs[0] }, AZ)).status === 400, 'the rotation ruler needs its Qut');
+  const rulers = await call('GET', '/api/rulers', T);
+  check(rulers.length === 358 && rulers.some((r: any) => r.owned), 'the roster with prices and what is owned');
+  const cols = await call('GET', '/api/collections', T);
+  check(cols.length === 57 && cols.every((x: any) => typeof x.cost === 'number'), 'collections with their completion cost');
+  check((await raw('POST', '/api/wallet/rotation', T, { rulerId: w.rotation.rulers[0].id }, AZ)).status === 400, 'the weekly Epic needs its Qut');
+  check((await raw('POST', '/api/shop/ruler', T, { rulerId: drop.rulerId }, AZ)).status === 400, 'an owned ruler cannot be bought');
+  const lb = await call('GET', '/api/leaderboard', T);
+  check(Array.isArray(lb.rows) && lb.rewards.length === 6 && lb.rewards[1].qut === 750, 'the weekly leaderboard with its prizes');
+  const led = await call('GET', '/api/wallet/ledger', T);
+  check(led.rows.length >= 3 && led.rows.some((r: any) => r.kind === 'chest:standard' && r.delta === -500), 'the Qut history has every move');
 
   // itch: a link for the pack, then itch's redeem
+  w = await call('GET', '/api/wallet', T, undefined, AZ);
+  const qBefore = w.qut;
   const link = await call('POST', '/api/store/itch-url', T, { productId: 'qut_500' }, AZ);
   check(String(link.url).includes('external_product_id=qut_500'), 'itch link for a Qut pack');
   const meta = decodeURIComponent(String(link.url).split('metadata=')[1]);
   const red = await raw('GET', `/api/store/itch-redeem?jwt=${jwt({ purchase_id: 77, external_id: 'qut_500', metadata: meta })}`, undefined, undefined, AZ);
   check(red.status === 200, 'itch redeem accepted');
   w = await call('GET', '/api/wallet', T, undefined, AZ);
-  check(w.qut === 1010, 'itch pack credited');
+  check(w.qut === qBefore + 500, 'itch pack credited');
   const again = await raw('GET', `/api/store/itch-redeem?jwt=${jwt({ purchase_id: 77, external_id: 'qut_500', metadata: meta })}`, undefined, undefined, AZ);
   check(again.status === 200 && w.qut === (await call('GET', '/api/wallet', T, undefined, AZ)).qut, 'the same itch payment twice: credited once');
 
   const ex = await call('GET', '/api/me/export', T);
-  check(ex.qut && ex.qut.qut === 1010, 'the data export holds the Qut wallet');
+  check(ex.qut && ex.qut.qut === qBefore + 500, 'the data export holds the Qut wallet');
+  check(Array.isArray(ex.qutLedger) && ex.qutLedger.length >= 4 && ex.qutLedger.reduce((a: number, r: any) => a + r.delta, 0) === ex.qut.qut, 'the data export holds the whole Qut history, adding up to the balance');
   console.log('WALLET_API_OK');
 } finally {
   srv.kill('SIGTERM');

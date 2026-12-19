@@ -6,6 +6,18 @@ import { drawTurnOrder, ensureTurnOrder, seededPick, type LotPick } from './orde
 import { claimTerritory, dist, hyp, rand, shuffle, tileAt, updateExplored } from './rules';
 import type { CivId, Difficulty, DiplomacyMode, GameState, MapType, Player, Tile, WinMode } from './types';
 import game from '../../shared/game.json';
+import roster from '../../shared/roster.json';
+
+type RosterEntry = { id: string; civId: string; name: string; legacy: string | null; unitType?: string };
+const ROSTER_BY_ID = new Map(((roster as unknown as { rulers: RosterEntry[] }).rulers).map((r) => [r.id, r]));
+
+/** A roster ruler that leads this civ, or none; its old id ("ottoman:3") gives the ruler level */
+function rosterLead(civId: string, rulerId: unknown): { id: string; name: string; ruler?: number } | undefined {
+  const r = typeof rulerId === 'string' ? ROSTER_BY_ID.get(rulerId) : undefined;
+  if (!r || r.civId !== civId || !r.unitType) return undefined;
+  const lvl = r.legacy ? Number(r.legacy.split(':')[1]) - 1 : undefined;
+  return { id: r.id, name: r.name, ruler: validRuler(lvl) };
+}
 
 export interface MapSize {
   id: string;
@@ -43,7 +55,7 @@ export interface NewGameOptions {
   winMode?: WinMode;
   scoreLimit?: number;
   difficulty?: Difficulty;
-  players: { civId: CivId; isAI: boolean; name?: string; team?: number; ruler?: number }[];
+  players: { civId: CivId; isAI: boolean; name?: string; team?: number; ruler?: number; rulerId?: string }[];
   /** online team mode: players with the same team start (and stay) allied */
   teamMode?: boolean;
   /** simple (default) / alliance / noAlliance — see DiplomacyMode */
@@ -207,6 +219,8 @@ export function newGame(opts: NewGameOptions): GameState {
   const spots: Tile[] = capitalSpots.map(([x, y]) => tileAt(s, x, y)!);
   opts.players.forEach((po, i) => {
     const civ = CIVS[po.civId];
+    const lead = rosterLead(po.civId, po.rulerId);
+    const level = lead ? lead.ruler : validRuler(po.ruler);
     const p: Player = {
       id: `p${i}`,
       civId: po.civId,
@@ -214,13 +228,14 @@ export function newGame(opts: NewGameOptions): GameState {
       color: civ.color,
       isAI: po.isAI,
       resources: { food: 6, wood: 4, stone: 2, gold: 4 },
-      techs: startingTechs(po.civId, mode, validRuler(po.ruler)),
+      techs: startingTechs(po.civId, mode, level),
       rebellion: 0,
       alive: true,
       commandersUsed: 0,
       explored: [],
       villagers: 0,
-      ...(validRuler(po.ruler) !== undefined ? { ruler: validRuler(po.ruler) } : {}),
+      ...(level !== undefined ? { ruler: level } : {}),
+      ...(lead ? { rulerId: lead.id } : {}),
     };
     if (po.isAI) {
       const bonus = DIFFICULTIES.find((d) => d.id === s.difficulty)?.start;
@@ -250,7 +265,7 @@ export function newGame(opts: NewGameOptions): GameState {
       id: kid,
       owner: p.id,
       type: 'king',
-      name: p.ruler !== undefined ? RULERS[civ.id].az[p.ruler] : civ.king,
+      name: lead ? lead.name : p.ruler !== undefined ? RULERS[civ.id].az[p.ruler] : civ.king,
       x: spot.x,
       y: spot.y,
       hp: 20,

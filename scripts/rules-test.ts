@@ -5,7 +5,7 @@ import { relation, setRelation } from '../src/game/diplomacy';
 import { CIVS } from '../src/game/civs';
 import { ALL_TECHS, lockedBy, techCost, techTreeFor } from '../src/game/techs';
 import { newGame } from '../src/game/mapgen';
-import { armyCount, availableTechs, reachable, buildableHere, buildingYield, mountainDefense, visibleTiles, previewCombat, navyCap, freePort, trainableUnits, upgradeCost, shipUpgradeInfo, raidTargets, unitCost, playerIncome, unitMaxHp, chargeBonus, intelTiles, mappedTiles, cannonBonus, unitStats, situationalAttack, caravanGold, CARAVAN_GOLD, citiesOf, isCoast, pearlGold, PEARL_GOLD, score, tileAt, unitAt, buildingCost, rebellionRounds, exchangeRate, raidDamage, roadDamage, roadMaxHp, isBridge, tileRepairCost, demolishCost, canClearForest, upgradeBlocker, upgradeBlockerInfo, unitBarracksLevel } from '../src/game/rules';
+import { armyCount, availableTechs, reachable, buildableHere, buildingYield, mountainDefense, visibleTiles, previewCombat, navyCap, freePort, trainableUnits, upgradeCost, shipUpgradeInfo, raidTargets, unitCost, playerIncome, unitMaxHp, chargeBonus, intelTiles, mappedTiles, cannonBonus, unitStats, situationalAttack, caravanGold, CARAVAN_GOLD, citiesOf, isCoast, pearlGold, PEARL_GOLD, score, tileAt, unitAt, buildingCost, rebellionRounds, exchangeRate, raidDamage, roadDamage, roadMaxHp, isBridge, tileRepairCost, demolishCost, canClearForest, upgradeBlocker, upgradeBlockerInfo, unitBarracksLevel, armyOf, royalUnitOf } from '../src/game/rules';
 import { framesFor } from '../src/game/replay';
 import { viewFor, type FogMemory } from '../src/game/view';
 import { applyOrder, refloatShips, resolveRound, spawnUnit, type Frame } from '../src/game/turn';
@@ -2402,6 +2402,28 @@ for (const kingMoves of [false, true]) {
     const plan = planAI(s, a.id);
     check(plan.some((o) => o.kind === 'raid' && o.target === 'road' && o.x === br.x && o.y === br.y), 'the computer burns an enemy bridge beside its soldier');
   }
+}
+
+// the 10+1 army: a roster ruler leads with its own 11th soldier, the civ's old army is closed
+{
+  const g = newGame({ seed: 91, size: 14, mapType: 'drylands', players: [
+    { civId: 'ottoman', isAI: false, rulerId: 'ottoman.fatih-sultan-mehmed' },
+    { civId: 'rome', isAI: false, rulerId: 'ottoman.yavuz-sultan-selim' },
+  ] });
+  const [a, b] = g.players;
+  check(a.rulerId === 'ottoman.fatih-sultan-mehmed' && a.ruler === 1, `a roster ruler leads, with its old level (${a.rulerId}, ${a.ruler})`);
+  check(b.rulerId === undefined, 'a ruler of another state does not lead');
+  const king = Object.values(g.units).find((u) => u.owner === a.id && u.type === 'king');
+  check(king?.name === 'Fatih Sultan Mehmed', `the king carries the roster name (${king?.name})`);
+  const royal = royalUnitOf(a)!;
+  check(!!royal && royal.startsWith('royal_'), `the ruler has an 11th soldier (${royal})`);
+  a.resources = { food: 50, wood: 50, stone: 50, gold: 50 };
+  const can = trainableUnits(g, a, withBarracks(g, citiesOf(g, a.id)[0]));
+  check(can.includes(royal), 'the 11th soldier trains from a level-2 barracks');
+  check(armyOf('ottoman').every((u) => u === royal || !can.includes(u)), `the old civ army is closed (${can.join(',')})`);
+  const stats = unitStats(g, { type: royal, owner: a.id });
+  const power = stats.hp + 3 * stats.attack + 3 * stats.defense + 3 * stats.move + 3 * ((stats.range ?? 1) - 1);
+  check(power >= 32 && power <= 34, `the 11th soldier sits in the power band (${power})`);
 }
 
 console.log(failed ? `${failed} FAILED` : 'all rules ok');
