@@ -285,6 +285,17 @@ jobs:
           npx -y tsx scripts/check-pack.ts build/godot/tengri.aab
           echo "built=true" >> "$GITHUB_OUTPUT"
 
+      # Keep a short-lived APK available for device review on feature branches too.
+      - name: Upload Android APK for review
+        if: success()
+        continue-on-error: true
+        uses: actions/upload-artifact@v6
+        with:
+          name: tengri-home-review-apk
+          path: build/godot/tengri.apk
+          retention-days: 1
+          if-no-files-found: error
+
       # Files go from job to job through the Actions cache, not through artifacts: the artifact storage
       # quota filled up and stopped every release. The cache has its own 10 GB and drops old files itself.
       - name: Hand over Windows
