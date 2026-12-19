@@ -1390,7 +1390,19 @@
     "Bu alış başqa hesaba yazılıb": "Эта покупка записана на другой аккаунт",
     "Qut almaq üçün əvvəlcə hesab aç. Hesabın varsa, «Daxil ol»-a keç.": "Чтобы купить Кут, сначала создайте аккаунт. Если он есть, нажмите «Войти».",
     "itch.io-da ödə, sonra oyuna qayıt — Qut özü əlavə olunacaq": "Оплатите на itch.io и вернитесь в игру — Кут зачислится сам",
-    "Ödəniş alınmadı": "Оплата не прошла"
+    "Ödəniş alınmadı": "Оплата не прошла",
+    "Sorğu açarı səhvdir": "Неверный ключ запроса",
+    "Video mükafatı reklam şəbəkəsindən gəlir": "Награда за видео приходит от рекламной сети",
+    "Başlanğıc sandığı artıq açılıb": "Стартовый сундук уже открыт",
+    "Hökmdar tapılmadı": "Правитель не найден",
+    "Bu hökmdar hələ satışda deyil": "Этот правитель пока не продаётся",
+    "Kolleksiya tapılmadı": "Коллекция не найдена",
+    "Bu kolleksiyada alınacaq hökmdar yoxdur": "В этой коллекции нечего покупать",
+    "Qiymət dəyişib, yenidən bax": "Цена изменилась, посмотри ещё раз",
+    "Zəncir qırılmayıb": "Серия не прервана",
+    "Bərpa müddəti bitib": "Время на восстановление истекло",
+    "Zəncir qırılıb: bərpa et və ya yenidən başla": "Серия прервана: восстанови её или начни заново",
+    "Bu artıq qeydə alınıb": "Это уже учтено"
   },
   "data": {
     "civs": {

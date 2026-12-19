@@ -2027,8 +2027,8 @@ app.post('/api/wallet/video', auth, (req, res) => {
 app.get('/api/ads/ssv', async (req, res) => {
   const raw = req.originalUrl.split('?')[1] ?? '';
   let ok = false;
-  try { ok = await verifyAdMob(raw); } catch (e) { console.error('ssv: verify failed', e); return bad(res, 'verify', 503); }
-  if (!ok) return bad(res, 'bad signature', 403);
+  try { ok = await verifyAdMob(raw); } catch (e) { console.error('ssv: verify failed', e); return void res.status(503).json({ ok: false }); }
+  if (!ok) return void res.status(403).json({ ok: false });
   const q = new URLSearchParams(raw);
   const tx = q.get('transaction_id') ?? '';
   const u = users.get(q.get('custom_data') ?? q.get('user_id') ?? '');

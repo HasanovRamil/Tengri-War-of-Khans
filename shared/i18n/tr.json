@@ -1390,7 +1390,19 @@
     "Bu alış başqa hesaba yazılıb": "Bu satın alma başka bir hesaba ait",
     "Qut almaq üçün əvvəlcə hesab aç. Hesabın varsa, «Daxil ol»-a keç.": "Kut almak için önce hesap aç. Hesabın varsa «Giriş yap»a geç.",
     "itch.io-da ödə, sonra oyuna qayıt — Qut özü əlavə olunacaq": "itch.io'da öde, sonra oyuna dön — Kut kendiliğinden eklenecek",
-    "Ödəniş alınmadı": "Ödeme alınamadı"
+    "Ödəniş alınmadı": "Ödeme alınamadı",
+    "Sorğu açarı səhvdir": "Geçersiz istek anahtarı",
+    "Video mükafatı reklam şəbəkəsindən gəlir": "Video ödülü reklam ağından gelir",
+    "Başlanğıc sandığı artıq açılıb": "Başlangıç sandığı zaten açıldı",
+    "Hökmdar tapılmadı": "Hükümdar bulunamadı",
+    "Bu hökmdar hələ satışda deyil": "Bu hükümdar henüz satışta değil",
+    "Kolleksiya tapılmadı": "Koleksiyon bulunamadı",
+    "Bu kolleksiyada alınacaq hökmdar yoxdur": "Bu koleksiyonda alınacak hükümdar yok",
+    "Qiymət dəyişib, yenidən bax": "Fiyat değişti, tekrar bak",
+    "Zəncir qırılmayıb": "Seri bozulmadı",
+    "Bərpa müddəti bitib": "Geri getirme süresi doldu",
+    "Zəncir qırılıb: bərpa et və ya yenidən başla": "Seri bozuldu: geri getir ya da yeniden başla",
+    "Bu artıq qeydə alınıb": "Bu zaten kaydedildi"
   },
   "data": {
     "civs": {
