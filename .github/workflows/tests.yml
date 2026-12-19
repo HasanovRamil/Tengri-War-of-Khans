@@ -42,6 +42,10 @@ jobs:
         if: ${{ !cancelled() }}
         run: npx tsx scripts/sync-shared.ts --check
 
+      - name: Ruler roster matches the catalogue extract
+        if: ${{ !cancelled() }}
+        run: python3 scripts/build-roster.py --check
+
       - name: No secrets leak into the client
         run: npx tsx scripts/check-secrets.ts
 
