@@ -177,20 +177,34 @@ func _caps(text: String, size := 20.0, color := Yurt.CREAM, clip := true) -> Lab
 func _hero() -> PanelContainer:
 	var hero := _section()
 	hero.name = "PlayerCard"
-	var hr := HBoxContainer.new()
-	hr.add_theme_constant_override("separation", int(20 * _k))
+	var hr: BoxContainer = HBoxContainer.new() if _wide else VBoxContainer.new()
+	hr.add_theme_constant_override("separation", int((20 if _wide else 8) * _k))
+	if not _wide:
+		hr.alignment = BoxContainer.ALIGNMENT_CENTER
 	hero.add_child(hr)
 	var w: Dictionary = Store.wallet
-	var d := (150.0 if _wide else 130.0) * _k
+	var d := (150.0 if _wide else 170.0) * _k
 	var face_box := Control.new()
 	face_box.custom_minimum_size = Vector2(d, d + 12.0 * _k)
+	face_box.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	hr.add_child(face_box)
-	var face := UiKit.round_face(face_texture(), d)
-	face.size = Vector2(d, d)
+	# the face in the carved square frame, the online dot at its corner
+	var frame := NinePatchRect.new()
+	frame.texture = UiKit.art("lp_tile")
+	for side in ["left", "right", "top", "bottom"]:
+		frame.set("patch_margin_" + side, 17)
+	frame.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var fk := maxf(0.5, _k * 1.4)
+	frame.size = Vector2(d, d) / fk
+	frame.scale = Vector2(fk, fk)
+	face_box.add_child(frame)
+	var face := UiKit.round_face(face_texture(), d * 0.84)
+	face.position = Vector2(d, d) * 0.08
+	face.size = Vector2(d, d) * 0.84
 	face_box.add_child(face)
 	var dot := Control.new()
 	dot.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	dot.position = Vector2(d * 0.8, d * 0.06)
+	dot.position = Vector2(d * 0.82, d * 0.04)
 	dot.size = Vector2(20, 20) * _k
 	dot.draw.connect(func():
 		var c := dot.size / 2.0
@@ -199,22 +213,16 @@ func _hero() -> PanelContainer:
 	face_box.add_child(dot)
 	if w.has("level"):
 		var lv := PanelContainer.new()
-		var ls := UiKit.box(Color("1d1610"), int(16 * _k), UiKit.GOLD)
-		ls.set_border_width_all(2)
-		ls.content_margin_top = 2
-		ls.content_margin_bottom = 2
-		ls.content_margin_left = 12 * _k
-		ls.content_margin_right = 12 * _k
-		lv.add_theme_stylebox_override("panel", ls)
+		lv.add_theme_stylebox_override("panel", Yurt.plate_box(12.0 * _k))
 		lv.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		var lt := UiKit.label(I18n.t("Səviyyə {n}", {"n": int(w.level)}), roundi(15 * _k), Yurt.CREAM, true)
+		var lt := UiKit.label(I18n.t("Səviyyə {n}", {"n": int(w.level)}), roundi(16 * _k), Yurt.CREAM, true)
 		lt.autowrap_mode = TextServer.AUTOWRAP_OFF
 		lv.add_child(lt)
 		lv.name = "Level"
 		face_box.add_child(lv)
 		var lw := lv.get_combined_minimum_size()
 		lv.size = lw
-		lv.position = Vector2(d / 2.0 - lw.x / 2.0, d - 14.0 * _k)
+		lv.position = Vector2(d / 2.0 - lw.x / 2.0, d - lw.y * 0.55)
 	var id := VBoxContainer.new()
 	id.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	id.alignment = BoxContainer.ALIGNMENT_CENTER
@@ -223,19 +231,26 @@ func _hero() -> PanelContainer:
 	var nm := _caps(str(me.get("name", Net.user_name)), 32.0, Yurt.CREAM)
 	nm.name = "Name"
 	id.add_child(nm)
+	var xp_line: Label = null
 	if w.has("xpNeed"):
 		var xin := int(w.get("xpIn", 0))
 		var need := maxi(1, int(w.get("xpNeed", 1)))
 		id.add_child(_bar(float(xin) / float(need), 14.0))
-		id.add_child(UiKit.label("%s / %s XP (%d%%)" % [Yurt._thousands(xin), Yurt._thousands(need), floori(100.0 * xin / need)], roundi(16 * _k), Yurt.SOFT))
+		xp_line = UiKit.label("%s / %s XP (%d%%)" % [Yurt._thousands(xin), Yurt._thousands(need), floori(100.0 * xin / need)], roundi(16 * _k), Yurt.SOFT)
+		id.add_child(xp_line)
+	var em: Label = null
 	if me.get("email", "") != "":
-		var em := UiKit.label(str(me.email), roundi(15 * _k), Color(Yurt.SOFT, 0.8))
+		em = UiKit.label(str(me.email), roundi(15 * _k), Color(Yurt.SOFT, 0.8))
 		em.clip_text = true
 		em.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 		em.autowrap_mode = TextServer.AUTOWRAP_OFF
 		id.add_child(em)
 	if bool(me.get("premium", Store.premium)):
 		id.add_child(UiKit.label("♛  " + I18n.t("Premium"), roundi(17 * _k), Yurt.LABEL_GOLD, true))
+	if not _wide:
+		for c in id.get_children():
+			if c is Label:
+				c.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	return hero
 
 
@@ -252,7 +267,7 @@ func _stats() -> PanelContainer:
 	var won := int(stats.get("won", 0))
 	var rate := ("%.1f%%" % (float(won) * 100.0 / float(played))) if played > 0 else "—"
 	var grid := GridContainer.new()
-	grid.columns = 3
+	grid.columns = 3 if _wide else 2
 	grid.add_theme_constant_override("h_separation", int(10 * _k))
 	grid.add_theme_constant_override("v_separation", int(10 * _k))
 	v.add_child(grid)
@@ -353,8 +368,10 @@ func _actions() -> PanelContainer:
 	settings.name = "AccountSettings"
 	var out := Yurt.plate_button(I18n.upper(I18n.t("Çıxış")), func(): Net.logout(); App.go("home"), UiKit.art("m_exit"), true, 56.0 * _k)
 	out.name = "Logout"
-	out.add_theme_stylebox_override("normal", _red(Yurt.plate_box(16)))
-	out.add_theme_stylebox_override("hover", _red(Yurt.plate_box(16), 1.15))
+	out.add_theme_stylebox_override("normal", Yurt.wood_box(16, true))
+	var red_hover := Yurt.wood_box(16, true)
+	red_hover.modulate_color = Color(1.12, 1.08, 1.04)
+	out.add_theme_stylebox_override("hover", red_hover)
 	for b in [friends, ach, settings, out]:
 		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		b.add_theme_constant_override("icon_max_width", roundi(30 * _k))
@@ -386,12 +403,6 @@ func _actions() -> PanelContainer:
 	if deleting:
 		_build_delete_form(v)
 	return p
-
-
-## The plate in the mock-up's red (log out)
-func _red(sb: StyleBoxTexture, light := 1.0) -> StyleBoxTexture:
-	sb.modulate_color = Color(1.55, 0.62, 0.5) * light
-	return sb
 
 
 ## Achievements: how many are open, the three latest medals, the way to the page
