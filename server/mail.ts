@@ -74,9 +74,10 @@ export function claimMail(u: MailBox, id: string, credit: (qut: number, id: stri
   const m = find(u, id);
   if (!m) return { error: 'Məktub tapılmadı' };
   if (!waiting(m)) return { error: 'Bu məktubda götürüləcək mükafat yoxdur' };
+  // pay first: if paying fails (throws), the letter keeps its reward
+  credit(m.qut!, m.id);
   m.claimed = true;
   m.read = true;
-  credit(m.qut!, m.id);
   return { qut: m.qut! };
 }
 
@@ -85,9 +86,9 @@ export function claimAllMail(u: MailBox, credit: (qut: number, id: string) => vo
   let n = 0;
   for (const m of u.mail ?? []) {
     if (!waiting(m)) continue;
+    credit(m.qut!, m.id);
     m.claimed = true;
     m.read = true;
-    credit(m.qut!, m.id);
     qut += m.qut!;
     n++;
   }

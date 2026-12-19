@@ -338,8 +338,8 @@ func _collection() -> PanelContainer:
 	gap.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	row.add_child(gap)
 	var go := Yurt.gold_button(I18n.upper(I18n.t("Kolleksiyaya bax")), func():
-		RulerStore.return_to_scene = "profile"
-		App.go("rulers"), true, 50.0 * _k)
+		CollectionScreen.return_to_scene = "profile"
+		App.go("collection"), true, 50.0 * _k)
 	go.name = "OpenStore"
 	go.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	row.add_child(go)
@@ -372,7 +372,9 @@ func _actions() -> PanelContainer:
 	var red_hover := Yurt.wood_box(16, true)
 	red_hover.modulate_color = Color(1.12, 1.08, 1.04)
 	out.add_theme_stylebox_override("hover", red_hover)
-	for b in [friends, ach, settings, out]:
+	var hist := Yurt.plate_button(I18n.upper(I18n.t("Qut tarixçəsi")), func(): LedgerScreen.return_to_scene = "profile"; App.go("ledger"), UiKit.art("st_coin"), true, 56.0 * _k)
+	hist.name = "QutHistory"
+	for b in [friends, ach, hist, settings, out]:
 		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		b.add_theme_constant_override("icon_max_width", roundi(30 * _k))
 		b.add_theme_font_size_override("font_size", roundi(17 * _k))

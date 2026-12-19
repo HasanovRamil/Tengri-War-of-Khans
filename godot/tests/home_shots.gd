@@ -48,7 +48,7 @@ func _run() -> void:
 	App.set_lang("az")
 	# the taps go where they should
 	get_window().size = Vector2i(720, 1280)
-	for t in [["NewGame", "setup"], ["Academy", "academy"], ["Store", "store"], ["QutPill", "store"], ["Collection", "rulers"], ["Leaderboard", "store"], ["DailyChain", "store"], ["Achievements", "achievements"], ["Mail", "account"], ["Guide", "academy"], ["Continue", "game"]]:
+	for t in [["NewGame", "setup"], ["Academy", "academy"], ["Store", "store"], ["QutPill", "store"], ["Collection", "collection"], ["Leaderboard", "leaderboard"], ["DailyChain", "streak"], ["Achievements", "achievements"], ["Mail", "account"], ["Guide", "academy"], ["Continue", "game"]]:
 		App.go("home")
 		await _frames(8)
 		var b := get_tree().current_scene.find_child(t[0], true, false) as BaseButton

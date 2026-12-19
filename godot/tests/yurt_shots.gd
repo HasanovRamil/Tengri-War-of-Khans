@@ -63,7 +63,40 @@ func _screens() -> Array:
 		["friends_list", true, func(): Friends.invite_game = "", func(s): s.error = ""; s.data = _friends(); s._build()],
 		["friends_requests", true, func(): Friends.invite_game = "", func(s): s.error = ""; s.data = _friends(); s.tab = "requests"; s._build()],
 		["lobby_room", false, func(): Lobby.code_hidden = false, func(s): s.g = _room(); s._build()],
+		["collection", true, func(): CollectionScreen.detail_id = ""; Store.owned = ["seljuk.alp-arslan", "europeanHuns.attila", "ottoman.osman-qazi", "gokturk.bilge-qaghan"], null],
+		["ruler_detail", true, func(): CollectionScreen.detail_id = "europeanHuns.attila", null],
+		["ruler_detail_locked", true, func(): CollectionScreen.detail_id = "ottoman.fatih-sultan-mehmed", null],
+		["crate_open", true, func(): StoreScreen.tab = "chests", func(s): s._show_drops("", [{"rulerId": "europeanHuns.attila", "civId": "europeanHuns", "rarity": "epic"}], "epic")],
+		["crate_reveal", true, func(): StoreScreen.tab = "chests", func(s): s._reveal("", [{"rulerId": "europeanHuns.attila", "civId": "europeanHuns", "rarity": "epic", "duplicate": true, "qut": 1500}], "epic")],
+		["streak", true, func(): Store.wallet = {"qut": 1250, "streak": {"count": 11, "claimedToday": false, "missed": 0, "restorable": false, "restoreCost": 0, "next": 12}}, null],
+		["streak_broken", true, func(): Store.wallet = {"qut": 1250, "streak": {"count": 11, "claimedToday": false, "missed": 1, "restorable": true, "restoreCost": 72, "next": 1}}, null],
+		["leaderboard", true, func(): pass, func(s): s.data = _board(); s._build()],
+		["ledger", true, func(): Store.wallet = {"qut": 1250}, func(s): s.loaded = true; s.error = ""; s.rows = _ledger(); s._build()],
 		["lobby_hidden", false, func(): Lobby.code_hidden = true, func(s): s.g = _room(); s._build()],
+	]
+
+
+func _board() -> Dictionary:
+	var names := ["Batur_Xan", "Alp_Tigin", "Kül_Təkin", "Altan_Xan", "Toxamış", "Elbəy", "Turan_Bəy", "Qara_Xan"]
+	var rows := []
+	for i in names.size():
+		rows.append({"rank": i + 1, "name": names[i], "pts": 382 - i * 22, "wins": 100 - i * 8, "games": 120 - i * 6})
+	rows.append({"rank": 142, "name": "Ramil", "pts": 48, "wins": 10, "games": 18, "me": true})
+	return {"week": 1, "rows": rows, "me": 142, "rewards": Store.data.qut.leaderboard.rewards, "participation": Store.data.qut.leaderboard.participation}
+
+
+func _ledger() -> Array:
+	var now := Time.get_unix_time_from_system() * 1000.0
+	var h := 3600000.0
+	return [
+		{"id": 9, "at": now - 0.5 * h, "kind": "video", "delta": 10},
+		{"id": 8, "at": now - 2.0 * h, "kind": "online", "delta": 10},
+		{"id": 7, "at": now - 4.0 * h, "kind": "wallet:daily", "delta": 60},
+		{"id": 6, "at": now - 26.0 * h, "kind": "wallet:crate", "delta": -500},
+		{"id": 5, "at": now - 28.0 * h, "kind": "wallet:weekly", "delta": -1000},
+		{"id": 4, "at": now - 52.0 * h, "kind": "play", "delta": 1200},
+		{"id": 3, "at": now - 56.0 * h, "kind": "wallet:restore", "delta": -74},
+		{"id": 2, "at": now - 80.0 * h, "kind": "mail", "delta": 100},
 	]
 
 
@@ -86,6 +119,7 @@ func _run() -> void:
 				Net.user_name = ""
 			s[2].call()
 			var scene: String = s[0].split("_")[0]
+			scene = {"ruler": "collection", "crate": "store"}.get(scene, scene)
 			if scene == "settings":
 				get_tree().change_scene_to_file("res://scenes/home.tscn")
 				await _frames(8)

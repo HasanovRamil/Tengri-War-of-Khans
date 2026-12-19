@@ -1991,6 +1991,13 @@ func _brand() -> Control:
 	var p: Dictionary = Rules.player(state, ME) if not state.is_empty() else {}
 	if p.is_empty():
 		return h
+	# a tap on the ruler opens its sheet (mock-up 27): the ten shared soldiers and its own 11th
+	h.mouse_filter = Control.MOUSE_FILTER_STOP
+	h.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	h.tooltip_text = I18n.t("Hökmdar məlumatı")
+	h.gui_input.connect(func(e: InputEvent):
+		if (e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT) or (e is InputEventScreenTouch and e.pressed):
+			_open_ruler_sheet())
 	var frame := PanelContainer.new()
 	frame.add_theme_stylebox_override("panel", Yurt.small_box("lp_tile", 17, 0.6, Vector4(3, 3, 3, 3)))
 	frame.size_flags_vertical = Control.SIZE_SHRINK_CENTER
@@ -2010,6 +2017,13 @@ func _brand() -> Control:
 	w.autowrap_mode = TextServer.AUTOWRAP_OFF
 	v.add_child(w)
 	return h
+
+
+func _open_ruler_sheet() -> void:
+	var p: Dictionary = Rules.player(state, ME)
+	var rid := String(p.get("rulerId", "")) if p.get("rulerId") is String else ""
+	var royal := String(Data.roster.get(rid, {}).get("unitType", "")) if rid != "" else ""
+	RulerSheet.open(_ui, String(p.civId), Rules.ruler_level(p), royal, rid)
 
 
 ## Wide screens: a count in the top bar ("3/3" villagers, soldiers or ships), its picture, its words
