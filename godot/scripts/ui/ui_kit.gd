@@ -314,7 +314,7 @@ static func round_icon_button(icon: Texture2D, cb: Callable, size := 64.0, tint 
 ## button at the bottom goes back to the game, without them it closes the window.
 static func open_settings(host: Control, on_text: Callable, actions: Array = []) -> void:
 	var cover := ColorRect.new()
-	cover.color = Color(0.01, 0.03, 0.07, 0.72)
+	cover.color = Color(0.04, 0.03, 0.02, 0.72)
 	cover.set_anchors_preset(Control.PRESET_FULL_RECT)
 	cover.gui_input.connect(func(e: InputEvent):
 		if (e is InputEventMouseButton or e is InputEventScreenTouch) and e.pressed:
@@ -359,11 +359,11 @@ static func open_settings(host: Control, on_text: Callable, actions: Array = [])
 	hr.add_theme_constant_override("separation", 12)
 	head.add_child(hr)
 	var emblem := PanelContainer.new()
-	emblem.add_theme_stylebox_override("panel", disc(Color("1e1812"), 52, GOLD, 8))
+	emblem.add_theme_stylebox_override("panel", StyleBoxEmpty.new())
 	emblem.custom_minimum_size = Vector2(52, 52)
 	emblem.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	var ge := TextureRect.new()
-	ge.texture = art("gear")
+	ge.texture = art("yt_gear_round")
 	ge.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	ge.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	emblem.add_child(ge)
@@ -512,12 +512,8 @@ static func open_settings(host: Control, on_text: Callable, actions: Array = [])
 ## the name in gold) and a body under it. Returns [head row, body]: a switch can go on the head.
 static func _card(into: Control, text: String, icon: Texture2D, glyph := "") -> Array:
 	var card := PanelContainer.new()
-	var cs := box(Color("201812"), 18, Color(GOLD, 0.3))
-	cs.content_margin_left = 16
-	cs.content_margin_right = 16
-	cs.content_margin_top = 10
-	cs.content_margin_bottom = 14
-	cs.shadow_size = 0
+	# the carved yurt box of the menus, its corners drawn small
+	var cs := Yurt.box_of("yt_panel_s", 43, 0.5, Vector4(16, 10, 16, 14))
 	card.add_theme_stylebox_override("panel", cs)
 	into.add_child(card)
 	var v := VBoxContainer.new()

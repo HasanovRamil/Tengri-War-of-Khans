@@ -67,7 +67,7 @@ func _build() -> void:
 		_search.caret_column = caret
 
 
-func _panel(color := Color("101014"), border := Color(0.831, 0.686, 0.216, 0.35), radius := 16) -> PanelContainer:
+func _panel(color := Color("1c150e"), border := Color(0.831, 0.686, 0.216, 0.35), radius := 16) -> PanelContainer:
 	var p := PanelContainer.new()
 	var sb := UiKit.box(color, radius, border)
 	p.add_theme_stylebox_override("panel", sb)
@@ -100,7 +100,7 @@ func _summary() -> void:
 		if open.has(a.id):
 			n += 1
 	var pct := roundi(n * 100.0 / maxf(1.0, all.size()))
-	var hero := _panel(Color("0e0d11"), Awards.GOLD, 18)
+	var hero := _panel(Color("17110b"), Awards.GOLD, 18)
 	hero.name = "AchievementSummary"
 	_body.add_child(hero)
 	var v := VBoxContainer.new()
@@ -163,7 +163,7 @@ func _bar(value: float, total: float, color: Color, height := 8) -> ProgressBar:
 	bar.show_percentage = false
 	bar.custom_minimum_size.y = height
 	bar.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	bar.add_theme_stylebox_override("background", UiKit.box(Color("1c1b22"), roundi(height / 2.0)))
+	bar.add_theme_stylebox_override("background", UiKit.box(Color("2a2016"), roundi(height / 2.0)))
 	var fill := UiKit.box(color, roundi(height / 2.0))
 	fill.content_margin_top = 0
 	fill.content_margin_bottom = 0
@@ -187,13 +187,13 @@ func _recent() -> void:
 	box.name = "RecentUnlocks"
 	box.add_theme_constant_override("separation", 8)
 	_body.add_child(box)
-	box.add_child(UiKit.title(I18n.t("Son açılanlar"), 22, UiKit.TEXT))
+	box.add_child(Yurt.section(I18n.t("Son açılanlar"), 20))
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override("separation", 10)
 	box.add_child(row)
 	for id in open.slice(0, 5 if _wide else 3):
 		var a := Achievements.by_id(id)
-		var p := _panel(Color("101014"), Color(Awards.rarity_color(a.rarity), 0.7), 14)
+		var p := _panel(Color("1c150e"), Color(Awards.rarity_color(a.rarity), 0.7), 14)
 		p.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		row.add_child(p)
 		var v := VBoxContainer.new()
@@ -279,7 +279,7 @@ func _sections() -> void:
 	box.name = "AchievementSections"
 	box.add_theme_constant_override("separation", 8)
 	_body.add_child(box)
-	box.add_child(UiKit.title(I18n.t("Bölmələr"), 22, UiKit.TEXT))
+	box.add_child(Yurt.section(I18n.t("Bölmələr"), 20))
 	var grid := GridContainer.new()
 	grid.columns = 3 if _wide else 2
 	grid.add_theme_constant_override("h_separation", 8)
@@ -304,7 +304,7 @@ func _section_tile(id: String, icon: String, text: String, have: int, total: int
 	b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	b.custom_minimum_size.y = 74
 	b.focus_mode = Control.FOCUS_NONE
-	var sb := UiKit.box(Color("17140c") if on else Color("101014"), 12, Awards.GOLD if on else Color(Awards.GOLD, 0.22))
+	var sb := UiKit.box(Color("17140c") if on else Color("1c150e"), 12, Awards.GOLD if on else Color(Awards.GOLD, 0.22))
 	if on:
 		sb.set_border_width_all(2)
 	for st in ["normal", "hover", "pressed", "focus"]:
@@ -460,7 +460,7 @@ func _fill_list() -> void:
 func card(a: Dictionary, open: bool) -> PanelContainer:
 	var color := Awards.rarity_color(String(a.rarity))
 	var secret: bool = a.get("hidden", false) and not open
-	var p := _panel(Color("121116") if open else Color("0c0c0f"), Color(color, 0.85 if open else 0.25), 14)
+	var p := _panel(Color("1e1710") if open else Color("150f0a"), Color(color, 0.85 if open else 0.25), 14)
 	p.name = "Ach_" + String(a.id)
 	p.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	var row := HBoxContainer.new()
