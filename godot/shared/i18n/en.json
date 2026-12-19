@@ -1252,7 +1252,8 @@
     "Gələn təkliflər": "Incoming offers",
     "Geri götür": "Withdraw",
     "Tələb": "Demand",
-    "Onlayn oyunlar": "Online games"
+    "Onlayn oyunlar": "Online games",
+    "Qonaq": "Guest"
   },
   "data": {
     "civs": {
@@ -2996,8 +2997,7 @@
       "mining": "Mountain",
       "navy": "Sea",
       "state": "State"
-    },
-    "Qonaq": "Guest"
+    }
   },
   "Dövlət: {name}": "State: {name}"
 }
