@@ -1,31 +1,43 @@
-// Qut: the store's currency, kept on the server with the account (never in the app).
+// Qut: the store's currency, kept on the server with the account (never in the app). The server runs every
+// action below inside one database transaction (server/economy.ts).
 // What it buys and what pays it, all from shared/store.json → qut:
 //   - Qut packs: Google Play consumables / itch.io sub-products  qut_<amount>
-//   - royal chests: random rulers. Rarity = ruler level (Sıradan 1, Nadir 2, Epik 3). Only a ruler the
-//     account does not hold can come out; when none of a rarity is left another rarity is given, and when
-//     none at all is left the Qut of that ruler comes back. The odds are shown in the app before paying.
-//     Paid chests are closed in chestBanCountries and for accounts younger than chestMinAge.
-//   - the weekly rotation: three states a week (Baku time, Monday 00:00), their 3rd ruler for Qut
-//   - free Qut: a 7-day login calendar (day 7 also a free small chest), rewarded videos, levels (XP from
-//     games the server credited: online games it played, offline games it replayed) and daily missions
+//   - chests: one ruler each (shop: Standart 500, Nadir 1 200, Epik 2 500). First the rarity by the chest's
+//     odds, then any ruler of it on sale. A ruler the account already has comes as duplicate Qut by rarity.
+//     The odds are shown before paying. Paid chests are closed in chestBanCountries and for minors.
+//   - rulers for Qut (shared/roster.json): Standart, Nadir and Epik by fame tier; a whole state's
+//     collection at once; the weekly sale of three Epic rulers
+//   - free: the starter chest, the 365-day login streak (missed days restorable for Qut within a few
+//     days), rewarded videos (confirmed by the ad network to the server), levels, daily missions,
+//     online games that qualify, and the weekly leaderboard
 // Every function here is pure: the server gives the time and the dice.
-import { CIV_LIST } from './civs';
 import store from '../../shared/store.json';
-import { FREE_LEVEL1, SALE_HOLD, grant, ownsLevel, type Entitlements } from './store';
+import type { Entitlements } from './store';
+import { COLLECTIONS, RARITIES, ROSTER, RULER_BY_ID, SHOP_CONFIG, collectionOf, giveRuler, onSale, ownsRuler, priceOf, type Rarity, type RosterRuler } from './roster';
 
 export interface QutPack { id: string; qut: number; bonus: number; usd: number; best?: boolean }
 export interface Chest { id: string; cost: number; rulers: number; odds: number[]; popular?: boolean; epicAtLeast?: number }
 export interface Mission { id: string; stat: string; target: number; qut: number; text: string }
 
 const Q = (store as unknown as { qut: {
-  packs: QutPack[]; chests: Chest[]; chestBanCountries: string[]; chestMinAge: number;
-  rotation: { count: number; level: number; price: number }; daily: number[]; dailyChest: string; dailyChestQut: number;
+  packs: QutPack[]; chests: Chest[]; chestBanCountries: string[]; chestMinAge: number; starterChest: string;
+  rotation: { count: number; rarity: Rarity; discount: number };
+  streak: {
+    days: { qut?: number; chest?: string }[];
+    after: { from: number; to: number; qut: number }[];
+    monthly: { every: number; chests: string[] };
+    milestones: Record<string, { qut?: number; chest?: string }>;
+    xp: number;
+    restore: { windowDays: number; base: number; perDay: number; cap: number };
+  };
   video: { qut: number; perDay: number }; level: { xpPerLevel: number; qut: number };
+  online: { win: number; loss: number; perDay: number; perOpponentPerDay: number; minRounds: number; minMinutes: number; minOwnRoundsShare: number };
+  leaderboard: { win: number; loss: number; rewards: { from: number; to: number; qut: number }[]; participation: { minGames: number; qut: number }; show: number };
   xp: { played: number; won: number; perRound: number; maxRounds: number; perKill: number; maxKills: number };
   missions: Mission[]; missionsPerDay: number; dayOffsetHours: number;
 } }).qut;
 export const QUT = Q;
-export const RARITY = ['Sıradan', 'Nadir', 'Epik'];
+export const RARITY = ['Standart', 'Nadir', 'Epik'];
 
 export interface Wallet {
   qut: number;
@@ -33,10 +45,18 @@ export interface Wallet {
   xp: number;
   /** the highest level whose reward was taken (level 1 has none) */
   levelPaid: number;
-  daily?: { count: number; last: string };
+  /** the login streak: its length and the Baku day number of the last claim */
+  streak?: { count: number; last: number };
+  /** when the starter chest was opened */
+  starter?: number;
+  /** today's online games that paid Qut, and how many of them against each opponent */
+  online?: { day: string; n: number; vs: Record<string, number> };
+  /** this week's leaderboard line, and last week's until it is paid */
+  lb?: { week: number; pts: number; games: number; wins: number };
+  lbPrev?: { week: number; pts: number; games: number; wins: number };
   video?: { day: string; n: number };
   missions?: { day: string; progress: Record<string, number>; claimed: string[] };
-  /** rulers that came from Qut (chests, rotation, the free chest): kept when a store purchase is refunded */
+  /** rulers that came from Qut (chests, purchases for Qut, free chests): kept when a store purchase is refunded */
   rulers?: string[];
   /** the last moves, newest last (support and refunds) */
   log?: { at: number; what: string; qut: number; note?: string }[];
@@ -128,19 +148,7 @@ export function addGame(w: Wallet, sum: Record<string, number | string>, now: nu
   return xp;
 }
 
-// ---------- the weekly rotation ----------
-
-export function rotationOf(now: number): string[] {
-  const r = seeded(weekNumber(now) * 104729 + 3);
-  const pool = CIV_LIST.map((c) => c.id as string).filter((id) => !SALE_HOLD.includes(id));
-  for (let i = pool.length - 1; i > 0; i--) {
-    const j = Math.floor(r() * (i + 1));
-    [pool[i], pool[j]] = [pool[j], pool[i]];
-  }
-  return pool.slice(0, Q.rotation.count);
-}
-
-// ---------- chests ----------
+// ---------- chests (crates) ----------
 
 export interface ChestGate { country: string; minor: boolean }
 
@@ -151,103 +159,241 @@ export function chestBlocker(g: ChestGate): string {
   return '';
 }
 
-/** Rulers that may still come out of a chest at this level (1..3) */
-function candidates(e: Entitlements, level: number): string[] {
-  return CIV_LIST.map((c) => c.id as string).filter((id) =>
-    !SALE_HOLD.includes(id) && !(level === 1 && FREE_LEVEL1.includes(id)) && !ownsLevel(e, id, level));
-}
+/** One ruler out of a chest. `duplicate`: the account already had it, so it came as `qut` instead. */
+export interface Drop { rulerId: string; civId: string; level?: number; rarity: Rarity; duplicate?: boolean; qut?: number }
 
-export interface Drop { civId: string; level: number }
+const POOL: Partial<Record<Rarity, RosterRuler[]>> = {};
+const pool = (rar: Rarity) => (POOL[rar] ??= ROSTER.filter((r) => r.rarity === rar && onSale(r)));
 
-/** Roll a chest's rulers. `rand(n)` gives an integer 0..n-1. Rulers left out (none left) come back as Qut. */
-export function rollChest(e: Entitlements, chest: Chest, rand: (n: number) => number): { drops: Drop[]; refund: number } {
-  const held: Entitlements = { owned: [...(e.owned ?? [])], premium: e.premium };
+/** Roll a chest: first the rarity by the chest's odds, then any ruler of it on sale, each as likely. A ruler the
+ *  account already has is not added twice: it comes as its rarity's duplicate Qut (shop.duplicateQut). */
+export function rollChest(e: Entitlements, chest: Chest, rand: (n: number) => number): { drops: Drop[]; dupQut: number } {
+  const held: Entitlements = { owned: [...(e.owned ?? [])], premium: e.premium, freeLevel1: e.freeLevel1 };
   const drops: Drop[] = [];
-  let refund = 0;
-  const per = Math.floor(chest.cost / chest.rulers);
+  let dupQut = 0;
   for (let i = 0; i < chest.rulers; i++) {
-    // the guaranteed Epik: the last ruler is Epik when none came before
-    const mustEpic = chest.epicAtLeast && i >= chest.rulers - chest.epicAtLeast && drops.filter((d) => d.level === 3).length < chest.epicAtLeast;
-    let rarity = 0;
-    if (mustEpic) rarity = 2;
-    else {
-      let roll = rand(100);
-      while (rarity < 2 && roll >= chest.odds[rarity]) { roll -= chest.odds[rarity]; rarity++; }
+    const total = chest.odds.reduce((a, b) => a + b, 0);
+    let roll = rand(total);
+    let k = 0;
+    while (k < 2 && roll >= chest.odds[k]) { roll -= chest.odds[k]; k++; }
+    // an empty pool (every ruler of a rarity on hold): the nearest rarity
+    let rar: Rarity | undefined;
+    for (const alt of [k, k + 1, k - 1, k + 2, k - 2]) if (alt >= 0 && alt <= 2 && pool(RARITIES[alt]).length) { rar = RARITIES[alt]; break; }
+    if (!rar) continue;
+    const list = pool(rar);
+    const r = list[rand(list.length)];
+    const level = r.legacy ? Number(r.legacy.split(':')[1]) : undefined;
+    if (ownsRuler(held, r)) {
+      const q = SHOP_CONFIG.duplicateQut[rar];
+      dupQut += q;
+      drops.push({ rulerId: r.id, civId: r.civId, level, rarity: rar, duplicate: true, qut: q });
+    } else {
+      giveRuler(held, r);
+      drops.push({ rulerId: r.id, civId: r.civId, level, rarity: rar });
     }
-    // this rarity first, then the nearest ones (lower first)
-    const order = [rarity, rarity - 1, rarity + 1, rarity - 2, rarity + 2].filter((r) => r >= 0 && r <= 2);
-    let got: Drop | undefined;
-    for (const r of order) {
-      const c = candidates(held, r + 1);
-      if (c.length) { got = { civId: c[rand(c.length)], level: r + 1 }; break; }
-    }
-    if (!got) { refund += per; continue; }
-    drops.push(got);
-    grant(held, [got.level], got.civId);
   }
-  return { drops, refund };
+  return { drops, dupQut };
 }
 
 // ---------- actions (each returns an error text, or what happened) ----------
 
 export type Result<T> = { error: string } | T;
 
-function giveRulers(e: Entitlements, w: Wallet, drops: Drop[]) {
+function giveDrops(e: Entitlements, w: Wallet, drops: Drop[]) {
   for (const d of drops) {
-    grant(e, [d.level], d.civId);
-    const k = `${d.civId}:${d.level}`;
+    if (d.duplicate) continue;
+    const r = RULER_BY_ID.get(d.rulerId)!;
+    giveRuler(e, r);
+    // rulers that came from Qut stay when a store purchase of the same old id is refunded
+    const k = r.legacy ?? r.id;
     if (!(w.rulers ??= []).includes(k)) w.rulers.push(k);
   }
 }
 
-export function openChest(w: Wallet, e: Entitlements, chestId: string, gate: ChestGate, rand: (n: number) => number, now: number): Result<{ drops: Drop[]; refund: number }> {
-  const chest = Q.chests.find((c) => c.id === chestId);
+const chestOf = (id: string) => Q.chests.find((c) => c.id === id);
+
+export function openChest(w: Wallet, e: Entitlements, chestId: string, gate: ChestGate, rand: (n: number) => number, now: number): Result<{ drops: Drop[]; dupQut: number }> {
+  const chest = chestOf(chestId);
   if (!chest) return { error: 'Sandıq tapılmadı' };
   const why = chestBlocker(gate);
   if (why) return { error: why };
   if (w.qut < chest.cost) return { error: 'Qut çatmır' };
   const r = rollChest(e, chest, rand);
-  w.qut -= chest.cost - r.refund;
-  giveRulers(e, w, r.drops);
-  log(w, now, `chest:${chest.id}`, -(chest.cost - r.refund), r.drops.map((d) => `${d.civId}:${d.level}`).join(','));
+  w.qut -= chest.cost;
+  log(w, now, `chest:${chest.id}`, -chest.cost, r.drops.map((d) => d.rulerId).join(','));
+  giveDrops(e, w, r.drops);
+  if (r.dupQut) { w.qut += r.dupQut; log(w, now, 'duplicate', r.dupQut, r.drops.filter((d) => d.duplicate).map((d) => d.rulerId).join(',')); }
   return r;
 }
 
-export function buyRotation(w: Wallet, e: Entitlements, civId: string, now: number): Result<{ civId: string; level: number }> {
-  const level = Q.rotation.level;
-  if (!rotationOf(now).includes(civId)) return { error: 'Bu hökmdar bu həftə satışda deyil' };
-  if (ownsLevel(e, civId, level)) return { error: 'Bu artıq səndədir' };
-  if (w.qut < Q.rotation.price) return { error: 'Qut çatmır' };
-  w.qut -= Q.rotation.price;
-  giveRulers(e, w, [{ civId, level }]);
-  log(w, now, 'rotation', -Q.rotation.price, `${civId}:${level}`);
-  return { civId, level };
-}
-
-/** The login calendar: one day a Baku day, 1 → 7 and round again. Day 7 adds a free small chest
- *  (where chests are closed, its Qut instead). */
-export function claimDaily(w: Wallet, e: Entitlements, gate: ChestGate, rand: (n: number) => number, now: number): Result<{ day: number; qut: number; drops: Drop[] }> {
-  const today = dayKey(now);
-  if (w.daily?.last === today) return { error: 'Bu günün mükafatı artıq alınıb' };
-  const idx = (w.daily?.count ?? 0) % 7;
-  let qut = Q.daily[idx];
-  let drops: Drop[] = [];
-  if (idx === 6) {
-    const chest = Q.chests.find((c) => c.id === Q.dailyChest);
-    if (chest && !chestBlocker(gate)) {
-      const r = rollChest(e, chest, rand);
-      drops = r.drops;
-      qut += r.refund;
-      giveRulers(e, w, drops);
-    } else qut += Q.dailyChestQut;
+/** A free chest (login streak, starter): where chests are closed, its price in Qut instead */
+function freeChest(w: Wallet, e: Entitlements, chestId: string, gate: ChestGate, rand: (n: number) => number, now: number, why: string): { drops: Drop[]; qut: number } {
+  const chest = chestOf(chestId);
+  if (!chest) return { drops: [], qut: 0 };
+  if (chestBlocker(gate)) {
+    w.qut += chest.cost;
+    log(w, now, `${why}:chest-qut`, chest.cost, chest.id);
+    return { drops: [], qut: chest.cost };
   }
-  w.daily = { count: (w.daily?.count ?? 0) + 1, last: today };
-  w.qut += qut;
-  log(w, now, `daily:${idx + 1}`, qut, drops.map((d) => `${d.civId}:${d.level}`).join(',') || undefined);
-  return { day: idx + 1, qut, drops };
+  const r = rollChest(e, chest, rand);
+  log(w, now, `${why}:chest`, 0, `${chest.id}:${r.drops.map((d) => d.rulerId).join(',')}`);
+  giveDrops(e, w, r.drops);
+  if (r.dupQut) { w.qut += r.dupQut; log(w, now, 'duplicate', r.dupQut, r.drops.filter((d) => d.duplicate).map((d) => d.rulerId).join(',')); }
+  return { drops: r.drops, qut: r.dupQut };
 }
 
-export function claimVideo(w: Wallet, now: number): Result<{ qut: number; left: number }> {
+/** The starter chest: once per account, the first ruler of a new player */
+export function claimStarter(w: Wallet, e: Entitlements, gate: ChestGate, rand: (n: number) => number, now: number): Result<{ drops: Drop[]; qut: number }> {
+  if (w.starter) return { error: 'Başlanğıc sandığı artıq açılıb' };
+  w.starter = now;
+  return freeChest(w, e, Q.starterChest, gate, rand, now, 'starter');
+}
+
+// ---------- rulers for Qut ----------
+
+export function buyRuler(w: Wallet, e: Entitlements, rulerId: string, now: number): Result<{ rulerId: string; price: number }> {
+  const r = RULER_BY_ID.get(rulerId);
+  if (!r) return { error: 'Hökmdar tapılmadı' };
+  if (ownsRuler(e, r)) return { error: 'Bu artıq səndədir' };
+  if (!onSale(r)) return { error: 'Bu hökmdar hələ satışda deyil' };
+  const price = rulerPrice(r, now);
+  if (w.qut < price) return { error: 'Qut çatmır' };
+  w.qut -= price;
+  log(w, now, 'ruler', -price, r.id);
+  giveDrops(e, w, [{ rulerId: r.id, civId: r.civId, rarity: r.rarity }]);
+  return { rulerId: r.id, price };
+}
+
+/** A ruler's price now: the weekly sale takes its discount off */
+export function rulerPrice(r: RosterRuler, now: number): number {
+  const base = priceOf(r);
+  return rotationOf(now).includes(r.id) ? Math.round(base * (1 - (Q.rotation.discount ?? 0))) : base;
+}
+
+/** A collection (one state's rulers): what is missing and what it costs to complete */
+export function collectionState(e: Entitlements, civId: string, now: number) {
+  const all = collectionOf(civId);
+  const missing = all.filter((r) => !ownsRuler(e, r));
+  const buyable = missing.filter(onSale);
+  return {
+    civId,
+    total: all.length,
+    owned: all.length - missing.length,
+    missing: missing.map((r) => r.id),
+    buyable: buyable.map((r) => r.id),
+    cost: buyable.reduce((a, r) => a + rulerPrice(r, now), 0),
+  };
+}
+
+/** Complete a collection: pay for every missing ruler on sale, at once. `expect` = the cost the player saw
+ *  (a price that changed in between refuses instead of charging something else). */
+export function completeCollection(w: Wallet, e: Entitlements, civId: string, expect: number, now: number): Result<{ rulers: string[]; cost: number }> {
+  if (!COLLECTIONS.includes(civId)) return { error: 'Kolleksiya tapılmadı' };
+  const st = collectionState(e, civId, now);
+  if (!st.buyable.length) return { error: 'Bu kolleksiyada alınacaq hökmdar yoxdur' };
+  if (st.cost !== expect) return { error: 'Qiymət dəyişib, yenidən bax' };
+  if (w.qut < st.cost) return { error: 'Qut çatmır' };
+  w.qut -= st.cost;
+  log(w, now, `collection:${civId}`, -st.cost, st.buyable.join(','));
+  giveDrops(e, w, st.buyable.map((id) => { const r = RULER_BY_ID.get(id)!; return { rulerId: id, civId: r.civId, rarity: r.rarity }; }));
+  return { rulers: st.buyable, cost: st.cost };
+}
+
+// ---------- the weekly sale (Epic rulers) ----------
+
+export function rotationOf(now: number): string[] {
+  const r = seeded(weekNumber(now) * 104729 + 3);
+  const pool = ROSTER.filter((x) => x.rarity === Q.rotation.rarity && onSale(x)).map((x) => x.id);
+  for (let i = pool.length - 1; i > 0; i--) {
+    const j = Math.floor(r() * (i + 1));
+    [pool[i], pool[j]] = [pool[j], pool[i]];
+  }
+  return pool.slice(0, Q.rotation.count);
+}
+
+export function buyRotation(w: Wallet, e: Entitlements, rulerId: string, now: number) {
+  if (!rotationOf(now).includes(rulerId)) return { error: 'Bu hökmdar bu həftə satışda deyil' };
+  return buyRuler(w, e, rulerId, now);
+}
+
+// ---------- the login streak ----------
+
+type Gift = { qut?: number; chest?: string };
+/** What day `n` (1-based) of the streak gives */
+export function streakGift(n: number): Gift {
+  const S = Q.streak;
+  if (n <= S.days.length) return S.days[n - 1];
+  const m = S.milestones[String(n)];
+  if (m) return m;
+  if (n % S.monthly.every === 0) {
+    const k = n / S.monthly.every - 2; // day 60 → the first of the list
+    return { chest: S.monthly.chests[((k % S.monthly.chests.length) + S.monthly.chests.length) % S.monthly.chests.length] };
+  }
+  const a = S.after.find((x) => n >= x.from && n <= x.to);
+  return { qut: a?.qut ?? 0 };
+}
+
+/** The streak as it stands today: `missed` = days since the last claim that were not claimed;
+ *  restorable while missed ≤ windowDays, each missed day at `restoreCost`. */
+export function streakState(w: Wallet, now: number) {
+  const today = dayNumber(now);
+  const s = w.streak;
+  const R = Q.streak.restore;
+  if (!s) return { count: 0, claimedToday: false, missed: 0, restorable: false, restoreCost: 0, next: 1 };
+  const missed = Math.max(0, today - s.last - 1);
+  const claimedToday = s.last === today;
+  const restorable = missed > 0 && missed <= R.windowDays;
+  const cost = restoreCost(s.count) * missed;
+  const next = claimedToday ? s.count + 1 : missed === 0 ? s.count + 1 : 1;
+  return { count: s.count, claimedToday, missed, restorable, restoreCost: restorable ? cost : 0, next };
+}
+
+/** Restoring one missed day of a streak `count` days long: base + perDay × count, at most cap */
+export const restoreCost = (count: number) => Math.min(Q.streak.restore.cap, Q.streak.restore.base + Q.streak.restore.perDay * count);
+
+/** Pay to keep a streak whose days were missed (within the window): the missed days count as kept */
+export function restoreStreak(w: Wallet, expect: number, now: number): Result<{ count: number; cost: number }> {
+  const st = streakState(w, now);
+  if (!st.missed) return { error: 'Zəncir qırılmayıb' };
+  if (!st.restorable) return { error: 'Bərpa müddəti bitib' };
+  if (st.restoreCost !== expect) return { error: 'Qiymət dəyişib, yenidən bax' };
+  if (w.qut < st.restoreCost) return { error: 'Qut çatmır' };
+  w.qut -= st.restoreCost;
+  log(w, now, 'streak:restore', -st.restoreCost, `${st.missed}d@${st.count}`);
+  // the missed days are covered: the streak goes on as if yesterday was claimed
+  w.streak = { count: st.count + st.missed, last: dayNumber(now) - 1 };
+  return { count: w.streak.count, cost: st.restoreCost };
+}
+
+/** Today's streak gift. A broken streak that could still be restored needs `restart` (so nobody loses a
+ *  long streak by tapping too fast); past the window it simply starts again. */
+export function claimStreak(w: Wallet, e: Entitlements, gate: ChestGate, rand: (n: number) => number, now: number, restart = false): Result<{ day: number; qut: number; xp: number; drops: Drop[] }> {
+  const st = streakState(w, now);
+  if (st.claimedToday) return { error: 'Bu günün mükafatı artıq alınıb' };
+  if (st.restorable && !restart) return { error: 'Zəncir qırılıb: bərpa et və ya yenidən başla' };
+  const day = st.next;
+  w.streak = { count: day, last: dayNumber(now) };
+  const g = streakGift(day);
+  let qut = 0;
+  let drops: Drop[] = [];
+  if (g.qut) {
+    w.qut += g.qut;
+    qut += g.qut;
+    log(w, now, `streak:${day}`, g.qut);
+  }
+  if (g.chest) {
+    const r = freeChest(w, e, g.chest, gate, rand, now, `streak:${day}`);
+    drops = r.drops;
+    qut += r.qut;
+  }
+  w.xp += Q.streak.xp;
+  return { day, qut, xp: Q.streak.xp, drops };
+}
+
+// ---------- videos (rewarded ads) ----------
+
+/** A rewarded video the ad network confirmed to the server (server-side verification), once per transaction */
+export function creditVideo(w: Wallet, now: number): Result<{ qut: number; left: number }> {
   const day = dayKey(now);
   if (!w.video || w.video.day !== day) w.video = { day, n: 0 };
   if (w.video.n >= Q.video.perDay) return { error: 'Bu günün videoları bitdi' };
@@ -255,6 +401,98 @@ export function claimVideo(w: Wallet, now: number): Result<{ qut: number; left: 
   w.qut += Q.video.qut;
   log(w, now, 'video', Q.video.qut);
   return { qut: Q.video.qut, left: Q.video.perDay - w.video.n };
+}
+/** @deprecated the app's own word is not enough: kept for tests and a dev server (ADS_TRUST_CLIENT) */
+export const claimVideo = creditVideo;
+
+// ---------- online games: Qut and the weekly leaderboard ----------
+
+/** What the server knows about one person's part in a finished online game */
+export interface OnlineResult {
+  gameId: string;
+  humans: number;
+  won: boolean;
+  surrendered: boolean;
+  rounds: number;
+  /** rounds this person sent orders for themselves (not the computer in their place) */
+  ownRounds: number;
+  minutes: number;
+  /** the other people's account ids */
+  opponents: string[];
+}
+
+/** Why this game pays no Qut ('' = it pays) */
+export function onlineBlocker(w: Wallet, g: OnlineResult, now: number): string {
+  const O = Q.online;
+  if (g.humans < 2) return 'solo';
+  if (g.surrendered) return 'surrendered';
+  if (g.rounds < O.minRounds || g.minutes < O.minMinutes) return 'short';
+  if (g.ownRounds < g.rounds * O.minOwnRoundsShare) return 'absent';
+  const d = todayOnline(w, now);
+  if (d.n >= O.perDay) return 'daily';
+  if (g.opponents.length && g.opponents.every((o) => (d.vs[o] ?? 0) >= O.perOpponentPerDay)) return 'same-opponent';
+  return '';
+}
+
+function todayOnline(w: Wallet, now: number) {
+  const day = dayKey(now);
+  if (!w.online || w.online.day !== day) w.online = { day, n: 0, vs: {} };
+  return w.online;
+}
+function thisWeek(w: Wallet, now: number) {
+  const week = weekNumber(now);
+  if (!w.lb || w.lb.week !== week) {
+    if (w.lb && w.lb.week === week - 1) w.lbPrev = w.lb;
+    w.lb = { week, pts: 0, games: 0, wins: 0 };
+  }
+  return w.lb;
+}
+
+/** A finished online game: leaderboard points (not for a surrender) and Qut when it qualifies */
+export function creditOnline(w: Wallet, g: OnlineResult, now: number): { qut: number; points: number; blocker: string } {
+  const lb = thisWeek(w, now);
+  let points = 0;
+  if (!g.surrendered && g.humans >= 2) {
+    points = g.won ? Q.leaderboard.win : Q.leaderboard.loss;
+    lb.pts += points;
+    lb.games++;
+    if (g.won) lb.wins++;
+  }
+  const blocker = onlineBlocker(w, g, now);
+  if (blocker) return { qut: 0, points, blocker };
+  const d = todayOnline(w, now);
+  d.n++;
+  for (const o of g.opponents) d.vs[o] = (d.vs[o] ?? 0) + 1;
+  const qut = g.won ? Q.online.win : Q.online.loss;
+  w.qut += qut;
+  log(w, now, g.won ? 'online:win' : 'online:loss', qut, g.gameId);
+  return { qut, points, blocker: '' };
+}
+
+/** A week's standings from every account's wallet: best points first, then more wins, then fewer games */
+export function standings(wallets: { id: string; name: string; w?: Wallet }[], week: number) {
+  const rows = wallets
+    .map(({ id, name, w }) => ({ id, name, lb: w?.lb?.week === week ? w.lb : w?.lbPrev?.week === week ? w.lbPrev : undefined }))
+    .filter((x) => x.lb && x.lb.games > 0)
+    .map((x) => ({ id: x.id, name: x.name, pts: x.lb!.pts, games: x.lb!.games, wins: x.lb!.wins }));
+  rows.sort((a, b) => b.pts - a.pts || b.wins - a.wins || a.games - b.games || a.id.localeCompare(b.id));
+  return rows.map((r, i) => ({ ...r, rank: i + 1 }));
+}
+
+/** The Qut a place in the weekly standings pays (with the participation reward when no place pays) */
+export function leaderboardPrize(rank: number, games: number): number {
+  const L = Q.leaderboard;
+  const r = L.rewards.find((x) => rank >= x.from && rank <= x.to);
+  if (r) return r.qut;
+  return games >= L.participation.minGames ? L.participation.qut : 0;
+}
+
+export function payLeaderboard(w: Wallet, week: number, rank: number, games: number, now: number): Result<{ qut: number }> {
+  const qut = leaderboardPrize(rank, games);
+  if (!qut) return { error: 'Mükafat yoxdur' };
+  w.qut += qut;
+  log(w, now, `leaderboard:${week}`, qut, `#${rank}`);
+  return { qut };
 }
 
 export function claimLevel(w: Wallet, now: number): Result<{ level: number; qut: number }> {
@@ -301,6 +539,8 @@ export function snapshot(w: Wallet | undefined, e: Entitlements, gate: ChestGate
   const level = levelOf(wl.xp);
   const today = dayKey(now);
   const mDay = wl.missions?.day === today ? wl.missions : { day: today, progress: {}, claimed: [] };
+  const st = streakState(wl, now);
+  const onl = wl.online?.day === today ? wl.online : { n: 0 };
   return {
     qut: wl.qut,
     level,
@@ -308,12 +548,16 @@ export function snapshot(w: Wallet | undefined, e: Entitlements, gate: ChestGate
     xpNeed: xpForLevel(level + 1) - xpForLevel(level),
     levelReward: Q.level.qut,
     levelPending: Math.max(0, level - wl.levelPaid),
-    daily: { next: ((wl.daily?.count ?? 0) % 7) + 1, claimedToday: wl.daily?.last === today, rewards: Q.daily, chest: Q.dailyChest },
+    streak: { ...st, gift: streakGift(st.next), upcoming: Array.from({ length: 7 }, (_, i) => ({ day: st.next + i, ...streakGift(st.next + i) })) },
+    starter: { available: !wl.starter, chest: Q.starterChest },
     video: { n: wl.video?.day === today ? wl.video.n : 0, perDay: Q.video.perDay, qut: Q.video.qut },
+    online: { n: onl.n, perDay: Q.online.perDay, win: Q.online.win, loss: Q.online.loss },
+    leaderboard: { week: weekNumber(now), pts: wl.lb?.week === weekNumber(now) ? wl.lb.pts : 0, games: wl.lb?.week === weekNumber(now) ? wl.lb.games : 0 },
     missions: missionsOf(now).map((m) => ({ id: m.id, text: m.text, target: m.target, qut: m.qut, progress: Math.min(m.target, mDay.progress[m.id] ?? 0), claimed: mDay.claimed.includes(m.id) })),
-    rotation: { ends: weekEnds(now), price: Q.rotation.price, level: Q.rotation.level, civs: rotationOf(now) },
-    chests: { blocker: chestBlocker(gate), minAge: gate.minAge, list: Q.chests },
+    rotation: { ends: weekEnds(now), discount: Q.rotation.discount, rulers: rotationOf(now).map((id) => ({ id, price: rulerPrice(RULER_BY_ID.get(id)!, now) })) },
+    chests: { blocker: chestBlocker(gate), minAge: gate.minAge, list: Q.chests, duplicateQut: SHOP_CONFIG.duplicateQut },
     dayEnds: dayEnds(now),
+    weekEnds: weekEnds(now),
     now,
   };
 }

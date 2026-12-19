@@ -95,7 +95,7 @@
       "TM"
     ]
   },
-  "_qut": "Qut: mağazanın valyutası, balansı serverdə hesabdadır (src/game/wallet.ts, godot/scripts/store.gd). packs = Google Play istehlak məhsulları (qut_<miqdar>) və itch.io sub-məhsulları; usd yalnız göstərmək üçündür, real qiyməti Play Console və itch qoyur. chests: odds = hər hökmdar üçün Sıradan/Nadir/Epik faizi (Sıradan = 1-ci, Nadir = 2-ci, Epik = 3-cü səviyyə hökmdar); səndə olan hökmdar çıxmır, heç biri qalmayıbsa Qut qaytarılır. chestBanCountries: pullu sandıq bağlı olan ölkələr; chestMinAge: bu yaşdan kiçik hesablara sandıq bağlıdır. rotation: hər həftə (Bakı vaxtı bazar ertəsi 00:00) 3 dövlətin 3-cü hökmdarı Qut ilə. daily: 7 günlük giriş mükafatları, 7-ci gün üstəlik pulsuz kiçik sandıq. video: mükafatlı reklam (reklam SDK-sı qoşulanda). level: səviyyə L→L+1 üçün xpPerLevel×L XP, hər səviyyə qut. missions: hər gün 2 tapşırıq, oyun xülasəsinin stat-ı ilə sayılır.",
+  "_qut": "Qut: mağazanın valyutası, balansı serverdə hesabdadır (src/game/wallet.ts, server/economy.ts). packs = Google Play istehlak məhsulları və itch.io sub-məhsulları; usd yalnız göstərmək üçündür. chests: odds = Standart/Nadir/Epik faizi; səndə olan hökmdar çıxsa, inventara ikinci dəfə düşmür, əvəzinə shop.duplicateQut qədər Qut verilir. chestBanCountries / chestMinAge: pullu sandıq bağlı olan ölkələr və yaş. starterChest: hər hesaba bir dəfə pulsuz sandıq. rotation: hər həftə 3 Epik hökmdar satışda (discount endirim). streak: 365 günlük giriş zənciri. video: mükafatlı reklam, yalnız AdMob server təsdiqi ilə. online: onlayn oyun Qutu. leaderboard: həftəlik liderlik. level: səviyyə L→L+1 üçün xpPerLevel×L XP. missions: hər gün 2 tapşırıq.",
   "qut": {
     "packs": [
       {
@@ -150,7 +150,7 @@
     ],
     "chests": [
       {
-        "id": "small",
+        "id": "standard",
         "cost": 500,
         "rulers": 1,
         "odds": [
@@ -160,26 +160,24 @@
         ]
       },
       {
-        "id": "khan",
-        "cost": 1400,
-        "rulers": 3,
+        "id": "rare",
+        "cost": 1200,
+        "rulers": 1,
         "odds": [
-          60,
-          30,
-          10
-        ],
-        "popular": true
+          0,
+          85,
+          15
+        ]
       },
       {
-        "id": "legend",
-        "cost": 2300,
-        "rulers": 5,
+        "id": "epic",
+        "cost": 2500,
+        "rulers": 1,
         "odds": [
-          45,
-          35,
-          20
-        ],
-        "epicAtLeast": 1
+          0,
+          60,
+          40
+        ]
       }
     ],
     "chestBanCountries": [
@@ -188,22 +186,11 @@
     "chestMinAge": 18,
     "rotation": {
       "count": 3,
-      "level": 3,
-      "price": 2500
+      "rarity": "epic",
+      "discount": 0
     },
-    "daily": [
-      10,
-      15,
-      20,
-      25,
-      35,
-      50,
-      100
-    ],
-    "dailyChest": "small",
-    "dailyChestQut": 400,
     "video": {
-      "qut": 12,
+      "qut": 10,
       "perDay": 10
     },
     "level": {
@@ -263,6 +250,243 @@
       }
     ],
     "missionsPerDay": 2,
-    "dayOffsetHours": 4
+    "dayOffsetHours": 4,
+    "starterChest": "standard",
+    "streak": {
+      "_doc": "Gündəlik giriş zənciri (365 gün). days: 1..30-cu günlər. Sonra: after (hər gün Qut), monthly: hər 30-cu gündə (60, 90...) növbə ilə sandıq, milestones: o günün hədiyyəsi (aylığın yerinə). xp: hər gün. restore: buraxılan gün windowDays ərzində base + perDay × zəncir, ən çox cap Qut ilə bərpa olunur.",
+      "days": [
+        {
+          "qut": 10
+        },
+        {
+          "qut": 10
+        },
+        {
+          "qut": 15
+        },
+        {
+          "qut": 15
+        },
+        {
+          "qut": 20
+        },
+        {
+          "qut": 20
+        },
+        {
+          "qut": 60
+        },
+        {
+          "qut": 25
+        },
+        {
+          "qut": 25
+        },
+        {
+          "qut": 30
+        },
+        {
+          "qut": 30
+        },
+        {
+          "qut": 35
+        },
+        {
+          "qut": 35
+        },
+        {
+          "chest": "rare"
+        },
+        {
+          "qut": 30
+        },
+        {
+          "qut": 30
+        },
+        {
+          "qut": 30
+        },
+        {
+          "qut": 30
+        },
+        {
+          "qut": 30
+        },
+        {
+          "qut": 30
+        },
+        {
+          "qut": 100
+        },
+        {
+          "qut": 30
+        },
+        {
+          "qut": 30
+        },
+        {
+          "qut": 30
+        },
+        {
+          "qut": 30
+        },
+        {
+          "qut": 30
+        },
+        {
+          "qut": 30
+        },
+        {
+          "qut": 30
+        },
+        {
+          "qut": 30
+        },
+        {
+          "chest": "epic"
+        }
+      ],
+      "after": [
+        {
+          "from": 31,
+          "to": 179,
+          "qut": 30
+        },
+        {
+          "from": 180,
+          "to": 100000,
+          "qut": 35
+        }
+      ],
+      "monthly": {
+        "every": 30,
+        "chests": [
+          "standard",
+          "rare"
+        ]
+      },
+      "milestones": {
+        "100": {
+          "chest": "rare"
+        },
+        "180": {
+          "chest": "rare"
+        },
+        "270": {
+          "chest": "rare"
+        },
+        "365": {
+          "chest": "epic"
+        }
+      },
+      "xp": 20,
+      "restore": {
+        "windowDays": 3,
+        "base": 50,
+        "perDay": 2,
+        "cap": 500
+      }
+    },
+    "online": {
+      "_doc": "Onlayn oyun Qutu: yalnız serverdə bitən, ən az 2 insanın oynadığı oyun; təslim olan və oflayn oyun almır.",
+      "win": 10,
+      "loss": 5,
+      "perDay": 5,
+      "perOpponentPerDay": 2,
+      "minRounds": 10,
+      "minMinutes": 10,
+      "minOwnRoundsShare": 0.6
+    },
+    "leaderboard": {
+      "_doc": "Həftəlik liderlik (Bakı vaxtı bazar ertəsi 00:00): onlayn qələbə win, məğlubiyyət loss xal (təslim 0). Həftə bitəndə yerlərə görə Qut; minGames oyun oynayan hər kəsə participation.",
+      "win": 3,
+      "loss": 1,
+      "rewards": [
+        {
+          "from": 1,
+          "to": 1,
+          "qut": 1000
+        },
+        {
+          "from": 2,
+          "to": 3,
+          "qut": 600
+        },
+        {
+          "from": 4,
+          "to": 10,
+          "qut": 300
+        },
+        {
+          "from": 11,
+          "to": 100,
+          "qut": 100
+        }
+      ],
+      "participation": {
+        "minGames": 3,
+        "qut": 20
+      },
+      "show": 100
+    }
+  },
+  "_shop": "Hökmdar mağazası (shared/roster.json hökmdarları, src/game/roster.ts). rulerPrice: Standart və Nadir bir qiymət, Epik şöhrət pilləsinə görə (epicTiers: 1 = ən məşhur, siyahıda olmayan Epik = 3; Epik sandığın 4 qatı minimumdur). duplicateQut: sandıqdan artıq səndə olan hökmdar çıxanda onun yerinə verilən Qut. playableOnly: 10+1 ordu mühərrikə girənə qədər yalnız oynana bilən (köhnə id-si olan) hökmdarlar satılır və sandıqdan çıxır.",
+  "shop": {
+    "rulerPrice": {
+      "standard": 500,
+      "rare": 1500,
+      "epic": {
+        "1": 14000,
+        "2": 12000,
+        "3": 10000
+      }
+    },
+    "epicTiers": {
+      "mongols.cingiz-xan": 1,
+      "timurid.emir-teymur": 1,
+      "europeanHuns.attila": 1,
+      "ottoman.fatih-sultan-mehmed": 1,
+      "ottoman.qanuni-sultan-suleyman": 1,
+      "safavid.sah-ismayil": 1,
+      "seljuk.alp-arslan": 1,
+      "greatHuns.mete-xan": 1,
+      "macedon.boyuk-isgender": 1,
+      "rome.sezar": 1,
+      "france.napoleon": 1,
+      "egypt.ii-ramses": 1,
+      "ayyubid.selaheddin": 1,
+      "afshar.nadir-sah": 1,
+      "japan.oda-nobunaqa": 1,
+      "sparta.i-leonid": 1,
+      "ottoman.yavuz-sultan-selim": 2,
+      "safavid.sah-abbas": 2,
+      "gokturk.bilge-xaqan": 2,
+      "seljuk.meliksah": 2,
+      "goldenHorde.batu-xan": 2,
+      "persia.ii-kir": 2,
+      "mughal.babur": 2,
+      "mughal.ekber": 2,
+      "maratha.sivaji": 2,
+      "france.sarlman": 2,
+      "prussia.boyuk-fridrix": 2,
+      "russia.i-pyotr": 2,
+      "russia.ii-yekaterina": 2,
+      "china.qin-si-huanq": 2,
+      "rome.avqust": 2,
+      "rome.i-konstantin": 2,
+      "england.viktoriya": 2,
+      "akkoyunlu.uzun-hesen": 2,
+      "mamluk.sultan-baybars": 2,
+      "byzantium.i-yustinian": 2,
+      "mali.mansa-musa": 2,
+      "zulu.saka-zulu": 2,
+      "khwarazm.celaleddin-menguberdi": 2
+    },
+    "playableOnly": true,
+    "duplicateQut": {
+      "standard": 250,
+      "rare": 600,
+      "epic": 1500
+    }
   }
 }

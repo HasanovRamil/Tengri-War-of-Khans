@@ -27,7 +27,8 @@ import { score } from '../src/game/rules';
 import { RULERS, validRuler } from '../src/game/rulers';
 import { FREE_LEVEL1, RENAMED_CIVS, SALE_HOLD, bestOwnedRuler, buyBlocker, grant, revokePurchase, type Entitlements, type Sources, itchExternalId, itchMarketOf, itchPaidEnough, ownsLevel, parseItchExternalId, parseItchQut, parseProduct } from '../src/game/store';
 import { Economy, type TxOptions } from './economy';
-import { QUT, addGame, buyRotation, rotationOf, weekEnds, claimDaily, claimLevel, claimMission, claimVideo, creditPack, ensureWallet, openChest, parseQutPack, refundPack, snapshot as walletSnapshot, type Wallet } from '../src/game/wallet';
+import { QUT, addGame, buyRotation, buyRuler, claimLevel, claimMission, claimStarter, claimStreak, claimVideo, collectionState, completeCollection, creditOnline, creditPack, creditVideo, openChest, parseQutPack, payLeaderboard, refundPack, restoreStreak, rotationOf, rulerPrice, snapshot as walletSnapshot, standings, weekEnds, weekNumber, type OnlineResult, type Wallet } from '../src/game/wallet';
+import { COLLECTIONS, ROSTER, RULER_BY_ID, ownsRuler, onSale, playable } from '../src/game/roster';
 import { relation, removeOffer, refundOffer } from '../src/game/diplomacy';
 import { ensureTurnOrder, isBot, turnOrder } from '../src/game/order';
 import { refloatShips, resolveRound, type Frame } from '../src/game/turn';
@@ -130,6 +131,8 @@ interface User {
   owned?: string[];
   /** premium account (set by an admin): every ruler is open */
   premium?: boolean;
+  /** false for accounts made after the starter chest came: no free 1st rulers (missing = older account, keeps them) */
+  freeLevel1?: boolean;
   /** Google Play purchases (token → product); verified = checked with Google */
   purchases?: { productId: string; token: string; at: number; verified: boolean; store?: 'play' | 'itch'; revoked?: number }[];
   /** last Play Integrity verdict for this account's app (anti-tamper; see /api/integrity) */
@@ -166,6 +169,8 @@ interface Seat {
   missed?: number;
   /** when their last connection closed (missing = connected, or not known since a restart) */
   awaySince?: number;
+  /** rounds this person sent orders for themselves (online Qut needs most of the game played in person) */
+  ownRounds?: number;
 }
 
 interface Game {
@@ -211,6 +216,8 @@ interface Game {
   memoryBefore?: Record<string, FogMemory>;
   /** achievements: what every player did, counted round by round (server/achievements.ts) */
   ach?: OnlineAch;
+  /** when the game left the lobby */
+  startedAt?: number;
 }
 
 /** Update every player's fog memory with what they see now */
@@ -494,7 +501,22 @@ function creditOnlineGame(g: Game, live: boolean): number {
     try {
       const sum = onlineSummary(g, s, `p${i}`, s.over && !!s.winner);
       const r = creditGame(a, `online:${g.id}`, sum);
-      if (r.credited && live) econTx(u, { kind: 'game', once: [['game-xp', `online:${g.id}:${u.id}`]] }, (w) => ({ xp: addGame(w, sum, Date.now()) }));
+      if (r.credited && live) {
+        econTx(u, { kind: 'game', once: [['game-xp', `online:${g.id}:${u.id}`]] }, (w) => ({ xp: addGame(w, sum, Date.now()) }));
+        const p = s.players[i];
+        const result: OnlineResult = {
+          gameId: g.id,
+          humans: g.seats.length,
+          won: Number(sum.won) > 0,
+          surrendered: !!p?.surrendered,
+          rounds: s.round,
+          ownRounds: seat.ownRounds ?? 0,
+          minutes: (Date.now() - (g.startedAt ?? g.createdAt)) / 60_000,
+          opponents: g.seats.filter((o) => o.userId !== u.id).map((o) => o.userId),
+        };
+        const paid = econTx(u, { kind: 'online', once: [['online', `${g.id}:${u.id}`]] }, (w) => creditOnline(w, result, Date.now()));
+        if (paid.ok) pingUser(u.id, 'wallet');
+      }
       if (r.credited) n++;
       if (r.fresh.length) changed.push(u.id);
     } catch (e) { console.error(`achievements: credit ${g.id} failed`, e); }
@@ -593,6 +615,7 @@ function dealTeams(g: Game) {
 }
 
 function startGame(g: Game) {
+  g.startedAt = Date.now();
   const size = MAP_SIZES.find((m) => m.id === g.settings.sizeId) ?? MAP_SIZES[1];
   const taken = new Set(g.seats.map((s) => s.civId));
   const aiCivs = CIV_LIST.filter((c) => !taken.has(c.id))
@@ -758,6 +781,7 @@ function resolve(g: Game) {
     const p = s.players[i];
     if (!p || !p.alive || isBot(p)) return;
     seat.missed = p.id in g.orders ? 0 : (seat.missed ?? 0) + 1;
+    if (p.id in g.orders) seat.ownRounds = (seat.ownRounds ?? 0) + 1;
   });
   const frames: Frame[] = [{ state: s, events: 0 }];
   g.memoryBefore = JSON.parse(JSON.stringify(g.memory ?? {}));
@@ -855,6 +879,57 @@ app.use((req, res, next) => {
 });
 
 type AuthedRequest = Request & { user: User };
+
+/** The signed-in account of a request that does not need one (undefined = a visitor) */
+function userOf(req: Request): User | undefined {
+  const u = byToken.get((req.headers.authorization ?? '').replace(/^Bearer /, ''));
+  return u && u.email && !u.banned ? u : undefined;
+}
+
+// ---------- AdMob server-side verification ----------
+// https://developers.google.com/admob/android/ssv: the query up to "&signature=" is signed with ECDSA/SHA-256;
+// key_id names one of Google's public keys (cached for a day).
+const ADMOB_KEYS_URL = 'https://www.gstatic.com/admob/reward/verifier-keys.json';
+let admobKeys: { at: number; keys: Map<string, string> } | undefined;
+async function admobKey(id: string): Promise<string | undefined> {
+  // tests sign with their own key (ADMOB_TEST_KEYS = the same JSON shape as Google's)
+  if (process.env.ADMOB_TEST_KEYS) return new Map((JSON.parse(process.env.ADMOB_TEST_KEYS).keys as { keyId: number | string; pem: string }[]).map((k) => [String(k.keyId), k.pem])).get(id);
+  if (!admobKeys || Date.now() - admobKeys.at > 86_400_000 || !admobKeys.keys.has(id)) {
+    const r = await fetch(ADMOB_KEYS_URL);
+    if (!r.ok) throw new Error(`admob keys ${r.status}`);
+    const j = (await r.json()) as { keys: { keyId: number | string; pem: string }[] };
+    admobKeys = { at: Date.now(), keys: new Map(j.keys.map((k) => [String(k.keyId), k.pem])) };
+  }
+  return admobKeys.keys.get(id);
+}
+async function verifyAdMob(query: string): Promise<boolean> {
+  const i = query.indexOf('&signature=');
+  if (i < 0) return false;
+  const data = query.slice(0, i);
+  const rest = new URLSearchParams(query.slice(i + 1));
+  const sig = rest.get('signature');
+  const keyId = rest.get('key_id');
+  if (!sig || !keyId) return false;
+  const pem = await admobKey(keyId);
+  if (!pem) return false;
+  return crypto.verify('sha256', Buffer.from(data), pem, Buffer.from(sig.replace(/-/g, '+').replace(/_/g, '/'), 'base64'));
+}
+
+// ---------- the weekly leaderboard's prizes ----------
+// Once an hour: last week's standings are paid, each account once (a restart cannot pay twice).
+function payLastWeek() {
+  const now = Date.now();
+  const week = weekNumber(now) - 1;
+  const rows = standings([...users.values()].map((x) => ({ id: x.id, name: x.name, w: x.wallet })), week);
+  let n = 0;
+  for (const r of rows) {
+    const u = users.get(r.id);
+    if (!u || ECONOMY.claimed('leaderboard', `${week}:${u.id}`)) continue;
+    const paid = econTx(u, { kind: 'leaderboard', once: [['leaderboard', `${week}:${u.id}`]] }, (w) => payLeaderboard(w, week, r.rank, r.games, now));
+    if (paid.ok) { n++; pingUser(u.id, 'wallet'); }
+  }
+  if (n) { console.log(`leaderboard: week ${week} paid to ${n} players`); saveUsers(); }
+}
 
 function auth(req: Request, res: Response, next: NextFunction) {
   const token = (req.headers.authorization ?? '').replace(/^Bearer /, '');
@@ -1043,6 +1118,8 @@ app.post('/api/auth/register/verify', (req, res) => {
     createdAt: Date.now(),
     consentAt: Date.now(),
     consentVersion: pending.consentVersion,
+    // new players start from the starter chest, with no free rulers
+    freeLevel1: false,
   };
   setAge(u, pending.minor, pending.minAge);
   users.set(u.id, u);
@@ -1865,7 +1942,7 @@ type Held = Entitlements & Sources & { wallet: Wallet };
 /** Run one economic action on an account atomically (server/economy.ts); users.json follows */
 function econTx<T>(u: User, opts: TxOptions, act: (w: Wallet, e: Held) => T | { error: string }) {
   const r = ECONOMY.tx<T>(u, opts, (d) => {
-    const e: Held = { owned: d.owned, premium: hasPremium(u), wallet: d.wallet, purchases: u.purchases, gifts: u.gifts };
+    const e: Held = { owned: d.owned, premium: hasPremium(u), freeLevel1: u.freeLevel1, wallet: d.wallet, purchases: u.purchases, gifts: u.gifts };
     const out = act(d.wallet, e);
     d.owned = e.owned ?? [];
     return out;
@@ -1883,7 +1960,7 @@ function idemKeyOf(req: Request): string | undefined | null {
 // the week's rulers, for everyone (a signed-out visitor sees them too)
 app.get('/api/store/rotation', (_req, res) => {
   const now = Date.now();
-  res.json({ civs: rotationOf(now), ends: weekEnds(now), price: QUT.rotation.price, level: QUT.rotation.level });
+  res.json({ rulers: rotationOf(now).map((id) => ({ id, price: rulerPrice(RULER_BY_ID.get(id)!, now) })), ends: weekEnds(now), discount: QUT.rotation.discount });
 });
 app.get('/api/wallet', auth, (req, res) => void res.json(walletOut((req as AuthedRequest).user, req)));
 // the account's Qut history, newest first (?before=<id> for older rows)
@@ -1891,16 +1968,75 @@ app.get('/api/wallet/ledger', auth, (req, res) => {
   const u = (req as AuthedRequest).user;
   res.json({ rows: ECONOMY.ledger(u.id, Number(req.query.limit) || 50, Number(req.query.before) || undefined) });
 });
-app.post('/api/wallet/daily', auth, (req, res) => walletAction(req, res, (u, w, e) => claimDaily(w, e, walletGate(u, req), dice, Date.now())));
+// the login streak: today's gift (body { restart: true } to start again when a broken streak could still be restored)
+app.post('/api/wallet/daily', auth, (req, res) => walletAction(req, res, (u, w, e) => claimStreak(w, e, walletGate(u, req), dice, Date.now(), req.body?.restart === true)));
+// keep a broken streak: { cost } = the price the player saw
+app.post('/api/wallet/streak/restore', auth, (req, res) => walletAction(req, res, (_u, w) => restoreStreak(w, Number(req.body?.cost), Date.now())));
+// the starter chest, once per account
+app.post('/api/wallet/starter', auth, (req, res) => walletAction(req, res, (u, w, e) => claimStarter(w, e, walletGate(u, req), dice, Date.now())));
 app.post('/api/wallet/level', auth, (req, res) => walletAction(req, res, (_u, w) => claimLevel(w, Date.now())));
 app.post('/api/wallet/mission', auth, (req, res) => walletAction(req, res, (_u, w) => claimMission(w, String(req.body?.id ?? ''), Date.now())));
 app.post('/api/wallet/chest', auth, (req, res) => walletAction(req, res, (u, w, e) => {
   if (hasPremium(u)) return { error: 'Bütün hökmdarlar artıq səndədir' };
   return openChest(w, e, String(req.body?.id ?? ''), walletGate(u, req), dice, Date.now());
 }));
-app.post('/api/wallet/rotation', auth, (req, res) => walletAction(req, res, (_u, w, e) => buyRotation(w, e, String(req.body?.civId ?? ''), Date.now())));
-// a rewarded video watched to its end (the app calls this from the ad network's reward callback; the day's limit caps it)
-app.post('/api/wallet/video', auth, (req, res) => walletAction(req, res, (_u, w) => claimVideo(w, Date.now())));
+app.post('/api/wallet/rotation', auth, (req, res) => walletAction(req, res, (_u, w, e) => buyRotation(w, e, String(req.body?.rulerId ?? ''), Date.now())));
+// a ruler for Qut
+app.post('/api/shop/ruler', auth, (req, res) => walletAction(req, res, (u, w, e) => {
+  if (hasPremium(u)) return { error: 'Bütün hökmdarlar artıq səndədir' };
+  return buyRuler(w, e, String(req.body?.rulerId ?? ''), Date.now());
+}));
+// a crate (the same as /api/wallet/chest, under the shop's name)
+app.post('/api/shop/crate', auth, (req, res) => walletAction(req, res, (u, w, e) => {
+  if (hasPremium(u)) return { error: 'Bütün hökmdarlar artıq səndədir' };
+  return openChest(w, e, String(req.body?.id ?? ''), walletGate(u, req), dice, Date.now());
+}));
+// complete a collection: { cost } = the total the player saw
+app.post('/api/collections/:civId/complete', auth, (req, res) => walletAction(req, res, (u, w, e) => {
+  if (hasPremium(u)) return { error: 'Bütün hökmdarlar artıq səndədir' };
+  return completeCollection(w, e, String(req.params.civId), Number(req.body?.cost), Date.now());
+}));
+// every ruler, its price and whether it is on sale (for everyone; `owned` when signed in)
+app.get('/api/rulers', (req, res) => {
+  const u = userOf(req);
+  const now = Date.now();
+  const e = u ? { owned: u.owned, premium: hasPremium(u), freeLevel1: u.freeLevel1 } : undefined;
+  res.json(ROSTER.map((r) => ({ id: r.id, civId: r.civId, name: r.name, rarity: r.rarity, portrait: r.portrait, unique: r.unique, price: rulerPrice(r, now), onSale: onSale(r), playable: playable(r), owned: e ? ownsRuler(e, r) : false })));
+});
+app.get('/api/collections', auth, (req, res) => {
+  const u = (req as AuthedRequest).user;
+  const e = { owned: u.owned, premium: hasPremium(u), freeLevel1: u.freeLevel1 };
+  res.json(COLLECTIONS.map((c) => collectionState(e, c, Date.now())));
+});
+app.get('/api/leaderboard', (req, res) => {
+  const now = Date.now();
+  const week = req.query.week === 'last' ? weekNumber(now) - 1 : weekNumber(now);
+  const rows = standings([...users.values()].map((x) => ({ id: x.id, name: x.name, w: x.wallet })), week);
+  const u = userOf(req);
+  res.json({ week, ends: weekEnds(now), rows: rows.slice(0, QUT.leaderboard.show).map(({ id, ...r }) => ({ ...r, me: u?.id === id || undefined })), me: u ? rows.find((r) => r.id === u.id)?.rank : undefined, rewards: QUT.leaderboard.rewards, participation: QUT.leaderboard.participation });
+});
+// a rewarded video: only the ad network's server-side verification pays (/api/ads/ssv). A dev server may
+// trust the app (ADS_TRUST_CLIENT=1) to test the screens without an ad account.
+app.post('/api/wallet/video', auth, (req, res) => {
+  if (process.env.ADS_TRUST_CLIENT !== '1') return bad(res, 'Video mükafatı reklam şəbəkəsindən gəlir', 403);
+  walletAction(req, res, (_u, w) => claimVideo(w, Date.now()));
+});
+// AdMob server-side verification: Google calls this when a rewarded video was watched to its end. The query
+// is signed by Google (ECDSA, keys at gstatic); custom_data carries the account id the app set. Each
+// transaction pays once, within the day's limit.
+app.get('/api/ads/ssv', async (req, res) => {
+  const raw = req.originalUrl.split('?')[1] ?? '';
+  let ok = false;
+  try { ok = await verifyAdMob(raw); } catch (e) { console.error('ssv: verify failed', e); return bad(res, 'verify', 503); }
+  if (!ok) return bad(res, 'bad signature', 403);
+  const q = new URLSearchParams(raw);
+  const tx = q.get('transaction_id') ?? '';
+  const u = users.get(q.get('custom_data') ?? q.get('user_id') ?? '');
+  if (!tx || !u) return void res.json({ ok: true, credited: false });
+  const r = econTx(u, { kind: 'video', once: [['ad', tx]] }, (w) => creditVideo(w, Date.now()));
+  if (r.ok) { saveUsers(); pingUser(u.id, 'wallet'); }
+  res.json({ ok: true, credited: r.ok });
+});
 
 // A Qut pack bought on Google Play: checked with Google like a ruler, credited once per token. The app
 // consumes the purchase only after this answers (an unconsumed one comes back at the next start).
@@ -2590,6 +2726,8 @@ app.post('/api/report', auth, (req, res) => {
 load();
 loadReports();
 loadAchQueue();
+payLastWeek();
+setInterval(payLastWeek, 3_600_000);
 // games left only to the computer before this rule existed, and old empty lobbies
 for (const g of games.values()) closeAbandoned(g);
 dropStaleLobbies();
@@ -2746,6 +2884,7 @@ app.post('/api/admin/users/create', adminAuth, (req, res) => {
     token: crypto.randomBytes(24).toString('base64url'),
     createdAt: Date.now(),
     premium,
+    freeLevel1: false,
   };
 
   users.set(u.id, u);

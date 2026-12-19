@@ -1,0 +1,76 @@
+// The ruler roster (shared/roster.json, from the ruler catalogue PDF): every ruler's stable id, state, rarity
+// and 11th unit. Ownership is kept per ruler id ("ottoman.fatih-sultan-mehmed"). A ruler that existed before
+// the roster also has its old id ("ottoman:3", `legacy`); while the game still plays by the old ids, an
+// account that owns a roster ruler also gets its old id, so the engine and older apps keep working.
+import roster from '../../shared/roster.json';
+import store from '../../shared/store.json';
+import { ownsLevel, type Entitlements } from './store';
+
+export type Rarity = 'standard' | 'rare' | 'epic';
+export const RARITIES: Rarity[] = ['standard', 'rare', 'epic'];
+
+export interface UniqueUnit { name: string; role: string; hp: number; attack: number; defense: number; move: number; range?: number }
+export interface RosterRuler {
+  id: string;
+  civId: string;
+  name: string;
+  rarity: Rarity;
+  legacy: string | null;
+  portrait: string | null;
+  unique: UniqueUnit;
+}
+
+export const ROSTER: RosterRuler[] = (roster as unknown as { rulers: RosterRuler[] }).rulers;
+export const RULER_BY_ID = new Map(ROSTER.map((r) => [r.id, r]));
+export const RULER_BY_LEGACY = new Map(ROSTER.filter((r) => r.legacy).map((r) => [r.legacy as string, r]));
+
+const SHOP = (store as unknown as { shop: {
+  rulerPrice: { standard: number; rare: number; epic: Record<string, number> };
+  epicTiers: Record<string, number>;
+  duplicateQut: Record<Rarity, number>;
+  playableOnly: boolean;
+} }).shop;
+export const SHOP_CONFIG = SHOP;
+const SALE_HOLD: string[] = (store as { saleHold?: string[] }).saleHold ?? [];
+
+/** The Qut price of a ruler: Standard and Rare one price each, Epic by its fame tier (1 = the most famous) */
+export function priceOf(r: RosterRuler): number {
+  if (r.rarity !== 'epic') return SHOP.rulerPrice[r.rarity];
+  const tier = String(SHOP.epicTiers[r.id] ?? 3);
+  return SHOP.rulerPrice.epic[tier] ?? SHOP.rulerPrice.epic['3'];
+}
+
+/** Can this ruler be played yet? Until the 10+1 army is in the engine, only rulers with an old id are. */
+export const playable = (r: RosterRuler) => !!r.legacy;
+
+/** Can this ruler come out of a crate or be bought now? */
+export function onSale(r: RosterRuler): boolean {
+  if (SALE_HOLD.includes(r.civId)) return false;
+  if (SHOP.playableOnly && !playable(r)) return false;
+  return true;
+}
+
+/** Does this account own the ruler? (premium owns everything) */
+export function ownsRuler(e: Entitlements, r: RosterRuler): boolean {
+  if (e.premium) return true;
+  if (r.legacy) {
+    const [civ, lvl] = r.legacy.split(':');
+    return ownsLevel(e, civ, Number(lvl));
+  }
+  // a ruler with an old id is owned by that id (store refunds take the old id back), the rest by their roster id
+  return (e.owned ?? []).includes(r.id);
+}
+
+/** Add a ruler (and its old id) to an account */
+export function giveRuler(e: { owned?: string[] }, r: RosterRuler) {
+  const set = new Set(e.owned ?? []);
+  set.add(r.id);
+  if (r.legacy) set.add(r.legacy);
+  e.owned = [...set].sort();
+}
+
+/** A collection = one state's rulers */
+export function collectionOf(civId: string): RosterRuler[] {
+  return ROSTER.filter((r) => r.civId === civId);
+}
+export const COLLECTIONS: string[] = [...new Set(ROSTER.map((r) => r.civId))];
