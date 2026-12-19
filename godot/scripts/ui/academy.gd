@@ -5,7 +5,7 @@ extends Control
 ## behind its own button that is read chapter by chapter (no list of chapters).
 
 const LESSONS := [
-	["RESURSLAR — nə nəyə lazımdır", "Oyunda 4 resurs var. Ət kəndli və əsgər hazırlamağa, taxta və daş bina tikməyə, qızıl araşdırmaya və güclü əsgərlərə gedir. Nə qədər resursun olduğunu və hər tur nə qədər gələcəyini ekranın yuxarısında görürsən."],
+	["RESURSLAR — nə nəyə lazımdır", "Oyunda 4 resurs var. Ət kəndli və əsgər hazırlamağa, taxta və daş bina tikməyə, qızıl araşdırmaya və güclü əsgərlərə gedir. Hər şəhər hər tur 1 qızıl, hər 2 səviyyəsinə görə daha 1 qızıl verir: 5-ci səviyyəli şəhər 3 qızıl gətirir. Nə qədər resursun olduğunu və hər tur nə qədər gələcəyini ekranın yuxarısında görürsən."],
 	["KƏNDLİLƏR — binada işləyənlər", "Bina yalnız içində kəndli olanda resurs verir. Binaya toxun və «Kəndli göndər» düyməsinə bas, kəndlini başqa yerə aparmaq üçün geri çağır. Odunçu daxması taxta, daş ocağı daş, qızıl mədəni qızıl, tarla, meyvə bağı, ovçu və balıqçı daxması isə ət verir."],
 	["BİNALAR — tikmək və yüksəltmək", "Bina yalnız öz torpağındakı boş xanaya tikilir. Xanaya toxun, açılan siyahıdan binanı seç. Hər binanı 3-cü səviyyəyə qədər yüksəltmək olar, amma çox vaxt əvvəl lazım olan araşdırmanı öyrənmək lazımdır. Yol əsgərləri sürətləndirir, divar şəhəri qoruyur, bazar resurs dəyişir, qışla əsgər hazırlayır."],
 	["ŞƏHƏR — necə böyüyür", "Hər yeni bina və yüksəltmə şəhərin inkişafını artırır. Zolaq dolanda şəhər bir səviyyə qalxır və torpağı genişlənir. Hər şəhər səviyyəsindən 1 artıq kəndli və o qədər də əsgər saxlaya bilər. Neytral kəndi tutmaq üçün əsgərini ora apar və bir tur orada saxla."],
