@@ -64,7 +64,9 @@ Tengri: War of Khans is a turn-based strategy game about the Turkic khaganates a
 - İstifadəçi məlumatın silinməsini istəyə bilər? **Bəli** — link: https://api.ocaq.net/ramilisaugur/delete-account
   - Tətbiq fəaliyyəti → *Tətbiqdaxili qarşılıqlı əlaqə* (tətbiqi açma sayı, tətbiqdə vaxt, oflayn oyun sayı — yalnız hesaba daxil olanda): toplanır, paylaşılmır, məqsəd: *Analitika*
   - Maliyyə → *Alış tarixçəsi*: toplanır, paylaşılmır, məqsəd: *Tətbiqin funksionallığı* (alınan hökmdarlar başqa cihazda da açılsın)
-- Reklam: **yoxdur** · Tətbiqdaxili ödəniş: **bəli** (hökmdarlar, bir dəfəlik)
+  - Maliyyə → *Alış tarixçəsi* həm də Qut paketlərini və Qut tarixçəsini (sandıqlar, mükafatlar) əhatə edir.
+- Reklam: mükafatlı video (AdMob) tətbiqə qoşulana qədər **yoxdur**. Qoşulan buildlə birlikdə dəyiş: **Contains ads: Bəli**; Cihaz və ya digər ID-lər → *Reklam ID-si*: toplanır, **paylaşılır** (Google AdMob), məqsəd: *Reklam və ya marketinq*. Tətbiqdə AdMob-a hamı üçün fərdiləşdirilməmiş reklam (`npa=1`, ABŞ üçün `rdp=1`) və `tag_for_under_age_of_consent` göndərilməlidir, məxfilik siyasətinin 10-cu bölməsi belə yazır.
+- Tətbiqdaxili ödəniş: **bəli** (hökmdarlar və Qut paketləri, bir dəfəlik, abunə yoxdur)
 
 ## Tətbiqdaxili ödəniş (hökmdarlar) — quraşdırma
 1. **Plagin:** Godot redaktorunda AssetLib → "Godot Google Play Billing" → Download → Install ("Ignore asset root" işarəsiz). Project Settings → Plugins → **GodotGooglePlayBilling** aktiv et. Kod onu özü tapır (`scripts/store.gd`); plagin olmasa, oyun işləyir, sadəcə alış düyməsi "Google Play-dən Android-də" yazır.
@@ -82,9 +84,9 @@ Tengri: War of Khans is a turn-based strategy game about the Turkic khaganates a
 5. **Test:** Play Console → License testing-ə öz Gmail-ini əlavə et, internal testing trekinə yüklə — test alışları pulsuzdur.
 
 ## Digər formalar
-- **Content rating (IARC):** Zorakılıq → "fantastik/cizgi zorakılığı" (fiqurlar döyüşür, qan yoxdur). İstifadəçilər bir-biri ilə ünsiyyət qurur? → online oyunda yalnız adlar görünür, söhbət yoxdur.
+- **Content rating (IARC):** Zorakılıq → "fantastik/cizgi zorakılığı" (fiqurlar döyüşür, qan yoxdur). Rəqəmsal alışlar → **bəli, təsadüfi əşyalar daxil** (sandıqlar): Play-də «In-Game Purchases (Includes Random Items)» yazılmalıdır. İstifadəçilər bir-biri ilə ünsiyyət qurur? → online oyunda yalnız adlar görünür, söhbət yoxdur.
 - **Target audience:** 13+ (uşaqlar üçün olmasa, Families siyasəti tətbiq olunmur)
-- **Ads:** Yox
+- **Ads:** AdMob qoşulana qədər «Yox», qoşulan buildlə «Bəli».
 - **App access:** online hissə hesab tələb edir → test hesabının istifadəçi adı və şifrəsini Google-a ver
 
 ## Lazım olan, amma hələ olmayan
