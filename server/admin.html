@@ -443,6 +443,10 @@ async function openUser(id) {
     <p>Hədiyyə: <select id="gciv"></select> <select id="glvl"><option value="all">Bütün krallıq (3 hökmdar)</option><option value="1">1-ci hökmdar</option><option value="2">2-ci hökmdar</option><option value="3">3-cü hökmdar</option></select>
        <button class="act" id="gift">🎁 Hədiyyə et</button> <button class="act danger" id="ungift">Geri al</button></p>
     <p class="dim">Səndə olanlar: ${u.owned.length ? u.owned.map(esc).join(', ') : '—'}</p>
+    <h2>Məktub göndər</h2>
+    <p><input id="mtitle" placeholder="Başlıq" maxlength="120" style="width:60%"> <input id="mqut" type="number" min="0" max="5000" value="0" style="width:90px"> QUT<br>
+       <textarea id="mbody" placeholder="Mətn" maxlength="2000" rows="3" style="width:90%;margin-top:6px"></textarea><br>
+       <button class="act" id="msend">✉ Bu oyunçuya göndər</button> <button class="act" id="mall">✉ Hamıya göndər</button></p>
     ${u.purchases.length ? `<p class="dim">Alışlar: ${u.purchases.map((x, i) => esc(x.productId) + (x.store === 'itch' ? ' (itch)' : '') + (x.verified ? '' : ' (yoxlanmayıb)') + ' · ' + date(x.at)
       + (x.revoked ? ' · <span class="pill bad">iadə edilib ' + date(x.revoked) + '</span>' : ` <button class="act danger" data-refund="${i}">İadə</button>`)).join('<br>')}</p>` : ''}
     <h2>Oyunları (${u.games.length})</h2>
@@ -473,6 +477,14 @@ async function openUser(id) {
     await api(`/api/admin/users/${encodeURIComponent(id)}/refund`, { method: 'POST', body: { token: x.token } });
     openUser(id);
   });
+  const mailCall = async (to) => {
+    const title = $('mtitle').value.trim(), body = $('mbody').value.trim(), qut = Number($('mqut').value) || 0;
+    if (!title) return alert('Başlıq lazımdır');
+    if (to === 'all' && !confirm('Məktub bütün oyunçulara göndərilsin' + (qut ? ` (hər birinə ${qut} QUT)` : '') + '?')) return;
+    try { const r = await api('/api/admin/mail', { method: 'POST', body: { to, title, body, qut } }); alert('Göndərildi: ' + r.sent); } catch (e) { alert(e.message); }
+  };
+  $('msend').onclick = () => mailCall(id);
+  $('mall').onclick = () => mailCall('all');
   $('gift').onclick = () => giftCall(false);
   $('ungift').onclick = () => giftCall(true);
   const udel = $('udel');

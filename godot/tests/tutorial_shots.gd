@@ -104,7 +104,7 @@ func _run() -> void:
 	await _frames(3)
 	check(_tut(g) == null, "the guided lesson closes")
 
-	# "Təlim" from the home screen: only the guided game on the way in, no list of the guide's chapters
+	# "Akademiya" from the home screen: the guided game on top, then the guide's chapters as lessons (mock-up 26)
 	g.queue_free()
 	await _frames(2)
 	var academy = load("res://scenes/academy.tscn").instantiate()
@@ -115,17 +115,17 @@ func _run() -> void:
 	var listed := 0
 	for lesson in AcademyScreen.LESSONS:
 		var chapter: String = I18n.t(lesson[0]).split(" — ")[0]
-		for txt in shown:
-			if chapter in txt:
-				listed += 1
-	check(listed == 0, "no guide chapters on the way in (%d shown)" % listed)
-	check(I18n.t("Başlayaq!") in shown, "the start card has Başlayaq!")
+		if chapter in shown:
+			listed += 1
+	check(listed == AcademyScreen.LESSONS.size(), "every guide chapter is listed as a lesson (%d shown)" % listed)
+	var go_text := I18n.t("Başlayaq!")
+	check(go_text in shown or I18n.upper(go_text) in shown, "the start card has Başlayaq!")  # the gold button is in capitals
 	await _shot("10_academy")
 	# the guide is read chapter by chapter
 	academy._selected = 0
 	academy._build()
 	await _frames(3)
-	check(I18n.t("Növbəti") in _all_texts(academy), "a guide chapter can be read")
+	check(I18n.upper(I18n.t("Növbəti")) in _all_texts(academy), "a guide chapter can be read")
 	await _shot("11_guide")
 	academy.queue_free()
 	print("DONE fails=%d" % fails)

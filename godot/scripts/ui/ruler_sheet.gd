@@ -33,7 +33,7 @@ static func art(civ: String, type: String, level: int, variant := 0) -> Texture2
 ## A square picture, or a big "?" where there is none yet
 static func picture(tex: Texture2D, size := 112.0) -> Control:
 	var frame := PanelContainer.new()
-	var fs := UiKit.box(Color("0a1426"), 12, UiKit.LINE)
+	var fs := UiKit.box(Color("201913"), 12, UiKit.LINE)
 	fs.content_margin_left = 4
 	fs.content_margin_right = 4
 	fs.content_margin_top = 4
@@ -55,113 +55,6 @@ static func picture(tex: Texture2D, size := 112.0) -> Control:
 	return frame
 
 
-static func open(host: Control, civ: String, level: int) -> void:
-	var vp := host.get_viewport().get_visible_rect().size
-	var wide := vp.x > vp.y
-	var overlay := ColorRect.new()
-	overlay.color = Color(0.02, 0.03, 0.08, 0.92)
-	overlay.set_anchors_preset(Control.PRESET_FULL_RECT)
-	overlay.mouse_filter = Control.MOUSE_FILTER_STOP
-	host.add_child(overlay)
-	var margin := MarginContainer.new()
-	margin.set_anchors_preset(Control.PRESET_FULL_RECT)
-	for side in ["left", "right", "top", "bottom"]:
-		margin.add_theme_constant_override("margin_" + side, 24 if wide else 8)
-	overlay.add_child(margin)
-	var panel := PanelContainer.new()
-	var ps := UiKit.box(UiKit.BG, 18, UiKit.GOLD)
-	ps.set_border_width_all(2)
-	ps.content_margin_left = 14
-	ps.content_margin_right = 14
-	ps.content_margin_top = 12
-	ps.content_margin_bottom = 12
-	panel.add_theme_stylebox_override("panel", ps)
-	margin.add_child(panel)
-	var wrap := VBoxContainer.new()
-	wrap.add_theme_constant_override("separation", 10)
-	panel.add_child(wrap)
-
-	# top bar: the ruler's name and the close button
-	var names: Array = Data.rulers[civ].get(I18n.lang, Data.rulers[civ].az)
-	var bar := HBoxContainer.new()
-	bar.add_theme_constant_override("separation", 10)
-	wrap.add_child(bar)
-	var head := UiKit.title(String(names[level]), 28, UiKit.GOLD)
-	head.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	head.clip_text = true
-	head.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
-	bar.add_child(head)
-	var close := UiKit.button("✕", func(): overlay.queue_free(), "second")
-	close.custom_minimum_size = Vector2(56, 52)
-	bar.add_child(close)
-
-	var sc := ScrollContainer.new()
-	sc.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	sc.scroll_deadzone = 12
-	wrap.add_child(sc)
-	var body := VBoxContainer.new()
-	body.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	body.add_theme_constant_override("separation", 10)
-	sc.add_child(body)
-	var cols := 4 if vp.x >= 1200 else (3 if wide else 2)
-	_header(body, civ, level)
-	_traits(body, civ, level)
-	_soldiers(body, civ, level, cols)
-	_guard(body, civ, level)
-	_commanders(body, civ, level, cols)
-
-
-static func _section(body: VBoxContainer, text: String) -> void:
-	var t := UiKit.title(text, 22, UiKit.GOLD)
-	t.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	body.add_child(t)
-
-
-static func _header(body: VBoxContainer, civ: String, level: int) -> void:
-	var row := HBoxContainer.new()
-	row.add_theme_constant_override("separation", 14)
-	body.add_child(row)
-	var portrait: Texture2D = null
-	for p in ["res://art/portraits/%s_%d.webp" % [civ, level], "res://art/portraits/%s.webp" % civ]:
-		if ResourceLoader.exists(p):
-			portrait = load(p)
-			break
-	if portrait != null:
-		row.add_child(UiKit.round_face(portrait, 104.0))
-	var v := VBoxContainer.new()
-	v.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	v.add_theme_constant_override("separation", 4)
-	row.add_child(v)
-	v.add_child(UiKit.label(I18n.civ_name(civ), 20, Color(Data.civs[civ].color).lightened(0.35), true))
-	var sub := I18n.t("Səviyyə {n}", {"n": level + 1})
-	var rt := I18n.ruler_title(civ, level)
-	if rt != "":
-		sub += " · " + rt
-	v.add_child(UiKit.label(sub, 16, UiKit.DIM))
-	v.add_child(UiKit.label("⚔ " + ArmyView.count_text(civ, level), 16, UiKit.TURQ, true))
-
-
-static func _traits(body: VBoxContainer, civ: String, level: int) -> void:
-	var c: Dictionary = Data.civs[civ]
-	_section(body, I18n.t("Hökmdarın özəlliyi"))
-	var levels: Array = I18n.civ_levels(civ)
-	if level < levels.size():
-		var ld: Dictionary = levels[level]
-		body.add_child(UiKit.label(String(ld.get("title", "")), 18, UiKit.TEXT, true))
-		body.add_child(UiKit.label(String(ld.get("text", "")), 16, UiKit.DIM))
-	_section(body, I18n.t("Dövlət üstünlükləri"))
-	for s in I18n.civ_strengths(civ):
-		body.add_child(UiKit.label("• " + String(s), 16, UiKit.TEXT))
-	var weak := I18n.civ_weakness(civ)
-	if weak != "":
-		body.add_child(UiKit.label("• " + weak, 16, Color("ff8a80")))
-	var doc = c.get("doctrine")
-	if doc is Array and doc.size() >= 2:
-		body.add_child(UiKit.label("+ " + I18n.t(String(doc[0])), 16, Color("7ddc7d")))
-		body.add_child(UiKit.label("− " + I18n.t(String(doc[1])), 16, Color("ff8a80")))
-
-
 ## The state's own techs count, so the cards show the real numbers (as ArmyView does)
 static func _card_state(civ: String, level: int) -> Dictionary:
 	var own_ids := []
@@ -171,77 +64,203 @@ static func _card_state(civ: String, level: int) -> Dictionary:
 	return {"players": [{"id": "_card", "civId": civ, "techs": own_ids, "ruler": level}]}
 
 
-## One picture card: picture, name, numbers, trait
-static func _card(tex: Texture2D, name: String, type: String, st_s: Dictionary, own := false, badge := "") -> Control:
-	var card := PanelContainer.new()
-	card.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	var sb := UiKit.box(Color("1e2447") if own else UiKit.PANEL, 12, UiKit.GOLD if own else UiKit.LINE)
-	sb.content_margin_left = 8
-	sb.content_margin_right = 8
-	sb.content_margin_top = 8
-	sb.content_margin_bottom = 8
-	card.add_theme_stylebox_override("panel", sb)
-	var v := VBoxContainer.new()
-	v.add_theme_constant_override("separation", 4)
-	card.add_child(v)
-	v.add_child(picture(tex, 120.0))
-	var nm := UiKit.label((badge + " " if badge != "" else "") + name, 15, UiKit.GOLD if own else UiKit.TEXT, true)
-	nm.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	v.add_child(nm)
-	var st: Dictionary = Rules.unit_stats(st_s, {"type": type, "owner": "_card"})
-	var line := UiKit.label("❤ %d  ⚔ %d  🛡 %d  ➜ %d  🏹 %d" % [int(st.hp), int(st.attack), int(st.defense), int(st.move), int(st.range)], 13, UiKit.TEXT)
-	line.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	v.add_child(line)
-	var tt := ArmyView.trait_text(type)
-	if tt != "":
-		var tl := UiKit.label("✦ " + tt, 13, UiKit.TURQ)
-		tl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		v.add_child(tl)
-	return card
-
-
-static func _grid(body: VBoxContainer, cols: int) -> GridContainer:
+## "Hökmdar məlumatı": the ruler's portrait on parchment, the name, the state, the rarity (a roster ruler),
+## the ruler's trait, the ten shared soldiers (the nine common ones and the city guard) and the ruler's own
+## 11th soldier with its real numbers. royal: the roster ruler's soldier (its unitType); "" = the state's own
+## soldier of this ruler. roster_id: the roster ruler (its name, portrait and rarity).
+static func open(host: Control, civ: String, level: int, royal := "", roster_id := "") -> void:
+	level = clampi(level, 0, 2)
+	var vp := host.get_viewport().get_visible_rect().size
+	var wide := vp.x > vp.y
+	var u := clampf(vp.y / 756.0 if wide else vp.x / 600.0, 0.5, 1.6)
+	var parts := Screens.window(host, I18n.t("Hökmdar məlumatı"))
+	var bg: Control = parts[0]
+	bg.name = "RulerSheet"
+	var col: VBoxContainer = parts[1]
+	# the window's ✕ closes this sheet (whatever screen it stands on)
+	var close: Button = bg.find_child("Close", true, false)
+	for c in close.pressed.get_connections():
+		close.pressed.disconnect(c.callable)
+	close.pressed.connect(UiKit._click)
+	close.pressed.connect(bg.queue_free)
+	host.add_child(bg)
+	var sc := ScrollContainer.new()
+	sc.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	sc.scroll_deadzone = 12
+	col.add_child(sc)
+	var main: BoxContainer = HBoxContainer.new() if wide else VBoxContainer.new()
+	main.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	main.add_theme_constant_override("separation", int(16 * u))
+	sc.add_child(main)
+	var r: Dictionary = Data.roster.get(roster_id, {}) if roster_id != "" else {}
+	if royal == "" and not r.is_empty():
+		royal = String(r.get("unitType", ""))
+	# the portrait on parchment
+	var left := PanelContainer.new()
+	var parch := UiKit.box(Color("e9d8b4"), 10, Color("6b4526"))
+	parch.set_border_width_all(4)
+	for side in ["left", "right", "top", "bottom"]:
+		parch.set("content_margin_" + side, 12.0 * u)
+	left.add_theme_stylebox_override("panel", parch)
+	left.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	var lv := Lp.v(u, 8)
+	left.add_child(lv)
+	var tex: Texture2D = CollectionScreen.portrait(r) if not r.is_empty() else null
+	if tex == null:
+		for p in ["res://art/portraits/%s_%d.webp" % [civ, level], "res://art/portraits/%s.webp" % civ]:
+			if ResourceLoader.exists(p):
+				tex = load(p)
+				break
+	var face := TextureRect.new()
+	face.name = "Portrait"
+	face.texture = tex
+	face.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	face.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	face.custom_minimum_size = Vector2(330, 360) * u if wide else Vector2(300, 300) * u
+	if tex == null:
+		var q := Lp.tc("?", 120.0, Color("6b4526"), u)
+		q.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+		q.set_anchors_preset(Control.PRESET_FULL_RECT)
+		face.add_child(q)
+	lv.add_child(face)
+	var cap := Lp.plate(u, Color.WHITE, 16.0)
+	cap.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	cap.add_child(Lp.tc(I18n.unit_name("commander", civ), 17.0, Lp.CREAM, u))
+	lv.add_child(cap)
+	main.add_child(left)
+	# the name, the state, the rarity, the trait
+	var right := Lp.v(u, 12)
+	right.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	main.add_child(right)
+	var head := Lp.panel(u, Color.WHITE, 18.0)
+	var hv := Lp.v(u, 6)
+	head.add_child(hv)
+	var names: Array = Data.rulers[civ].get(I18n.lang, Data.rulers[civ].az)
+	var name := CollectionScreen.rname(r) if not r.is_empty() else String(names[level])
+	var nl := Lp.tc(I18n.upper(name), 30.0, Lp.GOLD, u, true)
+	nl.name = "Name"
+	hv.add_child(nl)
+	var cr := Lp.h(u, 8)
+	cr.alignment = BoxContainer.ALIGNMENT_CENTER
+	var fp := "res://art/flags/%s.webp" % civ
+	if ResourceLoader.exists(fp):
+		var fl := TextureRect.new()
+		fl.texture = load(fp)
+		fl.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		fl.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		fl.custom_minimum_size = Vector2(30, 22) * u
+		cr.add_child(fl)
+	cr.add_child(Lp.t(I18n.civ_name(civ), 19.0, Lp.CREAM, u))
+	var rt := I18n.ruler_title(civ, level)
+	if rt != "" and r.is_empty():
+		cr.add_child(Lp.t("·  " + rt, 17.0, Lp.SOFT, u))
+	hv.add_child(cr)
+	if not r.is_empty():
+		var k := CollectionScreen.rar_i(r)
+		var chip := Lp.plate(u, CollectionScreen.TINT[k], 16.0)
+		chip.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+		chip.add_child(Lp.tc(I18n.upper(I18n.t(CollectionScreen.RARITY_NAMES[k])), 15.0, CollectionScreen.RARITY_COLORS[k], u))
+		hv.add_child(chip)
+	var levels: Array = I18n.civ_levels(civ)
+	if level < levels.size():
+		var ld: Dictionary = levels[level]
+		var tl := Lp.tc(String(ld.get("title", "")) + (": " + String(ld.get("text", "")) if String(ld.get("text", "")) != "" else ""), 16.0, Lp.CREAM, u, true)
+		tl.name = "Trait"
+		hv.add_child(tl)
+	right.add_child(head)
+	# the army: ten shared soldiers and the 11th
+	var army := Lp.panel(u, Color.WHITE, 18.0)
+	army.name = "Army"
+	var av := Lp.v(u, 10)
+	army.add_child(av)
+	av.add_child(Lp.plank(I18n.t("Ordu və qoşun birlikləri"), u, 19.0))
+	var ah: BoxContainer = Lp.h(u, 14) if wide else Lp.v(u, 14)
+	av.add_child(ah)
 	var g := GridContainer.new()
-	g.columns = cols
-	g.add_theme_constant_override("h_separation", 8)
-	g.add_theme_constant_override("v_separation", 8)
-	body.add_child(g)
-	return g
-
-
-static func _soldiers(body: VBoxContainer, civ: String, level: int, cols: int) -> void:
-	var units := ArmyView.units_of(civ, level)
-	_section(body, I18n.t("Əsgərlər ({n})", {"n": units.size()}))
-	var army: Array = Rules.army_of(civ)
+	g.columns = 5
+	g.add_theme_constant_override("h_separation", int(8 * u))
+	g.add_theme_constant_override("v_separation", int(8 * u))
+	g.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	var st_s := _card_state(civ, level)
-	var g := _grid(body, cols)
-	# the ruler's own soldiers first, then the 9 common ones
-	var ordered := []
-	for i in range(army.size() - 1, -1, -1):
-		if units.has(army[i]):
-			ordered.append(army[i])
-	for ut in ArmyView.COMMON:
-		ordered.append(ut)
-	for ut in ordered:
-		var own := army.has(ut)
-		g.add_child(_card(art(civ, ut, level + 1), I18n.unit_name(ut, civ), ut, st_s, own, str(10 + army.find(ut)) if own else ""))
+	for ut in ArmyView.COMMON + ["militia"]:
+		g.add_child(_lp_unit(civ, ut, level, u, st_s))
+	ah.add_child(g)
+	var own := royal
+	if own == "":
+		var al: Array = Rules.army_of(civ)
+		own = String(al[mini(level, al.size() - 1)]) if not al.is_empty() else ""
+	if own != "":
+		ah.add_child(_lp_special(civ, own, level, u, st_s))
+	right.add_child(army)
 
 
-static func _guard(body: VBoxContainer, civ: String, level: int) -> void:
-	_section(body, I18n.unit_name("militia", civ))
-	body.add_child(UiKit.label(I18n.t("Şəhərdə çıxır və onu qoruyur."), 15, UiKit.DIM))
-	var g := _grid(body, 1)
-	g.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
-	var c := _card(art(civ, "militia", level + 1), I18n.unit_name("militia", civ), "militia", _card_state(civ, level))
-	c.custom_minimum_size = Vector2(220, 0)
-	g.add_child(c)
+static func _lp_unit(civ: String, ut: String, level: int, u: float, st_s: Dictionary) -> Control:
+	var p := Lp.tile(u, Color.WHITE, 5.0)
+	p.name = "Unit_" + ut
+	p.custom_minimum_size = Vector2(92, 112) * u
+	var st: Dictionary = Rules.unit_stats(st_s, {"type": ut, "owner": "_card"})
+	p.tooltip_text = "%s\n❤ %d  ⚔ %d  🛡 %d  ➜ %d" % [I18n.unit_name(ut, civ), int(st.hp), int(st.attack), int(st.defense), int(st.move)]
+	p.mouse_filter = Control.MOUSE_FILTER_PASS
+	var v := Lp.v(u, 2)
+	var tex := art(civ, ut, level + 1)
+	if tex != null:
+		var t := TextureRect.new()
+		t.texture = tex
+		t.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		t.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		t.custom_minimum_size = Vector2(70, 64) * u
+		t.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		v.add_child(t)
+	else:
+		var q := Lp.tc("?", 34.0, Lp.GOLD, u)
+		q.custom_minimum_size = Vector2(70, 64) * u
+		q.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+		v.add_child(q)
+	var nm := Lp.tc(I18n.unit_name(ut, civ), 12.0, Lp.CREAM, u, true)
+	nm.custom_minimum_size.x = 80.0 * u
+	v.add_child(nm)
+	p.add_child(v)
+	return p
 
 
-static func _commanders(body: VBoxContainer, civ: String, level: int, cols: int) -> void:
-	var rank := I18n.unit_name("commander", civ)
-	_section(body, I18n.t("Sərkərdələr: {rank} ({n})", {"rank": rank, "n": level + 1}))
-	body.add_child(UiKit.label(I18n.t("Bu hökmdarın {n} fərqli sərkərdəsi var.", {"n": level + 1}), 15, UiKit.DIM))
-	var st_s := _card_state(civ, level)
-	var g := _grid(body, cols)
-	for k in range(1, level + 2):
-		g.add_child(_card(art(civ, "commander", level + 1, k), "%s %d" % [rank, k], "commander", st_s))
+static func _lp_special(civ: String, ut: String, level: int, u: float, st_s: Dictionary) -> Control:
+	var p := Lp.panel(u, Color(1.25, 1.05, 0.8), 14.0)
+	p.name = "Special"
+	p.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	var v := Lp.v(u, 6)
+	p.add_child(v)
+	v.add_child(Lp.tc(I18n.upper(I18n.t("Xüsusi birlik")) + ":", 15.0, Lp.SOFT, u))
+	var tex := art(civ, ut, level + 1)
+	if tex != null:
+		var t := TextureRect.new()
+		t.texture = tex
+		t.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		t.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		t.custom_minimum_size = Vector2(160, 130) * u
+		v.add_child(t)
+	else:
+		v.add_child(ArmyView.unit_picture(civ, ut, level, Color(Data.civs[civ].color), 130.0 * u))
+	var nm := Lp.tc(I18n.unit_name(ut, civ), 19.0, Lp.CREAM, u, true)
+	nm.name = "SpecialName"
+	nm.custom_minimum_size.x = 200.0 * u
+	v.add_child(nm)
+	var st: Dictionary = Rules.unit_stats(st_s, {"type": ut, "owner": "_card"})
+	for s in [["⚔", "Hücum", int(st.attack)], ["🛡", "Müdafiə", int(st.defense)], ["➜", "Hərəkət", int(st.move)], ["❤", "Can", int(st.hp)]]:
+		var row := Lp.h(u, 8)
+		var a := Lp.t(s[0] + "  " + I18n.t(s[1]) + ":", 16.0, Lp.SOFT, u)
+		a.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		row.add_child(a)
+		row.add_child(Lp.t(str(s[2]), 17.0, Lp.CREAM, u))
+		v.add_child(row)
+	if int(st.get("range", 1)) > 1:
+		var row := Lp.h(u, 8)
+		var a := Lp.t("🏹  " + I18n.t("Məsafə") + ":", 16.0, Lp.SOFT, u)
+		a.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		row.add_child(a)
+		row.add_child(Lp.t(str(int(st.range)), 17.0, Lp.CREAM, u))
+		v.add_child(row)
+	var tt := ArmyView.trait_text(ut)
+	if tt != "":
+		v.add_child(Lp.tc("✦ " + tt, 14.0, Color("7fd6c9"), u, true))
+	return p

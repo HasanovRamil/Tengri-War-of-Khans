@@ -5,22 +5,8 @@ extends RefCounted
 
 ## A full-screen sheet with a title, a close button and a scrolling body; returns [sheet, body]
 static func sheet(g, title: String) -> Array:
-	var bg := PanelContainer.new()
-	bg.set_anchors_preset(Control.PRESET_FULL_RECT)
-	bg.add_theme_stylebox_override("panel", UiKit.box(UiKit.BG, 0))
-	var v := VBoxContainer.new()
-	v.add_theme_constant_override("separation", 10)
-	bg.add_child(v)
-	var head := HBoxContainer.new()
-	head.add_theme_constant_override("separation", 12)
-	v.add_child(head)
-	var close := UiKit.button("✕", func(): g.close_screen())
-	close.custom_minimum_size = Vector2(64, 64)
-	head.add_child(close)
-	var tl := UiKit.title(title, 34)
-	tl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	tl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	head.add_child(tl)
+	var w := window(g, title)
+	var v: VBoxContainer = w[1]
 	var sc := ScrollContainer.new()
 	sc.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
@@ -29,7 +15,113 @@ static func sheet(g, title: String) -> Array:
 	body.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	body.add_theme_constant_override("separation", 10)
 	sc.add_child(body)
-	return [bg, body]
+	return [w[0], body]
+
+
+## The low-poly window of the game's screens (mock-ups 19-20): the map dimmed behind, the carved
+## frame, the title on a plank across its top edge and a square close button at its top right.
+## Returns [root, column, head]: the column takes the content, `head` (an HBox right of the title)
+## takes extra controls such as the gold count.
+static func window(g, title: String) -> Array:
+	var bg := PanelContainer.new()
+	bg.set_anchors_preset(Control.PRESET_FULL_RECT)
+	var dim := StyleBoxFlat.new()
+	dim.bg_color = Color(0.05, 0.035, 0.02, 0.72)
+	bg.add_theme_stylebox_override("panel", dim)
+	bg.mouse_filter = Control.MOUSE_FILTER_STOP
+	var vs: Vector2 = g.get_viewport().get_visible_rect().size if g != null and g.is_inside_tree() else Vector2(1280, 800)
+	var wide := vs.x > vs.y
+	var outer := MarginContainer.new()
+	var mx := 16 if not wide else int(clampf(vs.x * 0.03, 16, 60))
+	outer.add_theme_constant_override("margin_left", mx)
+	outer.add_theme_constant_override("margin_right", mx)
+	outer.add_theme_constant_override("margin_top", 12)
+	outer.add_theme_constant_override("margin_bottom", 12)
+	bg.add_child(outer)
+	var frame := PanelContainer.new()
+	frame.add_theme_stylebox_override("panel", Yurt.small_box("yt_panel", int(Yurt.PANEL_CORNER), 0.62 if wide else 0.55, Vector4(22, 16, 22, 20)))
+	outer.add_child(frame)
+	var v := VBoxContainer.new()
+	v.add_theme_constant_override("separation", 10)
+	frame.add_child(v)
+	var head := HBoxContainer.new()
+	head.add_theme_constant_override("separation", 10)
+	v.add_child(head)
+	var extra := HBoxContainer.new()
+	extra.add_theme_constant_override("separation", 8)
+	extra.custom_minimum_size.x = 56
+	head.add_child(extra)
+	var plank := _plank_title(title, 26 if wide else 22)
+	plank.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	head.add_child(plank)
+	var right := HBoxContainer.new()
+	right.custom_minimum_size.x = 56
+	right.alignment = BoxContainer.ALIGNMENT_END
+	head.add_child(right)
+	right.add_child(close_btn(func(): g.close_screen()))
+	# the two sides weigh the same, so the title stays in the middle
+	var even := func():
+		var w := maxf(extra.get_combined_minimum_size().x, 56.0)
+		extra.custom_minimum_size.x = w
+		right.custom_minimum_size.x = w
+	extra.resized.connect(even)
+	return [bg, v, extra]
+
+
+## The title on the plank of the menus (three pictures), shrunk to its words
+static func _plank_title(text: String, size: int) -> Control:
+	var c := CenterContainer.new()
+	c.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var l := Yurt.outlined(I18n.upper(text), size, Yurt.LABEL_GOLD, 560.0)
+	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	var host := MarginContainer.new()
+	host.add_theme_constant_override("margin_left", size * 2)
+	host.add_theme_constant_override("margin_right", size * 2)
+	host.add_theme_constant_override("margin_top", 6)
+	host.add_theme_constant_override("margin_bottom", 8)
+	host.custom_minimum_size.y = size * 2.3
+	host.draw.connect(func(): Yurt.draw_plate(host, "lp_plank", Rect2(Vector2.ZERO, host.size)))
+	host.add_child(l)
+	c.add_child(host)
+	return c
+
+
+## The square carved close button (✕) of the screens
+static func close_btn(cb: Callable, side := 52.0) -> Button:
+	var b := Button.new()
+	b.name = "Close"
+	b.focus_mode = Control.FOCUS_NONE
+	b.custom_minimum_size = Vector2(side, side)
+	b.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	b.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	b.tooltip_text = I18n.t("Bağla")
+	for st in ["normal", "hover", "pressed", "focus"]:
+		var sb := Yurt.small_box("lp_wood", 18, side / 42.0, Vector4.ZERO)
+		sb.modulate_color = {"normal": Color.WHITE, "hover": Color(1.15, 1.12, 1.06), "pressed": Color(0.82, 0.8, 0.78), "focus": Color.WHITE}[st]
+		b.add_theme_stylebox_override(st, sb)
+	b.text = "✕"
+	b.add_theme_font_override("font", UiKit.font("Commissioner_700Bold"))
+	b.add_theme_font_size_override("font_size", roundi(side * 0.5))
+	for st in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color"]:
+		b.add_theme_color_override(st, Yurt.CREAM)
+	b.add_theme_color_override("font_outline_color", Yurt.OUTLINE)
+	b.add_theme_constant_override("outline_size", 4)
+	b.pressed.connect(UiKit._click)
+	b.pressed.connect(cb)
+	return b
+
+
+## The yurt's inside, dark and soft, behind a full-screen sheet (it ignores the pointer)
+static func _yurt_backdrop(bg: Control) -> void:
+	var t := TextureRect.new()
+	t.texture = UiKit.art("hm_bg_blur")
+	t.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	t.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+	t.set_anchors_preset(Control.PRESET_FULL_RECT)
+	t.modulate = Color(0.32, 0.29, 0.26)
+	t.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	bg.add_child(t)
 
 
 ## Takes the scroll area out of a sheet (its content scrolls by itself); returns the sheet's column
@@ -47,31 +139,26 @@ static func research(g) -> Control:
 	var s: Dictionary = g.plan
 	var me := Rules.player(s, g.ME)
 	var cities := Rules.cities_of(s, g.ME).size()
-	var bg := PanelContainer.new()
-	bg.set_anchors_preset(Control.PRESET_FULL_RECT)
-	bg.add_theme_stylebox_override("panel", UiKit.box(UiKit.BG, 0))
-	var v := VBoxContainer.new()
-	v.add_theme_constant_override("separation", 10)
-	bg.add_child(v)
-	var head := HBoxContainer.new()
-	head.add_theme_constant_override("separation", 12)
-	v.add_child(head)
-	var close := UiKit.button("✕", func(): g.close_screen())
-	close.custom_minimum_size = Vector2(64, 64)
-	head.add_child(close)
-	var tl := UiKit.title(I18n.t("Araşdırma ağacı"), 34)
-	tl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	tl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	head.add_child(tl)
-	var gold := UiKit.label("🪙 %d" % me.resources.gold, 26, UiKit.GOLD, true)
+	var w := window(g, I18n.t("Araşdırma ağacı"))
+	var bg: Control = w[0]
+	var col: VBoxContainer = w[1]
+	var gold := UiKit.label("🪙 %d" % me.resources.gold, 22, UiKit.GOLD, true)
+	gold.name = "Gold"
 	gold.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	gold.autowrap_mode = TextServer.AUTOWRAP_OFF
-	head.add_child(gold)
+	w[2].add_child(gold)
+	# wide screens: the tree on the left, what is picked in a column on its right (mock-up 19)
+	var wide_screen: bool = g.get_viewport().get_visible_rect().size.x > g.get_viewport().get_visible_rect().size.y
+	var v: BoxContainer = HBoxContainer.new() if wide_screen else VBoxContainer.new()
+	v.add_theme_constant_override("separation", 10)
+	v.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	col.add_child(v)
 
 	var mode = s.get("diplomacyMode", "")
 	var tech_cost := func(t: Dictionary) -> int: return Data.tech_cost(t, cities, me.civId, me.techs, mode)
 	var holder := Control.new()
 	holder.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	holder.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	holder.clip_contents = true
 	v.add_child(holder)
 	var tree := TechTree.new()
@@ -90,8 +177,10 @@ static func research(g) -> Control:
 		cam.add_child(btn)
 
 	var info := PanelContainer.new()
-	info.add_theme_stylebox_override("panel", UiKit.box(UiKit.PANEL, 16, UiKit.LINE))
+	info.add_theme_stylebox_override("panel", Yurt.section_box(20))
 	info.custom_minimum_size.y = 150
+	if wide_screen:
+		info.custom_minimum_size = Vector2(360, 0)
 	v.add_child(info)
 	var fill := func(id: String) -> void:
 		UiKit.clear(info)
@@ -220,17 +309,8 @@ static func _dip_grid(wide: bool) -> GridContainer:
 
 
 static func _dip_head(icon: String, text: String, color: Color) -> Control:
-	var row := HBoxContainer.new()
-	row.add_theme_constant_override("separation", 8)
-	var l := UiKit.title(icon + "  " + text, 22, color)
-	row.add_child(l)
-	var line := ColorRect.new()
-	line.color = UiKit.LINE
-	line.custom_minimum_size = Vector2(0, 1)
-	line.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	line.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	row.add_child(line)
-	return row
+	# a winged heading in the middle, as the menus' sections
+	return Yurt.section(text, 20)
 
 
 static func _dip_note(text: String, color: Color) -> Control:
@@ -241,12 +321,11 @@ static func _dip_note(text: String, color: Color) -> Control:
 static func _dip_card(border: Color, bg := UiKit.PANEL) -> Array:
 	var card := PanelContainer.new()
 	card.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	var st := UiKit.box(bg, 14, border)
-	st.content_margin_left = 16
-	st.content_margin_right = 16
-	st.content_margin_top = 12
-	st.content_margin_bottom = 12
+	# the carved low-poly box; the relation's colour stays as a thin line along its left side
+	var st := Yurt.small_box("yt_panel_s", 43, 0.5, Vector4(20, 14, 18, 14))
 	card.add_theme_stylebox_override("panel", st)
+	if border != UiKit.LINE and bg == UiKit.PANEL:
+		card.draw.connect(func(): card.draw_rect(Rect2(Vector2(7, 14), Vector2(4, card.size.y - 28)), Color(border, 0.85)))
 	var v := VBoxContainer.new()
 	v.add_theme_constant_override("separation", 8)
 	card.add_child(v)
@@ -321,17 +400,49 @@ static func _dip_me_row(s: Dictionary, me: Dictionary, met: Array) -> Control:
 static func _dip_people_head(s: Dictionary, me_id: String, p: Dictionary, flag := 40) -> HBoxContainer:
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override("separation", 12)
-	row.add_child(Home._flag(p.civId, flag))
+	# the ruler's face in a carved frame (mock-up 20), "?" where there is no picture yet
+	row.add_child(ruler_face(p, flag * 1.5))
 	var col := VBoxContainer.new()
 	col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	col.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	col.add_theme_constant_override("separation", 0)
 	row.add_child(col)
+	var line := HBoxContainer.new()
+	line.add_theme_constant_override("separation", 8)
+	col.add_child(line)
+	line.add_child(Home._flag(p.civId, 26))
 	var name := UiKit.label(I18n.player_name(p), 20, Color(p.color).lightened(0.35), true)
 	name.autowrap_mode = TextServer.AUTOWRAP_OFF
 	name.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
-	col.add_child(name)
+	name.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	line.add_child(name)
 	col.add_child(UiKit.label(I18n.ruler_name(p), 14, UiKit.DIM))
 	return row
+
+
+## A ruler's painted face in the carved square frame; "?" when the ruler has no picture yet
+static func ruler_face(p: Dictionary, sz := 60.0) -> Control:
+	var frame := PanelContainer.new()
+	frame.name = "Face"
+	frame.add_theme_stylebox_override("panel", Yurt.small_box("lp_tile", 17, clampf(sz / 90.0, 0.4, 1.0), Vector4(4, 4, 4, 4)))
+	frame.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	frame.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var path := "res://art/portraits/%s_%d.webp" % [p.get("civId", ""), int(p.get("ruler", 2))]
+	var pic: Texture2D = load(path) if ResourceLoader.exists(path) else MapArt.portrait(String(p.get("civId", "")))
+	if pic != null:
+		var r := TextureRect.new()
+		r.texture = pic
+		r.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		r.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+		r.custom_minimum_size = Vector2(sz - 8, sz - 8)
+		r.clip_contents = true
+		r.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		frame.add_child(r)
+	else:
+		var q := Yurt.outlined("?", sz * 0.5, Yurt.LABEL_GOLD, sz)
+		q.custom_minimum_size = Vector2(sz - 8, sz - 8)
+		frame.add_child(q)
+	return frame
 
 
 static func _dip_people_card(g, s: Dictionary, me: Dictionary, p: Dictionary, no_ally: bool, can_talk: bool, can_ally: bool) -> Control:

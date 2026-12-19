@@ -19,7 +19,7 @@ var _drum: Label
 var _drum_box: PanelContainer
 var _who: Label
 var _hint: Label
-var _list: VBoxContainer
+var _list: GridContainer
 var _btn: Button
 var _box: VBoxContainer ## title, hint, drum / rounds, list, button
 
@@ -33,14 +33,25 @@ static func make(s: Dictionary, viewer: String) -> OrderDraw:
 
 func _ready() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	add_theme_stylebox_override("panel", UiKit.box(Color(UiKit.BG, 0.97), 0))
+	add_theme_stylebox_override("panel", UiKit.box(Color("1d140c"), 0))
+	# the inside of the yurt (mock-up 21), dimmed a little so the cards stand out
+	var wide := get_viewport_rect().size.x > get_viewport_rect().size.y
+	var back := TextureRect.new()
+	back.texture = UiKit.art("lp_bg_pc" if wide else "lp_bg")
+	back.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	back.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+	back.modulate = Color(0.62, 0.58, 0.54)
+	back.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(back)
 	var order: Array = state.get("turnOrder", [])
 	var draw: Dictionary = state.get("turnDraw", {})
 	for p in state.players:
 		drawn[p.id] = int(draw.get(p.id, order.find(p.id) + 1))
 	var m := MarginContainer.new()
+	# wide screens: one column of at most 1000 px in the middle
+	var side := 24 if not wide else maxi(24, int((get_viewport_rect().size.x - 1000.0) / 2.0))
 	for k in ["left", "right"]:
-		m.add_theme_constant_override("margin_" + k, 24)
+		m.add_theme_constant_override("margin_" + k, side)
 	m.add_theme_constant_override("margin_top", 40)
 	m.add_theme_constant_override("margin_bottom", 30)
 	add_child(m)
@@ -48,12 +59,19 @@ func _ready() -> void:
 	v.add_theme_constant_override("separation", 12)
 	m.add_child(v)
 	_box = v
-	var tl := UiKit.title(I18n.t("Sıra püşklə təyin olunur"), 34)
-	tl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	v.add_child(tl)
-	_hint = UiKit.label(I18n.t("Hər hökmdar 1-dən {n}-ə qədər bir rəqəm çəkir. 1 birinci oynayır.", {"n": state.players.size()}), 19, UiKit.DIM)
+	# the carved title board: the title and, under it, what is going on
+	var board := PanelContainer.new()
+	board.add_theme_stylebox_override("panel", Yurt.small_box("yt_panel_s", 43, 0.6, Vector4(22, 14, 22, 14)))
+	v.add_child(board)
+	var bv := VBoxContainer.new()
+	bv.add_theme_constant_override("separation", 4)
+	board.add_child(bv)
+	var tl := Yurt.outlined(I18n.upper(I18n.t("Sıra püşklə təyin olunur")), 30, Yurt.LABEL_GOLD, 640.0)
+	tl.custom_minimum_size.y = 40
+	bv.add_child(tl)
+	_hint = UiKit.label(I18n.t("Hər hökmdar 1-dən {n}-ə qədər bir rəqəm çəkir. 1 birinci oynayır.", {"n": state.players.size()}), 18, Yurt.SOFT)
 	_hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	v.add_child(_hint)
+	bv.add_child(_hint)
 	_who = UiKit.label(" ", 22, UiKit.TEXT, true)
 	_who.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	v.add_child(_who)
@@ -72,11 +90,18 @@ func _ready() -> void:
 	sc.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	v.add_child(sc)
-	_list = VBoxContainer.new()
+	# the rulers as cards, two to four in a row (mock-up 21)
+	var n: int = state.players.size()
+	var cols := 2 if n <= 4 else (3 if n <= 9 else 4)
+	if wide:
+		cols = mini(n, 4 if n <= 8 else 6)
+	_list = GridContainer.new()
+	_list.columns = cols
 	_list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	_list.add_theme_constant_override("separation", 6)
+	_list.add_theme_constant_override("h_separation", 10)
+	_list.add_theme_constant_override("v_separation", 10)
 	sc.add_child(_list)
-	_btn = UiKit.button(I18n.t("Ötür"), _press, "main")
+	_btn = Yurt.gold_button(I18n.t("Ötür"), _press, true, 64.0)
 	v.add_child(_btn)
 	_rows()
 	_run()
@@ -94,31 +119,57 @@ func _rows() -> void:
 	var list: Array = state.players.duplicate()
 	if finished:
 		list.sort_custom(func(a, b): return drawn[a.id] < drawn[b.id])
+	var cols := _list.columns
+	var face := 92.0 if cols <= 2 else (70.0 if cols == 3 else 54.0)
+	if get_viewport_rect().size.x > get_viewport_rect().size.y:
+		face = 88.0 if cols <= 4 else 64.0
 	for p in list:
 		var on: bool = cur >= 0 and state.players[cur].id == p.id
-		var row := PanelContainer.new()
-		var sb := UiKit.box(UiKit.PANEL2 if on else UiKit.PANEL, 14, Color(p.color) if on else (UiKit.GOLD if p.id == me else Color(0, 0, 0, 0)))
-		if on:
-			sb.set_border_width_all(3)
-		row.add_theme_stylebox_override("panel", sb)
-		var h := HBoxContainer.new()
-		h.add_theme_constant_override("separation", 12)
-		row.add_child(h)
-		h.add_child(Home._flag(p.civId, 52))
-		var tv := VBoxContainer.new()
-		tv.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		h.add_child(tv)
-		tv.add_child(UiKit.label(I18n.civ_short(p.civId), 21, Color(p.color).lightened(0.35), true))
-		tv.add_child(UiKit.label(I18n.t("Sən") if p.id == me else I18n.ruler_name(p), 17, UiKit.DIM))
-		var chip := UiKit.label(str(got[p.id]) if got.has(p.id) else "·", 26, UiKit.ON_GOLD if got.has(p.id) else UiKit.DIM, true)
-		chip.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		chip.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-		chip.custom_minimum_size = Vector2(52, 52)
-		chip.autowrap_mode = TextServer.AUTOWRAP_OFF
-		chip.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-		chip.add_theme_stylebox_override("normal", UiKit.disc(UiKit.GOLD if got.has(p.id) else UiKit.PANEL2, 52))
-		h.add_child(chip)
-		_list.add_child(row)
+		var mine: bool = p.id == me
+		var card := PanelContainer.new()
+		card.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		card.add_theme_stylebox_override("panel", Yurt.small_box("yt_panel_s", 43, 0.45 if cols <= 3 else 0.36, Vector4(10, 10, 10, 10)))
+		if on or mine:
+			# the ruler drawing now in their colour, you in gold
+			var edge: Color = Color(p.color).lightened(0.2) if on else Yurt.LABEL_GOLD
+			card.draw.connect(func(): card.draw_rect(Rect2(Vector2(3, 3), card.size - Vector2(6, 6)), edge, false, 3.0))
+		var cv := VBoxContainer.new()
+		cv.add_theme_constant_override("separation", 4)
+		cv.alignment = BoxContainer.ALIGNMENT_CENTER
+		card.add_child(cv)
+		var top := HBoxContainer.new()
+		top.alignment = BoxContainer.ALIGNMENT_CENTER
+		top.add_theme_constant_override("separation", 6)
+		cv.add_child(top)
+		top.add_child(Screens.ruler_face(p, face))
+		var fl := Home._flag(p.civId, roundi(face * 0.3))
+		fl.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
+		top.add_child(fl)
+		var nm := Yurt.outlined(I18n.upper(I18n.t("Sən") if mine else I18n.ruler_name(p)), 17 if cols <= 2 else 14, Yurt.CREAM, face * 1.9, 2)
+		nm.custom_minimum_size.y = nm.size.y
+		cv.add_child(nm)
+		var civ := UiKit.label("(" + I18n.civ_short(p.civId) + ")", 13, Yurt.SOFT, true)
+		civ.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		civ.autowrap_mode = TextServer.AUTOWRAP_OFF
+		civ.clip_text = true
+		cv.add_child(civ)
+		# the number drawn on a small plate: "·" until it is drawn
+		var plate := PanelContainer.new()
+		plate.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+		plate.add_theme_stylebox_override("panel", Yurt.small_box("yt_plate", 17, 0.8, Vector4(14, 2, 14, 4)))
+		cv.add_child(plate)
+		var pv := VBoxContainer.new()
+		pv.add_theme_constant_override("separation", -6)
+		plate.add_child(pv)
+		var num := Yurt.outlined(str(got[p.id]) if got.has(p.id) else "·", 26 if cols <= 2 else 20, Yurt.LABEL_GOLD if got.has(p.id) else Yurt.SOFT, 80.0)
+		num.name = "Number"
+		num.custom_minimum_size.y = num.size.y
+		pv.add_child(num)
+		var word := UiKit.label(I18n.upper(I18n.t("növbə")), 11, Yurt.SOFT, true)
+		word.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		word.autowrap_mode = TextServer.AUTOWRAP_OFF
+		pv.add_child(word)
+		_list.add_child(card)
 
 
 func _wait(sec: float) -> bool:
@@ -193,7 +244,10 @@ static func rounds_box(s: Dictionary, from_round: int, count: int) -> VBoxContai
 		var at := s.duplicate()
 		at.round = from_round + r
 		var row := PanelContainer.new()
-		row.add_theme_stylebox_override("panel", UiKit.box(UiKit.PANEL2 if r == 0 else UiKit.PANEL, 12, UiKit.GOLD if r == 0 else Color(0, 0, 0, 0)))
+		var rb := Yurt.small_box("yt_plate", 17, 0.8, Vector4(12, 6, 12, 6))
+		if r > 0:
+			rb.modulate_color = Color(0.8, 0.78, 0.76)
+		row.add_theme_stylebox_override("panel", rb)
 		v.add_child(row)
 		var h := HBoxContainer.new()
 		h.add_theme_constant_override("separation", 4)

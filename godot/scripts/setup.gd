@@ -6,8 +6,11 @@ extends Control
 ## Online: "create" adds the number of people, alliances and the turn time and makes a game on the
 ## server; "join" (a friend's code) only picks the state and ruler – the host made the settings.
 
+## friends to invite once the room is made (the online screen's "Dəvət et")
+static var invite_after: Array = []
 static var mode := "ai" ## ai, hotseat, create, join; in a waiting room: seat (my state/ruler), room (host: settings)
 static var join_code := ""
+static var preselect := "" ## a roster ruler id to start with (the ruler page's "Bu hökmdarla oyna")
 static var room := {} ## the waiting room (Lobby's game summary) for the seat / room modes
 ## what the page held when the player went to the store from it; put back on return (same mode / code)
 static var _resume := {}
@@ -60,6 +63,14 @@ func _ready() -> void:
 		sel = String(mine[0])
 	if mode == "hotseat":
 		picked = picked.filter(func(c): return mine.has(c))
+	if preselect != "" and Data.roster.has(preselect) and Store.owns_ruler(preselect):
+		var pr: Dictionary = Data.roster[preselect]
+		sel = String(pr.civId)
+		roster_pick[sel] = preselect
+		var leg = pr.get("legacy")
+		if leg is String:
+			ruler_pick[sel] = int(String(leg).split(":")[1]) - 1
+	preselect = ""
 	# a purchase (or the account's gifts) arriving redraws the rulers; store messages show under them
 	Store.changed.connect(_on_store_changed)
 	Store.message.connect(_on_store_message)
@@ -239,81 +250,42 @@ func _on_store_message(t: String) -> void:
 
 func _build() -> void:
 	var titles := {"ai": "Oyunu qur", "hotseat": Layout.one_device(), "create": "Oyun yarat", "join": "Oyuna qoşul", "seat": "Dövləti dəyiş", "room": "Otaq ayarları"}
-	if UiKit.is_wide(self):
-		# PC / tablet: the side menu and the whole window
-		var parts := UiKit.nav_page(self, UiKit.nav_section(self), I18n.t(titles[mode]), _back)
-		_body = parts[0]
-		_body.mouse_filter = Control.MOUSE_FILTER_PASS
-		_bottom = parts[1]
-		var psc := find_child("PageScroll", true, false) as ScrollContainer
-		if psc != null:
-			psc.scroll_deadzone = 12
-	else:
-		_build_frame(I18n.t(titles[mode]))
+	# the yurt frame on a phone and a PC alike
+	var parts := UiKit.nav_page(self, UiKit.nav_section(self), I18n.t(titles[mode]), _back, {"qut_pill": mode in ["ai", "hotseat", "create"]})
+	_body = parts[0]
+	_body.mouse_filter = Control.MOUSE_FILTER_PASS
+	_bottom = parts[1]
 	if step == 0 and mode in ["ai", "hotseat", "create"]:
-		# what this mode is, in plain words, above its settings
-		var intro := PanelContainer.new()
-		intro.add_theme_stylebox_override("panel", UiKit.box(Color("151d3a"), 15, UiKit.GOLD))
-		var iv := VBoxContainer.new()
-		iv.add_theme_constant_override("separation", 3)
-		intro.add_child(iv)
-		var head := I18n.t("Yeni onlayn oyun")
+		# a game here: against the computer or friends on one device (the home screen's "Yeni oyun"
+		# opens this screen); what the mode is, in plain words, under the switch
 		var about := I18n.t("Başqa oyunçularla internetlə oynayırsan, turları server hesablayır. Əvvəl xəritəni və qaydaları seç, növbəti addımda dövlətini və hökmdarını seçəcəksən.")
 		if mode == "ai":
-			head = I18n.t("Kompüterə qarşı")
 			about = I18n.t("Tək oynayırsan: bütün rəqiblərini kompüter idarə edir. İnternet lazım deyil.")
 		elif mode == "hotseat":
-			head = I18n.t(Layout.one_device())
 			about = I18n.t("2–8 nəfər bir cihazda növbə ilə oynayır: hər kəs öz növbəsində əmrlərini verir və cihazı növbəti oyunçuya ötürür. İstəsəniz, kompüter rəqiblər də əlavə edə bilərsiniz. İnternet lazım deyil.")
-		iv.add_child(UiKit.title("⚔  " + head, 24, UiKit.GOLD))
-		iv.add_child(UiKit.label(about, 15, UiKit.DIM))
+		var intro := PanelContainer.new()
+		intro.name = "ModeBox"
+		intro.add_theme_stylebox_override("panel", Yurt.section_box(18.0))
+		var iv := VBoxContainer.new()
+		iv.add_theme_constant_override("separation", 8)
+		intro.add_child(iv)
+		if mode == "create":
+			iv.add_child(Yurt.section(I18n.t("Yeni onlayn oyun"), 22.0))
+		else:
+			var sw := Yurt.tabs([["ai", I18n.t("Kompüterə qarşı")], ["hotseat", I18n.t(Layout.one_device())]], mode, func(id):
+				if id != mode:
+					mode = id
+					step = 0
+					App.go("setup"), 50.0)
+			sw.name = "ModeSwitch"
+			iv.add_child(sw)
+		var al := UiKit.label(about, 15, Yurt.SOFT)
+		iv.add_child(al)
 		_body.add_child(intro)
 	if step == 0:
 		_settings()
 	else:
 		_states()
-
-
-## The phone frame: "‹", the title, a scrolling body and the bottom buttons
-func _build_frame(title_text: String) -> void:
-	UiKit.clear(self)
-	var bg := ColorRect.new()
-	bg.color = UiKit.BG
-	bg.set_anchors_preset(Control.PRESET_FULL_RECT)
-	add_child(bg)
-	var m := MarginContainer.new()
-	m.set_anchors_preset(Control.PRESET_FULL_RECT)
-	for k in ["left", "right"]:
-		m.add_theme_constant_override("margin_" + k, 16)
-	m.add_theme_constant_override("margin_top", 20)
-	m.add_theme_constant_override("margin_bottom", 16)
-	add_child(m)
-	var v := VBoxContainer.new()
-	v.add_theme_constant_override("separation", 10)
-	m.add_child(v)
-	var head := HBoxContainer.new()
-	head.add_theme_constant_override("separation", 14)
-	v.add_child(head)
-	head.add_child(UiKit.back_button(_back, 56.0))
-	var tl := UiKit.title(title_text, 36)
-	tl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	tl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	head.add_child(tl)
-	var sc := ScrollContainer.new()
-	sc.name = "PageScroll"
-	sc.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	# Smooth vertical touch scrolling on Android/iOS even when starting drag over a button
-	sc.scroll_deadzone = 12
-	v.add_child(sc)
-	_body = VBoxContainer.new()
-	_body.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	_body.add_theme_constant_override("separation", 10)
-	_body.mouse_filter = Control.MOUSE_FILTER_PASS
-	sc.add_child(_body)
-	_bottom = VBoxContainer.new()
-	_bottom.add_theme_constant_override("separation", 8)
-	v.add_child(_bottom)
 
 
 func _back() -> void:
@@ -329,20 +301,29 @@ func _back() -> void:
 func _section(text: String) -> void:
 	var card := PanelContainer.new()
 	card.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	card.add_theme_stylebox_override("panel", UiKit.box(Color("171f3c"), 15, UiKit.LINE))
-	var margin := MarginContainer.new()
-	for edge in ["left", "right", "top", "bottom"]:
-		margin.add_theme_constant_override("margin_" + edge, 12)
-	card.add_child(margin)
+	# the carved yurt box with its title between two wings, like the mock-ups
+	card.add_theme_stylebox_override("panel", Yurt.section_box(20))
 	_active_group = VBoxContainer.new()
-	_active_group.add_theme_constant_override("separation", 9)
-	margin.add_child(_active_group)
-	_active_group.add_child(UiKit.title(text, 23, UiKit.TEXT))
+	_active_group.add_theme_constant_override("separation", 10)
+	card.add_child(_active_group)
+	_active_group.add_child(Yurt.section(text, 22))
 	_body.add_child(card)
 
 
 func _pills(items: Array, current, cb: Callable) -> void:
+	var host: Control = _active_group if _active_group != null else _body
+	# up to four short choices: one row of yurt tabs (gold = chosen)
+	var short := items.size() <= 4 and items.all(func(it): return String(it[1]).length() <= 12)
+	if short:
+		var row := Yurt.tabs(items.map(func(it): return [str(it[0]), it[1]]), str(current), func(id: String):
+			for it in items:
+				if str(it[0]) == id:
+					cb.call(it[0])
+			_build(), 50)
+		host.add_child(row)
+		return
 	var f := HFlowContainer.new()
+	f.alignment = FlowContainer.ALIGNMENT_CENTER
 	f.add_theme_constant_override("h_separation", 8)
 	f.add_theme_constant_override("v_separation", 8)
 	f.mouse_filter = Control.MOUSE_FILTER_PASS
@@ -351,10 +332,7 @@ func _pills(items: Array, current, cb: Callable) -> void:
 		b.custom_minimum_size = Vector2(76, 52)
 		b.mouse_filter = Control.MOUSE_FILTER_PASS
 		f.add_child(b)
-	if _active_group != null:
-		_active_group.add_child(f)
-	else:
-		_body.add_child(f)
+	host.add_child(f)
 
 
 func _note(text: String) -> void:
@@ -894,8 +872,11 @@ func _online_settings() -> void:
 	_pills([["public", I18n.t("Açıq oyun")], ["private", I18n.t("Gizli oyun")]], visibility, func(v): visibility = v)
 	_note(I18n.t("Oyun «Açıq oyunlar» siyahısında görünür. İstənilən oyunçu oradan qoşula bilər.") if visibility == "public" else I18n.t("Oyun heç bir siyahıda görünmür. Yalnız 6 rəqəmli otaq kodunu göndərdiyin dostların qoşula bilər."))
 	_section(I18n.t("Neçə nəfər oynayır"))
+	# as many people as the map takes, bots included (small 4 … massive 16), as the server allows
+	var cap := int(_size().maxRivals) + 1
+	humans = clampi(humans, 2, cap)
 	var nums := []
-	for n in range(2, 9):
+	for n in range(2, cap + 1):
 		nums.append([n, str(n)])
 	_pills(nums, humans, func(n):
 		humans = n
@@ -968,6 +949,10 @@ func _start_online() -> void:
 		_build()
 		return
 	Lobby.game_id = r.data.id
+	if mode == "create":
+		for fid in invite_after:
+			await Net.call_api("POST", "/api/games/%s/invite" % Lobby.game_id, {"friendId": fid})
+	invite_after = []
 	App.go("lobby")
 
 
