@@ -1645,7 +1645,10 @@
     "Oyun": "Game",
     "Hökmdar məlumatı": "Ruler info",
     "Ordu və qoşun birlikləri": "Army and troops",
-    "Xüsusi birlik": "Special unit"
+    "Xüsusi birlik": "Special unit",
+    "Belə mesaj yoxdur": "No such message",
+    "Bir az gözlə": "Wait a moment",
+    "Başlıq lazımdır": "A title is needed"
   },
   "data": {
     "civs": {

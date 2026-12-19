@@ -1645,7 +1645,10 @@
     "Oyun": "Игра",
     "Hökmdar məlumatı": "О правителе",
     "Ordu və qoşun birlikləri": "Армия и войска",
-    "Xüsusi birlik": "Особый отряд"
+    "Xüsusi birlik": "Особый отряд",
+    "Belə mesaj yoxdur": "Такого сообщения нет",
+    "Bir az gözlə": "Подождите немного",
+    "Başlıq lazımdır": "Нужен заголовок"
   },
   "data": {
     "civs": {

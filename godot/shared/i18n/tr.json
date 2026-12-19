@@ -1645,7 +1645,10 @@
     "Oyun": "Oyun",
     "Hökmdar məlumatı": "Hükümdar bilgisi",
     "Ordu və qoşun birlikləri": "Ordu ve birlikler",
-    "Xüsusi birlik": "Özel birlik"
+    "Xüsusi birlik": "Özel birlik",
+    "Belə mesaj yoxdur": "Böyle bir mesaj yok",
+    "Bir az gözlə": "Biraz bekle",
+    "Başlıq lazımdır": "Başlık gerekli"
   },
   "data": {
     "civs": {
