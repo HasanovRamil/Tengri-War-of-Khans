@@ -131,6 +131,9 @@ func call_api(method: String, path: String, body = null) -> Dictionary:
 			params.merge(data.params, true)
 		var r := _fail(code, I18n.t(msg, params))
 		r["params"] = params
+		# the server's answer stays readable after an error (e.g. under13, deleted)
+		if data is Dictionary:
+			r["data"] = data
 		return r
 	return {"ok": true, "status": code, "data": data, "error": ""}
 
@@ -154,13 +157,26 @@ func _remember(r: Dictionary) -> Dictionary:
 ## Sign-up step 1: the server checks the details and mails a 6-digit code (data.devCode on test servers).
 ## `consent` is the version of the privacy rules the player ticked «Qaydaları oxudum və qəbul edirəm» for
 ## (Privacy.version()); the server makes no account without it.
-func start_signup(username: String, email: String, password: String, consent: int) -> Dictionary:
-	return await call_api("POST", "/api/auth/register", {"username": username, "email": email, "password": password, "consentVersion": consent})
+## age: {"birthYear", "birthMonth", "parentConsent"} from the sign-up form (only "under 18 or not" is kept)
+func start_signup(username: String, email: String, password: String, consent: int, age: Dictionary = {}) -> Dictionary:
+	var body := {"username": username, "email": email, "password": password, "consentVersion": consent}
+	body.merge(age)
+	return await call_api("POST", "/api/auth/register", body)
 
 
 ## The player accepted this version of the privacy rules again (a new version, or an account from before them)
-func accept_privacy(version: int) -> Dictionary:
-	return await call_api("POST", "/api/me/consent", {"version": version})
+## (the age is asked again too; a player under 13 loses the account and is signed out)
+func accept_privacy(version: int, age: Dictionary = {}) -> Dictionary:
+	var body := {"version": version}
+	body.merge(age)
+	return await call_api("POST", "/api/me/consent", body)
+
+
+## A report about another player: {"userId": …} or {"gameId": …, "seat": …}, a reason (name, cheat, abuse, other)
+func report(target: Dictionary, reason: String, note := "") -> Dictionary:
+	var body := {"reason": reason, "note": note}
+	body.merge(target)
+	return await call_api("POST", "/api/report", body)
 
 
 ## Sign-up step 2: the code creates the account and logs in

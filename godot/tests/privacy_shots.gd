@@ -7,6 +7,8 @@ extends Node
 ## xvfb-run -a godot --path godot --rendering-driver opengl3 res://tests/privacy_shots.tscn
 const Privacy := preload("res://scripts/ui/privacy.gd")
 const StoreScript := preload("res://scripts/store.gd")
+const Age := preload("res://scripts/ui/age.gd")
+const Report := preload("res://scripts/ui/report.gd")
 
 var OUT := _tmp_dir("godot_privacy")
 var acc: Control
@@ -29,7 +31,7 @@ func _ready() -> void:
 	_check(Privacy.version() >= 1 and Privacy.version() == int(json.version), "the rules have a version (%d)" % Privacy.version())
 	for l in ["az", "en", "tr", "ru"]:
 		var t: Dictionary = d.texts.get(l, {})
-		_check(t.get("sections", []).size() == 10 and String(t.get("title", "")) != "", "%s: a title and 10 sections" % l)
+		_check(t.get("sections", []).size() == 18 and String(t.get("title", "")) != "", "%s: a title and 18 sections" % l)
 		_check(JSON.stringify(t).contains(String(d.email)), "%s: the contact e-mail is in the text" % l)
 	var bb := Privacy.bbcode(["Bir **qalın** söz [x]", "• bir", "• iki", "son"])
 	_check(bb == "Bir [b]qalın[/b] söz [lb]x]\n[ul]bir\niki[/ul]\nson", "**bold**, [ and list lines become BBCode: %s" % bb.c_escape())
@@ -37,6 +39,15 @@ func _ready() -> void:
 	_check(not StoreScript.needs_privacy({"privacyVersion": Privacy.version(), "consentVersion": Privacy.version()}), "an account that accepted this version is not asked")
 	_check(not StoreScript.needs_privacy({"consentVersion": 0}), "a server that knows nothing of the rules asks nothing")
 	_check(not StoreScript.needs_privacy({"privacyVersion": Privacy.version() - 1, "consentVersion": 0}), "a server that does not know this version asks nothing")
+
+	# --- the age table: the country's minimum age
+	DirAccess.remove_absolute(ProjectSettings.globalize_path(Age.FILE))
+	var Y := int(Time.get_date_dict_from_system(true).year)
+	_check(int(d.ageByCountry.DE) == 16 and int(d.ageByCountry.KR) == 14 and int(d.ageByCountry.FR) == 15 and not d.ageByCountry.has("AZ"), "the table: Germany 16, France 15, Korea 14, Azerbaijan the default 13")
+	_check(Age.status(Y - 30, 5) == "adult" and Age.status(Y - 15, 1) == "minor" and Age.status(Y - 5, 1) == "under" and Age.status(0, 0) == "", "the age answers: adult, minor, under, none")
+	Age.server_min = 16
+	_check(Age.min_age() == 16 and Age.status(Y - 15, 1) == "under", "the server's stricter age (16) wins over the device's")
+	Age.server_min = 0
 
 	# --- the sign-up form
 	AccountScreen.start_mode = "signup"
@@ -51,6 +62,23 @@ func _ready() -> void:
 	acc._inputs.password.text = "parol123"
 	acc._inputs.password2.text = "parol123"
 	await _shot("1_signup_empty")
+	_check(_find_meta(acc, "age_picker") != null, "the form asks the birth year and month")
+	acc._submit()
+	await _frames(3)
+	_check(acc.error == I18n.t(Age.NEEDS_BIRTH) and not acc.busy, "without the birth year and month nothing is sent")
+	(_find_meta(acc, "age_year") as OptionButton).select(15)
+	(_find_meta(acc, "age_year") as OptionButton).item_selected.emit(15)
+	(_find_meta(acc, "age_month") as OptionButton).select(1)
+	(_find_meta(acc, "age_month") as OptionButton).item_selected.emit(1)
+	await _frames(4)
+	_check(acc.age.year == Y - 14 and acc.age.month == 1 and _find_meta(acc, "age_parent") != null, "a player under 18 sees the parent's box")
+	await _shot("1b_signup_minor")
+	acc._submit()
+	await _frames(3)
+	_check(acc.error == I18n.t(Age.NEEDS_PARENT), "under 18 without the parent's box: nothing is sent")
+	acc.age.year = Y - 30
+	acc.age.month = 5
+	acc.age.parent = false
 	acc._submit()
 	await _frames(3)
 	_check(acc.error == I18n.t("Davam etmək üçün qaydaları qəbul et") and not acc.busy, "without the box: «Davam etmək üçün qaydaları qəbul edin», nothing is sent")
@@ -128,6 +156,7 @@ func _ready() -> void:
 	_find_button(cover, "accept").pressed.emit()
 	await _frames(4)
 	_check(is_instance_valid(cover) and not cover.is_queued_for_deletion() and tries[0] == 1, "a failed accept keeps it open")
+	_check(_find_meta(cover, "age_form") != null, "the required window asks the age too")
 	await get_tree().create_timer(0.3).timeout
 	await _shot("7_required_error")
 	_find_button(cover, "accept").pressed.emit()
@@ -144,6 +173,7 @@ func _ready() -> void:
 	await get_tree().create_timer(0.4).timeout
 	var read: Button = _find_meta(host, "privacy_open")
 	_check(read != null, "Ayarlar has «Qaydaları oxu»")
+	_check(_find_meta(host, "privacy_contact") != null and _find_meta(host, "privacy_my_data") != null, "Ayarlar has «Əlaqə» and «Məlumatlarımı yüklə»")
 	if read != null:
 		read.pressed.emit()
 		await _frames(4)
@@ -166,6 +196,29 @@ func _ready() -> void:
 		cover.queue_free()
 		await _frames(2)
 	I18n.lang = "az"
+
+	# --- «Şikayət et»: four reasons, «Göndər» lights up once one is picked
+	var rep := Report.open(host, {"userId": "x"}, "Pisad")
+	await get_tree().create_timer(0.3).timeout
+	var send: Button = _find_meta(rep, "report_send")
+	_check(send != null and send.disabled, "the report window opens with «Göndər» off")
+	var reasons := rep.find_children("*", "Button", true, false).filter(func(b): return b.has_meta("report_reason"))
+	_check(reasons.size() == 4, "the report has four reasons")
+	reasons[0].pressed.emit()
+	await _frames(2)
+	_check(not send.disabled, "picking a reason lights «Göndər»")
+	await _shot("10_report")
+	rep.queue_free()
+
+	# --- under the minimum age: no account, and the device remembers it for a day
+	acc._go("signup")
+	acc.age.year = Y - 9
+	acc.age.month = 1
+	acc._submit()
+	await _frames(4)
+	_check(Age.blocked() and acc.error == Age.under_text() and not acc.busy, "under the minimum age: no code is asked, the device remembers it")
+	await _shot("11_signup_under_age")
+	DirAccess.remove_absolute(ProjectSettings.globalize_path(Age.FILE))
 
 	print("%d FAILED" % failed if failed else "PRIVACY OK")
 	get_tree().quit(1 if failed else 0)

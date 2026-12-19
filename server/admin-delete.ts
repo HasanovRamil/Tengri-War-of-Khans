@@ -3,6 +3,7 @@
 // other people cannot do it, and the account is gone for good: its sign-in, its lobby seats, its friend links and
 // invitations; in a running game its empire is played by the computer. The deletion survives a restart.
 import { spawn } from 'node:child_process';
+import privacy from '../shared/privacy.json';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -34,7 +35,7 @@ const check = (ok: boolean, what: string) => { if (!ok) throw new Error(what); c
 try {
   await waitHealthy();
   const signup = async (username: string, email: string) => {
-    const st = await call('POST', '/api/auth/register', undefined, { username, email, password: 'parol123', consentVersion: 1 });
+    const st = await call('POST', '/api/auth/register', undefined, { username, email, password: 'parol123', consentVersion: privacy.version, birthYear: 2000, birthMonth: 1 });
     return call('POST', '/api/auth/register/verify', undefined, { email, code: st.devCode });
   };
   const admin = await signup('Xaqan', 'admin@example.com');
@@ -55,6 +56,15 @@ try {
   await call('POST', '/api/games/join', other.token, { code: running.code, civId: 'persia' });
   await call('POST', `/api/games/${running.id}/start`, victim.token);
   check((await call('GET', '/api/friends', other.token)).invites.some((iv: { gameId: string }) => iv.gameId === invited.id), 'Qalan has the invitation before');
+
+  // a report from the lobby seat: Qalan reports the victim's name; the admin replaces it with an anonymous one
+  check((await call('POST', '/api/report', other.token, { gameId: running.id, seat: 0, reason: 'name' })).ok === true, 'a report by game seat is filed');
+  const reps = await call('GET', '/api/admin/reports', admin.token);
+  check(reps.length === 1 && reps[0].targetId === vid && reps[0].status === 'open', 'the admin sees the open report');
+  const renamed = await call('POST', `/api/admin/reports/${reps[0].id}`, admin.token, { action: 'rename' });
+  check(/^Oyuncu\d{6}$/.test(renamed.name) && (await call('GET', `/api/admin/users/${vid}`, admin.token)).username === renamed.name, 'rename gives an anonymous name');
+  check((await call('GET', '/api/admin/reports', admin.token))[0].status === 'done', 'the report is closed');
+  await call('POST', `/api/admin/users/${vid}/username`, admin.token, { username: 'Silinen' }).catch(() => call('POST', '/api/me/username', victim.token, { username: 'Silinen' }));
 
   // the panel shows who it is about (name, username, e-mail) and that it is not an admin
   const card = await call('GET', `/api/admin/users/${vid}`, admin.token);

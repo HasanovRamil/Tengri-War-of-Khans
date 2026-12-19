@@ -7,6 +7,7 @@ extends Node
 ## and A's screen shows the replay and round 2. Then "↶" after "Turu bitir" takes the orders back.
 const Privacy := preload("res://scripts/ui/privacy.gd")
 
+const ADULT := {"birthYear": 1990, "birthMonth": 5, "parentConsent": false}
 var OUT := _tmp_dir("godot_online")
 
 var fails := 0
@@ -49,6 +50,8 @@ func _run() -> void:
 	acc._inputs.password.text = "gizli123"
 	acc._inputs.password2.text = "gizli123"
 	acc._set_consent(true) # the rules box: no account without it
+	acc.age.year = int(Time.get_date_dict_from_system(true).year) - 30 # the age question (an adult: no parent's box)
+	acc.age.month = 5
 	await _shot("2_signup")
 	# a typo in the domain: the server names the right address, the app offers it
 	await acc._submit()
@@ -69,7 +72,7 @@ func _run() -> void:
 
 	# ---- B: an account through Net only
 	Net.token = ""
-	var r: Dictionary = await Net.start_signup("Dost" + stamp, "dost%s@example.com" % stamp, "parol456", Privacy.version())
+	var r: Dictionary = await Net.start_signup("Dost" + stamp, "dost%s@example.com" % stamp, "parol456", Privacy.version(), ADULT)
 	r = await Net.finish_signup("dost%s@example.com" % stamp, str(r.data.devCode))
 	check(r.ok, "B signed up")
 	var tok_b := Net.token
@@ -78,7 +81,7 @@ func _run() -> void:
 	check(r.ok, "B sent a friend request")
 	# ---- online play needs a bought ruler: the CI admin (ADMIN_EMAILS=ci-admin@example.com) gives A and B premium
 	Net.token = ""
-	r = await Net.start_signup("CiAdmin", "ci-admin@example.com", "parol789", Privacy.version())
+	r = await Net.start_signup("CiAdmin", "ci-admin@example.com", "parol789", Privacy.version(), ADULT)
 	if r.ok:
 		r = await Net.finish_signup("ci-admin@example.com", str(r.data.devCode))
 	else:

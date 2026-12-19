@@ -3,6 +3,7 @@
 // token): a new password, the admin's "sign out everywhere", a deleted account. A wrong password is a 401 without
 // signedOut, so the app keeps the saved sign-in.
 import { spawn } from 'node:child_process';
+import privacy from '../shared/privacy.json';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -41,7 +42,7 @@ async function restart() {
 try {
   await waitHealthy();
   const signup = async (username: string, email: string) => {
-    const st = await call('POST', '/api/auth/register', undefined, { username, email, password: 'parol123', consentVersion: 1 });
+    const st = await call('POST', '/api/auth/register', undefined, { username, email, password: 'parol123', consentVersion: privacy.version, birthYear: 2000, birthMonth: 1 });
     return call('POST', '/api/auth/register/verify', undefined, { email, code: st.devCode });
   };
   const admin = await signup('Xaqan', 'admin@example.com');

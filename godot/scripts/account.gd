@@ -4,6 +4,7 @@ extends Control
 ## username + e-mail + password, confirmed by a 6-digit code mailed to the address; a forgotten
 ## password is reset the same way. Same server and accounts as the phone app.
 const Privacy := preload("res://scripts/ui/privacy.gd")
+const Age := preload("res://scripts/ui/age.gd")
 
 static var return_to_scene := "online"
 static var login_notice := ""
@@ -21,6 +22,10 @@ var busy := false
 var _inputs := {}
 ## the box «Qaydaları oxudum və qəbul edirəm» on the sign-up form (it stays ticked across the steps)
 var consent := false
+## the birth year and month on the sign-up form, and the parent's box under 18 (only "under 18" reaches the server's file)
+var age := {"year": 0, "month": 0, "parent": false}
+## the server's answer to the last call that failed (e.g. underAge, minAge)
+var _last_fail := {}
 var _meta_hit := false
 const NEEDS_CONSENT := "Davam etmək üçün qaydaları qəbul et"
 
@@ -44,6 +49,11 @@ func _ready() -> void:
 	theme = UiKit.theme()
 	set_anchors_preset(Control.PRESET_FULL_RECT)
 	_build()
+	# the minimum age is the country's (the server knows the IP's): the form's checks name the same age
+	Age.refresh(func():
+		if is_inside_tree() and mode == "signup":
+			_read()
+			_build())
 
 
 func _go(m: String) -> void:
@@ -98,12 +108,20 @@ func _build() -> void:
 		"login":
 			_field(body, "login", I18n.t("İstifadəçi adı və ya e-poçt"), I18n.t("xaqan və ya ad@gmail.com"))
 			_field(body, "password", I18n.t("Şifrə"), "", true)
+		"signup" when Age.blocked():
+			body.add_child(UiKit.label(Age.under_text(Age.blocked_age()), 21, Color("ff8a80"), true))
+			body.add_child(UiKit.label(I18n.t("Hesabsız oynamaq olar: kompüterə qarşı və bir cihazda dostlarla."), 18, UiKit.DIM))
 		"signup":
 			_field(body, "username", I18n.t("İstifadəçi adı"), "xaqan")
 			_field(body, "email", I18n.t("E-poçt"), "ad@gmail.com")
 			body.add_child(UiKit.label("⚠  " + I18n.t("Öz işlək e-poçtunu yaz: təsdiq kodu ora gələcək. Uydurma ünvanla qeydiyyat bitmir, şifrəni də bərpa edə bilməzsən."), 16, UiKit.GOLD))
 			_field(body, "password", I18n.t("Şifrə (ən azı 6 simvol)"), "", true)
 			_field(body, "password2", I18n.t("Şifrəni təkrarla"), "", true)
+			body.add_child(Age.form(age, func():
+				if error in [I18n.t(Age.NEEDS_BIRTH), I18n.t(Age.NEEDS_PARENT), Age.under_text()]:
+					_read()
+					error = ""
+					_build.call_deferred()))
 			_consent_row(body)
 		"signupCode", "resetCode":
 			_field(body, "code", I18n.t("6 rəqəmli kod"), "123456")
@@ -130,7 +148,7 @@ func _build() -> void:
 	var gap := Control.new()
 	gap.custom_minimum_size.y = 6
 	bottom.add_child(gap)
-	var main := UiKit.button(I18n.t("Gözlə…") if busy else I18n.t(texts[mode]), _submit, "main", not busy)
+	var main := UiKit.button(I18n.t("Gözlə…") if busy else I18n.t(texts[mode]), _submit, "main", not busy and not (mode == "signup" and Age.blocked()))
 	# no account without the rules: the button looks off until the box is ticked (a tap says why)
 	if mode == "signup" and not consent:
 		main.modulate = Color(1, 1, 1, 0.45)
@@ -172,11 +190,20 @@ func _submit() -> void:
 			if await _run(func(): return await Net.login(f.login.strip_edges(), f.password)):
 				await _authenticated()
 		"signup":
-			if not consent:
-				return _err(I18n.t(NEEDS_CONSENT))
 			if f.password != f.password2:
 				return _err(I18n.t("Şifrələr eyni deyil"))
-			var r = await _run(func(): return await Net.start_signup(f.username.strip_edges(), email, f.password, Privacy.version()))
+			var why := Age.problem(int(age.year), int(age.month), age.parent == true)
+			if why == Age.UNDER:
+				Age.block()
+				return _err(Age.under_text())
+			if why != "":
+				return _err(I18n.t(why))
+			if not consent:
+				return _err(I18n.t(NEEDS_CONSENT))
+			var r = await _run(func(): return await Net.start_signup(f.username.strip_edges(), email, f.password, Privacy.version(), _age_body()))
+			if _last_fail.get("underAge", false) == true:
+				Age.block(int(_last_fail.get("minAge", 0)))
+				_build()
 			if r:
 				_go("signupCode")
 				info = I18n.t("{email} ünvanına 6 rəqəmli kod göndərdik. Görmürsənsə, Spam qovluğuna bax.", {"email": email})
@@ -215,12 +242,18 @@ func _run(cb: Callable):
 	_build()
 	var r: Dictionary = await cb.call()
 	busy = false
+	_last_fail = {}
 	if not r.ok:
+		_last_fail = r.data if r.data is Dictionary else {}
 		suggestion = str(r.get("params", {}).get("email", ""))
 		_err(r.error)
 		return null
 	_build()
 	return r.data if r.data is Dictionary else {}
+
+
+func _age_body() -> Dictionary:
+	return Age.body(int(age.year), int(age.month), age.parent == true)
 
 
 func _err(msg: String) -> void:
@@ -234,7 +267,7 @@ func _resend() -> void:
 	var signup := mode == "signupCode"
 	var r = await _run(func():
 		if signup:
-			return await Net.start_signup(f.username.strip_edges(), email, f.password, Privacy.version())
+			return await Net.start_signup(f.username.strip_edges(), email, f.password, Privacy.version(), _age_body())
 		return await Net.start_reset(email))
 	if r:
 		info = I18n.t("Yeni kod göndərildi.")

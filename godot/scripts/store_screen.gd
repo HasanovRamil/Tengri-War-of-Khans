@@ -667,6 +667,7 @@ func _detail_wide() -> Control:
 			buy.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 			buy.disabled = why != ""
 			body.add_child(buy)
+			body.add_child(_one_time_note())
 		return wrap
 	return wrap
 
@@ -768,11 +769,21 @@ func _detail_mobile() -> Control:
 		buy.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		buy.disabled = why != ""
 		actions.add_child(buy)
+		panel_content.add_child(_one_time_note())
 	panel_content.add_child(_ruler_traits())
 	# the chosen ruler first; the bundle offer under it (it used to push the ruler off a phone screen)
 	if bar != null:
 		wrap.move_child(bar, -1)
 	return wrap
+
+
+## Under «Al»: the purchase is once, not a subscription (the rules, part 11; consumer laws want it said before paying)
+static func _one_time_note() -> Label:
+	var l := UiKit.label(I18n.t("Birdəfəlik alışdır: abunə deyil, avtomatik yenilənmə və təkrar ödəniş yoxdur."), 13, UiKit.DIM)
+	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	l.set_meta("one_time_note", true)
+	return l
 
 
 ## A button drawn on a mock-up plate with its label in the title font

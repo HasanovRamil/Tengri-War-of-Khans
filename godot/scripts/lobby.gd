@@ -4,6 +4,8 @@ extends Control
 ## everyone picks an alliance (or stays random). The host starts; the others' screens open the
 ## game by themselves when it starts.
 
+const Report := preload("res://scripts/ui/report.gd")
+
 static var game_id := ""
 
 var g := {}
@@ -150,7 +152,7 @@ func _build() -> void:
 				head.add_child(jb)
 			body.add_child(head)
 			for i in members:
-				body.add_child(_seat(g.seats[i], i == 0))
+				body.add_child(_seat(g.seats[i], i == 0, i))
 			if members.is_empty():
 				body.add_child(UiKit.label(I18n.t("Hələ heç kim yoxdur"), 18, UiKit.DIM))
 		var rh := HBoxContainer.new()
@@ -164,10 +166,10 @@ func _build() -> void:
 		body.add_child(rh)
 		for i in g.seats.size():
 			if g.seats[i].get("team") == null:
-				body.add_child(_seat(g.seats[i], i == 0))
+				body.add_child(_seat(g.seats[i], i == 0, i))
 	else:
 		for i in g.seats.size():
-			body.add_child(_seat(g.seats[i], i == 0))
+			body.add_child(_seat(g.seats[i], i == 0, i))
 	for i in int(st.maxHumans) - g.seats.size():
 		body.add_child(UiKit.label(I18n.t("Boş yer — kodla qoşulmağı gözləyir…"), 18, UiKit.DIM.darkened(0.2)))
 	if error != "":
@@ -259,7 +261,7 @@ func _friend_control(s: Dictionary, right: Control) -> void:
 		right.add_child(add)
 
 
-func _seat(s: Dictionary, host: bool) -> Control:
+func _seat(s: Dictionary, host: bool, index := -1) -> Control:
 	var p := PanelContainer.new()
 	p.custom_minimum_size.y = 78
 	p.add_theme_stylebox_override("panel", UiKit.box(UiKit.PANEL, 12))
@@ -294,6 +296,10 @@ func _seat(s: Dictionary, host: bool) -> Control:
 		right.size_flags_horizontal = Control.SIZE_SHRINK_END
 		h.add_child(right)
 		_friend_control(s, right)
+		if index >= 0:
+			var rep := Report.button(self, {"gameId": game_id, "seat": index}, str(s.name))
+			rep.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+			h.add_child(rep)
 	return p
 
 

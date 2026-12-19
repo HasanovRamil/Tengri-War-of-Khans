@@ -582,6 +582,16 @@ static func open_settings(host: Control, on_text: Callable, actions: Array = [])
 		var read := button(I18n.t("Qaydaları oxu"), func(): Privacy.open(host, "read"), "second")
 		read.set_meta("privacy_open", true)
 		pv[1].add_child(read)
+		# the contact page and «download my data» are web pages of the server (the latter asks for the password)
+		var links := HBoxContainer.new()
+		links.add_theme_constant_override("separation", 10)
+		pv[1].add_child(links)
+		for l in [["Əlaqə", "/contact", "privacy_contact"], ["Məlumatlarımı yüklə", "/my-data", "privacy_my_data"]]:
+			var page: String = l[1]
+			var lb := button(I18n.t(l[0]), func(): OS.shell_open(Net.server + page), "second")
+			lb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+			lb.set_meta(l[2], true)
+			links.add_child(lb)
 		# the game's own lines (back to the menu, surrender) side by side
 		if actions.size():
 			var ar := HBoxContainer.new()

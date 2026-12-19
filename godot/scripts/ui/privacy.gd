@@ -6,11 +6,17 @@ extends RefCounted
 ##   "read"     from Ayarlar: only «Bağla»
 ##   "signup"   from the sign-up form: «Bağla» and «Oxudum, qəbul edirəm» (that one ticks the box)
 ##   "required" an account that has not accepted this version: «Oxudum, qəbul edirəm» or «Hesabdan çıx»,
-##              and a tap outside does not close it
+##              and a tap outside does not close it; the birth year and month are asked too (age.gd)
 ## Used through `const Privacy := preload("res://scripts/ui/privacy.gd")`: no class_name, so adding it did
 ## not change the global classes (a Windows pack update is enough, no new installer).
 
+const Age := preload("res://scripts/ui/age.gd")
+
 static var _data := {}
+## the age answer in the "required" window (the rules are global since version 2: the country's minimum age, a parent under 18)
+static var age_answer := {"year": 0, "month": 0, "parent": false}
+## the player chose an age under the minimum once: the next press deletes the account
+static var _under_warned := false
 ## the "required" window is up (sync_account runs often: one window is enough)
 static var asking := false
 
@@ -173,6 +179,8 @@ static func open(host: Control, mode := "read", on_accept := Callable(), on_leav
 	var fv := VBoxContainer.new()
 	fv.add_theme_constant_override("separation", 8)
 	foot.add_child(fv)
+	if mode == "required":
+		fv.add_child(Age.form(age_answer, func(): _under_warned = false))
 	var err := UiKit.label("", 18, Color("ff8a80"), true)
 	err.visible = false
 	fv.add_child(err)
@@ -244,8 +252,24 @@ static func ask_again(tree: SceneTree) -> void:
 	host.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	host.theme = UiKit.theme()
 	layer.add_child(host)
+	_under_warned = false
+	Age.refresh()
 	var cover := open(host, "required", func():
-		var r: Dictionary = await Net.accept_privacy(version())
+		var a := age_answer
+		var why := Age.problem(int(a.year), int(a.month), a.parent == true)
+		if why == Age.UNDER and not _under_warned:
+			_under_warned = true
+			return I18n.t("{age} yaşın tamam deyilsə, hesabın və bütün məlumatların silinəcək. Doğrudursa, yenidən bas.", {"age": Age.min_age()})
+		if why != "" and why != Age.UNDER:
+			return I18n.t(why)
+		var r: Dictionary = await Net.accept_privacy(version(), Age.body(int(a.year), int(a.month), a.parent == true))
+		if not r.ok and r.data is Dictionary and r.data.get("deleted", false) == true:
+			# the server deleted the account and signed the player out: home, and no sign-up today on this device
+			Age.block(int(r.data.get("minAge", 0)))
+			var scene := tree.current_scene
+			if scene != null and scene.scene_file_path.get_file().get_basename() in ["online", "profile", "lobby", "friends", "store"]:
+				App.go.call_deferred("home")
+			return ""
 		return "" if r.ok else String(r.error),
 	func():
 		Net.logout()
