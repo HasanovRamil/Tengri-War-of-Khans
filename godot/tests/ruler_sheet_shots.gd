@@ -3,6 +3,7 @@ extends Node
 ## sheet itself (soldiers, city guard, commanders with pictures; "?" where a picture is missing).
 ##   xvfb-run -a godot --path godot --rendering-driver opengl3 res://tests/ruler_sheet_shots.tscn
 var OUT := _tmp_dir("godot_ruler_sheet")
+var fails := 0
 
 
 func _ready() -> void:
@@ -21,7 +22,18 @@ func _ready() -> void:
 		await _shot(size[0] + "_store_short")
 		RulerSheet.open(store, "ottoman", 2)
 		await _frames(10)
+		var sheet: Node = store.get_child(store.get_child_count() - 1)
+		for id in ["Name", "Portrait", "Army", "Special", "Unit_warrior", "Unit_militia", "Close"]:
+			if sheet.find_child(id, true, false) == null:
+				push_error("RULER SHEET: %s missing" % id)
+				fails += 1
 		await _shot(size[0] + "_sheet_top")
+		# a roster ruler: its own 11th soldier
+		RulerSheet.open(store, "europeanHuns", 2, String(Data.roster["europeanHuns.attila"].unitType), "europeanHuns.attila")
+		await _frames(10)
+		await _shot(size[0] + "_sheet_roster")
+		store.get_child(store.get_child_count() - 1).queue_free()
+		await _frames(3)
 		var sc: ScrollContainer = _find_scroll(store.get_child(store.get_child_count() - 1))
 		for i in 4:
 			sc.scroll_vertical += int(sc.size.y * 0.85)
@@ -29,7 +41,7 @@ func _ready() -> void:
 			await _shot(size[0] + "_sheet_%d" % (i + 1))
 		store.get_child(store.get_child_count() - 1).queue_free()
 		await _frames(3)
-	print("RULER_SHEET_SHOTS_OK")
+	print("RULER_SHEET_SHOTS_OK" if fails == 0 else "RULER_SHEET_SHOTS FAILED %d" % fails)
 	get_tree().quit()
 
 

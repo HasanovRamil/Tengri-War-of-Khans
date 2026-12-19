@@ -1642,7 +1642,10 @@
     "Həftəlik liderlik mükafatı": "Weekly leaderboard prize",
     "Qut paketi alındı": "Qut pack bought",
     "Məktub mükafatı": "Letter reward",
-    "Oyun": "Game"
+    "Oyun": "Game",
+    "Hökmdar məlumatı": "Ruler info",
+    "Ordu və qoşun birlikləri": "Army and troops",
+    "Xüsusi birlik": "Special unit"
   },
   "data": {
     "civs": {

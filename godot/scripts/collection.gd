@@ -543,4 +543,4 @@ func _army(id: String) -> void:
 	var r: Dictionary = Data.roster[id]
 	var leg = r.get("legacy")
 	var lvl: int = int(String(leg).split(":")[1]) if leg is String else 3
-	RulerSheet.open(self, String(r.civId), clampi(lvl, 1, 3))
+	RulerSheet.open(self, String(r.civId), clampi(lvl - 1, 0, 2), String(r.get("unitType", "")), id)
