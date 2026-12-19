@@ -1289,7 +1289,8 @@
     "Sentyabr": "September",
     "Oktyabr": "October",
     "Noyabr": "November",
-    "Dekabr": "December"
+    "Dekabr": "December",
+    "Əməliyyat səhvdir": "Invalid action"
   },
   "data": {
     "civs": {
