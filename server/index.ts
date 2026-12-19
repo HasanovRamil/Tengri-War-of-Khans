@@ -26,6 +26,7 @@ import { DIFFICULTIES, MAP_SIZES, MAP_TYPES, SCORE_LIMITS, WIN_MODES, distinctCo
 import { score } from '../src/game/rules';
 import { RULERS, validRuler } from '../src/game/rulers';
 import { FREE_LEVEL1, RENAMED_CIVS, SALE_HOLD, bestOwnedRuler, buyBlocker, grant, revokePurchase, itchExternalId, itchMarketOf, itchPaidEnough, ownsLevel, parseItchExternalId, parseItchQut, parseProduct } from '../src/game/store';
+import { sendMail, mailOut, readMail, claimMail, claimAllMail, deleteMail, MAIL_MAX_QUT, type Mail } from './mail';
 import { QUT, addGame, buyRotation, rotationOf, weekEnds, claimDaily, claimLevel, claimMission, claimVideo, creditPack, ensureWallet, openChest, parseQutPack, refundPack, snapshot as walletSnapshot, type Wallet } from '../src/game/wallet';
 import { relation, removeOffer, refundOffer } from '../src/game/diplomacy';
 import { ensureTurnOrder, isBot, turnOrder } from '../src/game/order';
@@ -148,6 +149,8 @@ interface User {
   minAgeApplied?: number;
   /** Qut: balance, levels, the login calendar, missions (src/game/wallet.ts) */
   wallet?: Wallet;
+  /** the mailbox: rewards to take and notes from the game (server/mail.ts) */
+  mail?: Mail[];
 }
 
 interface Seat {
@@ -1058,6 +1061,8 @@ app.post('/api/auth/register/verify', (req, res) => {
     consentVersion: pending.consentVersion,
   };
   setAge(u, pending.minor, pending.minAge);
+  // the first letter: a welcome (no reward: the free starter chest is in the store)
+  sendMail(u, { kind: 'system', key: 'Xoş gəldin, {name}!', bodyKey: 'Tengri yurduna xoş gəldin. Akademiyada oyunu addım-addım öyrən, sonra dostlarınla onlayn döyüşə çıx. Mükafatlar və xəbərlər bura gələcək.', params: { name: pending.username } }, Date.now());
   users.set(u.id, u);
   byToken.set(u.token, u);
   byEmail.set(email, u);
@@ -1307,6 +1312,7 @@ function exportOf(u: User) {
     integrityCheck: u.integrity ?? null,
     achievements: u.ach ?? null,
     qut: u.wallet ?? null,
+    mail: (u.mail ?? []).map((m) => ({ at: m.at, kind: m.kind, title: m.title ?? m.key, qut: m.qut ?? 0, read: !!m.read, claimed: !!m.claimed })),
     onlineGames: games,
     reportsFiled: reports.filter((r) => r.reporterId === u.id).map((r) => ({ at: r.at, about: r.targetName, reason: r.reason, note: r.note, status: r.status })),
   };
@@ -1872,6 +1878,48 @@ app.get('/api/store/rotation', (_req, res) => {
   const now = Date.now();
   res.json({ civs: rotationOf(now), ends: weekEnds(now), price: QUT.rotation.price, level: QUT.rotation.level });
 });
+// ---------- the mailbox (server/mail.ts) ----------
+
+/** Qut from a letter into the wallet, written in the wallet's log like every other move */
+const mailCredit = (u: User) => (qut: number, id: string) => {
+  const w = ensureWallet(u);
+  w.qut += qut;
+  (w.log ??= []).push({ at: Date.now(), what: 'mail', qut, note: id });
+  if (w.log.length > 80) w.log.splice(0, w.log.length - 80);
+};
+app.get('/api/mail', auth, (req, res) => void res.json(mailOut((req as AuthedRequest).user)));
+app.post('/api/mail/read', auth, (req, res) => {
+  const u = (req as AuthedRequest).user;
+  const r = readMail(u, String(req.body?.id ?? ''));
+  if ('error' in r) return bad(res, r.error, 404);
+  saveUsers();
+  res.json(mailOut(u));
+});
+app.post('/api/mail/claim', auth, (req, res) => {
+  const u = (req as AuthedRequest).user;
+  const r = claimMail(u, String(req.body?.id ?? ''), mailCredit(u));
+  if ('error' in r) return bad(res, r.error);
+  saveUsers();
+  pingUser(u.id, 'wallet');
+  res.json({ ...mailOut(u), got: r.qut, wallet: walletOut(u, req) });
+});
+app.post('/api/mail/claim-all', auth, (req, res) => {
+  const u = (req as AuthedRequest).user;
+  const r = claimAllMail(u, mailCredit(u));
+  if (r.n) {
+    saveUsers();
+    pingUser(u.id, 'wallet');
+  }
+  res.json({ ...mailOut(u), got: r.qut, wallet: walletOut(u, req) });
+});
+app.post('/api/mail/delete', auth, (req, res) => {
+  const u = (req as AuthedRequest).user;
+  const r = deleteMail(u, String(req.body?.id ?? ''));
+  if ('error' in r) return bad(res, r.error);
+  saveUsers();
+  res.json(mailOut(u));
+});
+
 app.get('/api/wallet', auth, (req, res) => void res.json(walletOut((req as AuthedRequest).user, req)));
 app.post('/api/wallet/daily', auth, (req, res) => walletAction(req, res, (u, w) => claimDaily(w, u, walletGate(u, req), dice, Date.now())));
 app.post('/api/wallet/level', auth, (req, res) => walletAction(req, res, (_u, w) => claimLevel(w, Date.now())));
@@ -2813,6 +2861,25 @@ app.get('/api/admin/civs', adminAuth, (_req, res) => {
 });
 
 // premium: every ruler open for this account
+// an admin's letter to one player or to everyone ("all"), with an optional Qut gift
+app.post('/api/admin/mail', adminAuth, (req, res) => {
+  const title = String(req.body?.title ?? '').trim().slice(0, 120);
+  const body = String(req.body?.body ?? '').trim().slice(0, 2000);
+  const qut = Math.floor(Number(req.body?.qut) || 0);
+  if (!title) return bad(res, 'Başlıq lazımdır');
+  if (qut < 0 || qut > MAIL_MAX_QUT) return bad(res, `Qut 0–${MAIL_MAX_QUT} olmalıdır`);
+  const to = String(req.body?.to ?? '');
+  const list = to === 'all' ? [...users.values()].filter((x) => !x.banned) : [users.get(to)].filter((x): x is User => !!x);
+  if (!list.length) return bad(res, 'Tapılmadı', 404);
+  const now = Date.now();
+  for (const x of list) {
+    sendMail(x, { kind: qut > 0 ? 'reward' : 'system', title, body, qut: qut > 0 ? qut : undefined }, now);
+    pingUser(x.id, 'mail');
+  }
+  saveUsers();
+  res.json({ ok: true, sent: list.length });
+});
+
 app.post('/api/admin/users/:id/premium', adminAuth, (req, res) => {
   const u = users.get(String(req.params.id));
   if (!u) return bad(res, 'Tapılmadı', 404);

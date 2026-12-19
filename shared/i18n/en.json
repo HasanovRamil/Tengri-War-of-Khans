@@ -1460,7 +1460,20 @@
     "Xəritə": "Map",
     "Çətinlik": "Difficulty",
     "Oflayn": "Offline",
-    "Təlim dərsləri": "Lessons"
+    "Təlim dərsləri": "Lessons",
+    "Mesajlar": "Messages",
+    "Hamısını götür": "Take all",
+    "Mükafatlar": "Rewards",
+    "Sistem": "System",
+    "Götürüldü": "Taken",
+    "Dünən": "Yesterday",
+    "Hələ məktub yoxdur": "No letters yet",
+    "Oxumaq üçün məktub seç": "Pick a letter to read",
+    "Xoş gəldin, {name}!": "Welcome, {name}!",
+    "Tengri yurduna xoş gəldin. Akademiyada oyunu addım-addım öyrən, sonra dostlarınla onlayn döyüşə çıx. Mükafatlar və xəbərlər bura gələcək.": "Welcome to the yurt of Tengri. Learn the game step by step in the Academy, then go to battle online with your friends. Rewards and news will come here.",
+    "Məktub tapılmadı": "Letter not found",
+    "Bu məktubda götürüləcək mükafat yoxdur": "This letter has no reward to take",
+    "Əvvəl mükafatı götür": "Take the reward first"
   },
   "data": {
     "civs": {

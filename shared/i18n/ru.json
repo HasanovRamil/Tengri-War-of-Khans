@@ -1460,7 +1460,20 @@
     "Xəritə": "Карта",
     "Çətinlik": "Сложность",
     "Oflayn": "Не в сети",
-    "Təlim dərsləri": "Уроки"
+    "Təlim dərsləri": "Уроки",
+    "Mesajlar": "Сообщения",
+    "Hamısını götür": "Забрать всё",
+    "Mükafatlar": "Награды",
+    "Sistem": "Система",
+    "Götürüldü": "Получено",
+    "Dünən": "Вчера",
+    "Hələ məktub yoxdur": "Писем пока нет",
+    "Oxumaq üçün məktub seç": "Выберите письмо",
+    "Xoş gəldin, {name}!": "Добро пожаловать, {name}!",
+    "Tengri yurduna xoş gəldin. Akademiyada oyunu addım-addım öyrən, sonra dostlarınla onlayn döyüşə çıx. Mükafatlar və xəbərlər bura gələcək.": "Добро пожаловать в юрту Тенгри. Изучите игру шаг за шагом в Академии, затем сражайтесь онлайн с друзьями. Награды и новости будут приходить сюда.",
+    "Məktub tapılmadı": "Письмо не найдено",
+    "Bu məktubda götürüləcək mükafat yoxdur": "В этом письме нет награды",
+    "Əvvəl mükafatı götür": "Сначала заберите награду"
   },
   "data": {
     "civs": {

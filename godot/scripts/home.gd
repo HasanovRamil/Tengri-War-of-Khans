@@ -29,6 +29,8 @@ var _u := 1.0
 var _wide := false
 ## players online, from the server (-1 = not known yet); kept between builds
 static var online_players := -1
+## unread letters in the mailbox (asked once the screen opens, and when a letter comes)
+static var mail_unread := 0
 var _asking := false
 var _online_label: Label
 var _online_dot: Control
@@ -46,6 +48,19 @@ func _ready() -> void:
 	Store.wallet_changed.connect(_on_wallet)
 	if Net.logged_in() and Store.wallet.is_empty():
 		Store.load_wallet()
+	if Net.logged_in():
+		Net.mail_changed.connect(_ask_mail)
+		_ask_mail()
+
+
+func _ask_mail() -> void:
+	var r: Dictionary = await Net.call_api("GET", "/api/mail")
+	if not is_inside_tree() or not r.ok or not r.data is Dictionary:
+		return
+	var n := int(r.data.get("unread", 0))
+	if n != mail_unread:
+		mail_unread = n
+		_build()
 
 
 func _on_fullscreen_changed() -> void:
@@ -234,13 +249,28 @@ func _top_right(right: float, top: float, k: float, two_rows := false) -> void:
 	var gear := _picture_button("yt_gear_cap", Rect2(right - bs, top, bs, bs), func(): UiKit.open_settings(self, func(): App.go("home")))
 	gear.name = "Settings"
 	gear.tooltip_text = I18n.t("Ayarlar")
-	var mail := _bare_button(Rect2(right - bs * 2.0 - 10.0 * _u, top, bs, bs), func():
-		Friends.invite_game = ""
-		App.go("friends" if Net.logged_in() else "account"))
-	mail.name = "Friends"
-	mail.tooltip_text = I18n.t("Dostlar")
+	# the letter: the mailbox (rewards and news from the game); a red count while letters are unread
+	var mail := _bare_button(Rect2(right - bs * 2.0 - 10.0 * _u, top, bs, bs), func(): App.go("mail" if Net.logged_in() else "account"))
+	mail.name = "Mail"
+	mail.tooltip_text = I18n.t("Mesajlar")
 	_nine("lp_sq", 12, Rect2(Vector2.ZERO, mail.size), mail)
 	_icon_in(mail, UiKit.art("yt_i_mail"), 0.6)
+	if mail_unread > 0:
+		var badge := Label.new()
+		badge.name = "MailBadge"
+		badge.text = str(mini(mail_unread, 99))
+		badge.add_theme_font_override("font", UiKit.font("Commissioner_700Bold"))
+		badge.add_theme_font_size_override("font_size", int(16 * _u))
+		badge.add_theme_color_override("font_color", Color.WHITE)
+		badge.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		badge.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+		var bb := UiKit.box(Color("c8372b"), 12, Color("3a1a10"))
+		bb.set_border_width_all(2)
+		badge.add_theme_stylebox_override("normal", bb)
+		badge.size = Vector2(26, 26) * _u
+		badge.position = Vector2(bs - 18.0 * _u, -8.0 * _u)
+		badge.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		mail.add_child(badge)
 
 
 func _logo(r: Rect2) -> void:

@@ -1460,7 +1460,20 @@
     "Xəritə": "Harita",
     "Çətinlik": "Zorluk",
     "Oflayn": "Çevrimdışı",
-    "Təlim dərsləri": "Eğitim dersleri"
+    "Təlim dərsləri": "Eğitim dersleri",
+    "Mesajlar": "Mesajlar",
+    "Hamısını götür": "Hepsini al",
+    "Mükafatlar": "Ödüller",
+    "Sistem": "Sistem",
+    "Götürüldü": "Alındı",
+    "Dünən": "Dün",
+    "Hələ məktub yoxdur": "Henüz mektup yok",
+    "Oxumaq üçün məktub seç": "Okumak için bir mektup seç",
+    "Xoş gəldin, {name}!": "Hoş geldin, {name}!",
+    "Tengri yurduna xoş gəldin. Akademiyada oyunu addım-addım öyrən, sonra dostlarınla onlayn döyüşə çıx. Mükafatlar və xəbərlər bura gələcək.": "Tengri yurduna hoş geldin. Akademide oyunu adım adım öğren, sonra arkadaşlarınla çevrimiçi savaşa çık. Ödüller ve haberler buraya gelecek.",
+    "Məktub tapılmadı": "Mektup bulunamadı",
+    "Bu məktubda götürüləcək mükafat yoxdur": "Bu mektupta alınacak ödül yok",
+    "Əvvəl mükafatı götür": "Önce ödülü al"
   },
   "data": {
     "civs": {

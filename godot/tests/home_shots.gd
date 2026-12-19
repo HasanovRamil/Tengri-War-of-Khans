@@ -48,7 +48,7 @@ func _run() -> void:
 	App.set_lang("az")
 	# the taps go where they should
 	get_window().size = Vector2i(720, 1280)
-	for t in [["NewGame", "setup"], ["Academy", "academy"], ["Store", "store"], ["QutPill", "store"], ["Collection", "rulers"], ["Leaderboard", "store"], ["DailyChain", "store"], ["Achievements", "achievements"], ["Friends", "account"], ["Guide", "academy"], ["Continue", "game"]]:
+	for t in [["NewGame", "setup"], ["Academy", "academy"], ["Store", "store"], ["QutPill", "store"], ["Collection", "rulers"], ["Leaderboard", "store"], ["DailyChain", "store"], ["Achievements", "achievements"], ["Mail", "account"], ["Guide", "academy"], ["Continue", "game"]]:
 		App.go("home")
 		await _frames(8)
 		var b := get_tree().current_scene.find_child(t[0], true, false) as BaseButton
@@ -83,7 +83,7 @@ func _sizes(tag: String, want: Array, not_want: Array) -> void:
 		await _frames(12)
 		var home := get_tree().current_scene as Control
 		var view := home.get_viewport_rect()
-		for n in want + ["Store", "Collection", "Leaderboard", "Academy", "DailyChain", "PlayerCard", "QutPill", "Friends", "Settings", "Sound", "Music", "Achievements", "Guide"]:
+		for n in want + ["Store", "Collection", "Leaderboard", "Academy", "DailyChain", "PlayerCard", "QutPill", "Mail", "Settings", "Sound", "Music", "Achievements", "Guide"]:
 			var b := home.find_child(n, true, false) as Control
 			_check(b != null, "%s %s: %s is there" % [tag, s[0], n])
 			if b != null:

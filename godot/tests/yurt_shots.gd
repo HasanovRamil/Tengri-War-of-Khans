@@ -58,6 +58,8 @@ func _screens() -> Array:
 		["profile", true, func(): Profile.return_to_scene = "home"; Store.wallet = {"qut": 1250, "level": 7, "xpIn": 420, "xpNeed": 700}, func(s): s.me = {"name": "Ramil", "email": "ramil@example.com", "stats": {"played": 24, "won": 15, "playing": 2, "friends": 6}}; s._build()],
 		["friends", true, func(): Friends.invite_game = "", null],
 		["lobby", true, func(): pass, null],
+		["mail", true, func(): pass, func(s): s.error = ""; s.data = _mail(); s.open_id = "m1"; s._build()],
+		["mail_list", true, func(): pass, func(s): s.error = ""; s.data = _mail(); s.open_id = ""; s._build()],
 		["friends_list", true, func(): Friends.invite_game = "", func(s): s.error = ""; s.data = _friends(); s._build()],
 		["friends_requests", true, func(): Friends.invite_game = "", func(s): s.error = ""; s.data = _friends(); s.tab = "requests"; s._build()],
 		["lobby_room", false, func(): Lobby.code_hidden = false, func(s): s.g = _room(); s._build()],
@@ -131,6 +133,15 @@ static func _room() -> Dictionary:
 		"seats": [{"name": "Ramil", "civId": "ottoman", "ruler": 0, "isYou": true, "host": true, "ready": true}, {"name": "Orxan", "civId": "safavid", "ruler": 1, "isYou": false, "ready": true, "friend": "yes"}, {"name": "Tural", "civId": "gokturk", "ruler": 2, "isYou": false, "ready": false}],
 		"closesIn": 3000000,
 		"talk": [{"name": "Orxan", "kind": "p", "i": 0, "isYou": false}, {"name": "Tural", "kind": "p", "i": 3, "isYou": false}, {"name": "Ramil", "kind": "e", "i": 1, "isYou": true}]}
+
+
+## The mailbox as the server sends it
+static func _mail() -> Dictionary:
+	var now := Time.get_unix_time_from_system() * 1000.0
+	return {"unread": 2, "rewards": 1, "mail": [
+		{"id": "m1", "kind": "reward", "title": "Server xətası üçün bağışla", "body": "Dünənki gecikməyə görə hər kəsə kiçik hədiyyə.", "qut": 150, "at": now - 3600000.0, "read": false},
+		{"id": "m2", "kind": "system", "title": "Yeniləmə: yeni görünüş", "body": "Oyunun bütün ekranları yeniləndi.", "at": now - 90000000.0, "read": false},
+		{"id": "m3", "kind": "system", "key": "Xoş gəldin, {name}!", "bodyKey": "Tengri yurduna xoş gəldin. Akademiyada oyunu addım-addım öyrən, sonra dostlarınla onlayn döyüşə çıx. Mükafatlar və xəbərlər bura gələcək.", "params": {"name": "Ramil"}, "at": now - 400000000.0, "read": true}]}
 
 
 ## The friends list as the server sends it

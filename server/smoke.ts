@@ -218,6 +218,25 @@ try {
   await call('POST', '/api/admin/app-version', a.token, { android: 2117 });
   if ((await call('GET', '/api/app-version')).android !== 2117) throw new Error('Play build not saved');
   console.log('ok: app version (update notice)');
+  // the mailbox: the welcome letter, an admin's Qut gift taken once, a reward cannot be deleted before
+  const box0 = await call('GET', '/api/mail', b.token);
+  if (!box0.mail.some((m: any) => m.kind === 'system' && m.key && m.params?.name) || box0.unread < 1) throw new Error('welcome letter missing ' + JSON.stringify(box0));
+  await expectFail('mail: only admins send', () => call('POST', '/api/admin/mail', b.token, { to: 'all', title: 'x' }), 'Admin');
+  const bid = (await call('GET', '/api/me', b.token)).id;
+  await call('POST', '/api/admin/mail', a.token, { to: bid, title: 'Bağışla', body: 'Server xətası üçün', qut: 150 });
+  const box1 = await call('GET', '/api/mail', b.token);
+  const gift = box1.mail.find((m: any) => m.title === 'Bağışla');
+  if (!gift || gift.kind !== 'reward' || gift.qut !== 150 || box1.rewards !== 1) throw new Error('gift letter wrong ' + JSON.stringify(box1));
+  await expectFail('mail: reward not deleted before taken', () => call('POST', '/api/mail/delete', b.token, { id: gift.id }), 'mükafatı götür');
+  const before = (await call('GET', '/api/wallet', b.token)).qut;
+  const took = await call('POST', '/api/mail/claim', b.token, { id: gift.id });
+  if (took.got !== 150 || took.wallet.qut !== before + 150) throw new Error('claim did not credit ' + JSON.stringify(took.wallet?.qut) + ' vs ' + before);
+  await expectFail('mail: taken once', () => call('POST', '/api/mail/claim', b.token, { id: gift.id }), 'mükafat yoxdur');
+  const all = await call('POST', '/api/mail/claim-all', b.token);
+  if (all.got !== 0) throw new Error('claim-all took again');
+  const del = await call('POST', '/api/mail/delete', b.token, { id: gift.id });
+  if (del.mail.some((m: any) => m.id === gift.id)) throw new Error('letter not deleted');
+  console.log('ok: mailbox');
   // waiting room: change my state and ruler, the host changes the settings, add a friend, leave
   const room = await call('POST', '/api/games', a.token, { civId: 'mamluk', sizeId: 'small', aiCount: 0, maxHumans: 3, turnSeconds: 0 });
   await call('POST', '/api/games/join', b.token, { code: room.code, civId: 'aztec' });
