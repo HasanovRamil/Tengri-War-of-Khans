@@ -12,6 +12,7 @@ var error := ""
 var info := ""
 var busy := false
 var invited: Array = []
+var tab := "friends" ## "friends" or "requests" (incoming and sent)
 var _name_edit: LineEdit
 var _name := ""
 
@@ -90,7 +91,14 @@ func _build() -> void:
 	var parts := UiKit.nav_page(self, "online", I18n.t("Dost dəvət et") if invite_game != "" else I18n.t("Dostlar"), _back)
 	var body: VBoxContainer = parts[0]
 	if invite_game == "":
-		body.add_child(UiKit.title(I18n.t("Dost əlavə et"), 24, UiKit.TEXT))
+		# adding a friend by name, in a yurt box at the top
+		var add_box := PanelContainer.new()
+		add_box.add_theme_stylebox_override("panel", Yurt.section_box(18))
+		body.add_child(add_box)
+		var av := VBoxContainer.new()
+		av.add_theme_constant_override("separation", 8)
+		add_box.add_child(av)
+		av.add_child(Yurt.section(I18n.t("Dost əlavə et"), 20))
 		var row := HBoxContainer.new()
 		row.add_theme_constant_override("separation", 8)
 		_name_edit = UiKit.input(I18n.t("İstifadəçi adı"), _name)
@@ -100,7 +108,7 @@ func _build() -> void:
 		var add := UiKit.button(I18n.t("Əlavə et"), _add, "main", not busy)
 		add.custom_minimum_size.x = 150
 		row.add_child(add)
-		body.add_child(row)
+		av.add_child(row)
 	else:
 		body.add_child(UiKit.label(I18n.t("Dəvət dostunun \"Dostlar\" səhifəsində görünəcək, o bir toxunuşla oyuna qoşula bilər."), 19, UiKit.DIM))
 	if info != "":
@@ -113,24 +121,40 @@ func _build() -> void:
 		return
 
 	if invite_game == "" and data.invites.size():
-		body.add_child(UiKit.title("🎮 " + I18n.t("Oyun dəvətləri"), 24, UiKit.GOLD))
+		body.add_child(Yurt.section(I18n.t("Oyun dəvətləri"), 20))
 		for iv in data.invites:
 			body.add_child(_item(I18n.t("{name} səni oyuna çağırır", {"name": iv.from}), "#%s · %s" % [iv.code, I18n.t("{a}/{b} oyunçu", {"a": iv.seats, "b": iv.maxHumans})], [
 				[I18n.t("Qoşul"), func(): _join(str(iv.code)), "main"],
 				["✕", func(): act("POST", "/api/invites/dismiss", {"gameId": iv.gameId}), "second"],
 				Report.button(self, {"userId": str(iv.get("fromId", ""))}, str(iv.from)),
 			], true))
-	if invite_game == "" and data.incoming.size():
-		body.add_child(UiKit.title("📨 " + I18n.t("Dostluq istəkləri"), 24, UiKit.TEXT))
+	# my friends, or the requests (to me and from me), one tab each
+	var req_n: int = data.incoming.size() + data.outgoing.size()
+	var show := tab if invite_game == "" else "friends"
+	if invite_game == "":
+		body.add_child(Yurt.tabs([["friends", "%s (%d)" % [I18n.t("Dostlar"), data.friends.size()]], ["requests", "%s (%d)" % [I18n.t("İstəklər"), req_n]]], show, func(id: String): tab = id; _build(), 52))
+	if show == "requests":
+		if data.incoming.size():
+			body.add_child(Yurt.section(I18n.t("Dostluq istəkləri"), 20))
 		for f in data.incoming:
 			body.add_child(_item(f.name, "", [
 				[I18n.t("Qəbul et"), func(): act("POST", "/api/friends/accept", {"id": f.id}), "main"],
 				["✕", func(): act("POST", "/api/friends/remove", {"id": f.id}), "second"],
 				Report.button(self, {"userId": f.id}, f.name),
-			]))
-	body.add_child(UiKit.title("👥 %s (%d)" % [I18n.t("Dostlarım"), data.friends.size()], 24, UiKit.TEXT))
+			], false, true))
+		if data.outgoing.size():
+			body.add_child(Yurt.section(I18n.t("Gözləyən istəklər"), 20))
+		for f in data.outgoing:
+			body.add_child(_item(f.name, "", [[I18n.t("Ləğv et"), func(): act("POST", "/api/friends/remove", {"id": f.id}), "second"], Report.button(self, {"userId": f.id}, f.name)], false, true))
+		if req_n == 0:
+			var none := UiKit.label(I18n.t("Hələ istək yoxdur"), 19, UiKit.DIM)
+			none.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+			body.add_child(none)
+		return
 	if data.friends.is_empty():
-		body.add_child(UiKit.label(I18n.t("Hələ dostun yoxdur. Yuxarıda istifadəçi adını yazıb əlavə et."), 19, UiKit.DIM))
+		var empty := UiKit.label(I18n.t("Hələ dostun yoxdur. Yuxarıda istifadəçi adını yazıb əlavə et."), 19, UiKit.DIM)
+		empty.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		body.add_child(empty)
 	for f in data.friends:
 		var btn: Array
 		if invite_game != "":
@@ -142,16 +166,15 @@ func _build() -> void:
 		if invite_game == "":
 			row.append(Report.button(self, {"userId": f.id}, f.name))
 		body.add_child(_item(f.name, seen(f), row, false, true))
-	if invite_game == "" and data.outgoing.size():
-		body.add_child(UiKit.title("⏳ " + I18n.t("Gözləyən istəklər"), 24, UiKit.TEXT))
-		for f in data.outgoing:
-			body.add_child(_item(f.name, "", [[I18n.t("Ləğv et"), func(): act("POST", "/api/friends/remove", {"id": f.id}), "second"], Report.button(self, {"userId": f.id}, f.name)]))
 
 
 ## One row: [letter] name / line, then buttons [[text, callback, kind], ...]
 func _item(name: String, line: String, buttons: Array, gold := false, avatar := false) -> Control:
 	var p := PanelContainer.new()
-	var sb := UiKit.box(UiKit.PANEL, 14, UiKit.GOLD if gold else Color(0, 0, 0, 0))
+	# the carved yurt box, drawn small; a game invite glows gold
+	var sb := Yurt.box_of("yt_panel_s", 43, 0.42, Vector4(14, 10, 14, 10))
+	if gold:
+		sb.modulate_color = Color(1.25, 1.12, 0.85)
 	p.add_theme_stylebox_override("panel", sb)
 	var h := HBoxContainer.new()
 	h.add_theme_constant_override("separation", 10)

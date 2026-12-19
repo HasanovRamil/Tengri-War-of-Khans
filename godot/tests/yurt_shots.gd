@@ -57,6 +57,8 @@ func _screens() -> Array:
 		["profile", true, func(): Profile.return_to_scene = "home"; Store.wallet = {"qut": 1250, "level": 7, "xpIn": 420, "xpNeed": 700}, func(s): s.me = {"name": "Ramil", "email": "ramil@example.com", "stats": {"played": 24, "won": 15, "playing": 2, "friends": 6}}; s._build()],
 		["friends", true, func(): Friends.invite_game = "", null],
 		["lobby", true, func(): pass, null],
+		["friends_list", true, func(): Friends.invite_game = "", func(s): s.error = ""; s.data = _friends(); s._build()],
+		["friends_requests", true, func(): Friends.invite_game = "", func(s): s.error = ""; s.data = _friends(); s.tab = "requests"; s._build()],
 		["lobby_room", false, func(): Lobby.code_hidden = false, func(s): s.g = _room(); s._build()],
 		["lobby_hidden", false, func(): Lobby.code_hidden = true, func(s): s.g = _room(); s._build()],
 	]
@@ -126,3 +128,11 @@ static func _tmp_dir(name: String) -> String:
 static func _room() -> Dictionary:
 	return {"code": "K7X29Q", "status": "lobby", "settings": {"sizeId": "medium", "turnSeconds": 180, "aiCount": 1, "maxHumans": 3, "visibility": "private", "mapType": "pangea", "winMode": "score", "scoreLimit": 5000, "difficulty": "normal"},
 		"seats": [{"name": "Ramil", "civId": "ottoman", "ruler": 0, "isYou": true, "host": true}, {"name": "Orxan", "civId": "safavid", "ruler": 1, "isYou": false}]}
+
+
+## The friends list as the server sends it
+static func _friends() -> Dictionary:
+	var now := Time.get_unix_time_from_system() * 1000.0
+	return {"friends": [{"id": "u1", "name": "Orxan", "online": true}, {"id": "u2", "name": "Tural", "online": false, "lastSeen": now - 7200000.0}, {"id": "u3", "name": "Aysel", "online": false, "lastSeen": null}],
+		"incoming": [{"id": "u4", "name": "Babək"}], "outgoing": [{"id": "u5", "name": "Elxan"}],
+		"invites": [{"from": "Orxan", "fromId": "u1", "code": "K7X29Q", "seats": 2, "maxHumans": 4, "gameId": "g1"}]}

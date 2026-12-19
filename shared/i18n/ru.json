@@ -1426,7 +1426,9 @@
     "Otaq kodu": "Код комнаты",
     "Kodu göstər": "Показать код",
     "Kodu gizlət": "Скрыть код",
-    "Oyun ayarları": "Настройки игры"
+    "Oyun ayarları": "Настройки игры",
+    "İstəklər": "Заявки",
+    "Hələ istək yoxdur": "Заявок пока нет"
   },
   "data": {
     "civs": {

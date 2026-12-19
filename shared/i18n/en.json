@@ -1426,7 +1426,9 @@
     "Otaq kodu": "Room code",
     "Kodu göstər": "Show the code",
     "Kodu gizlət": "Hide the code",
-    "Oyun ayarları": "Game settings"
+    "Oyun ayarları": "Game settings",
+    "İstəklər": "Requests",
+    "Hələ istək yoxdur": "No requests yet"
   },
   "data": {
     "civs": {
