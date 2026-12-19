@@ -4,6 +4,7 @@
 // account that owns a roster ruler also gets its old id, so the engine and older apps keep working.
 import roster from '../../shared/roster.json';
 import store from '../../shared/store.json';
+import civs from '../../shared/civs.json';
 import { ownsLevel, type Entitlements } from './store';
 
 export type Rarity = 'standard' | 'rare' | 'epic';
@@ -18,6 +19,8 @@ export interface RosterRuler {
   legacy: string | null;
   portrait: string | null;
   unique: UniqueUnit;
+  /** its 11th soldier in shared/units.json (royal_*) */
+  unitType?: string;
 }
 
 export const ROSTER: RosterRuler[] = (roster as unknown as { rulers: RosterRuler[] }).rulers;
@@ -40,8 +43,8 @@ export function priceOf(r: RosterRuler): number {
   return SHOP.rulerPrice.epic[tier] ?? SHOP.rulerPrice.epic['3'];
 }
 
-/** Can this ruler be played yet? Until the 10+1 army is in the engine, only rulers with an old id are. */
-export const playable = (r: RosterRuler) => !!r.legacy;
+/** Can this ruler be played? It needs its own soldier (the 10+1 army) and a state the game has on the map. */
+export const playable = (r: RosterRuler) => !!r.unitType && r.civId in (civs as Record<string, unknown>);
 
 /** Can this ruler come out of a crate or be bought now? */
 export function onSale(r: RosterRuler): boolean {

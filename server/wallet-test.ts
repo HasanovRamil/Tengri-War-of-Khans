@@ -119,9 +119,11 @@ ok(ROSTER.filter((r) => r.rarity === 'standard').every((r) => priceOf(r) === 500
   ok(!('error' in r) && w.qut === 100 && e.owned.includes('europeanHuns.uldin') && e.owned.includes('europeanHuns:1'), 'a Standard ruler for 500 Qut');
   ok('error' in buyRuler(w, e, 'europeanHuns.uldin', T) && w.qut === 100, 'it cannot be bought twice');
   ok('error' in buyRuler(w, e, 'ottoman.qanuni-sultan-suleyman', T) && w.qut === 100, 'not enough Qut: refused, nothing taken');
-  const hidden = ROSTER.find((x) => !x.legacy)!;
+  const hidden = ROSTER.find((x) => x.civId === 'jerusalem')!;
   w.qut = 100_000;
-  ok('error' in buyRuler(w, e, hidden.id, T), 'a ruler the game cannot play yet is not sold');
+  ok('error' in buyRuler(w, e, hidden.id, T), 'a ruler of a state not on the map yet is not sold');
+  const fresh = ROSTER.find((x) => !x.legacy && x.civId !== 'jerusalem')!;
+  ok(!('error' in buyRuler(w, e, fresh.id, T)) && e.owned.includes(fresh.id), 'a new ruler with its own soldier is sold (the 10+1 army)');
   // a collection
   const civ = 'avar';
   const all = collectionOf(civ);

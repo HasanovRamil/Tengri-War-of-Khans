@@ -163,6 +163,8 @@ interface Seat {
   civId: CivId;
   /** which of the civ's three rulers this player picked (missing = the civ's default) */
   ruler?: number;
+  /** the roster ruler this player leads with (the 10+1 army); missing = an old ruler level */
+  rulerId?: string;
   /** team mode: the team this player joined in the lobby (missing = let the game place them) */
   team?: number;
   /** rounds in a row this player sent no orders (reset when they send some) */
@@ -631,7 +633,7 @@ function startGame(g: Game) {
     teamMode: !!g.settings.teamSize,
     diplomacyMode: g.settings.diplomacyMode,
     players: [
-      ...g.seats.map((s) => ({ civId: s.civId, isAI: false, name: s.name, ruler: s.ruler, team: g.settings.teamSize ? s.team : undefined })),
+      ...g.seats.map((s) => ({ civId: s.civId, isAI: false, name: s.name, ruler: s.ruler, rulerId: s.rulerId, team: g.settings.teamSize ? s.team : undefined })),
       ...aiCivs.map((c) => ({ civId: c.id, isAI: true, ruler: Math.floor(Math.random() * 3) })), // the computer leads with any of the 3 rulers
     ],
     // the turn order is drawn here, on the server, so nobody can pick their own number
@@ -842,7 +844,7 @@ function summary(g: Game, userId?: string) {
     status: g.status,
     hostId: g.hostId,
     settings: g.settings,
-    seats: g.seats.map((s) => ({ name: s.name, civId: s.civId, ruler: s.ruler, isYou: s.userId === userId, team: s.team, host: s.userId === g.hostId, friend: friendState(userId, s.userId), friendId: friendState(userId, s.userId) === 'in' ? s.userId : undefined })),
+    seats: g.seats.map((s) => ({ name: s.name, civId: s.civId, ruler: s.ruler, rulerId: s.rulerId, isYou: s.userId === userId, team: s.team, host: s.userId === g.hostId, friend: friendState(userId, s.userId), friendId: friendState(userId, s.userId) === 'in' ? s.userId : undefined })),
     teams: teamCount(g),
     round: g.state?.round,
     maxRounds: g.state?.maxRounds,
@@ -2194,6 +2196,21 @@ function pickRuler(u: User, civId: string, asked: unknown): number | undefined {
   return bestOwnedRuler(entitlements, civId);
 }
 
+/** The seat a player asks for: a roster ruler (rulerId, the 10+1 army) if owned and of this state,
+ * else an old ruler level; undefined = not owned */
+function pickSeat(u: User, civId: string, body: any): { ruler?: number; rulerId?: string } | undefined {
+  const asked = body?.rulerId;
+  if (asked === undefined || asked === null || asked === '') {
+    const ruler = pickRuler(u, civId, body?.ruler);
+    return ruler === undefined ? undefined : { ruler };
+  }
+  const r = RULER_BY_ID.get(String(asked));
+  if (!r || r.civId !== civId || !playable(r)) return undefined;
+  if (!ownsRuler({ ...u, premium: hasPremium(u) }, r)) return undefined;
+  const lvl = r.legacy ? Number(r.legacy.split(':')[1]) - 1 : undefined;
+  return { rulerId: r.id, ...(validRuler(lvl) !== undefined ? { ruler: validRuler(lvl) } : {}) };
+}
+
 /** Game settings from a request body (create, or the host changing them in the lobby); a string = what is wrong */
 function settingsFrom(body: any, minHumans = 2): Game['settings'] | string {
   const { sizeId, aiCount, maxHumans, turnSeconds, mapType, winMode, scoreLimit, difficulty, teamSize, visibility, diplomacyMode } = body ?? {};
@@ -2224,8 +2241,8 @@ app.post('/api/games', auth, (req, res) => {
   const { civId } = req.body ?? {};
   if (!canPlayOnline(u)) return bad(res, ONLINE_LOCKED, 402);
   if (!(civId in CIVS)) return bad(res, 'Dövlət tapılmadı');
-  const ruler = pickRuler(u, civId, req.body?.ruler);
-  if (ruler === undefined) return bad(res, 'Bu hökmdar səndə yoxdur — mağazadan al');
+  const pick = pickSeat(u, civId, req.body);
+  if (pick === undefined) return bad(res, 'Bu hökmdar səndə yoxdur — mağazadan al');
   const settings = settingsFrom(req.body);
   if (typeof settings === 'string') return bad(res, settings);
   const g: Game = {
@@ -2235,7 +2252,7 @@ app.post('/api/games', auth, (req, res) => {
     status: 'lobby',
     createdAt: Date.now(),
     settings,
-    seats: [{ userId: u.id, name: u.name, civId, ruler }],
+    seats: [{ userId: u.id, name: u.name, civId, ...pick }],
     orders: {},
   };
   games.set(g.id, g);
@@ -2254,9 +2271,9 @@ app.post('/api/games/join', auth, (req, res) => {
   if (g.seats.length >= g.settings.maxHumans) return bad(res, 'Oyun doludur');
   if (!(civId in CIVS)) return bad(res, 'Dövlət tapılmadı');
   if (g.seats.some((s) => s.civId === civId)) return bad(res, `${CIVS[civId].short} artıq seçilib, başqa dövlət seç`);
-  const ruler = pickRuler(u, civId, req.body?.ruler);
-  if (ruler === undefined) return bad(res, 'Bu hökmdar səndə yoxdur — mağazadan al');
-  g.seats.push({ userId: u.id, name: u.name, civId, ruler });
+  const pick = pickSeat(u, civId, req.body);
+  if (pick === undefined) return bad(res, 'Bu hökmdar səndə yoxdur — mağazadan al');
+  g.seats.push({ userId: u.id, name: u.name, civId, ...pick });
   u.invites = u.invites?.filter((x) => x.gameId !== g.id);
   saveGame(g);
   ping(g);
@@ -2274,10 +2291,11 @@ app.post('/api/games/:id/seat', auth, (req, res) => {
   const civId = req.body?.civId as CivId;
   if (!(civId in CIVS)) return bad(res, 'Dövlət tapılmadı');
   if (g.seats.some((x) => x !== seat && x.civId === civId)) return bad(res, `${CIVS[civId].short} artıq seçilib, başqa dövlət seç`);
-  const ruler = pickRuler(u, civId, req.body?.ruler);
-  if (ruler === undefined) return bad(res, 'Bu hökmdar səndə yoxdur — mağazadan al');
+  const pick = pickSeat(u, civId, req.body);
+  if (pick === undefined) return bad(res, 'Bu hökmdar səndə yoxdur — mağazadan al');
   seat.civId = civId;
-  seat.ruler = ruler;
+  seat.ruler = pick.ruler;
+  seat.rulerId = pick.rulerId;
   saveGame(g);
   ping(g);
   res.json(summary(g, u.id));
