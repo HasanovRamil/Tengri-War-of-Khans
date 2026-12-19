@@ -3,6 +3,8 @@ extends Control
 ## Friends: add by username, answer requests, see who's online, accept game invitations.
 ## From the waiting room (invite_game set) the same list invites friends to that game.
 
+const Report := preload("res://scripts/ui/report.gd")
+
 static var invite_game := "" ## a game id: the screen invites friends to it
 
 var data := {}
@@ -116,6 +118,7 @@ func _build() -> void:
 			body.add_child(_item(I18n.t("{name} səni oyuna çağırır", {"name": iv.from}), "#%s · %s" % [iv.code, I18n.t("{a}/{b} oyunçu", {"a": iv.seats, "b": iv.maxHumans})], [
 				[I18n.t("Qoşul"), func(): _join(str(iv.code)), "main"],
 				["✕", func(): act("POST", "/api/invites/dismiss", {"gameId": iv.gameId}), "second"],
+				Report.button(self, {"userId": str(iv.get("fromId", ""))}, str(iv.from)),
 			], true))
 	if invite_game == "" and data.incoming.size():
 		body.add_child(UiKit.title("📨 " + I18n.t("Dostluq istəkləri"), 24, UiKit.TEXT))
@@ -123,6 +126,7 @@ func _build() -> void:
 			body.add_child(_item(f.name, "", [
 				[I18n.t("Qəbul et"), func(): act("POST", "/api/friends/accept", {"id": f.id}), "main"],
 				["✕", func(): act("POST", "/api/friends/remove", {"id": f.id}), "second"],
+				Report.button(self, {"userId": f.id}, f.name),
 			]))
 	body.add_child(UiKit.title("👥 %s (%d)" % [I18n.t("Dostlarım"), data.friends.size()], 24, UiKit.TEXT))
 	if data.friends.is_empty():
@@ -134,11 +138,14 @@ func _build() -> void:
 			btn = ["✓" if done else I18n.t("Dəvət et"), func(): _invite(f), "main" if not done else "second"]
 		else:
 			btn = [I18n.t("Sil"), func(): act("POST", "/api/friends/remove", {"id": f.id}), "second"]
-		body.add_child(_item(f.name, seen(f), [btn], false, true))
+		var row: Array = [btn]
+		if invite_game == "":
+			row.append(Report.button(self, {"userId": f.id}, f.name))
+		body.add_child(_item(f.name, seen(f), row, false, true))
 	if invite_game == "" and data.outgoing.size():
 		body.add_child(UiKit.title("⏳ " + I18n.t("Gözləyən istəklər"), 24, UiKit.TEXT))
 		for f in data.outgoing:
-			body.add_child(_item(f.name, "", [[I18n.t("Ləğv et"), func(): act("POST", "/api/friends/remove", {"id": f.id}), "second"]]))
+			body.add_child(_item(f.name, "", [[I18n.t("Ləğv et"), func(): act("POST", "/api/friends/remove", {"id": f.id}), "second"], Report.button(self, {"userId": f.id}, f.name)]))
 
 
 ## One row: [letter] name / line, then buttons [[text, callback, kind], ...]
@@ -159,6 +166,9 @@ func _item(name: String, line: String, buttons: Array, gold := false, avatar := 
 	if line != "":
 		v.add_child(UiKit.label(line, 17, UiKit.DIM))
 	for b in buttons:
+		if b is Control:
+			h.add_child(b)
+			continue
 		var x := UiKit.button(b[0], b[1], b[2], not busy)
 		x.custom_minimum_size = Vector2(56 if b[0].length() <= 2 else 120, 52)
 		h.add_child(x)

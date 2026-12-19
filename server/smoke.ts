@@ -1,5 +1,6 @@
 // End-to-end check: two players create/join/start a game and play a few rounds.
 import { spawn } from 'node:child_process';
+import privacy from '../shared/privacy.json';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -75,7 +76,7 @@ async function call(method: string, p: string, token?: string, body?: unknown) {
 try {
   await waitHealthy();
   const signup = async (username: string, email: string, password: string) => {
-    const st = await call('POST', '/api/auth/register', undefined, { username, email, password, consentVersion: 1 });
+    const st = await call('POST', '/api/auth/register', undefined, { username, email, password, consentVersion: privacy.version, birthYear: 2000, birthMonth: 1 });
     let wrong = '';
     try { await call('POST', '/api/auth/register/verify', undefined, { email, code: '000000' }); } catch (e) { wrong = String(e); }
     if (!wrong.includes('Kod səhvdir')) throw new Error('wrong code accepted');

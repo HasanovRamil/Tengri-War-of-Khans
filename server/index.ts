@@ -138,6 +138,13 @@ interface User {
   /** when the player accepted the privacy rules (shared/privacy.json) and which version; missing = never */
   consentAt?: number;
   consentVersion?: number;
+  /** the age check (shared/privacy.json ageByCountry / adultAge): when it was answered and whether the player was under 18
+   *  then. The birth date itself is never kept. A minor ticked that a parent or guardian agreed (parentConsentAt). */
+  ageCheckedAt?: number;
+  minor?: boolean;
+  parentConsentAt?: number;
+  /** the minimum age that applied at the check (the player's country, shared/privacy.json ageByCountry) */
+  minAgeApplied?: number;
 }
 
 interface Seat {
@@ -260,6 +267,11 @@ function indexGame(g: Game, mtime?: number) {
   indexDirty = true;
 }
 function removeGameFile(id: string) {
+  // a save still waiting (saveGame writes after 1 s) would bring the file back
+  const t = gameSaveTimers.get(id);
+  if (t) clearTimeout(t);
+  gameSaveTimers.delete(id);
+  pendingGameObjects.delete(id);
   gameIndex.delete(id);
   indexDirty = true;
   try { fs.rmSync(path.join(DATA_DIR, 'games', `${id}.json`), { force: true }); } catch { /* already gone */ }
@@ -872,7 +884,7 @@ function checkPassword(pw: string, stored?: string) {
 type Purpose = 'register' | 'reset' | 'email';
 const codeKey = (purpose: Purpose, email: string) => `${purpose}:${email}`;
 /** sign-ups waiting for their e-mail code, by e-mail */
-const pendingSignups = new Map<string, { username: string; passHash: string; consentVersion: number }>();
+const pendingSignups = new Map<string, { username: string; passHash: string; consentVersion: number; minor: boolean; minAge: number }>();
 
 /** Make, store and mail a 6-digit code. Returns an error text, or the dev code / null on success. */
 async function sendCode(purpose: Purpose, email: string): Promise<{ error?: string; status?: number; devCode?: string }> {
@@ -918,7 +930,58 @@ function useCode(purpose: Purpose, email: string, code: string): string | null {
  *  every player whose consentVersion is lower to read and accept the new text before playing online again. */
 const PRIVACY_VERSION = privacy.version;
 const NEEDS_CONSENT = 'Davam etmək üçün qaydaları qəbul et. Oyunun köhnə versiyasındasansa, oyunu yenilə.';
-const consentOf = (u: User) => ({ consentVersion: u.consentVersion ?? 0, consentAt: u.consentAt ?? null, privacyVersion: PRIVACY_VERSION });
+const consentOf = (u: User) => ({ consentVersion: u.consentVersion ?? 0, consentAt: u.consentAt ?? null, privacyVersion: PRIVACY_VERSION, minAge: MIN_AGE });
+
+/**
+ * The age check. The minimum age for an account is the one the player's country sets (privacy.ageByCountry, e.g.
+ * 16 in Germany, 14 in Korea; 13 elsewhere: privacy.minAge). The country is the stricter of the IP's country
+ * (local GeoLite2) and the device's region the app sends; when neither is known, privacy.unknownCountryAge (16).
+ * Under 18 (privacy.adultAge) a parent or legal guardian must agree. The app asks the birth year and month on a
+ * neutral picker; the server works out the age and keeps only the answer (minor or not) and which minimum age
+ * applied, never the date or the country. The day is not asked, so the birth month itself counts as "not yet".
+ */
+const MIN_AGE: number = privacy.minAge;
+const UNKNOWN_COUNTRY_AGE: number = privacy.unknownCountryAge;
+const AGE_BY_COUNTRY: Record<string, number> = privacy.ageByCountry;
+const ADULT_AGE: number = privacy.adultAge;
+const UNDER_MIN_AGE = 'Hesab yalnız {age} yaşdan yuxarı oyunçular üçündür';
+const NEEDS_BIRTH = 'Doğum ilini və ayını seç';
+const NEEDS_PARENT = '18 yaşın tamam deyilsə, valideyninin və ya qanuni nümayəndənin razılığı lazımdır';
+const isCountry = (c: string) => /^[A-Z]{2}$/.test(c) && c !== 'XX' && c !== 'T1' && c !== 'ZZ';
+/** the minimum age for this request: the strictest of the IP's country and the device's region */
+function minAgeFor(req: Request): number {
+  const known = [countryOf(req), String(req.body?.country ?? '').toUpperCase()].filter(isCountry);
+  if (!known.length) return UNKNOWN_COUNTRY_AGE;
+  return Math.max(...known.map((c) => AGE_BY_COUNTRY[c] ?? MIN_AGE));
+}
+type AgeAnswer = { error: string; under?: boolean; minAge: number; minor?: undefined } | { error?: undefined; minor: boolean; minAge: number };
+function ageOf(req: Request, now = new Date()): AgeAnswer {
+  const body = req.body as Record<string, unknown> | undefined;
+  const minAge = minAgeFor(req);
+  const y = Math.floor(Number(body?.birthYear));
+  const m = Math.floor(Number(body?.birthMonth));
+  const year = now.getUTCFullYear();
+  if (!(y >= year - 120 && y <= year) || !(m >= 1 && m <= 12)) return { error: NEEDS_BIRTH, minAge };
+  const months = year * 12 + now.getUTCMonth() - (y * 12 + m - 1);
+  if (months <= minAge * 12) return { error: UNDER_MIN_AGE, under: true, minAge };
+  const minor = months <= ADULT_AGE * 12;
+  if (minor && body?.parentConsent !== true) return { error: NEEDS_PARENT, minAge };
+  return { minor, minAge };
+}
+const ageRefusal = (a: { error: string; under?: boolean; minAge: number }) => ({ error: a.error, params: { age: a.minAge }, underAge: a.under === true, minAge: a.minAge });
+// The minimum age that applies to this player (the app asks first, so its form and warnings name the same age)
+app.get('/api/age', (req, res) => {
+  req.body = { country: String(req.query.country ?? '') };
+  res.json({ minAge: minAgeFor(req), adultAge: ADULT_AGE });
+});
+/** the answer of the age check, written on the account */
+function setAge(u: User, minor: boolean, minAge: number) {
+  u.ageCheckedAt = Date.now();
+  u.minor = minor;
+  u.minAgeApplied = minAge;
+  if (minor) u.parentConsentAt = u.ageCheckedAt;
+  else delete u.parentConsentAt;
+}
 const session = (u: User) => ({ token: u.token, user: { id: u.id, name: u.name, email: u.email, ...consentOf(u) } });
 
 // Sign-up step 1: username, e-mail, password -> a code is mailed
@@ -937,10 +1000,13 @@ app.post('/api/auth/register', async (req, res) => {
   const v = await checkEmail(email, !DEV_SHOW_CODE);
   if (v.error) return badEmail(res, v);
   if (consentVersion < PRIVACY_VERSION) return bad(res, NEEDS_CONSENT);
+  // under 13 nothing is kept and no code is mailed
+  const age = ageOf(req);
+  if (age.error !== undefined) return void res.status(400).json(ageRefusal(age));
   if (!codeIpOk(String(req.ip ?? ''))) return bad(res, TOO_MANY_CODES, 429);
   const r = await sendCode('register', email);
   if (r.error) return bad(res, r.error, r.status);
-  pendingSignups.set(email, { username, passHash: hashPassword(password), consentVersion: Math.min(consentVersion, PRIVACY_VERSION) });
+  pendingSignups.set(email, { username, passHash: hashPassword(password), consentVersion: Math.min(consentVersion, PRIVACY_VERSION), minor: age.minor, minAge: age.minAge });
   res.json({ ok: true, devCode: r.devCode });
 });
 
@@ -964,6 +1030,7 @@ app.post('/api/auth/register/verify', (req, res) => {
     consentAt: Date.now(),
     consentVersion: pending.consentVersion,
   };
+  setAge(u, pending.minor, pending.minAge);
   users.set(u.id, u);
   byToken.set(u.token, u);
   byEmail.set(email, u);
@@ -974,18 +1041,24 @@ app.post('/api/auth/register/verify', (req, res) => {
 
 // Login with username or e-mail + password; too many misses lock the login for 15 minutes
 const loginFails = new Map<string, { n: number; until: number }>();
-app.post('/api/auth/login', (req, res) => {
-  const login = String(req.body?.login ?? '').trim().toLowerCase();
-  const password = String(req.body?.password ?? '');
+/** The account for a username / e-mail + password, or the error to answer (the same lock as the app's sign-in) */
+function passwordLogin(body: Record<string, unknown> | undefined): User | { error: string; status: number } {
+  const login = String(body?.login ?? '').trim().toLowerCase();
+  const password = String(body?.password ?? '');
   const f = loginFails.get(login);
-  if (f && f.until > Date.now()) return bad(res, 'Çox səhv cəhd oldu. 15 dəqiqə sonra yenidən yoxla və ya şifrəni yenilə', 429);
+  if (f && f.until > Date.now()) return { error: 'Çox səhv cəhd oldu. 15 dəqiqə sonra yenidən yoxla və ya şifrəni yenilə', status: 429 };
   const u = login.includes('@') ? byEmail.get(login) : byUsername.get(login);
   if (!u || !checkPassword(password, u.passHash)) {
     const n = (f?.n ?? 0) + 1;
     loginFails.set(login, { n: n >= 8 ? 0 : n, until: n >= 8 ? Date.now() + 15 * 60_000 : 0 });
-    return bad(res, 'İstifadəçi adı / e-poçt və ya şifrə səhvdir', 401);
+    return { error: 'İstifadəçi adı / e-poçt və ya şifrə səhvdir', status: 401 };
   }
   loginFails.delete(login);
+  return u;
+}
+app.post('/api/auth/login', (req, res) => {
+  const u = passwordLogin(req.body);
+  if ('error' in u) return bad(res, u.error, u.status);
   if (u.banned) return bad(res, 'Hesabın bloklanıb', 403);
   touch(u);
   (u.usage ??= {}).logins = (u.usage.logins ?? 0) + 1;
@@ -1032,6 +1105,12 @@ app.post('/api/me/username', auth, (req, res) => {
   if (username === u.username) return res.json(session(u));
   const taken = byUsername.get(username.toLowerCase());
   if (taken && taken !== u) return bad(res, 'Bu istifadəçi adı artıq tutulub', 409);
+  renameUser(u, username);
+  res.json(session(u));
+});
+
+/** A new username, shown at once everywhere: lobbies, running games, friends' lists */
+function renameUser(u: User, username: string) {
   if (u.username) byUsername.delete(u.username.toLowerCase());
   u.username = username;
   u.name = username;
@@ -1047,9 +1126,9 @@ app.post('/api/me/username', auth, (req, res) => {
     ping(g);
   }
   for (const f of u.friends ?? []) pingUser(f);
+  pingUser(u.id);
   saveUsers();
-  res.json(session(u));
-});
+}
 
 /** e-mail changes waiting for the code mailed to the new address, by user id */
 const pendingEmails = new Map<string, string>();
@@ -1092,13 +1171,22 @@ app.post('/api/me/email/verify', auth, (req, res) => {
 /**
  * Forget a user: login data is erased; in running games their empire is handed to the computer.
  * Every unfinished game they sit in counts, also the ones that left RAM (gamesOf loads them back from disk).
- * Finished games keep their seat as it was (name and result), like a scoreboard.
+ * Finished games keep the result, but the seat is renamed "Silinmiş oyunçu" (no name stays after deletion).
  */
 function deleteUser(u: User) {
-  for (const g of gamesOf(u.id)) {
-    if (g.status === 'over') continue;
+  for (const g0 of gamesOf(u.id)) {
+    // a finished game keeps its result, but not the name: the seat becomes "Silinmiş oyunçu" there too
+    const g = g0.status === 'over' ? getGame(g0.id) : g0;
+    if (!g) continue;
     const i = g.seats.findIndex((st) => st.userId === u.id);
     if (i < 0) continue;
+    if (g.status === 'over') {
+      g.seats[i] = { ...g.seats[i], userId: `deleted-${crypto.randomBytes(6).toString('hex')}`, name: 'Silinmiş oyunçu' };
+      const pl = g.state?.players[i];
+      if (pl) pl.name = 'Silinmiş oyunçu';
+      saveGame(g);
+      continue;
+    }
     if (g.status === 'lobby') {
       g.seats.splice(i, 1);
       if (!g.seats.length) {
@@ -1110,7 +1198,10 @@ function deleteUser(u: User) {
     } else {
       g.seats[i] = { ...g.seats[i], userId: `deleted-${crypto.randomBytes(6).toString('hex')}`, name: 'Silinmiş oyunçu' };
       const pl = g.state?.players[i];
-      if (pl) pl.isAI = true;
+      if (pl) {
+        pl.isAI = true;
+        pl.name = 'Silinmiş oyunçu';
+      }
       delete g.orders[`p${i}`];
     }
     saveGame(g);
@@ -1134,6 +1225,7 @@ function deleteUser(u: User) {
     for (const purpose of ['register', 'reset', 'email'] as const) codes.delete(codeKey(purpose, u.email));
   }
   if (u.username) byUsername.delete(u.username.toLowerCase());
+  forgetInReports(u.id);
   for (const ws of sockets.get(u.id) ?? []) ws.close(4001, 'deleted');
   sockets.delete(u.id);
   saveUsers();
@@ -1149,11 +1241,56 @@ app.post('/api/me/delete', auth, (req, res) => {
 
 // from the web page: username / e-mail + password
 app.post('/api/auth/delete', (req, res) => {
-  const login = String(req.body?.login ?? '').trim().toLowerCase();
-  const u = login.includes('@') ? byEmail.get(login) : byUsername.get(login);
-  if (!u || !checkPassword(String(req.body?.password ?? ''), u.passHash)) return bad(res, 'İstifadəçi adı / e-poçt və ya şifrə səhvdir', 401);
+  const u = passwordLogin(req.body);
+  if ('error' in u) return bad(res, u.error, u.status);
   deleteUser(u);
   res.json({ ok: true });
+});
+
+// ---------- a copy of the player's data (GDPR art. 15 and 20, CCPA "right to know", KVKK m.11, LGPD art. 18) ----------
+
+/** Everything the server keeps about an account, as one JSON the player can read or take elsewhere.
+ *  Login secrets (password hash, sign-in token, purchase tokens) stay out: they are not "about" the player. */
+function exportOf(u: User) {
+  const nameOf = (id: string) => users.get(id)?.name ?? '';
+  const games = gamesOf(u.id).map((g) => {
+    const i = g.seats.findIndex((s) => s.userId === u.id);
+    return { id: g.id, code: g.code, status: g.status, createdAt: g.createdAt, endedAt: g.endedAt, civId: g.seats[i]?.civId, round: g.state?.round, players: g.seats.length };
+  });
+  return {
+    exportedAt: new Date().toISOString(),
+    game: 'Tengri: War of Khans',
+    controller: { name: privacy.owner, email: privacy.email },
+    account: {
+      id: u.id, username: u.username, email: u.email, createdAt: u.createdAt, lastSeen: u.lastSeen ?? null, banned: !!u.banned,
+      consentVersion: u.consentVersion ?? 0, consentAt: u.consentAt ?? null,
+      ageCheckedAt: u.ageCheckedAt ?? null, minorAtCheck: u.minor ?? null, parentConsentAt: u.parentConsentAt ?? null, minAgeApplied: u.minAgeApplied ?? null,
+    },
+    friends: (u.friends ?? []).map(nameOf),
+    friendRequestsIn: (u.friendIn ?? []).map(nameOf),
+    friendRequestsOut: (u.friendOut ?? []).map(nameOf),
+    gameInvites: (u.invites ?? []).map((x) => ({ gameId: x.gameId, from: nameOf(x.from), at: x.at })),
+    owned: u.owned ?? [],
+    premium: !!u.premium,
+    purchases: (u.purchases ?? []).map((x) => ({ productId: x.productId, at: x.at, store: x.store ?? 'play', verified: x.verified, refunded: x.revoked ?? null })),
+    gifts: (u.gifts ?? []).map((x) => ({ civId: x.civId, levels: x.levels, at: x.at })),
+    usage: u.usage ?? {},
+    integrityCheck: u.integrity ?? null,
+    achievements: u.ach ?? null,
+    onlineGames: games,
+    reportsFiled: reports.filter((r) => r.reporterId === u.id).map((r) => ({ at: r.at, about: r.targetName, reason: r.reason, note: r.note, status: r.status })),
+  };
+}
+const sendExport = (res: Response, u: User) => {
+  res.setHeader('Content-Disposition', `attachment; filename="tengri-data-${u.username ?? u.id}.json"`);
+  res.type('application/json').send(JSON.stringify(exportOf(u), null, 2));
+};
+app.get('/api/me/export', auth, (req, res) => sendExport(res, (req as AuthedRequest).user));
+// from the web page /my-data: username / e-mail + password
+app.post('/api/auth/export', (req, res) => {
+  const u = passwordLogin(req.body);
+  if ('error' in u) return bad(res, u.error, u.status);
+  sendExport(res, u);
 });
 
 const PAGE = (title: string, body: string) => `<!doctype html><html lang="az"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${title}</title>
@@ -1167,6 +1304,32 @@ app.get('/delete-account', (_req, res) => {
 <p><i>Delete your Tengri: War of Khans account and its data (username, e-mail, password). Running online games are handed to the computer. This cannot be undone.</i></p>
 <form id="f"><input name="login" placeholder="İstifadəçi adı və ya e-poçt" required><input name="password" type="password" placeholder="Şifrə" required><button>Hesabı həmişəlik sil</button></form><div id="msg"></div>
 <script>document.getElementById('f').onsubmit=async(e)=>{e.preventDefault();const d=Object.fromEntries(new FormData(e.target));const r=await fetch(location.pathname.replace(/delete-account$/,'api/auth/delete'),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)});const j=await r.json().catch(()=>({}));document.getElementById('msg').textContent=r.ok?'Hesab silindi. / Account deleted.':(j.error||'Xəta');};</script>`,
+    ),
+  );
+});
+
+// The site notice (Turkey 5651 art. 3 "künye", EU DSA art. 11–12, Germany DDG §5 style): who runs the game and how to
+// reach them. The same owner, e-mail and address as the privacy rules (shared/privacy.json).
+app.get('/contact', (_req, res) => {
+  const p = privacy as typeof privacy & { address?: string; website?: string };
+  const block = (h: string, owner: string, mail: string, addr: string, report: string, langs: string) => `<h2>${h}</h2><p>${owner}: <b>${esc(p.owner)}</b><br>${mail}: <a href="mailto:${esc(p.email)}">${esc(p.email)}</a>${p.address ? `<br>${addr}: ${esc(p.address)}` : ''}</p><p>${report}</p><p>${langs}</p>`;
+  res.type('html').send(PAGE('Əlaqə — Tengri: War of Khans', `<h1>Tengri: War of Khans</h1>`
+    + block('Əlaqə və künye', 'Oyunu hazırlayan və məlumatlara cavabdeh şəxs', 'E-poçt', 'Ünvan', 'Oyunçu haqqında şikayət: oyunda oyunçunun yanındakı «Şikayət et» düyməsi və ya bu e-poçt. Hüquqi müraciətlər, məlumat sorğuları və səlahiyyətli orqanlar üçün də bu e-poçt işləyir.', 'Müraciət dilləri: azərbaycan, türk, ingilis, rus.')
+    + block('İletişim ve künye', 'Oyunu geliştiren ve veri sorumlusu', 'E-posta', 'Adres', 'Oyuncu şikâyeti: oyunda oyuncunun yanındaki «Şikâyet et» düğmesi veya bu e-posta. Hukuki başvurular, veri talepleri ve yetkili makamlar için de bu e-posta kullanılır.', 'Başvuru dilleri: Azerbaycan Türkçesi, Türkçe, İngilizce, Rusça.')
+    + block('Contact and site notice', 'Developer and data controller', 'E-mail', 'Address', 'To report a player: the «Report» button next to the player in the game, or this e-mail. Legal notices, data requests and authorities can use this e-mail too.', 'Languages: Azerbaijani, Turkish, English, Russian.')
+    + block('Контакты и выходные данные', 'Разработчик и оператор данных', 'Эл. почта', 'Адрес', 'Жалоба на игрока: кнопка «Пожаловаться» рядом с игроком в игре или эта почта. Юридические обращения, запросы о данных и обращения госорганов — тоже на эту почту.', 'Языки: азербайджанский, турецкий, английский, русский.')
+    + '<p><a href="privacy">Məxfilik siyasəti / Privacy</a> · <a href="my-data">Məlumatlarım / My data</a> · <a href="delete-account">Hesabı sil / Delete account</a></p>'));
+});
+
+// A copy of everything kept about the account, as a JSON file, after signing in with the password
+app.get('/my-data', (_req, res) => {
+  res.type('html').send(
+    PAGE(
+      'Məlumatlarım — Tengri: War of Khans',
+      `<h1>Məlumatlarımı yüklə</h1><p>Tengri: War of Khans hesabın haqqında saxladığımız bütün məlumatların surətini JSON faylı kimi yüklə: hesab, dostlar, alışlar, nailiyyətlər, oyunlar.</p>
+<p><i>Download a copy of everything we keep about your Tengri: War of Khans account, as a JSON file. / Verilerinin bir kopyasını indir. / Скачать копию своих данных.</i></p>
+<form id="f"><input name="login" placeholder="İstifadəçi adı və ya e-poçt" required><input name="password" type="password" placeholder="Şifrə" required><button style="background:#2e7d5b">Yüklə / Download</button></form><div id="msg"></div>
+<script>document.getElementById('f').onsubmit=async(e)=>{e.preventDefault();const d=Object.fromEntries(new FormData(e.target));const r=await fetch(location.pathname.replace(/my-data$/,'api/auth/export'),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)});if(!r.ok){const j=await r.json().catch(()=>({}));document.getElementById('msg').textContent=j.error||'Xəta';return;}const b=await r.blob();const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='tengri-data.json';a.click();document.getElementById('msg').textContent='Hazırdır. / Done.';};</script>`,
     ),
   );
 });
@@ -1247,7 +1410,7 @@ function privacyHtml(): string {
     for (const sec of t.sections) html += `<h2>${esc(sec.title)}</h2>${paras(sec.paras)}`;
     html += '</section><hr>';
   }
-  return html + '<p><a href="delete-account">Hesabı sil / Delete account / Удалить аккаунт</a> · <a href="https://www.maxmind.com">maxmind.com</a></p>';
+  return html + '<p><a href="contact">Əlaqə / Contact / İletişim / Контакты</a> · <a href="my-data">Məlumatlarım / My data / Verilerim / Мои данные</a> · <a href="delete-account">Hesabı sil / Delete account / Hesabı sil / Удалить аккаунт</a> · <a href="https://www.maxmind.com">maxmind.com</a></p>';
 }
 
 app.get('/privacy', (_req, res) => {
@@ -1262,9 +1425,18 @@ app.get('/api/me', auth, (req, res) => {
 });
 
 // The player accepted the privacy rules again (a new version, or an account made before the rules existed)
+// From version 2 the rules ask the age too: an account under 13 is deleted (no data is kept about a child under
+// the minimum age); the app warns before it sends such a date.
 app.post('/api/me/consent', auth, (req, res) => {
   const u = (req as AuthedRequest).user;
   if (Math.floor(Number(req.body?.version) || 0) !== PRIVACY_VERSION) return bad(res, NEEDS_CONSENT);
+  const age = ageOf(req);
+  if (age.error !== undefined) {
+    if (!age.under) return void res.status(400).json(ageRefusal(age));
+    deleteUser(u);
+    return void res.status(401).json({ ...ageRefusal(age), deleted: true, signedOut: true });
+  }
+  setAge(u, age.minor, age.minAge);
   u.consentAt = Date.now();
   u.consentVersion = PRIVACY_VERSION;
   saveUsers();
@@ -1631,7 +1803,7 @@ app.get('/api/friends', auth, (req, res) => {
     .map((iv) => {
       const g = getGame(iv.gameId);
       if (!g || g.status !== 'lobby' || g.seats.some((s) => s.userId === u.id)) return undefined;
-      return { gameId: g.id, code: g.code, from: users.get(iv.from)?.name ?? '?', at: iv.at, seats: g.seats.length, maxHumans: g.settings.maxHumans };
+      return { gameId: g.id, code: g.code, from: users.get(iv.from)?.name ?? '?', fromId: iv.from, at: iv.at, seats: g.seats.length, maxHumans: g.settings.maxHumans };
     })
     .filter(Boolean);
   res.json({
@@ -2159,9 +2331,115 @@ app.post('/api/achievements/profile', auth, (req, res) => {
   res.json(snapshot(u.ach));
 });
 
+// ---------- reports: a player tells us about another player (an offensive name, cheating, abuse) ----------
+// Usernames are the only text players write that others see, so a report is about a player. It reaches the admins
+// at once (an e-mail when mail is set up, and the admin panel's «Şikayətlər» list); an admin renames the player,
+// blocks them or closes the report as unfounded. Turkey's law 5651 art. 5 and the EU DSA art. 16 ask for a way to
+// report content and for action on it; the privacy rules say how long that takes.
+
+interface Report {
+  id: string;
+  at: number;
+  /** who reported (null once that account is deleted) */
+  reporterId: string | null;
+  reporterName: string;
+  targetId: string | null;
+  /** the name the player had when reported (what the admin judges) */
+  targetName: string;
+  reason: 'name' | 'cheat' | 'abuse' | 'other';
+  note: string;
+  gameId?: string;
+  status: 'open' | 'done';
+  action?: 'rename' | 'ban' | 'dismiss';
+  doneAt?: number;
+  by?: string;
+}
+const REPORTS_FILE = path.join(DATA_DIR, 'reports.json');
+let reports: Report[] = [];
+function loadReports() {
+  try { reports = JSON.parse(fs.readFileSync(REPORTS_FILE, 'utf8')) as Report[]; } catch { reports = []; }
+  pruneReports();
+}
+/** The rules promise that a closed report is kept 1 year, then deleted */
+const REPORT_KEEP_MS = 365 * 24 * 3600 * 1000;
+function pruneReports(now = Date.now()) {
+  const before = reports.length;
+  reports = reports.filter((r) => r.status === 'open' || (r.doneAt ?? r.at) > now - REPORT_KEEP_MS);
+  return reports.length !== before;
+}
+const saveReports = () => { pruneReports(); return atomicWrite(REPORTS_FILE, JSON.stringify(reports)).catch((e) => console.error('save reports', e)); };
+setInterval(() => { if (pruneReports()) void saveReports(); }, 24 * 3600 * 1000).unref();
+/** A deleted account leaves no trace in reports: its id goes, a report about it is closed */
+function forgetInReports(id: string) {
+  let changed = false;
+  for (const r of reports) {
+    if (r.reporterId === id) { r.reporterId = null; r.reporterName = ''; changed = true; }
+    if (r.targetId === id) {
+      r.targetId = null;
+      if (r.status === 'open') { r.status = 'done'; r.doneAt = Date.now(); r.by = 'hesab silindi'; }
+      changed = true;
+    }
+  }
+  if (changed) saveReports();
+}
+const REPORT_REASONS = ['name', 'cheat', 'abuse', 'other'] as const;
+const REPORTS_PER_DAY = 10;
+
+/** Who a report is about: a player the reporter knows (friend, request, invite) or sits with in a game */
+function reportTarget(u: User, body: Record<string, unknown> | undefined): { target?: User; gameId?: string; error?: string } {
+  const gameId = String(body?.gameId ?? '');
+  if (gameId) {
+    const g = games.get(gameId) ?? getGame(gameId);
+    if (!g || !g.seats.some((s) => s.userId === u.id)) return { error: 'Oyun tapılmadı' };
+    const seat = g.seats[Math.floor(Number(body?.seat))];
+    const target = seat ? users.get(seat.userId) : undefined;
+    return target ? { target, gameId } : { error: 'Oyunçu tapılmadı' };
+  }
+  const id = String(body?.userId ?? '');
+  const known = [u.friends, u.friendIn, u.friendOut].some((l) => l?.includes(id)) || (u.invites ?? []).some((x) => x.from === id);
+  const target = known ? users.get(id) : undefined;
+  return target ? { target } : { error: 'Oyunçu tapılmadı' };
+}
+
+async function mailAdmins(subject: string, text: string) {
+  if (!mailer) return;
+  const to = ADMIN_EMAILS.size ? [...ADMIN_EMAILS] : [privacy.email];
+  try { await mailer.sendMail({ from: MAIL_FROM, to, subject, text }); } catch (e) { console.error('admin mail', e); }
+}
+
+app.post('/api/report', auth, (req, res) => {
+  const u = (req as AuthedRequest).user;
+  const reason = String(req.body?.reason ?? '') as Report['reason'];
+  if (!REPORT_REASONS.includes(reason)) return bad(res, 'Şikayətin səbəbini seç');
+  const t = reportTarget(u, req.body);
+  if (!t.target) return bad(res, t.error ?? 'Oyunçu tapılmadı', 404);
+  if (t.target.id === u.id) return bad(res, 'Özündən şikayət edə bilməzsən');
+  const day = Date.now() - 24 * 3600_000;
+  if (reports.filter((r) => r.reporterId === u.id && r.at > day).length >= REPORTS_PER_DAY) return bad(res, 'Bu gün çox şikayət göndərmisən. Sabah yenidən cəhd et.', 429);
+  if (reports.some((r) => r.status === 'open' && r.reporterId === u.id && r.targetId === t.target!.id)) return void res.json({ ok: true, already: true });
+  const r: Report = {
+    id: crypto.randomBytes(8).toString('hex'),
+    at: Date.now(),
+    reporterId: u.id,
+    reporterName: u.name,
+    targetId: t.target.id,
+    targetName: t.target.name,
+    reason,
+    note: String(req.body?.note ?? '').trim().slice(0, 300),
+    gameId: t.gameId,
+    status: 'open',
+  };
+  reports.push(r);
+  saveReports();
+  const why = { name: 'təhqiramiz ad', cheat: 'saxtakarlıq', abuse: 'təhqir / təhdid', other: 'başqa' }[reason];
+  void mailAdmins(`Tengri — yeni şikayət: ${r.targetName}`, `${r.reporterName} oyunçu «${r.targetName}» haqqında şikayət etdi.\nSəbəb: ${why}${r.note ? `\nQeyd: ${r.note}` : ''}\n\nAdmin panelində «Şikayətlər» bölməsinə bax.`);
+  res.json({ ok: true });
+});
+
 // ---------- start ----------
 
 load();
+loadReports();
 loadAchQueue();
 // games left only to the computer before this rule existed, and old empty lobbies
 for (const g of games.values()) closeAbandoned(g);
@@ -2399,6 +2677,49 @@ app.post('/api/admin/users/:id/gift', adminAuth, (req, res) => {
   }
   saveUsers();
   res.json({ ok: true, owned: u.owned ?? [] });
+});
+
+// ---------- reports in the admin panel ----------
+app.get('/api/admin/reports', adminAuth, (_req, res) => {
+  res.json([...reports].sort((a, b) => (a.status === b.status ? b.at - a.at : a.status === 'open' ? -1 : 1)).map((r) => {
+    const t = r.targetId ? users.get(r.targetId) : undefined;
+    return { ...r, currentName: t?.name ?? null, banned: !!t?.banned };
+  }));
+});
+
+/** a free username for a player whose name was removed: Oyuncu123456 */
+function freeName(): string {
+  for (;;) {
+    const n = `Oyuncu${crypto.randomInt(100000, 1000000)}`;
+    if (!byUsername.has(n.toLowerCase())) return n;
+  }
+}
+
+// rename: the reported name goes (an anonymous one takes its place); ban: the account is blocked; dismiss: unfounded.
+// Renaming or blocking closes every open report about the same player.
+app.post('/api/admin/reports/:id', adminAuth, (req, res) => {
+  const r = reports.find((x) => x.id === String(req.params.id));
+  if (!r) return bad(res, 'Tapılmadı', 404);
+  const action = String(req.body?.action ?? '') as NonNullable<Report['action']>;
+  if (!['rename', 'ban', 'dismiss'].includes(action)) return bad(res, 'Əməliyyat səhvdir');
+  const t = r.targetId ? users.get(r.targetId) : undefined;
+  if (action !== 'dismiss' && !t) return bad(res, 'Oyunçu artıq yoxdur', 404);
+  if (action === 'rename') renameUser(t!, freeName());
+  if (action === 'ban') {
+    t!.banned = true;
+    for (const w of sockets.get(t!.id) ?? []) w.close(4001, 'banned');
+    saveUsers();
+  }
+  const by = (req as AuthedRequest).user.email ?? '';
+  for (const x of reports) {
+    if (x.status !== 'open' || (x !== r && (action === 'dismiss' || x.targetId !== r.targetId))) continue;
+    x.status = 'done';
+    x.action = action;
+    x.doneAt = Date.now();
+    x.by = by;
+  }
+  saveReports();
+  res.json({ ok: true, name: t?.name ?? null });
 });
 
 // a purchase that was paid back (itch refunds, or a Play one before the automatic check sees it)

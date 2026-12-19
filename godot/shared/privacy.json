@@ -1,441 +1,837 @@
 {
-  "version": 1,
-  "updated": "2026-12-18",
+  "version": 2,
+  "updated": "2026-12-19",
   "owner": "Ramil Hasanov",
   "email": "ramilhasanov2000@gmail.com",
+  "address": "",
+  "minAge": 13,
+  "unknownCountryAge": 16,
+  "ageByCountry": {
+    "AT": 14,
+    "AW": 16,
+    "BG": 14,
+    "BQ": 16,
+    "CA": 14,
+    "CL": 14,
+    "CN": 14,
+    "CO": 14,
+    "CW": 16,
+    "CY": 14,
+    "CZ": 15,
+    "DE": 16,
+    "ES": 14,
+    "FR": 15,
+    "GR": 15,
+    "HR": 16,
+    "HU": 16,
+    "IE": 16,
+    "IT": 14,
+    "KR": 14,
+    "LI": 16,
+    "LT": 14,
+    "LU": 16,
+    "NL": 16,
+    "PE": 14,
+    "PL": 16,
+    "RO": 16,
+    "RS": 15,
+    "SI": 15,
+    "SK": 16,
+    "SM": 16,
+    "SX": 16,
+    "VE": 14,
+    "VN": 15
+  },
+  "adultAge": 18,
   "texts": {
     "az": {
-      "title": "Məxfilik siyasəti və fərdi məlumatların işlənməsinə razılıq",
-      "updated": "Son yenilənmə: 18 dekabr 2026",
+      "title": "Qaydalar: İstifadə şərtləri və Məxfilik siyasəti",
+      "updated": "Son yenilənmə: 19 dekabr 2026 · Versiya 2",
       "intro": [
-        "Bu sənəd «Tengri: War of Khans» oyununda (bundan sonra «Oyun») hesab yaratdığınız zaman hansı məlumatlarınızın toplandığını, onlardan necə istifadə edildiyini və necə qorunduğunu izah edir. Sənəd Azərbaycan Respublikasının 11 may 2010-cu il tarixli «Fərdi məlumatlar haqqında» Qanununa uyğun hazırlanıb.",
-        "Hesab yaratmazdan əvvəl bu mətni diqqətlə oxumağınızı xahiş edirik."
+        "Bu sənəd «Tengri: War of Khans» oyununun (bundan sonra «Oyun») istifadə şərtlərini və Oyunda hesab yaratdığınız zaman məlumatlarınızla nə etdiyimizi izah edir.",
+        "Oyunu bütün dünyada oynayırlar, ona görə bu qaydaları ən sərt qanunlara görə yazmışıq: Avropa İttifaqının GDPR-ı, Böyük Britaniyanın UK GDPR-ı, Türkiyənin KVKK-sı (6698 saylı Qanun), Braziliyanın LGPD-si, Cənubi Koreyanın PIPA-sı, ABŞ-ın COPPA və Kaliforniyanın CCPA/CPRA qanunları və Azərbaycan Respublikasının «Fərdi məlumatlar haqqında» Qanunu. Hər kəs üçün eyni qoruma işləyir. 16-cı bölmədə ölkənizə aid əlavə hüquqlar var. Bir qayda ilə ölkənizin qanunu fərqlənsə, sizin üçün daha qoruyucu olan tətbiq olunur.",
+        "Hesab yaratmazdan əvvəl bu mətni diqqətlə oxuyun. Hesabsız, kompüterə qarşı və ya bir cihazda oynamaq üçün hesab lazım deyil və o oyunlar serverə göndərilmir."
       ],
       "sections": [
         {
-          "title": "1. Biz kimik",
+          "title": "1. Biz kimik və necə əlaqə saxlamaq olar",
           "paras": [
-            "Oyunu hazırlayan və məlumatlarınıza cavabdeh olan şəxs: **Ramil Hasanov**.",
-            "Əlaqə üçün e-poçt: **ramilhasanov2000@gmail.com**."
+            "Oyunu hazırlayan və məlumatlarınıza cavabdeh olan şəxs (məlumat nəzarətçisi): **Ramil Hasanov**, Azərbaycan.",
+            "E-poçt: **ramilhasanov2000@gmail.com**. Bu ünvan həm də məxfilik üzrə məsul şəxsin (DPO, KVKK əlaqə şəxsi, LGPD «encarregado», PIPA məxfilik məsulu) ünvanıdır.",
+            "Əlaqə və künye səhifəsi Oyunun saytındadır (Parametrlər → Məxfilik siyasəti → «Əlaqə»). Azərbaycan, türk, ingilis və rus dillərində yaza bilərsiniz."
           ]
         },
         {
-          "title": "2. Hansı məlumatları toplayırıq",
+          "title": "2. Kim oynaya bilər",
           "paras": [
-            "Yalnız Oyunun işləməsi üçün zəruri olan məlumatı toplayırıq:",
-            "• **E-poçt ünvanınız** (məsələn, Gmail ünvanı): hesabın təsdiqi, girişi və bərpası üçün.",
-            "• **İstifadəçi adınız**: digər oyunçuların Oyunda gördüyü ad.",
-            "• **Şifrəniz**: yalnız geri açılmayan şifrələnmiş formada (heş) saxlanılır. Onu heç kim, o cümlədən biz də oxuya bilmirik.",
-            "• **Oyun məlumatlarınız**: onlayn oyunların gedişi və verdiyiniz əmrlər, dost siyahınız və dəvətlər, nailiyyətlər və nəticələr.",
-            "• **Alışlarınız**: aldığınız hökmdar, mağazanın (Google Play və ya itch.io) alış kodu və alış tarixi. Bank kartınızın məlumatlarını biz görmürük və saxlamırıq.",
-            "• **İstifadə sayları**: tətbiqi neçə dəfə açdığınız, tətbiqdə keçirdiyiniz vaxt, girişlərin və oflayn oyunların sayı, sonuncu dəfə nə vaxt Oyunda olduğunuz.",
+            "Oyunu hesabsız hər kəs oynaya bilər. **Hesab yaratmaq və onlayn oynamaq üçün ölkənizin qanununun tələb etdiyi minimum yaşınız tamam olmalıdır.** Minimum yaşlar:",
+            "• **16 yaş**: Almaniya, Xorvatiya, Macarıstan, İrlandiya, Lüksemburq, Niderland, Polşa, Rumıniya, Slovakiya, Lixtenşteyn, San-Marino, Aruba, Kurasao, Sint-Marten, Karib Niderlandı.",
+            "• **15 yaş**: Fransa, Çexiya, Yunanıstan, Sloveniya, Serbiya, Vyetnam.",
+            "• **14 yaş**: Avstriya, Bolqarıstan, Kipr, İspaniya, İtaliya, Litva, Cənubi Koreya, Çin, Kanada, Çili, Kolumbiya, Peru, Venesuela.",
+            "• **13 yaş**: qalan bütün ölkələr (məsələn, Azərbaycan, Türkiyə, ABŞ, Böyük Britaniya, Braziliya).",
+            "Ölkəni IP ünvanına görə (öz serverimizdəki bazadan) və cihazınızın region ayarına görə müəyyən edirik və ikisindən daha sərt olanı tətbiq edirik. Ölkə bilinməsə, 16 yaş tətbiq olunur. Ölkənin özünü saxlamırıq.",
+            "• Qeydiyyatda doğum ilinizi və ayınızı soruşuruq. Tarixin özünü saxlamırıq: yalnız yoxlamanın nəticəsini (18 yaşdan kiçik idinizmi), hansı minimum yaşın tətbiq olunduğunu və yoxlamanın tarixini saxlayırıq.",
+            "• Ölkənizin minimum yaşından kiçiklər üçün hesab açılmır və onların heç bir məlumatı saxlanılmır.",
+            "• 18 yaşı tamam olmayan oyunçular (minimum yaşdan yuxarı olsalar da) hesabı yalnız valideyninin və ya qanuni nümayəndəsinin razılığı ilə yarada bilər.",
+            "• Minimum yaşdan kiçik birinin hesabı olduğunu öyrənsək, hesabı və bütün məlumatlarını dərhal silirik."
+          ]
+        },
+        {
+          "title": "3. Hansı məlumatları toplayırıq",
+          "paras": [
+            "Yalnız Oyunun işləməsi üçün lazım olanı toplayırıq. Bütün məlumatları birbaşa sizdən və ya Oyunu oynadığınız zaman tətbiqdən alırıq:",
+            "• **E-poçt ünvanınız**: hesabın təsdiqi, girişi və bərpası üçün.",
+            "• **İstifadəçi adınız**: digər oyunçuların gördüyü ad.",
+            "• **Şifrəniz**: yalnız geri açılmayan heş şəklində (scrypt). Onu heç kim, o cümlədən biz də oxuya bilmirik.",
+            "• **Yaş yoxlaması və razılıqlar**: 18 yaşdan kiçik olub-olmadığınız, valideyn razılığının tarixi, qaydaları hansı versiyada və nə vaxt qəbul etdiyiniz.",
+            "• **Oyun məlumatları**: onlayn oyunların gedişi və əmrləriniz, dostlarınız, dostluq istəkləri və dəvətlər, nailiyyətlər, nəticələr və hesabla oynanan oflayn oyunların qeydləri (nailiyyətləri yoxlamaq üçün).",
+            "• **Alışlar**: aldığınız hökmdar, mağazanın (Google Play və ya itch.io) alış kodu, alış tarixi və geri qaytarılıb-qaytarılmadığı. Bank kartınızı görmürük və saxlamırıq.",
+            "• **İstifadə sayları**: girişlərin və tətbiqi açmağın sayı, tətbiqdə keçirdiyiniz vaxt, oflayn oyunların sayı, sonuncu dəfə nə vaxt Oyunda olduğunuz.",
+            "• **Şikayətlər**: göndərdiyiniz və ya sizin haqqınızda göndərilən şikayətlər və onların nəticəsi.",
             "• **Texniki məlumatlar**: girişin davam etməsi üçün giriş açarı (token) və Google Play-in tətbiqin orijinal olub-olmadığını yoxlamasının nəticəsi.",
-            "Hesabsız, kompüterə qarşı və ya bir cihazda oynanan oyunlar yalnız cihazınızda qalır və serverə göndərilmir.",
-            "Ölkəyə görə qiymət göstərmək üçün ölkəniz IP ünvanınızdan serverin öz bazası ilə təyin olunur. IP ünvanınız və ölkəniz saxlanılmır və heç kimə göndərilmir. Sui-istifadənin qarşısını almaq üçün (məsələn, bir cihazdan həddindən çox təsdiq kodu istənməsin deyə) IP ünvanı ən çox 1 saat serverin yaddaşında qalır və diskə yazılmır. Bu məhsul MaxMind-in GeoLite2 məlumatlarından istifadə edir (maxmind.com).",
-            "Biz sizin əsl adınızı, soyadınızı, telefon nömrənizi, ünvanınızı, şəxsiyyət vəsiqənizin məlumatlarını, bank kartı məlumatlarınızı və dəqiq yerləşdiyiniz məkanı **toplamırıq**."
+            "• **IP ünvanı**: ölkəyə görə qiymət göstərmək üçün ölkəniz IP ünvanından serverin öz bazası ilə (MaxMind GeoLite2) təyin olunur, IP heç yerə göndərilmir. Sui-istifadəyə qarşı (məsələn, bir cihazdan çox kod istənməsin deyə) IP ən çox 1 saat serverin yaddaşında qalır və diskə yazılmır.",
+            "Əsl adınızı, telefon nömrənizi, ünvanınızı, şəxsiyyət vəsiqənizi, bank kartınızı, dəqiq yerinizi, kontaktlarınızı, şəkillərinizi və ya həssas məlumatları (sağlamlıq, din, siyasi baxış və s.) **toplamırıq**."
           ]
         },
         {
-          "title": "3. Məlumatlarınızdan nə üçün istifadə edirik",
+          "title": "4. Məlumatlardan nə üçün və hansı əsasla istifadə edirik",
           "paras": [
-            "Məlumatlarınızdan yalnız bu məqsədlər üçün istifadə olunur:",
-            "• Hesabınızı yaratmaq və hesabınıza girişinizi təmin etmək.",
-            "• Hesabınıza girişi itirdikdə onu bərpa etmək.",
-            "• Onlayn oyunları, dostları və nailiyyətləri işlətmək.",
-            "• Aldığınız hökmdarları bütün cihazlarınızda açmaq.",
-            "• Oyunla bağlı vacib bildirişlər göndərmək (məsələn, təsdiq kodu və ya hesab təhlükəsizliyi ilə bağlı).",
-            "• Oyundakı xətaları aradan qaldırmaq, saxtakarlığın qarşısını almaq və ümumi saylara baxaraq Oyunu yaxşılaşdırmaq.",
-            "Məlumatlarınızdan reklam məqsədilə, sizin haqqınızda profil yaratmaq və ya sizi izləmək üçün **istifadə etmirik**. Sizin ayrıca razılığınız olmadan reklam xarakterli məktub göndərmirik."
+            "• **Hesabı yaratmaq, giriş, hesabın bərpası, onlayn oyunlar, dostlar, nailiyyətlər, alınmış hökmdarları bütün cihazlarda açmaq**: sizinlə bağladığımız müqavilə (bu şərtlər) üçün zəruridir. (GDPR 6(1)(b), KVKK 5(2)(c), LGPD 7(V))",
+            "• **Yaş yoxlaması, valideyn razılığı və alış qeydləri**: hüquqi öhdəliklərimiz. (GDPR 6(1)(c), KVKK 5(2)(ç), LGPD 7(II))",
+            "• **Təhlükəsizlik, saxtakarlığa və sui-istifadəyə qarşı mübarizə, şikayətlərə baxmaq, xətaları düzəltmək, ümumi saylara baxıb Oyunu yaxşılaşdırmaq**: qanuni maraqlarımız; bu maraqların sizin hüquqlarınızdan üstün olmadığını yoxlamışıq və etiraz edə bilərsiniz. (GDPR 6(1)(f), KVKK 5(2)(f), LGPD 7(IX))",
+            "• **Məlumatların ölkədən kənara ötürülməsi** (6-cı bölmə) və qanunun razılıq tələb etdiyi başqa hallar: razılığınız. Razılığı istənilən vaxt geri götürə bilərsiniz.",
+            "Məlumatlarınızı reklam üçün, sizin haqqınızda profil yaratmaq, sizi başqa saytlarda və tətbiqlərdə izləmək və ya hüquqi nəticəsi olan avtomatik qərarlar qəbul etmək üçün **istifadə etmirik**."
           ]
         },
         {
-          "title": "4. Məlumatlarınızı heç kimə vermirik",
+          "title": "5. Məlumatları kimə veririk",
           "paras": [
-            "• Məlumatlarınızı heç bir şəxsə, şirkətə və ya təşkilata **satmırıq, icarəyə vermirik, dəyişmirik və bağışlamırıq**.",
-            "• Məlumatlarınızı reklam şirkətlərinə, məlumat alverçilərinə və digər üçüncü şəxslərə **ötürmürük**.",
-            "• Yeganə istisna, Azərbaycan Respublikasının qanunvericiliyinə əsasən səlahiyyətli dövlət orqanının qanuni tələbidir.",
-            "Oyunun işləməsi üçün bir neçə texniki xidmətdən istifadə edirik. Onlar məlumatı yalnız öz işini görmək üçün emal edir və ondan öz məqsədləri üçün istifadə etmir:",
-            "• **Hostinq provayderi**: Oyunun serveri onun avadanlığında işləyir.",
-            "• **E-poçt xidməti**: təsdiq və şifrə bərpası kodlarını e-poçtunuza çatdırır.",
-            "• **Google Play və itch.io**: alışlar onların ödəniş sistemi ilə edilir və ödəniş zamanı onların öz məxfilik siyasəti tətbiq olunur."
+            "Məlumatlarınızı heç kimə **satmırıq, icarəyə vermirik, dəyişmirik və reklam məqsədilə paylaşmırıq** (Kaliforniya qanununun dili ilə: «sell» və «share» etmirik).",
+            "Oyunun işləməsi üçün bir neçə xidmətdən istifadə edirik. Onlar məlumatı yalnız bizim tapşırığımızla və öz işini görmək üçün emal edir:",
+            "• **Hostinq provayderi və HTTPS proksi**: Oyunun serveri onların avadanlığında işləyir.",
+            "• **Google (Gmail)**: təsdiq və şifrə bərpası kodlarını e-poçtunuza çatdırır.",
+            "• **Google Play və itch.io**: alışlar onların ödəniş sistemi ilə edilir və ödəniş zamanı onların öz məxfilik siyasəti tətbiq olunur. Google Play həm də tətbiqin orijinallığını yoxlayır.",
+            "Məlumatı yalnız qanunun tələb etdiyi halda, səlahiyyətli dövlət orqanının və ya məhkəmənin qanuni tələbi ilə verə bilərik. Oyun başqa sahibə keçsə, bunu əvvəlcədən bildirəcəyik və hesabınızı silmək imkanınız olacaq.",
+            "Digər oyunçular yalnız istifadəçi adınızı, seçdiyiniz dövləti, oyundakı nəticələrinizi və dostlarınız onlayn olub-olmadığınızı görür. E-poçtunuzu heç kim görmür."
           ]
         },
         {
-          "title": "5. Məlumatlarınızı necə qoruyuruq",
+          "title": "6. Məlumatların başqa ölkəyə ötürülməsi",
+          "paras": [
+            "Server və xidmətlərimiz sizin ölkənizdən kənarda, o cümlədən Avropa İttifaqında və ABŞ-da ola bilər. Məlumat hər dəfə Oyunu onlayn işlətdiyiniz zaman HTTPS ilə şifrələnərək ötürülür.",
+            "Ötürmə zamanı qanunun tələb etdiyi qorumaları tətbiq edirik: kafi qoruma qərarları (məsələn, Aİ–ABŞ Məlumat Məxfiliyi Çərçivəsi), Avropa Komissiyasının standart müqavilə şərtləri və ya onlara bərabər qorumalar. Türkiyədən ötürmə üçün KVKK-nın 9-cu maddəsi, Cənubi Koreyadan ötürmə üçün PIPA-nın 28-8-ci maddəsi tətbiq olunur. Bu qorumaların surətini e-poçtla istəyə bilərsiniz."
+          ]
+        },
+        {
+          "title": "7. Məlumatları nə qədər saxlayırıq",
+          "paras": [
+            "• **Hesab məlumatları**: hesabınız olduğu müddətdə. 3 il ərzində heç daxil olmadığınız hesabı əvvəlcədən e-poçtla xəbər verib silə bilərik.",
+            "• **Hesabı silsəniz**: istifadəçi adınız, e-poçtunuz, şifrəniz, dostlarınız, alış qeydləriniz və hesaba bağlı digər məlumatlar dərhal silinir. Davam edən onlayn oyunlarda imperiyanız kompüterə keçir, bitmiş oyunlarda nəticə qalır, amma adınızın yerində «Silinmiş oyunçu» yazılır. Şikayətlərdə adınız silinir.",
+            "• **Təsdiq kodları**: 10 dəqiqə; təsdiqlənməmiş qeydiyyat yalnız serverin yaddaşında, növbəti yenidən başlamağa qədər.",
+            "• **IP ünvanı**: ən çox 1 saat, yalnız yaddaşda.",
+            "• **Baxılmış şikayətlər**: 1 il, sonra silinir.",
+            "• **Ehtiyat surətlər və texniki jurnallar** (əgər varsa): ən çox 30 gün, sonra özü silinir.",
+            "Məlumat silinəndə bərpa olunmayacaq şəkildə silinir."
+          ]
+        },
+        {
+          "title": "8. Sizin hüquqlarınız",
+          "paras": [
+            "Harada yaşamağınızdan asılı olmayaraq hamıya bu hüquqları veririk:",
+            "• **Öyrənmək və surət almaq**: hansı məlumatlarınızın saxlanıldığını öyrənmək və onların surətini maşınla oxunan formada (JSON) almaq. Bunu özünüz də edə bilərsiniz: Parametrlər → Məxfilik siyasəti → «Məlumatlarımı yüklə».",
+            "• **Düzəltmək**: istifadəçi adınızı və e-poçtunuzu Profil bölməsində özünüz dəyişə bilərsiniz.",
+            "• **Silmək**: Profil bölməsindəki «Hesabı sil» düyməsi ilə və ya Oyunun saytındakı hesab silmə səhifəsində.",
+            "• **Məhdudlaşdırmaq və etiraz etmək**: qanuni maraq əsasında etdiyimiz emala etiraz etmək.",
+            "• **Razılığı geri götürmək**: istənilən vaxt; bu, əvvəl edilmiş emalı qanunsuz etmir. Hesabla bağlı razılığı geri götürsəniz, hesab silinir, çünki o, e-poçtsuz işləyə bilmir.",
+            "• **Avtomatik qərarlara tabe olmamaq**: belə qərarlar qəbul etmirik.",
+            "• **Şikayət etmək**: ölkənizin məlumatların qorunması orqanına (16-cı bölmə) və ya məhkəməyə.",
+            "• **Ayrı-seçkiliyə məruz qalmamaq**: hüquqlarınızdan istifadə etdiyiniz üçün Oyunda heç nə itirmirsiniz.",
+            "Müraciət üçün hesabınızın e-poçtundan **ramilhasanov2000@gmail.com** ünvanına yazın (başqası sizin adınızdan da yaza bilər, amma onda sizin razılığınızı yoxlayırıq). Ən gec **10 gün** ərzində cavab veririk, pulsuzdur. Rədd cavabı alsanız, eyni ünvana yazıb təkrar baxılmasını (etiraz) istəyə bilərsiniz."
+          ]
+        },
+        {
+          "title": "9. Məlumatları necə qoruyuruq",
           "paras": [
             "• Tətbiqlə server arasındakı bütün əlaqə HTTPS ilə şifrələnir.",
-            "• Şifrələr scrypt üsulu ilə heşlənir və heç yerdə açıq mətn kimi saxlanılmır.",
+            "• Şifrələr scrypt ilə, e-poçt kodları SHA-256 ilə heşlənir; heç biri açıq mətn kimi saxlanılmır.",
+            "• Çoxlu səhv girişdə hesaba giriş 15 dəqiqə bağlanır, kod istəmək sayı məhduddur.",
             "• Serverə yalnız Oyunun idarəçisinin girişi var.",
-            "• Məlumatların təsadüfən və ya icazəsiz məhv edilməsinin, itirilməsinin, dəyişdirilməsinin və ya başqalarının əlinə keçməsinin qarşısını almaq üçün texniki tədbirlər görürük."
+            "• Məlumat sızması baş versə və bu, hüquqlarınız üçün risk yaratsa, qanunun tələb etdiyi müddətdə (ən gec 72 saat ərzində) səlahiyyətli orqana və gecikmədən sizə xəbər veririk."
           ]
         },
         {
-          "title": "6. Məlumatlarınızı nə qədər saxlayırıq",
+          "title": "10. Reklam, izləmə, kukilər və məktublar",
           "paras": [
-            "Məlumatlarınız hesabınız aktiv olduğu müddətdə saxlanılır.",
-            "Hesabınızı Oyunda Profil bölməsindəki «Hesabı sil» düyməsi ilə və ya Oyunun saytındakı hesab silmə səhifəsində özünüz silə bilərsiniz. Silinəndə istifadəçi adınız, e-poçtunuz, şifrəniz və hesaba bağlı digər məlumatlar dərhal silinir. Davam edən onlayn oyunlarda imperiyanız kompüterə keçir, adınızın yerində «Silinmiş oyunçu» yazılır."
+            "• Oyunda reklam yoxdur, reklam və ya analitika şirkətlərinin izləmə alətləri yoxdur.",
+            "• Oyunun sayt səhifələri kuki istifadə etmir. Oyunun veb versiyası brauzerdə yalnız girişi və ayarları yadda saxlayır (bu, Oyunun işləməsi üçün zəruridir).",
+            "• Yalnız xidmət məktubları göndəririk: təsdiq kodu, şifrə bərpası və hesab təhlükəsizliyi.",
+            "• **Reklam məktubu göndərmirik.** Gələcəkdə nə vaxtsa xəbər bülleteni olsa, yalnız sizin ayrıca və könüllü razılığınızla göndəriləcək, hər məktubda bir toxunuşla abunədən çıxmaq keçidi olacaq."
           ]
         },
         {
-          "title": "7. Sizin hüquqlarınız",
+          "title": "11. Alışlar",
           "paras": [
-            "Qanuna əsasən sizin bu hüquqlarınız var:",
-            "• Hansı məlumatlarınızın saxlanıldığını öyrənmək.",
-            "• Səhv məlumatın düzəldilməsini tələb etmək.",
-            "• Hesabınızın və məlumatlarınızın silinməsini tələb etmək.",
-            "• Bu razılığı istənilən vaxt geri götürmək. Razılığı geri götürdükdə hesabınız silinir, çünki hesab e-poçt ünvanı olmadan işləyə bilmir.",
-            "• Hüquqlarınızın pozulduğunu düşündükdə səlahiyyətli dövlət orqanına və ya məhkəməyə müraciət etmək.",
-            "Bu hüquqlardan istifadə etmək üçün **ramilhasanov2000@gmail.com** ünvanına hesabınızın e-poçtundan yazın. Müraciətinizə ən qısa müddətdə cavab veririk."
+            "• Mağazada satılan hökmdarlar **birdəfəlik alışdır**. Oyunda abunə yoxdur, **avtomatik yenilənmə və təkrar ödəniş yoxdur**.",
+            "• Qiyməti, vergiləri və valyutanı ödənişdən əvvəl Google Play və ya itch.io göstərir. Ödənişi onlar qəbul edir.",
+            "• Alınan hökmdar dərhal açılır. Avropa İttifaqında, Böyük Britaniyada, Türkiyədə və bənzər qanunu olan ölkələrdə rəqəmsal məzmun razılığınızla dərhal təqdim edildiyi üçün 14 günlük cayma hüququ itir. Bu, qanunun sizə verdiyi başqa hüquqlara (məsələn, işləməyən məhsula görə) təsir etmir.",
+            "• Geri qaytarma mağazanın qaydalarına görə edilir; problem olsa, bizə də yazın. Pulu qaytarılan alış hesabdan çıxarılır.",
+            "• Alınan hökmdarlar sizə Oyunda istifadə üçün verilən şəxsi, ötürülməyən lisenziyadır, pul dəyəri yoxdur və satıla bilməz.",
+            "• Onlayn xidməti bağlamaq qərarına gəlsək, ən azı 60 gün əvvəl Oyunda xəbər verəcəyik."
           ]
         },
         {
-          "title": "8. Uşaqlar",
+          "title": "12. Davranış qaydaları",
           "paras": [
-            "Oyunu 8 yaşdan yuxarı hər kəs oynaya bilər. 18 yaşından kiçik oyunçular hesabı valideyninin və ya qanuni nümayəndəsinin razılığı ilə yaratmalıdır.",
-            "Valideyn uşağının hesabının və məlumatlarının silinməsini istənilən vaxt **ramilhasanov2000@gmail.com** ünvanına yazaraq tələb edə bilər."
+            "Oyunu hamı üçün xoş saxlamaq üçün bunlar qadağandır:",
+            "• Təhqiramiz, nifrət yayan, cinsi, zorakı, siyasi təbliğat edən, reklam xarakterli və ya başqasını təqlid edən istifadəçi adları; adda telefon, ünvan kimi şəxsi məlumatlar.",
+            "• Saxtakarlıq, xətalardan sui-istifadə, botlar, tətbiqi və ya serveri sındırmaq, dəyişdirmək və ya ona hücum etmək.",
+            "• Başqa oyunçuları təhqir etmək, hədələmək, aldatmaq və ya onların hesabına girmək.",
+            "• Qanunu pozan hər hansı hərəkət."
           ]
         },
         {
-          "title": "9. Dəyişikliklər",
+          "title": "13. Şikayət və moderasiya",
           "paras": [
-            "Bu sənəd dəyişdikdə yeni mətni Oyunda göstəririk. Vacib dəyişikliklərdə növbəti girişdə sizdən yenidən razılıq istənilir. Yeni mətni qəbul etmədən hesabla onlayn oynamağa davam etmək olmur, amma hesabınızı istənilən vaxt silə bilərsiniz."
+            "Qaydanı pozan oyunçunu görsəniz, onun yanındakı 🚩 **«Şikayət et»** düyməsinə basın (Dostlar və oyun otağı ekranlarında) və ya **ramilhasanov2000@gmail.com** ünvanına yazın.",
+            "Hər şikayətə insan baxır, adətən 48 saat ərzində. Qayda pozulubsa, pozan oyunçunun adını anonim adla əvəz edirik və ya hesabını bloklayırıq. Qanunsuz məzmun haqqında səlahiyyətli orqanın qərarını qanunun tələb etdiyi müddətdə icra edirik.",
+            "Adınız dəyişdirilib və ya hesabınız bloklanıbsa, səbəbini öyrənmək və etiraz etmək üçün bizə yazın; etirazınıza yenidən baxırıq."
           ]
         },
         {
-          "title": "10. Razılıq",
+          "title": "14. Hesab, xidmət və məsuliyyət",
+          "paras": [
+            "• Hesabınız şəxsidir. Şifrənizi heç kimə verməyin; başqasının sizin hesabınızla etdiklərinə görə ehtiyatlı olun və şübhəli giriş görsəniz şifrənizi dəyişin.",
+            "• Oyunu yaxşılaşdırmaq üçün dəyişə bilərik. Bu qaydaları ciddi pozan hesabı xəbərdarlıqla və ya, ağır halda, dərhal bloklaya bilərik. Siz də hesabınızı istənilən vaxt silə bilərsiniz.",
+            "• Oyun, onun adı, qrafikası, səsləri və kodu bizə məxsusdur və qanunla qorunur.",
+            "• Oyunu olduğu kimi təqdim edirik və onun heç vaxt dayanmayacağına zəmanət vermirik. Qanunun icazə verdiyi qədər məsuliyyətimiz sizin son 12 ayda Oyuna ödədiyiniz məbləğlə məhdudlaşır. Bu məhdudiyyət qəsdən və ya kobud ehtiyatsızlıqdan yaranan zərərə, həyata və sağlamlığa vurulan zərərə və istehlakçı kimi qanunun sizə verdiyi, ləğv edilə bilməyən hüquqlara şamil olunmur."
+          ]
+        },
+        {
+          "title": "15. Dəyişikliklər",
+          "paras": [
+            "Bu sənəd dəyişəndə yeni mətni Oyunda göstəririk və yuxarıdakı tarixi və versiyanı yeniləyirik. Vacib dəyişikliklərdə növbəti girişdə sizdən yenidən razılıq istənilir. Yeni mətni qəbul etmədən hesabla onlayn oynamağa davam etmək olmur, amma hesabınızı istənilən vaxt silə və ya məlumatlarınızı yükləyə bilərsiniz."
+          ]
+        },
+        {
+          "title": "16. Ölkənizə görə əlavə məlumat",
+          "paras": [
+            "**Avropa İttifaqı, AİZ, İsveçrə və Böyük Britaniya.** Hüquqi əsaslar 4-cü bölmədədir. GDPR-ın 15–22-ci maddələrindəki bütün hüquqlarınız var. Yaşadığınız ölkənin məlumatların qorunması orqanına şikayət edə bilərsiniz (siyahı: edpb.europa.eu; Böyük Britaniyada ICO: ico.org.uk; İsveçrədə FDPIC). Avropa İttifaqının Rəqəmsal Xidmətlər Aktı üzrə əlaqə nöqtəmiz yuxarıdakı e-poçtdur.",
+            "**ABŞ.** Oyun 13 yaşdan kiçik uşaqlar üçün nəzərdə tutulmayıb və biz bilərəkdən onlardan məlumat toplamırıq (COPPA). Valideynsinizsə və uşağınızın hesabı olduğunu düşünürsünüzsə, bizə yazın, hesabı silək. **Kaliforniya (CCPA/CPRA) və digər ştatlar** (Virciniya, Kolorado, Konnektikut, Texas və s.): son 12 ayda bu kateqoriyaları topladıq: identifikatorlar (e-poçt, istifadəçi adı, hesab nömrəsi), kommersiya məlumatı (alışlar), internet fəaliyyəti (Oyundakı istifadə sayları). Mənbə: siz və tətbiq. Məqsəd və saxlama: 4-cü və 7-ci bölmələr. Məlumatı satmırıq və paylaşmırıq, həssas məlumat toplamırıq, 16 yaşdan kiçiklərin məlumatını satmırıq. Öyrənmək, silmək, düzəltmək və rədd cavabına etiraz etmək hüququnuz var; müvəkkiliniz də müraciət edə bilər. Global Privacy Control siqnalına ehtiyac yoxdur, çünki onsuz da heç nə satmırıq.",
+            "**Türkiyə (KVKK).** Bu sənəd 6698 saylı Qanunun 10-cu maddəsi üzrə aydınlatma mətnidir. Məlumatlar elektron yolla, tətbiq vasitəsilə, 4-cü bölmədəki hüquqi səbəblərlə toplanır. 11-ci maddədəki bütün hüquqlarınız var: məlumatın emal edilib-edilmədiyini öyrənmək, məlumat istəmək, məqsədi öyrənmək, kimə ötürüldüyünü öyrənmək, düzəltmək, silmək, bu əməliyyatların ötürülən şəxslərə bildirilməsini istəmək, avtomatik təhlilin nəticəsinə etiraz etmək və zərərin ödənilməsini tələb etmək. Müraciətə 30 gündən gec olmayaraq (adətən 10 gün ərzində) pulsuz cavab veririk. Cavabdan razı deyilsinizsə, Fərdi Məlumatları Qoruma Quruluna (kvkk.gov.tr) şikayət edə bilərsiniz. Xaricə ötürmə 9-cu maddəyə görə edilir. Alışlar «Mesafeli Sözleşmeler Yönetmeliği»nin 15-ci maddəsinə görə dərhal təqdim olunan rəqəmsal məzmundur.",
+            "**Braziliya (LGPD).** 18-ci maddədəki hüquqlarınız var: emalın təsdiqi, giriş, düzəltmə, anonimləşdirmə, bloklama və ya silmə, daşınma, paylaşılan qurumlar haqqında məlumat, razılığı geri götürmək və razılıq verməməyin nəticələri haqqında məlumat. Tam cavabı 15 gün ərzində veririk. ANPD-yə (gov.br/anpd) şikayət edə bilərsiniz.",
+            "**Cənubi Koreya (PIPA).** Toplanan məlumatlar, məqsəd və saxlama müddəti 3, 4 və 7-ci bölmələrdədir. Üçüncü şəxsə vermirik. Emalı həvalə etdiyimiz xidmətlər 5-ci bölmədədir. Xaricə ötürmə: hesab, oyun və alış məlumatları Oyunu istifadə etdiyiniz zaman şəbəkə ilə serverin yerləşdiyi ölkəyə və Google-a (ABŞ) ötürülür və 7-ci bölmədəki müddətdə saxlanılır; buna razı deyilsinizsə, hesab yaratmayın və ya onu silin, hesabsız oynamaq mümkündür. Silinən elektron fayllar bərpa olunmayacaq şəkildə silinir. Cənubi Koreyada hesab üçün minimum yaş 14-dür; 18 yaşdan kiçiklər üçün qanuni nümayəndənin razılığı lazımdır. Məxfilik məsulu: Ramil Hasanov, **ramilhasanov2000@gmail.com**. Kömək üçün: Fərdi Məlumatlar Mübahisələri üzrə Vasitəçilik Komitəsi (kopico.go.kr, 1833-6972), KISA Fərdi Məlumat Pozuntuları Mərkəzi (privacy.kisa.or.kr, 118).",
+            "**Azərbaycan.** Məlumatlar Azərbaycan Respublikasının «Fərdi məlumatlar haqqında» Qanununa uyğun işlənir. Hüquqlarınız pozulduqda səlahiyyətli dövlət orqanına və ya məhkəməyə müraciət edə bilərsiniz.",
+            "**Digər ölkələr.** Ölkənizin qanunu sizə əlavə hüquq verirsə, ondan istifadə etmək üçün bizə yazın; həmin hüquqa hörmət edəcəyik."
+          ]
+        },
+        {
+          "title": "17. Tətbiq olunan qanun və mübahisələr",
+          "paras": [
+            "Bu şərtlərə Azərbaycan Respublikasının qanunları tətbiq olunur. İstehlakçısınızsa, yaşadığınız ölkənin ləğv edilə bilməyən qoruyucu qaydaları da qüvvədə qalır və öz ölkənizin məhkəməsinə müraciət edə bilərsiniz. Problem olsa, əvvəlcə bizə yazın: əksər məsələləri tez həll edirik."
+          ]
+        },
+        {
+          "title": "18. Razılıq",
           "paras": [
             "«Qaydaları oxudum və qəbul edirəm» qutusunu işarələməklə və hesab yaratmaqla təsdiq edirəm ki:",
-            "• bu sənədi oxumuşam və başa düşmüşəm;",
-            "• 18 yaşından kiçiyəmsə, valideynimin və ya qanuni nümayəndəmin razılığı var;",
-            "• e-poçt ünvanımın və oyun məlumatlarımın yuxarıda yazılan məqsədlər üçün işlənməsinə könüllü olaraq razılıq verirəm;",
+            "• bu istifadə şərtlərini qəbul edirəm və məxfilik siyasətini oxumuşam;",
+            "• ölkəm üçün tələb olunan minimum yaşım tamamdır (bölmə 2); 18 yaşım tamam deyilsə, valideynim və ya qanuni nümayəndəm razıdır;",
+            "• e-poçtumun və oyun məlumatlarımın yuxarıda yazılan məqsədlər üçün işlənməsinə və 6-cı bölmədəki ötürməyə könüllü razılıq verirəm;",
             "• bu razılığı istənilən vaxt geri götürə biləcəyimi bilirəm."
           ]
         }
       ]
     },
     "en": {
-      "title": "Privacy policy and consent to the processing of personal data",
-      "updated": "Last updated: 18 December 2026",
+      "title": "Rules: Terms of Use and Privacy Policy",
+      "updated": "Last updated: 19 December 2026 · Version 2",
       "intro": [
-        "This document explains which of your data are collected when you create an account in «Tengri: War of Khans» (the «Game»), how they are used and how they are protected. It follows the Law of the Republic of Azerbaijan «On Personal Data» of 11 May 2010.",
-        "Please read this text carefully before you create an account."
+        "This document sets out the terms of use of «Tengri: War of Khans» (the «Game») and explains what we do with your data when you create an account in the Game.",
+        "People play the Game all over the world, so we wrote these rules to the strictest laws: the EU GDPR, the UK GDPR, Turkey's KVKK (Law No. 6698), Brazil's LGPD, South Korea's PIPA, the US COPPA and California's CCPA/CPRA, and the Law of the Republic of Azerbaijan «On Personal Data». Everyone gets the same protection. Section 16 lists extra rights for your country. Where a rule here differs from your country's law, whichever protects you more applies.",
+        "Please read this text carefully before you create an account. You need no account to play without one, against the computer or on one device, and those games are not sent to the server."
       ],
       "sections": [
         {
-          "title": "1. Who we are",
+          "title": "1. Who we are and how to reach us",
           "paras": [
-            "The Game is made by, and your data are the responsibility of: **Ramil Hasanov**.",
-            "Contact e-mail: **ramilhasanov2000@gmail.com**."
+            "The person who makes the Game and is responsible for your data (the data controller): **Ramil Hasanov**, Azerbaijan.",
+            "E-mail: **ramilhasanov2000@gmail.com**. This is also the address of the person responsible for privacy (DPO, KVKK contact person, LGPD «encarregado», PIPA privacy officer).",
+            "The contact and site notice page is on the Game's website (Settings → Privacy policy → «Contact»). You can write in Azerbaijani, Turkish, English or Russian."
           ]
         },
         {
-          "title": "2. What we collect",
+          "title": "2. Who can play",
           "paras": [
-            "We collect only what the Game needs to work:",
-            "• **Your e-mail address** (for example, a Gmail address): to confirm the account, sign in and recover it.",
-            "• **Your username**: the name other players see in the Game.",
-            "• **Your password**: stored only in a one-way encrypted form (a hash). Nobody, including us, can read it.",
-            "• **Your game data**: the course of your online games and the orders you give, your friends list and invitations, achievements and results.",
-            "• **Your purchases**: the ruler you bought, the store's (Google Play or itch.io) purchase code and the date. We never see or store your bank card details.",
-            "• **Usage counts**: how many times you opened the app, the time you spent in it, the number of sign-ins and offline games, and when you were last in the Game.",
-            "• **Technical data**: the sign-in key (token) that keeps you signed in, and the result of Google Play's check that the app is genuine.",
-            "Games played without an account, against the computer or on one device, stay on your device and are not sent to the server.",
-            "To show prices for your country, your country is looked up from your IP address in the server's own database. Neither your IP address nor your country is stored or sent to anyone. To prevent abuse (for example, too many confirmation codes requested from one device), the IP address stays in the server's memory for at most 1 hour and is never written to disk. This product includes GeoLite2 data created by MaxMind (maxmind.com).",
-            "We do **not** collect your real first or last name, phone number, home address, identity document details, bank card details or your precise location."
+            "Anyone can play the Game without an account. **To create an account and play online, you must have reached the minimum age that the law of your country sets.** The minimum ages:",
+            "• **16**: Germany, Croatia, Hungary, Ireland, Luxembourg, the Netherlands, Poland, Romania, Slovakia, Liechtenstein, San Marino, Aruba, Curaçao, Sint Maarten, the Caribbean Netherlands.",
+            "• **15**: France, Czechia, Greece, Slovenia, Serbia, Vietnam.",
+            "• **14**: Austria, Bulgaria, Cyprus, Spain, Italy, Lithuania, South Korea, China, Canada, Chile, Colombia, Peru, Venezuela.",
+            "• **13**: every other country (for example Azerbaijan, Turkey, the USA, the UK, Brazil).",
+            "We work out the country from your IP address (with a database on our own server) and from your device's region setting, and apply the stricter of the two. If the country is unknown, 16 applies. We do not keep the country.",
+            "• At sign-up we ask your year and month of birth. We do not keep the date itself: only the result of the check (whether you were under 18), which minimum age applied and when the check was made.",
+            "• No account is opened for anyone under their country's minimum age, and none of their data is kept.",
+            "• Players under 18 (even above the minimum age) may create an account only with the consent of a parent or legal guardian.",
+            "• If we learn that someone under the minimum age has an account, we delete the account and all its data at once."
           ]
         },
         {
-          "title": "3. Why we use your data",
+          "title": "3. What data we collect",
           "paras": [
-            "Your data are used only for these purposes:",
-            "• To create your account and let you sign in.",
-            "• To recover your account if you lose access to it.",
-            "• To run online games, friends and achievements.",
-            "• To open the rulers you bought on all your devices.",
-            "• To send important messages about the Game (for example, a confirmation code or account security).",
-            "• To fix errors, prevent cheating and improve the Game by looking at overall counts.",
-            "We do **not** use your data for advertising, to build a profile of you or to track you. We do not send you marketing e-mails without your separate consent."
+            "We only collect what the Game needs to work. We get all data directly from you or from the app while you play:",
+            "• **Your e-mail address**: to confirm the account, sign in and recover it.",
+            "• **Your username**: the name other players see.",
+            "• **Your password**: only as a one-way hash (scrypt). Nobody, including us, can read it.",
+            "• **Age check and consents**: whether you are under 18, when a parent agreed, and which version of the rules you accepted and when.",
+            "• **Game data**: the course of online games and your orders, your friends, friend requests and invitations, achievements, results, and records of offline games played while signed in (to check achievements).",
+            "• **Purchases**: the ruler you bought, the store's (Google Play or itch.io) purchase code, the date and whether it was refunded. We never see or keep your bank card.",
+            "• **Usage counts**: how many times you signed in and opened the app, time spent in the app, the number of offline games, and when you were last in the Game.",
+            "• **Reports**: reports you send or that are sent about you, and their outcome.",
+            "• **Technical data**: the sign-in key (token) that keeps you signed in, and Google Play's verdict on whether the app is genuine.",
+            "• **IP address**: to show prices for your country, the server looks up your country from the IP in its own database (MaxMind GeoLite2); the IP is not sent anywhere. Against abuse (for example too many codes from one device) the IP stays in the server's memory for at most 1 hour and is never written to disk.",
+            "We **do not collect** your real name, phone number, address, ID, bank card, precise location, contacts, photos or sensitive data (health, religion, political views and the like)."
           ]
         },
         {
-          "title": "4. We do not give your data to anyone",
+          "title": "4. Why we use data and on what legal basis",
           "paras": [
-            "• We **do not sell, rent, trade or give away** your data to any person, company or organisation.",
-            "• We **do not pass** your data to advertisers, data brokers or other third parties.",
-            "• The only exception is a lawful demand of a competent state authority under the laws of the Republic of Azerbaijan.",
-            "The Game uses a few technical services to work. They process data only to do their job and do not use it for their own purposes:",
-            "• **Hosting provider**: the Game's server runs on its hardware.",
-            "• **E-mail service**: delivers confirmation and password reset codes to your e-mail.",
-            "• **Google Play and itch.io**: purchases go through their payment systems, and their own privacy policies apply to the payment."
+            "• **Creating the account, signing in, recovering it, online games, friends, achievements, unlocking bought rulers on all devices**: necessary for our contract with you (these terms). (GDPR 6(1)(b), KVKK 5(2)(c), LGPD 7(V))",
+            "• **Age check, parental consent and purchase records**: our legal obligations. (GDPR 6(1)(c), KVKK 5(2)(ç), LGPD 7(II))",
+            "• **Security, fighting cheating and abuse, handling reports, fixing bugs, improving the Game from overall counts**: our legitimate interests; we checked that they do not override your rights, and you can object. (GDPR 6(1)(f), KVKK 5(2)(f), LGPD 7(IX))",
+            "• **Transfer of data abroad** (section 6) and any other case where the law requires consent: your consent. You can withdraw it at any time.",
+            "We **do not use** your data for advertising, to build a profile about you, to track you on other sites and apps, or for automated decisions with legal effects."
           ]
         },
         {
-          "title": "5. How we protect your data",
+          "title": "5. Who we give data to",
+          "paras": [
+            "We **do not sell, rent, trade or share** your data for advertising (in the words of California law: we do not «sell» or «share» it).",
+            "We use a few services to run the Game. They process data only on our instructions and only to do their job:",
+            "• **Hosting provider and HTTPS proxy**: the Game's server runs on their hardware.",
+            "• **Google (Gmail)**: delivers confirmation and password reset codes to your e-mail.",
+            "• **Google Play and itch.io**: purchases are made through their payment systems, and their own privacy policies apply when you pay. Google Play also checks that the app is genuine.",
+            "We may give data only where the law requires it, on a lawful request from a competent authority or court. If the Game passes to a new owner, we will tell you in advance and you will be able to delete your account.",
+            "Other players see only your username, the state you chose, your results in games and, for your friends, whether you are online. Nobody sees your e-mail."
+          ]
+        },
+        {
+          "title": "6. Transfers to other countries",
+          "paras": [
+            "Our server and services may be outside your country, including in the European Union and the USA. Data is sent, encrypted with HTTPS, whenever you use the Game online.",
+            "For these transfers we apply the safeguards the law requires: adequacy decisions (for example the EU–US Data Privacy Framework), the European Commission's standard contractual clauses or equivalent protection. Transfers from Turkey follow Article 9 of the KVKK, transfers from South Korea Article 28-8 of the PIPA. You can ask by e-mail for a copy of these safeguards."
+          ]
+        },
+        {
+          "title": "7. How long we keep data",
+          "paras": [
+            "• **Account data**: as long as you have the account. We may delete an account nobody has signed in to for 3 years, after warning by e-mail.",
+            "• **If you delete your account**: your username, e-mail, password, friends, purchase records and other account data are deleted at once. In running online games your empire goes to the computer; finished games keep the result but show «Silinmiş oyunçu» (Deleted player) instead of your name. Your name is removed from reports.",
+            "• **Confirmation codes**: 10 minutes; an unconfirmed sign-up stays only in the server's memory, until its next restart at the latest.",
+            "• **IP address**: at most 1 hour, in memory only.",
+            "• **Closed reports**: 1 year, then deleted.",
+            "• **Backups and technical logs** (if any): at most 30 days, then deleted automatically.",
+            "Deleted data is deleted so that it cannot be recovered."
+          ]
+        },
+        {
+          "title": "8. Your rights",
+          "paras": [
+            "Wherever you live, we give everyone these rights:",
+            "• **Access and a copy**: find out what data we keep and get a copy in a machine-readable format (JSON). You can do it yourself: Settings → Privacy policy → «Download my data».",
+            "• **Correction**: change your username and e-mail yourself in Profile.",
+            "• **Deletion**: with the «Delete account» button in Profile or on the account deletion page of the Game's website.",
+            "• **Restriction and objection**: object to processing based on legitimate interests.",
+            "• **Withdrawing consent**: at any time; this does not make earlier processing unlawful. If you withdraw the consent for the account, the account is deleted, because it cannot work without an e-mail.",
+            "• **Not being subject to automated decisions**: we make no such decisions.",
+            "• **Complaint**: to your country's data protection authority (section 16) or a court.",
+            "• **No discrimination**: you lose nothing in the Game for using your rights.",
+            "To make a request, write from your account's e-mail to **ramilhasanov2000@gmail.com** (someone else may write on your behalf, but then we check your consent). We answer within **10 days** at the latest, free of charge. If we refuse, you can write to the same address and ask us to look again (appeal)."
+          ]
+        },
+        {
+          "title": "9. How we protect data",
           "paras": [
             "• All traffic between the app and the server is encrypted with HTTPS.",
-            "• Passwords are hashed with scrypt and are never stored as plain text.",
+            "• Passwords are hashed with scrypt and e-mail codes with SHA-256; none is kept in plain text.",
+            "• After many wrong attempts sign-in is locked for 15 minutes, and the number of code requests is limited.",
             "• Only the Game's administrator has access to the server.",
-            "• We take technical measures against accidental or unauthorised destruction, loss or alteration of data, and against it falling into other hands."
+            "• If a data breach happens that puts your rights at risk, we notify the competent authority within the time the law requires (at most 72 hours) and tell you without delay."
           ]
         },
         {
-          "title": "6. How long we keep your data",
+          "title": "10. Ads, tracking, cookies and e-mails",
           "paras": [
-            "Your data are kept while your account is active.",
-            "You can delete your account yourself with the «Delete account» button in the Profile section of the Game, or on the account deletion page of the Game's website. Your username, e-mail, password and the other data of the account are then deleted at once. In running online games your empire is handed to the computer and shown as «Deleted player»."
+            "• The Game has no ads and no tracking tools from ad or analytics companies.",
+            "• The Game's web pages use no cookies. The web version of the Game only stores your sign-in and settings in the browser (this is needed for the Game to work).",
+            "• We only send service e-mails: confirmation codes, password reset and account security.",
+            "• **We send no marketing e-mails.** If there is ever a newsletter, it will be sent only with your separate, freely given consent, and every e-mail will have a one-tap unsubscribe link."
           ]
         },
         {
-          "title": "7. Your rights",
+          "title": "11. Purchases",
           "paras": [
-            "By law you have the right to:",
-            "• Learn which of your data are stored.",
-            "• Have wrong data corrected.",
-            "• Have your account and your data deleted.",
-            "• Withdraw this consent at any time. Withdrawing it deletes your account, because an account cannot work without an e-mail address.",
-            "• Complain to a competent state authority or a court if you believe your rights were violated.",
-            "To use these rights, write to **ramilhasanov2000@gmail.com** from your account's e-mail. We answer as soon as possible."
+            "• The rulers sold in the store are **one-time purchases**. The Game has no subscriptions, **no automatic renewal and no recurring payments**.",
+            "• Google Play or itch.io shows the price, taxes and currency before you pay, and takes the payment.",
+            "• A bought ruler is unlocked at once. In the EU, the UK, Turkey and countries with similar law, digital content supplied immediately with your consent means the 14-day right of withdrawal is lost. This does not affect your other legal rights (for example for a product that does not work).",
+            "• Refunds follow the store's rules; if something is wrong, write to us too. A refunded purchase is removed from the account.",
+            "• Bought rulers are a personal, non-transferable licence to use them in the Game; they have no cash value and cannot be sold.",
+            "• If we ever decide to close the online service, we will announce it in the Game at least 60 days in advance."
           ]
         },
         {
-          "title": "8. Children",
+          "title": "12. Rules of conduct",
           "paras": [
-            "Anyone aged 8 or older can play the Game. Players under 18 must create the account with the consent of a parent or legal guardian.",
-            "A parent can ask at any time for their child's account and data to be deleted by writing to **ramilhasanov2000@gmail.com**."
+            "To keep the Game pleasant for everyone, these are not allowed:",
+            "• Usernames that are offensive, hateful, sexual, violent, political propaganda, advertising or impersonating someone; personal data such as a phone number or address in a name.",
+            "• Cheating, abusing bugs, bots, cracking, modifying or attacking the app or the server.",
+            "• Insulting, threatening or deceiving other players, or getting into their accounts.",
+            "• Anything that breaks the law."
           ]
         },
         {
-          "title": "9. Changes",
+          "title": "13. Reports and moderation",
           "paras": [
-            "When this document changes, we show the new text in the Game. For important changes you are asked for your consent again at the next sign-in. Without accepting the new text you cannot keep playing online with the account, but you can delete your account at any time."
+            "If you see a player breaking the rules, press 🚩 **«Report»** next to them (on the Friends and game room screens) or write to **ramilhasanov2000@gmail.com**.",
+            "A person looks at every report, usually within 48 hours. If a rule was broken, we replace the player's name with an anonymous one or block the account. We carry out orders from competent authorities about unlawful content within the time the law requires.",
+            "If your name was changed or your account blocked, write to us to learn why and to object; we look at your objection again."
           ]
         },
         {
-          "title": "10. Consent",
+          "title": "14. Account, service and liability",
           "paras": [
-            "By ticking «I have read and accept the Rules» and creating an account, I confirm that:",
-            "• I have read and understood this document;",
-            "• if I am under 18, my parent or legal guardian agrees;",
-            "• I freely consent to the processing of my e-mail address and game data for the purposes written above;",
-            "• I know that I can withdraw this consent at any time."
+            "• Your account is personal. Do not give your password to anyone, and change it if you see a suspicious sign-in.",
+            "• We may change the Game to improve it. We may block an account that seriously breaks these rules after a warning or, in serious cases, at once. You can delete your account at any time.",
+            "• The Game, its name, graphics, sounds and code belong to us and are protected by law.",
+            "• We provide the Game as it is and cannot promise it will never stop. As far as the law allows, our liability is limited to what you paid for the Game in the last 12 months. This limit does not apply to harm caused on purpose or by gross negligence, to harm to life or health, or to rights you have as a consumer that cannot be waived."
+          ]
+        },
+        {
+          "title": "15. Changes",
+          "paras": [
+            "When this document changes, we show the new text in the Game and update the date and version above. For important changes we ask for your consent again at your next sign-in. You cannot keep playing online with an account without accepting the new text, but you can always delete your account or download your data."
+          ]
+        },
+        {
+          "title": "16. Extra information for your country",
+          "paras": [
+            "**European Union, EEA, Switzerland and the United Kingdom.** The legal bases are in section 4. You have all the rights in Articles 15–22 of the GDPR. You can complain to the data protection authority of the country where you live (list: edpb.europa.eu; in the UK the ICO: ico.org.uk; in Switzerland the FDPIC). Our point of contact under the EU Digital Services Act is the e-mail above.",
+            "**United States.** The Game is not directed to children under 13 and we do not knowingly collect data from them (COPPA). If you are a parent and think your child has an account, write to us and we will delete it. **California (CCPA/CPRA) and other states** (Virginia, Colorado, Connecticut, Texas and others): in the last 12 months we collected these categories: identifiers (e-mail, username, account number), commercial information (purchases), internet activity (usage counts in the Game). Source: you and the app. Purpose and retention: sections 4 and 7. We do not sell or share data, collect no sensitive data and do not sell data of anyone under 16. You have the right to know, delete, correct and appeal a refusal; an authorised agent may also make a request. There is no need for a Global Privacy Control signal, as we sell nothing anyway.",
+            "**Turkey (KVKK).** This document is the information notice under Article 10 of Law No. 6698. Data is collected electronically, through the app, on the legal grounds in section 4. You have all the rights in Article 11: to learn whether your data is processed, to request information about it, to learn the purpose, to learn who it is transferred to, to correct it, to have it deleted, to have these actions notified to recipients, to object to the result of automated analysis, and to claim compensation for damage. We answer free of charge within 30 days at the latest (usually within 10 days). If you are not satisfied with the answer, you can complain to the Personal Data Protection Board (kvkk.gov.tr). Transfers abroad follow Article 9. Purchases are digital content supplied immediately under Article 15 of the Distance Contracts Regulation.",
+            "**Brazil (LGPD).** You have the rights in Article 18: confirmation of processing, access, correction, anonymisation, blocking or deletion, portability, information about entities data is shared with, withdrawal of consent and information about the consequences of not consenting. We give a full answer within 15 days. You can complain to the ANPD (gov.br/anpd).",
+            "**South Korea (PIPA).** The data collected, the purposes and retention periods are in sections 3, 4 and 7. We provide no data to third parties. The services we entrust processing to are in section 5. Transfer abroad: account, game and purchase data are sent over the network, when you use the Game, to the country where the server is and to Google (USA), and kept for the periods in section 7; if you do not agree, do not create an account or delete it — you can still play without one. Deleted electronic files are deleted so they cannot be recovered. In South Korea the minimum age for an account is 14; players under 18 need the consent of a legal representative. Privacy officer: Ramil Hasanov, **ramilhasanov2000@gmail.com**. For help: Personal Information Dispute Mediation Committee (kopico.go.kr, 1833-6972), KISA Personal Information Infringement Report Center (privacy.kisa.or.kr, 118).",
+            "**Azerbaijan.** Data is processed in line with the Law of the Republic of Azerbaijan «On Personal Data». If your rights are violated, you can apply to the competent state authority or a court.",
+            "**Other countries.** If your country's law gives you more rights, write to us to use them; we will respect them."
+          ]
+        },
+        {
+          "title": "17. Governing law and disputes",
+          "paras": [
+            "These terms are governed by the laws of the Republic of Azerbaijan. If you are a consumer, the mandatory protective rules of the country where you live still apply, and you can go to the courts of your own country. If something goes wrong, please write to us first: we solve most issues quickly."
+          ]
+        },
+        {
+          "title": "18. Consent",
+          "paras": [
+            "By ticking the box «I have read and accept the rules» and creating an account, I confirm that:",
+            "• I accept these terms of use and have read the privacy policy;",
+            "• I have reached the minimum age for my country (part 2); if I am under 18, my parent or legal guardian agrees;",
+            "• I freely consent to my e-mail and game data being processed for the purposes above and to the transfer in section 6;",
+            "• I know I can withdraw this consent at any time."
           ]
         }
       ]
     },
     "tr": {
-      "title": "Gizlilik politikası ve kişisel verilerin işlenmesine onay",
-      "updated": "Son güncelleme: 18 Aralık 2026",
+      "title": "Kurallar: Kullanım Koşulları ve Gizlilik Politikası",
+      "updated": "Son güncelleme: 19 Aralık 2026 · Sürüm 2",
       "intro": [
-        "Bu belge, «Tengri: War of Khans» oyununda (bundan sonra «Oyun») hesap oluşturduğunuzda hangi verilerinizin toplandığını, nasıl kullanıldığını ve nasıl korunduğunu açıklar. Belge, Azerbaycan Cumhuriyeti'nin 11 Mayıs 2010 tarihli «Kişisel Veriler Hakkında» Kanunu'na uygun olarak hazırlanmıştır.",
-        "Hesap oluşturmadan önce bu metni dikkatlice okumanızı rica ederiz."
+        "Bu belge «Tengri: War of Khans» oyununun (bundan sonra «Oyun») kullanım koşullarını ve Oyunda hesap oluşturduğunuzda verilerinizle ne yaptığımızı açıklar.",
+        "Oyun dünyanın her yerinde oynanıyor; bu yüzden bu kuralları en katı yasalara göre yazdık: Avrupa Birliği GDPR, Birleşik Krallık UK GDPR, Türkiye KVKK (6698 sayılı Kanun), Brezilya LGPD, Güney Kore PIPA, ABD COPPA ve Kaliforniya CCPA/CPRA ile Azerbaycan Cumhuriyeti «Kişisel Veriler Hakkında» Kanunu. Herkes aynı korumayı alır. 16. bölümde ülkenize özgü ek haklar var. Buradaki bir kural ülkenizin yasasından farklıysa, sizi daha çok koruyan uygulanır.",
+        "Hesap oluşturmadan önce bu metni dikkatle okuyun. Hesapsız, bilgisayara karşı veya tek cihazda oynamak için hesap gerekmez ve bu oyunlar sunucuya gönderilmez."
       ],
       "sections": [
         {
-          "title": "1. Biz kimiz",
+          "title": "1. Biz kimiz ve bize nasıl ulaşılır",
           "paras": [
-            "Oyunu geliştiren ve verilerinizden sorumlu olan kişi: **Ramil Hasanov**.",
-            "İletişim e-postası: **ramilhasanov2000@gmail.com**."
+            "Oyunu geliştiren ve verilerinizden sorumlu kişi (veri sorumlusu): **Ramil Hasanov**, Azerbaycan.",
+            "E-posta: **ramilhasanov2000@gmail.com**. Bu adres aynı zamanda gizlilikten sorumlu kişinin (DPO, KVKK irtibat kişisi, LGPD «encarregado», PIPA gizlilik sorumlusu) adresidir.",
+            "İletişim ve künye sayfası Oyunun sitesindedir (Ayarlar → Gizlilik politikası → «İletişim»). Azerbaycan Türkçesi, Türkçe, İngilizce veya Rusça yazabilirsiniz."
           ]
         },
         {
-          "title": "2. Hangi verileri topluyoruz",
+          "title": "2. Kimler oynayabilir",
           "paras": [
-            "Yalnızca Oyunun çalışması için gerekli olan verileri topluyoruz:",
-            "• **E-posta adresiniz** (örneğin bir Gmail adresi): hesabın onayı, girişi ve kurtarılması için.",
-            "• **Kullanıcı adınız**: diğer oyuncuların Oyunda gördüğü ad.",
-            "• **Şifreniz**: yalnızca geri çözülemeyen şifrelenmiş biçimde (hash) saklanır. Onu biz dahil kimse okuyamaz.",
-            "• **Oyun verileriniz**: çevrim içi oyunların gidişatı ve verdiğiniz emirler, arkadaş listeniz ve davetler, başarımlar ve sonuçlar.",
-            "• **Satın alımlarınız**: aldığınız hükümdar, mağazanın (Google Play veya itch.io) satın alma kodu ve tarih. Banka kartı bilgilerinizi görmeyiz ve saklamayız.",
-            "• **Kullanım sayıları**: uygulamayı kaç kez açtığınız, uygulamada geçirdiğiniz süre, giriş ve çevrim dışı oyun sayısı, Oyunda en son ne zaman olduğunuz.",
-            "• **Teknik veriler**: oturumun açık kalması için giriş anahtarı (token) ve Google Play'in uygulamanın orijinal olup olmadığını kontrol etmesinin sonucu.",
-            "Hesapsız, bilgisayara karşı veya tek cihazda oynanan oyunlar yalnızca cihazınızda kalır ve sunucuya gönderilmez.",
-            "Ülkenize göre fiyat göstermek için ülkeniz, IP adresinizden sunucunun kendi veritabanıyla belirlenir. IP adresiniz ve ülkeniz saklanmaz ve kimseye gönderilmez. Kötüye kullanımı önlemek için (örneğin bir cihazdan çok fazla onay kodu istenmesin diye) IP adresi en fazla 1 saat sunucunun belleğinde kalır ve diske yazılmaz. Bu ürün MaxMind'in GeoLite2 verilerini kullanır (maxmind.com).",
-            "Gerçek adınızı, soyadınızı, telefon numaranızı, adresinizi, kimlik belgesi bilgilerinizi, banka kartı bilgilerinizi ve tam konumunuzu **toplamayız**."
+            "Oyunu hesapsız herkes oynayabilir. **Hesap oluşturmak ve çevrimiçi oynamak için ülkenizin yasasının öngördüğü asgari yaşı doldurmuş olmalısınız.** Asgari yaşlar:",
+            "• **16 yaş**: Almanya, Hırvatistan, Macaristan, İrlanda, Lüksemburg, Hollanda, Polonya, Romanya, Slovakya, Lihtenştayn, San Marino, Aruba, Curaçao, Sint Maarten, Karayip Hollandası.",
+            "• **15 yaş**: Fransa, Çekya, Yunanistan, Slovenya, Sırbistan, Vietnam.",
+            "• **14 yaş**: Avusturya, Bulgaristan, Kıbrıs, İspanya, İtalya, Litvanya, Güney Kore, Çin, Kanada, Şili, Kolombiya, Peru, Venezuela.",
+            "• **13 yaş**: diğer tüm ülkeler (örneğin Azerbaycan, Türkiye, ABD, Birleşik Krallık, Brezilya).",
+            "Ülkeyi IP adresinizden (kendi sunucumuzdaki bir veritabanıyla) ve cihazınızın bölge ayarından belirler, ikisinden daha katı olanı uygularız. Ülke bilinmiyorsa 16 yaş uygulanır. Ülkenin kendisini saklamayız.",
+            "• Kayıtta doğum yılınızı ve ayınızı sorarız. Tarihin kendisini saklamayız: yalnızca kontrolün sonucunu (18 yaşından küçük müydünüz), hangi asgari yaşın uygulandığını ve kontrolün tarihini saklarız.",
+            "• Ülkesinin asgari yaşından küçükler için hesap açılmaz ve hiçbir verileri saklanmaz.",
+            "• 18 yaşını doldurmamış oyuncular (asgari yaşın üzerinde olsalar bile) hesabı yalnızca ebeveynlerinin veya yasal temsilcilerinin onayıyla oluşturabilir.",
+            "• Asgari yaştan küçük birinin hesabı olduğunu öğrenirsek, hesabı ve tüm verilerini hemen sileriz."
           ]
         },
         {
-          "title": "3. Verilerinizi ne için kullanıyoruz",
+          "title": "3. Hangi verileri topluyoruz",
           "paras": [
-            "Verileriniz yalnızca şu amaçlarla kullanılır:",
-            "• Hesabınızı oluşturmak ve hesabınıza girişinizi sağlamak.",
-            "• Hesabınıza erişimi kaybettiğinizde onu kurtarmak.",
-            "• Çevrim içi oyunları, arkadaşları ve başarımları çalıştırmak.",
-            "• Satın aldığınız hükümdarları tüm cihazlarınızda açmak.",
-            "• Oyunla ilgili önemli bildirimler göndermek (örneğin onay kodu veya hesap güvenliği hakkında).",
-            "• Hataları gidermek, hileyi önlemek ve genel sayılara bakarak Oyunu geliştirmek.",
-            "Verilerinizi reklam amacıyla, hakkınızda profil oluşturmak veya sizi takip etmek için **kullanmayız**. Ayrı onayınız olmadan size reklam amaçlı e-posta göndermeyiz."
+            "Yalnızca Oyunun çalışması için gerekeni topluyoruz. Tüm verileri doğrudan sizden veya oynarken uygulamadan alırız:",
+            "• **E-posta adresiniz**: hesabı doğrulamak, giriş ve hesabı kurtarmak için.",
+            "• **Kullanıcı adınız**: diğer oyuncuların gördüğü ad.",
+            "• **Şifreniz**: yalnızca geri çözülemeyen özet (hash, scrypt) olarak. Biz dahil kimse okuyamaz.",
+            "• **Yaş kontrolü ve onaylar**: 18 yaşından küçük olup olmadığınız, ebeveyn onayının tarihi, kuralların hangi sürümünü ne zaman kabul ettiğiniz.",
+            "• **Oyun verileri**: çevrimiçi oyunların akışı ve emirleriniz, arkadaşlarınız, arkadaşlık istekleri ve davetler, başarımlar, sonuçlar ve hesapla oynanan çevrimdışı oyunların kayıtları (başarımları doğrulamak için).",
+            "• **Satın almalar**: aldığınız hükümdar, mağazanın (Google Play veya itch.io) satın alma kodu, tarih ve iade edilip edilmediği. Banka kartınızı görmeyiz ve saklamayız.",
+            "• **Kullanım sayıları**: giriş ve uygulamayı açma sayısı, uygulamada geçirdiğiniz süre, çevrimdışı oyun sayısı, Oyunda en son ne zaman bulunduğunuz.",
+            "• **Şikâyetler**: gönderdiğiniz veya hakkınızda gönderilen şikâyetler ve sonuçları.",
+            "• **Teknik veriler**: oturumun açık kalması için giriş anahtarı (token) ve Google Play'in uygulamanın orijinal olup olmadığına dair sonucu.",
+            "• **IP adresi**: ülkenize göre fiyat göstermek için ülkeniz IP'den sunucunun kendi veritabanıyla (MaxMind GeoLite2) belirlenir, IP hiçbir yere gönderilmez. Kötüye kullanıma karşı (örneğin bir cihazdan çok fazla kod istenmesin diye) IP en fazla 1 saat sunucunun belleğinde kalır ve diske yazılmaz.",
+            "Gerçek adınızı, telefon numaranızı, adresinizi, kimlik bilgilerinizi, banka kartınızı, kesin konumunuzu, rehberinizi, fotoğraflarınızı veya özel nitelikli verileri (sağlık, din, siyasi görüş vb.) **toplamıyoruz**."
           ]
         },
         {
-          "title": "4. Verilerinizi kimseye vermiyoruz",
+          "title": "4. Verileri ne için ve hangi hukuki sebeple kullanıyoruz",
           "paras": [
-            "• Verilerinizi hiçbir kişiye, şirkete veya kuruluşa **satmayız, kiralamayız, takas etmeyiz ve bağışlamayız**.",
-            "• Verilerinizi reklam şirketlerine, veri simsarlarına ve diğer üçüncü kişilere **aktarmayız**.",
-            "• Tek istisna, Azerbaycan Cumhuriyeti mevzuatına göre yetkili bir devlet kurumunun yasal talebidir.",
-            "Oyunun çalışması için birkaç teknik hizmet kullanıyoruz. Bunlar verileri yalnızca kendi işlerini yapmak için işler ve kendi amaçları için kullanmaz:",
-            "• **Barındırma sağlayıcısı**: Oyunun sunucusu onun donanımında çalışır.",
-            "• **E-posta hizmeti**: onay ve şifre sıfırlama kodlarını e-postanıza ulaştırır.",
-            "• **Google Play ve itch.io**: satın alımlar onların ödeme sistemleriyle yapılır ve ödeme sırasında onların kendi gizlilik politikaları geçerlidir."
+            "• **Hesap oluşturma, giriş, hesabı kurtarma, çevrimiçi oyunlar, arkadaşlar, başarımlar, satın alınan hükümdarları tüm cihazlarda açma**: sizinle yaptığımız sözleşmenin (bu koşullar) ifası için zorunludur. (GDPR 6(1)(b), KVKK 5(2)(c), LGPD 7(V))",
+            "• **Yaş kontrolü, ebeveyn onayı ve satın alma kayıtları**: hukuki yükümlülüklerimiz. (GDPR 6(1)(c), KVKK 5(2)(ç), LGPD 7(II))",
+            "• **Güvenlik, hile ve kötüye kullanımla mücadele, şikâyetleri inceleme, hataları düzeltme, genel sayılara bakarak Oyunu geliştirme**: meşru menfaatlerimiz; bunların haklarınızın önüne geçmediğini kontrol ettik ve itiraz edebilirsiniz. (GDPR 6(1)(f), KVKK 5(2)(f), LGPD 7(IX))",
+            "• **Verilerin yurt dışına aktarılması** (6. bölüm) ve yasanın rıza istediği diğer durumlar: açık rızanız. Rızanızı istediğiniz zaman geri alabilirsiniz.",
+            "Verilerinizi reklam için, hakkınızda profil oluşturmak, sizi başka site ve uygulamalarda izlemek veya hukuki sonuç doğuran otomatik kararlar için **kullanmıyoruz**."
           ]
         },
         {
-          "title": "5. Verilerinizi nasıl koruyoruz",
+          "title": "5. Verileri kime veriyoruz",
           "paras": [
-            "• Uygulama ile sunucu arasındaki tüm bağlantı HTTPS ile şifrelenir.",
-            "• Şifreler scrypt yöntemiyle hash'lenir ve hiçbir yerde düz metin olarak saklanmaz.",
+            "Verilerinizi kimseye **satmıyor, kiralamıyor, takas etmiyor ve reklam amacıyla paylaşmıyoruz** (Kaliforniya yasasının diliyle: «sell» ve «share» etmiyoruz).",
+            "Oyunu çalıştırmak için birkaç hizmet kullanıyoruz. Bunlar verileri yalnızca bizim talimatımızla ve kendi işlerini yapmak için işler:",
+            "• **Barındırma sağlayıcısı ve HTTPS vekil sunucusu**: Oyunun sunucusu onların donanımında çalışır.",
+            "• **Google (Gmail)**: doğrulama ve şifre sıfırlama kodlarını e-postanıza iletir.",
+            "• **Google Play ve itch.io**: satın almalar onların ödeme sistemiyle yapılır ve ödeme sırasında kendi gizlilik politikaları uygulanır. Google Play ayrıca uygulamanın orijinalliğini doğrular.",
+            "Verileri yalnızca yasanın gerektirdiği durumlarda, yetkili makam veya mahkemenin hukuka uygun talebiyle verebiliriz. Oyun başka bir sahibe geçerse bunu önceden bildiririz ve hesabınızı silme imkânınız olur.",
+            "Diğer oyuncular yalnızca kullanıcı adınızı, seçtiğiniz devleti, oyunlardaki sonuçlarınızı ve arkadaşlarınız çevrimiçi olup olmadığınızı görür. E-postanızı kimse görmez."
+          ]
+        },
+        {
+          "title": "6. Verilerin yurt dışına aktarılması",
+          "paras": [
+            "Sunucumuz ve hizmetlerimiz ülkenizin dışında, Avrupa Birliği ve ABD dahil, olabilir. Veriler Oyunu her çevrimiçi kullandığınızda HTTPS ile şifrelenerek aktarılır.",
+            "Aktarımda yasanın gerektirdiği güvenceleri uygularız: yeterlilik kararları (örneğin AB–ABD Veri Gizliliği Çerçevesi), Avrupa Komisyonu standart sözleşme hükümleri veya eşdeğer korumalar. Türkiye'den aktarımlar KVKK'nın 9. maddesine, Güney Kore'den aktarımlar PIPA'nın 28-8. maddesine göre yapılır. Bu güvencelerin bir kopyasını e-postayla isteyebilirsiniz."
+          ]
+        },
+        {
+          "title": "7. Verileri ne kadar saklıyoruz",
+          "paras": [
+            "• **Hesap verileri**: hesabınız olduğu sürece. 3 yıl boyunca hiç giriş yapılmayan hesabı önceden e-postayla haber vererek silebiliriz.",
+            "• **Hesabınızı silerseniz**: kullanıcı adınız, e-postanız, şifreniz, arkadaşlarınız, satın alma kayıtlarınız ve hesaba bağlı diğer veriler hemen silinir. Süren çevrimiçi oyunlarda imparatorluğunuz bilgisayara geçer; biten oyunlarda sonuç kalır ama adınızın yerine «Silinmiş oyunçu» (Silinmiş oyuncu) yazılır. Şikâyetlerde adınız silinir.",
+            "• **Doğrulama kodları**: 10 dakika; doğrulanmamış kayıt yalnızca sunucunun belleğinde, en geç bir sonraki yeniden başlatmaya kadar.",
+            "• **IP adresi**: en fazla 1 saat, yalnızca bellekte.",
+            "• **Sonuçlanan şikâyetler**: 1 yıl, sonra silinir.",
+            "• **Yedekler ve teknik kayıtlar** (varsa): en fazla 30 gün, sonra kendiliğinden silinir.",
+            "Silinen veriler geri getirilemeyecek şekilde silinir."
+          ]
+        },
+        {
+          "title": "8. Haklarınız",
+          "paras": [
+            "Nerede yaşarsanız yaşayın herkese şu hakları tanıyoruz:",
+            "• **Bilgi edinme ve kopya**: hangi verilerinizin saklandığını öğrenmek ve makine tarafından okunabilir biçimde (JSON) kopyasını almak. Bunu kendiniz de yapabilirsiniz: Ayarlar → Gizlilik politikası → «Verilerimi indir».",
+            "• **Düzeltme**: kullanıcı adınızı ve e-postanızı Profil bölümünde kendiniz değiştirebilirsiniz.",
+            "• **Silme**: Profil bölümündeki «Hesabı sil» düğmesiyle veya Oyunun sitesindeki hesap silme sayfasında.",
+            "• **Kısıtlama ve itiraz**: meşru menfaate dayanan işlemeye itiraz etmek.",
+            "• **Rızayı geri alma**: istediğiniz zaman; bu, önceki işlemeyi hukuka aykırı yapmaz. Hesapla ilgili rızanızı geri alırsanız hesap silinir, çünkü e-postasız çalışamaz.",
+            "• **Otomatik kararlara tabi olmama**: böyle kararlar vermiyoruz.",
+            "• **Şikâyet**: ülkenizin veri koruma kurumuna (16. bölüm) veya mahkemeye.",
+            "• **Ayrımcılığa uğramama**: haklarınızı kullandığınız için Oyunda hiçbir şey kaybetmezsiniz.",
+            "Başvuru için hesabınızın e-postasından **ramilhasanov2000@gmail.com** adresine yazın (sizin adınıza başkası da yazabilir, o zaman onayınızı kontrol ederiz). En geç **10 gün** içinde ücretsiz yanıt veririz. Ret yanıtı alırsanız aynı adrese yazıp yeniden incelenmesini (itiraz) isteyebilirsiniz."
+          ]
+        },
+        {
+          "title": "9. Verileri nasıl koruyoruz",
+          "paras": [
+            "• Uygulama ile sunucu arasındaki tüm iletişim HTTPS ile şifrelenir.",
+            "• Şifreler scrypt ile, e-posta kodları SHA-256 ile özetlenir; hiçbiri açık metin olarak saklanmaz.",
+            "• Çok sayıda hatalı girişte giriş 15 dakika kilitlenir, kod isteme sayısı sınırlıdır.",
             "• Sunucuya yalnızca Oyunun yöneticisi erişebilir.",
-            "• Verilerin kazara veya izinsiz yok edilmesini, kaybolmasını, değiştirilmesini veya başkalarının eline geçmesini önlemek için teknik önlemler alırız."
+            "• Haklarınız için risk oluşturan bir veri ihlali olursa, yasanın öngördüğü sürede (en geç 72 saat içinde) yetkili kuruma ve gecikmeden size bildiririz."
           ]
         },
         {
-          "title": "6. Verilerinizi ne kadar süre saklıyoruz",
+          "title": "10. Reklam, izleme, çerezler ve e-postalar",
           "paras": [
-            "Verileriniz hesabınız etkin olduğu sürece saklanır.",
-            "Hesabınızı Oyundaki Profil bölümünde «Hesabı sil» düğmesiyle veya Oyunun sitesindeki hesap silme sayfasında kendiniz silebilirsiniz. Silindiğinde kullanıcı adınız, e-postanız, şifreniz ve hesaba bağlı diğer veriler hemen silinir. Devam eden çevrim içi oyunlarda imparatorluğunuz bilgisayara geçer ve adınızın yerine «Silinmiş oyuncu» yazılır."
+            "• Oyunda reklam yoktur; reklam veya analiz şirketlerinin izleme araçları yoktur.",
+            "• Oyunun web sayfaları çerez kullanmaz. Oyunun web sürümü tarayıcıda yalnızca oturumu ve ayarları saklar (bu, Oyunun çalışması için zorunludur).",
+            "• Yalnızca hizmet e-postaları göndeririz: doğrulama kodu, şifre sıfırlama ve hesap güvenliği.",
+            "• **Pazarlama e-postası göndermiyoruz.** Bir gün bülten olursa, yalnızca ayrı ve özgür onayınızla gönderilir ve her e-postada tek dokunuşla «abonelikten çık» bağlantısı bulunur."
           ]
         },
         {
-          "title": "7. Haklarınız",
+          "title": "11. Satın almalar",
           "paras": [
-            "Kanuna göre şu haklara sahipsiniz:",
-            "• Hangi verilerinizin saklandığını öğrenmek.",
-            "• Yanlış verilerin düzeltilmesini istemek.",
-            "• Hesabınızın ve verilerinizin silinmesini istemek.",
-            "• Bu onayı istediğiniz zaman geri almak. Onayı geri aldığınızda hesabınız silinir, çünkü hesap e-posta adresi olmadan çalışamaz.",
-            "• Haklarınızın ihlal edildiğini düşünürseniz yetkili devlet kurumuna veya mahkemeye başvurmak.",
-            "Bu haklarınızı kullanmak için hesabınızın e-postasından **ramilhasanov2000@gmail.com** adresine yazın. Başvurunuza en kısa sürede yanıt veririz."
+            "• Mağazada satılan hükümdarlar **tek seferlik satın almadır**. Oyunda abonelik yoktur, **otomatik yenileme ve tekrarlayan ödeme yoktur**.",
+            "• Fiyatı, vergileri ve para birimini ödemeden önce Google Play veya itch.io gösterir ve ödemeyi onlar alır.",
+            "• Satın alınan hükümdar hemen açılır. AB'de, Birleşik Krallık'ta, Türkiye'de ve benzer yasası olan ülkelerde, onayınızla anında teslim edilen dijital içerik için 14 günlük cayma hakkı sona erer. Bu, yasanın size tanıdığı diğer hakları (örneğin çalışmayan ürün için) etkilemez.",
+            "• İadeler mağazanın kurallarına göre yapılır; sorun olursa bize de yazın. Bedeli iade edilen satın alma hesaptan kaldırılır.",
+            "• Satın alınan hükümdarlar Oyunda kullanmanız için verilen kişisel ve devredilemez bir lisanstır; nakit değeri yoktur ve satılamaz.",
+            "• Çevrimiçi hizmeti kapatmaya karar verirsek, en az 60 gün önce Oyunda duyururuz."
           ]
         },
         {
-          "title": "8. Çocuklar",
+          "title": "12. Davranış kuralları",
           "paras": [
-            "Oyunu 8 yaşından büyük herkes oynayabilir. 18 yaşından küçük oyuncular hesabı ebeveyninin veya yasal temsilcisinin onayıyla oluşturmalıdır.",
-            "Ebeveyn, çocuğunun hesabının ve verilerinin silinmesini istediği zaman **ramilhasanov2000@gmail.com** adresine yazarak isteyebilir."
+            "Oyunu herkes için keyifli tutmak için şunlar yasaktır:",
+            "• Hakaret içeren, nefret yayan, cinsel, şiddet içeren, siyasi propaganda, reklam niteliğinde veya başkasını taklit eden kullanıcı adları; adda telefon, adres gibi kişisel veriler.",
+            "• Hile, hatalardan yararlanma, botlar, uygulamayı veya sunucuyu kırma, değiştirme veya saldırma.",
+            "• Diğer oyunculara hakaret etmek, tehdit etmek, onları kandırmak veya hesaplarına girmek.",
+            "• Yasayı ihlal eden her türlü eylem."
           ]
         },
         {
-          "title": "9. Değişiklikler",
+          "title": "13. Şikâyet ve moderasyon",
           "paras": [
-            "Bu belge değiştiğinde yeni metni Oyunda gösteririz. Önemli değişikliklerde bir sonraki girişte sizden yeniden onay istenir. Yeni metni kabul etmeden hesapla çevrim içi oynamaya devam edemezsiniz, ama hesabınızı istediğiniz zaman silebilirsiniz."
+            "Kuralları ihlal eden bir oyuncu görürseniz yanındaki 🚩 **«Şikâyet et»** düğmesine basın (Arkadaşlar ve oyun odası ekranlarında) veya **ramilhasanov2000@gmail.com** adresine yazın.",
+            "Her şikâyeti bir insan inceler, genellikle 48 saat içinde. Kural ihlal edilmişse oyuncunun adını anonim bir adla değiştiririz veya hesabını engelleriz. Hukuka aykırı içerik hakkındaki yetkili makam kararlarını yasanın öngördüğü sürede uygularız.",
+            "Adınız değiştirildiyse veya hesabınız engellendiyse, nedenini öğrenmek ve itiraz etmek için bize yazın; itirazınızı yeniden inceleriz."
           ]
         },
         {
-          "title": "10. Onay",
+          "title": "14. Hesap, hizmet ve sorumluluk",
           "paras": [
-            "«Kuralları okudum ve kabul ediyorum» kutusunu işaretleyip hesap oluşturarak şunları onaylıyorum:",
-            "• bu belgeyi okudum ve anladım;",
-            "• 18 yaşından küçüksem, ebeveynimin veya yasal temsilcimin onayı var;",
-            "• e-posta adresimin ve oyun verilerimin yukarıda yazılan amaçlarla işlenmesine gönüllü olarak onay veriyorum;",
-            "• bu onayı istediğim zaman geri alabileceğimi biliyorum."
+            "• Hesabınız kişiseldir. Şifrenizi kimseye vermeyin ve şüpheli bir giriş görürseniz değiştirin.",
+            "• Oyunu geliştirmek için değiştirebiliriz. Bu kuralları ciddi şekilde ihlal eden hesabı uyarıyla veya ağır durumlarda hemen engelleyebiliriz. Siz de hesabınızı istediğiniz zaman silebilirsiniz.",
+            "• Oyun, adı, grafikleri, sesleri ve kodu bize aittir ve yasayla korunur.",
+            "• Oyunu olduğu gibi sunuyoruz ve hiç durmayacağını garanti edemeyiz. Yasanın izin verdiği ölçüde sorumluluğumuz son 12 ayda Oyuna ödediğiniz tutarla sınırlıdır. Bu sınır kasıt veya ağır ihmalden doğan zarara, hayata ve sağlığa verilen zarara ve tüketici olarak vazgeçilemeyen haklarınıza uygulanmaz."
+          ]
+        },
+        {
+          "title": "15. Değişiklikler",
+          "paras": [
+            "Bu belge değiştiğinde yeni metni Oyunda gösterir ve yukarıdaki tarihi ve sürümü güncelleriz. Önemli değişikliklerde bir sonraki girişte yeniden onayınız istenir. Yeni metni kabul etmeden hesapla çevrimiçi oynamaya devam edilemez, ama hesabınızı her zaman silebilir veya verilerinizi indirebilirsiniz."
+          ]
+        },
+        {
+          "title": "16. Ülkenize göre ek bilgiler",
+          "paras": [
+            "**Avrupa Birliği, AEA, İsviçre ve Birleşik Krallık.** Hukuki dayanaklar 4. bölümdedir. GDPR'ın 15–22. maddelerindeki tüm haklarınız vardır. Yaşadığınız ülkenin veri koruma kurumuna şikâyette bulunabilirsiniz (liste: edpb.europa.eu; Birleşik Krallık'ta ICO: ico.org.uk; İsviçre'de FDPIC). AB Dijital Hizmetler Yasası kapsamındaki irtibat noktamız yukarıdaki e-postadır.",
+            "**ABD.** Oyun 13 yaşından küçük çocuklara yönelik değildir ve onlardan bilerek veri toplamayız (COPPA). Ebeveynseniz ve çocuğunuzun hesabı olduğunu düşünüyorsanız bize yazın, hesabı silelim. **Kaliforniya (CCPA/CPRA) ve diğer eyaletler** (Virginia, Colorado, Connecticut, Teksas vb.): son 12 ayda şu kategorileri topladık: tanımlayıcılar (e-posta, kullanıcı adı, hesap numarası), ticari bilgiler (satın almalar), internet etkinliği (Oyundaki kullanım sayıları). Kaynak: siz ve uygulama. Amaç ve saklama: 4. ve 7. bölümler. Veri satmıyor ve paylaşmıyoruz, hassas veri toplamıyoruz, 16 yaşından küçüklerin verilerini satmıyoruz. Bilgi edinme, silme, düzeltme ve ret yanıtına itiraz hakkınız var; yetkili temsilciniz de başvurabilir. Hiçbir şey satmadığımız için Global Privacy Control sinyaline gerek yoktur.",
+            "**Türkiye (KVKK).** Bu belge 6698 sayılı Kanun'un 10. maddesi kapsamında aydınlatma metnidir. Kişisel veriler elektronik ortamda, uygulama aracılığıyla, 4. bölümdeki hukuki sebeplerle toplanır. 11. maddedeki tüm haklarınız vardır: kişisel verinizin işlenip işlenmediğini öğrenme, bilgi talep etme, işlenme amacını öğrenme, aktarıldığı kişileri bilme, düzeltilmesini ve silinmesini isteme, bu işlemlerin aktarılan kişilere bildirilmesini isteme, otomatik analiz sonucuna itiraz etme ve zararın giderilmesini talep etme. Başvurunuzu en geç 30 gün içinde (genellikle 10 gün içinde) ücretsiz yanıtlarız. Yanıttan memnun değilseniz Kişisel Verileri Koruma Kurulu'na (kvkk.gov.tr) şikâyette bulunabilirsiniz. Yurt dışına aktarım 9. maddeye göre yapılır. Satın almalar Mesafeli Sözleşmeler Yönetmeliği'nin 15. maddesi kapsamında anında teslim edilen dijital içeriktir.",
+            "**Brezilya (LGPD).** 18. maddedeki haklarınız vardır: işlemenin teyidi, erişim, düzeltme, anonimleştirme, engelleme veya silme, taşınabilirlik, verilerin paylaşıldığı kuruluşlar hakkında bilgi, rızayı geri alma ve rıza vermemenin sonuçları hakkında bilgi. Tam yanıtı 15 gün içinde veririz. ANPD'ye (gov.br/anpd) şikâyette bulunabilirsiniz.",
+            "**Güney Kore (PIPA).** Toplanan veriler, amaçlar ve saklama süreleri 3, 4 ve 7. bölümlerdedir. Üçüncü kişilere veri vermeyiz. İşlemeyi devrettiğimiz hizmetler 5. bölümdedir. Yurt dışına aktarım: hesap, oyun ve satın alma verileri Oyunu kullandığınızda ağ üzerinden sunucunun bulunduğu ülkeye ve Google'a (ABD) gönderilir ve 7. bölümdeki sürelerle saklanır; kabul etmiyorsanız hesap oluşturmayın veya silin, hesapsız oynamak mümkündür. Silinen elektronik dosyalar geri getirilemeyecek şekilde silinir. Güney Kore'de hesap için asgari yaş 14'tür; 18 yaşından küçükler için yasal temsilci onayı gerekir. Gizlilik sorumlusu: Ramil Hasanov, **ramilhasanov2000@gmail.com**. Yardım için: Kişisel Bilgi Uyuşmazlıkları Arabuluculuk Komitesi (kopico.go.kr, 1833-6972), KISA Kişisel Bilgi İhlali Bildirim Merkezi (privacy.kisa.or.kr, 118).",
+            "**Azerbaycan.** Veriler Azerbaycan Cumhuriyeti «Kişisel Veriler Hakkında» Kanunu'na uygun işlenir. Haklarınız ihlal edilirse yetkili devlet kurumuna veya mahkemeye başvurabilirsiniz.",
+            "**Diğer ülkeler.** Ülkenizin yasası size ek haklar tanıyorsa, kullanmak için bize yazın; bu haklara saygı gösteririz."
+          ]
+        },
+        {
+          "title": "17. Uygulanacak hukuk ve uyuşmazlıklar",
+          "paras": [
+            "Bu koşullara Azerbaycan Cumhuriyeti hukuku uygulanır. Tüketiciyseniz yaşadığınız ülkenin vazgeçilemeyen koruyucu kuralları da geçerlidir ve kendi ülkenizin mahkemelerine (Türkiye'de tüketici hakem heyetlerine ve tüketici mahkemelerine) başvurabilirsiniz. Bir sorun olursa önce bize yazın: çoğu sorunu hızla çözüyoruz."
+          ]
+        },
+        {
+          "title": "18. Onay",
+          "paras": [
+            "«Kuralları okudum ve kabul ediyorum» kutusunu işaretleyerek ve hesap oluşturarak şunları onaylıyorum:",
+            "• bu kullanım koşullarını kabul ediyorum ve gizlilik politikasını (aydınlatma metnini) okudum;",
+            "• ülkem için gereken asgari yaşı doldurdum (bölüm 2); 18 yaşından küçüksem ebeveynim veya yasal temsilcim onaylıyor;",
+            "• e-postamın ve oyun verilerimin yukarıdaki amaçlarla işlenmesine ve 6. bölümdeki aktarıma özgür irademle açık rıza veriyorum;",
+            "• bu rızayı istediğim zaman geri alabileceğimi biliyorum."
           ]
         }
       ]
     },
     "ru": {
-      "title": "Политика конфиденциальности и согласие на обработку персональных данных",
-      "updated": "Последнее обновление: 18 декабря 2026",
+      "title": "Правила: Условия использования и Политика конфиденциальности",
+      "updated": "Последнее обновление: 19 декабря 2026 · Версия 2",
       "intro": [
-        "Этот документ объясняет, какие ваши данные собираются, когда вы создаёте аккаунт в игре «Tengri: War of Khans» (далее «Игра»), как они используются и как защищаются. Документ составлен в соответствии с Законом Азербайджанской Республики «О персональных данных» от 11 мая 2010 года.",
-        "Пожалуйста, внимательно прочитайте этот текст, прежде чем создавать аккаунт."
+        "Этот документ содержит условия использования игры «Tengri: War of Khans» (далее «Игра») и объясняет, что мы делаем с вашими данными, когда вы создаёте аккаунт в Игре.",
+        "В Игру играют по всему миру, поэтому мы написали эти правила по самым строгим законам: GDPR Европейского союза, UK GDPR Великобритании, KVKK Турции (Закон № 6698), LGPD Бразилии, PIPA Южной Кореи, COPPA США и CCPA/CPRA Калифорнии, а также Закон Азербайджанской Республики «О персональных данных». Все получают одинаковую защиту. В разделе 16 — дополнительные права для вашей страны. Если правило здесь расходится с законом вашей страны, применяется то, что защищает вас сильнее.",
+        "Внимательно прочитайте этот текст до создания аккаунта. Для игры без аккаунта, против компьютера или на одном устройстве аккаунт не нужен, и такие партии не отправляются на сервер."
       ],
       "sections": [
         {
-          "title": "1. Кто мы",
+          "title": "1. Кто мы и как с нами связаться",
           "paras": [
-            "Разработчик Игры и лицо, отвечающее за ваши данные: **Ramil Hasanov**.",
-            "Почта для связи: **ramilhasanov2000@gmail.com**."
+            "Разработчик Игры и лицо, отвечающее за ваши данные (оператор данных): **Рамиль Гасанов (Ramil Hasanov)**, Азербайджан.",
+            "Эл. почта: **ramilhasanov2000@gmail.com**. Это также адрес ответственного за конфиденциальность (DPO, контактное лицо по KVKK, «encarregado» по LGPD, ответственный по PIPA).",
+            "Страница контактов и выходных данных — на сайте Игры (Настройки → Политика конфиденциальности → «Контакты»). Писать можно на азербайджанском, турецком, английском или русском."
           ]
         },
         {
-          "title": "2. Какие данные мы собираем",
+          "title": "2. Кто может играть",
           "paras": [
-            "Мы собираем только то, что нужно для работы Игры:",
-            "• **Ваш адрес почты** (например, адрес Gmail): для подтверждения аккаунта, входа и его восстановления.",
-            "• **Ваше имя пользователя**: имя, которое видят другие игроки.",
-            "• **Ваш пароль**: хранится только в необратимо зашифрованном виде (хеш). Его не может прочитать никто, в том числе мы.",
-            "• **Ваши игровые данные**: ход сетевых партий и ваши приказы, список друзей и приглашения, достижения и результаты.",
-            "• **Ваши покупки**: купленный правитель, код покупки магазина (Google Play или itch.io) и дата. Данные вашей банковской карты мы не видим и не храним.",
-            "• **Счётчики использования**: сколько раз вы открывали приложение, сколько времени в нём провели, число входов и офлайн-партий, когда вы последний раз были в Игре.",
-            "• **Технические данные**: ключ входа (токен), чтобы вы оставались в аккаунте, и результат проверки Google Play, что приложение подлинное.",
-            "Партии без аккаунта, против компьютера или на одном устройстве, остаются только на вашем устройстве и на сервер не отправляются.",
-            "Чтобы показать цены для вашей страны, страна определяется по IP-адресу с помощью собственной базы сервера. Ни IP-адрес, ни страна не сохраняются и никому не передаются. Для защиты от злоупотреблений (например, чтобы с одного устройства не запрашивали слишком много кодов подтверждения) IP-адрес хранится в памяти сервера не дольше 1 часа и не записывается на диск. Этот продукт использует данные GeoLite2 компании MaxMind (maxmind.com).",
-            "Мы **не собираем** ваше настоящее имя и фамилию, номер телефона, адрес, данные удостоверения личности, данные банковской карты и ваше точное местоположение."
+            "Без аккаунта играть может любой. **Чтобы создать аккаунт и играть онлайн, вам должно исполниться столько лет, сколько требует закон вашей страны.** Минимальный возраст:",
+            "• **16 лет**: Германия, Хорватия, Венгрия, Ирландия, Люксембург, Нидерланды, Польша, Румыния, Словакия, Лихтенштейн, Сан-Марино, Аруба, Кюрасао, Синт-Мартен, Карибские Нидерланды.",
+            "• **15 лет**: Франция, Чехия, Греция, Словения, Сербия, Вьетнам.",
+            "• **14 лет**: Австрия, Болгария, Кипр, Испания, Италия, Литва, Южная Корея, Китай, Канада, Чили, Колумбия, Перу, Венесуэла.",
+            "• **13 лет**: все остальные страны (например, Азербайджан, Турция, США, Великобритания, Бразилия).",
+            "Страну мы определяем по IP-адресу (по базе на нашем собственном сервере) и по региону в настройках устройства и применяем более строгий из двух вариантов. Если страна неизвестна, применяется 16 лет. Саму страну мы не храним.",
+            "• При регистрации мы спрашиваем год и месяц рождения. Саму дату мы не храним: только результат проверки (были ли вы младше 18), какой минимальный возраст применялся и когда проведена проверка.",
+            "• Для тех, кто младше минимального возраста своей страны, аккаунт не создаётся, и никакие их данные не хранятся.",
+            "• Игроки младше 18 лет (даже старше минимального возраста) могут создать аккаунт только с согласия родителя или законного представителя.",
+            "• Если мы узнаем, что аккаунт есть у человека младше минимального возраста, мы сразу удалим аккаунт и все его данные."
           ]
         },
         {
-          "title": "3. Для чего мы используем данные",
+          "title": "3. Какие данные мы собираем",
           "paras": [
-            "Ваши данные используются только для этих целей:",
-            "• Создать аккаунт и обеспечить вход в него.",
-            "• Восстановить доступ к аккаунту, если вы его потеряли.",
-            "• Обеспечить работу сетевых партий, друзей и достижений.",
-            "• Открыть купленных правителей на всех ваших устройствах.",
-            "• Отправлять важные сообщения об Игре (например, код подтверждения или о безопасности аккаунта).",
-            "• Исправлять ошибки, бороться с читерством и улучшать Игру по общим счётчикам.",
-            "Мы **не используем** ваши данные для рекламы, составления вашего профиля или слежки за вами. Без вашего отдельного согласия мы не присылаем рекламных писем."
+            "Мы собираем только то, что нужно для работы Игры. Все данные мы получаем напрямую от вас или из приложения во время игры:",
+            "• **Адрес эл. почты**: для подтверждения аккаунта, входа и восстановления.",
+            "• **Имя пользователя**: имя, которое видят другие игроки.",
+            "• **Пароль**: только в виде необратимого хеша (scrypt). Никто, включая нас, не может его прочитать.",
+            "• **Проверка возраста и согласия**: младше ли вы 18 лет, дата согласия родителя, какую версию правил и когда вы приняли.",
+            "• **Игровые данные**: ход онлайн-партий и ваши приказы, друзья, заявки в друзья и приглашения, достижения, результаты и записи офлайн-партий, сыгранных с аккаунтом (для проверки достижений).",
+            "• **Покупки**: купленный правитель, код покупки магазина (Google Play или itch.io), дата и был ли возврат. Вашу банковскую карту мы не видим и не храним.",
+            "• **Счётчики использования**: число входов и запусков приложения, время в приложении, число офлайн-партий, когда вы последний раз были в Игре.",
+            "• **Жалобы**: жалобы, которые вы отправили или которые отправили на вас, и их итог.",
+            "• **Технические данные**: ключ входа (токен), чтобы вы оставались в аккаунте, и вердикт Google Play о подлинности приложения.",
+            "• **IP-адрес**: чтобы показать цены для вашей страны, сервер определяет страну по IP по собственной базе (MaxMind GeoLite2); IP никуда не отправляется. Для защиты от злоупотреблений (например, чтобы с одного устройства не запрашивали слишком много кодов) IP хранится в памяти сервера не дольше 1 часа и не записывается на диск.",
+            "Мы **не собираем** ваше настоящее имя, телефон, адрес, данные документов, банковскую карту, точное местоположение, контакты, фотографии и чувствительные данные (здоровье, религия, политические взгляды и т. п.)."
           ]
         },
         {
-          "title": "4. Мы никому не передаём ваши данные",
+          "title": "4. Зачем и на каком основании мы используем данные",
           "paras": [
-            "• Мы **не продаём, не сдаём в аренду, не обмениваем и не дарим** ваши данные никаким лицам, компаниям или организациям.",
-            "• Мы **не передаём** ваши данные рекламным компаниям, брокерам данных и другим третьим лицам.",
-            "• Единственное исключение — законное требование уполномоченного государственного органа по законодательству Азербайджанской Республики.",
-            "Для работы Игры мы пользуемся несколькими техническими сервисами. Они обрабатывают данные только для выполнения своей работы и не используют их в своих целях:",
-            "• **Хостинг-провайдер**: сервер Игры работает на его оборудовании.",
-            "• **Почтовый сервис**: доставляет коды подтверждения и сброса пароля на вашу почту.",
-            "• **Google Play и itch.io**: покупки проходят через их платёжные системы, и при оплате действуют их собственные политики конфиденциальности."
+            "• **Создание аккаунта, вход, восстановление, онлайн-партии, друзья, достижения, открытие купленных правителей на всех устройствах**: необходимо для исполнения договора с вами (этих условий). (GDPR 6(1)(b), KVKK 5(2)(c), LGPD 7(V))",
+            "• **Проверка возраста, согласие родителя и записи о покупках**: наши юридические обязанности. (GDPR 6(1)(c), KVKK 5(2)(ç), LGPD 7(II))",
+            "• **Безопасность, борьба с читерством и злоупотреблениями, рассмотрение жалоб, исправление ошибок, улучшение Игры по общим цифрам**: наши законные интересы; мы проверили, что они не перевешивают ваши права, и вы можете возразить. (GDPR 6(1)(f), KVKK 5(2)(f), LGPD 7(IX))",
+            "• **Передача данных за границу** (раздел 6) и другие случаи, где закон требует согласия: ваше согласие. Его можно отозвать в любой момент.",
+            "Мы **не используем** ваши данные для рекламы, составления вашего профиля, отслеживания вас на других сайтах и в приложениях или для автоматических решений с юридическими последствиями."
           ]
         },
         {
-          "title": "5. Как мы защищаем данные",
+          "title": "5. Кому мы передаём данные",
           "paras": [
-            "• Всё соединение между приложением и сервером шифруется по HTTPS.",
-            "• Пароли хешируются методом scrypt и нигде не хранятся открытым текстом.",
+            "Мы **не продаём, не сдаём в аренду, не обмениваем и не передаём** ваши данные для рекламы (на языке закона Калифорнии: не «sell» и не «share»).",
+            "Для работы Игры мы пользуемся несколькими сервисами. Они обрабатывают данные только по нашему поручению и только для своей работы:",
+            "• **Хостинг-провайдер и HTTPS-прокси**: сервер Игры работает на их оборудовании.",
+            "• **Google (Gmail)**: доставляет коды подтверждения и сброса пароля на вашу почту.",
+            "• **Google Play и itch.io**: покупки проходят через их платёжные системы, и при оплате действуют их политики конфиденциальности. Google Play также проверяет подлинность приложения.",
+            "Мы можем передать данные только когда этого требует закон, по законному запросу уполномоченного органа или суда. Если Игра перейдёт к новому владельцу, мы заранее сообщим об этом, и вы сможете удалить аккаунт.",
+            "Другие игроки видят только ваше имя пользователя, выбранное государство, результаты в партиях, а друзья — в сети ли вы. Вашу почту не видит никто."
+          ]
+        },
+        {
+          "title": "6. Передача данных в другие страны",
+          "paras": [
+            "Наш сервер и сервисы могут находиться за пределами вашей страны, в том числе в Европейском союзе и США. Данные передаются в зашифрованном (HTTPS) виде всякий раз, когда вы пользуетесь Игрой онлайн.",
+            "При передаче мы применяем гарантии, которых требует закон: решения об адекватности (например, Рамочная программа конфиденциальности данных ЕС–США), стандартные договорные условия Европейской комиссии или равноценную защиту. Передача из Турции — по статье 9 KVKK, из Южной Кореи — по статье 28-8 PIPA. Копию этих гарантий можно запросить по почте."
+          ]
+        },
+        {
+          "title": "7. Сколько мы храним данные",
+          "paras": [
+            "• **Данные аккаунта**: пока у вас есть аккаунт. Аккаунт, в который никто не входил 3 года, мы можем удалить, заранее предупредив по почте.",
+            "• **Если вы удалите аккаунт**: имя пользователя, почта, пароль, друзья, записи о покупках и другие данные аккаунта удаляются сразу. В идущих онлайн-партиях ваша империя переходит компьютеру; в завершённых партиях результат остаётся, но вместо имени пишется «Silinmiş oyunçu» (удалённый игрок). Ваше имя удаляется из жалоб.",
+            "• **Коды подтверждения**: 10 минут; неподтверждённая регистрация — только в памяти сервера, не дольше его следующего перезапуска.",
+            "• **IP-адрес**: не дольше 1 часа, только в памяти.",
+            "• **Рассмотренные жалобы**: 1 год, затем удаляются.",
+            "• **Резервные копии и технические журналы** (если есть): не дольше 30 дней, затем удаляются автоматически.",
+            "Удалённые данные удаляются без возможности восстановления."
+          ]
+        },
+        {
+          "title": "8. Ваши права",
+          "paras": [
+            "Где бы вы ни жили, мы даём всем эти права:",
+            "• **Доступ и копия**: узнать, какие данные мы храним, и получить их копию в машиночитаемом формате (JSON). Можно сделать самому: Настройки → Политика конфиденциальности → «Скачать мои данные».",
+            "• **Исправление**: имя пользователя и почту можно изменить самому в Профиле.",
+            "• **Удаление**: кнопкой «Удалить аккаунт» в Профиле или на странице удаления аккаунта на сайте Игры.",
+            "• **Ограничение и возражение**: возразить против обработки на основании законного интереса.",
+            "• **Отзыв согласия**: в любой момент; это не делает прежнюю обработку незаконной. Если вы отзовёте согласие на аккаунт, он будет удалён, так как без почты он не работает.",
+            "• **Право не подвергаться автоматическим решениям**: мы таких решений не принимаем.",
+            "• **Жалоба**: в орган по защите данных вашей страны (раздел 16) или в суд.",
+            "• **Без дискриминации**: вы ничего не теряете в Игре из-за использования своих прав.",
+            "Для запроса напишите с почты аккаунта на **ramilhasanov2000@gmail.com** (за вас может написать и другой человек, но тогда мы проверим ваше согласие). Мы отвечаем бесплатно, не позднее чем через **10 дней**. Если мы откажем, можно написать на тот же адрес и попросить пересмотра (обжалование)."
+          ]
+        },
+        {
+          "title": "9. Как мы защищаем данные",
+          "paras": [
+            "• Вся связь между приложением и сервером шифруется HTTPS.",
+            "• Пароли хешируются scrypt, коды из писем — SHA-256; ничего не хранится открытым текстом.",
+            "• После множества неверных попыток вход блокируется на 15 минут, число запросов кода ограничено.",
             "• Доступ к серверу есть только у администратора Игры.",
-            "• Мы принимаем технические меры против случайного или несанкционированного уничтожения, потери, изменения данных и их попадания в чужие руки."
+            "• Если произойдёт утечка, угрожающая вашим правам, мы уведомим уполномоченный орган в срок, требуемый законом (не позднее 72 часов), и без промедления сообщим вам."
           ]
         },
         {
-          "title": "6. Как долго мы храним данные",
+          "title": "10. Реклама, отслеживание, cookies и письма",
           "paras": [
-            "Ваши данные хранятся, пока ваш аккаунт активен.",
-            "Вы можете сами удалить аккаунт кнопкой «Удалить аккаунт» в разделе Профиль в Игре или на странице удаления аккаунта на сайте Игры. При удалении ваше имя пользователя, почта, пароль и другие данные аккаунта удаляются сразу. В идущих сетевых партиях вашей империей начинает управлять компьютер, а вместо вашего имени показывается «Удалённый игрок»."
+            "• В Игре нет рекламы и инструментов отслеживания рекламных или аналитических компаний.",
+            "• Веб-страницы Игры не используют cookies. Веб-версия Игры хранит в браузере только вход и настройки (это необходимо для работы Игры).",
+            "• Мы отправляем только служебные письма: коды подтверждения, сброс пароля и безопасность аккаунта.",
+            "• **Мы не отправляем рекламных писем.** Если когда-нибудь появится рассылка, она будет только с вашего отдельного добровольного согласия, и в каждом письме будет ссылка для отписки в одно нажатие."
           ]
         },
         {
-          "title": "7. Ваши права",
+          "title": "11. Покупки",
           "paras": [
-            "По закону у вас есть право:",
-            "• Узнать, какие ваши данные хранятся.",
-            "• Потребовать исправить неверные данные.",
-            "• Потребовать удалить аккаунт и данные.",
-            "• Отозвать это согласие в любое время. При отзыве согласия аккаунт удаляется, потому что аккаунт не может работать без адреса почты.",
-            "• Обратиться в уполномоченный государственный орган или в суд, если вы считаете, что ваши права нарушены.",
-            "Чтобы воспользоваться этими правами, напишите на **ramilhasanov2000@gmail.com** с почты вашего аккаунта. Мы ответим как можно скорее."
+            "• Правители в магазине — **разовые покупки**. В Игре нет подписок, **нет автоматического продления и повторных списаний**.",
+            "• Цену, налоги и валюту до оплаты показывает Google Play или itch.io, они же принимают оплату.",
+            "• Купленный правитель открывается сразу. В ЕС, Великобритании, Турции и странах с похожим законом цифровой контент, предоставленный сразу с вашего согласия, лишает 14-дневного права на отказ. Это не затрагивает другие ваши права по закону (например, при неработающем товаре).",
+            "• Возврат — по правилам магазина; если что-то не так, напишите и нам. Покупка, за которую вернули деньги, убирается из аккаунта.",
+            "• Купленные правители — это личная непередаваемая лицензия на использование в Игре; у них нет денежной стоимости, их нельзя продать.",
+            "• Если мы решим закрыть онлайн-сервис, мы объявим об этом в Игре не менее чем за 60 дней."
           ]
         },
         {
-          "title": "8. Дети",
+          "title": "12. Правила поведения",
           "paras": [
-            "В Игру может играть любой человек старше 8 лет. Игроки младше 18 лет должны создавать аккаунт с согласия родителя или законного представителя.",
-            "Родитель в любое время может потребовать удалить аккаунт и данные ребёнка, написав на **ramilhasanov2000@gmail.com**."
+            "Чтобы в Игре было приятно всем, запрещено:",
+            "• Оскорбительные, разжигающие ненависть, сексуальные, жестокие, политически пропагандистские, рекламные имена или имена, выдающие себя за другого; личные данные в имени (телефон, адрес).",
+            "• Читерство, использование ошибок, боты, взлом, изменение приложения или сервера и атаки на них.",
+            "• Оскорблять, угрожать, обманывать других игроков или входить в их аккаунты.",
+            "• Любые действия, нарушающие закон."
           ]
         },
         {
-          "title": "9. Изменения",
+          "title": "13. Жалобы и модерация",
           "paras": [
-            "Когда этот документ меняется, мы показываем новый текст в Игре. При важных изменениях при следующем входе вас снова попросят дать согласие. Не приняв новый текст, нельзя продолжать играть онлайн с этим аккаунтом, но удалить аккаунт можно в любое время."
+            "Если видите игрока, нарушающего правила, нажмите 🚩 **«Пожаловаться»** рядом с ним (на экранах «Друзья» и игровой комнаты) или напишите на **ramilhasanov2000@gmail.com**.",
+            "Каждую жалобу рассматривает человек, обычно в течение 48 часов. Если правило нарушено, мы заменяем имя игрока анонимным или блокируем аккаунт. Решения уполномоченных органов о незаконном контенте мы исполняем в сроки, требуемые законом.",
+            "Если ваше имя изменили или аккаунт заблокировали, напишите нам, чтобы узнать причину и возразить; мы рассмотрим возражение повторно."
           ]
         },
         {
-          "title": "10. Согласие",
+          "title": "14. Аккаунт, сервис и ответственность",
           "paras": [
-            "Отмечая «Я прочитал(а) и принимаю Правила» и создавая аккаунт, я подтверждаю, что:",
-            "• я прочитал(а) и понял(а) этот документ;",
-            "• если мне меньше 18 лет, мой родитель или законный представитель согласен;",
-            "• я добровольно соглашаюсь на обработку моего адреса почты и игровых данных для целей, указанных выше;",
-            "• я знаю, что могу отозвать это согласие в любое время."
+            "• Аккаунт личный. Никому не сообщайте пароль и смените его, если заметите подозрительный вход.",
+            "• Мы можем менять Игру, чтобы улучшать её. Аккаунт, серьёзно нарушающий эти правила, мы можем заблокировать после предупреждения, а в тяжёлых случаях сразу. Вы можете удалить аккаунт в любой момент.",
+            "• Игра, её название, графика, звуки и код принадлежат нам и охраняются законом.",
+            "• Мы предоставляем Игру «как есть» и не можем обещать, что она никогда не остановится. В пределах, допустимых законом, наша ответственность ограничена суммой, которую вы заплатили за Игру за последние 12 месяцев. Это ограничение не применяется к умышленному вреду и грубой неосторожности, к вреду жизни и здоровью и к вашим правам потребителя, от которых нельзя отказаться."
+          ]
+        },
+        {
+          "title": "15. Изменения",
+          "paras": [
+            "Когда этот документ меняется, мы показываем новый текст в Игре и обновляем дату и версию вверху. При важных изменениях при следующем входе мы снова просим ваше согласие. Без принятия нового текста нельзя продолжать играть онлайн с аккаунтом, но вы всегда можете удалить аккаунт или скачать свои данные."
+          ]
+        },
+        {
+          "title": "16. Дополнительно для вашей страны",
+          "paras": [
+            "**Европейский союз, ЕЭЗ, Швейцария и Великобритания.** Правовые основания — в разделе 4. У вас есть все права по статьям 15–22 GDPR. Вы можете подать жалобу в орган по защите данных страны проживания (список: edpb.europa.eu; в Великобритании ICO: ico.org.uk; в Швейцарии FDPIC). Наш контакт по Акту ЕС о цифровых услугах — почта выше.",
+            "**США.** Игра не предназначена для детей младше 13 лет, и мы сознательно не собираем их данные (COPPA). Если вы родитель и думаете, что у ребёнка есть аккаунт, напишите нам — мы его удалим. **Калифорния (CCPA/CPRA) и другие штаты** (Вирджиния, Колорадо, Коннектикут, Техас и др.): за последние 12 месяцев мы собирали категории: идентификаторы (почта, имя пользователя, номер аккаунта), коммерческая информация (покупки), интернет-активность (счётчики использования в Игре). Источник: вы и приложение. Цели и сроки: разделы 4 и 7. Мы не продаём и не передаём данные, не собираем чувствительные данные и не продаём данные лиц младше 16 лет. У вас есть право знать, удалить, исправить и обжаловать отказ; запрос может подать и ваш уполномоченный представитель. Сигнал Global Privacy Control не нужен: мы и так ничего не продаём.",
+            "**Турция (KVKK).** Этот документ — уведомление по статье 10 Закона № 6698. Данные собираются электронно, через приложение, по правовым основаниям из раздела 4. У вас есть все права по статье 11: узнать, обрабатываются ли данные, запросить сведения, узнать цель, узнать получателей, исправить, удалить, потребовать уведомить получателей об этом, возразить против результата автоматического анализа и потребовать возмещения ущерба. Мы отвечаем бесплатно не позднее 30 дней (обычно в течение 10 дней). Если ответ вас не устроит, можно пожаловаться в Совет по защите персональных данных (kvkk.gov.tr). Передача за границу — по статье 9. Покупки — цифровой контент, предоставляемый сразу, по статье 15 Положения о дистанционных договорах.",
+            "**Бразилия (LGPD).** У вас есть права по статье 18: подтверждение обработки, доступ, исправление, анонимизация, блокировка или удаление, переносимость, сведения о получателях данных, отзыв согласия и сведения о последствиях отказа от согласия. Полный ответ — в течение 15 дней. Жалобу можно подать в ANPD (gov.br/anpd).",
+            "**Южная Корея (PIPA).** Собираемые данные, цели и сроки хранения — в разделах 3, 4 и 7. Третьим лицам данные не предоставляются. Сервисы, которым поручена обработка, — в разделе 5. Передача за границу: данные аккаунта, партий и покупок при использовании Игры передаются по сети в страну, где находится сервер, и в Google (США) и хранятся в сроки из раздела 7; если вы не согласны, не создавайте аккаунт или удалите его — играть можно и без аккаунта. Удаляемые электронные файлы удаляются без возможности восстановления. В Южной Корее минимальный возраст для аккаунта — 14 лет; игрокам младше 18 нужно согласие законного представителя. Ответственный за конфиденциальность: Рамиль Гасанов, **ramilhasanov2000@gmail.com**. Помощь: Комитет по урегулированию споров о персональной информации (kopico.go.kr, 1833-6972), центр KISA по нарушениям персональной информации (privacy.kisa.or.kr, 118).",
+            "**Азербайджан.** Данные обрабатываются в соответствии с Законом Азербайджанской Республики «О персональных данных». При нарушении прав можно обратиться в уполномоченный государственный орган или суд.",
+            "**Другие страны.** Если закон вашей страны даёт вам больше прав, напишите нам, чтобы ими воспользоваться; мы их соблюдём."
+          ]
+        },
+        {
+          "title": "17. Применимое право и споры",
+          "paras": [
+            "К этим условиям применяется право Азербайджанской Республики. Если вы потребитель, обязательные защитные нормы страны вашего проживания продолжают действовать, и вы можете обратиться в суд своей страны. Если что-то пошло не так, сначала напишите нам: большинство вопросов мы решаем быстро."
+          ]
+        },
+        {
+          "title": "18. Согласие",
+          "paras": [
+            "Отмечая «Я прочитал(а) и принимаю правила» и создавая аккаунт, я подтверждаю, что:",
+            "• принимаю эти условия использования и прочитал(а) политику конфиденциальности;",
+            "• мне исполнилось столько лет, сколько требуется в моей стране (раздел 2); если мне нет 18, мой родитель или законный представитель согласен;",
+            "• добровольно соглашаюсь на обработку моей почты и игровых данных в указанных целях и на передачу из раздела 6;",
+            "• знаю, что могу отозвать это согласие в любой момент."
           ]
         }
       ]

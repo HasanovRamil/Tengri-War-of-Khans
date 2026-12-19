@@ -96,6 +96,7 @@
       <button data-tab="overview" class="on">İcmal</button>
       <button data-tab="users">İstifadəçilər</button>
       <button data-tab="games">Oyunlar</button>
+      <button data-tab="reports">Şikayətlər <span id="rcount" class="pill bad" hidden></span></button>
     </nav>
     <div class="who"><span id="who"></span> · <a href="#" id="logout" style="color:var(--dim)">Çıxış</a></div>
   </header>
@@ -115,6 +116,12 @@
       <div class="card scroll"><table><thead><tr>
         <th>Kod</th><th>Oyunçular</th><th>Status</th><th>Tur</th><th class="hide-sm">Yaradılıb</th><th class="hide-sm">Gözlənilir</th>
       </tr></thead><tbody id="gbody"></tbody></table></div>
+    </section>
+    <section id="reports" hidden>
+      <div class="dim" style="margin:4px 0 10px">Oyunçuların göndərdiyi şikayətlər. Qaydalara görə hər şikayətə adətən 48 saat ərzində baxılır; bağlanmış şikayətlər 1 il sonra özü silinir.</div>
+      <div class="card scroll"><table><thead><tr>
+        <th>Vaxt</th><th>Kim haqqında</th><th>Səbəb</th><th>Qeyd</th><th class="hide-sm">Kim göndərdi</th><th>Qərar</th>
+      </tr></thead><tbody id="rbody"></tbody></table></div>
     </section>
   </main>
 </div>
@@ -152,7 +159,7 @@ const BASE = location.pathname.replace(/\/(admin\/?)?$/, ''); // '/ramilisaugur/
 const $ = (id) => document.getElementById(id);
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 let token = localStorage.getItem('tengri_admin_token');
-let users = [], games = [], tab = 'overview';
+let users = [], games = [], reports = [], tab = 'overview';
 
 async function api(path, opts = {}) {
   const r = await fetch(BASE + path, {
@@ -199,7 +206,7 @@ $('logout').onclick = (e) => { e.preventDefault(); showLogin(); };
 document.querySelectorAll('nav button').forEach((b) => b.onclick = () => {
   tab = b.dataset.tab;
   document.querySelectorAll('nav button').forEach((x) => x.classList.toggle('on', x === b));
-  ['overview', 'users', 'games'].forEach((id) => $(id).hidden = id !== tab);
+  ['overview', 'users', 'games', 'reports'].forEach((id) => $(id).hidden = id !== tab);
 });
 
 async function start() {
@@ -213,9 +220,9 @@ async function start() {
 
 async function refresh() {
   try {
-    const [st, us, gs, av] = await Promise.all([api('/api/admin/stats'), api('/api/admin/users'), api('/api/admin/games'), api('/api/admin/app-version')]);
-    users = us; games = gs; st.app = av;
-    renderOverview(st); renderUsers(); renderGames();
+    const [st, us, gs, av, rs] = await Promise.all([api('/api/admin/stats'), api('/api/admin/users'), api('/api/admin/games'), api('/api/admin/app-version'), api('/api/admin/reports')]);
+    users = us; games = gs; reports = rs; st.app = av;
+    renderOverview(st); renderUsers(); renderGames(); renderReports();
   } catch (e) { console.warn(e); }
 }
 setInterval(() => { if (token && !document.hidden && $('modal').style.display !== 'flex') refresh(); }, 15000);
@@ -290,6 +297,28 @@ function renderGames() {
       <td class="hide-sm dim">${date(g.createdAt)}</td>
       <td class="hide-sm dim">${g.waitingFor.map(esc).join(', ') || '—'}</td>
     </tr>`).join('') : '<tr><td colspan="6" class="dim">Oyun yoxdur</td></tr>';
+}
+
+const REASONS = { name: 'Təhqiramiz ad', cheat: 'Saxtakarlıq', abuse: 'Təhqir / təhdid', other: 'Başqa' };
+const ACTIONS = { rename: 'Ad dəyişdirildi', ban: 'Bloklandı', dismiss: 'Əsassız' };
+function renderReports() {
+  const open = reports.filter((r) => r.status === 'open').length;
+  $('rcount').textContent = open; $('rcount').hidden = !open;
+  $('rbody').innerHTML = reports.length ? reports.map((r) => `
+    <tr>
+      <td class="dim">${ago(r.at)}</td>
+      <td><b>${esc(r.currentName || r.targetName)}</b>${r.currentName && r.currentName !== r.targetName ? ` <span class="dim">(şikayət vaxtı: ${esc(r.targetName)})</span>` : ''}${r.banned ? ' <span class="pill bad">Bloklanıb</span>' : ''}${r.gameId ? ' <span class="dim">· oyunda</span>' : ''}</td>
+      <td>${REASONS[r.reason] || esc(r.reason)}</td>
+      <td>${esc(r.note || '—')}</td>
+      <td class="hide-sm dim">${esc(r.reporterName || '—')}</td>
+      <td>${r.status === 'open' && r.targetId ? `<button onclick="reportAction('${esc(r.id)}','rename')">Adı sil</button> <button onclick="reportAction('${esc(r.id)}','ban')">Blokla</button> <button onclick="reportAction('${esc(r.id)}','dismiss')">Əsassız</button>`
+        : r.status === 'open' ? `<button onclick="reportAction('${esc(r.id)}','dismiss')">Bağla</button>` : `<span class="pill ok">${ACTIONS[r.action] || 'Bağlandı'}</span> <span class="dim">${ago(r.doneAt)}</span>`}</td>
+    </tr>`).join('') : '<tr><td colspan="6" class="dim">Şikayət yoxdur</td></tr>';
+}
+async function reportAction(id, action) {
+  const ask = { rename: 'Bu oyunçunun adı silinsin və yerinə «Oyuncu123456» kimi ad qoyulsun?', ban: 'Bu hesab bloklansın? Oyunçu daha onlayn oynaya bilməyəcək.', dismiss: 'Şikayət əsassız sayılıb bağlansın?' }[action];
+  if (!confirm(ask)) return;
+  try { await api('/api/admin/reports/' + encodeURIComponent(id), { method: 'POST', body: { action } }); refresh(); } catch (e) { alert(e.message); }
 }
 
 $('createUserBtn').onclick = () => {
