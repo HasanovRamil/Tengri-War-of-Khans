@@ -1648,7 +1648,27 @@
     "Xüsusi birlik": "Особый отряд",
     "Belə mesaj yoxdur": "Такого сообщения нет",
     "Bir az gözlə": "Подождите немного",
-    "Başlıq lazımdır": "Нужен заголовок"
+    "Başlıq lazımdır": "Нужен заголовок",
+    "Kupon kodu": "Промокод",
+    "Sosial şəbəkələrdə paylaşılan kodu yaz, Qut qazan": "Введите код из соцсетей и получите Qut",
+    "Kodu yaz…": "Введите код…",
+    "Kupon kodunu yaz": "Введите промокод",
+    "Kupon qəbul olundu: +{q} Qut": "Промокод принят: +{q} Qut",
+    "Belə kupon yoxdur": "Такого промокода нет",
+    "Bu kuponun vaxtı bitib": "Срок действия промокода истёк",
+    "Bu kupon hələ aktiv deyil": "Этот промокод ещё не активен",
+    "Bu kupon tükənib": "Этот промокод закончился",
+    "Bu kuponu artıq istifadə etmisən": "Вы уже использовали этот промокод",
+    "Çox səhv kupon yazıldı. 1 saat sonra yenidən yoxla": "Слишком много неверных кодов. Попробуйте через 1 час",
+    "Kod 3–32 hərf, rəqəm, - və ya _ olmalıdır": "Код: 3–32 буквы, цифры, - или _",
+    "Qut 1 ilə 100 000 arasında olmalıdır": "Qut должно быть от 1 до 100 000",
+    "Say ən az 1 olmalıdır": "Количество должно быть не меньше 1",
+    "Tarix səhvdir": "Неверная дата",
+    "Bitmə tarixi başlanğıcdan sonra olmalıdır": "Дата окончания должна быть после начала",
+    "Məğlubiyyət kimi sayılacaq: +{q} Qut.": "Это засчитается как поражение: +{q} Qut.",
+    "İndi çıxsanız Qut qazanmayacaqsınız. Təslim olmaq {m} dəqiqədən sonra məğlubiyyət kimi sayılır (daha {n} dəqiqə).": "Если выйдете сейчас, Qut не получите. Сдача засчитывается как поражение после {m} минут (ещё {n} мин.).",
+    "Bu gün: {n} oyun": "Сегодня: {n} игр",
+    "Qələbə +{w} Qut, məğlubiyyət +{l} Qut": "Победа +{w} Qut, поражение +{l} Qut"
   },
   "data": {
     "civs": {

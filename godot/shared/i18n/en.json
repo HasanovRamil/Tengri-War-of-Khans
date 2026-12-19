@@ -1648,7 +1648,27 @@
     "Xüsusi birlik": "Special unit",
     "Belə mesaj yoxdur": "No such message",
     "Bir az gözlə": "Wait a moment",
-    "Başlıq lazımdır": "A title is needed"
+    "Başlıq lazımdır": "A title is needed",
+    "Kupon kodu": "Promo code",
+    "Sosial şəbəkələrdə paylaşılan kodu yaz, Qut qazan": "Enter a code shared on social media and earn Qut",
+    "Kodu yaz…": "Enter the code…",
+    "Kupon kodunu yaz": "Enter the promo code",
+    "Kupon qəbul olundu: +{q} Qut": "Code accepted: +{q} Qut",
+    "Belə kupon yoxdur": "There is no such code",
+    "Bu kuponun vaxtı bitib": "This code has expired",
+    "Bu kupon hələ aktiv deyil": "This code is not active yet",
+    "Bu kupon tükənib": "This code has been used up",
+    "Bu kuponu artıq istifadə etmisən": "You have already used this code",
+    "Çox səhv kupon yazıldı. 1 saat sonra yenidən yoxla": "Too many wrong codes. Try again in 1 hour",
+    "Kod 3–32 hərf, rəqəm, - və ya _ olmalıdır": "The code must be 3–32 letters, digits, - or _",
+    "Qut 1 ilə 100 000 arasında olmalıdır": "Qut must be between 1 and 100,000",
+    "Say ən az 1 olmalıdır": "The count must be at least 1",
+    "Tarix səhvdir": "The date is wrong",
+    "Bitmə tarixi başlanğıcdan sonra olmalıdır": "The end date must be after the start",
+    "Məğlubiyyət kimi sayılacaq: +{q} Qut.": "It will count as a loss: +{q} Qut.",
+    "İndi çıxsanız Qut qazanmayacaqsınız. Təslim olmaq {m} dəqiqədən sonra məğlubiyyət kimi sayılır (daha {n} dəqiqə).": "If you leave now you will earn no Qut. A surrender counts as a loss after {m} minutes ({n} more minutes).",
+    "Bu gün: {n} oyun": "Today: {n} games",
+    "Qələbə +{w} Qut, məğlubiyyət +{l} Qut": "Win +{w} Qut, loss +{l} Qut"
   },
   "data": {
     "civs": {

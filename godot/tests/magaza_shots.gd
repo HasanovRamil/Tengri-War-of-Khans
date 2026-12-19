@@ -90,7 +90,7 @@ func _run() -> void:
 					for id in ["ToRulers", "Filter_all", "Filter_missing", "Mode_collections", "NextPage"]:
 						_present(st, id, "%s kings" % sz[0])
 				"free":
-					for id in ["DailyRow", "LevelRow", "Mission_play1", "OnlineRow", "LeaderboardRow", "LedgerRow", "StarterFree"]:
+					for id in ["DailyRow", "LevelRow", "Mission_play1", "OnlineRow", "LeaderboardRow", "LedgerRow", "StarterFree", "PromoRow", "PromoEdit", "PromoGo"]:
 						_present(st, id, "%s free" % sz[0])
 					# video ads only in the phone apps: no "Video izlə" on PC, the browser or itch.io
 					var video := st.find_child("VideoRow", true, false) != null

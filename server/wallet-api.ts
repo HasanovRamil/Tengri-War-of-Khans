@@ -20,7 +20,7 @@ const adCallback = (userId: string, tx: string) => {
   return `/api/ads/ssv?${data}&signature=${sig}&key_id=42`;
 };
 const srv = spawn(process.execPath, ['--import', 'tsx', 'index.ts'], {
-  env: { ...process.env, ADMOB_TEST_KEYS, PORT: String(PORT), DATA_DIR: dir, DEV_SHOW_CODE: '1', ITCH_SECRET: SECRET, ITCH_GAME_URL: 'https://example.itch.io/tengri' },
+  env: { ...process.env, ADMOB_TEST_KEYS, PORT: String(PORT), DATA_DIR: dir, DEV_SHOW_CODE: '1', ITCH_SECRET: SECRET, ITCH_GAME_URL: 'https://example.itch.io/tengri', ADMIN_EMAILS: 'boss@example.com' },
   stdio: 'inherit',
 });
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
@@ -127,6 +127,34 @@ try {
   const ex = await call('GET', '/api/me/export', T);
   check(ex.qut && ex.qut.qut === qBefore + 500, 'the data export holds the Qut wallet');
   check(Array.isArray(ex.qutLedger) && ex.qutLedger.length >= 4 && ex.qutLedger.reduce((a: number, r: any) => a + r.delta, 0) === ex.qut.qut, 'the data export holds the whole Qut history, adding up to the balance');
+  // promo codes: the admin makes them, each account uses one once, within its count and dates
+  const reg = async (name: string, email: string) => {
+    const s0 = await call('POST', '/api/auth/register', undefined, { username: name, email, password: 'parol123', consentVersion: privacy.version, birthYear: 2000, birthMonth: 1 });
+    return (await call('POST', '/api/auth/register/verify', undefined, { email, code: s0.devCode })).token as string;
+  };
+  const A = await reg('Boss', 'boss@example.com');
+  const U2 = await reg('Ikinci', 'ikinci@example.com');
+  check((await raw('POST', '/api/admin/promos', T, { code: 'INSTA100', qut: 100 })).status === 403, 'only an admin makes promo codes');
+  await call('POST', '/api/admin/promos', A, { code: 'insta100', qut: 100, maxUses: 1, note: 'Instagram' });
+  await call('POST', '/api/admin/promos', A, { code: 'LATER', qut: 50, starts: Date.now() + 86_400_000 });
+  await call('POST', '/api/admin/promos', A, { code: 'OLD', qut: 50, ends: Date.now() - 1000 });
+  check((await raw('POST', '/api/admin/promos', A, { code: 'X', qut: 10 })).status === 400 && (await raw('POST', '/api/admin/promos', A, { code: 'BIG', qut: 0 })).status === 400, 'a bad code or amount is refused');
+  w = await call('GET', '/api/wallet', T, undefined, AZ);
+  const q0 = w.qut;
+  const pr = await call('POST', '/api/wallet/promo', T, { code: ' Insta100 ' }, AZ);
+  check(pr.result.qut === 100 && pr.wallet.qut === q0 + 100, 'a promo code adds its Qut (any case, spaces trimmed)');
+  check((await raw('POST', '/api/wallet/promo', T, { code: 'INSTA100' }, AZ)).status === 409, 'the same code twice on one account: refused');
+  check((await raw('POST', '/api/wallet/promo', U2, { code: 'INSTA100' }, AZ)).json.error === 'Bu kupon tükənib', 'a code with 1 use left none for the next account');
+  check((await raw('POST', '/api/wallet/promo', U2, { code: 'LATER' }, AZ)).json.error === 'Bu kupon hələ aktiv deyil', 'a code before its start date');
+  check((await raw('POST', '/api/wallet/promo', U2, { code: 'OLD' }, AZ)).json.error === 'Bu kuponun vaxtı bitib', 'a code after its end date');
+  check((await raw('POST', '/api/wallet/promo', U2, { code: 'NOPE' }, AZ)).status === 404, 'an unknown code');
+  await call('POST', '/api/admin/promos', A, { code: 'LATER', qut: 50, disabled: true });
+  const list = await call('GET', '/api/admin/promos', A);
+  check(list.find((p: any) => p.code === 'INSTA100').uses === 1 && list.find((p: any) => p.code === 'LATER').disabled, 'the admin sees uses and can turn a code off');
+  const led2 = await call('GET', '/api/wallet/ledger', T);
+  check(led2.rows.some((r: any) => r.kind === 'promo' && r.delta === 100 && r.note === 'INSTA100'), 'the promo is on the Qut history');
+  for (let i = 0; i < 9; i++) await raw('POST', '/api/wallet/promo', U2, { code: `GUESS${i}` }, AZ);
+  check((await raw('POST', '/api/wallet/promo', U2, { code: 'GUESSX' }, AZ)).status === 429, 'ten wrong codes an hour at most');
   console.log('WALLET_API_OK');
 } finally {
   srv.kill('SIGTERM');

@@ -792,6 +792,71 @@ func _free_row(pic: String, title: String, sub: String, frac: float, button: Str
 	return card
 
 
+## The coupon field: type a code from a post, get its Qut (the server checks it, once per account)
+func _promo_card() -> Control:
+	var card := _card(Color.WHITE, 18.0)
+	card.name = "PromoRow"
+	card.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	var row := _h(14)
+	row.add_child(_img("lp_i_key", Vector2(96, 96)))
+	var v := _v(6)
+	v.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	v.alignment = BoxContainer.ALIGNMENT_CENTER
+	v.add_child(_t(I18n.upper(I18n.t("Kupon kodu")), 21.0, CREAM))
+	v.add_child(_t(I18n.t("Sosial şəbəkələrdə paylaşılan kodu yaz, Qut qazan"), 14.0, SOFT, true))
+	var h := _h(10)
+	var e := LineEdit.new()
+	e.name = "PromoEdit"
+	e.placeholder_text = I18n.t("Kodu yaz…")
+	e.max_length = 32
+	e.custom_minimum_size = Vector2(0, 46.0 * _u)
+	e.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	e.virtual_keyboard_enabled = true
+	e.set("virtual_keyboard_show_on_focus", true)
+	e.add_theme_font_size_override("font_size", int(17 * _u))
+	e.add_theme_color_override("font_color", CREAM)
+	e.add_theme_color_override("font_placeholder_color", Color(SOFT, 0.6))
+	for st in ["normal", "focus", "read_only"]:
+		e.add_theme_stylebox_override(st, Yurt.field_box(14))
+	e.text_changed.connect(func(t: String):
+		var up := t.to_upper()
+		if up != t:
+			var col := e.caret_column
+			e.text = up
+			e.caret_column = col)
+	h.add_child(e)
+	var b := _gold(I18n.t("Təsdiqlə"), func(): _redeem_promo(e), 46.0)
+	b.name = "PromoGo"
+	b.custom_minimum_size.x = 130.0 * _u
+	h.add_child(b)
+	e.text_submitted.connect(func(_t): _redeem_promo(e))
+	v.add_child(h)
+	row.add_child(v)
+	card.add_child(row)
+	return card
+
+
+var _promo_busy := false
+
+
+func _redeem_promo(e: LineEdit) -> void:
+	var code := e.text.strip_edges().to_upper()
+	if code == "":
+		_say(I18n.t("Kupon kodunu yaz"))
+		return
+	if _promo_busy:
+		return
+	_promo_busy = true
+	var r: Dictionary = await Store.wallet_act("promo", {"code": code})
+	_promo_busy = false
+	if not r.ok:
+		_say(r.error)
+		return
+	if is_instance_valid(e):
+		e.text = ""
+	_say(I18n.t("Kupon qəbul olundu: +{q} Qut", {"q": int(r.result.get("qut", 0))}))
+
+
 func _tab_free() -> void:
 	var w: Dictionary = Store.wallet
 	var g := _grid(2 if _wide else 1, 14)
@@ -839,11 +904,17 @@ func _tab_free() -> void:
 	# online games
 	var on: Dictionary = w.get("online", {}) if w.get("online") is Dictionary else {}
 	var onn := int(on.get("n", 0))
-	var onmax := int(on.get("perDay", 5))
-	g.add_child(_free_row("lp_f_online", I18n.t("Onlayn oyna"), I18n.t("Qələbə +{w} Qut, məğlubiyyət +{l} Qut · Bu gün {a} / {b}", {"w": int(on.get("win", 10)), "l": int(on.get("loss", 5)), "a": onn, "b": onmax}), float(onn) / maxf(1.0, float(onmax)), I18n.t("Oyna"), true, func(): App.go("online"), "OnlineRow", I18n.t("{a} / {b} oyun", {"a": onn, "b": onmax})))
+	# perDay 0 = no daily cap (only 3 paid games a day against the same rival)
+	var onmax := int(on.get("perDay", 0))
+	var won := {"w": int(on.get("win", 25)), "l": int(on.get("loss", 5)), "a": onn, "b": onmax}
+	var onsub := I18n.t("Qələbə +{w} Qut, məğlubiyyət +{l} Qut · Bu gün {a} / {b}", won) if onmax > 0 else I18n.t("Qələbə +{w} Qut, məğlubiyyət +{l} Qut", won)
+	var oncount := I18n.t("{a} / {b} oyun", won) if onmax > 0 else I18n.t("Bu gün: {n} oyun", {"n": onn})
+	g.add_child(_free_row("lp_f_online", I18n.t("Onlayn oyna"), onsub, float(onn) / maxf(1.0, float(onmax)) if onmax > 0 else 0.0, I18n.t("Oyna"), true, func(): App.go("online"), "OnlineRow", oncount))
 	# the week's leaderboard
 	var lb: Dictionary = w.get("leaderboard", {}) if w.get("leaderboard") is Dictionary else {}
 	g.add_child(_free_row("lp_f_trophy", I18n.t("Həftəlik liderlik"), I18n.t("{p} xal · {g} oyun", {"p": int(lb.get("pts", 0)), "g": int(lb.get("games", 0))}) + " · " + _week_left_text(), 0.0, I18n.t("Bax"), true, func(): LeaderboardScreen.return_to_scene = "store"; App.go("leaderboard"), "LeaderboardRow"))
+	# a promo code (from Instagram and the like): its Qut, once per account
+	g.add_child(_promo_card())
 	# the level and the day's missions
 	var level := int(w.get("level", 1))
 	var pending := int(w.get("levelPending", 0))
