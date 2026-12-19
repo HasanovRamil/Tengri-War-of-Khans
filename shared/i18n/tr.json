@@ -1664,7 +1664,9 @@
     "Qut 1 ilə 100 000 arasında olmalıdır": "Qut 1 ile 100.000 arasında olmalıdır",
     "Say ən az 1 olmalıdır": "Sayı en az 1 olmalıdır",
     "Tarix səhvdir": "Tarih hatalı",
-    "Bitmə tarixi başlanğıcdan sonra olmalıdır": "Bitiş tarihi başlangıçtan sonra olmalıdır"
+    "Bitmə tarixi başlanğıcdan sonra olmalıdır": "Bitiş tarihi başlangıçtan sonra olmalıdır",
+    "Bu gün: {n} oyun": "Bugün: {n} oyun",
+    "Qələbə +{w} Qut, məğlubiyyət +{l} Qut": "Galibiyet +{w} Qut, yenilgi +{l} Qut"
   },
   "data": {
     "civs": {

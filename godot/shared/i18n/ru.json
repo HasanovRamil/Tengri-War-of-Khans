@@ -1664,7 +1664,9 @@
     "Qut 1 ilə 100 000 arasında olmalıdır": "Qut должно быть от 1 до 100 000",
     "Say ən az 1 olmalıdır": "Количество должно быть не меньше 1",
     "Tarix səhvdir": "Неверная дата",
-    "Bitmə tarixi başlanğıcdan sonra olmalıdır": "Дата окончания должна быть после начала"
+    "Bitmə tarixi başlanğıcdan sonra olmalıdır": "Дата окончания должна быть после начала",
+    "Bu gün: {n} oyun": "Сегодня: {n} игр",
+    "Qələbə +{w} Qut, məğlubiyyət +{l} Qut": "Победа +{w} Qut, поражение +{l} Qut"
   },
   "data": {
     "civs": {

@@ -903,8 +903,12 @@ func _tab_free() -> void:
 	# online games
 	var on: Dictionary = w.get("online", {}) if w.get("online") is Dictionary else {}
 	var onn := int(on.get("n", 0))
-	var onmax := int(on.get("perDay", 5))
-	g.add_child(_free_row("lp_f_online", I18n.t("Onlayn oyna"), I18n.t("Qələbə +{w} Qut, məğlubiyyət +{l} Qut · Bu gün {a} / {b}", {"w": int(on.get("win", 10)), "l": int(on.get("loss", 5)), "a": onn, "b": onmax}), float(onn) / maxf(1.0, float(onmax)), I18n.t("Oyna"), true, func(): App.go("online"), "OnlineRow", I18n.t("{a} / {b} oyun", {"a": onn, "b": onmax})))
+	# perDay 0 = no daily cap (only 3 paid games a day against the same rival)
+	var onmax := int(on.get("perDay", 0))
+	var won := {"w": int(on.get("win", 25)), "l": int(on.get("loss", 5)), "a": onn, "b": onmax}
+	var onsub := I18n.t("Qələbə +{w} Qut, məğlubiyyət +{l} Qut · Bu gün {a} / {b}", won) if onmax > 0 else I18n.t("Qələbə +{w} Qut, məğlubiyyət +{l} Qut", won)
+	var oncount := I18n.t("{a} / {b} oyun", won) if onmax > 0 else I18n.t("Bu gün: {n} oyun", {"n": onn})
+	g.add_child(_free_row("lp_f_online", I18n.t("Onlayn oyna"), onsub, float(onn) / maxf(1.0, float(onmax)) if onmax > 0 else 0.0, I18n.t("Oyna"), true, func(): App.go("online"), "OnlineRow", oncount))
 	# the week's leaderboard
 	var lb: Dictionary = w.get("leaderboard", {}) if w.get("leaderboard") is Dictionary else {}
 	g.add_child(_free_row("lp_f_trophy", I18n.t("Həftəlik liderlik"), I18n.t("{p} xal · {g} oyun", {"p": int(lb.get("pts", 0)), "g": int(lb.get("games", 0))}) + " · " + _week_left_text(), 0.0, I18n.t("Bax"), true, func(): LeaderboardScreen.return_to_scene = "store"; App.go("leaderboard"), "LeaderboardRow"))
