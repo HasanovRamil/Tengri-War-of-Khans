@@ -63,8 +63,12 @@ func _read() -> void:
 
 
 func _field(body: VBoxContainer, key: String, label: String, placeholder := "", secret := false) -> void:
-	body.add_child(UiKit.label(label, 19, UiKit.DIM))
+	body.add_child(UiKit.label(label, 19, Color("e0bd78"), true))
 	var e := UiKit.input(placeholder, f[key], secret)
+	e.add_theme_color_override("font_color", Color("f4e7d2"))
+	e.add_theme_color_override("font_placeholder_color", Color("a9957b"))
+	e.add_theme_stylebox_override("normal", UiKit.box(Color("170f0a"), 10, Color("8e6a36", 0.8)))
+	e.add_theme_stylebox_override("focus", UiKit.box(Color("21160e"), 10, Color("e0b45e")))
 	e.text_submitted.connect(func(_t): _submit())
 	_inputs[key] = e
 	body.add_child(e)
@@ -74,14 +78,21 @@ func _build() -> void:
 	_inputs = {}
 	var titles := {"login": "Daxil ol", "signup": "Qeydiyyat", "signupCode": "E-poçtu təsdiqlə", "reset": "Şifrəni yenilə", "resetCode": "Şifrəni yenilə"}
 	var parts := UiKit.page(self, I18n.t(titles[mode]), _back)
+	# Account screens use the warm leather-and-brass identity from the supplied references.
+	for child in get_children():
+		if child is ColorRect:
+			child.color = Color("1b120d")
 	# one centred card: what the account is for, the fields and, right under them, the main button
 	var outer: VBoxContainer = parts[0]
 	var center := CenterContainer.new()
 	center.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	outer.add_child(center)
 	var card := PanelContainer.new()
-	var cs := UiKit.box(UiKit.PANEL, 18, UiKit.LINE)
-	cs.set_content_margin_all(22)
+	var cs := UiKit.box(Color("291b12"), 18, Color("c69a45"))
+	cs.set_border_width_all(2)
+	cs.shadow_color = Color(0, 0, 0, 0.55)
+	cs.shadow_size = 12
+	cs.set_content_margin_all(24)
 	card.add_theme_stylebox_override("panel", cs)
 	card.custom_minimum_size.x = minf(get_viewport_rect().size.x - 40.0, 560.0)
 	center.add_child(card)
@@ -90,7 +101,7 @@ func _build() -> void:
 	card.add_child(body)
 	var bottom := body
 	var leads := {"login": "Onlayn oynamaq, dostlarla oyun qurmaq və alışlarını hər cihazda saxlamaq üçün hesabına daxil ol.", "signup": "Hesab pulsuzdur. E-poçtuna 6 rəqəmli təsdiq kodu göndəririk.", "signupCode": "E-poçtuna göndərdiyimiz 6 rəqəmli kodu yaz.", "reset": "Hesabının e-poçtunu yaz, şifrəni yeniləmək üçün kod göndərək.", "resetCode": "E-poçtuna gələn kodu və yeni şifrəni yaz."}
-	var lead := UiKit.label(I18n.t(leads[mode]), 18, UiKit.DIM)
+	var lead := UiKit.label(I18n.t(leads[mode]), 18, Color("d2c0a4"))
 	body.add_child(lead)
 	if mode == "login" or mode == "signup":
 		body.add_child(UiKit.segmented([["login", I18n.t("Daxil ol")], ["signup", I18n.t("Qeydiyyat")]], mode, func(id): _go(id)))
