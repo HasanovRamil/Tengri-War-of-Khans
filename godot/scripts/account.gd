@@ -107,17 +107,12 @@ func _build() -> void:
 	_inputs = {}
 	var titles := {"login": "Hesaba giriş", "signup": "Qeydiyyat", "signupCode": "E-poçtu təsdiqlə", "reset": "Şifrəni yenilə", "resetCode": "Şifrəni yenilə"}
 	_wide = Yurt.is_wide(self)
-	var fr := Yurt.frame(self, I18n.t(titles[mode]), _back, {"title_logo": _wide and mode == "login"})
+	var on_logo := mode in ["login", "signup"]
+	var fr := Yurt.frame(self, "" if on_logo else I18n.t(titles[mode]), _back, {"title_logo": on_logo, "panel_title": I18n.t("Giriş" if mode == "login" else "Qeydiyyat")} if on_logo else {})
 	_k = clampf(fr.u * (1.0 if _wide else 1.22), 0.8, 1.7)
 	var outer: VBoxContainer = fr.body
 	outer.add_theme_constant_override("separation", int((10 if _wide else 14) * _k))
 	_form = outer
-	if mode == "login" or mode == "signup":
-		var tabs := Yurt.tabs([["login", I18n.t("Giriş")], ["signup", I18n.t("Qeydiyyat")]], mode, func(id): _go(id), 50.0 * _k)
-		var tw := CenterContainer.new()
-		tabs.custom_minimum_size.x = minf(fr.rect.size.x * 0.72, 520.0 * _k) if _wide else fr.rect.size.x - 100.0 * _k
-		tw.add_child(tabs)
-		outer.add_child(tw)
 	var leads := {"signupCode": "E-poçtuna göndərdiyimiz 6 rəqəmli kodu yaz.", "reset": "Hesabının e-poçtunu yaz, şifrəni yeniləmək üçün kod göndərək.", "resetCode": "E-poçtuna gələn kodu və yeni şifrəni yaz."}
 	if leads.has(mode):
 		outer.add_child(UiKit.label(I18n.t(leads[mode]), roundi(18 * _k), Yurt.SOFT))

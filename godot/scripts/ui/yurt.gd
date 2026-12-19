@@ -111,6 +111,24 @@ static func frame(root: Control, title_text: String, back: Callable, opts := {})
 		pad = Vector2.ZERO
 	else:
 		panel(root, pr, corner)
+	if opts.has("panel_title"):
+		# the title on a plank over the panel's top edge (the login mock-up's "GİRİŞ")
+		var size_px := (24.0 if wide else 30.0) * u
+		var t := outlined(I18n.upper(str(opts.panel_title)), size_px, CREAM, pr.size.x * 0.7)
+		var tw: float = t.get_theme_font("font").get_string_size(t.text, HORIZONTAL_ALIGNMENT_LEFT, -1, t.get_theme_font_size("font_size")).x
+		var ph := size_px * 2.1
+		var pw := minf(tw + ph * 2.2, pr.size.x * 0.8)
+		var plank := Control.new()
+		plank.name = "PanelTitle"
+		plank.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		plank.position = Vector2(pr.get_center().x - pw / 2.0, pr.position.y - ph * 0.42)
+		plank.size = Vector2(pw, ph)
+		plank.draw.connect(func(): draw_plate(plank, "lp_plank", Rect2(Vector2.ZERO, plank.size)))
+		root.add_child(plank)
+		t.size.x = pw
+		t.position = plank.position + Vector2(0, ph / 2.0 - t.size.y / 2.0)
+		root.add_child(t)
+		pad.y += ph * 0.4
 	var inside := Rect2(pr.position + pad, pr.size - pad * 2.0)
 	var v := VBoxContainer.new()
 	v.name = "PanelInside"
@@ -171,12 +189,13 @@ static func header(root: Control, vs: Vector2, wide: bool, u: float, title_text:
 	var cy := top + bs.y / 2.0
 	var bottom := top + bs.y
 	if opts.get("title_logo", false):
-		# our logo above the title (the PC login screen)
-		var lh := 120.0 * u
-		var logo := picture(root, "logo", Rect2(Vector2(vs.x / 2.0 - lh * 0.65, 2.0 * u), Vector2(lh * 1.3, lh)))
+		# our logo at the top instead of the title (the login screens); the panel carries the title
+		var lh := (150.0 if wide else 250.0) * u
+		var ly := (4.0 if wide else top + bs.y * 0.6)
+		var logo := picture(root, "logo", Rect2(Vector2(vs.x / 2.0 - lh * 0.65, ly), Vector2(lh * 1.3, lh)))
 		logo.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 		logo.name = "Logo"
-		return 2.0 * u + lh + 6.0 * u
+		return ly + lh + (6.0 if wide else 26.0) * u
 	if title_text != "":
 		var size_px := (26.0 if wide else 30.0) * u
 		var t := outlined(I18n.upper(title_text), size_px, CREAM, 10000.0)
