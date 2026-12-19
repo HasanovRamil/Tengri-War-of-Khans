@@ -48,6 +48,9 @@ func _ready() -> void:
 		if absf(size.x - _built_for.x) > 1.0 or absf(size.y - _built_for.y) > 1.0:
 			_build())
 	Layout.fullscreen_changed.connect(_on_fullscreen_changed)
+	# the Qut on the pill: ask the server, draw again when it answers
+	Store.wallet_changed.connect(_on_fullscreen_changed)
+	Store.load_wallet()
 
 
 func _on_fullscreen_changed() -> void:
@@ -298,20 +301,23 @@ func _top_row() -> void:
 			bar.draw_style_box(UiKit.box(Color("e9b949"), int(fr.size.y / 2.0)), fr))
 	card.add_child(bar)
 
-	# the coin pill in the middle: the rulers the player has of all there are; "+" (and the pill) → store
+	# the coin pill in the middle: the account's Qut once the server sent it, else the rulers the player has
+	# of the whole roster; "+" (and the pill) → store
 	var owned := 0
-	var total := 0
-	for civ in Data.civ_ids:
-		for lvl in 3:
-			total += 1
-			if Store.owns(civ, lvl + 1):
-				owned += 1
+	var total := Data.roster.size()
+	for id in Data.roster:
+		if Store.owns_ruler(id):
+			owned += 1
 	var pill := _picture_button("hm_pill", Rect2(_sx + 388 * _u, top + 18 * _u, 204 * _u, 53 * _u), func():
 		StoreScreen.return_to_scene = "home"
 		App.go("store"))
 	pill.name = "RulerPill"
 	pill.tooltip_text = I18n.t("Hökmdar kolleksiyası")
-	var pl := _plain("%d/%d" % [owned, total], 19.0 * _u, Color.WHITE, 104.0 * _u)
+	var pill_text := "%d/%d" % [owned, total]
+	if Net.logged_in() and not Store.wallet.is_empty():
+		pill_text = StoreScreen._num(Store.qut()) + " Qut"
+		pill.tooltip_text = I18n.t("Qut al")
+	var pl := _plain(pill_text, 19.0 * _u, Color.WHITE, 104.0 * _u)
 	pl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	pl.position = Vector2(48 * _u, 26.5 * _u - pl.size.y / 2.0)
 	pill.add_child(pl)

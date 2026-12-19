@@ -19,8 +19,12 @@ const TRAITS := {
 
 
 ## The soldiers a ruler (level 0…2) leads: the 9 common ones and army[0…level]
-static func units_of(civ: String, level: int) -> Array:
+static func units_of(civ: String, level: int, royal := "") -> Array:
 	var out := COMMON.duplicate()
+	# the 10+1 army: the common soldiers and the ruler's own 11th
+	if royal != "":
+		out.append(royal)
+		return out
 	var army: Array = Rules.army_of(civ)
 	for i in mini(level + 1, army.size()):
 		out.append(army[i])
@@ -28,8 +32,8 @@ static func units_of(civ: String, level: int) -> Array:
 
 
 ## "10 fərqli əsgər" for ruler level 0
-static func count_text(civ: String, level: int) -> String:
-	return I18n.t("{n} fərqli əsgər", {"n": units_of(civ, level).size()})
+static func count_text(civ: String, level: int, royal := "") -> String:
+	return I18n.t("{n} fərqli əsgər", {"n": units_of(civ, level, royal).size()})
 
 
 ## The trait sentence of a soldier ("" = none)
@@ -40,18 +44,18 @@ static func trait_text(type: String) -> String:
 
 ## The army as a block of cards. `columns`: 1 on a phone, 2–3 in a wide window; `compact` = the short form
 ## `real_s` / `pid`: in a game, the cards show that player's real numbers and each soldier's price
-static func build(civ: String, level: int, columns := 2, compact := false, real_s := {}, pid := "") -> VBoxContainer:
+static func build(civ: String, level: int, columns := 2, compact := false, real_s := {}, pid := "", royal := "") -> VBoxContainer:
 	var v := VBoxContainer.new()
 	v.add_theme_constant_override("separation", 8)
-	var army: Array = Rules.army_of(civ)
+	var army: Array = [royal] if royal != "" else Rules.army_of(civ)
 	var head := HBoxContainer.new()
 	head.add_theme_constant_override("separation", 10)
 	v.add_child(head)
-	var t := UiKit.title("⚔  " + count_text(civ, level), 22, UiKit.GOLD)
+	var t := UiKit.title("⚔  " + count_text(civ, level, royal), 22, UiKit.GOLD)
 	t.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	head.add_child(t)
-	# the three rulers side by side: 10 · 11 · 12, the chosen one lit
-	for i in 3:
+	# the three rulers side by side: 10 · 11 · 12, the chosen one lit (a roster ruler: one army, 10+1)
+	for i in (0 if royal != "" else 3):
 		var pill := PanelContainer.new()
 		var ps := UiKit.box(UiKit.GOLD if i == level else UiKit.PANEL2, 12)
 		ps.content_margin_left = 10
@@ -75,7 +79,9 @@ static func build(civ: String, level: int, columns := 2, compact := false, real_
 	grid.add_theme_constant_override("h_separation", 8)
 	grid.add_theme_constant_override("v_separation", 8)
 	v.add_child(grid)
-	var list := units_of(civ, level)
+	var list := units_of(civ, level, royal)
+	if royal != "":
+		level = 0
 	# the ruler's own soldiers first
 	var ordered := []
 	for i in range(army.size() - 1, -1, -1):
@@ -87,7 +93,7 @@ static func build(civ: String, level: int, columns := 2, compact := false, real_
 	for ut in ordered:
 		var own := army.has(ut)
 		var newest := own and army.find(ut) == level
-		grid.add_child(_card(civ, ut, real_s if pid != "" else card_s, own, newest, army.find(ut), pid))
+		grid.add_child(_card(civ, ut, real_s if pid != "" else card_s, own, newest, 1 if royal != "" and own else army.find(ut), pid))
 	if compact:
 		var rest := UiKit.label(I18n.t("+ 9 adi əsgər: piyada, nizəçi, oxçu, atlı, atlı oxçu, mancanaq və 3 gəmi"), 14, UiKit.DIM)
 		v.add_child(rest)

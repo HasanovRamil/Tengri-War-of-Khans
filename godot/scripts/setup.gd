@@ -11,7 +11,7 @@ static var join_code := ""
 static var room := {} ## the waiting room (Lobby's game summary) for the seat / room modes
 ## what the page held when the player went to the store from it; put back on return (same mode / code)
 static var _resume := {}
-const RESUME_KEYS := ["step", "size_id", "map_type", "win_mode", "score_limit", "difficulty", "rivals", "sel", "picked", "ruler_pick", "humans", "team_size", "dip_mode", "turn_seconds", "visibility"]
+const RESUME_KEYS := ["step", "size_id", "map_type", "win_mode", "score_limit", "difficulty", "rivals", "sel", "picked", "ruler_pick", "roster_pick", "humans", "team_size", "dip_mode", "turn_seconds", "visibility"]
 
 const SHOWN_UNITS := ["warrior", "spearman", "archer", "rider", "horseArcher", "catapult", "boat", "ship", "bigShip"]
 const BRANCH_LIST := ["economy", "riding", "forest", "mining", "navy", "state"]
@@ -26,6 +26,7 @@ var rivals := 3
 var sel := "mamluk"
 var picked: Array = ["europeanHuns"]
 var ruler_pick := {} ## civ -> 0..2
+var roster_pick := {} ## civ -> roster ruler id (the 10+1 army)
 var humans := 2 ## online: people in the game
 var team_size := 0 ## online: people per alliance, 0 = everyone for themselves
 var dip_mode := "simple" ## diplomacy: "simple" / "alliance" (Elçilik, Andlaşma open) / "noAlliance" (war only)
@@ -120,13 +121,15 @@ func _load_room() -> void:
 			sel = String(x.civId)
 			if x.get("ruler") != null:
 				ruler_pick[sel] = int(x.ruler)
+			if x.get("rulerId") is String:
+				roster_pick[sel] = String(x.rulerId)
 	step = 1 if mode == "seat" else 0
 
 
 ## The states this player can sit with: any of its three rulers owned (the free ones, purchases,
 ## gifts; premium owns all). The pick screen lists only these; the rest are in the store.
 static func owned_civs() -> Array:
-	return Data.civ_ids.filter(func(c): return Store.best_ruler(String(c)) >= 0)
+	return Data.civ_ids.filter(func(c): return not Store.owned_rulers(String(c)).is_empty())
 
 
 func _restore_resume() -> void:
@@ -163,7 +166,46 @@ static func default_ruler(id: String) -> int:
 
 
 func _ruler(id: String) -> int:
+	var rid := _rid(id)
+	if rid != "":
+		var leg = Data.roster[rid].get("legacy")
+		if leg is String:
+			return int(String(leg).split(":")[1]) - 1
 	return ruler_pick.get(id, default_ruler(id))
+
+
+## The roster ruler this state's player leads with: the one picked if still owned, else the owned one that
+## matches the old level, else the first owned one; "" = none owned
+func _rid(id: String) -> String:
+	var mine := Store.owned_rulers(id)
+	if mine.is_empty():
+		return ""
+	var want = roster_pick.get(id)
+	if want is String and mine.has(want):
+		return want
+	var lvl := int(ruler_pick.get(id, default_ruler(id))) + 1
+	for x in mine:
+		if Data.roster[x].get("legacy") == "%s:%d" % [id, lvl]:
+			return x
+	return String(mine[0])
+
+
+## The name of the ruler leading this state for this player
+func _king_name(id: String) -> String:
+	var rid := _rid(id)
+	if rid != "":
+		return I18n.ruler_name({"civId": id, "rulerId": rid, "ruler": _ruler(id)})
+	var names: Array = Data.rulers[id].get(I18n.lang, Data.rulers[id].az)
+	return String(names[_ruler(id)])
+
+
+## A random roster ruler of this state for the computer (any of them: they are equal in strength)
+static func ai_ruler(id: String) -> String:
+	var list := []
+	for x in Data.roster:
+		if Data.roster[x].civId == id and Data.roster[x].has("unitType"):
+			list.append(x)
+	return String(list[randi() % list.size()]) if not list.is_empty() else ""
 
 
 func _on_store_changed() -> void:
@@ -399,7 +441,7 @@ func _states() -> void:
 	var top := HBoxContainer.new()
 	top.add_theme_constant_override("separation", 10)
 	bv.add_child(top)
-	var _ptex1 := _portrait_tex(sel, _ruler(sel))
+	var _ptex1 := _roster_portrait(_rid(sel)) if _rid(sel) != "" else _portrait_tex(sel, _ruler(sel))
 	if _ptex1 != null:
 		var pr := TextureRect.new()
 		pr.texture = _ptex1
@@ -419,29 +461,31 @@ func _states() -> void:
 	info_btn.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	top.add_child(info_btn)
 	bv.add_child(UiKit.label(I18n.t("Hökmdarını seç"), 18, UiKit.DIM))
-	var row := HBoxContainer.new()
-	row.add_theme_constant_override("separation", 6)
-	var names: Array = Data.rulers[sel].get(I18n.lang, Data.rulers[sel].az)
-	for i in 3:
-		var title := I18n.ruler_title(sel, i)
-		var mine: bool = Store.owns(sel, i + 1)
-		var lbl: String = names[i] + ("\n" + title if title != "" else "")
-		if not mine:
-			lbl = "🔒 " + names[i] + "\n" + Store.price_text(Store.parse(Store.product_id("king", sel, str(i + 1))))
-		var b := UiKit.button(lbl, func(): ruler_pick[sel] = i; _build(), "tab_on" if i == _ruler(sel) else "second")
-		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	# the rulers of this state the player holds (each with its own 11th soldier); the rest are in the store
+	var row := HFlowContainer.new()
+	row.add_theme_constant_override("h_separation", 6)
+	row.add_theme_constant_override("v_separation", 6)
+	var picked_rid := _rid(sel)
+	for rid in Store.owned_rulers(sel):
+		var rr: Dictionary = Data.roster[rid]
+		var lbl := I18n.ruler_name({"civId": sel, "rulerId": rid, "ruler": int(String(rr.legacy).split(":")[1]) - 1 if rr.get("legacy") is String else null})
+		var b := UiKit.button(lbl, func(): roster_pick[sel] = rid; _build(), "tab_on" if rid == picked_rid else "second")
 		b.clip_text = true
-		# three names side by side on a phone: "🔒 Sultan Baybars" must fit
+		b.custom_minimum_size = Vector2(150, 48)
 		b.add_theme_font_size_override("font_size", 18)
 		row.add_child(b)
+	var more_b := UiKit.button("🔒 " + I18n.t("Başqa hökmdarlar mağazada"), _open_store, "second")
+	more_b.add_theme_font_size_override("font_size", 16)
+	row.add_child(more_b)
 	bv.add_child(row)
-	# the chosen ruler's army: how many soldiers and which are his own
+	# the chosen ruler's army: the common soldiers and his own 11th
 	var lvl := _ruler(sel)
-	var own: Array = Rules.army_of(sel).slice(0, lvl + 1)
+	var royal := String(Data.roster[picked_rid].get("unitType", "")) if picked_rid != "" else ""
+	var own: Array = [royal] if royal != "" else Rules.army_of(sel).slice(0, lvl + 1)
 	var own_names := PackedStringArray()
 	for ut in own:
 		own_names.append(I18n.unit_name(String(ut), sel))
-	var al := UiKit.label("⚔ " + ArmyView.count_text(sel, lvl) + (" · " + ", ".join(own_names) if own_names.size() else ""), 15, UiKit.GOLD, true)
+	var al := UiKit.label("⚔ " + ArmyView.count_text(sel, lvl, royal) + (" · " + ", ".join(own_names) if own_names.size() else ""), 15, UiKit.GOLD, true)
 	al.name = "ArmyLine"
 	al.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	al.size_flags_vertical = Control.SIZE_SHRINK_CENTER
@@ -476,12 +520,12 @@ func _states() -> void:
 	# every human player must sit with a ruler they own
 	var locked := ""
 	for cid in (picked if mode == "hotseat" else [sel]):
-		if not Store.owns(cid, _ruler(cid) + 1):
+		if _rid(cid) == "":
 			locked = cid
 	if locked != "":
 		ok = false
 		_bottom.add_child(UiKit.label("🔒 " + I18n.t("{c}: bu hökmdar alınmayıb — mağazadan al və ya başqasını seç", {"c": I18n.civ_short(locked)}), 18, UiKit.GOLD))
-	var text := I18n.t("{n} oyunçu ilə başla", {"n": picked.size()}) if mode == "hotseat" else I18n.t("{king} ilə başla", {"king": names[_ruler(sel)]})
+	var text := I18n.t("{n} oyunçu ilə başla", {"n": picked.size()}) if mode == "hotseat" else I18n.t("{king} ilə başla", {"king": _king_name(sel)})
 	if mode == "create":
 		text = I18n.t("Oyun yarat")
 	elif mode == "seat":
@@ -674,7 +718,7 @@ func _show_civ_details(id: String) -> void:
 
 	# 4. The chosen ruler's army (Ordu 10 / 11 / 12): the 9 common soldiers + his own, with numbers and traits
 	var tree := Data.tree_for(id)
-	bv.add_child(ArmyView.build(id, _ruler(id), 2 if wide else 1))
+	bv.add_child(ArmyView.build(id, _ruler(id), 2 if wide else 1, false, {}, "", String(Data.roster[_rid(id)].get("unitType", "")) if _rid(id) != "" else ""))
 
 	# 5. Full Research tree grouped by all 6 branches
 	bv.add_child(UiKit.title(I18n.t("Araşdırma ağacı"), 22, UiKit.GOLD))
@@ -819,13 +863,13 @@ func _start_online() -> void:
 	var r: Dictionary
 	if mode == "create":
 		r = await Net.call_api("POST", "/api/games", {
-			"civId": sel, "ruler": _ruler(sel), "sizeId": size_id, "aiCount": rivals, "maxHumans": humans,
+			"civId": sel, "ruler": _ruler(sel), "rulerId": _rid(sel), "sizeId": size_id, "aiCount": rivals, "maxHumans": humans,
 			"turnSeconds": turn_seconds, "mapType": map_type, "winMode": win_mode, "scoreLimit": score_limit,
 			"difficulty": difficulty, "teamSize": team_size if _team_ok(team_size) else null,
 			"visibility": visibility, "diplomacyMode": _dip_value(),
 		})
 	else:
-		r = await Net.call_api("POST", "/api/games/join", {"code": join_code, "civId": sel, "ruler": _ruler(sel)})
+		r = await Net.call_api("POST", "/api/games/join", {"code": join_code, "civId": sel, "ruler": _ruler(sel), "rulerId": _rid(sel)})
 	busy = false
 	if not r.ok:
 		error = r.error
@@ -860,7 +904,7 @@ func _save_seat() -> void:
 	busy = true
 	error = ""
 	_build()
-	var r: Dictionary = await Net.call_api("POST", "/api/games/%s/seat" % Lobby.game_id, {"civId": sel, "ruler": _ruler(sel)})
+	var r: Dictionary = await Net.call_api("POST", "/api/games/%s/seat" % Lobby.game_id, {"civId": sel, "ruler": _ruler(sel), "rulerId": _rid(sel)})
 	busy = false
 	if not is_inside_tree():
 		return
@@ -882,11 +926,12 @@ func _start() -> void:
 	Store.count_offline_game()
 	var players := []
 	for i in people.size():
-		players.append({"civId": people[i], "isAI": false, "ruler": _ruler(people[i]), "name": "Oyunçu %d" % (i + 1) if people.size() > 1 else "Sən"})
+		players.append({"civId": people[i], "isAI": false, "ruler": _ruler(people[i]), "rulerId": _rid(people[i]), "name": "Oyunçu %d" % (i + 1) if people.size() > 1 else "Sən"})
 	var others: Array = Data.civ_ids.filter(func(c): return not people.has(c))
 	others.shuffle()
 	for i in rivals:
-		players.append({"civId": others[i], "isAI": true, "ruler": randi() % 3})  # the computer leads with any of the 3 rulers
+		# the computer leads with any ruler of its state (all equal in strength: the 10+1 army)
+		players.append({"civId": others[i], "isAI": true, "ruler": randi() % 3, "rulerId": ai_ruler(String(others[i]))})
 	App.new_game({
 		"seed": randi() % 1000000000,
 		"size": int(_size().size),
@@ -897,6 +942,14 @@ func _start() -> void:
 		"diplomacyMode": dip_mode,
 		"players": players,
 	}, mode)
+
+## A roster ruler's portrait (art/kings), null when the catalogue has none yet
+func _roster_portrait(rid: String) -> Texture2D:
+	var p = Data.roster.get(rid, {}).get("portrait")
+	if p is String and ResourceLoader.exists("res://art/kings/%s.webp" % p):
+		return load("res://art/kings/%s.webp" % p)
+	return null
+
 
 func _portrait_tex(cid: String, ridx: int) -> Texture2D:
 	for path in [

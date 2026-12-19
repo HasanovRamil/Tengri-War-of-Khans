@@ -21,15 +21,32 @@ func _ready() -> void:
 
 func _wallet(qut: int) -> Dictionary:
 	var q: Dictionary = Store.data.qut
+	var days: Array = q.streak.days
+	var upcoming := []
+	for i in 7:
+		upcoming.append((days[4 + i] as Dictionary).merged({"day": 5 + i}))
+	# the week's chest: a few rulers of each rarity from the roster
+	var pool := []
+	var want := {"standard": 20, "rare": 7, "epic": 3}
+	for id in Data.roster:
+		var r: Dictionary = Data.roster[id]
+		if r.has("unitType") and Data.civs.has(String(r.civId)) and int(want[r.rarity]) > 0:
+			want[r.rarity] = int(want[r.rarity]) - 1
+			pool.append(id)
 	return {
 		"qut": qut, "level": 7, "xpIn": 420, "xpNeed": 700, "levelReward": 50, "levelPending": 1,
-		"daily": {"next": 5, "claimedToday": false, "rewards": q.daily, "chest": "small"},
-		"video": {"n": 3, "perDay": 10, "qut": 12},
+		"streak": {"count": 4, "claimedToday": false, "missed": 0, "restorable": false, "restoreCost": 0, "next": 5, "upcoming": upcoming},
+		"starter": {"available": true, "chest": "standard"},
+		"video": {"n": 3, "perDay": 10, "qut": 10},
+		"online": {"n": 2, "perDay": 5, "win": 10, "loss": 5},
+		"leaderboard": {"week": 1, "pts": 7, "games": 3},
 		"missions": [{"id": "play1", "text": "1 oyun bitir", "target": 1, "qut": 25, "progress": 1, "claimed": false},
 			{"id": "kills10", "text": "10 düşmən əsgəri məhv et", "target": 10, "qut": 25, "progress": 4, "claimed": false}],
-		"rotation": {"ends": (Time.get_unix_time_from_system() + 5.5 * 86400.0) * 1000.0, "price": q.rotation.price, "level": 3, "civs": ["ottoman", "europeanHuns", "seljuk"]},
-		"chests": {"blocker": "", "minAge": 18, "list": q.chests},
-		"owned": ["seljuk:3"],
+		"weekly": {"cost": 750, "pool": pool, "opened": [pool[0], pool[pool.size() - 1]]},
+		"rotation": {"ends": (Time.get_unix_time_from_system() + 5.5 * 86400.0) * 1000.0, "discount": 0, "rulers": [
+			{"id": "ottoman.fatih-sultan-mehmed", "price": 14000}, {"id": "europeanHuns.attila", "price": 14000}, {"id": "seljuk.alp-arslan", "price": 14000}]},
+		"chests": {"blocker": "", "minAge": 18, "list": q.chests, "duplicateQut": Store.data.shop.duplicateQut},
+		"owned": ["seljuk:3", "seljuk.alp-arslan"],
 	}
 
 
@@ -37,7 +54,8 @@ func _run() -> void:
 	Net.token = "test"
 	Net.user_name = "Ramil"
 	Store.premium = false
-	Store.owned = ["seljuk:3"]
+	Store.owned = ["seljuk:3", "seljuk.alp-arslan"]
+	Store.free_level1 = false
 	for sz in SIZES:
 		get_window().size = sz[1]
 		await _frames(4)
@@ -53,26 +71,34 @@ func _run() -> void:
 			st._rotation = Store.wallet.rotation
 			st._build()
 			await _frames(6)
-			_check(st.find_child("Tab_" + t, true, false) != null, "%s %s: the tab's page is there" % [sz[0], t])
+			_check(st.find_child("Page_" + t, true, false) != null, "%s %s: the tab's page is there" % [sz[0], t])
 			for id in ["Back", "QutPill", "DailyBadge", "Tab_chests", "Tab_qut", "Tab_kings", "Tab_free", "Home", "AllRulers"]:
 				_on_screen(st, id, "%s %s" % [sz[0], t])
 			match t:
 				"chests":
-					for id in ["Open_small", "Open_khan", "Open_legend", "OpenChosen", "Odds0", "Odds2"]:
+					for id in ["Open_standard", "Open_rare", "Open_epic", "OpenChosen", "Odds0", "Odds2", "StarterRow", "OpenWeekly"]:
 						_present(st, id, "%s chests" % sz[0])
 				"qut":
 					for p in Store.data.qut.packs:
 						_present(st, "Buy_" + String(p.id), "%s qut" % sz[0])
 				"kings":
-					for c in ["ottoman", "europeanHuns", "seljuk"]:
-						_present(st, "BuyKing_" + c, "%s kings" % sz[0])
-					_present(st, "ToRulers", "%s kings" % sz[0])
+					for c in ["ottoman.fatih-sultan-mehmed", "europeanHuns.attila", "seljuk.alp-arslan"]:
+						_present(st, "BuyKing_" + c.replace(".", "_"), "%s kings" % sz[0])
+					for id in ["ToRulers", "Mode_rulers", "Mode_collections", "Filter_epic", "NextPage"]:
+						_present(st, id, "%s kings" % sz[0])
 				"free":
-					for d in range(1, 8):
+					for d in range(5, 12):
 						_present(st, "Day%d" % d, "%s free" % sz[0])
-					_present(st, "LevelRow", "%s free" % sz[0])
-					_present(st, "Mission_play1", "%s free" % sz[0])
+					for id in ["LevelRow", "Mission_play1", "VideoRow", "OnlineRow", "LeaderboardRow", "LedgerRow", "StarterFree"]:
+						_present(st, id, "%s free" % sz[0])
 			await _shot("%s_%s" % [sz[0], t])
+			# the lower part of the page, a screen at a time
+			var sc := st.find_child("PageScroll", true, false) as ScrollContainer
+			if sz[0] == "ref" and sc != null:
+				for k in [1, 2, 3]:
+					sc.scroll_vertical = int(sc.size.y * 0.9 * k)
+					await _frames(3)
+					await _shot("%s_%s_%d" % [sz[0], t, k])
 
 	# the chest asks before it spends Qut
 	get_window().size = Vector2i(756, 1344)
@@ -82,7 +108,9 @@ func _run() -> void:
 	App.go("store")
 	await _frames(12)
 	var s = get_tree().current_scene
-	(s.find_child("Open_khan", true, false) as BaseButton).pressed.emit()
+	s._close_modal()
+	await _frames(2)
+	(s.find_child("Open_rare", true, false) as BaseButton).pressed.emit()
 	await _frames(4)
 	_check(s.find_child("Modal", true, false) != null and s.find_child("Confirm", true, false) != null, "the chest asks before it spends Qut")
 	await _shot("ref_chest_confirm")
@@ -90,7 +118,7 @@ func _run() -> void:
 	await _frames(4)
 	_check(s._modal == null, "Ləğv et closes the question")
 	# what came out
-	s._show_drops("Sandıq açıldı!", [{"civId": "ottoman", "level": 1}, {"civId": "mongols", "level": 2}, {"civId": "persia", "level": 3}], 0)
+	s._show_drops("Sandıq açıldı!", [{"rulerId": "ottoman.osman-qazi", "civId": "ottoman", "rarity": "standard"}, {"rulerId": "goldenHorde.batu-xan", "civId": "goldenHorde", "rarity": "epic", "duplicate": true, "qut": 1500}])
 	await _frames(4)
 	await _shot("ref_chest_result")
 	s._close_modal()
@@ -99,7 +127,7 @@ func _run() -> void:
 	Store.wallet = _wallet(100)
 	s._build()
 	await _frames(4)
-	(s.find_child("Open_legend", true, false) as BaseButton).pressed.emit()
+	(s.find_child("Open_epic", true, false) as BaseButton).pressed.emit()
 	await _frames(6)
 	_check(StoreScreen.tab == "qut", "not enough Qut: the Qut tab opens")
 	# a chest closed by the server (country / age)
@@ -112,6 +140,46 @@ func _run() -> void:
 	var note := s.find_child("ChestNote", true, false) as Label
 	_check(note != null and note.text.contains("bağlıdır"), "a closed chest says why")
 	await _shot("ref_chest_closed")
+	# a ruler of the roster: its sheet, then the Epic filter and the next page
+	StoreScreen.tab = "kings"
+	StoreScreen.kings_mode = "rulers"
+	Store.wallet = _wallet(5000)
+	s._build()
+	await _frames(4)
+	s._ruler_sheet("ottoman.osman-qazi")
+	await _frames(4)
+	_check(s.find_child("BuyRuler", true, false) != null, "a ruler on sale can be bought from its sheet")
+	await _shot("ref_ruler_sheet")
+	s._close_modal()
+	await _frames(2)
+	(s.find_child("Filter_epic", true, false) as BaseButton).pressed.emit()
+	await _frames(4)
+	_check(StoreScreen.roster_filter == "epic", "the Epic filter")
+	await _shot("ref_kings_epic")
+	(s.find_child("NextPage", true, false) as BaseButton).pressed.emit()
+	await _frames(4)
+	_check(StoreScreen.roster_page == 1, "the next page")
+	StoreScreen.roster_filter = "all"
+	StoreScreen.roster_page = 0
+	# collections
+	StoreScreen.kings_mode = "collections"
+	s._collections = [{"civId": "ottoman", "total": 14, "owned": 1, "missing": [], "buyable": ["ottoman.osman-qazi"], "cost": 500}, {"civId": "seljuk", "total": 6, "owned": 6, "missing": [], "buyable": [], "cost": 0}]
+	s._build()
+	await _frames(4)
+	_check(s.find_child("Collection_ottoman", true, false) != null, "a collection row")
+	await _shot("ref_collections")
+	StoreScreen.kings_mode = "rulers"
+	# a broken chain: restore or start again
+	StoreScreen.tab = "free"
+	var wb := _wallet(5000)
+	wb.streak.missed = 1
+	wb.streak.restorable = true
+	wb.streak.restoreCost = 58
+	Store.wallet = wb
+	s._build()
+	await _frames(4)
+	_check(s.find_child("RestoreStreak", true, false) != null and s.find_child("RestartStreak", true, false) != null, "a broken chain offers restore and restart")
+	await _shot("ref_free_broken")
 	# the rulers list for real money
 	StoreScreen.tab = "kings"
 	s._build()

@@ -35,6 +35,8 @@ var owned: Array = [] ## "civId:level"
 ## Levels Google Play says this phone owns right now (a refunded purchase is not among them)
 var _play_owned: Array = []
 var premium := false
+## false for accounts made after the roster: no free 1st rulers, the starter chest instead (src/game/store.ts)
+var free_level1 := true
 var prices: Dictionary = {} ## product id -> price text from Google Play
 
 var _billing: Node = null
@@ -53,6 +55,7 @@ func _ready() -> void:
 	if cfg.load(CFG) == OK:
 		owned = cfg.get_value("store", "owned", [])
 		premium = cfg.get_value("store", "premium", false)
+		free_level1 = cfg.get_value("store", "freeLevel1", true)
 	_was_logged_in = Net.logged_in()
 	# The local cache also contains account gifts/purchases. Never expose those to a signed-out
 	# visitor; Android restores genuine Play purchases below through BillingClient.
@@ -87,6 +90,7 @@ func _clear_guest_entitlements() -> void:
 		return
 	owned.clear()
 	premium = false
+	free_level1 = true
 	_save()
 	changed.emit()
 
@@ -95,6 +99,7 @@ func _save() -> void:
 	var cfg := ConfigFile.new()
 	cfg.set_value("store", "owned", owned)
 	cfg.set_value("store", "premium", premium)
+	cfg.set_value("store", "freeLevel1", free_level1)
 	cfg.save(CFG)
 
 
@@ -102,7 +107,30 @@ func _save() -> void:
 
 
 func is_free(civ: String, level: int) -> bool:
-	return level == 1 and data.get("freeLevel1", []).has(civ)
+	return free_level1 and level == 1 and data.get("freeLevel1", []).has(civ)
+
+
+## Does this player hold the roster ruler (shared/roster.json id)? A ruler with an old id goes by that level.
+func owns_ruler(id: String) -> bool:
+	Data.ensure()
+	if premium or owned.has(id):
+		return true
+	var r = Data.roster.get(id)
+	if r == null or not (r.get("legacy") is String):
+		return false
+	var parts := String(r.legacy).split(":")
+	return owns(parts[0], int(parts[1]))
+
+
+## The roster rulers of a state this player holds and can play, in roster order
+func owned_rulers(civ: String) -> Array:
+	Data.ensure()
+	var out := []
+	for id in Data.roster:
+		var r: Dictionary = Data.roster[id]
+		if r.civId == civ and r.has("unitType") and owns_ruler(id):
+			out.append(id)
+	return out
 
 
 func owns(civ: String, level: int) -> bool:
@@ -277,6 +305,10 @@ func sync_account() -> void:
 	var was_premium := premium
 	var added := false
 	premium = bool(r.data.get("premium", false))
+	var free_now := bool(r.data.get("freeLevel1", true))
+	if free_now != free_level1:
+		free_level1 = free_now
+		added = true
 	# the server decides which sales are paused, so a pause can be lifted without a new app
 	var hold = r.data.get("saleHold")
 	if hold is Array and (not (_server_hold is Array) or hold != _server_hold):
@@ -548,12 +580,15 @@ func load_wallet() -> void:
 		_take_wallet(r.data)
 
 
-## A Qut action (daily, level, mission, chest, rotation, video): {ok, result, error}
+## A Qut action (daily, level, mission, chest, rotation, video): {ok, result, error}.
+## A path starting with "/" is the whole path (/api/shop/..., /api/collections/...).
+## Each action carries its own Idempotency-Key, so a retried request is never charged twice.
 func wallet_act(path: String, body := {}) -> Dictionary:
 	if not Net.logged_in():
 		login_required.emit()
 		return {"ok": false, "error": I18n.t("Qut üçün hesaba daxil ol")}
-	var r: Dictionary = await Net.call_api("POST", "/api/wallet/" + path, body)
+	var url := path if path.begins_with("/") else "/api/wallet/" + path
+	var r: Dictionary = await Net.call_api("POST", url, body, {"Idempotency-Key": "%d-%d" % [Time.get_unix_time_from_system() * 1000.0, randi()]})
 	if not r.ok:
 		var params: Dictionary = r.get("params", {}) if r.get("params") is Dictionary else {}
 		return {"ok": false, "error": I18n.t(str(r.get("error", "Xəta")), params)}

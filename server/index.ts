@@ -1516,7 +1516,7 @@ app.get('/api/me', auth, (req, res) => {
   const u = (req as AuthedRequest).user;
   // profile numbers: every online game this account sat in (also ones no longer in memory) and its verified offline games
   const { played, won, playing } = profileStats(gamesOf(u.id), u.id, u.ach);
-  res.json({ id: u.id, name: u.name, email: u.email, createdAt: u.createdAt, stats: { played, won, playing, friends: u.friends?.length ?? 0 }, owned: u.owned ?? [], premium: hasPremium(u), saleHold: SALE_HOLD, ...consentOf(u) });
+  res.json({ id: u.id, name: u.name, email: u.email, createdAt: u.createdAt, stats: { played, won, playing, friends: u.friends?.length ?? 0 }, owned: u.owned ?? [], premium: hasPremium(u), freeLevel1: u.freeLevel1 !== false, saleHold: SALE_HOLD, ...consentOf(u) });
 });
 
 // The player accepted the privacy rules again (a new version, or an account made before the rules existed)
