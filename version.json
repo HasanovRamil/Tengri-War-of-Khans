@@ -1,0 +1,10 @@
+{
+  "build": 2202,
+  "base": "86715fbbe6c272d0",
+  "pck": "tengri-2202.pck",
+  "sha256": "4623785a318e2577b836b20147987af0b8bc33b66fca1b4e5d10f2843c834ea1",
+  "installer": "Tengri-Setup.exe",
+  "mac": "https://github.com/HasanovRamil/Tengri-War-of-Khans/releases/download/mac-latest/Tengri-macOS.zip",
+  "commit": "468339a",
+  "date": "2026-12-19T12:04:20Z"
+}
