@@ -82,7 +82,7 @@ func _build() -> void:
 		StoreScreen.return_to_scene = "home"
 		App.go("store"), "main")
 	qut_btn.name = "HomeQutShop"
-	qut_btn.custom_minimum_size = Vector2(132, 58)
+	qut_btn.custom_minimum_size = Vector2(clampf(vs.x * 0.23, 112.0, 150.0), 58)
 	top.add_child(qut_btn)
 	v.add_child(top)
 
@@ -120,22 +120,36 @@ func _build() -> void:
 				break
 		var face: Texture2D = UiKit.art("phone") if saved.get("mode") == "hotseat" or human == null else _portrait(human)
 		first = UiKit.menu_button(face, I18n.t("Davam et"), App.continue_game, true, I18n.t("Tur {n}", {"n": st.round}))
+		first.name = "HomeContinue"
 		col.add_child(first)
-		col.add_child(UiKit.menu_button(UiKit.art("l_swords"), I18n.t("Kompüterə qarşı"), func(): _setup("ai")))
+		var ai_btn := UiKit.menu_button(UiKit.art("l_swords"), I18n.t("Kompüterə qarşı"), func(): _setup("ai"))
+		ai_btn.name = "HomeNewGame"
+		col.add_child(ai_btn)
 	else:
 		first = UiKit.menu_button(UiKit.art("m_swords"), I18n.t("Kompüterə qarşı"), func(): _setup("ai"), true)
+		first.name = "HomeNewGame"
 		col.add_child(first)
-	col.add_child(UiKit.menu_button(UiKit.art("m_people"), I18n.t("Onlayn"), func(): App.go("online" if Net.logged_in() else "account")))
-	col.add_child(UiKit.menu_button(UiKit.art("phone"), I18n.t(Layout.one_device()), func(): _setup("hotseat")))
+	var online_btn := UiKit.menu_button(UiKit.art("m_people"), I18n.t("Onlayn"), func(): App.go("online" if Net.logged_in() else "account"))
+	online_btn.name = "HomeOnline"
+	col.add_child(online_btn)
+	var local_btn := UiKit.menu_button(UiKit.art("phone"), I18n.t(Layout.one_device()), func(): _setup("hotseat"))
+	local_btn.name = "HomeOneDevice"
+	col.add_child(local_btn)
 	if short:
 		for c in col.get_children():
 			c.custom_minimum_size.y = 54
 	var tiles := HBoxContainer.new()
 	tiles.add_theme_constant_override("separation", 10 if short else 12)
 	col.add_child(tiles)
-	tiles.add_child(UiKit.tile_button(UiKit.art("m_compass"), I18n.t("Təlim"), func(): App.go("academy")))
-	tiles.add_child(UiKit.tile_button(UiKit.art("m_crown"), I18n.t("Mağaza"), func(): StoreScreen.return_to_scene = "home"; App.go("store")))
-	tiles.add_child(UiKit.tile_button(UiKit.art("m_profile"), I18n.t("Profil"), func(): Profile.return_to_scene = "home"; App.go("profile" if Net.logged_in() else "account")))
+	var academy_btn := UiKit.tile_button(UiKit.art("m_compass"), I18n.t("Təlim"), func(): App.go("academy"))
+	academy_btn.name = "HomeAcademy"
+	tiles.add_child(academy_btn)
+	var store_btn := UiKit.tile_button(UiKit.art("m_crown"), I18n.t("Mağaza"), func(): StoreScreen.return_to_scene = "home"; App.go("store"))
+	store_btn.name = "HomeStore"
+	tiles.add_child(store_btn)
+	var profile_tile := UiKit.tile_button(UiKit.art("m_profile"), I18n.t("Profil"), func(): Profile.return_to_scene = "home"; App.go("profile" if Net.logged_in() else "account"))
+	profile_tile.name = "HomeProfileTile"
+	tiles.add_child(profile_tile)
 	if short:
 		for c in tiles.get_children():
 			c.custom_minimum_size.y = 84
