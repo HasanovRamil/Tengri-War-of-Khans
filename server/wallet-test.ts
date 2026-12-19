@@ -2,10 +2,10 @@
 // the leaderboard, levels, missions.
 // npx tsx wallet-test.ts
 import { revokePurchase, parseProduct, ownsLevel } from '../src/game/store';
-import { ROSTER, RULER_BY_ID, collectionOf, onSale, ownsRuler, priceOf } from '../src/game/roster';
+import { ROSTER, RULER_BY_ID, SHOP_CONFIG, collectionOf, onSale, ownsRuler, priceOf } from '../src/game/roster';
 import {
   QUT, addGame, buyRotation, buyRuler, chestBlocker, claimLevel, claimMission, claimStarter, claimStreak, claimVideo, collectionState,
-  completeCollection, creditOnline, openWeekly, weeklyPool, creditPack, dayKey, dayNumber, ensureWallet, leaderboardPrize, levelOf, missionsOf, openChest,
+  completeCollection, creditOnline, openWeekly, weeklyPool, weeklyLeft, weeklyEpicChance, creditPack, dayKey, dayNumber, ensureWallet, leaderboardPrize, levelOf, missionsOf, openChest,
   parseQutPack, refundPack, restoreCost, restoreStreak, rollChest, rotationOf, snapshot, standings, streakGift, streakState, weekEnds,
   weekNumber, xpForLevel, type OnlineResult,
 } from '../src/game/wallet';
@@ -152,8 +152,11 @@ ok(ROSTER.filter((r) => r.rarity === 'standard').every((r) => priceOf(r) === 500
   const want = { standard: Math.min(20, avail('standard')), rare: Math.min(7, avail('rare')), epic: Math.min(3, avail('epic')) };
   ok(n('standard') === want.standard && n('rare') === want.rare && n('epic') === want.epic, `the week's chest: 20 / 7 / 3 (as many as are on sale: ${want.standard} / ${want.rare} / ${want.epic})`);
   ok(JSON.stringify(weeklyPool(T + DAY)) === JSON.stringify(pool) && JSON.stringify(weeklyPool(T + 7 * DAY)) !== JSON.stringify(pool), 'the same all week, new the next');
+  const cost = QUT.weeklyChest.cost;
+  ok(cost === 1000, 'the week\'s chest costs 1000 Qut');
+  const QUT_DUP = SHOP_CONFIG.duplicateQut;
   const e = { owned: [] as string[], freeLevel1: false };
-  const w = ensureWallet({}); w.qut = pool.length * 750;
+  const w = ensureWallet({}); w.qut = pool.length * cost;
   const got = new Set<string>();
   for (let i = 0; i < pool.length; i++) {
     const r = openWeekly(w, e, AZ, rng(i + 3), T);
@@ -161,8 +164,31 @@ ok(ROSTER.filter((r) => r.rarity === 'standard').every((r) => priceOf(r) === 500
   }
   ok(got.size === pool.length && w.qut === 0, 'opening it all gives every ruler in it, none twice');
   ok(pool.filter((id) => RULER_BY_ID.get(id)!.rarity === 'epic').every((id) => got.has(id)), 'opening it all gives all three Epics');
-  w.qut = 750;
-  ok('error' in openWeekly(w, e, AZ, rng(), T) && w.qut === 750, 'an empty chest takes nothing');
+  w.qut = cost;
+  ok('error' in openWeekly(w, e, AZ, rng(), T) && w.qut === cost, 'an empty chest takes nothing');
+  // Epics are weighted lower (3 : 2 : 1): about 3.9% on the first opening, more as the chest empties
+  const first = weeklyEpicChance(pool);
+  ok(Math.abs(first - 3 / 77) < 1e-9, `the first opening gives an Epic at ${(first * 100).toFixed(1)}%`);
+  let epicsFirst = 0;
+  for (let i = 0; i < 4000; i++) {
+    const w2 = ensureWallet({}); w2.qut = cost;
+    const r = openWeekly(w2, { owned: [] as string[], freeLevel1: false }, AZ, rng(1000 + i), T);
+    if (!('error' in r) && r.drop.rarity === 'epic') epicsFirst++;
+  }
+  ok(epicsFirst / 4000 > 0.025 && epicsFirst / 4000 < 0.055, `drawn by weight: ${(epicsFirst / 40).toFixed(1)}% Epic on a first opening`);
+  // a ruler the player already held stays in the chest: drawn, it pays its duplicate Qut and leaves
+  const held = pool[0];
+  const e3 = { owned: [held] as string[], freeLevel1: false };
+  const w3 = ensureWallet({}); w3.qut = pool.length * cost;
+  let dups = 0;
+  const got3: string[] = [];
+  for (let i = 0; i < pool.length; i++) {
+    const r = openWeekly(w3, e3, AZ, rng(i + 50), T);
+    if (!('error' in r)) { got3.push(r.drop.rulerId); if (r.drop.duplicate) dups += r.dupQut; }
+  }
+  const dupWant = QUT_DUP[RULER_BY_ID.get(held)!.rarity];
+  ok(got3.includes(held) && got3.length === pool.length && dups === dupWant && w3.qut === dupWant, `a ruler already held still comes out, as its duplicate Qut (${dups})`);
+  ok(weeklyLeft(w3, T).length === 0, 'then the chest is empty');
   ok(!('error' in openWeekly(w, e, AZ, rng(), T + 7 * DAY)), 'next week the chest is full again');
 }
 

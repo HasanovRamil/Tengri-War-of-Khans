@@ -430,12 +430,17 @@
       "show": 100
     },
     "weeklyChest": {
-      "_doc": "Həftənin sandığı (eFootball kimi): hər həftə (Bakı vaxtı bazar ertəsi) hamı üçün eyni hökmdarlar (size), hər açılış qalanlardan birini verir və o, bu həftə həmin oyunçunun sandığından bir daha çıxmır. Səndə olan çıxsa, dublikat Qutu verilir.",
-      "cost": 750,
+      "_doc": "Həftənin sandığı (eFootball kimi): hər həftə (Bakı vaxtı bazar ertəsi) hamı üçün eyni 30 hökmdar (size: 20 Standart, 7 Nadir, 3 Epik). Hər açılış qalanlardan birini verir və o, bu həftə həmin oyunçunun sandığından bir daha çıxmır. Oyunçuda əvvəlcədən olan hökmdar da sandıqdadır: çıxsa, onun dublikat Qutu verilir (shop.duplicateQut) və o da sandıqdan çıxır. weights: nadirliyin çəkisi (Standart 3 : Nadir 2 : Epik 1), Epiklər adətən sonda çıxır: ilk açılışda Epik şansı ~3.9%, açıldıqca artır; ilk Epikə qədər orta hesabla ~14 açılış (~13,800 Qut). Sandığı sona qədər açan hamısını alır.",
+      "cost": 1000,
       "size": {
         "standard": 20,
         "rare": 7,
         "epic": 3
+      },
+      "weights": {
+        "standard": 3,
+        "rare": 2,
+        "epic": 1
       }
     }
   },

@@ -474,7 +474,7 @@ func _tab_chests() -> float:
 func _weekly_chest(y: float) -> float:
 	var wk = Store.wallet.get("weekly")
 	var cfg: Dictionary = Store.data.get("qut", {}).get("weeklyChest", {})
-	var cost := int(wk.get("cost", cfg.get("cost", 750))) if wk is Dictionary else int(cfg.get("cost", 750))
+	var cost := int(wk.get("cost", cfg.get("cost", 1000))) if wk is Dictionary else int(cfg.get("cost", 1000))
 	_panel(Rect2(24, y + 20, 708, 330))
 	_wing(Rect2(216, y, 329, 54), I18n.t("Həftəlik sandıq"))
 	var pool: Array = wk.get("pool", []) if wk is Dictionary else []
@@ -482,11 +482,13 @@ func _weekly_chest(y: float) -> float:
 	if pool.is_empty():
 		_text(I18n.t("Həftəlik sandığı görmək üçün hesaba daxil ol") if not Net.logged_in() else "⟳  " + I18n.t("Yüklənir…"), Vector2(378, y + 150), 17, SOFT, 600)
 		return y + 370.0
+	# what is still in this player's chest: not opened this week (one already held still comes out, as Qut)
+	var still: Array = wk.get("left", []) if wk.get("left") is Array else pool.filter(func(x): return not opened.has(x))
 	var left := [0, 0, 0]
 	var epics := []
 	for id in pool:
 		var r := _ruler(String(id))
-		if not opened.has(id):
+		if still.has(id):
 			left[_rar_i(r)] += 1
 		if _rar_i(r) == 2:
 			epics.append(String(id))
@@ -502,10 +504,11 @@ func _weekly_chest(y: float) -> float:
 		box.size = Vector2(96, 96) * _u
 		_content.add_child(box)
 		_portrait_at(box, r, Rect2(Vector2.ZERO, box.size))
-		if opened.has(epics[i]):
+		if not still.has(epics[i]):
 			box.modulate = Color(1, 1, 1, 0.35)
 		_text(_rname(r), Vector2(cx, y + 212), 14, RARITY_COLORS[2], 170)
-	_text(I18n.t("Açılan hökmdar bu həftə sandığından bir daha çıxmır."), Vector2(378, y + 246), 14, SOFT, 640)
+	var chance := float(wk.get("epicChance", 0.0)) * 100.0
+	_text(I18n.t("Epik şansı: {p}%", {"p": "%.1f" % chance}) + "  ·  " + I18n.t("Açılan hökmdar bu həftə sandığından bir daha çıxmır."), Vector2(378, y + 246), 14, SOFT, 640)
 	var b := _picture_button(_content, "on_gold", _c(Rect2(273, y + 268, 210, 64)), _ask_weekly)
 	b.name = "OpenWeekly"
 	_label_on(b, I18n.upper(I18n.t("Aç")) + " · " + _num(cost) + " QUT", Vector2(105, 32), 19, CREAM, 180)
@@ -544,7 +547,7 @@ func _ask_weekly() -> void:
 		_say(why)
 		return
 	var wk = Store.wallet.get("weekly")
-	var cost := int(wk.get("cost", 750)) if wk is Dictionary else 750
+	var cost := int(wk.get("cost", 1000)) if wk is Dictionary else 1000
 	if Store.qut() < cost:
 		_say(I18n.t("Qut çatmır: {n} Qut lazımdır", {"n": _num(cost)}))
 		set_tab("qut")

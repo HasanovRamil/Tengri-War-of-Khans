@@ -22,7 +22,7 @@ export interface Mission { id: string; stat: string; target: number; qut: number
 const Q = (store as unknown as { qut: {
   packs: QutPack[]; chests: Chest[]; chestBanCountries: string[]; chestMinAge: number; starterChest: string;
   rotation: { count: number; rarity: Rarity; discount: number };
-  weeklyChest: { cost: number; size: Record<Rarity, number> };
+  weeklyChest: { cost: number; size: Record<Rarity, number>; weights?: Partial<Record<Rarity, number>> };
   streak: {
     days: { qut?: number; chest?: string }[];
     after: { from: number; to: number; qut: number }[];
@@ -325,15 +325,40 @@ const weeklyOf = (w: Wallet, now: number) => {
   return w.weekly;
 };
 
-/** Open the week's chest: one of the rulers still in it, each as likely; it leaves this player's chest for the week */
+/** The rulers still in this player's chest for the week: the week's rulers not opened yet. A ruler the
+ *  player already held before stays in it (eFootball-like): drawn, it pays its duplicate Qut and leaves. */
+export function weeklyLeft(w: Wallet, now: number): string[] {
+  const opened = w.weekly?.week === weekNumber(now) ? w.weekly.opened : [];
+  return weeklyPool(now).filter((id) => !opened.includes(id));
+}
+
+/** Each rarity's weight in the week's chest draw (store.json qut.weeklyChest.weights; missing = 1) */
+const weeklyWeight = (r: RosterRuler) => (Q.weeklyChest.weights?.[r.rarity] ?? 1);
+
+/** The chance (0…1) that the next opening of the week's chest gives an Epic ruler */
+export function weeklyEpicChance(left: string[]): number {
+  const rs = left.map((id) => RULER_BY_ID.get(id)!);
+  const total = rs.reduce((a, r) => a + weeklyWeight(r), 0);
+  return total ? rs.filter((r) => r.rarity === 'epic').reduce((a, r) => a + weeklyWeight(r), 0) / total : 0;
+}
+
+/** Open the week's chest: one of the rulers still in it, by its rarity's weight (Epics come out later);
+ *  it leaves this player's chest for the week. Every ruler of the chest comes out in the end. */
 export function openWeekly(w: Wallet, e: Entitlements, gate: ChestGate, rand: (n: number) => number, now: number): Result<{ drop: Drop; left: number; dupQut: number }> {
   const why = chestBlocker(gate);
   if (why) return { error: why };
   const wk = weeklyOf(w, now);
-  const left = weeklyPool(now).filter((id) => !wk.opened.includes(id));
+  const left = weeklyLeft(w, now);
   if (!left.length) return { error: 'Bu həftənin sandığı bitdi' };
   if (w.qut < Q.weeklyChest.cost) return { error: 'Qut çatmır' };
-  const r = RULER_BY_ID.get(left[rand(left.length)])!;
+  // a weighted pick with the same dice: one roll over the weights' total
+  const rs = left.map((id) => RULER_BY_ID.get(id)!);
+  const scale = 1000;
+  const weights = rs.map((r) => Math.round(weeklyWeight(r) * scale));
+  let roll = rand(weights.reduce((a, x) => a + x, 0));
+  let k = 0;
+  while (roll >= weights[k]) roll -= weights[k++];
+  const r = rs[k];
   wk.opened.push(r.id);
   w.qut -= Q.weeklyChest.cost;
   log(w, now, 'chest:weekly', -Q.weeklyChest.cost, r.id);
@@ -607,7 +632,7 @@ export function snapshot(w: Wallet | undefined, e: Entitlements, gate: ChestGate
     online: { n: onl.n, perDay: Q.online.perDay, win: Q.online.win, loss: Q.online.loss },
     leaderboard: { week: weekNumber(now), pts: wl.lb?.week === weekNumber(now) ? wl.lb.pts : 0, games: wl.lb?.week === weekNumber(now) ? wl.lb.games : 0 },
     missions: missionsOf(now).map((m) => ({ id: m.id, text: m.text, target: m.target, qut: m.qut, progress: Math.min(m.target, mDay.progress[m.id] ?? 0), claimed: mDay.claimed.includes(m.id) })),
-    weekly: { cost: Q.weeklyChest.cost, pool: weeklyPool(now), opened: wl.weekly?.week === weekNumber(now) ? wl.weekly.opened : [] },
+    weekly: { cost: Q.weeklyChest.cost, pool: weeklyPool(now), opened: wl.weekly?.week === weekNumber(now) ? wl.weekly.opened : [], left: weeklyLeft(wl as Wallet, now), epicChance: weeklyEpicChance(weeklyLeft(wl as Wallet, now)) },
     rotation: { ends: weekEnds(now), discount: Q.rotation.discount, rulers: rotationOf(now).map((id) => ({ id, price: rulerPrice(RULER_BY_ID.get(id)!, now) })) },
     chests: { blocker: chestBlocker(gate), minAge: gate.minAge, list: Q.chests, duplicateQut: SHOP_CONFIG.duplicateQut },
     dayEnds: dayEnds(now),
