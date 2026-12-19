@@ -149,6 +149,7 @@ func _open_store() -> void:
 		saved[k] = v.duplicate(true) if (v is Array or v is Dictionary) else v
 	_resume = saved
 	StoreScreen.return_to_scene = "setup"
+	StoreScreen.tab = "kings"
 	App.go("store")
 
 

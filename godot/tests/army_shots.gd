@@ -25,7 +25,7 @@ func _ready() -> void:
 		st._show_civ_details("mongols")
 		await _frames(10)
 		await _shot(size[0] + "_civ_card")
-		App.go("store")
+		App.go("rulers")
 		await _frames(15)
 		var store = get_tree().current_scene
 		store._select("mongols", 3)

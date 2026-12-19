@@ -25,7 +25,8 @@ import { CIV_LIST, CIVS } from '../src/game/civs';
 import { DIFFICULTIES, MAP_SIZES, MAP_TYPES, SCORE_LIMITS, WIN_MODES, distinctColors, newGame } from '../src/game/mapgen';
 import { score } from '../src/game/rules';
 import { RULERS, validRuler } from '../src/game/rulers';
-import { FREE_LEVEL1, RENAMED_CIVS, SALE_HOLD, bestOwnedRuler, buyBlocker, grant, revokePurchase, itchExternalId, itchMarketOf, itchPaidEnough, ownsLevel, parseItchExternalId, parseProduct } from '../src/game/store';
+import { FREE_LEVEL1, RENAMED_CIVS, SALE_HOLD, bestOwnedRuler, buyBlocker, grant, revokePurchase, itchExternalId, itchMarketOf, itchPaidEnough, ownsLevel, parseItchExternalId, parseItchQut, parseProduct } from '../src/game/store';
+import { QUT, addGame, buyRotation, rotationOf, weekEnds, claimDaily, claimLevel, claimMission, claimVideo, creditPack, ensureWallet, openChest, parseQutPack, refundPack, snapshot as walletSnapshot, type Wallet } from '../src/game/wallet';
 import { relation, removeOffer, refundOffer } from '../src/game/diplomacy';
 import { ensureTurnOrder, isBot, turnOrder } from '../src/game/order';
 import { refloatShips, resolveRound, type Frame } from '../src/game/turn';
@@ -145,6 +146,8 @@ interface User {
   parentConsentAt?: number;
   /** the minimum age that applied at the check (the player's country, shared/privacy.json ageByCountry) */
   minAgeApplied?: number;
+  /** Qut: balance, levels, the login calendar, missions (src/game/wallet.ts) */
+  wallet?: Wallet;
 }
 
 interface Seat {
@@ -481,7 +484,9 @@ function creditOnlineGame(g: Game, live: boolean): number {
     const a = ensureAch(u);
     if (a.games.includes(`online:${g.id}`)) return;
     try {
-      const r = creditGame(a, `online:${g.id}`, onlineSummary(g, s, `p${i}`, s.over && !!s.winner));
+      const sum = onlineSummary(g, s, `p${i}`, s.over && !!s.winner);
+      const r = creditGame(a, `online:${g.id}`, sum);
+      if (r.credited && live) addGame(ensureWallet(u), sum, Date.now());
       if (r.credited) n++;
       if (r.fresh.length) changed.push(u.id);
     } catch (e) { console.error(`achievements: credit ${g.id} failed`, e); }
@@ -544,8 +549,9 @@ async function runAchQueue() {
       if (u) {
         try {
           const r = await replayRecord(job.rec, job.pid);
-          const res = creditGame(ensureAch(u), job.key, offlineSummary(r, job.pid));
-          if (res.credited) usersDirty = true;
+          const sum = offlineSummary(r, job.pid);
+          const res = creditGame(ensureAch(u), job.key, sum);
+          if (res.credited) { usersDirty = true; addGame(ensureWallet(u), sum, Date.now()); pingUser(u.id, 'wallet'); }
           achievementsChanged(res.fresh.length ? [u.id] : []);
           if (res.credited && !res.fresh.length) pingUser(u.id, 'achievements');
           if (res.credited) await flushUsers();
@@ -1277,6 +1283,7 @@ function exportOf(u: User) {
     usage: u.usage ?? {},
     integrityCheck: u.integrity ?? null,
     achievements: u.ach ?? null,
+    qut: u.wallet ?? null,
     onlineGames: games,
     reportsFiled: reports.filter((r) => r.reporterId === u.id).map((r) => ({ at: r.at, about: r.targetName, reason: r.reason, note: r.note, status: r.status })),
   };
@@ -1588,6 +1595,13 @@ function applyVoided(list: { purchaseToken: string; voidedTimeMillis?: string }[
     for (const x of u.purchases ?? []) {
       if (x.revoked || x.store === 'itch' || !voided.has(x.token)) continue;
       x.revoked = voided.get(x.token)!;
+      const pack = parseQutPack(x.productId);
+      if (pack) {
+        refundPack(ensureWallet(u), pack, Date.now());
+        console.log('refund: Qut taken back', { user: u.id, product: x.productId });
+        n++;
+        continue;
+      }
       const p = parseProduct(x.productId);
       const gone = p ? revokePurchase(u, p) : [];
       console.log('refund: purchase taken back', { user: u.id, product: x.productId, levels: gone });
@@ -1731,12 +1745,14 @@ app.get('/api/store/market', (req, res) => {
 app.post('/api/store/itch-url', auth, (req, res) => {
   const u = (req as AuthedRequest).user;
   if (!ITCH_SECRET || !ITCH_GAME_URL) return bad(res, 'itch.io satışı hələ qurulmayıb', 503);
-  const p = parseProduct(String(req.body?.productId ?? ''));
-  if (!p) return bad(res, 'Məhsul tapılmadı');
-  const why = buyBlocker(u, p);
+  const id = String(req.body?.productId ?? '');
+  const pack = parseQutPack(id);
+  const p = pack ? undefined : parseProduct(id);
+  if (!pack && !p) return bad(res, 'Məhsul tapılmadı');
+  const why = p ? buyBlocker(u, p) : undefined;
   if (why) return bad(res, why);
   const market = itchMarketOf(countryOf(req));
-  const ext = itchExternalId(p.id, market);
+  const ext = itchExternalId(pack ? pack.id : p!.id, market);
   const metadata = signJwt({ uid: u.id, ext }, ITCH_SECRET);
   res.json({ market, url: `${ITCH_GAME_URL}/purchase?external_product_id=${encodeURIComponent(ext)}&metadata=${encodeURIComponent(metadata)}` });
 });
@@ -1756,6 +1772,8 @@ app.get('/api/store/itch-redeem', (req, res) => {
   let meta = p.metadata;
   if (typeof meta === 'string') meta = verifyJwt(meta, ITCH_SECRET);
   const u = meta?.uid ? users.get(String(meta.uid)) : undefined;
+  const qb = parseItchQut(String(p.external_id ?? ''));
+  if (qb && u) return redeemItchQut(req, res, u, p, meta, qb);
   const bought = parseItchExternalId(String(p.external_id ?? ''));
   const prod = bought?.product;
   if (!u || !prod) {
@@ -1785,6 +1803,88 @@ app.get('/api/store/itch-redeem', (req, res) => {
   grant(u, prod.levels, prod.civId);
   saveUsers();
   res.send(itchPage('Təşəkkürlər!', 'Hökmdar hesabına əlavə olundu. Oyuna qayıt.'));
+});
+
+/** itch: a Qut pack paid; the same checks as a ruler (the link's market, the buyer's country, once) */
+function redeemItchQut(req: Request, res: Response, u: User, p: Record<string, any>, meta: Record<string, any>, bought: { id: string; market: 'world' | 'az' | 'high' }) {
+  const due = parseItchQut(String(meta?.ext ?? ''));
+  if (!due || due.id !== bought.id || !itchPaidEnough(bought.market, due.market)) {
+    console.error('itch redeem: wrong Qut sub-product', { purchase: p.purchase_id, bought: p.external_id, due: meta?.ext, uid: u.id });
+    return void res.status(400).send(itchPage('Xəta', 'Bu alış sənin hesabın üçün verilən linklə uyğun gəlmir. Bizə yaz: ramilhasanov2000@gmail.com'));
+  }
+  const nowCountry = countryOf(req);
+  if (nowCountry && !itchPaidEnough(bought.market, itchMarketOf(nowCountry))) {
+    console.error('itch redeem: country changed', { purchase: p.purchase_id, bought: p.external_id, country: nowCountry, uid: u.id });
+    return void res.status(400).send(itchPage('Xəta', `Bu qiymət sənin ölkən (${nowCountry}) üçün deyil, ona görə Qut əlavə olunmadı. VPN istifadə edirsənsə, söndür və bu səhifəni yenilə. Kömək lazımdırsa, bizə yaz: ramilhasanov2000@gmail.com`));
+  }
+  const token = `itch:${p.purchase_id}`;
+  if ([...users.values()].some((o) => (o.purchases ?? []).some((x) => x.token === token))) {
+    return void res.send(itchPage('Artıq alınıb', 'Bu alış hesabına əlavə olunub. Oyuna qayıt.'));
+  }
+  const pack = parseQutPack(bought.id)!;
+  (u.purchases ??= []).push({ productId: pack.id, token, at: Date.now(), verified: true, store: 'itch' });
+  creditPack(ensureWallet(u), pack, Date.now(), token);
+  saveUsers();
+  pingUser(u.id, 'wallet');
+  res.send(itchPage('Təşəkkürlər!', 'Qut hesabına əlavə olundu. Oyuna qayıt.'));
+}
+
+// ---------- Qut (src/game/wallet.ts) ----------
+
+const walletGate = (u: User, req: Request) => ({ country: countryOf(req), minor: u.minor === true, minAge: QUT.chestMinAge });
+const walletOut = (u: User, req: Request) => ({ ...walletSnapshot(u.wallet, { ...u, premium: hasPremium(u) }, walletGate(u, req), Date.now()), owned: u.owned ?? [], premium: hasPremium(u) });
+const dice = (n: number) => crypto.randomInt(0, Math.max(1, n));
+/** Run a Qut action: an error answers 400 (with {age} for the age rule), otherwise the result and the new wallet */
+function walletAction(req: Request, res: Response, act: (u: User, w: Wallet) => { error: string } | object) {
+  const u = (req as AuthedRequest).user;
+  const w = ensureWallet(u);
+  const r = act(u, w);
+  if ('error' in r) return void res.status(400).json({ error: r.error, params: { age: QUT.chestMinAge } });
+  saveUsers();
+  res.json({ result: r, wallet: walletOut(u, req) });
+}
+
+// the week's rulers, for everyone (a signed-out visitor sees them too)
+app.get('/api/store/rotation', (_req, res) => {
+  const now = Date.now();
+  res.json({ civs: rotationOf(now), ends: weekEnds(now), price: QUT.rotation.price, level: QUT.rotation.level });
+});
+app.get('/api/wallet', auth, (req, res) => void res.json(walletOut((req as AuthedRequest).user, req)));
+app.post('/api/wallet/daily', auth, (req, res) => walletAction(req, res, (u, w) => claimDaily(w, u, walletGate(u, req), dice, Date.now())));
+app.post('/api/wallet/level', auth, (req, res) => walletAction(req, res, (_u, w) => claimLevel(w, Date.now())));
+app.post('/api/wallet/mission', auth, (req, res) => walletAction(req, res, (_u, w) => claimMission(w, String(req.body?.id ?? ''), Date.now())));
+app.post('/api/wallet/chest', auth, (req, res) => walletAction(req, res, (u, w) => {
+  if (hasPremium(u)) return { error: 'Bütün hökmdarlar artıq səndədir' };
+  return openChest(w, u, String(req.body?.id ?? ''), walletGate(u, req), dice, Date.now());
+}));
+app.post('/api/wallet/rotation', auth, (req, res) => walletAction(req, res, (u, w) => buyRotation(w, { ...u, premium: hasPremium(u) }, String(req.body?.civId ?? ''), Date.now())));
+// a rewarded video watched to its end (the app calls this from the ad network's reward callback; the day's limit caps it)
+app.post('/api/wallet/video', auth, (req, res) => walletAction(req, res, (_u, w) => claimVideo(w, Date.now())));
+
+// A Qut pack bought on Google Play: checked with Google like a ruler, credited once per token. The app
+// consumes the purchase only after this answers (an unconsumed one comes back at the next start).
+app.post('/api/wallet/purchase', auth, async (req, res) => {
+  const u = (req as AuthedRequest).user;
+  const productId = String(req.body?.productId ?? '');
+  const token = String(req.body?.purchaseToken ?? '');
+  const pack = parseQutPack(productId);
+  if (!pack || !token) return bad(res, 'Məhsul tapılmadı');
+  const mine = (u.purchases ?? []).find((x) => x.token === token);
+  if (mine) return void res.json({ credited: false, wallet: walletOut(u, req) });
+  if ([...users.values()].some((o) => o !== u && (o.purchases ?? []).some((x) => x.token === token))) return bad(res, 'Bu alış başqa hesaba yazılıb', 409);
+  let verified: boolean | undefined;
+  try {
+    verified = await verifyPlayPurchase(productId, token);
+  } catch (e) {
+    console.error('Play verification failed', e);
+    return bad(res, 'Ödənişi yoxlamaq olmadı, bir az sonra yenidən cəhd et', 503);
+  }
+  if (verified === false) return bad(res, 'Ödəniş təsdiqlənmədi', 402);
+  if (INTEGRITY_ENFORCE && integrityTampered(u.integrity)) return bad(res, 'Tətbiq Google Play tərəfindən tanınmadı', 403);
+  (u.purchases ??= []).push({ productId, token, at: Date.now(), verified: verified === true });
+  creditPack(ensureWallet(u), pack, Date.now(), verified === true ? 'play' : 'play-unchecked');
+  saveUsers();
+  res.json({ credited: true, wallet: walletOut(u, req) });
 });
 
 // ---------- friends ----------

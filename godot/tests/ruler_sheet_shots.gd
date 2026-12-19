@@ -13,7 +13,7 @@ func _ready() -> void:
 	for size in [["wide", Vector2i(1280, 800)], ["phone", Vector2i(540, 1170)]]:
 		get_window().size = size[1]
 		await _frames(4)
-		App.go("store")
+		App.go("rulers")
 		await _frames(15)
 		var store = get_tree().current_scene
 		store._select("ottoman", 3)
