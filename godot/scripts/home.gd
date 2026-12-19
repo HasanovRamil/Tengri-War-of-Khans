@@ -116,7 +116,7 @@ func _build() -> void:
 func _build_tall(vs: Vector2) -> void:
 	_player_card(Rect2(_p(30, 32), Vector2(150, 150) * _u), true)
 	_top_right(_sx + _sw - 22.0 * _u, 36.0 * _u, 1.0, true)
-	_logo(Rect2(_p(186, 60), Vector2(384, 296) * _u))
+	_logo(Rect2(_p(234, 62), Vector2(288, 222) * _u))
 	# from the bottom: the line, the small buttons, the daily chain, the tiles
 	var note_y := vs.y - 24.0 * _u
 	var row_top := vs.y - 92.0 * _u
@@ -149,7 +149,7 @@ func _build_wide(vs: Vector2) -> void:
 	var at := func(x: float, y: float) -> Vector2: return o + Vector2(x, y) * _u
 	_player_card(Rect2(Vector2(22, 22) * _u, Vector2(132, 132) * _u), false)
 	_top_right(vs.x - 18.0 * _u, 20.0 * _u, 0.82)
-	_logo(Rect2(at.call(452, 8), Vector2(440, 232) * _u))
+	_logo(Rect2(at.call(507, 10), Vector2(330, 174) * _u))
 	# the three big tiles
 	var planks := _plank_specs()
 	var bw := 232.0 * _u

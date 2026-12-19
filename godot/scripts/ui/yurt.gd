@@ -190,7 +190,7 @@ static func header(root: Control, vs: Vector2, wide: bool, u: float, title_text:
 	var bottom := top + bs.y
 	if opts.get("title_logo", false):
 		# our logo at the top instead of the title (the login screens); the panel carries the title
-		var lh := (150.0 if wide else 250.0) * u
+		var lh := (115.0 if wide else 190.0) * u
 		var ly := (4.0 if wide else top + bs.y * 0.6)
 		var logo := picture(root, "logo", Rect2(Vector2(vs.x / 2.0 - lh * 0.65, ly), Vector2(lh * 1.3, lh)))
 		logo.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
@@ -289,7 +289,10 @@ static func qut_pill(root: Control, r: Rect2, here: String) -> TextureButton:
 	var k := r.size.x / 204.0
 	var w: Dictionary = Store.wallet
 	var text := "…" if w.is_empty() else "%s Qut" % _thousands(int(w.get("qut", 0)))
+	if not Net.logged_in():
+		text = I18n.t("Daxil ol")
 	var l := outlined(text, 18.0 * k, Color.WHITE, 104.0 * k)
+	l.name = "Balance"
 	l.position = Vector2(48 * k, 26.5 * k - l.size.y / 2.0)
 	pill.add_child(l)
 	if w.is_empty() and Net.logged_in():
