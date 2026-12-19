@@ -20,7 +20,7 @@ const PC := Vector2(1344.0, 756.0)
 ## where the PC backdrop has its empty panel (every PC screen draws its own panel over it)
 const PC_PANEL := Rect2(316, 150, 714, 508)
 ## the panel picture's carved corners (px of the picture)
-const PANEL_CORNER := 86.0
+const PANEL_CORNER := 58.0
 
 ## The layout of the last frame: [wide, unit] (a phone: unit = width / 756; a PC: the backdrop's scale)
 static var last_wide := false
@@ -30,7 +30,7 @@ static var _parts := {}
 
 
 static func _load_plates() -> void:
-	for k in ["yt_gold", "yt_tab_on", "yt_tab_off"]:
+	for k in ["yt_gold", "yt_tab_on", "yt_tab_off", "lp_plank", "lp_plank_gold"]:
 		if not _parts.has(k):
 			_parts[k] = UiKit.plate_parts(k)
 
@@ -69,9 +69,9 @@ static func frame(root: Control, title_text: String, back: Callable, opts := {})
 		bg_rect = Rect2((vs - PC * u) / 2.0, PC * u)
 	else:
 		u = vs.x / PHONE.x
-		# the home screen's backdrop (the mock-up at the bottom, the yurt's roof above it), dimmed:
-		# inside the yurt, as in the login mock-up
-		bg_rect = Rect2(Vector2(0, vs.y - (PHONE.y + Home.ROOF) * u), Vector2(PHONE.x, PHONE.y + Home.ROOF) * u)
+		# the low-poly yurt, covering the screen (a taller phone: cut at the sides)
+		var c := maxf(vs.x / PHONE.x, vs.y / PHONE.y)
+		bg_rect = Rect2(Vector2((vs.x - PHONE.x * c) / 2.0, vs.y - PHONE.y * c), PHONE * c)
 	last_wide = wide
 	last_unit = u
 	var dark := ColorRect.new()
@@ -79,11 +79,9 @@ static func frame(root: Control, title_text: String, back: Callable, opts := {})
 	dark.set_anchors_preset(Control.PRESET_FULL_RECT)
 	dark.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	root.add_child(dark)
-	var bg := picture(root, "yt_bg_pc" if wide else "hm_bg", bg_rect)
+	var bg := picture(root, "lp_bg_pc" if wide else "lp_bg", bg_rect)
 	bg.name = "Backdrop"
-	if not wide:
-		bg.modulate = Color(0.62, 0.56, 0.52)
-		_shade(root, Rect2(0, 0, vs.x, 260.0 * u), true)
+	bg.modulate = Color(0.8, 0.76, 0.72)
 
 	# the band at the bottom (round buttons) and the line under it
 	var band_top := vs.y
@@ -147,76 +145,71 @@ static func frame(root: Control, title_text: String, back: Callable, opts := {})
 	return {"body": body, "bottom": bottom, "panel": v, "head": head, "wide": wide, "u": u, "rect": pr}
 
 
-## "‹" at the top left, the title between two wings, the gear at the top right. Returns the bottom of the header.
+## "‹" and the title on its plank at the top left, the gear (and the coin pill) at the top right.
+## Returns the bottom of the header.
 static func header(root: Control, vs: Vector2, wide: bool, u: float, title_text: String, back: Callable, opts := {}) -> float:
-	var k := u * (0.92 if wide else 1.0)
-	var top := (36.0 if wide else 76.0) * u
-	var bs := Vector2(90, 69) * k
+	var k := u * (0.8 if wide else 1.0)
+	var top := (14.0 if wide else 30.0) * u
+	var side := (16.0 if wide else 22.0) * u
+	var bs := Vector2(64, 64) * k
+	var x := side
 	if back.is_valid():
-		var b := picture_button(root, "on_back", Rect2(Vector2(0, top), bs), back)
+		var b := picture_button(root, "on_back", Rect2(Vector2(side, top), bs), back)
 		b.name = "Back"
 		b.tooltip_text = I18n.t("Geri")
+		x = side + bs.x * 0.78
+	var right := vs.x - side
 	if opts.get("gear", true):
-		var g := picture_button(root, "yt_gear_cap", Rect2(Vector2(vs.x - bs.x, top), bs), func(): UiKit.open_settings(root, func(): UiKit.retheme(); root.get_tree().change_scene_to_file(root.scene_file_path)))
+		var g := picture_button(root, "yt_gear_cap", Rect2(Vector2(vs.x - side - bs.x, top), bs), func(): UiKit.open_settings(root, func(): UiKit.retheme(); root.get_tree().change_scene_to_file(root.scene_file_path)))
 		g.name = "Settings"
 		g.tooltip_text = I18n.t("Ayarlar")
+		right = vs.x - side - bs.x - 10.0 * k
 	if opts.get("qut_pill", false):
-		qut_pill(root, Rect2(Vector2(vs.x - bs.x - 214.0 * k, top + 8.0 * k), Vector2(204, 53) * k), _here(root))
+		var pw := Vector2(204, 53) * k
+		qut_pill(root, Rect2(Vector2(right - pw.x, top + (bs.y - pw.y) / 2.0), pw), _here(root))
+		right -= pw.x + 10.0 * k
 	var cy := top + bs.y / 2.0
 	var bottom := top + bs.y
 	if opts.get("title_logo", false):
 		# our logo above the title (the PC login screen)
-		var lh := 92.0 * u
-		var logo := picture(root, "logo", Rect2(Vector2(vs.x / 2.0 - lh * 0.5, 2.0 * u), Vector2(lh, lh)))
+		var lh := 120.0 * u
+		var logo := picture(root, "logo", Rect2(Vector2(vs.x / 2.0 - lh * 0.65, 2.0 * u), Vector2(lh * 1.3, lh)))
 		logo.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 		logo.name = "Logo"
-		cy = 2.0 * u + lh + 20.0 * u
-		bottom = cy + 18.0 * u
+		return 2.0 * u + lh + 6.0 * u
 	if title_text != "":
-		var t := outlined(I18n.upper(title_text), (30.0 if wide else 34.0) * u, LABEL_GOLD, vs.x - 2.0 * bs.x - 150.0 * u)
+		var size_px := (26.0 if wide else 30.0) * u
+		var t := outlined(I18n.upper(title_text), size_px, CREAM, 10000.0)
+		var font := t.get_theme_font("font")
+		var tw: float = font.get_string_size(t.text, HORIZONTAL_ALIGNMENT_LEFT, -1, t.get_theme_font_size("font_size")).x
+		var ph := bs.y * 0.86
+		var pad_l := (bs.x * 0.36) if back.is_valid() else ph * 0.5
+		var pw := minf(tw + pad_l + ph * 0.75, right - x)
+		var plank := Control.new()
+		plank.name = "TitlePlank"
+		plank.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		plank.position = Vector2(x, cy - ph / 2.0)
+		plank.size = Vector2(pw, ph)
+		plank.draw.connect(func(): draw_plate(plank, "lp_plank", Rect2(Vector2.ZERO, plank.size)))
+		root.add_child(plank)
+		if back.is_valid():
+			root.move_child(plank, root.get_node("Back").get_index())
 		t.name = "Title"
-		t.position = Vector2(vs.x / 2.0 - t.size.x / 2.0, cy - t.size.y / 2.0)
+		t.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
+		t.size.x = pw - pad_l - ph * 0.5
+		t.clip_text = true
+		t.position = Vector2(x + pad_l, cy - t.size.y / 2.0)
 		root.add_child(t)
-		if opts.get("qut_pill", false) and not wide:
-			# a phone with the coin pill: the title at the left, after "‹" (the profile mock-up)
-			t.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
-			t.size.x = vs.x - 2.0 * bs.x - 230.0 * k
-			t.position.x = bs.x + 10.0 * u
-			return bottom
-		var tw: float = t.get_theme_font("font").get_string_size(t.text, HORIZONTAL_ALIGNMENT_LEFT, -1, t.get_theme_font_size("font_size")).x
-		var wh := 30.0 * u * 0.9
-		var wl := Vector2(83, 30) * wh / 30.0
-		var wr := Vector2(91, 30) * wh / 30.0
-		var gap := 14.0 * u
-		if vs.x / 2.0 - tw / 2.0 - gap - wl.x > bs.x:
-			picture(root, "yt_wing_l", Rect2(Vector2(vs.x / 2.0 - tw / 2.0 - gap - wl.x, cy - wh / 2.0), wl))
-			picture(root, "yt_wing_r", Rect2(Vector2(vs.x / 2.0 + tw / 2.0 + gap, cy - wh / 2.0), wr))
 	return bottom
 
 
-## The braided band with round buttons; returns its top. items: [[picture, icon, tooltip, callback, off, name], …];
-## none given: sound, music, achievements, home, the rule guide (the online mock-up's row)
+## The row of small square buttons at the bottom left (sound, music, achievements, home, the guide) and
+## the version line at the bottom; returns the top of the row. items: [[picture, icon, tooltip, callback, off, name], …]
 static func band(root: Control, vs: Vector2, wide: bool, u: float, items: Array = []) -> float:
-	var k := u * (0.62 if wide else 1.0)
-	var h := 74.0 * k
-	var note_h := (20.0 if wide else 30.0) * u
-	var top := vs.y - note_h - h
-	var b := NinePatchRect.new()
-	b.texture = UiKit.art("hm_band")
-	b.patch_margin_left = 110
-	b.patch_margin_right = 104
-	b.axis_stretch_horizontal = NinePatchRect.AXIS_STRETCH_MODE_TILE_FIT
-	b.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	b.position = Vector2(0, top)
-	b.size = Vector2(vs.x / k, 74.0)
-	b.scale = Vector2(k, k)
-	root.add_child(b)
-	var strip := ColorRect.new()
-	strip.color = Color8(16, 10, 6, 235)
-	strip.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	strip.position = Vector2(0, top + h - 2.0)
-	strip.size = Vector2(vs.x, note_h + 2.0)
-	root.add_child(strip)
+	var k := u * (0.72 if wide else 1.0)
+	var d := 58.0 * k
+	var note_h := (20.0 if wide else 26.0) * u
+	var top := vs.y - note_h - d - 4.0 * u
 	if items.is_empty():
 		items = [
 			["hm_r_sound", "", "Effektlər", func(): Sfx.set_option("sfx", not Sfx.get("sfx")); _rebuild(root), not Sfx.get("sfx"), "Sound"],
@@ -225,32 +218,30 @@ static func band(root: Control, vs: Vector2, wide: bool, u: float, items: Array 
 			["hm_round", "m_home", "Ana menyu", func(): App.go("home"), false, "Home"],
 			["hm_r_info", "", "Oyun bələdçisi", func(): AcademyScreen.open_guide = true; App.go("academy"), false, "Guide"],
 		]
-	var d := 73.0 * k * (1.08 if wide else 1.0)
-	var gap := d * 1.24
-	var cy := top + h / 2.0
-	var x0 := vs.x / 2.0 - gap * (items.size() - 1) / 2.0
+	var gap := d + 10.0 * k
+	var x0 := (16.0 if wide else 22.0) * u
 	for i in items.size():
 		var s: Array = items[i]
-		var rb := picture_button(root, s[0], Rect2(x0 + gap * i - d / 2.0, cy - d / 2.0, d, d), s[3])
+		var rb := picture_button(root, s[0], Rect2(x0 + gap * i, top, d, d), s[3])
 		rb.tooltip_text = I18n.t(s[2])
 		rb.name = s[5]
 		if s[1] != "":
-			icon_in(rb, UiKit.art(s[1]), 0.5)
+			icon_in(rb, UiKit.art(s[1]), 0.56)
 		if s[4]:
 			rb.self_modulate = Color(0.62, 0.6, 0.58)
 			var slash := Control.new()
 			slash.set_anchors_preset(Control.PRESET_FULL_RECT)
 			slash.mouse_filter = Control.MOUSE_FILTER_IGNORE
-			slash.draw.connect(func(): slash.draw_line(slash.size * 0.3, slash.size * 0.7, UiKit.DANGER, maxf(2.0, 3.0 * u), true))
+			slash.draw.connect(func(): slash.draw_line(slash.size * 0.26, slash.size * 0.74, UiKit.DANGER, maxf(2.0, 3.0 * u), true))
 			rb.add_child(slash)
 	# one line: the version
 	var boot := root.get_node_or_null("/root/Boot")
 	var line := "Tengri: War of Khans"
 	if boot != null and int(boot.build) > 0:
 		line += " · v1.0.%d" % int(boot.build)
-	var note := outlined(line, (13.0 if wide else 15.0) * u, Color(CREAM, 0.85), vs.x - 24.0 * u)
+	var note := outlined(line, (13.0 if wide else 15.0) * u, Color(CREAM, 0.8), vs.x - 24.0 * u)
 	note.add_theme_constant_override("outline_size", maxi(2, roundi(3.0 * u)))
-	note.position = Vector2(12.0 * u, top + h + note_h / 2.0 - note.size.y / 2.0)
+	note.position = Vector2(12.0 * u, vs.y - note_h / 2.0 - note.size.y / 2.0 - 2.0 * u)
 	root.add_child(note)
 	return top
 
@@ -340,9 +331,14 @@ static func plate_box(pad := 14.0) -> StyleBoxTexture:
 	return box_of("yt_plate", 17, 1.0, Vector4(pad, pad * 0.7, pad, pad * 0.7))
 
 
+## The light wood button's frame (the second actions)
+static func wood_box(pad := 14.0, red := false) -> StyleBoxTexture:
+	return box_of("lp_red" if red else "lp_wood", 18, 1.0, Vector4(pad, pad * 0.6, pad, pad * 0.6))
+
+
 ## The text field's frame
 static func field_box(pad := 14.0) -> StyleBoxTexture:
-	return box_of("yt_field", 10, 1.0, Vector4(pad, 6, pad, 6))
+	return box_of("yt_field", 12, 1.0, Vector4(pad, 6, pad, 6))
 
 
 ## The big panel as a StyleBox (dialogs, the settings window)
@@ -423,12 +419,12 @@ static func plate_button(text: String, cb: Callable, icon: Texture2D = null, ena
 	for st in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color"]:
 		b.add_theme_color_override(st, CREAM)
 	b.add_theme_color_override("font_disabled_color", Color(CREAM, 0.45))
-	var normal := plate_box(16)
-	var hover := plate_box(16)
-	hover.modulate_color = Color(1.18, 1.12, 1.05)
-	var down := plate_box(16)
+	var normal := wood_box(16)
+	var hover := wood_box(16)
+	hover.modulate_color = Color(1.12, 1.08, 1.04)
+	var down := wood_box(16)
 	down.modulate_color = Color(0.82, 0.8, 0.78)
-	var off := plate_box(16)
+	var off := wood_box(16)
 	off.modulate_color = Color(0.6, 0.58, 0.56)
 	b.add_theme_stylebox_override("normal", normal)
 	b.add_theme_stylebox_override("hover", hover)
@@ -446,7 +442,7 @@ static func plate_button(text: String, cb: Callable, icon: Texture2D = null, ena
 static func tabs(items: Array, chosen: String, cb: Callable, height := 50.0) -> HBoxContainer:
 	_load_plates()
 	var h := HBoxContainer.new()
-	h.add_theme_constant_override("separation", 0)
+	h.add_theme_constant_override("separation", roundi(height * 0.14))
 	h.alignment = BoxContainer.ALIGNMENT_CENTER
 	for i in items.size():
 		var id: String = items[i][0]
