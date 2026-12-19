@@ -1473,7 +1473,10 @@
     "Tengri yurduna xoş gəldin. Akademiyada oyunu addım-addım öyrən, sonra dostlarınla onlayn döyüşə çıx. Mükafatlar və xəbərlər bura gələcək.": "Tengri yurduna hoş geldin. Akademide oyunu adım adım öğren, sonra arkadaşlarınla çevrimiçi savaşa çık. Ödüller ve haberler buraya gelecek.",
     "Məktub tapılmadı": "Mektup bulunamadı",
     "Bu məktubda götürüləcək mükafat yoxdur": "Bu mektupta alınacak ödül yok",
-    "Əvvəl mükafatı götür": "Önce ödülü al"
+    "Əvvəl mükafatı götür": "Önce ödülü al",
+    "Belə mesaj yoxdur": "Böyle bir mesaj yok",
+    "Bir az gözlə": "Biraz bekle",
+    "Başlıq lazımdır": "Başlık gerekli"
   },
   "data": {
     "civs": {

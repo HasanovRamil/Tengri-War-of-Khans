@@ -1473,7 +1473,10 @@
     "Tengri yurduna xoş gəldin. Akademiyada oyunu addım-addım öyrən, sonra dostlarınla onlayn döyüşə çıx. Mükafatlar və xəbərlər bura gələcək.": "Добро пожаловать в юрту Тенгри. Изучите игру шаг за шагом в Академии, затем сражайтесь онлайн с друзьями. Награды и новости будут приходить сюда.",
     "Məktub tapılmadı": "Письмо не найдено",
     "Bu məktubda götürüləcək mükafat yoxdur": "В этом письме нет награды",
-    "Əvvəl mükafatı götür": "Сначала заберите награду"
+    "Əvvəl mükafatı götür": "Сначала заберите награду",
+    "Belə mesaj yoxdur": "Такого сообщения нет",
+    "Bir az gözlə": "Подождите немного",
+    "Başlıq lazımdır": "Нужен заголовок"
   },
   "data": {
     "civs": {

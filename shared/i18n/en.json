@@ -1473,7 +1473,10 @@
     "Tengri yurduna xoş gəldin. Akademiyada oyunu addım-addım öyrən, sonra dostlarınla onlayn döyüşə çıx. Mükafatlar və xəbərlər bura gələcək.": "Welcome to the yurt of Tengri. Learn the game step by step in the Academy, then go to battle online with your friends. Rewards and news will come here.",
     "Məktub tapılmadı": "Letter not found",
     "Bu məktubda götürüləcək mükafat yoxdur": "This letter has no reward to take",
-    "Əvvəl mükafatı götür": "Take the reward first"
+    "Əvvəl mükafatı götür": "Take the reward first",
+    "Belə mesaj yoxdur": "No such message",
+    "Bir az gözlə": "Wait a moment",
+    "Başlıq lazımdır": "A title is needed"
   },
   "data": {
     "civs": {
