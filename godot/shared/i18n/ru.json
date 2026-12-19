@@ -1436,7 +1436,15 @@
     "Mükafat üçün hesaba daxil ol": "Войдите, чтобы получать награды",
     "Onlayn oyun": "Онлайн-игра",
     "Liderlik": "Лидеры",
-    "Akademiya": "Академия"
+    "Akademiya": "Академия",
+    "{n} oyunçu onlayn": "{n} игроков онлайн",
+    "Kodla qoşul": "Войти по коду",
+    "Dostunun otağına onun kodu ilə qoşul": "Войдите в комнату друга по её коду",
+    "Onlayn dostlar": "Друзья онлайн",
+    "İndi onlayn dost yoxdur": "Сейчас нет друзей онлайн",
+    "Hələ dostun yoxdur": "Пока нет друзей",
+    "Gündəlik tapşırıqlar": "Ежедневные задания",
+    "Götür": "Забрать"
   },
   "data": {
     "civs": {

@@ -1436,7 +1436,15 @@
     "Mükafat üçün hesaba daxil ol": "Ödüller için giriş yap",
     "Onlayn oyun": "Çevrimiçi oyun",
     "Liderlik": "Liderlik",
-    "Akademiya": "Akademi"
+    "Akademiya": "Akademi",
+    "{n} oyunçu onlayn": "{n} oyuncu çevrimiçi",
+    "Kodla qoşul": "Kodla katıl",
+    "Dostunun otağına onun kodu ilə qoşul": "Arkadaşının odasına koduyla katıl",
+    "Onlayn dostlar": "Çevrimiçi arkadaşlar",
+    "İndi onlayn dost yoxdur": "Şu an çevrimiçi arkadaş yok",
+    "Hələ dostun yoxdur": "Henüz arkadaşın yok",
+    "Gündəlik tapşırıqlar": "Günlük görevler",
+    "Götür": "Al"
   },
   "data": {
     "civs": {

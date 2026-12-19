@@ -39,7 +39,10 @@ func _ready() -> void:
 
 
 ## A desktop game (Windows, Linux, macOS) – not a phone and not the browser
+## (TENGRI_AS_PHONE=1 shows a PC build as a phone: the screenshots of the phone screens)
 static func is_pc() -> bool:
+	if OS.get_environment("TENGRI_AS_PHONE") == "1":
+		return false
 	return OS.has_feature("pc") and not OS.has_feature("web")
 
 

@@ -6,6 +6,8 @@ extends Control
 ## Online: "create" adds the number of people, alliances and the turn time and makes a game on the
 ## server; "join" (a friend's code) only picks the state and ruler – the host made the settings.
 
+## friends to invite once the room is made (the online screen's "Dəvət et")
+static var invite_after: Array = []
 static var mode := "ai" ## ai, hotseat, create, join; in a waiting room: seat (my state/ruler), room (host: settings)
 static var join_code := ""
 static var room := {} ## the waiting room (Lobby's game summary) for the seat / room modes
@@ -790,6 +792,10 @@ func _start_online() -> void:
 		_build()
 		return
 	Lobby.game_id = r.data.id
+	if mode == "create":
+		for fid in invite_after:
+			await Net.call_api("POST", "/api/games/%s/invite" % Lobby.game_id, {"friendId": fid})
+	invite_after = []
 	App.go("lobby")
 
 

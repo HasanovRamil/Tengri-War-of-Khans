@@ -1428,7 +1428,23 @@
     "Kodu gizlət": "Hide the code",
     "Oyun ayarları": "Game settings",
     "İstəklər": "Requests",
-    "Hələ istək yoxdur": "No requests yet"
+    "Hələ istək yoxdur": "No requests yet",
+    "Gündəlik zəncir": "Daily chain",
+    "{n}/{all} gün": "Day {n}/{all}",
+    "Bu günün mükafatı: +{n} QUT": "Today's reward: +{n} QUT",
+    "Bu günün mükafatı alındı": "Today's reward is taken",
+    "Mükafat üçün hesaba daxil ol": "Log in for the rewards",
+    "Onlayn oyun": "Online game",
+    "Liderlik": "Leaderboard",
+    "Akademiya": "Academy",
+    "{n} oyunçu onlayn": "{n} players online",
+    "Kodla qoşul": "Join with a code",
+    "Dostunun otağına onun kodu ilə qoşul": "Join a friend's room with its code",
+    "Onlayn dostlar": "Friends online",
+    "İndi onlayn dost yoxdur": "No friends online now",
+    "Hələ dostun yoxdur": "No friends yet",
+    "Gündəlik tapşırıqlar": "Daily missions",
+    "Götür": "Take"
   },
   "data": {
     "civs": {
