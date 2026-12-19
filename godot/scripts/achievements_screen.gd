@@ -68,9 +68,19 @@ func _build() -> void:
 
 
 func _panel(color := Color("1c150e"), border := Color(0.831, 0.686, 0.216, 0.35), radius := 16) -> PanelContainer:
+	# the low-poly kit: the carved box for the big parts, a dark plate for the cards (dimmer when
+	# locked); the colour (a rarity) stays as a thin line along the left side
 	var p := PanelContainer.new()
-	var sb := UiKit.box(color, radius, border)
+	var sb: StyleBoxTexture
+	if radius >= 16:
+		sb = Yurt.small_box("yt_panel_s", 43, 0.6, Vector4(18, 14, 18, 14))
+	else:
+		sb = Yurt.small_box("yt_plate", 17, 1.0, Vector4(16, 10, 12, 10))
+		if color.get_luminance() < 0.075:
+			sb.modulate_color = Color(0.72, 0.7, 0.68)
 	p.add_theme_stylebox_override("panel", sb)
+	if radius < 16 and border.a > 0.3:
+		p.draw.connect(func(): p.draw_rect(Rect2(Vector2(5, 10), Vector2(3, p.size.y - 20)), Color(border, 0.9)))
 	return p
 
 
@@ -304,11 +314,15 @@ func _section_tile(id: String, icon: String, text: String, have: int, total: int
 	b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	b.custom_minimum_size.y = 74
 	b.focus_mode = Control.FOCUS_NONE
-	var sb := UiKit.box(Color("17140c") if on else Color("1c150e"), 12, Awards.GOLD if on else Color(Awards.GOLD, 0.22))
+	# a dark carved plate; the chosen one is the gold-edged plank of the tabs
+	var sb := Yurt.small_box("yt_plate", 17, 1.0, Vector4.ZERO)
 	if on:
-		sb.set_border_width_all(2)
-	for st in ["normal", "hover", "pressed", "focus"]:
+		sb.modulate_color = Color(1.3, 1.15, 0.8)
+	var hv := sb.duplicate()
+	hv.modulate_color = sb.modulate_color * Color(1.12, 1.1, 1.06)
+	for st in ["normal", "pressed", "focus"]:
 		b.add_theme_stylebox_override(st, sb)
+	b.add_theme_stylebox_override("hover", hv)
 	b.pressed.connect(func():
 		cat = "" if cat == id else id
 		shown = PAGE
