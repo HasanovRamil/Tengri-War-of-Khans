@@ -141,9 +141,9 @@ func _build() -> void:
 			c.custom_minimum_size.y = 84
 	# the yurts stand just above the first button whatever the screen's height
 	var fit := func():
-		var top := first.global_position.y - global_position.y - 8.0 - pic_h * 885.0 / 1844.0
-		pic.offset_top = top
-		pic.offset_bottom = top + pic_h
+		var top_y := first.global_position.y - global_position.y - 8.0 - pic_h * 885.0 / 1844.0
+		pic.offset_top = top_y
+		pic.offset_bottom = top_y + pic_h
 	first.item_rect_changed.connect(fit)
 	# the column moves without the button moving inside it: follow the column too
 	col.item_rect_changed.connect(fit)
