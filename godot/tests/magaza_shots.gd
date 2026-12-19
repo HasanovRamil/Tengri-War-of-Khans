@@ -90,8 +90,13 @@ func _run() -> void:
 					for id in ["ToRulers", "Filter_all", "Filter_missing", "Mode_collections", "NextPage"]:
 						_present(st, id, "%s kings" % sz[0])
 				"free":
-					for id in ["DailyRow", "LevelRow", "Mission_play1", "VideoRow", "OnlineRow", "LeaderboardRow", "LedgerRow", "StarterFree", "PromoRow", "PromoEdit", "PromoGo"]:
+					for id in ["DailyRow", "LevelRow", "Mission_play1", "OnlineRow", "LeaderboardRow", "LedgerRow", "StarterFree", "PromoRow", "PromoEdit", "PromoGo"]:
 						_present(st, id, "%s free" % sz[0])
+					# video ads only in the phone apps: no "Video izlə" on PC, the browser or itch.io
+					var video := st.find_child("VideoRow", true, false) != null
+					if video != Layout.has_ads():
+						fails += 1
+						push_error("VideoRow shown=%s but has_ads=%s (%s free)" % [video, Layout.has_ads(), sz[0]])
 			await _shot("%s_%s" % [sz[0], t])
 			# the lower part of the page, a screen at a time
 			# (the page may be laid out again meanwhile: find the scroll each time)
