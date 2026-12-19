@@ -1476,7 +1476,10 @@
     "Qut paketi": "Пакет Кут",
     "Geri qaytarma": "Возврат",
     "Başlanğıc sandığı": "Стартовый сундук",
-    "Dublikat": "Дубликат"
+    "Dublikat": "Дубликат",
+    "Mağazada daha {n} hökmdar var": "В магазине ещё {n} правителей",
+    "Bütün dövlətlər": "Все державы",
+    "Dövlət": "Держава"
   },
   "data": {
     "civs": {

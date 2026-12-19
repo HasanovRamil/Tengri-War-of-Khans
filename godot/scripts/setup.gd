@@ -11,7 +11,7 @@ static var join_code := ""
 static var room := {} ## the waiting room (Lobby's game summary) for the seat / room modes
 ## what the page held when the player went to the store from it; put back on return (same mode / code)
 static var _resume := {}
-const RESUME_KEYS := ["step", "size_id", "map_type", "win_mode", "score_limit", "difficulty", "rivals", "sel", "picked", "ruler_pick", "roster_pick", "humans", "team_size", "dip_mode", "turn_seconds", "visibility"]
+const RESUME_KEYS := ["step", "size_id", "map_type", "win_mode", "score_limit", "difficulty", "rivals", "sel", "picked", "ruler_pick", "roster_pick", "civ_filter", "humans", "team_size", "dip_mode", "turn_seconds", "visibility"]
 
 const SHOWN_UNITS := ["warrior", "spearman", "archer", "rider", "horseArcher", "catapult", "boat", "ship", "bigShip"]
 const BRANCH_LIST := ["economy", "riding", "forest", "mining", "navy", "state"]
@@ -27,6 +27,7 @@ var sel := "mamluk"
 var picked: Array = ["europeanHuns"]
 var ruler_pick := {} ## civ -> 0..2
 var roster_pick := {} ## civ -> roster ruler id (the 10+1 army)
+var civ_filter := "" ## the ruler grid: only this state's rulers ("" = every owned ruler)
 var humans := 2 ## online: people in the game
 var team_size := 0 ## online: people per alliance, 0 = everyone for themselves
 var dip_mode := "simple" ## diplomacy: "simple" / "alliance" (Elçilik, Andlaşma open) / "noAlliance" (war only)
@@ -411,26 +412,58 @@ func _settings() -> void:
 
 
 func _states() -> void:
-	_section(I18n.t("Hər oyunçu üçün növbə ilə bir dövlət seç") if mode == "hotseat" else I18n.t("Dövlətini seç"))
+	# the player picks a ruler; the state comes with the ruler (the 10+1 army)
+	_section(I18n.t("Hər oyunçu üçün növbə ilə bir hökmdar seç") if mode == "hotseat" else I18n.t("Hökmdarını seç"))
 	var vp := get_viewport().get_visible_rect().size
-	var cols := (8 if UiKit.is_wide(self) else 5) if vp.x > vp.y else 4
-	# only the states this player owns; the others are bought in the store (the line below)
+	var cols := (7 if UiKit.is_wide(self) else 5) if vp.x > vp.y else 3
 	var owned_ids := owned_civs()
-	for group in [["turk", I18n.t("Türk xaqanlıqları")], ["world", I18n.t("Dünya imperiyaları")]]:
-		var ids: Array = owned_ids.filter(func(c): return Data.civs[c].group == group[0])
-		if ids.is_empty():
+	if not owned_ids.is_empty() and _rid(sel) == "":
+		sel = String(owned_ids[0])
+	if not owned_ids.has(civ_filter):
+		civ_filter = ""
+	# the state is only a filter
+	if owned_ids.size() > 1:
+		var items := [["", I18n.t("Bütün dövlətlər")]]
+		for c in owned_ids:
+			items.append([c, I18n.civ_short(c)])
+		var frow := HBoxContainer.new()
+		frow.add_theme_constant_override("separation", 10)
+		var fl := UiKit.label(I18n.t("Dövlət"), 17, UiKit.DIM)
+		fl.autowrap_mode = TextServer.AUTOWRAP_OFF
+		fl.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		frow.add_child(fl)
+		var ob := OptionButton.new()
+		ob.name = "CivFilter"
+		ob.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		ob.custom_minimum_size.y = 48
+		ob.add_theme_font_size_override("font_size", 17)
+		for i in items.size():
+			ob.add_item(items[i][1], i)
+			if items[i][0] == civ_filter:
+				ob.select(i)
+		ob.item_selected.connect(func(i: int):
+			civ_filter = String(items[i][0])
+			_build())
+		frow.add_child(ob)
+		_body.add_child(frow)
+	var grid := GridContainer.new()
+	grid.name = "RulerGrid"
+	grid.columns = cols
+	grid.add_theme_constant_override("h_separation", 8)
+	grid.add_theme_constant_override("v_separation", 8)
+	grid.mouse_filter = Control.MOUSE_FILTER_PASS
+	for c in owned_ids:
+		if civ_filter != "" and c != civ_filter:
 			continue
-		_body.add_child(UiKit.label(group[1], 20, UiKit.DIM, true))
-		var grid := GridContainer.new()
-		grid.columns = cols
-		grid.add_theme_constant_override("h_separation", 8)
-		grid.add_theme_constant_override("v_separation", 8)
-		grid.mouse_filter = Control.MOUSE_FILTER_PASS
-		for id in ids:
-			grid.add_child(_card(id))
-		_body.add_child(grid)
-	if owned_ids.size() < Data.civ_ids.size():
-		_body.add_child(_store_line(Data.civ_ids.size() - owned_ids.size()))
+		for rid in Store.owned_rulers(c):
+			grid.add_child(_ruler_card(String(c), String(rid)))
+	_body.add_child(grid)
+	var not_owned := 0
+	for id in Data.roster:
+		if not Store.owns_ruler(id):
+			not_owned += 1
+	if not_owned > 0:
+		_body.add_child(_store_line(not_owned))
 	# the rulers of the last tapped state
 	var civ: Dictionary = Data.civs[sel]
 	var box := PanelContainer.new()
@@ -452,32 +485,16 @@ func _states() -> void:
 	var tv := VBoxContainer.new()
 	tv.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	top.add_child(tv)
-	tv.add_child(UiKit.title(I18n.civ_name(sel), 24, Color(civ.color).lightened(0.3)))
-	tv.add_child(UiKit.label(" · ".join(PackedStringArray(I18n.civ_strengths(sel))), 16, UiKit.DIM))
+	# the ruler leads; the state comes with him
+	tv.add_child(UiKit.title(_king_name(sel), 24, Color(civ.color).lightened(0.3)))
+	tv.add_child(UiKit.label(I18n.civ_name(sel) + " · " + " · ".join(PackedStringArray(I18n.civ_strengths(sel))), 16, UiKit.DIM))
 	var info_btn := UiKit.button(I18n.t("Özəlliklər"), func(): _show_civ_details(sel), "second")
 	info_btn.icon = MapArt.icon("question")
 	info_btn.add_theme_constant_override("icon_max_width", 26)
 	info_btn.custom_minimum_size = Vector2(142, 48)
 	info_btn.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	top.add_child(info_btn)
-	bv.add_child(UiKit.label(I18n.t("Hökmdarını seç"), 18, UiKit.DIM))
-	# the rulers of this state the player holds (each with its own 11th soldier); the rest are in the store
-	var row := HFlowContainer.new()
-	row.add_theme_constant_override("h_separation", 6)
-	row.add_theme_constant_override("v_separation", 6)
 	var picked_rid := _rid(sel)
-	for rid in Store.owned_rulers(sel):
-		var rr: Dictionary = Data.roster[rid]
-		var lbl := I18n.ruler_name({"civId": sel, "rulerId": rid, "ruler": int(String(rr.legacy).split(":")[1]) - 1 if rr.get("legacy") is String else null})
-		var b := UiKit.button(lbl, func(): roster_pick[sel] = rid; _build(), "tab_on" if rid == picked_rid else "second")
-		b.clip_text = true
-		b.custom_minimum_size = Vector2(150, 48)
-		b.add_theme_font_size_override("font_size", 18)
-		row.add_child(b)
-	var more_b := UiKit.button("🔒 " + I18n.t("Başqa hökmdarlar mağazada"), _open_store, "second")
-	more_b.add_theme_font_size_override("font_size", 16)
-	row.add_child(more_b)
-	bv.add_child(row)
 	# the chosen ruler's army: the common soldiers and his own 11th
 	var lvl := _ruler(sel)
 	var royal := String(Data.roster[picked_rid].get("unitType", "")) if picked_rid != "" else ""
@@ -549,7 +566,7 @@ func _store_line(more: int) -> Control:
 	row.add_theme_constant_override("v_separation", 6)
 	row.mouse_filter = Control.MOUSE_FILTER_PASS
 	panel.add_child(row)
-	var l := UiKit.label(I18n.t("Mağazada daha {n} dövlət var", {"n": more}), 17, UiKit.DIM)
+	var l := UiKit.label(I18n.t("Mağazada daha {n} hökmdar var", {"n": more}), 17, UiKit.DIM)
 	l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	l.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	l.custom_minimum_size.x = 200
@@ -626,6 +643,81 @@ func _card(id: String) -> Control:
 	b.add_child(q)
 	b.pressed.connect(func(): _tap(id))
 	return b
+
+
+## A ruler the player holds: the portrait (or "?"), the name, the state's flag and name. Tap = lead with it.
+func _ruler_card(civ_id: String, rid: String) -> Control:
+	var c: Dictionary = Data.civs[civ_id]
+	var r: Dictionary = Data.roster[rid]
+	var order := picked.find(civ_id)
+	var on: bool = (order >= 0 if mode == "hotseat" else civ_id == sel) and _rid(civ_id) == rid
+	var b := Button.new()
+	b.name = "Ruler_" + rid.replace(".", "_")
+	b.focus_mode = Control.FOCUS_NONE
+	b.mouse_filter = Control.MOUSE_FILTER_PASS
+	b.custom_minimum_size = Vector2(0, 178)
+	b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	var sb := UiKit.box(UiKit.PANEL2 if on else UiKit.PANEL, 16)
+	if on:
+		sb.border_color = Color(c.color)
+		sb.set_border_width_all(3)
+	for st in ["normal", "hover", "pressed"]:
+		b.add_theme_stylebox_override(st, sb)
+	var v := VBoxContainer.new()
+	v.set_anchors_preset(Control.PRESET_FULL_RECT)
+	v.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	v.alignment = BoxContainer.ALIGNMENT_CENTER
+	v.add_theme_constant_override("separation", 2)
+	b.add_child(v)
+	var pic := RulerSheet.picture(_roster_portrait(rid), 84.0)
+	pic.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	v.add_child(pic)
+	var leg = r.get("legacy")
+	var name := I18n.ruler_name({"civId": civ_id, "rulerId": rid, "ruler": int(String(leg).split(":")[1]) - 1 if leg is String else null})
+	var l := UiKit.label(name, 15, Color(c.color).lightened(0.35) if on else UiKit.TEXT, true)
+	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	l.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	l.autowrap_mode = TextServer.AUTOWRAP_OFF
+	l.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	l.clip_text = true
+	l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	v.add_child(l)
+	var srow := HBoxContainer.new()
+	srow.alignment = BoxContainer.ALIGNMENT_CENTER
+	srow.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	srow.add_theme_constant_override("separation", 4)
+	var f := Home._flag(civ_id, 22)
+	f.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	srow.add_child(f)
+	var sl := UiKit.label(I18n.civ_short(civ_id), 12, UiKit.DIM)
+	sl.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	sl.autowrap_mode = TextServer.AUTOWRAP_OFF
+	srow.add_child(sl)
+	v.add_child(srow)
+	if mode == "hotseat" and order >= 0 and on:
+		var n := UiKit.label(str(order + 1), 18, UiKit.ON_GOLD, true)
+		n.add_theme_stylebox_override("normal", UiKit.disc(UiKit.GOLD, 32))
+		n.autowrap_mode = TextServer.AUTOWRAP_OFF
+		n.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		n.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+		n.position = Vector2(6, 6)
+		n.custom_minimum_size = Vector2(32, 32)
+		n.size = Vector2(32, 32)
+		n.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		b.add_child(n)
+	b.pressed.connect(func(): _tap_ruler(civ_id, rid))
+	return b
+
+
+## A ruler tapped: lead with it. Hot seat: a state sits once, so another ruler of a seated state swaps in.
+func _tap_ruler(civ_id: String, rid: String) -> void:
+	var was := _rid(civ_id)
+	roster_pick[civ_id] = rid
+	if mode == "hotseat" and picked.has(civ_id) and was != rid:
+		sel = civ_id
+		_build()
+		return
+	_tap(civ_id)
 
 
 ## Full, wide, detailed CivDetails modal matching the full encyclopedia (army comparison, full tech tree, levels)

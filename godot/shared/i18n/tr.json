@@ -1476,7 +1476,10 @@
     "Qut paketi": "Kut paketi",
     "Geri qaytarma": "İade",
     "Başlanğıc sandığı": "Başlangıç sandığı",
-    "Dublikat": "Kopya"
+    "Dublikat": "Kopya",
+    "Mağazada daha {n} hökmdar var": "Mağazada {n} hükümdar daha var",
+    "Bütün dövlətlər": "Tüm devletler",
+    "Dövlət": "Devlet"
   },
   "data": {
     "civs": {

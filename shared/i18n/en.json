@@ -1476,7 +1476,10 @@
     "Qut paketi": "Qut pack",
     "Geri qaytarma": "Refund",
     "Başlanğıc sandığı": "Starter chest",
-    "Dublikat": "Duplicate"
+    "Dublikat": "Duplicate",
+    "Mağazada daha {n} hökmdar var": "{n} more rulers in the store",
+    "Bütün dövlətlər": "All states",
+    "Dövlət": "State"
   },
   "data": {
     "civs": {
