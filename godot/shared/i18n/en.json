@@ -1422,7 +1422,11 @@
     "Kolleksiyaya bax": "View collection",
     "Hesab və hərəkətlər": "Account and actions",
     "Hesab ayarları": "Account settings",
-    "Hələ nailiyyət yoxdur": "No achievements yet"
+    "Hələ nailiyyət yoxdur": "No achievements yet",
+    "Otaq kodu": "Room code",
+    "Kodu göstər": "Show the code",
+    "Kodu gizlət": "Hide the code",
+    "Oyun ayarları": "Game settings"
   },
   "data": {
     "civs": {

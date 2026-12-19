@@ -57,6 +57,8 @@ func _screens() -> Array:
 		["profile", true, func(): Profile.return_to_scene = "home"; Store.wallet = {"qut": 1250, "level": 7, "xpIn": 420, "xpNeed": 700}, func(s): s.me = {"name": "Ramil", "email": "ramil@example.com", "stats": {"played": 24, "won": 15, "playing": 2, "friends": 6}}; s._build()],
 		["friends", true, func(): Friends.invite_game = "", null],
 		["lobby", true, func(): pass, null],
+		["lobby_room", false, func(): Lobby.code_hidden = false, func(s): s.g = _room(); s._build()],
+		["lobby_hidden", false, func(): Lobby.code_hidden = true, func(s): s.g = _room(); s._build()],
 	]
 
 
@@ -118,3 +120,9 @@ func _shot(name: String) -> void:
 static func _tmp_dir(name: String) -> String:
 	var root := OS.get_environment("TEMP") if OS.get_name() == "Windows" else "/tmp"
 	return root.replace("\\", "/").path_join(name) + "/"
+
+
+## A waiting room as the server sends it (no server in this test)
+static func _room() -> Dictionary:
+	return {"code": "K7X29Q", "status": "lobby", "settings": {"sizeId": "medium", "turnSeconds": 180, "aiCount": 1, "maxHumans": 3, "visibility": "private", "mapType": "pangea", "winMode": "score", "scoreLimit": 5000, "difficulty": "normal"},
+		"seats": [{"name": "Ramil", "civId": "ottoman", "ruler": 0, "isYou": true, "host": true}, {"name": "Orxan", "civId": "safavid", "ruler": 1, "isYou": false}]}

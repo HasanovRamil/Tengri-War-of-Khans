@@ -1422,7 +1422,11 @@
     "Kolleksiyaya bax": "Открыть коллекцию",
     "Hesab və hərəkətlər": "Аккаунт и действия",
     "Hesab ayarları": "Настройки аккаунта",
-    "Hələ nailiyyət yoxdur": "Пока нет достижений"
+    "Hələ nailiyyət yoxdur": "Пока нет достижений",
+    "Otaq kodu": "Код комнаты",
+    "Kodu göstər": "Показать код",
+    "Kodu gizlət": "Скрыть код",
+    "Oyun ayarları": "Настройки игры"
   },
   "data": {
     "civs": {

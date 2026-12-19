@@ -8,6 +8,8 @@ const Report := preload("res://scripts/ui/report.gd")
 
 static var game_id := ""
 
+## the eye beside the room code hides it (dots) for a shared or streamed screen; kept until the app closes
+static var code_hidden := false
 var g := {}
 var error := ""
 var _poll := 0.0
@@ -75,6 +77,13 @@ func _name_of(list: Array, id) -> String:
 	return ""
 
 
+## The room code as shown: spaced out, or dots while it is hidden
+func _code_text(c: String) -> String:
+	if code_hidden:
+		return " ".join(PackedStringArray(Array("•".repeat(c.length()).split(""))))
+	return " ".join(PackedStringArray(Array(c.split(""))))
+
+
 func _build() -> void:
 	var parts := UiKit.page(self, I18n.t("Gözləmə otağı"), func(): App.go("online"))
 	var body: VBoxContainer = parts[0]
@@ -88,14 +97,47 @@ func _build() -> void:
 	var vis := UiKit.label("🌍 " + I18n.t("Açıq oyun — siyahıda görünür, hər kəs qoşula bilər") if st.get("visibility") == "public" else "🔒 " + I18n.t("Gizli oyun — yalnız otaq kodu ilə"), 20, UiKit.GOLD, true)
 	vis.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	body.add_child(vis)
-	var l := UiKit.label(I18n.t("Otaq kodu — dostlarına göndər"), 20, UiKit.DIM)
-	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	body.add_child(l)
-	var code := UiKit.title(" ".join(PackedStringArray(Array(str(g.code).split("")))), 64)
+	# the room code in its own yurt box; the eye hides it (•••) when the screen is shared or streamed
+	var code_box := PanelContainer.new()
+	code_box.add_theme_stylebox_override("panel", Yurt.section_box(18))
+	body.add_child(code_box)
+	var cv := VBoxContainer.new()
+	cv.add_theme_constant_override("separation", 8)
+	code_box.add_child(cv)
+	cv.add_child(Yurt.section(I18n.t("Otaq kodu"), 20))
+	var row := HBoxContainer.new()
+	row.alignment = BoxContainer.ALIGNMENT_CENTER
+	row.add_theme_constant_override("separation", 14)
+	cv.add_child(row)
+	var code := UiKit.title(_code_text(str(g.code)), 56)
+	code.name = "RoomCode"
 	code.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	body.add_child(code)
+	code.autowrap_mode = TextServer.AUTOWRAP_OFF
+	row.add_child(code)
+	var eye := Button.new()
+	eye.name = "HideCode"
+	eye.focus_mode = Control.FOCUS_NONE
+	eye.flat = true
+	eye.toggle_mode = true
+	eye.button_pressed = code_hidden
+	eye.custom_minimum_size = Vector2(56, 56)
+	eye.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	eye.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	eye.tooltip_text = I18n.t("Kodu göstər") if code_hidden else I18n.t("Kodu gizlət")
+	eye.icon = UiKit.art("yt_i_eye")
+	eye.expand_icon = true
+	eye.modulate = Color(1, 1, 1, 0.55) if code_hidden else Color.WHITE
+	eye.toggled.connect(func(on: bool):
+		code_hidden = on
+		code.text = _code_text(str(g.code))
+		eye.modulate = Color(1, 1, 1, 0.55) if on else Color.WHITE
+		eye.tooltip_text = I18n.t("Kodu göstər") if on else I18n.t("Kodu gizlət"))
+	row.add_child(eye)
+	var l := UiKit.label(I18n.t("Otaq kodu — dostlarına göndər"), 18, UiKit.DIM)
+	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	cv.add_child(l)
 	var copy := UiKit.button("📋 " + I18n.t("Kodu kopyala"), func(): DisplayServer.clipboard_set(str(g.code)))
-	body.add_child(copy)
+	cv.add_child(copy)
 	# in the room: change my state / ruler; the host also changes the settings; anyone can leave
 	var acts := HFlowContainer.new()
 	acts.add_theme_constant_override("h_separation", 8)
@@ -118,12 +160,20 @@ func _build() -> void:
 	lines.append(I18n.t("Diplomatiya: {name}", {"name": I18n.t("İttifaq") if dm == "alliance" else (I18n.t("İttifaqsız") if dm == "noAlliance" else I18n.t("Sadə"))}))
 	if int(st.aiCount) > 0:
 		lines.append(I18n.t("Çətinlik: {name}", {"name": _name_of(Data.game.difficulties, st.get("difficulty", "normal"))}))
+	# the game's settings in a yurt box of their own
+	var set_box := PanelContainer.new()
+	set_box.add_theme_stylebox_override("panel", Yurt.section_box(18))
+	body.add_child(set_box)
+	var sv := VBoxContainer.new()
+	sv.add_theme_constant_override("separation", 4)
+	set_box.add_child(sv)
+	sv.add_child(Yurt.section(I18n.t("Oyun ayarları"), 20))
 	for t in lines:
 		var x := UiKit.label(t, 18, UiKit.DIM)
 		x.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		body.add_child(x)
+		sv.add_child(x)
 
-	body.add_child(UiKit.title("%s %d/%d" % [I18n.t("Oyunçular"), g.seats.size(), st.maxHumans], 26, UiKit.TEXT))
+	body.add_child(Yurt.section("%s %d/%d" % [I18n.t("Oyunçular"), g.seats.size(), st.maxHumans], 22))
 	if g.seats.size() < int(st.maxHumans):
 		body.add_child(UiKit.button("👥 " + I18n.t("Dost dəvət et"), func():
 			Friends.invite_game = game_id
