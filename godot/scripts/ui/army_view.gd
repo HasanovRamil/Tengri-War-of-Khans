@@ -21,8 +21,9 @@ const TRAITS := {
 ## The soldiers a ruler (level 0…2) leads: the 9 common ones and army[0…level]
 static func units_of(civ: String, level: int, royal := "") -> Array:
 	var out := COMMON.duplicate()
-	# the 10+1 army: the common soldiers and the ruler's own 11th
+	# the 10+1 army: ten common soldiers (the nine and the city guard) and the ruler's own 11th
 	if royal != "":
+		out.append("militia")
 		out.append(royal)
 		return out
 	var army: Array = Rules.army_of(civ)
@@ -90,6 +91,8 @@ static func build(civ: String, level: int, columns := 2, compact := false, real_
 	if not compact:
 		for ut in COMMON:
 			ordered.append(ut)
+		if royal != "":
+			ordered.append("militia")
 	for ut in ordered:
 		var own := army.has(ut)
 		var newest := own and army.find(ut) == level

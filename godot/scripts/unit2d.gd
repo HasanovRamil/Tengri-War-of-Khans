@@ -87,6 +87,9 @@ static func is_siege(type: String) -> bool:
 static func soldier_art(civ_id: String, type: String, level: int) -> Texture2D:
 	if not SOLDIER_ART_FOLDER.has(civ_id) or type == "king" or type == "commander":
 		return null
+	# a ruler's 11th that is one of the state's own soldiers (units.json "baseOf": Fatih → Dəli) wears its picture
+	Data.ensure()
+	type = String(Data.units.get("baseOf", {}).get(type, type))
 	var key := "%s|%s|%d" % [civ_id, type, level]
 	if not _soldier_art.has(key):
 		var tex: Texture2D = null

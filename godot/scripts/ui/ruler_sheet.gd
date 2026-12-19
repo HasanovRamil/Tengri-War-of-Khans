@@ -6,9 +6,10 @@ extends RefCounted
 ## beside every short ruler description (store, game setup, in the game).
 
 
-## The short-form button: put it beside a ruler's short description
-static func more_button(host: Control, civ: String, level: int) -> Button:
-	var b := UiKit.button(I18n.t("Hamısına bax"), func(): open(host, civ, level), "second")
+## The short-form button: put it beside a ruler's short description. royal / roster_id: the roster ruler's
+## own 11th soldier and id, so the sheet shows the same soldier as the short form ("" = the state's old army)
+static func more_button(host: Control, civ: String, level: int, royal := "", roster_id := "") -> Button:
+	var b := UiKit.button(I18n.t("Hamısına bax"), func(): open(host, civ, level, royal, roster_id), "second")
 	b.icon = MapArt.icon("question")
 	b.add_theme_constant_override("icon_max_width", 22)
 	b.add_theme_font_size_override("font_size", 16)

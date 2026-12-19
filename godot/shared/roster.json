@@ -454,13 +454,21 @@
    "legacy": "ottoman:2",
    "portrait": "ottoman_1",
    "unique": {
-    "name": "Şahi Mühasirə Topu",
-    "role": "Ağır artilleriya",
-    "hp": 9,
-    "attack": 5,
-    "defense": 0,
-    "move": 1,
-    "range": 3
+    "name": "Dəli",
+    "role": "Süvari",
+    "hp": 12,
+    "attack": 3,
+    "defense": 1,
+    "move": 3,
+    "range": 1,
+    "basedOn": "deli",
+    "pdf": {
+     "name": "Şahi Mühasirə Topu",
+     "hp": 9,
+     "attack": 5,
+     "defense": 0,
+     "move": 1
+    }
    },
    "unitType": "royal_ottoman_fatih_sultan_mehmed"
   },
@@ -608,13 +616,14 @@
    "legacy": null,
    "portrait": null,
    "unique": {
-    "name": "Varna Azabı",
-    "role": "Yüngül hücum",
+    "name": "Yeniçəri",
+    "role": "Nizəçi",
     "hp": 12,
-    "attack": 4,
+    "attack": 3,
     "defense": 2,
     "move": 1,
-    "range": 1,
+    "range": 2,
+    "basedOn": "janissary",
     "pdf": {
      "name": "Varna Azabı",
      "hp": 11,
@@ -633,13 +642,21 @@
    "legacy": null,
    "portrait": null,
    "unique": {
-    "name": "Bağdad Topçusu",
-    "role": "Artilleriya",
-    "hp": 9,
-    "attack": 4,
-    "defense": 1,
-    "move": 1,
-    "range": 3
+    "name": "Sipahi",
+    "role": "Süvari",
+    "hp": 13,
+    "attack": 3,
+    "defense": 2,
+    "move": 2,
+    "range": 1,
+    "basedOn": "sipahi",
+    "pdf": {
+     "name": "Bağdad Topçusu",
+     "hp": 9,
+     "attack": 4,
+     "defense": 1,
+     "move": 1
+    }
    },
    "unitType": "royal_ottoman_iv_murad"
   },
@@ -719,13 +736,21 @@
    "legacy": null,
    "portrait": null,
    "unique": {
-    "name": "Sürət Topçusu",
-    "role": "Yüngül topçu",
-    "hp": 9,
+    "name": "Yeniçəri",
+    "role": "Nizəçi",
+    "hp": 12,
     "attack": 3,
-    "defense": 1,
-    "move": 2,
-    "range": 3
+    "defense": 2,
+    "move": 1,
+    "range": 2,
+    "basedOn": "janissary",
+    "pdf": {
+     "name": "Sürət Topçusu",
+     "hp": 9,
+     "attack": 3,
+     "defense": 1,
+     "move": 2
+    }
    },
    "unitType": "royal_ottoman_iii_mustafa"
   },
@@ -1352,13 +1377,21 @@
    "legacy": "timurid:1",
    "portrait": "timurid_0",
    "unique": {
-    "name": "Səmərqənd Mühəndisi",
-    "role": "Mühasirə/Elm",
-    "hp": 10,
-    "attack": 2,
-    "defense": 3,
+    "name": "Döyüş fili",
+    "role": "Döyüş fili",
+    "hp": 16,
+    "attack": 4,
+    "defense": 1,
     "move": 1,
-    "range": 3
+    "range": 1,
+    "basedOn": "elephant",
+    "pdf": {
+     "name": "Səmərqənd Mühəndisi",
+     "hp": 10,
+     "attack": 2,
+     "defense": 3,
+     "move": 1
+    }
    },
    "unitType": "royal_timurid_ulug_bey"
   },
@@ -2339,13 +2372,14 @@
    "legacy": "rome:3",
    "portrait": "rome_2",
    "unique": {
-    "name": "Dakiya Ballistası",
-    "role": "Artilleriya",
+    "name": "Legioner",
+    "role": "Piyada",
     "hp": 12,
-    "attack": 4,
-    "defense": 0,
+    "attack": 2,
+    "defense": 4,
     "move": 1,
-    "range": 3,
+    "range": 1,
+    "basedOn": "legionary",
     "pdf": {
      "name": "Dakiya Ballistası",
      "hp": 8,
@@ -2439,13 +2473,14 @@
    "legacy": null,
    "portrait": null,
    "unique": {
-    "name": "Flavi Mühasirəçisi",
-    "role": "Mühasirə",
-    "hp": 12,
+    "name": "Pretorian",
+    "role": "Piyada",
+    "hp": 13,
     "attack": 3,
-    "defense": 1,
+    "defense": 3,
     "move": 1,
-    "range": 3,
+    "range": 1,
+    "basedOn": "praetorian",
     "pdf": {
      "name": "Flavi Mühasirəçisi",
      "hp": 10,
@@ -2514,13 +2549,21 @@
    "legacy": "mughal:1",
    "portrait": "mughal_0",
    "unique": {
-    "name": "Panipat Top Arabası",
-    "role": "Artilleriya",
-    "hp": 9,
+    "name": "Döyüş fili",
+    "role": "Döyüş fili",
+    "hp": 16,
     "attack": 4,
     "defense": 1,
     "move": 1,
-    "range": 3
+    "range": 1,
+    "basedOn": "elephant",
+    "pdf": {
+     "name": "Panipat Top Arabası",
+     "hp": 9,
+     "attack": 4,
+     "defense": 1,
+     "move": 1
+    }
    },
    "unitType": "royal_mughal_babur"
   },
@@ -2757,13 +2800,14 @@
    "legacy": null,
    "portrait": null,
    "unique": {
-    "name": "Puna Topçusu",
-    "role": "Artilleriya",
+    "name": "Bargir atlısı",
+    "role": "Süvari",
     "hp": 12,
-    "attack": 4,
-    "defense": 0,
-    "move": 1,
-    "range": 3,
+    "attack": 3,
+    "defense": 1,
+    "move": 3,
+    "range": 1,
+    "basedOn": "bargir",
     "pdf": {
      "name": "Puna Topçusu",
      "hp": 9,
@@ -2857,13 +2901,14 @@
    "legacy": "france:3",
    "portrait": "france_2",
    "unique": {
-    "name": "Atlı Topçu",
-    "role": "Mobil artilleriya",
-    "hp": 10,
-    "attack": 4,
-    "defense": 1,
+    "name": "İmperator qvardiyası",
+    "role": "Nizəçi",
+    "hp": 12,
+    "attack": 3,
+    "defense": 2,
     "move": 1,
-    "range": 3,
+    "range": 2,
+    "basedOn": "guard",
     "pdf": {
      "name": "Atlı Topçu",
      "hp": 10,
@@ -3358,13 +3403,14 @@
    "legacy": "china:3",
    "portrait": "china_2",
    "unique": {
-    "name": "Od Oxu Arabası",
-    "role": "Artilleriya",
+    "name": "Çukonu arbaletçisi",
+    "role": "Oxçu",
     "hp": 12,
-    "attack": 4,
-    "defense": 0,
+    "attack": 3,
+    "defense": 2,
     "move": 1,
-    "range": 3,
+    "range": 2,
+    "basedOn": "chukonu",
     "pdf": {
      "name": "Od Oxu Arabası",
      "hp": 9,
@@ -3419,13 +3465,21 @@
    "legacy": null,
    "portrait": null,
    "unique": {
-    "name": "Xəzinə Gəmisi",
-    "role": "Dəniz gəmisi",
-    "hp": 13,
-    "attack": 3,
+    "name": "Od nizəsi",
+    "role": "Piyada",
+    "hp": 12,
+    "attack": 4,
     "defense": 2,
-    "move": 2,
-    "range": 1
+    "move": 1,
+    "range": 1,
+    "basedOn": "fireLance",
+    "pdf": {
+     "name": "Xəzinə Gəmisi",
+     "hp": 13,
+     "attack": 3,
+     "defense": 2,
+     "move": 2
+    }
    },
    "unitType": "royal_china_yonqle"
   },
@@ -3698,13 +3752,14 @@
    "legacy": null,
    "portrait": null,
    "unique": {
-    "name": "Mühasirə Ustası",
-    "role": "Mühasirə",
-    "hp": 12,
-    "attack": 4,
-    "defense": 0,
-    "move": 1,
-    "range": 3,
+    "name": "Keşik",
+    "role": "Atlı oxçu",
+    "hp": 10,
+    "attack": 3,
+    "defense": 1,
+    "move": 3,
+    "range": 2,
+    "basedOn": "keshik",
     "pdf": {
      "name": "Mühasirə Ustası",
      "hp": 9,
@@ -3841,13 +3896,21 @@
    "legacy": null,
    "portrait": null,
    "unique": {
-    "name": "Sahil Qalyonu",
-    "role": "Dəniz gəmisi",
-    "hp": 12,
+    "name": "Konkistador",
+    "role": "Süvari",
+    "hp": 13,
     "attack": 3,
     "defense": 2,
     "move": 2,
-    "range": 1
+    "range": 1,
+    "basedOn": "conquistador",
+    "pdf": {
+     "name": "Sahil Qalyonu",
+     "hp": 12,
+     "attack": 3,
+     "defense": 2,
+     "move": 2
+    }
    },
    "unitType": "royal_spain_iii_filipp"
   },
@@ -4338,13 +4401,21 @@
    "legacy": "afshar:3",
    "portrait": "afshar_2",
    "unique": {
-    "name": "Zənburək Dəvə Topu",
-    "role": "Mobil artilleriya",
-    "hp": 9,
-    "attack": 4,
-    "defense": 0,
+    "name": "Nəsəqçi qvardiyası",
+    "role": "Süvari",
+    "hp": 13,
+    "attack": 3,
+    "defense": 2,
     "move": 2,
-    "range": 3
+    "range": 1,
+    "basedOn": "nasaqchi",
+    "pdf": {
+     "name": "Zənburək Dəvə Topu",
+     "hp": 9,
+     "attack": 4,
+     "defense": 0,
+     "move": 2
+    }
    },
    "unitType": "royal_afshar_nadir_sah"
   },
@@ -5171,13 +5242,14 @@
    "legacy": "mamluk:2",
    "portrait": "mamluk_1",
    "unique": {
-    "name": "Nəffat (Neft Atan)",
-    "role": "Mühasirə",
+    "name": "Nəffat",
+    "role": "Oxçu",
     "hp": 12,
-    "attack": 4,
+    "attack": 5,
     "defense": 0,
     "move": 1,
-    "range": 3,
+    "range": 2,
+    "basedOn": "naffat",
     "pdf": {
      "name": "Nəffat (Neft Atan)",
      "hp": 9,
@@ -5514,13 +5586,21 @@
    "legacy": "egypt:2",
    "portrait": "egypt_1",
    "unique": {
-    "name": "Firon Döyüş Arabası",
-    "role": "Elit araba",
+    "name": "Firon arabası",
+    "role": "Süvari",
     "hp": 13,
     "attack": 3,
     "defense": 2,
     "move": 2,
-    "range": 1
+    "range": 1,
+    "basedOn": "pharaohChariot",
+    "pdf": {
+     "name": "Firon Döyüş Arabası",
+     "hp": 13,
+     "attack": 3,
+     "defense": 2,
+     "move": 2
+    }
    },
    "unitType": "royal_egypt_ii_ramses"
   },
@@ -5557,13 +5637,14 @@
    "legacy": null,
    "portrait": null,
    "unique": {
-    "name": "Punt Ticarət Gəmisi",
-    "role": "Dəniz gəmisi",
-    "hp": 15,
-    "attack": 2,
-    "defense": 2,
-    "move": 2,
-    "range": 1,
+    "name": "Medjay",
+    "role": "Oxçu",
+    "hp": 12,
+    "attack": 4,
+    "defense": 1,
+    "move": 1,
+    "range": 2,
+    "basedOn": "medjay",
     "pdf": {
      "name": "Punt Ticarət Gəmisi",
      "hp": 12,
@@ -6150,13 +6231,14 @@
    "legacy": "ayyubid:3",
    "portrait": "ayyubid_2",
    "unique": {
-    "name": "Trebuşet Ustası",
-    "role": "Elit mühasirə",
-    "hp": 9,
-    "attack": 5,
-    "defense": 0,
-    "move": 1,
-    "range": 3,
+    "name": "Məmlük atlısı",
+    "role": "Süvari",
+    "hp": 13,
+    "attack": 3,
+    "defense": 2,
+    "move": 2,
+    "range": 1,
+    "basedOn": "mamlukCav",
     "pdf": {
      "name": "Trebuşet Ustası",
      "hp": 8,
@@ -6293,13 +6375,21 @@
    "legacy": "byzantium:1",
    "portrait": "byzantium_0",
    "unique": {
-    "name": "Dromon (Yunan Odu)",
-    "role": "Dəniz gəmisi",
+    "name": "Varyaq qvardiyası",
+    "role": "Piyada",
     "hp": 12,
-    "attack": 3,
+    "attack": 4,
     "defense": 2,
-    "move": 2,
-    "range": 1
+    "move": 1,
+    "range": 1,
+    "basedOn": "varangian",
+    "pdf": {
+     "name": "Dromon (Yunan Odu)",
+     "hp": 12,
+     "attack": 3,
+     "defense": 2,
+     "move": 2
+    }
    },
    "unitType": "royal_byzantium_i_herakli"
   },
@@ -6554,13 +6644,21 @@
    "legacy": "babylon:3",
    "portrait": "babylon_2",
    "unique": {
-    "name": "Babil Döyüş Arabası",
-    "role": "Elit araba",
+    "name": "Babil arabası",
+    "role": "Süvari",
     "hp": 13,
     "attack": 3,
     "defense": 2,
     "move": 2,
-    "range": 1
+    "range": 1,
+    "basedOn": "babylonChariot",
+    "pdf": {
+     "name": "Babil Döyüş Arabası",
+     "hp": 13,
+     "attack": 3,
+     "defense": 2,
+     "move": 2
+    }
    },
    "unitType": "royal_babylon_ii_navuxodonosor"
   },
@@ -6647,13 +6745,14 @@
    "legacy": "assyria:3",
    "portrait": "assyria_2",
    "unique": {
-    "name": "Assur Taranı",
-    "role": "Elit mühasirə",
-    "hp": 10,
-    "attack": 4,
-    "defense": 1,
-    "move": 1,
-    "range": 3,
+    "name": "Assur arabası",
+    "role": "Süvari",
+    "hp": 13,
+    "attack": 3,
+    "defense": 2,
+    "move": 2,
+    "range": 1,
+    "basedOn": "assyrianChariot",
     "pdf": {
      "name": "Assur Taranı",
      "hp": 12,
@@ -6768,10 +6867,10 @@
     "name": "Mühasirə Oxçusu",
     "role": "Oxçu",
     "hp": 12,
-    "attack": 3,
+    "attack": 4,
     "defense": 1,
     "move": 1,
-    "range": 3,
+    "range": 2,
     "pdf": {
      "name": "Mühasirə Oxçusu",
      "hp": 10,
@@ -6790,13 +6889,14 @@
    "legacy": "hittite:3",
    "portrait": "hittite_2",
    "unique": {
-    "name": "Ağır Döyüş Arabası",
-    "role": "Elit araba",
-    "hp": 13,
-    "attack": 3,
-    "defense": 2,
-    "move": 2,
+    "name": "Hitt nizəçisi",
+    "role": "Nizəçi",
+    "hp": 12,
+    "attack": 2,
+    "defense": 4,
+    "move": 1,
     "range": 1,
+    "basedOn": "hittiteSpear",
     "pdf": {
      "name": "Ağır Döyüş Arabası",
      "hp": 13,
@@ -7076,13 +7176,21 @@
    "legacy": "sweden:3",
    "portrait": "sweden_2",
    "unique": {
-    "name": "Yüngül Alay Topu",
-    "role": "Mobil artilleriya",
-    "hp": 10,
+    "name": "Karolin",
+    "role": "Piyada",
+    "hp": 13,
     "attack": 3,
-    "defense": 1,
-    "move": 2,
-    "range": 3
+    "defense": 3,
+    "move": 1,
+    "range": 1,
+    "basedOn": "carolean",
+    "pdf": {
+     "name": "Yüngül Alay Topu",
+     "hp": 10,
+     "attack": 3,
+     "defense": 1,
+     "move": 2
+    }
    },
    "unitType": "royal_sweden_qustav_adolf"
   },
@@ -7155,13 +7263,21 @@
    "legacy": null,
    "portrait": null,
    "unique": {
-    "name": "Baltik Gəmisi",
-    "role": "Dəniz gəmisi",
-    "hp": 12,
+    "name": "Hakkapelitta",
+    "role": "Süvari",
+    "hp": 13,
     "attack": 3,
     "defense": 2,
     "move": 2,
-    "range": 1
+    "range": 1,
+    "basedOn": "hakkapeliitta",
+    "pdf": {
+     "name": "Baltik Gəmisi",
+     "hp": 12,
+     "attack": 3,
+     "defense": 2,
+     "move": 2
+    }
    },
    "unitType": "royal_sweden_iii_qustav"
   },
@@ -7198,13 +7314,21 @@
    "legacy": "portugal:3",
    "portrait": "portugal_2",
    "unique": {
-    "name": "Okean Karakası",
-    "role": "Elit dəniz gəmisi",
-    "hp": 13,
+    "name": "Arkebuzçu",
+    "role": "Oxçu",
+    "hp": 12,
     "attack": 3,
     "defense": 2,
-    "move": 2,
-    "range": 1
+    "move": 1,
+    "range": 2,
+    "basedOn": "arquebusier",
+    "pdf": {
+     "name": "Okean Karakası",
+     "hp": 13,
+     "attack": 3,
+     "defense": 2,
+     "move": 2
+    }
    },
    "unitType": "royal_portugal_i_manuel"
   },
@@ -7309,13 +7433,14 @@
    "legacy": "netherlands:3",
    "portrait": "netherlands_2",
    "unique": {
-    "name": "Geuzen Döyüş Gəmisi",
-    "role": "Elit dəniz gəmisi",
-    "hp": 10,
-    "attack": 5,
-    "defense": 1,
-    "move": 2,
+    "name": "Moris piyadası",
+    "role": "Nizəçi",
+    "hp": 13,
+    "attack": 3,
+    "defense": 3,
+    "move": 1,
     "range": 1,
+    "basedOn": "mauriceFoot",
     "pdf": {
      "name": "Geuzen Döyüş Gəmisi",
      "hp": 10,
@@ -7377,13 +7502,21 @@
    "legacy": null,
    "portrait": null,
    "unique": {
-    "name": "Mühasirə Mühəndisi",
-    "role": "Mühasirə",
-    "hp": 10,
-    "attack": 2,
-    "defense": 3,
+    "name": "Dəniz piyadası",
+    "role": "Oxçu",
+    "hp": 12,
+    "attack": 3,
+    "defense": 2,
     "move": 1,
-    "range": 3
+    "range": 2,
+    "basedOn": "marine",
+    "pdf": {
+     "name": "Mühasirə Mühəndisi",
+     "hp": 10,
+     "attack": 2,
+     "defense": 3,
+     "move": 1
+    }
    },
    "unitType": "royal_netherlands_frederik_hendrik"
   },
@@ -7395,13 +7528,14 @@
    "legacy": null,
    "portrait": null,
    "unique": {
-    "name": "Ticarət Fregatı",
-    "role": "Dəniz gəmisi",
-    "hp": 15,
-    "attack": 2,
+    "name": "Dəniz piyadası",
+    "role": "Oxçu",
+    "hp": 12,
+    "attack": 3,
     "defense": 2,
-    "move": 2,
-    "range": 1,
+    "move": 1,
+    "range": 2,
+    "basedOn": "marine",
     "pdf": {
      "name": "Ticarət Fregatı",
      "hp": 12,
@@ -8246,13 +8380,14 @@
    "legacy": null,
    "portrait": null,
    "unique": {
-    "name": "Kəşfiyyat Uzunqayığı",
-    "role": "Dəniz kəşfiyyatı",
-    "hp": 12,
-    "attack": 2,
-    "defense": 2,
-    "move": 3,
+    "name": "Huskarl",
+    "role": "Piyada",
+    "hp": 13,
+    "attack": 3,
+    "defense": 3,
+    "move": 1,
     "range": 1,
+    "basedOn": "huskarl",
     "pdf": {
      "name": "Kəşfiyyat Uzunqayığı",
      "hp": 11,

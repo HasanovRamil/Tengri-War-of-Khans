@@ -130,8 +130,24 @@ STATE_ADJ = {
     'timurid': 'Teymuri', 'mongols': 'Monqol', 'jerusalem': 'Qüds', 'austria': 'Avstriya', 'sweden': 'İsveç',
     'maratha': 'Maratha', 'eldiguzid': 'Atabəy',
 }
-def unique_of(r, civ):
-    pdf = {'hp': r['hp'], 'attack': r['attack'], 'defense': r['defense'], 'move': r['move'], 'range': range_of(r['role'], r['unit'])}
+# Catalogue soldiers whose words read as a ship or a siege engine ("dəniz", "mühasirə") but who are men that
+# fight on land: they keep their own name and fight as foot, riders or archers (range given where it differs)
+LAND = {
+    'europeanHuns.ernek': {},              # Qara dəniz Akınçısı: a horse archer
+    'eldiguzid.mehemmed-cahan-pehlevan': {},  # Eldəniz Atlı Oxçusu ("Eldəniz", not "dəniz"): a horse archer
+    'assyria.sinxerib': {'range': 2},      # Mühasirə Oxçusu: an archer
+    'seljuk.i-elaeddin-keyqubad': {},      # Alanya Dənizçisi
+    'mamluk.barsbay': {},                  # Kipr Dənizçisi
+    'portugal.ii-juan': {},                # Arkebuzçu Dənizçisi: an arquebusier
+    'netherlands.oranjli-moris': {},       # Dəniz Piyadası: marines
+    'vikings.erik-qirmizi': {},            # Qrenlandiya Dənizçisi
+    'mali.abu-bakr-ii': {},                # Atlantik Qayıqçısı
+    'ayyubid.turansah': {},                # Nil Qayıqçısı
+    'aztec.ii-montesuma': {},              # Göl Qayıqçısı
+}
+
+def unique_of(r, civ, rid=''):
+    pdf = {'hp': r['hp'], 'attack': r['attack'], 'defense': r['defense'], 'move': r['move'], 'range': LAND.get(rid, {}).get('range', range_of(r['role'], r['unit']))}
     b = balance(pdf)
     name = r['unit']
     if unit_names[name] > 1:
@@ -160,7 +176,7 @@ for r in src['rulers']:
         'rarity': RARITY[r['rarity']],
         'legacy': f'{leg[0]}:{leg[1]}' if leg else None,
         'portrait': f'{leg[0]}_{leg[1] - 1}' if leg else None,
-        'unique': unique_of(r, civ),
+        'unique': unique_of(r, civ, rid),
     })
 
 # ---- the 11th units as soldiers of the engine (shared/units.json, keys "royal_*") ----
@@ -170,10 +186,11 @@ for r in src['rulers']:
 def unit_id(rid):
     return 'royal_' + re.sub(r'[^a-z0-9]+', '_', rid.lower())
 
-def classes(u):
+def classes(u, rid=''):
     t = (u['role'] + ' ' + u['name']).lower()
-    naval = any(k in t for k in ('gəmi', 'dəniz', 'donanma', 'qayıq', 'uzunqayıq'))
-    siege = u['range'] >= 3
+    land = rid in LAND
+    naval = not land and any(k in t for k in ('gəmi', 'dəniz', 'donanma', 'qayıq', 'uzunqayıq'))
+    siege = not land and u['range'] >= 3
     elephant = 'fil' in t.split() or 'fili' in t
     cav = not naval and not siege and (elephant or any(k in t for k in ('atlı', 'süvari', 'dəvə', 'araba', 'kazak', 'hussar', 'husar', 'kirasir', 'cəngavər', 'lansier', 'sipahi', 'keşik', 'çapar', 'akınçı', 'axıncı', 'mamlük')))
     pike = not naval and not cav and any(k in t for k in ('nizə', 'hoplit', 'falanqa', 'pika', 'tersio'))
@@ -199,15 +216,21 @@ def write_units(rulers):
     path = ROOT / 'shared/units.json'
     units = json.loads(path.read_text())
     # drop the previous generation
-    for table in ('base', 'names', 'cost', 'looks', 'barracksUnitLevel', 'shipPortLevel', 'cargo'):
+    units.setdefault('baseOf', {})
+    for table in ('base', 'names', 'cost', 'looks', 'barracksUnitLevel', 'shipPortLevel', 'cargo', 'traits', 'baseOf'):
         units[table] = {k: v for k, v in units[table].items() if not k.startswith('royal_')}
-    for table in ('cavalry', 'meleeCavalry', 'foot', 'archers', 'pikes'):
+    for table in ('cavalry', 'meleeCavalry', 'lancers', 'foot', 'archers', 'pikes'):
         units[table] = [k for k in units[table] if not k.startswith('royal_')]
     for r in rulers:
         u = r['unique']
         uid = unit_id(r['id'])
         r['unitType'] = uid
-        c = classes(u)
+        own = u.get('basedOn')
+        if own:
+            # the state's own soldier: its class, look, trait and painting (units.json "baseOf")
+            _soldier_into(units, uid, own, u)
+            continue
+        c = classes(u, r['id'])
         base = {'hp': u['hp'], 'attack': u['attack'], 'defense': u['defense'], 'move': u['move'], 'range': u['range']}
         if c['naval']:
             base['naval'] = True
@@ -237,6 +260,100 @@ def write_units(rulers):
     else:
         path.write_text(text)
 
+# ---- the 10+1 army (approved 2026-12-19): ten common soldiers and one that is the ruler's own ----
+# Every state already has a cannon (Osmanlı: Şahi topu) and three ships among its ten common soldiers, and gives
+# some common soldiers a name of its own (Osmanlı warrior = Azab). A catalogue 11th that is a cannon or siege
+# engine, a ship, or one of the state's common soldiers under a longer name (Şahi Mühasirə Topu, Varna Azabı)
+# is only a name, not a soldier of his own. Such a ruler leads instead with one of his state's own soldiers
+# (civs.json "army", the soldiers the "Hökmdar məlumatı" sheet shows: Fatih → Dəli): the one of his old level
+# when he has one, else the one his state's other such rulers use least. The catalogue's unit stays under `pdf`.
+units_tbl = json.loads((ROOT / 'shared/units.json').read_text())
+COMMON = ('warrior', 'spearman', 'archer', 'rider', 'horseArcher', 'catapult', 'boat', 'ship', 'bigShip', 'militia')
+CLASS_LISTS = ('cavalry', 'meleeCavalry', 'lancers', 'foot', 'archers', 'pikes')
+
+def is_soldier(a):
+    """A state's own soldier that fights on land (not a ship, a cannon or a siege engine)"""
+    b = units_tbl['base'].get(a)
+    if not b or b.get('naval') or b.get('range', 1) >= 3:
+        return False
+    if units_tbl['looks'].get(a) in ('catapult', 'ship'):
+        return False
+    return a == 'elephant' or any(a in units_tbl[t] for t in CLASS_LISTS)
+
+def common_names(civ):
+    c = civs.get(civ, {})
+    names = [v['az'] for k, v in c.get('unitNames', {}).items() if k in COMMON]
+    if c.get('shipName'):
+        names.append(c['shipName'])
+    return [n.lower() for n in names]
+
+def plain_reason(r):
+    """Why a ruler's catalogue 11th is not his own ("" = it is)"""
+    u = r['unique']
+    c = classes(u, r['id'])
+    if c['siege']:
+        return 'top'
+    if c['naval']:
+        return 'gəmi'
+    nm = u['name'].lower()
+    if any(n in nm or nm in n for n in common_names(r['civId'])):
+        return 'adi'
+    return ''
+
+def role_of(a):
+    if a == 'elephant':
+        return 'Döyüş fili'
+    cav, arch = a in units_tbl['cavalry'], a in units_tbl['archers']
+    if cav:
+        return 'Atlı oxçu' if arch else 'Süvari'
+    if arch:
+        return 'Oxçu'
+    if a in units_tbl['pikes']:
+        return 'Nizəçi'
+    return 'Piyada'
+
+def soldier_name(civ, a):
+    un = civs[civ].get('unitNames', {}).get(a)
+    return un['az'] if un else units_tbl['names'].get(a, a)
+
+def _soldier_into(units, uid, a, u):
+    base = {k: u[k] for k in ('hp', 'attack', 'defense', 'move', 'range')}
+    units['base'][uid] = base
+    units['names'][uid] = u['name']
+    member = {t: a in units[t] for t in CLASS_LISTS}
+    kind = 'elephant' if a == 'elephant' else 'cav' if member['cavalry'] else 'archer' if member['archers'] else 'foot'
+    units['cost'][uid] = COST[kind]
+    units['looks'][uid] = units['looks'].get(a, a)
+    units['barracksUnitLevel'][uid] = 2
+    if a in units['traits']:
+        units['traits'][uid] = units['traits'][a]
+    units['baseOf'][uid] = a
+    for t in CLASS_LISTS:
+        if member[t]:
+            units[t].append(uid)
+
+used = collections.Counter()
+REPLACED = []
+for r in rulers:
+    if r['civId'] not in civs:
+        continue  # a state not on the map yet: not playable
+    why = plain_reason(r)
+    if not why:
+        continue
+    own = [a for a in civs[r['civId']].get('army', []) if is_soldier(a)]
+    if not own:
+        sys.exit(f"{r['id']}: its 11th is only a {why}, and its state has no soldier of its own to lead with")
+    lvl = int(r['legacy'].split(':')[1]) if r['legacy'] else 0
+    army = civs[r['civId']]['army']
+    pick = army[lvl - 1] if lvl and army[lvl - 1] in own else min(own, key=lambda a: (used[(r['civId'], a)], own.index(a)))
+    used[(r['civId'], pick)] += 1
+    old = r['unique']
+    src_row = next(x for x in src['rulers'] if civ_of[x['faction']] == r['civId'] and f"{r['civId']}.{slug(x['name'])}" == r['id'])
+    b = balance({k: units_tbl['base'][pick].get(k, 1) for k in ('hp', 'attack', 'defense', 'move', 'range')})
+    r['unique'] = {'name': soldier_name(r['civId'], pick), 'role': role_of(pick), **b, 'basedOn': pick,
+                   'pdf': {'name': src_row['unit'], **{k: src_row[k] for k in ('hp', 'attack', 'defense', 'move')}}}
+    REPLACED.append((r['id'], src_row['unit'], why, r['unique']['name']))
+
 write_units(rulers)
 
 out = {
@@ -253,6 +370,9 @@ if '--check' in sys.argv:
 else:
     dest.write_text(text)
     c = collections.Counter(r['rarity'] for r in rulers)
+    for rid, was, why, now in REPLACED:
+        print(f'  {rid}: {was} ({why}) -> {now}')
+    print(f"{len(REPLACED)} rulers lead with their state's own soldier instead of a cannon, a ship or a common soldier")
     print(f"{len(rulers)} rulers in {len(civ_of)} states: {dict(c)}; {sum(1 for r in rulers if r['legacy'])} carry an old id; {sum(1 for r in rulers if 'pdf' in r['unique'])} units balanced or renamed")
     for rar in ('standard', 'rare', 'epic'):
         ps = [power(r['unique']) for r in rulers if r['rarity'] == rar]
