@@ -685,7 +685,7 @@ static func _land(g, box: VBoxContainer, t: Dictionary) -> void:
 				var y: Dictionary = Rules.building_yield(me, b.type, lvl)
 				box.add_child(UiKit.label(line + "  (+" + UiKit.cost_text(y) + ")", 17, UiKit.TURQ))
 			if b.worked:
-				flow.add_child(_action_btn("villager", I18n.t("Kəndlini çağır"), {}, func(): g.order({"kind": "assign", "x": t.x, "y": t.y, "on": false}), "second"))
+				flow.add_child(_action_btn("villager", I18n.t("Kəndlini qov"), {}, func(): g.order({"kind": "assign", "x": t.x, "y": t.y, "on": false}), "second"))
 			else:
 				flow.add_child(_action_btn("villager", I18n.t("Kəndli göndər"), {}, func(): g.order({"kind": "assign", "x": t.x, "y": t.y, "on": true}), "main", Rules.free_villagers(s, g.ME) > 0))
 		elif not g._wide:
