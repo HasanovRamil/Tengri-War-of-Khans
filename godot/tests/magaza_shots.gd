@@ -93,9 +93,12 @@ func _run() -> void:
 						_present(st, id, "%s free" % sz[0])
 			await _shot("%s_%s" % [sz[0], t])
 			# the lower part of the page, a screen at a time
-			var sc := st.find_child("PageScroll", true, false) as ScrollContainer
-			if sz[0] == "ref" and sc != null:
+			# (the page may be laid out again meanwhile: find the scroll each time)
+			if sz[0] == "ref":
 				for k in [1, 2, 3]:
+					var sc := st.find_child("PageScroll", true, false) as ScrollContainer if is_instance_valid(st) else null
+					if sc == null:
+						break
 					sc.scroll_vertical = int(sc.size.y * 0.9 * k)
 					await _frames(3)
 					await _shot("%s_%s_%d" % [sz[0], t, k])
