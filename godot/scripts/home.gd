@@ -145,14 +145,14 @@ func _medallion(pic: String, r: Rect2, cb: Callable, id: String) -> TextureButto
 ## A label over a picture button, centred on `at` (the picture's own pixels), shrunk to fit `width`
 func _text_on(host: Control, text: String, at: Vector2, size_px: float, color: Color, width: float, lines := 1) -> void:
 	var k := host.size.x / float(host.get_meta("tex_w", host.size.x))
-	var l := _outlined(text, size_px * k, color, width * k, lines)
+	var l := outlined(text, size_px * k, color, width * k, lines)
 	l.position = at * k - l.size / 2.0
 	host.add_child(l)
 
 
 ## A bold label with a dark outline, kept at its size (the art does not grow with the text setting);
 ## shrunk until it fits `width` on one line, or on `lines` lines broken at the spaces
-func _outlined(text: String, size_px: float, color: Color, width: float, lines := 1) -> Label:
+static func outlined(text: String, size_px: float, color: Color, width: float, lines := 1) -> Label:
 	var l := Label.new()
 	l.set_meta("ts", true)
 	l.text = text
@@ -301,7 +301,7 @@ func _top_row(vs: Vector2) -> void:
 
 
 func _plain(text: String, size_px: float, color: Color, width: float) -> Label:
-	var l := _outlined(text, size_px, color, width)
+	var l := outlined(text, size_px, color, width)
 	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
 	l.add_theme_constant_override("outline_size", maxi(2, roundi(size_px * 0.14)))
 	return l
@@ -323,7 +323,7 @@ func _bottom_rows(vs: Vector2) -> void:
 		var b := _bare_button(Rect2(_sx + it[2] * _u, y, it[3] * _u, 134 * _u), it[4], plates)
 		b.name = "Plate" + str(it[1])
 		b.tooltip_text = I18n.t(it[0])
-		var l := _outlined(I18n.upper(I18n.t(it[0])), 19.0 * _u, CREAM, it[3] * 0.72 * _u)
+		var l := outlined(I18n.upper(I18n.t(it[0])), 19.0 * _u, CREAM, it[3] * 0.72 * _u)
 		l.position = Vector2(b.size.x / 2.0, 101 * _u) - l.size / 2.0
 		b.add_child(l)
 
@@ -374,7 +374,7 @@ func _bottom_rows(vs: Vector2) -> void:
 	var boot := get_node_or_null("/root/Boot")
 	if boot != null and int(boot.build) > 0:
 		note_line += " · v1.0.%d" % int(boot.build)
-	var note := _outlined(note_line, 14.0 * _u, Color(CREAM, 0.9), _sw - 24.0 * _u)
+	var note := outlined(note_line, 14.0 * _u, Color(CREAM, 0.9), _sw - 24.0 * _u)
 	note.add_theme_constant_override("outline_size", maxi(2, roundi(3.0 * _u)))
 	note.position = Vector2(_sx + 12.0 * _u, _bottom(1328.0, vs) - note.size.y / 2.0)
 	add_child(note)

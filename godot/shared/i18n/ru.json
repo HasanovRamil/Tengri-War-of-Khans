@@ -1290,7 +1290,17 @@
     "Oktyabr": "Октябрь",
     "Noyabr": "Ноябрь",
     "Dekabr": "Декабрь",
-    "Əməliyyat səhvdir": "Недопустимое действие"
+    "Əməliyyat səhvdir": "Недопустимое действие",
+    "Sürətli oyun": "Быстрая игра",
+    "Açıq oyunlardan birinə dərhal qoşul": "Сразу войти в открытую игру",
+    "Açıq oyun yoxdur: öz açıq oyununu yarat, başqaları qoşulsun": "Открытых игр нет: создай свою, и другие присоединятся",
+    "Oyun axtar": "Найти игру",
+    "Açıq oyun yarat": "Создать открытую игру",
+    "Otaq yarat": "Создать комнату",
+    "Öz otağını qur və dostlarını dəvət et": "Создай свою комнату и пригласи друзей",
+    "Yarat": "Создать",
+    "Otağa qoşul": "Войти в комнату",
+    "Yenilə": "Обновить"
   },
   "data": {
     "civs": {
