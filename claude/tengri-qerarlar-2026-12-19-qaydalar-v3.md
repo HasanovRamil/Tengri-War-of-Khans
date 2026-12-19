@@ -26,7 +26,14 @@ Versiya 2 (PR #46) Qut iqtisadiyyatından əvvəl yazılmışdı. PR #50 (birlə
 4. **`address`** boşdur (künye).
 5. AdMob qoşulanda: `npa=1`, `rdp=1`, `tag_for_under_age_of_consent`, UMP razılıq pəncərəsi və Play Data safety formasını dəyişmək.
 
-## PR #51 üçün tövsiyələr
+## PR #46 ilə yoxlama (Hüseynin istəyi: hamısını yoxla, düzdürsə qalsın)
+- PR #46 artıq main-dədir; v3 onun üstündə qurulub, heç nə silinməyib: 18 bölmə, ölkə yaş cədvəli, şikayət, /contact, /my-data, 6 KVKK bəndi olduğu kimi qalır.
+- Yaş cədvəli yoxlandı: Aİ ölkələri GDPR 8-ci maddəsinin milli rəqəmləri ilə üst-üstə düşür (Sloveniya 2023-dən 15, ZVOP-2). Çili 14 yeni 21.719 Qanunu ilə düzdür.
+- 18 yaş (`adultAge`) qalır: Koreyada oyun vaxtı qaydası 18-ə qədərdir, Taylandda 10–20 yaş üçün valideyn razılığı hər zaman məcburi deyil.
+- Əlavə olundu: Çili bölməsi; Koreyada 19 yaşdan kiçiyin razılıqsız alışının ləğvi.
+- İzlənməli: İspaniya yaşı 16-ya qaldıran qanun layihəsi (hələ qəbul olunmayıb); Koreyada yerli nümayəndə yalnız 100 000 Koreyalı istifadəçidən sonra.
+
+## PR #51 üçün tövsiyələr (PR #51-də edildi, commit 3d69dbe)
 - `/api/me/export` `ledger` cədvəlini də versin (indi yalnız `wallet` surəti).
 - Həftəlik sandığın ehtimalı hər açılışda dəyişir: Koreya və Google Play üçün hər açılışın cari ehtimalını göstərmək.
 - Aİ istehlakçı orqanlarının 2025 virtual valyuta prinsipləri: Qut qiymətinin yanında real pul ekvivalenti, zənciri «Qutla bərpa» kimi tələsdirən təkliflərə diqqət.
