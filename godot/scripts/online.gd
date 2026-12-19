@@ -434,8 +434,8 @@ func _unknown_face(d: float) -> Control:
 	n.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	c.add_child(n)
 	var q := Home.outlined("?", d * 0.6, LABEL_GOLD, d)
-	q.set_anchors_preset(Control.PRESET_FULL_RECT)
 	c.add_child(q)
+	q.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	return c
 
 
