@@ -1409,7 +1409,20 @@
     "Şifrə təyin et (min. 6 simvol)": "Придумайте пароль (мин. 6 символов)",
     "Şifrəni göstər": "Показать пароль",
     "Şifrəni yenidən daxil et": "Введите пароль ещё раз",
-    "Şifrənin təkrarı": "Повтор пароля"
+    "Şifrənin təkrarı": "Повтор пароля",
+    "Son oyunu davam et": "Продолжить последнюю игру",
+    "Yeni oyun qur": "Создать новую игру",
+    "Kompüterə qarşı tək oyna": "Играть одному против компьютера",
+    "Dünyanın hər yerindən rəqiblər": "Соперники со всего мира",
+    "Dostlarla bir cihazda növbə ilə": "По очереди с друзьями на одном устройстве",
+    "Statistika": "Статистика",
+    "Qələbələr": "Победы",
+    "Məğlubiyyətlər": "Поражения",
+    "Hökmdarlar": "Правители",
+    "Kolleksiyaya bax": "Открыть коллекцию",
+    "Hesab və hərəkətlər": "Аккаунт и действия",
+    "Hesab ayarları": "Настройки аккаунта",
+    "Hələ nailiyyət yoxdur": "Пока нет достижений"
   },
   "data": {
     "civs": {

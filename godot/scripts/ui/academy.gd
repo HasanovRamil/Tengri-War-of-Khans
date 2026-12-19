@@ -41,43 +41,15 @@ func _ready() -> void:
 
 
 func _build() -> void:
-	UiKit.clear(self)
-	var bg := ColorRect.new()
-	bg.color = UiKit.BG
-	bg.set_anchors_preset(Control.PRESET_FULL_RECT)
-	add_child(bg)
-
-	var margin := MarginContainer.new()
-	margin.set_anchors_preset(Control.PRESET_FULL_RECT)
-	for edge in ["left", "right"]:
-		margin.add_theme_constant_override("margin_" + edge, 16)
-	margin.add_theme_constant_override("margin_top", 16)
-	margin.add_theme_constant_override("margin_bottom", 14)
-	add_child(margin)
-
-	# one readable column, also in a wide PC window
-	var center := CenterContainer.new()
-	center.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	margin.add_child(center)
-	var page := VBoxContainer.new()
-	page.add_theme_constant_override("separation", 14)
-	page.custom_minimum_size = Vector2(minf(get_viewport_rect().size.x - 32.0, 720.0), get_viewport_rect().size.y - 30.0)
-	center.add_child(page)
-
-	var header := HBoxContainer.new()
-	header.add_theme_constant_override("separation", 10)
-	page.add_child(header)
-	header.add_theme_constant_override("separation", 14)
-	header.add_child(UiKit.back_button(func():
+	# the yurt frame: "‹" (back to the lessons, or home), the title, the panel
+	var fr := Yurt.frame(self, I18n.t("Oyun bələdçisi") if _selected >= 0 else I18n.t("Təlim"), func():
 		if _selected < 0:
 			App.go("home")
 		else:
 			_selected = -1
-			_build(), 56.0))
-	var title := UiKit.title(I18n.t("Oyun bələdçisi") if _selected >= 0 else I18n.t("Təlim"), 30, UiKit.TEXT)
-	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	title.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	header.add_child(title)
+			_build(), {"scroll": false})
+	var page: VBoxContainer = fr.body
+	page.add_theme_constant_override("separation", 14)
 
 	if _selected < 0:
 		_start_card(page)
@@ -92,7 +64,7 @@ func _start_card(page: VBoxContainer) -> void:
 	page.add_child(spacer)
 
 	var panel := PanelContainer.new()
-	panel.add_theme_stylebox_override("panel", UiKit.box(UiKit.PANEL, 18, UiKit.LINE))
+	panel.add_theme_stylebox_override("panel", Yurt.plate_box(16))
 	page.add_child(panel)
 	var pad := MarginContainer.new()
 	for edge in ["left", "right"]:
@@ -123,8 +95,8 @@ func _start_card(page: VBoxContainer) -> void:
 	var meta := UiKit.label(I18n.t("{n} addım · istənilən an dayandıra bilərsən", {"n": Tutorial.STEPS.size()}), 16, UiKit.DIM)
 	meta.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	col.add_child(meta)
-	var start := UiKit.menu_button(UiKit.art("m_compass"), I18n.t("Başlayaq!"), func(): App.start_tutorial(), true)
-	start.custom_minimum_size.y = 70
+	var start := Yurt.gold_button(I18n.upper(I18n.t("Başlayaq!")), func(): App.start_tutorial(), true, 66.0)
+	start.name = "Start"
 	col.add_child(start)
 
 	var guide := UiKit.button(I18n.t("Oyun bələdçisi"), func(): _selected = 0; _build(), "second")

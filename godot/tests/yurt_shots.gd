@@ -4,7 +4,7 @@ extends Node
 ##   xvfb-run -a godot --path godot --rendering-driver opengl3 res://tests/yurt_shots.tscn
 ## YURT_ONLY=account,profile limits it to some screens. Exit 1 on a script error.
 var OUT := _tmp_dir("godot_yurt")
-const SIZES := [["phone", Vector2i(720, 1280)], ["tall", Vector2i(720, 1560)], ["pc", Vector2i(1280, 720)], ["pc43", Vector2i(1024, 768)]]
+const SIZES := [["phone", Vector2i(720, 1280)], ["tall", Vector2i(720, 1560)], ["pc", Vector2i(1280, 720)], ["pc43", Vector2i(1024, 768)], ["pc1610", Vector2i(1280, 800)]]
 var errors: Array = []
 var ctx := ""
 
@@ -54,7 +54,7 @@ func _screens() -> Array:
 		["achievements", false, func(): AchievementsScreen.return_to_scene = "home", null],
 		["settings", false, func(): pass, null],
 		["online", true, func(): pass, null],
-		["profile", true, func(): Profile.return_to_scene = "home", null],
+		["profile", true, func(): Profile.return_to_scene = "home"; Store.wallet = {"qut": 1250, "level": 7, "xpIn": 420, "xpNeed": 700}, func(s): s.me = {"name": "Ramil", "email": "ramil@example.com", "stats": {"played": 24, "won": 15, "playing": 2, "friends": 6}}; s._build()],
 		["friends", true, func(): Friends.invite_game = "", null],
 		["lobby", true, func(): pass, null],
 	]

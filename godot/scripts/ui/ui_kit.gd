@@ -214,121 +214,12 @@ static func button(text: String, cb: Callable, kind := "second", enabled := true
 	return b
 
 
-## A menu button in the look of the home screen mock-up: a gold (main) or navy plate with a gold rim,
-## an icon on the left behind a thin divider, the label in the title font, and an optional
-## turquoise note on the right ("Tur 31"). `icon` is a texture (a gold menu icon or a portrait).
-static func menu_button(icon: Texture2D, text: String, cb: Callable, main := false, note := "") -> Button:
-	var b := Button.new()
-	b.focus_mode = Control.FOCUS_NONE
-	b.flat = true
-	b.custom_minimum_size = Vector2(0, 64)
-	b.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
-	for st in ["normal", "hover", "pressed", "focus", "disabled"]:
-		b.add_theme_stylebox_override(st, StyleBoxEmpty.new())
-	b.pressed.connect(_click)
-	b.pressed.connect(cb)
-	# the plate from the mock-up: its two carved ends and a plain middle that stretches
-	var parts := plate_parts("plate_gold" if main else "plate_navy")
-	b.draw.connect(func():
-		var mode := b.get_draw_mode()
-		var down := mode == BaseButton.DRAW_PRESSED or mode == BaseButton.DRAW_HOVER_PRESSED
-		var tint := Color(1.08, 1.08, 1.08) if mode == BaseButton.DRAW_HOVER else Color.WHITE
-		draw_plate(b, parts, Rect2(Vector2(0, 2.0 if down else 0.0), b.size), tint))
-	var fg := ON_GOLD if main else TEXT
-	var line_col := Color("6b4c16") if main else Color(GOLD, 0.7)
-	var h := HBoxContainer.new()
-	h.set_anchors_preset(Control.PRESET_FULL_RECT)
-	h.offset_left = 30
-	h.offset_right = -30
-	h.add_theme_constant_override("separation", 14)
-	h.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	b.add_child(h)
-	var ic := TextureRect.new()
-	ic.texture = icon
-	ic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	ic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	ic.custom_minimum_size = Vector2(60, 52)
-	ic.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	ic.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	h.add_child(ic)
-	h.add_child(_vline(line_col))
-	var l := label(text, 27, fg)
-	l.name = "Text"
-	l.add_theme_font_override("font", font("Alegreya_800ExtraBold"))
-	l.autowrap_mode = TextServer.AUTOWRAP_OFF
-	l.clip_text = true
-	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	l.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	h.add_child(l)
-	if note != "":
-		h.add_child(_vline(line_col))
-		var n := label(note, 20, TURQ if not main else ON_GOLD)
-		n.add_theme_font_override("font", font("Alegreya_800ExtraBold"))
-		n.autowrap_mode = TextServer.AUTOWRAP_OFF
-		n.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-		n.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		h.add_child(n)
-	else:
-		# keep the label centred on the plate: as wide on the right as the icon on the left
-		var pad := Control.new()
-		pad.custom_minimum_size.x = 60 + 16
-		pad.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		h.add_child(pad)
-	return b
-
-
 ## A segmented switch: [[id, text], ...] in a dark rounded tray, the chosen one lit
 static func segmented(items: Array, chosen: String, cb: Callable) -> PanelContainer:
 	var tray := PanelContainer.new()
 	tray.add_theme_stylebox_override("panel", StyleBoxEmpty.new())
 	tray.add_child(Yurt.tabs(items, chosen, cb, 52.0))
 	return tray
-
-
-## A compact square-ish tile (icon over a short label) for the less used menu items, three in a row
-static func tile_button(icon: Texture2D, text: String, cb: Callable) -> Button:
-	var b := Button.new()
-	b.focus_mode = Control.FOCUS_NONE
-	b.custom_minimum_size = Vector2(0, 96)
-	b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	b.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
-	b.add_theme_stylebox_override("normal", box(Color(PANEL, 0.88), 16, Color(GOLD, 0.45), 3))
-	b.add_theme_stylebox_override("hover", box(Color(PANEL2, 0.95), 16, Color(GOLD, 0.8), 3))
-	b.add_theme_stylebox_override("pressed", box(Color(PANEL2, 0.95), 16, GOLD, 1))
-	b.add_theme_stylebox_override("focus", StyleBoxEmpty.new())
-	b.pressed.connect(_click)
-	b.pressed.connect(cb)
-	var v := VBoxContainer.new()
-	v.set_anchors_preset(Control.PRESET_FULL_RECT)
-	v.alignment = BoxContainer.ALIGNMENT_CENTER
-	v.add_theme_constant_override("separation", 6)
-	v.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	b.add_child(v)
-	var ic := TextureRect.new()
-	ic.texture = icon
-	ic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	ic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	ic.custom_minimum_size = Vector2(0, 40)
-	ic.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	v.add_child(ic)
-	var l := title(text, 19, TEXT)
-	l.name = "Text"
-	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	l.clip_text = true
-	l.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	v.add_child(l)
-	return b
-
-
-static func _vline(c: Color) -> ColorRect:
-	var r := ColorRect.new()
-	r.color = c
-	r.custom_minimum_size = Vector2(2, 34)
-	r.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	r.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	return r
 
 
 ## A plate in three parts (res://art/ui/<kind>_l / _m / _r, cut from the mock-ups, see plate_parts): the ends keep

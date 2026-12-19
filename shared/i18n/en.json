@@ -1409,7 +1409,20 @@
     "Şifrə təyin et (min. 6 simvol)": "Choose a password (min. 6 characters)",
     "Şifrəni göstər": "Show password",
     "Şifrəni yenidən daxil et": "Enter the password again",
-    "Şifrənin təkrarı": "Repeat password"
+    "Şifrənin təkrarı": "Repeat password",
+    "Son oyunu davam et": "Continue your last game",
+    "Yeni oyun qur": "Set up a new game",
+    "Kompüterə qarşı tək oyna": "Play alone against the computer",
+    "Dünyanın hər yerindən rəqiblər": "Rivals from all over the world",
+    "Dostlarla bir cihazda növbə ilə": "Take turns with friends on one device",
+    "Statistika": "Statistics",
+    "Qələbələr": "Wins",
+    "Məğlubiyyətlər": "Losses",
+    "Hökmdarlar": "Rulers",
+    "Kolleksiyaya bax": "View collection",
+    "Hesab və hərəkətlər": "Account and actions",
+    "Hesab ayarları": "Account settings",
+    "Hələ nailiyyət yoxdur": "No achievements yet"
   },
   "data": {
     "civs": {

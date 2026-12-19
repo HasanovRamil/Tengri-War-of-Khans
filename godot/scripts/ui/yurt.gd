@@ -53,7 +53,9 @@ static func _size_of(c: Control) -> Vector2:
 ##  wide: bool, u: float, rect: Rect2 (the panel on the screen)}.
 ## opts: "gear" (default true): the gear opens the settings; "band" (default true): the braided band;
 ## "scroll" (default true); "title_logo": our logo above the title (the login screen on a PC);
-## "panel_rect": a Rect2 in the reference pixels for the panel instead of the default.
+## "panel_rect": a Rect2 in the reference pixels for the panel instead of the default;
+## "no_panel": the content stands on the yurt in its own framed sections (section_box), as on the profile;
+## "qut_pill": the account's Qut in the coin pill by the gear (its "+" opens the store).
 static func frame(root: Control, title_text: String, back: Callable, opts := {}) -> Dictionary:
 	var keep := UiKit._scroll_of(root)
 	UiKit.clear(root)
@@ -103,8 +105,14 @@ static func frame(root: Control, title_text: String, back: Callable, opts := {})
 		pr = Rect2(Vector2(24.0 * u, head_bottom + 10.0 * u), Vector2(vs.x - 48.0 * u, 0))
 		pr.end.y = band_top - 14.0 * u
 	var corner := (58.0 if not wide else 64.0) * u
-	panel(root, pr, corner)
 	var pad := Vector2(36.0, 34.0) * u if wide else Vector2(30.0, 30.0) * u
+	if opts.get("no_panel", false):
+		pr = Rect2(Vector2(16.0 * u, head_bottom + 8.0 * u), Vector2(vs.x - 32.0 * u, band_top - head_bottom - 16.0 * u))
+		if wide:
+			pr = Rect2(Vector2(vs.x / 2.0 - 560.0 * u, head_bottom + 6.0 * u), Vector2(1120.0 * u, band_top - head_bottom - 12.0 * u))
+		pad = Vector2.ZERO
+	else:
+		panel(root, pr, corner)
 	var inside := Rect2(pr.position + pad, pr.size - pad * 2.0)
 	var v := VBoxContainer.new()
 	v.name = "PanelInside"
@@ -152,6 +160,8 @@ static func header(root: Control, vs: Vector2, wide: bool, u: float, title_text:
 		var g := picture_button(root, "yt_gear_cap", Rect2(Vector2(vs.x - bs.x, top), bs), func(): UiKit.open_settings(root, func(): UiKit.retheme(); root.get_tree().change_scene_to_file(root.scene_file_path)))
 		g.name = "Settings"
 		g.tooltip_text = I18n.t("Ayarlar")
+	if opts.get("qut_pill", false):
+		qut_pill(root, Rect2(Vector2(vs.x - bs.x - 214.0 * k, top + 8.0 * k), Vector2(204, 53) * k), _here(root))
 	var cy := top + bs.y / 2.0
 	var bottom := top + bs.y
 	if opts.get("title_logo", false):
@@ -167,6 +177,12 @@ static func header(root: Control, vs: Vector2, wide: bool, u: float, title_text:
 		t.name = "Title"
 		t.position = Vector2(vs.x / 2.0 - t.size.x / 2.0, cy - t.size.y / 2.0)
 		root.add_child(t)
+		if opts.get("qut_pill", false) and not wide:
+			# a phone with the coin pill: the title at the left, after "‹" (the profile mock-up)
+			t.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
+			t.size.x = vs.x - 2.0 * bs.x - 230.0 * k
+			t.position.x = bs.x + 10.0 * u
+			return bottom
 		var tw: float = t.get_theme_font("font").get_string_size(t.text, HORIZONTAL_ALIGNMENT_LEFT, -1, t.get_theme_font_size("font_size")).x
 		var wh := 30.0 * u * 0.9
 		var wl := Vector2(83, 30) * wh / 30.0
@@ -251,6 +267,38 @@ static func _rebuild(root: Control) -> void:
 
 
 # ---------- pieces ----------
+
+
+## The coin pill with the account's Qut (as the server sent it; "…" until then); a tap opens the store
+static func qut_pill(root: Control, r: Rect2, here: String) -> TextureButton:
+	var pill := picture_button(root, "hm_pill", r, func():
+		StoreScreen.return_to_scene = here
+		App.go("store"))
+	pill.name = "QutPill"
+	pill.tooltip_text = I18n.t("Mağaza")
+	var k := r.size.x / 204.0
+	var w: Dictionary = Store.wallet
+	var text := "…" if w.is_empty() else "%s Qut" % _thousands(int(w.get("qut", 0)))
+	var l := outlined(text, 18.0 * k, Color.WHITE, 104.0 * k)
+	l.position = Vector2(48 * k, 26.5 * k - l.size.y / 2.0)
+	pill.add_child(l)
+	if w.is_empty() and Net.logged_in():
+		Store.load_wallet()
+	return pill
+
+
+static func _thousands(n: int) -> String:
+	var t := str(absi(n))
+	var out := ""
+	while t.length() > 3:
+		out = "," + t.substr(t.length() - 3) + out
+		t = t.substr(0, t.length() - 3)
+	return ("-" if n < 0 else "") + t + out
+
+
+## A section of a screen without the big panel: the smaller carved frame (profile)
+static func section_box(pad := 22.0) -> StyleBoxTexture:
+	return box_of("yt_panel_s", 43, 1.0, Vector4(pad, pad, pad, pad))
 
 
 ## The dark panel with carved corners over `r` (corner: how big the carved corners are drawn)

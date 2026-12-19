@@ -115,7 +115,7 @@ func _build() -> void:
 	if mode == "login" or mode == "signup":
 		var tabs := Yurt.tabs([["login", I18n.t("Giriş")], ["signup", I18n.t("Qeydiyyat")]], mode, func(id): _go(id), 50.0 * _k)
 		var tw := CenterContainer.new()
-		tabs.custom_minimum_size.x = minf(fr.rect.size.x * 0.62, 420.0 * _k) if _wide else fr.rect.size.x - 120.0 * _k
+		tabs.custom_minimum_size.x = minf(fr.rect.size.x * 0.72, 520.0 * _k) if _wide else fr.rect.size.x - 100.0 * _k
 		tw.add_child(tabs)
 		outer.add_child(tw)
 	var leads := {"signupCode": "E-poçtuna göndərdiyimiz 6 rəqəmli kodu yaz.", "reset": "Hesabının e-poçtunu yaz, şifrəni yeniləmək üçün kod göndərək.", "resetCode": "E-poçtuna gələn kodu və yeni şifrəni yaz."}

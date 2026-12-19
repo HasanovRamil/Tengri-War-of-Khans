@@ -109,6 +109,10 @@ func _build() -> void:
 	_code_edit = null
 	var vs := size if size.x > 0.0 and size.y > 0.0 else get_viewport_rect().size
 	_built_for = size
+	# a PC window (16:10 to 2:1): the PC mock-up, the quick game and the rooms at the left, the lists at the right
+	if Home.wide_layout(vs):
+		_build_wide(vs, keep)
+		return
 	# the tall screen: the whole width on a phone, a 9:16 column in the middle of a wide window
 	_sw = vs.x if vs.x <= vs.y * REF.x / REF.y * 1.02 else vs.y * REF.x / REF.y
 	_sx = (vs.x - _sw) / 2.0
@@ -151,6 +155,149 @@ func _build() -> void:
 	_band(vs)
 
 
+# ---------- a PC window ----------
+
+const PC := Vector2(1344.0, 756.0)
+## the PC mock-up's scale and where its top left corner lands (it covers the window)
+var _s := 1.0
+var _o := Vector2.ZERO
+
+
+## A rect in the PC mock-up's pixels → on the screen
+func _p(r: Rect2) -> Rect2:
+	return Rect2(_o + r.position * _s, r.size * _s)
+
+
+## The PC mock-up: the yurt with the quick-game picture and the two room cards at the left, the open
+## games and my games in the panel at the right; the top row and the band keep to the window's edges
+func _build_wide(vs: Vector2, keep: int) -> void:
+	_s = maxf(vs.x / PC.x, vs.y / PC.y)
+	_o = (vs - PC * _s) / 2.0
+	_sx = 0.0
+	_sw = vs.x
+	var dark := ColorRect.new()
+	dark.color = Color8(16, 10, 6)
+	dark.set_anchors_preset(Control.PRESET_FULL_RECT)
+	dark.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(dark)
+	_picture(self, "yt_online_pc", Rect2(_o, PC * _s))
+	var can := Store.can_play_online()
+
+	# the quick game
+	var sub := "Açıq oyunlardan birinə dərhal qoşul" if not open_games.is_empty() else "Açıq oyun yoxdur: öz açıq oyununu yarat, başqaları qoşulsun"
+	if not can:
+		sub = "Onlayn oynamaq üçün ən azı bir hökmdar al"
+	_wide_text(I18n.upper(I18n.t("Sürətli oyun")), Vector2(378, 173), 30, LABEL_GOLD, 420)
+	_wide_text(I18n.t(sub), Vector2(378, 202), 15, CREAM, 470)
+	var find_text := "Oyun axtar" if not open_games.is_empty() else "Açıq oyun yarat"
+	if not can:
+		find_text = "Hökmdarlara bax"
+	var find := _picture_button(self, "on_find", _p(Rect2(266, 334, 224, 52)), _quick if can else _to_store)
+	find.name = "QuickGame"
+	find.tooltip_text = I18n.t(find_text)
+	_label_on(find, I18n.upper(I18n.t(find_text)), Vector2(176, 33.5), 23, CREAM, 186)
+
+	# create a room / join a room by its code
+	_wide_text(I18n.upper(I18n.t("Otaq yarat")), Vector2(246, 521), 21, LABEL_GOLD, 220)
+	_wide_text(I18n.t("Öz otağını qur və dostlarını dəvət et"), Vector2(246, 557), 14, CREAM, 190, 2)
+	var create := _picture_button(self, "on_gold", _p(Rect2(172, 584, 150, 46)), func(): Setup.mode = "create"; App.go("setup"))
+	create.name = "CreateRoom"
+	_label_on(create, I18n.upper(I18n.t("Yarat")), Vector2(105, 32), 23, CREAM, 150)
+	_lock(create, can)
+	_wide_text(I18n.upper(I18n.t("Otağa qoşul")), Vector2(511, 521), 21, LABEL_GOLD, 220)
+	_code_edit = LineEdit.new()
+	_code_edit.name = "CodeEdit"
+	_code_edit.placeholder_text = I18n.t("Otaq kodunu daxil et…")
+	_code_edit.text = code
+	_code_edit.max_length = 6
+	_code_edit.virtual_keyboard_enabled = true
+	_code_edit.virtual_keyboard_type = LineEdit.KEYBOARD_TYPE_NUMBER
+	_code_edit.add_theme_font_override("font", UiKit.font("Commissioner_700Bold"))
+	_code_edit.add_theme_font_size_override("font_size", int(14 * _s))
+	_code_edit.add_theme_color_override("font_color", CREAM)
+	_code_edit.add_theme_color_override("font_placeholder_color", Color(CREAM, 0.5))
+	_code_edit.add_theme_color_override("caret_color", UiKit.GOLD)
+	for st in ["normal", "focus", "read_only"]:
+		var e := StyleBoxEmpty.new()
+		e.content_margin_left = 4 * _s
+		_code_edit.add_theme_stylebox_override(st, e)
+	_code_edit.set_meta("ts", true)
+	var er := _p(Rect2(422, 545, 180, 26))
+	_code_edit.position = er.position
+	_code_edit.size = er.size
+	_code_edit.text_submitted.connect(func(_t): _join())
+	add_child(_code_edit)
+	var join := _picture_button(self, "on_gold", _p(Rect2(437, 584, 150, 46)), _join)
+	join.name = "JoinRoom"
+	_label_on(join, I18n.upper(I18n.t("Qoşul")), Vector2(105, 32), 23, CREAM, 150)
+	_lock(join, can)
+
+	# the lists in the panel at the right, in the phone's row look scaled to the panel
+	var pr := _p(Rect2(714, 164, 498, 464))
+	var sc := ScrollContainer.new()
+	sc.name = "PageScroll"
+	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	sc.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_SHOW_NEVER
+	sc.position = pr.position
+	sc.size = pr.size
+	add_child(sc)
+	var holder := Control.new()
+	holder.mouse_filter = Control.MOUSE_FILTER_PASS
+	sc.add_child(holder)
+	var keep_u := _u
+	_u = pr.size.x / 662.0
+	_content = Control.new()
+	_content.mouse_filter = Control.MOUSE_FILTER_PASS
+	_content.position = Vector2(-47.0 * _u, 0)
+	holder.add_child(_content)
+	var h := _open_list(TOP_Y - 14.0)
+	h = _my_games(h)
+	holder.custom_minimum_size = Vector2(pr.size.x, (h + 10.0 - TOP_Y) * _u)
+	_u = keep_u
+	if keep > 0:
+		UiKit._restore_scroll(sc, keep)
+
+	# the top row: "‹" and the title, our logo in the middle, the friends pill, who is logged in, the gear
+	_u = _s
+	var back := _picture_button(self, "on_back", Rect2(0, 30 * _s, 82 * _s, 63 * _s), func(): App.go("home"))
+	back.name = "Back"
+	back.tooltip_text = I18n.t("Geri")
+	_picture(self, "on_helmet", Rect2(90 * _s, 38 * _s, 52 * _s, 47 * _s))
+	var title := Home.outlined(I18n.upper(I18n.t("Onlayn")), 28.0 * _s, LABEL_GOLD, 200.0 * _s)
+	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
+	title.position = Vector2(150 * _s, 62 * _s - title.size.y / 2.0)
+	add_child(title)
+	var logo := _picture(self, "logo", Rect2(vs.x / 2.0 - 46 * _s, 6 * _s, 92 * _s, 95 * _s))
+	logo.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	logo.name = "Logo"
+	var gear := _picture_button(self, "yt_gear_cap", Rect2(vs.x - 82 * _s, 30 * _s, 82 * _s, 63 * _s), func(): UiKit.open_settings(self, func(): UiKit.retheme(); App.go("online")))
+	gear.name = "Settings"
+	gear.tooltip_text = I18n.t("Ayarlar")
+	_friends_and_status(vs.x - 82 * _s - 8 * _s, 36 * _s, _s * 0.92)
+	_wide_band(vs)
+	_u = keep_u
+
+
+## A label centred on `at` (the PC mock-up's pixels)
+func _wide_text(text: String, at: Vector2, size_px: float, color: Color, width: float, lines := 1) -> Label:
+	var l := Home.outlined(text, size_px * _s, color, width * _s, lines)
+	l.position = _o + at * _s - l.size / 2.0
+	add_child(l)
+	return l
+
+
+## The braided band of the PC mock-up: sound effects, music, voice, fullscreen, home; the line under it
+func _wide_band(vs: Vector2) -> void:
+	var items: Array = []
+	for o in [["sfx", "speaker", "Effektlər"], ["music", "note", "Musiqi"], ["voice", "speech", "Səs cavabı"]]:
+		items.append(["hm_round", o[1], o[2], func(): Sfx.set_option(o[0], not Sfx.get(o[0])); _build(), not Sfx.get(o[0]), "Switch_" + o[0]])
+	if Layout.is_pc():
+		var fs := Layout.is_fullscreen()
+		items.append(["hm_round", "windowed" if fs else "fullscreen", "Pəncərə rejimi (Esc)" if fs else "Tam ekran (F11)", Layout.toggle_fullscreen, false, "Fullscreen"])
+	items.append(["hm_round", "m_home", "Ana menyu", func(): App.go("home"), false, "Home"])
+	Yurt.band(self, vs, true, _s, items)
+
+
 # ---------- the top row ----------
 
 
@@ -164,8 +311,15 @@ func _top_row() -> void:
 	title.position = Vector2(_sx + 158 * _u, 115 * _u - title.size.y / 2.0)
 	add_child(title)
 
+	_friends_and_status(_sx + _sw, 72 * _u, _u)
+
+
+## The friends pill (invitations + friend requests) and who is logged in, ending at `right`; k: the scale
+func _friends_and_status(right: float, top: float, k: float) -> void:
+	var keep_u := _u
+	_u = k
 	# friends: the people in the coin, "Dostlar", + in the round button, a red count when someone waits
-	var pill := _picture_button(self, "hm_pill", Rect2(_sx + 388 * _u, 88 * _u, 204 * _u, 53 * _u), func(): App.go("friends"))
+	var pill := _picture_button(self, "hm_pill", Rect2(right - 158 * _u - 210 * _u, top + 16 * _u, 204 * _u, 53 * _u), func(): App.go("friends"))
 	pill.name = "Bell"
 	pill.tooltip_text = I18n.t("Dostlar")
 	_icon_in(pill, UiKit.art("m_people"), 0.0, Rect2(Vector2(9, 9) * _u, Vector2(36, 36) * _u))
@@ -200,7 +354,7 @@ func _top_row() -> void:
 		pill.add_child(dot)
 
 	# who is logged in, in the green pill (opens the profile)
-	var st := _picture_button(self, "on_status", Rect2(_sx + _sw - 158 * _u, 72 * _u, 158 * _u, 84 * _u), func():
+	var st := _picture_button(self, "on_status", Rect2(right - 158 * _u, top, 158 * _u, 84 * _u), func():
 		Profile.return_to_scene = "online"
 		App.go("profile"))
 	st.name = "Status"
@@ -216,6 +370,7 @@ func _top_row() -> void:
 	wl.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
 	wl.position = Vector2(34 * _u, 42 * _u - wl.size.y / 2.0)
 	st.add_child(wl)
+	_u = keep_u
 
 
 # ---------- the cards ----------
