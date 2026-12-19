@@ -197,7 +197,7 @@ func _on_store_message(t: String) -> void:
 func _build() -> void:
 	var titles := {"ai": "Oyunu qur", "hotseat": Layout.one_device(), "create": "Oyun yarat", "join": "Oyuna qoşul", "seat": "Dövləti dəyiş", "room": "Otaq ayarları"}
 	# the yurt frame on a phone and a PC alike
-	var parts := UiKit.nav_page(self, UiKit.nav_section(self), I18n.t(titles[mode]), _back)
+	var parts := UiKit.nav_page(self, UiKit.nav_section(self), I18n.t(titles[mode]), _back, {"qut_pill": mode in ["ai", "hotseat", "create"]})
 	_body = parts[0]
 	_body.mouse_filter = Control.MOUSE_FILTER_PASS
 	_bottom = parts[1]
@@ -238,20 +238,29 @@ func _back() -> void:
 func _section(text: String) -> void:
 	var card := PanelContainer.new()
 	card.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	card.add_theme_stylebox_override("panel", UiKit.box(Color("342b23"), 15, UiKit.LINE))
-	var margin := MarginContainer.new()
-	for edge in ["left", "right", "top", "bottom"]:
-		margin.add_theme_constant_override("margin_" + edge, 12)
-	card.add_child(margin)
+	# the carved yurt box with its title between two wings, like the mock-ups
+	card.add_theme_stylebox_override("panel", Yurt.section_box(20))
 	_active_group = VBoxContainer.new()
-	_active_group.add_theme_constant_override("separation", 9)
-	margin.add_child(_active_group)
-	_active_group.add_child(UiKit.title(text, 23, UiKit.TEXT))
+	_active_group.add_theme_constant_override("separation", 10)
+	card.add_child(_active_group)
+	_active_group.add_child(Yurt.section(text, 22))
 	_body.add_child(card)
 
 
 func _pills(items: Array, current, cb: Callable) -> void:
+	var host: Control = _active_group if _active_group != null else _body
+	# up to four short choices: one row of yurt tabs (gold = chosen)
+	var short := items.size() <= 4 and items.all(func(it): return String(it[1]).length() <= 12)
+	if short:
+		var row := Yurt.tabs(items.map(func(it): return [str(it[0]), it[1]]), str(current), func(id: String):
+			for it in items:
+				if str(it[0]) == id:
+					cb.call(it[0])
+			_build(), 50)
+		host.add_child(row)
+		return
 	var f := HFlowContainer.new()
+	f.alignment = FlowContainer.ALIGNMENT_CENTER
 	f.add_theme_constant_override("h_separation", 8)
 	f.add_theme_constant_override("v_separation", 8)
 	f.mouse_filter = Control.MOUSE_FILTER_PASS
@@ -260,10 +269,7 @@ func _pills(items: Array, current, cb: Callable) -> void:
 		b.custom_minimum_size = Vector2(76, 52)
 		b.mouse_filter = Control.MOUSE_FILTER_PASS
 		f.add_child(b)
-	if _active_group != null:
-		_active_group.add_child(f)
-	else:
-		_body.add_child(f)
+	host.add_child(f)
 
 
 func _note(text: String) -> void:

@@ -884,8 +884,8 @@ static func back_button(cb: Callable, size := 60.0, forward := false) -> Button:
 
 ## A menu screen in the yurt frame: "‹", the title, a scrolling body and a bottom bar in the panel.
 ## Returns [body: VBoxContainer, bottom: VBoxContainer, header: HBoxContainer (room for buttons on the right)]
-static func nav_page(root: Control, active: String, title_text: String, back: Callable) -> Array:
-	var f := Yurt.frame(root, title_text, back)
+static func nav_page(root: Control, active: String, title_text: String, back: Callable, opts := {}) -> Array:
+	var f := Yurt.frame(root, title_text, back, opts)
 	return [f.body, f.bottom, f.head]
 
 
