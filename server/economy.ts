@@ -168,6 +168,12 @@ export class Economy {
       { id: number; at: number; kind: string; delta: number; balance: number; note: string | null }[];
   }
 
+  /** Every ledger row of the account, oldest first (the data export: the right of access wants all of it) */
+  ledgerAll(userId: string) {
+    return this.db.prepare('SELECT id, at, kind, delta, balance, note FROM ledger WHERE user_id = ? ORDER BY id').all(userId) as
+      { id: number; at: number; kind: string; delta: number; balance: number; note: string | null }[];
+  }
+
   /** The ledger adds up: the stored balance equals the sum of the account's rows */
   audit(userId: string): { balance: number; sum: number; ok: boolean } {
     const w = this.db.prepare('SELECT qut FROM wallets WHERE user_id = ?').get(userId) as { qut: number } | undefined;

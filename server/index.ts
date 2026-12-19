@@ -1372,6 +1372,7 @@ function exportOf(u: User) {
     integrityCheck: u.integrity ?? null,
     achievements: u.ach ?? null,
     qut: u.wallet ?? null,
+    qutLedger: ECONOMY.ledgerAll(u.id).map((r) => ({ at: r.at, kind: r.kind, delta: r.delta, balance: r.balance, note: r.note })),
     onlineGames: games,
     reportsFiled: reports.filter((r) => r.reporterId === u.id).map((r) => ({ at: r.at, about: r.targetName, reason: r.reason, note: r.note, status: r.status })),
   };

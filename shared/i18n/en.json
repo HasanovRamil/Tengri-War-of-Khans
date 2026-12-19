@@ -1482,7 +1482,8 @@
     "Sandıqdan": "From chests",
     "Bir dövlətin bütün hökmdarlarını topla. Çatmayan Epikləri bir düymə ilə al, Standart və Nadirlər sandıqdan çıxır.": "Collect all rulers of a state. Buy the missing Epics with one button; Standard and Rare ones come from chests.",
     "{civ}: çatmayan {k} Epik hökmdar alınsın? {n} Qut.": "{civ}: buy the {k} missing Epic rulers? {n} Qut.",
-    "Ən populyar": "Most popular"
+    "Ən populyar": "Most popular",
+    "Bu açılışda: Standart {s}% · Nadir {r}% · Epik {e}%": "This opening: Standard {s}% · Rare {r}% · Epic {e}%"
   },
   "data": {
     "civs": {

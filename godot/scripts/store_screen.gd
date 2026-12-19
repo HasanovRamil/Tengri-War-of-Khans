@@ -512,8 +512,9 @@ func _weekly_chest(y: float) -> float:
 		if not still.has(epics[i]):
 			box.modulate = Color(1, 1, 1, 0.35)
 		_text(_rname(r), Vector2(cx, y + 212), 14, RARITY_COLORS[2], 170)
-	var chance := float(wk.get("epicChance", 0.0)) * 100.0
-	_text(I18n.t("Epik şansı: {p}%", {"p": "%.1f" % chance}) + "  ·  " + I18n.t("Açılan hökmdar bu həftə sandığından bir daha çıxmır."), Vector2(378, y + 246), 14, SOFT, 640)
+	var odds := _text(_weekly_odds_line(wk), Vector2(378, y + 234), 14, CREAM, 640)
+	odds.name = "WeeklyOdds"
+	_text(I18n.t("Açılan hökmdar bu həftə sandığından bir daha çıxmır."), Vector2(378, y + 254), 13, SOFT, 640)
 	var b := _picture_button(_content, "on_gold", _c(Rect2(273, y + 268, 210, 64)), _ask_weekly)
 	b.name = "OpenWeekly"
 	_label_on(b, I18n.upper(I18n.t("Aç")) + " · " + _num(cost) + " QUT", Vector2(105, 32), 19, CREAM, 180)
@@ -543,6 +544,14 @@ func _ask_chest(id: String) -> void:
 		_show_drops(I18n.t("Sandıq açıldı!"), r.result.get("drops", [])))
 
 
+## This opening's chances: they change with every opening, so they are shown before each one
+func _weekly_odds_line(wk) -> String:
+	var o = wk.get("odds") if wk is Dictionary else null
+	if not o is Dictionary:
+		return I18n.t("Epik şansı: {p}%", {"p": "%.1f" % (float(wk.get("epicChance", 0.0)) * 100.0 if wk is Dictionary else 0.0)})
+	return I18n.t("Bu açılışda: Standart {s}% · Nadir {r}% · Epik {e}%", {"s": "%.1f" % (float(o.get("standard", 0)) * 100.0), "r": "%.1f" % (float(o.get("rare", 0)) * 100.0), "e": "%.1f" % (float(o.get("epic", 0)) * 100.0)})
+
+
 func _ask_weekly() -> void:
 	if not Net.logged_in():
 		Store.login_required.emit()
@@ -557,7 +566,7 @@ func _ask_weekly() -> void:
 		_say(I18n.t("Qut çatmır: {n} Qut lazımdır", {"n": _num(cost)}))
 		set_tab("qut")
 		return
-	_confirm(I18n.t("Həftəlik sandıq açılsın? {n} Qut xərclənəcək.", {"n": _num(cost)}), I18n.t("Aç"), func():
+	_confirm(I18n.t("Həftəlik sandıq açılsın? {n} Qut xərclənəcək.", {"n": _num(cost)}) + "\n" + _weekly_odds_line(wk), I18n.t("Aç"), func():
 		var r: Dictionary = await Store.wallet_act("/api/shop/weekly", {})
 		if not r.ok:
 			_say(r.error)
@@ -1121,7 +1130,8 @@ func _watch_video() -> void:
 		return
 	var ads := get_node_or_null("/root/Ads")
 	if ads != null and ads.has_method("show_rewarded"):
-		ads.show_rewarded()
+		# the privacy policy's promise: non-personalised, restricted processing, under-age tag (store.json qut.video.adRequest)
+		ads.show_rewarded(Store.data.get("qut", {}).get("video", {}).get("adRequest", {"npa": 1, "rdp": 1, "tagForUnderAgeOfConsent": true}))
 		return
 	_say(I18n.t("Video reklamlar bu versiyada hələ yoxdur"))
 

@@ -344,6 +344,15 @@ export function weeklyEpicChance(left: string[]): number {
   return total ? rs.filter((r) => r.rarity === 'epic').reduce((a, r) => a + weeklyWeight(r), 0) / total : 0;
 }
 
+/** The chance (0…1) of each rarity at the next opening of the week's chest: it changes with every opening,
+ *  so the page shows these before each one */
+export function weeklyOdds(left: string[]): Record<Rarity, number> {
+  const rs = left.map((id) => RULER_BY_ID.get(id)!);
+  const total = rs.reduce((a, r) => a + weeklyWeight(r), 0);
+  const of = (k: Rarity) => (total ? rs.filter((r) => r.rarity === k).reduce((a, r) => a + weeklyWeight(r), 0) / total : 0);
+  return { standard: of('standard'), rare: of('rare'), epic: of('epic') };
+}
+
 /** Open the week's chest: one of the rulers still in it, by its rarity's weight (Epics come out later);
  *  it leaves this player's chest for the week. Every ruler of the chest comes out in the end. */
 export function openWeekly(w: Wallet, e: Entitlements, gate: ChestGate, rand: (n: number) => number, now: number): Result<{ drop: Drop; left: number; dupQut: number }> {
@@ -634,7 +643,7 @@ export function snapshot(w: Wallet | undefined, e: Entitlements, gate: ChestGate
     online: { n: onl.n, perDay: Q.online.perDay, win: Q.online.win, loss: Q.online.loss },
     leaderboard: { week: weekNumber(now), pts: wl.lb?.week === weekNumber(now) ? wl.lb.pts : 0, games: wl.lb?.week === weekNumber(now) ? wl.lb.games : 0 },
     missions: missionsOf(now).map((m) => ({ id: m.id, text: m.text, target: m.target, qut: m.qut, progress: Math.min(m.target, mDay.progress[m.id] ?? 0), claimed: mDay.claimed.includes(m.id) })),
-    weekly: { cost: Q.weeklyChest.cost, pool: weeklyPool(now), opened: wl.weekly?.week === weekNumber(now) ? wl.weekly.opened : [], left: weeklyLeft(wl as Wallet, now), epicChance: weeklyEpicChance(weeklyLeft(wl as Wallet, now)) },
+    weekly: { cost: Q.weeklyChest.cost, pool: weeklyPool(now), opened: wl.weekly?.week === weekNumber(now) ? wl.weekly.opened : [], left: weeklyLeft(wl as Wallet, now), epicChance: weeklyEpicChance(weeklyLeft(wl as Wallet, now)), odds: weeklyOdds(weeklyLeft(wl as Wallet, now)) },
     rotation: { ends: weekEnds(now), discount: Q.rotation.discount, rulers: rotationOf(now).map((id) => ({ id, price: rulerPrice(RULER_BY_ID.get(id)!, now) })) },
     chests: { blocker: chestBlocker(gate), minAge: gate.minAge, list: Q.chests, duplicateQut: SHOP_CONFIG.duplicateQut },
     dayEnds: dayEnds(now),

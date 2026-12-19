@@ -42,7 +42,7 @@ func _wallet(qut: int) -> Dictionary:
 		"leaderboard": {"week": 1, "pts": 7, "games": 3},
 		"missions": [{"id": "play1", "text": "1 oyun bitir", "target": 1, "qut": 25, "progress": 1, "claimed": false},
 			{"id": "kills10", "text": "10 düşmən əsgəri məhv et", "target": 10, "qut": 25, "progress": 4, "claimed": false}],
-		"weekly": {"cost": 1000, "pool": pool, "opened": [pool[0], pool[pool.size() - 1]], "left": pool.slice(1, pool.size() - 1), "epicChance": 0.04},
+		"weekly": {"cost": 1000, "pool": pool, "opened": [pool[0], pool[pool.size() - 1]], "left": pool.slice(1, pool.size() - 1), "epicChance": 0.04, "odds": {"standard": 0.74, "rare": 0.22, "epic": 0.04}},
 		"rotation": {"ends": (Time.get_unix_time_from_system() + 5.5 * 86400.0) * 1000.0, "discount": 0, "rulers": [
 			{"id": "ottoman.fatih-sultan-mehmed", "price": 14000}, {"id": "europeanHuns.attila", "price": 14000}, {"id": "seljuk.alp-arslan", "price": 14000}]},
 		"chests": {"blocker": "", "minAge": 18, "list": q.chests, "duplicateQut": Store.data.shop.duplicateQut},
@@ -76,7 +76,7 @@ func _run() -> void:
 				_on_screen(st, id, "%s %s" % [sz[0], t])
 			match t:
 				"chests":
-					for id in ["Open_standard", "Open_rare", "Open_epic", "OpenChosen", "Odds0", "Odds2", "StarterRow", "OpenWeekly"]:
+					for id in ["Open_standard", "Open_rare", "Open_epic", "OpenChosen", "Odds0", "Odds2", "StarterRow", "OpenWeekly", "WeeklyOdds"]:
 						_present(st, id, "%s chests" % sz[0])
 				"qut":
 					for p in Store.data.qut.packs:

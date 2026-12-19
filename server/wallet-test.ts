@@ -5,7 +5,7 @@ import { revokePurchase, parseProduct, ownsLevel } from '../src/game/store';
 import { ROSTER, RULER_BY_ID, SHOP_CONFIG, collectionOf, onSale, ownsRuler, priceOf } from '../src/game/roster';
 import {
   QUT, addGame, buyRotation, buyRuler, chestBlocker, claimLevel, claimMission, claimStarter, claimStreak, claimVideo, collectionState,
-  completeCollection, creditOnline, openWeekly, weeklyPool, weeklyLeft, weeklyEpicChance, creditPack, dayKey, dayNumber, ensureWallet, leaderboardPrize, levelOf, missionsOf, openChest,
+  completeCollection, creditOnline, openWeekly, weeklyPool, weeklyLeft, weeklyEpicChance, weeklyOdds, creditPack, dayKey, dayNumber, ensureWallet, leaderboardPrize, levelOf, missionsOf, openChest,
   parseQutPack, refundPack, restoreCost, restoreStreak, rollChest, rotationOf, snapshot, standings, streakGift, streakState, weekEnds,
   weekNumber, xpForLevel, type OnlineResult,
 } from '../src/game/wallet';
@@ -173,6 +173,7 @@ ok(ROSTER.filter((r) => r.rarity === 'standard').every((r) => priceOf(r) === 500
   ok('error' in openWeekly(w, e, AZ, rng(), T) && w.qut === cost, 'an empty chest takes nothing');
   // Epics are weighted lower (3 : 2 : 1): about 3.9% on the first opening, more as the chest empties
   const first = weeklyEpicChance(pool);
+  { const o = weeklyOdds(pool); ok(Math.abs(o.standard + o.rare + o.epic - 1) < 1e-9 && o.epic === first, 'the weekly odds of all three rarities add up to 100%'); }
   ok(Math.abs(first - 3 / 77) < 1e-9, `the first opening gives an Epic at ${(first * 100).toFixed(1)}%`);
   let epicsFirst = 0;
   for (let i = 0; i < 4000; i++) {

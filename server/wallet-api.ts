@@ -126,6 +126,7 @@ try {
 
   const ex = await call('GET', '/api/me/export', T);
   check(ex.qut && ex.qut.qut === qBefore + 500, 'the data export holds the Qut wallet');
+  check(Array.isArray(ex.qutLedger) && ex.qutLedger.length >= 4 && ex.qutLedger.reduce((a: number, r: any) => a + r.delta, 0) === ex.qut.qut, 'the data export holds the whole Qut history, adding up to the balance');
   console.log('WALLET_API_OK');
 } finally {
   srv.kill('SIGTERM');

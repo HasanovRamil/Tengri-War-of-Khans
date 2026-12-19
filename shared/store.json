@@ -180,7 +180,13 @@
     },
     "video": {
       "qut": 10,
-      "perDay": 10
+      "perDay": 10,
+      "adRequest": {
+        "_doc": "Every rewarded-ad request (AdMob): ads are not personalised for anyone (npa=1), US restricted data processing (rdp=1), and the request is tagged as for users under the age of consent (tag_for_under_age_of_consent). The privacy policy promises this.",
+        "npa": 1,
+        "rdp": 1,
+        "tagForUnderAgeOfConsent": true
+      }
     },
     "level": {
       "xpPerLevel": 100,
