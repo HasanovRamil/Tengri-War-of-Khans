@@ -1,6 +1,6 @@
 class_name Profile
 extends Control
-## Player dashboard in the menu frame: face of the best ruler, online record, ruler collection, language, account.
+## The player's profile in the yurt look of the mock-ups: the card, the record, the collection, the achievements, the account.
 
 static var return_to_scene := "home"
 
@@ -93,167 +93,223 @@ func _panel(color: Color = UiKit.PANEL, border: Color = UiKit.LINE, radius: int 
 	return p
 
 
-func _section_title(text: String, icon: String = "") -> Label:
-	var l := UiKit.title((icon + "  " if icon != "" else "") + I18n.t(text), 25, UiKit.TEXT)
-	return l
-
-
-func _stat_card(value: String, caption: String, symbol: String, accent: Color = UiKit.GOLD, gold_rim := false) -> PanelContainer:
-	var p := _panel(UiKit.PANEL, UiKit.GOLD if gold_rim else Color(0.4, 0.45, 0.65, 0.45), 15)
-	p.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	var row := HBoxContainer.new()
-	row.alignment = BoxContainer.ALIGNMENT_CENTER
-	row.add_theme_constant_override("separation", 14)
-	p.add_child(row)
-	var ico := UiKit.title(symbol, 36, accent)
-	ico.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	row.add_child(ico)
-	var v := VBoxContainer.new()
-	v.alignment = BoxContainer.ALIGNMENT_CENTER
-	v.add_theme_constant_override("separation", 0)
-	row.add_child(v)
-	# the interface font: Alegreya's old-style figures make "0" look like a small "o"
-	var val := UiKit.label(value, 34, UiKit.TEXT, true)
-	val.autowrap_mode = TextServer.AUTOWRAP_OFF
-	val.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	v.add_child(val)
-	var cap := UiKit.label(I18n.t(caption), 16, UiKit.DIM)
-	cap.autowrap_mode = TextServer.AUTOWRAP_OFF
-	cap.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	v.add_child(cap)
-	return p
-
-
-## The record on a phone: one panel, five columns (icon, number, caption) split by thin lines
-func _stat_strip(items: Array) -> PanelContainer:
-	var p := _panel(UiKit.PANEL, Color(0.4, 0.45, 0.65, 0.45), 15)
-	p.name = "OnlineStatsSection"
-	var row := HBoxContainer.new()
-	row.add_theme_constant_override("separation", 0)
-	p.add_child(row)
-	for i in items.size():
-		if i > 0:
-			var line := ColorRect.new()
-			line.color = Color(UiKit.LINE, 0.25)
-			line.custom_minimum_size = Vector2(1, 0)
-			row.add_child(line)
-		var it: Array = items[i]
-		var v := VBoxContainer.new()
-		v.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		v.alignment = BoxContainer.ALIGNMENT_CENTER
-		v.add_theme_constant_override("separation", 2)
-		row.add_child(v)
-		var ico := UiKit.title(it[2], 24, it[3])
-		ico.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		v.add_child(ico)
-		var val := UiKit.label(it[0], 28, UiKit.TEXT, true)
-		val.autowrap_mode = TextServer.AUTOWRAP_OFF
-		val.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		v.add_child(val)
-		var cap := UiKit.label(I18n.t(it[1]), 13, UiKit.DIM)
-		cap.autowrap_mode = TextServer.AUTOWRAP_OFF
-		cap.clip_text = true
-		cap.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		v.add_child(cap)
-	return p
-
-
 func _build() -> void:
-	var parts := UiKit.nav_page(self, "profile", I18n.t("Profil"), func(): App.go(return_to_scene))
-	_body = parts[0]
-	_wide = UiKit.is_wide(self)
+	var fr := Yurt.frame(self, I18n.t("Profil"), func(): App.go(return_to_scene), {"no_panel": true, "qut_pill": true})
+	_body = fr.body
+	_wide = fr.wide
+	_k = clampf(fr.u * (1.0 if _wide else 1.12), 0.75, 1.6)
+	_body.add_theme_constant_override("separation", int(12 * _k))
 	_build_content()
 
 
+## the text and picture scale of the last build
+var _k := 1.0
+## «Hesab ayarları» open: the name, e-mail, password and delete buttons
+var account_open := false
+
+
+## The profile drawn like the mock-ups: the player's card (face, name, level and XP), the record, the
+## ruler collection, the achievements, and the buttons (friends, account settings, log out). A PC shows
+## the card and the buttons at the left, the record, collection and achievements at the right.
+## Every number is the account's own (GET /api/me, the wallet, the achievements).
 func _build_content() -> void:
-	var name: String = str(me.get("name", Net.user_name))
+	var left: VBoxContainer = _body
+	var right: VBoxContainer = _body
+	if _wide:
+		var cols := HBoxContainer.new()
+		cols.add_theme_constant_override("separation", int(18 * _k))
+		_body.add_child(cols)
+		left = VBoxContainer.new()
+		right = VBoxContainer.new()
+		for c in [left, right]:
+			c.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+			c.add_theme_constant_override("separation", int(12 * _k))
+			cols.add_child(c)
+		left.size_flags_stretch_ratio = 0.92
+	left.add_child(_hero())
+	right.add_child(_stats())
+	right.add_child(_collection())
+	right.add_child(_achievements_panel())
+	left.add_child(_actions())
+	if error != "":
+		_body.add_child(UiKit.label(error, 16, Color("ff8a80"), true))
+
+
+func _section() -> PanelContainer:
+	var p := PanelContainer.new()
+	p.add_theme_stylebox_override("panel", Yurt.section_box(20.0 * _k))
+	p.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	return p
+
+
+## A gold progress bar in a dark groove
+func _bar(part: float, h := 12.0) -> ProgressBar:
+	var bar := ProgressBar.new()
+	bar.max_value = 1.0
+	bar.step = 0.0
+	bar.value = clampf(part, 0.0, 1.0)
+	bar.show_percentage = false
+	bar.custom_minimum_size.y = h * _k
+	bar.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	bar.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	var bg := UiKit.box(Color("15100b"), int(h * _k / 2.0), Color("8a6a3a"))
+	bg.set_content_margin_all(0)
+	bg.shadow_size = 0
+	bar.add_theme_stylebox_override("background", bg)
+	var fill := UiKit.box(Color("e9b949"), int(h * _k / 2.0))
+	fill.set_content_margin_all(0)
+	bar.add_theme_stylebox_override("fill", fill)
+	return bar
+
+
+## Capitals (a section's heading in the mock-ups)
+func _caps(text: String, size := 20.0, color := Yurt.CREAM, clip := true) -> Label:
+	var l := UiKit.label(I18n.upper(text), roundi(size * _k), color, true)
+	l.autowrap_mode = TextServer.AUTOWRAP_OFF
+	l.clip_text = clip
+	if clip:
+		l.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	return l
+
+
+## The player's card: the face in the gold ring (green dot: online), the level under it, the name, XP
+func _hero() -> PanelContainer:
+	var hero := _section()
+	hero.name = "PlayerCard"
+	var hr: BoxContainer = HBoxContainer.new() if _wide else VBoxContainer.new()
+	hr.add_theme_constant_override("separation", int((20 if _wide else 8) * _k))
+	if not _wide:
+		hr.alignment = BoxContainer.ALIGNMENT_CENTER
+	hero.add_child(hr)
+	var w: Dictionary = Store.wallet
+	var d := (150.0 if _wide else 170.0) * _k
+	var face_box := Control.new()
+	face_box.custom_minimum_size = Vector2(d, d + 12.0 * _k)
+	face_box.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	hr.add_child(face_box)
+	# the face in the carved square frame, the online dot at its corner
+	var frame := NinePatchRect.new()
+	frame.texture = UiKit.art("lp_tile")
+	for side in ["left", "right", "top", "bottom"]:
+		frame.set("patch_margin_" + side, 17)
+	frame.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var fk := maxf(0.5, _k * 1.4)
+	frame.size = Vector2(d, d) / fk
+	frame.scale = Vector2(fk, fk)
+	face_box.add_child(frame)
+	var face := UiKit.round_face(face_texture(), d * 0.84)
+	face.position = Vector2(d, d) * 0.08
+	face.size = Vector2(d, d) * 0.84
+	face_box.add_child(face)
+	var dot := Control.new()
+	dot.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	dot.position = Vector2(d * 0.82, d * 0.04)
+	dot.size = Vector2(20, 20) * _k
+	dot.draw.connect(func():
+		var c := dot.size / 2.0
+		dot.draw_circle(c, c.x, Color("1d5a24"))
+		dot.draw_circle(c, c.x * 0.78, Color("47d65a")))
+	face_box.add_child(dot)
+	if w.has("level"):
+		var lv := PanelContainer.new()
+		lv.add_theme_stylebox_override("panel", Yurt.plate_box(12.0 * _k))
+		lv.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		var lt := UiKit.label(I18n.t("Səviyyə {n}", {"n": int(w.level)}), roundi(16 * _k), Yurt.CREAM, true)
+		lt.autowrap_mode = TextServer.AUTOWRAP_OFF
+		lv.add_child(lt)
+		lv.name = "Level"
+		face_box.add_child(lv)
+		var lw := lv.get_combined_minimum_size()
+		lv.size = lw
+		lv.position = Vector2(d / 2.0 - lw.x / 2.0, d - lw.y * 0.55)
+	var id := VBoxContainer.new()
+	id.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	id.alignment = BoxContainer.ALIGNMENT_CENTER
+	id.add_theme_constant_override("separation", int(8 * _k))
+	hr.add_child(id)
+	var nm := _caps(str(me.get("name", Net.user_name)), 32.0, Yurt.CREAM)
+	nm.name = "Name"
+	id.add_child(nm)
+	var xp_line: Label = null
+	if w.has("xpNeed"):
+		var xin := int(w.get("xpIn", 0))
+		var need := maxi(1, int(w.get("xpNeed", 1)))
+		id.add_child(_bar(float(xin) / float(need), 14.0))
+		xp_line = UiKit.label("%s / %s XP (%d%%)" % [Yurt._thousands(xin), Yurt._thousands(need), floori(100.0 * xin / need)], roundi(16 * _k), Yurt.SOFT)
+		id.add_child(xp_line)
+	var em: Label = null
+	if me.get("email", "") != "":
+		em = UiKit.label(str(me.email), roundi(15 * _k), Color(Yurt.SOFT, 0.8))
+		em.clip_text = true
+		em.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+		em.autowrap_mode = TextServer.AUTOWRAP_OFF
+		id.add_child(em)
+	if bool(me.get("premium", Store.premium)):
+		id.add_child(UiKit.label("♛  " + I18n.t("Premium"), roundi(17 * _k), Yurt.LABEL_GOLD, true))
+	if not _wide:
+		for c in id.get_children():
+			if c is Label:
+				c.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	return hero
+
+
+## The record: six tiles from the account (games, wins, losses, win rate, playing now, friends)
+func _stats() -> PanelContainer:
+	var p := _section()
+	p.name = "OnlineStatsSection"
+	var v := VBoxContainer.new()
+	v.add_theme_constant_override("separation", int(10 * _k))
+	p.add_child(v)
+	v.add_child(Yurt.section(I18n.t("Statistika"), 20.0 * _k))
 	var stats: Dictionary = me.get("stats", {})
 	var played := int(stats.get("played", 0))
 	var won := int(stats.get("won", 0))
-	var playing := int(stats.get("playing", 0))
-	var friends := int(stats.get("friends", 0))
-	var win_rate := roundi(float(won) * 100.0 / float(played)) if played > 0 else 0
-	var premium := bool(me.get("premium", Store.premium))
-
-	# Who: the face of the best ruler, name, e-mail, joined; "Premium" on the right for premium accounts
-	var hero := _panel(Color("151d3a"), UiKit.GOLD, 18)
-	_body.add_child(hero)
-	var hm := MarginContainer.new()
-	for edge in ["left", "right", "top", "bottom"]:
-		hm.add_theme_constant_override("margin_" + edge, 14)
-	hero.add_child(hm)
-	var hr := HBoxContainer.new()
-	hr.add_theme_constant_override("separation", 22 if _wide else 14)
-	hm.add_child(hr)
-	hr.add_child(UiKit.round_face(face_texture(), 150.0 if _wide else 96.0))
-	var identity := VBoxContainer.new()
-	identity.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	identity.alignment = BoxContainer.ALIGNMENT_CENTER
-	identity.add_theme_constant_override("separation", 6)
-	hr.add_child(identity)
-	var nm := UiKit.title(name, 36 if _wide else 28, UiKit.TEXT)
-	nm.clip_text = true
-	nm.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
-	identity.add_child(nm)
-	if me.get("email", "") != "":
-		identity.add_child(UiKit.label("✉  " + str(me.email), 17, UiKit.DIM))
-	if me.get("createdAt", 0):
-		var d := Time.get_date_dict_from_unix_time(int(float(me.createdAt) / 1000.0))
-		identity.add_child(UiKit.label("📅  " + I18n.t("Qeydiyyat: {date}", {"date": "%02d.%02d.%d" % [d.day, d.month, d.year]}), 17, UiKit.DIM))
-	# Only a premium account says so; a standard account shows nothing here (no badge, no upsell)
-	if premium:
-		var tier := VBoxContainer.new()
-		tier.alignment = BoxContainer.ALIGNMENT_CENTER
-		var badge := PanelContainer.new()
-		badge.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-		badge.add_theme_stylebox_override("panel", UiKit.box(UiKit.PANEL2, 12, UiKit.GOLD))
-		var bl := UiKit.label("♛  " + I18n.t("Premium"), 19, UiKit.GOLD, true)
-		bl.autowrap_mode = TextServer.AUTOWRAP_OFF
-		badge.add_child(bl)
-		tier.add_child(badge)
+	var rate := ("%.1f%%" % (float(won) * 100.0 / float(played))) if played > 0 else "—"
+	var grid := GridContainer.new()
+	grid.columns = 3 if _wide else 2
+	grid.add_theme_constant_override("h_separation", int(10 * _k))
+	grid.add_theme_constant_override("v_separation", int(10 * _k))
+	v.add_child(grid)
+	for it in [["⚔", "Onlayn oyunlar", str(played)], ["🏆", "Qələbələr", str(won)], ["✖", "Məğlubiyyətlər", str(maxi(0, played - won))],
+			["%", "Qələbə faizi", rate], ["⌛", "Davam edən", str(int(stats.get("playing", 0)))], ["👥", "Dostlar", str(int(stats.get("friends", 0)))]]:
+		var t := PanelContainer.new()
+		t.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		t.add_theme_stylebox_override("panel", Yurt.field_box(10.0 * _k))
+		var h := HBoxContainer.new()
+		h.add_theme_constant_override("separation", int(8 * _k))
+		t.add_child(h)
+		if not _wide:
+			var ic := UiKit.label(it[0], roundi(20 * _k), Yurt.LABEL_GOLD, true)
+			ic.autowrap_mode = TextServer.AUTOWRAP_OFF
+			ic.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+			h.add_child(ic)
+		var tv := VBoxContainer.new()
+		tv.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		tv.add_theme_constant_override("separation", 0)
+		h.add_child(tv)
+		var cap := UiKit.label(I18n.t(it[1]), roundi(14 * _k), Yurt.SOFT)
+		cap.autowrap_mode = TextServer.AUTOWRAP_OFF
+		cap.clip_text = true
+		cap.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+		var val := UiKit.label(it[2], roundi(21 * _k), Yurt.CREAM, true)
+		val.autowrap_mode = TextServer.AUTOWRAP_OFF
 		if _wide:
-			hr.add_child(tier)
-		else:
-			identity.add_child(tier)
-			tier.alignment = BoxContainer.ALIGNMENT_BEGIN
-			badge.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+			cap.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+			val.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		tv.add_child(cap)
+		tv.add_child(val)
+		grid.add_child(t)
+	return p
 
-	# The record
-	var stats_grid := GridContainer.new()
-	stats_grid.name = "OnlineStatsSection"
-	stats_grid.columns = 5 if _wide else 2
-	stats_grid.add_theme_constant_override("h_separation", 12)
-	stats_grid.add_theme_constant_override("v_separation", 12)
-	stats_grid.add_child(_stat_card(str(played), "Bitən oyun", "⚔"))
-	stats_grid.add_child(_stat_card(str(won), "Qələbə", "🏆"))
-	stats_grid.add_child(_stat_card(str(playing), "Davam edən", "⌛", UiKit.TURQ))
-	stats_grid.add_child(_stat_card(str(friends), "Dost", "👥"))
-	stats_grid.add_child(_stat_card("%d%%" % win_rate, "Qələbə faizi", "❦", UiKit.GOLD, true))
-	if _wide:
-		_body.add_child(stats_grid)
-	else:
-		# a phone: the five numbers in one strip (a 2-column grid left the fifth card on its own)
-		stats_grid.free()
-		_body.add_child(_stat_strip([[str(played), "Bitən oyun", "⚔", UiKit.GOLD], [str(won), "Qələbə", "🏆", UiKit.GOLD], [str(playing), "Davam edən", "⌛", UiKit.TURQ], [str(friends), "Dost", "👥", UiKit.GOLD], ["%d%%" % win_rate, "Qələbə faizi", "❦", UiKit.GOLD]]))
 
-	_body.add_child(_achievements_panel())
-
-	# The ruler collection (opens the store)
-	var collection := _panel(Color("151d35"), UiKit.LINE, 17)
-	collection.name = "RulerCollectionSection"
-	_body.add_child(collection)
-	var cv := VBoxContainer.new()
-	cv.add_theme_constant_override("separation", 10)
-	collection.add_child(cv)
-	var ch := HBoxContainer.new()
-	cv.add_child(ch)
-	var ct := _section_title("Hökmdar kolleksiyası", "♛")
-	ct.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	ch.add_child(ct)
-	var go := UiKit.back_button(func(): StoreScreen.return_to_scene = "profile"; App.go("store"), 52.0)
-	go.name = "OpenStore"
-	go.text = "→"
-	ch.add_child(go)
+## The ruler collection: how many of all, three faces, the way to the collection
+func _collection() -> PanelContainer:
+	var p := _section()
+	p.name = "RulerCollectionSection"
+	var v := VBoxContainer.new()
+	v.add_theme_constant_override("separation", int(10 * _k))
+	p.add_child(v)
 	var owned := 0
 	var total := 0
 	var faces: Array = []
@@ -263,162 +319,125 @@ func _build_content() -> void:
 			if Store.owns(civ, lvl + 1):
 				owned += 1
 				faces.append([civ, lvl])
-	cv.add_child(UiKit.label("%d / %d" % [owned, total], 16, UiKit.DIM))
-	var bar := ProgressBar.new()
-	bar.max_value = maxi(total, 1)
-	bar.value = owned
-	bar.show_percentage = false
-	bar.custom_minimum_size.y = 8
-	bar.add_theme_stylebox_override("background", UiKit.box(Color("0f1530"), 4))
-	var fill := UiKit.box(UiKit.GOLD, 4)
-	fill.content_margin_top = 0
-	fill.content_margin_bottom = 0
-	bar.add_theme_stylebox_override("fill", fill)
-	cv.add_child(bar)
-	# tiles about as wide as they are tall, so the faces are not cut in half
-	var shown := 9 if _wide else 6
-	var portraits := HBoxContainer.new()
-	portraits.add_theme_constant_override("separation", 10)
-	cv.add_child(portraits)
-	for f in faces.slice(0, shown):
-		portraits.add_child(_ruler_tile(f[0], f[1]))
-	for _i in range(maxi(0, shown - faces.size())):
-		portraits.add_child(_ruler_tile("", 0))
+	var head := HBoxContainer.new()
+	head.add_theme_constant_override("separation", int(12 * _k))
+	v.add_child(head)
+	head.add_child(_caps("%s: %s %d / %d" % [I18n.t("Kolleksiya"), I18n.t("Hökmdarlar"), owned, total], 19.0, Yurt.CREAM, false))
+	head.add_child(_bar(float(owned) / float(maxi(1, total)), 12.0))
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", int(10 * _k))
+	v.add_child(row)
+	for f in faces.slice(0, 3):
+		var ppath := "res://art/portraits/%s_%d.webp" % [f[0], f[1]]
+		row.add_child(UiKit.round_face(load(ppath) if ResourceLoader.exists(ppath) else MapArt.portrait(f[0]), 64.0 * _k))
 	if faces.is_empty():
-		cv.add_child(UiKit.label(I18n.t("Hələ hökmdar almamısan"), 15, UiKit.DIM))
-
-	# Language and account
-	var bottom_cols: BoxContainer = HBoxContainer.new() if _wide else VBoxContainer.new()
-	bottom_cols.add_theme_constant_override("separation", 14)
-	_body.add_child(bottom_cols)
-	var language_panel := _panel(Color("151d35"), UiKit.LINE, 17)
-	language_panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	bottom_cols.add_child(language_panel)
-	var lv := VBoxContainer.new()
-	lv.add_theme_constant_override("separation", 10)
-	language_panel.add_child(lv)
-	lv.add_child(_section_title("Dil", "🌐"))
-	# two columns also on a PC: the panel is half the width there and 4 columns cut the names
-	lv.add_child(UiKit.lang_grid(2, _build, 52.0))
-
-	var account_panel := _panel(Color("151d35"), UiKit.LINE, 17)
-	account_panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	bottom_cols.add_child(account_panel)
-	var ac := VBoxContainer.new()
-	ac.add_theme_constant_override("separation", 10)
-	account_panel.add_child(ac)
-	ac.add_child(_section_title("Hesab", "👤"))
-	var actions := GridContainer.new()
-	actions.columns = 3 if _wide else 1
-	actions.add_theme_constant_override("h_separation", 8)
-	actions.add_theme_constant_override("v_separation", 8)
-	ac.add_child(actions)
-	var out := UiKit.button("⇥  " + I18n.t("Çıxış"), func(): Net.logout(); App.go("home"))
-	out.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	actions.add_child(out)
-	var pw := UiKit.button("🔑  " + I18n.t("Şifrəni dəyiş"), func():
-		AccountScreen.start_mode = "reset"
-		AccountScreen.start_email = str(me.get("email", ""))
-		AccountScreen.return_to_scene = "profile"
-		App.go("account"))
-	pw.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	actions.add_child(pw)
-	var ren := UiKit.button("✎  " + I18n.t("Adı dəyiş"), func(): _edit("name"))
-	ren.name = "ChangeName"
-	ren.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	actions.add_child(ren)
-	var mail := UiKit.button("✉  " + I18n.t("E-poçtu dəyiş"), func(): _edit("email"))
-	mail.name = "ChangeEmail"
-	mail.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	actions.add_child(mail)
-	# deleting the account comes last, away from the everyday buttons
-	if not deleting:
-		var del := UiKit.button("🗑  " + I18n.t("Hesabı sil"), func(): deleting = true; editing = ""; _build(), "danger")
-		del.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		actions.add_child(del)
-	for b in actions.get_children():
-		b.custom_minimum_size.y = 54
-		b.add_theme_font_size_override("font_size", 19)
-	if editing != "":
-		_build_edit_form(ac)
-	if deleting:
-		_build_delete_form(ac)
-	if error != "":
-		_body.add_child(UiKit.label(error, 16, Color("ff8a80"), true))
-
-
-## Achievements: how many are open, the latest medals, the way to the page
-func _achievements_panel() -> PanelContainer:
-	var all: Array = Achievements.data().achievements
-	var open: Array = Awards.unlocked_ids().filter(func(id): return not Achievements.by_id(id).is_empty())
-	var p := _panel(Color("0e0d11"), Awards.GOLD, 17)
-	p.name = "AchievementsSection"
-	var cv := VBoxContainer.new()
-	cv.add_theme_constant_override("separation", 10)
-	p.add_child(cv)
-	var ch := HBoxContainer.new()
-	cv.add_child(ch)
-	var ct := _section_title("Nailiyyətlər", "🏆")
-	ct.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	ch.add_child(ct)
-	var go := UiKit.back_button(func(): AchievementsScreen.return_to_scene = "profile"; App.go("achievements"), 52.0)
-	go.name = "OpenAchievements"
-	go.text = "→"
-	ch.add_child(go)
-	var prof: Dictionary = Awards.data.get("profile", {}) if Awards.mine() else {}
-	if str(prof.get("title", "")) != "" and not Achievements.by_id(str(prof.title)).is_empty():
-		cv.add_child(UiKit.label("❖  " + Achievements.text(Achievements.by_id(str(prof.title)).name, I18n.lang), 17, Awards.GOLD, true))
-	cv.add_child(UiKit.label("%d / %d" % [open.size(), all.size()], 16, UiKit.DIM))
-	var bar := ProgressBar.new()
-	bar.max_value = maxi(all.size(), 1)
-	bar.value = open.size()
-	bar.show_percentage = false
-	bar.custom_minimum_size.y = 8
-	bar.add_theme_stylebox_override("background", UiKit.box(Color("1c1b22"), 4))
-	var fill := UiKit.box(Awards.GOLD, 4)
-	fill.content_margin_top = 0
-	fill.content_margin_bottom = 0
-	bar.add_theme_stylebox_override("fill", fill)
-	cv.add_child(bar)
-	open.sort_custom(func(x, y): return Awards.unlocked_at(x) > Awards.unlocked_at(y))
-	if open.size():
-		var row := HBoxContainer.new()
-		row.add_theme_constant_override("separation", 8)
-		cv.add_child(row)
-		for id in open.slice(0, 8 if _wide else 5):
-			row.add_child(Awards.medal(Achievements.by_id(id), 46, true))
+		var none := UiKit.label(I18n.t("Hələ hökmdar almamısan"), roundi(15 * _k), Yurt.SOFT)
+		none.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		row.add_child(none)
+	var gap := Control.new()
+	gap.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	row.add_child(gap)
+	var go := Yurt.gold_button(I18n.upper(I18n.t("Kolleksiyaya bax")), func():
+		CollectionScreen.return_to_scene = "profile"
+		App.go("collection"), true, 50.0 * _k)
+	go.name = "OpenStore"
+	go.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	row.add_child(go)
 	return p
 
 
-## A ruler's face in the collection; "" = a locked slot
-func _ruler_tile(civ: String, level: int) -> Control:
-	var p := Panel.new()
-	p.custom_minimum_size = Vector2(72, 112) if _wide else Vector2(56, 96)
-	p.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	p.clip_children = CanvasItem.CLIP_CHILDREN_AND_DRAW
-	p.add_theme_stylebox_override("panel", UiKit.box(Color("10172b"), 12))
-	var ring := Panel.new()
-	ring.set_anchors_preset(Control.PRESET_FULL_RECT)
-	ring.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var rs := UiKit.box(Color(0, 0, 0, 0), 12, UiKit.GOLD if civ != "" else Color(0.5, 0.52, 0.62, 0.35))
-	rs.set_border_width_all(2)
-	ring.add_theme_stylebox_override("panel", rs)
-	if civ != "":
-		var t := TextureRect.new()
-		var ppath := "res://art/portraits/%s_%d.webp" % [civ, level]
-		t.texture = load(ppath) if ResourceLoader.exists(ppath) else MapArt.portrait(civ)
-		t.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-		t.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
-		t.set_anchors_preset(Control.PRESET_FULL_RECT)
-		t.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		p.add_child(t)
-	else:
-		var lock := UiKit.title("🔒", 26, UiKit.DIM)
-		lock.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		lock.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-		lock.set_anchors_preset(Control.PRESET_FULL_RECT)
-		p.add_child(lock)
-	p.add_child(ring)
+## Friends, achievements, account settings (name, e-mail, password, delete), log out
+func _actions() -> PanelContainer:
+	var p := _section()
+	p.name = "AccountSection"
+	var v := VBoxContainer.new()
+	v.add_theme_constant_override("separation", int(10 * _k))
+	p.add_child(v)
+	if _wide:
+		v.add_child(Yurt.section(I18n.t("Hesab və hərəkətlər"), 20.0 * _k))
+	var grid := GridContainer.new()
+	grid.columns = 2
+	grid.add_theme_constant_override("h_separation", int(12 * _k))
+	grid.add_theme_constant_override("v_separation", int(10 * _k))
+	v.add_child(grid)
+	var friends := Yurt.plate_button(I18n.upper(I18n.t("Dostlar")), func(): Friends.invite_game = ""; App.go("friends"), UiKit.art("m_people"), true, 56.0 * _k)
+	friends.name = "Friends"
+	var ach := Yurt.plate_button(I18n.upper(I18n.t("Nailiyyətlər")), func(): AchievementsScreen.return_to_scene = "profile"; App.go("achievements"), UiKit.art("crown"), true, 56.0 * _k)
+	ach.name = "Achievements"
+	var settings := Yurt.plate_button(I18n.upper(I18n.t("Hesab ayarları")), func(): account_open = not account_open; editing = ""; deleting = false; _build(), UiKit.art("gear"), true, 56.0 * _k)
+	settings.name = "AccountSettings"
+	var out := Yurt.plate_button(I18n.upper(I18n.t("Çıxış")), func(): Net.logout(); App.go("home"), UiKit.art("m_exit"), true, 56.0 * _k)
+	out.name = "Logout"
+	out.add_theme_stylebox_override("normal", Yurt.wood_box(16, true))
+	var red_hover := Yurt.wood_box(16, true)
+	red_hover.modulate_color = Color(1.12, 1.08, 1.04)
+	out.add_theme_stylebox_override("hover", red_hover)
+	var hist := Yurt.plate_button(I18n.upper(I18n.t("Qut tarixçəsi")), func(): LedgerScreen.return_to_scene = "profile"; App.go("ledger"), UiKit.art("st_coin"), true, 56.0 * _k)
+	hist.name = "QutHistory"
+	for b in [friends, ach, hist, settings, out]:
+		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		b.add_theme_constant_override("icon_max_width", roundi(30 * _k))
+		b.add_theme_font_size_override("font_size", roundi(17 * _k))
+		grid.add_child(b)
+	if account_open:
+		var acts := GridContainer.new()
+		acts.columns = 2
+		acts.add_theme_constant_override("h_separation", int(10 * _k))
+		acts.add_theme_constant_override("v_separation", int(8 * _k))
+		v.add_child(acts)
+		var pw := UiKit.button("🔑  " + I18n.t("Şifrəni dəyiş"), func():
+			AccountScreen.start_mode = "reset"
+			AccountScreen.start_email = str(me.get("email", ""))
+			AccountScreen.return_to_scene = "profile"
+			App.go("account"))
+		var ren := UiKit.button("✎  " + I18n.t("Adı dəyiş"), func(): _edit("name"))
+		ren.name = "ChangeName"
+		var mail := UiKit.button("✉  " + I18n.t("E-poçtu dəyiş"), func(): _edit("email"))
+		mail.name = "ChangeEmail"
+		var del := UiKit.button("🗑  " + I18n.t("Hesabı sil"), func(): deleting = true; editing = ""; _build(), "danger")
+		for b in [pw, ren, mail, del]:
+			b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+			b.custom_minimum_size.y = 50 * _k
+			b.add_theme_font_size_override("font_size", roundi(16 * _k))
+			acts.add_child(b)
+	if editing != "":
+		_build_edit_form(v)
+	if deleting:
+		_build_delete_form(v)
+	return p
+
+
+## Achievements: how many are open, the three latest medals, the way to the page
+func _achievements_panel() -> PanelContainer:
+	var all: Array = Achievements.data().achievements
+	var open: Array = Awards.unlocked_ids().filter(func(id): return not Achievements.by_id(id).is_empty())
+	var p := _section()
+	p.name = "AchievementsSection"
+	var v := VBoxContainer.new()
+	v.add_theme_constant_override("separation", int(10 * _k))
+	p.add_child(v)
+	var head := HBoxContainer.new()
+	head.add_theme_constant_override("separation", int(12 * _k))
+	v.add_child(head)
+	head.add_child(_caps("%s: %d / %d" % [I18n.t("Nailiyyətlər"), open.size(), all.size()], 19.0, Yurt.CREAM, false))
+	head.add_child(_bar(float(open.size()) / float(maxi(1, all.size())), 12.0))
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", int(10 * _k))
+	v.add_child(row)
+	open.sort_custom(func(x, y): return Awards.unlocked_at(x) > Awards.unlocked_at(y))
+	for id in open.slice(0, 3):
+		row.add_child(Awards.medal(Achievements.by_id(id), roundi(56 * _k), true))
+	if open.is_empty():
+		var none := UiKit.label(I18n.t("Hələ nailiyyət yoxdur"), roundi(15 * _k), Yurt.SOFT)
+		none.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		row.add_child(none)
+	var gap := Control.new()
+	gap.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	row.add_child(gap)
+	var go := Yurt.gold_button(I18n.upper(I18n.t("Hamısına bax")), func(): AchievementsScreen.return_to_scene = "profile"; App.go("achievements"), true, 50.0 * _k)
+	go.name = "OpenAchievements"
+	go.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	row.add_child(go)
 	return p
 
 

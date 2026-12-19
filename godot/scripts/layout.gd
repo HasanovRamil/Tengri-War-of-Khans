@@ -27,7 +27,7 @@ func _ready() -> void:
 	_bg = CanvasLayer.new()
 	_bg.layer = -100
 	var c := ColorRect.new()
-	c.color = Color("121733")
+	c.color = Color("100a06")
 	c.set_anchors_preset(Control.PRESET_FULL_RECT)
 	c.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_bg.add_child(c)
@@ -39,7 +39,10 @@ func _ready() -> void:
 
 
 ## A desktop game (Windows, Linux, macOS) – not a phone and not the browser
+## (TENGRI_AS_PHONE=1 shows a PC build as a phone: the screenshots of the phone screens)
 static func is_pc() -> bool:
+	if OS.get_environment("TENGRI_AS_PHONE") == "1":
+		return false
 	return OS.has_feature("pc") and not OS.has_feature("web")
 
 

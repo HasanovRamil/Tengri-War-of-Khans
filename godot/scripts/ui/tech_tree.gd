@@ -11,8 +11,8 @@ const CORE := 130.0 # the ruler in the centre
 const PAD := 60.0
 const BRANCH_GAP := 1
 const MAX_ZOOM := 2.5
-const SKY := Color("0b0f26")
-const LOCKED_LINE := Color("4c5691")
+const SKY := Color("120d09")
+const LOCKED_LINE := Color("6b5a44")
 
 const BRANCH_COLOR := {
 	"economy": Color("e0b83a"), "riding": Color("d47b2a"), "forest": Color("3ea846"),
@@ -39,6 +39,7 @@ var cost: Callable
 var _nodes: Array = [] # {tech, pos, parent, parent2}
 var _size := 0.0
 var _stars: Array = []
+var _yurt: Texture2D
 var _cam := Vector2.ZERO
 var _zoom := 1.0
 var _portrait: Texture2D
@@ -303,9 +304,14 @@ static func _edge(a: Vector2, b: Vector2, r: float) -> Vector2:
 
 func _draw() -> void:
 	draw_rect(Rect2(Vector2.ZERO, size), SKY)
+	# inside the yurt (the menus' backdrop, dimmed so the tree reads), it covers the whole view
+	if _yurt == null:
+		_yurt = UiKit.art("hm_bg_blur")
+	if _yurt != null:
+		var ts := _yurt.get_size()
+		var k := maxf(size.x / ts.x, size.y / ts.y)
+		draw_texture_rect(_yurt, Rect2((size - ts * k) / 2.0, ts * k), false, Color(0.42, 0.38, 0.34))
 	var z := _zoom
-	for st in _stars:
-		draw_circle(_s(st[0]), maxf(0.6, st[1] * z), Color(1, 1, 1, st[2]))
 	# lines: dashed for a second parent, solid for the main one; coloured once learned
 	for n in _nodes:
 		var done: bool = known.has(n.tech.id)
