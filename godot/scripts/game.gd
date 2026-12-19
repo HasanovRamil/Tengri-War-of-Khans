@@ -1261,7 +1261,7 @@ func _open_turn_order() -> void:
 	if plan.is_empty():
 		return
 	var overlay := ColorRect.new()
-	overlay.color = Color(0.03, 0.04, 0.1, 0.72)
+	overlay.color = Color(0.06, 0.045, 0.03, 0.72)
 	overlay.set_anchors_preset(Control.PRESET_FULL_RECT)
 	overlay.gui_input.connect(func(e):
 		if e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT:
@@ -1354,7 +1354,7 @@ func _hud() -> void:
 	# the ranking badge; a gold rule with small diamonds underneath ---
 	var top := PanelContainer.new()
 	top.set_anchors_preset(Control.PRESET_TOP_WIDE)
-	var tb := UiKit.box(Color("081725"), 0)
+	var tb := UiKit.box(Color("120d09"), 0)
 	tb.content_margin_left = 12
 	tb.content_margin_right = 12
 	tb.content_margin_top = 4 if _wide else 8
@@ -1377,7 +1377,7 @@ func _hud() -> void:
 		if _wide:
 			# a dark pill with a thin gold edge: the picture, the amount and the income
 			var pill := PanelContainer.new()
-			var pb := UiKit.box(Color("0b1830"), 16, Color(UiKit.GOLD, 0.45))
+			var pb := UiKit.box(Color("1a130d"), 16, Color(UiKit.GOLD, 0.45))
 			pb.set_border_width_all(1)
 			pb.content_margin_left = 6
 			pb.content_margin_right = 12
@@ -1483,13 +1483,13 @@ func _hud() -> void:
 		# the gear sits in the bar on every layout, at the very top right
 		var gear_bar: Button
 		if _wide:
-			gear_bar = UiKit.picture_button("gear", _open_menu, Vector2(42, 42))
+			gear_bar = UiKit.picture_button("yt_gear_round", _open_menu, Vector2(42, 42))
 			gear_bar.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		else:
 			# phone: a 46 px gear in a touch area as tall as the row and 64 px wide, which reaches on
 			# up to the screen's top edge, right to its side and down over the runic band (about
 			# 80 × 95 px, so at least 48 dp on a phone); a thumb no longer misses it
-			gear_bar = UiKit.picture_button("gear", _open_menu, Vector2(64, 0), 46.0)
+			gear_bar = UiKit.picture_button("yt_gear_round", _open_menu, Vector2(64, 0), 46.0)
 			gear_bar.size_flags_vertical = Control.SIZE_FILL
 			gear_bar.touch_pad = PackedFloat32Array([3, tb.content_margin_top, tb.content_margin_right, 6 + 20])
 		gear_bar.tooltip_text = I18n.t("Ayarlar")
@@ -1532,7 +1532,7 @@ func _hud() -> void:
 	bottom.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_ui.add_child(bottom)
 	_toast = UiKit.label("", 16, UiKit.TEXT, true)
-	var toast_box := UiKit.box(Color(0.035, 0.075, 0.115, 0.94), 12, UiKit.GOLD)
+	var toast_box := UiKit.box(Color(0.09, 0.07, 0.05, 0.94), 12, UiKit.GOLD)
 	toast_box.content_margin_left = 12
 	toast_box.content_margin_right = 12
 	toast_box.content_margin_top = 5
@@ -1561,7 +1561,7 @@ func _hud() -> void:
 	var band_h := 106.0
 	if wide_layout:
 		var bk := StyleBoxFlat.new()
-		bk.bg_color = Color("0f1430")
+		bk.bg_color = Color("1b140e")
 		bk.content_margin_left = 8
 		bk.content_margin_right = 8
 		bk.content_margin_top = 0
@@ -1574,7 +1574,7 @@ func _hud() -> void:
 		bottom.offset_right = 0
 		bottom.offset_bottom = 0
 	else:
-		var dk := UiKit.box(Color("081725"), 0)
+		var dk := UiKit.box(Color("120d09"), 0)
 		dk.border_color = UiKit.GOLD
 		dk.border_width_top = 2
 		dk.border_width_left = 2
@@ -1775,7 +1775,7 @@ func _hud() -> void:
 		over.add_child(logo)
 		logo.set_anchors_and_offsets_preset(Control.PRESET_TOP_LEFT, Control.PRESET_MODE_MINSIZE, 10)
 	if false:
-		var gear := UiKit.picture_button("gear", _open_menu, Vector2(62, 62))
+		var gear := UiKit.picture_button("yt_gear_round", _open_menu, Vector2(62, 62))
 		over.add_child(gear)
 		gear.set_anchors_and_offsets_preset(Control.PRESET_TOP_RIGHT, Control.PRESET_MODE_MINSIZE, 12)
 		gear.grow_horizontal = Control.GROW_DIRECTION_BEGIN
@@ -2003,7 +2003,7 @@ func _page_btn(text: String, step: int) -> Button:
 	b.add_theme_color_override("font_color", UiKit.GOLD)
 	b.add_theme_color_override("font_disabled_color", Color(UiKit.GOLD, 0.25))
 	for st in ["normal", "hover", "pressed", "disabled", "focus"]:
-		var sb := UiKit.box(Color("202a55") if st == "hover" else Color("121731"), 8, Color(UiKit.GOLD, 0.3 if st != "disabled" else 0.1))
+		var sb := UiKit.box(Color("3a2c1e") if st == "hover" else Color("1e1710"), 8, Color(UiKit.GOLD, 0.3 if st != "disabled" else 0.1))
 		sb.set_border_width_all(1)
 		b.add_theme_stylebox_override(st, sb)
 	b.pressed.connect(UiKit._click)
@@ -2052,7 +2052,7 @@ func _brand() -> Control:
 ## in the tip; a click goes to the next of them
 func _count_chip(key: String, art: String, cb: Callable) -> PanelContainer:
 	var pill := PanelContainer.new()
-	var pb := UiKit.box(Color("0b1830"), 16, Color(UiKit.GOLD, 0.45))
+	var pb := UiKit.box(Color("1a130d"), 16, Color(UiKit.GOLD, 0.45))
 	pb.set_border_width_all(1)
 	pb.content_margin_left = 6
 	pb.content_margin_right = 10
@@ -2091,7 +2091,7 @@ func _count_chip(key: String, art: String, cb: Callable) -> PanelContainer:
 ## Wide screens: "Boş işçi: 2" in the top bar; a click goes to the next building with no villager
 func _idle_chip() -> PanelContainer:
 	var pill := PanelContainer.new()
-	var pb := UiKit.box(Color("0b1830"), 16, Color(UiKit.GOLD, 0.45))
+	var pb := UiKit.box(Color("1a130d"), 16, Color(UiKit.GOLD, 0.45))
 	pb.set_border_width_all(1)
 	pb.content_margin_left = 8
 	pb.content_margin_right = 12
@@ -2180,7 +2180,7 @@ func _help_btn() -> Button:
 	q.add_theme_color_override("font_color", UiKit.GOLD)
 	q.add_theme_color_override("font_hover_color", UiKit.ON_GOLD)
 	for st in ["normal", "hover", "pressed"]:
-		var sb := UiKit.box(UiKit.GOLD if st != "normal" else Color("161d3d"), 13, UiKit.GOLD)
+		var sb := UiKit.box(UiKit.GOLD if st != "normal" else Color("2a2016"), 13, UiKit.GOLD)
 		sb.set_border_width_all(1)
 		q.add_theme_stylebox_override(st, sb)
 	q.add_theme_stylebox_override("focus", StyleBoxEmpty.new())
@@ -2273,7 +2273,7 @@ func _unhandled_key_input(e: InputEvent) -> void:
 
 ## Wide screens: a dark sunken frame inside the bottom band
 func _inset_box(mx := 6, my := 6) -> StyleBoxFlat:
-	var sb := UiKit.box(Color("0a0e24"), 10, Color(UiKit.GOLD, 0.55))
+	var sb := UiKit.box(Color("120d09"), 10, Color(UiKit.GOLD, 0.55))
 	sb.set_border_width_all(1)
 	sb.content_margin_left = mx
 	sb.content_margin_right = mx
@@ -2321,18 +2321,10 @@ func _cmd_btn(icon: String, text: String, cb: Callable, tip: String) -> Button:
 	b.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	b.tooltip_text = tip
 	b.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	# the bronze plate of the menus (yurt look): brighter under the pointer, dim when it can't be used
 	for st in ["normal", "hover", "pressed", "disabled"]:
-		var sb := UiKit.box(Color("161d3d"), 10, Color(UiKit.GOLD, 0.35))
-		sb.set_border_width_all(1)
-		if st == "hover":
-			sb.bg_color = Color("202a55")
-			sb.border_color = UiKit.GOLD
-		elif st == "pressed":
-			sb.bg_color = Color("0f1530")
-			sb.border_color = UiKit.GOLD
-		elif st == "disabled":
-			sb.bg_color = Color("121731")
-			sb.border_color = Color(UiKit.GOLD, 0.12)
+		var sb := Yurt.plate_box(6)
+		sb.modulate_color = {"normal": Color.WHITE, "hover": Color(1.18, 1.14, 1.08), "pressed": Color(0.82, 0.8, 0.78), "disabled": Color(0.5, 0.48, 0.46)}[st]
 		b.add_theme_stylebox_override(st, sb)
 	b.add_theme_stylebox_override("focus", StyleBoxEmpty.new())
 	b.pressed.connect(UiKit._click)
@@ -2431,9 +2423,9 @@ func _ring_btn(icon: String, text: String, cb: Callable) -> Button:
 		var down := mode == BaseButton.DRAW_PRESSED or mode == BaseButton.DRAW_HOVER_PRESSED
 		var c := Vector2(b.size.x / 2.0, r + 3.0 + (2.0 if down else 0.0))
 		b.draw_circle(c + Vector2(0, 3), r + 1.0, Color(0, 0, 0, 0.35))
-		var fill := Color("162043") if mode != BaseButton.DRAW_HOVER else Color("1f2c58")
+		var fill := Color("2b2015") if mode != BaseButton.DRAW_HOVER else Color("3b2c1d")
 		if b.disabled:
-			fill = Color("141a30")
+			fill = Color("1f1710")
 		b.draw_circle(c, r, fill)
 		# an open gold arc, as in the mock-up: the label sits in the gap at the bottom
 		b.draw_arc(c, r, deg_to_rad(140.0), deg_to_rad(400.0), 48, UiKit.GOLD if not b.disabled else Color(UiKit.GOLD, 0.35), 2.5, true))
@@ -2450,7 +2442,7 @@ func _ring_btn(icon: String, text: String, cb: Callable) -> Button:
 	l.add_theme_font_size_override("font_size", 18)
 	l.autowrap_mode = TextServer.AUTOWRAP_OFF
 	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	l.add_theme_color_override("font_outline_color", Color("0b1222"))
+	l.add_theme_color_override("font_outline_color", Color("120d08"))
 	l.add_theme_constant_override("outline_size", 4)
 	l.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	l.set_anchors_preset(Control.PRESET_BOTTOM_WIDE)
@@ -2583,13 +2575,13 @@ func _act_btn(icon: String, text: String, cb: Callable) -> Button:
 	for st in ["normal", "hover", "pressed", "disabled"]:
 		var sb: StyleBoxFlat = StyleBoxFlat.new()
 		if st == "hover":
-			sb.bg_color = Color("1f355c")
+			sb.bg_color = Color("3a2c1e")
 		elif st == "pressed":
-			sb.bg_color = Color("101d34")
+			sb.bg_color = Color("1c150e")
 		elif st == "disabled":
-			sb.bg_color = Color("141c2c")
+			sb.bg_color = Color("1f1811")
 		else:
-			sb.bg_color = Color("162642")
+			sb.bg_color = Color("2a2016")
 		sb.set_corner_radius_all(14)
 		sb.border_width_left = 2
 		sb.border_width_right = 2
@@ -2638,7 +2630,7 @@ func _act_text(b: Button, text: String) -> void:
 ## A dark see-through card on the map
 func _glass_card() -> PanelContainer:
 	var c := PanelContainer.new()
-	var sb := UiKit.box(Color(0.035, 0.075, 0.115, 0.94), 18, UiKit.LINE)
+	var sb := UiKit.box(Color(0.09, 0.07, 0.05, 0.94), 18, UiKit.LINE)
 	sb.set_border_width_all(1)
 	sb.content_margin_left = 13
 	sb.content_margin_right = 13
@@ -2860,7 +2852,7 @@ func _refresh_rank() -> void:
 			place.mouse_filter = Control.MOUSE_FILTER_IGNORE
 			h.add_child(place)
 			var dot := ColorRect.new()
-			dot.color = Color(pl.color) if known else Color("5a6088")
+			dot.color = Color(pl.color) if known else Color("7a6a55")
 			dot.custom_minimum_size = Vector2(10, 10)
 			dot.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 			dot.mouse_filter = Control.MOUSE_FILTER_IGNORE

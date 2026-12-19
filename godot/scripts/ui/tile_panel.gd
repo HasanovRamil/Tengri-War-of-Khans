@@ -33,10 +33,18 @@ static func module(caption: String) -> PanelContainer:
 	return p
 
 
+static var _mbox: StyleBoxTexture
+
+
+static func _module_box() -> StyleBoxTexture:
+	if _mbox == null:
+		_mbox = Yurt.box_of("yt_panel_s", 43, 0.42)
+	return _mbox
+
+
 static func _draw_module(p: Control) -> void:
-	var sb := UiKit.box(Color("1e1812"), 10, Color(UiKit.GOLD, 0.55))
-	sb.set_border_width_all(1)
-	p.draw_style_box(sb, Rect2(Vector2(0, 8), p.size - Vector2(0, 8)))
+	# the carved yurt box of the menus, its corners drawn small to fit the low band
+	p.draw_style_box(_module_box(), Rect2(Vector2(0, 8), p.size - Vector2(0, 8)))
 	var cap := String(p.get_meta("caption", ""))
 	if cap == "":
 		return

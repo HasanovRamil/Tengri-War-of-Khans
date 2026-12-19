@@ -403,7 +403,7 @@ func _card(civ: String) -> Control:
 		layers.add_child(fr)
 	# the name on a dark ribbon along the top
 	var ribbon := PanelContainer.new()
-	var rs := UiKit.box(Color(0.06, 0.08, 0.2, 0.88), 0)
+	var rs := UiKit.box(Color(0.1, 0.075, 0.05, 0.88), 0)
 	rs.content_margin_left = 8
 	rs.content_margin_right = 8
 	rs.content_margin_top = 2
@@ -516,7 +516,7 @@ func _slot(civ: String, lvl: int) -> Control:
 
 static func _chip(text: String, c: Color) -> Control:
 	var p := PanelContainer.new()
-	var s := UiKit.box(Color(0.03, 0.05, 0.14, 0.9), 9, c)
+	var s := UiKit.box(Color(0.07, 0.05, 0.035, 0.9), 9, c)
 	s.set_border_width_all(1)
 	s.content_margin_left = 4
 	s.content_margin_right = 4

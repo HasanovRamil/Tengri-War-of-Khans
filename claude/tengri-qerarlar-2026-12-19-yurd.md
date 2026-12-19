@@ -11,3 +11,9 @@
 - **Mağaza:** bu PR-da toxunulmayıb; sandıq nümunələrinə görə #51-in üstündə edilir (şanslar və qiymətlər serverdən).
 - **Test:** `godot/tests/yurt_shots.tscn` (5 ölçü, dil seçimi); CI siyahısına əlavə olundu.
 - **Deploy:** server dəyişməyib. Yeni build (Android, Windows, Web) lazımdır.
+
+## Oyun ekranı (HUD), araşdırma, diplomatiya, püşk: «özümüzdəkini təkmilləşdirək»
+- Nümunədəki altıbucaqlı xəritə və rəssam üslubunda əsgərlər götürülmür: oyun kvadrat xanalarla qurulub (qaydalar, süni intellekt, onlayn). Xəritə olduğu kimi qalır.
+- HUD: göy rənglər tünd-bürüncə keçdi, dişli düyməsi yurd medalyonu (`yt_gear_round`), əmr düymələri bürünc lövhə, alt zolağın hissələri (Qoşun, Sərkərdə, Şəhər) oyma künclü yurd qutusu. Məzmun oyunun özündəndir (4 resurs, əsgər göstəriciləri, əmrlər).
+- Araşdırma ağacı: ulduzlu göy yerinə tutqun yurd içi, qanadlı başlıq, məlumat qutusu yurd qutusu. Ağac, budaqlar və qiymətlər dəyişməyib.
+- Diplomatiya və püşk: yurd fonu, qanadlı başlıqlar. Hərəkətlər və məlumat dəyişməyib.

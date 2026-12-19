@@ -34,6 +34,7 @@ static func make(s: Dictionary, viewer: String) -> OrderDraw:
 func _ready() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	add_theme_stylebox_override("panel", UiKit.box(Color(UiKit.BG, 0.97), 0))
+	Screens._yurt_backdrop(self)
 	var order: Array = state.get("turnOrder", [])
 	var draw: Dictionary = state.get("turnDraw", {})
 	for p in state.players:
@@ -48,8 +49,7 @@ func _ready() -> void:
 	v.add_theme_constant_override("separation", 12)
 	m.add_child(v)
 	_box = v
-	var tl := UiKit.title(I18n.t("Sıra püşklə təyin olunur"), 34)
-	tl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	var tl := Yurt.section(I18n.t("Sıra püşklə təyin olunur"), 24)
 	v.add_child(tl)
 	_hint = UiKit.label(I18n.t("Hər hökmdar 1-dən {n}-ə qədər bir rəqəm çəkir. 1 birinci oynayır.", {"n": state.players.size()}), 19, UiKit.DIM)
 	_hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER

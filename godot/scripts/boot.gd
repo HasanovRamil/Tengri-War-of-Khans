@@ -228,7 +228,7 @@ func _show() -> void:
 	row.set_anchors_and_offsets_preset(Control.PRESET_CENTER_TOP, Control.PRESET_MODE_MINSIZE, 12)
 	row.grow_horizontal = Control.GROW_DIRECTION_BOTH
 	var sb := StyleBoxFlat.new()
-	sb.bg_color = Color(0.07, 0.09, 0.2, 0.96)
+	sb.bg_color = Color(0.11, 0.085, 0.06, 0.96)
 	sb.border_color = Color("6c5c4f")
 	sb.set_border_width_all(1)
 	sb.set_corner_radius_all(14)

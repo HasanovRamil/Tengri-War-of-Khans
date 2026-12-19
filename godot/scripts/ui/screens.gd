@@ -8,6 +8,7 @@ static func sheet(g, title: String) -> Array:
 	var bg := PanelContainer.new()
 	bg.set_anchors_preset(Control.PRESET_FULL_RECT)
 	bg.add_theme_stylebox_override("panel", UiKit.box(UiKit.BG, 0))
+	_yurt_backdrop(bg)
 	var v := VBoxContainer.new()
 	v.add_theme_constant_override("separation", 10)
 	bg.add_child(v)
@@ -17,10 +18,13 @@ static func sheet(g, title: String) -> Array:
 	var close := UiKit.button("✕", func(): g.close_screen())
 	close.custom_minimum_size = Vector2(64, 64)
 	head.add_child(close)
-	var tl := UiKit.title(title, 34)
+	# the title between two wings, as on the menus
+	var tl := Yurt.section(title, 30)
 	tl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	tl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	head.add_child(tl)
+	var even := Control.new()
+	even.custom_minimum_size = close.custom_minimum_size
+	head.add_child(even)
 	var sc := ScrollContainer.new()
 	sc.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
@@ -30,6 +34,18 @@ static func sheet(g, title: String) -> Array:
 	body.add_theme_constant_override("separation", 10)
 	sc.add_child(body)
 	return [bg, body]
+
+
+## The yurt's inside, dark and soft, behind a full-screen sheet (it ignores the pointer)
+static func _yurt_backdrop(bg: Control) -> void:
+	var t := TextureRect.new()
+	t.texture = UiKit.art("hm_bg_blur")
+	t.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	t.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+	t.set_anchors_preset(Control.PRESET_FULL_RECT)
+	t.modulate = Color(0.32, 0.29, 0.26)
+	t.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	bg.add_child(t)
 
 
 ## Takes the scroll area out of a sheet (its content scrolls by itself); returns the sheet's column
@@ -59,9 +75,8 @@ static func research(g) -> Control:
 	var close := UiKit.button("✕", func(): g.close_screen())
 	close.custom_minimum_size = Vector2(64, 64)
 	head.add_child(close)
-	var tl := UiKit.title(I18n.t("Araşdırma ağacı"), 34)
+	var tl := Yurt.section(I18n.t("Araşdırma ağacı"), 30)
 	tl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	tl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	head.add_child(tl)
 	var gold := UiKit.label("🪙 %d" % me.resources.gold, 26, UiKit.GOLD, true)
 	gold.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
@@ -90,7 +105,7 @@ static func research(g) -> Control:
 		cam.add_child(btn)
 
 	var info := PanelContainer.new()
-	info.add_theme_stylebox_override("panel", UiKit.box(UiKit.PANEL, 16, UiKit.LINE))
+	info.add_theme_stylebox_override("panel", Yurt.section_box(20))
 	info.custom_minimum_size.y = 150
 	v.add_child(info)
 	var fill := func(id: String) -> void:
@@ -220,17 +235,8 @@ static func _dip_grid(wide: bool) -> GridContainer:
 
 
 static func _dip_head(icon: String, text: String, color: Color) -> Control:
-	var row := HBoxContainer.new()
-	row.add_theme_constant_override("separation", 8)
-	var l := UiKit.title(icon + "  " + text, 22, color)
-	row.add_child(l)
-	var line := ColorRect.new()
-	line.color = UiKit.LINE
-	line.custom_minimum_size = Vector2(0, 1)
-	line.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	line.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	row.add_child(line)
-	return row
+	# a winged heading in the middle, as the menus' sections
+	return Yurt.section(text, 20)
 
 
 static func _dip_note(text: String, color: Color) -> Control:

@@ -279,7 +279,7 @@ static func round_icon_button(icon: Texture2D, cb: Callable, size := 64.0, tint 
 	b.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 	for st in ["normal", "hover", "pressed", "focus", "disabled"]:
 		var sb := StyleBoxFlat.new()
-		sb.bg_color = Color(0.071, 0.09, 0.2, 0.92) if st != "hover" else Color(0.11, 0.14, 0.28, 0.95)
+		sb.bg_color = Color(0.11, 0.085, 0.06, 0.92) if st != "hover" else Color(0.17, 0.13, 0.09, 0.95)
 		if st == "pressed":
 			sb.bg_color = PANEL2
 		sb.set_corner_radius_all(int(size / 2.0))
