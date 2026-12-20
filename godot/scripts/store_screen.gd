@@ -30,8 +30,8 @@ const TURQ := Color("8fe6dc")
 const RED := Color("ff8a80")
 const TABS := [["chests", "Sandıqlar"], ["weekly", "Həftəlik"], ["kings", "Hökmdarlar"], ["qut", "Qut al"], ["free", "Pulsuz"]]
 ## the chest cards' tint: the Standard one plain wood, the Rare one blue, the Epic one gold-red
-const CHEST_TINT := [Color(1, 1, 1), Color(0.72, 0.88, 1.25), Color(1.3, 0.95, 0.75)]
-const RARITY_COLORS := [Color("e2b48a"), Color("9fd0ff"), Color("e3b3ff")]
+const CHEST_TINT := [Color(1, 1, 1), Color(0.72, 0.88, 1.25), Color(1.3, 0.95, 0.75), Color(1.45, 1.05, 0.55)]
+const RARITY_COLORS := [Color("e2b48a"), Color("9fd0ff"), Color("e3b3ff"), Color("ffb347")]
 
 var _built_for := Vector2.ZERO
 var _wide := false
@@ -219,6 +219,20 @@ func _h(sep := 10.0) -> HBoxContainer:
 	return h
 
 
+## A chest's picture: the Legendary chest is the Epic chest in gold until it has art of its own
+func _chest_img(id: String, sz: Vector2) -> TextureRect:
+	if id == "legendary":
+		var t := _img("lp_chest_epic", sz)
+		t.modulate = Color(1.35, 1.0, 0.45)
+		return t
+	return _img("lp_chest_" + id, sz)
+
+
+## A percentage as the odds are written: 75, 4.5, 0.5
+static func _pct(v: float) -> String:
+	return "%d" % int(v) if is_equal_approx(v, round(v)) else "%.1f" % v
+
+
 func _img(pic: String, sz: Vector2) -> TextureRect:
 	var r := TextureRect.new()
 	r.texture = UiKit.art(pic)
@@ -371,12 +385,12 @@ func _tab_chests() -> void:
 	if starter is Dictionary and bool(starter.get("available", false)):
 		_content.add_child(_free_row("lp_chest_standard", I18n.t("Başlanğıc hədiyyəsi"), I18n.t("Pulsuz Standart sandıq"), 1.0, I18n.t("Götür"), true, _claim_starter, "StarterRow", "1 / 1"))
 	var list := _chests()
-	var holder: Container = _grid(3, 18) if _wide else _v(16)
+	var holder: Container = _grid(4, 14) if _wide else _v(16)
 	_content.add_child(holder)
-	for i in mini(3, list.size()):
+	for i in mini(4, list.size()):
 		holder.add_child(_chest_card(list[i], i, why))
 	var dup := _dup_qut()
-	_content.add_child(_foot(I18n.t("Təkrar hökmdar düşsə Qut qaytarılır: {a} / {b} / {c}", {"a": _num(int(dup.get("standard", 250))), "b": _num(int(dup.get("rare", 600))), "c": _num(int(dup.get("epic", 1500)))})))
+	_content.add_child(_foot(I18n.t("Təkrar hökmdar düşsə Qut qaytarılır: {a} / {b} / {c} / {d}", {"a": _num(int(dup.get("standard", 250))), "b": _num(int(dup.get("rare", 600))), "c": _num(int(dup.get("epic", 1500))), "d": _num(int(dup.get("legendary", 3000)))})))
 	_content.add_child(_tc(I18n.t("* Hökmdarlar güc baxımından bərabərdir: nadirlik yalnız şöhrətdir, üstünlük vermir."), 13.0, SOFT, true))
 
 
@@ -386,7 +400,7 @@ func _chest_card(c: Dictionary, i: int, why: String) -> Control:
 	var card := _card(CHEST_TINT[i], 20.0)
 	card.name = "Chest_" + id
 	card.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	var odds: Array = c.get("odds", [0, 0, 0])
+	var odds: Array = c.get("odds", [0, 0, 0, 0])
 	var info := _v(8)
 	info.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	var name_l := _t(I18n.upper(I18n.t(CHEST_NAMES.get(id, id))), 24.0, CREAM)
@@ -394,9 +408,9 @@ func _chest_card(c: Dictionary, i: int, why: String) -> Control:
 	var pill := _price_pill(int(c.cost), 19.0)
 	info.add_child(pill)
 	var parts := []
-	for k in 3:
-		if int(odds[k]) > 0:
-			parts.append([I18n.t(RARITY_NAMES[k]), int(odds[k]), k])
+	for k in mini(RARITIES.size(), odds.size()):
+		if float(odds[k]) > 0.0:
+			parts.append([I18n.t(RARITY_NAMES[k]), float(odds[k]), k])
 	var buy := _gold(I18n.t("Aç") if why == "" else I18n.t("Bağlıdır"), func(): _ask_chest(id), 54.0, true)
 	buy.name = "Open_" + id
 	if why != "":
@@ -404,7 +418,7 @@ func _chest_card(c: Dictionary, i: int, why: String) -> Control:
 	if _wide:
 		# the PC mock-up: the name and price on top, the chest, the odds as a small table, "AÇ"
 		name_l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		info.add_child(_img("lp_chest_" + id, Vector2(200, 150)))
+		info.add_child(_chest_img(id, Vector2(200, 150)))
 		var odds_box := _v(2)
 		odds_box.name = "Odds_" + id
 		odds_box.add_child(_t(I18n.t("Şans:"), 17.0, CREAM))
@@ -413,9 +427,9 @@ func _chest_card(c: Dictionary, i: int, why: String) -> Control:
 			var a := _t(x[0], 17.0, RARITY_COLORS[x[2]])
 			a.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 			row.add_child(a)
-			row.add_child(_t("%d%%" % x[1], 17.0, CREAM))
+			row.add_child(_t(_pct(x[1]) + "%", 17.0, CREAM))
 			odds_box.add_child(row)
-		for k in 3 - parts.size():
+		for k in RARITIES.size() - parts.size():
 			odds_box.add_child(_t(" ", 17.0, CREAM))
 		var pad := MarginContainer.new()
 		for side in ["left", "right"]:
@@ -428,8 +442,8 @@ func _chest_card(c: Dictionary, i: int, why: String) -> Control:
 		card.add_child(info)
 		return card
 	var row := _h(14)
-	row.add_child(_img("lp_chest_" + id, Vector2(220, 170)))
-	var line := ", ".join(parts.map(func(x): return "%s %d%%" % [x[0], x[1]]))
+	row.add_child(_chest_img(id, Vector2(220, 170)))
+	var line := ", ".join(parts.map(func(x): return "%s %s%%" % [x[0], _pct(x[1])]))
 	var ol := _t(I18n.t("Şans: {list}", {"list": line}), 15.0, SOFT, true)
 	ol.name = "Odds_" + id
 	info.add_child(ol)
@@ -494,7 +508,7 @@ func _tab_weekly() -> void:
 	var odds := _tc(_weekly_odds_line(wk), 14.0, CREAM, true)
 	odds.name = "WeeklyOdds"
 	_content.add_child(odds)
-	# the week's 30 rulers: the Epics on top, then the Rare and the Standard ones; opened ones say "ÇIXIB"
+	# the week's 30 rulers: the Legendary and the Epics on top, then the Rare and the Standard ones; opened ones say "ÇIXIB"
 	var sec := _card(Color.WHITE, 20.0)
 	sec.name = "WeeklyRulers"
 	var v := _v(12)
@@ -502,12 +516,12 @@ func _tab_weekly() -> void:
 	if pool.is_empty():
 		v.add_child(_tc(I18n.t("Həftəlik sandığı görmək üçün hesaba daxil ol") if not Net.logged_in() else "⟳  " + I18n.t("Yüklənir…"), 17.0, SOFT, true))
 	else:
-		var by := [[], [], []]
+		var by := [[], [], [], []]
 		for id in pool:
 			by[_rar_i(_ruler(String(id)))].append(String(id))
 		var cols := 10 if _wide else 7
 		var sz := 74.0 if _wide else 80.0
-		for k in [2, 1, 0]:
+		for k in [3, 2, 1, 0]:
 			if (by[k] as Array).is_empty():
 				continue
 			var g := _grid(mini(cols, (by[k] as Array).size()), 8)
@@ -539,9 +553,9 @@ func _tab_weekly() -> void:
 	fv.add_child(bar)
 	var epics := 0
 	for id in pool:
-		if _rar_i(_ruler(String(id))) == 2:
+		if _rar_i(_ruler(String(id))) >= 2:
 			epics += 1
-	fv.add_child(_tc(I18n.t("Çıxan hökmdar bir daha düşmür. Hamısını açan {n} Epiki mütləq alır.", {"n": epics}), 15.0, SOFT, true))
+	fv.add_child(_tc(I18n.t("Çıxan hökmdar bir daha düşmür. Hamısını açan {n} Epik və Əfsanəvini mütləq alır.", {"n": epics}), 15.0, SOFT, true))
 	foot.add_child(fv)
 	_content.add_child(foot)
 
@@ -550,7 +564,7 @@ func _tab_weekly() -> void:
 
 
 func _tab_kings() -> void:
-	_content.add_child(_foot(I18n.t("Burada yalnız Epik hökmdarlar satılır")))
+	_content.add_child(_foot(I18n.t("Burada Epik və Əfsanəvi hökmdarlar satılır")))
 	var row := _h(8)
 	row.alignment = BoxContainer.ALIGNMENT_CENTER
 	row.add_child(_t(I18n.upper(I18n.t("Süzgəc")) + ":", 16.0, CREAM))
@@ -619,7 +633,7 @@ func _epic_ids() -> Array:
 		if out.has(id):
 			continue
 		var r: Dictionary = Data.roster[id]
-		if _direct(r) or (Store.owns_ruler(id) and String(r.get("rarity", "")) == "epic"):
+		if _direct(r) or (Store.owns_ruler(id) and String(r.get("rarity", "")) in ["epic", "legendary"]):
 			out.append(id)
 	if roster_filter == "missing":
 		out = out.filter(func(id): return not Store.owns_ruler(id))
@@ -678,7 +692,7 @@ func _king_card(id: String) -> Control:
 
 
 func _collections_list() -> void:
-	_content.add_child(_tc(I18n.t("Bir dövlətin bütün hökmdarlarını topla. Çatmayan Epikləri bir düymə ilə al, Standart və Nadirlər sandıqdan çıxır."), 15.0, CREAM, true))
+	_content.add_child(_tc(I18n.t("Bir dövlətin bütün hökmdarlarını topla. Çatmayan Epik və Əfsanəviləri bir düymə ilə al, Standart və Nadirlər sandıqdan çıxır."), 15.0, CREAM, true))
 	if not Net.logged_in():
 		_content.add_child(_tc(I18n.t("Kolleksiyanı görmək üçün hesaba daxil ol"), 17.0, LABEL_GOLD, true))
 		return
@@ -935,8 +949,8 @@ func _tab_free() -> void:
 # ---------- the roster ----------
 
 
-const RARITIES := ["standard", "rare", "epic"]
-const RARITY_NAMES := ["Standart", "Nadir", "Epik"]
+const RARITIES := ["standard", "rare", "epic", "legendary"]
+const RARITY_NAMES := ["Standart", "Nadir", "Epik", "Əfsanəvi"]
 
 
 func _ruler(id: String) -> Dictionary:
@@ -1012,7 +1026,7 @@ func _price(id: String) -> int:
 	var rar := String(r.get("rarity", "standard"))
 	var rp: Dictionary = shop.get("rulerPrice", {})
 	if rar != "epic":
-		return int(rp.get(rar, 0))
+		return int(rp.get(rar, 0)) if not rp.get(rar) is Dictionary else 0
 	var tier := str(int(shop.get("epicTiers", {}).get(id, 3)))
 	return int(rp.get("epic", {}).get(tier, rp.get("epic", {}).get("3", 0)))
 
@@ -1021,7 +1035,7 @@ func _dup_qut() -> Dictionary:
 	var c = Store.wallet.get("chests")
 	if c is Dictionary and c.get("duplicateQut") is Dictionary:
 		return c.duplicateQut
-	return Store.data.get("shop", {}).get("duplicateQut", {"standard": 250, "rare": 600, "epic": 1500})
+	return Store.data.get("shop", {}).get("duplicateQut", {"standard": 250, "rare": 600, "epic": 1500, "legendary": 3000})
 
 
 # ---------- Sandıqlar ----------
@@ -1048,7 +1062,7 @@ func _chest_blocker() -> String:
 	return ""
 
 
-const CHEST_NAMES := {"standard": "Standart sandıq", "rare": "Nadir sandıq", "epic": "Epik sandıq"}
+const CHEST_NAMES := {"standard": "Standart sandıq", "rare": "Nadir sandıq", "epic": "Epik sandıq", "legendary": "Əfsanəvi sandıq"}
 
 
 func _ask_chest(id: String) -> void:
@@ -1077,7 +1091,7 @@ func _weekly_odds_line(wk) -> String:
 	var o = wk.get("odds") if wk is Dictionary else null
 	if not o is Dictionary:
 		return I18n.t("Epik şansı: {p}%", {"p": "%.1f" % (float(wk.get("epicChance", 0.0)) * 100.0 if wk is Dictionary else 0.0)})
-	return I18n.t("Bu açılışda: Standart {s}% · Nadir {r}% · Epik {e}%", {"s": "%.1f" % (float(o.get("standard", 0)) * 100.0), "r": "%.1f" % (float(o.get("rare", 0)) * 100.0), "e": "%.1f" % (float(o.get("epic", 0)) * 100.0)})
+	return I18n.t("Bu açılışda: Standart {s}% · Nadir {r}% · Epik {e}% · Əfsanəvi {l}%", {"s": "%.1f" % (float(o.get("standard", 0)) * 100.0), "r": "%.1f" % (float(o.get("rare", 0)) * 100.0), "e": "%.1f" % (float(o.get("epic", 0)) * 100.0), "l": "%.1f" % (float(o.get("legendary", 0)) * 100.0)})
 
 
 func _ask_weekly() -> void:
@@ -1140,7 +1154,7 @@ func _roster_ids() -> Array:
 			"mine":
 				if not mine:
 					continue
-			"standard", "rare", "epic":
+			"standard", "rare", "epic", "legendary":
 				if String(r.rarity) != roster_filter:
 					continue
 		out.append(id)
@@ -1238,7 +1252,7 @@ func _ask_collection(c: Dictionary) -> void:
 		set_tab("qut")
 		return
 	var n := (c.get("buyable", []) as Array).size()
-	_confirm(I18n.t("{civ}: çatmayan {k} Epik hökmdar alınsın? {n} Qut.", {"civ": _civ_name(String(c.civId)), "k": n, "n": _num(cost)}), I18n.t("Al"), func():
+	_confirm(I18n.t("{civ}: çatmayan {k} Epik və Əfsanəvi hökmdar alınsın? {n} Qut.", {"civ": _civ_name(String(c.civId)), "k": n, "n": _num(cost)}), I18n.t("Al"), func():
 		var r: Dictionary = await Store.wallet_act("/api/collections/%s/complete" % String(c.civId), {"cost": cost})
 		if not r.ok:
 			_say(r.error)
@@ -1633,7 +1647,7 @@ func _icon_in(b: Control, tex: Texture2D, part: float, at := Rect2()) -> void:
 # ---------- a chest opens (mock-up 11) ----------
 
 
-const OPENING := {"standard": "Standart sandıq açılır…", "rare": "Nadir sandıq açılır…", "epic": "Epik sandıq açılır…", "weekly": "Həftəlik sandıq açılır…", "starter": "Başlanğıc sandığı açılır…"}
+const OPENING := {"standard": "Standart sandıq açılır…", "rare": "Nadir sandıq açılır…", "epic": "Epik sandıq açılır…", "legendary": "Əfsanəvi sandıq açılır…", "weekly": "Həftəlik sandıq açılır…", "starter": "Başlanğıc sandığı açılır…"}
 
 
 ## The whole screen for an opening: the yurt behind, a column in the middle
@@ -1664,7 +1678,7 @@ func _show_drops(title: String, drops: Array, chest := "") -> void:
 		return
 	var v := _stage()
 	v.add_child(_plank(I18n.t(OPENING.get(chest, "Sandıq açılır…"))))
-	var pic := _img("lp_weekly" if chest == "weekly" else "lp_chest_" + (chest if chest in RARITIES else "standard"), Vector2(420, 330) if not _wide else Vector2(380, 290))
+	var pic := _img("lp_weekly", Vector2(420, 330) if not _wide else Vector2(380, 290)) if chest == "weekly" else _chest_img(chest if chest in RARITIES else "standard", Vector2(420, 330) if not _wide else Vector2(380, 290))
 	pic.name = "Chest"
 	pic.pivot_offset = pic.custom_minimum_size / 2.0
 	v.add_child(pic)

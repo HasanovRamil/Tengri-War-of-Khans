@@ -66,6 +66,8 @@ if len(set(civ_of.values())) != len(civ_of):
     sys.exit('two PDF states map to the same game state: ' + str(collections.Counter(civ_of.values()).most_common(3)) + ' ' + str([f for f,c in civ_of.items() if collections.Counter(civ_of.values())[c]>1]))
 
 RARITY = {'Standart': 'standard', 'Nadir': 'rare', 'Epik': 'epic'}
+# the 4th rarity (approved 2026-12-20): the most famous Epics of the PDF, listed in shared/store.json shop.legendary
+LEGENDARY = set(json.loads((ROOT / 'shared/store.json').read_text())['shop'].get('legendary', []))
 
 # ---- balance (approved 2026-12-19: rarity is fame, never strength) ----
 # Every 11th unit is brought into one power band, whatever its rarity:
@@ -173,7 +175,7 @@ for r in src['rulers']:
         'id': rid,
         'civId': civ,
         'name': r['name'],
-        'rarity': RARITY[r['rarity']],
+        'rarity': 'legendary' if rid in LEGENDARY and RARITY[r['rarity']] == 'epic' else RARITY[r['rarity']],
         'legacy': f'{leg[0]}:{leg[1]}' if leg else None,
         'portrait': f'{leg[0]}_{leg[1] - 1}' if leg else None,
         'unique': unique_of(r, civ, rid),
@@ -385,6 +387,6 @@ else:
         print(f'  {rid}: {was} ({why}) -> {now}')
     print(f"{len(REPLACED)} rulers lead with their state's own soldier instead of a cannon, a ship or a common soldier")
     print(f"{len(rulers)} rulers in {len(civ_of)} states: {dict(c)}; {sum(1 for r in rulers if r['legacy'])} carry an old id; {sum(1 for r in rulers if 'pdf' in r['unique'])} units balanced or renamed")
-    for rar in ('standard', 'rare', 'epic'):
+    for rar in ('standard', 'rare', 'epic', 'legendary'):
         ps = [power(r['unique']) for r in rulers if r['rarity'] == rar]
         print(f'  {rar}: power {min(ps)}..{max(ps)}, mean {sum(ps) / len(ps):.1f}')

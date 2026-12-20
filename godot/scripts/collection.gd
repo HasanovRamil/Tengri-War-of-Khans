@@ -8,14 +8,14 @@ extends Control
 
 static var return_to_scene := "home"
 static var detail_id := "" ## a roster ruler id: its page instead of the grid
-static var filter := "all" ## all, standard, rare, epic, mine
+static var filter := "all" ## all, standard, rare, epic, legendary, mine
 static var civ := "" ## "" = every state
 static var page := 0
 
-const RARITIES := ["standard", "rare", "epic"]
-const RARITY_NAMES := ["Standart", "Nadir", "Epik"]
-const RARITY_COLORS := [Color("e2b48a"), Color("9fd0ff"), Color("f2c76e")]
-const TINT := [Color(0.82, 0.82, 0.82), Color(0.72, 0.88, 1.25), Color(1.3, 1.05, 0.7)]
+const RARITIES := ["standard", "rare", "epic", "legendary"]
+const RARITY_NAMES := ["Standart", "Nadir", "Epik", "Əfsanəvi"]
+const RARITY_COLORS := [Color("e2b48a"), Color("9fd0ff"), Color("e3b3ff"), Color("ffb347")]
+const TINT := [Color(0.82, 0.82, 0.82), Color(0.72, 0.88, 1.25), Color(1.15, 0.9, 1.3), Color(1.45, 1.05, 0.55)]
 const CREAM := Yurt.CREAM
 const SOFT := Yurt.SOFT
 const LABEL_GOLD := Yurt.LABEL_GOLD
@@ -177,21 +177,21 @@ func _build() -> void:
 	var body: VBoxContainer = parts.body
 	body.add_theme_constant_override("separation", int(14 * _u))
 	# how many of each rarity, and of all
-	var have := [0, 0, 0]
-	var total := [0, 0, 0]
+	var have := [0, 0, 0, 0]
+	var total := [0, 0, 0, 0]
 	for id in Data.roster:
 		var k := rar_i(Data.roster[id])
 		total[k] += 1
 		if Store.owns_ruler(id):
 			have[k] += 1
-	var all_have: int = have[0] + have[1] + have[2]
-	var all_total: int = total[0] + total[1] + total[2]
+	var all_have: int = have[0] + have[1] + have[2] + have[3]
+	var all_total: int = total[0] + total[1] + total[2] + total[3]
 	var head := _h(14)
 	head.alignment = BoxContainer.ALIGNMENT_CENTER
-	for k in 3:
+	for k in RARITIES.size():
 		var p := _plate(TINT[k], 14.0)
 		p.name = "Count_" + RARITIES[k]
-		p.custom_minimum_size.x = (150.0 if _wide else 190.0) * _u
+		p.custom_minimum_size.x = (140.0 if _wide else 150.0) * _u
 		var v := _v(0)
 		v.add_child(_tc(I18n.t(RARITY_NAMES[k]), 16.0, RARITY_COLORS[k]))
 		v.add_child(_tc("%d / %d" % [have[k], total[k]], 21.0, CREAM))
@@ -215,7 +215,7 @@ func _build() -> void:
 	fr.alignment = FlowContainer.ALIGNMENT_CENTER
 	fr.add_theme_constant_override("h_separation", int(8 * _u))
 	fr.add_theme_constant_override("v_separation", int(8 * _u))
-	var t := Yurt.tabs([["all", I18n.t("Hamısı")], ["standard", I18n.t("Standart")], ["rare", I18n.t("Nadir")], ["epic", I18n.t("Epik")], ["mine", I18n.t("Səndə olanlar")]], filter, func(id: String):
+	var t := Yurt.tabs([["all", I18n.t("Hamısı")], ["standard", I18n.t("Standart")], ["rare", I18n.t("Nadir")], ["epic", I18n.t("Epik")], ["legendary", I18n.t("Əfsanəvi")], ["mine", I18n.t("Səndə olanlar")]], filter, func(id: String):
 		filter = id
 		page = 0
 		_fill(), 44.0 * _u)

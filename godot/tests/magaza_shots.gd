@@ -27,7 +27,7 @@ func _wallet(qut: int) -> Dictionary:
 		upcoming.append((days[4 + i] as Dictionary).merged({"day": 5 + i}))
 	# the week's chest: a few rulers of each rarity from the roster
 	var pool := []
-	var want := {"standard": 20, "rare": 7, "epic": 3}
+	var want := {"standard": 20, "rare": 7, "epic": 2, "legendary": 1}
 	for id in Data.roster:
 		var r: Dictionary = Data.roster[id]
 		if r.has("unitType") and Data.civs.has(String(r.civId)) and int(want[r.rarity]) > 0:
@@ -42,7 +42,7 @@ func _wallet(qut: int) -> Dictionary:
 		"leaderboard": {"week": 1, "pts": 7, "games": 3},
 		"missions": [{"id": "play1", "text": "1 oyun bitir", "target": 1, "qut": 25, "progress": 1, "claimed": false},
 			{"id": "kills10", "text": "10 düşmən əsgəri məhv et", "target": 10, "qut": 25, "progress": 4, "claimed": false}],
-		"weekly": {"cost": 1000, "pool": pool, "opened": [pool[0], pool[pool.size() - 1]], "left": pool.slice(1, pool.size() - 1), "epicChance": 0.04, "odds": {"standard": 0.74, "rare": 0.22, "epic": 0.04}},
+		"weekly": {"cost": 1000, "pool": pool, "opened": [pool[0], pool[pool.size() - 1]], "left": pool.slice(1, pool.size() - 1), "epicChance": 0.04, "odds": {"standard": 0.78, "rare": 0.18, "epic": 0.026, "legendary": 0.0065}},
 		"rotation": {"ends": (Time.get_unix_time_from_system() + 5.5 * 86400.0) * 1000.0, "discount": 0, "rulers": [
 			{"id": "ottoman.fatih-sultan-mehmed", "price": 14000}, {"id": "europeanHuns.attila", "price": 14000}, {"id": "seljuk.alp-arslan", "price": 14000}]},
 		"chests": {"blocker": "", "minAge": 18, "list": q.chests, "duplicateQut": Store.data.shop.duplicateQut},
@@ -76,7 +76,7 @@ func _run() -> void:
 				_on_screen(st, id, "%s %s" % [sz[0], t])
 			match t:
 				"chests":
-					for id in ["Open_standard", "Open_rare", "Open_epic", "Odds_standard", "Odds_epic", "StarterRow", "ChestNote"]:
+					for id in ["Open_standard", "Open_rare", "Open_epic", "Open_legendary", "Odds_standard", "Odds_epic", "Odds_legendary", "StarterRow", "ChestNote"]:
 						_present(st, id, "%s chests" % sz[0])
 				"weekly":
 					for id in ["OpenWeekly", "WeeklyOdds", "WeeklyLeft", "WeeklyRulers"]:

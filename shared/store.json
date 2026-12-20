@@ -145,7 +145,8 @@
         "odds": [
           75,
           20,
-          5
+          4.5,
+          0.5
         ]
       },
       {
@@ -155,7 +156,8 @@
         "odds": [
           0,
           85,
-          15
+          13,
+          2
         ]
       },
       {
@@ -165,7 +167,19 @@
         "odds": [
           0,
           60,
-          40
+          35,
+          5
+        ]
+      },
+      {
+        "id": "legendary",
+        "cost": 4000,
+        "rulers": 1,
+        "odds": [
+          0,
+          0,
+          75,
+          25
         ]
       }
     ],
@@ -375,7 +389,7 @@
           "chest": "rare"
         },
         "365": {
-          "chest": "epic"
+          "chest": "legendary"
         }
       },
       "xp": 20,
@@ -440,17 +454,19 @@
       "show": 100
     },
     "weeklyChest": {
-      "_doc": "Həftənin sandığı (eFootball kimi): hər həftə (Bakı vaxtı bazar ertəsi) hamı üçün eyni 30 hökmdar (size: 20 Standart, 7 Nadir, 3 Epik). Hər açılış qalanlardan birini verir və o, bu həftə həmin oyunçunun sandığından bir daha çıxmır. Oyunçuda əvvəlcədən olan hökmdar da sandıqdadır: çıxsa, onun dublikat Qutu verilir (shop.duplicateQut) və o da sandıqdan çıxır. weights: nadirliyin çəkisi (Standart 3 : Nadir 2 : Epik 1), Epiklər adətən sonda çıxır: ilk açılışda Epik şansı ~3.9%, açıldıqca artır; ilk Epikə qədər orta hesabla ~14 açılış (~13,800 Qut). Sandığı sona qədər açan hamısını alır.",
+      "_doc": "Həftənin sandığı (eFootball kimi): hər həftə (Bakı vaxtı bazar ertəsi) hamı üçün eyni 30 hökmdar (size: 20 Standart, 7 Nadir, 2 Epik, 1 Əfsanəvi). Hər açılış qalanlardan birini verir və o, bu həftə həmin oyunçunun sandığından bir daha çıxmır. Oyunçuda əvvəlcədən olan hökmdar da sandıqdadır: çıxsa, onun dublikat Qutu verilir (shop.duplicateQut) və o da sandıqdan çıxır. weights: nadirliyin çəkisi (Standart 3 : Nadir 2 : Epik 1), Epiklər adətən sonda çıxır: ilk açılışda Epik şansı ~3.9%, açıldıqca artır; ilk Epikə qədər orta hesabla ~14 açılış (~13,800 Qut). Sandığı sona qədər açan hamısını alır.",
       "cost": 1000,
       "size": {
         "standard": 20,
         "rare": 7,
-        "epic": 3
+        "epic": 2,
+        "legendary": 1
       },
       "weights": {
         "standard": 3,
         "rare": 2,
-        "epic": 1
+        "epic": 1,
+        "legendary": 0.5
       }
     }
   },
@@ -460,28 +476,12 @@
       "standard": 500,
       "rare": 1500,
       "epic": {
-        "1": 14000,
-        "2": 12000,
-        "3": 10000
-      }
+        "2": 8000,
+        "3": 6000
+      },
+      "legendary": 10000
     },
     "epicTiers": {
-      "mongols.cingiz-xan": 1,
-      "timurid.emir-teymur": 1,
-      "europeanHuns.attila": 1,
-      "ottoman.fatih-sultan-mehmed": 1,
-      "ottoman.qanuni-sultan-suleyman": 1,
-      "safavid.sah-ismayil": 1,
-      "seljuk.alp-arslan": 1,
-      "greatHuns.mete-xan": 1,
-      "macedon.boyuk-isgender": 1,
-      "rome.sezar": 1,
-      "france.napoleon": 1,
-      "egypt.ii-ramses": 1,
-      "ayyubid.selaheddin": 1,
-      "afshar.nadir-sah": 1,
-      "japan.oda-nobunaqa": 1,
-      "sparta.i-leonid": 1,
       "ottoman.yavuz-sultan-selim": 2,
       "safavid.sah-abbas": 2,
       "gokturk.bilge-xaqan": 2,
@@ -510,10 +510,31 @@
     "duplicateQut": {
       "standard": 250,
       "rare": 600,
-      "epic": 1500
+      "epic": 1500,
+      "legendary": 3000
     },
     "directSale": [
-      "epic"
-    ]
+      "epic",
+      "legendary"
+    ],
+    "legendary": [
+      "mongols.cingiz-xan",
+      "timurid.emir-teymur",
+      "europeanHuns.attila",
+      "ottoman.fatih-sultan-mehmed",
+      "ottoman.qanuni-sultan-suleyman",
+      "safavid.sah-ismayil",
+      "seljuk.alp-arslan",
+      "greatHuns.mete-xan",
+      "macedon.boyuk-isgender",
+      "rome.sezar",
+      "france.napoleon",
+      "egypt.ii-ramses",
+      "ayyubid.selaheddin",
+      "afshar.nadir-sah",
+      "japan.oda-nobunaqa",
+      "sparta.i-leonid"
+    ],
+    "_legendary": "Əfsanəvi (4-cü nadirlik, 2026-12-20 təsdiqlənib): PDF-in ən məşhur 16 Epiki (əvvəlki 1-ci dərəcə). scripts/build-roster.py bu siyahıya görə roster.json-da rarity=legendary yazır. Qiymət 10 000, Epik 8 000 (dərəcə 2) / 6 000; Əfsanəvi sandıq 4 000 QUT (75% Epik, 25% Əfsanəvi)."
   }
 }

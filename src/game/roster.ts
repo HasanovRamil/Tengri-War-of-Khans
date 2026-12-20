@@ -7,8 +7,8 @@ import store from '../../shared/store.json';
 import civs from '../../shared/civs.json';
 import { ownsLevel, type Entitlements } from './store';
 
-export type Rarity = 'standard' | 'rare' | 'epic';
-export const RARITIES: Rarity[] = ['standard', 'rare', 'epic'];
+export type Rarity = 'standard' | 'rare' | 'epic' | 'legendary';
+export const RARITIES: Rarity[] = ['standard', 'rare', 'epic', 'legendary'];
 
 export interface UniqueUnit { name: string; role: string; hp: number; attack: number; defense: number; move: number; range?: number }
 export interface RosterRuler {
@@ -28,7 +28,9 @@ export const RULER_BY_ID = new Map(ROSTER.map((r) => [r.id, r]));
 export const RULER_BY_LEGACY = new Map(ROSTER.filter((r) => r.legacy).map((r) => [r.legacy as string, r]));
 
 const SHOP = (store as unknown as { shop: {
-  rulerPrice: { standard: number; rare: number; epic: Record<string, number> };
+  rulerPrice: { standard: number; rare: number; epic: Record<string, number>; legendary: number };
+  /** the 4th rarity: the most famous Epics of the PDF (scripts/build-roster.py marks them) */
+  legendary?: string[];
   epicTiers: Record<string, number>;
   duplicateQut: Record<Rarity, number>;
   playableOnly: boolean;
@@ -37,7 +39,7 @@ const SHOP = (store as unknown as { shop: {
 export const SHOP_CONFIG = SHOP;
 const SALE_HOLD: string[] = (store as { saleHold?: string[] }).saleHold ?? [];
 
-/** The Qut price of a ruler: Standard and Rare one price each, Epic by its fame tier (1 = the most famous) */
+/** The Qut price of a ruler: Standard, Rare and Legendary one price each, Epic by its fame tier */
 export function priceOf(r: RosterRuler): number {
   if (r.rarity !== 'epic') return SHOP.rulerPrice[r.rarity];
   const tier = String(SHOP.epicTiers[r.id] ?? 3);
@@ -48,7 +50,7 @@ export function priceOf(r: RosterRuler): number {
 export const playable = (r: RosterRuler) => !!r.unitType && r.civId in (civs as Record<string, unknown>);
 
 /** Can this ruler be bought for Qut on its own (the shop, the weekly sale, a collection)? Only the rarities in
- *  shop.directSale (Epic); Standard and Rare rulers come from crates and rewards. */
+ *  shop.directSale (Epic, Legendary); Standard and Rare rulers come from crates and rewards. */
 export const directSale = (r: RosterRuler) => onSale(r) && (SHOP.directSale ?? RARITIES).includes(r.rarity);
 
 /** Can this ruler come out of a crate or be bought now? */

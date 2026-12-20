@@ -56,7 +56,7 @@ try {
   const T = me.token;
 
   let w = await call('GET', '/api/wallet', T, undefined, AZ);
-  check(w.qut === 0 && w.level === 1 && w.rotation.rulers.length === 3 && w.chests.list.length === 3 && w.starter.available, 'a new account: 0 Qut, level 1, three Epic rulers on sale, three chests, a starter chest');
+  check(w.qut === 0 && w.level === 1 && w.rotation.rulers.length === 3 && w.chests.list.length === 4 && w.starter.available, 'a new account: 0 Qut, level 1, three Epic or Legendary rulers on sale, four chests, a starter chest');
   check(w.chests.blocker === '', 'chests are open in Azerbaijan for an adult');
 
   const sc = await call('POST', '/api/wallet/starter', T, {}, AZ);
