@@ -172,6 +172,15 @@ try {
   await call('POST', `/api/admin/users/${u2Id}/qut`, A, { qut: '1000000' });
   check((await call('GET', '/api/wallet', U2, undefined, AZ)).qut === g0 + 1_250_000, 'the top amount, also as text, is given');
   check((await call('GET', `/api/admin/users/${u2Id}`, A)).qut === g0 + 1_250_000, 'the admin card shows the balance');
+  // the admin card's history: each ruler once, by name, with where it came from; the ledger with names
+  const opened = await call('POST', '/api/shop/crate', U2, { id: 'standard' }, AZ);
+  const cdrop = opened.result.drops[0];
+  const card = await call('GET', `/api/admin/users/${u2Id}`, A);
+  const mine = card.rulers.filter((r: any) => r.id === cdrop.rulerId);
+  check(cdrop.duplicate || (mine.length === 1 && mine[0].source === 'wallet:crate' && mine[0].at > 0 && typeof mine[0].name === 'string' && !mine[0].name.includes('.')), 'the admin card lists a chest ruler once, by name, from the chest');
+  check(card.rulers.length === new Set(card.rulers.map((r: any) => r.id)).size, 'no ruler twice on the admin card');
+  const row = card.ledger.find((l: any) => l.kind === 'chest:standard');
+  check(!!row && row.delta === -500 && !String(row.note).includes(cdrop.rulerId), 'the admin history shows the chest, its price and the ruler by name');
   const led3 = await call('GET', '/api/wallet/ledger', U2);
   check(led3.rows.filter((r: any) => r.kind === 'admin:qut').length === 2 && led3.rows.some((r: any) => r.kind === 'admin:qut' && r.delta === 250000 && r.note === 'boss@example.com'), 'each gift is on the Qut history once, with the admin who gave it');
   const box = await call('GET', '/api/mail', U2);

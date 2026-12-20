@@ -210,6 +210,11 @@ export class Economy {
       { id: number; at: number; kind: string; delta: number; balance: number; note: string | null }[];
   }
 
+  /** What the account holds, each item with where it came from and when (admin: the account's history) */
+  inventory(userId: string) {
+    return this.db.prepare('SELECT item, source, at FROM inventory WHERE user_id = ? ORDER BY at, item').all(userId) as { item: string; source: string; at: number }[];
+  }
+
   /** Every ledger row of the account, oldest first (the data export: the right of access wants all of it) */
   ledgerAll(userId: string) {
     return this.db.prepare('SELECT id, at, kind, delta, balance, note FROM ledger WHERE user_id = ? ORDER BY id').all(userId) as
