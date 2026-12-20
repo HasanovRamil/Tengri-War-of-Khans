@@ -200,7 +200,8 @@ ok(ROSTER.filter((r) => r.rarity === 'standard').every((r) => priceOf(r) === 500
 
 // --- the login streak
 {
-  ok([1, 2, 3, 4, 5, 6, 7].map((d) => streakGift(d).qut).join() === '10,10,15,15,20,20,60', 'the first week: 10 … 60 Qut');
+  ok([1, 2, 3, 4, 5, 6].map((d) => streakGift(d).qut).join() === '10,10,15,15,20,20' && streakGift(7).chest === 'standard', 'the first week: 10 … 20 Qut, then a Standard chest on day 7');
+  ok(streakGift(21).qut === 100, 'day 21: 100 Qut');
   ok(streakGift(14).chest === 'rare' && streakGift(30).chest === 'epic' && streakGift(365).chest === 'epic', 'day 14 a Rare chest, day 30 and 365 an Epic chest');
   ok(streakGift(60).chest === 'standard' && streakGift(90).chest === 'rare' && streakGift(100).chest === 'rare', 'monthly chests, milestones');
   ok(streakGift(31).qut === 30 && streakGift(200).qut === 35, 'every day after the first month');
@@ -215,8 +216,8 @@ ok(ROSTER.filter((r) => r.rarity === 'standard').every((r) => priceOf(r) === 500
     if (i === 1) ok('error' in claimStreak(w, e, AZ, rng(), day), 'a day is taken once');
     day += DAY;
   }
-  ok(qut14 === 10 + 10 + 15 + 15 + 20 + 20 + 60 + 25 + 25 + 30 + 30 + 35 + 35, 'thirteen days of Qut, then the Rare chest');
-  ok(e.owned.length >= 2, 'the day-14 and day-30 chests gave rulers');
+  ok(qut14 === 10 + 10 + 15 + 15 + 20 + 20 + 25 + 25 + 30 + 30 + 35 + 35, 'thirteen days: Qut and the day-7 Standard chest, then the Rare chest');
+  ok(e.owned.length >= 3, 'the day-7, 14 and 30 chests gave rulers');
   // a missed day: restore within the window, or start again
   const skip = day + DAY; // day 31 missed, this is day 32's calendar day
   const st = streakState(w, skip);

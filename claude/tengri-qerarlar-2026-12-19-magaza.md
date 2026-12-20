@@ -27,6 +27,7 @@
 
 ## Pulsuz
 - 7 günlük giriş: 10, 15, 20, 25, 35, 50, 100 Qut, 7-ci gün üstəlik pulsuz kiçik sandıq (sandıq bağlı olan yerdə +400 Qut). Gün Bakı vaxtı ilə dəyişir, buraxılan gün sıranı sıfırlamır.
+- Gündəlik zəncir (yenilənib): 7-ci gün Standart sandıq (60 Qut əvəzinə), 14-cü gün Nadir, 30-cu gün Epik sandıq; 21-ci gün 100 Qut.
 - Səviyyə: XP yalnız serverin saydığı oyunlardan (onlayn oyunlar, serverdə yenidən oynanan oflayn oyunlar, nailiyyətlərlə eyni yol). L→L+1 üçün 100×L XP, hər səviyyə +50 Qut («AL»).
 - Təslim olma: oyunun başlanğıcından 15 dəqiqə keçəndən sonra təslim olan məğlub sayılır (5 Qut, 1 liderlik xalı). 15 dəqiqədən əvvəl təslim olan heç nə almır; oyunda «Təslim ol» sualı bunu əvvəlcədən deyir (`GET /api/games/:id/surrender`). Qısa oyun və iştirak yoxlamaları təslim anına qədərki raundlara görə edilir.
 - Onlayn mükafat (yenilənib): qələbə 25 Qut (20 qələbə = 1 Standart sandıq), məğlubiyyət 5 Qut. Gündəlik limit yoxdur; qəsdən uduzub Qut yığmasınlar deyə eyni rəqiblə gündə yalnız ilk 3 oyun Qut verir. Liderlik xalları dəyişmir (qələbə 3, məğlubiyyət 1).
