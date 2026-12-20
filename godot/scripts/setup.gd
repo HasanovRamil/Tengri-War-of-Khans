@@ -733,7 +733,7 @@ func _ruler_card(civ_id: String, rid: String) -> Control:
 	b.mouse_filter = Control.MOUSE_FILTER_PASS
 	b.custom_minimum_size = Vector2(0, 178)
 	b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	# the frame says the rarity at a glance: grey Standart, blue Nadir, purple Epik, orange Əfsanəvi; the chosen card
+	# the frame says the rarity at a glance: grey Standart, blue Nadir, purple Epik, gold Əfsanəvi; the chosen card
 	# has a thicker frame that glows in the same colour
 	var k := CollectionScreen.rar_i(r)
 	var rc: Color = RARITY_FRAME[k]
@@ -808,6 +808,9 @@ func _ruler_card(civ_id: String, rid: String) -> Control:
 		n.size = Vector2(32, 32)
 		n.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		b.add_child(n)
+	# Əfsanəvi, the top rarity: a gold rim with a glow and corner gems over the frame (the ribbon stays on top)
+	if k == 3:
+		CollectionScreen.legend_edge(b, 1.0, 0.0, 16.0)
 	b.add_child(chip)
 	b.pressed.connect(func(): _tap_ruler(civ_id, rid))
 	return b

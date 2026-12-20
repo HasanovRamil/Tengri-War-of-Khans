@@ -66,6 +66,51 @@ static func rar_i(r: Dictionary) -> int:
 	return maxi(0, RARITIES.find(String(r.get("rarity", "standard"))))
 
 
+## The Legendary edge, on top of a card's own rarity frame: a soft orange glow outside, a thick gold
+## rim, a thin light line just inside it and a gold gem on each corner, so the top rarity stands out
+## from Epik at a glance. It draws over its parent's whole rect (a PanelContainer or a Button alike);
+## inset pulls it in by that many px (before the scale u), radius rounds its corners, dim fades it for a
+## card the player does not have yet.
+static func legend_edge(parent: Control, u := 1.0, inset := 0.0, radius := 14.0, dim := false) -> Control:
+	var e := Control.new()
+	e.name = "LegendEdge"
+	e.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	e.set_anchors_preset(Control.PRESET_FULL_RECT)
+	if dim:
+		e.modulate = Color(1, 1, 1, 0.6)
+	var flat := func(col: Color, w: float, rad: float) -> StyleBoxFlat:
+		var sb := StyleBoxFlat.new()
+		sb.draw_center = false
+		sb.border_color = col
+		sb.set_border_width_all(maxi(1, roundi(w)))
+		sb.set_corner_radius_all(maxi(0, roundi(rad)))
+		sb.anti_aliasing = true
+		return sb
+	e.draw.connect(func():
+		# the parent's rect in this node's space, whatever box the parent gave it
+		var r := Rect2(-e.position, parent.size).grow(-inset * u)
+		var rad := radius * u
+		# the glow: rings fading outward
+		for i in 4:
+			var g: float = (i + 1) * 2.5 * u
+			e.draw_style_box(flat.call(Color(1.0, 0.55, 0.1, 0.30 * (1.0 - i / 4.0)), 2.5 * u, rad + g), r.grow(g))
+		# the gold rim and the light line inside it
+		e.draw_style_box(flat.call(Color("ffb21f"), 4.0 * u, rad), r)
+		e.draw_style_box(flat.call(Color(1.0, 0.95, 0.72, 0.9), 1.0 * u, maxf(0.0, rad - 6.0 * u)), r.grow(-6.0 * u))
+		# a gem on each corner
+		var s := 7.0 * u
+		var c0 := r.grow(-3.0 * u)
+		for p in [c0.position, Vector2(c0.end.x, c0.position.y), c0.end, Vector2(c0.position.x, c0.end.y)]:
+			var gem := PackedVector2Array([p + Vector2(0, -s), p + Vector2(s, 0), p + Vector2(0, s), p + Vector2(-s, 0)])
+			e.draw_colored_polygon(gem, Color("ffe08a"))
+			gem.append(gem[0])
+			e.draw_polyline(gem, Color("7a3d00"), maxf(1.0, 1.5 * u), true)
+			e.draw_circle(p, s * 0.28, Color("fff8dc")))
+	parent.resized.connect(e.queue_redraw)
+	parent.add_child(e)
+	return e
+
+
 static func portrait(r: Dictionary) -> Texture2D:
 	var p = r.get("portrait")
 	if p is String:
@@ -389,6 +434,8 @@ func _card(id: String, w: float) -> Control:
 		nm.clip_text = true
 		nm.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 		v.add_child(nm)
+	if k == 3:
+		legend_edge(b, _u, 1.0, 10.0, not mine)
 	return b
 
 
@@ -429,6 +476,8 @@ func _build_detail() -> void:
 		q.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 		q.custom_minimum_size = Vector2(sz, sz) * _u
 		face.add_child(q)
+	if k == 3:
+		legend_edge(face, _u, 1.0, 12.0)
 	top.add_child(face)
 	# the name, the rarity, the state, the soldier
 	var card := _panel(Color.WHITE, 24.0)
