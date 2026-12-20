@@ -120,8 +120,9 @@ try {
   await waitHealthy();
   const kl = await call('POST', '/api/auth/login', undefined, { login: 'kohne', password: 'parol123' });
   check(kl.user.consentVersion === 0 && kl.user.consentAt === null && kl.user.privacyVersion === V, 'an old account signs in with consentVersion 0');
-  const wrong = await raw('POST', '/api/me/consent', kl.token, { version: V + 1 });
-  check(wrong.status === 400, 'consent to a version that does not exist is refused');
+  // an app newer than the server is not told to update: it counts as the server's version (the age is still asked)
+  const newerNoAge = await raw('POST', '/api/me/consent', kl.token, { version: V + 1 });
+  check(newerNoAge.status === 400 && !String(newerNoAge.json?.error ?? '').includes('köhnə'), 'a newer app is asked the age, never told to update');
   const noAuth = await raw('POST', '/api/me/consent', undefined, { version: V });
   check(noAuth.status === 401, 'consent needs a sign-in');
   const noAge = await raw('POST', '/api/me/consent', kl.token, { version: V });
@@ -136,7 +137,8 @@ try {
   // the rules of version 1 asked no age: an app that old sends none
   const v1ok = await call('POST', '/api/me/consent', kl.token, { version: 1 });
   check(v1ok.consentVersion >= 1, 'an app with the rules of version 1 can accept them (no age asked)');
-  check((await raw('POST', '/api/me/consent', kl.token, { version: 0 })).status === 400, 'version 0 is refused');
+  const v0 = await raw('POST', '/api/me/consent', kl.token, { version: 0 });
+  check(v0.status === 200 && v0.json?.consentVersion >= 1, 'an app that sends no version is not shut out (counts as version 1)');
   const ok = await call('POST', '/api/me/consent', kl.token, { version: V, ...ADULT });
   check(ok.consentVersion === V && ok.consentAt > 0, 'accepting again records the version');
   check((await call('GET', '/api/me', kl.token)).consentVersion === V, '/api/me sees the new consent');

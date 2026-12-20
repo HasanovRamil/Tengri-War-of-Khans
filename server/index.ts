@@ -1065,10 +1065,12 @@ function useCode(purpose: Purpose, email: string, code: string): string | null {
 const PRIVACY_VERSION = privacy.version;
 /** the oldest rules a new account can accept: the first version with the age check (13+, a parent under 18) */
 const SIGNUP_MIN_VERSION = Math.min(2, PRIVACY_VERSION);
-/** the version an app's acceptance counts for: 0 = not one the server knows (none, or newer than the server) */
+/** The version an app's acceptance counts for. A phone is never told to update to accept the rules
+ *  (huseyn, 20 Dec 2026: no forced updates on phones): an app newer than this server counts as this server's
+ *  version, and one that sends no usable number counts as version 1 (the newer app asks again after an update). */
 const acceptedVersion = (v: unknown) => {
   const n = Math.floor(Number(v) || 0);
-  return n >= 1 && n <= PRIVACY_VERSION ? n : 0;
+  return Math.max(1, Math.min(n, PRIVACY_VERSION));
 };
 const NEEDS_CONSENT = 'Davam etmək üçün qaydaları qəbul et. Oyunun köhnə versiyasındasansa, oyunu yenilə.';
 const consentOf = (u: User) => ({ consentVersion: u.consentVersion ?? 0, consentAt: u.consentAt ?? null, privacyVersion: PRIVACY_VERSION, minAge: MIN_AGE });
@@ -1586,7 +1588,6 @@ app.get('/api/me', auth, (req, res) => {
 app.post('/api/me/consent', auth, (req, res) => {
   const u = (req as AuthedRequest).user;
   const version = acceptedVersion(req.body?.version);
-  if (!version) return bad(res, NEEDS_CONSENT);
   if (version >= 2) {
     const age = ageOf(req);
     if (age.error !== undefined) {
