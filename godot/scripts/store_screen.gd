@@ -300,7 +300,7 @@ func _bar(frac: float, h := 14.0, segments := 0) -> Control:
 
 
 ## A ruler's square portrait in the low-poly tile frame (a "?" where there is no picture yet); the frame
-## is tinted by rarity; dim: faded (opened from the week's chest)
+## is tinted by rarity, and a Legendary one gets the gold edge; dim: faded (opened from the week's chest)
 func _face(r: Dictionary, sz: float, rarity_tint := true) -> PanelContainer:
 	var frame := PanelContainer.new()
 	var sb := Yurt.small_box("lp_tile", 17, clampf(sz / 90.0, 0.4, 1.0), Vector4(4, 4, 4, 4) * _u)
@@ -324,6 +324,9 @@ func _face(r: Dictionary, sz: float, rarity_tint := true) -> PanelContainer:
 		q.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 		q.custom_minimum_size = Vector2(sz - 8, sz - 8) * _u
 		frame.add_child(q)
+	# Əfsanəvi: the gold rim with a glow and corner gems, as on the collection and setup cards
+	if _rar_i(r) == 3:
+		CollectionScreen.legend_edge(frame, _u * clampf(sz / 160.0, 0.55, 1.0), 0.0, 8.0)
 	return frame
 
 
