@@ -72,6 +72,13 @@ func _ready() -> void:
 	else:
 		error = r.error
 	_build()
+	# my finished online games (the online screen lists only the running ones)
+	var gr: Dictionary = await Net.call_api("GET", "/api/games")
+	if not is_inside_tree():
+		return
+	if gr.ok and gr.data is Array:
+		finished = gr.data.filter(func(g): return g is Dictionary and str(g.get("status", "")) == "over")
+		_build()
 	resized.connect(_on_resized)
 
 
@@ -104,6 +111,9 @@ func _build() -> void:
 
 ## the text and picture scale of the last build
 var _k := 1.0
+## my finished online games (GET /api/games, status over), newest first
+var finished: Array = []
+var _finished_shown := 5
 ## «Hesab ayarları» open: the name, e-mail, password and delete buttons
 var account_open := false
 
@@ -128,6 +138,8 @@ func _build_content() -> void:
 		left.size_flags_stretch_ratio = 0.92
 	left.add_child(_hero())
 	right.add_child(_stats())
+	if not finished.is_empty():
+		right.add_child(_finished_panel())
 	right.add_child(_collection())
 	right.add_child(_achievements_panel())
 	left.add_child(_actions())
@@ -300,6 +312,80 @@ func _stats() -> PanelContainer:
 		tv.add_child(cap)
 		tv.add_child(val)
 		grid.add_child(t)
+	return p
+
+
+## «Bitmiş oyunlarım»: my finished online games, each with «Nəticələr» (the last map and the score)
+func _finished_panel() -> PanelContainer:
+	var p := _section()
+	p.name = "FinishedGames"
+	var v := VBoxContainer.new()
+	v.add_theme_constant_override("separation", int(8 * _k))
+	p.add_child(v)
+	v.add_child(Yurt.section(I18n.t("Bitmiş oyunlarım") + "  (%d)" % finished.size(), 20.0 * _k))
+	var i := 0
+	for g in finished.slice(0, _finished_shown):
+		var st: Dictionary = g.get("settings", {})
+		var title := str(st.get("name", ""))
+		var map_bits: Array = []
+		for m in Data.game.mapSizes:
+			if m.id == st.get("sizeId"):
+				map_bits.append(I18n.t(m.name) + " %d×%d" % [m.size, m.size])
+		for m in Data.game.mapTypes:
+			if m.id == st.get("mapType"):
+				map_bits.append(I18n.t(m.name))
+		var map_line := " · ".join(PackedStringArray(map_bits))
+		if title == "":
+			title = map_line if map_line != "" else I18n.t("Adsız oyun")
+			map_line = ""
+		var line := I18n.t("Tamamlandı")
+		if g.get("round") != null:
+			line += " · " + I18n.t("Tur {n}", {"n": int(g.round)})
+		if map_line != "":
+			line += " · " + map_line
+		var row := PanelContainer.new()
+		row.name = "FinishedRow%d" % i
+		row.add_theme_stylebox_override("panel", Yurt.plate_box(12.0 * _k))
+		var h := HBoxContainer.new()
+		h.add_theme_constant_override("separation", int(10 * _k))
+		row.add_child(h)
+		var tv := VBoxContainer.new()
+		tv.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		tv.add_theme_constant_override("separation", 0)
+		h.add_child(tv)
+		var t := UiKit.label(title, roundi(18 * _k), Yurt.CREAM, true)
+		t.autowrap_mode = TextServer.AUTOWRAP_OFF
+		t.clip_text = true
+		t.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+		tv.add_child(t)
+		var l := UiKit.label(line, roundi(14 * _k), Yurt.SOFT)
+		l.autowrap_mode = TextServer.AUTOWRAP_OFF
+		l.clip_text = true
+		l.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+		tv.add_child(l)
+		var seats = g.get("seats", [])
+		var n_seats: int = seats.size() if seats is Array else int(seats)
+		var sl := UiKit.label("%d / %d" % [n_seats, int(st.get("maxHumans", 0))], roundi(16 * _k), Yurt.CREAM, true)
+		sl.autowrap_mode = TextServer.AUTOWRAP_OFF
+		sl.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		h.add_child(sl)
+		var gid := str(g.get("id", ""))
+		var b := Yurt.plate_button(I18n.t("Nəticələr"), func(): App.open_online(gid), null, true, 44.0 * _k)
+		b.name = "Results"
+		b.autowrap_mode = TextServer.AUTOWRAP_OFF
+		b.add_theme_font_size_override("font_size", roundi(15 * _k))
+		b.custom_minimum_size.x = 130.0 * _k
+		b.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		h.add_child(b)
+		v.add_child(row)
+		i += 1
+	if finished.size() > _finished_shown:
+		var more := Yurt.plate_button(I18n.t("Daha çox göstər ({n})", {"n": finished.size() - _finished_shown}), func():
+			_finished_shown += 10
+			_build(), null, true, 44.0 * _k)
+		more.name = "FinishedMore"
+		more.add_theme_font_size_override("font_size", roundi(15 * _k))
+		v.add_child(more)
 	return p
 
 

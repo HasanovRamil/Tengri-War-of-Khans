@@ -175,10 +175,28 @@ func _run() -> void:
 	scr2.find_child("PageScroll", true, false).scroll_vertical = 100000
 	await _frames(4)
 	await _shot("hidden_phone")
-	(scr2.find_child("Tab_over", true, false) as BaseButton).pressed.emit()
-	await _frames(4)
-	_check(scr2.find_child("GameRow0", true, false) != null and scr2.find_child("GameRow1", true, false) == null, "Bitmiş: the finished game")
+	_check(scr2.find_child("Tab_over", true, false) == null, "no Bitmiş tab: finished games are on the profile")
 	load("res://scripts/online.gd").game_filter = "all"
+	# the profile: «Bitmiş oyunlarım» with «Nəticələr»
+	App.go("profile")
+	await _frames(6)
+	var prof := get_tree().current_scene
+	await _until(func(): return prof.get("finished") != null)
+	var fin: Array = _games().filter(func(g): return g.status == "over")
+	fin[0].settings["name"] = "Qurultay"
+	prof.finished = fin
+	prof._build()
+	await _frames(4)
+	_check(prof.find_child("FinishedRow0", true, false) != null and prof.find_child("FinishedRow1", true, false) == null, "profile: one finished game")
+	var fs := prof.find_child("FinishedGames", true, false) as Control
+	var psc := prof.find_child("PageScroll", true, false) as ScrollContainer
+	if fs != null and psc != null:
+		psc.scroll_vertical = int(fs.global_position.y - 150 + psc.scroll_vertical)
+	await _frames(4)
+	await _shot("profile_finished")
+	(prof.find_child("FinishedRow0", true, false).find_child("Results", true, false) as BaseButton).pressed.emit()
+	await _frames(6)
+	_check(_now() == "game", "profile: Nəticələr opens the game (got %s)" % _now())
 	App.go("online")
 	await _frames(4)
 	scr2 = get_tree().current_scene

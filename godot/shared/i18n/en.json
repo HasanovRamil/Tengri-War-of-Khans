@@ -1725,7 +1725,8 @@
     "Bir neçə oyunçu eyni dövləti və eyni hökmdarı seçə bilər. Ordularının rəngi fərqli olur.": "Several players may pick the same state and the same ruler. Their armies get different colours.",
     "Hər dövləti otaqda yalnız bir oyunçu seçə bilər.": "Each state can be picked by only one player in the room.",
     "Eyni hökmdarlar olar": "Same rulers allowed",
-    "Otaqda iki oyunçu eyni dövlətlə oturub: əvvəl biri dövlətini dəyişsin": "Two players in the room have the same state: one of them must change it first"
+    "Otaqda iki oyunçu eyni dövlətlə oturub: əvvəl biri dövlətini dəyişsin": "Two players in the room have the same state: one of them must change it first",
+    "Bitmiş oyunlarım": "My finished games"
   },
   "data": {
     "civs": {

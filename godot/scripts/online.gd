@@ -5,7 +5,7 @@ extends Control
 ## when there is none), "Otaq yarat" (the setup screen) and "Kodla qoşul" (a 6-digit room code);
 ## then one games list: my games and every room others can see (open, hidden with a lock and a
 ## password, full, being played), a search by the room's or the host's name and the filters
-## Hamısı / Açıq / Davam edən / Gizli / Bitmiş; the friends who are online (an invitation creates a
+## Hamısı / Açıq / Davam edən / Gizli (finished games are on the profile); the friends who are online (an invitation creates a
 ## room and invites them to it) and the day's missions from the account.
 ## A PC window: the three cards side by side with the friends at the right, the list under them.
 
@@ -35,7 +35,7 @@ var _poll := 0.0
 var _built_for := Vector2.ZERO
 var _u := 1.0
 var _wide := false
-static var game_filter := "all" ## all, open, playing, hidden, over
+static var game_filter := "all" ## all, open, playing, hidden
 
 
 func _ready() -> void:
@@ -314,11 +314,13 @@ func _games_box() -> Control:
 		_shown = PAGE
 		_fill_list())
 	v.add_child(sf[0])
+	if not game_filter in ["all", "open", "playing", "hidden"]:
+		game_filter = "all"
 	var counts := {}
-	for f in ["all", "open", "playing", "hidden", "over"]:
+	for f in ["all", "open", "playing", "hidden"]:
 		counts[f] = _entries(f, "").size()
 	var items: Array = []
-	for spec in [["all", "Hamısı"], ["open", "Açıq"], ["playing", "Davam edən"], ["hidden", "Gizli"], ["over", "Bitmiş"]]:
+	for spec in [["all", "Hamısı"], ["open", "Açıq"], ["playing", "Davam edən"], ["hidden", "Gizli"]]:
 		var n := int(counts[spec[0]])
 		items.append([spec[0], I18n.t(spec[1]) + (" %d" % n if n > 0 and spec[0] != "all" else "")])
 	var tabs := Yurt.tabs(items, game_filter, func(id):
@@ -327,9 +329,9 @@ func _games_box() -> Control:
 		unlock_id = ""
 		_build(), 44.0 * _u)
 	tabs.name = "Filters"
-	tabs.add_theme_constant_override("separation", int(4 * _u))
+	tabs.add_theme_constant_override("separation", int(6 * _u))
 	for b in tabs.get_children():
-		b.add_theme_font_size_override("font_size", int((13 if not _wide else 15) * _u))
+		b.add_theme_font_size_override("font_size", int((14 if not _wide else 15) * _u))
 		b.clip_text = false
 		b.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 		for st in ["normal", "hover", "pressed", "focus", "hover_pressed"]:
@@ -354,7 +356,7 @@ func _fill_list() -> void:
 		c.queue_free()
 	var list := _entries(game_filter, search)
 	if list.is_empty():
-		var msg: String = "Yüklənir…" if loading and games.is_empty() and rooms.is_empty() else ("Bu adla otaq tapılmadı." if search.strip_edges() != "" else {"all": "Hal-hazırda oyun yoxdur: öz otağını yarat.", "open": "Hal-hazırda açıq oyun yoxdur.", "playing": "Davam edən oyun yoxdur.", "hidden": "Gizli otaq yoxdur.", "over": "Bitmiş oyun yoxdur."}.get(game_filter, "Bu bölmədə hələ oyun yoxdur."))
+		var msg: String = "Yüklənir…" if loading and games.is_empty() and rooms.is_empty() else ("Bu adla otaq tapılmadı." if search.strip_edges() != "" else {"all": "Hal-hazırda oyun yoxdur: öz otağını yarat.", "open": "Hal-hazırda açıq oyun yoxdur.", "playing": "Davam edən oyun yoxdur.", "hidden": "Gizli otaq yoxdur."}.get(game_filter, "Bu bölmədə hələ oyun yoxdur."))
 		var none := _text(I18n.t(msg), 17, SOFT)
 		none.name = "NoGames"
 		none.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -377,7 +379,7 @@ func _fill_list() -> void:
 		_list_box.add_child(more)
 
 
-## The list for one filter: [{kind, g, mine}], kind = turn (my turn), mine_play, mine_lobby, over,
+## The list for one filter: [{kind, g, mine}], kind = turn (my turn), mine_play, mine_lobby,
 ## open, locked, full, playing. Mine first (my turn at the top), then the rooms of others as the server sorts them.
 func _entries(filter: String, q: String) -> Array:
 	var out: Array = []
@@ -385,7 +387,10 @@ func _entries(filter: String, q: String) -> Array:
 	for g in games:
 		mine_ids[str(g.get("id", ""))] = true
 		var st := str(g.get("status", ""))
-		var kind := "over" if st == "over" else ("mine_lobby" if st == "lobby" else ("turn" if bool(g.get("yourTurn", false)) else "mine_play"))
+		# finished games are on the profile («Bitmiş oyunlarım»), not here
+		if st == "over":
+			continue
+		var kind := "mine_lobby" if st == "lobby" else ("turn" if bool(g.get("yourTurn", false)) else "mine_play")
 		out.append({"kind": kind, "g": g, "mine": true})
 	out.sort_custom(func(a, b): return _mine_rank(a.kind) < _mine_rank(b.kind))
 	for g in rooms:
@@ -404,11 +409,9 @@ func _entries(filter: String, q: String) -> Array:
 			"playing":
 				ok = e.kind in ["turn", "mine_play", "playing"]
 			"hidden":
-				ok = e.kind == "locked" or (e.mine and e.kind != "over" and bool(e.g.get("locked", false)))
-			"over":
-				ok = e.kind == "over"
+				ok = e.kind == "locked" or (e.mine and bool(e.g.get("locked", false)))
 			_:
-				ok = e.kind != "over"
+				ok = true
 		if not ok:
 			return false
 		if needle == "":
@@ -417,7 +420,7 @@ func _entries(filter: String, q: String) -> Array:
 
 
 static func _mine_rank(kind: String) -> int:
-	return {"turn": 0, "mine_play": 1, "mine_lobby": 2, "over": 3}.get(kind, 4)
+	return {"turn": 0, "mine_play": 1, "mine_lobby": 2}.get(kind, 3)
 
 
 ## /api/games gives the seats, /api/rooms only how many
@@ -450,9 +453,9 @@ func _entry_row(e: Dictionary) -> PanelContainer:
 	var cb := Callable()
 	var main := false
 	match e.kind:
-		"turn", "mine_play", "mine_lobby", "over":
+		"turn", "mine_play", "mine_lobby":
 			bits = [_status(g), map_line]
-			action = "Nəticələr" if e.kind == "over" else ("Davam et" if e.kind != "mine_lobby" else "Otağa daxil ol")
+			action = "Davam et" if e.kind != "mine_lobby" else "Otağa daxil ol"
 			cb = func(): open_game(g)
 			main = e.kind == "turn"
 		"open":
@@ -484,7 +487,7 @@ func _entry_row(e: Dictionary) -> PanelContainer:
 		if b != null:
 			b.disabled = true
 			b.modulate = Color(1, 1, 1, 0.55)
-	if bool(g.get("locked", false)) and e.kind != "over":
+	if bool(g.get("locked", false)):
 		var h := row.get_child(0) as HBoxContainer
 		var lock := TextureRect.new()
 		lock.name = "Lock"

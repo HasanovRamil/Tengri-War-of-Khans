@@ -1725,7 +1725,8 @@
     "Bir neçə oyunçu eyni dövləti və eyni hökmdarı seçə bilər. Ordularının rəngi fərqli olur.": "Несколько игроков могут выбрать одно государство и одного правителя. Их армии будут разного цвета.",
     "Hər dövləti otaqda yalnız bir oyunçu seçə bilər.": "Каждое государство в комнате может выбрать только один игрок.",
     "Eyni hökmdarlar olar": "Одинаковые правители разрешены",
-    "Otaqda iki oyunçu eyni dövlətlə oturub: əvvəl biri dövlətini dəyişsin": "В комнате два игрока с одним государством: сначала одному нужно сменить его"
+    "Otaqda iki oyunçu eyni dövlətlə oturub: əvvəl biri dövlətini dəyişsin": "В комнате два игрока с одним государством: сначала одному нужно сменить его",
+    "Bitmiş oyunlarım": "Мои завершённые игры"
   },
   "data": {
     "civs": {
