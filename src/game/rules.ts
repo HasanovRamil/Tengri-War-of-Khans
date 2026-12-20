@@ -79,8 +79,6 @@ function cheaper(p: Player, cost: Partial<Resources>): Partial<Resources> {
 export function buildingCost(p: Player, type: BuildingType): Partial<Resources> {
   let c = BUILDING_COST[type];
   if (type === 'road' && p.civId === 'rome') return {}; // Roma: roads are free
-  if (type === 'road' && p.civId === 'spain') c = { ...c, wood: (c.wood ?? 0) + 1 };
-  if (type === 'walls' && p.civId === 'europeanHuns') c = { ...c, stone: (c.stone ?? 0) + 1 };
   if (type === 'walls' && p.civId === 'china') c = { ...c, stone: Math.max(0, (c.stone ?? 0) - 1) };
   return cheaper(p, c);
 }
@@ -133,8 +131,6 @@ export function upgradeCost(p: Player, t: Tile): Partial<Resources> | undefined 
   const lvl = b.level ?? 1;
   if (lvl >= MAX_BUILDING_LEVEL) return undefined;
   let c = UPGRADE_COST[b.type as Workplace][lvl - 1];
-  if (p.civId === 'goldenHorde') c = { ...c, wood: (c.wood ?? 0) + 1 };
-  if (p.civId === 'mongols') c = { ...c, stone: (c.stone ?? 0) + 1 };
   // Taxıl anbarı: fields grow the city faster but cost 1 wood more to raise
   if (b.type === 'farm' && p.techs.includes('granary')) return cheaper(p, { ...c, wood: (c.wood ?? 0) + 1 });
   return cheaper(p, c);
