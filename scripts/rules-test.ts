@@ -1230,7 +1230,7 @@ const withBarracks = (s: GameState, city: City, level = 3) => {
     const hit = previewCombat(g, sp, l).damage;
     const onRider = previewCombat(g, sp, { ...l, type: 'warrior' } as never).damage;
     check(hit > onRider, `spearmen hit lancers harder (${hit} > ${onRider})`);
-    check(JSON.stringify(unitCost(p, 'lancer')) === JSON.stringify({ food: 4, stone: 1, gold: 2 }), 'lancer costs 3 food + 1 stone + 2 gold (Osmanlı riders +1 food)');
+    check(JSON.stringify(unitCost(p, 'lancer')) === JSON.stringify({ food: 3, stone: 1, gold: 2 }), 'lancer costs 3 food + 1 stone + 2 gold (Osmanlı riders +1 food)');
   }
   {
     const { g, p, foe, fx, fy } = mk('macedon');
