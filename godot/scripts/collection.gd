@@ -234,9 +234,7 @@ func _build() -> void:
 	states.focus_mode = Control.FOCUS_NONE
 	states.add_theme_font_size_override("font_size", roundi(15.0 * _u))
 	states.custom_minimum_size = Vector2(200, 44) * _u
-	states.add_theme_stylebox_override("normal", Yurt.wood_box(14))
-	states.add_theme_stylebox_override("hover", Yurt.wood_box(14))
-	states.add_theme_stylebox_override("pressed", Yurt.wood_box(14))
+	Yurt.style_option(states, _u)
 	states.add_item(I18n.t("Dövlət") + ": " + I18n.t("Hamısı"))
 	var civs := []
 	for id in Data.roster:

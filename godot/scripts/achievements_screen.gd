@@ -268,6 +268,7 @@ func _picker(caption: String, items: Array, chosen: String, key: String) -> Cont
 	ob.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	ob.custom_minimum_size.y = 48
 	ob.add_theme_font_size_override("font_size", 17)
+	Yurt.style_option(ob)
 	for i in items.size():
 		ob.add_item(items[i][1], i)
 		if items[i][0] == chosen:
