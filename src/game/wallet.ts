@@ -20,7 +20,7 @@ export interface Chest { id: string; cost: number; rulers: number; odds: number[
 export interface Mission { id: string; stat: string; target: number; qut: number; text: string }
 
 const Q = (store as unknown as { qut: {
-  packs: QutPack[]; chests: Chest[]; chestBanCountries: string[]; chestMinAge: number; starterChest: string;
+  packs: QutPack[]; chests: Chest[]; chestBanCountries: string[]; chestMinAge: number; starterChest: string; starterOdds?: number[];
   rotation: { count: number; rarity: Rarity; discount: number };
   weeklyChest: { cost: number; size: Record<Rarity, number>; weights?: Partial<Record<Rarity, number>> };
   streak: {
@@ -232,9 +232,11 @@ export function openChest(w: Wallet, e: Entitlements, chestId: string, gate: Che
 }
 
 /** A free chest (login streak, starter): where chests are closed, its price in Qut instead */
-function freeChest(w: Wallet, e: Entitlements, chestId: string, gate: ChestGate, rand: (n: number) => number, now: number, why: string): { drops: Drop[]; qut: number } {
-  const chest = chestOf(chestId);
-  if (!chest) return { drops: [], qut: 0 };
+function freeChest(w: Wallet, e: Entitlements, chestId: string, gate: ChestGate, rand: (n: number) => number, now: number, why: string, odds?: number[]): { drops: Drop[]; qut: number } {
+  const base = chestOf(chestId);
+  if (!base) return { drops: [], qut: 0 };
+  // a free chest may have odds of its own (the starter chest: Standard only)
+  const chest = odds ? { ...base, odds } : base;
   if (chestBlocker(gate)) {
     w.qut += chest.cost;
     log(w, now, `${why}:chest-qut`, chest.cost, chest.id);
@@ -247,11 +249,12 @@ function freeChest(w: Wallet, e: Entitlements, chestId: string, gate: ChestGate,
   return { drops: r.drops, qut: r.dupQut };
 }
 
-/** The starter chest: once per account, the first ruler of a new player */
+/** The starter chest: once per account, the first ruler of a new player. Its own odds (store.json starterOdds:
+ *  Standard only), not those of the chest it looks like. */
 export function claimStarter(w: Wallet, e: Entitlements, gate: ChestGate, rand: (n: number) => number, now: number): Result<{ drops: Drop[]; qut: number }> {
   if (w.starter) return { error: 'Başlanğıc sandığı artıq açılıb' };
   w.starter = now;
-  return freeChest(w, e, Q.starterChest, gate, rand, now, 'starter');
+  return freeChest(w, e, Q.starterChest, gate, rand, now, 'starter', Q.starterOdds);
 }
 
 // ---------- rulers for Qut ----------
@@ -677,7 +680,7 @@ export function snapshot(w: Wallet | undefined, e: Entitlements, gate: ChestGate
     levelReward: Q.level.qut,
     levelPending: Math.max(0, level - wl.levelPaid),
     streak: { ...st, gift: streakGift(st.next), upcoming: Array.from({ length: 7 }, (_, i) => ({ day: st.next + i, ...streakGift(st.next + i) })) },
-    starter: { available: !wl.starter, chest: Q.starterChest },
+    starter: { available: !wl.starter, chest: Q.starterChest, odds: Q.starterOdds ?? chestOf(Q.starterChest)?.odds },
     video: { n: wl.video?.day === today ? wl.video.n : 0, perDay: Q.video.perDay, qut: Q.video.qut },
     online: { n: onl.n, perDay: Q.online.perDay, win: Q.online.win, loss: Q.online.loss, surrenderMinMinutes: Q.online.surrenderMinMinutes },
     leaderboard: { week: weekNumber(now), pts: wl.lb?.week === weekNumber(now) ? wl.lb.pts : 0, games: wl.lb?.week === weekNumber(now) ? wl.lb.games : 0 },
