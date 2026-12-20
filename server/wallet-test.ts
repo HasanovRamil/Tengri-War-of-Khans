@@ -119,6 +119,12 @@ ok(ROSTER.filter((r) => r.rarity === 'standard').every((r) => priceOf(r) === 500
   const r = claimStarter(w, e, AZ, rng(), T);
   ok(!('error' in r) && r.drops.length === 1 && w.qut === 0, 'the starter chest gives a ruler for free');
   ok('error' in claimStarter(w, e, AZ, rng(), T), 'the starter chest opens once');
+  let rares = 0;
+  for (let i = 0; i < 2000; i++) {
+    const r2 = claimStarter(ensureWallet({}), { owned: [] as string[], freeLevel1: false }, AZ, rng(i + 1), T);
+    if ('error' in r2 || r2.drops.length !== 1 || r2.drops[0].rarity !== 'standard') rares++;
+  }
+  ok(rares === 0, 'the starter chest gives only a Standard ruler (2 000 new accounts)');
   ok(!ownsLevel({ freeLevel1: false }, 'mamluk', 1) && ownsLevel({}, 'mamluk', 1), 'a new account has no free 1st rulers, an older one keeps them');
 }
 
