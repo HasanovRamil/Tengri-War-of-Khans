@@ -490,10 +490,18 @@ static func _unit(g, box: VBoxContainer, u: Dictionary) -> void:
 		var label := _raid_label(target, here)
 		flow.add_child(_action_btn("fire", label, {}, func(): g.order({"kind": "raid", "unitId": u.id, "x": u.x, "y": u.y, "target": target}), "danger"))
 	if not Rules.is_naval(u.type) and not u.moved and not u.fresh:
+		# One button per ship beside the soldier: with a single "Gəmiyə min" the soldier boarded
+		# whichever adjacent ship came first in the unit list, not the one the player meant.
+		var ships := []
 		for sh in Rules.units_of(s, g.ME):
 			if Rules.is_naval(sh.type) and Rules.cargo_room(sh) > 0 and Rules.idist(sh.x, sh.y, u.x, u.y) == 1:
-				flow.add_child(_action_btn("ship", I18n.t("Gəmiyə min"), {}, func(): g.order({"kind": "embark", "unitId": u.id, "shipId": sh.id}), "main"))
-				break
+				ships.append(sh)
+		for sh in ships:
+			var label := I18n.t("Gəmiyə min")
+			if ships.size() > 1:
+				label += " %s %s (%d/%d)" % [_dir_arrow(g.map.to_px(Vector2i(sh.x, sh.y)) - g.map.to_px(Vector2i(u.x, u.y))), I18n.unit_name(sh.type, p.civId), sh.get("cargo", []).size(), sh.get("cargo", []).size() + Rules.cargo_room(sh)]
+			var ship_id: String = sh.id
+			flow.add_child(_action_btn("ship", label, {}, func(): g.order({"kind": "embark", "unitId": u.id, "shipId": ship_id}), "main"))
 	if Rules.is_naval(u.type):
 		for cu in u.get("cargo", []):
 			flow.add_child(_action_btn("down", I18n.t("{u} endir", {"u": I18n.unit_name(cu.type, p.civId)}) + " (%d)" % int(cu.hp), {}, func(): g.start_unload(u.id, cu.id), "main"))
@@ -503,6 +511,15 @@ static func _unit(g, box: VBoxContainer, u: Dictionary) -> void:
 	if flow.get_child_count() == 0:
 		flow.visible = false
 
+
+
+## Which way a neighbouring tile lies on screen (the map is drawn as diamonds), so two ships
+## beside one soldier can be told apart on their buttons
+static func _dir_arrow(d: Vector2) -> String:
+	if d == Vector2.ZERO:
+		return "·"
+	var arrows := ["→", "↘", "↓", "↙", "←", "↖", "↑", "↗"]
+	return arrows[posmod(roundi(d.angle() / (PI / 4.0)), 8)]
 
 
 static func _city(g, box: VBoxContainer, city: Dictionary) -> void:

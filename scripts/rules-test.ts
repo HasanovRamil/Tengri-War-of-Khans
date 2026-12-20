@@ -2460,5 +2460,80 @@ for (const kingMoves of [false, true]) {
   check(unitCost(p, 'ship').wood === 5, 'French ship has no undocumented +1 wood');
 }
 
+// --- ship cargo: a soldier belongs to exactly one ship, and only its own ship carries it ---
+// (Godot twin: godot/tests/run_tests.gd _ships)
+{
+  const s = fresh();
+  const p = s.players[0];
+  for (const id of Object.keys(s.units)) delete s.units[id];
+  const cx = 6, cy = 6;
+  for (const t of s.tiles) {
+    if (Math.abs(t.x - cx) > 3 || Math.abs(t.y - cy) > 3) continue;
+    t.cityId = undefined; t.building = undefined; t.owner = undefined; t.road = undefined;
+    t.terrain = t.x <= cx ? 'field' : 'water';
+  }
+  const shipA = spawnUnit(s, p, 'ship', cx + 1, cy - 1);
+  const shipB = spawnUnit(s, p, 'ship', cx + 1, cy + 1);
+  const s1 = spawnUnit(s, p, 'warrior', cx, cy);
+  const s2 = spawnUnit(s, p, 'warrior', cx, cy - 1);
+  for (const u of [shipA, shipB, s1, s2]) u.fresh = false;
+  const where = (g: GameState) => {
+    const seen = new Map<string, string[]>();
+    const add = (id: string, at: string) => seen.set(id, [...(seen.get(id) ?? []), at]);
+    for (const u of Object.values(g.units)) {
+      add(u.id, 'map');
+      for (const c of u.cargo ?? []) add(c.id, u.id);
+    }
+    return seen;
+  };
+  const consistent = (g: GameState) => Object.values(g.units).every((sh) => (sh.cargo ?? []).every((c) => c.x === sh.x && c.y === sh.y && c.owner === sh.owner));
+  // s1 boards B although A is also beside it; s2 boards A; then A sails away
+  const g1 = round(s, { [p.id]: [
+    { kind: 'embark', unitId: s1.id, shipId: shipB.id },
+    { kind: 'embark', unitId: s2.id, shipId: shipA.id },
+    { kind: 'move', unitId: shipA.id, x: cx + 3, y: cy - 1 },
+  ] });
+  const w1 = where(g1);
+  check(JSON.stringify(w1.get(s1.id)) === JSON.stringify([shipB.id]), `cargo: the soldier is on the ship it was ordered onto, only there (${JSON.stringify(w1.get(s1.id))})`);
+  check(JSON.stringify(w1.get(s2.id)) === JSON.stringify([shipA.id]), 'cargo: the second soldier is on its own ship, only there');
+  check(g1.units[shipA.id].x === cx + 3 && g1.units[shipB.id].x === cx + 1, 'cargo: one ship sails, the other stays');
+  check(consistent(g1), 'cargo: passengers stand where their ship stands and share its owner');
+  check([...w1.values()].every((l) => l.length === 1), 'cargo: no unit is in two places');
+  // disembark from B goes from B, A keeps its passenger
+  const shore = { x: cx, y: cy + 1 };
+  const g2 = round(g1, { [p.id]: [{ kind: 'disembark', shipId: shipB.id, unitId: s1.id, x: shore.x, y: shore.y }] });
+  check(g2.units[s1.id]?.x === shore.x && !g2.units[shipB.id].cargo && g2.units[shipA.id].cargo?.length === 1, 'cargo: disembarking from one ship leaves the other ship\'s passenger aboard');
+  // a disembark naming the wrong ship does nothing to either ship
+  const g3 = round(g1, { [p.id]: [{ kind: 'disembark', shipId: shipB.id, unitId: s2.id, x: shore.x, y: shore.y }] });
+  check(!g3.units[s2.id] && g3.units[shipA.id].cargo?.[0]?.id === s2.id && g3.units[shipB.id].cargo?.[0]?.id === s1.id, 'cargo: a soldier cannot be unloaded from a ship it is not on');
+  // the same orders give the same result twice (deterministic)
+  const again = round(s, { [p.id]: [
+    { kind: 'embark', unitId: s1.id, shipId: shipB.id },
+    { kind: 'embark', unitId: s2.id, shipId: shipA.id },
+    { kind: 'move', unitId: shipA.id, x: cx + 3, y: cy - 1 },
+  ] });
+  check(JSON.stringify(again.units) === JSON.stringify(g1.units), 'cargo: embarking is deterministic');
+}
+
+// --- team mode: a teammate's peace treaty is that pair's own; it does not change mine ---
+// (Godot twin: godot/tests/run_tests.gd _team_peace)
+{
+  const s = newGame({ seed: 11, size: 18, mapType: 'drylands', teamMode: true, players: [
+    { civId: 'ottoman', isAI: false, team: 0 }, { civId: 'rome', isAI: false, team: 0 },
+    { civId: 'china', isAI: false, team: 1 }, { civId: 'japan', isAI: false, team: 1 },
+  ] });
+  const [a, b, c, d] = s.players;
+  for (const p of s.players) { p.resources = { food: 50, wood: 50, stone: 50, gold: 50 }; p.techs.push('embassy'); p.met = s.players.filter((o) => o.id !== p.id).map((o) => o.id); }
+  check(relation(s, a.id, b.id) === 'alliance' && relation(s, c.id, d.id) === 'alliance', 'team mode: teammates start allied');
+  check(relation(s, a.id, c.id) === 'war' && relation(s, b.id, c.id) === 'war', 'team mode: rival teams start at war');
+  let g = round(s, { [b.id]: [{ kind: 'offer', to: c.id, give: {}, want: {}, treaty: 'peace' }] });
+  const offer = g.diplomacy!.offers.find((o) => o.from === b.id && o.to === c.id)!;
+  g = round(g, { [c.id]: [{ kind: 'respond', offerId: offer.id, accept: true }] });
+  check(relation(g, b.id, c.id) === 'peace', 'team mode: the teammate and the rival are at peace');
+  check(relation(g, a.id, c.id) === 'war', 'team mode: my own war with that rival is untouched');
+  check(relation(g, b.id, d.id) === 'war', "team mode: the rival's teammate is still at war with my teammate");
+  check(relation(g, a.id, b.id) === 'alliance', 'team mode: the team alliance stays');
+}
+
 console.log(failed ? `${failed} FAILED` : 'all rules ok');
 process.exit(failed ? 1 : 0);

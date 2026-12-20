@@ -21,8 +21,11 @@ func _initialize() -> void:
 	_achievements()
 	_turn_order()
 	_net()
+	_camera()
+	_ships()
+	_team_peace()
 	# a check section that crashed never reaches its checks: treat a short run as a failure
-	const EXPECTED := 27
+	const EXPECTED := 27 + 10 + 7 + 5
 	if checks < EXPECTED:
 		print("FAIL only %d of %d checks ran (a section crashed)" % [checks, EXPECTED])
 		failed += 1
@@ -145,3 +148,122 @@ func _net() -> void:
 	a.free()
 	b.free()
 	c.free()
+
+
+## The first zoom of a game looks at both sides of the screen and at the map (MapCamera.start_level):
+## portrait and landscape phones, narrow and wide, small and huge maps
+func _camera() -> void:
+	var screens := [Vector2(720, 1280), Vector2(720, 1600), Vector2(720, 1080), Vector2(1600, 1000), Vector2(2222, 1000), Vector2(2560, 1000)]
+	for n in [12, 16, 26, 32]:
+		var rect := Rect2(0, 0, n * 72.0, n * 36.0 + 53.0)
+		var ok_cover := true
+		var ok_zoom := true
+		for vs in screens:
+			var lv := MapCamera.start_level(vs, rect)
+			var seen: Vector2 = vs / lv
+			# no frame of empty sea: the map covers the screen in both directions at the start
+			# (only an extreme 2.56:1 screen with the smallest map stops at the closest zoom)
+			if lv < MapCamera.MAX_ZOOM and (seen.x > rect.size.x + 0.5 or seen.y > rect.size.y + 0.5):
+				ok_cover = false
+			# zooming out still reaches the whole map, and not further than a little past it
+			var lo := MapCamera.lowest_level(vs, rect)
+			if lo > lv or vs.x / lo < rect.size.x * 0.99 and vs.y / lo < rect.size.y * 0.99:
+				ok_zoom = false
+		check(ok_cover, "camera: a %dx%d map fills portrait and landscape screens at the start" % [n, n])
+		check(ok_zoom, "camera: a %dx%d map can be zoomed out to the whole map, not to a speck" % [n, n])
+	var narrow := MapCamera.start_level(Vector2(720, 1600), Rect2(0, 0, 32 * 72.0, 32 * 36.0 + 53.0))
+	check(is_equal_approx(narrow, 1.7), "camera: on a big map a narrow phone keeps the usual close start (%.2f)" % narrow)
+	check(MapCamera.start_level(Vector2(2560, 1000), Rect2(0, 0, 12 * 72.0, 12 * 36.0 + 53.0)) <= MapCamera.MAX_ZOOM, "camera: the start never passes the closest zoom")
+
+
+## Ship cargo (TypeScript twin: scripts/rules-test.ts "ship cargo"): a soldier is on the ship it was
+## ordered onto and only there, passengers stand where their ship stands, unloading names the right ship
+func _ships() -> void:
+	var s := _two_player_game()
+	var p: Dictionary = s.players[0]
+	s.units.clear()
+	var cx := 6
+	var cy := 6
+	for t in s.tiles:
+		if absi(int(t.x) - cx) > 3 or absi(int(t.y) - cy) > 3:
+			continue
+		t.erase("cityId")
+		t.erase("building")
+		t.erase("owner")
+		t.erase("road")
+		t.terrain = "field" if int(t.x) <= cx else "water"
+	var ship_a := Turn.spawn_unit(s, p, "ship", cx + 1, cy - 1)
+	var ship_b := Turn.spawn_unit(s, p, "ship", cx + 1, cy + 1)
+	var s1 := Turn.spawn_unit(s, p, "warrior", cx, cy)
+	var s2 := Turn.spawn_unit(s, p, "warrior", cx, cy - 1)
+	for u in [ship_a, ship_b, s1, s2]:
+		u.fresh = false
+	var orders := {p.id: [
+		{"kind": "embark", "unitId": s1.id, "shipId": ship_b.id},
+		{"kind": "embark", "unitId": s2.id, "shipId": ship_a.id},
+		{"kind": "move", "unitId": ship_a.id, "x": cx + 3, "y": cy - 1},
+	]}
+	var g1 := Turn.resolve_round(s, orders)
+	var w := _where(g1)
+	check(w.get(s1.id, []) == [ship_b.id], "cargo: the soldier is on the ship it was ordered onto, only there (%s)" % [w.get(s1.id, [])])
+	check(w.get(s2.id, []) == [ship_a.id], "cargo: the second soldier is on its own ship, only there")
+	check(int(g1.units[ship_a.id].x) == cx + 3 and int(g1.units[ship_b.id].x) == cx + 1, "cargo: one ship sails, the other stays")
+	var same_place := true
+	for id in g1.units:
+		var sh: Dictionary = g1.units[id]
+		for c in sh.get("cargo", []):
+			if c.x != sh.x or c.y != sh.y or c.owner != sh.owner:
+				same_place = false
+	check(same_place, "cargo: passengers stand where their ship stands and share its owner")
+	var g2 := Turn.resolve_round(g1, {p.id: [{"kind": "disembark", "shipId": ship_b.id, "unitId": s1.id, "x": cx, "y": cy + 1}]})
+	check(g2.units.has(s1.id) and not g2.units[ship_b.id].has("cargo") and g2.units[ship_a.id].cargo.size() == 1, "cargo: disembarking from one ship leaves the other ship's passenger aboard")
+	var g3 := Turn.resolve_round(g1, {p.id: [{"kind": "disembark", "shipId": ship_b.id, "unitId": s2.id, "x": cx, "y": cy + 1}]})
+	check(not g3.units.has(s2.id) and g3.units[ship_a.id].cargo[0].id == s2.id and g3.units[ship_b.id].cargo[0].id == s1.id, "cargo: a soldier cannot be unloaded from a ship it is not on")
+	check(JSON.stringify(Turn.resolve_round(s, orders).units) == JSON.stringify(g1.units), "cargo: embarking is deterministic")
+
+
+## Team mode (TypeScript twin: scripts/rules-test.ts "team mode"): a teammate's peace is that pair's own
+func _team_peace() -> void:
+	var s := MapGen.new_game({"seed": 11, "size": 18, "mapType": "drylands", "teamMode": true, "players": [
+		{"civId": "ottoman", "isAI": false, "team": 0}, {"civId": "rome", "isAI": false, "team": 0},
+		{"civId": "china", "isAI": false, "team": 1}, {"civId": "japan", "isAI": false, "team": 1}]})
+	var ids := []
+	for p in s.players:
+		ids.append(String(p.id))
+	for p in s.players:
+		p.resources = {"food": 50, "wood": 50, "stone": 50, "gold": 50}
+		p.techs.append("embassy")
+		p.met = ids.filter(func(i): return i != p.id)
+	var a: String = ids[0]
+	var b: String = ids[1]
+	var c: String = ids[2]
+	var d: String = ids[3]
+	check(Diplomacy.relation(s, a, b) == "alliance" and Diplomacy.relation(s, a, c) == "war", "team mode: teammates allied, rival teams at war")
+	var g := Turn.resolve_round(s, {b: [{"kind": "offer", "to": c, "give": {}, "want": {}, "treaty": "peace"}]})
+	var offer_id := ""
+	for o in g.diplomacy.offers:
+		if o.from == b and o.to == c:
+			offer_id = o.id
+	g = Turn.resolve_round(g, {c: [{"kind": "respond", "offerId": offer_id, "accept": true}]})
+	check(Diplomacy.relation(g, b, c) == "peace", "team mode: the teammate and the rival are at peace")
+	check(Diplomacy.relation(g, a, c) == "war", "team mode: my own war with that rival is untouched")
+	check(Diplomacy.relation(g, b, d) == "war", "team mode: the rival's teammate is still at war with my teammate")
+	check(Diplomacy.relation(g, a, b) == "alliance", "team mode: the team alliance stays")
+
+
+func _two_player_game() -> Dictionary:
+	var s := MapGen.new_game({"seed": 77, "size": 14, "mapType": "drylands", "players": [{"civId": "ottoman", "isAI": false}, {"civId": "rome", "isAI": false}]})
+	for p in s.players:
+		p.resources = {"food": 50, "wood": 50, "stone": 50, "gold": 50}
+	return s
+
+
+## unit id -> where it is: "map" and/or the ids of the ships carrying it
+func _where(s: Dictionary) -> Dictionary:
+	var out := {}
+	for id in s.units:
+		var u: Dictionary = s.units[id]
+		out[id] = out.get(id, []) + ["map"]
+		for c in u.get("cargo", []):
+			out[c.id] = out.get(c.id, []) + [u.id]
+	return out

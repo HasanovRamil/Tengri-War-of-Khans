@@ -594,6 +594,11 @@ static func resolve_round(prev: Dictionary, orders: Dictionary, frames = null) -
 	for pl in s.players:
 		Rules.update_explored(s, pl.id)
 	_record_round_stats(prev, s, ev)
+	# every way a ship moves (sailing, a retry, refloating, expulsion) leaves its passengers beside it
+	var ship_ids: Array = s.units.keys()
+	ship_ids.sort()
+	for id in ship_ids:
+		_sync_cargo(s.units[id])
 	s.lastEvents = ev
 	snap.call()
 	return s
@@ -1321,6 +1326,14 @@ static func _move_unit(s: Dictionary, p: Dictionary, u: Dictionary, x: int, y: i
 	u.x = x
 	u.y = y
 	u.moved = true
+	_sync_cargo(u)
+
+
+## Passengers stand where their ship stands (TypeScript: syncCargo)
+static func _sync_cargo(ship: Dictionary) -> void:
+	for c in ship.get("cargo", []):
+		c.x = ship.x
+		c.y = ship.y
 
 
 ## An attack order in this ruler's combat phase (see resolve_round): a unit that stood when the fight
