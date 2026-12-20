@@ -577,6 +577,16 @@ export function creditPromo(w: Wallet, code: string, qut: number, now: number): 
   return { qut };
 }
 
+/** The most Qut one admin gift may hold: a guard against a mistyped extra zero, not a game rule */
+export const ADMIN_GIFT_MAX_QUT = 1_000_000;
+
+/** Qut an admin gives straight to an account; on the ledger as admin:qut, with who gave it */
+export function creditAdminGift(w: Wallet, qut: number, by: string, now: number): { qut: number; balance: number } {
+  w.qut += qut;
+  log(w, now, 'admin:qut', qut, by || undefined);
+  return { qut, balance: w.qut };
+}
+
 /** A promo code as typed: trimmed, upper case; null when it cannot be a code */
 export const normPromo = (s: unknown): string | null => {
   const c = String(s ?? '').trim().toUpperCase();

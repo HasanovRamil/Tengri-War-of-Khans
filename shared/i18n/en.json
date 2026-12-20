@@ -1471,6 +1471,8 @@
     "Oxumaq üçün məktub seç": "Pick a letter to read",
     "Xoş gəldin, {name}!": "Welcome, {name}!",
     "Tengri yurduna xoş gəldin. Akademiyada oyunu addım-addım öyrən, sonra dostlarınla onlayn döyüşə çıx. Mükafatlar və xəbərlər bura gələcək.": "Welcome to the yurt of Tengri. Learn the game step by step in the Academy, then go to battle online with your friends. Rewards and news will come here.",
+    "Sənə {qut} Qut hədiyyə gəldi": "You got a gift of {qut} Qut",
+    "Admin sənə {qut} Qut hədiyyə etdi. Qut artıq balansındadır.": "An admin gave you {qut} Qut as a gift. The Qut is already in your balance.",
     "Məktub tapılmadı": "Letter not found",
     "Bu məktubda götürüləcək mükafat yoxdur": "This letter has no reward to take",
     "Əvvəl mükafatı götür": "Take the reward first",

@@ -155,6 +155,30 @@ try {
   check(led2.rows.some((r: any) => r.kind === 'promo' && r.delta === 100 && r.note === 'INSTA100'), 'the promo is on the Qut history');
   for (let i = 0; i < 9; i++) await raw('POST', '/api/wallet/promo', U2, { code: `GUESS${i}` }, AZ);
   check((await raw('POST', '/api/wallet/promo', U2, { code: 'GUESSX' }, AZ)).status === 429, 'ten wrong codes an hour at most');
+  // an admin gives any amount of Qut straight to one player: no letter to take, a double click pays once
+  const u2Id = (await call('GET', '/api/me', U2)).id;
+  const g0 = (await call('GET', '/api/wallet', U2, undefined, AZ)).qut;
+  check((await raw('POST', `/api/admin/users/${u2Id}/qut`, T, { qut: 100 })).status === 403, 'only an admin gives Qut');
+  check((await raw('POST', `/api/admin/users/${u2Id}/qut`, undefined, { qut: 100 })).status === 401, 'nobody signed out gives Qut');
+  for (const bad of [0, -5, 2.5, 1_000_001, 'abc', '', null, '1e3'])
+    check((await raw('POST', `/api/admin/users/${u2Id}/qut`, A, { qut: bad })).status === 400, `a bad amount is refused (${JSON.stringify(bad)})`);
+  check((await raw('POST', '/api/admin/users/nobody/qut', A, { qut: 10 })).status === 404, 'an unknown player: not found');
+  check((await call('GET', '/api/wallet', U2, undefined, AZ)).qut === g0, 'refused gifts paid nothing');
+  const KEY = { 'Idempotency-Key': 'adminqut-test-0001' };
+  const gift = await call('POST', `/api/admin/users/${u2Id}/qut`, A, { qut: 250000 }, KEY);
+  check(gift.qut === 250000 && gift.balance === g0 + 250000, 'the gift lands in the wallet at once, far above the letter limit');
+  const again2 = await call('POST', `/api/admin/users/${u2Id}/qut`, A, { qut: 250000 }, KEY);
+  check(again2.replayed === true && (await call('GET', '/api/wallet', U2, undefined, AZ)).qut === g0 + 250000, 'the same click twice (same key): paid once');
+  await call('POST', `/api/admin/users/${u2Id}/qut`, A, { qut: '1000000' });
+  check((await call('GET', '/api/wallet', U2, undefined, AZ)).qut === g0 + 1_250_000, 'the top amount, also as text, is given');
+  check((await call('GET', `/api/admin/users/${u2Id}`, A)).qut === g0 + 1_250_000, 'the admin card shows the balance');
+  const led3 = await call('GET', '/api/wallet/ledger', U2);
+  check(led3.rows.filter((r: any) => r.kind === 'admin:qut').length === 2 && led3.rows.some((r: any) => r.kind === 'admin:qut' && r.delta === 250000 && r.note === 'boss@example.com'), 'each gift is on the Qut history once, with the admin who gave it');
+  const box = await call('GET', '/api/mail', U2);
+  const notes = box.mail.filter((m: any) => m.key === 'Sənə {qut} Qut hədiyyə gəldi');
+  check(notes.length === 2 && notes.every((m: any) => m.kind === 'system' && !m.qut) && notes.some((m: any) => m.params.qut === 250000), 'the player gets a note for each gift, with nothing to take twice');
+  const selfId = (await call('GET', '/api/me', A)).id;
+  check((await call('POST', `/api/admin/users/${selfId}/qut`, A, { qut: 5 })).qut === 5, 'an admin can give Qut to their own account too');
   console.log('WALLET_API_OK');
 } finally {
   srv.kill('SIGTERM');

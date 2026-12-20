@@ -27,7 +27,7 @@ import { score } from '../src/game/rules';
 import { RULERS, validRuler } from '../src/game/rulers';
 import { FREE_LEVEL1, RENAMED_CIVS, SALE_HOLD, bestOwnedRuler, buyBlocker, grant, revokeGifts, revokePurchase, type Entitlements, type Sources, itchExternalId, itchMarketOf, itchPaidEnough, ownsLevel, parseItchExternalId, parseItchQut, parseProduct } from '../src/game/store';
 import { Economy, type TxOptions } from './economy';
-import { QUT, creditPromo, normPromo, addGame, buyRotation, buyRuler, claimLevel, claimMission, claimStarter, claimStreak, claimVideo, collectionState, completeCollection, creditOnline, creditPack, creditVideo, openChest, openWeekly, parseQutPack, payLeaderboard, refundPack, restoreStreak, rotationOf, rulerPrice, snapshot as walletSnapshot, standings, weekEnds, weekNumber, type OnlineResult, type Wallet } from '../src/game/wallet';
+import { QUT, ADMIN_GIFT_MAX_QUT, creditAdminGift, creditPromo, normPromo, addGame, buyRotation, buyRuler, claimLevel, claimMission, claimStarter, claimStreak, claimVideo, collectionState, completeCollection, creditOnline, creditPack, creditVideo, openChest, openWeekly, parseQutPack, payLeaderboard, refundPack, restoreStreak, rotationOf, rulerPrice, snapshot as walletSnapshot, standings, weekEnds, weekNumber, type OnlineResult, type Wallet } from '../src/game/wallet';
 import { COLLECTIONS, ROSTER, RULER_BY_ID, ownsRuler, onSale, playable } from '../src/game/roster';
 import { sendMail, mailOut, readMail, claimMail, claimAllMail, deleteMail, MAIL_MAX_QUT, type Mail } from './mail';
 import { relation, removeOffer, refundOffer } from '../src/game/diplomacy';
@@ -3103,6 +3103,7 @@ app.get('/api/admin/users/:id', adminAuth, (req, res) => {
     banned: !!u.banned,
     games: gamesOf(u.id).map((g) => summary(g, u.id)),
     premium: !!u.premium,
+    qut: u.wallet?.qut ?? 0,
     owned: u.owned ?? [],
     purchases: u.purchases ?? [],
     gifts: u.gifts ?? [],
@@ -3206,6 +3207,29 @@ app.post('/api/admin/users/:id/gift', adminAuth, (req, res) => {
   }
   saveUsers();
   res.json({ ok: true, owned: u.owned ?? [] });
+});
+
+// Qut straight into one account's wallet: { qut } from 1 to ADMIN_GIFT_MAX_QUT. Nothing to take from a letter: the
+// player has it at once, and a game letter tells them. The panel sends an Idempotency-Key, so a double click
+// pays once. On the ledger as admin:qut, with the admin's e-mail.
+app.post('/api/admin/users/:id/qut', adminAuth, (req, res) => {
+  const u = users.get(String(req.params.id));
+  if (!u) return bad(res, 'Tapılmadı', 404);
+  const raw = req.body?.qut;
+  const qut = typeof raw === 'number' || (typeof raw === 'string' && /^\s*\d+\s*$/.test(raw)) ? Number(raw) : NaN;
+  if (!Number.isInteger(qut) || qut < 1 || qut > ADMIN_GIFT_MAX_QUT) return bad(res, `Qut 1 ilə ${ADMIN_GIFT_MAX_QUT} arasında tam ədəd olmalıdır`);
+  const key = idemKeyOf(req);
+  if (key === null) return bad(res, 'Sorğu açarı səhvdir');
+  const by = (req as AuthedRequest).user.email ?? '';
+  const r = econTx(u, { kind: 'admin:qut', idemKey: key }, (w) => creditAdminGift(w, qut, by, Date.now()));
+  if (!r.ok) return bad(res, r.error);
+  if (!r.replayed) {
+    sendMail(u, { kind: 'system', key: 'Sənə {qut} Qut hədiyyə gəldi', bodyKey: 'Admin sənə {qut} Qut hədiyyə etdi. Qut artıq balansındadır.', params: { qut } }, Date.now());
+    pingUser(u.id, 'wallet');
+    pingUser(u.id, 'mail');
+  }
+  saveUsers();
+  res.json({ ok: true, qut, balance: u.wallet?.qut ?? 0, replayed: r.replayed || undefined });
 });
 
 // ---------- promo codes in the admin panel ----------
