@@ -1677,7 +1677,15 @@
     "Bu gün: {n} oyun": "Today: {n} games",
     "Qələbə +{w} Qut, məğlubiyyət +{l} Qut": "Win +{w} Qut, loss +{l} Qut",
     "Aşağı sürüşdür": "Scroll down",
-    "Təsdiq üçün SIFIRLA yaz": "Type SIFIRLA to confirm"
+    "Təsdiq üçün SIFIRLA yaz": "Type SIFIRLA to confirm",
+    "Bir dövlətin bütün hökmdarlarını topla. Çatmayan Epik və Əfsanəviləri bir düymə ilə al, Standart və Nadirlər sandıqdan çıxır.": "Collect all of a state's rulers. Buy the missing Epic and Legendary ones with one button; Standard and Rare ones come from chests.",
+    "Bu açılışda: Standart {s}% · Nadir {r}% · Epik {e}% · Əfsanəvi {l}%": "This opening: Standard {s}% · Rare {r}% · Epic {e}% · Legendary {l}%",
+    "Burada Epik və Əfsanəvi hökmdarlar satılır": "Epic and Legendary rulers are sold here",
+    "Təkrar hökmdar düşsə Qut qaytarılır: {a} / {b} / {c} / {d}": "A duplicate ruler pays back Qut: {a} / {b} / {c} / {d}",
+    "{civ}: çatmayan {k} Epik və Əfsanəvi hökmdar alınsın? {n} Qut.": "{civ}: buy the {k} missing Epic and Legendary rulers? {n} Qut.",
+    "Çıxan hökmdar bir daha düşmür. Hamısını açan {n} Epik və Əfsanəvini mütləq alır.": "A ruler that came out does not come again. Whoever opens it all is sure to get the {n} Epic and Legendary ones.",
+    "Əfsanəvi": "Legendary",
+    "Əfsanəvi sandıq açılır…": "Opening the Legendary chest…"
   },
   "data": {
     "civs": {

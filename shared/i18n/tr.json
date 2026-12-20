@@ -1677,7 +1677,15 @@
     "Bu gün: {n} oyun": "Bugün: {n} oyun",
     "Qələbə +{w} Qut, məğlubiyyət +{l} Qut": "Galibiyet +{w} Qut, yenilgi +{l} Qut",
     "Aşağı sürüşdür": "Aşağı kaydır",
-    "Təsdiq üçün SIFIRLA yaz": "Onaylamak için SIFIRLA yaz"
+    "Təsdiq üçün SIFIRLA yaz": "Onaylamak için SIFIRLA yaz",
+    "Bir dövlətin bütün hökmdarlarını topla. Çatmayan Epik və Əfsanəviləri bir düymə ilə al, Standart və Nadirlər sandıqdan çıxır.": "Bir devletin tüm hükümdarlarını topla. Eksik Epik ve Efsanevileri tek tuşla al, Standart ve Nadirler sandıktan çıkar.",
+    "Bu açılışda: Standart {s}% · Nadir {r}% · Epik {e}% · Əfsanəvi {l}%": "Bu açılışta: Standart {s}% · Nadir {r}% · Epik {e}% · Efsanevi {l}%",
+    "Burada Epik və Əfsanəvi hökmdarlar satılır": "Burada Epik ve Efsanevi hükümdarlar satılır",
+    "Təkrar hökmdar düşsə Qut qaytarılır: {a} / {b} / {c} / {d}": "Tekrar hükümdar çıkarsa Qut geri verilir: {a} / {b} / {c} / {d}",
+    "{civ}: çatmayan {k} Epik və Əfsanəvi hökmdar alınsın? {n} Qut.": "{civ}: eksik {k} Epik ve Efsanevi hükümdar alınsın mı? {n} Qut.",
+    "Çıxan hökmdar bir daha düşmür. Hamısını açan {n} Epik və Əfsanəvini mütləq alır.": "Çıkan hükümdar bir daha düşmez. Hepsini açan {n} Epik ve Efsaneviyi kesin alır.",
+    "Əfsanəvi": "Efsanevi",
+    "Əfsanəvi sandıq açılır…": "Efsanevi sandık açılıyor…"
   },
   "data": {
     "civs": {

@@ -43,8 +43,8 @@ var _bottom: VBoxContainer
 var _active_group: VBoxContainer
 
 
-## the ruler cards' frames by rarity: Standart, Nadir, Epik
-const RARITY_FRAME := [Color("a8a39b"), Color("4aa3ff"), Color("f2b632")]
+## the ruler cards' frames by rarity: Standart, Nadir, Epik, Əfsanəvi
+const RARITY_FRAME := [Color("a8a39b"), Color("4aa3ff"), Color("b05cff"), Color("ff8c1a")]
 
 
 func _ready() -> void:
@@ -733,7 +733,7 @@ func _ruler_card(civ_id: String, rid: String) -> Control:
 	b.mouse_filter = Control.MOUSE_FILTER_PASS
 	b.custom_minimum_size = Vector2(0, 178)
 	b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	# the frame says the rarity at a glance: grey Standart, blue Nadir, gold Epik; the chosen card
+	# the frame says the rarity at a glance: grey Standart, blue Nadir, purple Epik, orange Əfsanəvi; the chosen card
 	# has a thicker frame that glows in the same colour
 	var k := CollectionScreen.rar_i(r)
 	var rc: Color = RARITY_FRAME[k]
@@ -741,7 +741,7 @@ func _ruler_card(civ_id: String, rid: String) -> Control:
 	sb.bg_color = (UiKit.PANEL2 if on else UiKit.PANEL).lerp(rc, 0.10 if on else 0.05)
 	sb.border_color = rc if k > 0 or on else rc.darkened(0.15)
 	sb.set_border_width_all(5 if on else (3 if k > 0 else 2))
-	if on or k == 2:
+	if on or k >= 2:
 		sb.shadow_color = Color(rc, 0.75 if on else 0.35)
 		sb.shadow_size = 10 if on else 5
 	for st in ["normal", "hover", "pressed"]:

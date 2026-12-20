@@ -1677,7 +1677,15 @@
     "Bu gün: {n} oyun": "Сегодня: {n} игр",
     "Qələbə +{w} Qut, məğlubiyyət +{l} Qut": "Победа +{w} Qut, поражение +{l} Qut",
     "Aşağı sürüşdür": "Прокрутите вниз",
-    "Təsdiq üçün SIFIRLA yaz": "Для подтверждения напишите SIFIRLA"
+    "Təsdiq üçün SIFIRLA yaz": "Для подтверждения напишите SIFIRLA",
+    "Bir dövlətin bütün hökmdarlarını topla. Çatmayan Epik və Əfsanəviləri bir düymə ilə al, Standart və Nadirlər sandıqdan çıxır.": "Соберите всех правителей государства. Недостающих эпических и легендарных купите одной кнопкой, обычные и редкие выпадают из сундуков.",
+    "Bu açılışda: Standart {s}% · Nadir {r}% · Epik {e}% · Əfsanəvi {l}%": "Это открытие: Стандарт {s}% · Редкий {r}% · Эпический {e}% · Легендарный {l}%",
+    "Burada Epik və Əfsanəvi hökmdarlar satılır": "Здесь продаются эпические и легендарные правители",
+    "Təkrar hökmdar düşsə Qut qaytarılır: {a} / {b} / {c} / {d}": "За повторного правителя возвращается Qut: {a} / {b} / {c} / {d}",
+    "{civ}: çatmayan {k} Epik və Əfsanəvi hökmdar alınsın? {n} Qut.": "{civ}: купить {k} недостающих эпических и легендарных правителей? {n} Qut.",
+    "Çıxan hökmdar bir daha düşmür. Hamısını açan {n} Epik və Əfsanəvini mütləq alır.": "Выпавший правитель больше не выпадет. Открывший всё точно получит {n} эпических и легендарных.",
+    "Əfsanəvi": "Легендарный",
+    "Əfsanəvi sandıq açılır…": "Открывается легендарный сундук…"
   },
   "data": {
     "civs": {
