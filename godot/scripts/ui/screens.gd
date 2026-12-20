@@ -270,18 +270,14 @@ static func diplomacy(g) -> Control:
 		action_body.add_child(grid)
 		for o in outgoing:
 			grid.add_child(_dip_outgoing(g, s, o))
-	# Gifts are delivered immediately, so they are events rather than pending offers.
-	# Show the player's recent gifts here; otherwise they appear to vanish after sending.
-	var sent_gifts: Array = []
-	for e in s.get("lastEvents", []):
-		if e.get("kind") == "gift" and e.get("playerId") == g.ME:
-			sent_gifts.append(e)
-	if not sent_gifts.is_empty():
-		action_body.add_child(_dip_head("🎁", I18n.t("Son göndərdiyim hədiyyələr"), UiKit.DIM))
-		for e in sent_gifts:
-			var recipient = Rules.player(s, String(e.get("to", "")))
-			var recipient_name := I18n.player_name(recipient) if recipient != null else "—"
-			action_body.add_child(_dip_note(I18n.t("{p}: {t}", {"p": recipient_name, "t": String(e.get("text", ""))}), UiKit.TURQ))
+	# Gifts are not offers: they go out with the round. Show the ones I queued this round
+	# (still in my orders), and the ones the last round really delivered, sent and received
+	# (lastEvents holds only gifts that went through; a failed one never appears here).
+	var gift_lines := _gift_history(g, s)
+	if not gift_lines.is_empty():
+		action_body.add_child(_dip_head("🎁", I18n.t("Hədiyyələr"), UiKit.DIM))
+		for line in gift_lines:
+			action_body.add_child(_dip_note(line[0], line[1]))
 	if met.is_empty():
 		action_body.add_child(_dip_note(I18n.t("Hələ heç bir dövlətlə qarşılaşmamısan. Kəşfə çıx!"), UiKit.DIM))
 	else:
@@ -294,6 +290,26 @@ static func diplomacy(g) -> Control:
 			grid.add_child(_dip_people_card(g, s, me, p, no_ally, can_talk, can_ally))
 	_world_relations_list(g, _dip_tab(tabs, I18n.t("Dövlətlər arası")))
 	return parts[0]
+
+
+## Gift lines for the diplomacy sheet: [text, colour]. Queued this round (my orders), then
+## the last round's delivered gifts I sent and the ones I received.
+static func _gift_history(g, s: Dictionary) -> Array:
+	var out := []
+	var name_of := func(pid: String) -> String:
+		var who := Rules.player(s, pid)
+		return I18n.player_name(who) if not who.is_empty() else "—"
+	for o in g.orders:
+		if o.get("kind") == "gift":
+			out.append([I18n.t("Bu tur gedir → {p}: {t}", {"p": name_of.call(String(o.get("to", ""))), "t": Diplomacy.deal_text(s, o.get("give", {}))}), UiKit.GOLD])
+	for e in s.get("lastEvents", []):
+		if e.get("kind") != "gift":
+			continue
+		if e.get("playerId") == g.ME:
+			out.append([I18n.t("Göndərdin → {p}: {t}", {"p": name_of.call(String(e.get("to", ""))), "t": String(e.get("text", ""))}), UiKit.TURQ])
+		elif e.get("to") == g.ME:
+			out.append([I18n.t("Aldın ← {p}: {t}", {"p": name_of.call(String(e.get("playerId", ""))), "t": String(e.get("text", ""))}), UiKit.OK])
+	return out
 
 
 ## a scrolling tab of the diplomacy sheet; returns its column
@@ -709,13 +725,16 @@ static func composer(g, p: Dictionary, mode: String) -> void:
 	body.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	body.add_theme_constant_override("separation", 8)
 	sc.add_child(body)
-	var rebuild: Callable
-	rebuild = func():
+	# GDScript lambdas capture locals by value when they are created: a button made inside
+	# `rebuild` saw `rebuild` still empty, so +1/+5 changed the amount but never redrew it
+	# (the count stayed 0 and the gift looked unselectable). Keep the callable in a Dictionary.
+	var ui := {}
+	var rebuild := func():
 		UiKit.clear(body)
 		if mode == "demand":
 			body.add_child(UiKit.label(I18n.t("Rədd etsə, müharibə başlayır."), 16, UiKit.GOLD))
 		if mode == "gift":
-			body.add_child(UiKit.label(I18n.t("Hədiyyə dərhal çatır, əvəzində heç nə istənmir."), 16, UiKit.DIM))
+			body.add_child(UiKit.label(I18n.t("Hədiyyə tur bitəndə çatır, əvəzində heç nə istənmir."), 16, UiKit.DIM))
 		for side in ["give", "want"]:
 			if (side == "give" and mode == "demand") or (side == "want" and mode == "gift"):
 				continue
@@ -737,7 +756,7 @@ static func composer(g, p: Dictionary, mode: String) -> void:
 					var ok: bool = (n + step >= 0) and (n + step <= cap)
 					h.add_child(UiKit.button(("%+d" % step), func():
 						st[sd][kk] = clampi(int(st[sd].get(kk, 0)) + stp, 0, cap)
-						rebuild.call(), "second", ok))
+						ui.rebuild.call(), "second", ok))
 			# towns (never a capital)
 			var towns := []
 			for c in Rules.cities_of(s, g.ME if side == "give" else p.id):
@@ -756,7 +775,7 @@ static func composer(g, p: Dictionary, mode: String) -> void:
 							st[key].erase(cid)
 						else:
 							st[key].append(cid)
-						rebuild.call(), "main" if on else "second"))
+						ui.rebuild.call(), "main" if on else "second"))
 		# Live confirmation: make the exact exchange visible before the player sends it.
 		var preview_give: Dictionary = st.give.duplicate()
 		var preview_want: Dictionary = st.want.duplicate()
@@ -794,6 +813,7 @@ static func composer(g, p: Dictionary, mode: String) -> void:
 			if g.order(o):
 				overlay.queue_free()
 		, "main"))
+	ui.rebuild = rebuild
 	rebuild.call()
 	g._ui.add_child(overlay)
 

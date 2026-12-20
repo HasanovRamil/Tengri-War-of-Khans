@@ -1730,7 +1730,13 @@
     "Otaqda iki oyunçu eyni dövlətlə oturub: əvvəl biri dövlətini dəyişsin": "Two players in the room have the same state: one of them must change it first",
     "Bitmiş oyunlarım": "My finished games",
     "Son göndərdiyim hədiyyələr": "Recently sent gifts",
-    "{p}: {t}": "{p}: {t}"
+    "{p}: {t}": "{p}: {t}",
+    "Hədiyyələr": "Gifts",
+    "Bu tur gedir → {p}: {t}": "Goes this round → {p}: {t}",
+    "Göndərdin → {p}: {t}": "You sent → {p}: {t}",
+    "Aldın ← {p}: {t}": "You received ← {p}: {t}",
+    "Hədiyyə tur bitəndə çatır, əvəzində heç nə istənmir.": "The gift arrives when the round ends; nothing is asked in return.",
+    "Oyunçunu yalnız otağı quran kompüterə verə bilər": "Only the room's owner can hand a player to the computer"
   },
   "data": {
     "civs": {

@@ -1728,7 +1728,15 @@
     "Hər dövləti otaqda yalnız bir oyunçu seçə bilər.": "Her devleti odada yalnızca bir oyuncu seçebilir.",
     "Eyni hökmdarlar olar": "Aynı hükümdarlar olur",
     "Otaqda iki oyunçu eyni dövlətlə oturub: əvvəl biri dövlətini dəyişsin": "Odada iki oyuncu aynı devletle oturuyor: önce biri devletini değiştirsin",
-    "Bitmiş oyunlarım": "Bitmiş oyunlarım"
+    "Bitmiş oyunlarım": "Bitmiş oyunlarım",
+    "Son göndərdiyim hədiyyələr": "Son gönderdiğim hediyeler",
+    "{p}: {t}": "{p}: {t}",
+    "Hədiyyələr": "Hediyeler",
+    "Bu tur gedir → {p}: {t}": "Bu tur gidiyor → {p}: {t}",
+    "Göndərdin → {p}: {t}": "Gönderdin → {p}: {t}",
+    "Aldın ← {p}: {t}": "Aldın ← {p}: {t}",
+    "Hədiyyə tur bitəndə çatır, əvəzində heç nə istənmir.": "Hediye tur bitince ulaşır, karşılığında hiçbir şey istenmez.",
+    "Oyunçunu yalnız otağı quran kompüterə verə bilər": "Oyuncuyu yalnızca odayı kuran bilgisayara verebilir"
   },
   "data": {
     "civs": {
