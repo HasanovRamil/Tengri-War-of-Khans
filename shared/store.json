@@ -176,10 +176,10 @@
         "cost": 4000,
         "rulers": 1,
         "odds": [
-          5,
           0,
-          70,
-          25
+          0,
+          80,
+          20
         ]
       }
     ],
@@ -562,6 +562,6 @@
       "japan.oda-nobunaqa",
       "sparta.i-leonid"
     ],
-    "_legendary": "Əfsanəvi (4-cü nadirlik, 2026-12-20 təsdiqlənib): PDF-in ən məşhur 16 Epiki (əvvəlki 1-ci dərəcə). scripts/build-roster.py bu siyahıya görə roster.json-da rarity=legendary yazır. Qiymət üç pillə (2026-12-20): Əfsanəvi 15 000 / 12 500 / 10 000, Epik 8 000 / 6 500 / 5 000. Əfsanəvi sandıq 4 000 QUT (5% Standart, 70% Epik, 25% Əfsanəvi). Sandıq faizləri (2026-12-20, istifadəçinin seçimi): Standart 74/21/4.5/0.5, Nadir 15/68/15/2, Epik 5/30/58/7. epicTiers-də 1-ci pillədə olan II Kir, Avqust, Şarlman, Qin Şi Huanq, Mansa Musa, I Pyotr, Əkbər yeni 602-lik siyahıda Əfsanəvidir: o siyahı oyuna girəndə legendaryTiers-dəki pillələri işləyəcək."
+    "_legendary": "Əfsanəvi (4-cü nadirlik, 2026-12-20 təsdiqlənib): PDF-in ən məşhur 16 Epiki (əvvəlki 1-ci dərəcə). scripts/build-roster.py bu siyahıya görə roster.json-da rarity=legendary yazır. Qiymət üç pillə (2026-12-20): Əfsanəvi 15 000 / 12 500 / 10 000, Epik 8 000 / 6 500 / 5 000. Əfsanəvi sandıq 4 000 QUT. Sandıq faizləri (2026-12-20, istifadəçinin seçimi): Standart 74/21/4.5/0.5, Nadir 15/68/15/2, Epik 5/30/58/7, Əfsanəvi 0/0/80/20 (ən azı Epik). epicTiers-də 1-ci pillədə olan II Kir, Avqust, Şarlman, Qin Şi Huanq, Mansa Musa, I Pyotr, Əkbər yeni 602-lik siyahıda Əfsanəvidir: o siyahı oyuna girəndə legendaryTiers-dəki pillələri işləyəcək."
   }
 }

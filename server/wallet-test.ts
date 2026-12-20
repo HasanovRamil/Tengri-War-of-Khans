@@ -75,9 +75,11 @@ ok(ROSTER.filter((r) => r.rarity === 'standard').every((r) => priceOf(r) === 500
   const r = openChest(w, e, 'standard', AZ, rng(3), T);
   ok(!('error' in r) && r.drops.length === 1 && w.qut === 4500, 'the standard chest takes 500 Qut and gives one ruler');
   if (!('error' in r)) ok(ownsRuler(e, RULER_BY_ID.get(r.drops[0].rulerId)!), 'the ruler is on the account');
-  // odds about 74 / 21 / 4.5 / 0.5, 15 / 68 / 15 / 2, 5 / 30 / 58 / 7, 5 / 0 / 70 / 25: a Standard ruler can come out of every chest
-  ok(QUT.chests.every((c) => c.odds[0] > 0 && Math.abs(c.odds.reduce((a, b) => a + b, 0) - 100) < 1e-9), 'every chest can give a Standard ruler, and its odds add up to 100%');
-  for (const [id, want] of [['standard', [74, 21, 4.5, 0.5]], ['rare', [15, 68, 15, 2]], ['epic', [5, 30, 58, 7]], ['legendary', [5, 0, 70, 25]]] as const) {
+  // odds about 74 / 21 / 4.5 / 0.5, 15 / 68 / 15 / 2, 5 / 30 / 58 / 7, 0 / 0 / 80 / 20
+  ok(QUT.chests.every((c) => Math.abs(c.odds.reduce((a, b) => a + b, 0) - 100) < 1e-9), 'every chest\'s odds add up to 100%');
+  ok(QUT.chests.filter((c) => c.id !== 'legendary').every((c) => c.odds[0] > 0), 'the Standard, Rare and Epic chests can give a Standard ruler');
+  ok(QUT.chests.find((c) => c.id === 'legendary')!.odds.slice(0, 2).every((x) => x === 0), 'the Legendary chest gives at least an Epic');
+  for (const [id, want] of [['standard', [74, 21, 4.5, 0.5]], ['rare', [15, 68, 15, 2]], ['epic', [5, 30, 58, 7]], ['legendary', [0, 0, 80, 20]]] as const) {
     const n = { standard: 0, rare: 0, epic: 0, legendary: 0 };
     const r2 = rng(9);
     for (let i = 0; i < 8000; i++) for (const d of rollChest({ owned: [], freeLevel1: false }, QUT.chests.find((c) => c.id === id)!, r2).drops) n[d.rarity]++;
