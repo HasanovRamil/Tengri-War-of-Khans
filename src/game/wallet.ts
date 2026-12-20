@@ -590,9 +590,10 @@ export function creditAdminGift(w: Wallet, qut: number, by: string, now: number)
   return { qut, balance: w.qut };
 }
 
-/** A promo code as typed: trimmed, upper case; null when it cannot be a code */
+/** A promo code as typed: trimmed, upper case; null when it cannot be a code.
+ *  A Turkish keyboard writes a capital i as "İ" (and "ı" for a dotless one): both read as the plain I. */
 export const normPromo = (s: unknown): string | null => {
-  const c = String(s ?? '').trim().toUpperCase();
+  const c = String(s ?? '').trim().replace(/[İı]/g, 'I').replace(/\u0307/g, '').toUpperCase();
   return /^[A-Z0-9_-]{3,32}$/.test(c) ? c : null;
 };
 
