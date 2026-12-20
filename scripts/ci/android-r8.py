@@ -25,6 +25,8 @@ PROGUARD = """\
 -keep class org.godotengine.** { *; }
 -keep class com.android.billingclient.** { *; }
 -keep class com.google.android.gms.** { *; }
+-keep class com.google.android.ump.** { *; }
+-keep class com.poingstudios.godot.admob.** { *; }
 """
 
 # The release buildType as Godot's template ships it (4.x): sign + zip-align, nothing else.
