@@ -3,7 +3,7 @@
 ## Nə dəyişdi
 - Onlayn ekranında "Oyunlarım" və "Açıq oyunlar" bir siyahıda birləşdi: **Oyunlar**.
   - Axtarış: otaq adına və ya qurucunun adına görə.
-  - Filtrlər: Hamısı · Açıq · Davam edən · Gizli. Bitmiş oyunlar onlayn ekranında yoxdur: profildə **Bitmiş oyunlarım** bölməsindədir (Nəticələr düyməsi ilə).
+  - Filtrlər: Hamısı · Açıq · Gizli. Bitmiş oyunlar onlayn ekranında yoxdur: profildə **Bitmiş oyunlarım** bölməsindədir (Nəticələr düyməsi ilə).
   - Əvvəl mənim oyunlarım (növbəm olan yuxarıda), sonra başqalarının otaqları: açıq (Qoşul), gizli (kilid, Qoşul → şifrə sətri), dolu (Dolu), davam edən (Başlayıb).
   - 12 sətirdən sonra "Daha çox göstər".
 - Otaq yaratmaq: **Otaq adı** (istəyə görə, 3–24 simvol: hərf, rəqəm, boşluq, - _ . ' ! ? #), **Açıq oyun / Gizli otaq**. Gizli otaq üçün **şifrə** (4–32 simvol) məcburidir.

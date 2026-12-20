@@ -339,18 +339,22 @@ try {
   await call('POST', `/api/games/${hid.id}/leave`, a.token);
   console.log('ok   games list: names, hidden rooms with a password, unlock, opening a room');
   // a room that allows the same state twice: both sit with it, the game starts, the colours differ
-  const same = await call('POST', '/api/games', a.token, { civId: 'ottoman', sizeId: 'small', aiCount: 1, maxHumans: 2, turnSeconds: 0, sameCivs: true });
+  const same = await call('POST', '/api/games', a.token, { civId: 'ottoman', sizeId: 'small', aiCount: 1, maxHumans: 2, turnSeconds: 0, sameCivs: true, visibility: 'public' });
   if (!same.settings.sameCivs) throw new Error('sameCivs not kept');
   await call('POST', '/api/games/join', b.token, { code: same.code, civId: 'ottoman' });
   let sameErr = '';
   try { await call('POST', `/api/games/${same.id}/settings`, a.token, { sameCivs: false }); } catch (e) { sameErr = String(e); }
   if (!sameErr.includes('eyni dövlətlə')) throw new Error('each-state-once must wait while two sit with one: ' + sameErr);
+  const fullRoom = (await call('GET', '/api/rooms', c0.token)).find((x: { id: string }) => x.id === same.id);
+  if (!fullRoom || !fullRoom.full) throw new Error('a full waiting room should be listed as full: ' + JSON.stringify(fullRoom));
   await call('POST', `/api/games/${same.id}/start`, a.token);
   const ss = await call('GET', `/api/games/${same.id}/state`, a.token);
   const twins = ss.view.players.filter((p: { civId: string }) => p.civId === 'ottoman');
   if (twins.length !== 2 || twins[0].color === twins[1].color) throw new Error('two Ottoman players with their own colours expected: ' + JSON.stringify(twins.map((p: { color: string }) => p.color)));
   if (ss.view.players.some((p: { civId: string; isAI: boolean }) => p.isAI && p.civId === 'ottoman')) throw new Error('the computer took a state already taken');
-  console.log('ok   same state twice: allowed by the room, own colours');
+  const started = (await call('GET', '/api/rooms', c0.token)).find((x: { id: string }) => x.id === same.id);
+  if (!started || started.status !== 'playing' || started.code) throw new Error('a started game should be listed as being played, without its code: ' + JSON.stringify(started));
+  console.log('ok   same state twice: allowed by the room, own colours; full and started rooms listed');
   console.log('code', g.code);
   let err = '';
   try { await call('POST', '/api/games/join', b.token, { code: g.code, civId: 'ottoman' }); } catch (e) { err = String(e); }

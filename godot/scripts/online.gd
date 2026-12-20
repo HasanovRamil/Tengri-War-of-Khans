@@ -5,7 +5,7 @@ extends Control
 ## when there is none), "Otaq yarat" (the setup screen) and "Kodla qoşul" (a 6-digit room code);
 ## then one games list: my games and every room others can see (open, hidden with a lock and a
 ## password, full, being played), a search by the room's or the host's name and the filters
-## Hamısı / Açıq / Davam edən / Gizli (finished games are on the profile); the friends who are online (an invitation creates a
+## Hamısı / Açıq / Gizli (finished games are on the profile); the friends who are online (an invitation creates a
 ## room and invites them to it) and the day's missions from the account.
 ## A PC window: the three cards side by side with the friends at the right, the list under them.
 
@@ -35,7 +35,7 @@ var _poll := 0.0
 var _built_for := Vector2.ZERO
 var _u := 1.0
 var _wide := false
-static var game_filter := "all" ## all, open, playing, hidden
+static var game_filter := "all" ## all, open, hidden
 
 
 func _ready() -> void:
@@ -314,13 +314,13 @@ func _games_box() -> Control:
 		_shown = PAGE
 		_fill_list())
 	v.add_child(sf[0])
-	if not game_filter in ["all", "open", "playing", "hidden"]:
+	if not game_filter in ["all", "open", "hidden"]:
 		game_filter = "all"
 	var counts := {}
-	for f in ["all", "open", "playing", "hidden"]:
+	for f in ["all", "open", "hidden"]:
 		counts[f] = _entries(f, "").size()
 	var items: Array = []
-	for spec in [["all", "Hamısı"], ["open", "Açıq"], ["playing", "Davam edən"], ["hidden", "Gizli"]]:
+	for spec in [["all", "Hamısı"], ["open", "Açıq"], ["hidden", "Gizli"]]:
 		var n := int(counts[spec[0]])
 		items.append([spec[0], I18n.t(spec[1]) + (" %d" % n if n > 0 and spec[0] != "all" else "")])
 	var tabs := Yurt.tabs(items, game_filter, func(id):
@@ -356,7 +356,7 @@ func _fill_list() -> void:
 		c.queue_free()
 	var list := _entries(game_filter, search)
 	if list.is_empty():
-		var msg: String = "Yüklənir…" if loading and games.is_empty() and rooms.is_empty() else ("Bu adla otaq tapılmadı." if search.strip_edges() != "" else {"all": "Hal-hazırda oyun yoxdur: öz otağını yarat.", "open": "Hal-hazırda açıq oyun yoxdur.", "playing": "Davam edən oyun yoxdur.", "hidden": "Gizli otaq yoxdur."}.get(game_filter, "Bu bölmədə hələ oyun yoxdur."))
+		var msg: String = "Yüklənir…" if loading and games.is_empty() and rooms.is_empty() else ("Bu adla otaq tapılmadı." if search.strip_edges() != "" else {"all": "Hal-hazırda oyun yoxdur: öz otağını yarat.", "open": "Hal-hazırda açıq oyun yoxdur.", "hidden": "Gizli otaq yoxdur."}.get(game_filter, "Bu bölmədə hələ oyun yoxdur."))
 		var none := _text(I18n.t(msg), 17, SOFT)
 		none.name = "NoGames"
 		none.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -406,8 +406,6 @@ func _entries(filter: String, q: String) -> Array:
 		match filter:
 			"open":
 				ok = e.kind == "open"
-			"playing":
-				ok = e.kind in ["turn", "mine_play", "playing"]
 			"hidden":
 				ok = e.kind == "locked" or (e.mine and bool(e.g.get("locked", false)))
 			_:
