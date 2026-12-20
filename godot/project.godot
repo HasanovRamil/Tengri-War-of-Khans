@@ -33,6 +33,7 @@ Awards="*res://scripts/awards.gd"
 Store="*res://scripts/store.gd"
 Sfx="*res://scripts/sound.gd"
 FxPool="*res://scripts/fx_pool.gd"
+Ads="*res://scripts/ads.gd"
 
 [display]
 
@@ -64,4 +65,13 @@ environment/defaults/default_clear_color=Color(0.79, 0.84, 0.87, 1)
 
 [editor_plugins]
 
-enabled=PackedStringArray("res://addons/GodotGooglePlayBilling/plugin.cfg")
+enabled=PackedStringArray("res://addons/GodotGooglePlayBilling/plugin.cfg", "res://addons/admob/plugin.cfg")
+
+[admob]
+
+; AdMob (rewarded videos on the phone only: scripts/ads.gd). app_id is the AdMob app's id
+; (ca-app-pub-…~…); until the real one is set this is Google's test app id. The ad unit is in
+; shared/store.json (qut.video.adUnit). iOS is not built.
+general/android/enabled=true
+general/android/app_id="ca-app-pub-3940256099942544~3347511713"
+general/ios/enabled=false
