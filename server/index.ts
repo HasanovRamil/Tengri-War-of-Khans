@@ -210,9 +210,14 @@ interface Game {
     teamSize?: number;
     /** Sadə (missing) / İttifaq / İttifaqsız — see DiplomacyMode */
     diplomacyMode?: DiplomacyMode;
-    /** public = listed in the open lobby for anyone to join; private (or missing, older games) = join by code only */
+    /** public = listed in the open lobby for anyone to join; private (or missing, older games) = join by code only,
+     *  or, with a room password (Game.passHash), listed with a lock: the password or the code lets a player in */
     visibility?: 'public' | 'private';
+    /** the room's name in the games list (3-24 letters, digits, spaces and - _ . ' ! ? #); missing = the host's name */
+    name?: string;
   };
+  /** a hidden room's password (scrypt, like account passwords); never sent to anyone */
+  passHash?: string;
   seats: Seat[];
   state?: GameState;
   /** orders submitted for the current round, by player id */
@@ -875,6 +880,9 @@ function summary(g: Game, userId?: string) {
     settings: g.settings,
     seats: g.seats.map((s) => ({ name: s.name, civId: s.civId, ruler: s.ruler, rulerId: s.rulerId, isYou: s.userId === userId, team: s.team, host: s.userId === g.hostId, ready: !!s.ready || s.userId === g.hostId, friend: friendState(userId, s.userId), friendId: friendState(userId, s.userId) === 'in' ? s.userId : undefined })),
     teams: teamCount(g),
+    /** a hidden room with a password: listed with a lock */
+    locked: !!g.passHash,
+    host: users.get(g.hostId)?.name ?? g.seats.find((s) => s.userId === g.hostId)?.name ?? g.seats[0]?.name ?? '?',
     round: g.state?.round,
     maxRounds: g.state?.maxRounds,
     yourTurn: !!(g.state && userId && g.status === 'playing' && waitingFor(g).includes(pidOf(g, userId) ?? '')),
@@ -2341,7 +2349,9 @@ function pickSeat(u: User, civId: string, body: any): { ruler?: number; rulerId?
 
 /** Game settings from a request body (create, or the host changing them in the lobby); a string = what is wrong */
 function settingsFrom(body: any, minHumans = 2): Game['settings'] | string {
-  const { sizeId, aiCount, maxHumans, turnSeconds, mapType, winMode, scoreLimit, difficulty, teamSize, visibility, diplomacyMode } = body ?? {};
+  const { sizeId, aiCount, maxHumans, turnSeconds, mapType, winMode, scoreLimit, difficulty, teamSize, visibility, diplomacyMode, name } = body ?? {};
+  const roomName = cleanRoomName(name);
+  if (roomName === false) return ROOM_NAME_BAD;
   const mode: DiplomacyMode | undefined = diplomacyMode === 'alliance' || diplomacyMode === 'noAlliance' ? diplomacyMode : undefined;
   const size = MAP_SIZES.find((m) => m.id === sizeId);
   if (!size) return 'Xəritə ölçüsü səhvdir';
@@ -2363,7 +2373,37 @@ function settingsFrom(body: any, minHumans = 2): Game['settings'] | string {
     teamSize: mode !== 'noAlliance' && [2, 3, 4].includes(Number(teamSize)) && Number(teamSize) <= humans && (Math.ceil(humans / Number(teamSize)) > 1 || ai > 0) ? Number(teamSize) : undefined,
     visibility: visibility === 'public' ? 'public' : 'private',
     ...(mode ? { diplomacyMode: mode } : {}),
+    ...(roomName ? { name: roomName } : {}),
   };
+}
+
+const ROOM_NAME_BAD = "Otaq adı 3–24 simvol olmalıdır: hərf, rəqəm, boşluq və - _ . ' ! ? #";
+const ROOM_PASS_BAD = 'Otaq şifrəsi 4–32 simvol olmalıdır';
+/** A room name as typed: '' = none (the host's name is shown), false = not allowed */
+function cleanRoomName(raw: unknown): string | false {
+  if (raw === undefined || raw === null) return '';
+  const n = String(raw).normalize('NFC').replace(/\s+/gu, ' ').trim();
+  if (n === '') return '';
+  const len = [...n].length;
+  if (len < 3 || len > 24) return false;
+  if (!/^[\p{L}\p{M}\p{N} _.'!?#-]+$/u.test(n)) return false;
+  return n;
+}
+
+/** The room password from a request: undefined = not given, false = not allowed, else the password */
+function roomPassword(raw: unknown): string | undefined | false {
+  if (raw === undefined || raw === null || raw === '') return undefined;
+  const p = String(raw);
+  return p.length >= 4 && p.length <= 32 ? p : false;
+}
+
+/** Set or drop a room's password: a public room has none; a hidden one keeps the old one unless a new one is given */
+function applyRoomPassword(g: Game, raw: unknown): string | undefined {
+  const pw = roomPassword(raw);
+  if (pw === false) return ROOM_PASS_BAD;
+  if (g.settings.visibility === 'public') delete g.passHash;
+  else if (pw) g.passHash = hashPassword(pw);
+  return undefined;
 }
 
 app.post('/api/games', auth, (req, res) => {
@@ -2385,6 +2425,8 @@ app.post('/api/games', auth, (req, res) => {
     seats: [{ userId: u.id, name: u.name, civId, ...pick }],
     orders: {},
   };
+  const pwErr = applyRoomPassword(g, req.body?.password);
+  if (pwErr) return bad(res, pwErr);
   games.set(g.id, g);
   saveGame(g, true);
   res.json(summary(g, u.id));
@@ -2440,9 +2482,11 @@ app.post('/api/games/:id/settings', auth, (req, res) => {
   if (g.hostId !== u.id) return bad(res, 'Ayarları yalnız otağı quran dəyişə bilər', 403);
   const settings = settingsFrom({ ...g.settings, ...(req.body ?? {}) }, g.seats.length);
   if (typeof settings === 'string') return bad(res, settings);
+  if (roomPassword(req.body?.password) === false) return bad(res, ROOM_PASS_BAD);
   // a new alliance size deals everyone in again
   if (settings.teamSize !== g.settings.teamSize) for (const x of g.seats) delete x.team;
   g.settings = settings;
+  applyRoomPassword(g, req.body?.password);
   saveGame(g);
   ping(g);
   res.json(summary(g, u.id));
@@ -2541,6 +2585,60 @@ app.get('/api/lobby', auth, (req, res) => {
     .slice(0, 30)
     .map((g) => ({ ...summary(g, u.id), host: users.get(g.hostId)?.name ?? g.seats[0]?.name ?? '?' }));
   res.json(open);
+});
+
+// The games list of the online screen: every room others can see, newest first. Waiting rooms with a free
+// seat come first (open ones with their code, hidden ones with a lock and no code), then the full ones,
+// then the games being played. Hidden rooms without a password (older apps) stay off the list: code only.
+// My own games come from /api/games.
+app.get('/api/rooms', auth, (req, res) => {
+  const u = (req as AuthedRequest).user;
+  const listed = (g: Game) => g.settings.visibility === 'public' || !!g.passHash;
+  const rank = (g: Game) => (g.status === 'lobby' ? (g.seats.length < g.settings.maxHumans ? 0 : 1) : 2);
+  const rooms = [...games.values()]
+    .filter((g) => (g.status === 'lobby' || g.status === 'playing') && listed(g) && !g.seats.some((s) => s.userId === u.id))
+    .sort((a, b) => rank(a) - rank(b) || b.createdAt - a.createdAt)
+    .slice(0, 60)
+    .map((g) => ({
+      id: g.id,
+      name: g.settings.name ?? '',
+      host: users.get(g.hostId)?.name ?? g.seats[0]?.name ?? '?',
+      status: g.status,
+      locked: !!g.passHash,
+      full: g.seats.length >= g.settings.maxHumans,
+      settings: g.settings,
+      seats: g.seats.length,
+      round: g.state?.round,
+      // the code lets anyone in: only open rooms show it
+      code: g.status === 'lobby' && !g.passHash && g.settings.visibility === 'public' ? g.code : undefined,
+    }));
+  res.json(rooms);
+});
+
+/** wrong room passwords per player and room: after ROOM_TRIES misses the room stays shut for ROOM_LOCK_MS */
+const roomMisses = new Map<string, { n: number; until: number }>();
+const ROOM_TRIES = 8;
+const ROOM_LOCK_MS = 10 * 60_000;
+
+// A hidden room from the list: the right password answers the room's code (then the usual join)
+app.post('/api/rooms/:id/unlock', auth, (req, res) => {
+  const u = (req as AuthedRequest).user;
+  const g = getGame(String(req.params.id));
+  if (!g || g.status !== 'lobby') return bad(res, 'Bu otaq artıq gözləmir', 404);
+  if (!g.passHash) return void res.json({ id: g.id, code: g.code });
+  const key = `${u.id}:${g.id}`;
+  const now = Date.now();
+  const m = roomMisses.get(key);
+  if (m && m.until > now) return void res.status(429).json({ error: 'Çox səhv şifrə: {m} dəqiqə sonra yenə yoxla', params: { m: Math.ceil((m.until - now) / 60_000) } });
+  if (!checkPassword(String(req.body?.password ?? ''), g.passHash)) {
+    // a lock that ran out starts the count again
+    const n = (m && !m.until ? m.n : 0) + 1;
+    if (roomMisses.size > 10_000) roomMisses.clear();
+    roomMisses.set(key, n >= ROOM_TRIES ? { n: 0, until: now + ROOM_LOCK_MS } : { n, until: 0 });
+    return bad(res, 'Otaq şifrəsi səhvdir', 403);
+  }
+  roomMisses.delete(key);
+  res.json({ id: g.id, code: g.code });
 });
 
 app.get('/api/games/:id', auth, (req, res) => {

@@ -312,6 +312,32 @@ try {
   await call('POST', '/api/games/join', b.token, { code: pub.code, civId: 'china' });
   if ((await call('GET', '/api/lobby', b.token)).some((x: { id: string }) => x.id === pub.id)) throw new Error('full game still listed');
   console.log('ok   open lobby: public listed, private and full hidden');
+  // the games list: a hidden room with a name and a password shows with a lock and no code
+  let nameErr = '';
+  try { await call('POST', '/api/games', a.token, { civId: 'egypt', sizeId: 'small', maxHumans: 2, name: 'x<script>', visibility: 'public' }); } catch (e) { nameErr = String(e); }
+  if (!nameErr.includes('Otaq adı')) throw new Error('a room name with <> should be refused: ' + nameErr);
+  let passErr = '';
+  try { await call('POST', '/api/games', a.token, { civId: 'egypt', sizeId: 'small', maxHumans: 2, visibility: 'private', password: 'abc' }); } catch (e) { passErr = String(e); }
+  if (!passErr.includes('şifrəsi')) throw new Error('a 3-letter room password should be refused: ' + passErr);
+  const hid = await call('POST', '/api/games', a.token, { civId: 'egypt', sizeId: 'small', aiCount: 0, maxHumans: 3, turnSeconds: 0, visibility: 'private', name: '  Bozqurdlar   1 ', password: 'qurd123' });
+  if (hid.settings.name !== 'Bozqurdlar 1' || !hid.locked || 'passHash' in hid) throw new Error('hidden room summary wrong: ' + JSON.stringify(hid));
+  const roomList = await call('GET', '/api/rooms', b.token);
+  const lr = roomList.find((x: { id: string }) => x.id === hid.id);
+  if (!lr || !lr.locked || lr.code || lr.name !== 'Bozqurdlar 1' || lr.seats !== 1 || JSON.stringify(lr).includes('scrypt')) throw new Error('hidden room in the list wrong: ' + JSON.stringify(lr));
+  if (roomList.some((x: { id: string }) => x.id === g.id)) throw new Error('a hidden room without a password must stay off the list');
+  if ((await call('GET', '/api/lobby', b.token)).some((x: { id: string }) => x.id === hid.id)) throw new Error('hidden room in the old open lobby');
+  let wrong = '';
+  try { await call('POST', `/api/rooms/${hid.id}/unlock`, b.token, { password: 'qurd12' }); } catch (e) { wrong = String(e); }
+  if (!wrong.includes('səhvdir')) throw new Error('a wrong room password should be refused: ' + wrong);
+  const un = await call('POST', `/api/rooms/${hid.id}/unlock`, b.token, { password: 'qurd123' });
+  if (un.code !== hid.code) throw new Error('the right password should answer the room code');
+  // the host opens the room: the lock goes, the code shows
+  const opened = await call('POST', `/api/games/${hid.id}/settings`, a.token, { visibility: 'public' });
+  if (opened.locked) throw new Error('a public room keeps no password');
+  const lr2 = (await call('GET', '/api/rooms', b.token)).find((x: { id: string }) => x.id === hid.id);
+  if (!lr2 || lr2.locked || lr2.code !== hid.code) throw new Error('an opened room should show its code: ' + JSON.stringify(lr2));
+  await call('POST', `/api/games/${hid.id}/leave`, a.token);
+  console.log('ok   games list: names, hidden rooms with a password, unlock, opening a room');
   console.log('code', g.code);
   let err = '';
   try { await call('POST', '/api/games/join', b.token, { code: g.code, civId: 'ottoman' }); } catch (e) { err = String(e); }

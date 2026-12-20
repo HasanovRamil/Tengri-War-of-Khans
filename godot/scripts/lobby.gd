@@ -196,7 +196,13 @@ func _code_row() -> Control:
 		eye.modulate = Color(1, 1, 1, 0.6) if on else Color.WHITE
 		eye.tooltip_text = I18n.t("Kodu göstər") if on else I18n.t("Kodu gizlət"))
 	row.add_child(eye)
-	var vis := _text(("🌍 " + I18n.t("Açıq oyun — siyahıda görünür, hər kəs qoşula bilər")) if g.settings.get("visibility") == "public" else ("🔒 " + I18n.t("Gizli oyun — yalnız otaq kodu ilə")), 15, Yurt.SOFT)
+	var vis_text := "🌍 " + I18n.t("Açıq oyun — siyahıda görünür, hər kəs qoşula bilər")
+	if g.settings.get("visibility") != "public":
+		vis_text = "🔒 " + (I18n.t("Gizli otaq — siyahıda kilidlə görünür, şifrə və ya otaq kodu ilə") if bool(g.get("locked", false)) else I18n.t("Gizli oyun — yalnız otaq kodu ilə"))
+	var room_name := str(g.settings.get("name", ""))
+	if room_name != "":
+		vis_text = "«%s»  ·  %s" % [room_name, vis_text]
+	var vis := _text(vis_text, 15, Yurt.SOFT)
 	vis.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	if _wide:
 		# no room for the line in the header: its words go to the code's tooltip
