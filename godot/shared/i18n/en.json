@@ -1668,7 +1668,8 @@
     "Məğlubiyyət kimi sayılacaq: +{q} Qut.": "It will count as a loss: +{q} Qut.",
     "İndi çıxsanız Qut qazanmayacaqsınız. Təslim olmaq {m} dəqiqədən sonra məğlubiyyət kimi sayılır (daha {n} dəqiqə).": "If you leave now you will earn no Qut. A surrender counts as a loss after {m} minutes ({n} more minutes).",
     "Bu gün: {n} oyun": "Today: {n} games",
-    "Qələbə +{w} Qut, məğlubiyyət +{l} Qut": "Win +{w} Qut, loss +{l} Qut"
+    "Qələbə +{w} Qut, məğlubiyyət +{l} Qut": "Win +{w} Qut, loss +{l} Qut",
+    "Aşağı sürüşdür": "Scroll down"
   },
   "data": {
     "civs": {

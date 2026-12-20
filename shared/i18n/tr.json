@@ -1668,7 +1668,8 @@
     "Məğlubiyyət kimi sayılacaq: +{q} Qut.": "Yenilgi sayılacak: +{q} Qut.",
     "İndi çıxsanız Qut qazanmayacaqsınız. Təslim olmaq {m} dəqiqədən sonra məğlubiyyət kimi sayılır (daha {n} dəqiqə).": "Şimdi çıkarsanız Qut kazanamazsınız. Teslim olmak {m} dakikadan sonra yenilgi sayılır ({n} dakika daha).",
     "Bu gün: {n} oyun": "Bugün: {n} oyun",
-    "Qələbə +{w} Qut, məğlubiyyət +{l} Qut": "Galibiyet +{w} Qut, yenilgi +{l} Qut"
+    "Qələbə +{w} Qut, məğlubiyyət +{l} Qut": "Galibiyet +{w} Qut, yenilgi +{l} Qut",
+    "Aşağı sürüşdür": "Aşağı kaydır"
   },
   "data": {
     "civs": {

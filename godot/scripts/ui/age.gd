@@ -195,6 +195,7 @@ static func _option(placeholder: String) -> OptionButton:
 	ob.custom_minimum_size.y = 52
 	ob.add_theme_font_size_override("font_size", 19)
 	ob.fit_to_longest_item = false
+	Yurt.style_option(ob)
 	ob.add_item(placeholder, 0)
 	ob.select(0)
 	return ob

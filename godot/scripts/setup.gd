@@ -43,7 +43,12 @@ var _bottom: VBoxContainer
 var _active_group: VBoxContainer
 
 
+## the ruler cards' frames by rarity: Standart, Nadir, Epik
+const RARITY_FRAME := [Color("a8a39b"), Color("4aa3ff"), Color("f2b632")]
+
+
 func _ready() -> void:
+	_seen_bottom = false
 	Data.ensure()
 	theme = UiKit.theme()
 	set_anchors_preset(Control.PRESET_FULL_RECT)
@@ -386,7 +391,99 @@ func _settings() -> void:
 			_bottom.add_child(UiKit.label(error, 20, Color("ff8a80"), true))
 		_bottom.add_child(UiKit.button(I18n.t("Yadda saxla"), _save_room, "main", not busy))
 	else:
-		_bottom.add_child(UiKit.button(I18n.t("Davam et"), func(): step = 1; _build(), "main"))
+		var go := UiKit.button(I18n.t("Davam et"), func(): step = 1; _build(), "main")
+		go.name = "Continue"
+		_bottom.add_child(go)
+		_scroll_gate.call_deferred(go)
+
+
+## The settings run past the panel: a fading edge and a bobbing "Aşağı sürüşdür ▼" sit at the
+## panel's foot while there is more below (a tap scrolls a screen down), and "Davam et" opens only
+## once the player has seen the bottom (or when everything fits). Seen once, it stays open.
+static var _seen_bottom := false
+
+
+func _scroll_gate(go: Button) -> void:
+	var sc := find_child("PageScroll", true, false) as ScrollContainer
+	if sc == null or not is_instance_valid(go):
+		return
+	var hint := Control.new()
+	hint.name = "ScrollHint"
+	hint.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	# over the scroll's foot (the scroll sits in a VBox, so the hint hangs on the screen itself)
+	add_child(hint)
+	var fade := TextureRect.new()
+	var gt := GradientTexture2D.new()
+	var gr := Gradient.new()
+	gr.set_color(0, Color(0.11, 0.07, 0.04, 0.0))
+	gr.set_color(1, Color(0.09, 0.055, 0.03, 0.97))
+	gt.gradient = gr
+	gt.fill_from = Vector2(0, 0)
+	gt.fill_to = Vector2(0, 1)
+	gt.width = 8
+	gt.height = 64
+	fade.texture = gt
+	fade.stretch_mode = TextureRect.STRETCH_SCALE
+	fade.set_anchors_preset(Control.PRESET_FULL_RECT)
+	fade.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	hint.add_child(fade)
+	var more := Button.new()
+	more.name = "ScrollMore"
+	more.focus_mode = Control.FOCUS_NONE
+	more.text = "▼  " + I18n.t("Aşağı sürüşdür") + "  ▼"
+	more.add_theme_font_size_override("font_size", 17)
+	var ms := StyleBoxFlat.new()
+	ms.bg_color = Color("2b1a0e")
+	ms.border_color = Color("c9963f")
+	ms.set_border_width_all(2)
+	ms.set_corner_radius_all(18)
+	ms.shadow_color = Color(0, 0, 0, 0.5)
+	ms.shadow_size = 6
+	ms.content_margin_left = 22
+	ms.content_margin_right = 22
+	ms.content_margin_top = 6
+	ms.content_margin_bottom = 7
+	for st in ["normal", "hover", "pressed"]:
+		more.add_theme_stylebox_override(st, ms)
+	for c in ["font_color", "font_hover_color", "font_pressed_color"]:
+		more.add_theme_color_override(c, Yurt.LABEL_GOLD)
+	more.add_theme_color_override("font_outline_color", Yurt.OUTLINE)
+	more.add_theme_constant_override("outline_size", 4)
+	more.set_anchors_preset(Control.PRESET_CENTER_BOTTOM)
+	more.grow_horizontal = Control.GROW_DIRECTION_BOTH
+	more.grow_vertical = Control.GROW_DIRECTION_BEGIN
+	more.offset_bottom = -4
+	more.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	more.pressed.connect(func():
+		var tw := create_tween()
+		tw.tween_property(sc, "scroll_vertical", sc.scroll_vertical + int(sc.size.y * 0.8), 0.35).set_trans(Tween.TRANS_SINE))
+	hint.add_child(more)
+	var bob := more.create_tween().set_loops()
+	bob.tween_property(more, "offset_bottom", -12.0, 0.6).set_trans(Tween.TRANS_SINE)
+	bob.tween_property(more, "offset_bottom", -4.0, 0.6).set_trans(Tween.TRANS_SINE)
+	var bar := sc.get_v_scroll_bar()
+	var update := func(_x = 0.0):
+		if not is_instance_valid(go) or not is_instance_valid(hint) or not is_instance_valid(sc):
+			return
+		var r := sc.get_global_rect()
+		hint.global_position = Vector2(r.position.x, r.end.y - 86.0)
+		hint.size = Vector2(r.size.x, 86.0)
+		var left := bar.max_value - bar.page - bar.value
+		var at_end := left <= 6.0 or bar.max_value <= bar.page + 1.0
+		if at_end:
+			_seen_bottom = true
+		hint.visible = not at_end
+		var shut := not _seen_bottom
+		if go.disabled != shut:
+			go.disabled = shut
+			var plate := go.get_node_or_null("Plate") as CanvasItem
+			if plate != null:
+				plate.queue_redraw()
+	bar.value_changed.connect(update)
+	bar.changed.connect(update)
+	sc.resized.connect(update)
+	sc.item_rect_changed.connect(update)
+	update.call()
 
 
 func _states() -> void:
@@ -415,6 +512,7 @@ func _states() -> void:
 		ob.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		ob.custom_minimum_size.y = 48
 		ob.add_theme_font_size_override("font_size", 17)
+		Yurt.style_option(ob)
 		for i in items.size():
 			ob.add_item(items[i][1], i)
 			if items[i][0] == civ_filter:
@@ -635,12 +733,39 @@ func _ruler_card(civ_id: String, rid: String) -> Control:
 	b.mouse_filter = Control.MOUSE_FILTER_PASS
 	b.custom_minimum_size = Vector2(0, 178)
 	b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	# the frame says the rarity at a glance: grey Standart, blue Nadir, gold Epik; the chosen card
+	# has a thicker frame that glows in the same colour
+	var k := CollectionScreen.rar_i(r)
+	var rc: Color = RARITY_FRAME[k]
 	var sb := UiKit.box(UiKit.PANEL2 if on else UiKit.PANEL, 16)
-	if on:
-		sb.border_color = Color(c.color)
-		sb.set_border_width_all(3)
+	sb.bg_color = (UiKit.PANEL2 if on else UiKit.PANEL).lerp(rc, 0.10 if on else 0.05)
+	sb.border_color = rc if k > 0 or on else rc.darkened(0.15)
+	sb.set_border_width_all(5 if on else (3 if k > 0 else 2))
+	if on or k == 2:
+		sb.shadow_color = Color(rc, 0.75 if on else 0.35)
+		sb.shadow_size = 10 if on else 5
 	for st in ["normal", "hover", "pressed"]:
 		b.add_theme_stylebox_override(st, sb)
+	# a ribbon with the rarity's name in the top corner
+	var chip := UiKit.label(I18n.t(CollectionScreen.RARITY_NAMES[k]), 11, Color("1b1006") if k != 1 else Color("0b1a2c"), true)
+	chip.name = "Rarity"
+	var cs := StyleBoxFlat.new()
+	cs.bg_color = rc
+	cs.set_corner_radius_all(0)
+	cs.corner_radius_top_right = 13
+	cs.corner_radius_bottom_left = 10
+	cs.content_margin_left = 7
+	cs.content_margin_right = 7
+	cs.content_margin_top = 1
+	cs.content_margin_bottom = 2
+	chip.add_theme_stylebox_override("normal", cs)
+	chip.autowrap_mode = TextServer.AUTOWRAP_OFF
+	chip.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	chip.set_anchors_preset(Control.PRESET_TOP_RIGHT)
+	chip.grow_horizontal = Control.GROW_DIRECTION_BEGIN
+	var inset := 5 if on else (3 if k > 0 else 2)
+	chip.offset_right = -inset
+	chip.offset_top = inset
 	var v := VBoxContainer.new()
 	v.set_anchors_preset(Control.PRESET_FULL_RECT)
 	v.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -683,6 +808,7 @@ func _ruler_card(civ_id: String, rid: String) -> Control:
 		n.size = Vector2(32, 32)
 		n.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		b.add_child(n)
+	b.add_child(chip)
 	b.pressed.connect(func(): _tap_ruler(civ_id, rid))
 	return b
 

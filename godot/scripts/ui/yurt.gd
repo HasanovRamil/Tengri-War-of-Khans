@@ -389,6 +389,67 @@ static func wood_box(pad := 14.0, red := false) -> StyleBoxTexture:
 	return box_of("lp_red" if red else "lp_wood", 18, 1.0, Vector4(pad, pad * 0.6, pad, pad * 0.6))
 
 
+## A drop-down (OptionButton) in the low-poly look: a wood plank with a gold arrow, and its list
+## a dark carved board with gold edges, gold rows on hover, no grey radio dots, at most
+## `rows` rows tall (it scrolls past that). u: the screen's scale.
+static func style_option(ob: OptionButton, u := 1.0, rows := 9) -> void:
+	ob.focus_mode = Control.FOCUS_NONE
+	ob.flat = false
+	for st in ["normal", "hover", "pressed", "focus", "disabled", "hover_pressed"]:
+		ob.add_theme_stylebox_override(st, wood_box(16.0 * u))
+	for c in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color", "font_hover_pressed_color"]:
+		ob.add_theme_color_override(c, CREAM)
+	ob.add_theme_color_override("font_outline_color", OUTLINE)
+	ob.add_theme_constant_override("outline_size", roundi(3.0 * u))
+	ob.add_theme_constant_override("arrow_margin", roundi(14.0 * u))
+	var pm := ob.get_popup()
+	var fs := roundi(18.0 * u)
+	var board := StyleBoxFlat.new()
+	board.bg_color = Color("2b1a0e")
+	board.border_color = Color("c9963f")
+	board.set_border_width_all(maxi(2, roundi(3.0 * u)))
+	board.set_corner_radius_all(roundi(10.0 * u))
+	board.shadow_color = Color(0, 0, 0, 0.55)
+	board.shadow_size = roundi(10.0 * u)
+	board.set_content_margin_all(8.0 * u)
+	pm.add_theme_stylebox_override("panel", board)
+	var hover := StyleBoxFlat.new()
+	hover.bg_color = Color("d9a441")
+	hover.set_corner_radius_all(roundi(6.0 * u))
+	pm.add_theme_stylebox_override("hover", hover)
+	var line := StyleBoxLine.new()
+	line.color = Color(0.79, 0.59, 0.25, 0.35)
+	line.thickness = 1
+	pm.add_theme_stylebox_override("separator", line)
+	pm.add_theme_font_size_override("font_size", fs)
+	pm.add_theme_color_override("font_color", CREAM)
+	pm.add_theme_color_override("font_hover_color", Color("1b1006"))
+	pm.add_theme_color_override("font_disabled_color", SOFT)
+	pm.add_theme_constant_override("v_separation", roundi(12.0 * u))
+	pm.add_theme_constant_override("h_separation", roundi(10.0 * u))
+	pm.add_theme_constant_override("item_start_padding", roundi(14.0 * u))
+	pm.add_theme_constant_override("item_end_padding", roundi(14.0 * u))
+	# the chosen row: a small gold dot instead of Godot's grey radio buttons
+	var none := ImageTexture.create_from_image(Image.create(maxi(1, roundi(10.0 * u)), 1, false, Image.FORMAT_RGBA8))
+	var dot_img := Image.create(maxi(4, roundi(10.0 * u)), maxi(4, roundi(10.0 * u)), false, Image.FORMAT_RGBA8)
+	var r := dot_img.get_width() / 2.0
+	for y in dot_img.get_height():
+		for x in dot_img.get_width():
+			if Vector2(x + 0.5 - r, y + 0.5 - r).length() <= r:
+				dot_img.set_pixel(x, y, Color("f2c76e"))
+	var dot := ImageTexture.create_from_image(dot_img)
+	for k in ["radio_unchecked", "radio_unchecked_disabled", "unchecked", "unchecked_disabled"]:
+		pm.add_theme_icon_override(k, none)
+	for k in ["radio_checked", "radio_checked_disabled", "checked", "checked_disabled"]:
+		pm.add_theme_icon_override(k, dot)
+	# a long list scrolls instead of covering the whole screen
+	# (Window.max_size is ignored when a side is under min_size, so the width gets a big cap)
+	pm.max_size = Vector2i(8192, roundi((fs + 12.0 * u) * 1.35 * rows + 16.0 * u))
+	# the list as wide as the plank, right under it
+	ob.resized.connect(func():
+		pm.min_size = Vector2i(roundi(ob.size.x), 0))
+
+
 ## The text field's frame
 static func field_box(pad := 14.0) -> StyleBoxTexture:
 	return box_of("yt_field", 12, 1.0, Vector4(pad, 6, pad, 6))

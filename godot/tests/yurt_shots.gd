@@ -50,6 +50,8 @@ func _screens() -> Array:
 		["academy", false, func(): pass, null],
 		["setup", false, func(): Setup.mode = "ai", null],
 		["setup_states", false, func(): Setup.mode = "ai", func(s): s.step = 1; s._build()],
+		["setup_rarity", true, func(): Setup.mode = "ai"; Store.owned = ["ottoman.fatih-sultan-mehmed", "ottoman.osman-qazi", "ottoman.i-ehmed", "seljuk.alp-arslan", "seljuk.togrul-bey", "seljuk.i-qilinc-arslan"], func(s): s.step = 1; s.civ_filter = ""; s._build()],
+		["setup_dropdown", false, func(): Setup.mode = "ai", func(s): s.step = 1; s._build(); (s.find_child("CivFilter", true, false) as OptionButton).show_popup()],
 		["store", false, func(): StoreScreen.return_to_scene = "home", null],
 		["rulers", false, func(): pass, null],
 		["achievements", false, func(): AchievementsScreen.return_to_scene = "home", null],
