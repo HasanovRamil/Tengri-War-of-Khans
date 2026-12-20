@@ -89,12 +89,7 @@ export function buildingCost(p: Player, type: BuildingType): Partial<Resources> 
 export function unitCost(p: Player, type: UnitType): Partial<Resources> {
   // a state whose own soldier is stronger (or weaker) pays its own price for it (civs.json unitCost, scripts/unit-pricing.py)
   let c = ((CIVS[p.civId] as any)?.unitCost?.[type] as Partial<Resources> | undefined) ?? UNIT_COST[type];
-  // doctrines: unit costs
-  const civ = p.civId;
-  if (FOOT.includes(type) && type !== 'warrior' && civ === 'greatHuns') c = { ...c, food: (c.food ?? 0) + 1 };
-  if (CAVALRY.includes(type) && type !== 'elephant' && (civ === 'ottoman' || civ === 'england')) c = { ...c, food: (c.food ?? 0) + 1 };
-  if (type === 'elephant' && civ === 'mughal') c = { ...c, food: (c.food ?? 0) + 2 };
-  if (isNaval(type) && civ === 'france') c = { ...c, wood: (c.wood ?? 0) + 1 };
+  // Faction-specific unit prices are defined explicitly in civs.json; do not add undocumented blanket surcharges here.
   // Zireh: armouring foot soldiers and riders takes 1 stone more
   if ((FOOT.includes(type) || CAVALRY.includes(type)) && armorOn(p)) c = { ...c, stone: (c.stone ?? 0) + 1 };
   // İspaniya: big ships 2 wood cheaper (Armada)
