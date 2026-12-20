@@ -3215,6 +3215,31 @@ app.post('/api/admin/users/create', adminAuth, (req, res) => {
   });
 });
 
+/** The account's rulers and economy history for the admin panel: each ruler once, by name, with where and when it
+ *  came (the inventory keeps a ruler's roster id and its old "civ:level" id side by side), and the ledger rows
+ *  with ruler ids turned into names */
+function adminHistory(u: User) {
+  const civName = new Map(CIV_LIST.map((c) => [c.id as string, c.short]));
+  const label = new Map<string, string>();
+  for (const r of ROSTER) {
+    const t = `${r.name} (${civName.get(r.civId) ?? r.civId})`;
+    label.set(r.id, t);
+    if (r.legacy) label.set(r.legacy, t);
+  }
+  const inv = ECONOMY.inventory(u.id);
+  const came = new Map(inv.map((x) => [x.item, x]));
+  const e = { owned: u.owned, premium: false, freeLevel1: u.freeLevel1 };
+  const rulers = ROSTER.filter((r) => ownsRuler(e, r)).map((r) => {
+    const src = came.get(r.id) ?? (r.legacy ? came.get(r.legacy) : undefined);
+    // not in the inventory: a free 1st ruler of an older account (or a ruler held before the inventory began)
+    const held = (u.owned ?? []).some((x) => x === r.id || x === r.legacy);
+    return { id: r.id, name: label.get(r.id), rarity: r.rarity, source: src?.source ?? (held ? 'owned' : 'free'), at: src?.at };
+  });
+  const named = (note: string | null) => note ? note.replace(/[A-Za-z]+\.[a-z0-9-]+|[A-Za-z]+:\d+/g, (k) => label.get(k) ?? k) : note;
+  const ledger = ECONOMY.ledger(u.id, 200).map((r) => ({ ...r, note: named(r.note) }));
+  return { rulers, ledger };
+}
+
 app.get('/api/admin/users/:id', adminAuth, (req, res) => {
   const u = users.get(String(req.params.id));
   if (!u) return bad(res, 'Tapılmadı', 404);
@@ -3236,6 +3261,7 @@ app.get('/api/admin/users/:id', adminAuth, (req, res) => {
     gifts: u.gifts ?? [],
     usage: u.usage ?? {},
     onlinePlayed: gamesOf(u.id).filter((g) => g.status !== 'lobby').length,
+    ...adminHistory(u),
   });
 });
 
@@ -3361,6 +3387,12 @@ app.post('/api/admin/users/:id/qut', adminAuth, (req, res) => {
 
 // ---------- promo codes in the admin panel ----------
 app.get('/api/admin/promos', adminAuth, (_req, res) => void res.json(ECONOMY.promoList()));
+// who used a code: each account once, with when (a deleted account keeps its row, without a name)
+app.get('/api/admin/promos/:code/uses', adminAuth, (req, res) => {
+  const code = String(req.params.code).toUpperCase();
+  if (!ECONOMY.promoGet(code)) return bad(res, 'Tapılmadı', 404);
+  res.json(ECONOMY.promoRedeemers(code).map((r) => { const x = users.get(r.userId); return { userId: r.userId, at: r.at, name: x?.name ?? null, username: x?.username ?? null }; }));
+});
 // make or change a code: { code, qut, maxUses?, starts?, ends? (ms), disabled?, note? }
 app.post('/api/admin/promos', adminAuth, (req, res) => {
   const b = req.body ?? {};

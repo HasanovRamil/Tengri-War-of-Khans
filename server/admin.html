@@ -352,7 +352,7 @@ function renderPromos() {
       <td class="dim">${p.starts ? date(p.starts) : '—'} → ${p.ends ? date(p.ends) : '—'}</td>
       <td class="hide-sm dim">${esc(p.note || '')}</td>
       <td>${promoStatus(p)}</td>
-      <td><button class="act" onclick="editPromo(${i})">Dəyiş</button> <button class="act" onclick="togglePromo(${i})">${p.disabled ? 'Aç' : 'Söndür'}</button></td>
+      <td><button class="act" onclick="editPromo(${i})">Dəyiş</button> <button class="act" onclick="togglePromo(${i})">${p.disabled ? 'Aç' : 'Söndür'}</button> <button class="act" onclick="promoUsers(${i})">Kimlər işlədib</button></td>
     </tr>`).join('') : '<tr><td colspan="7" class="dim">Hələ kupon yoxdur</td></tr>';
 }
 function editPromo(i) {
@@ -363,6 +363,15 @@ function editPromo(i) {
 }
 async function savePromo(body) {
   try { await api('/api/admin/promos', { method: 'POST', body }); $('promoErr').textContent = ''; refresh(); return true; } catch (e) { $('promoErr').textContent = e.message; return false; }
+}
+// who used a code: name (opens the player), username and when
+async function promoUsers(i) {
+  const p = promos[i];
+  const list = await api('/api/admin/promos/' + encodeURIComponent(p.code) + '/uses');
+  modal(`<h2 style="margin-top:0">${esc(p.code)}: işlədənlər (${list.length})</h2>
+    <div class="card scroll"><table><thead><tr><th>Oyunçu</th><th>İstifadəçi adı</th><th>Nə vaxt</th></tr></thead><tbody>
+      ${list.map((x) => `<tr ${x.name ? `class="click" data-user="${esc(x.userId)}"` : ''}><td>${x.name ? esc(x.name) : '<span class="dim">silinmiş hesab</span>'}</td><td class="dim">${esc(x.username || '')}</td><td>${date(x.at)}</td></tr>`).join('') || '<tr><td colspan="3" class="dim">Hələ heç kim işlətməyib</td></tr>'}
+    </tbody></table></div>`);
 }
 async function togglePromo(i) {
   const p = promos[i];
@@ -439,6 +448,36 @@ const closeModal = () => { $('modal').style.display = 'none'; refresh(); };
 $('mclose').onclick = closeModal;
 $('modal').onclick = (e) => { if (e.target === $('modal')) closeModal(); };
 
+// the account history: ledger kinds and ruler sources in words
+const RARITY_AZ = { standard: 'Standart', rare: 'Nadir', epic: 'Epik', legendary: 'Əfsanəvi' };
+const CHEST_AZ = { standard: 'Standart sandıq', rare: 'Nadir sandıq', epic: 'Epik sandıq', legendary: 'Əfsanəvi sandıq', weekly: 'Həftəlik sandıq' };
+function kindText(k) {
+  const ruler = k.endsWith(':ruler+') ? ' → hökmdar əlavə olundu' : k.endsWith(':ruler-') ? ' → hökmdar götürüldü' : '';
+  const base = ruler ? srcText(k.replace(/:ruler[+-]$/, '')) : null;
+  if (base) return base + ruler;
+  let m;
+  if ((m = k.match(/^chest:(\w+)$/))) return CHEST_AZ[m[1]] || 'Sandıq ' + m[1];
+  if ((m = k.match(/^streak:(\d+):chest(-qut)?$/))) return `Gündəlik giriş, gün ${m[1]}: sandıq`;
+  if ((m = k.match(/^streak:(\d+)$/))) return `Gündəlik giriş, gün ${m[1]}`;
+  if ((m = k.match(/^starter:chest(-qut)?$/))) return 'Başlanğıc hədiyyəsi';
+  if ((m = k.match(/^collection:(.+)$/))) return 'Kolleksiya alışı: ' + m[1];
+  if ((m = k.match(/^pack:(.+)$/))) return 'QUT paketi: ' + m[1];
+  if ((m = k.match(/^refund:(.+)$/))) return 'İadə: ' + m[1];
+  if ((m = k.match(/^mission:(.+)$/))) return 'Tapşırıq';
+  if ((m = k.match(/^level:(\d+)$/))) return `Səviyyə ${m[1]} mükafatı`;
+  if ((m = k.match(/^leaderboard:(.+)$/))) return 'Reytinq mükafatı';
+  return ({ duplicate: 'Təkrar hökmdar → QUT', ruler: 'Hökmdar alışı', promo: 'Promo kod', video: 'Video mükafatı', migrate: 'Köhnə hesabdan köçürmə',
+    'streak:restore': 'Gündəlik girişi bərpa', 'online:win': 'Onlayn qələbə', 'online:loss': 'Onlayn məğlubiyyət',
+    'admin:qut': 'Admin: QUT hədiyyəsi', 'admin:gift': 'Admin: hökmdar hədiyyəsi', 'admin:revoke': 'Admin: hədiyyə geri alındı',
+    'admin:refund': 'Admin: iadə', 'admin:reset-gifts': 'Admin: hədiyyələr sıfırlandı', play: 'Google Play alışı', itch: 'itch.io alışı', refund: 'İadə' })[k] || k;
+}
+function srcText(s) {
+  return ({ 'wallet:crate': 'Sandıq', 'wallet:chest': 'Sandıq', 'wallet:weekly': 'Həftəlik sandıq', 'wallet:starter': 'Başlanğıc hədiyyəsi',
+    'wallet:daily': 'Gündəlik giriş', 'wallet:restore': 'Gündəlik girişi bərpa', 'wallet:level': 'Səviyyə mükafatı', 'wallet:mission': 'Tapşırıq',
+    'wallet:purchase': 'Mağaza alışı', 'wallet:promo': 'Promo kod', 'wallet:video': 'Video mükafatı', 'wallet:ruler': 'Mağazadan alış', 'wallet:rotation': 'Mağazadan alış', 'wallet:complete': 'Kolleksiya alışı',
+    'admin:gift': 'Admin hədiyyəsi', play: 'Google Play alışı', itch: 'itch.io alışı', refund: 'İadə', migrate: 'Köhnə hesabdan', owned: 'Əvvəldən', free: 'Pulsuz 1-ci hökmdar (köhnə hesab)' })[s] || s;
+}
+
 async function openUser(id) {
   const u = await api('/api/admin/users/' + encodeURIComponent(id));
   const row = users.find((x) => x.id === id) || {};
@@ -457,12 +496,20 @@ async function openUser(id) {
     <p><button class="act ${u.premium ? 'danger' : ''}" id="prem">${u.premium ? 'Premiumu götür' : 'Premium et (bütün hökmdarlar pulsuz)'}</button></p>
     <p>Hədiyyə: <select id="gciv"></select> <select id="glvl"><option value="all">Bütün krallıq (3 hökmdar)</option><option value="1">1-ci hökmdar</option><option value="2">2-ci hökmdar</option><option value="3">3-cü hökmdar</option></select>
        <button class="act" id="gift">🎁 Hədiyyə et</button> <button class="act danger" id="ungift">Geri al</button></p>
-    <p class="dim">Səndə olanlar: ${u.owned.length ? u.owned.map(esc).join(', ') : '—'}</p>
+    <h2>Hesabdakı hökmdarlar (${u.premium ? 'premium' : u.rulers.length})</h2>
+    <div class="card scroll"><table><thead><tr><th>Hökmdar</th><th>Nadirlik</th><th>Haradan</th><th>Nə vaxt</th></tr></thead><tbody>
+      ${u.rulers.map((r) => `<tr><td>${esc(r.name)}</td><td>${esc(RARITY_AZ[r.rarity] || r.rarity)}</td><td>${esc(srcText(r.source))}</td><td>${r.at ? date(r.at) : '—'}</td></tr>`).join('') || '<tr><td colspan="4" class="dim">Hökmdar yoxdur</td></tr>'}
+    </tbody></table></div>
     <h2>Qut</h2>
     <p>Balans: <b id="uqut">${Number(u.qut || 0).toLocaleString('az')}</b> QUT</p>
     <p><input id="gqut" type="number" min="1" max="1000000" step="1" placeholder="Miqdar" style="width:120px"> QUT
        <button class="act" id="qgift">💰 Qut hədiyyə et</button></p>
     <p class="dim">Qut dərhal oyunçunun balansına düşür, oyunçuya bildiriş məktubu gedir. Bir dəfəyə ən çox 1 000 000 QUT.</p>
+    <h2>Tarixçə (son ${u.ledger.length})</h2>
+    <p class="dim">Hər QUT dəyişikliyi, sandıq, hədiyyə və hesaba düşən hökmdar, yenidən köhnəyə.</p>
+    <div class="card scroll" style="max-height:340px"><table><thead><tr><th>Vaxt</th><th>Nə</th><th>QUT</th><th>Balans</th><th>Qeyd</th></tr></thead><tbody>
+      ${u.ledger.map((l) => `<tr><td>${date(l.at)}</td><td>${esc(kindText(l.kind))}</td><td>${l.delta ? (l.delta > 0 ? '+' : '') + Number(l.delta).toLocaleString('az') : ''}</td><td>${Number(l.balance).toLocaleString('az')}</td><td>${esc(l.note || '')}</td></tr>`).join('') || '<tr><td colspan="5" class="dim">Tarixçə boşdur</td></tr>'}
+    </tbody></table></div>
     <h2>Məktub göndər</h2>
     <p><input id="mtitle" placeholder="Başlıq" maxlength="120" style="width:60%"> <input id="mqut" type="number" min="0" max="5000" value="0" style="width:90px"> QUT<br>
        <textarea id="mbody" placeholder="Mətn" maxlength="2000" rows="3" style="width:90%;margin-top:6px"></textarea><br>

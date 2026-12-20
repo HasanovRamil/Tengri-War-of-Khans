@@ -120,6 +120,11 @@ export class Economy {
     return (this.db.prepare('SELECT COUNT(*) AS n FROM once_keys WHERE scope = ?').get(`promo:${code}`) as { n: number }).n;
   }
 
+  /** Who used a code and when, newest first (each account once: the once-only key) */
+  promoRedeemers(code: string): { userId: string; at: number }[] {
+    return this.db.prepare('SELECT user_id AS userId, at FROM once_keys WHERE scope = ? ORDER BY at DESC').all(`promo:${code}`) as { userId: string; at: number }[];
+  }
+
   private promoOf(r: PromoRow): PromoCode {
     return { code: r.code, qut: r.qut, maxUses: r.max_uses ?? undefined, starts: r.starts ?? undefined, ends: r.ends ?? undefined, disabled: !!r.disabled, note: r.note ?? undefined, createdAt: r.created_at, uses: this.promoUses(r.code) };
   }
@@ -208,6 +213,11 @@ export class Economy {
       ? this.db.prepare('SELECT id, at, kind, delta, balance, note FROM ledger WHERE user_id = ? AND id < ? ORDER BY id DESC LIMIT ?').all(userId, before, lim)
       : this.db.prepare('SELECT id, at, kind, delta, balance, note FROM ledger WHERE user_id = ? ORDER BY id DESC LIMIT ?').all(userId, lim)) as
       { id: number; at: number; kind: string; delta: number; balance: number; note: string | null }[];
+  }
+
+  /** What the account holds, each item with where it came from and when (admin: the account's history) */
+  inventory(userId: string) {
+    return this.db.prepare('SELECT item, source, at FROM inventory WHERE user_id = ? ORDER BY at, item').all(userId) as { item: string; source: string; at: number }[];
   }
 
   /** Every ledger row of the account, oldest first (the data export: the right of access wants all of it) */
