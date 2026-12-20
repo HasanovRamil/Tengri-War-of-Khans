@@ -43,8 +43,14 @@ const DAY = 86_400_000;
 // --- the roster
 ok(ROSTER.length === 358 && new Set(ROSTER.map((r) => r.id)).size === 358, '358 rulers, each with its own id');
 ok(ROSTER.filter((r) => r.legacy).length === 168, 'every old ruler has its place in the roster');
-ok(RULER_BY_ID.get('mongols.cingiz-xan')!.rarity === 'legendary' && priceOf(RULER_BY_ID.get('mongols.cingiz-xan')!) === 10000, 'a Legendary costs 10 000 Qut');
-ok(priceOf(RULER_BY_ID.get('ottoman.yavuz-sultan-selim')!) === 8000 && priceOf(RULER_BY_ID.get('bulgar.krum')!) === 6000, 'Epic prices by fame tier: 8 000 / 6 000');
+{
+  const p = (id: string) => priceOf(RULER_BY_ID.get(id)!);
+  ok(RULER_BY_ID.get('mongols.cingiz-xan')!.rarity === 'legendary' && p('mongols.cingiz-xan') === 15000 && p('europeanHuns.attila') === 12500 && p('ayyubid.selaheddin') === 10000, 'Legendary prices by fame tier: 15 000 / 12 500 / 10 000');
+  ok(p('ottoman.yavuz-sultan-selim') === 8000 && p('gokturk.bilge-xaqan') === 6500 && p('bulgar.krum') === 5000, 'Epic prices by fame tier: 8 000 / 6 500 / 5 000');
+  const by = (rar: string) => ROSTER.filter((r) => r.rarity === rar).map(priceOf);
+  ok(Math.min(...by('legendary')) > Math.max(...by('epic')), 'every Legendary costs more than every Epic');
+  ok(['epic', 'legendary'].every((rar) => new Set(by(rar)).size === 3), 'Epic and Legendary each have three prices: cheap, medium, expensive');
+}
 ok(ROSTER.filter((r) => r.rarity === 'legendary').length === 16 && ROSTER.filter((r) => r.rarity === 'epic').length === 45, '16 Legendary and 45 Epic rulers');
 ok(ROSTER.filter((r) => r.rarity === 'legendary').every((r) => priceOf(r) >= 2 * QUT.chests.find((c) => c.id === 'legendary')!.cost), 'every Legendary costs at least 2 Legendary chests');
 ok(ROSTER.filter((r) => r.rarity === 'standard').every((r) => priceOf(r) === 500), 'a Standard ruler is 500 Qut');
@@ -69,8 +75,11 @@ ok(ROSTER.filter((r) => r.rarity === 'standard').every((r) => priceOf(r) === 500
   const r = openChest(w, e, 'standard', AZ, rng(3), T);
   ok(!('error' in r) && r.drops.length === 1 && w.qut === 4500, 'the standard chest takes 500 Qut and gives one ruler');
   if (!('error' in r)) ok(ownsRuler(e, RULER_BY_ID.get(r.drops[0].rulerId)!), 'the ruler is on the account');
-  // odds about 75 / 20 / 4.5 / 0.5, 0 / 85 / 13 / 2, 0 / 60 / 35 / 5, 0 / 0 / 75 / 25
-  for (const [id, want] of [['standard', [75, 20, 4.5, 0.5]], ['rare', [0, 85, 13, 2]], ['epic', [0, 60, 35, 5]], ['legendary', [0, 0, 75, 25]]] as const) {
+  // odds about 74 / 21 / 4.5 / 0.5, 15 / 68 / 15 / 2, 5 / 30 / 58 / 7, 0 / 0 / 80 / 20
+  ok(QUT.chests.every((c) => Math.abs(c.odds.reduce((a, b) => a + b, 0) - 100) < 1e-9), 'every chest\'s odds add up to 100%');
+  ok(QUT.chests.filter((c) => c.id !== 'legendary').every((c) => c.odds[0] > 0), 'the Standard, Rare and Epic chests can give a Standard ruler');
+  ok(QUT.chests.find((c) => c.id === 'legendary')!.odds.slice(0, 2).every((x) => x === 0), 'the Legendary chest gives at least an Epic');
+  for (const [id, want] of [['standard', [74, 21, 4.5, 0.5]], ['rare', [15, 68, 15, 2]], ['epic', [5, 30, 58, 7]], ['legendary', [0, 0, 80, 20]]] as const) {
     const n = { standard: 0, rare: 0, epic: 0, legendary: 0 };
     const r2 = rng(9);
     for (let i = 0; i < 8000; i++) for (const d of rollChest({ owned: [], freeLevel1: false }, QUT.chests.find((c) => c.id === id)!, r2).drops) n[d.rarity]++;

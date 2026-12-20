@@ -28,10 +28,12 @@ export const RULER_BY_ID = new Map(ROSTER.map((r) => [r.id, r]));
 export const RULER_BY_LEGACY = new Map(ROSTER.filter((r) => r.legacy).map((r) => [r.legacy as string, r]));
 
 const SHOP = (store as unknown as { shop: {
-  rulerPrice: { standard: number; rare: number; epic: Record<string, number>; legendary: number };
+  rulerPrice: { standard: number; rare: number; epic: Record<string, number>; legendary: Record<string, number> };
   /** the 4th rarity: the most famous Epics of the PDF (scripts/build-roster.py marks them) */
   legendary?: string[];
+  /** fame tier of an Epic / a Legendary: 1 expensive, 2 medium, 3 (or missing) cheap */
   epicTiers: Record<string, number>;
+  legendaryTiers?: Record<string, number>;
   duplicateQut: Record<Rarity, number>;
   playableOnly: boolean;
   directSale?: Rarity[];
@@ -39,11 +41,13 @@ const SHOP = (store as unknown as { shop: {
 export const SHOP_CONFIG = SHOP;
 const SALE_HOLD: string[] = (store as { saleHold?: string[] }).saleHold ?? [];
 
-/** The Qut price of a ruler: Standard, Rare and Legendary one price each, Epic by its fame tier */
+/** The Qut price of a ruler: Standard and Rare one price each, Epic and Legendary by their fame tier
+ *  (1 expensive, 2 medium, 3 cheap: shop.epicTiers / shop.legendaryTiers, a ruler not listed = 3) */
 export function priceOf(r: RosterRuler): number {
-  if (r.rarity !== 'epic') return SHOP.rulerPrice[r.rarity];
-  const tier = String(SHOP.epicTiers[r.id] ?? 3);
-  return SHOP.rulerPrice.epic[tier] ?? SHOP.rulerPrice.epic['3'];
+  if (r.rarity === 'standard' || r.rarity === 'rare') return SHOP.rulerPrice[r.rarity];
+  const prices = SHOP.rulerPrice[r.rarity];
+  const tiers = (r.rarity === 'epic' ? SHOP.epicTiers : SHOP.legendaryTiers) ?? {};
+  return prices[String(tiers[r.id] ?? 3)] ?? prices['3'];
 }
 
 /** Can this ruler be played? It needs its own soldier (the 10+1 army) and a state the game has on the map. */
