@@ -60,7 +60,7 @@ try {
   check(w.chests.blocker === '', 'chests are open in Azerbaijan for an adult');
 
   const sc = await call('POST', '/api/wallet/starter', T, {}, AZ);
-  check(sc.result.drops.length === 1 && sc.wallet.qut === 0 && !sc.wallet.starter.available, 'the starter chest: one ruler, free, once');
+  check(sc.result.drops.length === 3 && sc.result.drops.every((d: { rarity: string }) => d.rarity === 'standard') && sc.wallet.qut === 0 && !sc.wallet.starter.available, 'the starter chest: three Standard rulers, free, once');
   check((await raw('POST', '/api/wallet/starter', T, {}, AZ)).status === 400, 'the starter chest opens once');
 
   const d = await call('POST', '/api/wallet/daily', T, {}, AZ);
