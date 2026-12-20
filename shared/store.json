@@ -183,7 +183,7 @@
       "perDay": 10,
       "adUnit": {
         "_doc": "The AdMob rewarded ad unit (ca-app-pub-…/…) of the Android app net.ocaq.tengri. Empty = Google's test unit (test ads, nothing is paid). Its server-side verification URL must be <server>/api/ads/ssv, or no Qut is credited.",
-        "android": ""
+        "android": "ca-app-pub-9978462588406677/8848114144"
       },
       "adRequest": {
         "_doc": "Every rewarded-ad request (AdMob): ads are not personalised for anyone (npa=1), US restricted data processing (rdp=1), and the request is tagged as for users under the age of consent (tag_for_under_age_of_consent). The privacy policy promises this.",

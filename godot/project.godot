@@ -70,8 +70,8 @@ enabled=PackedStringArray("res://addons/GodotGooglePlayBilling/plugin.cfg", "res
 [admob]
 
 ; AdMob (rewarded videos on the phone only: scripts/ads.gd). app_id is the AdMob app's id
-; (ca-app-pub-…~…); until the real one is set this is Google's test app id. The ad unit is in
+; (ca-app-pub-…~…). The ad unit is in
 ; shared/store.json (qut.video.adUnit). iOS is not built.
 general/android/enabled=true
-general/android/app_id="ca-app-pub-3940256099942544~3347511713"
+general/android/app_id="ca-app-pub-9978462588406677~2642156269"
 general/ios/enabled=false
