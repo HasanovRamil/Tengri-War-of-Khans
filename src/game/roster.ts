@@ -25,6 +25,9 @@ export interface RosterRuler {
 
 export const ROSTER: RosterRuler[] = (roster as unknown as { rulers: RosterRuler[] }).rulers;
 export const RULER_BY_ID = new Map(ROSTER.map((r) => [r.id, r]));
+/** rulers the catalogue listed twice under two spellings: removed id -> the kept ruler's id (an owner of
+ *  the removed one owns the kept one) */
+export const MERGED: Record<string, string> = (roster as unknown as { merged?: Record<string, string> }).merged ?? {};
 export const RULER_BY_LEGACY = new Map(ROSTER.filter((r) => r.legacy).map((r) => [r.legacy as string, r]));
 
 const SHOP = (store as unknown as { shop: {
@@ -72,7 +75,8 @@ export function ownsRuler(e: Entitlements, r: RosterRuler): boolean {
     return ownsLevel(e, civ, Number(lvl));
   }
   // a ruler with an old id is owned by that id (store refunds take the old id back), the rest by their roster id
-  return (e.owned ?? []).includes(r.id);
+  // (or by the id of a duplicate that was merged into it)
+  return (e.owned ?? []).some((x) => x === r.id || MERGED[x] === r.id);
 }
 
 /** Add a ruler (and its old id) to an account */

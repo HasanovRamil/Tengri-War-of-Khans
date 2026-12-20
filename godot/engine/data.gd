@@ -17,6 +17,8 @@ static var all_techs: Dictionary  # id -> tech
 static var common: Array
 ## the ruler roster (shared/roster.json): id -> {id, civId, name, rarity, legacy, unitType...}
 static var roster: Dictionary
+## rulers the catalogue listed twice: removed id -> kept id (shared/roster.json "merged")
+static var merged: Dictionary
 static var _trees := {}  # civId -> research tree
 
 
@@ -32,8 +34,10 @@ static func ensure() -> void:
 	buildings = JS.load_json("res://shared/buildings.json")
 	techs = JS.load_json("res://shared/techs.json")
 	game = JS.load_json("res://shared/game.json")
-	for r in JS.load_json("res://shared/roster.json").rulers:
+	var roster_json: Dictionary = JS.load_json("res://shared/roster.json")
+	for r in roster_json.rulers:
 		roster[r.id] = r
+	merged = roster_json.get("merged", {})
 	common = techs.common
 	for t in techs.common:
 		all_techs[t.id] = t

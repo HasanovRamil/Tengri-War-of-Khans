@@ -1161,6 +1161,27 @@
       "move": 3,
       "range": 1
     },
+    "royal_europeanhuns_bleda": {
+      "hp": 12,
+      "attack": 3,
+      "defense": 2,
+      "move": 2,
+      "range": 1
+    },
+    "royal_europeanhuns_balamir": {
+      "hp": 12,
+      "attack": 3,
+      "defense": 1,
+      "move": 2,
+      "range": 2
+    },
+    "royal_europeanhuns_karaton": {
+      "hp": 12,
+      "attack": 3,
+      "defense": 1,
+      "move": 3,
+      "range": 1
+    },
     "royal_greathuns_mete_xan": {
       "hp": 10,
       "attack": 3,
@@ -1215,6 +1236,20 @@
       "attack": 2,
       "defense": 4,
       "move": 1,
+      "range": 1
+    },
+    "royal_greathuns_juncen": {
+      "hp": 12,
+      "attack": 3,
+      "defense": 1,
+      "move": 2,
+      "range": 2
+    },
+    "royal_greathuns_cici": {
+      "hp": 12,
+      "attack": 3,
+      "defense": 2,
+      "move": 2,
       "range": 1
     },
     "royal_ottoman_fatih_sultan_mehmed": {
@@ -1315,6 +1350,104 @@
       "move": 1,
       "range": 1
     },
+    "royal_ottoman_ii_beyazid": {
+      "hp": 12,
+      "attack": 3,
+      "defense": 2,
+      "move": 2,
+      "range": 1
+    },
+    "royal_ottoman_i_mehmed_celebi": {
+      "hp": 15,
+      "attack": 2,
+      "defense": 3,
+      "move": 1,
+      "range": 1
+    },
+    "royal_ottoman_ii_mahmud": {
+      "hp": 13,
+      "attack": 4,
+      "defense": 2,
+      "move": 1,
+      "range": 1
+    },
+    "royal_ottoman_iii_selim": {
+      "hp": 12,
+      "attack": 4,
+      "defense": 1,
+      "move": 1,
+      "range": 2
+    },
+    "royal_ottoman_ii_selim": {
+      "hp": 15,
+      "attack": 3,
+      "defense": 2,
+      "move": 1,
+      "range": 1
+    },
+    "royal_ottoman_iii_murad": {
+      "hp": 12,
+      "attack": 3,
+      "defense": 2,
+      "move": 2,
+      "range": 1
+    },
+    "royal_ottoman_iii_mehmed": {
+      "hp": 15,
+      "attack": 3,
+      "defense": 2,
+      "move": 1,
+      "range": 1
+    },
+    "royal_ottoman_genc_osman": {
+      "hp": 15,
+      "attack": 3,
+      "defense": 2,
+      "move": 1,
+      "range": 1
+    },
+    "royal_ottoman_i_ibrahim": {
+      "hp": 15,
+      "attack": 3,
+      "defense": 2,
+      "move": 1,
+      "range": 1
+    },
+    "royal_ottoman_iv_mehmed": {
+      "hp": 15,
+      "attack": 4,
+      "defense": 1,
+      "move": 1,
+      "range": 1
+    },
+    "royal_ottoman_ii_mustafa": {
+      "hp": 15,
+      "attack": 3,
+      "defense": 2,
+      "move": 1,
+      "range": 1
+    },
+    "royal_ottoman_iii_ehmed": {
+      "hp": 15,
+      "attack": 2,
+      "defense": 3,
+      "move": 1,
+      "range": 1
+    },
+    "royal_ottoman_ebdulmecid": {
+      "hp": 12,
+      "attack": 4,
+      "defense": 1,
+      "move": 1,
+      "range": 2
+    },
+    "royal_ottoman_ebduleziz": {
+      "hp": 12,
+      "attack": 3,
+      "defense": 2,
+      "move": 2,
+      "range": 1
+    },
     "royal_safavid_sah_ismayil": {
       "hp": 13,
       "attack": 4,
@@ -1378,6 +1511,27 @@
       "move": 3,
       "range": 1
     },
+    "royal_safavid_mehemmed_xudabende": {
+      "hp": 15,
+      "attack": 2,
+      "defense": 3,
+      "move": 1,
+      "range": 1
+    },
+    "royal_safavid_sah_sefi": {
+      "hp": 12,
+      "attack": 4,
+      "defense": 1,
+      "move": 1,
+      "range": 2
+    },
+    "royal_safavid_iii_abbas": {
+      "hp": 12,
+      "attack": 3,
+      "defense": 2,
+      "move": 2,
+      "range": 1
+    },
     "royal_gokturk_bilge_xaqan": {
       "hp": 13,
       "attack": 3,
@@ -1420,11 +1574,32 @@
       "move": 2,
       "range": 1
     },
-    "royal_gokturk_qara_curin": {
+    "royal_gokturk_istemi_xaqan": {
+      "hp": 13,
+      "attack": 4,
+      "defense": 1,
+      "move": 2,
+      "range": 1
+    },
+    "royal_gokturk_qapagan_xaqan": {
       "hp": 12,
-      "attack": 2,
-      "defense": 4,
-      "move": 1,
+      "attack": 3,
+      "defense": 1,
+      "move": 2,
+      "range": 2
+    },
+    "royal_gokturk_taspar_xaqan": {
+      "hp": 12,
+      "attack": 3,
+      "defense": 2,
+      "move": 2,
+      "range": 1
+    },
+    "royal_gokturk_illig_xaqan": {
+      "hp": 12,
+      "attack": 3,
+      "defense": 1,
+      "move": 3,
       "range": 1
     },
     "royal_seljuk_alp_arslan": {
@@ -1483,6 +1658,41 @@
       "move": 2,
       "range": 1
     },
+    "royal_seljuk_sultan_sencer": {
+      "hp": 13,
+      "attack": 4,
+      "defense": 1,
+      "move": 2,
+      "range": 1
+    },
+    "royal_seljuk_cagri_bey": {
+      "hp": 12,
+      "attack": 3,
+      "defense": 1,
+      "move": 2,
+      "range": 2
+    },
+    "royal_seljuk_selcuq_bey": {
+      "hp": 12,
+      "attack": 3,
+      "defense": 2,
+      "move": 2,
+      "range": 1
+    },
+    "royal_seljuk_berkyaruq": {
+      "hp": 15,
+      "attack": 2,
+      "defense": 3,
+      "move": 1,
+      "range": 1
+    },
+    "royal_seljuk_i_qiyaseddin_keyxosrov": {
+      "hp": 15,
+      "attack": 3,
+      "defense": 2,
+      "move": 1,
+      "range": 1
+    },
     "royal_timurid_emir_teymur": {
       "hp": 16,
       "attack": 4,
@@ -1531,6 +1741,27 @@
       "defense": 1,
       "move": 3,
       "range": 1
+    },
+    "royal_timurid_pir_mehemmed": {
+      "hp": 12,
+      "attack": 3,
+      "defense": 2,
+      "move": 2,
+      "range": 1
+    },
+    "royal_timurid_ebdulletif_mirze": {
+      "hp": 15,
+      "attack": 2,
+      "defense": 3,
+      "move": 1,
+      "range": 1
+    },
+    "royal_timurid_bediuzzaman_mirze": {
+      "hp": 12,
+      "attack": 4,
+      "defense": 1,
+      "move": 1,
+      "range": 2
     },
     "royal_goldenhorde_batu_xan": {
       "hp": 13,
@@ -1588,6 +1819,41 @@
       "move": 3,
       "range": 1
     },
+    "royal_goldenhorde_ehmed_xan": {
+      "hp": 12,
+      "attack": 3,
+      "defense": 1,
+      "move": 2,
+      "range": 2
+    },
+    "royal_goldenhorde_mongke_teymur": {
+      "hp": 12,
+      "attack": 3,
+      "defense": 2,
+      "move": 2,
+      "range": 1
+    },
+    "royal_goldenhorde_tudamengu": {
+      "hp": 12,
+      "attack": 3,
+      "defense": 1,
+      "move": 3,
+      "range": 1
+    },
+    "royal_goldenhorde_toxta_xan": {
+      "hp": 15,
+      "attack": 2,
+      "defense": 3,
+      "move": 1,
+      "range": 1
+    },
+    "royal_goldenhorde_uruz_xan": {
+      "hp": 12,
+      "attack": 3,
+      "defense": 2,
+      "move": 2,
+      "range": 1
+    },
     "royal_bulgar_krum": {
       "hp": 13,
       "attack": 3,
@@ -1635,6 +1901,48 @@
       "attack": 3,
       "defense": 1,
       "move": 3,
+      "range": 1
+    },
+    "royal_bulgar_kubrat": {
+      "hp": 12,
+      "attack": 3,
+      "defense": 2,
+      "move": 2,
+      "range": 1
+    },
+    "royal_bulgar_ii_ivan_asen": {
+      "hp": 13,
+      "attack": 4,
+      "defense": 1,
+      "move": 2,
+      "range": 1
+    },
+    "royal_bulgar_kaloyan": {
+      "hp": 12,
+      "attack": 3,
+      "defense": 1,
+      "move": 2,
+      "range": 2
+    },
+    "royal_bulgar_samuil": {
+      "hp": 15,
+      "attack": 2,
+      "defense": 3,
+      "move": 1,
+      "range": 1
+    },
+    "royal_bulgar_presian": {
+      "hp": 15,
+      "attack": 3,
+      "defense": 2,
+      "move": 1,
+      "range": 1
+    },
+    "royal_bulgar_i_petar": {
+      "hp": 15,
+      "attack": 2,
+      "defense": 3,
+      "move": 1,
       "range": 1
     },
     "royal_avar_bayan_i": {
@@ -1714,6 +2022,27 @@
       "move": 3,
       "range": 1
     },
+    "royal_persia_ii_kambiz": {
+      "hp": 15,
+      "attack": 3,
+      "defense": 2,
+      "move": 1,
+      "range": 1
+    },
+    "royal_persia_ii_dara": {
+      "hp": 12,
+      "attack": 4,
+      "defense": 1,
+      "move": 1,
+      "range": 2
+    },
+    "royal_persia_iii_artakserks": {
+      "hp": 15,
+      "attack": 2,
+      "defense": 3,
+      "move": 1,
+      "range": 1
+    },
     "royal_macedon_boyuk_isgender": {
       "hp": 13,
       "attack": 3,
@@ -1761,6 +2090,34 @@
       "attack": 2,
       "defense": 4,
       "move": 1,
+      "range": 1
+    },
+    "royal_macedon_i_antiqon_birgoz": {
+      "hp": 15,
+      "attack": 3,
+      "defense": 2,
+      "move": 1,
+      "range": 1
+    },
+    "royal_macedon_i_demetri_poliorket": {
+      "hp": 15,
+      "attack": 2,
+      "defense": 3,
+      "move": 1,
+      "range": 1
+    },
+    "royal_macedon_i_arxelay": {
+      "hp": 15,
+      "attack": 3,
+      "defense": 2,
+      "move": 1,
+      "range": 1
+    },
+    "royal_macedon_iii_aminta": {
+      "hp": 12,
+      "attack": 3,
+      "defense": 2,
+      "move": 2,
       "range": 1
     },
     "royal_rome_sezar": {
@@ -1833,6 +2190,69 @@
       "move": 1,
       "range": 1
     },
+    "royal_rome_neron": {
+      "hp": 15,
+      "attack": 3,
+      "defense": 2,
+      "move": 1,
+      "range": 1
+    },
+    "royal_rome_septimi_sever": {
+      "hp": 15,
+      "attack": 3,
+      "defense": 2,
+      "move": 1,
+      "range": 1
+    },
+    "royal_rome_i_feodosi": {
+      "hp": 15,
+      "attack": 3,
+      "defense": 2,
+      "move": 1,
+      "range": 1
+    },
+    "royal_rome_kaliqula": {
+      "hp": 12,
+      "attack": 3,
+      "defense": 2,
+      "move": 2,
+      "range": 1
+    },
+    "royal_rome_titus": {
+      "hp": 13,
+      "attack": 4,
+      "defense": 2,
+      "move": 1,
+      "range": 1
+    },
+    "royal_rome_kommod": {
+      "hp": 13,
+      "attack": 4,
+      "defense": 2,
+      "move": 1,
+      "range": 1
+    },
+    "royal_rome_karakalla": {
+      "hp": 15,
+      "attack": 2,
+      "defense": 3,
+      "move": 1,
+      "range": 1
+    },
+    "royal_rome_avrelian": {
+      "hp": 15,
+      "attack": 4,
+      "defense": 1,
+      "move": 1,
+      "range": 1
+    },
+    "royal_rome_antonin_pius": {
+      "hp": 15,
+      "attack": 2,
+      "defense": 3,
+      "move": 1,
+      "range": 1
+    },
     "royal_mughal_babur": {
       "hp": 16,
       "attack": 4,
@@ -1880,6 +2300,27 @@
       "attack": 2,
       "defense": 2,
       "move": 3,
+      "range": 1
+    },
+    "royal_mughal_ii_sah_alem": {
+      "hp": 15,
+      "attack": 2,
+      "defense": 3,
+      "move": 1,
+      "range": 1
+    },
+    "royal_mughal_mehemmed_sah": {
+      "hp": 12,
+      "attack": 4,
+      "defense": 1,
+      "move": 1,
+      "range": 2
+    },
+    "royal_mughal_ferruxsiyer": {
+      "hp": 12,
+      "attack": 3,
+      "defense": 2,
+      "move": 2,
       "range": 1
     },
     "royal_maratha_sivaji": {
@@ -1931,6 +2372,27 @@
       "move": 1,
       "range": 2
     },
+    "royal_maratha_nanasaheb": {
+      "hp": 12,
+      "attack": 3,
+      "defense": 2,
+      "move": 2,
+      "range": 1
+    },
+    "royal_maratha_ii_baji_rao": {
+      "hp": 15,
+      "attack": 2,
+      "defense": 3,
+      "move": 1,
+      "range": 1
+    },
+    "royal_maratha_tarabai": {
+      "hp": 12,
+      "attack": 3,
+      "defense": 1,
+      "move": 3,
+      "range": 1
+    },
     "royal_france_napoleon": {
       "hp": 13,
       "attack": 3,
@@ -1980,6 +2442,76 @@
       "move": 1,
       "range": 1
     },
+    "royal_france_xlodviq": {
+      "hp": 13,
+      "attack": 4,
+      "defense": 2,
+      "move": 1,
+      "range": 1
+    },
+    "royal_france_filipp_avqust": {
+      "hp": 15,
+      "attack": 4,
+      "defense": 1,
+      "move": 1,
+      "range": 1
+    },
+    "royal_france_ix_ludovik": {
+      "hp": 13,
+      "attack": 4,
+      "defense": 1,
+      "move": 2,
+      "range": 1
+    },
+    "royal_france_xvi_ludovik": {
+      "hp": 15,
+      "attack": 3,
+      "defense": 2,
+      "move": 1,
+      "range": 1
+    },
+    "royal_france_hugo_kapet": {
+      "hp": 15,
+      "attack": 3,
+      "defense": 2,
+      "move": 1,
+      "range": 1
+    },
+    "royal_france_vii_karl": {
+      "hp": 15,
+      "attack": 4,
+      "defense": 1,
+      "move": 1,
+      "range": 1
+    },
+    "royal_france_xi_ludovik": {
+      "hp": 12,
+      "attack": 4,
+      "defense": 1,
+      "move": 1,
+      "range": 2
+    },
+    "royal_france_xiii_ludovik": {
+      "hp": 12,
+      "attack": 4,
+      "defense": 1,
+      "move": 1,
+      "range": 2
+    },
+    "royal_france_xv_ludovik": {
+      "hp": 13,
+      "attack": 4,
+      "defense": 2,
+      "move": 1,
+      "range": 1
+    },
+    "royal_france_lui_filipp": {
+      "hp": 15,
+      "attack": 2,
+      "defense": 3,
+      "move": 1,
+      "range": 1
+    },
     "royal_prussia_boyuk_fridrix": {
       "hp": 13,
       "attack": 3,
@@ -2020,6 +2552,20 @@
       "attack": 3,
       "defense": 1,
       "move": 3,
+      "range": 1
+    },
+    "royal_prussia_iii_fridrix_vilhelm": {
+      "hp": 15,
+      "attack": 3,
+      "defense": 2,
+      "move": 1,
+      "range": 1
+    },
+    "royal_prussia_iv_fridrix_vilhelm": {
+      "hp": 12,
+      "attack": 3,
+      "defense": 2,
+      "move": 2,
       "range": 1
     },
     "royal_russia_i_pyotr": {
@@ -2065,6 +2611,90 @@
       "range": 1
     },
     "royal_russia_ii_aleksandr": {
+      "hp": 12,
+      "attack": 4,
+      "defense": 1,
+      "move": 1,
+      "range": 2
+    },
+    "royal_russia_yaroslav_mudrik": {
+      "hp": 15,
+      "attack": 3,
+      "defense": 2,
+      "move": 1,
+      "range": 1
+    },
+    "royal_russia_i_vladimir": {
+      "hp": 15,
+      "attack": 3,
+      "defense": 2,
+      "move": 1,
+      "range": 1
+    },
+    "royal_russia_aleksandr_nevski": {
+      "hp": 12,
+      "attack": 3,
+      "defense": 2,
+      "move": 2,
+      "range": 1
+    },
+    "royal_russia_dmitri_donskoy": {
+      "hp": 15,
+      "attack": 3,
+      "defense": 2,
+      "move": 1,
+      "range": 1
+    },
+    "royal_russia_ryurik": {
+      "hp": 15,
+      "attack": 3,
+      "defense": 2,
+      "move": 1,
+      "range": 1
+    },
+    "royal_russia_oleq": {
+      "hp": 15,
+      "attack": 3,
+      "defense": 2,
+      "move": 1,
+      "range": 1
+    },
+    "royal_russia_boris_qodunov": {
+      "hp": 12,
+      "attack": 4,
+      "defense": 1,
+      "move": 1,
+      "range": 2
+    },
+    "royal_russia_i_mixail_romanov": {
+      "hp": 15,
+      "attack": 2,
+      "defense": 3,
+      "move": 1,
+      "range": 1
+    },
+    "royal_russia_i_yelizaveta": {
+      "hp": 13,
+      "attack": 4,
+      "defense": 2,
+      "move": 1,
+      "range": 1
+    },
+    "royal_russia_i_pavel": {
+      "hp": 15,
+      "attack": 3,
+      "defense": 2,
+      "move": 1,
+      "range": 1
+    },
+    "royal_russia_i_nikolay": {
+      "hp": 12,
+      "attack": 3,
+      "defense": 2,
+      "move": 2,
+      "range": 1
+    },
+    "royal_russia_iii_aleksandr": {
       "hp": 12,
       "attack": 4,
       "defense": 1,
@@ -2120,6 +2750,62 @@
       "move": 1,
       "range": 1
     },
+    "royal_china_vu_zetyan": {
+      "hp": 15,
+      "attack": 3,
+      "defense": 2,
+      "move": 1,
+      "range": 1
+    },
+    "royal_china_tsyanlun": {
+      "hp": 13,
+      "attack": 4,
+      "defense": 1,
+      "move": 2,
+      "range": 1
+    },
+    "royal_china_liu_banq": {
+      "hp": 15,
+      "attack": 3,
+      "defense": 2,
+      "move": 1,
+      "range": 1
+    },
+    "royal_china_nurhaci": {
+      "hp": 12,
+      "attack": 3,
+      "defense": 1,
+      "move": 2,
+      "range": 2
+    },
+    "royal_china_yoncjen": {
+      "hp": 15,
+      "attack": 2,
+      "defense": 3,
+      "move": 1,
+      "range": 1
+    },
+    "royal_china_sun_taizu": {
+      "hp": 12,
+      "attack": 4,
+      "defense": 1,
+      "move": 1,
+      "range": 2
+    },
+    "royal_china_tan_syuanzonq": {
+      "hp": 12,
+      "attack": 3,
+      "defense": 2,
+      "move": 2,
+      "range": 1
+    },
+    "royal_china_sui_yandi": {
+      "hp": 15,
+      "attack": 3,
+      "defense": 2,
+      "move": 1,
+      "range": 1
+    },
     "royal_japan_oda_nobunaqa": {
       "hp": 12,
       "attack": 4,
@@ -2159,6 +2845,55 @@
       "hp": 15,
       "attack": 3,
       "defense": 2,
+      "move": 1,
+      "range": 1
+    },
+    "royal_japan_takeda_sinqen": {
+      "hp": 13,
+      "attack": 4,
+      "defense": 1,
+      "move": 2,
+      "range": 1
+    },
+    "royal_japan_uesuqi_kensin": {
+      "hp": 13,
+      "attack": 4,
+      "defense": 2,
+      "move": 1,
+      "range": 1
+    },
+    "royal_japan_tokuqava_iemitsu": {
+      "hp": 15,
+      "attack": 2,
+      "defense": 3,
+      "move": 1,
+      "range": 1
+    },
+    "royal_japan_tokuqava_yosimune": {
+      "hp": 12,
+      "attack": 4,
+      "defense": 1,
+      "move": 1,
+      "range": 2
+    },
+    "royal_japan_qodaiqo": {
+      "hp": 15,
+      "attack": 3,
+      "defense": 2,
+      "move": 1,
+      "range": 1
+    },
+    "royal_japan_date_masamune": {
+      "hp": 12,
+      "attack": 4,
+      "defense": 1,
+      "move": 1,
+      "range": 2
+    },
+    "royal_japan_hojo_tokimune": {
+      "hp": 15,
+      "attack": 2,
+      "defense": 3,
       "move": 1,
       "range": 1
     },
@@ -2204,6 +2939,34 @@
       "move": 3,
       "range": 1
     },
+    "royal_mongols_hulaku_xan": {
+      "hp": 13,
+      "attack": 4,
+      "defense": 1,
+      "move": 2,
+      "range": 1
+    },
+    "royal_mongols_qazan_xan": {
+      "hp": 12,
+      "attack": 3,
+      "defense": 1,
+      "move": 2,
+      "range": 2
+    },
+    "royal_mongols_tolu": {
+      "hp": 12,
+      "attack": 3,
+      "defense": 2,
+      "move": 2,
+      "range": 1
+    },
+    "royal_mongols_toregene_xatun": {
+      "hp": 15,
+      "attack": 2,
+      "defense": 3,
+      "move": 1,
+      "range": 1
+    },
     "royal_spain_v_karl": {
       "hp": 12,
       "attack": 2,
@@ -2244,6 +3007,41 @@
       "attack": 3,
       "defense": 2,
       "move": 1,
+      "range": 1
+    },
+    "royal_spain_ii_karl": {
+      "hp": 15,
+      "attack": 2,
+      "defense": 3,
+      "move": 1,
+      "range": 1
+    },
+    "royal_spain_iv_karl": {
+      "hp": 13,
+      "attack": 4,
+      "defense": 2,
+      "move": 1,
+      "range": 1
+    },
+    "royal_spain_x_alfonso_mudrik": {
+      "hp": 15,
+      "attack": 4,
+      "defense": 1,
+      "move": 1,
+      "range": 1
+    },
+    "royal_spain_ii_izabella": {
+      "hp": 15,
+      "attack": 2,
+      "defense": 3,
+      "move": 1,
+      "range": 1
+    },
+    "royal_spain_xii_alfonso": {
+      "hp": 12,
+      "attack": 3,
+      "defense": 2,
+      "move": 2,
       "range": 1
     },
     "royal_england_viktoriya": {
@@ -2295,6 +3093,83 @@
       "move": 1,
       "range": 1
     },
+    "royal_england_i_vilyam_fateh": {
+      "hp": 15,
+      "attack": 4,
+      "defense": 1,
+      "move": 1,
+      "range": 1
+    },
+    "royal_england_i_ricard_sirurek": {
+      "hp": 13,
+      "attack": 4,
+      "defense": 1,
+      "move": 2,
+      "range": 1
+    },
+    "royal_england_ii_henri": {
+      "hp": 12,
+      "attack": 3,
+      "defense": 2,
+      "move": 2,
+      "range": 1
+    },
+    "royal_england_oliver_kromvel": {
+      "hp": 15,
+      "attack": 4,
+      "defense": 1,
+      "move": 1,
+      "range": 1
+    },
+    "royal_england_etelstan": {
+      "hp": 15,
+      "attack": 3,
+      "defense": 2,
+      "move": 1,
+      "range": 1
+    },
+    "royal_england_torpaqsiz_con": {
+      "hp": 15,
+      "attack": 2,
+      "defense": 3,
+      "move": 1,
+      "range": 1
+    },
+    "royal_england_iii_ricard": {
+      "hp": 15,
+      "attack": 3,
+      "defense": 2,
+      "move": 1,
+      "range": 1
+    },
+    "royal_england_vii_henri": {
+      "hp": 15,
+      "attack": 3,
+      "defense": 2,
+      "move": 1,
+      "range": 1
+    },
+    "royal_england_i_ceyms": {
+      "hp": 15,
+      "attack": 3,
+      "defense": 2,
+      "move": 1,
+      "range": 1
+    },
+    "royal_england_iii_corc": {
+      "hp": 12,
+      "attack": 4,
+      "defense": 1,
+      "move": 1,
+      "range": 2
+    },
+    "royal_england_kralica_anna": {
+      "hp": 13,
+      "attack": 4,
+      "defense": 2,
+      "move": 1,
+      "range": 1
+    },
     "royal_akkoyunlu_uzun_hesen": {
       "hp": 13,
       "attack": 3,
@@ -2337,6 +3212,27 @@
       "move": 3,
       "range": 1
     },
+    "royal_akkoyunlu_rustem_bey": {
+      "hp": 12,
+      "attack": 3,
+      "defense": 2,
+      "move": 2,
+      "range": 1
+    },
+    "royal_akkoyunlu_gode_ehmed": {
+      "hp": 15,
+      "attack": 2,
+      "defense": 3,
+      "move": 1,
+      "range": 1
+    },
+    "royal_akkoyunlu_qasim_bey": {
+      "hp": 12,
+      "attack": 4,
+      "defense": 1,
+      "move": 1,
+      "range": 2
+    },
     "royal_karakoyunlu_cahan_sah": {
       "hp": 13,
       "attack": 3,
@@ -2377,6 +3273,13 @@
       "attack": 3,
       "defense": 1,
       "move": 3,
+      "range": 1
+    },
+    "royal_karakoyunlu_qara_mehemmed": {
+      "hp": 12,
+      "attack": 3,
+      "defense": 2,
+      "move": 2,
       "range": 1
     },
     "royal_afshar_nadir_sah": {
@@ -2428,13 +3331,6 @@
       "move": 1,
       "range": 1
     },
-    "royal_ghaznavid_mesud_i": {
-      "hp": 12,
-      "attack": 4,
-      "defense": 1,
-      "move": 2,
-      "range": 1
-    },
     "royal_ghaznavid_medud": {
       "hp": 12,
       "attack": 2,
@@ -2454,6 +3350,27 @@
       "attack": 2,
       "defense": 4,
       "move": 1,
+      "range": 1
+    },
+    "royal_ghaznavid_alptekin": {
+      "hp": 13,
+      "attack": 4,
+      "defense": 1,
+      "move": 2,
+      "range": 1
+    },
+    "royal_ghaznavid_iii_mesud": {
+      "hp": 15,
+      "attack": 2,
+      "defense": 3,
+      "move": 1,
+      "range": 1
+    },
+    "royal_ghaznavid_xosrov_malik": {
+      "hp": 12,
+      "attack": 3,
+      "defense": 2,
+      "move": 2,
       "range": 1
     },
     "royal_khazar_yosef_xaqan": {
@@ -2484,6 +3401,20 @@
       "move": 1,
       "range": 1
     },
+    "royal_khazar_obadiya": {
+      "hp": 15,
+      "attack": 2,
+      "defense": 3,
+      "move": 1,
+      "range": 1
+    },
+    "royal_khazar_benyamin": {
+      "hp": 12,
+      "attack": 3,
+      "defense": 2,
+      "move": 2,
+      "range": 1
+    },
     "royal_uyghur_qutluq_bilge_kul_xaqan": {
       "hp": 13,
       "attack": 3,
@@ -2512,18 +3443,18 @@
       "move": 2,
       "range": 1
     },
-    "royal_uyghur_baga_tarkan": {
+    "royal_uyghur_idiqut_baurchuk": {
       "hp": 12,
       "attack": 2,
       "defense": 4,
       "move": 1,
       "range": 1
     },
-    "royal_uyghur_idiqut_baurchuk": {
+    "royal_uyghur_baoyi_xaqan": {
       "hp": 12,
-      "attack": 2,
-      "defense": 4,
-      "move": 1,
+      "attack": 3,
+      "defense": 2,
+      "move": 2,
       "range": 1
     },
     "royal_karakhanid_satuq_bugra_xan": {
@@ -2568,6 +3499,27 @@
       "move": 3,
       "range": 1
     },
+    "royal_karakhanid_bilge_kul_qedir_xan": {
+      "hp": 12,
+      "attack": 3,
+      "defense": 2,
+      "move": 2,
+      "range": 1
+    },
+    "royal_karakhanid_semsulmulk_nesr": {
+      "hp": 15,
+      "attack": 2,
+      "defense": 3,
+      "move": 1,
+      "range": 1
+    },
+    "royal_karakhanid_arslan_xan_mehemmed": {
+      "hp": 12,
+      "attack": 4,
+      "defense": 1,
+      "move": 1,
+      "range": 2
+    },
     "royal_khwarazm_celaleddin_menguberdi": {
       "hp": 12,
       "attack": 3,
@@ -2608,6 +3560,20 @@
       "attack": 2,
       "defense": 2,
       "move": 3,
+      "range": 1
+    },
+    "royal_khwarazm_elaeddin_mehemmed": {
+      "hp": 13,
+      "attack": 4,
+      "defense": 1,
+      "move": 2,
+      "range": 1
+    },
+    "royal_khwarazm_anustekin": {
+      "hp": 12,
+      "attack": 3,
+      "defense": 2,
+      "move": 2,
       "range": 1
     },
     "royal_mamluk_sultan_baybars": {
@@ -2651,6 +3617,41 @@
       "defense": 2,
       "move": 2,
       "range": 1
+    },
+    "royal_mamluk_qaytbay": {
+      "hp": 15,
+      "attack": 2,
+      "defense": 3,
+      "move": 1,
+      "range": 1
+    },
+    "royal_mamluk_secereddurr": {
+      "hp": 13,
+      "attack": 4,
+      "defense": 1,
+      "move": 2,
+      "range": 1
+    },
+    "royal_mamluk_qansu_qavri": {
+      "hp": 12,
+      "attack": 3,
+      "defense": 2,
+      "move": 2,
+      "range": 1
+    },
+    "royal_mamluk_ii_tumanbay": {
+      "hp": 15,
+      "attack": 3,
+      "defense": 2,
+      "move": 1,
+      "range": 1
+    },
+    "royal_mamluk_el_esref_xelil": {
+      "hp": 12,
+      "attack": 4,
+      "defense": 1,
+      "move": 1,
+      "range": 2
     },
     "royal_hephthalite_mihirakula": {
       "hp": 16,
@@ -2722,6 +3723,13 @@
       "move": 1,
       "range": 1
     },
+    "royal_eldiguzid_qutluq_inanc": {
+      "hp": 12,
+      "attack": 3,
+      "defense": 2,
+      "move": 2,
+      "range": 1
+    },
     "royal_egypt_ii_ramses": {
       "hp": 13,
       "attack": 3,
@@ -2778,6 +3786,76 @@
       "move": 1,
       "range": 2
     },
+    "royal_egypt_vii_kleopatra": {
+      "hp": 15,
+      "attack": 3,
+      "defense": 2,
+      "move": 1,
+      "range": 1
+    },
+    "royal_egypt_narmer": {
+      "hp": 15,
+      "attack": 3,
+      "defense": 2,
+      "move": 1,
+      "range": 1
+    },
+    "royal_egypt_i_ahmose": {
+      "hp": 10,
+      "attack": 4,
+      "defense": 2,
+      "move": 2,
+      "range": 1
+    },
+    "royal_egypt_i_seti": {
+      "hp": 12,
+      "attack": 4,
+      "defense": 1,
+      "move": 1,
+      "range": 2
+    },
+    "royal_egypt_iii_amenhotep": {
+      "hp": 15,
+      "attack": 2,
+      "defense": 3,
+      "move": 1,
+      "range": 1
+    },
+    "royal_egypt_i_ptolemey": {
+      "hp": 15,
+      "attack": 3,
+      "defense": 2,
+      "move": 1,
+      "range": 1
+    },
+    "royal_egypt_xafra": {
+      "hp": 15,
+      "attack": 2,
+      "defense": 3,
+      "move": 1,
+      "range": 1
+    },
+    "royal_egypt_iii_senusret": {
+      "hp": 15,
+      "attack": 3,
+      "defense": 2,
+      "move": 1,
+      "range": 1
+    },
+    "royal_egypt_i_tutmos": {
+      "hp": 10,
+      "attack": 4,
+      "defense": 2,
+      "move": 2,
+      "range": 1
+    },
+    "royal_egypt_taharqa": {
+      "hp": 12,
+      "attack": 4,
+      "defense": 1,
+      "move": 1,
+      "range": 2
+    },
     "royal_poland_iii_yan_sobieski": {
       "hp": 13,
       "attack": 3,
@@ -2820,6 +3898,41 @@
       "move": 1,
       "range": 1
     },
+    "royal_poland_i_ziqmund_qoca": {
+      "hp": 15,
+      "attack": 3,
+      "defense": 2,
+      "move": 1,
+      "range": 1
+    },
+    "royal_poland_iii_ziqmund_vaza": {
+      "hp": 13,
+      "attack": 4,
+      "defense": 1,
+      "move": 2,
+      "range": 1
+    },
+    "royal_poland_iv_kazimir_yagellon": {
+      "hp": 15,
+      "attack": 2,
+      "defense": 3,
+      "move": 1,
+      "range": 1
+    },
+    "royal_poland_iv_vladislav_vaza": {
+      "hp": 12,
+      "attack": 3,
+      "defense": 2,
+      "move": 2,
+      "range": 1
+    },
+    "royal_poland_ii_avqust_guclu": {
+      "hp": 13,
+      "attack": 4,
+      "defense": 2,
+      "move": 1,
+      "range": 1
+    },
     "royal_lithuania_vitovt": {
       "hp": 12,
       "attack": 3,
@@ -2855,10 +3968,24 @@
       "move": 3,
       "range": 1
     },
-    "royal_lithuania_jogaila": {
+    "royal_lithuania_traidenis": {
+      "hp": 15,
+      "attack": 3,
+      "defense": 2,
+      "move": 1,
+      "range": 1
+    },
+    "royal_lithuania_vytenis": {
       "hp": 12,
+      "attack": 3,
+      "defense": 2,
+      "move": 2,
+      "range": 1
+    },
+    "royal_lithuania_svitrigaila": {
+      "hp": 15,
       "attack": 2,
-      "defense": 4,
+      "defense": 3,
       "move": 1,
       "range": 1
     },
@@ -2904,6 +4031,41 @@
       "move": 1,
       "range": 2
     },
+    "royal_hungary_arpad": {
+      "hp": 12,
+      "attack": 3,
+      "defense": 1,
+      "move": 2,
+      "range": 2
+    },
+    "royal_hungary_i_laslo": {
+      "hp": 12,
+      "attack": 3,
+      "defense": 2,
+      "move": 2,
+      "range": 1
+    },
+    "royal_hungary_kalman": {
+      "hp": 15,
+      "attack": 2,
+      "defense": 3,
+      "move": 1,
+      "range": 1
+    },
+    "royal_hungary_bela_iii": {
+      "hp": 15,
+      "attack": 4,
+      "defense": 1,
+      "move": 1,
+      "range": 1
+    },
+    "royal_hungary_karl_robert": {
+      "hp": 13,
+      "attack": 4,
+      "defense": 1,
+      "move": 2,
+      "range": 1
+    },
     "royal_ayyubid_selaheddin": {
       "hp": 13,
       "attack": 3,
@@ -2937,6 +4099,34 @@
       "attack": 2,
       "defense": 2,
       "move": 3,
+      "range": 1
+    },
+    "royal_ayyubid_es_salih_eyyub": {
+      "hp": 13,
+      "attack": 4,
+      "defense": 1,
+      "move": 2,
+      "range": 1
+    },
+    "royal_ayyubid_ez_zahir_qazi": {
+      "hp": 15,
+      "attack": 2,
+      "defense": 3,
+      "move": 1,
+      "range": 1
+    },
+    "royal_ayyubid_el_muezzem_isa": {
+      "hp": 12,
+      "attack": 3,
+      "defense": 2,
+      "move": 2,
+      "range": 1
+    },
+    "royal_ayyubid_el_esref_musa": {
+      "hp": 15,
+      "attack": 3,
+      "defense": 2,
+      "move": 1,
       "range": 1
     },
     "royal_byzantium_i_yustinian": {
@@ -2978,6 +4168,62 @@
       "hp": 12,
       "attack": 2,
       "defense": 4,
+      "move": 1,
+      "range": 1
+    },
+    "royal_byzantium_ii_feodosi": {
+      "hp": 15,
+      "attack": 2,
+      "defense": 3,
+      "move": 1,
+      "range": 1
+    },
+    "royal_byzantium_iv_roman_diogen": {
+      "hp": 12,
+      "attack": 3,
+      "defense": 2,
+      "move": 2,
+      "range": 1
+    },
+    "royal_byzantium_viii_mixail_paleoloq": {
+      "hp": 15,
+      "attack": 3,
+      "defense": 2,
+      "move": 1,
+      "range": 1
+    },
+    "royal_byzantium_ii_nikifor_foka": {
+      "hp": 15,
+      "attack": 4,
+      "defense": 1,
+      "move": 1,
+      "range": 1
+    },
+    "royal_byzantium_i_ioann_tzimiskes": {
+      "hp": 13,
+      "attack": 4,
+      "defense": 1,
+      "move": 2,
+      "range": 1
+    },
+    "royal_byzantium_ii_ioann_komnen": {
+      "hp": 12,
+      "attack": 4,
+      "defense": 1,
+      "move": 1,
+      "range": 2
+    },
+    "royal_byzantium_i_manuel_komnen": {
+      "hp": 15,
+      "attack": 4,
+      "defense": 1,
+      "move": 1,
+      "range": 1
+    },
+    "royal_byzantium_irina": {
+      "hp": 15,
+      "attack": 2,
+      "defense": 3,
       "move": 1,
       "range": 1
     },
@@ -3023,6 +4269,41 @@
       "move": 1,
       "range": 2
     },
+    "royal_sassanid_v_behram_gur": {
+      "hp": 12,
+      "attack": 3,
+      "defense": 1,
+      "move": 2,
+      "range": 2
+    },
+    "royal_sassanid_i_kavad": {
+      "hp": 15,
+      "attack": 2,
+      "defense": 3,
+      "move": 1,
+      "range": 1
+    },
+    "royal_sassanid_i_yezdegird": {
+      "hp": 15,
+      "attack": 3,
+      "defense": 2,
+      "move": 1,
+      "range": 1
+    },
+    "royal_sassanid_iii_yezdegird": {
+      "hp": 12,
+      "attack": 3,
+      "defense": 2,
+      "move": 2,
+      "range": 1
+    },
+    "royal_sassanid_borandoxt": {
+      "hp": 13,
+      "attack": 4,
+      "defense": 2,
+      "move": 1,
+      "range": 1
+    },
     "royal_babylon_ii_navuxodonosor": {
       "hp": 13,
       "attack": 3,
@@ -3048,6 +4329,34 @@
       "hp": 12,
       "attack": 2,
       "defense": 4,
+      "move": 1,
+      "range": 1
+    },
+    "royal_babylon_nabonid": {
+      "hp": 15,
+      "attack": 3,
+      "defense": 2,
+      "move": 1,
+      "range": 1
+    },
+    "royal_babylon_i_navuxodonosor": {
+      "hp": 10,
+      "attack": 4,
+      "defense": 2,
+      "move": 2,
+      "range": 1
+    },
+    "royal_babylon_sumuabum": {
+      "hp": 15,
+      "attack": 3,
+      "defense": 2,
+      "move": 1,
+      "range": 1
+    },
+    "royal_babylon_samsu_iluna": {
+      "hp": 15,
+      "attack": 2,
+      "defense": 3,
       "move": 1,
       "range": 1
     },
@@ -3093,6 +4402,41 @@
       "move": 1,
       "range": 2
     },
+    "royal_assyria_i_samsi_adad": {
+      "hp": 15,
+      "attack": 3,
+      "defense": 2,
+      "move": 1,
+      "range": 1
+    },
+    "royal_assyria_ii_assurnasirpal": {
+      "hp": 10,
+      "attack": 4,
+      "defense": 2,
+      "move": 2,
+      "range": 1
+    },
+    "royal_assyria_asarhaddon": {
+      "hp": 15,
+      "attack": 2,
+      "defense": 3,
+      "move": 1,
+      "range": 1
+    },
+    "royal_assyria_i_tukulti_ninurta": {
+      "hp": 12,
+      "attack": 4,
+      "defense": 1,
+      "move": 1,
+      "range": 2
+    },
+    "royal_assyria_ii_assur_ubalit": {
+      "hp": 15,
+      "attack": 2,
+      "defense": 3,
+      "move": 1,
+      "range": 1
+    },
     "royal_hittite_i_suppiluliuma": {
       "hp": 15,
       "attack": 3,
@@ -3135,6 +4479,34 @@
       "move": 2,
       "range": 1
     },
+    "royal_hittite_i_labarna": {
+      "hp": 15,
+      "attack": 3,
+      "defense": 2,
+      "move": 1,
+      "range": 1
+    },
+    "royal_hittite_telipinu": {
+      "hp": 15,
+      "attack": 2,
+      "defense": 3,
+      "move": 1,
+      "range": 1
+    },
+    "royal_hittite_ii_mursili": {
+      "hp": 12,
+      "attack": 2,
+      "defense": 4,
+      "move": 1,
+      "range": 1
+    },
+    "royal_hittite_ii_suppiluliuma": {
+      "hp": 12,
+      "attack": 4,
+      "defense": 1,
+      "move": 1,
+      "range": 2
+    },
     "royal_austria_mariya_tereza": {
       "hp": 13,
       "attack": 3,
@@ -3174,6 +4546,41 @@
       "hp": 12,
       "attack": 4,
       "defense": 1,
+      "move": 2,
+      "range": 1
+    },
+    "royal_austria_i_rudolf": {
+      "hp": 15,
+      "attack": 4,
+      "defense": 1,
+      "move": 1,
+      "range": 1
+    },
+    "royal_austria_vi_karl": {
+      "hp": 13,
+      "attack": 4,
+      "defense": 2,
+      "move": 1,
+      "range": 1
+    },
+    "royal_austria_ii_ferdinand": {
+      "hp": 12,
+      "attack": 4,
+      "defense": 1,
+      "move": 1,
+      "range": 2
+    },
+    "royal_austria_ii_rudolf": {
+      "hp": 15,
+      "attack": 2,
+      "defense": 3,
+      "move": 1,
+      "range": 1
+    },
+    "royal_austria_ii_leopold": {
+      "hp": 12,
+      "attack": 3,
+      "defense": 2,
       "move": 2,
       "range": 1
     },
@@ -3219,6 +4626,34 @@
       "move": 3,
       "range": 1
     },
+    "royal_sweden_kristina": {
+      "hp": 15,
+      "attack": 2,
+      "defense": 3,
+      "move": 1,
+      "range": 1
+    },
+    "royal_sweden_xiv_erik": {
+      "hp": 15,
+      "attack": 3,
+      "defense": 2,
+      "move": 1,
+      "range": 1
+    },
+    "royal_sweden_xi_karl": {
+      "hp": 13,
+      "attack": 4,
+      "defense": 2,
+      "move": 1,
+      "range": 1
+    },
+    "royal_sweden_i_oskar": {
+      "hp": 12,
+      "attack": 4,
+      "defense": 1,
+      "move": 1,
+      "range": 2
+    },
     "royal_portugal_i_manuel": {
       "hp": 13,
       "attack": 3,
@@ -3251,6 +4686,41 @@
       "hp": 12,
       "attack": 2,
       "defense": 4,
+      "move": 1,
+      "range": 1
+    },
+    "royal_portugal_i_juan": {
+      "hp": 15,
+      "attack": 3,
+      "defense": 2,
+      "move": 1,
+      "range": 1
+    },
+    "royal_portugal_i_dinis": {
+      "hp": 12,
+      "attack": 4,
+      "defense": 1,
+      "move": 1,
+      "range": 2
+    },
+    "royal_portugal_iii_juan": {
+      "hp": 15,
+      "attack": 2,
+      "defense": 3,
+      "move": 1,
+      "range": 1
+    },
+    "royal_portugal_iv_juan": {
+      "hp": 12,
+      "attack": 3,
+      "defense": 2,
+      "move": 2,
+      "range": 1
+    },
+    "royal_portugal_i_mariya": {
+      "hp": 13,
+      "attack": 4,
+      "defense": 2,
       "move": 1,
       "range": 1
     },
@@ -3289,10 +4759,10 @@
       "move": 1,
       "range": 2
     },
-    "royal_netherlands_i_vilhelm_oranjli": {
-      "hp": 12,
+    "royal_netherlands_ii_vilhelm_oranjli": {
+      "hp": 15,
       "attack": 2,
-      "defense": 4,
+      "defense": 3,
       "move": 1,
       "range": 1
     },
@@ -3331,6 +4801,34 @@
       "move": 1,
       "range": 1
     },
+    "royal_georgia_iii_bagrat": {
+      "hp": 15,
+      "attack": 3,
+      "defense": 2,
+      "move": 1,
+      "range": 1
+    },
+    "royal_georgia_iv_georgi_lasa": {
+      "hp": 12,
+      "attack": 3,
+      "defense": 2,
+      "move": 2,
+      "range": 1
+    },
+    "royal_georgia_rusudan": {
+      "hp": 15,
+      "attack": 2,
+      "defense": 3,
+      "move": 1,
+      "range": 1
+    },
+    "royal_georgia_i_teymuraz": {
+      "hp": 12,
+      "attack": 4,
+      "defense": 1,
+      "move": 1,
+      "range": 2
+    },
     "royal_zulu_saka_zulu": {
       "hp": 10,
       "attack": 4,
@@ -3357,6 +4855,13 @@
       "attack": 3,
       "defense": 1,
       "move": 3,
+      "range": 1
+    },
+    "royal_zulu_senzangakona": {
+      "hp": 15,
+      "attack": 3,
+      "defense": 2,
+      "move": 1,
       "range": 1
     },
     "royal_mali_mansa_musa": {
@@ -3394,6 +4899,20 @@
       "move": 3,
       "range": 1
     },
+    "royal_mali_mansa_uli": {
+      "hp": 12,
+      "attack": 3,
+      "defense": 2,
+      "move": 2,
+      "range": 1
+    },
+    "royal_mali_mansa_maqan": {
+      "hp": 15,
+      "attack": 2,
+      "defense": 3,
+      "move": 1,
+      "range": 1
+    },
     "royal_inca_pacakuti": {
       "hp": 13,
       "attack": 3,
@@ -3425,6 +4944,41 @@
     "royal_inca_atahualpa": {
       "hp": 18,
       "attack": 2,
+      "defense": 2,
+      "move": 1,
+      "range": 1
+    },
+    "royal_inca_manko_kapak": {
+      "hp": 15,
+      "attack": 3,
+      "defense": 2,
+      "move": 1,
+      "range": 1
+    },
+    "royal_inca_huaskar": {
+      "hp": 15,
+      "attack": 2,
+      "defense": 3,
+      "move": 1,
+      "range": 1
+    },
+    "royal_inca_manko_inka_yupanki": {
+      "hp": 15,
+      "attack": 3,
+      "defense": 2,
+      "move": 1,
+      "range": 1
+    },
+    "royal_inca_tupak_amaru": {
+      "hp": 12,
+      "attack": 4,
+      "defense": 1,
+      "move": 1,
+      "range": 2
+    },
+    "royal_inca_inka_roka": {
+      "hp": 15,
+      "attack": 3,
       "defense": 2,
       "move": 1,
       "range": 1
@@ -3471,6 +5025,41 @@
       "move": 1,
       "range": 1
     },
+    "royal_aztec_aksayakatl": {
+      "hp": 13,
+      "attack": 4,
+      "defense": 2,
+      "move": 1,
+      "range": 1
+    },
+    "royal_aztec_tisok": {
+      "hp": 15,
+      "attack": 2,
+      "defense": 3,
+      "move": 1,
+      "range": 1
+    },
+    "royal_aztec_kuitlauak": {
+      "hp": 15,
+      "attack": 3,
+      "defense": 2,
+      "move": 1,
+      "range": 1
+    },
+    "royal_aztec_uitsiliuitl": {
+      "hp": 12,
+      "attack": 4,
+      "defense": 1,
+      "move": 1,
+      "range": 2
+    },
+    "royal_aztec_cimalpopoka": {
+      "hp": 15,
+      "attack": 3,
+      "defense": 2,
+      "move": 1,
+      "range": 1
+    },
     "royal_sparta_i_leonid": {
       "hp": 10,
       "attack": 3,
@@ -3496,6 +5085,34 @@
       "hp": 12,
       "attack": 2,
       "defense": 4,
+      "move": 1,
+      "range": 1
+    },
+    "royal_sparta_ii_arxidam": {
+      "hp": 15,
+      "attack": 3,
+      "defense": 2,
+      "move": 1,
+      "range": 1
+    },
+    "royal_sparta_iii_kleomen": {
+      "hp": 15,
+      "attack": 3,
+      "defense": 2,
+      "move": 1,
+      "range": 1
+    },
+    "royal_sparta_iv_agis": {
+      "hp": 15,
+      "attack": 2,
+      "defense": 3,
+      "move": 1,
+      "range": 1
+    },
+    "royal_sparta_nabis": {
+      "hp": 15,
+      "attack": 3,
+      "defense": 2,
       "move": 1,
       "range": 1
     },
@@ -3541,6 +5158,48 @@
       "move": 1,
       "range": 1
     },
+    "royal_vikings_ragnar_lodbrok": {
+      "hp": 13,
+      "attack": 4,
+      "defense": 2,
+      "move": 1,
+      "range": 1
+    },
+    "royal_vikings_harald_mavidis": {
+      "hp": 15,
+      "attack": 3,
+      "defense": 2,
+      "move": 1,
+      "range": 1
+    },
+    "royal_vikings_sven_cengelsaqqal": {
+      "hp": 15,
+      "attack": 3,
+      "defense": 2,
+      "move": 1,
+      "range": 1
+    },
+    "royal_vikings_olaf_tryqvason": {
+      "hp": 15,
+      "attack": 2,
+      "defense": 3,
+      "move": 1,
+      "range": 1
+    },
+    "royal_vikings_harald_gozelsacli": {
+      "hp": 15,
+      "attack": 3,
+      "defense": 2,
+      "move": 1,
+      "range": 1
+    },
+    "royal_vikings_qorm_qoca": {
+      "hp": 12,
+      "attack": 4,
+      "defense": 1,
+      "move": 1,
+      "range": 2
+    },
     "royal_saka_tomris": {
       "hp": 13,
       "attack": 3,
@@ -3557,6 +5216,27 @@
     },
     "royal_saka_madi": {
       "hp": 13,
+      "attack": 3,
+      "defense": 2,
+      "move": 2,
+      "range": 1
+    },
+    "royal_saka_zarina": {
+      "hp": 12,
+      "attack": 3,
+      "defense": 1,
+      "move": 2,
+      "range": 2
+    },
+    "royal_saka_atey": {
+      "hp": 15,
+      "attack": 3,
+      "defense": 2,
+      "move": 1,
+      "range": 1
+    },
+    "royal_saka_partatua": {
+      "hp": 12,
       "attack": 3,
       "defense": 2,
       "move": 2,
@@ -3609,6 +5289,69 @@
       "attack": 2,
       "defense": 4,
       "move": 1,
+      "range": 1
+    },
+    "royal_jerusalem_qodfrua_bulyonlu": {
+      "hp": 15,
+      "attack": 4,
+      "defense": 1,
+      "move": 1,
+      "range": 1
+    },
+    "royal_jerusalem_melisenda": {
+      "hp": 15,
+      "attack": 2,
+      "defense": 3,
+      "move": 1,
+      "range": 1
+    },
+    "royal_jerusalem_sibilla": {
+      "hp": 15,
+      "attack": 3,
+      "defense": 2,
+      "move": 1,
+      "range": 1
+    },
+    "royal_jerusalem_brienli_ioann": {
+      "hp": 13,
+      "attack": 4,
+      "defense": 1,
+      "move": 2,
+      "range": 1
+    },
+    "royal_ghaznavid_mesud_i": {
+      "hp": 13,
+      "attack": 3,
+      "defense": 2,
+      "move": 2,
+      "range": 1
+    },
+    "royal_netherlands_i_vilhelm_oranjli": {
+      "hp": 13,
+      "attack": 3,
+      "defense": 3,
+      "move": 1,
+      "range": 1
+    },
+    "royal_lithuania_jogaila": {
+      "hp": 12,
+      "attack": 4,
+      "defense": 1,
+      "move": 2,
+      "range": 1
+    },
+    "royal_uyghur_baga_tarkan": {
+      "hp": 12,
+      "attack": 4,
+      "defense": 1,
+      "move": 2,
+      "range": 1
+    },
+    "royal_gokturk_qara_curin": {
+      "hp": 12,
+      "attack": 4,
+      "defense": 1,
+      "move": 2,
       "range": 1
     }
   },
@@ -3778,6 +5521,9 @@
     "royal_europeanhuns_oktar": "Hun Sərhəd Nizəçisi",
     "royal_europeanhuns_ellak": "Nedao Atlısı",
     "royal_europeanhuns_dengizik": "Hun Bozqır Kəşfiyyatçısı",
+    "royal_europeanhuns_bleda": "Pannoniya Süvarisi",
+    "royal_europeanhuns_balamir": "Volqa Atlı Oxçusu",
+    "royal_europeanhuns_karaton": "Qafqaz Çaparı",
     "royal_greathuns_mete_xan": "Fitli Oxçu Qvardiyası",
     "royal_greathuns_ho_han_ye": "Şanyü Mühafizəçisi",
     "royal_greathuns_panu": "Hun Zirehlisi",
@@ -3786,6 +5532,8 @@
     "royal_greathuns_guclu": "Ordu Nizəçisi",
     "royal_greathuns_ixsil": "Qərb Atlısı",
     "royal_greathuns_uculyu": "Sərhəd Qaravulu",
+    "royal_greathuns_juncen": "Ordos Atlı Oxçusu",
+    "royal_greathuns_cici": "Talas Atlısı",
     "royal_ottoman_fatih_sultan_mehmed": "Dəli",
     "royal_ottoman_yavuz_sultan_selim": "Çaldıran Yeniçərisi",
     "royal_ottoman_qanuni_sultan_suleyman": "Qapıqulu Sipahisi",
@@ -3800,6 +5548,20 @@
     "royal_ottoman_iii_osman": "Qala Mühafizəçisi",
     "royal_ottoman_iii_mustafa": "Yeniçəri (III Mustafa)",
     "royal_ottoman_i_ebdulhemid": "Nizam Qalxançısı",
+    "royal_ottoman_ii_beyazid": "Rumeli Sipahisi",
+    "royal_ottoman_i_mehmed_celebi": "Bursa Mühafizi",
+    "royal_ottoman_ii_mahmud": "Əsakiri-Mənsurə",
+    "royal_ottoman_iii_selim": "Nizami-Cədid Əsgəri",
+    "royal_ottoman_ii_selim": "Kıbrıs Fatehi Piyadası",
+    "royal_ottoman_iii_murad": "Qafqaz Səfəri Atlısı",
+    "royal_ottoman_iii_mehmed": "Haçova Piyadası",
+    "royal_ottoman_genc_osman": "Xotin Döyüşçüsü",
+    "royal_ottoman_i_ibrahim": "Girit Döyüşçüsü",
+    "royal_ottoman_iv_mehmed": "Vyana Səfəri Sipahisi",
+    "royal_ottoman_ii_mustafa": "Zenta Döyüşçüsü",
+    "royal_ottoman_iii_ehmed": "Prut Mühafizi",
+    "royal_ottoman_ebdulmecid": "Tənzimat Tüfəngçisi",
+    "royal_ottoman_ebduleziz": "Ərtoğrul Süvarisi",
     "royal_safavid_sah_ismayil": "Qızılbaş Fədaisi",
     "royal_safavid_sah_abbas": "Qorçu Mühafizəçisi",
     "royal_safavid_sah_tehmasib": "Tüfəngçi Alayı",
@@ -3809,13 +5571,19 @@
     "royal_safavid_sultan_huseyn": "İsfahan Qalaçısı",
     "royal_safavid_ii_tehmasib": "Təbriz Oxçusu",
     "royal_safavid_sam_mirze": "Gəncə Atlısı",
+    "royal_safavid_mehemmed_xudabende": "Qəzvin Müdafiəçisi",
+    "royal_safavid_sah_sefi": "İsfahan Tüfəngçisi",
+    "royal_safavid_iii_abbas": "Qacar Atlısı",
     "royal_gokturk_bilge_xaqan": "Börü Elit Atlısı",
     "royal_gokturk_bumin_xaqan": "Dəmirçi Piyadası",
     "royal_gokturk_mugan_xaqan": "Tarxan Oxçusu",
     "royal_gokturk_qutluq_ilteris": "İstiqlal Süvarisi",
     "royal_gokturk_isbara_xaqan": "Altay Nizəçisi",
     "royal_gokturk_tardu": "Qərb Göytürk Atlısı",
-    "royal_gokturk_qara_curin": "Bozqır Mühafizi",
+    "royal_gokturk_istemi_xaqan": "Qərb Xaqanlığı Süvarisi",
+    "royal_gokturk_qapagan_xaqan": "Ötükən Atlı Oxçusu",
+    "royal_gokturk_taspar_xaqan": "Bozqır Atlısı",
+    "royal_gokturk_illig_xaqan": "Altay Çaparı",
     "royal_seljuk_alp_arslan": "Malazgird Oxçusu",
     "royal_seljuk_meliksah": "Böyük Qulam Qvardiyası",
     "royal_seljuk_togrul_bey": "Türkmən Axıncısı",
@@ -3824,6 +5592,11 @@
     "royal_seljuk_i_rukneddin": "Anadolu Nizəçisi",
     "royal_seljuk_ii_qilinc_arslan": "Miryokefalon Oxçusu",
     "royal_seljuk_i_mehemmed_teper": "İraq Qulamı",
+    "royal_seljuk_sultan_sencer": "Mərv Qulam Süvarisi",
+    "royal_seljuk_cagri_bey": "Xorasan Atlı Oxçusu",
+    "royal_seljuk_selcuq_bey": "Cənd Bahadırı",
+    "royal_seljuk_berkyaruq": "İsfahan Müdafiəçisi",
+    "royal_seljuk_i_qiyaseddin_keyxosrov": "Konya Nizəçisi",
     "royal_timurid_emir_teymur": "Teymuri Döyüş Fili",
     "royal_timurid_ulug_bey": "Döyüş fili",
     "royal_timurid_sahrux": "Tavaçi Qvardiyası",
@@ -3831,6 +5604,9 @@
     "royal_timurid_ebu_seid": "Mavəraünnəhr Atlısı",
     "royal_timurid_huseyn_bayqara": "Herat Mühafizi",
     "royal_timurid_miransah": "Qərb Yürüş Atlısı",
+    "royal_timurid_pir_mehemmed": "Kabil Atlısı",
+    "royal_timurid_ebdulletif_mirze": "Herat Müdafiəçisi",
+    "royal_timurid_bediuzzaman_mirze": "Bəlx Oxçusu",
     "royal_goldenhorde_batu_xan": "Bahadur Ağır Atlısı",
     "royal_goldenhorde_toxtamis": "Qıpçaq Akınçısı",
     "royal_goldenhorde_ozbek_xan": "Saray Qvardiyaçı",
@@ -3839,6 +5615,11 @@
     "royal_goldenhorde_berdibey": "Qışlaq Qoruyucusu",
     "royal_goldenhorde_mamay": "Muzdlu Oxçu",
     "royal_goldenhorde_edige": "Noqay Kəşfiyyatçısı",
+    "royal_goldenhorde_ehmed_xan": "Uqra Atlı Oxçusu",
+    "royal_goldenhorde_mongke_teymur": "Sarayçıq Atlısı",
+    "royal_goldenhorde_tudamengu": "Dəşti-Qıpçaq Çaparı",
+    "royal_goldenhorde_toxta_xan": "Saray-Batu Mühafizi",
+    "royal_goldenhorde_uruz_xan": "Ağ Orda Süvarisi",
     "royal_bulgar_krum": "Bolyar Ağır Atlısı",
     "royal_bulgar_asparux": "Bulqar Atlı Oxçusu",
     "royal_bulgar_i_simeon": "Preslav Mühafizi",
@@ -3846,6 +5627,12 @@
     "royal_bulgar_omurtag": "Pliska Qalaçısı",
     "royal_bulgar_i_boris": "Tuna Nizəçisi",
     "royal_bulgar_malamir": "Balkan Kəşfiyyatçısı",
+    "royal_bulgar_kubrat": "Böyük Bulqar Atlısı",
+    "royal_bulgar_ii_ivan_asen": "Klokotnitsa Süvarisi",
+    "royal_bulgar_kaloyan": "Adrianopol Atlı Oxçusu",
+    "royal_bulgar_samuil": "Ohrid Müdafiəçisi",
+    "royal_bulgar_presian": "Pliska Döyüşçüsü",
+    "royal_bulgar_i_petar": "Preslav Saray Mühafizi",
     "royal_avar_bayan_i": "Avar Nizəli Atlısı",
     "royal_avar_xaqan_avraam": "Avar Atlı Oxçusu",
     "royal_avar_bayan_ii": "Avar Slavyan Piyadası",
@@ -3857,6 +5644,9 @@
     "royal_persia_artakserks_i": "Saray Oxçusu",
     "royal_persia_artakserks_ii": "Şah Yolu Qoruyucusu",
     "royal_persia_iii_dara": "Satraplıq Atlısı",
+    "royal_persia_ii_kambiz": "Pelusium Döyüşçüsü",
+    "royal_persia_ii_dara": "Suza Oxçusu",
+    "royal_persia_iii_artakserks": "Persepol Mühafizi",
     "royal_macedon_boyuk_isgender": "Hetayr Elit Atlısı",
     "royal_macedon_ii_filipp": "Sarissa Falanqası",
     "royal_macedon_ii_antiqon_qonat": "Hipaspist Qvardiyası",
@@ -3864,6 +5654,10 @@
     "royal_macedon_kassandr": "Qarnizon Hopliti",
     "royal_macedon_v_filipp": "Kinoskefalay Oxçusu",
     "royal_macedon_persey": "Son Falanqa",
+    "royal_macedon_i_antiqon_birgoz": "Diadox Falanqası",
+    "royal_macedon_i_demetri_poliorket": "Rodos Mühafizi",
+    "royal_macedon_i_arxelay": "Pella Peltastı",
+    "royal_macedon_iii_aminta": "Makedon Atlısı",
     "royal_rome_sezar": "X Legioner",
     "royal_rome_avqust": "Pretorian Qvardiyası",
     "royal_rome_i_konstantin": "Palatina Süvarisi",
@@ -3874,6 +5668,15 @@
     "royal_rome_vespasian": "Pretorian",
     "royal_rome_mark_avreli": "Dunay Legioneri",
     "royal_rome_diokletian": "Limitanei Qoruyucusu",
+    "royal_rome_neron": "German Mühafizi",
+    "royal_rome_septimi_sever": "Sever Legionu",
+    "royal_rome_i_feodosi": "Qot Federatı",
+    "royal_rome_kaliqula": "Pretoriya Atlısı",
+    "royal_rome_titus": "Qüds Fatehi Legioneri",
+    "royal_rome_kommod": "Arena Qladiatoru",
+    "royal_rome_karakalla": "Skif Mühafizi",
+    "royal_rome_avrelian": "Palmira Fatehi Süvarisi",
+    "royal_rome_antonin_pius": "Antonin Divarı Mühafizi",
     "royal_mughal_babur": "Döyüş fili (Babur)",
     "royal_mughal_ekber": "Şahi Döyüş Fili",
     "royal_mughal_ovrengzib": "Bərqəndaz Tüfəngçi",
@@ -3881,6 +5684,9 @@
     "royal_mughal_humayun": "Dehli Qvardiyaçısı",
     "royal_mughal_sah_cahan": "Aqra Mühafizi",
     "royal_mughal_behadur_sah": "Dekkan Süvarisi",
+    "royal_mughal_ii_sah_alem": "Dehli Qala Mühafizi",
+    "royal_mughal_mehemmed_sah": "Moğol Tüfəngçisi",
+    "royal_mughal_ferruxsiyer": "Seyid Süvarisi",
     "royal_maratha_sivaji": "Mavala Dağ Piyadası",
     "royal_maratha_i_baji_rao": "Peşva Süvarisi",
     "royal_maratha_sambhaji": "Bargir Atlısı",
@@ -3888,6 +5694,9 @@
     "royal_maratha_rajaram": "Maratha Qala Müdafiəçisi",
     "royal_maratha_i_sahu": "Satara Nizəçisi",
     "royal_maratha_balaji_visvanath": "Sərhəd Oxçusu",
+    "royal_maratha_nanasaheb": "Şanivar Vada Süvarisi",
+    "royal_maratha_ii_baji_rao": "Puna Müdafiəçisi",
+    "royal_maratha_tarabai": "Kolhapur Atlısı",
     "royal_france_napoleon": "Kirasir",
     "royal_france_sarlman": "Paladin Süvarisi",
     "royal_france_xiv_ludovik": "İmperator Qvardiyası",
@@ -3895,12 +5704,24 @@
     "royal_france_i_fransisk": "Jandarm Atlısı",
     "royal_france_iv_henri": "Qaskon Arkebuzçusu",
     "royal_france_iii_napoleon": "Zuvaf Piyadası",
+    "royal_france_xlodviq": "Frank Baltaçısı",
+    "royal_france_filipp_avqust": "Buvin Cəngavəri",
+    "royal_france_ix_ludovik": "Səlib Yürüşü Cəngavəri",
+    "royal_france_xvi_ludovik": "İsveçrə Mühafizi",
+    "royal_france_hugo_kapet": "Kapet Döyüşçüsü",
+    "royal_france_vii_karl": "Ordonans Jandarmı",
+    "royal_france_xi_ludovik": "Burqundiya Oxçusu",
+    "royal_france_xiii_ludovik": "Kral Muşketyoru",
+    "royal_france_xv_ludovik": "Fontenua Qrenaderi",
+    "royal_france_lui_filipp": "Milli Qvardiyaçı",
     "royal_prussia_boyuk_fridrix": "Potsdam Qrenadiri",
     "royal_prussia_fridrix_vilhelm_i": "Ölü Başı Husarı",
     "royal_prussia_i_vilhelm": "Prussiya Kirasiri",
     "royal_prussia_boyuk_kurfurst_fridrix_vilhelm": "Brandenburq Müşketyoru",
     "royal_prussia_i_fridrix": "Berlin Qvardiyaçısı",
     "royal_prussia_ii_fridrix_vilhelm": "Sileziya Yageri",
+    "royal_prussia_iii_fridrix_vilhelm": "Landver Piyadası",
+    "royal_prussia_iv_fridrix_vilhelm": "Ulan Süvarisi",
     "royal_russia_i_pyotr": "Preobrajenski Alayı",
     "royal_russia_ii_yekaterina": "Krım Don Kazakı",
     "royal_russia_iv_ivan": "Strelets Alayı",
@@ -3908,6 +5729,18 @@
     "royal_russia_aleksey_mixaylovic": "Reytar Atlısı",
     "royal_russia_i_aleksandr": "Qrenadir Qalxançısı",
     "royal_russia_ii_aleksandr": "Sibir Oxçusu",
+    "royal_russia_yaroslav_mudrik": "Kiyev Druja Döyüşçüsü",
+    "royal_russia_i_vladimir": "Varyaq Mühafizi",
+    "royal_russia_aleksandr_nevski": "Novqorod Atlısı",
+    "royal_russia_dmitri_donskoy": "Kulikovo Döyüşçüsü",
+    "royal_russia_ryurik": "Ladoqa Varyaqı",
+    "royal_russia_oleq": "Kiyev Səfəri Döyüşçüsü",
+    "royal_russia_boris_qodunov": "Moskva Oxçusu",
+    "royal_russia_i_mixail_romanov": "Romanov Mühafizi",
+    "royal_russia_i_yelizaveta": "Leyb-Kampaniya Qrenaderi",
+    "royal_russia_i_pavel": "Qatçina Əsgəri",
+    "royal_russia_i_nikolay": "Jandarm Süvarisi",
+    "royal_russia_iii_aleksandr": "Sibir Atıcısı",
     "royal_china_qin_si_huanq": "Terrakota Qvardiyası",
     "royal_china_han_vudi": "Çukonu Arbaletçisi",
     "royal_china_kansi": "Çukonu arbaletçisi (Kansi)",
@@ -3915,24 +5748,48 @@
     "royal_china_honvu_min": "Od Nizəsi",
     "royal_china_yonqle": "Od nizəsi (Yonqle)",
     "royal_china_ven_di": "Sədd Qoruyucusu",
+    "royal_china_vu_zetyan": "Çjou Saray Mühafizi",
+    "royal_china_tsyanlun": "Səkkiz Bayraq Atlısı",
+    "royal_china_liu_banq": "Han Döyüşçüsü",
+    "royal_china_nurhaci": "Mancur Atlı Oxçusu",
+    "royal_china_yoncjen": "Pekin Müdafiəçisi",
+    "royal_china_sun_taizu": "Kayfınq Arbaletçisi",
+    "royal_china_tan_syuanzonq": "Çanan Süvarisi",
+    "royal_china_sui_yandi": "Böyük Kanal Döyüşçüsü",
     "royal_japan_oda_nobunaqa": "Teppo Tüfəngçisi",
     "royal_japan_toyotomi_hideyosi": "Samuray Alayı",
     "royal_japan_tokuqava_ieyasu": "Sohei Rahib Döyüşçü",
     "royal_japan_minamoto_yoritomo": "Kamakura Atlısı",
     "royal_japan_asikaga_takauci": "Aşiqaru Nizəçisi",
     "royal_japan_meyci": "Müasir Piyada",
+    "royal_japan_takeda_sinqen": "Kai Süvarisi",
+    "royal_japan_uesuqi_kensin": "Eçiqo Döyüşçüsü",
+    "royal_japan_tokuqava_iemitsu": "Edo Mühafizi",
+    "royal_japan_tokuqava_yosimune": "Kişu Oxçusu",
+    "royal_japan_qodaiqo": "Kemmu Döyüşçüsü",
+    "royal_japan_date_masamune": "Sendai Tüfəngçisi",
+    "royal_japan_hojo_tokimune": "Hakata Müdafiəçisi",
     "royal_mongols_cingiz_xan": "Keşik Qvardiyası",
     "royal_mongols_ogedey": "Minqan Atlısı",
     "royal_mongols_xubilay": "Mongol Baaturları",
     "royal_mongols_guyuk": "Qaraqorum Oxçusu",
     "royal_mongols_mongke": "Keşik",
     "royal_mongols_ariq_boke": "Monqol Bozqır Kəşfiyyatçısı",
+    "royal_mongols_hulaku_xan": "Elxani Keşiki",
+    "royal_mongols_qazan_xan": "Təbriz Atlı Oxçusu",
+    "royal_mongols_tolu": "Tolu Tümeni Atlısı",
+    "royal_mongols_toregene_xatun": "Qaraqorum Mühafizi",
     "royal_spain_v_karl": "Tersio Pikineri",
     "royal_spain_izabella_i": "Konkistador",
     "royal_spain_ii_filipp": "Arkebuzçu Alayı",
     "royal_spain_ferdinand_araqonlu": "Rekonkista Atlısı",
     "royal_spain_iii_filipp": "Arkebuzçu",
     "royal_spain_iii_karl": "Qvardiya Qrenadiri",
+    "royal_spain_ii_karl": "Flandriya Müdafiəçisi",
+    "royal_spain_iv_karl": "Madrid Qrenaderi",
+    "royal_spain_x_alfonso_mudrik": "Kastiliya Cəngavəri",
+    "royal_spain_ii_izabella": "Kral Qvardiyaçısı",
+    "royal_spain_xii_alfonso": "Kral Süvarisi",
     "royal_england_viktoriya": "Qırmızı Mundirli Alayı",
     "royal_england_boyuk_alfred": "Fyrd Qalxan Divarı",
     "royal_england_i_elizabet": "Uzun Yaylı Oxçu",
@@ -3940,18 +5797,33 @@
     "royal_england_iii_edvard": "Kresi Oxçusu",
     "royal_england_v_henri": "Azenkur Nizəçisi",
     "royal_england_viii_henri": "Tüdor Qvardiyası",
+    "royal_england_i_vilyam_fateh": "Norman Cəngavəri",
+    "royal_england_i_ricard_sirurek": "Akra Səlibçisi",
+    "royal_england_ii_henri": "Anju Cəngavəri",
+    "royal_england_oliver_kromvel": "Dəmir Böyür Süvarisi",
+    "royal_england_etelstan": "Brunanburh Döyüşçüsü",
+    "royal_england_torpaqsiz_con": "Magna Karta Müdafiəçisi",
+    "royal_england_iii_ricard": "Bosvort Döyüşçüsü",
+    "royal_england_vii_henri": "Tudor Mühafizi",
+    "royal_england_i_ceyms": "Şotland Döyüşçüsü",
+    "royal_england_iii_corc": "Qırmızı Mundir",
+    "royal_england_kralica_anna": "Blenheym Qrenaderi",
     "royal_akkoyunlu_uzun_hesen": "Ağqoyunlu Ağır Atlısı",
     "royal_akkoyunlu_sultan_yaqub": "Bəy Oğlanları",
     "royal_akkoyunlu_qara_yuluq_osman": "Türkmən Atlısı",
     "royal_akkoyunlu_qara_osman_oglu_eli_bey": "Diyarbəkir Mühafizi",
     "royal_akkoyunlu_elvend_mirze": "Azərbaycan Oxçusu",
     "royal_akkoyunlu_murad_bey": "Kəşfiyyat Süvarisi",
+    "royal_akkoyunlu_rustem_bey": "Diyarbəkir Atlısı",
+    "royal_akkoyunlu_gode_ehmed": "Amid Mühafizi",
+    "royal_akkoyunlu_qasim_bey": "Mardin Oxçusu",
     "royal_karakoyunlu_cahan_sah": "Türkmən Bəy Atlısı",
     "royal_karakoyunlu_qara_yusif": "Türkmən Basqınçısı",
     "royal_karakoyunlu_isgender_bey": "Qaraqoyunlu Oxçusu",
     "royal_karakoyunlu_bayram_xoca": "Van Qalaçısı",
     "royal_karakoyunlu_pirbudaq": "Bağdad Süvarisi",
     "royal_karakoyunlu_heseneli": "Çöl Kəşfiyyatçısı",
+    "royal_karakoyunlu_qara_mehemmed": "Ərciş Atlısı",
     "royal_afshar_nadir_sah": "Cəzayirçi",
     "royal_afshar_adil_sah": "Cəzayirçi Tüfəngçi",
     "royal_afshar_sahrux_sah": "Nəsəqçi Qvardiyası",
@@ -3959,38 +5831,52 @@
     "royal_ghaznavid_qezneli_mahmud": "Qəznəli Döyüş Fili",
     "royal_ghaznavid_i_mesud": "Qulam Süvarisi",
     "royal_ghaznavid_sebuktekin": "Hind Alayı",
-    "royal_ghaznavid_mesud_i": "Sərhəd Atlısı",
     "royal_ghaznavid_medud": "Qala Qoruyucusu",
     "royal_ghaznavid_ibrahimi_qeznevi": "Oxçu Bölüyü",
     "royal_ghaznavid_behram_sah": "Lahor Mühafizi",
+    "royal_ghaznavid_alptekin": "Qəznə Qulamı",
+    "royal_ghaznavid_iii_mesud": "Lahor Müdafiəçisi",
+    "royal_ghaznavid_xosrov_malik": "Pəncab Atlısı",
     "royal_khazar_yosef_xaqan": "Arsiya Ağır Atlısı",
     "royal_khazar_xaqan_bulan": "Xaqan Qvardiyası",
     "royal_khazar_busir_xaqan": "Xəzər Atlı Oxçusu",
     "royal_khazar_barcil": "İtil Qalaçısı",
+    "royal_khazar_obadiya": "İtil Mühafizi",
+    "royal_khazar_benyamin": "Sarkel Atlısı",
     "royal_uyghur_qutluq_bilge_kul_xaqan": "Uyğur Zirehlisi",
     "royal_uyghur_moyun_cor": "Xaqan Oxçuları",
     "royal_uyghur_bogu_xaqan": "Soğd Mühafizəçisi",
     "royal_uyghur_alp_qutluq": "Orxon Atlısı",
-    "royal_uyghur_baga_tarkan": "Uyğur Sərhəd Nizəçisi",
     "royal_uyghur_idiqut_baurchuk": "Karvan Qoruyucusu",
+    "royal_uyghur_baoyi_xaqan": "Ordubalıq Atlısı",
     "royal_karakhanid_satuq_bugra_xan": "Buğra Xan Qvardiyası",
     "royal_karakhanid_tamgac_bugra_xan": "Qaraxani Qulamı",
     "royal_karakhanid_yusif_qedir_xan": "Qaraxani Atlı Oxçusu",
     "royal_karakhanid_eli_arslan_xan": "Balasaqun Mühafizi",
     "royal_karakhanid_i_ibrahim_tamgac": "Səmərqənd Nizəçisi",
     "royal_karakhanid_mahmud_bugra": "Kaşğar Atlısı",
+    "royal_karakhanid_bilge_kul_qedir_xan": "Balasaqun Atlısı",
+    "royal_karakhanid_semsulmulk_nesr": "Səmərqənd Müdafiəçisi",
+    "royal_karakhanid_arslan_xan_mehemmed": "Buxara Oxçusu",
     "royal_khwarazm_celaleddin_menguberdi": "Qanqlı-Qıpçaq Atlısı",
     "royal_khwarazm_atsiz": "Türkmən Atlı Oxçusu",
     "royal_khwarazm_elaeddin_tekis": "Xarəzm Qulamı",
     "royal_khwarazm_ilarslan": "Ürgənc Qalaçısı",
     "royal_khwarazm_sultansah": "Mərv Oxçusu",
     "royal_khwarazm_qutbeddin_mehemmed": "Amu-Dərya Süvarisi",
+    "royal_khwarazm_elaeddin_mehemmed": "Gürgənc Qulamı",
+    "royal_khwarazm_anustekin": "Xarəzm Sərhəd Atlısı",
     "royal_mamluk_sultan_baybars": "Bəhri Məmlükü",
     "royal_mamluk_qutuz": "Eyn-Calut Atlısı",
     "royal_mamluk_qalavun": "Nəffat",
     "royal_mamluk_aybek": "Qahirə Mühafizi",
     "royal_mamluk_nesr_mehemmed": "Furusiyyə Nizəçisi",
     "royal_mamluk_barsbay": "Kipr Dənizçisi",
+    "royal_mamluk_qaytbay": "İskəndəriyyə Qala Mühafizi",
+    "royal_mamluk_secereddurr": "Mənsurə Süvarisi",
+    "royal_mamluk_qansu_qavri": "Mərcidabiq Atlısı",
+    "royal_mamluk_ii_tumanbay": "Ridaniyyə Döyüşçüsü",
+    "royal_mamluk_el_esref_xelil": "Əkka Fatehi Oxçusu",
     "royal_hephthalite_mihirakula": "Ağ Hun Döyüş Fili",
     "royal_hephthalite_toramana": "Eftalit Atlı Oxçusu",
     "royal_hephthalite_axsunvar": "Eftalit Ağır Atlısı",
@@ -4001,6 +5887,7 @@
     "royal_eldiguzid_mehemmed_cahan_pehlevan": "Eldəniz Atlı Oxçusu",
     "royal_eldiguzid_nusreteddin_ebu_bekr": "Təbriz Mühafizi",
     "royal_eldiguzid_muzaffereddin_ozbek": "Atabəy Sərhəd Nizəçisi",
+    "royal_eldiguzid_qutluq_inanc": "Həmədan Süvarisi",
     "royal_egypt_ii_ramses": "Firon arabası",
     "royal_egypt_iii_tutmos": "Nubiya Oxçusu",
     "royal_egypt_xatsepsut": "Medjay",
@@ -4009,125 +5896,230 @@
     "royal_egypt_coser": "Memfis Nizəçisi",
     "royal_egypt_tutanxamon": "Tebes Mühafizi",
     "royal_egypt_akhenaton": "Amarna Oxçusu",
+    "royal_egypt_vii_kleopatra": "Ptolemey Saray Mühafizi",
+    "royal_egypt_narmer": "İki Ölkə Döyüşçüsü",
+    "royal_egypt_i_ahmose": "Hiksos Qovanı Arabası",
+    "royal_egypt_i_seti": "Abidos Oxçusu",
+    "royal_egypt_iii_amenhotep": "Fivə Mühafizi",
+    "royal_egypt_i_ptolemey": "İsgəndəriyyə Falanqası",
+    "royal_egypt_xafra": "Giza Daş Mühafizi",
+    "royal_egypt_iii_senusret": "Nubiya Sərhəd Döyüşçüsü",
+    "royal_egypt_i_tutmos": "Fərat Səfəri Arabası",
+    "royal_egypt_taharqa": "Kuş Oxçusu",
     "royal_poland_iii_yan_sobieski": "Qanadlı Husar",
     "royal_poland_i_boleslav": "Pansirni Atlısı",
     "royal_poland_ii_vladislav_yagello": "Qrunvald Kazakı",
     "royal_poland_mieszko_i": "Drujina Piyadası",
     "royal_poland_kazimir_iii_boyuk": "Krakov Qalaçısı",
     "royal_poland_stefan_batory": "Hayduk Piyadası",
+    "royal_poland_i_ziqmund_qoca": "Krakov Piyadası",
+    "royal_poland_iii_ziqmund_vaza": "Kirholm Husarı",
+    "royal_poland_iv_kazimir_yagellon": "Malbork Mühafizi",
+    "royal_poland_iv_vladislav_vaza": "Smolensk Draqunu",
+    "royal_poland_ii_avqust_guclu": "Sakson Qrenaderi",
     "royal_lithuania_vitovt": "Lipka Tatar Oxçusu",
     "royal_lithuania_mindaugas": "Litva Atlısı",
     "royal_lithuania_gediminas": "Jemayt Piyadası",
     "royal_lithuania_algirdas": "Vilna Nizəçisi",
     "royal_lithuania_kestutis": "Meşə Kəşfiyyatçısı",
-    "royal_lithuania_jogaila": "Sərhəd Qalaçısı",
+    "royal_lithuania_traidenis": "Kernave Döyüşçüsü",
+    "royal_lithuania_vytenis": "Trakai Atlısı",
+    "royal_lithuania_svitrigaila": "Vilnüs Müdafiəçisi",
     "royal_hungary_matyas_korvin": "Qara Ordu Atlısı",
     "royal_hungary_i_istvan": "Macar Husarı",
     "royal_hungary_boyuk_layos": "Qara Ordu Tüfəngçisi",
     "royal_hungary_bela_iv": "Buda Qalaçısı",
     "royal_hungary_ziqmund": "Dunay Nizəçisi",
     "royal_hungary_i_andre": "Çöl Oxçusu",
+    "royal_hungary_arpad": "Macar Atlı Oxçusu",
+    "royal_hungary_i_laslo": "Peçeneq Süvarisi",
+    "royal_hungary_kalman": "Xorvat Müdafiəçisi",
+    "royal_hungary_bela_iii": "Esterqom Cəngavəri",
+    "royal_hungary_karl_robert": "Anju Banderiumu",
     "royal_ayyubid_selaheddin": "Məmlük atlısı",
     "royal_ayyubid_el_adil": "Əyyubi Məmlük Atlısı",
     "royal_ayyubid_el_kamil": "Kürd Atlısı",
     "royal_ayyubid_el_efzel": "Dəməşq Mühafizi",
     "royal_ayyubid_turansah": "Nil Qayıqçısı",
+    "royal_ayyubid_es_salih_eyyub": "Bəhriyyə Qulamı",
+    "royal_ayyubid_ez_zahir_qazi": "Hələb Müdafiəçisi",
+    "royal_ayyubid_el_muezzem_isa": "Dəməşq Atlısı",
+    "royal_ayyubid_el_esref_musa": "Xilat Döyüşçüsü",
     "royal_byzantium_i_yustinian": "Klibanofor Katafraktı",
     "royal_byzantium_i_herakli": "Klibanofor",
     "royal_byzantium_ii_vasili": "Varyaq Qvardiyası",
     "royal_byzantium_i_bazil": "Tema Nizəçisi",
     "royal_byzantium_i_aleksey_komnen": "Stratiot Atlısı",
     "royal_byzantium_xi_konstantin": "Bizans Qala Müdafiəçisi",
+    "royal_byzantium_ii_feodosi": "Feodosi Divarı Mühafizi",
+    "royal_byzantium_iv_roman_diogen": "Anadolu Temi Atlısı",
+    "royal_byzantium_viii_mixail_paleoloq": "Nikeya Mühafizi",
+    "royal_byzantium_ii_nikifor_foka": "Bizans Katafraktı",
+    "royal_byzantium_i_ioann_tzimiskes": "Ölümsüzlər Alayı",
+    "royal_byzantium_ii_ioann_komnen": "Komnen Oxçusu",
+    "royal_byzantium_i_manuel_komnen": "Latın Cəngavəri",
+    "royal_byzantium_irina": "Saray Mühafizi",
     "royal_sassanid_i_xosrov_enusirevan": "Klibanari Zirehlisi",
     "royal_sassanid_i_erdesir": "Ölümsüzlər",
     "royal_sassanid_i_sapur": "Sasani Döyüş Fili",
     "royal_sassanid_ii_sapur": "Səhra Atlısı",
     "royal_sassanid_ii_yezdegird": "Ktesifon Nizəçisi",
     "royal_sassanid_ii_xosrov_perviz": "Oxçu Alayı",
+    "royal_sassanid_v_behram_gur": "Ovçu Şah Atlı Oxçusu",
+    "royal_sassanid_i_kavad": "Dara Mühafizi",
+    "royal_sassanid_i_yezdegird": "Ktesifon Döyüşçüsü",
+    "royal_sassanid_iii_yezdegird": "Qadisiyyə Süvarisi",
+    "royal_sassanid_borandoxt": "Saray Pəhləvanı",
     "royal_babylon_ii_navuxodonosor": "Babil arabası",
     "royal_babylon_hammurapi": "Babil Mühafizəçisi",
     "royal_babylon_nabopalassar": "Sapandçı Bölüyü",
     "royal_babylon_belsassar": "Fərat Qalaçısı",
+    "royal_babylon_nabonid": "Teyma Döyüşçüsü",
+    "royal_babylon_i_navuxodonosor": "Elam Fatehi Arabası",
+    "royal_babylon_sumuabum": "Fərat Nizəçisi",
+    "royal_babylon_samsu_iluna": "Sippar Müdafiəçisi",
     "royal_assyria_assurbanipal": "Qalxan və ox",
     "royal_assyria_ii_sarqon": "Assur Arabası",
     "royal_assyria_iii_tiqlatpalasar": "Qalxan və Oxçu",
     "royal_assyria_i_tiqlatpalasar": "Nineviya Nizəçisi",
     "royal_assyria_salmaneser_iii": "Dəclə Süvarisi",
     "royal_assyria_sinxerib": "Mühasirə Oxçusu",
+    "royal_assyria_i_samsi_adad": "Aşşur Nizəçisi",
+    "royal_assyria_ii_assurnasirpal": "Kalhu Döyüş Arabası",
+    "royal_assyria_asarhaddon": "Ninəva Mühafizi",
+    "royal_assyria_i_tukulti_ninurta": "Dəclə Oxçusu",
+    "royal_assyria_ii_assur_ubalit": "Harran Müdafiəçisi",
     "royal_hittite_i_suppiluliuma": "Dəmir qılınclı (I Şuppiluliuma)",
     "royal_hittite_i_mursili": "Dəmir Qılınclı",
     "royal_hittite_ii_muvatalli": "Hitt Nizəçisi",
     "royal_hittite_i_hattusili": "Hattuşa Mühafizi",
     "royal_hittite_tudhaliya_i": "Anadolu Oxçusu",
     "royal_hittite_iii_hattusili": "Sərhəd Arabası",
+    "royal_hittite_i_labarna": "Kussara Döyüşçüsü",
+    "royal_hittite_telipinu": "Hattuşa Müdafiəçisi",
+    "royal_hittite_ii_mursili": "Hitt nizəçisi (II Murşili)",
+    "royal_hittite_ii_suppiluliuma": "Alaşiya Oxçusu",
     "royal_austria_mariya_tereza": "Habsburq Kirasiri",
     "royal_austria_i_maksimilian": "Qrenadir Alayı",
     "royal_austria_i_leopold": "Pandur Yüngül Piyadası",
     "royal_austria_i_ferdinand": "Vyana Qalaçısı",
     "royal_austria_ii_iosif": "Xətt Piyadası",
     "royal_austria_i_frans_iosif": "Dunay Ulanı",
+    "royal_austria_i_rudolf": "Habsburq Cəngavəri",
+    "royal_austria_vi_karl": "İmperiya Qrenaderi",
+    "royal_austria_ii_ferdinand": "Valenşteyn Muşketçisi",
+    "royal_austria_ii_rudolf": "Praqa Qala Mühafizi",
+    "royal_austria_ii_leopold": "Toskana Draqunu",
     "royal_sweden_qustav_adolf": "Karolin",
     "royal_sweden_xii_karl": "Karolin Qvardiyası",
     "royal_sweden_x_karl_qustav": "Hakkapelitta Süvarisi",
     "royal_sweden_i_qustav_vasa": "Dalarna Nizəçisi",
     "royal_sweden_iii_qustav": "Hakkapelitta",
     "royal_sweden_xiv_karl_yohan": "Stokholm Yageri",
+    "royal_sweden_kristina": "Uppsala Mühafizi",
+    "royal_sweden_xiv_erik": "Stokholm Piyadası",
+    "royal_sweden_xi_karl": "Karoliner Piyadası",
+    "royal_sweden_i_oskar": "Norrland Atıcısı",
     "royal_portugal_i_manuel": "Fidalqo cəngavəri",
     "royal_portugal_i_afonso": "Fidalgo Cəngavəri",
     "royal_portugal_ii_juan": "Arkebuzçu Dənizçisi",
     "royal_portugal_i_sebastiao": "Lissabon Nizəçisi",
     "royal_portugal_i_pedro": "Sahil Qalaçısı",
+    "royal_portugal_i_juan": "Aljubarrota Döyüşçüsü",
+    "royal_portugal_i_dinis": "Leiria Oxçusu",
+    "royal_portugal_iii_juan": "Qoa Müdafiəçisi",
+    "royal_portugal_iv_juan": "Bragansa Atlısı",
+    "royal_portugal_i_mariya": "Lissabon Qrenaderi",
     "royal_netherlands_iii_vilhelm": "Dəniz piyadası (III Vilhelm)",
     "royal_netherlands_susqun_vilhelm": "Moris Piyadası",
     "royal_netherlands_oranjli_moris": "Dəniz Piyadası",
     "royal_netherlands_frederik_hendrik": "Moris piyadası (Frederik Hendrik)",
     "royal_netherlands_jan_de_witt": "Dəniz piyadası (Jan de Witt)",
-    "royal_netherlands_i_vilhelm_oranjli": "Qala Mühafizi",
+    "royal_netherlands_ii_vilhelm_oranjli": "Oranj Mühafizi",
     "royal_georgia_kralica_tamara": "Monaspa Qvardiyası",
     "royal_georgia_iv_david_quruculu": "Qıpçaq Atlısı",
     "royal_georgia_v_georgi": "Gürcü Dağ Oxçusu",
     "royal_georgia_i_vaqtanq_qorqasali": "Qafqaz Nizəçisi",
     "royal_georgia_ii_irakli": "Tiflis Qalaçısı",
+    "royal_georgia_iii_bagrat": "Kutaisi Döyüşçüsü",
+    "royal_georgia_iv_georgi_lasa": "Tiflis Süvarisi",
+    "royal_georgia_rusudan": "Mtsxeta Müdafiəçisi",
+    "royal_georgia_i_teymuraz": "Kaxeti Oxçusu",
     "royal_zulu_saka_zulu": "Uthulwana Alayı",
     "royal_zulu_dingane": "İmpi Döyüşçüsü",
     "royal_zulu_setsivayo": "Ağ Qalxanlılar",
     "royal_zulu_mpande": "Sərhəd Qaçağı",
+    "royal_zulu_senzangakona": "Zulu Nizəçisi",
     "royal_mali_mansa_musa": "Qızıl Karvan Dəvəlisi",
     "royal_mali_sundiata_keyta": "Tontiqi Süvarisi",
     "royal_mali_mansa_suleyman": "Zəhərli Oxçu",
     "royal_mali_sakura": "Səhra Kəşfiyyatçısı",
     "royal_mali_abu_bakr_ii": "Atlantik Qayıqçısı",
+    "royal_mali_mansa_uli": "Niani Süvarisi",
+    "royal_mali_mansa_maqan": "Timbuktu Mühafizi",
     "royal_inca_pacakuti": "İnka Veteranı",
     "royal_inca_tupak_inka_yupanki": "Antisuyu Oxçusu",
     "royal_inca_huayna_kapak": "Huaraca Sapandçısı",
     "royal_inca_viracocha": "Kuzko Qalaçısı",
     "royal_inca_atahualpa": "And Dağlısı",
+    "royal_inca_manko_kapak": "Kusko Döyüşçüsü",
+    "royal_inca_huaskar": "Kusko Saray Mühafizi",
+    "royal_inca_manko_inka_yupanki": "Vilkabamba Döyüşçüsü",
+    "royal_inca_tupak_amaru": "And Sapançısı",
+    "royal_inca_inka_roka": "Çanka Döyüşçüsü",
     "royal_aztec_ahuitsotl": "Yaquar Döyüşçüsü",
     "royal_aztec_itskoatl": "Qartal Döyüşçüsü",
     "royal_aztec_i_montesuma": "Otomi Döyüşçüsü",
     "royal_aztec_acamapichtli": "Tenoçtitlan Nizəçisi",
     "royal_aztec_ii_montesuma": "Göl Qayıqçısı",
     "royal_aztec_cuauhtemoc": "Son Müdafiəçi",
+    "royal_aztec_aksayakatl": "Ocelot Döyüşçüsü",
+    "royal_aztec_tisok": "Tenoçtitlan Gözətçisi",
+    "royal_aztec_kuitlauak": "Çapultepek Nizəçisi",
+    "royal_aztec_uitsiliuitl": "Atlatl Atıcısı",
+    "royal_aztec_cimalpopoka": "Tepanek Döyüşçüsü",
     "royal_sparta_i_leonid": "Spartalı Hoplit",
     "royal_sparta_i_kleomen": "Skirit Kəşfiyyatçısı",
     "royal_sparta_ii_agesilay": "Hippeis Qvardiyası",
     "royal_sparta_pausanias": "Plateya Nizəçisi",
+    "royal_sparta_ii_arxidam": "Peloponnes Hoplitı",
+    "royal_sparta_iii_kleomen": "Lakoniya Döyüşçüsü",
+    "royal_sparta_iv_agis": "Periek Müdafiəçisi",
+    "royal_sparta_nabis": "Spartalı Muzdlu",
     "royal_vikings_boyuk_knud": "Huskarl Qvardiyası",
     "royal_vikings_harald_hardrada": "Bersekr Alayı",
     "royal_vikings_sumuksuz_ivar": "Ulfhednar",
     "royal_vikings_rollo": "Normand Süvarisi",
     "royal_vikings_erik_qirmizi": "Qrenlandiya Dənizçisi",
     "royal_vikings_leif_erikson": "Huskarl",
+    "royal_vikings_ragnar_lodbrok": "Lodbrok Basqınçısı",
+    "royal_vikings_harald_mavidis": "Jelling Döyüşçüsü",
+    "royal_vikings_sven_cengelsaqqal": "Danelaq Baltaçısı",
+    "royal_vikings_olaf_tryqvason": "Norveç Mühafizi",
+    "royal_vikings_harald_gozelsacli": "Hafrsfjord Döyüşçüsü",
+    "royal_vikings_qorm_qoca": "Danimarka Oxçusu",
     "royal_saka_tomris": "Qızıl Döyüşçü",
     "royal_saka_skunxa": "Tiqraxauda Oxçusu",
     "royal_saka_madi": "Saka Nizəlisi",
+    "royal_saka_zarina": "Saka Qadın Atlı Oxçusu",
+    "royal_saka_atey": "Skif Döyüşçüsü",
+    "royal_saka_partatua": "Midiya Səfəri Atlısı",
     "royal_jerusalem_iv_balduin_maskali_kral": "Məbəd Cəngavəri (Templar)",
     "royal_jerusalem_i_balduin": "Səlib Nizəçisi",
     "royal_jerusalem_ii_balduin": "Hospitalyer Qoruyucusu",
     "royal_jerusalem_iii_balduin": "Askalon Mühasirəçisi",
     "royal_jerusalem_fulk": "Anju Süvarisi",
     "royal_jerusalem_amalrik": "Sahil Arbaletçisi",
-    "royal_jerusalem_luzinyanli_qay": "Hattin Qalxançısı"
+    "royal_jerusalem_luzinyanli_qay": "Hattin Qalxançısı",
+    "royal_jerusalem_qodfrua_bulyonlu": "Müqəddəs Qəbir Cəngavəri",
+    "royal_jerusalem_melisenda": "Qüds Qala Mühafizi",
+    "royal_jerusalem_sibilla": "Yaffa Döyüşçüsü",
+    "royal_jerusalem_brienli_ioann": "Damietta Cəngavəri",
+    "royal_ghaznavid_mesud_i": "Qulam Süvarisi",
+    "royal_netherlands_i_vilhelm_oranjli": "Moris Piyadası",
+    "royal_lithuania_jogaila": "Qrunvald Kazakı",
+    "royal_uyghur_baga_tarkan": "Orxon Atlısı",
+    "royal_gokturk_qara_curin": "Qərb Göytürk Atlısı"
   },
   "cost": {
     "warrior": {
@@ -4818,6 +6810,18 @@
       "food": 3,
       "gold": 2
     },
+    "royal_europeanhuns_bleda": {
+      "food": 3,
+      "gold": 3
+    },
+    "royal_europeanhuns_balamir": {
+      "food": 3,
+      "gold": 3
+    },
+    "royal_europeanhuns_karaton": {
+      "food": 3,
+      "gold": 3
+    },
     "royal_greathuns_mete_xan": {
       "food": 3,
       "gold": 3
@@ -4850,6 +6854,14 @@
     "royal_greathuns_uculyu": {
       "food": 3,
       "gold": 2
+    },
+    "royal_greathuns_juncen": {
+      "food": 3,
+      "gold": 3
+    },
+    "royal_greathuns_cici": {
+      "food": 3,
+      "gold": 3
     },
     "royal_ottoman_fatih_sultan_mehmed": {
       "food": 3,
@@ -4909,6 +6921,64 @@
       "food": 3,
       "gold": 2
     },
+    "royal_ottoman_ii_beyazid": {
+      "food": 3,
+      "gold": 3
+    },
+    "royal_ottoman_i_mehmed_celebi": {
+      "food": 3,
+      "gold": 2
+    },
+    "royal_ottoman_ii_mahmud": {
+      "food": 3,
+      "gold": 2
+    },
+    "royal_ottoman_iii_selim": {
+      "food": 2,
+      "wood": 2,
+      "gold": 2
+    },
+    "royal_ottoman_ii_selim": {
+      "food": 3,
+      "gold": 2
+    },
+    "royal_ottoman_iii_murad": {
+      "food": 3,
+      "gold": 3
+    },
+    "royal_ottoman_iii_mehmed": {
+      "food": 3,
+      "gold": 2
+    },
+    "royal_ottoman_genc_osman": {
+      "food": 3,
+      "gold": 2
+    },
+    "royal_ottoman_i_ibrahim": {
+      "food": 3,
+      "gold": 2
+    },
+    "royal_ottoman_iv_mehmed": {
+      "food": 3,
+      "gold": 3
+    },
+    "royal_ottoman_ii_mustafa": {
+      "food": 3,
+      "gold": 2
+    },
+    "royal_ottoman_iii_ehmed": {
+      "food": 3,
+      "gold": 2
+    },
+    "royal_ottoman_ebdulmecid": {
+      "food": 2,
+      "wood": 2,
+      "gold": 2
+    },
+    "royal_ottoman_ebduleziz": {
+      "food": 3,
+      "gold": 3
+    },
     "royal_safavid_sah_ismayil": {
       "food": 3,
       "gold": 3
@@ -4947,6 +7017,19 @@
       "food": 3,
       "gold": 3
     },
+    "royal_safavid_mehemmed_xudabende": {
+      "food": 3,
+      "gold": 2
+    },
+    "royal_safavid_sah_sefi": {
+      "food": 2,
+      "wood": 2,
+      "gold": 2
+    },
+    "royal_safavid_iii_abbas": {
+      "food": 3,
+      "gold": 3
+    },
     "royal_gokturk_bilge_xaqan": {
       "food": 3,
       "gold": 3
@@ -4971,9 +7054,21 @@
       "food": 3,
       "gold": 3
     },
-    "royal_gokturk_qara_curin": {
+    "royal_gokturk_istemi_xaqan": {
       "food": 3,
-      "gold": 2
+      "gold": 3
+    },
+    "royal_gokturk_qapagan_xaqan": {
+      "food": 3,
+      "gold": 3
+    },
+    "royal_gokturk_taspar_xaqan": {
+      "food": 3,
+      "gold": 3
+    },
+    "royal_gokturk_illig_xaqan": {
+      "food": 3,
+      "gold": 3
     },
     "royal_seljuk_alp_arslan": {
       "food": 3,
@@ -5008,6 +7103,26 @@
       "food": 3,
       "gold": 3
     },
+    "royal_seljuk_sultan_sencer": {
+      "food": 3,
+      "gold": 3
+    },
+    "royal_seljuk_cagri_bey": {
+      "food": 3,
+      "gold": 3
+    },
+    "royal_seljuk_selcuq_bey": {
+      "food": 3,
+      "gold": 3
+    },
+    "royal_seljuk_berkyaruq": {
+      "food": 3,
+      "gold": 2
+    },
+    "royal_seljuk_i_qiyaseddin_keyxosrov": {
+      "food": 3,
+      "gold": 2
+    },
     "royal_timurid_emir_teymur": {
       "food": 4,
       "gold": 3
@@ -5035,6 +7150,19 @@
     "royal_timurid_miransah": {
       "food": 3,
       "gold": 3
+    },
+    "royal_timurid_pir_mehemmed": {
+      "food": 3,
+      "gold": 3
+    },
+    "royal_timurid_ebdulletif_mirze": {
+      "food": 3,
+      "gold": 2
+    },
+    "royal_timurid_bediuzzaman_mirze": {
+      "food": 2,
+      "wood": 2,
+      "gold": 2
     },
     "royal_goldenhorde_batu_xan": {
       "food": 3,
@@ -5069,6 +7197,26 @@
       "food": 3,
       "gold": 2
     },
+    "royal_goldenhorde_ehmed_xan": {
+      "food": 3,
+      "gold": 3
+    },
+    "royal_goldenhorde_mongke_teymur": {
+      "food": 3,
+      "gold": 3
+    },
+    "royal_goldenhorde_tudamengu": {
+      "food": 3,
+      "gold": 3
+    },
+    "royal_goldenhorde_toxta_xan": {
+      "food": 3,
+      "gold": 2
+    },
+    "royal_goldenhorde_uruz_xan": {
+      "food": 3,
+      "gold": 3
+    },
     "royal_bulgar_krum": {
       "food": 3,
       "gold": 3
@@ -5094,6 +7242,30 @@
       "gold": 2
     },
     "royal_bulgar_malamir": {
+      "food": 3,
+      "gold": 2
+    },
+    "royal_bulgar_kubrat": {
+      "food": 3,
+      "gold": 3
+    },
+    "royal_bulgar_ii_ivan_asen": {
+      "food": 3,
+      "gold": 3
+    },
+    "royal_bulgar_kaloyan": {
+      "food": 3,
+      "gold": 3
+    },
+    "royal_bulgar_samuil": {
+      "food": 3,
+      "gold": 2
+    },
+    "royal_bulgar_presian": {
+      "food": 3,
+      "gold": 2
+    },
+    "royal_bulgar_i_petar": {
       "food": 3,
       "gold": 2
     },
@@ -5142,6 +7314,19 @@
       "food": 3,
       "gold": 3
     },
+    "royal_persia_ii_kambiz": {
+      "food": 3,
+      "gold": 2
+    },
+    "royal_persia_ii_dara": {
+      "food": 2,
+      "wood": 2,
+      "gold": 2
+    },
+    "royal_persia_iii_artakserks": {
+      "food": 3,
+      "gold": 2
+    },
     "royal_macedon_boyuk_isgender": {
       "food": 3,
       "gold": 3
@@ -5170,6 +7355,22 @@
     "royal_macedon_persey": {
       "food": 3,
       "gold": 2
+    },
+    "royal_macedon_i_antiqon_birgoz": {
+      "food": 3,
+      "gold": 2
+    },
+    "royal_macedon_i_demetri_poliorket": {
+      "food": 3,
+      "gold": 2
+    },
+    "royal_macedon_i_arxelay": {
+      "food": 3,
+      "gold": 2
+    },
+    "royal_macedon_iii_aminta": {
+      "food": 3,
+      "gold": 3
     },
     "royal_rome_sezar": {
       "food": 3,
@@ -5212,6 +7413,42 @@
       "food": 3,
       "gold": 2
     },
+    "royal_rome_neron": {
+      "food": 3,
+      "gold": 2
+    },
+    "royal_rome_septimi_sever": {
+      "food": 3,
+      "gold": 2
+    },
+    "royal_rome_i_feodosi": {
+      "food": 3,
+      "gold": 2
+    },
+    "royal_rome_kaliqula": {
+      "food": 3,
+      "gold": 3
+    },
+    "royal_rome_titus": {
+      "food": 3,
+      "gold": 2
+    },
+    "royal_rome_kommod": {
+      "food": 3,
+      "gold": 2
+    },
+    "royal_rome_karakalla": {
+      "food": 3,
+      "gold": 2
+    },
+    "royal_rome_avrelian": {
+      "food": 3,
+      "gold": 3
+    },
+    "royal_rome_antonin_pius": {
+      "food": 3,
+      "gold": 2
+    },
     "royal_mughal_babur": {
       "food": 4,
       "gold": 3
@@ -5238,6 +7475,19 @@
       "gold": 2
     },
     "royal_mughal_behadur_sah": {
+      "food": 3,
+      "gold": 3
+    },
+    "royal_mughal_ii_sah_alem": {
+      "food": 3,
+      "gold": 2
+    },
+    "royal_mughal_mehemmed_sah": {
+      "food": 2,
+      "wood": 2,
+      "gold": 2
+    },
+    "royal_mughal_ferruxsiyer": {
       "food": 3,
       "gold": 3
     },
@@ -5270,6 +7520,18 @@
       "wood": 2,
       "gold": 2
     },
+    "royal_maratha_nanasaheb": {
+      "food": 3,
+      "gold": 3
+    },
+    "royal_maratha_ii_baji_rao": {
+      "food": 3,
+      "gold": 2
+    },
+    "royal_maratha_tarabai": {
+      "food": 3,
+      "gold": 3
+    },
     "royal_france_napoleon": {
       "food": 3,
       "gold": 3
@@ -5299,6 +7561,48 @@
       "food": 3,
       "gold": 2
     },
+    "royal_france_xlodviq": {
+      "food": 3,
+      "gold": 2
+    },
+    "royal_france_filipp_avqust": {
+      "food": 3,
+      "gold": 3
+    },
+    "royal_france_ix_ludovik": {
+      "food": 3,
+      "gold": 3
+    },
+    "royal_france_xvi_ludovik": {
+      "food": 3,
+      "gold": 2
+    },
+    "royal_france_hugo_kapet": {
+      "food": 3,
+      "gold": 2
+    },
+    "royal_france_vii_karl": {
+      "food": 3,
+      "gold": 3
+    },
+    "royal_france_xi_ludovik": {
+      "food": 2,
+      "wood": 2,
+      "gold": 2
+    },
+    "royal_france_xiii_ludovik": {
+      "food": 2,
+      "wood": 2,
+      "gold": 2
+    },
+    "royal_france_xv_ludovik": {
+      "food": 3,
+      "gold": 2
+    },
+    "royal_france_lui_filipp": {
+      "food": 3,
+      "gold": 2
+    },
     "royal_prussia_boyuk_fridrix": {
       "food": 3,
       "gold": 2
@@ -5323,6 +7627,14 @@
     "royal_prussia_ii_fridrix_vilhelm": {
       "food": 3,
       "gold": 2
+    },
+    "royal_prussia_iii_fridrix_vilhelm": {
+      "food": 3,
+      "gold": 2
+    },
+    "royal_prussia_iv_fridrix_vilhelm": {
+      "food": 3,
+      "gold": 3
     },
     "royal_russia_i_pyotr": {
       "food": 3,
@@ -5350,6 +7662,56 @@
       "gold": 2
     },
     "royal_russia_ii_aleksandr": {
+      "food": 2,
+      "wood": 2,
+      "gold": 2
+    },
+    "royal_russia_yaroslav_mudrik": {
+      "food": 3,
+      "gold": 2
+    },
+    "royal_russia_i_vladimir": {
+      "food": 3,
+      "gold": 2
+    },
+    "royal_russia_aleksandr_nevski": {
+      "food": 3,
+      "gold": 3
+    },
+    "royal_russia_dmitri_donskoy": {
+      "food": 3,
+      "gold": 2
+    },
+    "royal_russia_ryurik": {
+      "food": 3,
+      "gold": 2
+    },
+    "royal_russia_oleq": {
+      "food": 3,
+      "gold": 2
+    },
+    "royal_russia_boris_qodunov": {
+      "food": 2,
+      "wood": 2,
+      "gold": 2
+    },
+    "royal_russia_i_mixail_romanov": {
+      "food": 3,
+      "gold": 2
+    },
+    "royal_russia_i_yelizaveta": {
+      "food": 3,
+      "gold": 2
+    },
+    "royal_russia_i_pavel": {
+      "food": 3,
+      "gold": 2
+    },
+    "royal_russia_i_nikolay": {
+      "food": 3,
+      "gold": 3
+    },
+    "royal_russia_iii_aleksandr": {
       "food": 2,
       "wood": 2,
       "gold": 2
@@ -5384,6 +7746,39 @@
       "food": 3,
       "gold": 2
     },
+    "royal_china_vu_zetyan": {
+      "food": 3,
+      "gold": 2
+    },
+    "royal_china_tsyanlun": {
+      "food": 3,
+      "gold": 3
+    },
+    "royal_china_liu_banq": {
+      "food": 3,
+      "gold": 2
+    },
+    "royal_china_nurhaci": {
+      "food": 3,
+      "gold": 3
+    },
+    "royal_china_yoncjen": {
+      "food": 3,
+      "gold": 2
+    },
+    "royal_china_sun_taizu": {
+      "food": 2,
+      "wood": 2,
+      "gold": 2
+    },
+    "royal_china_tan_syuanzonq": {
+      "food": 3,
+      "gold": 3
+    },
+    "royal_china_sui_yandi": {
+      "food": 3,
+      "gold": 2
+    },
     "royal_japan_oda_nobunaqa": {
       "food": 2,
       "wood": 2,
@@ -5409,6 +7804,36 @@
       "food": 3,
       "gold": 2
     },
+    "royal_japan_takeda_sinqen": {
+      "food": 3,
+      "gold": 3
+    },
+    "royal_japan_uesuqi_kensin": {
+      "food": 3,
+      "gold": 2
+    },
+    "royal_japan_tokuqava_iemitsu": {
+      "food": 3,
+      "gold": 2
+    },
+    "royal_japan_tokuqava_yosimune": {
+      "food": 2,
+      "wood": 2,
+      "gold": 2
+    },
+    "royal_japan_qodaiqo": {
+      "food": 3,
+      "gold": 2
+    },
+    "royal_japan_date_masamune": {
+      "food": 2,
+      "wood": 2,
+      "gold": 2
+    },
+    "royal_japan_hojo_tokimune": {
+      "food": 3,
+      "gold": 2
+    },
     "royal_mongols_cingiz_xan": {
       "food": 3,
       "gold": 3
@@ -5430,6 +7855,22 @@
       "gold": 3
     },
     "royal_mongols_ariq_boke": {
+      "food": 3,
+      "gold": 2
+    },
+    "royal_mongols_hulaku_xan": {
+      "food": 3,
+      "gold": 3
+    },
+    "royal_mongols_qazan_xan": {
+      "food": 3,
+      "gold": 3
+    },
+    "royal_mongols_tolu": {
+      "food": 3,
+      "gold": 3
+    },
+    "royal_mongols_toregene_xatun": {
       "food": 3,
       "gold": 2
     },
@@ -5458,6 +7899,26 @@
     "royal_spain_iii_karl": {
       "food": 3,
       "gold": 2
+    },
+    "royal_spain_ii_karl": {
+      "food": 3,
+      "gold": 2
+    },
+    "royal_spain_iv_karl": {
+      "food": 3,
+      "gold": 2
+    },
+    "royal_spain_x_alfonso_mudrik": {
+      "food": 3,
+      "gold": 3
+    },
+    "royal_spain_ii_izabella": {
+      "food": 3,
+      "gold": 2
+    },
+    "royal_spain_xii_alfonso": {
+      "food": 3,
+      "gold": 3
     },
     "royal_england_viktoriya": {
       "food": 3,
@@ -5489,6 +7950,51 @@
       "food": 3,
       "gold": 2
     },
+    "royal_england_i_vilyam_fateh": {
+      "food": 3,
+      "gold": 3
+    },
+    "royal_england_i_ricard_sirurek": {
+      "food": 3,
+      "gold": 3
+    },
+    "royal_england_ii_henri": {
+      "food": 3,
+      "gold": 3
+    },
+    "royal_england_oliver_kromvel": {
+      "food": 3,
+      "gold": 3
+    },
+    "royal_england_etelstan": {
+      "food": 3,
+      "gold": 2
+    },
+    "royal_england_torpaqsiz_con": {
+      "food": 3,
+      "gold": 2
+    },
+    "royal_england_iii_ricard": {
+      "food": 3,
+      "gold": 2
+    },
+    "royal_england_vii_henri": {
+      "food": 3,
+      "gold": 2
+    },
+    "royal_england_i_ceyms": {
+      "food": 3,
+      "gold": 2
+    },
+    "royal_england_iii_corc": {
+      "food": 2,
+      "wood": 2,
+      "gold": 2
+    },
+    "royal_england_kralica_anna": {
+      "food": 3,
+      "gold": 2
+    },
     "royal_akkoyunlu_uzun_hesen": {
       "food": 3,
       "gold": 3
@@ -5514,6 +8020,19 @@
       "food": 3,
       "gold": 3
     },
+    "royal_akkoyunlu_rustem_bey": {
+      "food": 3,
+      "gold": 3
+    },
+    "royal_akkoyunlu_gode_ehmed": {
+      "food": 3,
+      "gold": 2
+    },
+    "royal_akkoyunlu_qasim_bey": {
+      "food": 2,
+      "wood": 2,
+      "gold": 2
+    },
     "royal_karakoyunlu_cahan_sah": {
       "food": 3,
       "gold": 3
@@ -5538,6 +8057,10 @@
     "royal_karakoyunlu_heseneli": {
       "food": 3,
       "gold": 2
+    },
+    "royal_karakoyunlu_qara_mehemmed": {
+      "food": 3,
+      "gold": 3
     },
     "royal_afshar_nadir_sah": {
       "food": 2,
@@ -5569,10 +8092,6 @@
       "food": 3,
       "gold": 2
     },
-    "royal_ghaznavid_mesud_i": {
-      "food": 3,
-      "gold": 3
-    },
     "royal_ghaznavid_medud": {
       "food": 3,
       "gold": 2
@@ -5585,6 +8104,18 @@
     "royal_ghaznavid_behram_sah": {
       "food": 3,
       "gold": 2
+    },
+    "royal_ghaznavid_alptekin": {
+      "food": 3,
+      "gold": 3
+    },
+    "royal_ghaznavid_iii_mesud": {
+      "food": 3,
+      "gold": 2
+    },
+    "royal_ghaznavid_xosrov_malik": {
+      "food": 3,
+      "gold": 3
     },
     "royal_khazar_yosef_xaqan": {
       "food": 3,
@@ -5601,6 +8132,14 @@
     "royal_khazar_barcil": {
       "food": 3,
       "gold": 2
+    },
+    "royal_khazar_obadiya": {
+      "food": 3,
+      "gold": 2
+    },
+    "royal_khazar_benyamin": {
+      "food": 3,
+      "gold": 3
     },
     "royal_uyghur_qutluq_bilge_kul_xaqan": {
       "food": 3,
@@ -5619,13 +8158,13 @@
       "food": 3,
       "gold": 3
     },
-    "royal_uyghur_baga_tarkan": {
-      "food": 3,
-      "gold": 2
-    },
     "royal_uyghur_idiqut_baurchuk": {
       "food": 3,
       "gold": 2
+    },
+    "royal_uyghur_baoyi_xaqan": {
+      "food": 3,
+      "gold": 3
     },
     "royal_karakhanid_satuq_bugra_xan": {
       "food": 3,
@@ -5650,6 +8189,19 @@
     "royal_karakhanid_mahmud_bugra": {
       "food": 3,
       "gold": 3
+    },
+    "royal_karakhanid_bilge_kul_qedir_xan": {
+      "food": 3,
+      "gold": 3
+    },
+    "royal_karakhanid_semsulmulk_nesr": {
+      "food": 3,
+      "gold": 2
+    },
+    "royal_karakhanid_arslan_xan_mehemmed": {
+      "food": 2,
+      "wood": 2,
+      "gold": 2
     },
     "royal_khwarazm_celaleddin_menguberdi": {
       "food": 3,
@@ -5676,6 +8228,14 @@
       "food": 3,
       "gold": 3
     },
+    "royal_khwarazm_elaeddin_mehemmed": {
+      "food": 3,
+      "gold": 3
+    },
+    "royal_khwarazm_anustekin": {
+      "food": 3,
+      "gold": 3
+    },
     "royal_mamluk_sultan_baybars": {
       "food": 3,
       "gold": 3
@@ -5699,6 +8259,27 @@
     },
     "royal_mamluk_barsbay": {
       "food": 3,
+      "gold": 2
+    },
+    "royal_mamluk_qaytbay": {
+      "food": 3,
+      "gold": 2
+    },
+    "royal_mamluk_secereddurr": {
+      "food": 3,
+      "gold": 3
+    },
+    "royal_mamluk_qansu_qavri": {
+      "food": 3,
+      "gold": 3
+    },
+    "royal_mamluk_ii_tumanbay": {
+      "food": 3,
+      "gold": 2
+    },
+    "royal_mamluk_el_esref_xelil": {
+      "food": 2,
+      "wood": 2,
       "gold": 2
     },
     "royal_hephthalite_mihirakula": {
@@ -5742,6 +8323,10 @@
       "food": 3,
       "gold": 2
     },
+    "royal_eldiguzid_qutluq_inanc": {
+      "food": 3,
+      "gold": 3
+    },
     "royal_egypt_ii_ramses": {
       "food": 3,
       "gold": 3
@@ -5777,6 +8362,48 @@
       "wood": 2,
       "gold": 2
     },
+    "royal_egypt_vii_kleopatra": {
+      "food": 3,
+      "gold": 2
+    },
+    "royal_egypt_narmer": {
+      "food": 3,
+      "gold": 2
+    },
+    "royal_egypt_i_ahmose": {
+      "food": 3,
+      "gold": 3
+    },
+    "royal_egypt_i_seti": {
+      "food": 2,
+      "wood": 2,
+      "gold": 2
+    },
+    "royal_egypt_iii_amenhotep": {
+      "food": 3,
+      "gold": 2
+    },
+    "royal_egypt_i_ptolemey": {
+      "food": 3,
+      "gold": 2
+    },
+    "royal_egypt_xafra": {
+      "food": 3,
+      "gold": 2
+    },
+    "royal_egypt_iii_senusret": {
+      "food": 3,
+      "gold": 2
+    },
+    "royal_egypt_i_tutmos": {
+      "food": 3,
+      "gold": 3
+    },
+    "royal_egypt_taharqa": {
+      "food": 2,
+      "wood": 2,
+      "gold": 2
+    },
     "royal_poland_iii_yan_sobieski": {
       "food": 3,
       "gold": 3
@@ -5801,6 +8428,26 @@
       "food": 3,
       "gold": 2
     },
+    "royal_poland_i_ziqmund_qoca": {
+      "food": 3,
+      "gold": 2
+    },
+    "royal_poland_iii_ziqmund_vaza": {
+      "food": 3,
+      "gold": 3
+    },
+    "royal_poland_iv_kazimir_yagellon": {
+      "food": 3,
+      "gold": 2
+    },
+    "royal_poland_iv_vladislav_vaza": {
+      "food": 3,
+      "gold": 3
+    },
+    "royal_poland_ii_avqust_guclu": {
+      "food": 3,
+      "gold": 2
+    },
     "royal_lithuania_vitovt": {
       "food": 3,
       "gold": 3
@@ -5821,7 +8468,15 @@
       "food": 3,
       "gold": 2
     },
-    "royal_lithuania_jogaila": {
+    "royal_lithuania_traidenis": {
+      "food": 3,
+      "gold": 2
+    },
+    "royal_lithuania_vytenis": {
+      "food": 3,
+      "gold": 3
+    },
+    "royal_lithuania_svitrigaila": {
       "food": 3,
       "gold": 2
     },
@@ -5851,6 +8506,26 @@
       "wood": 2,
       "gold": 2
     },
+    "royal_hungary_arpad": {
+      "food": 3,
+      "gold": 3
+    },
+    "royal_hungary_i_laslo": {
+      "food": 3,
+      "gold": 3
+    },
+    "royal_hungary_kalman": {
+      "food": 3,
+      "gold": 2
+    },
+    "royal_hungary_bela_iii": {
+      "food": 3,
+      "gold": 3
+    },
+    "royal_hungary_karl_robert": {
+      "food": 3,
+      "gold": 3
+    },
     "royal_ayyubid_selaheddin": {
       "food": 3,
       "gold": 3
@@ -5868,6 +8543,22 @@
       "gold": 2
     },
     "royal_ayyubid_turansah": {
+      "food": 3,
+      "gold": 2
+    },
+    "royal_ayyubid_es_salih_eyyub": {
+      "food": 3,
+      "gold": 3
+    },
+    "royal_ayyubid_ez_zahir_qazi": {
+      "food": 3,
+      "gold": 2
+    },
+    "royal_ayyubid_el_muezzem_isa": {
+      "food": 3,
+      "gold": 3
+    },
+    "royal_ayyubid_el_esref_musa": {
       "food": 3,
       "gold": 2
     },
@@ -5892,6 +8583,39 @@
       "gold": 3
     },
     "royal_byzantium_xi_konstantin": {
+      "food": 3,
+      "gold": 2
+    },
+    "royal_byzantium_ii_feodosi": {
+      "food": 3,
+      "gold": 2
+    },
+    "royal_byzantium_iv_roman_diogen": {
+      "food": 3,
+      "gold": 3
+    },
+    "royal_byzantium_viii_mixail_paleoloq": {
+      "food": 3,
+      "gold": 2
+    },
+    "royal_byzantium_ii_nikifor_foka": {
+      "food": 3,
+      "gold": 3
+    },
+    "royal_byzantium_i_ioann_tzimiskes": {
+      "food": 3,
+      "gold": 3
+    },
+    "royal_byzantium_ii_ioann_komnen": {
+      "food": 2,
+      "wood": 2,
+      "gold": 2
+    },
+    "royal_byzantium_i_manuel_komnen": {
+      "food": 3,
+      "gold": 3
+    },
+    "royal_byzantium_irina": {
       "food": 3,
       "gold": 2
     },
@@ -5920,6 +8644,26 @@
       "wood": 2,
       "gold": 2
     },
+    "royal_sassanid_v_behram_gur": {
+      "food": 3,
+      "gold": 3
+    },
+    "royal_sassanid_i_kavad": {
+      "food": 3,
+      "gold": 2
+    },
+    "royal_sassanid_i_yezdegird": {
+      "food": 3,
+      "gold": 2
+    },
+    "royal_sassanid_iii_yezdegird": {
+      "food": 3,
+      "gold": 3
+    },
+    "royal_sassanid_borandoxt": {
+      "food": 3,
+      "gold": 2
+    },
     "royal_babylon_ii_navuxodonosor": {
       "food": 3,
       "gold": 3
@@ -5934,6 +8678,22 @@
       "gold": 2
     },
     "royal_babylon_belsassar": {
+      "food": 3,
+      "gold": 2
+    },
+    "royal_babylon_nabonid": {
+      "food": 3,
+      "gold": 2
+    },
+    "royal_babylon_i_navuxodonosor": {
+      "food": 3,
+      "gold": 3
+    },
+    "royal_babylon_sumuabum": {
+      "food": 3,
+      "gold": 2
+    },
+    "royal_babylon_samsu_iluna": {
       "food": 3,
       "gold": 2
     },
@@ -5964,6 +8724,27 @@
       "wood": 2,
       "gold": 2
     },
+    "royal_assyria_i_samsi_adad": {
+      "food": 3,
+      "gold": 2
+    },
+    "royal_assyria_ii_assurnasirpal": {
+      "food": 3,
+      "gold": 3
+    },
+    "royal_assyria_asarhaddon": {
+      "food": 3,
+      "gold": 2
+    },
+    "royal_assyria_i_tukulti_ninurta": {
+      "food": 2,
+      "wood": 2,
+      "gold": 2
+    },
+    "royal_assyria_ii_assur_ubalit": {
+      "food": 3,
+      "gold": 2
+    },
     "royal_hittite_i_suppiluliuma": {
       "food": 3,
       "gold": 2
@@ -5989,6 +8770,23 @@
       "food": 3,
       "gold": 3
     },
+    "royal_hittite_i_labarna": {
+      "food": 3,
+      "gold": 2
+    },
+    "royal_hittite_telipinu": {
+      "food": 3,
+      "gold": 2
+    },
+    "royal_hittite_ii_mursili": {
+      "food": 3,
+      "gold": 2
+    },
+    "royal_hittite_ii_suppiluliuma": {
+      "food": 2,
+      "wood": 2,
+      "gold": 2
+    },
     "royal_austria_mariya_tereza": {
       "food": 3,
       "gold": 3
@@ -6010,6 +8808,27 @@
       "gold": 2
     },
     "royal_austria_i_frans_iosif": {
+      "food": 3,
+      "gold": 3
+    },
+    "royal_austria_i_rudolf": {
+      "food": 3,
+      "gold": 3
+    },
+    "royal_austria_vi_karl": {
+      "food": 3,
+      "gold": 2
+    },
+    "royal_austria_ii_ferdinand": {
+      "food": 2,
+      "wood": 2,
+      "gold": 2
+    },
+    "royal_austria_ii_rudolf": {
+      "food": 3,
+      "gold": 2
+    },
+    "royal_austria_ii_leopold": {
       "food": 3,
       "gold": 3
     },
@@ -6037,6 +8856,23 @@
       "food": 3,
       "gold": 2
     },
+    "royal_sweden_kristina": {
+      "food": 3,
+      "gold": 2
+    },
+    "royal_sweden_xiv_erik": {
+      "food": 3,
+      "gold": 2
+    },
+    "royal_sweden_xi_karl": {
+      "food": 3,
+      "gold": 2
+    },
+    "royal_sweden_i_oskar": {
+      "food": 2,
+      "wood": 2,
+      "gold": 2
+    },
     "royal_portugal_i_manuel": {
       "food": 3,
       "gold": 3
@@ -6055,6 +8891,27 @@
       "gold": 2
     },
     "royal_portugal_i_pedro": {
+      "food": 3,
+      "gold": 2
+    },
+    "royal_portugal_i_juan": {
+      "food": 3,
+      "gold": 2
+    },
+    "royal_portugal_i_dinis": {
+      "food": 2,
+      "wood": 2,
+      "gold": 2
+    },
+    "royal_portugal_iii_juan": {
+      "food": 3,
+      "gold": 2
+    },
+    "royal_portugal_iv_juan": {
+      "food": 3,
+      "gold": 3
+    },
+    "royal_portugal_i_mariya": {
       "food": 3,
       "gold": 2
     },
@@ -6080,7 +8937,7 @@
       "wood": 2,
       "gold": 2
     },
-    "royal_netherlands_i_vilhelm_oranjli": {
+    "royal_netherlands_ii_vilhelm_oranjli": {
       "food": 3,
       "gold": 2
     },
@@ -6105,6 +8962,23 @@
       "food": 3,
       "gold": 2
     },
+    "royal_georgia_iii_bagrat": {
+      "food": 3,
+      "gold": 2
+    },
+    "royal_georgia_iv_georgi_lasa": {
+      "food": 3,
+      "gold": 3
+    },
+    "royal_georgia_rusudan": {
+      "food": 3,
+      "gold": 2
+    },
+    "royal_georgia_i_teymuraz": {
+      "food": 2,
+      "wood": 2,
+      "gold": 2
+    },
     "royal_zulu_saka_zulu": {
       "food": 3,
       "gold": 2
@@ -6118,6 +8992,10 @@
       "gold": 2
     },
     "royal_zulu_mpande": {
+      "food": 3,
+      "gold": 2
+    },
+    "royal_zulu_senzangakona": {
       "food": 3,
       "gold": 2
     },
@@ -6142,6 +9020,14 @@
       "food": 3,
       "gold": 2
     },
+    "royal_mali_mansa_uli": {
+      "food": 3,
+      "gold": 3
+    },
+    "royal_mali_mansa_maqan": {
+      "food": 3,
+      "gold": 2
+    },
     "royal_inca_pacakuti": {
       "food": 3,
       "gold": 2
@@ -6161,6 +9047,27 @@
       "gold": 2
     },
     "royal_inca_atahualpa": {
+      "food": 3,
+      "gold": 2
+    },
+    "royal_inca_manko_kapak": {
+      "food": 3,
+      "gold": 2
+    },
+    "royal_inca_huaskar": {
+      "food": 3,
+      "gold": 2
+    },
+    "royal_inca_manko_inka_yupanki": {
+      "food": 3,
+      "gold": 2
+    },
+    "royal_inca_tupak_amaru": {
+      "food": 2,
+      "wood": 2,
+      "gold": 2
+    },
+    "royal_inca_inka_roka": {
       "food": 3,
       "gold": 2
     },
@@ -6188,6 +9095,27 @@
       "food": 3,
       "gold": 2
     },
+    "royal_aztec_aksayakatl": {
+      "food": 3,
+      "gold": 2
+    },
+    "royal_aztec_tisok": {
+      "food": 3,
+      "gold": 2
+    },
+    "royal_aztec_kuitlauak": {
+      "food": 3,
+      "gold": 2
+    },
+    "royal_aztec_uitsiliuitl": {
+      "food": 2,
+      "wood": 2,
+      "gold": 2
+    },
+    "royal_aztec_cimalpopoka": {
+      "food": 3,
+      "gold": 2
+    },
     "royal_sparta_i_leonid": {
       "food": 3,
       "gold": 2
@@ -6201,6 +9129,22 @@
       "gold": 2
     },
     "royal_sparta_pausanias": {
+      "food": 3,
+      "gold": 2
+    },
+    "royal_sparta_ii_arxidam": {
+      "food": 3,
+      "gold": 2
+    },
+    "royal_sparta_iii_kleomen": {
+      "food": 3,
+      "gold": 2
+    },
+    "royal_sparta_iv_agis": {
+      "food": 3,
+      "gold": 2
+    },
+    "royal_sparta_nabis": {
       "food": 3,
       "gold": 2
     },
@@ -6228,6 +9172,31 @@
       "food": 3,
       "gold": 2
     },
+    "royal_vikings_ragnar_lodbrok": {
+      "food": 3,
+      "gold": 2
+    },
+    "royal_vikings_harald_mavidis": {
+      "food": 3,
+      "gold": 2
+    },
+    "royal_vikings_sven_cengelsaqqal": {
+      "food": 3,
+      "gold": 2
+    },
+    "royal_vikings_olaf_tryqvason": {
+      "food": 3,
+      "gold": 2
+    },
+    "royal_vikings_harald_gozelsacli": {
+      "food": 3,
+      "gold": 2
+    },
+    "royal_vikings_qorm_qoca": {
+      "food": 2,
+      "wood": 2,
+      "gold": 2
+    },
     "royal_saka_tomris": {
       "food": 3,
       "gold": 3
@@ -6238,6 +9207,18 @@
       "gold": 2
     },
     "royal_saka_madi": {
+      "food": 3,
+      "gold": 3
+    },
+    "royal_saka_zarina": {
+      "food": 3,
+      "gold": 3
+    },
+    "royal_saka_atey": {
+      "food": 3,
+      "gold": 2
+    },
+    "royal_saka_partatua": {
       "food": 3,
       "gold": 3
     },
@@ -6270,6 +9251,42 @@
     "royal_jerusalem_luzinyanli_qay": {
       "food": 3,
       "gold": 2
+    },
+    "royal_jerusalem_qodfrua_bulyonlu": {
+      "food": 3,
+      "gold": 3
+    },
+    "royal_jerusalem_melisenda": {
+      "food": 3,
+      "gold": 2
+    },
+    "royal_jerusalem_sibilla": {
+      "food": 3,
+      "gold": 2
+    },
+    "royal_jerusalem_brienli_ioann": {
+      "food": 3,
+      "gold": 3
+    },
+    "royal_ghaznavid_mesud_i": {
+      "food": 3,
+      "gold": 3
+    },
+    "royal_netherlands_i_vilhelm_oranjli": {
+      "food": 3,
+      "gold": 2
+    },
+    "royal_lithuania_jogaila": {
+      "food": 3,
+      "gold": 3
+    },
+    "royal_uyghur_baga_tarkan": {
+      "food": 3,
+      "gold": 3
+    },
+    "royal_gokturk_qara_curin": {
+      "food": 3,
+      "gold": 3
     }
   },
   "cavalry": [
@@ -6347,41 +9364,66 @@
     "royal_europeanhuns_ernek",
     "royal_europeanhuns_uldin",
     "royal_europeanhuns_ellak",
+    "royal_europeanhuns_bleda",
+    "royal_europeanhuns_balamir",
+    "royal_europeanhuns_karaton",
     "royal_greathuns_mete_xan",
     "royal_greathuns_ho_han_ye",
     "royal_greathuns_panu",
     "royal_greathuns_kiyuk_laosan",
     "royal_greathuns_ixsil",
+    "royal_greathuns_juncen",
+    "royal_greathuns_cici",
     "royal_ottoman_fatih_sultan_mehmed",
     "royal_ottoman_qanuni_sultan_suleyman",
     "royal_ottoman_osman_qazi",
     "royal_ottoman_yildirim_beyazid",
     "royal_ottoman_iv_murad",
     "royal_ottoman_ii_ebdulhemid",
+    "royal_ottoman_ii_beyazid",
+    "royal_ottoman_iii_murad",
+    "royal_ottoman_iv_mehmed",
+    "royal_ottoman_ebduleziz",
     "royal_safavid_sah_ismayil",
     "royal_safavid_ii_sah_abbas",
     "royal_safavid_sam_mirze",
+    "royal_safavid_iii_abbas",
     "royal_gokturk_bilge_xaqan",
     "royal_gokturk_mugan_xaqan",
     "royal_gokturk_qutluq_ilteris",
     "royal_gokturk_tardu",
+    "royal_gokturk_istemi_xaqan",
+    "royal_gokturk_qapagan_xaqan",
+    "royal_gokturk_taspar_xaqan",
+    "royal_gokturk_illig_xaqan",
     "royal_seljuk_alp_arslan",
     "royal_seljuk_meliksah",
     "royal_seljuk_togrul_bey",
     "royal_seljuk_i_qilinc_arslan",
     "royal_seljuk_i_mehemmed_teper",
+    "royal_seljuk_sultan_sencer",
+    "royal_seljuk_cagri_bey",
+    "royal_seljuk_selcuq_bey",
     "royal_timurid_emir_teymur",
     "royal_timurid_ulug_bey",
     "royal_timurid_sahrux",
     "royal_timurid_xelil_sultan",
     "royal_timurid_ebu_seid",
     "royal_timurid_miransah",
+    "royal_timurid_pir_mehemmed",
     "royal_goldenhorde_batu_xan",
     "royal_goldenhorde_toxtamis",
     "royal_goldenhorde_berke",
     "royal_goldenhorde_canibey",
+    "royal_goldenhorde_ehmed_xan",
+    "royal_goldenhorde_mongke_teymur",
+    "royal_goldenhorde_tudamengu",
+    "royal_goldenhorde_uruz_xan",
     "royal_bulgar_krum",
     "royal_bulgar_asparux",
+    "royal_bulgar_kubrat",
+    "royal_bulgar_ii_ivan_asen",
+    "royal_bulgar_kaloyan",
     "royal_avar_bayan_i",
     "royal_avar_xaqan_avraam",
     "royal_persia_i_dara",
@@ -6389,97 +9431,165 @@
     "royal_persia_iii_dara",
     "royal_macedon_boyuk_isgender",
     "royal_macedon_perdikka",
+    "royal_macedon_iii_aminta",
     "royal_rome_i_konstantin",
+    "royal_rome_kaliqula",
+    "royal_rome_avrelian",
     "royal_mughal_babur",
     "royal_mughal_ekber",
     "royal_mughal_cehangir",
     "royal_mughal_behadur_sah",
+    "royal_mughal_ferruxsiyer",
     "royal_maratha_i_baji_rao",
     "royal_maratha_sambhaji",
     "royal_maratha_madhavrao_i",
+    "royal_maratha_nanasaheb",
+    "royal_maratha_tarabai",
     "royal_france_napoleon",
     "royal_france_sarlman",
     "royal_france_iv_filipp",
     "royal_france_i_fransisk",
+    "royal_france_filipp_avqust",
+    "royal_france_ix_ludovik",
+    "royal_france_vii_karl",
     "royal_prussia_fridrix_vilhelm_i",
     "royal_prussia_i_vilhelm",
+    "royal_prussia_iv_fridrix_vilhelm",
     "royal_russia_ii_yekaterina",
     "royal_russia_aleksey_mixaylovic",
+    "royal_russia_aleksandr_nevski",
+    "royal_russia_i_nikolay",
     "royal_china_tayzong_tan",
+    "royal_china_tsyanlun",
+    "royal_china_nurhaci",
+    "royal_china_tan_syuanzonq",
     "royal_japan_minamoto_yoritomo",
+    "royal_japan_takeda_sinqen",
     "royal_mongols_cingiz_xan",
     "royal_mongols_ogedey",
     "royal_mongols_xubilay",
     "royal_mongols_guyuk",
     "royal_mongols_mongke",
+    "royal_mongols_hulaku_xan",
+    "royal_mongols_qazan_xan",
+    "royal_mongols_tolu",
     "royal_spain_izabella_i",
     "royal_spain_ferdinand_araqonlu",
+    "royal_spain_x_alfonso_mudrik",
+    "royal_spain_xii_alfonso",
+    "royal_england_i_vilyam_fateh",
+    "royal_england_i_ricard_sirurek",
+    "royal_england_ii_henri",
+    "royal_england_oliver_kromvel",
     "royal_akkoyunlu_uzun_hesen",
     "royal_akkoyunlu_qara_yuluq_osman",
     "royal_akkoyunlu_murad_bey",
+    "royal_akkoyunlu_rustem_bey",
     "royal_karakoyunlu_cahan_sah",
     "royal_karakoyunlu_qara_yusif",
     "royal_karakoyunlu_pirbudaq",
+    "royal_karakoyunlu_qara_mehemmed",
     "royal_afshar_sahrux_sah",
     "royal_ghaznavid_qezneli_mahmud",
     "royal_ghaznavid_i_mesud",
-    "royal_ghaznavid_mesud_i",
+    "royal_ghaznavid_alptekin",
+    "royal_ghaznavid_xosrov_malik",
     "royal_khazar_yosef_xaqan",
     "royal_khazar_busir_xaqan",
+    "royal_khazar_benyamin",
     "royal_uyghur_qutluq_bilge_kul_xaqan",
     "royal_uyghur_bogu_xaqan",
     "royal_uyghur_alp_qutluq",
+    "royal_uyghur_baoyi_xaqan",
     "royal_karakhanid_tamgac_bugra_xan",
     "royal_karakhanid_yusif_qedir_xan",
     "royal_karakhanid_mahmud_bugra",
+    "royal_karakhanid_bilge_kul_qedir_xan",
     "royal_khwarazm_celaleddin_menguberdi",
     "royal_khwarazm_atsiz",
     "royal_khwarazm_elaeddin_tekis",
     "royal_khwarazm_qutbeddin_mehemmed",
+    "royal_khwarazm_elaeddin_mehemmed",
+    "royal_khwarazm_anustekin",
     "royal_mamluk_sultan_baybars",
     "royal_mamluk_qutuz",
+    "royal_mamluk_secereddurr",
+    "royal_mamluk_qansu_qavri",
     "royal_hephthalite_mihirakula",
     "royal_hephthalite_toramana",
     "royal_hephthalite_axsunvar",
     "royal_hephthalite_lakhana",
     "royal_eldiguzid_qizil_arslan",
     "royal_eldiguzid_mehemmed_cahan_pehlevan",
+    "royal_eldiguzid_qutluq_inanc",
     "royal_egypt_ii_ramses",
+    "royal_egypt_i_ahmose",
+    "royal_egypt_i_tutmos",
     "royal_poland_iii_yan_sobieski",
     "royal_poland_i_boleslav",
     "royal_poland_ii_vladislav_yagello",
+    "royal_poland_iii_ziqmund_vaza",
+    "royal_poland_iv_vladislav_vaza",
     "royal_lithuania_vitovt",
     "royal_lithuania_mindaugas",
+    "royal_lithuania_vytenis",
     "royal_hungary_matyas_korvin",
     "royal_hungary_i_istvan",
+    "royal_hungary_arpad",
+    "royal_hungary_i_laslo",
+    "royal_hungary_bela_iii",
+    "royal_hungary_karl_robert",
     "royal_ayyubid_selaheddin",
     "royal_ayyubid_el_adil",
     "royal_ayyubid_el_kamil",
+    "royal_ayyubid_es_salih_eyyub",
+    "royal_ayyubid_el_muezzem_isa",
     "royal_byzantium_i_yustinian",
     "royal_byzantium_i_herakli",
     "royal_byzantium_i_aleksey_komnen",
+    "royal_byzantium_iv_roman_diogen",
+    "royal_byzantium_ii_nikifor_foka",
+    "royal_byzantium_i_ioann_tzimiskes",
+    "royal_byzantium_i_manuel_komnen",
     "royal_sassanid_i_xosrov_enusirevan",
     "royal_sassanid_i_sapur",
     "royal_sassanid_ii_sapur",
+    "royal_sassanid_v_behram_gur",
+    "royal_sassanid_iii_yezdegird",
     "royal_babylon_ii_navuxodonosor",
+    "royal_babylon_i_navuxodonosor",
     "royal_assyria_ii_sarqon",
     "royal_assyria_salmaneser_iii",
+    "royal_assyria_ii_assurnasirpal",
     "royal_hittite_iii_hattusili",
     "royal_austria_mariya_tereza",
     "royal_austria_i_frans_iosif",
+    "royal_austria_i_rudolf",
+    "royal_austria_ii_leopold",
     "royal_sweden_x_karl_qustav",
     "royal_sweden_iii_qustav",
     "royal_portugal_i_manuel",
     "royal_portugal_i_afonso",
+    "royal_portugal_iv_juan",
     "royal_georgia_kralica_tamara",
     "royal_georgia_iv_david_quruculu",
+    "royal_georgia_iv_georgi_lasa",
     "royal_mali_mansa_musa",
     "royal_mali_sundiata_keyta",
+    "royal_mali_mansa_uli",
     "royal_vikings_rollo",
     "royal_saka_tomris",
     "royal_saka_madi",
+    "royal_saka_zarina",
+    "royal_saka_partatua",
     "royal_jerusalem_iv_balduin_maskali_kral",
-    "royal_jerusalem_fulk"
+    "royal_jerusalem_fulk",
+    "royal_jerusalem_qodfrua_bulyonlu",
+    "royal_jerusalem_brienli_ioann",
+    "royal_ghaznavid_mesud_i",
+    "royal_lithuania_jogaila",
+    "royal_uyghur_baga_tarkan",
+    "royal_gokturk_qara_curin"
   ],
   "meleeCavalry": [
     "rider",
@@ -6545,122 +9655,204 @@
     "royal_europeanhuns_rua",
     "royal_europeanhuns_uldin",
     "royal_europeanhuns_ellak",
+    "royal_europeanhuns_bleda",
+    "royal_europeanhuns_karaton",
     "royal_greathuns_ho_han_ye",
     "royal_greathuns_panu",
     "royal_greathuns_kiyuk_laosan",
     "royal_greathuns_ixsil",
+    "royal_greathuns_cici",
     "royal_ottoman_fatih_sultan_mehmed",
     "royal_ottoman_qanuni_sultan_suleyman",
     "royal_ottoman_osman_qazi",
     "royal_ottoman_yildirim_beyazid",
     "royal_ottoman_iv_murad",
     "royal_ottoman_ii_ebdulhemid",
+    "royal_ottoman_ii_beyazid",
+    "royal_ottoman_iii_murad",
+    "royal_ottoman_iv_mehmed",
+    "royal_ottoman_ebduleziz",
     "royal_safavid_sah_ismayil",
     "royal_safavid_ii_sah_abbas",
     "royal_safavid_sam_mirze",
+    "royal_safavid_iii_abbas",
     "royal_gokturk_bilge_xaqan",
     "royal_gokturk_qutluq_ilteris",
     "royal_gokturk_tardu",
+    "royal_gokturk_istemi_xaqan",
+    "royal_gokturk_taspar_xaqan",
+    "royal_gokturk_illig_xaqan",
     "royal_seljuk_meliksah",
     "royal_seljuk_togrul_bey",
     "royal_seljuk_i_qilinc_arslan",
     "royal_seljuk_i_mehemmed_teper",
+    "royal_seljuk_sultan_sencer",
+    "royal_seljuk_selcuq_bey",
     "royal_timurid_emir_teymur",
     "royal_timurid_sahrux",
     "royal_timurid_xelil_sultan",
     "royal_timurid_ebu_seid",
     "royal_timurid_miransah",
+    "royal_timurid_pir_mehemmed",
     "royal_goldenhorde_batu_xan",
     "royal_goldenhorde_toxtamis",
     "royal_goldenhorde_canibey",
+    "royal_goldenhorde_mongke_teymur",
+    "royal_goldenhorde_tudamengu",
+    "royal_goldenhorde_uruz_xan",
     "royal_bulgar_krum",
+    "royal_bulgar_kubrat",
+    "royal_bulgar_ii_ivan_asen",
     "royal_avar_bayan_i",
     "royal_persia_i_dara",
     "royal_persia_iii_dara",
     "royal_macedon_boyuk_isgender",
     "royal_macedon_perdikka",
+    "royal_macedon_iii_aminta",
     "royal_rome_i_konstantin",
+    "royal_rome_kaliqula",
+    "royal_rome_avrelian",
     "royal_mughal_ekber",
     "royal_mughal_cehangir",
     "royal_mughal_behadur_sah",
+    "royal_mughal_ferruxsiyer",
     "royal_maratha_i_baji_rao",
     "royal_maratha_sambhaji",
     "royal_maratha_madhavrao_i",
+    "royal_maratha_nanasaheb",
+    "royal_maratha_tarabai",
     "royal_france_napoleon",
     "royal_france_sarlman",
     "royal_france_iv_filipp",
     "royal_france_i_fransisk",
+    "royal_france_filipp_avqust",
+    "royal_france_ix_ludovik",
+    "royal_france_vii_karl",
     "royal_prussia_fridrix_vilhelm_i",
     "royal_prussia_i_vilhelm",
+    "royal_prussia_iv_fridrix_vilhelm",
     "royal_russia_ii_yekaterina",
     "royal_russia_aleksey_mixaylovic",
+    "royal_russia_aleksandr_nevski",
+    "royal_russia_i_nikolay",
     "royal_china_tayzong_tan",
+    "royal_china_tsyanlun",
+    "royal_china_tan_syuanzonq",
     "royal_japan_minamoto_yoritomo",
+    "royal_japan_takeda_sinqen",
     "royal_mongols_cingiz_xan",
     "royal_mongols_ogedey",
     "royal_mongols_xubilay",
+    "royal_mongols_hulaku_xan",
+    "royal_mongols_tolu",
     "royal_spain_izabella_i",
     "royal_spain_ferdinand_araqonlu",
+    "royal_spain_x_alfonso_mudrik",
+    "royal_spain_xii_alfonso",
+    "royal_england_i_vilyam_fateh",
+    "royal_england_i_ricard_sirurek",
+    "royal_england_ii_henri",
+    "royal_england_oliver_kromvel",
     "royal_akkoyunlu_uzun_hesen",
     "royal_akkoyunlu_qara_yuluq_osman",
     "royal_akkoyunlu_murad_bey",
+    "royal_akkoyunlu_rustem_bey",
     "royal_karakoyunlu_cahan_sah",
     "royal_karakoyunlu_qara_yusif",
     "royal_karakoyunlu_pirbudaq",
+    "royal_karakoyunlu_qara_mehemmed",
     "royal_afshar_sahrux_sah",
     "royal_ghaznavid_qezneli_mahmud",
     "royal_ghaznavid_i_mesud",
-    "royal_ghaznavid_mesud_i",
+    "royal_ghaznavid_alptekin",
+    "royal_ghaznavid_xosrov_malik",
     "royal_khazar_yosef_xaqan",
+    "royal_khazar_benyamin",
     "royal_uyghur_qutluq_bilge_kul_xaqan",
     "royal_uyghur_bogu_xaqan",
     "royal_uyghur_alp_qutluq",
+    "royal_uyghur_baoyi_xaqan",
     "royal_karakhanid_tamgac_bugra_xan",
     "royal_karakhanid_mahmud_bugra",
+    "royal_karakhanid_bilge_kul_qedir_xan",
     "royal_khwarazm_celaleddin_menguberdi",
     "royal_khwarazm_elaeddin_tekis",
     "royal_khwarazm_qutbeddin_mehemmed",
+    "royal_khwarazm_elaeddin_mehemmed",
+    "royal_khwarazm_anustekin",
     "royal_mamluk_sultan_baybars",
     "royal_mamluk_qutuz",
+    "royal_mamluk_secereddurr",
+    "royal_mamluk_qansu_qavri",
     "royal_hephthalite_mihirakula",
     "royal_hephthalite_axsunvar",
     "royal_hephthalite_lakhana",
     "royal_eldiguzid_qizil_arslan",
+    "royal_eldiguzid_qutluq_inanc",
     "royal_egypt_ii_ramses",
+    "royal_egypt_i_ahmose",
+    "royal_egypt_i_tutmos",
     "royal_poland_iii_yan_sobieski",
     "royal_poland_i_boleslav",
     "royal_poland_ii_vladislav_yagello",
+    "royal_poland_iii_ziqmund_vaza",
+    "royal_poland_iv_vladislav_vaza",
     "royal_lithuania_mindaugas",
+    "royal_lithuania_vytenis",
     "royal_hungary_matyas_korvin",
     "royal_hungary_i_istvan",
+    "royal_hungary_i_laslo",
+    "royal_hungary_bela_iii",
+    "royal_hungary_karl_robert",
     "royal_ayyubid_selaheddin",
     "royal_ayyubid_el_adil",
     "royal_ayyubid_el_kamil",
+    "royal_ayyubid_es_salih_eyyub",
+    "royal_ayyubid_el_muezzem_isa",
     "royal_byzantium_i_yustinian",
     "royal_byzantium_i_herakli",
     "royal_byzantium_i_aleksey_komnen",
+    "royal_byzantium_iv_roman_diogen",
+    "royal_byzantium_ii_nikifor_foka",
+    "royal_byzantium_i_ioann_tzimiskes",
+    "royal_byzantium_i_manuel_komnen",
     "royal_sassanid_i_xosrov_enusirevan",
     "royal_sassanid_i_sapur",
     "royal_sassanid_ii_sapur",
+    "royal_sassanid_iii_yezdegird",
     "royal_babylon_ii_navuxodonosor",
+    "royal_babylon_i_navuxodonosor",
     "royal_assyria_ii_sarqon",
     "royal_assyria_salmaneser_iii",
+    "royal_assyria_ii_assurnasirpal",
     "royal_hittite_iii_hattusili",
     "royal_austria_mariya_tereza",
     "royal_austria_i_frans_iosif",
+    "royal_austria_i_rudolf",
+    "royal_austria_ii_leopold",
     "royal_sweden_x_karl_qustav",
     "royal_sweden_iii_qustav",
     "royal_portugal_i_manuel",
     "royal_portugal_i_afonso",
+    "royal_portugal_iv_juan",
     "royal_georgia_kralica_tamara",
     "royal_georgia_iv_david_quruculu",
+    "royal_georgia_iv_georgi_lasa",
     "royal_mali_mansa_musa",
     "royal_mali_sundiata_keyta",
+    "royal_mali_mansa_uli",
     "royal_vikings_rollo",
     "royal_saka_tomris",
     "royal_saka_madi",
+    "royal_saka_partatua",
     "royal_jerusalem_iv_balduin_maskali_kral",
-    "royal_jerusalem_fulk"
+    "royal_jerusalem_fulk",
+    "royal_jerusalem_qodfrua_bulyonlu",
+    "royal_jerusalem_brienli_ioann",
+    "royal_ghaznavid_mesud_i",
+    "royal_lithuania_jogaila",
+    "royal_uyghur_baga_tarkan",
+    "royal_gokturk_qara_curin"
   ],
   "lancers": [
     "lancer",
@@ -6877,6 +10069,9 @@
     "royal_europeanhuns_oktar": 2,
     "royal_europeanhuns_ellak": 2,
     "royal_europeanhuns_dengizik": 2,
+    "royal_europeanhuns_bleda": 2,
+    "royal_europeanhuns_balamir": 2,
+    "royal_europeanhuns_karaton": 2,
     "royal_greathuns_mete_xan": 2,
     "royal_greathuns_ho_han_ye": 2,
     "royal_greathuns_panu": 2,
@@ -6885,6 +10080,8 @@
     "royal_greathuns_guclu": 2,
     "royal_greathuns_ixsil": 2,
     "royal_greathuns_uculyu": 2,
+    "royal_greathuns_juncen": 2,
+    "royal_greathuns_cici": 2,
     "royal_ottoman_fatih_sultan_mehmed": 2,
     "royal_ottoman_yavuz_sultan_selim": 2,
     "royal_ottoman_qanuni_sultan_suleyman": 2,
@@ -6899,6 +10096,20 @@
     "royal_ottoman_iii_osman": 2,
     "royal_ottoman_iii_mustafa": 2,
     "royal_ottoman_i_ebdulhemid": 2,
+    "royal_ottoman_ii_beyazid": 2,
+    "royal_ottoman_i_mehmed_celebi": 2,
+    "royal_ottoman_ii_mahmud": 2,
+    "royal_ottoman_iii_selim": 2,
+    "royal_ottoman_ii_selim": 2,
+    "royal_ottoman_iii_murad": 2,
+    "royal_ottoman_iii_mehmed": 2,
+    "royal_ottoman_genc_osman": 2,
+    "royal_ottoman_i_ibrahim": 2,
+    "royal_ottoman_iv_mehmed": 2,
+    "royal_ottoman_ii_mustafa": 2,
+    "royal_ottoman_iii_ehmed": 2,
+    "royal_ottoman_ebdulmecid": 2,
+    "royal_ottoman_ebduleziz": 2,
     "royal_safavid_sah_ismayil": 2,
     "royal_safavid_sah_abbas": 2,
     "royal_safavid_sah_tehmasib": 2,
@@ -6908,13 +10119,19 @@
     "royal_safavid_sultan_huseyn": 2,
     "royal_safavid_ii_tehmasib": 2,
     "royal_safavid_sam_mirze": 2,
+    "royal_safavid_mehemmed_xudabende": 2,
+    "royal_safavid_sah_sefi": 2,
+    "royal_safavid_iii_abbas": 2,
     "royal_gokturk_bilge_xaqan": 2,
     "royal_gokturk_bumin_xaqan": 2,
     "royal_gokturk_mugan_xaqan": 2,
     "royal_gokturk_qutluq_ilteris": 2,
     "royal_gokturk_isbara_xaqan": 2,
     "royal_gokturk_tardu": 2,
-    "royal_gokturk_qara_curin": 2,
+    "royal_gokturk_istemi_xaqan": 2,
+    "royal_gokturk_qapagan_xaqan": 2,
+    "royal_gokturk_taspar_xaqan": 2,
+    "royal_gokturk_illig_xaqan": 2,
     "royal_seljuk_alp_arslan": 2,
     "royal_seljuk_meliksah": 2,
     "royal_seljuk_togrul_bey": 2,
@@ -6923,6 +10140,11 @@
     "royal_seljuk_i_rukneddin": 2,
     "royal_seljuk_ii_qilinc_arslan": 2,
     "royal_seljuk_i_mehemmed_teper": 2,
+    "royal_seljuk_sultan_sencer": 2,
+    "royal_seljuk_cagri_bey": 2,
+    "royal_seljuk_selcuq_bey": 2,
+    "royal_seljuk_berkyaruq": 2,
+    "royal_seljuk_i_qiyaseddin_keyxosrov": 2,
     "royal_timurid_emir_teymur": 2,
     "royal_timurid_ulug_bey": 2,
     "royal_timurid_sahrux": 2,
@@ -6930,6 +10152,9 @@
     "royal_timurid_ebu_seid": 2,
     "royal_timurid_huseyn_bayqara": 2,
     "royal_timurid_miransah": 2,
+    "royal_timurid_pir_mehemmed": 2,
+    "royal_timurid_ebdulletif_mirze": 2,
+    "royal_timurid_bediuzzaman_mirze": 2,
     "royal_goldenhorde_batu_xan": 2,
     "royal_goldenhorde_toxtamis": 2,
     "royal_goldenhorde_ozbek_xan": 2,
@@ -6938,6 +10163,11 @@
     "royal_goldenhorde_berdibey": 2,
     "royal_goldenhorde_mamay": 2,
     "royal_goldenhorde_edige": 2,
+    "royal_goldenhorde_ehmed_xan": 2,
+    "royal_goldenhorde_mongke_teymur": 2,
+    "royal_goldenhorde_tudamengu": 2,
+    "royal_goldenhorde_toxta_xan": 2,
+    "royal_goldenhorde_uruz_xan": 2,
     "royal_bulgar_krum": 2,
     "royal_bulgar_asparux": 2,
     "royal_bulgar_i_simeon": 2,
@@ -6945,6 +10175,12 @@
     "royal_bulgar_omurtag": 2,
     "royal_bulgar_i_boris": 2,
     "royal_bulgar_malamir": 2,
+    "royal_bulgar_kubrat": 2,
+    "royal_bulgar_ii_ivan_asen": 2,
+    "royal_bulgar_kaloyan": 2,
+    "royal_bulgar_samuil": 2,
+    "royal_bulgar_presian": 2,
+    "royal_bulgar_i_petar": 2,
     "royal_avar_bayan_i": 2,
     "royal_avar_xaqan_avraam": 2,
     "royal_avar_bayan_ii": 2,
@@ -6956,6 +10192,9 @@
     "royal_persia_artakserks_i": 2,
     "royal_persia_artakserks_ii": 2,
     "royal_persia_iii_dara": 2,
+    "royal_persia_ii_kambiz": 2,
+    "royal_persia_ii_dara": 2,
+    "royal_persia_iii_artakserks": 2,
     "royal_macedon_boyuk_isgender": 2,
     "royal_macedon_ii_filipp": 2,
     "royal_macedon_ii_antiqon_qonat": 2,
@@ -6963,6 +10202,10 @@
     "royal_macedon_kassandr": 2,
     "royal_macedon_v_filipp": 2,
     "royal_macedon_persey": 2,
+    "royal_macedon_i_antiqon_birgoz": 2,
+    "royal_macedon_i_demetri_poliorket": 2,
+    "royal_macedon_i_arxelay": 2,
+    "royal_macedon_iii_aminta": 2,
     "royal_rome_sezar": 2,
     "royal_rome_avqust": 2,
     "royal_rome_i_konstantin": 2,
@@ -6973,6 +10216,15 @@
     "royal_rome_vespasian": 2,
     "royal_rome_mark_avreli": 2,
     "royal_rome_diokletian": 2,
+    "royal_rome_neron": 2,
+    "royal_rome_septimi_sever": 2,
+    "royal_rome_i_feodosi": 2,
+    "royal_rome_kaliqula": 2,
+    "royal_rome_titus": 2,
+    "royal_rome_kommod": 2,
+    "royal_rome_karakalla": 2,
+    "royal_rome_avrelian": 2,
+    "royal_rome_antonin_pius": 2,
     "royal_mughal_babur": 2,
     "royal_mughal_ekber": 2,
     "royal_mughal_ovrengzib": 2,
@@ -6980,6 +10232,9 @@
     "royal_mughal_humayun": 2,
     "royal_mughal_sah_cahan": 2,
     "royal_mughal_behadur_sah": 2,
+    "royal_mughal_ii_sah_alem": 2,
+    "royal_mughal_mehemmed_sah": 2,
+    "royal_mughal_ferruxsiyer": 2,
     "royal_maratha_sivaji": 2,
     "royal_maratha_i_baji_rao": 2,
     "royal_maratha_sambhaji": 2,
@@ -6987,6 +10242,9 @@
     "royal_maratha_rajaram": 2,
     "royal_maratha_i_sahu": 2,
     "royal_maratha_balaji_visvanath": 2,
+    "royal_maratha_nanasaheb": 2,
+    "royal_maratha_ii_baji_rao": 2,
+    "royal_maratha_tarabai": 2,
     "royal_france_napoleon": 2,
     "royal_france_sarlman": 2,
     "royal_france_xiv_ludovik": 2,
@@ -6994,12 +10252,24 @@
     "royal_france_i_fransisk": 2,
     "royal_france_iv_henri": 2,
     "royal_france_iii_napoleon": 2,
+    "royal_france_xlodviq": 2,
+    "royal_france_filipp_avqust": 2,
+    "royal_france_ix_ludovik": 2,
+    "royal_france_xvi_ludovik": 2,
+    "royal_france_hugo_kapet": 2,
+    "royal_france_vii_karl": 2,
+    "royal_france_xi_ludovik": 2,
+    "royal_france_xiii_ludovik": 2,
+    "royal_france_xv_ludovik": 2,
+    "royal_france_lui_filipp": 2,
     "royal_prussia_boyuk_fridrix": 2,
     "royal_prussia_fridrix_vilhelm_i": 2,
     "royal_prussia_i_vilhelm": 2,
     "royal_prussia_boyuk_kurfurst_fridrix_vilhelm": 2,
     "royal_prussia_i_fridrix": 2,
     "royal_prussia_ii_fridrix_vilhelm": 2,
+    "royal_prussia_iii_fridrix_vilhelm": 2,
+    "royal_prussia_iv_fridrix_vilhelm": 2,
     "royal_russia_i_pyotr": 2,
     "royal_russia_ii_yekaterina": 2,
     "royal_russia_iv_ivan": 2,
@@ -7007,6 +10277,18 @@
     "royal_russia_aleksey_mixaylovic": 2,
     "royal_russia_i_aleksandr": 2,
     "royal_russia_ii_aleksandr": 2,
+    "royal_russia_yaroslav_mudrik": 2,
+    "royal_russia_i_vladimir": 2,
+    "royal_russia_aleksandr_nevski": 2,
+    "royal_russia_dmitri_donskoy": 2,
+    "royal_russia_ryurik": 2,
+    "royal_russia_oleq": 2,
+    "royal_russia_boris_qodunov": 2,
+    "royal_russia_i_mixail_romanov": 2,
+    "royal_russia_i_yelizaveta": 2,
+    "royal_russia_i_pavel": 2,
+    "royal_russia_i_nikolay": 2,
+    "royal_russia_iii_aleksandr": 2,
     "royal_china_qin_si_huanq": 2,
     "royal_china_han_vudi": 2,
     "royal_china_kansi": 2,
@@ -7014,24 +10296,48 @@
     "royal_china_honvu_min": 2,
     "royal_china_yonqle": 2,
     "royal_china_ven_di": 2,
+    "royal_china_vu_zetyan": 2,
+    "royal_china_tsyanlun": 2,
+    "royal_china_liu_banq": 2,
+    "royal_china_nurhaci": 2,
+    "royal_china_yoncjen": 2,
+    "royal_china_sun_taizu": 2,
+    "royal_china_tan_syuanzonq": 2,
+    "royal_china_sui_yandi": 2,
     "royal_japan_oda_nobunaqa": 2,
     "royal_japan_toyotomi_hideyosi": 2,
     "royal_japan_tokuqava_ieyasu": 2,
     "royal_japan_minamoto_yoritomo": 2,
     "royal_japan_asikaga_takauci": 2,
     "royal_japan_meyci": 2,
+    "royal_japan_takeda_sinqen": 2,
+    "royal_japan_uesuqi_kensin": 2,
+    "royal_japan_tokuqava_iemitsu": 2,
+    "royal_japan_tokuqava_yosimune": 2,
+    "royal_japan_qodaiqo": 2,
+    "royal_japan_date_masamune": 2,
+    "royal_japan_hojo_tokimune": 2,
     "royal_mongols_cingiz_xan": 2,
     "royal_mongols_ogedey": 2,
     "royal_mongols_xubilay": 2,
     "royal_mongols_guyuk": 2,
     "royal_mongols_mongke": 2,
     "royal_mongols_ariq_boke": 2,
+    "royal_mongols_hulaku_xan": 2,
+    "royal_mongols_qazan_xan": 2,
+    "royal_mongols_tolu": 2,
+    "royal_mongols_toregene_xatun": 2,
     "royal_spain_v_karl": 2,
     "royal_spain_izabella_i": 2,
     "royal_spain_ii_filipp": 2,
     "royal_spain_ferdinand_araqonlu": 2,
     "royal_spain_iii_filipp": 2,
     "royal_spain_iii_karl": 2,
+    "royal_spain_ii_karl": 2,
+    "royal_spain_iv_karl": 2,
+    "royal_spain_x_alfonso_mudrik": 2,
+    "royal_spain_ii_izabella": 2,
+    "royal_spain_xii_alfonso": 2,
     "royal_england_viktoriya": 2,
     "royal_england_boyuk_alfred": 2,
     "royal_england_i_elizabet": 2,
@@ -7039,18 +10345,33 @@
     "royal_england_iii_edvard": 2,
     "royal_england_v_henri": 2,
     "royal_england_viii_henri": 2,
+    "royal_england_i_vilyam_fateh": 2,
+    "royal_england_i_ricard_sirurek": 2,
+    "royal_england_ii_henri": 2,
+    "royal_england_oliver_kromvel": 2,
+    "royal_england_etelstan": 2,
+    "royal_england_torpaqsiz_con": 2,
+    "royal_england_iii_ricard": 2,
+    "royal_england_vii_henri": 2,
+    "royal_england_i_ceyms": 2,
+    "royal_england_iii_corc": 2,
+    "royal_england_kralica_anna": 2,
     "royal_akkoyunlu_uzun_hesen": 2,
     "royal_akkoyunlu_sultan_yaqub": 2,
     "royal_akkoyunlu_qara_yuluq_osman": 2,
     "royal_akkoyunlu_qara_osman_oglu_eli_bey": 2,
     "royal_akkoyunlu_elvend_mirze": 2,
     "royal_akkoyunlu_murad_bey": 2,
+    "royal_akkoyunlu_rustem_bey": 2,
+    "royal_akkoyunlu_gode_ehmed": 2,
+    "royal_akkoyunlu_qasim_bey": 2,
     "royal_karakoyunlu_cahan_sah": 2,
     "royal_karakoyunlu_qara_yusif": 2,
     "royal_karakoyunlu_isgender_bey": 2,
     "royal_karakoyunlu_bayram_xoca": 2,
     "royal_karakoyunlu_pirbudaq": 2,
     "royal_karakoyunlu_heseneli": 2,
+    "royal_karakoyunlu_qara_mehemmed": 2,
     "royal_afshar_nadir_sah": 2,
     "royal_afshar_adil_sah": 2,
     "royal_afshar_sahrux_sah": 2,
@@ -7058,38 +10379,52 @@
     "royal_ghaznavid_qezneli_mahmud": 2,
     "royal_ghaznavid_i_mesud": 2,
     "royal_ghaznavid_sebuktekin": 2,
-    "royal_ghaznavid_mesud_i": 2,
     "royal_ghaznavid_medud": 2,
     "royal_ghaznavid_ibrahimi_qeznevi": 2,
     "royal_ghaznavid_behram_sah": 2,
+    "royal_ghaznavid_alptekin": 2,
+    "royal_ghaznavid_iii_mesud": 2,
+    "royal_ghaznavid_xosrov_malik": 2,
     "royal_khazar_yosef_xaqan": 2,
     "royal_khazar_xaqan_bulan": 2,
     "royal_khazar_busir_xaqan": 2,
     "royal_khazar_barcil": 2,
+    "royal_khazar_obadiya": 2,
+    "royal_khazar_benyamin": 2,
     "royal_uyghur_qutluq_bilge_kul_xaqan": 2,
     "royal_uyghur_moyun_cor": 2,
     "royal_uyghur_bogu_xaqan": 2,
     "royal_uyghur_alp_qutluq": 2,
-    "royal_uyghur_baga_tarkan": 2,
     "royal_uyghur_idiqut_baurchuk": 2,
+    "royal_uyghur_baoyi_xaqan": 2,
     "royal_karakhanid_satuq_bugra_xan": 2,
     "royal_karakhanid_tamgac_bugra_xan": 2,
     "royal_karakhanid_yusif_qedir_xan": 2,
     "royal_karakhanid_eli_arslan_xan": 2,
     "royal_karakhanid_i_ibrahim_tamgac": 2,
     "royal_karakhanid_mahmud_bugra": 2,
+    "royal_karakhanid_bilge_kul_qedir_xan": 2,
+    "royal_karakhanid_semsulmulk_nesr": 2,
+    "royal_karakhanid_arslan_xan_mehemmed": 2,
     "royal_khwarazm_celaleddin_menguberdi": 2,
     "royal_khwarazm_atsiz": 2,
     "royal_khwarazm_elaeddin_tekis": 2,
     "royal_khwarazm_ilarslan": 2,
     "royal_khwarazm_sultansah": 2,
     "royal_khwarazm_qutbeddin_mehemmed": 2,
+    "royal_khwarazm_elaeddin_mehemmed": 2,
+    "royal_khwarazm_anustekin": 2,
     "royal_mamluk_sultan_baybars": 2,
     "royal_mamluk_qutuz": 2,
     "royal_mamluk_qalavun": 2,
     "royal_mamluk_aybek": 2,
     "royal_mamluk_nesr_mehemmed": 2,
     "royal_mamluk_barsbay": 2,
+    "royal_mamluk_qaytbay": 2,
+    "royal_mamluk_secereddurr": 2,
+    "royal_mamluk_qansu_qavri": 2,
+    "royal_mamluk_ii_tumanbay": 2,
+    "royal_mamluk_el_esref_xelil": 2,
     "royal_hephthalite_mihirakula": 2,
     "royal_hephthalite_toramana": 2,
     "royal_hephthalite_axsunvar": 2,
@@ -7100,6 +10435,7 @@
     "royal_eldiguzid_mehemmed_cahan_pehlevan": 2,
     "royal_eldiguzid_nusreteddin_ebu_bekr": 2,
     "royal_eldiguzid_muzaffereddin_ozbek": 2,
+    "royal_eldiguzid_qutluq_inanc": 2,
     "royal_egypt_ii_ramses": 2,
     "royal_egypt_iii_tutmos": 2,
     "royal_egypt_xatsepsut": 2,
@@ -7108,125 +10444,230 @@
     "royal_egypt_coser": 2,
     "royal_egypt_tutanxamon": 2,
     "royal_egypt_akhenaton": 2,
+    "royal_egypt_vii_kleopatra": 2,
+    "royal_egypt_narmer": 2,
+    "royal_egypt_i_ahmose": 2,
+    "royal_egypt_i_seti": 2,
+    "royal_egypt_iii_amenhotep": 2,
+    "royal_egypt_i_ptolemey": 2,
+    "royal_egypt_xafra": 2,
+    "royal_egypt_iii_senusret": 2,
+    "royal_egypt_i_tutmos": 2,
+    "royal_egypt_taharqa": 2,
     "royal_poland_iii_yan_sobieski": 2,
     "royal_poland_i_boleslav": 2,
     "royal_poland_ii_vladislav_yagello": 2,
     "royal_poland_mieszko_i": 2,
     "royal_poland_kazimir_iii_boyuk": 2,
     "royal_poland_stefan_batory": 2,
+    "royal_poland_i_ziqmund_qoca": 2,
+    "royal_poland_iii_ziqmund_vaza": 2,
+    "royal_poland_iv_kazimir_yagellon": 2,
+    "royal_poland_iv_vladislav_vaza": 2,
+    "royal_poland_ii_avqust_guclu": 2,
     "royal_lithuania_vitovt": 2,
     "royal_lithuania_mindaugas": 2,
     "royal_lithuania_gediminas": 2,
     "royal_lithuania_algirdas": 2,
     "royal_lithuania_kestutis": 2,
-    "royal_lithuania_jogaila": 2,
+    "royal_lithuania_traidenis": 2,
+    "royal_lithuania_vytenis": 2,
+    "royal_lithuania_svitrigaila": 2,
     "royal_hungary_matyas_korvin": 2,
     "royal_hungary_i_istvan": 2,
     "royal_hungary_boyuk_layos": 2,
     "royal_hungary_bela_iv": 2,
     "royal_hungary_ziqmund": 2,
     "royal_hungary_i_andre": 2,
+    "royal_hungary_arpad": 2,
+    "royal_hungary_i_laslo": 2,
+    "royal_hungary_kalman": 2,
+    "royal_hungary_bela_iii": 2,
+    "royal_hungary_karl_robert": 2,
     "royal_ayyubid_selaheddin": 2,
     "royal_ayyubid_el_adil": 2,
     "royal_ayyubid_el_kamil": 2,
     "royal_ayyubid_el_efzel": 2,
     "royal_ayyubid_turansah": 2,
+    "royal_ayyubid_es_salih_eyyub": 2,
+    "royal_ayyubid_ez_zahir_qazi": 2,
+    "royal_ayyubid_el_muezzem_isa": 2,
+    "royal_ayyubid_el_esref_musa": 2,
     "royal_byzantium_i_yustinian": 2,
     "royal_byzantium_i_herakli": 2,
     "royal_byzantium_ii_vasili": 2,
     "royal_byzantium_i_bazil": 2,
     "royal_byzantium_i_aleksey_komnen": 2,
     "royal_byzantium_xi_konstantin": 2,
+    "royal_byzantium_ii_feodosi": 2,
+    "royal_byzantium_iv_roman_diogen": 2,
+    "royal_byzantium_viii_mixail_paleoloq": 2,
+    "royal_byzantium_ii_nikifor_foka": 2,
+    "royal_byzantium_i_ioann_tzimiskes": 2,
+    "royal_byzantium_ii_ioann_komnen": 2,
+    "royal_byzantium_i_manuel_komnen": 2,
+    "royal_byzantium_irina": 2,
     "royal_sassanid_i_xosrov_enusirevan": 2,
     "royal_sassanid_i_erdesir": 2,
     "royal_sassanid_i_sapur": 2,
     "royal_sassanid_ii_sapur": 2,
     "royal_sassanid_ii_yezdegird": 2,
     "royal_sassanid_ii_xosrov_perviz": 2,
+    "royal_sassanid_v_behram_gur": 2,
+    "royal_sassanid_i_kavad": 2,
+    "royal_sassanid_i_yezdegird": 2,
+    "royal_sassanid_iii_yezdegird": 2,
+    "royal_sassanid_borandoxt": 2,
     "royal_babylon_ii_navuxodonosor": 2,
     "royal_babylon_hammurapi": 2,
     "royal_babylon_nabopalassar": 2,
     "royal_babylon_belsassar": 2,
+    "royal_babylon_nabonid": 2,
+    "royal_babylon_i_navuxodonosor": 2,
+    "royal_babylon_sumuabum": 2,
+    "royal_babylon_samsu_iluna": 2,
     "royal_assyria_assurbanipal": 2,
     "royal_assyria_ii_sarqon": 2,
     "royal_assyria_iii_tiqlatpalasar": 2,
     "royal_assyria_i_tiqlatpalasar": 2,
     "royal_assyria_salmaneser_iii": 2,
     "royal_assyria_sinxerib": 2,
+    "royal_assyria_i_samsi_adad": 2,
+    "royal_assyria_ii_assurnasirpal": 2,
+    "royal_assyria_asarhaddon": 2,
+    "royal_assyria_i_tukulti_ninurta": 2,
+    "royal_assyria_ii_assur_ubalit": 2,
     "royal_hittite_i_suppiluliuma": 2,
     "royal_hittite_i_mursili": 2,
     "royal_hittite_ii_muvatalli": 2,
     "royal_hittite_i_hattusili": 2,
     "royal_hittite_tudhaliya_i": 2,
     "royal_hittite_iii_hattusili": 2,
+    "royal_hittite_i_labarna": 2,
+    "royal_hittite_telipinu": 2,
+    "royal_hittite_ii_mursili": 2,
+    "royal_hittite_ii_suppiluliuma": 2,
     "royal_austria_mariya_tereza": 2,
     "royal_austria_i_maksimilian": 2,
     "royal_austria_i_leopold": 2,
     "royal_austria_i_ferdinand": 2,
     "royal_austria_ii_iosif": 2,
     "royal_austria_i_frans_iosif": 2,
+    "royal_austria_i_rudolf": 2,
+    "royal_austria_vi_karl": 2,
+    "royal_austria_ii_ferdinand": 2,
+    "royal_austria_ii_rudolf": 2,
+    "royal_austria_ii_leopold": 2,
     "royal_sweden_qustav_adolf": 2,
     "royal_sweden_xii_karl": 2,
     "royal_sweden_x_karl_qustav": 2,
     "royal_sweden_i_qustav_vasa": 2,
     "royal_sweden_iii_qustav": 2,
     "royal_sweden_xiv_karl_yohan": 2,
+    "royal_sweden_kristina": 2,
+    "royal_sweden_xiv_erik": 2,
+    "royal_sweden_xi_karl": 2,
+    "royal_sweden_i_oskar": 2,
     "royal_portugal_i_manuel": 2,
     "royal_portugal_i_afonso": 2,
     "royal_portugal_ii_juan": 2,
     "royal_portugal_i_sebastiao": 2,
     "royal_portugal_i_pedro": 2,
+    "royal_portugal_i_juan": 2,
+    "royal_portugal_i_dinis": 2,
+    "royal_portugal_iii_juan": 2,
+    "royal_portugal_iv_juan": 2,
+    "royal_portugal_i_mariya": 2,
     "royal_netherlands_iii_vilhelm": 2,
     "royal_netherlands_susqun_vilhelm": 2,
     "royal_netherlands_oranjli_moris": 2,
     "royal_netherlands_frederik_hendrik": 2,
     "royal_netherlands_jan_de_witt": 2,
-    "royal_netherlands_i_vilhelm_oranjli": 2,
+    "royal_netherlands_ii_vilhelm_oranjli": 2,
     "royal_georgia_kralica_tamara": 2,
     "royal_georgia_iv_david_quruculu": 2,
     "royal_georgia_v_georgi": 2,
     "royal_georgia_i_vaqtanq_qorqasali": 2,
     "royal_georgia_ii_irakli": 2,
+    "royal_georgia_iii_bagrat": 2,
+    "royal_georgia_iv_georgi_lasa": 2,
+    "royal_georgia_rusudan": 2,
+    "royal_georgia_i_teymuraz": 2,
     "royal_zulu_saka_zulu": 2,
     "royal_zulu_dingane": 2,
     "royal_zulu_setsivayo": 2,
     "royal_zulu_mpande": 2,
+    "royal_zulu_senzangakona": 2,
     "royal_mali_mansa_musa": 2,
     "royal_mali_sundiata_keyta": 2,
     "royal_mali_mansa_suleyman": 2,
     "royal_mali_sakura": 2,
     "royal_mali_abu_bakr_ii": 2,
+    "royal_mali_mansa_uli": 2,
+    "royal_mali_mansa_maqan": 2,
     "royal_inca_pacakuti": 2,
     "royal_inca_tupak_inka_yupanki": 2,
     "royal_inca_huayna_kapak": 2,
     "royal_inca_viracocha": 2,
     "royal_inca_atahualpa": 2,
+    "royal_inca_manko_kapak": 2,
+    "royal_inca_huaskar": 2,
+    "royal_inca_manko_inka_yupanki": 2,
+    "royal_inca_tupak_amaru": 2,
+    "royal_inca_inka_roka": 2,
     "royal_aztec_ahuitsotl": 2,
     "royal_aztec_itskoatl": 2,
     "royal_aztec_i_montesuma": 2,
     "royal_aztec_acamapichtli": 2,
     "royal_aztec_ii_montesuma": 2,
     "royal_aztec_cuauhtemoc": 2,
+    "royal_aztec_aksayakatl": 2,
+    "royal_aztec_tisok": 2,
+    "royal_aztec_kuitlauak": 2,
+    "royal_aztec_uitsiliuitl": 2,
+    "royal_aztec_cimalpopoka": 2,
     "royal_sparta_i_leonid": 2,
     "royal_sparta_i_kleomen": 2,
     "royal_sparta_ii_agesilay": 2,
     "royal_sparta_pausanias": 2,
+    "royal_sparta_ii_arxidam": 2,
+    "royal_sparta_iii_kleomen": 2,
+    "royal_sparta_iv_agis": 2,
+    "royal_sparta_nabis": 2,
     "royal_vikings_boyuk_knud": 2,
     "royal_vikings_harald_hardrada": 2,
     "royal_vikings_sumuksuz_ivar": 2,
     "royal_vikings_rollo": 2,
     "royal_vikings_erik_qirmizi": 2,
     "royal_vikings_leif_erikson": 2,
+    "royal_vikings_ragnar_lodbrok": 2,
+    "royal_vikings_harald_mavidis": 2,
+    "royal_vikings_sven_cengelsaqqal": 2,
+    "royal_vikings_olaf_tryqvason": 2,
+    "royal_vikings_harald_gozelsacli": 2,
+    "royal_vikings_qorm_qoca": 2,
     "royal_saka_tomris": 2,
     "royal_saka_skunxa": 2,
     "royal_saka_madi": 2,
+    "royal_saka_zarina": 2,
+    "royal_saka_atey": 2,
+    "royal_saka_partatua": 2,
     "royal_jerusalem_iv_balduin_maskali_kral": 2,
     "royal_jerusalem_i_balduin": 2,
     "royal_jerusalem_ii_balduin": 2,
     "royal_jerusalem_iii_balduin": 2,
     "royal_jerusalem_fulk": 2,
     "royal_jerusalem_amalrik": 2,
-    "royal_jerusalem_luzinyanli_qay": 2
+    "royal_jerusalem_luzinyanli_qay": 2,
+    "royal_jerusalem_qodfrua_bulyonlu": 2,
+    "royal_jerusalem_melisenda": 2,
+    "royal_jerusalem_sibilla": 2,
+    "royal_jerusalem_brienli_ioann": 2,
+    "royal_ghaznavid_mesud_i": 2,
+    "royal_netherlands_i_vilhelm_oranjli": 2,
+    "royal_lithuania_jogaila": 2,
+    "royal_uyghur_baga_tarkan": 2,
+    "royal_gokturk_qara_curin": 2
   },
   "foot": [
     "warrior",
@@ -7285,39 +10726,64 @@
     "royal_ottoman_iii_osman",
     "royal_ottoman_iii_mustafa",
     "royal_ottoman_i_ebdulhemid",
+    "royal_ottoman_i_mehmed_celebi",
+    "royal_ottoman_ii_mahmud",
+    "royal_ottoman_iii_selim",
+    "royal_ottoman_ii_selim",
+    "royal_ottoman_iii_mehmed",
+    "royal_ottoman_genc_osman",
+    "royal_ottoman_i_ibrahim",
+    "royal_ottoman_ii_mustafa",
+    "royal_ottoman_iii_ehmed",
+    "royal_ottoman_ebdulmecid",
     "royal_safavid_sah_abbas",
     "royal_safavid_sah_tehmasib",
     "royal_safavid_ii_sah_ismayil",
     "royal_safavid_i_suleyman_sefevi",
     "royal_safavid_sultan_huseyn",
     "royal_safavid_ii_tehmasib",
+    "royal_safavid_mehemmed_xudabende",
+    "royal_safavid_sah_sefi",
     "royal_gokturk_bumin_xaqan",
     "royal_gokturk_isbara_xaqan",
-    "royal_gokturk_qara_curin",
     "royal_seljuk_i_elaeddin_keyqubad",
     "royal_seljuk_i_rukneddin",
     "royal_seljuk_ii_qilinc_arslan",
+    "royal_seljuk_berkyaruq",
+    "royal_seljuk_i_qiyaseddin_keyxosrov",
     "royal_timurid_huseyn_bayqara",
+    "royal_timurid_ebdulletif_mirze",
+    "royal_timurid_bediuzzaman_mirze",
     "royal_goldenhorde_ozbek_xan",
     "royal_goldenhorde_berdibey",
     "royal_goldenhorde_mamay",
     "royal_goldenhorde_edige",
+    "royal_goldenhorde_toxta_xan",
     "royal_bulgar_i_simeon",
     "royal_bulgar_tervel",
     "royal_bulgar_omurtag",
     "royal_bulgar_i_boris",
     "royal_bulgar_malamir",
+    "royal_bulgar_samuil",
+    "royal_bulgar_presian",
+    "royal_bulgar_i_petar",
     "royal_avar_bayan_ii",
     "royal_avar_yuqrus",
     "royal_persia_ii_kir",
     "royal_persia_i_kambiz",
     "royal_persia_artakserks_i",
     "royal_persia_artakserks_ii",
+    "royal_persia_ii_kambiz",
+    "royal_persia_ii_dara",
+    "royal_persia_iii_artakserks",
     "royal_macedon_ii_filipp",
     "royal_macedon_ii_antiqon_qonat",
     "royal_macedon_kassandr",
     "royal_macedon_v_filipp",
     "royal_macedon_persey",
+    "royal_macedon_i_antiqon_birgoz",
+    "royal_macedon_i_demetri_poliorket",
+    "royal_macedon_i_arxelay",
     "royal_rome_sezar",
     "royal_rome_avqust",
     "royal_rome_trayan",
@@ -7327,39 +10793,82 @@
     "royal_rome_vespasian",
     "royal_rome_mark_avreli",
     "royal_rome_diokletian",
+    "royal_rome_neron",
+    "royal_rome_septimi_sever",
+    "royal_rome_i_feodosi",
+    "royal_rome_titus",
+    "royal_rome_kommod",
+    "royal_rome_karakalla",
+    "royal_rome_antonin_pius",
     "royal_mughal_ovrengzib",
     "royal_mughal_humayun",
     "royal_mughal_sah_cahan",
+    "royal_mughal_ii_sah_alem",
+    "royal_mughal_mehemmed_sah",
     "royal_maratha_sivaji",
     "royal_maratha_rajaram",
     "royal_maratha_i_sahu",
     "royal_maratha_balaji_visvanath",
+    "royal_maratha_ii_baji_rao",
     "royal_france_xiv_ludovik",
     "royal_france_iv_henri",
     "royal_france_iii_napoleon",
+    "royal_france_xlodviq",
+    "royal_france_xvi_ludovik",
+    "royal_france_hugo_kapet",
+    "royal_france_xi_ludovik",
+    "royal_france_xiii_ludovik",
+    "royal_france_xv_ludovik",
+    "royal_france_lui_filipp",
     "royal_prussia_boyuk_fridrix",
     "royal_prussia_boyuk_kurfurst_fridrix_vilhelm",
     "royal_prussia_i_fridrix",
     "royal_prussia_ii_fridrix_vilhelm",
+    "royal_prussia_iii_fridrix_vilhelm",
     "royal_russia_i_pyotr",
     "royal_russia_iv_ivan",
     "royal_russia_iii_ivan",
     "royal_russia_i_aleksandr",
     "royal_russia_ii_aleksandr",
+    "royal_russia_yaroslav_mudrik",
+    "royal_russia_i_vladimir",
+    "royal_russia_dmitri_donskoy",
+    "royal_russia_ryurik",
+    "royal_russia_oleq",
+    "royal_russia_boris_qodunov",
+    "royal_russia_i_mixail_romanov",
+    "royal_russia_i_yelizaveta",
+    "royal_russia_i_pavel",
+    "royal_russia_iii_aleksandr",
     "royal_china_qin_si_huanq",
     "royal_china_han_vudi",
     "royal_china_honvu_min",
     "royal_china_yonqle",
     "royal_china_ven_di",
+    "royal_china_vu_zetyan",
+    "royal_china_liu_banq",
+    "royal_china_yoncjen",
+    "royal_china_sun_taizu",
+    "royal_china_sui_yandi",
     "royal_japan_oda_nobunaqa",
     "royal_japan_toyotomi_hideyosi",
     "royal_japan_tokuqava_ieyasu",
     "royal_japan_asikaga_takauci",
     "royal_japan_meyci",
+    "royal_japan_uesuqi_kensin",
+    "royal_japan_tokuqava_iemitsu",
+    "royal_japan_tokuqava_yosimune",
+    "royal_japan_qodaiqo",
+    "royal_japan_date_masamune",
+    "royal_japan_hojo_tokimune",
     "royal_mongols_ariq_boke",
+    "royal_mongols_toregene_xatun",
     "royal_spain_v_karl",
     "royal_spain_ii_filipp",
     "royal_spain_iii_karl",
+    "royal_spain_ii_karl",
+    "royal_spain_iv_karl",
+    "royal_spain_ii_izabella",
     "royal_england_viktoriya",
     "royal_england_boyuk_alfred",
     "royal_england_i_elizabet",
@@ -7367,9 +10876,18 @@
     "royal_england_iii_edvard",
     "royal_england_v_henri",
     "royal_england_viii_henri",
+    "royal_england_etelstan",
+    "royal_england_torpaqsiz_con",
+    "royal_england_iii_ricard",
+    "royal_england_vii_henri",
+    "royal_england_i_ceyms",
+    "royal_england_iii_corc",
+    "royal_england_kralica_anna",
     "royal_akkoyunlu_sultan_yaqub",
     "royal_akkoyunlu_qara_osman_oglu_eli_bey",
     "royal_akkoyunlu_elvend_mirze",
+    "royal_akkoyunlu_gode_ehmed",
+    "royal_akkoyunlu_qasim_bey",
     "royal_karakoyunlu_isgender_bey",
     "royal_karakoyunlu_bayram_xoca",
     "royal_karakoyunlu_heseneli",
@@ -7379,19 +10897,25 @@
     "royal_ghaznavid_medud",
     "royal_ghaznavid_ibrahimi_qeznevi",
     "royal_ghaznavid_behram_sah",
+    "royal_ghaznavid_iii_mesud",
     "royal_khazar_xaqan_bulan",
     "royal_khazar_barcil",
+    "royal_khazar_obadiya",
     "royal_uyghur_moyun_cor",
-    "royal_uyghur_baga_tarkan",
     "royal_uyghur_idiqut_baurchuk",
     "royal_karakhanid_satuq_bugra_xan",
     "royal_karakhanid_eli_arslan_xan",
     "royal_karakhanid_i_ibrahim_tamgac",
+    "royal_karakhanid_semsulmulk_nesr",
+    "royal_karakhanid_arslan_xan_mehemmed",
     "royal_khwarazm_ilarslan",
     "royal_khwarazm_sultansah",
     "royal_mamluk_aybek",
     "royal_mamluk_nesr_mehemmed",
     "royal_mamluk_barsbay",
+    "royal_mamluk_qaytbay",
+    "royal_mamluk_ii_tumanbay",
+    "royal_mamluk_el_esref_xelil",
     "royal_hephthalite_khingila",
     "royal_eldiguzid_semseddin_eldeniz",
     "royal_eldiguzid_nusreteddin_ebu_bekr",
@@ -7402,86 +10926,159 @@
     "royal_egypt_coser",
     "royal_egypt_tutanxamon",
     "royal_egypt_akhenaton",
+    "royal_egypt_vii_kleopatra",
+    "royal_egypt_narmer",
+    "royal_egypt_i_seti",
+    "royal_egypt_iii_amenhotep",
+    "royal_egypt_i_ptolemey",
+    "royal_egypt_xafra",
+    "royal_egypt_iii_senusret",
+    "royal_egypt_taharqa",
     "royal_poland_mieszko_i",
     "royal_poland_kazimir_iii_boyuk",
     "royal_poland_stefan_batory",
+    "royal_poland_i_ziqmund_qoca",
+    "royal_poland_iv_kazimir_yagellon",
+    "royal_poland_ii_avqust_guclu",
     "royal_lithuania_gediminas",
     "royal_lithuania_algirdas",
     "royal_lithuania_kestutis",
-    "royal_lithuania_jogaila",
+    "royal_lithuania_traidenis",
+    "royal_lithuania_svitrigaila",
     "royal_hungary_boyuk_layos",
     "royal_hungary_bela_iv",
     "royal_hungary_ziqmund",
     "royal_hungary_i_andre",
+    "royal_hungary_kalman",
     "royal_ayyubid_el_efzel",
     "royal_ayyubid_turansah",
+    "royal_ayyubid_ez_zahir_qazi",
+    "royal_ayyubid_el_esref_musa",
     "royal_byzantium_ii_vasili",
     "royal_byzantium_i_bazil",
     "royal_byzantium_xi_konstantin",
+    "royal_byzantium_ii_feodosi",
+    "royal_byzantium_viii_mixail_paleoloq",
+    "royal_byzantium_ii_ioann_komnen",
+    "royal_byzantium_irina",
     "royal_sassanid_i_erdesir",
     "royal_sassanid_ii_yezdegird",
     "royal_sassanid_ii_xosrov_perviz",
+    "royal_sassanid_i_kavad",
+    "royal_sassanid_i_yezdegird",
+    "royal_sassanid_borandoxt",
     "royal_babylon_hammurapi",
     "royal_babylon_nabopalassar",
     "royal_babylon_belsassar",
+    "royal_babylon_nabonid",
+    "royal_babylon_sumuabum",
+    "royal_babylon_samsu_iluna",
     "royal_assyria_iii_tiqlatpalasar",
     "royal_assyria_i_tiqlatpalasar",
     "royal_assyria_sinxerib",
+    "royal_assyria_i_samsi_adad",
+    "royal_assyria_asarhaddon",
+    "royal_assyria_i_tukulti_ninurta",
+    "royal_assyria_ii_assur_ubalit",
     "royal_hittite_i_suppiluliuma",
     "royal_hittite_i_mursili",
     "royal_hittite_ii_muvatalli",
     "royal_hittite_i_hattusili",
     "royal_hittite_tudhaliya_i",
+    "royal_hittite_i_labarna",
+    "royal_hittite_telipinu",
+    "royal_hittite_ii_mursili",
+    "royal_hittite_ii_suppiluliuma",
     "royal_austria_i_maksimilian",
     "royal_austria_i_leopold",
     "royal_austria_i_ferdinand",
     "royal_austria_ii_iosif",
+    "royal_austria_vi_karl",
+    "royal_austria_ii_ferdinand",
+    "royal_austria_ii_rudolf",
     "royal_sweden_qustav_adolf",
     "royal_sweden_xii_karl",
     "royal_sweden_i_qustav_vasa",
     "royal_sweden_xiv_karl_yohan",
+    "royal_sweden_kristina",
+    "royal_sweden_xiv_erik",
+    "royal_sweden_xi_karl",
+    "royal_sweden_i_oskar",
     "royal_portugal_ii_juan",
     "royal_portugal_i_sebastiao",
     "royal_portugal_i_pedro",
+    "royal_portugal_i_juan",
+    "royal_portugal_i_dinis",
+    "royal_portugal_iii_juan",
+    "royal_portugal_i_mariya",
     "royal_netherlands_susqun_vilhelm",
     "royal_netherlands_oranjli_moris",
     "royal_netherlands_frederik_hendrik",
-    "royal_netherlands_i_vilhelm_oranjli",
+    "royal_netherlands_ii_vilhelm_oranjli",
     "royal_georgia_v_georgi",
     "royal_georgia_i_vaqtanq_qorqasali",
     "royal_georgia_ii_irakli",
+    "royal_georgia_iii_bagrat",
+    "royal_georgia_rusudan",
+    "royal_georgia_i_teymuraz",
     "royal_zulu_saka_zulu",
     "royal_zulu_dingane",
     "royal_zulu_setsivayo",
     "royal_zulu_mpande",
+    "royal_zulu_senzangakona",
     "royal_mali_mansa_suleyman",
     "royal_mali_sakura",
     "royal_mali_abu_bakr_ii",
+    "royal_mali_mansa_maqan",
     "royal_inca_pacakuti",
     "royal_inca_tupak_inka_yupanki",
     "royal_inca_huayna_kapak",
     "royal_inca_viracocha",
     "royal_inca_atahualpa",
+    "royal_inca_manko_kapak",
+    "royal_inca_huaskar",
+    "royal_inca_manko_inka_yupanki",
+    "royal_inca_tupak_amaru",
+    "royal_inca_inka_roka",
     "royal_aztec_ahuitsotl",
     "royal_aztec_itskoatl",
     "royal_aztec_i_montesuma",
     "royal_aztec_acamapichtli",
     "royal_aztec_ii_montesuma",
     "royal_aztec_cuauhtemoc",
+    "royal_aztec_aksayakatl",
+    "royal_aztec_tisok",
+    "royal_aztec_kuitlauak",
+    "royal_aztec_uitsiliuitl",
+    "royal_aztec_cimalpopoka",
     "royal_sparta_i_leonid",
     "royal_sparta_i_kleomen",
     "royal_sparta_ii_agesilay",
     "royal_sparta_pausanias",
+    "royal_sparta_ii_arxidam",
+    "royal_sparta_iii_kleomen",
+    "royal_sparta_iv_agis",
+    "royal_sparta_nabis",
     "royal_vikings_boyuk_knud",
     "royal_vikings_harald_hardrada",
     "royal_vikings_sumuksuz_ivar",
     "royal_vikings_erik_qirmizi",
     "royal_vikings_leif_erikson",
+    "royal_vikings_ragnar_lodbrok",
+    "royal_vikings_harald_mavidis",
+    "royal_vikings_sven_cengelsaqqal",
+    "royal_vikings_olaf_tryqvason",
+    "royal_vikings_harald_gozelsacli",
+    "royal_vikings_qorm_qoca",
     "royal_saka_skunxa",
+    "royal_saka_atey",
     "royal_jerusalem_i_balduin",
     "royal_jerusalem_ii_balduin",
     "royal_jerusalem_amalrik",
-    "royal_jerusalem_luzinyanli_qay"
+    "royal_jerusalem_luzinyanli_qay",
+    "royal_jerusalem_melisenda",
+    "royal_jerusalem_sibilla",
+    "royal_netherlands_i_vilhelm_oranjli"
   ],
   "archers": [
     "archer",
@@ -7521,39 +11118,62 @@
     "eagleWarrior",
     "tigraxauda",
     "royal_europeanhuns_ernek",
+    "royal_europeanhuns_balamir",
     "royal_greathuns_mete_xan",
     "royal_greathuns_teoman",
+    "royal_greathuns_juncen",
     "royal_ottoman_yavuz_sultan_selim",
     "royal_ottoman_orxan_qazi",
+    "royal_ottoman_iii_selim",
+    "royal_ottoman_ebdulmecid",
     "royal_safavid_sah_tehmasib",
     "royal_safavid_ii_tehmasib",
+    "royal_safavid_sah_sefi",
     "royal_gokturk_mugan_xaqan",
+    "royal_gokturk_qapagan_xaqan",
     "royal_seljuk_alp_arslan",
     "royal_seljuk_ii_qilinc_arslan",
+    "royal_seljuk_cagri_bey",
+    "royal_timurid_bediuzzaman_mirze",
     "royal_goldenhorde_berke",
     "royal_goldenhorde_mamay",
+    "royal_goldenhorde_ehmed_xan",
     "royal_bulgar_asparux",
+    "royal_bulgar_kaloyan",
     "royal_avar_xaqan_avraam",
     "royal_persia_kserks",
     "royal_persia_artakserks_i",
+    "royal_persia_ii_dara",
     "royal_macedon_v_filipp",
     "royal_rome_klavdi",
     "royal_mughal_ovrengzib",
+    "royal_mughal_mehemmed_sah",
     "royal_maratha_balaji_visvanath",
     "royal_france_iv_henri",
+    "royal_france_xi_ludovik",
+    "royal_france_xiii_ludovik",
     "royal_prussia_boyuk_kurfurst_fridrix_vilhelm",
     "royal_russia_iv_ivan",
     "royal_russia_ii_aleksandr",
+    "royal_russia_boris_qodunov",
+    "royal_russia_iii_aleksandr",
     "royal_china_han_vudi",
     "royal_china_kansi",
+    "royal_china_nurhaci",
+    "royal_china_sun_taizu",
     "royal_japan_oda_nobunaqa",
+    "royal_japan_tokuqava_yosimune",
+    "royal_japan_date_masamune",
     "royal_mongols_guyuk",
     "royal_mongols_mongke",
+    "royal_mongols_qazan_xan",
     "royal_spain_ii_filipp",
     "royal_spain_iii_filipp",
     "royal_england_i_elizabet",
     "royal_england_iii_edvard",
+    "royal_england_iii_corc",
     "royal_akkoyunlu_elvend_mirze",
+    "royal_akkoyunlu_qasim_bey",
     "royal_karakoyunlu_isgender_bey",
     "royal_afshar_nadir_sah",
     "royal_afshar_adil_sah",
@@ -7561,32 +11181,49 @@
     "royal_khazar_busir_xaqan",
     "royal_uyghur_moyun_cor",
     "royal_karakhanid_yusif_qedir_xan",
+    "royal_karakhanid_arslan_xan_mehemmed",
     "royal_khwarazm_atsiz",
     "royal_khwarazm_sultansah",
     "royal_mamluk_qalavun",
+    "royal_mamluk_el_esref_xelil",
     "royal_hephthalite_toramana",
     "royal_hephthalite_khingila",
     "royal_eldiguzid_mehemmed_cahan_pehlevan",
     "royal_egypt_iii_tutmos",
     "royal_egypt_xatsepsut",
     "royal_egypt_akhenaton",
+    "royal_egypt_i_seti",
+    "royal_egypt_taharqa",
     "royal_lithuania_vitovt",
     "royal_hungary_boyuk_layos",
     "royal_hungary_i_andre",
+    "royal_hungary_arpad",
+    "royal_byzantium_ii_ioann_komnen",
     "royal_sassanid_ii_xosrov_perviz",
+    "royal_sassanid_v_behram_gur",
     "royal_babylon_nabopalassar",
     "royal_assyria_assurbanipal",
     "royal_assyria_iii_tiqlatpalasar",
     "royal_assyria_sinxerib",
+    "royal_assyria_i_tukulti_ninurta",
     "royal_hittite_tudhaliya_i",
+    "royal_hittite_ii_suppiluliuma",
+    "royal_austria_ii_ferdinand",
+    "royal_sweden_i_oskar",
     "royal_portugal_ii_juan",
+    "royal_portugal_i_dinis",
     "royal_netherlands_iii_vilhelm",
     "royal_netherlands_jan_de_witt",
     "royal_georgia_v_georgi",
+    "royal_georgia_i_teymuraz",
     "royal_mali_mansa_suleyman",
     "royal_inca_tupak_inka_yupanki",
     "royal_inca_huayna_kapak",
+    "royal_inca_tupak_amaru",
+    "royal_aztec_uitsiliuitl",
+    "royal_vikings_qorm_qoca",
     "royal_saka_skunxa",
+    "royal_saka_zarina",
     "royal_jerusalem_amalrik"
   ],
   "pikes": [
@@ -7604,35 +11241,43 @@
     "royal_ottoman_iii_mustafa",
     "royal_gokturk_isbara_xaqan",
     "royal_seljuk_i_rukneddin",
+    "royal_seljuk_i_qiyaseddin_keyxosrov",
     "royal_bulgar_i_boris",
     "royal_persia_i_kambiz",
     "royal_macedon_ii_filipp",
     "royal_macedon_kassandr",
     "royal_macedon_persey",
+    "royal_macedon_i_antiqon_birgoz",
     "royal_maratha_i_sahu",
     "royal_russia_iii_ivan",
     "royal_china_honvu_min",
     "royal_japan_asikaga_takauci",
     "royal_spain_v_karl",
     "royal_england_v_henri",
-    "royal_uyghur_baga_tarkan",
     "royal_karakhanid_i_ibrahim_tamgac",
     "royal_mamluk_nesr_mehemmed",
     "royal_eldiguzid_muzaffereddin_ozbek",
     "royal_egypt_coser",
+    "royal_egypt_i_ptolemey",
     "royal_lithuania_algirdas",
     "royal_hungary_ziqmund",
     "royal_byzantium_i_bazil",
     "royal_sassanid_ii_yezdegird",
+    "royal_babylon_sumuabum",
     "royal_assyria_i_tiqlatpalasar",
+    "royal_assyria_i_samsi_adad",
     "royal_hittite_ii_muvatalli",
+    "royal_hittite_ii_mursili",
     "royal_sweden_i_qustav_vasa",
     "royal_portugal_i_sebastiao",
     "royal_netherlands_frederik_hendrik",
     "royal_georgia_i_vaqtanq_qorqasali",
+    "royal_zulu_senzangakona",
     "royal_aztec_acamapichtli",
+    "royal_aztec_kuitlauak",
     "royal_sparta_i_leonid",
     "royal_sparta_pausanias",
+    "royal_sparta_ii_arxidam",
     "royal_jerusalem_i_balduin"
   ],
   "traits": {
@@ -7853,6 +11498,9 @@
     "royal_europeanhuns_oktar": "spearman",
     "royal_europeanhuns_ellak": "rider",
     "royal_europeanhuns_dengizik": "warrior",
+    "royal_europeanhuns_bleda": "rider",
+    "royal_europeanhuns_balamir": "horseArcher",
+    "royal_europeanhuns_karaton": "rider",
     "royal_greathuns_mete_xan": "horseArcher",
     "royal_greathuns_ho_han_ye": "rider",
     "royal_greathuns_panu": "rider",
@@ -7861,6 +11509,8 @@
     "royal_greathuns_guclu": "spearman",
     "royal_greathuns_ixsil": "rider",
     "royal_greathuns_uculyu": "warrior",
+    "royal_greathuns_juncen": "horseArcher",
+    "royal_greathuns_cici": "rider",
     "royal_ottoman_fatih_sultan_mehmed": "kipchak",
     "royal_ottoman_yavuz_sultan_selim": "archer",
     "royal_ottoman_qanuni_sultan_suleyman": "rider",
@@ -7875,6 +11525,20 @@
     "royal_ottoman_iii_osman": "warrior",
     "royal_ottoman_iii_mustafa": "janissary",
     "royal_ottoman_i_ebdulhemid": "warrior",
+    "royal_ottoman_ii_beyazid": "rider",
+    "royal_ottoman_i_mehmed_celebi": "warrior",
+    "royal_ottoman_ii_mahmud": "warrior",
+    "royal_ottoman_iii_selim": "archer",
+    "royal_ottoman_ii_selim": "warrior",
+    "royal_ottoman_iii_murad": "rider",
+    "royal_ottoman_iii_mehmed": "warrior",
+    "royal_ottoman_genc_osman": "warrior",
+    "royal_ottoman_i_ibrahim": "warrior",
+    "royal_ottoman_iv_mehmed": "rider",
+    "royal_ottoman_ii_mustafa": "warrior",
+    "royal_ottoman_iii_ehmed": "warrior",
+    "royal_ottoman_ebdulmecid": "archer",
+    "royal_ottoman_ebduleziz": "rider",
     "royal_safavid_sah_ismayil": "rider",
     "royal_safavid_sah_abbas": "warrior",
     "royal_safavid_sah_tehmasib": "archer",
@@ -7884,13 +11548,19 @@
     "royal_safavid_sultan_huseyn": "warrior",
     "royal_safavid_ii_tehmasib": "archer",
     "royal_safavid_sam_mirze": "rider",
+    "royal_safavid_mehemmed_xudabende": "warrior",
+    "royal_safavid_sah_sefi": "archer",
+    "royal_safavid_iii_abbas": "rider",
     "royal_gokturk_bilge_xaqan": "rider",
     "royal_gokturk_bumin_xaqan": "warrior",
     "royal_gokturk_mugan_xaqan": "horseArcher",
     "royal_gokturk_qutluq_ilteris": "rider",
     "royal_gokturk_isbara_xaqan": "spearman",
     "royal_gokturk_tardu": "rider",
-    "royal_gokturk_qara_curin": "warrior",
+    "royal_gokturk_istemi_xaqan": "rider",
+    "royal_gokturk_qapagan_xaqan": "horseArcher",
+    "royal_gokturk_taspar_xaqan": "rider",
+    "royal_gokturk_illig_xaqan": "rider",
     "royal_seljuk_alp_arslan": "horseArcher",
     "royal_seljuk_meliksah": "rider",
     "royal_seljuk_togrul_bey": "rider",
@@ -7899,6 +11569,11 @@
     "royal_seljuk_i_rukneddin": "spearman",
     "royal_seljuk_ii_qilinc_arslan": "archer",
     "royal_seljuk_i_mehemmed_teper": "rider",
+    "royal_seljuk_sultan_sencer": "rider",
+    "royal_seljuk_cagri_bey": "horseArcher",
+    "royal_seljuk_selcuq_bey": "rider",
+    "royal_seljuk_berkyaruq": "warrior",
+    "royal_seljuk_i_qiyaseddin_keyxosrov": "spearman",
     "royal_timurid_emir_teymur": "elephant",
     "royal_timurid_ulug_bey": "elephant",
     "royal_timurid_sahrux": "rider",
@@ -7906,6 +11581,9 @@
     "royal_timurid_ebu_seid": "rider",
     "royal_timurid_huseyn_bayqara": "warrior",
     "royal_timurid_miransah": "rider",
+    "royal_timurid_pir_mehemmed": "rider",
+    "royal_timurid_ebdulletif_mirze": "warrior",
+    "royal_timurid_bediuzzaman_mirze": "archer",
     "royal_goldenhorde_batu_xan": "rider",
     "royal_goldenhorde_toxtamis": "rider",
     "royal_goldenhorde_ozbek_xan": "warrior",
@@ -7914,6 +11592,11 @@
     "royal_goldenhorde_berdibey": "warrior",
     "royal_goldenhorde_mamay": "archer",
     "royal_goldenhorde_edige": "warrior",
+    "royal_goldenhorde_ehmed_xan": "horseArcher",
+    "royal_goldenhorde_mongke_teymur": "rider",
+    "royal_goldenhorde_tudamengu": "rider",
+    "royal_goldenhorde_toxta_xan": "warrior",
+    "royal_goldenhorde_uruz_xan": "rider",
     "royal_bulgar_krum": "rider",
     "royal_bulgar_asparux": "horseArcher",
     "royal_bulgar_i_simeon": "warrior",
@@ -7921,6 +11604,12 @@
     "royal_bulgar_omurtag": "warrior",
     "royal_bulgar_i_boris": "spearman",
     "royal_bulgar_malamir": "warrior",
+    "royal_bulgar_kubrat": "rider",
+    "royal_bulgar_ii_ivan_asen": "rider",
+    "royal_bulgar_kaloyan": "horseArcher",
+    "royal_bulgar_samuil": "warrior",
+    "royal_bulgar_presian": "warrior",
+    "royal_bulgar_i_petar": "warrior",
     "royal_avar_bayan_i": "rider",
     "royal_avar_xaqan_avraam": "horseArcher",
     "royal_avar_bayan_ii": "warrior",
@@ -7932,6 +11621,9 @@
     "royal_persia_artakserks_i": "archer",
     "royal_persia_artakserks_ii": "warrior",
     "royal_persia_iii_dara": "rider",
+    "royal_persia_ii_kambiz": "warrior",
+    "royal_persia_ii_dara": "archer",
+    "royal_persia_iii_artakserks": "warrior",
     "royal_macedon_boyuk_isgender": "rider",
     "royal_macedon_ii_filipp": "spearman",
     "royal_macedon_ii_antiqon_qonat": "warrior",
@@ -7939,6 +11631,10 @@
     "royal_macedon_kassandr": "spearman",
     "royal_macedon_v_filipp": "archer",
     "royal_macedon_persey": "spearman",
+    "royal_macedon_i_antiqon_birgoz": "spearman",
+    "royal_macedon_i_demetri_poliorket": "warrior",
+    "royal_macedon_i_arxelay": "warrior",
+    "royal_macedon_iii_aminta": "rider",
     "royal_rome_sezar": "warrior",
     "royal_rome_avqust": "warrior",
     "royal_rome_i_konstantin": "rider",
@@ -7949,6 +11645,15 @@
     "royal_rome_vespasian": "legionary",
     "royal_rome_mark_avreli": "warrior",
     "royal_rome_diokletian": "warrior",
+    "royal_rome_neron": "warrior",
+    "royal_rome_septimi_sever": "warrior",
+    "royal_rome_i_feodosi": "warrior",
+    "royal_rome_kaliqula": "rider",
+    "royal_rome_titus": "warrior",
+    "royal_rome_kommod": "warrior",
+    "royal_rome_karakalla": "warrior",
+    "royal_rome_avrelian": "rider",
+    "royal_rome_antonin_pius": "warrior",
     "royal_mughal_babur": "elephant",
     "royal_mughal_ekber": "elephant",
     "royal_mughal_ovrengzib": "archer",
@@ -7956,6 +11661,9 @@
     "royal_mughal_humayun": "warrior",
     "royal_mughal_sah_cahan": "warrior",
     "royal_mughal_behadur_sah": "rider",
+    "royal_mughal_ii_sah_alem": "warrior",
+    "royal_mughal_mehemmed_sah": "archer",
+    "royal_mughal_ferruxsiyer": "rider",
     "royal_maratha_sivaji": "warrior",
     "royal_maratha_i_baji_rao": "rider",
     "royal_maratha_sambhaji": "rider",
@@ -7963,6 +11671,9 @@
     "royal_maratha_rajaram": "warrior",
     "royal_maratha_i_sahu": "spearman",
     "royal_maratha_balaji_visvanath": "archer",
+    "royal_maratha_nanasaheb": "rider",
+    "royal_maratha_ii_baji_rao": "warrior",
+    "royal_maratha_tarabai": "rider",
     "royal_france_napoleon": "conquistador",
     "royal_france_sarlman": "rider",
     "royal_france_xiv_ludovik": "warrior",
@@ -7970,12 +11681,24 @@
     "royal_france_i_fransisk": "rider",
     "royal_france_iv_henri": "archer",
     "royal_france_iii_napoleon": "warrior",
+    "royal_france_xlodviq": "warrior",
+    "royal_france_filipp_avqust": "rider",
+    "royal_france_ix_ludovik": "rider",
+    "royal_france_xvi_ludovik": "warrior",
+    "royal_france_hugo_kapet": "warrior",
+    "royal_france_vii_karl": "rider",
+    "royal_france_xi_ludovik": "archer",
+    "royal_france_xiii_ludovik": "archer",
+    "royal_france_xv_ludovik": "warrior",
+    "royal_france_lui_filipp": "warrior",
     "royal_prussia_boyuk_fridrix": "warrior",
     "royal_prussia_fridrix_vilhelm_i": "rider",
     "royal_prussia_i_vilhelm": "rider",
     "royal_prussia_boyuk_kurfurst_fridrix_vilhelm": "archer",
     "royal_prussia_i_fridrix": "warrior",
     "royal_prussia_ii_fridrix_vilhelm": "warrior",
+    "royal_prussia_iii_fridrix_vilhelm": "warrior",
+    "royal_prussia_iv_fridrix_vilhelm": "rider",
     "royal_russia_i_pyotr": "warrior",
     "royal_russia_ii_yekaterina": "rider",
     "royal_russia_iv_ivan": "archer",
@@ -7983,6 +11706,18 @@
     "royal_russia_aleksey_mixaylovic": "rider",
     "royal_russia_i_aleksandr": "warrior",
     "royal_russia_ii_aleksandr": "archer",
+    "royal_russia_yaroslav_mudrik": "warrior",
+    "royal_russia_i_vladimir": "warrior",
+    "royal_russia_aleksandr_nevski": "rider",
+    "royal_russia_dmitri_donskoy": "warrior",
+    "royal_russia_ryurik": "warrior",
+    "royal_russia_oleq": "warrior",
+    "royal_russia_boris_qodunov": "archer",
+    "royal_russia_i_mixail_romanov": "warrior",
+    "royal_russia_i_yelizaveta": "warrior",
+    "royal_russia_i_pavel": "warrior",
+    "royal_russia_i_nikolay": "rider",
+    "royal_russia_iii_aleksandr": "archer",
     "royal_china_qin_si_huanq": "warrior",
     "royal_china_han_vudi": "archer",
     "royal_china_kansi": "chukonu",
@@ -7990,24 +11725,48 @@
     "royal_china_honvu_min": "spearman",
     "royal_china_yonqle": "warrior",
     "royal_china_ven_di": "warrior",
+    "royal_china_vu_zetyan": "warrior",
+    "royal_china_tsyanlun": "rider",
+    "royal_china_liu_banq": "warrior",
+    "royal_china_nurhaci": "horseArcher",
+    "royal_china_yoncjen": "warrior",
+    "royal_china_sun_taizu": "archer",
+    "royal_china_tan_syuanzonq": "rider",
+    "royal_china_sui_yandi": "warrior",
     "royal_japan_oda_nobunaqa": "archer",
     "royal_japan_toyotomi_hideyosi": "warrior",
     "royal_japan_tokuqava_ieyasu": "warrior",
     "royal_japan_minamoto_yoritomo": "rider",
     "royal_japan_asikaga_takauci": "spearman",
     "royal_japan_meyci": "warrior",
+    "royal_japan_takeda_sinqen": "rider",
+    "royal_japan_uesuqi_kensin": "warrior",
+    "royal_japan_tokuqava_iemitsu": "warrior",
+    "royal_japan_tokuqava_yosimune": "archer",
+    "royal_japan_qodaiqo": "warrior",
+    "royal_japan_date_masamune": "archer",
+    "royal_japan_hojo_tokimune": "warrior",
     "royal_mongols_cingiz_xan": "rider",
     "royal_mongols_ogedey": "rider",
     "royal_mongols_xubilay": "rider",
     "royal_mongols_guyuk": "horseArcher",
     "royal_mongols_mongke": "keshik",
     "royal_mongols_ariq_boke": "warrior",
+    "royal_mongols_hulaku_xan": "rider",
+    "royal_mongols_qazan_xan": "horseArcher",
+    "royal_mongols_tolu": "rider",
+    "royal_mongols_toregene_xatun": "warrior",
     "royal_spain_v_karl": "spearman",
     "royal_spain_izabella_i": "rider",
     "royal_spain_ii_filipp": "archer",
     "royal_spain_ferdinand_araqonlu": "rider",
     "royal_spain_iii_filipp": "teppo",
     "royal_spain_iii_karl": "warrior",
+    "royal_spain_ii_karl": "warrior",
+    "royal_spain_iv_karl": "warrior",
+    "royal_spain_x_alfonso_mudrik": "rider",
+    "royal_spain_ii_izabella": "warrior",
+    "royal_spain_xii_alfonso": "rider",
     "royal_england_viktoriya": "warrior",
     "royal_england_boyuk_alfred": "warrior",
     "royal_england_i_elizabet": "archer",
@@ -8015,18 +11774,33 @@
     "royal_england_iii_edvard": "archer",
     "royal_england_v_henri": "spearman",
     "royal_england_viii_henri": "warrior",
+    "royal_england_i_vilyam_fateh": "rider",
+    "royal_england_i_ricard_sirurek": "rider",
+    "royal_england_ii_henri": "rider",
+    "royal_england_oliver_kromvel": "rider",
+    "royal_england_etelstan": "warrior",
+    "royal_england_torpaqsiz_con": "warrior",
+    "royal_england_iii_ricard": "warrior",
+    "royal_england_vii_henri": "warrior",
+    "royal_england_i_ceyms": "warrior",
+    "royal_england_iii_corc": "archer",
+    "royal_england_kralica_anna": "warrior",
     "royal_akkoyunlu_uzun_hesen": "rider",
     "royal_akkoyunlu_sultan_yaqub": "warrior",
     "royal_akkoyunlu_qara_yuluq_osman": "rider",
     "royal_akkoyunlu_qara_osman_oglu_eli_bey": "warrior",
     "royal_akkoyunlu_elvend_mirze": "archer",
     "royal_akkoyunlu_murad_bey": "rider",
+    "royal_akkoyunlu_rustem_bey": "rider",
+    "royal_akkoyunlu_gode_ehmed": "warrior",
+    "royal_akkoyunlu_qasim_bey": "archer",
     "royal_karakoyunlu_cahan_sah": "rider",
     "royal_karakoyunlu_qara_yusif": "rider",
     "royal_karakoyunlu_isgender_bey": "archer",
     "royal_karakoyunlu_bayram_xoca": "warrior",
     "royal_karakoyunlu_pirbudaq": "rider",
     "royal_karakoyunlu_heseneli": "warrior",
+    "royal_karakoyunlu_qara_mehemmed": "rider",
     "royal_afshar_nadir_sah": "teppo",
     "royal_afshar_adil_sah": "archer",
     "royal_afshar_sahrux_sah": "rider",
@@ -8034,38 +11808,52 @@
     "royal_ghaznavid_qezneli_mahmud": "elephant",
     "royal_ghaznavid_i_mesud": "rider",
     "royal_ghaznavid_sebuktekin": "warrior",
-    "royal_ghaznavid_mesud_i": "rider",
     "royal_ghaznavid_medud": "warrior",
     "royal_ghaznavid_ibrahimi_qeznevi": "archer",
     "royal_ghaznavid_behram_sah": "warrior",
+    "royal_ghaznavid_alptekin": "rider",
+    "royal_ghaznavid_iii_mesud": "warrior",
+    "royal_ghaznavid_xosrov_malik": "rider",
     "royal_khazar_yosef_xaqan": "rider",
     "royal_khazar_xaqan_bulan": "warrior",
     "royal_khazar_busir_xaqan": "horseArcher",
     "royal_khazar_barcil": "warrior",
+    "royal_khazar_obadiya": "warrior",
+    "royal_khazar_benyamin": "rider",
     "royal_uyghur_qutluq_bilge_kul_xaqan": "rider",
     "royal_uyghur_moyun_cor": "archer",
     "royal_uyghur_bogu_xaqan": "rider",
     "royal_uyghur_alp_qutluq": "rider",
-    "royal_uyghur_baga_tarkan": "spearman",
     "royal_uyghur_idiqut_baurchuk": "warrior",
+    "royal_uyghur_baoyi_xaqan": "rider",
     "royal_karakhanid_satuq_bugra_xan": "warrior",
     "royal_karakhanid_tamgac_bugra_xan": "rider",
     "royal_karakhanid_yusif_qedir_xan": "horseArcher",
     "royal_karakhanid_eli_arslan_xan": "warrior",
     "royal_karakhanid_i_ibrahim_tamgac": "spearman",
     "royal_karakhanid_mahmud_bugra": "rider",
+    "royal_karakhanid_bilge_kul_qedir_xan": "rider",
+    "royal_karakhanid_semsulmulk_nesr": "warrior",
+    "royal_karakhanid_arslan_xan_mehemmed": "archer",
     "royal_khwarazm_celaleddin_menguberdi": "rider",
     "royal_khwarazm_atsiz": "horseArcher",
     "royal_khwarazm_elaeddin_tekis": "rider",
     "royal_khwarazm_ilarslan": "warrior",
     "royal_khwarazm_sultansah": "archer",
     "royal_khwarazm_qutbeddin_mehemmed": "rider",
+    "royal_khwarazm_elaeddin_mehemmed": "rider",
+    "royal_khwarazm_anustekin": "rider",
     "royal_mamluk_sultan_baybars": "rider",
     "royal_mamluk_qutuz": "rider",
     "royal_mamluk_qalavun": "archer",
     "royal_mamluk_aybek": "warrior",
     "royal_mamluk_nesr_mehemmed": "spearman",
     "royal_mamluk_barsbay": "warrior",
+    "royal_mamluk_qaytbay": "warrior",
+    "royal_mamluk_secereddurr": "rider",
+    "royal_mamluk_qansu_qavri": "rider",
+    "royal_mamluk_ii_tumanbay": "warrior",
+    "royal_mamluk_el_esref_xelil": "archer",
     "royal_hephthalite_mihirakula": "elephant",
     "royal_hephthalite_toramana": "horseArcher",
     "royal_hephthalite_axsunvar": "rider",
@@ -8076,6 +11864,7 @@
     "royal_eldiguzid_mehemmed_cahan_pehlevan": "horseArcher",
     "royal_eldiguzid_nusreteddin_ebu_bekr": "warrior",
     "royal_eldiguzid_muzaffereddin_ozbek": "spearman",
+    "royal_eldiguzid_qutluq_inanc": "rider",
     "royal_egypt_ii_ramses": "rider",
     "royal_egypt_iii_tutmos": "archer",
     "royal_egypt_xatsepsut": "archer",
@@ -8084,125 +11873,230 @@
     "royal_egypt_coser": "spearman",
     "royal_egypt_tutanxamon": "warrior",
     "royal_egypt_akhenaton": "archer",
+    "royal_egypt_vii_kleopatra": "warrior",
+    "royal_egypt_narmer": "warrior",
+    "royal_egypt_i_ahmose": "rider",
+    "royal_egypt_i_seti": "archer",
+    "royal_egypt_iii_amenhotep": "warrior",
+    "royal_egypt_i_ptolemey": "spearman",
+    "royal_egypt_xafra": "warrior",
+    "royal_egypt_iii_senusret": "warrior",
+    "royal_egypt_i_tutmos": "rider",
+    "royal_egypt_taharqa": "archer",
     "royal_poland_iii_yan_sobieski": "rider",
     "royal_poland_i_boleslav": "rider",
     "royal_poland_ii_vladislav_yagello": "rider",
     "royal_poland_mieszko_i": "warrior",
     "royal_poland_kazimir_iii_boyuk": "warrior",
     "royal_poland_stefan_batory": "warrior",
+    "royal_poland_i_ziqmund_qoca": "warrior",
+    "royal_poland_iii_ziqmund_vaza": "rider",
+    "royal_poland_iv_kazimir_yagellon": "warrior",
+    "royal_poland_iv_vladislav_vaza": "rider",
+    "royal_poland_ii_avqust_guclu": "warrior",
     "royal_lithuania_vitovt": "horseArcher",
     "royal_lithuania_mindaugas": "rider",
     "royal_lithuania_gediminas": "warrior",
     "royal_lithuania_algirdas": "spearman",
     "royal_lithuania_kestutis": "warrior",
-    "royal_lithuania_jogaila": "warrior",
+    "royal_lithuania_traidenis": "warrior",
+    "royal_lithuania_vytenis": "rider",
+    "royal_lithuania_svitrigaila": "warrior",
     "royal_hungary_matyas_korvin": "rider",
     "royal_hungary_i_istvan": "rider",
     "royal_hungary_boyuk_layos": "archer",
     "royal_hungary_bela_iv": "warrior",
     "royal_hungary_ziqmund": "spearman",
     "royal_hungary_i_andre": "archer",
+    "royal_hungary_arpad": "horseArcher",
+    "royal_hungary_i_laslo": "rider",
+    "royal_hungary_kalman": "warrior",
+    "royal_hungary_bela_iii": "rider",
+    "royal_hungary_karl_robert": "rider",
     "royal_ayyubid_selaheddin": "ghulam",
     "royal_ayyubid_el_adil": "rider",
     "royal_ayyubid_el_kamil": "rider",
     "royal_ayyubid_el_efzel": "warrior",
     "royal_ayyubid_turansah": "warrior",
+    "royal_ayyubid_es_salih_eyyub": "rider",
+    "royal_ayyubid_ez_zahir_qazi": "warrior",
+    "royal_ayyubid_el_muezzem_isa": "rider",
+    "royal_ayyubid_el_esref_musa": "warrior",
     "royal_byzantium_i_yustinian": "rider",
     "royal_byzantium_i_herakli": "boru",
     "royal_byzantium_ii_vasili": "warrior",
     "royal_byzantium_i_bazil": "spearman",
     "royal_byzantium_i_aleksey_komnen": "rider",
     "royal_byzantium_xi_konstantin": "warrior",
+    "royal_byzantium_ii_feodosi": "warrior",
+    "royal_byzantium_iv_roman_diogen": "rider",
+    "royal_byzantium_viii_mixail_paleoloq": "warrior",
+    "royal_byzantium_ii_nikifor_foka": "rider",
+    "royal_byzantium_i_ioann_tzimiskes": "rider",
+    "royal_byzantium_ii_ioann_komnen": "archer",
+    "royal_byzantium_i_manuel_komnen": "rider",
+    "royal_byzantium_irina": "warrior",
     "royal_sassanid_i_xosrov_enusirevan": "rider",
     "royal_sassanid_i_erdesir": "warrior",
     "royal_sassanid_i_sapur": "elephant",
     "royal_sassanid_ii_sapur": "rider",
     "royal_sassanid_ii_yezdegird": "spearman",
     "royal_sassanid_ii_xosrov_perviz": "archer",
+    "royal_sassanid_v_behram_gur": "horseArcher",
+    "royal_sassanid_i_kavad": "warrior",
+    "royal_sassanid_i_yezdegird": "warrior",
+    "royal_sassanid_iii_yezdegird": "rider",
+    "royal_sassanid_borandoxt": "warrior",
     "royal_babylon_ii_navuxodonosor": "rider",
     "royal_babylon_hammurapi": "warrior",
     "royal_babylon_nabopalassar": "archer",
     "royal_babylon_belsassar": "warrior",
+    "royal_babylon_nabonid": "warrior",
+    "royal_babylon_i_navuxodonosor": "rider",
+    "royal_babylon_sumuabum": "spearman",
+    "royal_babylon_samsu_iluna": "warrior",
     "royal_assyria_assurbanipal": "archer",
     "royal_assyria_ii_sarqon": "rider",
     "royal_assyria_iii_tiqlatpalasar": "archer",
     "royal_assyria_i_tiqlatpalasar": "spearman",
     "royal_assyria_salmaneser_iii": "rider",
     "royal_assyria_sinxerib": "archer",
+    "royal_assyria_i_samsi_adad": "spearman",
+    "royal_assyria_ii_assurnasirpal": "rider",
+    "royal_assyria_asarhaddon": "warrior",
+    "royal_assyria_i_tukulti_ninurta": "archer",
+    "royal_assyria_ii_assur_ubalit": "warrior",
     "royal_hittite_i_suppiluliuma": "warrior",
     "royal_hittite_i_mursili": "warrior",
     "royal_hittite_ii_muvatalli": "spearman",
     "royal_hittite_i_hattusili": "warrior",
     "royal_hittite_tudhaliya_i": "archer",
     "royal_hittite_iii_hattusili": "rider",
+    "royal_hittite_i_labarna": "warrior",
+    "royal_hittite_telipinu": "warrior",
+    "royal_hittite_ii_mursili": "spearman",
+    "royal_hittite_ii_suppiluliuma": "archer",
     "royal_austria_mariya_tereza": "rider",
     "royal_austria_i_maksimilian": "warrior",
     "royal_austria_i_leopold": "warrior",
     "royal_austria_i_ferdinand": "warrior",
     "royal_austria_ii_iosif": "warrior",
     "royal_austria_i_frans_iosif": "rider",
+    "royal_austria_i_rudolf": "rider",
+    "royal_austria_vi_karl": "warrior",
+    "royal_austria_ii_ferdinand": "archer",
+    "royal_austria_ii_rudolf": "warrior",
+    "royal_austria_ii_leopold": "rider",
     "royal_sweden_qustav_adolf": "grenadier",
     "royal_sweden_xii_karl": "warrior",
     "royal_sweden_x_karl_qustav": "rider",
     "royal_sweden_i_qustav_vasa": "spearman",
     "royal_sweden_iii_qustav": "cossack",
     "royal_sweden_xiv_karl_yohan": "warrior",
+    "royal_sweden_kristina": "warrior",
+    "royal_sweden_xiv_erik": "warrior",
+    "royal_sweden_xi_karl": "warrior",
+    "royal_sweden_i_oskar": "archer",
     "royal_portugal_i_manuel": "conquistador",
     "royal_portugal_i_afonso": "rider",
     "royal_portugal_ii_juan": "archer",
     "royal_portugal_i_sebastiao": "spearman",
     "royal_portugal_i_pedro": "warrior",
+    "royal_portugal_i_juan": "warrior",
+    "royal_portugal_i_dinis": "archer",
+    "royal_portugal_iii_juan": "warrior",
+    "royal_portugal_iv_juan": "rider",
+    "royal_portugal_i_mariya": "warrior",
     "royal_netherlands_iii_vilhelm": "grenadier",
     "royal_netherlands_susqun_vilhelm": "warrior",
     "royal_netherlands_oranjli_moris": "warrior",
     "royal_netherlands_frederik_hendrik": "spearman",
     "royal_netherlands_jan_de_witt": "grenadier",
-    "royal_netherlands_i_vilhelm_oranjli": "warrior",
+    "royal_netherlands_ii_vilhelm_oranjli": "warrior",
     "royal_georgia_kralica_tamara": "rider",
     "royal_georgia_iv_david_quruculu": "rider",
     "royal_georgia_v_georgi": "archer",
     "royal_georgia_i_vaqtanq_qorqasali": "spearman",
     "royal_georgia_ii_irakli": "warrior",
+    "royal_georgia_iii_bagrat": "warrior",
+    "royal_georgia_iv_georgi_lasa": "rider",
+    "royal_georgia_rusudan": "warrior",
+    "royal_georgia_i_teymuraz": "archer",
     "royal_zulu_saka_zulu": "warrior",
     "royal_zulu_dingane": "warrior",
     "royal_zulu_setsivayo": "warrior",
     "royal_zulu_mpande": "warrior",
+    "royal_zulu_senzangakona": "spearman",
     "royal_mali_mansa_musa": "rider",
     "royal_mali_sundiata_keyta": "rider",
     "royal_mali_mansa_suleyman": "archer",
     "royal_mali_sakura": "warrior",
     "royal_mali_abu_bakr_ii": "warrior",
+    "royal_mali_mansa_uli": "rider",
+    "royal_mali_mansa_maqan": "warrior",
     "royal_inca_pacakuti": "warrior",
     "royal_inca_tupak_inka_yupanki": "archer",
     "royal_inca_huayna_kapak": "archer",
     "royal_inca_viracocha": "warrior",
     "royal_inca_atahualpa": "warrior",
+    "royal_inca_manko_kapak": "warrior",
+    "royal_inca_huaskar": "warrior",
+    "royal_inca_manko_inka_yupanki": "warrior",
+    "royal_inca_tupak_amaru": "archer",
+    "royal_inca_inka_roka": "warrior",
     "royal_aztec_ahuitsotl": "warrior",
     "royal_aztec_itskoatl": "warrior",
     "royal_aztec_i_montesuma": "warrior",
     "royal_aztec_acamapichtli": "spearman",
     "royal_aztec_ii_montesuma": "warrior",
     "royal_aztec_cuauhtemoc": "warrior",
+    "royal_aztec_aksayakatl": "warrior",
+    "royal_aztec_tisok": "warrior",
+    "royal_aztec_kuitlauak": "spearman",
+    "royal_aztec_uitsiliuitl": "archer",
+    "royal_aztec_cimalpopoka": "warrior",
     "royal_sparta_i_leonid": "spearman",
     "royal_sparta_i_kleomen": "warrior",
     "royal_sparta_ii_agesilay": "warrior",
     "royal_sparta_pausanias": "spearman",
+    "royal_sparta_ii_arxidam": "spearman",
+    "royal_sparta_iii_kleomen": "warrior",
+    "royal_sparta_iv_agis": "warrior",
+    "royal_sparta_nabis": "warrior",
     "royal_vikings_boyuk_knud": "warrior",
     "royal_vikings_harald_hardrada": "warrior",
     "royal_vikings_sumuksuz_ivar": "warrior",
     "royal_vikings_rollo": "rider",
     "royal_vikings_erik_qirmizi": "warrior",
     "royal_vikings_leif_erikson": "warrior",
+    "royal_vikings_ragnar_lodbrok": "warrior",
+    "royal_vikings_harald_mavidis": "warrior",
+    "royal_vikings_sven_cengelsaqqal": "warrior",
+    "royal_vikings_olaf_tryqvason": "warrior",
+    "royal_vikings_harald_gozelsacli": "warrior",
+    "royal_vikings_qorm_qoca": "archer",
     "royal_saka_tomris": "rider",
     "royal_saka_skunxa": "archer",
     "royal_saka_madi": "rider",
+    "royal_saka_zarina": "horseArcher",
+    "royal_saka_atey": "warrior",
+    "royal_saka_partatua": "rider",
     "royal_jerusalem_iv_balduin_maskali_kral": "rider",
     "royal_jerusalem_i_balduin": "spearman",
     "royal_jerusalem_ii_balduin": "warrior",
     "royal_jerusalem_iii_balduin": "catapult",
     "royal_jerusalem_fulk": "rider",
     "royal_jerusalem_amalrik": "archer",
-    "royal_jerusalem_luzinyanli_qay": "warrior"
+    "royal_jerusalem_luzinyanli_qay": "warrior",
+    "royal_jerusalem_qodfrua_bulyonlu": "rider",
+    "royal_jerusalem_melisenda": "warrior",
+    "royal_jerusalem_sibilla": "warrior",
+    "royal_jerusalem_brienli_ioann": "rider",
+    "royal_ghaznavid_mesud_i": "rider",
+    "royal_netherlands_i_vilhelm_oranjli": "warrior",
+    "royal_lithuania_jogaila": "rider",
+    "royal_uyghur_baga_tarkan": "rider",
+    "royal_gokturk_qara_curin": "rider"
   },
   "naval": [],
   "baseOf": {
@@ -8229,6 +12123,7 @@
     "royal_babylon_ii_navuxodonosor": "babylonChariot",
     "royal_assyria_assurbanipal": "shieldArchers",
     "royal_hittite_i_suppiluliuma": "ironSword",
+    "royal_hittite_ii_mursili": "hittiteSpear",
     "royal_sweden_qustav_adolf": "carolean",
     "royal_sweden_iii_qustav": "hakkapeliitta",
     "royal_portugal_i_manuel": "fidalgo",

@@ -500,13 +500,6 @@
       "persia.i-dara": 1,
       "mamluk.sultan-baybars": 1,
       "spain.v-karl": 1,
-      "persia.ii-kir": 1,
-      "rome.avqust": 1,
-      "france.sarlman": 1,
-      "china.qin-si-huanq": 1,
-      "mali.mansa-musa": 1,
-      "russia.i-pyotr": 1,
-      "mughal.ekber": 1,
       "akkoyunlu.uzun-hesen": 2,
       "gokturk.bilge-xaqan": 2,
       "ghaznavid.qezneli-mahmud": 2,
@@ -515,7 +508,32 @@
       "babylon.ii-navuxodonosor": 2,
       "assyria.assurbanipal": 2,
       "sweden.qustav-adolf": 2,
-      "macedon.ii-filipp": 2
+      "macedon.ii-filipp": 2,
+      "sparta.i-leonid": 1,
+      "japan.oda-nobunaqa": 1,
+      "france.xiv-ludovik": 1,
+      "england.i-elizabet": 1,
+      "egypt.vii-kleopatra": 1,
+      "mongols.hulaku-xan": 1,
+      "rome.trayan": 1,
+      "persia.kserks": 2,
+      "china.han-vudi": 2,
+      "china.kansi": 2,
+      "china.tsyanlun": 2,
+      "china.vu-zetyan": 2,
+      "england.i-vilyam-fateh": 2,
+      "england.i-ricard-sirurek": 2,
+      "mughal.ovrengzib": 2,
+      "mughal.sah-cahan": 2,
+      "babylon.hammurapi": 2,
+      "egypt.iii-tutmos": 2,
+      "mongols.ogedey": 2,
+      "seljuk.togrul-bey": 2,
+      "ottoman.osman-qazi": 2,
+      "sassanid.i-sapur": 2,
+      "russia.iv-ivan": 2,
+      "china.tayzong-tan": 2,
+      "spain.ii-filipp": 2
     },
     "legendaryTiers": {
       "mongols.cingiz-xan": 1,
@@ -531,7 +549,11 @@
       "persia.ii-kir": 2,
       "rome.avqust": 2,
       "france.sarlman": 2,
-      "china.qin-si-huanq": 2
+      "china.qin-si-huanq": 2,
+      "mali.mansa-musa": 2,
+      "russia.i-pyotr": 2,
+      "mughal.ekber": 2,
+      "mongols.xubilay": 2
     },
     "playableOnly": true,
     "duplicateQut": {
@@ -559,9 +581,15 @@
       "egypt.ii-ramses",
       "ayyubid.selaheddin",
       "afshar.nadir-sah",
-      "japan.oda-nobunaqa",
-      "sparta.i-leonid"
+      "mughal.ekber",
+      "france.sarlman",
+      "mali.mansa-musa",
+      "rome.avqust",
+      "russia.i-pyotr",
+      "china.qin-si-huanq",
+      "persia.ii-kir",
+      "mongols.xubilay"
     ],
-    "_legendary": "Əfsanəvi (4-cü nadirlik, 2026-12-20 təsdiqlənib): PDF-in ən məşhur 16 Epiki (əvvəlki 1-ci dərəcə). scripts/build-roster.py bu siyahıya görə roster.json-da rarity=legendary yazır. Qiymət üç pillə (2026-12-20): Əfsanəvi 15 000 / 12 500 / 10 000, Epik 8 000 / 6 500 / 5 000. Əfsanəvi sandıq 4 000 QUT. Sandıq faizləri (2026-12-20, istifadəçinin seçimi): Standart 74/21/4.5/0.5, Nadir 15/68/15/2, Epik 5/30/58/7, Əfsanəvi 0/0/80/20 (ən azı Epik). epicTiers-də 1-ci pillədə olan II Kir, Avqust, Şarlman, Qin Şi Huanq, Mansa Musa, I Pyotr, Əkbər yeni 602-lik siyahıda Əfsanəvidir: o siyahı oyuna girəndə legendaryTiers-dəki pillələri işləyəcək."
+    "_legendary": "Əfsanəvi (4-cü nadirlik): 602-lik siyahıda (2026-12-20, istifadəçinin qaydası: nadirlik şöhrət, dövlətin gücü, fəth və sərvətə görədir) 22 hökmdar. scripts/build-roster.py bu siyahıya görə roster.json-da rarity=legendary yazır. Qiymət üç pillə (2026-12-20): Əfsanəvi 15 000 / 12 500 / 10 000, Epik 8 000 / 6 500 / 5 000. Əfsanəvi sandıq 4 000 QUT. Sandıq faizləri (2026-12-20, istifadəçinin seçimi): Standart 74/21/4.5/0.5, Nadir 15/68/15/2, Epik 5/30/58/7, Əfsanəvi 0/0/80/20 (ən azı Epik). I Leonid və Oda Nobunaqa Epikə düşdü (Epik 1-ci pillə)."
   }
 }

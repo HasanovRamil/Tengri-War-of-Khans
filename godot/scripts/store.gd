@@ -115,6 +115,10 @@ func owns_ruler(id: String) -> bool:
 	Data.ensure()
 	if premium or owned.has(id):
 		return true
+	# a duplicate the catalogue listed twice was merged into this ruler: its owner owns this one
+	for gone in Data.merged:
+		if Data.merged[gone] == id and owned.has(gone):
+			return true
 	var r = Data.roster.get(id)
 	if r == null or not (r.get("legacy") is String):
 		return false
