@@ -1489,6 +1489,10 @@ app.get('/my-data', (_req, res) => {
   );
 });
 
+// AdMob's app-ads.txt (the same line as website/app-ads.txt): AdMob reads it from the root of the
+// developer website listed on Google Play, so this only counts when that site's root reaches this server.
+app.get('/app-ads.txt', (_req, res) => res.type('text/plain').send('google.com, pub-9978462588406677, DIRECT, f08c47fec0942fa0\n'));
+
 // Windows version: the game build the desktop app updates itself from (deploy.sh puts it here)
 app.use(
   '/desktop',
