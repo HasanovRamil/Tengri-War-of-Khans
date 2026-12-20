@@ -270,6 +270,18 @@ static func diplomacy(g) -> Control:
 		action_body.add_child(grid)
 		for o in outgoing:
 			grid.add_child(_dip_outgoing(g, s, o))
+	# Gifts are delivered immediately, so they are events rather than pending offers.
+	# Show the player's recent gifts here; otherwise they appear to vanish after sending.
+	var sent_gifts: Array = []
+	for e in s.get("lastEvents", []):
+		if e.get("kind") == "gift" and e.get("playerId") == g.ME:
+			sent_gifts.append(e)
+	if not sent_gifts.is_empty():
+		action_body.add_child(_dip_head("🎁", I18n.t("Son göndərdiyim hədiyyələr"), UiKit.DIM))
+		for e in sent_gifts:
+			var recipient = Rules.player(s, String(e.get("to", "")))
+			var recipient_name := I18n.player_name(recipient) if recipient != null else "—"
+			action_body.add_child(_dip_note(I18n.t("{p}: {t}", {"p": recipient_name, "t": String(e.get("text", ""))}), UiKit.TURQ))
 	if met.is_empty():
 		action_body.add_child(_dip_note(I18n.t("Hələ heç bir dövlətlə qarşılaşmamısan. Kəşfə çıx!"), UiKit.DIM))
 	else:
@@ -678,6 +690,13 @@ static func composer(g, p: Dictionary, mode: String) -> void:
 	var close_btn := UiKit.button("× " + I18n.t("Bağla"), func(): overlay.queue_free(), "second")
 	close_btn.custom_minimum_size = Vector2(104, 44)
 	head.add_child(close_btn)
+	# The main diplomacy close button sits behind this modal. Tapping outside
+	# the dialog closes the composer so the diplomacy page can be closed normally.
+	overlay.gui_input.connect(func(event):
+		if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
+			if not panel.get_global_rect().has_point(event.position):
+				overlay.queue_free()
+	)
 	var sc := ScrollContainer.new()
 	sc.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	sc.size_flags_vertical = Control.SIZE_EXPAND_FILL
