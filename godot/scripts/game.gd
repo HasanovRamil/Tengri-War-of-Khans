@@ -528,7 +528,12 @@ func _sync_units(s: Dictionary, vis := _vis) -> void:
 		if ordered_id != "":
 			ordered_ids[ordered_id] = true
 	for id in units.keys():
-		if not s.units.has(id):
+		# a sprite whose id now names another unit goes too: a soldier trained in my plan gets the next
+		# free id, but when the round is played the computers (or earlier rulers) may train first, so the
+		# same id belongs to someone else. The old picture stayed and was moved to the other unit's tile:
+		# ships and soldiers seemed to swap places after "Turu bitir".
+		var now = s.units.get(id)
+		if now == null or units[id].unit_type != String(now.type) or units[id].owner_id != String(now.owner):
 			units[id].queue_free()
 			units.erase(id)
 	for id in s.units:

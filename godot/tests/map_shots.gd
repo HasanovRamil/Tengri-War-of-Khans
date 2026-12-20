@@ -30,6 +30,36 @@ func _ready() -> void:
 			await _frames(1)
 		g.skip_replay()
 		await _frames(2)
+	# every soldier on the map is drawn as itself: an id from my plan (a soldier I trained) may belong
+	# to another unit after the round (the computers trained first), and its old picture was kept
+	var wrong := []
+	for id in g.units:
+		var u = g.plan.units.get(id)
+		if u != null and (g.units[id].unit_type != u.type or g.units[id].owner_id != u.owner):
+			wrong.append("%s drawn as %s/%s, is %s/%s" % [id, g.units[id].unit_type, g.units[id].owner_id, u.type, u.owner])
+	if not wrong.is_empty():
+		push_error("MAP_FAILED: units drawn as other units: " + ", ".join(PackedStringArray(wrong)))
+		get_tree().quit(1)
+		return
+	print("units drawn as themselves: ", g.units.size())
+	# the case itself: an id from my plan now names another state's unit of another kind
+	var mine := ""
+	for id in g.plan.units:
+		if g.plan.units[id].owner == "p0" and g.units.has(id):
+			mine = id
+			break
+	var other := Rules.player(g.plan, "p1")
+	g.plan.units[mine].owner = "p1"
+	g.plan.units[mine].type = "ship" if g.plan.units[mine].type != "ship" else "warrior"
+	g._sync_units(g.plan)
+	var v = g.units.get(mine)
+	if v == null or v.unit_type != g.plan.units[mine].type or v.owner_id != "p1" or other.is_empty():
+		push_error("MAP_FAILED: a reused id keeps the old unit's picture")
+		get_tree().quit(1)
+		return
+	print("a reused id is drawn as its new unit")
+	g.plan = Turn.clone(g.state)
+	g._redraw()
 	var cap: Dictionary = Rules.cities_of(g.plan, "p0")[0]
 	g.select_tile(Vector2i(-1, -1))
 	g.rig.level = 2.2
