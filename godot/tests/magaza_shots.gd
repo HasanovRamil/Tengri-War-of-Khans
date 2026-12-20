@@ -161,7 +161,7 @@ func _run() -> void:
 	await _shot("ref_ruler_sheet")
 	s._close_modal()
 	await _frames(2)
-	s._ruler_sheet("ottoman.osman-qazi")
+	s._ruler_sheet("ottoman.orxan-qazi")
 	await _frames(4)
 	_check(s.find_child("BuyRuler", true, false) == null, "a Standard or Rare ruler only comes from chests")
 	await _shot("ref_ruler_sheet_chest_only")

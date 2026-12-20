@@ -101,7 +101,7 @@ try {
   check(both.filter((r) => r.status === 200).length === 1, 'two chests at once on Qut for one: exactly one opens');
 
   const rulers = await call('GET', '/api/rulers', T);
-  check(rulers.length === 358 && rulers.some((r: any) => r.owned), 'the roster with prices and what is owned');
+  check(rulers.length === 602 && rulers.some((r: any) => r.owned), 'the roster with prices and what is owned');
   const cols = await call('GET', '/api/collections', T);
   check(cols.length === 57 && cols.every((x: any) => typeof x.cost === 'number'), 'collections with their completion cost');
   check((await raw('POST', '/api/wallet/rotation', T, { rulerId: w.rotation.rulers[0].id }, AZ)).status === 400, 'the weekly Epic needs its Qut');

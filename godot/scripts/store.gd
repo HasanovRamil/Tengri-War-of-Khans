@@ -115,6 +115,10 @@ func owns_ruler(id: String) -> bool:
 	Data.ensure()
 	if premium or owned.has(id):
 		return true
+	# a ruler the catalogue had twice: the dropped id (shared/roster.json "merged") holds the kept ruler
+	for gone in Data.roster_merged:
+		if Data.roster_merged[gone] == id and owned.has(gone):
+			return true
 	var r = Data.roster.get(id)
 	if r == null or not (r.get("legacy") is String):
 		return false

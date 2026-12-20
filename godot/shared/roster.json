@@ -59,6 +59,13 @@
   "Sakalar": "saka",
   "Qüds Krallığı [YENİ]": "jerusalem"
  },
+ "merged": {
+  "ghaznavid.mesud-i": "ghaznavid.i-mesud",
+  "netherlands.i-vilhelm-oranjli": "netherlands.susqun-vilhelm",
+  "lithuania.jogaila": "poland.ii-vladislav-yagello",
+  "uyghur.baga-tarkan": "uyghur.alp-qutluq",
+  "gokturk.qara-curin": "gokturk.tardu"
+ },
  "rulers": [
   {
    "id": "europeanHuns.attila",
@@ -114,7 +121,7 @@
    "id": "europeanHuns.ernek",
    "civId": "europeanHuns",
    "name": "Ernək",
-   "rarity": "rare",
+   "rarity": "standard",
    "legacy": null,
    "portrait": null,
    "unique": {
@@ -254,6 +261,63 @@
    "unitType": "royal_europeanhuns_dengizik"
   },
   {
+   "id": "europeanHuns.bleda",
+   "civId": "europeanHuns",
+   "name": "Bleda",
+   "rarity": "rare",
+   "legacy": null,
+   "portrait": null,
+   "unique": {
+    "name": "German piyadası",
+    "role": "Piyada",
+    "hp": 12,
+    "attack": 2,
+    "defense": 4,
+    "move": 1,
+    "range": 1,
+    "basedOn": "germanAlly"
+   },
+   "unitType": "royal_europeanhuns_bleda"
+  },
+  {
+   "id": "europeanHuns.balamir",
+   "civId": "europeanHuns",
+   "name": "Balamir",
+   "rarity": "standard",
+   "legacy": null,
+   "portrait": null,
+   "unique": {
+    "name": "Kəməndçi atlı (Balamir)",
+    "role": "Süvari",
+    "hp": 12,
+    "attack": 3,
+    "defense": 1,
+    "move": 3,
+    "range": 1,
+    "basedOn": "lassoRider"
+   },
+   "unitType": "royal_europeanhuns_balamir"
+  },
+  {
+   "id": "europeanHuns.karaton",
+   "civId": "europeanHuns",
+   "name": "Karaton",
+   "rarity": "standard",
+   "legacy": null,
+   "portrait": null,
+   "unique": {
+    "name": "Loqad mühafizəsi (Karaton)",
+    "role": "Süvari",
+    "hp": 13,
+    "attack": 3,
+    "defense": 2,
+    "move": 2,
+    "range": 1,
+    "basedOn": "logadGuard"
+   },
+   "unitType": "royal_europeanhuns_karaton"
+  },
+  {
    "id": "greatHuns.mete-xan",
    "civId": "greatHuns",
    "name": "Mete Xan",
@@ -282,7 +346,7 @@
    "id": "greatHuns.ho-han-ye",
    "civId": "greatHuns",
    "name": "Ho-han-ye",
-   "rarity": "rare",
+   "rarity": "standard",
    "legacy": null,
    "portrait": null,
    "unique": {
@@ -300,7 +364,7 @@
    "id": "greatHuns.panu",
    "civId": "greatHuns",
    "name": "Panu",
-   "rarity": "rare",
+   "rarity": "standard",
    "legacy": null,
    "portrait": null,
    "unique": {
@@ -447,6 +511,44 @@
    "unitType": "royal_greathuns_uculyu"
   },
   {
+   "id": "greatHuns.juncen",
+   "civId": "greatHuns",
+   "name": "Junçen",
+   "rarity": "standard",
+   "legacy": null,
+   "portrait": null,
+   "unique": {
+    "name": "Fitli oxçu",
+    "role": "Atlı oxçu",
+    "hp": 12,
+    "attack": 2,
+    "defense": 1,
+    "move": 3,
+    "range": 2,
+    "basedOn": "whistlingArcher"
+   },
+   "unitType": "royal_greathuns_juncen"
+  },
+  {
+   "id": "greatHuns.cici",
+   "civId": "greatHuns",
+   "name": "Çiçi",
+   "rarity": "standard",
+   "legacy": null,
+   "portrait": null,
+   "unique": {
+    "name": "Şanyü mühafizəçisi (Çiçi)",
+    "role": "Süvari",
+    "hp": 13,
+    "attack": 3,
+    "defense": 2,
+    "move": 2,
+    "range": 1,
+    "basedOn": "chanyuGuard"
+   },
+   "unitType": "royal_greathuns_cici"
+  },
+  {
    "id": "ottoman.fatih-sultan-mehmed",
    "civId": "ottoman",
    "name": "Fatih Sultan Mehmed",
@@ -526,7 +628,7 @@
    "id": "ottoman.osman-qazi",
    "civId": "ottoman",
    "name": "Osman Qazi",
-   "rarity": "rare",
+   "rarity": "epic",
    "legacy": null,
    "portrait": null,
    "unique": {
@@ -780,6 +882,272 @@
    "unitType": "royal_ottoman_i_ebdulhemid"
   },
   {
+   "id": "ottoman.ii-beyazid",
+   "civId": "ottoman",
+   "name": "II Bəyazid",
+   "rarity": "rare",
+   "legacy": null,
+   "portrait": null,
+   "unique": {
+    "name": "Dəli (II Bəyazid)",
+    "role": "Süvari",
+    "hp": 12,
+    "attack": 3,
+    "defense": 1,
+    "move": 3,
+    "range": 1,
+    "basedOn": "deli"
+   },
+   "unitType": "royal_ottoman_ii_beyazid"
+  },
+  {
+   "id": "ottoman.i-mehmed-celebi",
+   "civId": "ottoman",
+   "name": "I Mehmed Çələbi",
+   "rarity": "rare",
+   "legacy": null,
+   "portrait": null,
+   "unique": {
+    "name": "Sipahi (I Mehmed Çələbi)",
+    "role": "Süvari",
+    "hp": 13,
+    "attack": 3,
+    "defense": 2,
+    "move": 2,
+    "range": 1,
+    "basedOn": "sipahi"
+   },
+   "unitType": "royal_ottoman_i_mehmed_celebi"
+  },
+  {
+   "id": "ottoman.ii-mahmud",
+   "civId": "ottoman",
+   "name": "II Mahmud",
+   "rarity": "rare",
+   "legacy": null,
+   "portrait": null,
+   "unique": {
+    "name": "Yeniçəri (II Mahmud)",
+    "role": "Nizəçi",
+    "hp": 12,
+    "attack": 3,
+    "defense": 2,
+    "move": 1,
+    "range": 2,
+    "basedOn": "janissary"
+   },
+   "unitType": "royal_ottoman_ii_mahmud"
+  },
+  {
+   "id": "ottoman.iii-selim",
+   "civId": "ottoman",
+   "name": "III Səlim",
+   "rarity": "rare",
+   "legacy": null,
+   "portrait": null,
+   "unique": {
+    "name": "Dəli (III Səlim)",
+    "role": "Süvari",
+    "hp": 12,
+    "attack": 3,
+    "defense": 1,
+    "move": 3,
+    "range": 1,
+    "basedOn": "deli"
+   },
+   "unitType": "royal_ottoman_iii_selim"
+  },
+  {
+   "id": "ottoman.ii-selim",
+   "civId": "ottoman",
+   "name": "II Səlim",
+   "rarity": "standard",
+   "legacy": null,
+   "portrait": null,
+   "unique": {
+    "name": "Sipahi (II Səlim)",
+    "role": "Süvari",
+    "hp": 13,
+    "attack": 3,
+    "defense": 2,
+    "move": 2,
+    "range": 1,
+    "basedOn": "sipahi"
+   },
+   "unitType": "royal_ottoman_ii_selim"
+  },
+  {
+   "id": "ottoman.iii-murad",
+   "civId": "ottoman",
+   "name": "III Murad",
+   "rarity": "standard",
+   "legacy": null,
+   "portrait": null,
+   "unique": {
+    "name": "Yeniçəri (III Murad)",
+    "role": "Nizəçi",
+    "hp": 12,
+    "attack": 3,
+    "defense": 2,
+    "move": 1,
+    "range": 2,
+    "basedOn": "janissary"
+   },
+   "unitType": "royal_ottoman_iii_murad"
+  },
+  {
+   "id": "ottoman.iii-mehmed",
+   "civId": "ottoman",
+   "name": "III Mehmed",
+   "rarity": "standard",
+   "legacy": null,
+   "portrait": null,
+   "unique": {
+    "name": "Dəli (III Mehmed)",
+    "role": "Süvari",
+    "hp": 12,
+    "attack": 3,
+    "defense": 1,
+    "move": 3,
+    "range": 1,
+    "basedOn": "deli"
+   },
+   "unitType": "royal_ottoman_iii_mehmed"
+  },
+  {
+   "id": "ottoman.genc-osman",
+   "civId": "ottoman",
+   "name": "Gənc Osman",
+   "rarity": "standard",
+   "legacy": null,
+   "portrait": null,
+   "unique": {
+    "name": "Sipahi (Gənc Osman)",
+    "role": "Süvari",
+    "hp": 13,
+    "attack": 3,
+    "defense": 2,
+    "move": 2,
+    "range": 1,
+    "basedOn": "sipahi"
+   },
+   "unitType": "royal_ottoman_genc_osman"
+  },
+  {
+   "id": "ottoman.i-ibrahim",
+   "civId": "ottoman",
+   "name": "I İbrahim",
+   "rarity": "standard",
+   "legacy": null,
+   "portrait": null,
+   "unique": {
+    "name": "Yeniçəri (I İbrahim)",
+    "role": "Nizəçi",
+    "hp": 12,
+    "attack": 3,
+    "defense": 2,
+    "move": 1,
+    "range": 2,
+    "basedOn": "janissary"
+   },
+   "unitType": "royal_ottoman_i_ibrahim"
+  },
+  {
+   "id": "ottoman.iv-mehmed",
+   "civId": "ottoman",
+   "name": "IV Mehmed",
+   "rarity": "standard",
+   "legacy": null,
+   "portrait": null,
+   "unique": {
+    "name": "Dəli (IV Mehmed)",
+    "role": "Süvari",
+    "hp": 12,
+    "attack": 3,
+    "defense": 1,
+    "move": 3,
+    "range": 1,
+    "basedOn": "deli"
+   },
+   "unitType": "royal_ottoman_iv_mehmed"
+  },
+  {
+   "id": "ottoman.ii-mustafa",
+   "civId": "ottoman",
+   "name": "II Mustafa",
+   "rarity": "standard",
+   "legacy": null,
+   "portrait": null,
+   "unique": {
+    "name": "Sipahi (II Mustafa)",
+    "role": "Süvari",
+    "hp": 13,
+    "attack": 3,
+    "defense": 2,
+    "move": 2,
+    "range": 1,
+    "basedOn": "sipahi"
+   },
+   "unitType": "royal_ottoman_ii_mustafa"
+  },
+  {
+   "id": "ottoman.iii-ehmed",
+   "civId": "ottoman",
+   "name": "III Əhməd",
+   "rarity": "standard",
+   "legacy": null,
+   "portrait": null,
+   "unique": {
+    "name": "Yeniçəri (III Əhməd)",
+    "role": "Nizəçi",
+    "hp": 12,
+    "attack": 3,
+    "defense": 2,
+    "move": 1,
+    "range": 2,
+    "basedOn": "janissary"
+   },
+   "unitType": "royal_ottoman_iii_ehmed"
+  },
+  {
+   "id": "ottoman.ebdulmecid",
+   "civId": "ottoman",
+   "name": "Əbdülməcid",
+   "rarity": "standard",
+   "legacy": null,
+   "portrait": null,
+   "unique": {
+    "name": "Dəli (Əbdülməcid)",
+    "role": "Süvari",
+    "hp": 12,
+    "attack": 3,
+    "defense": 1,
+    "move": 3,
+    "range": 1,
+    "basedOn": "deli"
+   },
+   "unitType": "royal_ottoman_ebdulmecid"
+  },
+  {
+   "id": "ottoman.ebduleziz",
+   "civId": "ottoman",
+   "name": "Əbdüləziz",
+   "rarity": "standard",
+   "legacy": null,
+   "portrait": null,
+   "unique": {
+    "name": "Sipahi (Əbdüləziz)",
+    "role": "Süvari",
+    "hp": 13,
+    "attack": 3,
+    "defense": 2,
+    "move": 2,
+    "range": 1,
+    "basedOn": "sipahi"
+   },
+   "unitType": "royal_ottoman_ebduleziz"
+  },
+  {
    "id": "safavid.sah-ismayil",
    "civId": "safavid",
    "name": "Şah İsmayıl",
@@ -858,7 +1226,7 @@
    "id": "safavid.ii-sah-ismayil",
    "civId": "safavid",
    "name": "II Şah İsmayıl",
-   "rarity": "rare",
+   "rarity": "standard",
    "legacy": null,
    "portrait": null,
    "unique": {
@@ -998,6 +1366,63 @@
    "unitType": "royal_safavid_sam_mirze"
   },
   {
+   "id": "safavid.mehemmed-xudabende",
+   "civId": "safavid",
+   "name": "Məhəmməd Xudabəndə",
+   "rarity": "standard",
+   "legacy": null,
+   "portrait": null,
+   "unique": {
+    "name": "Qızılbaş",
+    "role": "Süvari",
+    "hp": 13,
+    "attack": 3,
+    "defense": 2,
+    "move": 2,
+    "range": 1,
+    "basedOn": "qizilbash"
+   },
+   "unitType": "royal_safavid_mehemmed_xudabende"
+  },
+  {
+   "id": "safavid.sah-sefi",
+   "civId": "safavid",
+   "name": "Şah Səfi",
+   "rarity": "standard",
+   "legacy": null,
+   "portrait": null,
+   "unique": {
+    "name": "Tüfəngçi",
+    "role": "Oxçu",
+    "hp": 12,
+    "attack": 4,
+    "defense": 1,
+    "move": 1,
+    "range": 2,
+    "basedOn": "tufangchi"
+   },
+   "unitType": "royal_safavid_sah_sefi"
+  },
+  {
+   "id": "safavid.iii-abbas",
+   "civId": "safavid",
+   "name": "III Abbas",
+   "rarity": "standard",
+   "legacy": null,
+   "portrait": null,
+   "unique": {
+    "name": "Qorçu mühafizəçisi (III Abbas)",
+    "role": "Süvari",
+    "hp": 13,
+    "attack": 3,
+    "defense": 2,
+    "move": 2,
+    "range": 1,
+    "basedOn": "qorchu"
+   },
+   "unitType": "royal_safavid_iii_abbas"
+  },
+  {
    "id": "gokturk.bilge-xaqan",
    "civId": "gokturk",
    "name": "Bilgə Xaqan",
@@ -1134,29 +1559,80 @@
    "unitType": "royal_gokturk_tardu"
   },
   {
-   "id": "gokturk.qara-curin",
+   "id": "gokturk.qapagan-xaqan",
    "civId": "gokturk",
-   "name": "Qara Çurin",
+   "name": "Qapağan Xaqan",
+   "rarity": "rare",
+   "legacy": null,
+   "portrait": null,
+   "unique": {
+    "name": "Börü atlısı",
+    "role": "Süvari",
+    "hp": 13,
+    "attack": 3,
+    "defense": 2,
+    "move": 2,
+    "range": 1,
+    "basedOn": "boru"
+   },
+   "unitType": "royal_gokturk_qapagan_xaqan"
+  },
+  {
+   "id": "gokturk.istemi-xaqan",
+   "civId": "gokturk",
+   "name": "İstemi Xaqan",
+   "rarity": "rare",
+   "legacy": null,
+   "portrait": null,
+   "unique": {
+    "name": "Tarxan oxçusu (İstemi Xaqan)",
+    "role": "Atlı oxçu",
+    "hp": 12,
+    "attack": 3,
+    "defense": 1,
+    "move": 2,
+    "range": 2,
+    "basedOn": "tarkhanArcher"
+   },
+   "unitType": "royal_gokturk_istemi_xaqan"
+  },
+  {
+   "id": "gokturk.taspar-xaqan",
+   "civId": "gokturk",
+   "name": "Taspar Xaqan",
    "rarity": "standard",
    "legacy": null,
    "portrait": null,
    "unique": {
-    "name": "Bozqır Mühafizi",
-    "role": "Müdafiəçi",
-    "hp": 12,
-    "attack": 2,
-    "defense": 4,
+    "name": "Dəmirçi piyadası (Taspar Xaqan)",
+    "role": "Piyada",
+    "hp": 15,
+    "attack": 3,
+    "defense": 2,
     "move": 1,
     "range": 1,
-    "pdf": {
-     "name": "Bozqır Mühafizi",
-     "hp": 12,
-     "attack": 2,
-     "defense": 3,
-     "move": 1
-    }
+    "basedOn": "ironFoot"
    },
-   "unitType": "royal_gokturk_qara_curin"
+   "unitType": "royal_gokturk_taspar_xaqan"
+  },
+  {
+   "id": "gokturk.illig-xaqan",
+   "civId": "gokturk",
+   "name": "İllig Xaqan",
+   "rarity": "standard",
+   "legacy": null,
+   "portrait": null,
+   "unique": {
+    "name": "Börü atlısı (İllig Xaqan)",
+    "role": "Süvari",
+    "hp": 13,
+    "attack": 3,
+    "defense": 2,
+    "move": 2,
+    "range": 1,
+    "basedOn": "boru"
+   },
+   "unitType": "royal_gokturk_illig_xaqan"
   },
   {
    "id": "seljuk.alp-arslan",
@@ -1212,7 +1688,7 @@
    "id": "seljuk.togrul-bey",
    "civId": "seljuk",
    "name": "Toğrul bəy",
-   "rarity": "rare",
+   "rarity": "epic",
    "legacy": "seljuk:1",
    "portrait": "seljuk_0",
    "unique": {
@@ -1255,7 +1731,7 @@
    "id": "seljuk.i-qilinc-arslan",
    "civId": "seljuk",
    "name": "I Qılınc Arslan",
-   "rarity": "standard",
+   "rarity": "rare",
    "legacy": null,
    "portrait": null,
    "unique": {
@@ -1343,6 +1819,101 @@
     "range": 1
    },
    "unitType": "royal_seljuk_i_mehemmed_teper"
+  },
+  {
+   "id": "seljuk.cagri-bey",
+   "civId": "seljuk",
+   "name": "Çağrı bəy",
+   "rarity": "rare",
+   "legacy": null,
+   "portrait": null,
+   "unique": {
+    "name": "Qulam",
+    "role": "Süvari",
+    "hp": 13,
+    "attack": 3,
+    "defense": 2,
+    "move": 2,
+    "range": 1,
+    "basedOn": "ghulam"
+   },
+   "unitType": "royal_seljuk_cagri_bey"
+  },
+  {
+   "id": "seljuk.selcuq-bey",
+   "civId": "seljuk",
+   "name": "Səlcuq bəy",
+   "rarity": "rare",
+   "legacy": null,
+   "portrait": null,
+   "unique": {
+    "name": "Türkmən axıncısı (Səlcuq bəy)",
+    "role": "Süvari",
+    "hp": 12,
+    "attack": 3,
+    "defense": 1,
+    "move": 3,
+    "range": 1,
+    "basedOn": "turkmenRaider"
+   },
+   "unitType": "royal_seljuk_selcuq_bey"
+  },
+  {
+   "id": "seljuk.sultan-sencer",
+   "civId": "seljuk",
+   "name": "Sultan Səncər",
+   "rarity": "rare",
+   "legacy": null,
+   "portrait": null,
+   "unique": {
+    "name": "Malazgird oxçusu (Sultan Səncər)",
+    "role": "Atlı oxçu",
+    "hp": 12,
+    "attack": 3,
+    "defense": 1,
+    "move": 2,
+    "range": 2,
+    "basedOn": "malazgirdArcher"
+   },
+   "unitType": "royal_seljuk_sultan_sencer"
+  },
+  {
+   "id": "seljuk.berkyaruq",
+   "civId": "seljuk",
+   "name": "Berkyaruq",
+   "rarity": "standard",
+   "legacy": null,
+   "portrait": null,
+   "unique": {
+    "name": "Qulam (Berkyaruq)",
+    "role": "Süvari",
+    "hp": 13,
+    "attack": 3,
+    "defense": 2,
+    "move": 2,
+    "range": 1,
+    "basedOn": "ghulam"
+   },
+   "unitType": "royal_seljuk_berkyaruq"
+  },
+  {
+   "id": "seljuk.i-qiyaseddin-keyxosrov",
+   "civId": "seljuk",
+   "name": "I Qiyasəddin Keyxosrov",
+   "rarity": "standard",
+   "legacy": null,
+   "portrait": null,
+   "unique": {
+    "name": "Türkmən axıncısı (I Qiyasəddin Keyxosrov)",
+    "role": "Süvari",
+    "hp": 12,
+    "attack": 3,
+    "defense": 1,
+    "move": 3,
+    "range": 1,
+    "basedOn": "turkmenRaider"
+   },
+   "unitType": "royal_seljuk_i_qiyaseddin_keyxosrov"
   },
   {
    "id": "timurid.emir-teymur",
@@ -1474,7 +2045,7 @@
    "id": "timurid.huseyn-bayqara",
    "civId": "timurid",
    "name": "Hüseyn Bayqara",
-   "rarity": "standard",
+   "rarity": "rare",
    "legacy": null,
    "portrait": null,
    "unique": {
@@ -1519,6 +2090,63 @@
     }
    },
    "unitType": "royal_timurid_miransah"
+  },
+  {
+   "id": "timurid.pir-mehemmed",
+   "civId": "timurid",
+   "name": "Pir Məhəmməd",
+   "rarity": "standard",
+   "legacy": null,
+   "portrait": null,
+   "unique": {
+    "name": "Od dəvəsi (Pir Məhəmməd)",
+    "role": "Süvari",
+    "hp": 12,
+    "attack": 5,
+    "defense": 0,
+    "move": 2,
+    "range": 1,
+    "basedOn": "fireCamel"
+   },
+   "unitType": "royal_timurid_pir_mehemmed"
+  },
+  {
+   "id": "timurid.ebdulletif-mirze",
+   "civId": "timurid",
+   "name": "Əbdüllətif Mirzə",
+   "rarity": "standard",
+   "legacy": null,
+   "portrait": null,
+   "unique": {
+    "name": "Tavaçi qvardiyası (Əbdüllətif Mirzə)",
+    "role": "Süvari",
+    "hp": 13,
+    "attack": 3,
+    "defense": 2,
+    "move": 2,
+    "range": 1,
+    "basedOn": "tavachi"
+   },
+   "unitType": "royal_timurid_ebdulletif_mirze"
+  },
+  {
+   "id": "timurid.bediuzzaman-mirze",
+   "civId": "timurid",
+   "name": "Bədiüzzaman Mirzə",
+   "rarity": "standard",
+   "legacy": null,
+   "portrait": null,
+   "unique": {
+    "name": "Döyüş fili (Bədiüzzaman Mirzə)",
+    "role": "Döyüş fili",
+    "hp": 16,
+    "attack": 4,
+    "defense": 1,
+    "move": 1,
+    "range": 1,
+    "basedOn": "elephant"
+   },
+   "unitType": "royal_timurid_bediuzzaman_mirze"
   },
   {
    "id": "goldenHorde.batu-xan",
@@ -1707,6 +2335,101 @@
    "unitType": "royal_goldenhorde_edige"
   },
   {
+   "id": "goldenHorde.ehmed-xan",
+   "civId": "goldenHorde",
+   "name": "Əhməd xan",
+   "rarity": "rare",
+   "legacy": null,
+   "portrait": null,
+   "unique": {
+    "name": "Bahadur",
+    "role": "Süvari",
+    "hp": 13,
+    "attack": 3,
+    "defense": 2,
+    "move": 2,
+    "range": 1,
+    "basedOn": "bahadur"
+   },
+   "unitType": "royal_goldenhorde_ehmed_xan"
+  },
+  {
+   "id": "goldenHorde.mongke-teymur",
+   "civId": "goldenHorde",
+   "name": "Möngke Teymur",
+   "rarity": "standard",
+   "legacy": null,
+   "portrait": null,
+   "unique": {
+    "name": "Qıpçaq atlısı (Möngke Teymur)",
+    "role": "Süvari",
+    "hp": 12,
+    "attack": 3,
+    "defense": 1,
+    "move": 3,
+    "range": 1,
+    "basedOn": "kipchak"
+   },
+   "unitType": "royal_goldenhorde_mongke_teymur"
+  },
+  {
+   "id": "goldenHorde.tudamengu",
+   "civId": "goldenHorde",
+   "name": "Tudamengu",
+   "rarity": "standard",
+   "legacy": null,
+   "portrait": null,
+   "unique": {
+    "name": "Ordu atlı oxçusu (Tudamengu)",
+    "role": "Atlı oxçu",
+    "hp": 12,
+    "attack": 3,
+    "defense": 1,
+    "move": 2,
+    "range": 2,
+    "basedOn": "steppeArcher"
+   },
+   "unitType": "royal_goldenhorde_tudamengu"
+  },
+  {
+   "id": "goldenHorde.toxta-xan",
+   "civId": "goldenHorde",
+   "name": "Toxta xan",
+   "rarity": "standard",
+   "legacy": null,
+   "portrait": null,
+   "unique": {
+    "name": "Qıpçaq atlısı (Toxta xan)",
+    "role": "Süvari",
+    "hp": 12,
+    "attack": 3,
+    "defense": 1,
+    "move": 3,
+    "range": 1,
+    "basedOn": "kipchak"
+   },
+   "unitType": "royal_goldenhorde_toxta_xan"
+  },
+  {
+   "id": "goldenHorde.uruz-xan",
+   "civId": "goldenHorde",
+   "name": "Uruz xan",
+   "rarity": "standard",
+   "legacy": null,
+   "portrait": null,
+   "unique": {
+    "name": "Bahadur (Uruz xan)",
+    "role": "Süvari",
+    "hp": 13,
+    "attack": 3,
+    "defense": 2,
+    "move": 2,
+    "range": 1,
+    "basedOn": "bahadur"
+   },
+   "unitType": "royal_goldenhorde_uruz_xan"
+  },
+  {
    "id": "bulgar.krum",
    "civId": "bulgar",
    "name": "Krum",
@@ -1882,6 +2605,120 @@
    "unitType": "royal_bulgar_malamir"
   },
   {
+   "id": "bulgar.kubrat",
+   "civId": "bulgar",
+   "name": "Kubrat",
+   "rarity": "rare",
+   "legacy": null,
+   "portrait": null,
+   "unique": {
+    "name": "Slavyan piyadası",
+    "role": "Piyada",
+    "hp": 18,
+    "attack": 2,
+    "defense": 2,
+    "move": 1,
+    "range": 1,
+    "basedOn": "slavAlly"
+   },
+   "unitType": "royal_bulgar_kubrat"
+  },
+  {
+   "id": "bulgar.ii-ivan-asen",
+   "civId": "bulgar",
+   "name": "II İvan Asen",
+   "rarity": "rare",
+   "legacy": null,
+   "portrait": null,
+   "unique": {
+    "name": "Bolyar atlısı",
+    "role": "Süvari",
+    "hp": 13,
+    "attack": 3,
+    "defense": 2,
+    "move": 2,
+    "range": 1,
+    "basedOn": "boyarCav"
+   },
+   "unitType": "royal_bulgar_ii_ivan_asen"
+  },
+  {
+   "id": "bulgar.kaloyan",
+   "civId": "bulgar",
+   "name": "Kaloyan",
+   "rarity": "standard",
+   "legacy": null,
+   "portrait": null,
+   "unique": {
+    "name": "Bulqar atlı oxçusu (Kaloyan)",
+    "role": "Atlı oxçu",
+    "hp": 12,
+    "attack": 3,
+    "defense": 1,
+    "move": 2,
+    "range": 2,
+    "basedOn": "steppeArcher"
+   },
+   "unitType": "royal_bulgar_kaloyan"
+  },
+  {
+   "id": "bulgar.samuil",
+   "civId": "bulgar",
+   "name": "Samuil",
+   "rarity": "standard",
+   "legacy": null,
+   "portrait": null,
+   "unique": {
+    "name": "Bulqar atlı oxçusu (Samuil)",
+    "role": "Atlı oxçu",
+    "hp": 12,
+    "attack": 3,
+    "defense": 1,
+    "move": 2,
+    "range": 2,
+    "basedOn": "steppeArcher"
+   },
+   "unitType": "royal_bulgar_samuil"
+  },
+  {
+   "id": "bulgar.presian",
+   "civId": "bulgar",
+   "name": "Presian",
+   "rarity": "standard",
+   "legacy": null,
+   "portrait": null,
+   "unique": {
+    "name": "Slavyan piyadası (Presian)",
+    "role": "Piyada",
+    "hp": 18,
+    "attack": 2,
+    "defense": 2,
+    "move": 1,
+    "range": 1,
+    "basedOn": "slavAlly"
+   },
+   "unitType": "royal_bulgar_presian"
+  },
+  {
+   "id": "bulgar.i-petar",
+   "civId": "bulgar",
+   "name": "I Petar",
+   "rarity": "standard",
+   "legacy": null,
+   "portrait": null,
+   "unique": {
+    "name": "Bolyar atlısı (I Petar)",
+    "role": "Süvari",
+    "hp": 13,
+    "attack": 3,
+    "defense": 2,
+    "move": 2,
+    "range": 1,
+    "basedOn": "boyarCav"
+   },
+   "unitType": "royal_bulgar_i_petar"
+  },
+  {
    "id": "avar.bayan-i",
    "civId": "avar",
    "name": "Bayan I",
@@ -1985,7 +2822,7 @@
    "id": "persia.ii-kir",
    "civId": "persia",
    "name": "II Kir",
-   "rarity": "epic",
+   "rarity": "legendary",
    "legacy": "persia:3",
    "portrait": "persia_2",
    "unique": {
@@ -2028,7 +2865,7 @@
    "id": "persia.kserks",
    "civId": "persia",
    "name": "Kserks",
-   "rarity": "rare",
+   "rarity": "epic",
    "legacy": "persia:1",
    "portrait": "persia_0",
    "unique": {
@@ -2150,6 +2987,63 @@
    "unitType": "royal_persia_iii_dara"
   },
   {
+   "id": "persia.ii-kambiz",
+   "civId": "persia",
+   "name": "II Kambiz",
+   "rarity": "rare",
+   "legacy": null,
+   "portrait": null,
+   "unique": {
+    "name": "Əhəməni arabası",
+    "role": "Süvari",
+    "hp": 13,
+    "attack": 3,
+    "defense": 2,
+    "move": 2,
+    "range": 1,
+    "basedOn": "achChariot"
+   },
+   "unitType": "royal_persia_ii_kambiz"
+  },
+  {
+   "id": "persia.ii-dara",
+   "civId": "persia",
+   "name": "II Dara",
+   "rarity": "standard",
+   "legacy": null,
+   "portrait": null,
+   "unique": {
+    "name": "Ölümsüzlər (II Dara)",
+    "role": "Oxçu",
+    "hp": 15,
+    "attack": 2,
+    "defense": 2,
+    "move": 1,
+    "range": 2,
+    "basedOn": "immortal"
+   },
+   "unitType": "royal_persia_ii_dara"
+  },
+  {
+   "id": "persia.iii-artakserks",
+   "civId": "persia",
+   "name": "III Artakserks",
+   "rarity": "standard",
+   "legacy": null,
+   "portrait": null,
+   "unique": {
+    "name": "Dəvəli oxçu (III Artakserks)",
+    "role": "Atlı oxçu",
+    "hp": 12,
+    "attack": 3,
+    "defense": 1,
+    "move": 2,
+    "range": 2,
+    "basedOn": "camelArcher"
+   },
+   "unitType": "royal_persia_iii_artakserks"
+  },
+  {
    "id": "macedon.boyuk-isgender",
    "civId": "macedon",
    "name": "Böyük İsgəndər",
@@ -2196,7 +3090,7 @@
    "id": "macedon.ii-antiqon-qonat",
    "civId": "macedon",
    "name": "II Antiqon Qonat",
-   "rarity": "rare",
+   "rarity": "standard",
    "legacy": "macedon:1",
    "portrait": "macedon_0",
    "unique": {
@@ -2311,6 +3205,82 @@
    "unitType": "royal_macedon_persey"
   },
   {
+   "id": "macedon.i-antiqon-birgoz",
+   "civId": "macedon",
+   "name": "I Antiqon Birgöz",
+   "rarity": "rare",
+   "legacy": null,
+   "portrait": null,
+   "unique": {
+    "name": "Falanqa",
+    "role": "Nizəçi",
+    "hp": 12,
+    "attack": 2,
+    "defense": 4,
+    "move": 1,
+    "range": 1,
+    "basedOn": "phalanx"
+   },
+   "unitType": "royal_macedon_i_antiqon_birgoz"
+  },
+  {
+   "id": "macedon.i-demetri-poliorket",
+   "civId": "macedon",
+   "name": "I Demetri Poliorket",
+   "rarity": "standard",
+   "legacy": null,
+   "portrait": null,
+   "unique": {
+    "name": "Hetayr atlısı",
+    "role": "Süvari",
+    "hp": 13,
+    "attack": 3,
+    "defense": 2,
+    "move": 2,
+    "range": 1,
+    "basedOn": "hetairoi"
+   },
+   "unitType": "royal_macedon_i_demetri_poliorket"
+  },
+  {
+   "id": "macedon.i-arxelay",
+   "civId": "macedon",
+   "name": "I Arxelay",
+   "rarity": "standard",
+   "legacy": null,
+   "portrait": null,
+   "unique": {
+    "name": "Hipaspist",
+    "role": "Piyada",
+    "hp": 13,
+    "attack": 3,
+    "defense": 3,
+    "move": 1,
+    "range": 1,
+    "basedOn": "hypaspist"
+   },
+   "unitType": "royal_macedon_i_arxelay"
+  },
+  {
+   "id": "macedon.iii-aminta",
+   "civId": "macedon",
+   "name": "III Aminta",
+   "rarity": "standard",
+   "legacy": null,
+   "portrait": null,
+   "unique": {
+    "name": "Falanqa (III Aminta)",
+    "role": "Nizəçi",
+    "hp": 12,
+    "attack": 2,
+    "defense": 4,
+    "move": 1,
+    "range": 1,
+    "basedOn": "phalanx"
+   },
+   "unitType": "royal_macedon_iii_aminta"
+  },
+  {
    "id": "rome.sezar",
    "civId": "rome",
    "name": "Sezar",
@@ -2332,7 +3302,7 @@
    "id": "rome.avqust",
    "civId": "rome",
    "name": "Avqust",
-   "rarity": "epic",
+   "rarity": "legendary",
    "legacy": "rome:2",
    "portrait": "rome_1",
    "unique": {
@@ -2368,7 +3338,7 @@
    "id": "rome.trayan",
    "civId": "rome",
    "name": "Trayan",
-   "rarity": "rare",
+   "rarity": "epic",
    "legacy": "rome:3",
    "portrait": "rome_2",
    "unique": {
@@ -2495,7 +3465,7 @@
    "id": "rome.mark-avreli",
    "civId": "rome",
    "name": "Mark Avreli",
-   "rarity": "standard",
+   "rarity": "rare",
    "legacy": null,
    "portrait": null,
    "unique": {
@@ -2520,7 +3490,7 @@
    "id": "rome.diokletian",
    "civId": "rome",
    "name": "Diokletian",
-   "rarity": "standard",
+   "rarity": "rare",
    "legacy": null,
    "portrait": null,
    "unique": {
@@ -2540,6 +3510,177 @@
     }
    },
    "unitType": "royal_rome_diokletian"
+  },
+  {
+   "id": "rome.neron",
+   "civId": "rome",
+   "name": "Neron",
+   "rarity": "rare",
+   "legacy": null,
+   "portrait": null,
+   "unique": {
+    "name": "Legioner (Neron)",
+    "role": "Piyada",
+    "hp": 12,
+    "attack": 2,
+    "defense": 4,
+    "move": 1,
+    "range": 1,
+    "basedOn": "legionary"
+   },
+   "unitType": "royal_rome_neron"
+  },
+  {
+   "id": "rome.septimi-sever",
+   "civId": "rome",
+   "name": "Septimi Sever",
+   "rarity": "rare",
+   "legacy": null,
+   "portrait": null,
+   "unique": {
+    "name": "Pretorian (Septimi Sever)",
+    "role": "Piyada",
+    "hp": 13,
+    "attack": 3,
+    "defense": 3,
+    "move": 1,
+    "range": 1,
+    "basedOn": "praetorian"
+   },
+   "unitType": "royal_rome_septimi_sever"
+  },
+  {
+   "id": "rome.i-feodosi",
+   "civId": "rome",
+   "name": "I Feodosi",
+   "rarity": "rare",
+   "legacy": null,
+   "portrait": null,
+   "unique": {
+    "name": "Legioner (I Feodosi)",
+    "role": "Piyada",
+    "hp": 12,
+    "attack": 2,
+    "defense": 4,
+    "move": 1,
+    "range": 1,
+    "basedOn": "legionary"
+   },
+   "unitType": "royal_rome_i_feodosi"
+  },
+  {
+   "id": "rome.kaliqula",
+   "civId": "rome",
+   "name": "Kaliqula",
+   "rarity": "standard",
+   "legacy": null,
+   "portrait": null,
+   "unique": {
+    "name": "Pretorian (Kaliqula)",
+    "role": "Piyada",
+    "hp": 13,
+    "attack": 3,
+    "defense": 3,
+    "move": 1,
+    "range": 1,
+    "basedOn": "praetorian"
+   },
+   "unitType": "royal_rome_kaliqula"
+  },
+  {
+   "id": "rome.titus",
+   "civId": "rome",
+   "name": "Titus",
+   "rarity": "standard",
+   "legacy": null,
+   "portrait": null,
+   "unique": {
+    "name": "Legioner (Titus)",
+    "role": "Piyada",
+    "hp": 12,
+    "attack": 2,
+    "defense": 4,
+    "move": 1,
+    "range": 1,
+    "basedOn": "legionary"
+   },
+   "unitType": "royal_rome_titus"
+  },
+  {
+   "id": "rome.kommod",
+   "civId": "rome",
+   "name": "Kommod",
+   "rarity": "standard",
+   "legacy": null,
+   "portrait": null,
+   "unique": {
+    "name": "Pretorian (Kommod)",
+    "role": "Piyada",
+    "hp": 13,
+    "attack": 3,
+    "defense": 3,
+    "move": 1,
+    "range": 1,
+    "basedOn": "praetorian"
+   },
+   "unitType": "royal_rome_kommod"
+  },
+  {
+   "id": "rome.karakalla",
+   "civId": "rome",
+   "name": "Karakalla",
+   "rarity": "standard",
+   "legacy": null,
+   "portrait": null,
+   "unique": {
+    "name": "Legioner (Karakalla)",
+    "role": "Piyada",
+    "hp": 12,
+    "attack": 2,
+    "defense": 4,
+    "move": 1,
+    "range": 1,
+    "basedOn": "legionary"
+   },
+   "unitType": "royal_rome_karakalla"
+  },
+  {
+   "id": "rome.avrelian",
+   "civId": "rome",
+   "name": "Avrelian",
+   "rarity": "standard",
+   "legacy": null,
+   "portrait": null,
+   "unique": {
+    "name": "Pretorian (Avrelian)",
+    "role": "Piyada",
+    "hp": 13,
+    "attack": 3,
+    "defense": 3,
+    "move": 1,
+    "range": 1,
+    "basedOn": "praetorian"
+   },
+   "unitType": "royal_rome_avrelian"
+  },
+  {
+   "id": "rome.antonin-pius",
+   "civId": "rome",
+   "name": "Antonin Pius",
+   "rarity": "standard",
+   "legacy": null,
+   "portrait": null,
+   "unique": {
+    "name": "Legioner (Antonin Pius)",
+    "role": "Piyada",
+    "hp": 12,
+    "attack": 2,
+    "defense": 4,
+    "move": 1,
+    "range": 1,
+    "basedOn": "legionary"
+   },
+   "unitType": "royal_rome_antonin_pius"
   },
   {
    "id": "mughal.babur",
@@ -2571,7 +3712,7 @@
    "id": "mughal.ekber",
    "civId": "mughal",
    "name": "Əkbər",
-   "rarity": "epic",
+   "rarity": "legendary",
    "legacy": "mughal:3",
    "portrait": "mughal_2",
    "unique": {
@@ -2596,7 +3737,7 @@
    "id": "mughal.ovrengzib",
    "civId": "mughal",
    "name": "Övrəngzib",
-   "rarity": "rare",
+   "rarity": "epic",
    "legacy": "mughal:2",
    "portrait": "mughal_1",
    "unique": {
@@ -2671,7 +3812,7 @@
    "id": "mughal.sah-cahan",
    "civId": "mughal",
    "name": "Şah Cahan",
-   "rarity": "standard",
+   "rarity": "epic",
    "legacy": null,
    "portrait": null,
    "unique": {
@@ -2716,6 +3857,63 @@
     }
    },
    "unitType": "royal_mughal_behadur_sah"
+  },
+  {
+   "id": "mughal.ii-sah-alem",
+   "civId": "mughal",
+   "name": "II Şah Aləm",
+   "rarity": "standard",
+   "legacy": null,
+   "portrait": null,
+   "unique": {
+    "name": "Bərqəndaz tüfəngçi (II Şah Aləm)",
+    "role": "Oxçu",
+    "hp": 12,
+    "attack": 4,
+    "defense": 1,
+    "move": 1,
+    "range": 2,
+    "basedOn": "barqandaz"
+   },
+   "unitType": "royal_mughal_ii_sah_alem"
+  },
+  {
+   "id": "mughal.mehemmed-sah",
+   "civId": "mughal",
+   "name": "Məhəmməd şah",
+   "rarity": "standard",
+   "legacy": null,
+   "portrait": null,
+   "unique": {
+    "name": "Mənsəbdar atlısı (Məhəmməd şah)",
+    "role": "Süvari",
+    "hp": 13,
+    "attack": 3,
+    "defense": 2,
+    "move": 2,
+    "range": 1,
+    "basedOn": "mansabdarCav"
+   },
+   "unitType": "royal_mughal_mehemmed_sah"
+  },
+  {
+   "id": "mughal.ferruxsiyer",
+   "civId": "mughal",
+   "name": "Fərruxsiyər",
+   "rarity": "standard",
+   "legacy": null,
+   "portrait": null,
+   "unique": {
+    "name": "Döyüş fili (Fərruxsiyər)",
+    "role": "Döyüş fili",
+    "hp": 16,
+    "attack": 4,
+    "defense": 1,
+    "move": 1,
+    "range": 1,
+    "basedOn": "elephant"
+   },
+   "unitType": "royal_mughal_ferruxsiyer"
   },
   {
    "id": "maratha.sivaji",
@@ -2771,7 +3969,7 @@
    "id": "maratha.sambhaji",
    "civId": "maratha",
    "name": "Sambhaji",
-   "rarity": "rare",
+   "rarity": "standard",
    "legacy": "maratha:1",
    "portrait": "maratha_0",
    "unique": {
@@ -2796,7 +3994,7 @@
    "id": "maratha.madhavrao-i",
    "civId": "maratha",
    "name": "Madhavrao I",
-   "rarity": "rare",
+   "rarity": "standard",
    "legacy": null,
    "portrait": null,
    "unique": {
@@ -2894,6 +4092,63 @@
    "unitType": "royal_maratha_balaji_visvanath"
   },
   {
+   "id": "maratha.nanasaheb",
+   "civId": "maratha",
+   "name": "Nanasaheb",
+   "rarity": "standard",
+   "legacy": null,
+   "portrait": null,
+   "unique": {
+    "name": "Bargir atlısı (Nanasaheb)",
+    "role": "Süvari",
+    "hp": 12,
+    "attack": 3,
+    "defense": 1,
+    "move": 3,
+    "range": 1,
+    "basedOn": "bargir"
+   },
+   "unitType": "royal_maratha_nanasaheb"
+  },
+  {
+   "id": "maratha.ii-baji-rao",
+   "civId": "maratha",
+   "name": "II Baji Rao",
+   "rarity": "standard",
+   "legacy": null,
+   "portrait": null,
+   "unique": {
+    "name": "Mavala dağ piyadası (II Baji Rao)",
+    "role": "Piyada",
+    "hp": 12,
+    "attack": 2,
+    "defense": 2,
+    "move": 3,
+    "range": 1,
+    "basedOn": "mavala"
+   },
+   "unitType": "royal_maratha_ii_baji_rao"
+  },
+  {
+   "id": "maratha.tarabai",
+   "civId": "maratha",
+   "name": "Tarabai",
+   "rarity": "standard",
+   "legacy": null,
+   "portrait": null,
+   "unique": {
+    "name": "Bargir atlısı (Tarabai)",
+    "role": "Süvari",
+    "hp": 12,
+    "attack": 3,
+    "defense": 1,
+    "move": 3,
+    "range": 1,
+    "basedOn": "bargir"
+   },
+   "unitType": "royal_maratha_tarabai"
+  },
+  {
    "id": "france.napoleon",
    "civId": "france",
    "name": "Napoleon",
@@ -2923,7 +4178,7 @@
    "id": "france.sarlman",
    "civId": "france",
    "name": "Şarlman",
-   "rarity": "epic",
+   "rarity": "legendary",
    "legacy": "france:2",
    "portrait": "france_1",
    "unique": {
@@ -2948,7 +4203,7 @@
    "id": "france.xiv-ludovik",
    "civId": "france",
    "name": "XIV Lüdovik",
-   "rarity": "rare",
+   "rarity": "epic",
    "legacy": "france:1",
    "portrait": "france_0",
    "unique": {
@@ -3034,7 +4289,7 @@
    "id": "france.iii-napoleon",
    "civId": "france",
    "name": "III Napoleon",
-   "rarity": "standard",
+   "rarity": "rare",
    "legacy": null,
    "portrait": null,
    "unique": {
@@ -3054,6 +4309,196 @@
     }
    },
    "unitType": "royal_france_iii_napoleon"
+  },
+  {
+   "id": "france.filipp-avqust",
+   "civId": "france",
+   "name": "Filipp Avqust",
+   "rarity": "rare",
+   "legacy": null,
+   "portrait": null,
+   "unique": {
+    "name": "İmperator qvardiyası (Filipp Avqust)",
+    "role": "Nizəçi",
+    "hp": 12,
+    "attack": 3,
+    "defense": 2,
+    "move": 1,
+    "range": 2,
+    "basedOn": "guard"
+   },
+   "unitType": "royal_france_filipp_avqust"
+  },
+  {
+   "id": "france.ix-ludovik",
+   "civId": "france",
+   "name": "IX Lüdovik",
+   "rarity": "rare",
+   "legacy": null,
+   "portrait": null,
+   "unique": {
+    "name": "İmperator qvardiyası (IX Lüdovik)",
+    "role": "Nizəçi",
+    "hp": 12,
+    "attack": 3,
+    "defense": 2,
+    "move": 1,
+    "range": 2,
+    "basedOn": "guard"
+   },
+   "unitType": "royal_france_ix_ludovik"
+  },
+  {
+   "id": "france.xvi-ludovik",
+   "civId": "france",
+   "name": "XVI Lüdovik",
+   "rarity": "rare",
+   "legacy": null,
+   "portrait": null,
+   "unique": {
+    "name": "Kirasir (XVI Lüdovik)",
+    "role": "Süvari",
+    "hp": 13,
+    "attack": 3,
+    "defense": 2,
+    "move": 2,
+    "range": 1,
+    "basedOn": "cuirassier"
+   },
+   "unitType": "royal_france_xvi_ludovik"
+  },
+  {
+   "id": "france.xlodviq",
+   "civId": "france",
+   "name": "Xlodviq",
+   "rarity": "rare",
+   "legacy": null,
+   "portrait": null,
+   "unique": {
+    "name": "İmperator qvardiyası (Xlodviq)",
+    "role": "Nizəçi",
+    "hp": 12,
+    "attack": 3,
+    "defense": 2,
+    "move": 1,
+    "range": 2,
+    "basedOn": "guard"
+   },
+   "unitType": "royal_france_xlodviq"
+  },
+  {
+   "id": "france.hugo-kapet",
+   "civId": "france",
+   "name": "Hugo Kapet",
+   "rarity": "standard",
+   "legacy": null,
+   "portrait": null,
+   "unique": {
+    "name": "Kirasir (Hugo Kapet)",
+    "role": "Süvari",
+    "hp": 13,
+    "attack": 3,
+    "defense": 2,
+    "move": 2,
+    "range": 1,
+    "basedOn": "cuirassier"
+   },
+   "unitType": "royal_france_hugo_kapet"
+  },
+  {
+   "id": "france.vii-karl",
+   "civId": "france",
+   "name": "VII Karl",
+   "rarity": "standard",
+   "legacy": null,
+   "portrait": null,
+   "unique": {
+    "name": "İmperator qvardiyası (VII Karl)",
+    "role": "Nizəçi",
+    "hp": 12,
+    "attack": 3,
+    "defense": 2,
+    "move": 1,
+    "range": 2,
+    "basedOn": "guard"
+   },
+   "unitType": "royal_france_vii_karl"
+  },
+  {
+   "id": "france.xi-ludovik",
+   "civId": "france",
+   "name": "XI Lüdovik",
+   "rarity": "standard",
+   "legacy": null,
+   "portrait": null,
+   "unique": {
+    "name": "Kirasir (XI Lüdovik)",
+    "role": "Süvari",
+    "hp": 13,
+    "attack": 3,
+    "defense": 2,
+    "move": 2,
+    "range": 1,
+    "basedOn": "cuirassier"
+   },
+   "unitType": "royal_france_xi_ludovik"
+  },
+  {
+   "id": "france.xiii-ludovik",
+   "civId": "france",
+   "name": "XIII Lüdovik",
+   "rarity": "standard",
+   "legacy": null,
+   "portrait": null,
+   "unique": {
+    "name": "İmperator qvardiyası (XIII Lüdovik)",
+    "role": "Nizəçi",
+    "hp": 12,
+    "attack": 3,
+    "defense": 2,
+    "move": 1,
+    "range": 2,
+    "basedOn": "guard"
+   },
+   "unitType": "royal_france_xiii_ludovik"
+  },
+  {
+   "id": "france.xv-ludovik",
+   "civId": "france",
+   "name": "XV Lüdovik",
+   "rarity": "standard",
+   "legacy": null,
+   "portrait": null,
+   "unique": {
+    "name": "Kirasir (XV Lüdovik)",
+    "role": "Süvari",
+    "hp": 13,
+    "attack": 3,
+    "defense": 2,
+    "move": 2,
+    "range": 1,
+    "basedOn": "cuirassier"
+   },
+   "unitType": "royal_france_xv_ludovik"
+  },
+  {
+   "id": "france.lui-filipp",
+   "civId": "france",
+   "name": "Lui-Filipp",
+   "rarity": "standard",
+   "legacy": null,
+   "portrait": null,
+   "unique": {
+    "name": "İmperator qvardiyası (Lui-Filipp)",
+    "role": "Nizəçi",
+    "hp": 12,
+    "attack": 3,
+    "defense": 2,
+    "move": 1,
+    "range": 2,
+    "basedOn": "guard"
+   },
+   "unitType": "royal_france_lui_filipp"
   },
   {
    "id": "prussia.boyuk-fridrix",
@@ -3192,10 +4637,48 @@
    "unitType": "royal_prussia_ii_fridrix_vilhelm"
   },
   {
+   "id": "prussia.iii-fridrix-vilhelm",
+   "civId": "prussia",
+   "name": "III Fridrix Vilhelm",
+   "rarity": "standard",
+   "legacy": null,
+   "portrait": null,
+   "unique": {
+    "name": "Qrenadir",
+    "role": "Piyada",
+    "hp": 13,
+    "attack": 3,
+    "defense": 3,
+    "move": 1,
+    "range": 1,
+    "basedOn": "grenadier"
+   },
+   "unitType": "royal_prussia_iii_fridrix_vilhelm"
+  },
+  {
+   "id": "prussia.iv-fridrix-vilhelm",
+   "civId": "prussia",
+   "name": "IV Fridrix Vilhelm",
+   "rarity": "standard",
+   "legacy": null,
+   "portrait": null,
+   "unique": {
+    "name": "Ölü başı husarı (IV Fridrix Vilhelm)",
+    "role": "Süvari",
+    "hp": 12,
+    "attack": 3,
+    "defense": 1,
+    "move": 3,
+    "range": 1,
+    "basedOn": "deathHussar"
+   },
+   "unitType": "royal_prussia_iv_fridrix_vilhelm"
+  },
+  {
    "id": "russia.i-pyotr",
    "civId": "russia",
    "name": "I Pyotr",
-   "rarity": "epic",
+   "rarity": "legendary",
    "legacy": "russia:3",
    "portrait": "russia_2",
    "unique": {
@@ -3238,7 +4721,7 @@
    "id": "russia.iv-ivan",
    "civId": "russia",
    "name": "IV İvan",
-   "rarity": "rare",
+   "rarity": "epic",
    "legacy": "russia:1",
    "portrait": "russia_0",
    "unique": {
@@ -3263,7 +4746,7 @@
    "id": "russia.iii-ivan",
    "civId": "russia",
    "name": "III İvan",
-   "rarity": "standard",
+   "rarity": "rare",
    "legacy": null,
    "portrait": null,
    "unique": {
@@ -3313,7 +4796,7 @@
    "id": "russia.i-aleksandr",
    "civId": "russia",
    "name": "I Aleksandr",
-   "rarity": "standard",
+   "rarity": "rare",
    "legacy": null,
    "portrait": null,
    "unique": {
@@ -3360,10 +4843,238 @@
    "unitType": "royal_russia_ii_aleksandr"
   },
   {
+   "id": "russia.yaroslav-mudrik",
+   "civId": "russia",
+   "name": "Yaroslav Müdrik",
+   "rarity": "rare",
+   "legacy": null,
+   "portrait": null,
+   "unique": {
+    "name": "Kazak",
+    "role": "Süvari",
+    "hp": 12,
+    "attack": 4,
+    "defense": 1,
+    "move": 2,
+    "range": 1,
+    "basedOn": "cossack"
+   },
+   "unitType": "royal_russia_yaroslav_mudrik"
+  },
+  {
+   "id": "russia.i-vladimir",
+   "civId": "russia",
+   "name": "I Vladimir",
+   "rarity": "rare",
+   "legacy": null,
+   "portrait": null,
+   "unique": {
+    "name": "Strelets",
+    "role": "Oxçu",
+    "hp": 12,
+    "attack": 3,
+    "defense": 2,
+    "move": 1,
+    "range": 2,
+    "basedOn": "strelets"
+   },
+   "unitType": "royal_russia_i_vladimir"
+  },
+  {
+   "id": "russia.aleksandr-nevski",
+   "civId": "russia",
+   "name": "Aleksandr Nevski",
+   "rarity": "rare",
+   "legacy": null,
+   "portrait": null,
+   "unique": {
+    "name": "Preobrajenski alayı (Aleksandr Nevski)",
+    "role": "Oxçu",
+    "hp": 12,
+    "attack": 3,
+    "defense": 2,
+    "move": 1,
+    "range": 2,
+    "basedOn": "preobrazhensky"
+   },
+   "unitType": "royal_russia_aleksandr_nevski"
+  },
+  {
+   "id": "russia.dmitri-donskoy",
+   "civId": "russia",
+   "name": "Dmitri Donskoy",
+   "rarity": "rare",
+   "legacy": null,
+   "portrait": null,
+   "unique": {
+    "name": "Kazak (Dmitri Donskoy)",
+    "role": "Süvari",
+    "hp": 12,
+    "attack": 4,
+    "defense": 1,
+    "move": 2,
+    "range": 1,
+    "basedOn": "cossack"
+   },
+   "unitType": "royal_russia_dmitri_donskoy"
+  },
+  {
+   "id": "russia.ryurik",
+   "civId": "russia",
+   "name": "Ryurik",
+   "rarity": "standard",
+   "legacy": null,
+   "portrait": null,
+   "unique": {
+    "name": "Strelets (Ryurik)",
+    "role": "Oxçu",
+    "hp": 12,
+    "attack": 3,
+    "defense": 2,
+    "move": 1,
+    "range": 2,
+    "basedOn": "strelets"
+   },
+   "unitType": "royal_russia_ryurik"
+  },
+  {
+   "id": "russia.oleq",
+   "civId": "russia",
+   "name": "Oleq",
+   "rarity": "standard",
+   "legacy": null,
+   "portrait": null,
+   "unique": {
+    "name": "Preobrajenski alayı (Oleq)",
+    "role": "Oxçu",
+    "hp": 12,
+    "attack": 3,
+    "defense": 2,
+    "move": 1,
+    "range": 2,
+    "basedOn": "preobrazhensky"
+   },
+   "unitType": "royal_russia_oleq"
+  },
+  {
+   "id": "russia.boris-qodunov",
+   "civId": "russia",
+   "name": "Boris Qodunov",
+   "rarity": "standard",
+   "legacy": null,
+   "portrait": null,
+   "unique": {
+    "name": "Kazak (Boris Qodunov)",
+    "role": "Süvari",
+    "hp": 12,
+    "attack": 4,
+    "defense": 1,
+    "move": 2,
+    "range": 1,
+    "basedOn": "cossack"
+   },
+   "unitType": "royal_russia_boris_qodunov"
+  },
+  {
+   "id": "russia.i-mixail-romanov",
+   "civId": "russia",
+   "name": "I Mixail Romanov",
+   "rarity": "standard",
+   "legacy": null,
+   "portrait": null,
+   "unique": {
+    "name": "Strelets (I Mixail Romanov)",
+    "role": "Oxçu",
+    "hp": 12,
+    "attack": 3,
+    "defense": 2,
+    "move": 1,
+    "range": 2,
+    "basedOn": "strelets"
+   },
+   "unitType": "royal_russia_i_mixail_romanov"
+  },
+  {
+   "id": "russia.i-yelizaveta",
+   "civId": "russia",
+   "name": "I Yelizaveta",
+   "rarity": "standard",
+   "legacy": null,
+   "portrait": null,
+   "unique": {
+    "name": "Preobrajenski alayı (I Yelizaveta)",
+    "role": "Oxçu",
+    "hp": 12,
+    "attack": 3,
+    "defense": 2,
+    "move": 1,
+    "range": 2,
+    "basedOn": "preobrazhensky"
+   },
+   "unitType": "royal_russia_i_yelizaveta"
+  },
+  {
+   "id": "russia.i-pavel",
+   "civId": "russia",
+   "name": "I Pavel",
+   "rarity": "standard",
+   "legacy": null,
+   "portrait": null,
+   "unique": {
+    "name": "Kazak (I Pavel)",
+    "role": "Süvari",
+    "hp": 12,
+    "attack": 4,
+    "defense": 1,
+    "move": 2,
+    "range": 1,
+    "basedOn": "cossack"
+   },
+   "unitType": "royal_russia_i_pavel"
+  },
+  {
+   "id": "russia.i-nikolay",
+   "civId": "russia",
+   "name": "I Nikolay",
+   "rarity": "standard",
+   "legacy": null,
+   "portrait": null,
+   "unique": {
+    "name": "Strelets (I Nikolay)",
+    "role": "Oxçu",
+    "hp": 12,
+    "attack": 3,
+    "defense": 2,
+    "move": 1,
+    "range": 2,
+    "basedOn": "strelets"
+   },
+   "unitType": "royal_russia_i_nikolay"
+  },
+  {
+   "id": "russia.iii-aleksandr",
+   "civId": "russia",
+   "name": "III Aleksandr",
+   "rarity": "standard",
+   "legacy": null,
+   "portrait": null,
+   "unique": {
+    "name": "Preobrajenski alayı (III Aleksandr)",
+    "role": "Oxçu",
+    "hp": 12,
+    "attack": 3,
+    "defense": 2,
+    "move": 1,
+    "range": 2,
+    "basedOn": "preobrazhensky"
+   },
+   "unitType": "royal_russia_iii_aleksandr"
+  },
+  {
    "id": "china.qin-si-huanq",
    "civId": "china",
    "name": "Qin Şi Huanq",
-   "rarity": "epic",
+   "rarity": "legendary",
    "legacy": "china:1",
    "portrait": "china_0",
    "unique": {
@@ -3381,7 +5092,7 @@
    "id": "china.han-vudi",
    "civId": "china",
    "name": "Han Vudi",
-   "rarity": "rare",
+   "rarity": "epic",
    "legacy": "china:2",
    "portrait": "china_1",
    "unique": {
@@ -3399,7 +5110,7 @@
    "id": "china.kansi",
    "civId": "china",
    "name": "Kansi",
-   "rarity": "rare",
+   "rarity": "epic",
    "legacy": "china:3",
    "portrait": "china_2",
    "unique": {
@@ -3425,7 +5136,7 @@
    "id": "china.tayzong-tan",
    "civId": "china",
    "name": "Tayzong (Tan)",
-   "rarity": "standard",
+   "rarity": "epic",
    "legacy": null,
    "portrait": null,
    "unique": {
@@ -3443,7 +5154,7 @@
    "id": "china.honvu-min",
    "civId": "china",
    "name": "Honvu (Min)",
-   "rarity": "standard",
+   "rarity": "rare",
    "legacy": null,
    "portrait": null,
    "unique": {
@@ -3461,7 +5172,7 @@
    "id": "china.yonqle",
    "civId": "china",
    "name": "Yonqle",
-   "rarity": "standard",
+   "rarity": "rare",
    "legacy": null,
    "portrait": null,
    "unique": {
@@ -3509,10 +5220,162 @@
    "unitType": "royal_china_ven_di"
   },
   {
+   "id": "china.vu-zetyan",
+   "civId": "china",
+   "name": "Vu Zetyan",
+   "rarity": "epic",
+   "legacy": null,
+   "portrait": null,
+   "unique": {
+    "name": "Çukonu arbaletçisi (Vu Zetyan)",
+    "role": "Oxçu",
+    "hp": 12,
+    "attack": 3,
+    "defense": 2,
+    "move": 1,
+    "range": 2,
+    "basedOn": "chukonu"
+   },
+   "unitType": "royal_china_vu_zetyan"
+  },
+  {
+   "id": "china.tsyanlun",
+   "civId": "china",
+   "name": "Tsyanlun",
+   "rarity": "epic",
+   "legacy": null,
+   "portrait": null,
+   "unique": {
+    "name": "Od nizəsi (Tsyanlun)",
+    "role": "Piyada",
+    "hp": 12,
+    "attack": 4,
+    "defense": 2,
+    "move": 1,
+    "range": 1,
+    "basedOn": "fireLance"
+   },
+   "unitType": "royal_china_tsyanlun"
+  },
+  {
+   "id": "china.liu-banq",
+   "civId": "china",
+   "name": "Liu Banq",
+   "rarity": "rare",
+   "legacy": null,
+   "portrait": null,
+   "unique": {
+    "name": "Çukonu arbaletçisi (Liu Banq)",
+    "role": "Oxçu",
+    "hp": 12,
+    "attack": 3,
+    "defense": 2,
+    "move": 1,
+    "range": 2,
+    "basedOn": "chukonu"
+   },
+   "unitType": "royal_china_liu_banq"
+  },
+  {
+   "id": "china.nurhaci",
+   "civId": "china",
+   "name": "Nurhaçi",
+   "rarity": "rare",
+   "legacy": null,
+   "portrait": null,
+   "unique": {
+    "name": "Od nizəsi (Nurhaçi)",
+    "role": "Piyada",
+    "hp": 12,
+    "attack": 4,
+    "defense": 2,
+    "move": 1,
+    "range": 1,
+    "basedOn": "fireLance"
+   },
+   "unitType": "royal_china_nurhaci"
+  },
+  {
+   "id": "china.yoncjen",
+   "civId": "china",
+   "name": "Yonçjen",
+   "rarity": "standard",
+   "legacy": null,
+   "portrait": null,
+   "unique": {
+    "name": "Çukonu arbaletçisi (Yonçjen)",
+    "role": "Oxçu",
+    "hp": 12,
+    "attack": 3,
+    "defense": 2,
+    "move": 1,
+    "range": 2,
+    "basedOn": "chukonu"
+   },
+   "unitType": "royal_china_yoncjen"
+  },
+  {
+   "id": "china.sun-taizu",
+   "civId": "china",
+   "name": "Sun Taizu",
+   "rarity": "standard",
+   "legacy": null,
+   "portrait": null,
+   "unique": {
+    "name": "Od nizəsi (Sun Taizu)",
+    "role": "Piyada",
+    "hp": 12,
+    "attack": 4,
+    "defense": 2,
+    "move": 1,
+    "range": 1,
+    "basedOn": "fireLance"
+   },
+   "unitType": "royal_china_sun_taizu"
+  },
+  {
+   "id": "china.tan-syuanzonq",
+   "civId": "china",
+   "name": "Tan Syuanzonq",
+   "rarity": "standard",
+   "legacy": null,
+   "portrait": null,
+   "unique": {
+    "name": "Çukonu arbaletçisi (Tan Syuanzonq)",
+    "role": "Oxçu",
+    "hp": 12,
+    "attack": 3,
+    "defense": 2,
+    "move": 1,
+    "range": 2,
+    "basedOn": "chukonu"
+   },
+   "unitType": "royal_china_tan_syuanzonq"
+  },
+  {
+   "id": "china.sui-yandi",
+   "civId": "china",
+   "name": "Sui Yandi",
+   "rarity": "standard",
+   "legacy": null,
+   "portrait": null,
+   "unique": {
+    "name": "Od nizəsi (Sui Yandi)",
+    "role": "Piyada",
+    "hp": 12,
+    "attack": 4,
+    "defense": 2,
+    "move": 1,
+    "range": 1,
+    "basedOn": "fireLance"
+   },
+   "unitType": "royal_china_sui_yandi"
+  },
+  {
    "id": "japan.oda-nobunaqa",
    "civId": "japan",
    "name": "Oda Nobunaqa",
-   "rarity": "legendary",
+   "rarity": "epic",
    "legacy": "japan:1",
    "portrait": "japan_0",
    "unique": {
@@ -3555,7 +5418,7 @@
    "id": "japan.tokuqava-ieyasu",
    "civId": "japan",
    "name": "Tokuqava İeyasu",
-   "rarity": "rare",
+   "rarity": "epic",
    "legacy": "japan:3",
    "portrait": "japan_2",
    "unique": {
@@ -3580,7 +5443,7 @@
    "id": "japan.minamoto-yoritomo",
    "civId": "japan",
    "name": "Minamoto Yoritomo",
-   "rarity": "standard",
+   "rarity": "rare",
    "legacy": null,
    "portrait": null,
    "unique": {
@@ -3630,7 +5493,7 @@
    "id": "japan.meyci",
    "civId": "japan",
    "name": "Meyci",
-   "rarity": "standard",
+   "rarity": "rare",
    "legacy": null,
    "portrait": null,
    "unique": {
@@ -3650,6 +5513,139 @@
     }
    },
    "unitType": "royal_japan_meyci"
+  },
+  {
+   "id": "japan.takeda-sinqen",
+   "civId": "japan",
+   "name": "Takeda Şinqen",
+   "rarity": "rare",
+   "legacy": null,
+   "portrait": null,
+   "unique": {
+    "name": "Samuray",
+    "role": "Piyada",
+    "hp": 13,
+    "attack": 4,
+    "defense": 2,
+    "move": 1,
+    "range": 1,
+    "basedOn": "samurai"
+   },
+   "unitType": "royal_japan_takeda_sinqen"
+  },
+  {
+   "id": "japan.uesuqi-kensin",
+   "civId": "japan",
+   "name": "Uesuqi Kenşin",
+   "rarity": "rare",
+   "legacy": null,
+   "portrait": null,
+   "unique": {
+    "name": "Teppo tüfəngçisi (Uesuqi Kenşin)",
+    "role": "Piyada",
+    "hp": 12,
+    "attack": 4,
+    "defense": 1,
+    "move": 1,
+    "range": 2,
+    "basedOn": "teppo"
+   },
+   "unitType": "royal_japan_uesuqi_kensin"
+  },
+  {
+   "id": "japan.tokuqava-iemitsu",
+   "civId": "japan",
+   "name": "Tokuqava İemitsu",
+   "rarity": "standard",
+   "legacy": null,
+   "portrait": null,
+   "unique": {
+    "name": "Sohei rahib döyüşçü (Tokuqava İemitsu)",
+    "role": "Piyada",
+    "hp": 15,
+    "attack": 3,
+    "defense": 2,
+    "move": 1,
+    "range": 1,
+    "basedOn": "sohei"
+   },
+   "unitType": "royal_japan_tokuqava_iemitsu"
+  },
+  {
+   "id": "japan.tokuqava-yosimune",
+   "civId": "japan",
+   "name": "Tokuqava Yoşimune",
+   "rarity": "standard",
+   "legacy": null,
+   "portrait": null,
+   "unique": {
+    "name": "Samuray (Tokuqava Yoşimune)",
+    "role": "Piyada",
+    "hp": 13,
+    "attack": 4,
+    "defense": 2,
+    "move": 1,
+    "range": 1,
+    "basedOn": "samurai"
+   },
+   "unitType": "royal_japan_tokuqava_yosimune"
+  },
+  {
+   "id": "japan.qodaiqo",
+   "civId": "japan",
+   "name": "Qodaiqo",
+   "rarity": "standard",
+   "legacy": null,
+   "portrait": null,
+   "unique": {
+    "name": "Teppo tüfəngçisi (Qodaiqo)",
+    "role": "Piyada",
+    "hp": 12,
+    "attack": 4,
+    "defense": 1,
+    "move": 1,
+    "range": 2,
+    "basedOn": "teppo"
+   },
+   "unitType": "royal_japan_qodaiqo"
+  },
+  {
+   "id": "japan.date-masamune",
+   "civId": "japan",
+   "name": "Date Masamune",
+   "rarity": "standard",
+   "legacy": null,
+   "portrait": null,
+   "unique": {
+    "name": "Sohei rahib döyüşçü (Date Masamune)",
+    "role": "Piyada",
+    "hp": 15,
+    "attack": 3,
+    "defense": 2,
+    "move": 1,
+    "range": 1,
+    "basedOn": "sohei"
+   },
+   "unitType": "royal_japan_date_masamune"
+  },
+  {
+   "id": "japan.hojo-tokimune",
+   "civId": "japan",
+   "name": "Hojo Tokimune",
+   "rarity": "standard",
+   "legacy": null,
+   "portrait": null,
+   "unique": {
+    "name": "Samuray (Hojo Tokimune)",
+    "role": "Piyada",
+    "hp": 13,
+    "attack": 4,
+    "defense": 2,
+    "move": 1,
+    "range": 1,
+    "basedOn": "samurai"
+   },
+   "unitType": "royal_japan_hojo_tokimune"
   },
   {
    "id": "mongols.cingiz-xan",
@@ -3680,7 +5676,7 @@
    "id": "mongols.ogedey",
    "civId": "mongols",
    "name": "Ögedey",
-   "rarity": "rare",
+   "rarity": "epic",
    "legacy": "mongols:1",
    "portrait": "mongols_0",
    "unique": {
@@ -3705,7 +5701,7 @@
    "id": "mongols.xubilay",
    "civId": "mongols",
    "name": "Xubilay",
-   "rarity": "rare",
+   "rarity": "legendary",
    "legacy": "mongols:2",
    "portrait": "mongols_1",
    "unique": {
@@ -3748,7 +5744,7 @@
    "id": "mongols.mongke",
    "civId": "mongols",
    "name": "Möngke",
-   "rarity": "standard",
+   "rarity": "rare",
    "legacy": null,
    "portrait": null,
    "unique": {
@@ -3794,6 +5790,82 @@
     }
    },
    "unitType": "royal_mongols_ariq_boke"
+  },
+  {
+   "id": "mongols.hulaku-xan",
+   "civId": "mongols",
+   "name": "Hülakü xan",
+   "rarity": "epic",
+   "legacy": null,
+   "portrait": null,
+   "unique": {
+    "name": "Monqol Baaturları",
+    "role": "Piyada",
+    "hp": 13,
+    "attack": 3,
+    "defense": 3,
+    "move": 1,
+    "range": 1,
+    "basedOn": "baatur"
+   },
+   "unitType": "royal_mongols_hulaku_xan"
+  },
+  {
+   "id": "mongols.qazan-xan",
+   "civId": "mongols",
+   "name": "Qazan xan",
+   "rarity": "rare",
+   "legacy": null,
+   "portrait": null,
+   "unique": {
+    "name": "Minqan atlısı (Qazan xan)",
+    "role": "Süvari",
+    "hp": 13,
+    "attack": 3,
+    "defense": 2,
+    "move": 2,
+    "range": 1,
+    "basedOn": "mingghan"
+   },
+   "unitType": "royal_mongols_qazan_xan"
+  },
+  {
+   "id": "mongols.tolu",
+   "civId": "mongols",
+   "name": "Tolu",
+   "rarity": "standard",
+   "legacy": null,
+   "portrait": null,
+   "unique": {
+    "name": "Keşik (Tolu)",
+    "role": "Atlı oxçu",
+    "hp": 10,
+    "attack": 3,
+    "defense": 1,
+    "move": 3,
+    "range": 2,
+    "basedOn": "keshik"
+   },
+   "unitType": "royal_mongols_tolu"
+  },
+  {
+   "id": "mongols.toregene-xatun",
+   "civId": "mongols",
+   "name": "Törəgənə xatun",
+   "rarity": "standard",
+   "legacy": null,
+   "portrait": null,
+   "unique": {
+    "name": "Minqan atlısı (Törəgənə xatun)",
+    "role": "Süvari",
+    "hp": 13,
+    "attack": 3,
+    "defense": 2,
+    "move": 2,
+    "range": 1,
+    "basedOn": "mingghan"
+   },
+   "unitType": "royal_mongols_toregene_xatun"
   },
   {
    "id": "spain.v-karl",
@@ -3842,7 +5914,7 @@
    "id": "spain.ii-filipp",
    "civId": "spain",
    "name": "II Filipp",
-   "rarity": "rare",
+   "rarity": "epic",
    "legacy": "spain:2",
    "portrait": "spain_1",
    "unique": {
@@ -3867,7 +5939,7 @@
    "id": "spain.ferdinand-araqonlu",
    "civId": "spain",
    "name": "Ferdinand Araqonlu",
-   "rarity": "standard",
+   "rarity": "rare",
    "legacy": null,
    "portrait": null,
    "unique": {
@@ -3940,6 +6012,101 @@
    "unitType": "royal_spain_iii_karl"
   },
   {
+   "id": "spain.ii-karl",
+   "civId": "spain",
+   "name": "II Karl",
+   "rarity": "standard",
+   "legacy": null,
+   "portrait": null,
+   "unique": {
+    "name": "Konkistador (II Karl)",
+    "role": "Süvari",
+    "hp": 13,
+    "attack": 3,
+    "defense": 2,
+    "move": 2,
+    "range": 1,
+    "basedOn": "conquistador"
+   },
+   "unitType": "royal_spain_ii_karl"
+  },
+  {
+   "id": "spain.iv-karl",
+   "civId": "spain",
+   "name": "IV Karl",
+   "rarity": "standard",
+   "legacy": null,
+   "portrait": null,
+   "unique": {
+    "name": "Tersio pikineri (IV Karl)",
+    "role": "Nizəçi",
+    "hp": 12,
+    "attack": 2,
+    "defense": 4,
+    "move": 1,
+    "range": 1,
+    "basedOn": "tercio"
+   },
+   "unitType": "royal_spain_iv_karl"
+  },
+  {
+   "id": "spain.x-alfonso-mudrik",
+   "civId": "spain",
+   "name": "X Alfonso Müdrik",
+   "rarity": "standard",
+   "legacy": null,
+   "portrait": null,
+   "unique": {
+    "name": "Konkistador (X Alfonso Müdrik)",
+    "role": "Süvari",
+    "hp": 13,
+    "attack": 3,
+    "defense": 2,
+    "move": 2,
+    "range": 1,
+    "basedOn": "conquistador"
+   },
+   "unitType": "royal_spain_x_alfonso_mudrik"
+  },
+  {
+   "id": "spain.ii-izabella",
+   "civId": "spain",
+   "name": "II İzabella",
+   "rarity": "standard",
+   "legacy": null,
+   "portrait": null,
+   "unique": {
+    "name": "Arkebuzçu (II İzabella)",
+    "role": "Oxçu",
+    "hp": 12,
+    "attack": 3,
+    "defense": 2,
+    "move": 1,
+    "range": 2,
+    "basedOn": "arquebusier"
+   },
+   "unitType": "royal_spain_ii_izabella"
+  },
+  {
+   "id": "spain.xii-alfonso",
+   "civId": "spain",
+   "name": "XII Alfonso",
+   "rarity": "standard",
+   "legacy": null,
+   "portrait": null,
+   "unique": {
+    "name": "Tersio pikineri (XII Alfonso)",
+    "role": "Nizəçi",
+    "hp": 12,
+    "attack": 2,
+    "defense": 4,
+    "move": 1,
+    "range": 1,
+    "basedOn": "tercio"
+   },
+   "unitType": "royal_spain_xii_alfonso"
+  },
+  {
    "id": "england.viktoriya",
    "civId": "england",
    "name": "Viktoriya",
@@ -3986,7 +6153,7 @@
    "id": "england.i-elizabet",
    "civId": "england",
    "name": "I Elizabet",
-   "rarity": "rare",
+   "rarity": "epic",
    "legacy": "england:2",
    "portrait": "england_1",
    "unique": {
@@ -4079,7 +6246,7 @@
    "id": "england.viii-henri",
    "civId": "england",
    "name": "VIII Henri",
-   "rarity": "standard",
+   "rarity": "rare",
    "legacy": null,
    "portrait": null,
    "unique": {
@@ -4099,6 +6266,215 @@
     }
    },
    "unitType": "royal_england_viii_henri"
+  },
+  {
+   "id": "england.i-vilyam-fateh",
+   "civId": "england",
+   "name": "I Vilyam Fateh",
+   "rarity": "epic",
+   "legacy": null,
+   "portrait": null,
+   "unique": {
+    "name": "Qırmızı mundirli",
+    "role": "Oxçu",
+    "hp": 12,
+    "attack": 3,
+    "defense": 2,
+    "move": 1,
+    "range": 2,
+    "basedOn": "redcoat"
+   },
+   "unitType": "royal_england_i_vilyam_fateh"
+  },
+  {
+   "id": "england.i-ricard-sirurek",
+   "civId": "england",
+   "name": "I Riçard Şirürək",
+   "rarity": "epic",
+   "legacy": null,
+   "portrait": null,
+   "unique": {
+    "name": "Şotland dağlısı (I Riçard Şirürək)",
+    "role": "Piyada",
+    "hp": 12,
+    "attack": 4,
+    "defense": 2,
+    "move": 1,
+    "range": 1,
+    "basedOn": "highlander"
+   },
+   "unitType": "royal_england_i_ricard_sirurek"
+  },
+  {
+   "id": "england.ii-henri",
+   "civId": "england",
+   "name": "II Henri",
+   "rarity": "rare",
+   "legacy": null,
+   "portrait": null,
+   "unique": {
+    "name": "Qırmızı mundirli (II Henri)",
+    "role": "Oxçu",
+    "hp": 12,
+    "attack": 3,
+    "defense": 2,
+    "move": 1,
+    "range": 2,
+    "basedOn": "redcoat"
+   },
+   "unitType": "royal_england_ii_henri"
+  },
+  {
+   "id": "england.oliver-kromvel",
+   "civId": "england",
+   "name": "Oliver Kromvel",
+   "rarity": "rare",
+   "legacy": null,
+   "portrait": null,
+   "unique": {
+    "name": "Şotland dağlısı (Oliver Kromvel)",
+    "role": "Piyada",
+    "hp": 12,
+    "attack": 4,
+    "defense": 2,
+    "move": 1,
+    "range": 1,
+    "basedOn": "highlander"
+   },
+   "unitType": "royal_england_oliver_kromvel"
+  },
+  {
+   "id": "england.etelstan",
+   "civId": "england",
+   "name": "Etelstan",
+   "rarity": "standard",
+   "legacy": null,
+   "portrait": null,
+   "unique": {
+    "name": "Qırmızı mundirli (Etelstan)",
+    "role": "Oxçu",
+    "hp": 12,
+    "attack": 3,
+    "defense": 2,
+    "move": 1,
+    "range": 2,
+    "basedOn": "redcoat"
+   },
+   "unitType": "royal_england_etelstan"
+  },
+  {
+   "id": "england.torpaqsiz-con",
+   "civId": "england",
+   "name": "Torpaqsız Con",
+   "rarity": "standard",
+   "legacy": null,
+   "portrait": null,
+   "unique": {
+    "name": "Şotland dağlısı (Torpaqsız Con)",
+    "role": "Piyada",
+    "hp": 12,
+    "attack": 4,
+    "defense": 2,
+    "move": 1,
+    "range": 1,
+    "basedOn": "highlander"
+   },
+   "unitType": "royal_england_torpaqsiz_con"
+  },
+  {
+   "id": "england.iii-ricard",
+   "civId": "england",
+   "name": "III Riçard",
+   "rarity": "standard",
+   "legacy": null,
+   "portrait": null,
+   "unique": {
+    "name": "Qırmızı mundirli (III Riçard)",
+    "role": "Oxçu",
+    "hp": 12,
+    "attack": 3,
+    "defense": 2,
+    "move": 1,
+    "range": 2,
+    "basedOn": "redcoat"
+   },
+   "unitType": "royal_england_iii_ricard"
+  },
+  {
+   "id": "england.vii-henri",
+   "civId": "england",
+   "name": "VII Henri",
+   "rarity": "standard",
+   "legacy": null,
+   "portrait": null,
+   "unique": {
+    "name": "Şotland dağlısı (VII Henri)",
+    "role": "Piyada",
+    "hp": 12,
+    "attack": 4,
+    "defense": 2,
+    "move": 1,
+    "range": 1,
+    "basedOn": "highlander"
+   },
+   "unitType": "royal_england_vii_henri"
+  },
+  {
+   "id": "england.i-ceyms",
+   "civId": "england",
+   "name": "I Ceyms",
+   "rarity": "standard",
+   "legacy": null,
+   "portrait": null,
+   "unique": {
+    "name": "Qırmızı mundirli (I Ceyms)",
+    "role": "Oxçu",
+    "hp": 12,
+    "attack": 3,
+    "defense": 2,
+    "move": 1,
+    "range": 2,
+    "basedOn": "redcoat"
+   },
+   "unitType": "royal_england_i_ceyms"
+  },
+  {
+   "id": "england.iii-corc",
+   "civId": "england",
+   "name": "III Corc",
+   "rarity": "standard",
+   "legacy": null,
+   "portrait": null,
+   "unique": {
+    "name": "Şotland dağlısı (III Corc)",
+    "role": "Piyada",
+    "hp": 12,
+    "attack": 4,
+    "defense": 2,
+    "move": 1,
+    "range": 1,
+    "basedOn": "highlander"
+   },
+   "unitType": "royal_england_iii_corc"
+  },
+  {
+   "id": "england.kralica-anna",
+   "civId": "england",
+   "name": "Kraliça Anna",
+   "rarity": "standard",
+   "legacy": null,
+   "portrait": null,
+   "unique": {
+    "name": "Qırmızı mundirli (Kraliça Anna)",
+    "role": "Oxçu",
+    "hp": 12,
+    "attack": 3,
+    "defense": 2,
+    "move": 1,
+    "range": 2,
+    "basedOn": "redcoat"
+   },
+   "unitType": "royal_england_kralica_anna"
   },
   {
    "id": "akkoyunlu.uzun-hesen",
@@ -4129,7 +6505,7 @@
    "id": "akkoyunlu.sultan-yaqub",
    "civId": "akkoyunlu",
    "name": "Sultan Yaqub",
-   "rarity": "rare",
+   "rarity": "standard",
    "legacy": "akkoyunlu:1",
    "portrait": "akkoyunlu_0",
    "unique": {
@@ -4251,6 +6627,63 @@
    "unitType": "royal_akkoyunlu_murad_bey"
   },
   {
+   "id": "akkoyunlu.rustem-bey",
+   "civId": "akkoyunlu",
+   "name": "Rüstəm bəy",
+   "rarity": "standard",
+   "legacy": null,
+   "portrait": null,
+   "unique": {
+    "name": "Ağqoyunlu atlısı",
+    "role": "Süvari",
+    "hp": 13,
+    "attack": 3,
+    "defense": 2,
+    "move": 2,
+    "range": 1,
+    "basedOn": "akkoyunluArmored"
+   },
+   "unitType": "royal_akkoyunlu_rustem_bey"
+  },
+  {
+   "id": "akkoyunlu.gode-ehmed",
+   "civId": "akkoyunlu",
+   "name": "Göde Əhməd",
+   "rarity": "standard",
+   "legacy": null,
+   "portrait": null,
+   "unique": {
+    "name": "Türkmən atlısı (Göde Əhməd)",
+    "role": "Süvari",
+    "hp": 12,
+    "attack": 4,
+    "defense": 1,
+    "move": 2,
+    "range": 1,
+    "basedOn": "turkmenRider"
+   },
+   "unitType": "royal_akkoyunlu_gode_ehmed"
+  },
+  {
+   "id": "akkoyunlu.qasim-bey",
+   "civId": "akkoyunlu",
+   "name": "Qasım bəy",
+   "rarity": "standard",
+   "legacy": null,
+   "portrait": null,
+   "unique": {
+    "name": "Bəy oğlanları (Qasım bəy)",
+    "role": "Piyada",
+    "hp": 15,
+    "attack": 3,
+    "defense": 2,
+    "move": 1,
+    "range": 1,
+    "basedOn": "beyOglanlari"
+   },
+   "unitType": "royal_akkoyunlu_qasim_bey"
+  },
+  {
    "id": "karakoyunlu.cahan-sah",
    "civId": "karakoyunlu",
    "name": "Cahan şah",
@@ -4297,7 +6730,7 @@
    "id": "karakoyunlu.isgender-bey",
    "civId": "karakoyunlu",
    "name": "İsgəndər bəy",
-   "rarity": "rare",
+   "rarity": "standard",
    "legacy": "karakoyunlu:1",
    "portrait": "karakoyunlu_0",
    "unique": {
@@ -4394,6 +6827,25 @@
    "unitType": "royal_karakoyunlu_heseneli"
   },
   {
+   "id": "karakoyunlu.qara-mehemmed",
+   "civId": "karakoyunlu",
+   "name": "Qara Məhəmməd",
+   "rarity": "standard",
+   "legacy": null,
+   "portrait": null,
+   "unique": {
+    "name": "Türkmən basqınçısı (Qara Məhəmməd)",
+    "role": "Süvari",
+    "hp": 12,
+    "attack": 3,
+    "defense": 1,
+    "move": 3,
+    "range": 1,
+    "basedOn": "kipchak"
+   },
+   "unitType": "royal_karakoyunlu_qara_mehemmed"
+  },
+  {
    "id": "afshar.nadir-sah",
    "civId": "afshar",
    "name": "Nadir şah",
@@ -4423,7 +6875,7 @@
    "id": "afshar.adil-sah",
    "civId": "afshar",
    "name": "Adil şah",
-   "rarity": "rare",
+   "rarity": "standard",
    "legacy": "afshar:1",
    "portrait": "afshar_0",
    "unique": {
@@ -4448,7 +6900,7 @@
    "id": "afshar.sahrux-sah",
    "civId": "afshar",
    "name": "Şahrux şah",
-   "rarity": "rare",
+   "rarity": "standard",
    "legacy": "afshar:2",
    "portrait": "afshar_1",
    "unique": {
@@ -4570,31 +7022,6 @@
    "unitType": "royal_ghaznavid_sebuktekin"
   },
   {
-   "id": "ghaznavid.mesud-i",
-   "civId": "ghaznavid",
-   "name": "Məsud I",
-   "rarity": "standard",
-   "legacy": null,
-   "portrait": null,
-   "unique": {
-    "name": "Sərhəd Atlısı",
-    "role": "Süvari",
-    "hp": 12,
-    "attack": 4,
-    "defense": 1,
-    "move": 2,
-    "range": 1,
-    "pdf": {
-     "name": "Sərhəd Atlısı",
-     "hp": 11,
-     "attack": 3,
-     "defense": 1,
-     "move": 2
-    }
-   },
-   "unitType": "royal_ghaznavid_mesud_i"
-  },
-  {
    "id": "ghaznavid.medud",
    "civId": "ghaznavid",
    "name": "Mədud",
@@ -4670,10 +7097,67 @@
    "unitType": "royal_ghaznavid_behram_sah"
   },
   {
+   "id": "ghaznavid.alptekin",
+   "civId": "ghaznavid",
+   "name": "Alptəkin",
+   "rarity": "rare",
+   "legacy": null,
+   "portrait": null,
+   "unique": {
+    "name": "Döyüş fili (Alptəkin)",
+    "role": "Döyüş fili",
+    "hp": 16,
+    "attack": 4,
+    "defense": 1,
+    "move": 1,
+    "range": 1,
+    "basedOn": "elephant"
+   },
+   "unitType": "royal_ghaznavid_alptekin"
+  },
+  {
+   "id": "ghaznavid.iii-mesud",
+   "civId": "ghaznavid",
+   "name": "III Məsud",
+   "rarity": "standard",
+   "legacy": null,
+   "portrait": null,
+   "unique": {
+    "name": "Qulam (III Məsud)",
+    "role": "Süvari",
+    "hp": 13,
+    "attack": 3,
+    "defense": 2,
+    "move": 2,
+    "range": 1,
+    "basedOn": "ghulam"
+   },
+   "unitType": "royal_ghaznavid_iii_mesud"
+  },
+  {
+   "id": "ghaznavid.xosrov-malik",
+   "civId": "ghaznavid",
+   "name": "Xosrov Malik",
+   "rarity": "standard",
+   "legacy": null,
+   "portrait": null,
+   "unique": {
+    "name": "Hind alayı (Xosrov Malik)",
+    "role": "Piyada",
+    "hp": 15,
+    "attack": 3,
+    "defense": 2,
+    "move": 1,
+    "range": 1,
+    "basedOn": "hindRegiment"
+   },
+   "unitType": "royal_ghaznavid_xosrov_malik"
+  },
+  {
    "id": "khazar.yosef-xaqan",
    "civId": "khazar",
    "name": "Yosef Xaqan",
-   "rarity": "rare",
+   "rarity": "standard",
    "legacy": "khazar:1",
    "portrait": "khazar_0",
    "unique": {
@@ -4763,6 +7247,44 @@
    "unitType": "royal_khazar_barcil"
   },
   {
+   "id": "khazar.obadiya",
+   "civId": "khazar",
+   "name": "Obadiya",
+   "rarity": "standard",
+   "legacy": null,
+   "portrait": null,
+   "unique": {
+    "name": "Arsiya ağır atlısı (Obadiya)",
+    "role": "Süvari",
+    "hp": 12,
+    "attack": 3,
+    "defense": 1,
+    "move": 3,
+    "range": 1,
+    "basedOn": "kipchak"
+   },
+   "unitType": "royal_khazar_obadiya"
+  },
+  {
+   "id": "khazar.benyamin",
+   "civId": "khazar",
+   "name": "Benyamin",
+   "rarity": "standard",
+   "legacy": null,
+   "portrait": null,
+   "unique": {
+    "name": "Xaqan qvardiyası (Benyamin)",
+    "role": "Piyada",
+    "hp": 13,
+    "attack": 3,
+    "defense": 3,
+    "move": 1,
+    "range": 1,
+    "basedOn": "khaganGuard"
+   },
+   "unitType": "royal_khazar_benyamin"
+  },
+  {
    "id": "uyghur.qutluq-bilge-kul-xaqan",
    "civId": "uyghur",
    "name": "Qutluq Bilgə Kül Xaqan",
@@ -4849,31 +7371,6 @@
    "unitType": "royal_uyghur_alp_qutluq"
   },
   {
-   "id": "uyghur.baga-tarkan",
-   "civId": "uyghur",
-   "name": "Bağa Tarkan",
-   "rarity": "standard",
-   "legacy": null,
-   "portrait": null,
-   "unique": {
-    "name": "Uyğur Sərhəd Nizəçisi",
-    "role": "Piyada",
-    "hp": 12,
-    "attack": 2,
-    "defense": 4,
-    "move": 1,
-    "range": 1,
-    "pdf": {
-     "name": "Sərhəd Nizəçisi",
-     "hp": 12,
-     "attack": 2,
-     "defense": 3,
-     "move": 1
-    }
-   },
-   "unitType": "royal_uyghur_baga_tarkan"
-  },
-  {
    "id": "uyghur.idiqut-baurchuk",
    "civId": "uyghur",
    "name": "İdiqut Baurchuk",
@@ -4897,6 +7394,25 @@
     }
    },
    "unitType": "royal_uyghur_idiqut_baurchuk"
+  },
+  {
+   "id": "uyghur.baoyi-xaqan",
+   "civId": "uyghur",
+   "name": "Baoyi Xaqan",
+   "rarity": "standard",
+   "legacy": null,
+   "portrait": null,
+   "unique": {
+    "name": "Uyğur zirehlisi (Baoyi Xaqan)",
+    "role": "Süvari",
+    "hp": 13,
+    "attack": 3,
+    "defense": 2,
+    "move": 2,
+    "range": 1,
+    "basedOn": "uyghurArmored"
+   },
+   "unitType": "royal_uyghur_baoyi_xaqan"
   },
   {
    "id": "karakhanid.satuq-bugra-xan",
@@ -5049,6 +7565,63 @@
    "unitType": "royal_karakhanid_mahmud_bugra"
   },
   {
+   "id": "karakhanid.bilge-kul-qedir-xan",
+   "civId": "karakhanid",
+   "name": "Bilgə Kül Qədir xan",
+   "rarity": "standard",
+   "legacy": null,
+   "portrait": null,
+   "unique": {
+    "name": "Qaraxani qulamı (Bilgə Kül Qədir xan)",
+    "role": "Süvari",
+    "hp": 13,
+    "attack": 3,
+    "defense": 2,
+    "move": 2,
+    "range": 1,
+    "basedOn": "ghulam"
+   },
+   "unitType": "royal_karakhanid_bilge_kul_qedir_xan"
+  },
+  {
+   "id": "karakhanid.semsulmulk-nesr",
+   "civId": "karakhanid",
+   "name": "Şəmsülmülk Nəsr",
+   "rarity": "standard",
+   "legacy": null,
+   "portrait": null,
+   "unique": {
+    "name": "Buğra xan qvardiyası (Şəmsülmülk Nəsr)",
+    "role": "Piyada",
+    "hp": 15,
+    "attack": 3,
+    "defense": 2,
+    "move": 1,
+    "range": 1,
+    "basedOn": "bughraGuard"
+   },
+   "unitType": "royal_karakhanid_semsulmulk_nesr"
+  },
+  {
+   "id": "karakhanid.arslan-xan-mehemmed",
+   "civId": "karakhanid",
+   "name": "Arslan xan Məhəmməd",
+   "rarity": "standard",
+   "legacy": null,
+   "portrait": null,
+   "unique": {
+    "name": "Qaraxani atlı oxçusu (Arslan xan Məhəmməd)",
+    "role": "Atlı oxçu",
+    "hp": 12,
+    "attack": 3,
+    "defense": 1,
+    "move": 2,
+    "range": 2,
+    "basedOn": "steppeArcher"
+   },
+   "unitType": "royal_karakhanid_arslan_xan_mehemmed"
+  },
+  {
    "id": "khwarazm.celaleddin-menguberdi",
    "civId": "khwarazm",
    "name": "Cəlaləddin Məngüberdi",
@@ -5190,6 +7763,44 @@
     }
    },
    "unitType": "royal_khwarazm_qutbeddin_mehemmed"
+  },
+  {
+   "id": "khwarazm.elaeddin-mehemmed",
+   "civId": "khwarazm",
+   "name": "Əlaəddin Məhəmməd",
+   "rarity": "rare",
+   "legacy": null,
+   "portrait": null,
+   "unique": {
+    "name": "Qanqlı-Qıpçaq atlısı (Əlaəddin Məhəmməd)",
+    "role": "Süvari",
+    "hp": 12,
+    "attack": 3,
+    "defense": 1,
+    "move": 3,
+    "range": 1,
+    "basedOn": "kipchak"
+   },
+   "unitType": "royal_khwarazm_elaeddin_mehemmed"
+  },
+  {
+   "id": "khwarazm.anustekin",
+   "civId": "khwarazm",
+   "name": "Anuştəkin",
+   "rarity": "standard",
+   "legacy": null,
+   "portrait": null,
+   "unique": {
+    "name": "Qulam (Anuştəkin)",
+    "role": "Süvari",
+    "hp": 13,
+    "attack": 3,
+    "defense": 2,
+    "move": 2,
+    "range": 1,
+    "basedOn": "ghulam"
+   },
+   "unitType": "royal_khwarazm_anustekin"
   },
   {
    "id": "mamluk.sultan-baybars",
@@ -5334,6 +7945,101 @@
     }
    },
    "unitType": "royal_mamluk_barsbay"
+  },
+  {
+   "id": "mamluk.qaytbay",
+   "civId": "mamluk",
+   "name": "Qaytbay",
+   "rarity": "rare",
+   "legacy": null,
+   "portrait": null,
+   "unique": {
+    "name": "Məmlük saray atlısı",
+    "role": "Süvari",
+    "hp": 13,
+    "attack": 3,
+    "defense": 2,
+    "move": 2,
+    "range": 1,
+    "basedOn": "ghulam"
+   },
+   "unitType": "royal_mamluk_qaytbay"
+  },
+  {
+   "id": "mamluk.secereddurr",
+   "civId": "mamluk",
+   "name": "Şəcərəddürr",
+   "rarity": "rare",
+   "legacy": null,
+   "portrait": null,
+   "unique": {
+    "name": "Bəhri məmlükü (Şəcərəddürr)",
+    "role": "Atlı oxçu",
+    "hp": 12,
+    "attack": 3,
+    "defense": 1,
+    "move": 2,
+    "range": 2,
+    "basedOn": "bahriMamluk"
+   },
+   "unitType": "royal_mamluk_secereddurr"
+  },
+  {
+   "id": "mamluk.qansu-qavri",
+   "civId": "mamluk",
+   "name": "Qansu Qavri",
+   "rarity": "standard",
+   "legacy": null,
+   "portrait": null,
+   "unique": {
+    "name": "Məmlük saray atlısı (Qansu Qavri)",
+    "role": "Süvari",
+    "hp": 13,
+    "attack": 3,
+    "defense": 2,
+    "move": 2,
+    "range": 1,
+    "basedOn": "ghulam"
+   },
+   "unitType": "royal_mamluk_qansu_qavri"
+  },
+  {
+   "id": "mamluk.ii-tumanbay",
+   "civId": "mamluk",
+   "name": "II Tumanbay",
+   "rarity": "standard",
+   "legacy": null,
+   "portrait": null,
+   "unique": {
+    "name": "Nəffat (II Tumanbay)",
+    "role": "Oxçu",
+    "hp": 12,
+    "attack": 5,
+    "defense": 0,
+    "move": 1,
+    "range": 2,
+    "basedOn": "naffat"
+   },
+   "unitType": "royal_mamluk_ii_tumanbay"
+  },
+  {
+   "id": "mamluk.el-esref-xelil",
+   "civId": "mamluk",
+   "name": "əl-Əşrəf Xəlil",
+   "rarity": "standard",
+   "legacy": null,
+   "portrait": null,
+   "unique": {
+    "name": "Bəhri məmlükü (əl-Əşrəf Xəlil)",
+    "role": "Atlı oxçu",
+    "hp": 12,
+    "attack": 3,
+    "defense": 1,
+    "move": 2,
+    "range": 2,
+    "basedOn": "bahriMamluk"
+   },
+   "unitType": "royal_mamluk_el_esref_xelil"
   },
   {
    "id": "hephthalite.mihirakula",
@@ -5579,6 +8285,25 @@
    "unitType": "royal_eldiguzid_muzaffereddin_ozbek"
   },
   {
+   "id": "eldiguzid.qutluq-inanc",
+   "civId": "eldiguzid",
+   "name": "Qutluq İnanc",
+   "rarity": "standard",
+   "legacy": null,
+   "portrait": null,
+   "unique": {
+    "name": "Atabəy qulamı (Qutluq İnanc)",
+    "role": "Süvari",
+    "hp": 13,
+    "attack": 3,
+    "defense": 2,
+    "move": 2,
+    "range": 1,
+    "basedOn": "atabegGhulam"
+   },
+   "unitType": "royal_eldiguzid_qutluq_inanc"
+  },
+  {
    "id": "egypt.ii-ramses",
    "civId": "egypt",
    "name": "II Ramses",
@@ -5608,7 +8333,7 @@
    "id": "egypt.iii-tutmos",
    "civId": "egypt",
    "name": "III Tutmos",
-   "rarity": "rare",
+   "rarity": "epic",
    "legacy": "egypt:3",
    "portrait": "egypt_2",
    "unique": {
@@ -5659,7 +8384,7 @@
    "id": "egypt.xufu",
    "civId": "egypt",
    "name": "Xufu",
-   "rarity": "standard",
+   "rarity": "rare",
    "legacy": "egypt:1",
    "portrait": "egypt_0",
    "unique": {
@@ -5734,7 +8459,7 @@
    "id": "egypt.tutanxamon",
    "civId": "egypt",
    "name": "Tutanxamon",
-   "rarity": "standard",
+   "rarity": "rare",
    "legacy": null,
    "portrait": null,
    "unique": {
@@ -5759,7 +8484,7 @@
    "id": "egypt.akhenaton",
    "civId": "egypt",
    "name": "Akhenaton",
-   "rarity": "standard",
+   "rarity": "rare",
    "legacy": null,
    "portrait": null,
    "unique": {
@@ -5779,6 +8504,196 @@
     }
    },
    "unitType": "royal_egypt_akhenaton"
+  },
+  {
+   "id": "egypt.vii-kleopatra",
+   "civId": "egypt",
+   "name": "VII Kleopatra",
+   "rarity": "epic",
+   "legacy": null,
+   "portrait": null,
+   "unique": {
+    "name": "Nubiya oxçusu (VII Kleopatra)",
+    "role": "Oxçu",
+    "hp": 12,
+    "attack": 3,
+    "defense": 2,
+    "move": 1,
+    "range": 2,
+    "basedOn": "nubianArcher"
+   },
+   "unitType": "royal_egypt_vii_kleopatra"
+  },
+  {
+   "id": "egypt.narmer",
+   "civId": "egypt",
+   "name": "Narmer",
+   "rarity": "rare",
+   "legacy": null,
+   "portrait": null,
+   "unique": {
+    "name": "Medjay (Narmer)",
+    "role": "Oxçu",
+    "hp": 12,
+    "attack": 4,
+    "defense": 1,
+    "move": 1,
+    "range": 2,
+    "basedOn": "medjay"
+   },
+   "unitType": "royal_egypt_narmer"
+  },
+  {
+   "id": "egypt.i-ahmose",
+   "civId": "egypt",
+   "name": "I Ahmose",
+   "rarity": "rare",
+   "legacy": null,
+   "portrait": null,
+   "unique": {
+    "name": "Firon arabası (I Ahmose)",
+    "role": "Süvari",
+    "hp": 13,
+    "attack": 3,
+    "defense": 2,
+    "move": 2,
+    "range": 1,
+    "basedOn": "pharaohChariot"
+   },
+   "unitType": "royal_egypt_i_ahmose"
+  },
+  {
+   "id": "egypt.i-seti",
+   "civId": "egypt",
+   "name": "I Seti",
+   "rarity": "rare",
+   "legacy": null,
+   "portrait": null,
+   "unique": {
+    "name": "Nubiya oxçusu (I Seti)",
+    "role": "Oxçu",
+    "hp": 12,
+    "attack": 3,
+    "defense": 2,
+    "move": 1,
+    "range": 2,
+    "basedOn": "nubianArcher"
+   },
+   "unitType": "royal_egypt_i_seti"
+  },
+  {
+   "id": "egypt.iii-amenhotep",
+   "civId": "egypt",
+   "name": "III Amenhotep",
+   "rarity": "rare",
+   "legacy": null,
+   "portrait": null,
+   "unique": {
+    "name": "Medjay (III Amenhotep)",
+    "role": "Oxçu",
+    "hp": 12,
+    "attack": 4,
+    "defense": 1,
+    "move": 1,
+    "range": 2,
+    "basedOn": "medjay"
+   },
+   "unitType": "royal_egypt_iii_amenhotep"
+  },
+  {
+   "id": "egypt.i-ptolemey",
+   "civId": "egypt",
+   "name": "I Ptolemey",
+   "rarity": "rare",
+   "legacy": null,
+   "portrait": null,
+   "unique": {
+    "name": "Firon arabası (I Ptolemey)",
+    "role": "Süvari",
+    "hp": 13,
+    "attack": 3,
+    "defense": 2,
+    "move": 2,
+    "range": 1,
+    "basedOn": "pharaohChariot"
+   },
+   "unitType": "royal_egypt_i_ptolemey"
+  },
+  {
+   "id": "egypt.xafra",
+   "civId": "egypt",
+   "name": "Xafra",
+   "rarity": "standard",
+   "legacy": null,
+   "portrait": null,
+   "unique": {
+    "name": "Nubiya oxçusu (Xafra)",
+    "role": "Oxçu",
+    "hp": 12,
+    "attack": 3,
+    "defense": 2,
+    "move": 1,
+    "range": 2,
+    "basedOn": "nubianArcher"
+   },
+   "unitType": "royal_egypt_xafra"
+  },
+  {
+   "id": "egypt.iii-senusret",
+   "civId": "egypt",
+   "name": "III Senusret",
+   "rarity": "standard",
+   "legacy": null,
+   "portrait": null,
+   "unique": {
+    "name": "Medjay (III Senusret)",
+    "role": "Oxçu",
+    "hp": 12,
+    "attack": 4,
+    "defense": 1,
+    "move": 1,
+    "range": 2,
+    "basedOn": "medjay"
+   },
+   "unitType": "royal_egypt_iii_senusret"
+  },
+  {
+   "id": "egypt.i-tutmos",
+   "civId": "egypt",
+   "name": "I Tutmos",
+   "rarity": "standard",
+   "legacy": null,
+   "portrait": null,
+   "unique": {
+    "name": "Firon arabası (I Tutmos)",
+    "role": "Süvari",
+    "hp": 13,
+    "attack": 3,
+    "defense": 2,
+    "move": 2,
+    "range": 1,
+    "basedOn": "pharaohChariot"
+   },
+   "unitType": "royal_egypt_i_tutmos"
+  },
+  {
+   "id": "egypt.taharqa",
+   "civId": "egypt",
+   "name": "Taharqa",
+   "rarity": "standard",
+   "legacy": null,
+   "portrait": null,
+   "unique": {
+    "name": "Nubiya oxçusu (Taharqa)",
+    "role": "Oxçu",
+    "hp": 12,
+    "attack": 3,
+    "defense": 2,
+    "move": 1,
+    "range": 2,
+    "basedOn": "nubianArcher"
+   },
+   "unitType": "royal_egypt_taharqa"
   },
   {
    "id": "poland.iii-yan-sobieski",
@@ -5884,7 +8799,7 @@
    "id": "poland.kazimir-iii-boyuk",
    "civId": "poland",
    "name": "Kazimir III Böyük",
-   "rarity": "standard",
+   "rarity": "rare",
    "legacy": null,
    "portrait": null,
    "unique": {
@@ -5909,7 +8824,7 @@
    "id": "poland.stefan-batory",
    "civId": "poland",
    "name": "Stefan Batory",
-   "rarity": "standard",
+   "rarity": "rare",
    "legacy": null,
    "portrait": null,
    "unique": {
@@ -5929,6 +8844,101 @@
     }
    },
    "unitType": "royal_poland_stefan_batory"
+  },
+  {
+   "id": "poland.i-ziqmund-qoca",
+   "civId": "poland",
+   "name": "I Ziqmund Qoca",
+   "rarity": "standard",
+   "legacy": null,
+   "portrait": null,
+   "unique": {
+    "name": "Kazak (I Ziqmund Qoca)",
+    "role": "Süvari",
+    "hp": 12,
+    "attack": 4,
+    "defense": 1,
+    "move": 2,
+    "range": 1,
+    "basedOn": "cossack"
+   },
+   "unitType": "royal_poland_i_ziqmund_qoca"
+  },
+  {
+   "id": "poland.iii-ziqmund-vaza",
+   "civId": "poland",
+   "name": "III Ziqmund Vaza",
+   "rarity": "standard",
+   "legacy": null,
+   "portrait": null,
+   "unique": {
+    "name": "Qanadlı husar (III Ziqmund Vaza)",
+    "role": "Süvari",
+    "hp": 13,
+    "attack": 3,
+    "defense": 2,
+    "move": 2,
+    "range": 1,
+    "basedOn": "wingedHussar"
+   },
+   "unitType": "royal_poland_iii_ziqmund_vaza"
+  },
+  {
+   "id": "poland.iv-kazimir-yagellon",
+   "civId": "poland",
+   "name": "IV Kazimir Yagellon",
+   "rarity": "standard",
+   "legacy": null,
+   "portrait": null,
+   "unique": {
+    "name": "Pansirni atlısı (IV Kazimir Yagellon)",
+    "role": "Süvari",
+    "hp": 13,
+    "attack": 3,
+    "defense": 2,
+    "move": 2,
+    "range": 1,
+    "basedOn": "pancerni"
+   },
+   "unitType": "royal_poland_iv_kazimir_yagellon"
+  },
+  {
+   "id": "poland.iv-vladislav-vaza",
+   "civId": "poland",
+   "name": "IV Vladislav Vaza",
+   "rarity": "standard",
+   "legacy": null,
+   "portrait": null,
+   "unique": {
+    "name": "Kazak (IV Vladislav Vaza)",
+    "role": "Süvari",
+    "hp": 12,
+    "attack": 4,
+    "defense": 1,
+    "move": 2,
+    "range": 1,
+    "basedOn": "cossack"
+   },
+   "unitType": "royal_poland_iv_vladislav_vaza"
+  },
+  {
+   "id": "poland.ii-avqust-guclu",
+   "civId": "poland",
+   "name": "II Avqust Güclü",
+   "rarity": "standard",
+   "legacy": null,
+   "portrait": null,
+   "unique": {
+    "name": "Qanadlı husar (II Avqust Güclü)",
+    "role": "Süvari",
+    "hp": 13,
+    "attack": 3,
+    "defense": 2,
+    "move": 2,
+    "range": 1,
+    "basedOn": "wingedHussar"
+   },
+   "unitType": "royal_poland_ii_avqust_guclu"
   },
   {
    "id": "lithuania.vitovt",
@@ -6049,29 +9059,61 @@
    "unitType": "royal_lithuania_kestutis"
   },
   {
-   "id": "lithuania.jogaila",
+   "id": "lithuania.traidenis",
    "civId": "lithuania",
-   "name": "Jogaila",
+   "name": "Traidenis",
    "rarity": "standard",
    "legacy": null,
    "portrait": null,
    "unique": {
-    "name": "Sərhəd Qalaçısı",
-    "role": "Müdafiəçi",
+    "name": "Litva atlısı (Traidenis)",
+    "role": "Süvari",
     "hp": 12,
-    "attack": 2,
-    "defense": 4,
+    "attack": 3,
+    "defense": 1,
+    "move": 3,
+    "range": 1,
+    "basedOn": "lithuanianRider"
+   },
+   "unitType": "royal_lithuania_traidenis"
+  },
+  {
+   "id": "lithuania.vytenis",
+   "civId": "lithuania",
+   "name": "Vytenis",
+   "rarity": "standard",
+   "legacy": null,
+   "portrait": null,
+   "unique": {
+    "name": "Jemayt piyadası (Vytenis)",
+    "role": "Piyada",
+    "hp": 15,
+    "attack": 3,
+    "defense": 2,
     "move": 1,
     "range": 1,
-    "pdf": {
-     "name": "Sərhəd Qalaçısı",
-     "hp": 12,
-     "attack": 2,
-     "defense": 3,
-     "move": 1
-    }
+    "basedOn": "samogitian"
    },
-   "unitType": "royal_lithuania_jogaila"
+   "unitType": "royal_lithuania_vytenis"
+  },
+  {
+   "id": "lithuania.svitrigaila",
+   "civId": "lithuania",
+   "name": "Švitrigaila",
+   "rarity": "standard",
+   "legacy": null,
+   "portrait": null,
+   "unique": {
+    "name": "Lipka tatar oxçusu (Švitrigaila)",
+    "role": "Atlı oxçu",
+    "hp": 12,
+    "attack": 3,
+    "defense": 1,
+    "move": 2,
+    "range": 2,
+    "basedOn": "steppeArcher"
+   },
+   "unitType": "royal_lithuania_svitrigaila"
   },
   {
    "id": "hungary.matyas-korvin",
@@ -6224,6 +9266,101 @@
    "unitType": "royal_hungary_i_andre"
   },
   {
+   "id": "hungary.arpad",
+   "civId": "hungary",
+   "name": "Arpad",
+   "rarity": "rare",
+   "legacy": null,
+   "portrait": null,
+   "unique": {
+    "name": "Macar husarı (Arpad)",
+    "role": "Süvari",
+    "hp": 12,
+    "attack": 3,
+    "defense": 1,
+    "move": 3,
+    "range": 1,
+    "basedOn": "hungarianHussar"
+   },
+   "unitType": "royal_hungary_arpad"
+  },
+  {
+   "id": "hungary.i-laslo",
+   "civId": "hungary",
+   "name": "I Laslo",
+   "rarity": "standard",
+   "legacy": null,
+   "portrait": null,
+   "unique": {
+    "name": "Qara ordu tüfəngçisi (I Laslo)",
+    "role": "Oxçu",
+    "hp": 12,
+    "attack": 3,
+    "defense": 2,
+    "move": 1,
+    "range": 2,
+    "basedOn": "blackArmyArq"
+   },
+   "unitType": "royal_hungary_i_laslo"
+  },
+  {
+   "id": "hungary.kalman",
+   "civId": "hungary",
+   "name": "Kalman",
+   "rarity": "standard",
+   "legacy": null,
+   "portrait": null,
+   "unique": {
+    "name": "Qara ordu atlısı (Kalman)",
+    "role": "Süvari",
+    "hp": 13,
+    "attack": 3,
+    "defense": 2,
+    "move": 2,
+    "range": 1,
+    "basedOn": "blackArmyHeavy"
+   },
+   "unitType": "royal_hungary_kalman"
+  },
+  {
+   "id": "hungary.bela-iii",
+   "civId": "hungary",
+   "name": "Béla III",
+   "rarity": "standard",
+   "legacy": null,
+   "portrait": null,
+   "unique": {
+    "name": "Macar husarı (Béla III)",
+    "role": "Süvari",
+    "hp": 12,
+    "attack": 3,
+    "defense": 1,
+    "move": 3,
+    "range": 1,
+    "basedOn": "hungarianHussar"
+   },
+   "unitType": "royal_hungary_bela_iii"
+  },
+  {
+   "id": "hungary.karl-robert",
+   "civId": "hungary",
+   "name": "Karl Robert",
+   "rarity": "standard",
+   "legacy": null,
+   "portrait": null,
+   "unique": {
+    "name": "Qara ordu tüfəngçisi (Karl Robert)",
+    "role": "Oxçu",
+    "hp": 12,
+    "attack": 3,
+    "defense": 2,
+    "move": 1,
+    "range": 2,
+    "basedOn": "blackArmyArq"
+   },
+   "unitType": "royal_hungary_karl_robert"
+  },
+  {
    "id": "ayyubid.selaheddin",
    "civId": "ayyubid",
    "name": "Səlahəddin",
@@ -6350,6 +9487,82 @@
    "unitType": "royal_ayyubid_turansah"
   },
   {
+   "id": "ayyubid.es-salih-eyyub",
+   "civId": "ayyubid",
+   "name": "əs-Salih Əyyub",
+   "rarity": "rare",
+   "legacy": null,
+   "portrait": null,
+   "unique": {
+    "name": "Kürd atlısı (əs-Salih Əyyub)",
+    "role": "Süvari",
+    "hp": 12,
+    "attack": 4,
+    "defense": 1,
+    "move": 2,
+    "range": 1,
+    "basedOn": "kurdishRider"
+   },
+   "unitType": "royal_ayyubid_es_salih_eyyub"
+  },
+  {
+   "id": "ayyubid.ez-zahir-qazi",
+   "civId": "ayyubid",
+   "name": "əz-Zahir Qazi",
+   "rarity": "standard",
+   "legacy": null,
+   "portrait": null,
+   "unique": {
+    "name": "Məmlük atlısı (əz-Zahir Qazi)",
+    "role": "Süvari",
+    "hp": 13,
+    "attack": 3,
+    "defense": 2,
+    "move": 2,
+    "range": 1,
+    "basedOn": "mamlukCav"
+   },
+   "unitType": "royal_ayyubid_ez_zahir_qazi"
+  },
+  {
+   "id": "ayyubid.el-muezzem-isa",
+   "civId": "ayyubid",
+   "name": "əl-Müəzzəm İsa",
+   "rarity": "standard",
+   "legacy": null,
+   "portrait": null,
+   "unique": {
+    "name": "Kürd atlısı (əl-Müəzzəm İsa)",
+    "role": "Süvari",
+    "hp": 12,
+    "attack": 4,
+    "defense": 1,
+    "move": 2,
+    "range": 1,
+    "basedOn": "kurdishRider"
+   },
+   "unitType": "royal_ayyubid_el_muezzem_isa"
+  },
+  {
+   "id": "ayyubid.el-esref-musa",
+   "civId": "ayyubid",
+   "name": "əl-Əşrəf Musa",
+   "rarity": "standard",
+   "legacy": null,
+   "portrait": null,
+   "unique": {
+    "name": "Məmlük atlısı (əl-Əşrəf Musa)",
+    "role": "Süvari",
+    "hp": 13,
+    "attack": 3,
+    "defense": 2,
+    "move": 2,
+    "range": 1,
+    "basedOn": "mamlukCav"
+   },
+   "unitType": "royal_ayyubid_el_esref_musa"
+  },
+  {
    "id": "byzantium.i-yustinian",
    "civId": "byzantium",
    "name": "I Yustinian",
@@ -6440,7 +9653,7 @@
    "id": "byzantium.i-aleksey-komnen",
    "civId": "byzantium",
    "name": "I Aleksey Komnen",
-   "rarity": "standard",
+   "rarity": "rare",
    "legacy": null,
    "portrait": null,
    "unique": {
@@ -6485,6 +9698,158 @@
     }
    },
    "unitType": "royal_byzantium_xi_konstantin"
+  },
+  {
+   "id": "byzantium.ii-feodosi",
+   "civId": "byzantium",
+   "name": "II Feodosi",
+   "rarity": "rare",
+   "legacy": null,
+   "portrait": null,
+   "unique": {
+    "name": "Varyaq qvardiyası (II Feodosi)",
+    "role": "Piyada",
+    "hp": 12,
+    "attack": 4,
+    "defense": 2,
+    "move": 1,
+    "range": 1,
+    "basedOn": "varangian"
+   },
+   "unitType": "royal_byzantium_ii_feodosi"
+  },
+  {
+   "id": "byzantium.iv-roman-diogen",
+   "civId": "byzantium",
+   "name": "IV Roman Diogen",
+   "rarity": "rare",
+   "legacy": null,
+   "portrait": null,
+   "unique": {
+    "name": "Varyaq qvardiyası (IV Roman Diogen)",
+    "role": "Piyada",
+    "hp": 12,
+    "attack": 4,
+    "defense": 2,
+    "move": 1,
+    "range": 1,
+    "basedOn": "varangian"
+   },
+   "unitType": "royal_byzantium_iv_roman_diogen"
+  },
+  {
+   "id": "byzantium.viii-mixail-paleoloq",
+   "civId": "byzantium",
+   "name": "VIII Mixail Paleoloq",
+   "rarity": "rare",
+   "legacy": null,
+   "portrait": null,
+   "unique": {
+    "name": "Klibanofor (VIII Mixail Paleoloq)",
+    "role": "Süvari",
+    "hp": 13,
+    "attack": 3,
+    "defense": 3,
+    "move": 1,
+    "range": 1,
+    "basedOn": "klibanophoros"
+   },
+   "unitType": "royal_byzantium_viii_mixail_paleoloq"
+  },
+  {
+   "id": "byzantium.ii-nikifor-foka",
+   "civId": "byzantium",
+   "name": "II Nikifor Foka",
+   "rarity": "standard",
+   "legacy": null,
+   "portrait": null,
+   "unique": {
+    "name": "Varyaq qvardiyası (II Nikifor Foka)",
+    "role": "Piyada",
+    "hp": 12,
+    "attack": 4,
+    "defense": 2,
+    "move": 1,
+    "range": 1,
+    "basedOn": "varangian"
+   },
+   "unitType": "royal_byzantium_ii_nikifor_foka"
+  },
+  {
+   "id": "byzantium.i-ioann-tzimiskes",
+   "civId": "byzantium",
+   "name": "I İoann Tzimiskes",
+   "rarity": "standard",
+   "legacy": null,
+   "portrait": null,
+   "unique": {
+    "name": "Klibanofor (I İoann Tzimiskes)",
+    "role": "Süvari",
+    "hp": 13,
+    "attack": 3,
+    "defense": 3,
+    "move": 1,
+    "range": 1,
+    "basedOn": "klibanophoros"
+   },
+   "unitType": "royal_byzantium_i_ioann_tzimiskes"
+  },
+  {
+   "id": "byzantium.ii-ioann-komnen",
+   "civId": "byzantium",
+   "name": "II İoann Komnen",
+   "rarity": "standard",
+   "legacy": null,
+   "portrait": null,
+   "unique": {
+    "name": "Varyaq qvardiyası (II İoann Komnen)",
+    "role": "Piyada",
+    "hp": 12,
+    "attack": 4,
+    "defense": 2,
+    "move": 1,
+    "range": 1,
+    "basedOn": "varangian"
+   },
+   "unitType": "royal_byzantium_ii_ioann_komnen"
+  },
+  {
+   "id": "byzantium.i-manuel-komnen",
+   "civId": "byzantium",
+   "name": "I Manuel Komnen",
+   "rarity": "standard",
+   "legacy": null,
+   "portrait": null,
+   "unique": {
+    "name": "Klibanofor (I Manuel Komnen)",
+    "role": "Süvari",
+    "hp": 13,
+    "attack": 3,
+    "defense": 3,
+    "move": 1,
+    "range": 1,
+    "basedOn": "klibanophoros"
+   },
+   "unitType": "royal_byzantium_i_manuel_komnen"
+  },
+  {
+   "id": "byzantium.irina",
+   "civId": "byzantium",
+   "name": "İrina",
+   "rarity": "standard",
+   "legacy": null,
+   "portrait": null,
+   "unique": {
+    "name": "Varyaq qvardiyası (İrina)",
+    "role": "Piyada",
+    "hp": 12,
+    "attack": 4,
+    "defense": 2,
+    "move": 1,
+    "range": 1,
+    "basedOn": "varangian"
+   },
+   "unitType": "royal_byzantium_irina"
   },
   {
    "id": "sassanid.i-xosrov-enusirevan",
@@ -6540,7 +9905,7 @@
    "id": "sassanid.i-sapur",
    "civId": "sassanid",
    "name": "I Şapur",
-   "rarity": "rare",
+   "rarity": "epic",
    "legacy": "sassanid:2",
    "portrait": "sassanid_1",
    "unique": {
@@ -6637,6 +10002,101 @@
    "unitType": "royal_sassanid_ii_xosrov_perviz"
   },
   {
+   "id": "sassanid.v-behram-gur",
+   "civId": "sassanid",
+   "name": "V Bəhram Gur",
+   "rarity": "rare",
+   "legacy": null,
+   "portrait": null,
+   "unique": {
+    "name": "Klibanari",
+    "role": "Süvari",
+    "hp": 13,
+    "attack": 3,
+    "defense": 2,
+    "move": 2,
+    "range": 1,
+    "basedOn": "clibanarii"
+   },
+   "unitType": "royal_sassanid_v_behram_gur"
+  },
+  {
+   "id": "sassanid.i-kavad",
+   "civId": "sassanid",
+   "name": "I Kavad",
+   "rarity": "standard",
+   "legacy": null,
+   "portrait": null,
+   "unique": {
+    "name": "Ölümsüzlər (I Kavad)",
+    "role": "Oxçu",
+    "hp": 15,
+    "attack": 2,
+    "defense": 2,
+    "move": 1,
+    "range": 2,
+    "basedOn": "immortal"
+   },
+   "unitType": "royal_sassanid_i_kavad"
+  },
+  {
+   "id": "sassanid.i-yezdegird",
+   "civId": "sassanid",
+   "name": "I Yezdəgird",
+   "rarity": "standard",
+   "legacy": null,
+   "portrait": null,
+   "unique": {
+    "name": "Döyüş fili (I Yezdəgird)",
+    "role": "Döyüş fili",
+    "hp": 16,
+    "attack": 4,
+    "defense": 1,
+    "move": 1,
+    "range": 1,
+    "basedOn": "elephant"
+   },
+   "unitType": "royal_sassanid_i_yezdegird"
+  },
+  {
+   "id": "sassanid.iii-yezdegird",
+   "civId": "sassanid",
+   "name": "III Yezdəgird",
+   "rarity": "standard",
+   "legacy": null,
+   "portrait": null,
+   "unique": {
+    "name": "Ölümsüzlər (III Yezdəgird)",
+    "role": "Oxçu",
+    "hp": 15,
+    "attack": 2,
+    "defense": 2,
+    "move": 1,
+    "range": 2,
+    "basedOn": "immortal"
+   },
+   "unitType": "royal_sassanid_iii_yezdegird"
+  },
+  {
+   "id": "sassanid.borandoxt",
+   "civId": "sassanid",
+   "name": "Borandoxt",
+   "rarity": "standard",
+   "legacy": null,
+   "portrait": null,
+   "unique": {
+    "name": "Döyüş fili (Borandoxt)",
+    "role": "Döyüş fili",
+    "hp": 16,
+    "attack": 4,
+    "defense": 1,
+    "move": 1,
+    "range": 1,
+    "basedOn": "elephant"
+   },
+   "unitType": "royal_sassanid_borandoxt"
+  },
+  {
    "id": "babylon.ii-navuxodonosor",
    "civId": "babylon",
    "name": "II Navuxodonosor",
@@ -6666,7 +10126,7 @@
    "id": "babylon.hammurapi",
    "civId": "babylon",
    "name": "Hammurapi",
-   "rarity": "rare",
+   "rarity": "epic",
    "legacy": "babylon:2",
    "portrait": "babylon_1",
    "unique": {
@@ -6736,6 +10196,82 @@
     }
    },
    "unitType": "royal_babylon_belsassar"
+  },
+  {
+   "id": "babylon.nabonid",
+   "civId": "babylon",
+   "name": "Nabonid",
+   "rarity": "rare",
+   "legacy": null,
+   "portrait": null,
+   "unique": {
+    "name": "Sapandçı",
+    "role": "Oxçu",
+    "hp": 12,
+    "attack": 4,
+    "defense": 1,
+    "move": 1,
+    "range": 2,
+    "basedOn": "slinger"
+   },
+   "unitType": "royal_babylon_nabonid"
+  },
+  {
+   "id": "babylon.i-navuxodonosor",
+   "civId": "babylon",
+   "name": "I Navuxodonosor",
+   "rarity": "standard",
+   "legacy": null,
+   "portrait": null,
+   "unique": {
+    "name": "Babil mühafizəçisi (I Navuxodonosor)",
+    "role": "Piyada",
+    "hp": 12,
+    "attack": 2,
+    "defense": 4,
+    "move": 1,
+    "range": 1,
+    "basedOn": "babylonGuard"
+   },
+   "unitType": "royal_babylon_i_navuxodonosor"
+  },
+  {
+   "id": "babylon.sumuabum",
+   "civId": "babylon",
+   "name": "Sumuabum",
+   "rarity": "standard",
+   "legacy": null,
+   "portrait": null,
+   "unique": {
+    "name": "Babil mühafizəçisi (Sumuabum)",
+    "role": "Piyada",
+    "hp": 12,
+    "attack": 2,
+    "defense": 4,
+    "move": 1,
+    "range": 1,
+    "basedOn": "babylonGuard"
+   },
+   "unitType": "royal_babylon_sumuabum"
+  },
+  {
+   "id": "babylon.samsu-iluna",
+   "civId": "babylon",
+   "name": "Samsu-iluna",
+   "rarity": "standard",
+   "legacy": null,
+   "portrait": null,
+   "unique": {
+    "name": "Sapandçı (Samsu-iluna)",
+    "role": "Oxçu",
+    "hp": 12,
+    "attack": 4,
+    "defense": 1,
+    "move": 1,
+    "range": 2,
+    "basedOn": "slinger"
+   },
+   "unitType": "royal_babylon_samsu_iluna"
   },
   {
    "id": "assyria.assurbanipal",
@@ -6860,7 +10396,7 @@
    "id": "assyria.sinxerib",
    "civId": "assyria",
    "name": "Sinxerib",
-   "rarity": "standard",
+   "rarity": "rare",
    "legacy": null,
    "portrait": null,
    "unique": {
@@ -6880,6 +10416,101 @@
     }
    },
    "unitType": "royal_assyria_sinxerib"
+  },
+  {
+   "id": "assyria.i-samsi-adad",
+   "civId": "assyria",
+   "name": "I Şamşi-Adad",
+   "rarity": "rare",
+   "legacy": null,
+   "portrait": null,
+   "unique": {
+    "name": "Assur arabası (I Şamşi-Adad)",
+    "role": "Süvari",
+    "hp": 13,
+    "attack": 3,
+    "defense": 2,
+    "move": 2,
+    "range": 1,
+    "basedOn": "assyrianChariot"
+   },
+   "unitType": "royal_assyria_i_samsi_adad"
+  },
+  {
+   "id": "assyria.ii-assurnasirpal",
+   "civId": "assyria",
+   "name": "II Aşşurnasirpal",
+   "rarity": "rare",
+   "legacy": null,
+   "portrait": null,
+   "unique": {
+    "name": "Assur arabası (II Aşşurnasirpal)",
+    "role": "Süvari",
+    "hp": 13,
+    "attack": 3,
+    "defense": 2,
+    "move": 2,
+    "range": 1,
+    "basedOn": "assyrianChariot"
+   },
+   "unitType": "royal_assyria_ii_assurnasirpal"
+  },
+  {
+   "id": "assyria.asarhaddon",
+   "civId": "assyria",
+   "name": "Asarhaddon",
+   "rarity": "rare",
+   "legacy": null,
+   "portrait": null,
+   "unique": {
+    "name": "Qalxan və ox (Asarhaddon)",
+    "role": "Oxçu",
+    "hp": 15,
+    "attack": 2,
+    "defense": 2,
+    "move": 1,
+    "range": 2,
+    "basedOn": "shieldArchers"
+   },
+   "unitType": "royal_assyria_asarhaddon"
+  },
+  {
+   "id": "assyria.i-tukulti-ninurta",
+   "civId": "assyria",
+   "name": "I Tukulti-Ninurta",
+   "rarity": "standard",
+   "legacy": null,
+   "portrait": null,
+   "unique": {
+    "name": "Assur arabası (I Tukulti-Ninurta)",
+    "role": "Süvari",
+    "hp": 13,
+    "attack": 3,
+    "defense": 2,
+    "move": 2,
+    "range": 1,
+    "basedOn": "assyrianChariot"
+   },
+   "unitType": "royal_assyria_i_tukulti_ninurta"
+  },
+  {
+   "id": "assyria.ii-assur-ubalit",
+   "civId": "assyria",
+   "name": "II Aşşur-ubalit",
+   "rarity": "standard",
+   "legacy": null,
+   "portrait": null,
+   "unique": {
+    "name": "Qalxan və ox (II Aşşur-ubalit)",
+    "role": "Oxçu",
+    "hp": 15,
+    "attack": 2,
+    "defense": 2,
+    "move": 1,
+    "range": 2,
+    "basedOn": "shieldArchers"
+   },
+   "unitType": "royal_assyria_ii_assur_ubalit"
   },
   {
    "id": "hittite.i-suppiluliuma",
@@ -7033,6 +10664,82 @@
    "unitType": "royal_hittite_iii_hattusili"
   },
   {
+   "id": "hittite.i-labarna",
+   "civId": "hittite",
+   "name": "I Labarna",
+   "rarity": "standard",
+   "legacy": null,
+   "portrait": null,
+   "unique": {
+    "name": "Hitt nizəçisi (I Labarna)",
+    "role": "Nizəçi",
+    "hp": 12,
+    "attack": 2,
+    "defense": 4,
+    "move": 1,
+    "range": 1,
+    "basedOn": "hittiteSpear"
+   },
+   "unitType": "royal_hittite_i_labarna"
+  },
+  {
+   "id": "hittite.telipinu",
+   "civId": "hittite",
+   "name": "Telipinu",
+   "rarity": "standard",
+   "legacy": null,
+   "portrait": null,
+   "unique": {
+    "name": "Dəmir qılınclı (Telipinu)",
+    "role": "Piyada",
+    "hp": 15,
+    "attack": 3,
+    "defense": 2,
+    "move": 1,
+    "range": 1,
+    "basedOn": "ironSword"
+   },
+   "unitType": "royal_hittite_telipinu"
+  },
+  {
+   "id": "hittite.ii-mursili",
+   "civId": "hittite",
+   "name": "II Murşili",
+   "rarity": "standard",
+   "legacy": null,
+   "portrait": null,
+   "unique": {
+    "name": "Hitt nizəçisi (II Murşili)",
+    "role": "Nizəçi",
+    "hp": 12,
+    "attack": 2,
+    "defense": 4,
+    "move": 1,
+    "range": 1,
+    "basedOn": "hittiteSpear"
+   },
+   "unitType": "royal_hittite_ii_mursili"
+  },
+  {
+   "id": "hittite.ii-suppiluliuma",
+   "civId": "hittite",
+   "name": "II Şuppiluliuma",
+   "rarity": "standard",
+   "legacy": null,
+   "portrait": null,
+   "unique": {
+    "name": "Dəmir qılınclı (II Şuppiluliuma)",
+    "role": "Piyada",
+    "hp": 15,
+    "attack": 3,
+    "defense": 2,
+    "move": 1,
+    "range": 1,
+    "basedOn": "ironSword"
+   },
+   "unitType": "royal_hittite_ii_suppiluliuma"
+  },
+  {
    "id": "austria.mariya-tereza",
    "civId": "austria",
    "name": "Mariya Tereza",
@@ -7147,7 +10854,7 @@
    "id": "austria.i-frans-iosif",
    "civId": "austria",
    "name": "I Frans İosif",
-   "rarity": "standard",
+   "rarity": "rare",
    "legacy": null,
    "portrait": null,
    "unique": {
@@ -7167,6 +10874,101 @@
     }
    },
    "unitType": "royal_austria_i_frans_iosif"
+  },
+  {
+   "id": "austria.i-rudolf",
+   "civId": "austria",
+   "name": "I Rudolf",
+   "rarity": "rare",
+   "legacy": null,
+   "portrait": null,
+   "unique": {
+    "name": "Pandur",
+    "role": "Oxçu",
+    "hp": 12,
+    "attack": 2,
+    "defense": 1,
+    "move": 3,
+    "range": 2,
+    "basedOn": "pandur"
+   },
+   "unitType": "royal_austria_i_rudolf"
+  },
+  {
+   "id": "austria.vi-karl",
+   "civId": "austria",
+   "name": "VI Karl",
+   "rarity": "standard",
+   "legacy": null,
+   "portrait": null,
+   "unique": {
+    "name": "Qrenadir (VI Karl)",
+    "role": "Piyada",
+    "hp": 13,
+    "attack": 3,
+    "defense": 3,
+    "move": 1,
+    "range": 1,
+    "basedOn": "grenadier"
+   },
+   "unitType": "royal_austria_vi_karl"
+  },
+  {
+   "id": "austria.ii-ferdinand",
+   "civId": "austria",
+   "name": "II Ferdinand",
+   "rarity": "standard",
+   "legacy": null,
+   "portrait": null,
+   "unique": {
+    "name": "Habsburq kirasiri (II Ferdinand)",
+    "role": "Süvari",
+    "hp": 13,
+    "attack": 3,
+    "defense": 2,
+    "move": 2,
+    "range": 1,
+    "basedOn": "habsburgCuirassier"
+   },
+   "unitType": "royal_austria_ii_ferdinand"
+  },
+  {
+   "id": "austria.ii-rudolf",
+   "civId": "austria",
+   "name": "II Rudolf",
+   "rarity": "standard",
+   "legacy": null,
+   "portrait": null,
+   "unique": {
+    "name": "Qrenadir (II Rudolf)",
+    "role": "Piyada",
+    "hp": 13,
+    "attack": 3,
+    "defense": 3,
+    "move": 1,
+    "range": 1,
+    "basedOn": "grenadier"
+   },
+   "unitType": "royal_austria_ii_rudolf"
+  },
+  {
+   "id": "austria.ii-leopold",
+   "civId": "austria",
+   "name": "II Leopold",
+   "rarity": "standard",
+   "legacy": null,
+   "portrait": null,
+   "unique": {
+    "name": "Pandur (II Leopold)",
+    "role": "Oxçu",
+    "hp": 12,
+    "attack": 2,
+    "defense": 1,
+    "move": 3,
+    "range": 2,
+    "basedOn": "pandur"
+   },
+   "unitType": "royal_austria_ii_leopold"
   },
   {
    "id": "sweden.qustav-adolf",
@@ -7307,6 +11109,82 @@
    "unitType": "royal_sweden_xiv_karl_yohan"
   },
   {
+   "id": "sweden.kristina",
+   "civId": "sweden",
+   "name": "Kristina",
+   "rarity": "rare",
+   "legacy": null,
+   "portrait": null,
+   "unique": {
+    "name": "Karolin (Kristina)",
+    "role": "Piyada",
+    "hp": 13,
+    "attack": 3,
+    "defense": 3,
+    "move": 1,
+    "range": 1,
+    "basedOn": "carolean"
+   },
+   "unitType": "royal_sweden_kristina"
+  },
+  {
+   "id": "sweden.xiv-erik",
+   "civId": "sweden",
+   "name": "XIV Erik",
+   "rarity": "standard",
+   "legacy": null,
+   "portrait": null,
+   "unique": {
+    "name": "Hakkapelitta (XIV Erik)",
+    "role": "Süvari",
+    "hp": 13,
+    "attack": 3,
+    "defense": 2,
+    "move": 2,
+    "range": 1,
+    "basedOn": "hakkapeliitta"
+   },
+   "unitType": "royal_sweden_xiv_erik"
+  },
+  {
+   "id": "sweden.xi-karl",
+   "civId": "sweden",
+   "name": "XI Karl",
+   "rarity": "standard",
+   "legacy": null,
+   "portrait": null,
+   "unique": {
+    "name": "Karolin (XI Karl)",
+    "role": "Piyada",
+    "hp": 13,
+    "attack": 3,
+    "defense": 3,
+    "move": 1,
+    "range": 1,
+    "basedOn": "carolean"
+   },
+   "unitType": "royal_sweden_xi_karl"
+  },
+  {
+   "id": "sweden.i-oskar",
+   "civId": "sweden",
+   "name": "I Oskar",
+   "rarity": "standard",
+   "legacy": null,
+   "portrait": null,
+   "unique": {
+    "name": "Hakkapelitta (I Oskar)",
+    "role": "Süvari",
+    "hp": 13,
+    "attack": 3,
+    "defense": 2,
+    "move": 2,
+    "range": 1,
+    "basedOn": "hakkapeliitta"
+   },
+   "unitType": "royal_sweden_i_oskar"
+  },
+  {
    "id": "portugal.i-manuel",
    "civId": "portugal",
    "name": "I Manuel",
@@ -7424,6 +11302,101 @@
     }
    },
    "unitType": "royal_portugal_i_pedro"
+  },
+  {
+   "id": "portugal.i-juan",
+   "civId": "portugal",
+   "name": "I Juan",
+   "rarity": "rare",
+   "legacy": null,
+   "portrait": null,
+   "unique": {
+    "name": "Arkebuzçu (I Juan)",
+    "role": "Oxçu",
+    "hp": 12,
+    "attack": 3,
+    "defense": 2,
+    "move": 1,
+    "range": 2,
+    "basedOn": "arquebusier"
+   },
+   "unitType": "royal_portugal_i_juan"
+  },
+  {
+   "id": "portugal.i-dinis",
+   "civId": "portugal",
+   "name": "I Dinis",
+   "rarity": "standard",
+   "legacy": null,
+   "portrait": null,
+   "unique": {
+    "name": "Arkebuzçu (I Dinis)",
+    "role": "Oxçu",
+    "hp": 12,
+    "attack": 3,
+    "defense": 2,
+    "move": 1,
+    "range": 2,
+    "basedOn": "arquebusier"
+   },
+   "unitType": "royal_portugal_i_dinis"
+  },
+  {
+   "id": "portugal.iii-juan",
+   "civId": "portugal",
+   "name": "III Juan",
+   "rarity": "standard",
+   "legacy": null,
+   "portrait": null,
+   "unique": {
+    "name": "Fidalqo cəngavəri (III Juan)",
+    "role": "Süvari",
+    "hp": 13,
+    "attack": 3,
+    "defense": 2,
+    "move": 2,
+    "range": 1,
+    "basedOn": "fidalgo"
+   },
+   "unitType": "royal_portugal_iii_juan"
+  },
+  {
+   "id": "portugal.iv-juan",
+   "civId": "portugal",
+   "name": "IV Juan",
+   "rarity": "standard",
+   "legacy": null,
+   "portrait": null,
+   "unique": {
+    "name": "Arkebuzçu (IV Juan)",
+    "role": "Oxçu",
+    "hp": 12,
+    "attack": 3,
+    "defense": 2,
+    "move": 1,
+    "range": 2,
+    "basedOn": "arquebusier"
+   },
+   "unitType": "royal_portugal_iv_juan"
+  },
+  {
+   "id": "portugal.i-mariya",
+   "civId": "portugal",
+   "name": "I Mariya",
+   "rarity": "standard",
+   "legacy": null,
+   "portrait": null,
+   "unique": {
+    "name": "Fidalqo cəngavəri (I Mariya)",
+    "role": "Süvari",
+    "hp": 13,
+    "attack": 3,
+    "defense": 2,
+    "move": 2,
+    "range": 1,
+    "basedOn": "fidalgo"
+   },
+   "unitType": "royal_portugal_i_mariya"
   },
   {
    "id": "netherlands.iii-vilhelm",
@@ -7547,29 +11520,23 @@
    "unitType": "royal_netherlands_jan_de_witt"
   },
   {
-   "id": "netherlands.i-vilhelm-oranjli",
+   "id": "netherlands.ii-vilhelm-oranjli",
    "civId": "netherlands",
-   "name": "I Vilhelm Oranjlı",
+   "name": "II Vilhelm Oranjlı",
    "rarity": "standard",
    "legacy": null,
    "portrait": null,
    "unique": {
-    "name": "Qala Mühafizi",
-    "role": "Müdafiəçi",
-    "hp": 12,
-    "attack": 2,
-    "defense": 4,
+    "name": "Moris piyadası (II Vilhelm Oranjlı)",
+    "role": "Nizəçi",
+    "hp": 13,
+    "attack": 3,
+    "defense": 3,
     "move": 1,
     "range": 1,
-    "pdf": {
-     "name": "Qala Mühafizi",
-     "hp": 12,
-     "attack": 2,
-     "defense": 3,
-     "move": 1
-    }
+    "basedOn": "mauriceFoot"
    },
-   "unitType": "royal_netherlands_i_vilhelm_oranjli"
+   "unitType": "royal_netherlands_ii_vilhelm_oranjli"
   },
   {
    "id": "georgia.kralica-tamara",
@@ -7600,7 +11567,7 @@
    "id": "georgia.iv-david-quruculu",
    "civId": "georgia",
    "name": "IV David Quruculu",
-   "rarity": "rare",
+   "rarity": "epic",
    "legacy": "georgia:2",
    "portrait": "georgia_1",
    "unique": {
@@ -7675,7 +11642,7 @@
    "id": "georgia.ii-irakli",
    "civId": "georgia",
    "name": "II İrakli",
-   "rarity": "standard",
+   "rarity": "rare",
    "legacy": null,
    "portrait": null,
    "unique": {
@@ -7695,6 +11662,82 @@
     }
    },
    "unitType": "royal_georgia_ii_irakli"
+  },
+  {
+   "id": "georgia.iii-bagrat",
+   "civId": "georgia",
+   "name": "III Bağrat",
+   "rarity": "standard",
+   "legacy": null,
+   "portrait": null,
+   "unique": {
+    "name": "Monaspa",
+    "role": "Süvari",
+    "hp": 13,
+    "attack": 3,
+    "defense": 2,
+    "move": 2,
+    "range": 1,
+    "basedOn": "monaspa"
+   },
+   "unitType": "royal_georgia_iii_bagrat"
+  },
+  {
+   "id": "georgia.iv-georgi-lasa",
+   "civId": "georgia",
+   "name": "IV Georgi Laşa",
+   "rarity": "standard",
+   "legacy": null,
+   "portrait": null,
+   "unique": {
+    "name": "Qıpçaq atlısı (IV Georgi Laşa)",
+    "role": "Süvari",
+    "hp": 12,
+    "attack": 3,
+    "defense": 1,
+    "move": 3,
+    "range": 1,
+    "basedOn": "kipchak"
+   },
+   "unitType": "royal_georgia_iv_georgi_lasa"
+  },
+  {
+   "id": "georgia.rusudan",
+   "civId": "georgia",
+   "name": "Rusudan",
+   "rarity": "standard",
+   "legacy": null,
+   "portrait": null,
+   "unique": {
+    "name": "Gürcü dağ oxçusu (Rusudan)",
+    "role": "Oxçu",
+    "hp": 12,
+    "attack": 4,
+    "defense": 1,
+    "move": 1,
+    "range": 2,
+    "basedOn": "georgianArcher"
+   },
+   "unitType": "royal_georgia_rusudan"
+  },
+  {
+   "id": "georgia.i-teymuraz",
+   "civId": "georgia",
+   "name": "I Teymuraz",
+   "rarity": "standard",
+   "legacy": null,
+   "portrait": null,
+   "unique": {
+    "name": "Monaspa (I Teymuraz)",
+    "role": "Süvari",
+    "hp": 13,
+    "attack": 3,
+    "defense": 2,
+    "move": 2,
+    "range": 1,
+    "basedOn": "monaspa"
+   },
+   "unitType": "royal_georgia_i_teymuraz"
   },
   {
    "id": "zulu.saka-zulu",
@@ -7750,7 +11793,7 @@
    "id": "zulu.setsivayo",
    "civId": "zulu",
    "name": "Setşivayo",
-   "rarity": "standard",
+   "rarity": "rare",
    "legacy": "zulu:2",
    "portrait": "zulu_1",
    "unique": {
@@ -7797,10 +11840,29 @@
    "unitType": "royal_zulu_mpande"
   },
   {
+   "id": "zulu.senzangakona",
+   "civId": "zulu",
+   "name": "Senzangakona",
+   "rarity": "standard",
+   "legacy": null,
+   "portrait": null,
+   "unique": {
+    "name": "İmpi",
+    "role": "Nizəçi",
+    "hp": 12,
+    "attack": 2,
+    "defense": 4,
+    "move": 1,
+    "range": 1,
+    "basedOn": "phalanx"
+   },
+   "unitType": "royal_zulu_senzangakona"
+  },
+  {
    "id": "mali.mansa-musa",
    "civId": "mali",
    "name": "Mansa Musa",
-   "rarity": "epic",
+   "rarity": "legendary",
    "legacy": "mali:3",
    "portrait": "mali_2",
    "unique": {
@@ -7915,6 +11977,44 @@
    "unitType": "royal_mali_abu_bakr_ii"
   },
   {
+   "id": "mali.mansa-uli",
+   "civId": "mali",
+   "name": "Mansa Uli",
+   "rarity": "standard",
+   "legacy": null,
+   "portrait": null,
+   "unique": {
+    "name": "Tontiqi",
+    "role": "Süvari",
+    "hp": 13,
+    "attack": 3,
+    "defense": 2,
+    "move": 2,
+    "range": 1,
+    "basedOn": "tontigi"
+   },
+   "unitType": "royal_mali_mansa_uli"
+  },
+  {
+   "id": "mali.mansa-maqan",
+   "civId": "mali",
+   "name": "Mansa Maqan",
+   "rarity": "standard",
+   "legacy": null,
+   "portrait": null,
+   "unique": {
+    "name": "Səhra dəvəlisi",
+    "role": "Süvari",
+    "hp": 12,
+    "attack": 4,
+    "defense": 1,
+    "move": 2,
+    "range": 1,
+    "basedOn": "desertCamel"
+   },
+   "unitType": "royal_mali_mansa_maqan"
+  },
+  {
    "id": "inca.pacakuti",
    "civId": "inca",
    "name": "Paçakuti",
@@ -7961,7 +12061,7 @@
    "id": "inca.huayna-kapak",
    "civId": "inca",
    "name": "Huayna Kapak",
-   "rarity": "standard",
+   "rarity": "rare",
    "legacy": "inca:1",
    "portrait": "inca_0",
    "unique": {
@@ -8011,7 +12111,7 @@
    "id": "inca.atahualpa",
    "civId": "inca",
    "name": "Atahualpa",
-   "rarity": "standard",
+   "rarity": "rare",
    "legacy": null,
    "portrait": null,
    "unique": {
@@ -8031,6 +12131,101 @@
     }
    },
    "unitType": "royal_inca_atahualpa"
+  },
+  {
+   "id": "inca.manko-kapak",
+   "civId": "inca",
+   "name": "Manko Kapak",
+   "rarity": "rare",
+   "legacy": null,
+   "portrait": null,
+   "unique": {
+    "name": "Inka veteranı",
+    "role": "Piyada",
+    "hp": 13,
+    "attack": 3,
+    "defense": 3,
+    "move": 1,
+    "range": 1,
+    "basedOn": "incaVeteran"
+   },
+   "unitType": "royal_inca_manko_kapak"
+  },
+  {
+   "id": "inca.huaskar",
+   "civId": "inca",
+   "name": "Huaskar",
+   "rarity": "standard",
+   "legacy": null,
+   "portrait": null,
+   "unique": {
+    "name": "Antisuyu oxçusu (Huaskar)",
+    "role": "Oxçu",
+    "hp": 12,
+    "attack": 4,
+    "defense": 1,
+    "move": 1,
+    "range": 2,
+    "basedOn": "antisuyu"
+   },
+   "unitType": "royal_inca_huaskar"
+  },
+  {
+   "id": "inca.manko-inka-yupanki",
+   "civId": "inca",
+   "name": "Manko İnka Yupanki",
+   "rarity": "standard",
+   "legacy": null,
+   "portrait": null,
+   "unique": {
+    "name": "Huaraca sapandçısı (Manko İnka Yupanki)",
+    "role": "Oxçu",
+    "hp": 12,
+    "attack": 3,
+    "defense": 2,
+    "move": 1,
+    "range": 2,
+    "basedOn": "huaraca"
+   },
+   "unitType": "royal_inca_manko_inka_yupanki"
+  },
+  {
+   "id": "inca.tupak-amaru",
+   "civId": "inca",
+   "name": "Tupak Amaru",
+   "rarity": "standard",
+   "legacy": null,
+   "portrait": null,
+   "unique": {
+    "name": "Inka veteranı (Tupak Amaru)",
+    "role": "Piyada",
+    "hp": 13,
+    "attack": 3,
+    "defense": 3,
+    "move": 1,
+    "range": 1,
+    "basedOn": "incaVeteran"
+   },
+   "unitType": "royal_inca_tupak_amaru"
+  },
+  {
+   "id": "inca.inka-roka",
+   "civId": "inca",
+   "name": "İnka Roka",
+   "rarity": "standard",
+   "legacy": null,
+   "portrait": null,
+   "unique": {
+    "name": "Antisuyu oxçusu (İnka Roka)",
+    "role": "Oxçu",
+    "hp": 12,
+    "attack": 4,
+    "defense": 1,
+    "move": 1,
+    "range": 2,
+    "basedOn": "antisuyu"
+   },
+   "unitType": "royal_inca_inka_roka"
   },
   {
    "id": "aztec.ahuitsotl",
@@ -8122,7 +12317,7 @@
    "id": "aztec.ii-montesuma",
    "civId": "aztec",
    "name": "II Montesuma",
-   "rarity": "standard",
+   "rarity": "rare",
    "legacy": null,
    "portrait": null,
    "unique": {
@@ -8169,10 +12364,105 @@
    "unitType": "royal_aztec_cuauhtemoc"
   },
   {
+   "id": "aztec.aksayakatl",
+   "civId": "aztec",
+   "name": "Aksayakatl",
+   "rarity": "standard",
+   "legacy": null,
+   "portrait": null,
+   "unique": {
+    "name": "Yaquar döyüşçüsü (Aksayakatl)",
+    "role": "Piyada",
+    "hp": 13,
+    "attack": 3,
+    "defense": 2,
+    "move": 2,
+    "range": 1,
+    "basedOn": "jaguar"
+   },
+   "unitType": "royal_aztec_aksayakatl"
+  },
+  {
+   "id": "aztec.tisok",
+   "civId": "aztec",
+   "name": "Tisok",
+   "rarity": "standard",
+   "legacy": null,
+   "portrait": null,
+   "unique": {
+    "name": "Qartal döyüşçüsü (Tisok)",
+    "role": "Oxçu",
+    "hp": 12,
+    "attack": 3,
+    "defense": 1,
+    "move": 2,
+    "range": 2,
+    "basedOn": "eagleWarrior"
+   },
+   "unitType": "royal_aztec_tisok"
+  },
+  {
+   "id": "aztec.kuitlauak",
+   "civId": "aztec",
+   "name": "Kuitlauak",
+   "rarity": "standard",
+   "legacy": null,
+   "portrait": null,
+   "unique": {
+    "name": "Otomi döyüşçüsü (Kuitlauak)",
+    "role": "Piyada",
+    "hp": 13,
+    "attack": 3,
+    "defense": 3,
+    "move": 1,
+    "range": 1,
+    "basedOn": "otomi"
+   },
+   "unitType": "royal_aztec_kuitlauak"
+  },
+  {
+   "id": "aztec.uitsiliuitl",
+   "civId": "aztec",
+   "name": "Uitsiliuitl",
+   "rarity": "standard",
+   "legacy": null,
+   "portrait": null,
+   "unique": {
+    "name": "Yaquar döyüşçüsü (Uitsiliuitl)",
+    "role": "Piyada",
+    "hp": 13,
+    "attack": 3,
+    "defense": 2,
+    "move": 2,
+    "range": 1,
+    "basedOn": "jaguar"
+   },
+   "unitType": "royal_aztec_uitsiliuitl"
+  },
+  {
+   "id": "aztec.cimalpopoka",
+   "civId": "aztec",
+   "name": "Çimalpopoka",
+   "rarity": "standard",
+   "legacy": null,
+   "portrait": null,
+   "unique": {
+    "name": "Qartal döyüşçüsü (Çimalpopoka)",
+    "role": "Oxçu",
+    "hp": 12,
+    "attack": 3,
+    "defense": 1,
+    "move": 2,
+    "range": 2,
+    "basedOn": "eagleWarrior"
+   },
+   "unitType": "royal_aztec_cimalpopoka"
+  },
+  {
    "id": "sparta.i-leonid",
    "civId": "sparta",
    "name": "I Leonid",
-   "rarity": "legendary",
+   "rarity": "epic",
    "legacy": "sparta:2",
    "portrait": "sparta_1",
    "unique": {
@@ -8260,6 +12550,82 @@
     }
    },
    "unitType": "royal_sparta_pausanias"
+  },
+  {
+   "id": "sparta.ii-arxidam",
+   "civId": "sparta",
+   "name": "II Arxidam",
+   "rarity": "standard",
+   "legacy": null,
+   "portrait": null,
+   "unique": {
+    "name": "Skirit",
+    "role": "Piyada",
+    "hp": 12,
+    "attack": 4,
+    "defense": 1,
+    "move": 2,
+    "range": 1,
+    "basedOn": "skirit"
+   },
+   "unitType": "royal_sparta_ii_arxidam"
+  },
+  {
+   "id": "sparta.iii-kleomen",
+   "civId": "sparta",
+   "name": "III Kleomen",
+   "rarity": "standard",
+   "legacy": null,
+   "portrait": null,
+   "unique": {
+    "name": "Hippeis",
+    "role": "Piyada",
+    "hp": 13,
+    "attack": 3,
+    "defense": 3,
+    "move": 1,
+    "range": 1,
+    "basedOn": "hippeis"
+   },
+   "unitType": "royal_sparta_iii_kleomen"
+  },
+  {
+   "id": "sparta.iv-agis",
+   "civId": "sparta",
+   "name": "IV Agis",
+   "rarity": "standard",
+   "legacy": null,
+   "portrait": null,
+   "unique": {
+    "name": "Skirit (IV Agis)",
+    "role": "Piyada",
+    "hp": 12,
+    "attack": 4,
+    "defense": 1,
+    "move": 2,
+    "range": 1,
+    "basedOn": "skirit"
+   },
+   "unitType": "royal_sparta_iv_agis"
+  },
+  {
+   "id": "sparta.nabis",
+   "civId": "sparta",
+   "name": "Nabis",
+   "rarity": "standard",
+   "legacy": null,
+   "portrait": null,
+   "unique": {
+    "name": "Hippeis (Nabis)",
+    "role": "Piyada",
+    "hp": 13,
+    "attack": 3,
+    "defense": 3,
+    "move": 1,
+    "range": 1,
+    "basedOn": "hippeis"
+   },
+   "unitType": "royal_sparta_nabis"
   },
   {
    "id": "vikings.boyuk-knud",
@@ -8399,6 +12765,120 @@
    "unitType": "royal_vikings_leif_erikson"
   },
   {
+   "id": "vikings.harald-mavidis",
+   "civId": "vikings",
+   "name": "Harald Mavidiş",
+   "rarity": "rare",
+   "legacy": null,
+   "portrait": null,
+   "unique": {
+    "name": "Ulfhednar (Harald Mavidiş)",
+    "role": "Piyada",
+    "hp": 12,
+    "attack": 4,
+    "defense": 1,
+    "move": 2,
+    "range": 1,
+    "basedOn": "ulfhednar"
+   },
+   "unitType": "royal_vikings_harald_mavidis"
+  },
+  {
+   "id": "vikings.ragnar-lodbrok",
+   "civId": "vikings",
+   "name": "Ragnar Lodbrok",
+   "rarity": "rare",
+   "legacy": null,
+   "portrait": null,
+   "unique": {
+    "name": "Huskarl (Ragnar Lodbrok)",
+    "role": "Piyada",
+    "hp": 13,
+    "attack": 3,
+    "defense": 3,
+    "move": 1,
+    "range": 1,
+    "basedOn": "huskarl"
+   },
+   "unitType": "royal_vikings_ragnar_lodbrok"
+  },
+  {
+   "id": "vikings.sven-cengelsaqqal",
+   "civId": "vikings",
+   "name": "Sven Çəngəlsaqqal",
+   "rarity": "standard",
+   "legacy": null,
+   "portrait": null,
+   "unique": {
+    "name": "Ulfhednar (Sven Çəngəlsaqqal)",
+    "role": "Piyada",
+    "hp": 12,
+    "attack": 4,
+    "defense": 1,
+    "move": 2,
+    "range": 1,
+    "basedOn": "ulfhednar"
+   },
+   "unitType": "royal_vikings_sven_cengelsaqqal"
+  },
+  {
+   "id": "vikings.olaf-tryqvason",
+   "civId": "vikings",
+   "name": "Olaf Tryqvason",
+   "rarity": "standard",
+   "legacy": null,
+   "portrait": null,
+   "unique": {
+    "name": "Huskarl (Olaf Tryqvason)",
+    "role": "Piyada",
+    "hp": 13,
+    "attack": 3,
+    "defense": 3,
+    "move": 1,
+    "range": 1,
+    "basedOn": "huskarl"
+   },
+   "unitType": "royal_vikings_olaf_tryqvason"
+  },
+  {
+   "id": "vikings.harald-gozelsacli",
+   "civId": "vikings",
+   "name": "Harald Gözəlsaçlı",
+   "rarity": "standard",
+   "legacy": null,
+   "portrait": null,
+   "unique": {
+    "name": "Ulfhednar (Harald Gözəlsaçlı)",
+    "role": "Piyada",
+    "hp": 12,
+    "attack": 4,
+    "defense": 1,
+    "move": 2,
+    "range": 1,
+    "basedOn": "ulfhednar"
+   },
+   "unitType": "royal_vikings_harald_gozelsacli"
+  },
+  {
+   "id": "vikings.qorm-qoca",
+   "civId": "vikings",
+   "name": "Qorm Qoca",
+   "rarity": "standard",
+   "legacy": null,
+   "portrait": null,
+   "unique": {
+    "name": "Huskarl (Qorm Qoca)",
+    "role": "Piyada",
+    "hp": 13,
+    "attack": 3,
+    "defense": 3,
+    "move": 1,
+    "range": 1,
+    "basedOn": "huskarl"
+   },
+   "unitType": "royal_vikings_qorm_qoca"
+  },
+  {
    "id": "saka.tomris",
    "civId": "saka",
    "name": "Tomris",
@@ -8465,6 +12945,63 @@
     "range": 1
    },
    "unitType": "royal_saka_madi"
+  },
+  {
+   "id": "saka.zarina",
+   "civId": "saka",
+   "name": "Zarina",
+   "rarity": "standard",
+   "legacy": null,
+   "portrait": null,
+   "unique": {
+    "name": "Tiqraxauda oxçusu (Zarina)",
+    "role": "Oxçu",
+    "hp": 12,
+    "attack": 4,
+    "defense": 1,
+    "move": 1,
+    "range": 2,
+    "basedOn": "tigraxauda"
+   },
+   "unitType": "royal_saka_zarina"
+  },
+  {
+   "id": "saka.atey",
+   "civId": "saka",
+   "name": "Atey",
+   "rarity": "standard",
+   "legacy": null,
+   "portrait": null,
+   "unique": {
+    "name": "Saka nizəlisi (Atey)",
+    "role": "Süvari",
+    "hp": 13,
+    "attack": 3,
+    "defense": 2,
+    "move": 2,
+    "range": 1,
+    "basedOn": "sakaLancer"
+   },
+   "unitType": "royal_saka_atey"
+  },
+  {
+   "id": "saka.partatua",
+   "civId": "saka",
+   "name": "Partatua",
+   "rarity": "standard",
+   "legacy": null,
+   "portrait": null,
+   "unique": {
+    "name": "Qızıl döyüşçü (Partatua)",
+    "role": "Süvari",
+    "hp": 13,
+    "attack": 3,
+    "defense": 2,
+    "move": 2,
+    "range": 1,
+    "basedOn": "goldenWarrior"
+   },
+   "unitType": "royal_saka_partatua"
   },
   {
    "id": "jerusalem.iv-balduin-maskali-kral",
@@ -8640,6 +13177,78 @@
     }
    },
    "unitType": "royal_jerusalem_luzinyanli_qay"
+  },
+  {
+   "id": "jerusalem.qodfrua-bulyonlu",
+   "civId": "jerusalem",
+   "name": "Qodfrua Bulyonlu",
+   "rarity": "rare",
+   "legacy": null,
+   "portrait": null,
+   "unique": {
+    "name": "Səlib Nizəçisi (Qodfrua Bulyonlu)",
+    "role": "Müdafiəçi",
+    "hp": 12,
+    "attack": 2,
+    "defense": 4,
+    "move": 1,
+    "range": 1
+   },
+   "unitType": "royal_jerusalem_qodfrua_bulyonlu"
+  },
+  {
+   "id": "jerusalem.melisenda",
+   "civId": "jerusalem",
+   "name": "Melisenda",
+   "rarity": "standard",
+   "legacy": null,
+   "portrait": null,
+   "unique": {
+    "name": "Hospitalyer Qoruyucusu (Melisenda)",
+    "role": "Piyada",
+    "hp": 12,
+    "attack": 2,
+    "defense": 4,
+    "move": 1,
+    "range": 1
+   },
+   "unitType": "royal_jerusalem_melisenda"
+  },
+  {
+   "id": "jerusalem.sibilla",
+   "civId": "jerusalem",
+   "name": "Sibilla",
+   "rarity": "standard",
+   "legacy": null,
+   "portrait": null,
+   "unique": {
+    "name": "Askalon Mühasirəçisi (Sibilla)",
+    "role": "Mühasirə",
+    "hp": 12,
+    "attack": 3,
+    "defense": 1,
+    "move": 1,
+    "range": 3
+   },
+   "unitType": "royal_jerusalem_sibilla"
+  },
+  {
+   "id": "jerusalem.brienli-ioann",
+   "civId": "jerusalem",
+   "name": "Brienli İoann",
+   "rarity": "standard",
+   "legacy": null,
+   "portrait": null,
+   "unique": {
+    "name": "Anju Süvarisi (Brienli İoann)",
+    "role": "Süvari",
+    "hp": 12,
+    "attack": 4,
+    "defense": 1,
+    "move": 2,
+    "range": 1
+   },
+   "unitType": "royal_jerusalem_brienli_ioann"
   }
  ]
 }

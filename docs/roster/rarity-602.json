@@ -1,0 +1,3336 @@
+{
+ "_doc": "The 602-ruler list by rarity (\"Bütün hökmdarlar nadirliyə görə, genişləndirilmiş, yeni sıralama\", Ramil, 2026-12-20), read from its PDF. scripts/build-roster.py takes every ruler and rarity from here; the 11th units of the 353 rulers already in the game stay those of docs/roster/pdf-extract.json. new = marked YENİ in the PDF, was = the rarity the PDF says it had before.",
+ "rulers": [
+  {
+   "name": "Attila",
+   "state": "Avropa Hun İmperiyası",
+   "rarity": "legendary"
+  },
+  {
+   "name": "Əkbər",
+   "state": "Babur İmperiyası (Baburlular)",
+   "rarity": "legendary",
+   "was": "epic"
+  },
+  {
+   "name": "Mete Xan",
+   "state": "Böyük Hun İmperiyası",
+   "rarity": "legendary"
+  },
+  {
+   "name": "Alp Arslan",
+   "state": "Böyük Səlcuqlu Dövləti",
+   "rarity": "legendary"
+  },
+  {
+   "name": "Napoleon",
+   "state": "Fransa İmperiyası",
+   "rarity": "legendary"
+  },
+  {
+   "name": "Şarlman",
+   "state": "Fransa İmperiyası",
+   "rarity": "legendary",
+   "was": "epic"
+  },
+  {
+   "name": "Böyük İsgəndər",
+   "state": "Makedoniya",
+   "rarity": "legendary"
+  },
+  {
+   "name": "Mansa Musa",
+   "state": "Mali İmperiyası",
+   "rarity": "legendary",
+   "was": "epic"
+  },
+  {
+   "name": "Çingiz Xan",
+   "state": "Monqol İmperiyası",
+   "rarity": "legendary"
+  },
+  {
+   "name": "Xubilay",
+   "state": "Monqol İmperiyası",
+   "rarity": "legendary",
+   "was": "rare"
+  },
+  {
+   "name": "Fatih Sultan Mehmed",
+   "state": "Osmanlı İmperiyası",
+   "rarity": "legendary"
+  },
+  {
+   "name": "Qanuni Sultan Süleyman",
+   "state": "Osmanlı İmperiyası",
+   "rarity": "legendary"
+  },
+  {
+   "name": "II Ramses",
+   "state": "Qədim Misir",
+   "rarity": "legendary"
+  },
+  {
+   "name": "Sezar",
+   "state": "Roma",
+   "rarity": "legendary"
+  },
+  {
+   "name": "Avqust",
+   "state": "Roma",
+   "rarity": "legendary",
+   "was": "epic"
+  },
+  {
+   "name": "I Pyotr",
+   "state": "Rusiya İmperiyası",
+   "rarity": "legendary",
+   "was": "epic"
+  },
+  {
+   "name": "Şah İsmayıl",
+   "state": "Səfəvi Dövləti",
+   "rarity": "legendary"
+  },
+  {
+   "name": "Əmir Teymur",
+   "state": "Teymurilər Dövləti",
+   "rarity": "legendary"
+  },
+  {
+   "name": "Qin Şi Huanq",
+   "state": "Çin İmperiyası",
+   "rarity": "legendary",
+   "was": "epic"
+  },
+  {
+   "name": "Nadir şah",
+   "state": "Əfşarlar Dövləti",
+   "rarity": "legendary"
+  },
+  {
+   "name": "II Kir",
+   "state": "Əhəməni İmperiyası",
+   "rarity": "legendary",
+   "was": "epic"
+  },
+  {
+   "name": "Səlahəddin",
+   "state": "Əyyubilər Dövləti",
+   "rarity": "legendary"
+  },
+  {
+   "name": "Aşşurbanipal",
+   "state": "Assuriya İmperiyası",
+   "rarity": "epic"
+  },
+  {
+   "name": "Ahuitsotl",
+   "state": "Astek İmperiyası",
+   "rarity": "epic"
+  },
+  {
+   "name": "Mariya Tereza",
+   "state": "Avstriya (Habsburq)",
+   "rarity": "epic"
+  },
+  {
+   "name": "Uzun Həsən",
+   "state": "Ağqoyunlu Dövləti",
+   "rarity": "epic"
+  },
+  {
+   "name": "II Navuxodonosor",
+   "state": "Babil Krallığı",
+   "rarity": "epic"
+  },
+  {
+   "name": "Hammurapi",
+   "state": "Babil Krallığı",
+   "rarity": "epic",
+   "was": "rare"
+  },
+  {
+   "name": "Babur",
+   "state": "Babur İmperiyası (Baburlular)",
+   "rarity": "epic"
+  },
+  {
+   "name": "Övrəngzib",
+   "state": "Babur İmperiyası (Baburlular)",
+   "rarity": "epic",
+   "was": "rare"
+  },
+  {
+   "name": "Şah Cahan",
+   "state": "Babur İmperiyası (Baburlular)",
+   "rarity": "epic",
+   "was": "standard"
+  },
+  {
+   "name": "I Yustinian",
+   "state": "Bizans İmperiyası",
+   "rarity": "epic"
+  },
+  {
+   "name": "Məlikşah",
+   "state": "Böyük Səlcuqlu Dövləti",
+   "rarity": "epic"
+  },
+  {
+   "name": "Toğrul bəy",
+   "state": "Böyük Səlcuqlu Dövləti",
+   "rarity": "epic",
+   "was": "rare"
+  },
+  {
+   "name": "XIV Lüdovik",
+   "state": "Fransa İmperiyası",
+   "rarity": "epic",
+   "was": "rare"
+  },
+  {
+   "name": "Bilgə Xaqan",
+   "state": "Göytürk Xaqanlığı",
+   "rarity": "epic"
+  },
+  {
+   "name": "Kraliça Tamara",
+   "state": "Gürcüstan Krallığı",
+   "rarity": "epic"
+  },
+  {
+   "name": "IV David Quruculu",
+   "state": "Gürcüstan Krallığı",
+   "rarity": "epic",
+   "was": "rare"
+  },
+  {
+   "name": "I Şuppiluliuma",
+   "state": "Hitt Krallığı",
+   "rarity": "epic"
+  },
+  {
+   "name": "III Yan Sobieski",
+   "state": "Lehistan Krallığı",
+   "rarity": "epic"
+  },
+  {
+   "name": "Vitovt",
+   "state": "Litva Böyük Knyazlığı",
+   "rarity": "epic"
+  },
+  {
+   "name": "Matyaş Korvin",
+   "state": "Macarıstan Krallığı",
+   "rarity": "epic"
+  },
+  {
+   "name": "II Filipp",
+   "state": "Makedoniya",
+   "rarity": "epic"
+  },
+  {
+   "name": "I Baji Rao",
+   "state": "Maratha İmperiyası",
+   "rarity": "epic"
+  },
+  {
+   "name": "Şivaji",
+   "state": "Maratha İmperiyası",
+   "rarity": "epic"
+  },
+  {
+   "name": "Ögedey",
+   "state": "Monqol İmperiyası",
+   "rarity": "epic",
+   "was": "rare"
+  },
+  {
+   "name": "Hülakü xan",
+   "state": "Monqol İmperiyası",
+   "rarity": "epic",
+   "new": true
+  },
+  {
+   "name": "Sultan Baybars",
+   "state": "Məmlük Sultanlığı",
+   "rarity": "epic"
+  },
+  {
+   "name": "III Vilhelm",
+   "state": "Niderland Respublikası",
+   "rarity": "epic"
+  },
+  {
+   "name": "Yavuz Sultan Səlim",
+   "state": "Osmanlı İmperiyası",
+   "rarity": "epic"
+  },
+  {
+   "name": "Osman Qazi",
+   "state": "Osmanlı İmperiyası",
+   "rarity": "epic",
+   "was": "rare"
+  },
+  {
+   "name": "I Manuel",
+   "state": "Portuqaliya Krallığı",
+   "rarity": "epic"
+  },
+  {
+   "name": "Böyük Fridrix",
+   "state": "Prussiya (Almaniya)",
+   "rarity": "epic"
+  },
+  {
+   "name": "Cahan şah",
+   "state": "Qaraqoyunlu Dövləti",
+   "rarity": "epic"
+  },
+  {
+   "name": "Batu xan",
+   "state": "Qızıl Orda",
+   "rarity": "epic"
+  },
+  {
+   "name": "III Tutmos",
+   "state": "Qədim Misir",
+   "rarity": "epic",
+   "was": "rare"
+  },
+  {
+   "name": "VII Kleopatra",
+   "state": "Qədim Misir",
+   "rarity": "epic",
+   "new": true
+  },
+  {
+   "name": "Qəznəli Mahmud",
+   "state": "Qəznəli Dövləti",
+   "rarity": "epic"
+  },
+  {
+   "name": "I Konstantin",
+   "state": "Roma",
+   "rarity": "epic"
+  },
+  {
+   "name": "Trayan",
+   "state": "Roma",
+   "rarity": "epic",
+   "was": "rare"
+  },
+  {
+   "name": "II Yekaterina",
+   "state": "Rusiya İmperiyası",
+   "rarity": "epic"
+  },
+  {
+   "name": "IV İvan",
+   "state": "Rusiya İmperiyası",
+   "rarity": "epic",
+   "was": "rare"
+  },
+  {
+   "name": "I Xosrov Ənuşirəvan",
+   "state": "Sasani İmperiyası",
+   "rarity": "epic"
+  },
+  {
+   "name": "I Şapur",
+   "state": "Sasani İmperiyası",
+   "rarity": "epic",
+   "was": "rare"
+  },
+  {
+   "name": "I Leonid",
+   "state": "Spartalılar",
+   "rarity": "epic",
+   "was": "legendary"
+  },
+  {
+   "name": "Şah Abbas",
+   "state": "Səfəvi Dövləti",
+   "rarity": "epic"
+  },
+  {
+   "name": "Krum",
+   "state": "Tuna Bulqar Xanlığı",
+   "rarity": "epic"
+  },
+  {
+   "name": "Böyük Knud",
+   "state": "Vikinqlər",
+   "rarity": "epic"
+  },
+  {
+   "name": "Cəlaləddin Məngüberdi",
+   "state": "Xarəzmşahlar Dövləti",
+   "rarity": "epic"
+  },
+  {
+   "name": "Oda Nobunaqa",
+   "state": "Yaponiya",
+   "rarity": "epic",
+   "was": "legendary"
+  },
+  {
+   "name": "Tokuqava İeyasu",
+   "state": "Yaponiya",
+   "rarity": "epic",
+   "was": "rare"
+  },
+  {
+   "name": "Şaka Zulu",
+   "state": "Zulu Krallığı",
+   "rarity": "epic"
+  },
+  {
+   "name": "Han Vudi",
+   "state": "Çin İmperiyası",
+   "rarity": "epic",
+   "was": "rare"
+  },
+  {
+   "name": "Kansi",
+   "state": "Çin İmperiyası",
+   "rarity": "epic",
+   "was": "rare"
+  },
+  {
+   "name": "Tayzong (Tan)",
+   "state": "Çin İmperiyası",
+   "rarity": "epic",
+   "was": "standard"
+  },
+  {
+   "name": "Vu Zetyan",
+   "state": "Çin İmperiyası",
+   "rarity": "epic",
+   "new": true
+  },
+  {
+   "name": "Tsyanlun",
+   "state": "Çin İmperiyası",
+   "rarity": "epic",
+   "new": true
+  },
+  {
+   "name": "Viktoriya",
+   "state": "İngiltərə",
+   "rarity": "epic"
+  },
+  {
+   "name": "I Elizabet",
+   "state": "İngiltərə",
+   "rarity": "epic",
+   "was": "rare"
+  },
+  {
+   "name": "I Vilyam Fateh",
+   "state": "İngiltərə",
+   "rarity": "epic",
+   "new": true
+  },
+  {
+   "name": "I Riçard Şirürək",
+   "state": "İngiltərə",
+   "rarity": "epic",
+   "new": true
+  },
+  {
+   "name": "Paçakuti",
+   "state": "İnka İmperiyası",
+   "rarity": "epic"
+  },
+  {
+   "name": "V Karl",
+   "state": "İspaniya İmperiyası",
+   "rarity": "epic"
+  },
+  {
+   "name": "II Filipp",
+   "state": "İspaniya İmperiyası",
+   "rarity": "epic",
+   "was": "rare"
+  },
+  {
+   "name": "Qustav Adolf",
+   "state": "İsveç Krallığı",
+   "rarity": "epic"
+  },
+  {
+   "name": "I Dara",
+   "state": "Əhəməni İmperiyası",
+   "rarity": "epic"
+  },
+  {
+   "name": "Kserks",
+   "state": "Əhəməni İmperiyası",
+   "rarity": "epic",
+   "was": "rare"
+  },
+  {
+   "name": "II Sarqon",
+   "state": "Assuriya İmperiyası",
+   "rarity": "rare"
+  },
+  {
+   "name": "III Tiqlatpalasar",
+   "state": "Assuriya İmperiyası",
+   "rarity": "rare"
+  },
+  {
+   "name": "Sinxerib",
+   "state": "Assuriya İmperiyası",
+   "rarity": "rare",
+   "was": "standard"
+  },
+  {
+   "name": "I Şamşi-Adad",
+   "state": "Assuriya İmperiyası",
+   "rarity": "rare",
+   "new": true
+  },
+  {
+   "name": "II Aşşurnasirpal",
+   "state": "Assuriya İmperiyası",
+   "rarity": "rare",
+   "new": true
+  },
+  {
+   "name": "Asarhaddon",
+   "state": "Assuriya İmperiyası",
+   "rarity": "rare",
+   "new": true
+  },
+  {
+   "name": "I Montesuma",
+   "state": "Astek İmperiyası",
+   "rarity": "rare"
+  },
+  {
+   "name": "İtskoatl",
+   "state": "Astek İmperiyası",
+   "rarity": "rare"
+  },
+  {
+   "name": "II Montesuma",
+   "state": "Astek İmperiyası",
+   "rarity": "rare",
+   "was": "standard"
+  },
+  {
+   "name": "Bayan I",
+   "state": "Avar Xaqanlığı",
+   "rarity": "rare"
+  },
+  {
+   "name": "Rua",
+   "state": "Avropa Hun İmperiyası",
+   "rarity": "rare"
+  },
+  {
+   "name": "Bleda",
+   "state": "Avropa Hun İmperiyası",
+   "rarity": "rare",
+   "new": true
+  },
+  {
+   "name": "I Leopold",
+   "state": "Avstriya (Habsburq)",
+   "rarity": "rare"
+  },
+  {
+   "name": "I Maksimilian",
+   "state": "Avstriya (Habsburq)",
+   "rarity": "rare"
+  },
+  {
+   "name": "I Frans İosif",
+   "state": "Avstriya (Habsburq)",
+   "rarity": "rare",
+   "was": "standard"
+  },
+  {
+   "name": "I Rudolf",
+   "state": "Avstriya (Habsburq)",
+   "rarity": "rare",
+   "new": true
+  },
+  {
+   "name": "Məhəmməd Cahan Pəhləvan",
+   "state": "Azərbaycan Atabəyləri",
+   "rarity": "rare"
+  },
+  {
+   "name": "Qızıl Arslan",
+   "state": "Azərbaycan Atabəyləri",
+   "rarity": "rare"
+  },
+  {
+   "name": "Şəmsəddin Eldəniz",
+   "state": "Azərbaycan Atabəyləri",
+   "rarity": "rare"
+  },
+  {
+   "name": "Axşunvar",
+   "state": "Ağ Hun Dövləti",
+   "rarity": "rare"
+  },
+  {
+   "name": "Mihirakula",
+   "state": "Ağ Hun Dövləti",
+   "rarity": "rare"
+  },
+  {
+   "name": "Toramana",
+   "state": "Ağ Hun Dövləti",
+   "rarity": "rare"
+  },
+  {
+   "name": "Qara Yuluq Osman",
+   "state": "Ağqoyunlu Dövləti",
+   "rarity": "rare"
+  },
+  {
+   "name": "Nabonid",
+   "state": "Babil Krallığı",
+   "rarity": "rare",
+   "new": true
+  },
+  {
+   "name": "Cəhangir",
+   "state": "Babur İmperiyası (Baburlular)",
+   "rarity": "rare"
+  },
+  {
+   "name": "I Herakli",
+   "state": "Bizans İmperiyası",
+   "rarity": "rare"
+  },
+  {
+   "name": "II Vasili",
+   "state": "Bizans İmperiyası",
+   "rarity": "rare"
+  },
+  {
+   "name": "I Aleksey Komnen",
+   "state": "Bizans İmperiyası",
+   "rarity": "rare",
+   "was": "standard"
+  },
+  {
+   "name": "II Feodosi",
+   "state": "Bizans İmperiyası",
+   "rarity": "rare",
+   "new": true
+  },
+  {
+   "name": "IV Roman Diogen",
+   "state": "Bizans İmperiyası",
+   "rarity": "rare",
+   "new": true
+  },
+  {
+   "name": "VIII Mixail Paleoloq",
+   "state": "Bizans İmperiyası",
+   "rarity": "rare",
+   "new": true
+  },
+  {
+   "name": "I Əlaəddin Keyqubad",
+   "state": "Böyük Səlcuqlu Dövləti",
+   "rarity": "rare"
+  },
+  {
+   "name": "I Qılınc Arslan",
+   "state": "Böyük Səlcuqlu Dövləti",
+   "rarity": "rare",
+   "was": "standard"
+  },
+  {
+   "name": "Çağrı bəy",
+   "state": "Böyük Səlcuqlu Dövləti",
+   "rarity": "rare",
+   "new": true
+  },
+  {
+   "name": "Səlcuq bəy",
+   "state": "Böyük Səlcuqlu Dövləti",
+   "rarity": "rare",
+   "new": true
+  },
+  {
+   "name": "Sultan Səncər",
+   "state": "Böyük Səlcuqlu Dövləti",
+   "rarity": "rare",
+   "new": true,
+   "was": "epic"
+  },
+  {
+   "name": "IV Filipp",
+   "state": "Fransa İmperiyası",
+   "rarity": "rare"
+  },
+  {
+   "name": "III Napoleon",
+   "state": "Fransa İmperiyası",
+   "rarity": "rare",
+   "was": "standard"
+  },
+  {
+   "name": "Filipp Avqust",
+   "state": "Fransa İmperiyası",
+   "rarity": "rare",
+   "new": true
+  },
+  {
+   "name": "IX Lüdovik",
+   "state": "Fransa İmperiyası",
+   "rarity": "rare",
+   "new": true
+  },
+  {
+   "name": "XVI Lüdovik",
+   "state": "Fransa İmperiyası",
+   "rarity": "rare",
+   "new": true
+  },
+  {
+   "name": "Xlodviq",
+   "state": "Fransa İmperiyası",
+   "rarity": "rare",
+   "new": true,
+   "was": "epic"
+  },
+  {
+   "name": "Bumın Xaqan",
+   "state": "Göytürk Xaqanlığı",
+   "rarity": "rare"
+  },
+  {
+   "name": "Mugan Xaqan",
+   "state": "Göytürk Xaqanlığı",
+   "rarity": "rare"
+  },
+  {
+   "name": "Qutluq İlteriş",
+   "state": "Göytürk Xaqanlığı",
+   "rarity": "rare"
+  },
+  {
+   "name": "Qapağan Xaqan",
+   "state": "Göytürk Xaqanlığı",
+   "rarity": "rare",
+   "new": true
+  },
+  {
+   "name": "İstemi Xaqan",
+   "state": "Göytürk Xaqanlığı",
+   "rarity": "rare",
+   "new": true,
+   "was": "epic"
+  },
+  {
+   "name": "II İrakli",
+   "state": "Gürcüstan Krallığı",
+   "rarity": "rare",
+   "was": "standard"
+  },
+  {
+   "name": "I Murşili",
+   "state": "Hitt Krallığı",
+   "rarity": "rare"
+  },
+  {
+   "name": "II Muvatalli",
+   "state": "Hitt Krallığı",
+   "rarity": "rare"
+  },
+  {
+   "name": "I Boleslav",
+   "state": "Lehistan Krallığı",
+   "rarity": "rare"
+  },
+  {
+   "name": "II Vladislav Yagello",
+   "state": "Lehistan Krallığı",
+   "rarity": "rare"
+  },
+  {
+   "name": "Kazimir III Böyük",
+   "state": "Lehistan Krallığı",
+   "rarity": "rare",
+   "was": "standard"
+  },
+  {
+   "name": "Stefan Batory",
+   "state": "Lehistan Krallığı",
+   "rarity": "rare",
+   "was": "standard"
+  },
+  {
+   "name": "Gediminas",
+   "state": "Litva Böyük Knyazlığı",
+   "rarity": "rare"
+  },
+  {
+   "name": "Mindaugas",
+   "state": "Litva Böyük Knyazlığı",
+   "rarity": "rare"
+  },
+  {
+   "name": "Böyük Layoş",
+   "state": "Macarıstan Krallığı",
+   "rarity": "rare"
+  },
+  {
+   "name": "I İştvan",
+   "state": "Macarıstan Krallığı",
+   "rarity": "rare"
+  },
+  {
+   "name": "Arpad",
+   "state": "Macarıstan Krallığı",
+   "rarity": "rare",
+   "new": true
+  },
+  {
+   "name": "I Antiqon Birgöz",
+   "state": "Makedoniya",
+   "rarity": "rare",
+   "new": true
+  },
+  {
+   "name": "Sundiata Keyta",
+   "state": "Mali İmperiyası",
+   "rarity": "rare"
+  },
+  {
+   "name": "Möngke",
+   "state": "Monqol İmperiyası",
+   "rarity": "rare",
+   "was": "standard"
+  },
+  {
+   "name": "Qazan xan",
+   "state": "Monqol İmperiyası",
+   "rarity": "rare",
+   "new": true
+  },
+  {
+   "name": "Qalavun",
+   "state": "Məmlük Sultanlığı",
+   "rarity": "rare"
+  },
+  {
+   "name": "Qutuz",
+   "state": "Məmlük Sultanlığı",
+   "rarity": "rare"
+  },
+  {
+   "name": "Qaytbay",
+   "state": "Məmlük Sultanlığı",
+   "rarity": "rare",
+   "new": true
+  },
+  {
+   "name": "Şəcərəddürr",
+   "state": "Məmlük Sultanlığı",
+   "rarity": "rare",
+   "new": true
+  },
+  {
+   "name": "Oranjlı Moris",
+   "state": "Niderland Respublikası",
+   "rarity": "rare"
+  },
+  {
+   "name": "Susqun Vilhelm",
+   "state": "Niderland Respublikası",
+   "rarity": "rare"
+  },
+  {
+   "name": "I Murad",
+   "state": "Osmanlı İmperiyası",
+   "rarity": "rare"
+  },
+  {
+   "name": "II Murad",
+   "state": "Osmanlı İmperiyası",
+   "rarity": "rare"
+  },
+  {
+   "name": "II Əbdülhəmid",
+   "state": "Osmanlı İmperiyası",
+   "rarity": "rare"
+  },
+  {
+   "name": "IV Murad",
+   "state": "Osmanlı İmperiyası",
+   "rarity": "rare"
+  },
+  {
+   "name": "Orxan Qazi",
+   "state": "Osmanlı İmperiyası",
+   "rarity": "rare"
+  },
+  {
+   "name": "Yıldırım Bəyazid",
+   "state": "Osmanlı İmperiyası",
+   "rarity": "rare"
+  },
+  {
+   "name": "II Bəyazid",
+   "state": "Osmanlı İmperiyası",
+   "rarity": "rare",
+   "new": true
+  },
+  {
+   "name": "I Mehmed Çələbi",
+   "state": "Osmanlı İmperiyası",
+   "rarity": "rare",
+   "new": true
+  },
+  {
+   "name": "II Mahmud",
+   "state": "Osmanlı İmperiyası",
+   "rarity": "rare",
+   "new": true
+  },
+  {
+   "name": "III Səlim",
+   "state": "Osmanlı İmperiyası",
+   "rarity": "rare",
+   "new": true
+  },
+  {
+   "name": "I Afonso",
+   "state": "Portuqaliya Krallığı",
+   "rarity": "rare"
+  },
+  {
+   "name": "II Juan",
+   "state": "Portuqaliya Krallığı",
+   "rarity": "rare"
+  },
+  {
+   "name": "I Juan",
+   "state": "Portuqaliya Krallığı",
+   "rarity": "rare",
+   "new": true
+  },
+  {
+   "name": "Fridrix Vilhelm I",
+   "state": "Prussiya (Almaniya)",
+   "rarity": "rare"
+  },
+  {
+   "name": "I Vilhelm",
+   "state": "Prussiya (Almaniya)",
+   "rarity": "rare"
+  },
+  {
+   "name": "Qara Yusif",
+   "state": "Qaraqoyunlu Dövləti",
+   "rarity": "rare"
+  },
+  {
+   "name": "Satuq Buğra xan",
+   "state": "Qaraxanilər Dövləti",
+   "rarity": "rare"
+  },
+  {
+   "name": "Tamğac Buğra xan",
+   "state": "Qaraxanilər Dövləti",
+   "rarity": "rare"
+  },
+  {
+   "name": "Yusif Qədir xan",
+   "state": "Qaraxanilər Dövləti",
+   "rarity": "rare"
+  },
+  {
+   "name": "Berke",
+   "state": "Qızıl Orda",
+   "rarity": "rare"
+  },
+  {
+   "name": "Toxtamış",
+   "state": "Qızıl Orda",
+   "rarity": "rare"
+  },
+  {
+   "name": "Özbək xan",
+   "state": "Qızıl Orda",
+   "rarity": "rare"
+  },
+  {
+   "name": "Əhməd xan",
+   "state": "Qızıl Orda",
+   "rarity": "rare",
+   "new": true
+  },
+  {
+   "name": "Xatşepsut",
+   "state": "Qədim Misir",
+   "rarity": "rare"
+  },
+  {
+   "name": "Akhenaton",
+   "state": "Qədim Misir",
+   "rarity": "rare",
+   "was": "standard"
+  },
+  {
+   "name": "Tutanxamon",
+   "state": "Qədim Misir",
+   "rarity": "rare",
+   "was": "standard"
+  },
+  {
+   "name": "Xufu",
+   "state": "Qədim Misir",
+   "rarity": "rare",
+   "was": "standard"
+  },
+  {
+   "name": "Narmer",
+   "state": "Qədim Misir",
+   "rarity": "rare",
+   "new": true
+  },
+  {
+   "name": "I Ahmose",
+   "state": "Qədim Misir",
+   "rarity": "rare",
+   "new": true
+  },
+  {
+   "name": "I Seti",
+   "state": "Qədim Misir",
+   "rarity": "rare",
+   "new": true
+  },
+  {
+   "name": "III Amenhotep",
+   "state": "Qədim Misir",
+   "rarity": "rare",
+   "new": true
+  },
+  {
+   "name": "I Ptolemey",
+   "state": "Qədim Misir",
+   "rarity": "rare",
+   "new": true
+  },
+  {
+   "name": "I Məsud",
+   "state": "Qəznəli Dövləti",
+   "rarity": "rare"
+  },
+  {
+   "name": "Səbüktəkin",
+   "state": "Qəznəli Dövləti",
+   "rarity": "rare"
+  },
+  {
+   "name": "Alptəkin",
+   "state": "Qəznəli Dövləti",
+   "rarity": "rare",
+   "new": true
+  },
+  {
+   "name": "Hadrian",
+   "state": "Roma",
+   "rarity": "rare"
+  },
+  {
+   "name": "Diokletian",
+   "state": "Roma",
+   "rarity": "rare",
+   "was": "standard"
+  },
+  {
+   "name": "Mark Avreli",
+   "state": "Roma",
+   "rarity": "rare",
+   "was": "standard"
+  },
+  {
+   "name": "Neron",
+   "state": "Roma",
+   "rarity": "rare",
+   "new": true
+  },
+  {
+   "name": "Septimi Sever",
+   "state": "Roma",
+   "rarity": "rare",
+   "new": true
+  },
+  {
+   "name": "I Feodosi",
+   "state": "Roma",
+   "rarity": "rare",
+   "new": true
+  },
+  {
+   "name": "I Aleksandr",
+   "state": "Rusiya İmperiyası",
+   "rarity": "rare",
+   "was": "standard"
+  },
+  {
+   "name": "III İvan",
+   "state": "Rusiya İmperiyası",
+   "rarity": "rare",
+   "was": "standard"
+  },
+  {
+   "name": "Yaroslav Müdrik",
+   "state": "Rusiya İmperiyası",
+   "rarity": "rare",
+   "new": true
+  },
+  {
+   "name": "I Vladimir",
+   "state": "Rusiya İmperiyası",
+   "rarity": "rare",
+   "new": true
+  },
+  {
+   "name": "Aleksandr Nevski",
+   "state": "Rusiya İmperiyası",
+   "rarity": "rare",
+   "new": true
+  },
+  {
+   "name": "Dmitri Donskoy",
+   "state": "Rusiya İmperiyası",
+   "rarity": "rare",
+   "new": true
+  },
+  {
+   "name": "Tomris",
+   "state": "Saka Xaqanlığı",
+   "rarity": "rare"
+  },
+  {
+   "name": "I Ərdəşir",
+   "state": "Sasani İmperiyası",
+   "rarity": "rare"
+  },
+  {
+   "name": "V Bəhram Gur",
+   "state": "Sasani İmperiyası",
+   "rarity": "rare",
+   "new": true
+  },
+  {
+   "name": "II Şah Abbas",
+   "state": "Səfəvi Dövləti",
+   "rarity": "rare"
+  },
+  {
+   "name": "Şah Təhmasib",
+   "state": "Səfəvi Dövləti",
+   "rarity": "rare"
+  },
+  {
+   "name": "Uluğ bəy",
+   "state": "Teymurilər Dövləti",
+   "rarity": "rare"
+  },
+  {
+   "name": "Şahrux",
+   "state": "Teymurilər Dövləti",
+   "rarity": "rare"
+  },
+  {
+   "name": "Hüseyn Bayqara",
+   "state": "Teymurilər Dövləti",
+   "rarity": "rare",
+   "was": "standard"
+  },
+  {
+   "name": "Asparux",
+   "state": "Tuna Bulqar Xanlığı",
+   "rarity": "rare"
+  },
+  {
+   "name": "I Simeon",
+   "state": "Tuna Bulqar Xanlığı",
+   "rarity": "rare"
+  },
+  {
+   "name": "Kubrat",
+   "state": "Tuna Bulqar Xanlığı",
+   "rarity": "rare",
+   "new": true
+  },
+  {
+   "name": "II İvan Asen",
+   "state": "Tuna Bulqar Xanlığı",
+   "rarity": "rare",
+   "new": true
+  },
+  {
+   "name": "Bögü Xaqan",
+   "state": "Uyğur Xaqanlığı",
+   "rarity": "rare"
+  },
+  {
+   "name": "Moyun Çor",
+   "state": "Uyğur Xaqanlığı",
+   "rarity": "rare"
+  },
+  {
+   "name": "Qutluq Bilgə Kül Xaqan",
+   "state": "Uyğur Xaqanlığı",
+   "rarity": "rare"
+  },
+  {
+   "name": "Harald Hardrada",
+   "state": "Vikinqlər",
+   "rarity": "rare"
+  },
+  {
+   "name": "Harald Mavidiş",
+   "state": "Vikinqlər",
+   "rarity": "rare",
+   "new": true
+  },
+  {
+   "name": "Ragnar Lodbrok",
+   "state": "Vikinqlər",
+   "rarity": "rare",
+   "new": true,
+   "was": "epic"
+  },
+  {
+   "name": "Atsız",
+   "state": "Xarəzmşahlar Dövləti",
+   "rarity": "rare"
+  },
+  {
+   "name": "Əlaəddin Təkiş",
+   "state": "Xarəzmşahlar Dövləti",
+   "rarity": "rare"
+  },
+  {
+   "name": "Əlaəddin Məhəmməd",
+   "state": "Xarəzmşahlar Dövləti",
+   "rarity": "rare",
+   "new": true
+  },
+  {
+   "name": "Xaqan Bulan",
+   "state": "Xəzər Xaqanlığı",
+   "rarity": "rare"
+  },
+  {
+   "name": "Toyotomi Hideyoşi",
+   "state": "Yaponiya",
+   "rarity": "rare"
+  },
+  {
+   "name": "Meyci",
+   "state": "Yaponiya",
+   "rarity": "rare",
+   "was": "standard"
+  },
+  {
+   "name": "Minamoto Yoritomo",
+   "state": "Yaponiya",
+   "rarity": "rare",
+   "was": "standard"
+  },
+  {
+   "name": "Takeda Şinqen",
+   "state": "Yaponiya",
+   "rarity": "rare",
+   "new": true
+  },
+  {
+   "name": "Uesuqi Kenşin",
+   "state": "Yaponiya",
+   "rarity": "rare",
+   "new": true
+  },
+  {
+   "name": "Setşivayo",
+   "state": "Zulu Krallığı",
+   "rarity": "rare",
+   "was": "standard"
+  },
+  {
+   "name": "IV Balduin (maskalı kral)",
+   "state": "jerusalem",
+   "rarity": "rare"
+  },
+  {
+   "name": "Qodfrua Bulyonlu",
+   "state": "jerusalem",
+   "rarity": "rare",
+   "new": true
+  },
+  {
+   "name": "Honvu (Min)",
+   "state": "Çin İmperiyası",
+   "rarity": "rare",
+   "was": "standard"
+  },
+  {
+   "name": "Yonqle",
+   "state": "Çin İmperiyası",
+   "rarity": "rare",
+   "was": "standard"
+  },
+  {
+   "name": "Liu Banq",
+   "state": "Çin İmperiyası",
+   "rarity": "rare",
+   "new": true
+  },
+  {
+   "name": "Nurhaçi",
+   "state": "Çin İmperiyası",
+   "rarity": "rare",
+   "new": true
+  },
+  {
+   "name": "Böyük Alfred",
+   "state": "İngiltərə",
+   "rarity": "rare"
+  },
+  {
+   "name": "VIII Henri",
+   "state": "İngiltərə",
+   "rarity": "rare",
+   "was": "standard"
+  },
+  {
+   "name": "II Henri",
+   "state": "İngiltərə",
+   "rarity": "rare",
+   "new": true
+  },
+  {
+   "name": "Oliver Kromvel",
+   "state": "İngiltərə",
+   "rarity": "rare",
+   "new": true
+  },
+  {
+   "name": "Tupak İnka Yupanki",
+   "state": "İnka İmperiyası",
+   "rarity": "rare"
+  },
+  {
+   "name": "Atahualpa",
+   "state": "İnka İmperiyası",
+   "rarity": "rare",
+   "was": "standard"
+  },
+  {
+   "name": "Huayna Kapak",
+   "state": "İnka İmperiyası",
+   "rarity": "rare",
+   "was": "standard"
+  },
+  {
+   "name": "Manko Kapak",
+   "state": "İnka İmperiyası",
+   "rarity": "rare",
+   "new": true
+  },
+  {
+   "name": "İzabella I",
+   "state": "İspaniya İmperiyası",
+   "rarity": "rare"
+  },
+  {
+   "name": "Ferdinand Araqonlu",
+   "state": "İspaniya İmperiyası",
+   "rarity": "rare",
+   "was": "standard"
+  },
+  {
+   "name": "X Karl Qustav",
+   "state": "İsveç Krallığı",
+   "rarity": "rare"
+  },
+  {
+   "name": "XII Karl",
+   "state": "İsveç Krallığı",
+   "rarity": "rare"
+  },
+  {
+   "name": "Kristina",
+   "state": "İsveç Krallığı",
+   "rarity": "rare",
+   "new": true
+  },
+  {
+   "name": "II Kambiz",
+   "state": "Əhəməni İmperiyası",
+   "rarity": "rare",
+   "new": true
+  },
+  {
+   "name": "əl-Adil",
+   "state": "Əyyubilər Dövləti",
+   "rarity": "rare"
+  },
+  {
+   "name": "əs-Salih Əyyub",
+   "state": "Əyyubilər Dövləti",
+   "rarity": "rare",
+   "new": true
+  },
+  {
+   "name": "I Tiqlatpalasar",
+   "state": "Assuriya İmperiyası",
+   "rarity": "standard"
+  },
+  {
+   "name": "Şalmaneser III",
+   "state": "Assuriya İmperiyası",
+   "rarity": "standard"
+  },
+  {
+   "name": "I Tukulti-Ninurta",
+   "state": "Assuriya İmperiyası",
+   "rarity": "standard",
+   "new": true
+  },
+  {
+   "name": "II Aşşur-ubalit",
+   "state": "Assuriya İmperiyası",
+   "rarity": "standard",
+   "new": true
+  },
+  {
+   "name": "Acamapichtli",
+   "state": "Astek İmperiyası",
+   "rarity": "standard"
+  },
+  {
+   "name": "Cuauhtémoc",
+   "state": "Astek İmperiyası",
+   "rarity": "standard"
+  },
+  {
+   "name": "Aksayakatl",
+   "state": "Astek İmperiyası",
+   "rarity": "standard",
+   "new": true
+  },
+  {
+   "name": "Tisok",
+   "state": "Astek İmperiyası",
+   "rarity": "standard",
+   "new": true
+  },
+  {
+   "name": "Kuitlauak",
+   "state": "Astek İmperiyası",
+   "rarity": "standard",
+   "new": true
+  },
+  {
+   "name": "Uitsiliuitl",
+   "state": "Astek İmperiyası",
+   "rarity": "standard",
+   "new": true
+  },
+  {
+   "name": "Çimalpopoka",
+   "state": "Astek İmperiyası",
+   "rarity": "standard",
+   "new": true
+  },
+  {
+   "name": "Bayan II",
+   "state": "Avar Xaqanlığı",
+   "rarity": "standard"
+  },
+  {
+   "name": "Xaqan Avraam",
+   "state": "Avar Xaqanlığı",
+   "rarity": "standard"
+  },
+  {
+   "name": "Yuqrus",
+   "state": "Avar Xaqanlığı",
+   "rarity": "standard"
+  },
+  {
+   "name": "Dengizik",
+   "state": "Avropa Hun İmperiyası",
+   "rarity": "standard"
+  },
+  {
+   "name": "Ellak",
+   "state": "Avropa Hun İmperiyası",
+   "rarity": "standard"
+  },
+  {
+   "name": "Münzuq",
+   "state": "Avropa Hun İmperiyası",
+   "rarity": "standard"
+  },
+  {
+   "name": "Oktar",
+   "state": "Avropa Hun İmperiyası",
+   "rarity": "standard"
+  },
+  {
+   "name": "Uldin",
+   "state": "Avropa Hun İmperiyası",
+   "rarity": "standard"
+  },
+  {
+   "name": "Ernək",
+   "state": "Avropa Hun İmperiyası",
+   "rarity": "standard",
+   "was": "rare"
+  },
+  {
+   "name": "Balamir",
+   "state": "Avropa Hun İmperiyası",
+   "rarity": "standard",
+   "new": true
+  },
+  {
+   "name": "Karaton",
+   "state": "Avropa Hun İmperiyası",
+   "rarity": "standard",
+   "new": true
+  },
+  {
+   "name": "I Ferdinand",
+   "state": "Avstriya (Habsburq)",
+   "rarity": "standard"
+  },
+  {
+   "name": "II İosif",
+   "state": "Avstriya (Habsburq)",
+   "rarity": "standard"
+  },
+  {
+   "name": "VI Karl",
+   "state": "Avstriya (Habsburq)",
+   "rarity": "standard",
+   "new": true
+  },
+  {
+   "name": "II Ferdinand",
+   "state": "Avstriya (Habsburq)",
+   "rarity": "standard",
+   "new": true
+  },
+  {
+   "name": "II Rudolf",
+   "state": "Avstriya (Habsburq)",
+   "rarity": "standard",
+   "new": true
+  },
+  {
+   "name": "II Leopold",
+   "state": "Avstriya (Habsburq)",
+   "rarity": "standard",
+   "new": true
+  },
+  {
+   "name": "Müzaffərəddin Özbək",
+   "state": "Azərbaycan Atabəyləri",
+   "rarity": "standard"
+  },
+  {
+   "name": "Nüsrətəddin Əbu Bəkr",
+   "state": "Azərbaycan Atabəyləri",
+   "rarity": "standard"
+  },
+  {
+   "name": "Qutluq İnanc",
+   "state": "Azərbaycan Atabəyləri",
+   "rarity": "standard",
+   "new": true
+  },
+  {
+   "name": "Khingila",
+   "state": "Ağ Hun Dövləti",
+   "rarity": "standard"
+  },
+  {
+   "name": "Lakhana",
+   "state": "Ağ Hun Dövləti",
+   "rarity": "standard"
+  },
+  {
+   "name": "Murad bəy",
+   "state": "Ağqoyunlu Dövləti",
+   "rarity": "standard"
+  },
+  {
+   "name": "Qara Osman oğlu Əli bəy",
+   "state": "Ağqoyunlu Dövləti",
+   "rarity": "standard"
+  },
+  {
+   "name": "Əlvənd Mirzə",
+   "state": "Ağqoyunlu Dövləti",
+   "rarity": "standard"
+  },
+  {
+   "name": "Sultan Yaqub",
+   "state": "Ağqoyunlu Dövləti",
+   "rarity": "standard",
+   "was": "rare"
+  },
+  {
+   "name": "Rüstəm bəy",
+   "state": "Ağqoyunlu Dövləti",
+   "rarity": "standard",
+   "new": true
+  },
+  {
+   "name": "Göde Əhməd",
+   "state": "Ağqoyunlu Dövləti",
+   "rarity": "standard",
+   "new": true
+  },
+  {
+   "name": "Qasım bəy",
+   "state": "Ağqoyunlu Dövləti",
+   "rarity": "standard",
+   "new": true
+  },
+  {
+   "name": "Belşassar",
+   "state": "Babil Krallığı",
+   "rarity": "standard"
+  },
+  {
+   "name": "Nabopalassar",
+   "state": "Babil Krallığı",
+   "rarity": "standard"
+  },
+  {
+   "name": "I Navuxodonosor",
+   "state": "Babil Krallığı",
+   "rarity": "standard",
+   "new": true
+  },
+  {
+   "name": "Sumuabum",
+   "state": "Babil Krallığı",
+   "rarity": "standard",
+   "new": true
+  },
+  {
+   "name": "Samsu-iluna",
+   "state": "Babil Krallığı",
+   "rarity": "standard",
+   "new": true
+  },
+  {
+   "name": "Bəhadur şah",
+   "state": "Babur İmperiyası (Baburlular)",
+   "rarity": "standard"
+  },
+  {
+   "name": "Humayun",
+   "state": "Babur İmperiyası (Baburlular)",
+   "rarity": "standard"
+  },
+  {
+   "name": "II Şah Aləm",
+   "state": "Babur İmperiyası (Baburlular)",
+   "rarity": "standard",
+   "new": true
+  },
+  {
+   "name": "Məhəmməd şah",
+   "state": "Babur İmperiyası (Baburlular)",
+   "rarity": "standard",
+   "new": true
+  },
+  {
+   "name": "Fərruxsiyər",
+   "state": "Babur İmperiyası (Baburlular)",
+   "rarity": "standard",
+   "new": true
+  },
+  {
+   "name": "I Bazil",
+   "state": "Bizans İmperiyası",
+   "rarity": "standard"
+  },
+  {
+   "name": "XI Konstantin",
+   "state": "Bizans İmperiyası",
+   "rarity": "standard"
+  },
+  {
+   "name": "II Nikifor Foka",
+   "state": "Bizans İmperiyası",
+   "rarity": "standard",
+   "new": true
+  },
+  {
+   "name": "I İoann Tzimiskes",
+   "state": "Bizans İmperiyası",
+   "rarity": "standard",
+   "new": true
+  },
+  {
+   "name": "II İoann Komnen",
+   "state": "Bizans İmperiyası",
+   "rarity": "standard",
+   "new": true
+  },
+  {
+   "name": "I Manuel Komnen",
+   "state": "Bizans İmperiyası",
+   "rarity": "standard",
+   "new": true
+  },
+  {
+   "name": "İrina",
+   "state": "Bizans İmperiyası",
+   "rarity": "standard",
+   "new": true
+  },
+  {
+   "name": "Guçlu",
+   "state": "Böyük Hun İmperiyası",
+   "rarity": "standard"
+  },
+  {
+   "name": "Kiyuk (Laoşan)",
+   "state": "Böyük Hun İmperiyası",
+   "rarity": "standard"
+  },
+  {
+   "name": "Teoman",
+   "state": "Böyük Hun İmperiyası",
+   "rarity": "standard"
+  },
+  {
+   "name": "Uçulyu",
+   "state": "Böyük Hun İmperiyası",
+   "rarity": "standard"
+  },
+  {
+   "name": "İxşil",
+   "state": "Böyük Hun İmperiyası",
+   "rarity": "standard"
+  },
+  {
+   "name": "Ho-han-ye",
+   "state": "Böyük Hun İmperiyası",
+   "rarity": "standard",
+   "was": "rare"
+  },
+  {
+   "name": "Panu",
+   "state": "Böyük Hun İmperiyası",
+   "rarity": "standard",
+   "was": "rare"
+  },
+  {
+   "name": "Junçen",
+   "state": "Böyük Hun İmperiyası",
+   "rarity": "standard",
+   "new": true
+  },
+  {
+   "name": "Çiçi",
+   "state": "Böyük Hun İmperiyası",
+   "rarity": "standard",
+   "new": true
+  },
+  {
+   "name": "I Məhəmməd Təpər",
+   "state": "Böyük Səlcuqlu Dövləti",
+   "rarity": "standard"
+  },
+  {
+   "name": "I Rüknəddin",
+   "state": "Böyük Səlcuqlu Dövləti",
+   "rarity": "standard"
+  },
+  {
+   "name": "II Qılınc Arslan",
+   "state": "Böyük Səlcuqlu Dövləti",
+   "rarity": "standard"
+  },
+  {
+   "name": "Berkyaruq",
+   "state": "Böyük Səlcuqlu Dövləti",
+   "rarity": "standard",
+   "new": true
+  },
+  {
+   "name": "I Qiyasəddin Keyxosrov",
+   "state": "Böyük Səlcuqlu Dövləti",
+   "rarity": "standard",
+   "new": true
+  },
+  {
+   "name": "I Fransisk",
+   "state": "Fransa İmperiyası",
+   "rarity": "standard"
+  },
+  {
+   "name": "IV Henri",
+   "state": "Fransa İmperiyası",
+   "rarity": "standard"
+  },
+  {
+   "name": "Hugo Kapet",
+   "state": "Fransa İmperiyası",
+   "rarity": "standard",
+   "new": true
+  },
+  {
+   "name": "VII Karl",
+   "state": "Fransa İmperiyası",
+   "rarity": "standard",
+   "new": true
+  },
+  {
+   "name": "XI Lüdovik",
+   "state": "Fransa İmperiyası",
+   "rarity": "standard",
+   "new": true
+  },
+  {
+   "name": "XIII Lüdovik",
+   "state": "Fransa İmperiyası",
+   "rarity": "standard",
+   "new": true
+  },
+  {
+   "name": "XV Lüdovik",
+   "state": "Fransa İmperiyası",
+   "rarity": "standard",
+   "new": true
+  },
+  {
+   "name": "Lui-Filipp",
+   "state": "Fransa İmperiyası",
+   "rarity": "standard",
+   "new": true
+  },
+  {
+   "name": "Tardu",
+   "state": "Göytürk Xaqanlığı",
+   "rarity": "standard"
+  },
+  {
+   "name": "İşbara Xaqan",
+   "state": "Göytürk Xaqanlığı",
+   "rarity": "standard"
+  },
+  {
+   "name": "Taspar Xaqan",
+   "state": "Göytürk Xaqanlığı",
+   "rarity": "standard",
+   "new": true
+  },
+  {
+   "name": "İllig Xaqan",
+   "state": "Göytürk Xaqanlığı",
+   "rarity": "standard",
+   "new": true
+  },
+  {
+   "name": "I Vaqtanq Qorqasali",
+   "state": "Gürcüstan Krallığı",
+   "rarity": "standard"
+  },
+  {
+   "name": "V Georgi",
+   "state": "Gürcüstan Krallığı",
+   "rarity": "standard"
+  },
+  {
+   "name": "III Bağrat",
+   "state": "Gürcüstan Krallığı",
+   "rarity": "standard",
+   "new": true
+  },
+  {
+   "name": "IV Georgi Laşa",
+   "state": "Gürcüstan Krallığı",
+   "rarity": "standard",
+   "new": true
+  },
+  {
+   "name": "Rusudan",
+   "state": "Gürcüstan Krallığı",
+   "rarity": "standard",
+   "new": true
+  },
+  {
+   "name": "I Teymuraz",
+   "state": "Gürcüstan Krallığı",
+   "rarity": "standard",
+   "new": true
+  },
+  {
+   "name": "I Hattusili",
+   "state": "Hitt Krallığı",
+   "rarity": "standard"
+  },
+  {
+   "name": "III Hattusili",
+   "state": "Hitt Krallığı",
+   "rarity": "standard"
+  },
+  {
+   "name": "Tudhaliya I",
+   "state": "Hitt Krallığı",
+   "rarity": "standard"
+  },
+  {
+   "name": "I Labarna",
+   "state": "Hitt Krallığı",
+   "rarity": "standard",
+   "new": true
+  },
+  {
+   "name": "Telipinu",
+   "state": "Hitt Krallığı",
+   "rarity": "standard",
+   "new": true
+  },
+  {
+   "name": "II Murşili",
+   "state": "Hitt Krallığı",
+   "rarity": "standard",
+   "new": true
+  },
+  {
+   "name": "II Şuppiluliuma",
+   "state": "Hitt Krallığı",
+   "rarity": "standard",
+   "new": true
+  },
+  {
+   "name": "Mieszko I",
+   "state": "Lehistan Krallığı",
+   "rarity": "standard"
+  },
+  {
+   "name": "I Ziqmund Qoca",
+   "state": "Lehistan Krallığı",
+   "rarity": "standard",
+   "new": true
+  },
+  {
+   "name": "III Ziqmund Vaza",
+   "state": "Lehistan Krallığı",
+   "rarity": "standard",
+   "new": true
+  },
+  {
+   "name": "IV Kazimir Yagellon",
+   "state": "Lehistan Krallığı",
+   "rarity": "standard",
+   "new": true
+  },
+  {
+   "name": "IV Vladislav Vaza",
+   "state": "Lehistan Krallığı",
+   "rarity": "standard",
+   "new": true
+  },
+  {
+   "name": "II Avqust Güclü",
+   "state": "Lehistan Krallığı",
+   "rarity": "standard",
+   "new": true
+  },
+  {
+   "name": "Algirdas",
+   "state": "Litva Böyük Knyazlığı",
+   "rarity": "standard"
+  },
+  {
+   "name": "Kęstutis",
+   "state": "Litva Böyük Knyazlığı",
+   "rarity": "standard"
+  },
+  {
+   "name": "Traidenis",
+   "state": "Litva Böyük Knyazlığı",
+   "rarity": "standard",
+   "new": true
+  },
+  {
+   "name": "Vytenis",
+   "state": "Litva Böyük Knyazlığı",
+   "rarity": "standard",
+   "new": true
+  },
+  {
+   "name": "Švitrigaila",
+   "state": "Litva Böyük Knyazlığı",
+   "rarity": "standard",
+   "new": true
+  },
+  {
+   "name": "Béla IV",
+   "state": "Macarıstan Krallığı",
+   "rarity": "standard"
+  },
+  {
+   "name": "I Andre",
+   "state": "Macarıstan Krallığı",
+   "rarity": "standard"
+  },
+  {
+   "name": "Ziqmund",
+   "state": "Macarıstan Krallığı",
+   "rarity": "standard"
+  },
+  {
+   "name": "I Laslo",
+   "state": "Macarıstan Krallığı",
+   "rarity": "standard",
+   "new": true
+  },
+  {
+   "name": "Kalman",
+   "state": "Macarıstan Krallığı",
+   "rarity": "standard",
+   "new": true
+  },
+  {
+   "name": "Béla III",
+   "state": "Macarıstan Krallığı",
+   "rarity": "standard",
+   "new": true
+  },
+  {
+   "name": "Karl Robert",
+   "state": "Macarıstan Krallığı",
+   "rarity": "standard",
+   "new": true
+  },
+  {
+   "name": "Kassandr",
+   "state": "Makedoniya",
+   "rarity": "standard"
+  },
+  {
+   "name": "Perdikka",
+   "state": "Makedoniya",
+   "rarity": "standard"
+  },
+  {
+   "name": "Persey",
+   "state": "Makedoniya",
+   "rarity": "standard"
+  },
+  {
+   "name": "V Filipp",
+   "state": "Makedoniya",
+   "rarity": "standard"
+  },
+  {
+   "name": "II Antiqon Qonat",
+   "state": "Makedoniya",
+   "rarity": "standard",
+   "was": "rare"
+  },
+  {
+   "name": "I Demetri Poliorket",
+   "state": "Makedoniya",
+   "rarity": "standard",
+   "new": true
+  },
+  {
+   "name": "I Arxelay",
+   "state": "Makedoniya",
+   "rarity": "standard",
+   "new": true
+  },
+  {
+   "name": "III Aminta",
+   "state": "Makedoniya",
+   "rarity": "standard",
+   "new": true
+  },
+  {
+   "name": "Abu Bakr II",
+   "state": "Mali İmperiyası",
+   "rarity": "standard"
+  },
+  {
+   "name": "Mansa Süleyman",
+   "state": "Mali İmperiyası",
+   "rarity": "standard"
+  },
+  {
+   "name": "Sakura",
+   "state": "Mali İmperiyası",
+   "rarity": "standard"
+  },
+  {
+   "name": "Mansa Uli",
+   "state": "Mali İmperiyası",
+   "rarity": "standard",
+   "new": true
+  },
+  {
+   "name": "Mansa Maqan",
+   "state": "Mali İmperiyası",
+   "rarity": "standard",
+   "new": true
+  },
+  {
+   "name": "Balaji Vişvanath",
+   "state": "Maratha İmperiyası",
+   "rarity": "standard"
+  },
+  {
+   "name": "I Şahu",
+   "state": "Maratha İmperiyası",
+   "rarity": "standard"
+  },
+  {
+   "name": "Rajaram",
+   "state": "Maratha İmperiyası",
+   "rarity": "standard"
+  },
+  {
+   "name": "Madhavrao I",
+   "state": "Maratha İmperiyası",
+   "rarity": "standard",
+   "was": "rare"
+  },
+  {
+   "name": "Sambhaji",
+   "state": "Maratha İmperiyası",
+   "rarity": "standard",
+   "was": "rare"
+  },
+  {
+   "name": "Nanasaheb",
+   "state": "Maratha İmperiyası",
+   "rarity": "standard",
+   "new": true
+  },
+  {
+   "name": "II Baji Rao",
+   "state": "Maratha İmperiyası",
+   "rarity": "standard",
+   "new": true
+  },
+  {
+   "name": "Tarabai",
+   "state": "Maratha İmperiyası",
+   "rarity": "standard",
+   "new": true
+  },
+  {
+   "name": "Arıq Böke",
+   "state": "Monqol İmperiyası",
+   "rarity": "standard"
+  },
+  {
+   "name": "Güyük",
+   "state": "Monqol İmperiyası",
+   "rarity": "standard"
+  },
+  {
+   "name": "Tolu",
+   "state": "Monqol İmperiyası",
+   "rarity": "standard",
+   "new": true
+  },
+  {
+   "name": "Törəgənə xatun",
+   "state": "Monqol İmperiyası",
+   "rarity": "standard",
+   "new": true
+  },
+  {
+   "name": "Aybək",
+   "state": "Məmlük Sultanlığı",
+   "rarity": "standard"
+  },
+  {
+   "name": "Barsbay",
+   "state": "Məmlük Sultanlığı",
+   "rarity": "standard"
+  },
+  {
+   "name": "Nəsr Məhəmməd",
+   "state": "Məmlük Sultanlığı",
+   "rarity": "standard"
+  },
+  {
+   "name": "Qansu Qavri",
+   "state": "Məmlük Sultanlığı",
+   "rarity": "standard",
+   "new": true
+  },
+  {
+   "name": "II Tumanbay",
+   "state": "Məmlük Sultanlığı",
+   "rarity": "standard",
+   "new": true
+  },
+  {
+   "name": "əl-Əşrəf Xəlil",
+   "state": "Məmlük Sultanlığı",
+   "rarity": "standard",
+   "new": true
+  },
+  {
+   "name": "Frederik Hendrik",
+   "state": "Niderland Respublikası",
+   "rarity": "standard"
+  },
+  {
+   "name": "Jan de Witt",
+   "state": "Niderland Respublikası",
+   "rarity": "standard"
+  },
+  {
+   "name": "II Vilhelm Oranjlı",
+   "state": "Niderland Respublikası",
+   "rarity": "standard",
+   "new": true
+  },
+  {
+   "name": "I Əbdülhəmid",
+   "state": "Osmanlı İmperiyası",
+   "rarity": "standard"
+  },
+  {
+   "name": "I Əhməd",
+   "state": "Osmanlı İmperiyası",
+   "rarity": "standard"
+  },
+  {
+   "name": "III Mustafa",
+   "state": "Osmanlı İmperiyası",
+   "rarity": "standard"
+  },
+  {
+   "name": "III Osman",
+   "state": "Osmanlı İmperiyası",
+   "rarity": "standard"
+  },
+  {
+   "name": "II Səlim",
+   "state": "Osmanlı İmperiyası",
+   "rarity": "standard",
+   "new": true
+  },
+  {
+   "name": "III Murad",
+   "state": "Osmanlı İmperiyası",
+   "rarity": "standard",
+   "new": true
+  },
+  {
+   "name": "III Mehmed",
+   "state": "Osmanlı İmperiyası",
+   "rarity": "standard",
+   "new": true
+  },
+  {
+   "name": "Gənc Osman",
+   "state": "Osmanlı İmperiyası",
+   "rarity": "standard",
+   "new": true
+  },
+  {
+   "name": "I İbrahim",
+   "state": "Osmanlı İmperiyası",
+   "rarity": "standard",
+   "new": true
+  },
+  {
+   "name": "IV Mehmed",
+   "state": "Osmanlı İmperiyası",
+   "rarity": "standard",
+   "new": true
+  },
+  {
+   "name": "II Mustafa",
+   "state": "Osmanlı İmperiyası",
+   "rarity": "standard",
+   "new": true
+  },
+  {
+   "name": "III Əhməd",
+   "state": "Osmanlı İmperiyası",
+   "rarity": "standard",
+   "new": true
+  },
+  {
+   "name": "Əbdülməcid",
+   "state": "Osmanlı İmperiyası",
+   "rarity": "standard",
+   "new": true
+  },
+  {
+   "name": "Əbdüləziz",
+   "state": "Osmanlı İmperiyası",
+   "rarity": "standard",
+   "new": true
+  },
+  {
+   "name": "I Pedro",
+   "state": "Portuqaliya Krallığı",
+   "rarity": "standard"
+  },
+  {
+   "name": "I Sebastiao",
+   "state": "Portuqaliya Krallığı",
+   "rarity": "standard"
+  },
+  {
+   "name": "I Dinis",
+   "state": "Portuqaliya Krallığı",
+   "rarity": "standard",
+   "new": true
+  },
+  {
+   "name": "III Juan",
+   "state": "Portuqaliya Krallığı",
+   "rarity": "standard",
+   "new": true
+  },
+  {
+   "name": "IV Juan",
+   "state": "Portuqaliya Krallığı",
+   "rarity": "standard",
+   "new": true
+  },
+  {
+   "name": "I Mariya",
+   "state": "Portuqaliya Krallığı",
+   "rarity": "standard",
+   "new": true
+  },
+  {
+   "name": "Böyük Kürfürst Fridrix Vilhelm",
+   "state": "Prussiya (Almaniya)",
+   "rarity": "standard"
+  },
+  {
+   "name": "I Fridrix",
+   "state": "Prussiya (Almaniya)",
+   "rarity": "standard"
+  },
+  {
+   "name": "II Fridrix Vilhelm",
+   "state": "Prussiya (Almaniya)",
+   "rarity": "standard"
+  },
+  {
+   "name": "III Fridrix Vilhelm",
+   "state": "Prussiya (Almaniya)",
+   "rarity": "standard",
+   "new": true
+  },
+  {
+   "name": "IV Fridrix Vilhelm",
+   "state": "Prussiya (Almaniya)",
+   "rarity": "standard",
+   "new": true
+  },
+  {
+   "name": "Bayram Xoca",
+   "state": "Qaraqoyunlu Dövləti",
+   "rarity": "standard"
+  },
+  {
+   "name": "Həsənəli",
+   "state": "Qaraqoyunlu Dövləti",
+   "rarity": "standard"
+  },
+  {
+   "name": "Pirbudaq",
+   "state": "Qaraqoyunlu Dövləti",
+   "rarity": "standard"
+  },
+  {
+   "name": "İsgəndər bəy",
+   "state": "Qaraqoyunlu Dövləti",
+   "rarity": "standard",
+   "was": "rare"
+  },
+  {
+   "name": "Qara Məhəmməd",
+   "state": "Qaraqoyunlu Dövləti",
+   "rarity": "standard",
+   "new": true
+  },
+  {
+   "name": "I İbrahim Tamğaç",
+   "state": "Qaraxanilər Dövləti",
+   "rarity": "standard"
+  },
+  {
+   "name": "Mahmud Buğra",
+   "state": "Qaraxanilər Dövləti",
+   "rarity": "standard"
+  },
+  {
+   "name": "Əli Arslan xan",
+   "state": "Qaraxanilər Dövləti",
+   "rarity": "standard"
+  },
+  {
+   "name": "Bilgə Kül Qədir xan",
+   "state": "Qaraxanilər Dövləti",
+   "rarity": "standard",
+   "new": true
+  },
+  {
+   "name": "Şəmsülmülk Nəsr",
+   "state": "Qaraxanilər Dövləti",
+   "rarity": "standard",
+   "new": true
+  },
+  {
+   "name": "Arslan xan Məhəmməd",
+   "state": "Qaraxanilər Dövləti",
+   "rarity": "standard",
+   "new": true
+  },
+  {
+   "name": "Bərdibəy",
+   "state": "Qızıl Orda",
+   "rarity": "standard"
+  },
+  {
+   "name": "Canıbəy",
+   "state": "Qızıl Orda",
+   "rarity": "standard"
+  },
+  {
+   "name": "Edige",
+   "state": "Qızıl Orda",
+   "rarity": "standard"
+  },
+  {
+   "name": "Mamay",
+   "state": "Qızıl Orda",
+   "rarity": "standard"
+  },
+  {
+   "name": "Möngke Teymur",
+   "state": "Qızıl Orda",
+   "rarity": "standard",
+   "new": true
+  },
+  {
+   "name": "Tudamengu",
+   "state": "Qızıl Orda",
+   "rarity": "standard",
+   "new": true
+  },
+  {
+   "name": "Toxta xan",
+   "state": "Qızıl Orda",
+   "rarity": "standard",
+   "new": true
+  },
+  {
+   "name": "Uruz xan",
+   "state": "Qızıl Orda",
+   "rarity": "standard",
+   "new": true
+  },
+  {
+   "name": "Coser",
+   "state": "Qədim Misir",
+   "rarity": "standard"
+  },
+  {
+   "name": "Menkaure",
+   "state": "Qədim Misir",
+   "rarity": "standard"
+  },
+  {
+   "name": "Xafra",
+   "state": "Qədim Misir",
+   "rarity": "standard",
+   "new": true
+  },
+  {
+   "name": "III Senusret",
+   "state": "Qədim Misir",
+   "rarity": "standard",
+   "new": true
+  },
+  {
+   "name": "I Tutmos",
+   "state": "Qədim Misir",
+   "rarity": "standard",
+   "new": true
+  },
+  {
+   "name": "Taharqa",
+   "state": "Qədim Misir",
+   "rarity": "standard",
+   "new": true
+  },
+  {
+   "name": "Bəhram şah",
+   "state": "Qəznəli Dövləti",
+   "rarity": "standard"
+  },
+  {
+   "name": "Mədud",
+   "state": "Qəznəli Dövləti",
+   "rarity": "standard"
+  },
+  {
+   "name": "İbrahimi Qəznəvi",
+   "state": "Qəznəli Dövləti",
+   "rarity": "standard"
+  },
+  {
+   "name": "III Məsud",
+   "state": "Qəznəli Dövləti",
+   "rarity": "standard",
+   "new": true
+  },
+  {
+   "name": "Xosrov Malik",
+   "state": "Qəznəli Dövləti",
+   "rarity": "standard",
+   "new": true
+  },
+  {
+   "name": "Klavdi",
+   "state": "Roma",
+   "rarity": "standard"
+  },
+  {
+   "name": "Tiberi",
+   "state": "Roma",
+   "rarity": "standard"
+  },
+  {
+   "name": "Vespasian",
+   "state": "Roma",
+   "rarity": "standard"
+  },
+  {
+   "name": "Kaliqula",
+   "state": "Roma",
+   "rarity": "standard",
+   "new": true
+  },
+  {
+   "name": "Titus",
+   "state": "Roma",
+   "rarity": "standard",
+   "new": true
+  },
+  {
+   "name": "Kommod",
+   "state": "Roma",
+   "rarity": "standard",
+   "new": true
+  },
+  {
+   "name": "Karakalla",
+   "state": "Roma",
+   "rarity": "standard",
+   "new": true
+  },
+  {
+   "name": "Avrelian",
+   "state": "Roma",
+   "rarity": "standard",
+   "new": true
+  },
+  {
+   "name": "Antonin Pius",
+   "state": "Roma",
+   "rarity": "standard",
+   "new": true
+  },
+  {
+   "name": "Aleksey Mixayloviç",
+   "state": "Rusiya İmperiyası",
+   "rarity": "standard"
+  },
+  {
+   "name": "II Aleksandr",
+   "state": "Rusiya İmperiyası",
+   "rarity": "standard"
+  },
+  {
+   "name": "Ryurik",
+   "state": "Rusiya İmperiyası",
+   "rarity": "standard",
+   "new": true
+  },
+  {
+   "name": "Oleq",
+   "state": "Rusiya İmperiyası",
+   "rarity": "standard",
+   "new": true
+  },
+  {
+   "name": "Boris Qodunov",
+   "state": "Rusiya İmperiyası",
+   "rarity": "standard",
+   "new": true
+  },
+  {
+   "name": "I Mixail Romanov",
+   "state": "Rusiya İmperiyası",
+   "rarity": "standard",
+   "new": true
+  },
+  {
+   "name": "I Yelizaveta",
+   "state": "Rusiya İmperiyası",
+   "rarity": "standard",
+   "new": true
+  },
+  {
+   "name": "I Pavel",
+   "state": "Rusiya İmperiyası",
+   "rarity": "standard",
+   "new": true
+  },
+  {
+   "name": "I Nikolay",
+   "state": "Rusiya İmperiyası",
+   "rarity": "standard",
+   "new": true
+  },
+  {
+   "name": "III Aleksandr",
+   "state": "Rusiya İmperiyası",
+   "rarity": "standard",
+   "new": true
+  },
+  {
+   "name": "Madi",
+   "state": "Saka Xaqanlığı",
+   "rarity": "standard"
+  },
+  {
+   "name": "Skunxa",
+   "state": "Saka Xaqanlığı",
+   "rarity": "standard"
+  },
+  {
+   "name": "Zarina",
+   "state": "Saka Xaqanlığı",
+   "rarity": "standard",
+   "new": true
+  },
+  {
+   "name": "Atey",
+   "state": "Saka Xaqanlığı",
+   "rarity": "standard",
+   "new": true
+  },
+  {
+   "name": "Partatua",
+   "state": "Saka Xaqanlığı",
+   "rarity": "standard",
+   "new": true
+  },
+  {
+   "name": "II Xosrov Pərviz",
+   "state": "Sasani İmperiyası",
+   "rarity": "standard"
+  },
+  {
+   "name": "II Yezdəgird",
+   "state": "Sasani İmperiyası",
+   "rarity": "standard"
+  },
+  {
+   "name": "II Şapur",
+   "state": "Sasani İmperiyası",
+   "rarity": "standard"
+  },
+  {
+   "name": "I Kavad",
+   "state": "Sasani İmperiyası",
+   "rarity": "standard",
+   "new": true
+  },
+  {
+   "name": "I Yezdəgird",
+   "state": "Sasani İmperiyası",
+   "rarity": "standard",
+   "new": true
+  },
+  {
+   "name": "III Yezdəgird",
+   "state": "Sasani İmperiyası",
+   "rarity": "standard",
+   "new": true
+  },
+  {
+   "name": "Borandoxt",
+   "state": "Sasani İmperiyası",
+   "rarity": "standard",
+   "new": true
+  },
+  {
+   "name": "I Kleomen",
+   "state": "Spartalılar",
+   "rarity": "standard"
+  },
+  {
+   "name": "II Agesilay",
+   "state": "Spartalılar",
+   "rarity": "standard"
+  },
+  {
+   "name": "Pausanias",
+   "state": "Spartalılar",
+   "rarity": "standard"
+  },
+  {
+   "name": "II Arxidam",
+   "state": "Spartalılar",
+   "rarity": "standard",
+   "new": true
+  },
+  {
+   "name": "III Kleomen",
+   "state": "Spartalılar",
+   "rarity": "standard",
+   "new": true
+  },
+  {
+   "name": "IV Agis",
+   "state": "Spartalılar",
+   "rarity": "standard",
+   "new": true
+  },
+  {
+   "name": "Nabis",
+   "state": "Spartalılar",
+   "rarity": "standard",
+   "new": true
+  },
+  {
+   "name": "I Süleyman Səfəvi",
+   "state": "Səfəvi Dövləti",
+   "rarity": "standard"
+  },
+  {
+   "name": "II Təhmasib",
+   "state": "Səfəvi Dövləti",
+   "rarity": "standard"
+  },
+  {
+   "name": "Sam Mirzə",
+   "state": "Səfəvi Dövləti",
+   "rarity": "standard"
+  },
+  {
+   "name": "Sultan Hüseyn",
+   "state": "Səfəvi Dövləti",
+   "rarity": "standard"
+  },
+  {
+   "name": "II Şah İsmayıl",
+   "state": "Səfəvi Dövləti",
+   "rarity": "standard",
+   "was": "rare"
+  },
+  {
+   "name": "Məhəmməd Xudabəndə",
+   "state": "Səfəvi Dövləti",
+   "rarity": "standard",
+   "new": true
+  },
+  {
+   "name": "Şah Səfi",
+   "state": "Səfəvi Dövləti",
+   "rarity": "standard",
+   "new": true
+  },
+  {
+   "name": "III Abbas",
+   "state": "Səfəvi Dövləti",
+   "rarity": "standard",
+   "new": true
+  },
+  {
+   "name": "Miranşah",
+   "state": "Teymurilər Dövləti",
+   "rarity": "standard"
+  },
+  {
+   "name": "Xəlil Sultan",
+   "state": "Teymurilər Dövləti",
+   "rarity": "standard"
+  },
+  {
+   "name": "Əbu Səid",
+   "state": "Teymurilər Dövləti",
+   "rarity": "standard"
+  },
+  {
+   "name": "Pir Məhəmməd",
+   "state": "Teymurilər Dövləti",
+   "rarity": "standard",
+   "new": true
+  },
+  {
+   "name": "Əbdüllətif Mirzə",
+   "state": "Teymurilər Dövləti",
+   "rarity": "standard",
+   "new": true
+  },
+  {
+   "name": "Bədiüzzaman Mirzə",
+   "state": "Teymurilər Dövləti",
+   "rarity": "standard",
+   "new": true
+  },
+  {
+   "name": "I Boris",
+   "state": "Tuna Bulqar Xanlığı",
+   "rarity": "standard"
+  },
+  {
+   "name": "Malamir",
+   "state": "Tuna Bulqar Xanlığı",
+   "rarity": "standard"
+  },
+  {
+   "name": "Omurtag",
+   "state": "Tuna Bulqar Xanlığı",
+   "rarity": "standard"
+  },
+  {
+   "name": "Tervel",
+   "state": "Tuna Bulqar Xanlığı",
+   "rarity": "standard"
+  },
+  {
+   "name": "Kaloyan",
+   "state": "Tuna Bulqar Xanlığı",
+   "rarity": "standard",
+   "new": true
+  },
+  {
+   "name": "Samuil",
+   "state": "Tuna Bulqar Xanlığı",
+   "rarity": "standard",
+   "new": true
+  },
+  {
+   "name": "Presian",
+   "state": "Tuna Bulqar Xanlığı",
+   "rarity": "standard",
+   "new": true
+  },
+  {
+   "name": "I Petar",
+   "state": "Tuna Bulqar Xanlığı",
+   "rarity": "standard",
+   "new": true
+  },
+  {
+   "name": "Alp Qutluq",
+   "state": "Uyğur Xaqanlığı",
+   "rarity": "standard"
+  },
+  {
+   "name": "İdiqut Baurchuk",
+   "state": "Uyğur Xaqanlığı",
+   "rarity": "standard"
+  },
+  {
+   "name": "Baoyi Xaqan",
+   "state": "Uyğur Xaqanlığı",
+   "rarity": "standard",
+   "new": true
+  },
+  {
+   "name": "Erik Qırmızı",
+   "state": "Vikinqlər",
+   "rarity": "standard"
+  },
+  {
+   "name": "Leif Erikson",
+   "state": "Vikinqlər",
+   "rarity": "standard"
+  },
+  {
+   "name": "Rollo",
+   "state": "Vikinqlər",
+   "rarity": "standard"
+  },
+  {
+   "name": "Sümüksüz İvar",
+   "state": "Vikinqlər",
+   "rarity": "standard"
+  },
+  {
+   "name": "Sven Çəngəlsaqqal",
+   "state": "Vikinqlər",
+   "rarity": "standard",
+   "new": true
+  },
+  {
+   "name": "Olaf Tryqvason",
+   "state": "Vikinqlər",
+   "rarity": "standard",
+   "new": true
+  },
+  {
+   "name": "Harald Gözəlsaçlı",
+   "state": "Vikinqlər",
+   "rarity": "standard",
+   "new": true
+  },
+  {
+   "name": "Qorm Qoca",
+   "state": "Vikinqlər",
+   "rarity": "standard",
+   "new": true
+  },
+  {
+   "name": "Qütbəddin Məhəmməd",
+   "state": "Xarəzmşahlar Dövləti",
+   "rarity": "standard"
+  },
+  {
+   "name": "Sultanşah",
+   "state": "Xarəzmşahlar Dövləti",
+   "rarity": "standard"
+  },
+  {
+   "name": "İlarslan",
+   "state": "Xarəzmşahlar Dövləti",
+   "rarity": "standard"
+  },
+  {
+   "name": "Anuştəkin",
+   "state": "Xarəzmşahlar Dövləti",
+   "rarity": "standard",
+   "new": true
+  },
+  {
+   "name": "Barcil",
+   "state": "Xəzər Xaqanlığı",
+   "rarity": "standard"
+  },
+  {
+   "name": "Busir Xaqan",
+   "state": "Xəzər Xaqanlığı",
+   "rarity": "standard"
+  },
+  {
+   "name": "Yosef Xaqan",
+   "state": "Xəzər Xaqanlığı",
+   "rarity": "standard",
+   "was": "rare"
+  },
+  {
+   "name": "Obadiya",
+   "state": "Xəzər Xaqanlığı",
+   "rarity": "standard",
+   "new": true
+  },
+  {
+   "name": "Benyamin",
+   "state": "Xəzər Xaqanlığı",
+   "rarity": "standard",
+   "new": true
+  },
+  {
+   "name": "Aşikaga Takauci",
+   "state": "Yaponiya",
+   "rarity": "standard"
+  },
+  {
+   "name": "Tokuqava İemitsu",
+   "state": "Yaponiya",
+   "rarity": "standard",
+   "new": true
+  },
+  {
+   "name": "Tokuqava Yoşimune",
+   "state": "Yaponiya",
+   "rarity": "standard",
+   "new": true
+  },
+  {
+   "name": "Qodaiqo",
+   "state": "Yaponiya",
+   "rarity": "standard",
+   "new": true
+  },
+  {
+   "name": "Date Masamune",
+   "state": "Yaponiya",
+   "rarity": "standard",
+   "new": true
+  },
+  {
+   "name": "Hojo Tokimune",
+   "state": "Yaponiya",
+   "rarity": "standard",
+   "new": true
+  },
+  {
+   "name": "Dingane",
+   "state": "Zulu Krallığı",
+   "rarity": "standard"
+  },
+  {
+   "name": "Mpande",
+   "state": "Zulu Krallığı",
+   "rarity": "standard"
+  },
+  {
+   "name": "Senzangakona",
+   "state": "Zulu Krallığı",
+   "rarity": "standard",
+   "new": true
+  },
+  {
+   "name": "Amalrik",
+   "state": "jerusalem",
+   "rarity": "standard"
+  },
+  {
+   "name": "Fulk",
+   "state": "jerusalem",
+   "rarity": "standard"
+  },
+  {
+   "name": "I Balduin",
+   "state": "jerusalem",
+   "rarity": "standard"
+  },
+  {
+   "name": "II Balduin",
+   "state": "jerusalem",
+   "rarity": "standard"
+  },
+  {
+   "name": "III Balduin",
+   "state": "jerusalem",
+   "rarity": "standard"
+  },
+  {
+   "name": "Luzinyanlı Qay",
+   "state": "jerusalem",
+   "rarity": "standard"
+  },
+  {
+   "name": "Melisenda",
+   "state": "jerusalem",
+   "rarity": "standard",
+   "new": true
+  },
+  {
+   "name": "Sibilla",
+   "state": "jerusalem",
+   "rarity": "standard",
+   "new": true
+  },
+  {
+   "name": "Brienli İoann",
+   "state": "jerusalem",
+   "rarity": "standard",
+   "new": true
+  },
+  {
+   "name": "Ven-di",
+   "state": "Çin İmperiyası",
+   "rarity": "standard"
+  },
+  {
+   "name": "Yonçjen",
+   "state": "Çin İmperiyası",
+   "rarity": "standard",
+   "new": true
+  },
+  {
+   "name": "Sun Taizu",
+   "state": "Çin İmperiyası",
+   "rarity": "standard",
+   "new": true
+  },
+  {
+   "name": "Tan Syuanzonq",
+   "state": "Çin İmperiyası",
+   "rarity": "standard",
+   "new": true
+  },
+  {
+   "name": "Sui Yandi",
+   "state": "Çin İmperiyası",
+   "rarity": "standard",
+   "new": true
+  },
+  {
+   "name": "I Edvard",
+   "state": "İngiltərə",
+   "rarity": "standard"
+  },
+  {
+   "name": "III Edvard",
+   "state": "İngiltərə",
+   "rarity": "standard"
+  },
+  {
+   "name": "V Henri",
+   "state": "İngiltərə",
+   "rarity": "standard"
+  },
+  {
+   "name": "Etelstan",
+   "state": "İngiltərə",
+   "rarity": "standard",
+   "new": true
+  },
+  {
+   "name": "Torpaqsız Con",
+   "state": "İngiltərə",
+   "rarity": "standard",
+   "new": true
+  },
+  {
+   "name": "III Riçard",
+   "state": "İngiltərə",
+   "rarity": "standard",
+   "new": true
+  },
+  {
+   "name": "VII Henri",
+   "state": "İngiltərə",
+   "rarity": "standard",
+   "new": true
+  },
+  {
+   "name": "I Ceyms",
+   "state": "İngiltərə",
+   "rarity": "standard",
+   "new": true
+  },
+  {
+   "name": "III Corc",
+   "state": "İngiltərə",
+   "rarity": "standard",
+   "new": true
+  },
+  {
+   "name": "Kraliça Anna",
+   "state": "İngiltərə",
+   "rarity": "standard",
+   "new": true
+  },
+  {
+   "name": "Viracocha",
+   "state": "İnka İmperiyası",
+   "rarity": "standard"
+  },
+  {
+   "name": "Huaskar",
+   "state": "İnka İmperiyası",
+   "rarity": "standard",
+   "new": true
+  },
+  {
+   "name": "Manko İnka Yupanki",
+   "state": "İnka İmperiyası",
+   "rarity": "standard",
+   "new": true
+  },
+  {
+   "name": "Tupak Amaru",
+   "state": "İnka İmperiyası",
+   "rarity": "standard",
+   "new": true
+  },
+  {
+   "name": "İnka Roka",
+   "state": "İnka İmperiyası",
+   "rarity": "standard",
+   "new": true
+  },
+  {
+   "name": "III Filipp",
+   "state": "İspaniya İmperiyası",
+   "rarity": "standard"
+  },
+  {
+   "name": "III Karl",
+   "state": "İspaniya İmperiyası",
+   "rarity": "standard"
+  },
+  {
+   "name": "II Karl",
+   "state": "İspaniya İmperiyası",
+   "rarity": "standard",
+   "new": true
+  },
+  {
+   "name": "IV Karl",
+   "state": "İspaniya İmperiyası",
+   "rarity": "standard",
+   "new": true
+  },
+  {
+   "name": "X Alfonso Müdrik",
+   "state": "İspaniya İmperiyası",
+   "rarity": "standard",
+   "new": true
+  },
+  {
+   "name": "II İzabella",
+   "state": "İspaniya İmperiyası",
+   "rarity": "standard",
+   "new": true
+  },
+  {
+   "name": "XII Alfonso",
+   "state": "İspaniya İmperiyası",
+   "rarity": "standard",
+   "new": true
+  },
+  {
+   "name": "I Qustav Vasa",
+   "state": "İsveç Krallığı",
+   "rarity": "standard"
+  },
+  {
+   "name": "III Qustav",
+   "state": "İsveç Krallığı",
+   "rarity": "standard"
+  },
+  {
+   "name": "XIV Karl Yohan",
+   "state": "İsveç Krallığı",
+   "rarity": "standard"
+  },
+  {
+   "name": "XIV Erik",
+   "state": "İsveç Krallığı",
+   "rarity": "standard",
+   "new": true
+  },
+  {
+   "name": "XI Karl",
+   "state": "İsveç Krallığı",
+   "rarity": "standard",
+   "new": true
+  },
+  {
+   "name": "I Oskar",
+   "state": "İsveç Krallığı",
+   "rarity": "standard",
+   "new": true
+  },
+  {
+   "name": "İbrahim şah Əfşar",
+   "state": "Əfşarlar Dövləti",
+   "rarity": "standard"
+  },
+  {
+   "name": "Adil şah",
+   "state": "Əfşarlar Dövləti",
+   "rarity": "standard",
+   "was": "rare"
+  },
+  {
+   "name": "Şahrux şah",
+   "state": "Əfşarlar Dövləti",
+   "rarity": "standard",
+   "was": "rare"
+  },
+  {
+   "name": "Artakserks I",
+   "state": "Əhəməni İmperiyası",
+   "rarity": "standard"
+  },
+  {
+   "name": "Artakserks II",
+   "state": "Əhəməni İmperiyası",
+   "rarity": "standard"
+  },
+  {
+   "name": "I Kambiz",
+   "state": "Əhəməni İmperiyası",
+   "rarity": "standard"
+  },
+  {
+   "name": "III Dara",
+   "state": "Əhəməni İmperiyası",
+   "rarity": "standard"
+  },
+  {
+   "name": "II Dara",
+   "state": "Əhəməni İmperiyası",
+   "rarity": "standard",
+   "new": true
+  },
+  {
+   "name": "III Artakserks",
+   "state": "Əhəməni İmperiyası",
+   "rarity": "standard",
+   "new": true
+  },
+  {
+   "name": "Turanşah",
+   "state": "Əyyubilər Dövləti",
+   "rarity": "standard"
+  },
+  {
+   "name": "əl-Kamil",
+   "state": "Əyyubilər Dövləti",
+   "rarity": "standard"
+  },
+  {
+   "name": "əl-Əfzəl",
+   "state": "Əyyubilər Dövləti",
+   "rarity": "standard"
+  },
+  {
+   "name": "əz-Zahir Qazi",
+   "state": "Əyyubilər Dövləti",
+   "rarity": "standard",
+   "new": true
+  },
+  {
+   "name": "əl-Müəzzəm İsa",
+   "state": "Əyyubilər Dövləti",
+   "rarity": "standard",
+   "new": true
+  },
+  {
+   "name": "əl-Əşrəf Musa",
+   "state": "Əyyubilər Dövləti",
+   "rarity": "standard",
+   "new": true
+  }
+ ]
+}

@@ -26,6 +26,11 @@ export interface RosterRuler {
 export const ROSTER: RosterRuler[] = (roster as unknown as { rulers: RosterRuler[] }).rulers;
 export const RULER_BY_ID = new Map(ROSTER.map((r) => [r.id, r]));
 export const RULER_BY_LEGACY = new Map(ROSTER.filter((r) => r.legacy).map((r) => [r.legacy as string, r]));
+/** Ids of rulers the catalogue had twice (shared/roster.json "merged", the 602 list): dropped id -> kept id.
+ *  An account that holds a dropped id holds the kept ruler. */
+export const MERGED: Record<string, string> = (roster as unknown as { merged?: Record<string, string> }).merged ?? {};
+const MERGED_INTO = new Map<string, string[]>();
+for (const [gone, kept] of Object.entries(MERGED)) MERGED_INTO.set(kept, [...(MERGED_INTO.get(kept) ?? []), gone]);
 
 const SHOP = (store as unknown as { shop: {
   rulerPrice: { standard: number; rare: number; epic: Record<string, number>; legendary: Record<string, number> };
@@ -67,6 +72,7 @@ export function onSale(r: RosterRuler): boolean {
 /** Does this account own the ruler? (premium owns everything) */
 export function ownsRuler(e: Entitlements, r: RosterRuler): boolean {
   if (e.premium) return true;
+  if ((MERGED_INTO.get(r.id) ?? []).some((id) => (e.owned ?? []).includes(id))) return true;
   if (r.legacy) {
     const [civ, lvl] = r.legacy.split(':');
     return ownsLevel(e, civ, Number(lvl));
