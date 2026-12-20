@@ -2440,15 +2440,24 @@ for (const kingMoves of [false, true]) {
   check(U.baseOf[RULER_BY_ID.get('ottoman.fatih-sultan-mehmed')!.unitType!] === 'deli', 'Fatih leads with Dəli, not a cannon');
 }
 
-// Base Piyada stays at 2 food for every faction; Great Hun surcharge applies only to other foot units.
+// No undocumented faction-wide unit-cost surcharges: use base prices or explicit civs.json overrides.
 {
   const s = fresh();
   const p = s.players[0];
+  p.techs = [];
   p.civId = 'europeanHuns';
   check(unitCost(p, 'warrior').food === 2, 'European Huns Piyada costs the base 2 food');
   p.civId = 'greatHuns';
-  check(unitCost(p, 'warrior').food === 2, 'Great Huns Piyada is exempt from the foot-unit surcharge');
-  check(unitCost(p, 'spearman').food === 3, 'Great Huns surcharge remains on other foot units');
+  check(unitCost(p, 'warrior').food === 2, 'Great Huns Piyada costs the base 2 food');
+  check(unitCost(p, 'spearman').food === 2, 'Great Huns spearman has no undocumented +1 food');
+  p.civId = 'ottoman';
+  check(unitCost(p, 'rider').food === 3, 'Ottoman rider has no undocumented +1 food');
+  p.civId = 'england';
+  check(unitCost(p, 'rider').food === 3, 'English rider has no undocumented +1 food');
+  p.civId = 'mughal';
+  check(unitCost(p, 'elephant').food === 4, 'Mughal elephant has no undocumented +2 food');
+  p.civId = 'france';
+  check(unitCost(p, 'ship').wood === 5, 'French ship has no undocumented +1 wood');
 }
 
 console.log(failed ? `${failed} FAILED` : 'all rules ok');
