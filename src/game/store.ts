@@ -124,6 +124,22 @@ export function revokePurchase(e: Entitlements & Sources, p: Product): number[] 
   return gone;
 }
 
+/** Take back every admin gift: a gifted level goes unless a purchase that was not refunded, or Qut
+ *  (a chest, the weekly rotation), also gives it. Returns the levels taken away ("civ:level"). */
+export function revokeGifts(e: Entitlements & Sources): string[] {
+  const kept = new Set<string>();
+  for (const x of e.purchases ?? []) {
+    if (x.revoked) continue;
+    const q = parseProduct(x.productId) ?? parseItchExternalId(x.productId)?.product;
+    if (q) for (const l of q.levels) kept.add(`${q.civId}:${l}`);
+  }
+  for (const k of e.wallet?.rulers ?? []) kept.add(k);
+  const gifted = new Set((e.gifts ?? []).flatMap((g) => g.levels.map((l) => `${g.civId}:${l}`)));
+  const gone = (e.owned ?? []).filter((k) => gifted.has(k) && !kept.has(k));
+  e.owned = (e.owned ?? []).filter((k) => !gone.includes(k));
+  return gone;
+}
+
 /** Display price in USD for a market — the real one comes from Google Play */
 export function listPrice(p: Product, market: Market = 'world'): number {
   const sum = p.levels.reduce((a, l) => a + PRICES[market][l - 1], 0);
