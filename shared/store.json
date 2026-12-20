@@ -95,7 +95,7 @@
       "TM"
     ]
   },
-  "_qut": "Qut: mağazanın valyutası, balansı serverdə hesabdadır (src/game/wallet.ts, server/economy.ts). packs = Google Play istehlak məhsulları və itch.io sub-məhsulları; usd yalnız göstərmək üçündür. chests: odds = Standart/Nadir/Epik faizi; səndə olan hökmdar çıxsa, inventara ikinci dəfə düşmür, əvəzinə shop.duplicateQut qədər Qut verilir. chestBanCountries / chestMinAge: pullu sandıq bağlı olan ölkələr və yaş. starterChest: hər hesaba bir dəfə pulsuz sandıq. rotation: hər həftə 3 Epik hökmdar satışda (discount endirim). streak: 365 günlük giriş zənciri. video: mükafatlı reklam, yalnız AdMob server təsdiqi ilə. online: onlayn oyun Qutu. leaderboard: həftəlik liderlik. level: səviyyə L→L+1 üçün xpPerLevel×L XP. missions: hər gün 2 tapşırıq.",
+  "_qut": "Qut: mağazanın valyutası, balansı serverdə hesabdadır (src/game/wallet.ts, server/economy.ts). packs = Google Play istehlak məhsulları və itch.io sub-məhsulları; usd yalnız göstərmək üçündür. chests: odds = Standart/Nadir/Epik/Əfsanəvi faizi, hər sandıqda Standart çıxa bilər (2026-12-20); səndə olan hökmdar çıxsa, inventara ikinci dəfə düşmür, əvəzinə shop.duplicateQut qədər Qut verilir. chestBanCountries / chestMinAge: pullu sandıq bağlı olan ölkələr və yaş. starterChest: hər hesaba bir dəfə pulsuz sandıq. rotation: hər həftə 3 Epik hökmdar satışda (discount endirim). streak: 365 günlük giriş zənciri. video: mükafatlı reklam, yalnız AdMob server təsdiqi ilə. online: onlayn oyun Qutu. leaderboard: həftəlik liderlik. level: səviyyə L→L+1 üçün xpPerLevel×L XP. missions: hər gün 2 tapşırıq.",
   "qut": {
     "packs": [
       {
@@ -154,8 +154,8 @@
         "cost": 1200,
         "rulers": 1,
         "odds": [
-          0,
-          85,
+          15,
+          70,
           13,
           2
         ]
@@ -165,8 +165,8 @@
         "cost": 2500,
         "rulers": 1,
         "odds": [
-          0,
-          60,
+          10,
+          50,
           35,
           5
         ]
@@ -176,9 +176,9 @@
         "cost": 4000,
         "rulers": 1,
         "odds": [
+          5,
           0,
-          0,
-          75,
+          70,
           25
         ]
       }
@@ -470,41 +470,68 @@
       }
     }
   },
-  "_shop": "Hökmdar mağazası (shared/roster.json hökmdarları, src/game/roster.ts). rulerPrice: Standart və Nadir bir qiymət, Epik şöhrət pilləsinə görə (epicTiers: 1 = ən məşhur, siyahıda olmayan Epik = 3; Epik sandığın 4 qatı minimumdur). duplicateQut: sandıqdan artıq səndə olan hökmdar çıxanda onun yerinə verilən Qut. playableOnly: yalnız oynana bilən hökmdarlar satılır və sandıqdan çıxır: öz 11-ci əsgəri olan və dövləti xəritədə olan (10+1 ordu; Qüds hələ dövlət kimi oyunda yoxdur). directSale: Qut ilə birbaşa satılan nadirliklər (yalnız Epik); Standart və Nadir hökmdarlar yalnız sandıqlardan və mükafatlardan çıxır. Kolleksiyada bir düymə ilə yalnız çatmayan Epiklər alınır.",
+  "_shop": "Hökmdar mağazası (shared/roster.json hökmdarları, src/game/roster.ts). rulerPrice: Standart və Nadir bir qiymət, Epik və Əfsanəvi şöhrət pilləsinə görə üç qiymət: 1 = baha, 2 = orta, 3 = ucuz (epicTiers / legendaryTiers; siyahıda olmayan = 3). Epik 8 000 / 6 500 / 5 000, Əfsanəvi 15 000 / 12 500 / 10 000: hər Əfsanəvi hər Epikdən bahadır. duplicateQut: sandıqdan artıq səndə olan hökmdar çıxanda onun yerinə verilən Qut. playableOnly: yalnız oynana bilən hökmdarlar satılır və sandıqdan çıxır: öz 11-ci əsgəri olan və dövləti xəritədə olan (10+1 ordu; Qüds hələ dövlət kimi oyunda yoxdur). directSale: Qut ilə birbaşa satılan nadirliklər (Epik və Əfsanəvi); Standart və Nadir hökmdarlar yalnız sandıqlardan və mükafatlardan çıxır. Kolleksiyada bir düymə ilə yalnız çatmayan Epik və Əfsanəvilər alınır.",
   "shop": {
     "rulerPrice": {
       "standard": 500,
       "rare": 1500,
       "epic": {
-        "2": 8000,
-        "3": 6000
+        "1": 8000,
+        "2": 6500,
+        "3": 5000
       },
-      "legendary": 10000
+      "legendary": {
+        "1": 15000,
+        "2": 12500,
+        "3": 10000
+      }
     },
     "epicTiers": {
-      "ottoman.yavuz-sultan-selim": 2,
-      "safavid.sah-abbas": 2,
-      "gokturk.bilge-xaqan": 2,
-      "seljuk.meliksah": 2,
-      "goldenHorde.batu-xan": 2,
-      "persia.ii-kir": 2,
-      "mughal.babur": 2,
-      "mughal.ekber": 2,
-      "maratha.sivaji": 2,
-      "france.sarlman": 2,
-      "prussia.boyuk-fridrix": 2,
-      "russia.i-pyotr": 2,
-      "russia.ii-yekaterina": 2,
-      "china.qin-si-huanq": 2,
-      "rome.avqust": 2,
-      "rome.i-konstantin": 2,
-      "england.viktoriya": 2,
+      "ottoman.yavuz-sultan-selim": 1,
+      "goldenHorde.batu-xan": 1,
+      "prussia.boyuk-fridrix": 1,
+      "russia.ii-yekaterina": 1,
+      "england.viktoriya": 1,
+      "byzantium.i-yustinian": 1,
+      "rome.i-konstantin": 1,
+      "seljuk.meliksah": 1,
+      "safavid.sah-abbas": 1,
+      "mughal.babur": 1,
+      "persia.i-dara": 1,
+      "mamluk.sultan-baybars": 1,
+      "spain.v-karl": 1,
+      "persia.ii-kir": 1,
+      "rome.avqust": 1,
+      "france.sarlman": 1,
+      "china.qin-si-huanq": 1,
+      "mali.mansa-musa": 1,
+      "russia.i-pyotr": 1,
+      "mughal.ekber": 1,
       "akkoyunlu.uzun-hesen": 2,
-      "mamluk.sultan-baybars": 2,
-      "byzantium.i-yustinian": 2,
-      "mali.mansa-musa": 2,
-      "zulu.saka-zulu": 2,
-      "khwarazm.celaleddin-menguberdi": 2
+      "gokturk.bilge-xaqan": 2,
+      "ghaznavid.qezneli-mahmud": 2,
+      "khwarazm.celaleddin-menguberdi": 2,
+      "sassanid.i-xosrov-enusirevan": 2,
+      "babylon.ii-navuxodonosor": 2,
+      "assyria.assurbanipal": 2,
+      "sweden.qustav-adolf": 2,
+      "macedon.ii-filipp": 2
+    },
+    "legendaryTiers": {
+      "mongols.cingiz-xan": 1,
+      "macedon.boyuk-isgender": 1,
+      "timurid.emir-teymur": 1,
+      "france.napoleon": 1,
+      "rome.sezar": 1,
+      "ottoman.qanuni-sultan-suleyman": 1,
+      "ottoman.fatih-sultan-mehmed": 1,
+      "europeanHuns.attila": 2,
+      "greatHuns.mete-xan": 2,
+      "seljuk.alp-arslan": 2,
+      "persia.ii-kir": 2,
+      "rome.avqust": 2,
+      "france.sarlman": 2,
+      "china.qin-si-huanq": 2
     },
     "playableOnly": true,
     "duplicateQut": {
@@ -535,6 +562,6 @@
       "japan.oda-nobunaqa",
       "sparta.i-leonid"
     ],
-    "_legendary": "Əfsanəvi (4-cü nadirlik, 2026-12-20 təsdiqlənib): PDF-in ən məşhur 16 Epiki (əvvəlki 1-ci dərəcə). scripts/build-roster.py bu siyahıya görə roster.json-da rarity=legendary yazır. Qiymət 10 000, Epik 8 000 (dərəcə 2) / 6 000; Əfsanəvi sandıq 4 000 QUT (75% Epik, 25% Əfsanəvi)."
+    "_legendary": "Əfsanəvi (4-cü nadirlik, 2026-12-20 təsdiqlənib): PDF-in ən məşhur 16 Epiki (əvvəlki 1-ci dərəcə). scripts/build-roster.py bu siyahıya görə roster.json-da rarity=legendary yazır. Qiymət üç pillə (2026-12-20): Əfsanəvi 15 000 / 12 500 / 10 000, Epik 8 000 / 6 500 / 5 000. Əfsanəvi sandıq 4 000 QUT (5% Standart, 70% Epik, 25% Əfsanəvi). epicTiers-də 1-ci pillədə olan II Kir, Avqust, Şarlman, Qin Şi Huanq, Mansa Musa, I Pyotr, Əkbər yeni 602-lik siyahıda Əfsanəvidir: o siyahı oyuna girəndə legendaryTiers-dəki pillələri işləyəcək."
   }
 }

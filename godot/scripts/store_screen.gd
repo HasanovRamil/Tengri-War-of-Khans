@@ -1011,7 +1011,7 @@ func _on_sale(r: Dictionary) -> bool:
 	return r.has("unitType") and Data.civs.has(String(r.civId)) and not Store.sale_hold().has(String(r.civId))
 
 
-## Sold on its own for Qut: only the rarities in shop.directSale (Epic); Standard and Rare come from crates
+## Sold on its own for Qut: only the rarities in shop.directSale (Epic, Legendary); Standard and Rare come from crates
 func _direct(r: Dictionary) -> bool:
 	return _on_sale(r) and (Store.data.get("shop", {}).get("directSale", RARITIES) as Array).has(String(r.get("rarity", "")))
 
@@ -1025,10 +1025,13 @@ func _price(id: String) -> int:
 	var r := _ruler(id)
 	var rar := String(r.get("rarity", "standard"))
 	var rp: Dictionary = shop.get("rulerPrice", {})
-	if rar != "epic":
-		return int(rp.get(rar, 0)) if not rp.get(rar) is Dictionary else 0
-	var tier := str(int(shop.get("epicTiers", {}).get(id, 3)))
-	return int(rp.get("epic", {}).get(tier, rp.get("epic", {}).get("3", 0)))
+	if not rp.get(rar) is Dictionary:
+		return int(rp.get(rar, 0))
+	# Epic and Legendary: by fame tier (1 expensive, 2 medium, 3 or not listed cheap)
+	var tiers: Dictionary = shop.get("legendaryTiers" if rar == "legendary" else "epicTiers", {})
+	var tier := str(int(tiers.get(id, 3)))
+	var prices: Dictionary = rp.get(rar)
+	return int(prices.get(tier, prices.get("3", 0)))
 
 
 func _dup_qut() -> Dictionary:
