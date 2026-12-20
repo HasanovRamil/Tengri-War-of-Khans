@@ -1384,9 +1384,9 @@ const withBarracks = (s: GameState, city: City, level = 3) => {
     const { g, p } = mk('rome');
     check(Object.keys(buildingCost(p, 'road')).length === 0, 'Roma: roads are free');
     const sp = mk('spain').p;
-    check((buildingCost(sp, 'road').wood ?? 0) === (buildingCost({ ...sp, civId: 'ottoman' }, 'road').wood ?? 0) + 1, 'İspaniya: roads +1 wood');
+    check((buildingCost(sp, 'road').wood ?? 0) === (buildingCost({ ...sp, civId: 'ottoman' }, 'road').wood ?? 0), 'İspaniya: no undocumented road surcharge');
     const h = mk('europeanHuns').p;
-    check((buildingCost(h, 'walls').stone ?? 0) === (buildingCost({ ...h, civId: 'ottoman' }, 'walls').stone ?? 0) + 1, 'Avropa Hunları: walls +1 stone');
+    check((buildingCost(h, 'walls').stone ?? 0) === (buildingCost({ ...h, civId: 'ottoman' }, 'walls').stone ?? 0), 'Avropa Hunları: no undocumented wall surcharge');
     check(rebellionRounds(mk('macedon').p) === rebellionRounds(p) + 2, 'Makedoniya: rebellion lasts 2 rounds longer');
     check(rebellionRounds(mk('safavid').p) === rebellionRounds(p) + 1, 'Səfəvi: rebellion +1 round');
     check(exchangeRate(mk('safavid').p) === 2 && exchangeRate(p) === 3, 'Səfəvi: market 2 → 1');
