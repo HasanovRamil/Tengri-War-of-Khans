@@ -1728,7 +1728,9 @@
     "Hər dövləti otaqda yalnız bir oyunçu seçə bilər.": "Her devleti odada yalnızca bir oyuncu seçebilir.",
     "Eyni hökmdarlar olar": "Aynı hükümdarlar olur",
     "Otaqda iki oyunçu eyni dövlətlə oturub: əvvəl biri dövlətini dəyişsin": "Odada iki oyuncu aynı devletle oturuyor: önce biri devletini değiştirsin",
-    "Bitmiş oyunlarım": "Bitmiş oyunlarım"
+    "Bitmiş oyunlarım": "Bitmiş oyunlarım",
+    "Son göndərdiyim hədiyyələr": "Son gönderdiğim hediyeler",
+    "{p}: {t}": "{p}: {t}"
   },
   "data": {
     "civs": {
