@@ -1,6 +1,12 @@
-"""Build shared/roster.json from the ruler catalogue PDF's extract (docs/roster/pdf-extract.json).
+"""Build shared/roster.json from the ruler catalogue PDF's extract (docs/roster/pdf-extract.json) and the
+602-ruler list by rarity (docs/roster/rarity-602.json, 2026-12-20).
 
-The PDF ("292 Hökmdar Üzrə Ayrı-Ayrı 11-ci Xüsusi Əsgər Kataloqu", 358 rows) is the source of every ruler's
+The 602 list is the source of who is in the game and of every ruler's rarity (4 rarities, the shop's
+"legendary" list must name its Legendaries). It drops 5 rulers the catalogue had twice under two spellings
+(MERGED: an owner of the dropped id owns the kept ruler) and adds 249 rulers the catalogue has no 11th unit
+for: they lead with one of their state's own soldiers, as the catalogue's cannons and ships already do.
+
+The catalogue PDF ("292 Hökmdar Üzrə Ayrı-Ayrı 11-ci Xüsusi Əsgər Kataloqu", 358 rows) is the source of the catalogue rulers'
 rarity and 11th unit. Names and rarities are copied; ids are made (stable: <civId>.<slug of the name>) and each
 PDF state is matched to the game's state by its rulers' names. The 11th units' stats are brought into one power
 band (approved: rarity is fame, not strength) and a repeated unit name gets its state's name in front; such a
@@ -66,8 +72,17 @@ if len(set(civ_of.values())) != len(civ_of):
     sys.exit('two PDF states map to the same game state: ' + str(collections.Counter(civ_of.values()).most_common(3)) + ' ' + str([f for f,c in civ_of.items() if collections.Counter(civ_of.values())[c]>1]))
 
 RARITY = {'Standart': 'standard', 'Nadir': 'rare', 'Epik': 'epic'}
-# the 4th rarity (approved 2026-12-20): the most famous Epics of the PDF, listed in shared/store.json shop.legendary
+# the 602 list (2026-12-20): every ruler's rarity, and the rulers the catalogue has no row for
+LIST = json.loads((ROOT / 'docs/roster/rarity-602.json').read_text())['rulers']
 LEGENDARY = set(json.loads((ROOT / 'shared/store.json').read_text())['shop'].get('legendary', []))
+# the catalogue's rulers written twice (the 602 list's notes): dropped id -> the id that stays
+MERGED = {
+    'ghaznavid.mesud-i': 'ghaznavid.i-mesud',              # Məsud I = I Məsud
+    'netherlands.i-vilhelm-oranjli': 'netherlands.susqun-vilhelm',  # I Vilhelm Oranjlı = Susqun Vilhelm
+    'lithuania.jogaila': 'poland.ii-vladislav-yagello',    # Jogaila = II Vladislav Yagello
+    'uyghur.baga-tarkan': 'uyghur.alp-qutluq',             # Tun Bağa Tarkan = Alp Qutluq Bilgə Xaqan
+    'gokturk.qara-curin': 'gokturk.tardu',                 # Qara Çurin = Tardu's own name
+}
 
 # ---- balance (approved 2026-12-19: rarity is fame, never strength) ----
 # Every 11th unit is brought into one power band, whatever its rarity:
@@ -175,11 +190,61 @@ for r in src['rulers']:
         'id': rid,
         'civId': civ,
         'name': r['name'],
-        'rarity': 'legendary' if rid in LEGENDARY and RARITY[r['rarity']] == 'epic' else RARITY[r['rarity']],
+        'rarity': RARITY[r['rarity']],  # the 602 list's, below
         'legacy': f'{leg[0]}:{leg[1]}' if leg else None,
         'portrait': f'{leg[0]}_{leg[1] - 1}' if leg else None,
         'unique': unique_of(r, civ, rid),
     })
+
+# ---- the 602 list: rarities, the 5 doubles out, the new rulers in (each after its state's catalogue rulers) ----
+cat_civ = {}  # the 602 list's state names -> game state: the state most of its catalogue rulers are in
+votes = collections.defaultdict(collections.Counter)
+by_norm = collections.defaultdict(list)
+for r in rulers:
+    by_norm[norm(r['name'])].append(r)
+for x in LIST:
+    for r in by_norm.get(norm(x['name']), []):
+        votes[x['state']][r['civId']] += 1
+for st in {x['state'] for x in LIST}:
+    if not votes[st]:
+        sys.exit(f'602 list: no game state for {st!r}')
+    cat_civ[st] = votes[st].most_common(1)[0][0]
+if len(set(cat_civ.values())) != len(cat_civ):
+    sys.exit('602 list: two of its states are one game state')
+old_by_id = {r['id']: r for r in rulers}
+for gone, kept in MERGED.items():
+    if gone not in old_by_id or kept not in old_by_id:
+        sys.exit(f'MERGED: {gone} -> {kept} is not two catalogue rulers')
+order = list(dict.fromkeys(r['civId'] for r in rulers))
+matched, added = set(), collections.defaultdict(list)
+for x in LIST:
+    civ = cat_civ[x['state']]
+    hit = [r for r in by_norm.get(norm(x['name']), []) if r['civId'] == civ and r['id'] not in MERGED]
+    if len(hit) > 1:
+        sys.exit(f'602 list: {x["name"]} matches {len(hit)} catalogue rulers')
+    if hit:
+        r = hit[0]
+        if r['id'] in matched:
+            sys.exit(f'602 list: {r["id"]} twice')
+        matched.add(r['id'])
+        r['rarity'] = x['rarity']
+        continue
+    rid = f"{civ}.{slug(x['name'])}"
+    if rid in seen:
+        sys.exit(f'602 list: new ruler {x["name"]} has the id of a catalogue ruler ({rid})')
+    seen.add(rid)
+    added[civ].append({'id': rid, 'civId': civ, 'name': x['name'], 'rarity': x['rarity'], 'legacy': None, 'portrait': None, 'unique': None})
+left = [r['id'] for r in rulers if r['id'] not in matched and r['id'] not in MERGED]
+if left:
+    sys.exit(f'602 list: catalogue rulers it does not name: {left}')
+rulers = [r for civ in order for r in [x for x in rulers if x['civId'] == civ and x['id'] not in MERGED] + added.pop(civ, [])]
+if added:
+    sys.exit(f'602 list: rulers of states the catalogue has not: {list(added)}')
+if len(rulers) != len(LIST):
+    sys.exit(f'602 list: {len(LIST)} rows, {len(rulers)} rulers')
+legendary_ids = {r['id'] for r in rulers if r['rarity'] == 'legendary'}
+if legendary_ids != LEGENDARY:
+    sys.exit('shared/store.json shop.legendary must name the 602 list\'s Legendaries: add ' + str(sorted(legendary_ids - LEGENDARY)) + ', drop ' + str(sorted(LEGENDARY - legendary_ids)))
 
 # ---- the 11th units as soldiers of the engine (shared/units.json, keys "royal_*") ----
 # Each ruler's own soldier is a unit type of its own, so both engines (TS and Godot) read it from the same
@@ -292,6 +357,8 @@ def common_names(civ):
 def plain_reason(r):
     """Why a ruler's catalogue 11th is not his own ("" = it is)"""
     u = r['unique']
+    if u is None:
+        return 'yeni'
     c = classes(u, r['id'])
     if c['siege']:
         return 'top'
@@ -335,8 +402,21 @@ def _soldier_into(units, uid, a, u):
             units[t].append(uid)
 
 used = collections.Counter()
-REPLACED = []
+REPLACED, ADDED = [], []
 plain = {r['id']: plain_reason(r) for r in rulers if r['civId'] in civs}  # a state not on the map yet: not playable
+# a new ruler of a state not on the map yet (Qüds): its own company of the state's catalogue soldier he shares
+# with fewest (the state has no "army" to take one from)
+for r in rulers:
+    if r['unique'] is None and r['civId'] not in civs:
+        mates = [x for x in rulers if x['civId'] == r['civId'] and x['unique'] and 'basedOn' not in x['unique'] and '(' not in x['unique']['name']]
+        if not mates:
+            sys.exit(f"{r['id']}: no catalogue soldier of its state to lead with")
+        pick = min(mates, key=lambda x: (used[('cat', x['id'])], rulers.index(x)))
+        used[('cat', pick['id'])] += 1
+        u = dict(pick['unique'])
+        u.pop('pdf', None)
+        u['name'] = f"{u['name']} ({r['name']})"
+        r['unique'] = u
 # every 11th keeps a name of its own (shop and collection tell them apart by it)
 taken = {r['unique']['name'].lower() for r in rulers if not plain.get(r['id'])}
 for r in rulers:
@@ -361,10 +441,13 @@ for r in rulers:
         # every soldier of the state is someone's 11th already: this ruler's own company of them
         name = f"{name} ({r['name']})"
     taken.add(name.lower())
-    src_row = next(x for x in src['rulers'] if civ_of[x['faction']] == r['civId'] and f"{r['civId']}.{slug(x['name'])}" == r['id'])
     b = balance({k: units_tbl['base'][pick].get(k, 1) for k in ('hp', 'attack', 'defense', 'move', 'range')})
-    r['unique'] = {'name': name, 'role': role_of(pick), **b, 'basedOn': pick,
-                   'pdf': {'name': src_row['unit'], **{k: src_row[k] for k in ('hp', 'attack', 'defense', 'move')}}}
+    r['unique'] = {'name': name, 'role': role_of(pick), **b, 'basedOn': pick}
+    if why == 'yeni':
+        ADDED.append((r['id'], name))
+        continue
+    src_row = next(x for x in src['rulers'] if civ_of[x['faction']] == r['civId'] and f"{r['civId']}.{slug(x['name'])}" == r['id'])
+    r['unique']['pdf'] = {'name': src_row['unit'], **{k: src_row[k] for k in ('hp', 'attack', 'defense', 'move')}}
     REPLACED.append((r['id'], src_row['unit'], why, r['unique']['name']))
 
 write_units(rulers)
@@ -372,6 +455,8 @@ write_units(rulers)
 out = {
     '_doc': 'Generated by scripts/build-roster.py from docs/roster/pdf-extract.json (the ruler catalogue PDF). Do not edit by hand.',
     'civs': {fac: civ for fac, civ in civ_of.items()},
+    # dropped ids of rulers the catalogue had twice: whoever owns one owns the ruler it points to
+    'merged': MERGED,
     'rulers': rulers,
 }
 text = json.dumps(out, ensure_ascii=False, indent=1) + '\n'
@@ -386,6 +471,7 @@ else:
     for rid, was, why, now in REPLACED:
         print(f'  {rid}: {was} ({why}) -> {now}')
     print(f"{len(REPLACED)} rulers lead with their state's own soldier instead of a cannon, a ship or a common soldier")
+    print(f"{len(ADDED)} new rulers (602 list) lead with their state's own soldier; {len(MERGED)} doubles merged")
     print(f"{len(rulers)} rulers in {len(civ_of)} states: {dict(c)}; {sum(1 for r in rulers if r['legacy'])} carry an old id; {sum(1 for r in rulers if 'pdf' in r['unique'])} units balanced or renamed")
     for rar in ('standard', 'rare', 'epic', 'legendary'):
         ps = [power(r['unique']) for r in rulers if r['rarity'] == rar]

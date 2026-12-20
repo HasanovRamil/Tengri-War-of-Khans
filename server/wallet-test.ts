@@ -41,8 +41,17 @@ const AZ = { country: 'AZ', minor: false };
 const DAY = 86_400_000;
 
 // --- the roster
-ok(ROSTER.length === 358 && new Set(ROSTER.map((r) => r.id)).size === 358, '358 rulers, each with its own id');
+ok(ROSTER.length === 602 && new Set(ROSTER.map((r) => r.id)).size === 602, "602 rulers, each with its own id");
 ok(ROSTER.filter((r) => r.legacy).length === 168, 'every old ruler has its place in the roster');
+{
+  // the 602 list: the 5 rulers the catalogue had twice are gone, and an owner of a dropped id holds the kept one
+  const kept = RULER_BY_ID.get('poland.ii-vladislav-yagello')!;
+  ok(!RULER_BY_ID.has('lithuania.jogaila') && ownsRuler({ owned: ['lithuania.jogaila'] }, kept) && !ownsRuler({ owned: [] }, kept), 'a ruler the catalogue had twice: the dropped id holds the kept one');
+  const mesud = RULER_BY_ID.get('ghaznavid.i-mesud')!;
+  ok(ownsRuler({ owned: ['ghaznavid.mesud-i'] }, mesud), 'also for a kept ruler with an old id');
+  const p = (id: string) => priceOf(RULER_BY_ID.get(id)!);
+  ok(RULER_BY_ID.get('mali.mansa-musa')!.rarity === 'legendary' && p('mali.mansa-musa') === 10000 && p('rome.avqust') === 12500 && p('japan.oda-nobunaqa') === 8000 && RULER_BY_ID.get('ottoman.ii-beyazid')!.unique.name === 'Dəli (II Bəyazid)', 'the 602 list: new Legendaries by tier, Nobunaqa an Epic of the 1st tier, a new ruler leads with his state\'s soldier');
+}
 {
   const p = (id: string) => priceOf(RULER_BY_ID.get(id)!);
   ok(RULER_BY_ID.get('mongols.cingiz-xan')!.rarity === 'legendary' && p('mongols.cingiz-xan') === 15000 && p('europeanHuns.attila') === 12500 && p('ayyubid.selaheddin') === 10000, 'Legendary prices by fame tier: 15 000 / 12 500 / 10 000');
@@ -51,7 +60,7 @@ ok(ROSTER.filter((r) => r.legacy).length === 168, 'every old ruler has its place
   ok(Math.min(...by('legendary')) > Math.max(...by('epic')), 'every Legendary costs more than every Epic');
   ok(['epic', 'legendary'].every((rar) => new Set(by(rar)).size === 3), 'Epic and Legendary each have three prices: cheap, medium, expensive');
 }
-ok(ROSTER.filter((r) => r.rarity === 'legendary').length === 16 && ROSTER.filter((r) => r.rarity === 'epic').length === 45, '16 Legendary and 45 Epic rulers');
+ok(ROSTER.filter((r) => r.rarity === 'legendary').length === 22 && ROSTER.filter((r) => r.rarity === 'epic').length === 65, '22 Legendary and 65 Epic rulers (the 602 list)');
 ok(ROSTER.filter((r) => r.rarity === 'legendary').every((r) => priceOf(r) >= 2 * QUT.chests.find((c) => c.id === 'legendary')!.cost), 'every Legendary costs at least 2 Legendary chests');
 ok(ROSTER.filter((r) => r.rarity === 'standard').every((r) => priceOf(r) === 500), 'a Standard ruler is 500 Qut');
 // no pay-to-win: every 11th unit in one power band, and no rarity stronger on average
@@ -143,7 +152,7 @@ ok(ROSTER.filter((r) => r.rarity === 'standard').every((r) => priceOf(r) === 500
   const civ = 'avar';
   const all = collectionOf(civ);
   const st = collectionState(e, 'greatHuns', T);
-  ok(st.total === 8 && st.owned === 0, 'a collection shows its rulers');
+  ok(st.total === 10 && st.owned === 0, 'a collection shows its rulers');
   const e2 = { owned: ['europeanHuns:1'], freeLevel1: false };
   const st2 = collectionState(e2, 'europeanHuns', T);
   ok(st2.owned === 1 && !st2.buyable.includes('europeanHuns.uldin'), 'an owned ruler is never charged');
