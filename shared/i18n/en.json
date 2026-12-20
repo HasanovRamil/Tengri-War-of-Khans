@@ -1730,7 +1730,22 @@
     "Otaqda iki oyunçu eyni dövlətlə oturub: əvvəl biri dövlətini dəyişsin": "Two players in the room have the same state: one of them must change it first",
     "Bitmiş oyunlarım": "My finished games",
     "Son göndərdiyim hədiyyələr": "Recently sent gifts",
-    "{p}: {t}": "{p}: {t}"
+    "{p}: {t}": "{p}: {t}",
+    "Hədiyyələr": "Gifts",
+    "Bu tur gedir → {p}: {t}": "Goes this round → {p}: {t}",
+    "Göndərdin → {p}: {t}": "You sent → {p}: {t}",
+    "Aldın ← {p}: {t}": "You received ← {p}: {t}",
+    "Hədiyyə tur bitəndə çatır, əvəzində heç nə istənmir.": "The gift arrives when the round ends; nothing is asked in return.",
+    "Oyunçunu yalnız otağı quran kompüterə verə bilər": "Only the room's owner can hand a player to the computer",
+    "Adi qiymət": "Usual price",
+    "Bu dövlətin {u} adi əsgərdən güclüdür: qiyməti gücünə görədir": "This state's {u} is stronger than the usual soldier: priced by its strength",
+    "Bu dövlətin {u} adi əsgərdən zəifdir: ucuzdur": "This state's {u} is weaker than the usual soldier: it is cheaper",
+    "{tech} araşdırması: piyada və atlı 1 daş baha": "{tech} research: foot soldiers and riders 1 stone more",
+    "Armada: böyük gəmi 2 taxta ucuz": "Armada: big ships 2 wood cheaper",
+    "{tech} araşdırması: 1 ət ucuz": "{tech} research: 1 food cheaper",
+    "Bədəli": "Cost",
+    "piyada və atlı hazırlamaq 1 daş baha olur": "foot soldiers and riders cost 1 more stone to train",
+    "tarlanı yüksəltmək 1 taxta baha olur": "upgrading a field costs 1 more wood"
   },
   "data": {
     "civs": {

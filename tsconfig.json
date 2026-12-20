@@ -22,6 +22,7 @@
     "scripts/bake",
     "scripts/check-pack.ts",
     "scripts/invariants.ts",
-    "scripts/turn-order-check.ts"
+    "scripts/turn-order-check.ts",
+    "scripts/price-check.ts"
   ]
 }

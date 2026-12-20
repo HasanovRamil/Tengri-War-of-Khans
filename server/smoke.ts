@@ -452,6 +452,8 @@ try {
   }
   const awayNow = await call('GET', `/api/games/${tg2.id}/state`, a.token);
   if (!awayNow.away.includes(bId)) throw new Error('silent player not marked away: ' + JSON.stringify(awayNow.away));
+  // only the room's owner (A) may do it: B, a joiner, cannot put A out
+  await expectFail('a joiner hands the host to the computer', () => call('POST', `/api/games/${tg2.id}/replace-with-bot`, b.token, { playerId: ta.me }), 'yalnız otağı quran');
   await call('POST', `/api/games/${tg2.id}/replace-with-bot`, a.token, { playerId: bId });
   const botted = await call('GET', `/api/games/${tg2.id}/state`, b.token);
   if (botted.view.players.find((p: any) => p.id === bId).controlledBy !== 'bot') throw new Error('seat not handed to the computer');

@@ -239,8 +239,12 @@ static func open(host: Control, mode := "read", on_accept := Callable(), on_leav
 
 ## The "required" window over everything (any screen), for an account that has not accepted this version:
 ## accepting tells the server, «Hesabdan çıx» signs out and goes home.
+## the server could not take the acceptance (not about the age): do not ask again until the app restarts
+static var let_pass := false
+
+
 static func ask_again(tree: SceneTree) -> void:
-	if asking or tree == null:
+	if asking or let_pass or tree == null:
 		return
 	asking = true
 	var layer := CanvasLayer.new()
@@ -270,7 +274,14 @@ static func ask_again(tree: SceneTree) -> void:
 			if scene != null and scene.scene_file_path.get_file().get_basename() in ["online", "profile", "lobby", "friends", "store"]:
 				App.go.call_deferred("home")
 			return ""
-		return "" if r.ok else String(r.error),
+		# only an answer about the age keeps the window open (the player can correct it). Any other
+		# refusal (an older server, no internet) never traps the player: the window closes, the game
+		# goes on and asks again later. No forced update on a phone (huseyn, 20 Dec 2026).
+		if not r.ok and r.data is Dictionary and r.data.has("minAge"):
+			return String(r.error)
+		if not r.ok:
+			let_pass = true
+		return "",
 	func():
 		Net.logout()
 		var scene := tree.current_scene

@@ -919,11 +919,13 @@ func _show_civ_details(id: String) -> void:
 		bv.add_child(_icon_line("no", weak, 17, Color("ff8a80")))
 
 	# 3. Doctrine
-	var doc = civ.get("doctrine")
-	if doc is Array and doc.size() >= 2:
+	# (shared/doctrines.json: it was read from a civs.json key that never existed, so it never showed
+	# and the weak side's extra price looked unexplained)
+	var doc := I18n.civ_doctrine(id)
+	if doc.size() >= 2:
 		bv.add_child(UiKit.title(I18n.t("Döyüş üslubu"), 22, UiKit.GOLD))
-		bv.add_child(_icon_line("ok", I18n.t(String(doc[0])), 17, Color("7ddc7d")))
-		bv.add_child(_icon_line("no", I18n.t(String(doc[1])), 17, Color("ff8a80")))
+		bv.add_child(_icon_line("ok", String(doc[0]), 17, Color("7ddc7d")))
+		bv.add_child(_icon_line("no", String(doc[1]), 17, Color("ff8a80")))
 
 	# 4. The chosen ruler's army (Ordu 10 / 11 / 12): the 9 common soldiers + his own, with numbers and traits
 	var tree := Data.tree_for(id)
@@ -966,6 +968,8 @@ func _show_civ_details(id: String) -> void:
 			th.add_child(tn)
 			tv2.add_child(th)
 			tv2.add_child(UiKit.label(I18n.tech_text(String(x.id)), 13, UiKit.DIM))
+			for cost_line in Screens.tech_drawbacks(id, String(x.id)):
+				tv2.add_child(UiKit.label("⚠ " + I18n.t("Bədəli") + ": " + cost_line, 13, Color("ff8a80")))
 			tgrid.add_child(tc)
 
 	# 6. Levels (if present on civ data)

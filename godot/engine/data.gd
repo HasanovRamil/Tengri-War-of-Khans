@@ -12,6 +12,8 @@ static var commanders: Dictionary
 static var units: Dictionary  # base, names, cost, cavalry, meleeCavalry, lancers, cargo, shipPortLevel, shipUpgrade, villagerCost
 static var buildings: Dictionary  # cost, names, maxLevel, levelTech, levelYield, upgradeCost, portLevelTech, portUpgradeCost
 static var techs: Dictionary  # branches, common, unique
+## each state's battle style: civId -> {az|en|ru|tr: [strong side, weak side]} (shared/doctrines.json)
+static var doctrines: Dictionary
 static var game: Dictionary  # mapSizes, mapTypes, winModes, scoreLimits, difficulties, numbers...
 static var all_techs: Dictionary  # id -> tech
 static var common: Array
@@ -34,6 +36,7 @@ static func ensure() -> void:
 	buildings = JS.load_json("res://shared/buildings.json")
 	techs = JS.load_json("res://shared/techs.json")
 	game = JS.load_json("res://shared/game.json")
+	doctrines = JS.load_json("res://shared/doctrines.json")
 	var ros: Dictionary = JS.load_json("res://shared/roster.json")
 	for r in ros.rulers:
 		roster[r.id] = r

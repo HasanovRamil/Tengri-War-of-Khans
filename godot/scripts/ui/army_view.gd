@@ -152,13 +152,65 @@ static func _card(civ: String, ut: String, card_s: Dictionary, own: bool, newest
 	var sl := UiKit.label(line, 14, UiKit.TEXT)
 	sl.autowrap_mode = TextServer.AUTOWRAP_OFF
 	cv.add_child(sl)
-	if pid != "":
-		var cost: Dictionary = Rules.unit_cost(Rules.player(card_s, pid), ut)
-		cv.add_child(UiKit.label(I18n.t("Qiymət") + ": " + UiKit.cost_text(cost), 13, UiKit.DIM))
+	# the price on every card, with why it differs from the usual one (outside a game: before any research)
+	var buyer: Dictionary = Rules.player(card_s, pid) if pid != "" else {"id": "_card", "civId": civ, "techs": []}
+	if Data.units.cost.has(ut):
+		add_price(cv, buyer, ut, 13)
 	var tt := trait_text(ut)
 	if tt != "":
 		cv.add_child(UiKit.label("✦ " + tt, 13, UiKit.TURQ))
 	return card
+
+
+## "Qiymət: 🍖3", then one line for each reason it differs from the usual price of this soldier
+## (Rules.unit_cost_parts): a stronger soldier of this state, the state's weak side, a research
+static func add_price(box: Control, buyer: Dictionary, ut: String, size := 13) -> void:
+	var info: Dictionary = Rules.unit_cost_parts(buyer, ut)
+	box.add_child(UiKit.label(I18n.t("Qiymət") + ": " + UiKit.cost_text(info.cost), size, UiKit.TEXT))
+	if info.parts.is_empty():
+		return
+	box.add_child(UiKit.label(I18n.t("Adi qiymət") + ": " + UiKit.cost_text(info.base), size - 1, UiKit.DIM))
+	for line in price_reasons(buyer, ut, info.parts):
+		var l := UiKit.label(line[0], size - 1, line[1])
+		l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		box.add_child(l)
+
+
+## [text, colour] for each price step: "+🍖1 · Döyüş üslubu: Piyada +1 yemək"
+static func price_reasons(buyer: Dictionary, ut: String, parts: Array) -> Array:
+	var out := []
+	var civ := String(buyer.civId)
+	for part in parts:
+		var delta := delta_text(part.delta)
+		var up := false
+		for k in part.delta:
+			if int(part.delta[k]) > 0:
+				up = true
+		var why := ""
+		match String(part.kind):
+			"strong":
+				why = I18n.t("Bu dövlətin {u} adi əsgərdən güclüdür: qiyməti gücünə görədir", {"u": I18n.unit_name(ut, civ)}) if up else I18n.t("Bu dövlətin {u} adi əsgərdən zəifdir: ucuzdur", {"u": I18n.unit_name(ut, civ)})
+			"doctrine":
+				var doc := I18n.civ_doctrine(civ)
+				why = I18n.t("Döyüş üslubu") + ": " + (String(doc[1]) if doc.size() >= 2 else "")
+			"armor":
+				why = I18n.t("{tech} araşdırması: piyada və atlı 1 daş baha", {"tech": I18n.tech_name(String(part.get("tech", "armor")))})
+			"armada":
+				why = I18n.t("Armada: böyük gəmi 2 taxta ucuz")
+			"camp":
+				why = I18n.t("{tech} araşdırması: 1 ət ucuz", {"tech": I18n.tech_name("camp")})
+		out.append(["%s · %s" % [delta, why], Color("ff8a80") if up else Color("7ddc7d")])
+	return out
+
+
+## "+🍖1 −🪵2"
+static func delta_text(delta: Dictionary) -> String:
+	var bits := PackedStringArray()
+	for k in ["food", "wood", "stone", "gold"]:
+		var n := int(delta.get(k, 0))
+		if n != 0:
+			bits.append(("+" if n > 0 else "−") + Diplomacy.RES_ICON[k] + str(absi(n)))
+	return " ".join(bits)
 
 
 ## A soldier's picture in a square of `sz`: the painted one of this state and ruler (art/units), or,

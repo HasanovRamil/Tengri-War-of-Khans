@@ -547,6 +547,8 @@ export function resolveRound(prev: GameState, orders: Record<string, Order[]>, f
   endOfRound(s, ev);
   for (const pl of s.players) updateExplored(s, pl.id);
   recordRoundStats(prev, s, ev);
+  // every way a ship moves (sailing, a retry, refloating, expulsion) leaves its passengers beside it
+  for (const id of Object.keys(s.units).sort()) syncCargo(s.units[id]);
   s.lastEvents = ev;
   snap();
   return s;
@@ -1157,6 +1159,12 @@ function moveUnit(s: GameState, p: Player, u: Unit, x: number, y: number, ev: Ga
   u.x = x;
   u.y = y;
   u.moved = true;
+  syncCargo(u);
+}
+
+/** Passengers stand where their ship stands (Godot: Turn._sync_cargo) */
+function syncCargo(ship: Unit) {
+  for (const c of ship.cargo ?? []) { c.x = ship.x; c.y = ship.y; }
 }
 
 /** Indexes of the orders that fail in the player's own plan (what planPreview shows them) */

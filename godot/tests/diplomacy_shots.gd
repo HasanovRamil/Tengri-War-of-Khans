@@ -50,7 +50,59 @@ func _ready() -> void:
 		_die("DIPLOMACY_FAILED: the world relations tab is empty")
 		return
 	await _shot("2_world_relations")
+	# the gift composer: +1 must show the chosen amount (a lambda bug left it at 0), Send queues
+	# the gift, the sheet lists it, and the composer and the sheet both close
+	tabs.current_tab = 0
+	var ally := Rules.player(s, ids[2])
+	Screens.composer(g, ally, "gift")
+	await _frames(5)
+	var overlay: Control = g._ui.get_child(g._ui.get_child_count() - 1)
+	var plus := _button(overlay, "+1")
+	if plus == null:
+		_die("DIPLOMACY_FAILED: no +1 button in the gift composer")
+		return
+	plus.pressed.emit()
+	await _frames(3)
+	plus = _button(overlay, "+1")
+	plus.pressed.emit()
+	await _frames(3)
+	if not _has_label(overlay, " 2 / "):
+		_die("DIPLOMACY_FAILED: +1 twice does not show 2 in the gift composer")
+		return
+	await _shot("3_gift_composer")
+	var send := _button(overlay, I18n.t("Göndər"))
+	send.pressed.emit()
+	await _frames(5)
+	if is_instance_valid(overlay) and overlay.is_inside_tree():
+		_die("DIPLOMACY_FAILED: the gift composer stays open after sending")
+		return
+	if not g.orders.any(func(o): return o.get("kind") == "gift" and o.get("to") == ids[2]):
+		_die("DIPLOMACY_FAILED: the gift was not queued")
+		return
+	if not _has_label(g._screen, I18n.t("Bu tur gedir → {p}: {t}", {"p": I18n.player_name(ally), "t": ""}).strip_edges()):
+		_die("DIPLOMACY_FAILED: the queued gift is not listed in the diplomacy sheet")
+		return
+	await _shot("4_gift_listed")
+	g.close_screen()
+	await _frames(3)
+	if g._screen != null:
+		_die("DIPLOMACY_FAILED: the diplomacy sheet does not close after a gift")
+		return
 	get_tree().quit()
+
+
+func _button(node: Node, text: String) -> Button:
+	for b in node.find_children("*", "Button", true, false):
+		if b.text.strip_edges() == text and not b.disabled:
+			return b
+	return null
+
+
+func _has_label(node: Node, part: String) -> bool:
+	for l in node.find_children("*", "Label", true, false):
+		if l.text.contains(part):
+			return true
+	return false
 
 
 func _find_tabs(node: Node) -> TabContainer:
