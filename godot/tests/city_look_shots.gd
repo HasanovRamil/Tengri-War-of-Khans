@@ -1,6 +1,7 @@
 extends Node
 ## Town name plates and town flags close up, every town in view (own, at war, at peace), with checks:
-## every owned town flies its waving nation flag, the plates are one see-through grey for all.
+## every owned town and building flies its waving nation flag inside its tile, the plates are one
+## see-through grey for all.
 ## Exits with code 1 if a check fails.
 ## xvfb-run -a godot --path godot --rendering-driver opengl3 res://tests/city_look_shots.tscn
 ## SHOTS_OUT = folder for the pictures (default /tmp/godot_city_look/), FRAMES = extra pictures of the waving.
@@ -34,6 +35,13 @@ func _ready() -> void:
 	var d := StateView.to_map(g.plan, "")
 	d.sides = {"p0": "me", "p1": "foe", "p2": "neutral", "p3": "neutral"}
 	g.map.viewer_id = "p0"
+	# a few buildings of ours around the capital, so their small flags are in the pictures too
+	var home: Dictionary = Rules.cities_of(g.plan, "p0")[0]
+	for t in d.tiles:
+		var off := Vector2i(int(t.x) - int(home.x), int(t.y) - int(home.y))
+		if t.get("owner") == "p0" and off != Vector2i.ZERO and absi(off.x) <= 1 and absi(off.y) <= 1 \
+				and not t.terrain in ["water", "ocean", "fog"]:
+			t["building"] = {"type": "farm", "level": 1}
 	g.map.load_data(d)
 	g.select_tile(Vector2i(-1, -1))
 	var cap: Dictionary = Rules.cities_of(g.plan, "p0")[0]
@@ -81,6 +89,16 @@ func _checks() -> void:
 	var cap: Dictionary = g.map.flags.pole_of({"x": 0, "y": 0, "capital": true})
 	var town: Dictionary = g.map.flags.pole_of({"x": 0, "y": 0, "capital": false})
 	check(cap.size.x > town.size.x and town.size.x <= 16.0, "small flags, the capital's a little bigger (%s / %s)" % [cap.size, town.size])
+	# owned buildings fly the same waving nation flag, smaller, and every cloth stays over its own tile
+	var built: Array = g.map.flags.building_flagged()
+	check(built.size() > 0 and built.all(func(t): return t.owner != null and t.get("building") != null), "a waving flag on every owned building (%d)" % built.size())
+	var inside := true
+	for t in built:
+		var f: Dictionary = g.map.flags.building_pole_of(t)
+		var mid: Vector2 = g.map.to_px(Vector2i(int(t.x), int(t.y)))
+		inside = inside and f.top.x + 1.0 + f.size.x <= mid.x + MapArt.TW * 0.3 and f.size.x < town.size.x
+	var cap_right: float = cap.top.x + 1.0 + cap.size.x - g.map.to_px(Vector2i.ZERO).x
+	check(inside and cap_right <= MapArt.TW * 0.35, "flags stay over their tile, not out at its edge (capital cloth ends %.1f px right of the middle)" % cap_right)
 	check(g.map.flags.cloth.material == MapFlags.wave_material() and MapFlags.wave_material().shader.code.contains("TIME"), "the cloth is moved by a shader")
 	var bg := MapLabels.PLATE_BG
 	check(absf(bg.r - bg.g) < 0.06 and absf(bg.g - bg.b) < 0.08 and bg.a > 0.4 and bg.a < 0.8, "name plates: see-through grey")

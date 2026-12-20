@@ -488,8 +488,7 @@ func _decor(t: Dictionary, p: Vector2) -> void:
 		var _bw := TW * (0.70 if bt != "barracks" else (0.72 + (lv - 1) * 0.04))
 		var _bsz := Vector2(_bw, _bw)
 		draw_texture_rect(_btex, Rect2(Vector2(p.x - _bw * 0.5, p.y + TH * 0.34 - _bw), _bsz), false)
-		if t.get("owner") != null:
-			_draw_civ_flag(p + Vector2(14, -6), t.get("owner"), 16.0, 12.0, 7.5, true)
+		# its owner's flag waves over it on the flag layer (MapFlags), see building_flies_flag
 		_draw_building_hp(p, b)
 		if not b.get("worked", true) and t.get("mine", false) and not bt in ["port", "market", "barracks"]:
 			MapArt.piece(self, "idle", p)
@@ -504,11 +503,28 @@ func _decor(t: Dictionary, p: Vector2) -> void:
 		lv = 1
 	var key := "b_%s_%d%s" % [bt, lv, "_grow" if bt == "farm" and b.get("grow", false) else ""]
 	MapArt.piece(self, key, p)
-	if t.get("owner") != null and not bt in ["port", "market"]:
-		_draw_civ_flag(p + Vector2(12, -2), t.get("owner"), 16.0, 12.0, 7.5, true)
 	_draw_building_hp(p, b)
 	if not b.get("worked", true) and t.get("mine", false) and not bt in ["port", "market", "barracks"]:
 		MapArt.piece(self, "idle", p)
+
+
+## Whether the building on this tile flies its owner's small waving flag. MapFlags draws it, over the
+## map like the town flags, so it waves and shows the whole nation flag. Not on fog, roads or walls,
+## nor on a port or a market drawn without its own picture (as before).
+func building_flies_flag(t: Dictionary) -> bool:
+	if t.is_empty() or t.terrain == "fog" or t.get("owner") == null or not players.has(t.owner):
+		return false
+	if cities.has(Vector2i(int(t.x), int(t.y))):
+		return false
+	var b = t.get("building")
+	if b == null:
+		return false
+	var bt := String(b.type)
+	if bt in ["road", "walls"]:
+		return false
+	if _building_3d(bt, clampi(int(b.get("level", 1)), 1, 3)) != null:
+		return true
+	return not bt in ["port", "market", "barracks"]
 
 
 func _city_picture(city: Dictionary) -> Texture2D:
