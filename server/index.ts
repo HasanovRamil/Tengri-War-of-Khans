@@ -25,7 +25,7 @@ import { CIV_LIST, CIVS } from '../src/game/civs';
 import { DIFFICULTIES, MAP_SIZES, MAP_TYPES, SCORE_LIMITS, WIN_MODES, distinctColors, newGame } from '../src/game/mapgen';
 import { score } from '../src/game/rules';
 import { RULERS, validRuler } from '../src/game/rulers';
-import { FREE_LEVEL1, RENAMED_CIVS, SALE_HOLD, bestOwnedRuler, buyBlocker, grant, revokePurchase, type Entitlements, type Sources, itchExternalId, itchMarketOf, itchPaidEnough, ownsLevel, parseItchExternalId, parseItchQut, parseProduct } from '../src/game/store';
+import { FREE_LEVEL1, RENAMED_CIVS, SALE_HOLD, bestOwnedRuler, buyBlocker, grant, revokeGifts, revokePurchase, type Entitlements, type Sources, itchExternalId, itchMarketOf, itchPaidEnough, ownsLevel, parseItchExternalId, parseItchQut, parseProduct } from '../src/game/store';
 import { Economy, type TxOptions } from './economy';
 import { QUT, ADMIN_GIFT_MAX_QUT, creditAdminGift, creditPromo, normPromo, addGame, buyRotation, buyRuler, claimLevel, claimMission, claimStarter, claimStreak, claimVideo, collectionState, completeCollection, creditOnline, creditPack, creditVideo, openChest, openWeekly, parseQutPack, payLeaderboard, refundPack, restoreStreak, rotationOf, rulerPrice, snapshot as walletSnapshot, standings, weekEnds, weekNumber, type OnlineResult, type Wallet } from '../src/game/wallet';
 import { COLLECTIONS, ROSTER, RULER_BY_ID, ownsRuler, onSale, playable } from '../src/game/roster';
@@ -140,6 +140,8 @@ interface User {
   integrity?: { at: number; app?: string; device?: string[]; licensing?: string };
   /** gifts from an admin */
   gifts?: { civId: string; levels: number[]; at: number; by: string }[];
+  /** admin gifts taken back in a reset (the record of what was given and when it was taken) */
+  giftsRevoked?: { civId: string; levels: number[]; at: number; by: string; revokedAt: number }[];
   /** usage: logins, app opens, seconds in the app, offline games started */
   usage?: { logins?: number; sessions?: number; seconds?: number; offlineGames?: number; lastSession?: number };
   /** achievements: progress, unlocks, credited games, chosen cosmetics (server/achievements.ts) */
@@ -3147,6 +3149,45 @@ app.post('/api/admin/users/:id/premium', adminAuth, (req, res) => {
   u.premium = !!req.body?.premium;
   saveUsers();
   res.json({ ok: true, premium: u.premium });
+});
+
+// Reset: every player's Premium and every ruler an admin gifted, in one go (Qut gifts go by mail from now on).
+// GET shows what would change; POST { confirm: "SIFIRLA" } does it. Admin accounts keep their Premium.
+// Rulers that were also bought, or came from Qut, stay. Qut balances are not touched.
+function giftResetPlan() {
+  const rows: { id: string; name: string; premium: boolean; gifted: string[]; goes: string[] }[] = [];
+  for (const u of users.values()) {
+    if (isAdmin(u)) continue;
+    const gifted = (u.gifts ?? []).flatMap((g) => g.levels.map((l) => `${g.civId}:${l}`));
+    if (!u.premium && !gifted.length) continue;
+    const e = { owned: [...(u.owned ?? [])], purchases: u.purchases, gifts: u.gifts, wallet: u.wallet };
+    rows.push({ id: u.id, name: u.name, premium: !!u.premium, gifted, goes: revokeGifts(e) });
+  }
+  return {
+    players: rows.length,
+    premium: rows.filter((r) => r.premium).length,
+    withGifts: rows.filter((r) => r.gifted.length).length,
+    rulersTaken: rows.reduce((a, r) => a + r.goes.length, 0),
+    rulersKept: rows.reduce((a, r) => a + r.gifted.length - r.goes.length, 0),
+    rows,
+  };
+}
+app.get('/api/admin/reset-gifts', adminAuth, (_req, res) => void res.json(giftResetPlan()));
+app.post('/api/admin/reset-gifts', adminAuth, (req, res) => {
+  if (req.body?.confirm !== 'SIFIRLA') return bad(res, 'Təsdiq üçün SIFIRLA yaz');
+  const plan = giftResetPlan();
+  const now = Date.now();
+  for (const r of plan.rows) {
+    const u = users.get(r.id)!;
+    if (u.gifts?.length) {
+      econTx(u, { kind: 'admin:reset-gifts' }, (_w, e) => { revokeGifts(e); return {}; });
+      (u.giftsRevoked ??= []).push(...u.gifts.map((g) => ({ ...g, revokedAt: now })));
+      u.gifts = [];
+    }
+    u.premium = false;
+  }
+  void saveUsers();
+  res.json({ ok: true, ...plan, rows: undefined });
 });
 
 // gift: one ruler level (1..3) or the whole state ("all"); with "revoke": take it back

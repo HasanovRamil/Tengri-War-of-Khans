@@ -70,6 +70,19 @@ jobs:
           curl -sSL -o t.tpz "https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}-stable/Godot_v${GODOT_VERSION}-stable_export_templates.tpz"
           unzip -q t.tpz && mv templates/* ~/.local/share/godot/export_templates/${GODOT_VERSION}.stable/ && rm -rf t.tpz templates
 
+      - name: AdMob Android plugin (rewarded videos; the AARs are not in git)
+        # godot/addons/admob is the Poing Studios AdMob plugin (MIT). Its native Android half is a
+        # release asset built for each Godot version; it goes into addons/admob/android/bin, which the
+        # AAB export (Gradle build) links. The debug APK is not a Gradle build, so it has no ads.
+        run: |
+          ADMOB=$(sed -n 's/^version="\(.*\)"/\1/p' godot/addons/admob/plugin.cfg)
+          GV="$GODOT_VERSION"; [ "$(echo "$GV" | tr -cd . | wc -c)" = 1 ] && GV="$GV.0"
+          curl -fsSL -o /tmp/admob-android.zip "https://github.com/poingstudios/godot-admob-plugin/releases/download/v${ADMOB}/android-template-v${GV}.zip"
+          mkdir -p godot/addons/admob/android/bin
+          unzip -qo /tmp/admob-android.zip -d godot/addons/admob/android/bin
+          test -f godot/addons/admob/android/bin/package.gd || printf '# This file is dynamically generated.\nconst VERSION := "v%s"\n' "$ADMOB" > godot/addons/admob/android/bin/package.gd
+          find godot/addons/admob/android/bin -maxdepth 2 | head -20
+
       - name: Check shared tables, rules and conformance
         run: |
           GODOT=~/godot/Godot_v${GODOT_VERSION}-stable_linux.x86_64

@@ -1305,7 +1305,8 @@ func _restore_streak(cost: int) -> void:
 
 
 ## A rewarded video pays only when the ad network tells the server it was watched to its end
-## (/api/ads/ssv). This build has no ad player yet, so it says so instead of pretending.
+## (/api/ads/ssv). The ad player is the Ads autoload (scripts/ads.gd, Google AdMob); a build without it
+## (PC, the debug APK) says so instead of pretending.
 func _watch_video() -> void:
 	if not Layout.has_ads():
 		return

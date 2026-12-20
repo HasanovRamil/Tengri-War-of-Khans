@@ -91,3 +91,15 @@ Tengri: War of Khans is a turn-based strategy game about the Turkic khaganates a
 
 ## Lazım olan, amma hələ olmayan
 - **Ən azı 2 telefon ekran görüntüsü** (16:9 və ya 9:16, 1080px+). Oyunu aç, xəritə, araşdırma ağacı və xalq seçimi ekranlarının şəklini çək.
+
+## AdMob (mükafatlı video → +10 Qut)
+
+Telefonda «Video izlə» düyməsi Google AdMob-un mükafatlı videosunu göstərir (`godot/scripts/ads.gd`). Qutu tətbiq yox, server yazır: video sona qədər baxılanda AdMob serverə `/api/ads/ssv` sorğusu göndərir (Google imzası yoxlanır, hər video bir dəfə, gündə ən çox `qut.video.perDay`). Banner və özü açılan reklam yoxdur. PC, Mac, veb və itch.io buildlərində reklam yoxdur; CI-nin debug APK-sı Gradle build olmadığı üçün onda da video yoxdur — reklamı Play-dən (daxili test) yüklənən AAB-də yoxla.
+
+1. admob.google.com → **Apps → Add app** → Android, «Play-də var» → `net.ocaq.tengri`. App ID (`ca-app-pub-…~…`) → `godot/project.godot`, `[admob]` bölməsi, `general/android/app_id`.
+2. **Ad units → Add → Rewarded**. Mükafat: `10` / `Qut`. **Server-side verification** → callback URL: `https://api.ocaq.net/ramilisaugur/api/ads/ssv`. Ad unit ID (`ca-app-pub-…/…`) → `shared/store.json` → `qut.video.adUnit.android` (sonra `npx tsx scripts/sync-shared.ts`).
+3. **Privacy & messaging → GDPR**: mesaj yaratmaq lazım deyil — hər sorğu `tag_for_under_age_of_consent` ilə gedir, fərdiləşdirilməmiş reklam (`npa=1`) istənir.
+4. **app-ads.txt**: AdMob-un verdiyi sətri saytın kökünə (`/app-ads.txt`) qoy, Play-dəki developer saytı ilə eyni domen olmalıdır.
+5. Play Console: **Contains ads: Bəli**, Data safety (yuxarıda), **Advertising ID** bəyannaməsi: «Bəli, reklam üçün» (SDK `AD_ID` icazəsini özü əlavə edir).
+
+ID-lər boş qalanda Google-un test ID-ləri işləyir: test videoları çıxır, Qut yazılmır (test unit-də SSV yoxdur).

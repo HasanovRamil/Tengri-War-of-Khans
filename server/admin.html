@@ -107,6 +107,7 @@
       <div class="row" style="justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
         <input class="search" id="usearch" placeholder="Ad və ya e-poçt ilə axtar…">
         <button class="act" id="createUserBtn">+ Sürətli hesab yarat</button>
+        <button class="act danger" id="resetGiftsBtn">Premium və hədiyyələri sıfırla</button>
       </div>
       <div class="card scroll"><table><thead><tr>
         <th>İstifadəçi</th><th class="hide-sm">E-poçt</th><th>Onlayn oyun</th><th>Oflayn oyun</th><th>Girişlər</th><th>Tətbiqdə vaxt</th><th class="hide-sm">Qeydiyyat</th><th>Son giriş</th><th>Status</th>
@@ -380,6 +381,20 @@ async function reportAction(id, action) {
   if (!confirm(ask)) return;
   try { await api('/api/admin/reports/' + encodeURIComponent(id), { method: 'POST', body: { action } }); refresh(); } catch (e) { alert(e.message); }
 }
+
+// reset every player's Premium and admin-gifted rulers (Qut gifts go by mail from now on)
+$('resetGiftsBtn').onclick = async () => {
+  try {
+    const p = await api('/api/admin/reset-gifts');
+    if (!p.players) return alert('Sıfırlanacaq heç nə yoxdur: Premium və ya hədiyyə hökmdarı olan oyunçu yoxdur.');
+    const names = p.rows.slice(0, 15).map((r) => `• ${r.name}: ${r.premium ? 'Premium' : ''}${r.premium && r.goes.length ? ' + ' : ''}${r.goes.length ? r.goes.length + ' hökmdar' : ''}`).join('\n');
+    const msg = `${p.players} oyunçuya toxunulacaq:\n• ${p.premium} oyunçunun Premiumu söndürüləcək\n• ${p.withGifts} oyunçudan ${p.rulersTaken} hədiyyə hökmdar geri alınacaq\n• ${p.rulersKept} hədiyyə hökmdar qalır (oyunçu onu həm də alıb)\nQut balansı dəyişmir. Admin hesabları Premium qalır.\n\n${names}${p.rows.length > 15 ? '\n…' : ''}\n\nGeri qaytarmaq olmaz. Davam etmək üçün SIFIRLA yaz:`;
+    if (prompt(msg) !== 'SIFIRLA') return;
+    const r = await api('/api/admin/reset-gifts', { method: 'POST', body: { confirm: 'SIFIRLA' } });
+    alert(`Hazırdır: ${r.premium} Premium söndürüldü, ${r.rulersTaken} hədiyyə hökmdar geri alındı.`);
+    refresh();
+  } catch (e) { alert(e.message); }
+};
 
 $('createUserBtn').onclick = () => {
   $('createUserModal').hidden = false;

@@ -1535,6 +1535,11 @@
     "Zəncir bərpa olunsun? {n} Qut xərclənəcək.": "Восстановить серию? Будет потрачено {n} Кут.",
     "Zəncir bərpa olundu: {n} gün": "Серия восстановлена: {n} дн.",
     "Video reklamlar bu versiyada hələ yoxdur": "Видео за награду пока нет в этой версии",
+    "Serverə qoşulmaq olmadı": "Не удалось подключиться к серверу",
+    "Video yüklənir…": "Загружаем видео…",
+    "Video göstərilmədi, sonra yenə yoxla": "Видео не удалось показать, попробуйте позже",
+    "Hazırda video yoxdur, bir az sonra yoxla": "Сейчас видео нет, попробуйте чуть позже",
+    "Sağ ol! Qut bir neçə saniyəyə hesabına yazılır": "Спасибо! Кут поступит на счёт через несколько секунд",
     "Həftənin liderləri": "Лидеры недели",
     "Sənin yerin: {n}": "Твоё место: {n}",
     "{p} xal · {w}/{g} qələbə": "{p} очк. · {w}/{g} побед",
@@ -1671,7 +1676,8 @@
     "İndi çıxsanız Qut qazanmayacaqsınız. Təslim olmaq {m} dəqiqədən sonra məğlubiyyət kimi sayılır (daha {n} dəqiqə).": "Если выйдете сейчас, Qut не получите. Сдача засчитывается как поражение после {m} минут (ещё {n} мин.).",
     "Bu gün: {n} oyun": "Сегодня: {n} игр",
     "Qələbə +{w} Qut, məğlubiyyət +{l} Qut": "Победа +{w} Qut, поражение +{l} Qut",
-    "Aşağı sürüşdür": "Прокрутите вниз"
+    "Aşağı sürüşdür": "Прокрутите вниз",
+    "Təsdiq üçün SIFIRLA yaz": "Для подтверждения напишите SIFIRLA"
   },
   "data": {
     "civs": {

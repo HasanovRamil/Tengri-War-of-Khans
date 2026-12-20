@@ -1535,6 +1535,11 @@
     "Zəncir bərpa olunsun? {n} Qut xərclənəcək.": "Restore the streak? It costs {n} Qut.",
     "Zəncir bərpa olundu: {n} gün": "Streak restored: {n} days",
     "Video reklamlar bu versiyada hələ yoxdur": "Rewarded videos are not in this version yet",
+    "Serverə qoşulmaq olmadı": "Could not reach the server",
+    "Video yüklənir…": "Loading the video…",
+    "Video göstərilmədi, sonra yenə yoxla": "The video could not be shown, try again later",
+    "Hazırda video yoxdur, bir az sonra yoxla": "No video right now, try again in a bit",
+    "Sağ ol! Qut bir neçə saniyəyə hesabına yazılır": "Thanks! The Qut reaches your account in a few seconds",
     "Həftənin liderləri": "This week's leaders",
     "Sənin yerin: {n}": "Your place: {n}",
     "{p} xal · {w}/{g} qələbə": "{p} points · {w}/{g} wins",
@@ -1671,7 +1676,8 @@
     "İndi çıxsanız Qut qazanmayacaqsınız. Təslim olmaq {m} dəqiqədən sonra məğlubiyyət kimi sayılır (daha {n} dəqiqə).": "If you leave now you will earn no Qut. A surrender counts as a loss after {m} minutes ({n} more minutes).",
     "Bu gün: {n} oyun": "Today: {n} games",
     "Qələbə +{w} Qut, məğlubiyyət +{l} Qut": "Win +{w} Qut, loss +{l} Qut",
-    "Aşağı sürüşdür": "Scroll down"
+    "Aşağı sürüşdür": "Scroll down",
+    "Təsdiq üçün SIFIRLA yaz": "Type SIFIRLA to confirm"
   },
   "data": {
     "civs": {
