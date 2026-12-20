@@ -2440,5 +2440,16 @@ for (const kingMoves of [false, true]) {
   check(U.baseOf[RULER_BY_ID.get('ottoman.fatih-sultan-mehmed')!.unitType!] === 'deli', 'Fatih leads with Dəli, not a cannon');
 }
 
+// Base Piyada stays at 2 food for every faction; Great Hun surcharge applies only to other foot units.
+{
+  const s = fresh();
+  const p = s.players[0];
+  p.civId = 'europeanHuns';
+  check(unitCost(p, 'warrior').food === 2, 'European Huns Piyada costs the base 2 food');
+  p.civId = 'greatHuns';
+  check(unitCost(p, 'warrior').food === 2, 'Great Huns Piyada is exempt from the foot-unit surcharge');
+  check(unitCost(p, 'spearman').food === 3, 'Great Huns surcharge remains on other foot units');
+}
+
 console.log(failed ? `${failed} FAILED` : 'all rules ok');
 process.exit(failed ? 1 : 0);
