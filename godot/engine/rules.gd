@@ -139,10 +139,6 @@ static func building_cost(p: Dictionary, type: String) -> Dictionary:
 	var c: Dictionary = Data.buildings.cost[type]
 	if type == "road" and p.civId == "rome":
 		return {}
-	if type == "road" and p.civId == "spain":
-		c = _add(c, "wood", 1)
-	if type == "walls" and p.civId == "europeanHuns":
-		c = _add(c, "stone", 1)
 	if type == "walls" and p.civId == "china":
 		c = c.duplicate()
 		c.stone = maxi(0, c.get("stone", 0) - 1)
@@ -190,10 +186,6 @@ static func upgrade_cost(p: Dictionary, t: Dictionary):
 	if lvl2 >= max_level():
 		return null
 	var c2: Dictionary = Data.buildings.upgradeCost[b.type][lvl2 - 1]
-	if p.civId == "goldenHorde":
-		c2 = _add(c2, "wood", 1)
-	if p.civId == "mongols":
-		c2 = _add(c2, "stone", 1)
 	if b.type == "farm" and p.techs.has("granary"):
 		return cheaper(p, _add(c2, "wood", 1))
 	return cheaper(p, c2)
