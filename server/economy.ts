@@ -120,6 +120,11 @@ export class Economy {
     return (this.db.prepare('SELECT COUNT(*) AS n FROM once_keys WHERE scope = ?').get(`promo:${code}`) as { n: number }).n;
   }
 
+  /** Who used a code and when, newest first (each account once: the once-only key) */
+  promoRedeemers(code: string): { userId: string; at: number }[] {
+    return this.db.prepare('SELECT user_id AS userId, at FROM once_keys WHERE scope = ? ORDER BY at DESC').all(`promo:${code}`) as { userId: string; at: number }[];
+  }
+
   private promoOf(r: PromoRow): PromoCode {
     return { code: r.code, qut: r.qut, maxUses: r.max_uses ?? undefined, starts: r.starts ?? undefined, ends: r.ends ?? undefined, disabled: !!r.disabled, note: r.note ?? undefined, createdAt: r.created_at, uses: this.promoUses(r.code) };
   }

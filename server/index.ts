@@ -3383,6 +3383,12 @@ app.post('/api/admin/users/:id/qut', adminAuth, (req, res) => {
 
 // ---------- promo codes in the admin panel ----------
 app.get('/api/admin/promos', adminAuth, (_req, res) => void res.json(ECONOMY.promoList()));
+// who used a code: each account once, with when (a deleted account keeps its row, without a name)
+app.get('/api/admin/promos/:code/uses', adminAuth, (req, res) => {
+  const code = String(req.params.code).toUpperCase();
+  if (!ECONOMY.promoGet(code)) return bad(res, 'Tapılmadı', 404);
+  res.json(ECONOMY.promoRedeemers(code).map((r) => { const x = users.get(r.userId); return { userId: r.userId, at: r.at, name: x?.name ?? null, username: x?.username ?? null }; }));
+});
 // make or change a code: { code, qut, maxUses?, starts?, ends? (ms), disabled?, note? }
 app.post('/api/admin/promos', adminAuth, (req, res) => {
   const b = req.body ?? {};

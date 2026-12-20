@@ -151,6 +151,9 @@ try {
   await call('POST', '/api/admin/promos', A, { code: 'LATER', qut: 50, disabled: true });
   const list = await call('GET', '/api/admin/promos', A);
   check(list.find((p: any) => p.code === 'INSTA100').uses === 1 && list.find((p: any) => p.code === 'LATER').disabled, 'the admin sees uses and can turn a code off');
+  const who = await call('GET', '/api/admin/promos/insta100/uses', A);
+  check(who.length === 1 && who[0].userId === meId && who[0].username && who[0].at > 0, 'the admin sees who used a code and when');
+  check((await raw('GET', '/api/admin/promos/INSTA100/uses', T)).status === 403 && (await raw('GET', '/api/admin/promos/NOPE/uses', A)).status === 404, 'only an admin, only a code that exists');
   const led2 = await call('GET', '/api/wallet/ledger', T);
   check(led2.rows.some((r: any) => r.kind === 'promo' && r.delta === 100 && r.note === 'INSTA100'), 'the promo is on the Qut history');
   for (let i = 0; i < 9; i++) await raw('POST', '/api/wallet/promo', U2, { code: `GUESS${i}` }, AZ);

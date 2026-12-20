@@ -352,7 +352,7 @@ function renderPromos() {
       <td class="dim">${p.starts ? date(p.starts) : '—'} → ${p.ends ? date(p.ends) : '—'}</td>
       <td class="hide-sm dim">${esc(p.note || '')}</td>
       <td>${promoStatus(p)}</td>
-      <td><button class="act" onclick="editPromo(${i})">Dəyiş</button> <button class="act" onclick="togglePromo(${i})">${p.disabled ? 'Aç' : 'Söndür'}</button></td>
+      <td><button class="act" onclick="editPromo(${i})">Dəyiş</button> <button class="act" onclick="togglePromo(${i})">${p.disabled ? 'Aç' : 'Söndür'}</button> <button class="act" onclick="promoUsers(${i})">Kimlər işlədib</button></td>
     </tr>`).join('') : '<tr><td colspan="7" class="dim">Hələ kupon yoxdur</td></tr>';
 }
 function editPromo(i) {
@@ -363,6 +363,15 @@ function editPromo(i) {
 }
 async function savePromo(body) {
   try { await api('/api/admin/promos', { method: 'POST', body }); $('promoErr').textContent = ''; refresh(); return true; } catch (e) { $('promoErr').textContent = e.message; return false; }
+}
+// who used a code: name (opens the player), username and when
+async function promoUsers(i) {
+  const p = promos[i];
+  const list = await api('/api/admin/promos/' + encodeURIComponent(p.code) + '/uses');
+  modal(`<h2 style="margin-top:0">${esc(p.code)}: işlədənlər (${list.length})</h2>
+    <div class="card scroll"><table><thead><tr><th>Oyunçu</th><th>İstifadəçi adı</th><th>Nə vaxt</th></tr></thead><tbody>
+      ${list.map((x) => `<tr ${x.name ? `class="click" data-user="${esc(x.userId)}"` : ''}><td>${x.name ? esc(x.name) : '<span class="dim">silinmiş hesab</span>'}</td><td class="dim">${esc(x.username || '')}</td><td>${date(x.at)}</td></tr>`).join('') || '<tr><td colspan="3" class="dim">Hələ heç kim işlətməyib</td></tr>'}
+    </tbody></table></div>`);
 }
 async function togglePromo(i) {
   const p = promos[i];
