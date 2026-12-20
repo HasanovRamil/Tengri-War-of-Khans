@@ -66,11 +66,51 @@ func _ready() -> void:
 	acc._submit()
 	await _frames(3)
 	_check(acc.error == I18n.t(Age.NEEDS_BIRTH) and not acc.busy, "without the birth year and month nothing is sent")
-	(_find_meta(acc, "age_year") as OptionButton).select(15)
-	(_find_meta(acc, "age_year") as OptionButton).item_selected.emit(15)
-	(_find_meta(acc, "age_month") as OptionButton).select(1)
-	(_find_meta(acc, "age_month") as OptionButton).item_selected.emit(1)
+	# the year: the plank opens a window of big buttons that scrolls with the finger (not Godot's drop-down)
+	(_find_meta(acc, "age_year") as Button).pressed.emit()
 	await _frames(4)
+	var ys := _find_meta(get_tree().root, "age_sheet")
+	_check(ys != null, "«İl» opens the window of years")
+	var ysc: ScrollContainer = _find_meta(ys, "age_scroll") if ys != null else null
+	_check(ysc != null and ysc.get_v_scroll_bar().max_value > ysc.size.y + 200, "the 100 years scroll inside the window")
+	_check(ys != null and _choice(ys, Y - 14) != null and _choice(ys, Y - 99) != null, "every year from this one back 99 years is a button")
+	await _shot("1a_age_years")
+	# a press that ends after the list moved is a drag, not a pick
+	var drag_b := _choice(ys, Y - 3)
+	drag_b.button_down.emit()
+	ysc.scroll_vertical += 120
+	drag_b.pressed.emit()
+	await _frames(3)
+	_check(_find_meta(get_tree().root, "age_sheet") != null and int(acc.age.get("year", 0)) == 0, "a drag over the years picks nothing and keeps the window open")
+	ysc.scroll_vertical = int(ysc.get_v_scroll_bar().max_value)
+	await _frames(3)
+	await _shot("1a2_age_years_bottom")
+	_choice(ys, Y - 14).pressed.emit()
+	await _frames(4)
+	_check(_find_meta(get_tree().root, "age_sheet") == null and acc.age.year == Y - 14, "a tap on a year picks it and closes the window")
+	_check((_find_meta(acc, "age_year") as Button).text == str(Y - 14), "the plank shows the year")
+	# the month: 12 buttons, no scroll
+	(_find_meta(acc, "age_month") as Button).pressed.emit()
+	await _frames(4)
+	var ms := _find_meta(get_tree().root, "age_sheet")
+	_check(ms != null and _find_meta(ms, "age_scroll") == null and _choice(ms, 12) != null, "«Ay» opens the 12 months, all in sight")
+	await _shot("1a3_age_months")
+	_choice(ms, 1).pressed.emit()
+	await _frames(4)
+	# opened again, the years window starts at the chosen year
+	(_find_meta(acc, "age_year") as Button).pressed.emit()
+	await _frames(6)
+	ys = _find_meta(get_tree().root, "age_sheet")
+	ysc = _find_meta(ys, "age_scroll")
+	var picked := _choice(ys, Y - 14)
+	_check(picked != null and ysc.scroll_vertical <= picked.position.y and picked.position.y < ysc.scroll_vertical + ysc.size.y, "opened again, the years start at the chosen one")
+	# a tap outside closes it and changes nothing
+	var away := InputEventMouseButton.new()
+	away.button_index = MOUSE_BUTTON_LEFT
+	away.pressed = true
+	(ys as Control).gui_input.emit(away)
+	await _frames(3)
+	_check(_find_meta(get_tree().root, "age_sheet") == null and acc.age.year == Y - 14, "a tap outside closes the years and keeps the answer")
 	_check(acc.age.year == Y - 14 and acc.age.month == 1 and _find_meta(acc, "age_parent") != null, "a player under 18 sees the parent's box")
 	await _shot("1b_signup_minor")
 	acc._submit()
@@ -241,6 +281,13 @@ func _cover(host: Node) -> Control:
 func _find_meta(root: Node, key: String) -> Node:
 	for n in root.find_children("*", "", true, false):
 		if n.has_meta(key) and not n.is_queued_for_deletion():
+			return n
+	return null
+
+
+func _choice(sheet: Node, value: int) -> Button:
+	for n in sheet.find_children("*", "Button", true, false):
+		if int(n.get_meta("age_choice", -1)) == value:
 			return n
 	return null
 

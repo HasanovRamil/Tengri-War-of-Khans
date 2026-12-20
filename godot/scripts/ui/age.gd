@@ -159,6 +159,8 @@ static func _fill(box: VBoxContainer, st: Dictionary, on_change: Callable) -> vo
 
 
 ## «Doğum ilin və ayın: [İl ▾] [Ay ▾]». on_change(year, month) after each pick.
+## A plank opens its own list in a window (sheet()), not Godot's drop-down: on a phone that drop-down did not
+## follow the finger (a drag picked a row or did nothing), and the 100 years were 9 thin rows at a time.
 static func picker(year: int, month: int, on_change: Callable) -> Control:
 	var box := VBoxContainer.new()
 	box.add_theme_constant_override("separation", 6)
@@ -168,37 +170,172 @@ static func picker(year: int, month: int, on_change: Callable) -> Control:
 	row.add_theme_constant_override("separation", 10)
 	box.add_child(row)
 	var now_year := int(Time.get_date_dict_from_system(true).year)
-	var y := _option(I18n.t("İl"))
+	var years: Array = []
 	for i in 100:
-		y.add_item(str(now_year - i), now_year - i)
-		if now_year - i == year:
-			y.select(i + 1)
-	var m := _option(I18n.t("Ay"))
+		years.append([str(now_year - i), now_year - i])
+	var months: Array = []
 	for i in 12:
-		m.add_item(I18n.t(["Yanvar", "Fevral", "Mart", "Aprel", "May", "İyun", "İyul", "Avqust", "Sentyabr", "Oktyabr", "Noyabr", "Dekabr"][i]), i + 1)
-		if i + 1 == month:
-			m.select(i + 1)
+		months.append([I18n.t(MONTHS[i]), i + 1])
+	var st := {"year": year, "month": month}
+	var y := _plank(I18n.t("İl"), years, year, 4, I18n.t("Doğum ilin"), func(v: int):
+		st.year = v
+		on_change.call(st.year, st.month))
+	var m := _plank(I18n.t("Ay"), months, month, 3, I18n.t("Doğum ayın"), func(v: int):
+		st.month = v
+		on_change.call(st.year, st.month))
 	y.set_meta("age_year", true)
 	m.set_meta("age_month", true)
-	var changed := func(_i: int): on_change.call(y.get_selected_id(), m.get_selected_id())
-	y.item_selected.connect(changed)
-	m.item_selected.connect(changed)
 	row.add_child(y)
 	row.add_child(m)
 	box.add_child(UiKit.label(I18n.t("Doğum tarixini saxlamırıq: yalnız 18 yaşdan kiçik olub-olmadığını qeyd edirik."), 15, UiKit.DIM))
 	return box
 
 
-static func _option(placeholder: String) -> OptionButton:
-	var ob := OptionButton.new()
-	ob.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	ob.custom_minimum_size.y = 52
-	ob.add_theme_font_size_override("font_size", 19)
-	ob.fit_to_longest_item = false
-	Yurt.style_option(ob)
-	ob.add_item(placeholder, 0)
-	ob.select(0)
-	return ob
+const MONTHS := ["Yanvar", "Fevral", "Mart", "Aprel", "May", "İyun", "İyul", "Avqust", "Sentyabr", "Oktyabr", "Noyabr", "Dekabr"]
+
+
+## The wood plank that shows the choice (or «İl» / «Ay» before one) and opens the list. items: [[text, value]]
+static func _plank(placeholder: String, items: Array, value: int, cols: int, title: String, on_pick: Callable) -> Button:
+	var b := Button.new()
+	b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	b.custom_minimum_size.y = 52
+	b.focus_mode = Control.FOCUS_NONE
+	b.alignment = HORIZONTAL_ALIGNMENT_LEFT
+	b.icon_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	b.clip_text = true
+	b.add_theme_font_size_override("font_size", 19)
+	for k in ["normal", "hover", "pressed", "focus", "disabled", "hover_pressed"]:
+		b.add_theme_stylebox_override(k, Yurt.wood_box(16.0))
+	for c in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color", "font_hover_pressed_color"]:
+		b.add_theme_color_override(c, Yurt.CREAM)
+	b.add_theme_color_override("font_outline_color", Yurt.OUTLINE)
+	b.add_theme_constant_override("outline_size", 3)
+	b.text = placeholder
+	for it in items:
+		if int(it[1]) == value:
+			b.text = String(it[0])
+	b.set_meta("age_value", value if b.text != placeholder else 0)
+	# the drop-down's own arrow, so the plank looks as it did
+	b.ready.connect(func(): b.icon = b.get_theme_icon("arrow", "OptionButton"))
+	b.pressed.connect(func():
+		sheet(b, title, items, int(b.get_meta("age_value", 0)), cols, func(v: int):
+			b.set_meta("age_value", v)
+			for it in items:
+				if int(it[1]) == v:
+					b.text = String(it[0])
+			on_pick.call(v)))
+	return b
+
+
+## A window over everything with the choices as big buttons in a grid; a long list (the years) scrolls with the
+## finger, and a drag is never taken as a pick. on_pick(value), then the window closes; a tap outside closes it.
+## Returns the window's cover (tests press its buttons: meta "age_choice" = the value).
+static func sheet(from: Control, title: String, items: Array, value: int, cols: int, on_pick: Callable) -> Control:
+	var tree := from.get_tree()
+	var layer := CanvasLayer.new()
+	layer.layer = 95
+	layer.name = "AgeSheet"
+	tree.root.add_child(layer)
+	var cover := ColorRect.new()
+	cover.color = Color(0.01, 0.03, 0.07, 0.72)
+	cover.set_anchors_preset(Control.PRESET_FULL_RECT)
+	cover.mouse_filter = Control.MOUSE_FILTER_STOP
+	cover.theme = UiKit.theme()
+	cover.set_meta("age_sheet", true)
+	layer.add_child(cover)
+	var close := func():
+		if is_instance_valid(layer):
+			layer.queue_free()
+	cover.gui_input.connect(func(e: InputEvent):
+		if (e is InputEventMouseButton or e is InputEventScreenTouch) and e.pressed:
+			close.call())
+	var view := cover.get_viewport_rect().size
+	var center := CenterContainer.new()
+	center.set_anchors_preset(Control.PRESET_FULL_RECT)
+	center.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	cover.add_child(center)
+	var panel := PanelContainer.new()
+	var ps := UiKit.box(UiKit.PANEL, 22, UiKit.GOLD)
+	ps.set_border_width_all(2)
+	ps.set_content_margin_all(16)
+	ps.shadow_color = Color(0, 0, 0, 0.55)
+	ps.shadow_size = 18
+	panel.add_theme_stylebox_override("panel", ps)
+	var w := minf(560.0, view.x - 28.0)
+	panel.custom_minimum_size.x = w
+	panel.gui_input.connect(func(_e: InputEvent): panel.accept_event())
+	center.add_child(panel)
+	var v := VBoxContainer.new()
+	v.add_theme_constant_override("separation", 12)
+	panel.add_child(v)
+	var hr := HBoxContainer.new()
+	hr.add_theme_constant_override("separation", 10)
+	v.add_child(hr)
+	var t := UiKit.title(title, 26)
+	t.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	t.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	hr.add_child(t)
+	hr.add_child(UiKit._close_button(close))
+	var grid := GridContainer.new()
+	grid.columns = cols
+	grid.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	grid.add_theme_constant_override("h_separation", 10)
+	grid.add_theme_constant_override("v_separation", 10)
+	var row_h := 62.0
+	var rows := ceili(items.size() / float(cols))
+	var full := rows * row_h + (rows - 1) * 10.0
+	var room := maxf(240.0, view.y * 0.62)
+	var sc: ScrollContainer = null
+	if full > room:
+		sc = ScrollContainer.new()
+		sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+		sc.scroll_deadzone = 12
+		sc.custom_minimum_size.y = room
+		sc.set_meta("age_scroll", true)
+		v.add_child(sc)
+		sc.add_child(grid)
+	else:
+		v.add_child(grid)
+	# where the list stood when the finger went down: a press that ends after the list moved was a drag
+	var down := {"at": -1}
+	var chosen: Button = null
+	for it in items:
+		var val := int(it[1])
+		var on := val == value
+		var b := Button.new()
+		b.text = String(it[0])
+		b.custom_minimum_size = Vector2(0, row_h)
+		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		b.focus_mode = Control.FOCUS_NONE
+		b.clip_text = true
+		b.add_theme_font_size_override("font_size", 21)
+		for k in ["normal", "hover", "pressed", "hover_pressed", "focus"]:
+			var sb := UiKit.box(UiKit.GOLD if on else UiKit.PANEL2, 12, UiKit.GOLD if on else Color(UiKit.GOLD, 0.45))
+			sb.set_border_width_all(2)
+			if k in ["pressed", "hover_pressed"] and not on:
+				sb.bg_color = Color(UiKit.GOLD, 0.35)
+			b.add_theme_stylebox_override(k, sb)
+		for c in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color", "font_hover_pressed_color"]:
+			b.add_theme_color_override(c, UiKit.ON_GOLD if on else UiKit.TEXT)
+		b.set_meta("age_choice", val)
+		b.button_down.connect(func(): down.at = sc.scroll_vertical if sc != null else 0)
+		b.pressed.connect(func():
+			var at := int(down.at)
+			down.at = -1
+			if sc != null and at >= 0 and absi(sc.scroll_vertical - at) > 6:
+				return
+			UiKit._click()
+			on_pick.call(val)
+			close.call())
+		grid.add_child(b)
+		if on:
+			chosen = b
+	# the list opens at the chosen year, not at the top
+	if sc != null and chosen != null:
+		grid.sort_children.connect(func():
+			if is_instance_valid(sc) and is_instance_valid(chosen):
+				sc.scroll_vertical = int(maxf(0.0, chosen.position.y - room * 0.4)), CONNECT_ONE_SHOT | CONNECT_DEFERRED)
+	return cover
 
 
 ## A tick box with words; a tap anywhere on the row ticks or unticks it. cb(on)
