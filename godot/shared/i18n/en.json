@@ -1718,7 +1718,14 @@
     "Otaq şifrəsi səhvdir": "Wrong room password",
     "Çox səhv şifrə: {m} dəqiqə sonra yenə yoxla": "Too many wrong passwords: try again in {m} min",
     "Bu otaq artıq gözləmir": "This room is no longer waiting",
-    "Otaq adı 3–24 simvol olmalıdır: hərf, rəqəm, boşluq və - _ . ' ! ? #": "The room name must be 3–24 characters: letters, digits, spaces and - _ . ' ! ? #"
+    "Otaq adı 3–24 simvol olmalıdır: hərf, rəqəm, boşluq və - _ . ' ! ? #": "The room name must be 3–24 characters: letters, digits, spaces and - _ . ' ! ? #",
+    "Eyni hökmdarlarla oynamaq": "Same rulers",
+    "Olmaz": "Not allowed",
+    "Olar": "Allowed",
+    "Bir neçə oyunçu eyni dövləti və eyni hökmdarı seçə bilər. Ordularının rəngi fərqli olur.": "Several players may pick the same state and the same ruler. Their armies get different colours.",
+    "Hər dövləti otaqda yalnız bir oyunçu seçə bilər.": "Each state can be picked by only one player in the room.",
+    "Eyni hökmdarlar olar": "Same rulers allowed",
+    "Otaqda iki oyunçu eyni dövlətlə oturub: əvvəl biri dövlətini dəyişsin": "Two players in the room have the same state: one of them must change it first"
   },
   "data": {
     "civs": {

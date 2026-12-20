@@ -199,6 +199,8 @@ func _code_row() -> Control:
 	var vis_text := "🌍 " + I18n.t("Açıq oyun — siyahıda görünür, hər kəs qoşula bilər")
 	if g.settings.get("visibility") != "public":
 		vis_text = "🔒 " + (I18n.t("Gizli otaq — siyahıda kilidlə görünür, şifrə və ya otaq kodu ilə") if bool(g.get("locked", false)) else I18n.t("Gizli oyun — yalnız otaq kodu ilə"))
+	if g.settings.get("sameCivs", false) == true:
+		vis_text += "  ·  " + I18n.t("Eyni hökmdarlar olar")
 	var room_name := str(g.settings.get("name", ""))
 	if room_name != "":
 		vis_text = "«%s»  ·  %s" % [room_name, vis_text]

@@ -1718,7 +1718,14 @@
     "Otaq şifrəsi səhvdir": "Oda şifresi yanlış",
     "Çox səhv şifrə: {m} dəqiqə sonra yenə yoxla": "Çok fazla yanlış şifre: {m} dakika sonra tekrar dene",
     "Bu otaq artıq gözləmir": "Bu oda artık beklemiyor",
-    "Otaq adı 3–24 simvol olmalıdır: hərf, rəqəm, boşluq və - _ . ' ! ? #": "Oda adı 3–24 karakter olmalıdır: harf, rakam, boşluk ve - _ . ' ! ? #"
+    "Otaq adı 3–24 simvol olmalıdır: hərf, rəqəm, boşluq və - _ . ' ! ? #": "Oda adı 3–24 karakter olmalıdır: harf, rakam, boşluk ve - _ . ' ! ? #",
+    "Eyni hökmdarlarla oynamaq": "Aynı hükümdarlarla oynamak",
+    "Olmaz": "Olmaz",
+    "Olar": "Olur",
+    "Bir neçə oyunçu eyni dövləti və eyni hökmdarı seçə bilər. Ordularının rəngi fərqli olur.": "Birkaç oyuncu aynı devleti ve aynı hükümdarı seçebilir. Ordularının rengi farklı olur.",
+    "Hər dövləti otaqda yalnız bir oyunçu seçə bilər.": "Her devleti odada yalnızca bir oyuncu seçebilir.",
+    "Eyni hökmdarlar olar": "Aynı hükümdarlar olur",
+    "Otaqda iki oyunçu eyni dövlətlə oturub: əvvəl biri dövlətini dəyişsin": "Odada iki oyuncu aynı devletle oturuyor: önce biri devletini değiştirsin"
   },
   "data": {
     "civs": {

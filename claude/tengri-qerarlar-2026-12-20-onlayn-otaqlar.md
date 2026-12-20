@@ -10,6 +10,8 @@
 - Gizli otaq siyahıda kilidlə görünür, kodu göstərilmir. Doğru şifrə serverdən otaq kodunu alır, sonra adi qoşulma gedir. Otaq kodu ilə qoşulma və dəvətlər əvvəlki kimi işləyir.
 - Şifrəsiz gizli otaqlar (köhnə tətbiqlər) siyahıya düşmür: yalnız kodla.
 
+- Otaq ayarı **Eyni hökmdarlarla oynamaq: Olmaz / Olar** (`settings.sameCivs`). Olar olanda bir neçə oyunçu eyni dövləti və hökmdarı seçə bilər; ordu rəngləri `distinctColors` ilə ayrılır, kompüter yenə tutulmamış dövlət götürür. İki nəfər eyni dövlətlə oturubsa "Olmaz"a qaytarmaq olmur.
+
 ## Server
 - `settings.name`, `Game.passHash` (scrypt, heç kimə göndərilmir), `summary.locked`, `summary.host`.
 - `GET /api/rooms`: başqalarının görə bildiyi otaqlar (açıq, şifrəli, dolu, davam edən), ən çox 60.

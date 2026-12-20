@@ -1718,7 +1718,14 @@
     "Otaq şifrəsi səhvdir": "Неверный пароль комнаты",
     "Çox səhv şifrə: {m} dəqiqə sonra yenə yoxla": "Слишком много неверных паролей: попробуйте через {m} мин",
     "Bu otaq artıq gözləmir": "Эта комната больше не ждёт игроков",
-    "Otaq adı 3–24 simvol olmalıdır: hərf, rəqəm, boşluq və - _ . ' ! ? #": "Название комнаты: 3–24 символа, буквы, цифры, пробелы и - _ . ' ! ? #"
+    "Otaq adı 3–24 simvol olmalıdır: hərf, rəqəm, boşluq və - _ . ' ! ? #": "Название комнаты: 3–24 символа, буквы, цифры, пробелы и - _ . ' ! ? #",
+    "Eyni hökmdarlarla oynamaq": "Одинаковые правители",
+    "Olmaz": "Нельзя",
+    "Olar": "Можно",
+    "Bir neçə oyunçu eyni dövləti və eyni hökmdarı seçə bilər. Ordularının rəngi fərqli olur.": "Несколько игроков могут выбрать одно государство и одного правителя. Их армии будут разного цвета.",
+    "Hər dövləti otaqda yalnız bir oyunçu seçə bilər.": "Каждое государство в комнате может выбрать только один игрок.",
+    "Eyni hökmdarlar olar": "Одинаковые правители разрешены",
+    "Otaqda iki oyunçu eyni dövlətlə oturub: əvvəl biri dövlətini dəyişsin": "В комнате два игрока с одним государством: сначала одному нужно сменить его"
   },
   "data": {
     "civs": {

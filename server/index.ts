@@ -213,6 +213,8 @@ interface Game {
     /** public = listed in the open lobby for anyone to join; private (or missing, older games) = join by code only,
      *  or, with a room password (Game.passHash), listed with a lock: the password or the code lets a player in */
     visibility?: 'public' | 'private';
+    /** true = several players may sit with the same state (and the same ruler); missing = each state once */
+    sameCivs?: boolean;
     /** the room's name in the games list (3-24 letters, digits, spaces and - _ . ' ! ? #); missing = the host's name */
     name?: string;
   };
@@ -2349,7 +2351,7 @@ function pickSeat(u: User, civId: string, body: any): { ruler?: number; rulerId?
 
 /** Game settings from a request body (create, or the host changing them in the lobby); a string = what is wrong */
 function settingsFrom(body: any, minHumans = 2): Game['settings'] | string {
-  const { sizeId, aiCount, maxHumans, turnSeconds, mapType, winMode, scoreLimit, difficulty, teamSize, visibility, diplomacyMode, name } = body ?? {};
+  const { sizeId, aiCount, maxHumans, turnSeconds, mapType, winMode, scoreLimit, difficulty, teamSize, visibility, diplomacyMode, name, sameCivs } = body ?? {};
   const roomName = cleanRoomName(name);
   if (roomName === false) return ROOM_NAME_BAD;
   const mode: DiplomacyMode | undefined = diplomacyMode === 'alliance' || diplomacyMode === 'noAlliance' ? diplomacyMode : undefined;
@@ -2374,8 +2376,12 @@ function settingsFrom(body: any, minHumans = 2): Game['settings'] | string {
     visibility: visibility === 'public' ? 'public' : 'private',
     ...(mode ? { diplomacyMode: mode } : {}),
     ...(roomName ? { name: roomName } : {}),
+    ...(sameCivs === true ? { sameCivs: true } : {}),
   };
 }
+
+/** Two seats on one state: only in a room that allows it */
+const civTaken = (g: Game, civId: string, except?: Seat) => !g.settings.sameCivs && g.seats.some((s) => s !== except && s.civId === civId);
 
 const ROOM_NAME_BAD = "Otaq adı 3–24 simvol olmalıdır: hərf, rəqəm, boşluq və - _ . ' ! ? #";
 const ROOM_PASS_BAD = 'Otaq şifrəsi 4–32 simvol olmalıdır';
@@ -2442,7 +2448,7 @@ app.post('/api/games/join', auth, (req, res) => {
   if (!canPlayOnline(u)) return bad(res, ONLINE_LOCKED, 402);
   if (g.seats.length >= g.settings.maxHumans) return bad(res, 'Oyun doludur');
   if (!(civId in CIVS)) return bad(res, 'Dövlət tapılmadı');
-  if (g.seats.some((s) => s.civId === civId)) return bad(res, `${CIVS[civId].short} artıq seçilib, başqa dövlət seç`);
+  if (civTaken(g, civId)) return bad(res, `${CIVS[civId].short} artıq seçilib, başqa dövlət seç`);
   const pick = pickSeat(u, civId, req.body);
   if (pick === undefined) return bad(res, 'Bu hökmdar səndə yoxdur — mağazadan al');
   g.seats.push({ userId: u.id, name: u.name, civId, ...pick });
@@ -2462,7 +2468,7 @@ app.post('/api/games/:id/seat', auth, (req, res) => {
   if (!seat) return bad(res, 'Bu otaqda deyilsən');
   const civId = req.body?.civId as CivId;
   if (!(civId in CIVS)) return bad(res, 'Dövlət tapılmadı');
-  if (g.seats.some((x) => x !== seat && x.civId === civId)) return bad(res, `${CIVS[civId].short} artıq seçilib, başqa dövlət seç`);
+  if (civTaken(g, civId, seat)) return bad(res, `${CIVS[civId].short} artıq seçilib, başqa dövlət seç`);
   const pick = pickSeat(u, civId, req.body);
   if (pick === undefined) return bad(res, 'Bu hökmdar səndə yoxdur — mağazadan al');
   seat.civId = civId;
@@ -2483,6 +2489,8 @@ app.post('/api/games/:id/settings', auth, (req, res) => {
   const settings = settingsFrom({ ...g.settings, ...(req.body ?? {}) }, g.seats.length);
   if (typeof settings === 'string') return bad(res, settings);
   if (roomPassword(req.body?.password) === false) return bad(res, ROOM_PASS_BAD);
+  // each state once again: not while two players already sit with one
+  if (!settings.sameCivs && new Set(g.seats.map((x) => x.civId)).size < g.seats.length) return bad(res, 'Otaqda iki oyunçu eyni dövlətlə oturub: əvvəl biri dövlətini dəyişsin');
   // a new alliance size deals everyone in again
   if (settings.teamSize !== g.settings.teamSize) for (const x of g.seats) delete x.team;
   g.settings = settings;
