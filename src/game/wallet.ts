@@ -16,11 +16,11 @@ import type { Entitlements } from './store';
 import { COLLECTIONS, RARITIES, ROSTER, RULER_BY_ID, SHOP_CONFIG, collectionOf, directSale, giveRuler, onSale, ownsRuler, priceOf, type Rarity, type RosterRuler } from './roster';
 
 export interface QutPack { id: string; qut: number; bonus: number; usd: number; best?: boolean; popular?: boolean }
-export interface Chest { id: string; cost: number; rulers: number; odds: number[]; popular?: boolean; epicAtLeast?: number }
+export interface Chest { id: string; cost: number; rulers: number; odds: number[]; popular?: boolean; epicAtLeast?: number; fresh?: boolean }
 export interface Mission { id: string; stat: string; target: number; qut: number; text: string }
 
 const Q = (store as unknown as { qut: {
-  packs: QutPack[]; chests: Chest[]; chestBanCountries: string[]; chestMinAge: number; starterChest: string; starterOdds?: number[];
+  packs: QutPack[]; chests: Chest[]; chestBanCountries: string[]; chestMinAge: number; starterChest: string; starterOdds?: number[]; starterRulers?: number;
   rotation: { count: number; rarity: Rarity; discount: number };
   weeklyChest: { cost: number; size: Record<Rarity, number>; weights?: Partial<Record<Rarity, number>> };
   streak: {
@@ -186,7 +186,9 @@ export function rollChest(e: Entitlements, chest: Chest, rand: (n: number) => nu
     for (const alt of [k, k - 1, k + 1, k - 2, k + 2, k - 3, k + 3]) if (alt >= 0 && alt <= last && pool(RARITIES[alt]).length) { rar = RARITIES[alt]; break; }
     if (!rar) continue;
     const list = pool(rar);
-    const r = list[rand(list.length)];
+    let r = list[rand(list.length)];
+    // a fresh chest (the starter): a few more tries for a ruler the account does not have yet
+    for (let t = 0; chest.fresh && t < 20 && ownsRuler(held, r); t++) r = list[rand(list.length)];
     const level = r.legacy ? Number(r.legacy.split(':')[1]) : undefined;
     if (ownsRuler(held, r)) {
       const q = SHOP_CONFIG.duplicateQut[rar];
@@ -232,11 +234,13 @@ export function openChest(w: Wallet, e: Entitlements, chestId: string, gate: Che
 }
 
 /** A free chest (login streak, starter): where chests are closed, its price in Qut instead */
-function freeChest(w: Wallet, e: Entitlements, chestId: string, gate: ChestGate, rand: (n: number) => number, now: number, why: string, odds?: number[]): { drops: Drop[]; qut: number } {
+function freeChest(w: Wallet, e: Entitlements, chestId: string, gate: ChestGate, rand: (n: number) => number, now: number, why: string, own?: { odds?: number[]; rulers?: number; fresh?: boolean }): { drops: Drop[]; qut: number } {
   const base = chestOf(chestId);
   if (!base) return { drops: [], qut: 0 };
-  // a free chest may have odds of its own (the starter chest: Standard only)
-  const chest = odds ? { ...base, odds } : base;
+  // a free chest may have odds and a ruler count of its own (the starter chest: 3 Standard rulers);
+  // where chests are closed, the chest's Qut value for each ruler
+  const rulers = own?.rulers ?? base.rulers;
+  const chest: Chest = own ? { ...base, odds: own.odds ?? base.odds, rulers, cost: Math.round(base.cost * rulers / base.rulers), fresh: own.fresh } : base;
   if (chestBlocker(gate)) {
     w.qut += chest.cost;
     log(w, now, `${why}:chest-qut`, chest.cost, chest.id);
@@ -249,12 +253,12 @@ function freeChest(w: Wallet, e: Entitlements, chestId: string, gate: ChestGate,
   return { drops: r.drops, qut: r.dupQut };
 }
 
-/** The starter chest: once per account, the first ruler of a new player. Its own odds (store.json starterOdds:
- *  Standard only), not those of the chest it looks like. */
+/** The starter chest: once per account, a new player's first rulers. Its own odds and count (store.json
+ *  starterOdds, starterRulers: 3 different Standard rulers), not those of the chest it looks like. */
 export function claimStarter(w: Wallet, e: Entitlements, gate: ChestGate, rand: (n: number) => number, now: number): Result<{ drops: Drop[]; qut: number }> {
   if (w.starter) return { error: 'Başlanğıc sandığı artıq açılıb' };
   w.starter = now;
-  return freeChest(w, e, Q.starterChest, gate, rand, now, 'starter', Q.starterOdds);
+  return freeChest(w, e, Q.starterChest, gate, rand, now, 'starter', { odds: Q.starterOdds, rulers: Q.starterRulers, fresh: true });
 }
 
 // ---------- rulers for Qut ----------
@@ -680,7 +684,7 @@ export function snapshot(w: Wallet | undefined, e: Entitlements, gate: ChestGate
     levelReward: Q.level.qut,
     levelPending: Math.max(0, level - wl.levelPaid),
     streak: { ...st, gift: streakGift(st.next), upcoming: Array.from({ length: 7 }, (_, i) => ({ day: st.next + i, ...streakGift(st.next + i) })) },
-    starter: { available: !wl.starter, chest: Q.starterChest, odds: Q.starterOdds ?? chestOf(Q.starterChest)?.odds },
+    starter: { available: !wl.starter, chest: Q.starterChest, odds: Q.starterOdds ?? chestOf(Q.starterChest)?.odds, rulers: Q.starterRulers ?? chestOf(Q.starterChest)?.rulers },
     video: { n: wl.video?.day === today ? wl.video.n : 0, perDay: Q.video.perDay, qut: Q.video.qut },
     online: { n: onl.n, perDay: Q.online.perDay, win: Q.online.win, loss: Q.online.loss, surrenderMinMinutes: Q.online.surrenderMinMinutes },
     leaderboard: { week: weekNumber(now), pts: wl.lb?.week === weekNumber(now) ? wl.lb.pts : 0, games: wl.lb?.week === weekNumber(now) ? wl.lb.games : 0 },

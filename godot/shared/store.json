@@ -95,7 +95,7 @@
       "TM"
     ]
   },
-  "_qut": "Qut: mağazanın valyutası, balansı serverdə hesabdadır (src/game/wallet.ts, server/economy.ts). packs = Google Play istehlak məhsulları və itch.io sub-məhsulları; usd yalnız göstərmək üçündür. chests: odds = Standart/Nadir/Epik/Əfsanəvi faizi, hər sandıqda Standart çıxa bilər (2026-12-20); səndə olan hökmdar çıxsa, inventara ikinci dəfə düşmür, əvəzinə shop.duplicateQut qədər Qut verilir. chestBanCountries / chestMinAge: pullu sandıq bağlı olan ölkələr və yaş. starterChest: hər hesaba bir dəfə pulsuz sandıq (şəkli və Qut dəyəri bu sandığındır); starterOdds: onun öz şansı, yalnız Standart (2026-12-20). rotation: hər həftə 3 Epik hökmdar satışda (discount endirim). streak: 365 günlük giriş zənciri. video: mükafatlı reklam, yalnız AdMob server təsdiqi ilə. online: onlayn oyun Qutu. leaderboard: həftəlik liderlik. level: səviyyə L→L+1 üçün xpPerLevel×L XP. missions: hər gün 2 tapşırıq.",
+  "_qut": "Qut: mağazanın valyutası, balansı serverdə hesabdadır (src/game/wallet.ts, server/economy.ts). packs = Google Play istehlak məhsulları və itch.io sub-məhsulları; usd yalnız göstərmək üçündür. chests: odds = Standart/Nadir/Epik/Əfsanəvi faizi, hər sandıqda Standart çıxa bilər (2026-12-20); səndə olan hökmdar çıxsa, inventara ikinci dəfə düşmür, əvəzinə shop.duplicateQut qədər Qut verilir. chestBanCountries / chestMinAge: pullu sandıq bağlı olan ölkələr və yaş. starterChest: hər hesaba bir dəfə pulsuz sandıq (şəkli və Qut dəyəri bu sandığındır); starterOdds: onun öz şansı, yalnız Standart (2026-12-20); starterRulers: ondan neçə müxtəlif hökmdar çıxır (3), sandıqlar bağlı olanda hər biri üçün sandığın Qut dəyəri verilir. rotation: hər həftə 3 Epik hökmdar satışda (discount endirim). streak: 365 günlük giriş zənciri. video: mükafatlı reklam, yalnız AdMob server təsdiqi ilə. online: onlayn oyun Qutu. leaderboard: həftəlik liderlik. level: səviyyə L→L+1 üçün xpPerLevel×L XP. missions: hər gün 2 tapşırıq.",
   "qut": {
     "packs": [
       {
@@ -271,6 +271,7 @@
       0,
       0
     ],
+    "starterRulers": 3,
     "streak": {
       "_doc": "Gündəlik giriş zənciri (365 gün). days: 1..30-cu günlər. Sonra: after (hər gün Qut), monthly: hər 30-cu gündə (60, 90...) növbə ilə sandıq, milestones: o günün hədiyyəsi (aylığın yerinə). xp: hər gün. restore: buraxılan gün windowDays ərzində base + perDay × zəncir, ən çox cap Qut ilə bərpa olunur.",
       "days": [

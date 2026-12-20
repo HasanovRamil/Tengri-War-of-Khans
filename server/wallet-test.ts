@@ -117,14 +117,17 @@ ok(ROSTER.filter((r) => r.rarity === 'standard').every((r) => priceOf(r) === 500
   const e = { owned: [] as string[], freeLevel1: false };
   const w = ensureWallet({});
   const r = claimStarter(w, e, AZ, rng(), T);
-  ok(!('error' in r) && r.drops.length === 1 && w.qut === 0, 'the starter chest gives a ruler for free');
+  ok(!('error' in r) && r.drops.length === 3 && w.qut === 0 && e.owned.length === 3, 'the starter chest gives three rulers for free');
   ok('error' in claimStarter(w, e, AZ, rng(), T), 'the starter chest opens once');
   let rares = 0;
   for (let i = 0; i < 2000; i++) {
     const r2 = claimStarter(ensureWallet({}), { owned: [] as string[], freeLevel1: false }, AZ, rng(i + 1), T);
-    if ('error' in r2 || r2.drops.length !== 1 || r2.drops[0].rarity !== 'standard') rares++;
+    if ('error' in r2 || r2.drops.length !== 3 || r2.drops.some((d) => d.rarity !== 'standard' || d.duplicate) || new Set(r2.drops.map((d) => d.rulerId)).size !== 3) rares++;
   }
-  ok(rares === 0, 'the starter chest gives only a Standard ruler (2 000 new accounts)');
+  ok(rares === 0, 'the starter chest gives three different Standard rulers (2 000 new accounts)');
+  const wb = ensureWallet({});
+  const rb = claimStarter(wb, { owned: [] as string[], freeLevel1: false }, { country: 'BE', minor: false }, rng(), T);
+  ok(!('error' in rb) && rb.drops.length === 0 && wb.qut === 1500, 'where chests are closed, the starter chest pays its Qut value for each ruler');
   ok(!ownsLevel({ freeLevel1: false }, 'mamluk', 1) && ownsLevel({}, 'mamluk', 1), 'a new account has no free 1st rulers, an older one keeps them');
 }
 
