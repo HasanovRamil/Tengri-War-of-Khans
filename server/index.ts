@@ -2788,6 +2788,9 @@ app.post('/api/games/:id/replace-with-bot', auth, (req, res) => {
   if (g.status !== 'playing') return bad(res, 'Oyun bitib');
   const me = g.state.players.find((p) => p.id === pid);
   if (!me || !me.alive || isBot(me)) return bad(res, 'Bunu ancaq oyunda olan oyunçu edə bilər', 403);
+  // only the room's owner hands a seat to the computer (a joiner could put the host or anyone out);
+  // when the owner is the one away, the server's own five-minute rule (autoTakeoverAway) still applies
+  if (g.hostId !== u.id) return bad(res, 'Oyunçunu yalnız otağı quran kompüterə verə bilər', 403);
   const target = g.state.players.find((p) => p.id === String(req.body?.playerId ?? ''));
   if (!target || target.isAI || !target.alive) return bad(res, 'Oyunçu tapılmadı', 404);
   if (target.id === pid) return bad(res, 'Öz yerini kompüterə verə bilməzsən');
