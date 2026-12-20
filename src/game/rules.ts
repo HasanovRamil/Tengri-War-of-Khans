@@ -91,7 +91,7 @@ export function unitCost(p: Player, type: UnitType): Partial<Resources> {
   let c = ((CIVS[p.civId] as any)?.unitCost?.[type] as Partial<Resources> | undefined) ?? UNIT_COST[type];
   // doctrines: unit costs
   const civ = p.civId;
-  if (FOOT.includes(type) && civ === 'greatHuns') c = { ...c, food: (c.food ?? 0) + 1 };
+  if (FOOT.includes(type) && type !== 'warrior' && civ === 'greatHuns') c = { ...c, food: (c.food ?? 0) + 1 };
   if (CAVALRY.includes(type) && type !== 'elephant' && (civ === 'ottoman' || civ === 'england')) c = { ...c, food: (c.food ?? 0) + 1 };
   if (type === 'elephant' && civ === 'mughal') c = { ...c, food: (c.food ?? 0) + 2 };
   if (isNaval(type) && civ === 'france') c = { ...c, wood: (c.wood ?? 0) + 1 };
