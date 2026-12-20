@@ -2111,7 +2111,10 @@ func _unit_type_btn(me: Dictionary, city: Dictionary, ut: String, small := false
 	var ok: bool = not busy and Rules.can_afford(me.resources, cost) and (Rules.can_train_ship(plan, ME) if naval else (Rules.can_train_soldier(plan, ME) and spot != null))
 	var cid: String = city.id
 	var name := I18n.unit_name(ut, me.civId)
-	var b := _cmd_btn("swords", name, func(): order({"kind": "train", "cityId": cid, "unitType": ut}), name + " · " + UiKit.cost_text(cost))
+	var tip := name + " · " + UiKit.cost_text(cost)
+	for line in ArmyView.price_reasons(me, ut, Rules.unit_cost_parts(me, ut).parts):
+		tip += "\n" + String(line[0])
+	var b := _cmd_btn("swords", name, func(): order({"kind": "train", "cityId": cid, "unitType": ut}), tip)
 	b.disabled = not ok
 	var pic: Texture2D = UnitView2D.soldier_art(String(me.civId), ut, int(me.get("ruler", 2)) + 1)
 	var face := TextureRect.new()

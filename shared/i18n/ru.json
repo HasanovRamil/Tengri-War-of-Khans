@@ -1736,7 +1736,16 @@
     "Göndərdin → {p}: {t}": "Ты отправил → {p}: {t}",
     "Aldın ← {p}: {t}": "Ты получил ← {p}: {t}",
     "Hədiyyə tur bitəndə çatır, əvəzində heç nə istənmir.": "Подарок приходит в конце раунда, взамен ничего не просят.",
-    "Oyunçunu yalnız otağı quran kompüterə verə bilər": "Передать игрока компьютеру может только создатель комнаты"
+    "Oyunçunu yalnız otağı quran kompüterə verə bilər": "Передать игрока компьютеру может только создатель комнаты",
+    "Adi qiymət": "Обычная цена",
+    "Bu dövlətin {u} adi əsgərdən güclüdür: qiyməti gücünə görədir": "{u} этого государства сильнее обычного воина: цена по силе",
+    "Bu dövlətin {u} adi əsgərdən zəifdir: ucuzdur": "{u} этого государства слабее обычного воина: он дешевле",
+    "{tech} araşdırması: piyada və atlı 1 daş baha": "Исследование «{tech}»: пехота и всадники на 1 камень дороже",
+    "Armada: böyük gəmi 2 taxta ucuz": "Армада: большие корабли на 2 дерева дешевле",
+    "{tech} araşdırması: 1 ət ucuz": "Исследование «{tech}»: на 1 еду дешевле",
+    "Bədəli": "Цена",
+    "piyada və atlı hazırlamaq 1 daş baha olur": "пехота и всадники стоят на 1 камень больше",
+    "tarlanı yüksəltmək 1 taxta baha olur": "улучшение поля стоит на 1 дерево больше"
   },
   "data": {
     "civs": {

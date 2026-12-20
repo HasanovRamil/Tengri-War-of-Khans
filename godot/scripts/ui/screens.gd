@@ -200,6 +200,9 @@ static func research(g) -> Control:
 		box.add_child(title)
 		box.add_child(UiKit.label(I18n.branch_name(tech.branch), 18, UiKit.TURQ))
 		box.add_child(UiKit.label(I18n.tech_text(id), 20, UiKit.TEXT))
+		# the price side of a research on a line of its own, so it is not missed inside the text
+		for cost_line in tech_drawbacks(me.civId, id):
+			box.add_child(UiKit.label("⚠ " + I18n.t("Bədəli") + ": " + cost_line, 18, Color("ff8a80")))
 		var ex = tech.get("excludes")
 		var done: bool = me.techs.has(id)
 		if ex != null and not done and not me.techs.has(ex):
@@ -223,6 +226,17 @@ static func research(g) -> Control:
 	tree.picked_changed.connect(fill)
 	fill.call("")
 	return bg
+
+
+## What a research makes dearer (the engine's own rules: Rules.unit_cost_parts, Rules.upgrade_cost)
+static func tech_drawbacks(civ: String, id: String) -> Array:
+	var out := []
+	var own_armor = Data.civs[civ].get("uniqueTechs", {}).get("armor")
+	if id == "armor" or (id == own_armor and not Data.all_techs.get(id, {}).get("noArmor", false)):
+		out.append(I18n.t("piyada və atlı hazırlamaq 1 daş baha olur"))
+	if id == "granary":
+		out.append(I18n.t("tarlanı yüksəltmək 1 taxta baha olur"))
+	return out
 
 
 static func diplomacy(g) -> Control:
@@ -908,6 +922,14 @@ static func _ruler_card(g, me: Dictionary) -> Control:
 		var w := UiKit.label("✖ " + weak, 15, Color("ff8a80"))
 		w.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		body.add_child(w)
+	# the battle style: its strong side and its price (shared/doctrines.json)
+	var doc := I18n.civ_doctrine(civ_id)
+	if doc.size() >= 2:
+		body.add_child(UiKit.label(I18n.t("Döyüş üslubu"), 15, UiKit.GOLD, true))
+		for pair in [["✔ ", doc[0], UiKit.TEXT], ["✖ ", doc[1], Color("ff8a80")]]:
+			var dl := UiKit.label(pair[0] + String(pair[1]), 15, pair[2])
+			dl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+			body.add_child(dl)
 	return card
 
 

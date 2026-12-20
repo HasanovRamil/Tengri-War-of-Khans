@@ -132,6 +132,15 @@ static func civ_weakness(id: String) -> String:
 	return String(r[8]) if r != null and r.size() > 8 else String(Data.civs[id].get("weakness", ""))
 
 
+## The state's battle style in the chosen language: [strong side, weak side], [] when it has none
+static func civ_doctrine(id: String) -> Array:
+	Data.ensure()
+	var d: Dictionary = Data.doctrines.get(id, {})
+	if d.is_empty():
+		return []
+	return Array(d.get(lang, d.get("az", [])))
+
+
 ## The civ's ruler levels ({level, title, hero, text}) in the chosen language (src/i18n/data.ts civLevels)
 static func civ_levels(id: String) -> Array:
 	var r = _data("civs", id)

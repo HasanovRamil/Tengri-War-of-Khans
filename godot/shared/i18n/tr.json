@@ -1736,7 +1736,16 @@
     "Göndərdin → {p}: {t}": "Gönderdin → {p}: {t}",
     "Aldın ← {p}: {t}": "Aldın ← {p}: {t}",
     "Hədiyyə tur bitəndə çatır, əvəzində heç nə istənmir.": "Hediye tur bitince ulaşır, karşılığında hiçbir şey istenmez.",
-    "Oyunçunu yalnız otağı quran kompüterə verə bilər": "Oyuncuyu yalnızca odayı kuran bilgisayara verebilir"
+    "Oyunçunu yalnız otağı quran kompüterə verə bilər": "Oyuncuyu yalnızca odayı kuran bilgisayara verebilir",
+    "Adi qiymət": "Normal fiyat",
+    "Bu dövlətin {u} adi əsgərdən güclüdür: qiyməti gücünə görədir": "Bu devletin {u} normal askerden güçlüdür: fiyatı gücüne göredir",
+    "Bu dövlətin {u} adi əsgərdən zəifdir: ucuzdur": "Bu devletin {u} normal askerden zayıftır: ucuzdur",
+    "{tech} araşdırması: piyada və atlı 1 daş baha": "{tech} araştırması: piyade ve atlı 1 taş pahalı",
+    "Armada: böyük gəmi 2 taxta ucuz": "Armada: büyük gemi 2 odun ucuz",
+    "{tech} araşdırması: 1 ət ucuz": "{tech} araştırması: 1 yiyecek ucuz",
+    "Bədəli": "Bedeli",
+    "piyada və atlı hazırlamaq 1 daş baha olur": "piyade ve atlı hazırlamak 1 taş pahalı olur",
+    "tarlanı yüksəltmək 1 taxta baha olur": "tarlayı yükseltmek 1 odun pahalı olur"
   },
   "data": {
     "civs": {
