@@ -151,7 +151,7 @@ static func unit_cost(p: Dictionary, type: String) -> Dictionary:
 	# a state whose own soldier is stronger (or weaker) pays its own price for it (civs.json unitCost)
 	var c: Dictionary = Data.civs.get(civ, {}).get("unitCost", {}).get(type, Data.units.cost[type])
 	# Faction-specific unit prices are defined explicitly in civs.json; no undocumented blanket surcharges.
-	if (foot().has(type) or cav.has(type)) and armor_on(p):
+	if (foot().has(type) or cavalry().has(type)) and armor_on(p):
 		c = _add(c, "stone", 1)
 	if type == "bigShip" and p.civId == "spain" and c.get("wood", 0):
 		c = c.duplicate()
