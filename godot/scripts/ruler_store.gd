@@ -579,11 +579,18 @@ func _ruler_traits() -> Control:
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override("separation", 8)
 	traits.add_child(row)
-	var count := UiKit.label("⚔ " + ArmyView.count_text(sel_civ, sel_lvl - 1), 15, UiKit.GOLD, true)
+	# the roster ruler of this level (its own 11th soldier, as in the game setup), if the catalogue has him
+	var rid := ""
+	for id in Data.roster:
+		if Data.roster[id].get("legacy") == "%s:%d" % [sel_civ, sel_lvl]:
+			rid = String(id)
+			break
+	var royal := String(Data.roster[rid].get("unitType", "")) if rid != "" else ""
+	var count := UiKit.label("⚔ " + ArmyView.count_text(sel_civ, sel_lvl - 1, royal), 15, UiKit.GOLD, true)
 	count.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	count.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	row.add_child(count)
-	row.add_child(RulerSheet.more_button(self, sel_civ, sel_lvl - 1))
+	row.add_child(RulerSheet.more_button(self, sel_civ, sel_lvl - 1, royal, rid))
 	return traits
 
 

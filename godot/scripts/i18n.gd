@@ -88,6 +88,10 @@ static func unit_name(type: String, civ := "") -> String:
 		var un = Data.civs[civ].get("unitNames", {}).get(type)
 		if un != null:
 			return String(un.get(lang, un.az))
+	# a ruler's 11th that is one of the state's own soldiers takes that soldier's name (and its translation)
+	var own = Data.units.get("baseOf", {}).get(type)
+	if own != null:
+		return unit_name(String(own), civ)
 	if type == "ship" and civ != "":
 		var row = _data("civs", civ)
 		return row[4] if row != null else String(Data.civs[civ].shipName)

@@ -784,7 +784,7 @@ static func composer(g, p: Dictionary, mode: String) -> void:
 static func soldiers(g) -> Control:
 	var parts := sheet(g, I18n.t("Əsgərlərin canı, qiyməti və özəllikləri"))
 	var me: Dictionary = Rules.player(g.plan, g.ME)
-	var more := RulerSheet.more_button(g._ui, String(me.civId), Rules.ruler_level(me))
+	var more := RulerSheet.more_button(g._ui, String(me.civId), Rules.ruler_level(me), Rules.royal_unit_of(me), String(me.get("rulerId", "")) if me.get("rulerId") is String else "")
 	more.size_flags_horizontal = Control.SIZE_SHRINK_END
 	parts[1].add_child(more)
 	parts[1].add_child(ArmyView.build(String(me.civId), Rules.ruler_level(me), 3, false, g.plan, g.ME, Rules.royal_unit_of(me)))
@@ -842,7 +842,7 @@ static func _ruler_card(g, me: Dictionary) -> Control:
 		names.add_child(era)
 	names.add_child(UiKit.label(I18n.t("Ordu: {n} / {c}", {"n": Rules.army_count(s, g.ME), "c": Rules.army_cap(s, g.ME)}), 14, UiKit.DIM))
 	# beside the head: the full-screen sheet (every soldier, the city guard, the commanders with pictures)
-	head.add_child(RulerSheet.more_button(g._ui, civ_id, lvl))
+	head.add_child(RulerSheet.more_button(g._ui, civ_id, lvl, Rules.royal_unit_of(me), String(me.get("rulerId", "")) if me.get("rulerId") is String else ""))
 	# his strength now (techs and state bonuses counted); the king on the map, else a fresh one
 	var king := {}
 	for unit in s.units.values():

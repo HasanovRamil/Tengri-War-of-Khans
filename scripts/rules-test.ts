@@ -14,6 +14,9 @@ import { doubleMoves, simulateEliminations, turnFairness } from './turn-order-li
 import { planAI } from '../src/game/ai';
 import type { City, CivId, GameEvent, GameState, Order } from '../src/game/types';
 import { planPreview } from '../src/game/preview';
+import { ROSTER, RULER_BY_ID } from '../src/game/roster';
+import units from '../shared/units.json';
+import civs from '../shared/civs.json';
 
 let failed = 0;
 const check = (ok: boolean, what: string) => {
@@ -2424,6 +2427,17 @@ for (const kingMoves of [false, true]) {
   const stats = unitStats(g, { type: royal, owner: a.id });
   const power = stats.hp + 3 * stats.attack + 3 * stats.defense + 3 * stats.move + 3 * ((stats.range ?? 1) - 1);
   check(power >= 32 && power <= 34, `the 11th soldier sits in the power band (${power})`);
+}
+
+// the 10+1 army: every playable ruler's 11th is a soldier of his own, never a cannon, a ship or a common soldier
+{
+  const U = units as unknown as { base: Record<string, { range?: number; naval?: boolean }>; baseOf: Record<string, string> };
+  const odd = ROSTER.filter((r) => r.unitType && r.civId in civs).filter((r) => {
+    const b = U.base[r.unitType!];
+    return !b || b.naval || (b.range ?? 1) >= 3;
+  });
+  check(odd.length === 0, `no ruler's 11th is a cannon or a ship (${odd.map((r) => r.id).join(', ')})`);
+  check(U.baseOf[RULER_BY_ID.get('ottoman.fatih-sultan-mehmed')!.unitType!] === 'deli', 'Fatih leads with Dəli, not a cannon');
 }
 
 console.log(failed ? `${failed} FAILED` : 'all rules ok');

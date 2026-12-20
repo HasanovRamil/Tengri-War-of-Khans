@@ -488,7 +488,7 @@ func _states() -> void:
 	var arow := HBoxContainer.new()
 	arow.add_theme_constant_override("separation", 8)
 	arow.add_child(al)
-	arow.add_child(RulerSheet.more_button(self, sel, lvl))
+	arow.add_child(RulerSheet.more_button(self, sel, lvl, royal, picked_rid))
 	bv.add_child(arow)
 	# the shop for this state: single levels in order, or the pack (25% off)
 	var offers: Array = Store.offers_for(sel)
@@ -767,7 +767,8 @@ func _show_civ_details(id: String) -> void:
 		var st := Data.civ_tech_id(id, Data.civ_start_tech(id, _ruler(id)))
 		hv.add_child(_icon_line("star", I18n.t("Başlanğıc: {tech}", {"tech": I18n.tech_name(st)}), 16, UiKit.TURQ, true))
 	# the chosen ruler on one full screen: every soldier, the city guard and the commanders with pictures
-	var more := RulerSheet.more_button(self, id, _ruler(id))
+	var more_rid := _rid(id)
+	var more := RulerSheet.more_button(self, id, _ruler(id), String(Data.roster[more_rid].get("unitType", "")) if more_rid != "" else "", more_rid)
 	more.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 	hv.add_child(more)
 
