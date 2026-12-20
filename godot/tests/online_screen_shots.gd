@@ -34,20 +34,35 @@ func _games() -> Array:
 
 func _open() -> Array:
 	var list := _games()
+	list[0].id = "x"
+	list[1].id = "y"
 	list[0].host = "Xaqan"
 	list[0].status = "lobby"
 	list[1].host = "Atilla"
 	list[1].status = "lobby"
 	list[1].seats = [{}, {}]
 	list[1].settings.maxHumans = 6
-	return [list[0], list[1]]
+	list[1].settings["name"] = "Bozqurdlar"
+	# the rooms of others as /api/rooms gives them: open ones with their code, a hidden one, a full one, one being played
+	var hid: Dictionary = list[2].duplicate(true)
+	hid.merge({"id": "h", "host": "Tomris", "locked": true, "seats": 1}, true)
+	hid.erase("code")
+	hid.settings["name"] = "Turan sarayı"
+	var full: Dictionary = list[3].duplicate(true)
+	full.merge({"id": "f", "host": "Bilgə", "status": "lobby", "full": true, "seats": 4}, true)
+	full.erase("code")
+	var play: Dictionary = list[3].duplicate(true)
+	play.merge({"id": "p", "host": "Mete", "status": "playing", "round": 12, "seats": 3}, true)
+	play.erase("code")
+	return [list[0], list[1], hid, full, play]
 
 
 func _fill(s: Node, games: Array, open: Array) -> void:
 	await _until(func(): return s.get("loading") == false)
 	await _frames(4)
 	s.games = games
-	s.open_games = open
+	s.rooms = open
+	s.open_games = open.filter(func(g): return g.status == "lobby" and g.has("code") and not g.get("locked", false) and not g.get("full", false))
 	s.error = ""
 	s.loading = false
 	s._poll = 9999.0
@@ -69,8 +84,9 @@ func _run() -> void:
 			_check(b != null, "%s: %s is there" % [s[0], n])
 			if b != null:
 				_check(view.grow(2).encloses(b.get_global_rect()), "%s: %s is on the screen %s" % [s[0], n, b.get_global_rect()])
-		_check(scr.find_child("OpenRow1", true, false) != null, "%s: two open games" % s[0])
-		_check(scr.find_child("GameRow3", true, false) != null, "%s: four games of mine" % s[0])
+		_check(scr._entries("open", "").size() == 2, "%s: two open games" % s[0])
+		_check(scr.find_child("GameRow7", true, false) != null and scr.find_child("GameRow8", true, false) == null, "%s: 3 games of mine (the finished one apart) and 5 rooms in one list" % s[0])
+		_check(scr.find_child("Lock", true, false) != null, "%s: the hidden room has its lock" % s[0])
 		await _shot("full_" + s[0])
 		# scrolled down to my games
 		var sc := scr.find_child("PageScroll", true, false) as ScrollContainer
@@ -89,7 +105,7 @@ func _run() -> void:
 	App.go("online")
 	await _frames(4)
 	await _fill(get_tree().current_scene, [], [])
-	_check(get_tree().current_scene.find_child("NoOpenGames", true, false) != null, "empty: no open games said")
+	_check(get_tree().current_scene.find_child("NoGames", true, false) != null, "empty: no games said")
 	await _shot("empty_phone")
 	# no ruler bought: the buttons are dim, the big card sends to the store
 	Store.premium = false
@@ -120,9 +136,67 @@ func _run() -> void:
 	await _frames(4)
 	var scr2 := get_tree().current_scene
 	await _fill(scr2, _games(), _open())
-	(scr2.find_child("OpenRow1", true, false).find_child("Action", true, false) as BaseButton).pressed.emit()
+	(scr2.find_child("Tab_open", true, false) as BaseButton).pressed.emit()
+	await _frames(4)
+	(scr2.find_child("GameRow1", true, false).find_child("Action", true, false) as BaseButton).pressed.emit()
 	await _frames(10)
 	_check(_now() == "setup" and Setup.join_code == "123450", "open row 2 joins its game (%s)" % Setup.join_code)
+	# the search: by the room's name or the host's, the keyboard stays (only the rows change)
+	App.go("online")
+	await _frames(4)
+	scr2 = get_tree().current_scene
+	load("res://scripts/online.gd").game_filter = "all"
+	await _fill(scr2, _games(), _open())
+	var se := scr2.find_child("SearchEdit", true, false) as LineEdit
+	se.grab_focus()
+	se.text = "qurdlar"
+	se.text_changed.emit("qurdlar")
+	await _frames(4)
+	_check(scr2.find_child("GameRow0", true, false) != null and scr2.find_child("GameRow1", true, false) == null, "search «qurdlar»: only Bozqurdlar")
+	_check(se.is_inside_tree() and se.has_focus(), "the search field keeps the keyboard")
+	scr2.find_child("PageScroll", true, false).scroll_vertical = 100000
+	await _frames(4)
+	await _shot("search_phone")
+	se.text = "tomris"
+	se.text_changed.emit("tomris")
+	await _frames(4)
+	_check(scr2.find_child("Lock", true, false) != null, "search by the host finds the hidden room")
+	se.release_focus()
+	# a hidden room: Qoşul opens its password row
+	scr2.search = ""
+	(scr2.find_child("Tab_hidden", true, false) as BaseButton).pressed.emit()
+	await _frames(4)
+	(scr2.find_child("GameRow0", true, false).find_child("Action", true, false) as BaseButton).pressed.emit()
+	await _frames(4)
+	_check(scr2.find_child("UnlockRow", true, false) != null and scr2.find_child("RoomPassword", true, false) != null, "hidden room: the password row opens")
+	scr2._unlock("h")
+	await _frames(4)
+	_check(scr2.find_child("UnlockError", true, false) != null, "hidden room: an empty password is said")
+	scr2.find_child("PageScroll", true, false).scroll_vertical = 100000
+	await _frames(4)
+	await _shot("hidden_phone")
+	_check(scr2.find_child("Tab_over", true, false) == null, "no Bitmiş tab: finished games are on the profile")
+	load("res://scripts/online.gd").game_filter = "all"
+	# the profile: «Bitmiş oyunlarım» with «Nəticələr»
+	App.go("profile")
+	await _frames(6)
+	var prof := get_tree().current_scene
+	await _until(func(): return prof.get("finished") != null)
+	var fin: Array = _games().filter(func(g): return g.status == "over")
+	fin[0].settings["name"] = "Qurultay"
+	prof.finished = fin
+	prof._build()
+	await _frames(4)
+	_check(prof.find_child("FinishedRow0", true, false) != null and prof.find_child("FinishedRow1", true, false) == null, "profile: one finished game")
+	var fs := prof.find_child("FinishedGames", true, false) as Control
+	var psc := prof.find_child("PageScroll", true, false) as ScrollContainer
+	if fs != null and psc != null:
+		psc.scroll_vertical = int(fs.global_position.y - 150 + psc.scroll_vertical)
+	await _frames(4)
+	await _shot("profile_finished")
+	(prof.find_child("FinishedRow0", true, false).find_child("Results", true, false) as BaseButton).pressed.emit()
+	await _frames(6)
+	_check(_now() == "game", "profile: Nəticələr opens the game (got %s)" % _now())
 	App.go("online")
 	await _frames(4)
 	scr2 = get_tree().current_scene

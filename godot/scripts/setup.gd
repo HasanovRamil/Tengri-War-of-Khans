@@ -14,7 +14,7 @@ static var preselect := "" ## a roster ruler id to start with (the ruler page's 
 static var room := {} ## the waiting room (Lobby's game summary) for the seat / room modes
 ## what the page held when the player went to the store from it; put back on return (same mode / code)
 static var _resume := {}
-const RESUME_KEYS := ["step", "size_id", "map_type", "win_mode", "score_limit", "difficulty", "rivals", "sel", "picked", "ruler_pick", "roster_pick", "civ_filter", "humans", "team_size", "dip_mode", "turn_seconds", "visibility"]
+const RESUME_KEYS := ["step", "size_id", "map_type", "win_mode", "score_limit", "difficulty", "rivals", "sel", "picked", "ruler_pick", "roster_pick", "civ_filter", "humans", "team_size", "dip_mode", "turn_seconds", "visibility", "room_name", "same_civs"]
 
 const SHOWN_UNITS := ["warrior", "spearman", "archer", "rider", "horseArcher", "catapult", "boat", "ship", "bigShip"]
 const BRANCH_LIST := ["economy", "riding", "forest", "mining", "navy", "state"]
@@ -35,7 +35,11 @@ var humans := 2 ## online: people in the game
 var team_size := 0 ## online: people per alliance, 0 = everyone for themselves
 var dip_mode := "simple" ## diplomacy: "simple" / "alliance" (Elçilik, Andlaşma open) / "noAlliance" (war only)
 var turn_seconds := 180
-var visibility := "public" ## online: "public" = in the open lobby, "private" = join by code only
+var visibility := "public" ## online: "public" = in the games list for anyone, "private" = hidden: a password or the code
+var room_name := "" ## online: the room's name in the games list ("" = the host's name)
+var same_civs := false ## online: several players may sit with the same state (and ruler)
+var room_pass := "" ## online, hidden room: its password (never kept anywhere)
+var _room_locked := false ## room mode: the waiting room already has a password
 var busy := false
 var error := ""
 var _body: VBoxContainer
@@ -133,6 +137,9 @@ func _load_room() -> void:
 	dip_mode = String(st.get("diplomacyMode", "simple")) if st.get("diplomacyMode") != null else "simple"
 	turn_seconds = int(st.get("turnSeconds", turn_seconds))
 	visibility = String(st.get("visibility", visibility))
+	room_name = String(st.get("name", "")) if st.get("name") != null else ""
+	_room_locked = bool(room.get("locked", false))
+	same_civs = st.get("sameCivs", false) == true
 	for x in room.get("seats", []):
 		if x.get("isYou", false):
 			sel = String(x.civId)
@@ -391,7 +398,9 @@ func _settings() -> void:
 			_bottom.add_child(UiKit.label(error, 20, Color("ff8a80"), true))
 		_bottom.add_child(UiKit.button(I18n.t("Yadda saxla"), _save_room, "main", not busy))
 	else:
-		var go := UiKit.button(I18n.t("Davam et"), func(): step = 1; _build(), "main")
+		if error != "":
+			_bottom.add_child(UiKit.label(error, 20, Color("ff8a80"), true))
+		var go := UiKit.button(I18n.t("Davam et"), _continue, "main")
 		go.name = "Continue"
 		_bottom.add_child(go)
 		_scroll_gate.call_deferred(go)
@@ -998,9 +1007,28 @@ func _tap(id: String) -> void:
 
 ## Online game settings: people, alliances, turn time
 func _online_settings() -> void:
-	_section(I18n.t("Kim qoşula bilər"))
-	_pills([["public", I18n.t("Açıq oyun")], ["private", I18n.t("Gizli oyun")]], visibility, func(v): visibility = v)
-	_note(I18n.t("Oyun «Açıq oyunlar» siyahısında görünür. İstənilən oyunçu oradan qoşula bilər.") if visibility == "public" else I18n.t("Oyun heç bir siyahıda görünmür. Yalnız 6 rəqəmli otaq kodunu göndərdiyin dostların qoşula bilər."))
+	_section(I18n.t("Otaq"))
+	var nf := Yurt.field(I18n.t("Otaq adı"), I18n.t("İstəyə görə, məsələn: Bozqurdlar"), room_name, "", false, 52)
+	var name_edit: LineEdit = nf[1]
+	name_edit.name = "RoomName"
+	name_edit.max_length = 24
+	name_edit.text_changed.connect(func(t: String): room_name = t)
+	_active_group.add_child(nf[0])
+	_pills([["public", I18n.t("Açıq oyun")], ["private", I18n.t("Gizli otaq")]], visibility, func(v): visibility = v)
+	if visibility == "public":
+		_note(I18n.t("Otaq oyunlar siyahısında görünür. İstənilən oyunçu oradan qoşula bilər."))
+	else:
+		var hint := I18n.t("Şifrəni dəyişmək üçün yenisini yaz") if _room_locked else I18n.t("4–32 simvol")
+		var pf := Yurt.field(I18n.t("Otaq şifrəsi"), hint, room_pass, "lock", true, 52)
+		var pass_edit: LineEdit = pf[1]
+		pass_edit.name = "RoomPassword"
+		pass_edit.max_length = 32
+		pass_edit.text_changed.connect(func(t: String): room_pass = t)
+		_active_group.add_child(pf[0])
+		_note(I18n.t("Otaq siyahıda kilidlə görünür. Şifrəni bilən və ya 6 rəqəmli otaq kodunu alan dostların qoşula bilər."))
+	_section(I18n.t("Eyni hökmdarlarla oynamaq"))
+	_pills([["no", I18n.t("Olmaz")], ["yes", I18n.t("Olar")]], "yes" if same_civs else "no", func(v): same_civs = v == "yes")
+	_note(I18n.t("Bir neçə oyunçu eyni dövləti və eyni hökmdarı seçə bilər. Ordularının rəngi fərqli olur.") if same_civs else I18n.t("Hər dövləti otaqda yalnız bir oyunçu seçə bilər."))
 	_section(I18n.t("Neçə nəfər oynayır"))
 	# as many people as the map takes, bots included (small 4 … massive 16), as the server allows
 	var cap := int(_size().maxRivals) + 1
@@ -1059,7 +1087,30 @@ func _team_ok(n: int) -> bool:
 	return dip_mode != "noAlliance" and n >= 2 and n <= humans and (ceili(float(humans) / n) > 1 or rivals > 0)
 
 
+## step 0 → 1: a hidden room needs its password first
+func _continue() -> void:
+	error = _room_problem() if mode == "create" else ""
+	if error == "":
+		step = 1
+	_build()
+
+
+## a hidden room needs a password (a waiting room that has one keeps it); "" = fine
+func _room_problem() -> String:
+	if visibility != "private":
+		return ""
+	if room_pass == "" and (mode == "room" and _room_locked):
+		return ""
+	if room_pass.length() < 4 or room_pass.length() > 32:
+		return I18n.t("Otaq şifrəsi 4–32 simvol olmalıdır")
+	return ""
+
+
 func _start_online() -> void:
+	if mode == "create" and _room_problem() != "":
+		error = _room_problem()
+		_build()
+		return
 	busy = true
 	error = ""
 	_build()
@@ -1069,7 +1120,8 @@ func _start_online() -> void:
 			"civId": sel, "ruler": _ruler(sel), "rulerId": _rid(sel), "sizeId": size_id, "aiCount": rivals, "maxHumans": humans,
 			"turnSeconds": turn_seconds, "mapType": map_type, "winMode": win_mode, "scoreLimit": score_limit,
 			"difficulty": difficulty, "teamSize": team_size if _team_ok(team_size) else null,
-			"visibility": visibility, "diplomacyMode": _dip_value(),
+			"visibility": visibility, "diplomacyMode": _dip_value(), "name": room_name.strip_edges(),
+			"password": room_pass if visibility == "private" else null, "sameCivs": same_civs,
 		})
 	else:
 		r = await Net.call_api("POST", "/api/games/join", {"code": join_code, "civId": sel, "ruler": _ruler(sel), "rulerId": _rid(sel)})
@@ -1088,13 +1140,18 @@ func _start_online() -> void:
 
 ## room: the host saves the waiting room's new settings
 func _save_room() -> void:
+	if _room_problem() != "":
+		error = _room_problem()
+		_build()
+		return
 	busy = true
 	error = ""
 	var r: Dictionary = await Net.call_api("POST", "/api/games/%s/settings" % Lobby.game_id, {
 		"sizeId": size_id, "aiCount": rivals, "maxHumans": humans, "turnSeconds": turn_seconds, "mapType": map_type,
 		"winMode": win_mode, "scoreLimit": score_limit, "difficulty": difficulty,
 		"teamSize": team_size if _team_ok(team_size) else null, "visibility": visibility,
-		"diplomacyMode": dip_mode,
+		"diplomacyMode": dip_mode, "name": room_name.strip_edges(),
+		"password": room_pass if visibility == "private" and room_pass != "" else null, "sameCivs": same_civs,
 	})
 	busy = false
 	if not is_inside_tree():
