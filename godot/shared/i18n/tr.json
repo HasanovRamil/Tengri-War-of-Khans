@@ -1669,7 +1669,8 @@
     "İndi çıxsanız Qut qazanmayacaqsınız. Təslim olmaq {m} dəqiqədən sonra məğlubiyyət kimi sayılır (daha {n} dəqiqə).": "Şimdi çıkarsanız Qut kazanamazsınız. Teslim olmak {m} dakikadan sonra yenilgi sayılır ({n} dakika daha).",
     "Bu gün: {n} oyun": "Bugün: {n} oyun",
     "Qələbə +{w} Qut, məğlubiyyət +{l} Qut": "Galibiyet +{w} Qut, yenilgi +{l} Qut",
-    "Aşağı sürüşdür": "Aşağı kaydır"
+    "Aşağı sürüşdür": "Aşağı kaydır",
+    "Təsdiq üçün SIFIRLA yaz": "Onaylamak için SIFIRLA yaz"
   },
   "data": {
     "civs": {

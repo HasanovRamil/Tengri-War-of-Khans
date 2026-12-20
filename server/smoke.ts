@@ -223,6 +223,24 @@ try {
   const au = (await call('GET', '/api/admin/users', a.token)).find((x: { id: string }) => x.id === meB.id);
   if (au.sessions !== 1 || au.seconds !== 60 || au.offlineGames !== 1 || !au.premium) throw new Error('usage not counted ' + JSON.stringify(au));
   console.log('ok: gift, premium, usage counters');
+  // reset: every player's Premium and admin gifts go (bought rulers stay); admins keep Premium
+  {
+    await call('POST', `/api/admin/users/${meB.id}/gift`, a.token, { civId: 'rome', level: 1 });
+    const plan = await call('GET', '/api/admin/reset-gifts', a.token);
+    const rb = plan.rows.find((r: any) => r.id === meB.id);
+    if (!rb || !rb.premium || !rb.goes.includes('mongols:3') || rb.goes.includes('rome:1') || plan.rows.some((r: any) => r.id === meA.id)) throw new Error('reset plan wrong ' + JSON.stringify(rb));
+    await expectFail('non-admin cannot reset', () => call('POST', '/api/admin/reset-gifts', b.token, { confirm: 'SIFIRLA' }), 'Admin');
+    await expectFail('reset needs the word', () => call('POST', '/api/admin/reset-gifts', a.token, {}), 'SIFIRLA');
+    const before = (await call('GET', '/api/me', b.token)).owned as string[];
+    await call('POST', '/api/admin/reset-gifts', a.token, { confirm: 'SIFIRLA' });
+    const after = await call('GET', '/api/me', b.token);
+    if (after.premium || after.owned.some((k: string) => k.startsWith('mongols:')) || !after.owned.includes('rome:1') || !before.includes('rome:1')) throw new Error('reset wrong ' + JSON.stringify(after.owned));
+    if (!(await call('GET', '/api/me', a.token)).premium) throw new Error('admin lost premium');
+    if ((await call('GET', '/api/admin/reset-gifts', a.token)).players !== 0) throw new Error('reset left something');
+    // give B Premium again for the rest of the test
+    await call('POST', `/api/admin/users/${meB.id}/premium`, a.token, { premium: true });
+  }
+  console.log('ok: reset of Premium and gifts');
   // update notice: the build on Google Play is set by an admin and read by every game
   if ((await call('GET', '/api/app-version')).android !== 0) throw new Error('Play build should start at 0');
   await expectFail('non-admin cannot set the Play build', () => call('POST', '/api/admin/app-version', b.token, { android: 5 }), 'Admin');
