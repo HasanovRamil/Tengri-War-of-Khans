@@ -7,7 +7,7 @@ import {
   QUT, addGame, buyRotation, buyRuler, chestBlocker, claimLevel, claimMission, claimStarter, claimStreak, claimVideo, collectionState,
   completeCollection, creditOnline, openWeekly, weeklyPool, weeklyLeft, weeklyEpicChance, weeklyOdds, creditPack, dayKey, dayNumber, ensureWallet, leaderboardPrize, levelOf, missionsOf, openChest,
   parseQutPack, refundPack, restoreCost, restoreStreak, rollChest, rotationOf, snapshot, standings, streakGift, streakState, weekEnds,
-  weekNumber, xpForLevel, type OnlineResult,
+  weekNumber, xpForLevel, normPromo, type OnlineResult,
 } from '../src/game/wallet';
 
 let fails = 0;
@@ -339,6 +339,14 @@ ok(ROSTER.filter((r) => r.rarity === 'standard').every((r) => priceOf(r) === 500
   refundPack(w, p, T);
   ok(w.qut === 0, 'a refunded pack leaves the balance');
   ok(!parseQutPack('qut_7'), 'an unknown pack is refused');
+}
+
+// --- promo codes as typed
+{
+  ok(normPromo(' tengri1000 ') === 'TENGRI1000', 'a promo code: trimmed, capitals');
+  ok(normPromo('TENGRİ1000') === 'TENGRI1000' && normPromo('tengrı1000') === 'TENGRI1000', 'a Turkish keyboard: İ and ı read as I');
+  ok(normPromo('TENGRİ1000'.toLowerCase()) === 'TENGRI1000', 'a lower-cased İ (i with a dot mark) reads as I');
+  ok(normPromo('TENGRİ 1000') === null && normPromo('ab') === null, 'a code with a space or too short is not a code');
 }
 
 if (fails) { console.error(`${fails} wallet checks failed`); process.exit(1); }

@@ -836,7 +836,7 @@ func _promo_card() -> Control:
 	for st in ["normal", "focus", "read_only"]:
 		e.add_theme_stylebox_override(st, Yurt.field_box(14))
 	e.text_changed.connect(func(t: String):
-		var up := t.to_upper()
+		var up := _promo_up(t)
 		if up != t:
 			var col := e.caret_column
 			e.text = up
@@ -856,8 +856,13 @@ func _promo_card() -> Control:
 var _promo_busy := false
 
 
+## A code in capitals; a Turkish keyboard's "İ" and "ı" become the plain I the codes use
+static func _promo_up(t: String) -> String:
+	return t.replace("İ", "I").replace("ı", "I").to_upper()
+
+
 func _redeem_promo(e: LineEdit) -> void:
-	var code := e.text.strip_edges().to_upper()
+	var code := _promo_up(e.text.strip_edges())
 	if code == "":
 		_say(I18n.t("Kupon kodunu yaz"))
 		return
