@@ -303,9 +303,11 @@ func _bar(frac: float, h := 14.0, segments := 0) -> Control:
 ## is tinted by rarity, and a Legendary one gets the gold edge; dim: faded (opened from the week's chest)
 func _face(r: Dictionary, sz: float, rarity_tint := true) -> PanelContainer:
 	var frame := PanelContainer.new()
-	var sb := Yurt.small_box("lp_tile", 17, clampf(sz / 90.0, 0.4, 1.0), Vector4(4, 4, 4, 4) * _u)
+	var sb: StyleBoxTexture
 	if rarity_tint:
-		sb.modulate_color = CHEST_TINT[_rar_i(r)]
+		sb = CollectionScreen.rarity_box(_rar_i(r), sz * _u, 4.0 * _u, false, CHEST_TINT[_rar_i(r)], sz * _u)
+	else:
+		sb = Yurt.small_box("lp_tile", 17, clampf(sz / 90.0, 0.4, 1.0), Vector4(4, 4, 4, 4) * _u)
 	frame.add_theme_stylebox_override("panel", sb)
 	frame.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	frame.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -325,7 +327,7 @@ func _face(r: Dictionary, sz: float, rarity_tint := true) -> PanelContainer:
 		q.custom_minimum_size = Vector2(sz - 8, sz - 8) * _u
 		frame.add_child(q)
 	# Əfsanəvi: the gold rim with a glow and corner gems, as on the collection and setup cards
-	if _rar_i(r) == 3:
+	if _rar_i(r) == 3 and not (rarity_tint and CollectionScreen.has_frame_art(3)):
 		CollectionScreen.legend_edge(frame, _u * clampf(sz / 160.0, 0.55, 1.0), 0.0, 8.0)
 	return frame
 

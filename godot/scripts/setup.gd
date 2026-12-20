@@ -817,8 +817,8 @@ func _ruler_card(civ_id: String, rid: String) -> Control:
 		n.size = Vector2(32, 32)
 		n.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		b.add_child(n)
-	# Əfsanəvi, the top rarity: a gold rim with a glow and corner gems over the frame (the ribbon stays on top)
-	if k == 3:
+	# the rarity's own frame art behind the card's content (Əfsanəvi without art: the gold edge); the ribbon on top
+	if CollectionScreen.frame_overlay(b, k) == null and k == 3:
 		CollectionScreen.legend_edge(b, 1.0, 0.0, 16.0)
 	b.add_child(chip)
 	b.pressed.connect(func(): _tap_ruler(civ_id, rid))
