@@ -1048,9 +1048,18 @@ function useCode(purpose: Purpose, email: string, code: string): string | null {
   return null;
 }
 
-/** The privacy rules (shared/privacy.json): a sign-up must accept this version. When it goes up, the app asks
- *  every player whose consentVersion is lower to read and accept the new text before playing online again. */
+/** The privacy rules (shared/privacy.json). The app shows the text it was built with and sends that version.
+ *  An app from before the newest rules is not shut out: its acceptance counts for what that app does and is kept
+ *  as the version it was (consentVersion), so the newer app asks for the new text once the player updates
+ *  (Store.needs_privacy). Version 2 is the first one with the age check: a sign-up needs at least that one. */
 const PRIVACY_VERSION = privacy.version;
+/** the oldest rules a new account can accept: the first version with the age check (13+, a parent under 18) */
+const SIGNUP_MIN_VERSION = Math.min(2, PRIVACY_VERSION);
+/** the version an app's acceptance counts for: 0 = not one the server knows (none, or newer than the server) */
+const acceptedVersion = (v: unknown) => {
+  const n = Math.floor(Number(v) || 0);
+  return n >= 1 && n <= PRIVACY_VERSION ? n : 0;
+};
 const NEEDS_CONSENT = 'Davam etmək üçün qaydaları qəbul et. Oyunun köhnə versiyasındasansa, oyunu yenilə.';
 const consentOf = (u: User) => ({ consentVersion: u.consentVersion ?? 0, consentAt: u.consentAt ?? null, privacyVersion: PRIVACY_VERSION, minAge: MIN_AGE });
 
@@ -1112,7 +1121,9 @@ app.post('/api/auth/register', async (req, res) => {
   const email = normEmail(req.body?.email);
   const password = String(req.body?.password ?? '');
   // the box «Qaydaları oxudum və qəbul edirəm»: the app sends the version of the rules the player accepted
-  const consentVersion = Math.floor(Number(req.body?.consentVersion) || 0);
+  // (an app newer than the server sends a higher version: it showed at least this server's text)
+  const sent = Math.floor(Number(req.body?.consentVersion) || 0);
+  const consentVersion = Math.min(sent, PRIVACY_VERSION);
   if (!validUsername(username)) return bad(res, 'İstifadəçi adı 3–20 simvol olmalıdır: hərf, rəqəm, _ və ya .');
   if (!validEmail(email)) return bad(res, 'E-poçt ünvanı düzgün deyil');
   if (password.length < PASS_MIN) return bad(res, `Şifrə ən azı ${PASS_MIN} simvol olmalıdır`);
@@ -1121,14 +1132,14 @@ app.post('/api/auth/register', async (req, res) => {
   if (taken) return bad(res, 'Bu istifadəçi adı artıq tutulub', 409);
   const v = await checkEmail(email, !DEV_SHOW_CODE);
   if (v.error) return badEmail(res, v);
-  if (consentVersion < PRIVACY_VERSION) return bad(res, NEEDS_CONSENT);
+  if (consentVersion < SIGNUP_MIN_VERSION) return bad(res, NEEDS_CONSENT);
   // under 13 nothing is kept and no code is mailed
   const age = ageOf(req);
   if (age.error !== undefined) return void res.status(400).json(ageRefusal(age));
   if (!codeIpOk(String(req.ip ?? ''))) return bad(res, TOO_MANY_CODES, 429);
   const r = await sendCode('register', email);
   if (r.error) return bad(res, r.error, r.status);
-  pendingSignups.set(email, { username, passHash: hashPassword(password), consentVersion: Math.min(consentVersion, PRIVACY_VERSION), minor: age.minor, minAge: age.minAge });
+  pendingSignups.set(email, { username, passHash: hashPassword(password), consentVersion, minor: age.minor, minAge: age.minAge });
   res.json({ ok: true, devCode: r.devCode });
 });
 
@@ -1559,18 +1570,24 @@ app.get('/api/me', auth, (req, res) => {
 // The player accepted the privacy rules again (a new version, or an account made before the rules existed)
 // From version 2 the rules ask the age too: an account under 13 is deleted (no data is kept about a child under
 // the minimum age); the app warns before it sends such a date.
+// An older app sends the older version it showed: that is recorded as it is (never lowering a newer acceptance),
+// so the player keeps playing and the newer app asks for the new text after an update. Version 1 had no age check,
+// so an app that old sends no age and none is asked.
 app.post('/api/me/consent', auth, (req, res) => {
   const u = (req as AuthedRequest).user;
-  if (Math.floor(Number(req.body?.version) || 0) !== PRIVACY_VERSION) return bad(res, NEEDS_CONSENT);
-  const age = ageOf(req);
-  if (age.error !== undefined) {
-    if (!age.under) return void res.status(400).json(ageRefusal(age));
-    deleteUser(u);
-    return void res.status(401).json({ ...ageRefusal(age), deleted: true, signedOut: true });
+  const version = acceptedVersion(req.body?.version);
+  if (!version) return bad(res, NEEDS_CONSENT);
+  if (version >= 2) {
+    const age = ageOf(req);
+    if (age.error !== undefined) {
+      if (!age.under) return void res.status(400).json(ageRefusal(age));
+      deleteUser(u);
+      return void res.status(401).json({ ...ageRefusal(age), deleted: true, signedOut: true });
+    }
+    setAge(u, age.minor, age.minAge);
   }
-  setAge(u, age.minor, age.minAge);
   u.consentAt = Date.now();
-  u.consentVersion = PRIVACY_VERSION;
+  u.consentVersion = Math.max(u.consentVersion ?? 0, version);
   saveUsers();
   res.json({ ok: true, ...consentOf(u) });
 });

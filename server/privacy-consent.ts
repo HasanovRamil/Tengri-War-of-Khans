@@ -46,8 +46,9 @@ try {
   // without the box (an old app, or a hand-made request) no code is mailed and no account is made
   const none = await raw('POST', '/api/auth/register', undefined, { username: 'Qaydasiz', email: 'qaydasiz@example.com', password: 'parol123' });
   check(none.status === 400 && String(none.json.error).includes('qaydaları qəbul et') && !none.json.devCode, 'sign-up without consent is refused');
-  const old = await raw('POST', '/api/auth/register', undefined, { username: 'Qaydasiz', email: 'qaydasiz@example.com', password: 'parol123', consentVersion: V - 1 });
-  check(old.status === 400, 'sign-up with an older version of the rules is refused');
+  // rules of version 1 asked no age: an app that old cannot make an account
+  const v1 = await raw('POST', '/api/auth/register', undefined, { username: 'Qaydasiz', email: 'qaydasiz@example.com', password: 'parol123', consentVersion: 1, ...ADULT });
+  check(V < 2 || (v1.status === 400 && !v1.json.devCode), 'sign-up with the rules of version 1 (no age check) is refused');
   // the field checks still answer first, so the player fixes the form before the box
   const bad = await raw('POST', '/api/auth/register', undefined, { username: 'a b', email: 'x@example.com', password: 'parol123' });
   check(String(bad.json.error).includes('İstifadəçi adı'), 'a bad username is still reported first');
@@ -83,6 +84,21 @@ try {
   const login = await call('POST', '/api/auth/login', undefined, { login: 'razi', password: 'parol123' });
   check(login.user.consentVersion === V, 'sign-in reports the accepted version');
 
+  // an app from before the newest rules is not shut out: it signs up with the version it showed (2 or newer,
+  // the age check), the account keeps that version, and the newer app sees it is lower and asks again
+  if (V > 2) {
+    const ost = await call('POST', '/api/auth/register', undefined, { username: 'KohneTetbiq', email: 'kohnetetbiq@example.com', password: 'parol123', consentVersion: V - 1, ...ADULT });
+    const os2 = await call('POST', '/api/auth/register/verify', undefined, { email: 'kohnetetbiq@example.com', code: ost.devCode });
+    check(os2.user.consentVersion === V - 1 && os2.user.privacyVersion === V, 'an older app signs up; the account keeps the older version, so the newer app asks again');
+    const later = await call('POST', '/api/me/consent', os2.token, { version: V, ...ADULT });
+    check(later.consentVersion === V, 'after the update the new text is accepted');
+    const back = await call('POST', '/api/me/consent', os2.token, { version: V - 1, ...ADULT });
+    check(back.consentVersion === V, 'an older app accepting again does not lower a newer acceptance');
+  }
+  const future = await call('POST', '/api/auth/register', undefined, { username: 'Gelecek', email: 'gelecek@example.com', password: 'parol123', consentVersion: V + 1, ...ADULT });
+  const fs2 = await call('POST', '/api/auth/register/verify', undefined, { email: 'gelecek@example.com', code: future.devCode });
+  check(fs2.user.consentVersion === V, 'an app newer than the server signs up with the server\'s version');
+
   // an account from before the rules: the server forgets nothing else, the app asks again
   const st2 = await call('POST', '/api/auth/register', undefined, { username: 'Kohne', email: 'kohne@example.com', password: 'parol123', consentVersion: V, ...ADULT });
   const k = await call('POST', '/api/auth/register/verify', undefined, { email: 'kohne@example.com', code: st2.devCode });
@@ -110,6 +126,17 @@ try {
   check(noAuth.status === 401, 'consent needs a sign-in');
   const noAge = await raw('POST', '/api/me/consent', kl.token, { version: V });
   check(noAge.status === 400, 'accepting again needs the birth year and month');
+  if (V > 2) {
+    // the app the player has is older than the server's rules: its text is accepted, the player keeps playing
+    const older = await call('POST', '/api/me/consent', kl.token, { version: V - 1, ...ADULT });
+    check(older.consentVersion === V - 1 && older.privacyVersion === V, 'an older app\'s acceptance is recorded as its own version');
+    const olderNoAge = await raw('POST', '/api/me/consent', kl.token, { version: 2 });
+    check(olderNoAge.status === 400, 'rules with the age check still need the birth year and month');
+  }
+  // the rules of version 1 asked no age: an app that old sends none
+  const v1ok = await call('POST', '/api/me/consent', kl.token, { version: 1 });
+  check(v1ok.consentVersion >= 1, 'an app with the rules of version 1 can accept them (no age asked)');
+  check((await raw('POST', '/api/me/consent', kl.token, { version: 0 })).status === 400, 'version 0 is refused');
   const ok = await call('POST', '/api/me/consent', kl.token, { version: V, ...ADULT });
   check(ok.consentVersion === V && ok.consentAt > 0, 'accepting again records the version');
   check((await call('GET', '/api/me', kl.token)).consentVersion === V, '/api/me sees the new consent');
