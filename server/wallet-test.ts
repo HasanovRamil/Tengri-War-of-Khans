@@ -43,8 +43,10 @@ const DAY = 86_400_000;
 // --- the roster
 ok(ROSTER.length === 358 && new Set(ROSTER.map((r) => r.id)).size === 358, '358 rulers, each with its own id');
 ok(ROSTER.filter((r) => r.legacy).length === 168, 'every old ruler has its place in the roster');
-ok(priceOf(RULER_BY_ID.get('mongols.cingiz-xan')!) === 14000 && priceOf(RULER_BY_ID.get('bulgar.krum')!) === 10000, 'Epic prices by fame tier');
-ok(ROSTER.filter((r) => r.rarity === 'epic').every((r) => priceOf(r) >= 4 * QUT.chests.find((c) => c.id === 'epic')!.cost), 'every Epic costs at least 4 Epic chests');
+ok(RULER_BY_ID.get('mongols.cingiz-xan')!.rarity === 'legendary' && priceOf(RULER_BY_ID.get('mongols.cingiz-xan')!) === 10000, 'a Legendary costs 10 000 Qut');
+ok(priceOf(RULER_BY_ID.get('ottoman.yavuz-sultan-selim')!) === 8000 && priceOf(RULER_BY_ID.get('bulgar.krum')!) === 6000, 'Epic prices by fame tier: 8 000 / 6 000');
+ok(ROSTER.filter((r) => r.rarity === 'legendary').length === 16 && ROSTER.filter((r) => r.rarity === 'epic').length === 45, '16 Legendary and 45 Epic rulers');
+ok(ROSTER.filter((r) => r.rarity === 'legendary').every((r) => priceOf(r) >= 2 * QUT.chests.find((c) => c.id === 'legendary')!.cost), 'every Legendary costs at least 2 Legendary chests');
 ok(ROSTER.filter((r) => r.rarity === 'standard').every((r) => priceOf(r) === 500), 'a Standard ruler is 500 Qut');
 // no pay-to-win: every 11th unit in one power band, and no rarity stronger on average
 {
@@ -63,17 +65,17 @@ ok(ROSTER.filter((r) => r.rarity === 'standard').every((r) => priceOf(r) === 500
   w.qut = 5000;
   ok('error' in openChest(w, e, 'standard', { country: 'BE', minor: false }, rng(), T), 'paid chests are closed in Belgium');
   ok(chestBlocker({ country: 'AZ', minor: true }) !== '', 'paid chests are closed for minors');
-  ok(QUT.chests.map((c) => `${c.id}:${c.cost}`).join() === 'standard:500,rare:1200,epic:2500', 'three chests: 500, 1 200, 2 500 Qut');
+  ok(QUT.chests.map((c) => `${c.id}:${c.cost}`).join() === 'standard:500,rare:1200,epic:2500,legendary:4000', 'four chests: 500, 1 200, 2 500, 4 000 Qut');
   const r = openChest(w, e, 'standard', AZ, rng(3), T);
   ok(!('error' in r) && r.drops.length === 1 && w.qut === 4500, 'the standard chest takes 500 Qut and gives one ruler');
   if (!('error' in r)) ok(ownsRuler(e, RULER_BY_ID.get(r.drops[0].rulerId)!), 'the ruler is on the account');
-  // odds about 75 / 20 / 5, 0 / 85 / 15, 0 / 60 / 40
-  for (const [id, want] of [['standard', [75, 20, 5]], ['rare', [0, 85, 15]], ['epic', [0, 60, 40]]] as const) {
-    const n = { standard: 0, rare: 0, epic: 0 };
+  // odds about 75 / 20 / 4.5 / 0.5, 0 / 85 / 13 / 2, 0 / 60 / 35 / 5, 0 / 0 / 75 / 25
+  for (const [id, want] of [['standard', [75, 20, 4.5, 0.5]], ['rare', [0, 85, 13, 2]], ['epic', [0, 60, 35, 5]], ['legendary', [0, 0, 75, 25]]] as const) {
+    const n = { standard: 0, rare: 0, epic: 0, legendary: 0 };
     const r2 = rng(9);
-    for (let i = 0; i < 4000; i++) for (const d of rollChest({ owned: [], freeLevel1: false }, QUT.chests.find((c) => c.id === id)!, r2).drops) n[d.rarity]++;
-    const got = [n.standard, n.rare, n.epic].map((x) => x / 40);
-    ok(got.every((g, i) => Math.abs(g - want[i]) < 3), `${id} chest odds ${got.map((g) => g.toFixed(1)).join(' / ')}`);
+    for (let i = 0; i < 8000; i++) for (const d of rollChest({ owned: [], freeLevel1: false }, QUT.chests.find((c) => c.id === id)!, r2).drops) n[d.rarity]++;
+    const got = [n.standard, n.rare, n.epic, n.legendary].map((x) => x / 80);
+    ok(got.every((g, i) => Math.abs(g - want[i]) < 2.5 && (want[i] > 0 || g === 0)), `${id} chest odds ${got.map((g) => g.toFixed(1)).join(' / ')}`);
   }
   // a duplicate: not a second entry, its rarity's Qut instead
   const e2 = { owned: [] as string[], freeLevel1: false };
@@ -136,7 +138,7 @@ ok(ROSTER.filter((r) => r.rarity === 'standard').every((r) => priceOf(r) === 500
   const e2 = { owned: ['europeanHuns:1'], freeLevel1: false };
   const st2 = collectionState(e2, 'europeanHuns', T);
   ok(st2.owned === 1 && !st2.buyable.includes('europeanHuns.uldin'), 'an owned ruler is never charged');
-  ok(st2.buyable.length > 0 && st2.buyable.every((id) => RULER_BY_ID.get(id)!.rarity === 'epic'), 'a collection sells only its missing Epic rulers');
+  ok(st2.buyable.length > 0 && st2.buyable.every((id) => ['epic', 'legendary'].includes(RULER_BY_ID.get(id)!.rarity)), 'a collection sells only its missing Epic and Legendary rulers');
   ok('error' in completeCollection(w, e2, 'europeanHuns', st2.cost + 1, T), 'a different price than seen is refused');
   const q0 = w.qut;
   const done = completeCollection(w, e2, 'europeanHuns', st2.cost, T);
@@ -154,8 +156,8 @@ ok(ROSTER.filter((r) => r.rarity === 'standard').every((r) => priceOf(r) === 500
   const pool = weeklyPool(T);
   const n = (rar: string) => pool.filter((id) => RULER_BY_ID.get(id)!.rarity === rar).length;
   const avail = (rar: string) => ROSTER.filter((r) => r.rarity === rar && onSale(r)).length;
-  const want = { standard: Math.min(20, avail('standard')), rare: Math.min(7, avail('rare')), epic: Math.min(3, avail('epic')) };
-  ok(n('standard') === want.standard && n('rare') === want.rare && n('epic') === want.epic, `the week's chest: 20 / 7 / 3 (as many as are on sale: ${want.standard} / ${want.rare} / ${want.epic})`);
+  const want = { standard: Math.min(20, avail('standard')), rare: Math.min(7, avail('rare')), epic: Math.min(2, avail('epic')), legendary: Math.min(1, avail('legendary')) };
+  ok(pool.length === 30 && n('standard') === want.standard && n('rare') === want.rare && n('epic') === want.epic && n('legendary') === want.legendary, `the week's chest: 20 / 7 / 2 / 1 (as many as are on sale: ${want.standard} / ${want.rare} / ${want.epic} / ${want.legendary})`);
   ok(JSON.stringify(weeklyPool(T + DAY)) === JSON.stringify(pool) && JSON.stringify(weeklyPool(T + 7 * DAY)) !== JSON.stringify(pool), 'the same all week, new the next');
   const cost = QUT.weeklyChest.cost;
   ok(cost === 1000, 'the week\'s chest costs 1000 Qut');
@@ -168,20 +170,20 @@ ok(ROSTER.filter((r) => r.rarity === 'standard').every((r) => priceOf(r) === 500
     if (!('error' in r)) got.add(r.drop.rulerId);
   }
   ok(got.size === pool.length && w.qut === 0, 'opening it all gives every ruler in it, none twice');
-  ok(pool.filter((id) => RULER_BY_ID.get(id)!.rarity === 'epic').every((id) => got.has(id)), 'opening it all gives all three Epics');
+  ok(pool.filter((id) => ['epic', 'legendary'].includes(RULER_BY_ID.get(id)!.rarity)).every((id) => got.has(id)), 'opening it all gives the Epics and the Legendary');
   w.qut = cost;
   ok('error' in openWeekly(w, e, AZ, rng(), T) && w.qut === cost, 'an empty chest takes nothing');
-  // Epics are weighted lower (3 : 2 : 1): about 3.9% on the first opening, more as the chest empties
+  // Epics and the Legendary are weighted lower (3 : 2 : 1 : 0.5): about 3.3% on the first opening, more as the chest empties
   const first = weeklyEpicChance(pool);
-  { const o = weeklyOdds(pool); ok(Math.abs(o.standard + o.rare + o.epic - 1) < 1e-9 && o.epic === first, 'the weekly odds of all three rarities add up to 100%'); }
-  ok(Math.abs(first - 3 / 77) < 1e-9, `the first opening gives an Epic at ${(first * 100).toFixed(1)}%`);
+  { const o = weeklyOdds(pool); ok(Math.abs(o.standard + o.rare + o.epic + o.legendary - 1) < 1e-9 && Math.abs(o.epic + o.legendary - first) < 1e-12 && Math.abs(o.legendary - 0.5 / 76.5) < 1e-9, 'the weekly odds of all four rarities add up to 100%; the Legendary the least likely'); }
+  ok(Math.abs(first - 2.5 / 76.5) < 1e-9, `the first opening gives an Epic or Legendary at ${(first * 100).toFixed(1)}%`);
   let epicsFirst = 0;
   for (let i = 0; i < 4000; i++) {
     const w2 = ensureWallet({}); w2.qut = cost;
     const r = openWeekly(w2, { owned: [] as string[], freeLevel1: false }, AZ, rng(1000 + i), T);
-    if (!('error' in r) && r.drop.rarity === 'epic') epicsFirst++;
+    if (!('error' in r) && (r.drop.rarity === 'epic' || r.drop.rarity === 'legendary')) epicsFirst++;
   }
-  ok(epicsFirst / 4000 > 0.025 && epicsFirst / 4000 < 0.055, `drawn by weight: ${(epicsFirst / 40).toFixed(1)}% Epic on a first opening`);
+  ok(epicsFirst / 4000 > 0.02 && epicsFirst / 4000 < 0.05, `drawn by weight: ${(epicsFirst / 40).toFixed(1)}% Epic on a first opening`);
   // a ruler the player already held stays in the chest: drawn, it pays its duplicate Qut and leaves
   const held = pool[0];
   const e3 = { owned: [held] as string[], freeLevel1: false };
@@ -202,7 +204,7 @@ ok(ROSTER.filter((r) => r.rarity === 'standard').every((r) => priceOf(r) === 500
 {
   ok([1, 2, 3, 4, 5, 6].map((d) => streakGift(d).qut).join() === '10,10,15,15,20,20' && streakGift(7).chest === 'standard', 'the first week: 10 … 20 Qut, then a Standard chest on day 7');
   ok(streakGift(21).qut === 100, 'day 21: 100 Qut');
-  ok(streakGift(14).chest === 'rare' && streakGift(30).chest === 'epic' && streakGift(365).chest === 'epic', 'day 14 a Rare chest, day 30 and 365 an Epic chest');
+  ok(streakGift(14).chest === 'rare' && streakGift(30).chest === 'epic' && streakGift(365).chest === 'legendary', 'day 14 a Rare chest, day 30 an Epic chest, day 365 a Legendary chest');
   ok(streakGift(60).chest === 'standard' && streakGift(90).chest === 'rare' && streakGift(100).chest === 'rare', 'monthly chests, milestones');
   ok(streakGift(31).qut === 30 && streakGift(200).qut === 35, 'every day after the first month');
   const e = { owned: [] as string[], freeLevel1: false };

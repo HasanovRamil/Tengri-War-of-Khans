@@ -175,13 +175,15 @@ export function rollChest(e: Entitlements, chest: Chest, rand: (n: number) => nu
   const drops: Drop[] = [];
   let dupQut = 0;
   for (let i = 0; i < chest.rulers; i++) {
-    const total = chest.odds.reduce((a, b) => a + b, 0);
-    let roll = rand(total);
+    // odds in tenths of a percent (0.5% Legendary): one roll over the scaled total
+    const odds = RARITIES.map((_, i) => Math.round((chest.odds[i] ?? 0) * 10));
+    let roll = rand(odds.reduce((a, b) => a + b, 0));
     let k = 0;
-    while (k < 2 && roll >= chest.odds[k]) { roll -= chest.odds[k]; k++; }
+    const last = RARITIES.length - 1;
+    while (k < last && roll >= odds[k]) { roll -= odds[k]; k++; }
     // an empty pool (every ruler of a rarity on hold): the nearest rarity
     let rar: Rarity | undefined;
-    for (const alt of [k, k + 1, k - 1, k + 2, k - 2]) if (alt >= 0 && alt <= 2 && pool(RARITIES[alt]).length) { rar = RARITIES[alt]; break; }
+    for (const alt of [k, k - 1, k + 1, k - 2, k + 2, k - 3, k + 3]) if (alt >= 0 && alt <= last && pool(RARITIES[alt]).length) { rar = RARITIES[alt]; break; }
     if (!rar) continue;
     const list = pool(rar);
     const r = list[rand(list.length)];
@@ -337,11 +339,11 @@ export function weeklyLeft(w: Wallet, now: number): string[] {
 /** Each rarity's weight in the week's chest draw (store.json qut.weeklyChest.weights; missing = 1) */
 const weeklyWeight = (r: RosterRuler) => (Q.weeklyChest.weights?.[r.rarity] ?? 1);
 
-/** The chance (0…1) that the next opening of the week's chest gives an Epic ruler */
+/** The chance (0…1) that the next opening of the week's chest gives an Epic or Legendary ruler */
 export function weeklyEpicChance(left: string[]): number {
   const rs = left.map((id) => RULER_BY_ID.get(id)!);
   const total = rs.reduce((a, r) => a + weeklyWeight(r), 0);
-  return total ? rs.filter((r) => r.rarity === 'epic').reduce((a, r) => a + weeklyWeight(r), 0) / total : 0;
+  return total ? rs.filter((r) => r.rarity === 'epic' || r.rarity === 'legendary').reduce((a, r) => a + weeklyWeight(r), 0) / total : 0;
 }
 
 /** The chance (0…1) of each rarity at the next opening of the week's chest: it changes with every opening,
@@ -350,7 +352,7 @@ export function weeklyOdds(left: string[]): Record<Rarity, number> {
   const rs = left.map((id) => RULER_BY_ID.get(id)!);
   const total = rs.reduce((a, r) => a + weeklyWeight(r), 0);
   const of = (k: Rarity) => (total ? rs.filter((r) => r.rarity === k).reduce((a, r) => a + weeklyWeight(r), 0) / total : 0);
-  return { standard: of('standard'), rare: of('rare'), epic: of('epic') };
+  return { standard: of('standard'), rare: of('rare'), epic: of('epic'), legendary: of('legendary') };
 }
 
 /** Open the week's chest: one of the rulers still in it, by its rarity's weight (Epics come out later);
@@ -392,7 +394,8 @@ export function openWeekly(w: Wallet, e: Entitlements, gate: ChestGate, rand: (n
 
 export function rotationOf(now: number): string[] {
   const r = seeded(weekNumber(now) * 104729 + 3);
-  const pool = ROSTER.filter((x) => x.rarity === Q.rotation.rarity && onSale(x)).map((x) => x.id);
+  // the week's sale: Epics and Legendaries (shop.directSale), any of them as likely
+  const pool = ROSTER.filter((x) => (x.rarity === Q.rotation.rarity || x.rarity === 'legendary') && onSale(x)).map((x) => x.id);
   for (let i = pool.length - 1; i > 0; i--) {
     const j = Math.floor(r() * (i + 1));
     [pool[i], pool[j]] = [pool[j], pool[i]];

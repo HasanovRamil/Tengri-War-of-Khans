@@ -64,7 +64,7 @@
    "id": "europeanHuns.attila",
    "civId": "europeanHuns",
    "name": "Attila",
-   "rarity": "epic",
+   "rarity": "legendary",
    "legacy": "europeanHuns:3",
    "portrait": "europeanHuns_2",
    "unique": {
@@ -257,7 +257,7 @@
    "id": "greatHuns.mete-xan",
    "civId": "greatHuns",
    "name": "Mete Xan",
-   "rarity": "epic",
+   "rarity": "legendary",
    "legacy": "greatHuns:3",
    "portrait": "greatHuns_2",
    "unique": {
@@ -450,7 +450,7 @@
    "id": "ottoman.fatih-sultan-mehmed",
    "civId": "ottoman",
    "name": "Fatih Sultan Mehmed",
-   "rarity": "epic",
+   "rarity": "legendary",
    "legacy": "ottoman:2",
    "portrait": "ottoman_1",
    "unique": {
@@ -501,7 +501,7 @@
    "id": "ottoman.qanuni-sultan-suleyman",
    "civId": "ottoman",
    "name": "Qanuni Sultan Süleyman",
-   "rarity": "epic",
+   "rarity": "legendary",
    "legacy": "ottoman:3",
    "portrait": "ottoman_2",
    "unique": {
@@ -783,7 +783,7 @@
    "id": "safavid.sah-ismayil",
    "civId": "safavid",
    "name": "Şah İsmayıl",
-   "rarity": "epic",
+   "rarity": "legendary",
    "legacy": "safavid:2",
    "portrait": "safavid_1",
    "unique": {
@@ -1162,7 +1162,7 @@
    "id": "seljuk.alp-arslan",
    "civId": "seljuk",
    "name": "Alp Arslan",
-   "rarity": "epic",
+   "rarity": "legendary",
    "legacy": "seljuk:2",
    "portrait": "seljuk_1",
    "unique": {
@@ -1348,7 +1348,7 @@
    "id": "timurid.emir-teymur",
    "civId": "timurid",
    "name": "Əmir Teymur",
-   "rarity": "epic",
+   "rarity": "legendary",
    "legacy": "timurid:3",
    "portrait": "timurid_2",
    "unique": {
@@ -2153,7 +2153,7 @@
    "id": "macedon.boyuk-isgender",
    "civId": "macedon",
    "name": "Böyük İsgəndər",
-   "rarity": "epic",
+   "rarity": "legendary",
    "legacy": "macedon:3",
    "portrait": "macedon_2",
    "unique": {
@@ -2314,7 +2314,7 @@
    "id": "rome.sezar",
    "civId": "rome",
    "name": "Sezar",
-   "rarity": "epic",
+   "rarity": "legendary",
    "legacy": "rome:1",
    "portrait": "rome_0",
    "unique": {
@@ -2897,7 +2897,7 @@
    "id": "france.napoleon",
    "civId": "france",
    "name": "Napoleon",
-   "rarity": "epic",
+   "rarity": "legendary",
    "legacy": "france:3",
    "portrait": "france_2",
    "unique": {
@@ -3512,7 +3512,7 @@
    "id": "japan.oda-nobunaqa",
    "civId": "japan",
    "name": "Oda Nobunaqa",
-   "rarity": "epic",
+   "rarity": "legendary",
    "legacy": "japan:1",
    "portrait": "japan_0",
    "unique": {
@@ -3655,7 +3655,7 @@
    "id": "mongols.cingiz-xan",
    "civId": "mongols",
    "name": "Çingiz Xan",
-   "rarity": "epic",
+   "rarity": "legendary",
    "legacy": "mongols:3",
    "portrait": "mongols_2",
    "unique": {
@@ -4397,7 +4397,7 @@
    "id": "afshar.nadir-sah",
    "civId": "afshar",
    "name": "Nadir şah",
-   "rarity": "epic",
+   "rarity": "legendary",
    "legacy": "afshar:3",
    "portrait": "afshar_2",
    "unique": {
@@ -5582,7 +5582,7 @@
    "id": "egypt.ii-ramses",
    "civId": "egypt",
    "name": "II Ramses",
-   "rarity": "epic",
+   "rarity": "legendary",
    "legacy": "egypt:2",
    "portrait": "egypt_1",
    "unique": {
@@ -6227,7 +6227,7 @@
    "id": "ayyubid.selaheddin",
    "civId": "ayyubid",
    "name": "Səlahəddin",
-   "rarity": "epic",
+   "rarity": "legendary",
    "legacy": "ayyubid:3",
    "portrait": "ayyubid_2",
    "unique": {
@@ -8172,7 +8172,7 @@
    "id": "sparta.i-leonid",
    "civId": "sparta",
    "name": "I Leonid",
-   "rarity": "epic",
+   "rarity": "legendary",
    "legacy": "sparta:2",
    "portrait": "sparta_1",
    "unique": {
