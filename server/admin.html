@@ -181,7 +181,7 @@ let users = [], games = [], reports = [], promos = [], tab = 'overview';
 async function api(path, opts = {}) {
   const r = await fetch(BASE + path, {
     method: opts.method || 'GET',
-    headers: { 'Content-Type': 'application/json', ...(token ? { Authorization: 'Bearer ' + token } : {}) },
+    headers: { 'Content-Type': 'application/json', ...(token ? { Authorization: 'Bearer ' + token } : {}), ...(opts.headers || {}) },
     body: opts.body ? JSON.stringify(opts.body) : undefined,
   });
   const j = await r.json().catch(() => ({}));
@@ -443,6 +443,11 @@ async function openUser(id) {
     <p>Hədiyyə: <select id="gciv"></select> <select id="glvl"><option value="all">Bütün krallıq (3 hökmdar)</option><option value="1">1-ci hökmdar</option><option value="2">2-ci hökmdar</option><option value="3">3-cü hökmdar</option></select>
        <button class="act" id="gift">🎁 Hədiyyə et</button> <button class="act danger" id="ungift">Geri al</button></p>
     <p class="dim">Səndə olanlar: ${u.owned.length ? u.owned.map(esc).join(', ') : '—'}</p>
+    <h2>Qut</h2>
+    <p>Balans: <b id="uqut">${Number(u.qut || 0).toLocaleString('az')}</b> QUT</p>
+    <p><input id="gqut" type="number" min="1" max="1000000" step="1" placeholder="Miqdar" style="width:120px"> QUT
+       <button class="act" id="qgift">💰 Qut hədiyyə et</button></p>
+    <p class="dim">Qut dərhal oyunçunun balansına düşür, oyunçuya bildiriş məktubu gedir. Bir dəfəyə ən çox 1 000 000 QUT.</p>
     <h2>Məktub göndər</h2>
     <p><input id="mtitle" placeholder="Başlıq" maxlength="120" style="width:60%"> <input id="mqut" type="number" min="0" max="5000" value="0" style="width:90px"> QUT<br>
        <textarea id="mbody" placeholder="Mətn" maxlength="2000" rows="3" style="width:90%;margin-top:6px"></textarea><br>
@@ -482,6 +487,22 @@ async function openUser(id) {
     if (!title) return alert('Başlıq lazımdır');
     if (to === 'all' && !confirm('Məktub bütün oyunçulara göndərilsin' + (qut ? ` (hər birinə ${qut} QUT)` : '') + '?')) return;
     try { const r = await api('/api/admin/mail', { method: 'POST', body: { to, title, body, qut } }); alert('Göndərildi: ' + r.sent); } catch (e) { alert(e.message); }
+  };
+  // Qut straight into the wallet; one key per gift, so a double click pays once
+  let qutKey = 'adminqut-' + crypto.randomUUID();
+  $('qgift').onclick = async () => {
+    const v = $('gqut').value.trim();
+    const qut = Number(v);
+    if (!/^\d+$/.test(v) || !Number.isInteger(qut) || qut < 1 || qut > 1000000) return alert('Qut 1 ilə 1000000 arasında tam ədəd olmalıdır');
+    if (!confirm(`${u.name} adlı oyunçuya ${qut.toLocaleString('az')} QUT hədiyyə edilsin?`)) return;
+    $('qgift').disabled = true;
+    try {
+      const r = await api(`/api/admin/users/${encodeURIComponent(id)}/qut`, { method: 'POST', body: { qut }, headers: { 'Idempotency-Key': qutKey } });
+      qutKey = 'adminqut-' + crypto.randomUUID();
+      $('uqut').textContent = Number(r.balance).toLocaleString('az');
+      $('gqut').value = '';
+      alert(`Göndərildi: ${qut.toLocaleString('az')} QUT. Yeni balans: ${Number(r.balance).toLocaleString('az')}`);
+    } catch (e) { alert(e.message); } finally { $('qgift').disabled = false; }
   };
   $('msend').onclick = () => mailCall(id);
   $('mall').onclick = () => mailCall('all');
