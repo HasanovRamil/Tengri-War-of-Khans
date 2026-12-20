@@ -95,7 +95,7 @@ var _played := {}
 var _skip: Button
 # online
 var game_id := ""
-var net := {"submitted": false, "waitingFor": [], "deadline": null, "away": [], "error": ""}
+var net := {"submitted": false, "waitingFor": [], "deadline": null, "away": [], "host": false, "error": ""}
 var _seen_round := 0
 var _view_sig := ""
 var _poll := 0.0
@@ -198,9 +198,10 @@ func start(s: Dictionary) -> void:
 	_new_round()
 	rig = MapCamera.new()
 	add_child(rig)
-	rig.bounds = map.world_rect().grow_individual(140, 140, 140, 440)
-	# about as close as the phone starts (a tile a quarter of a phone's width)
-	rig.level = clampf(get_viewport_rect().size.x / 330.0, 1.0, 1.7)
+	rig.map_rect = map.world_rect()
+	rig.bounds = rig.map_rect.grow_individual(140, 140, 140, 440)
+	# close enough that the map fills the screen in both directions (MapCamera.start_level)
+	rig.level = MapCamera.start_level(get_viewport_rect().size, rig.map_rect)
 	rig.tapped.connect(_on_tap)
 	rig.blocks = _ui_covers
 	for c in Rules.cities_of(state, ME):
@@ -3129,6 +3130,7 @@ func load_online() -> void:
 	net.waitingFor = d.get("waitingFor", [])
 	net.deadline = d.get("deadline")
 	net.away = d.get("away", [])
+	net.host = bool(d.get("host", false))
 	var sig := JSON.stringify(view)
 	if state.is_empty():
 		ME = d.me
@@ -3355,7 +3357,9 @@ func _refresh_net() -> void:
 		h.add_child(x)
 		v.add_child(h)
 		v.add_child(UiKit.label(I18n.t("5 dəqiqəyə qayıtmasa, onun yerinə kompüter oynayacaq."), 16, UiKit.GOLD))
-		v.add_child(UiKit.button(I18n.t("Kompüterə ver"), func(): _hand_to_bot(pid), "main"))
+		# only the room's owner may hand a seat to the computer (the server says the same)
+		if net.host:
+			v.add_child(UiKit.button(I18n.t("Kompüterə ver"), func(): _hand_to_bot(pid), "main"))
 		_banner.visible = true
 		return
 

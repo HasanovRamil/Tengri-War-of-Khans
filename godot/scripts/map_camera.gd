@@ -15,6 +15,9 @@ const MIN_ZOOM := 0.35
 const MAX_ZOOM := 2.9 ## soldiers are drawn at 3/4 (UnitView2D.TILE_GROWTH): come as close to them as before
 
 var bounds := Rect2() ## the map, in world pixels
+## the map itself (without the room left around it for the panels): the zoom never goes out
+## further than showing all of it, and the first view covers the screen with it
+var map_rect := Rect2()
 
 var _touches := {} ## index -> screen position
 var _ignored := {} ## touch index -> true: started on the interface
@@ -27,14 +30,53 @@ var _mouse_down := false
 
 func _ready() -> void:
 	make_current()
+	# turning the phone (or resizing the window) changes how far out the whole map fits
+	get_viewport().size_changed.connect(func(): level = level)
 
 
 ## Zoom 1 = a tile is 64 screen pixels
 var level := 1.0:
 	set(v):
-		level = clampf(v, MIN_ZOOM, MAX_ZOOM)
+		level = clampf(v, min_level(), MAX_ZOOM)
 		zoom = Vector2(level, level)
 		_clamp()
+
+
+## The zoom at which the map's rectangle covers the whole screen, in width AND height
+static func cover_level(vs: Vector2, rect: Rect2) -> float:
+	if rect.size.x <= 0.0 or rect.size.y <= 0.0:
+		return MIN_ZOOM
+	return maxf(vs.x / rect.size.x, vs.y / rect.size.y)
+
+
+## The zoom at which the whole map just fits on the screen
+static func fit_level(vs: Vector2, rect: Rect2) -> float:
+	if rect.size.x <= 0.0 or rect.size.y <= 0.0:
+		return MIN_ZOOM
+	return minf(vs.x / rect.size.x, vs.y / rect.size.y)
+
+
+## The first zoom of a game. It used to be "screen width / 330, at most 1.7": on a wide phone
+## in landscape, or with a small map, the whole map then took only the middle of the screen
+## inside a frame of empty sea. Now it looks at both sides of the screen and at the map's
+## size: about a quarter of the short side per tile, and never less than what fills the screen.
+static func start_level(vs: Vector2, rect: Rect2) -> float:
+	var comfy := clampf(minf(vs.x, vs.y) / 330.0, 1.0, 1.7)
+	return clampf(maxf(comfy, cover_level(vs, rect)), MIN_ZOOM, MAX_ZOOM)
+
+
+## How far out the player may zoom: until the whole map is in view (a little sea around it),
+## not down to a speck in the middle of the screen
+static func lowest_level(vs: Vector2, rect: Rect2) -> float:
+	if rect.size == Vector2.ZERO:
+		return MIN_ZOOM
+	return clampf(fit_level(vs, rect) * 0.9, MIN_ZOOM, MAX_ZOOM)
+
+
+func min_level() -> float:
+	if not is_inside_tree():
+		return MIN_ZOOM
+	return lowest_level(get_viewport_rect().size, map_rect)
 
 
 func focus_on(p: Vector2) -> void:
@@ -45,7 +87,7 @@ func focus_on(p: Vector2) -> void:
 ## The view fits the whole map (for overviews)
 func fit_all() -> void:
 	var vs := get_viewport_rect().size
-	level = minf(vs.x / bounds.size.x, vs.y / bounds.size.y) * 0.95
+	level = fit_level(vs, bounds) * 0.95
 	position = bounds.get_center()
 
 
