@@ -79,6 +79,9 @@ function cheaper(p: Player, cost: Partial<Resources>): Partial<Resources> {
 export function buildingCost(p: Player, type: BuildingType): Partial<Resources> {
   let c = BUILDING_COST[type];
   if (type === 'road' && p.civId === 'rome') return {}; // Roma: roads are free
+  // doctrines (shared/doctrines.json): İspaniya roads +1 wood, Avropa Hunları walls +1 stone
+  if (type === 'road' && p.civId === 'spain') c = { ...c, wood: (c.wood ?? 0) + 1 };
+  if (type === 'walls' && p.civId === 'europeanHuns') c = { ...c, stone: (c.stone ?? 0) + 1 };
   if (type === 'walls' && p.civId === 'china') c = { ...c, stone: Math.max(0, (c.stone ?? 0) - 1) };
   return cheaper(p, c);
 }
@@ -87,7 +90,12 @@ export function buildingCost(p: Player, type: BuildingType): Partial<Resources> 
 export function unitCost(p: Player, type: UnitType): Partial<Resources> {
   // a state whose own soldier is stronger (or weaker) pays its own price for it (civs.json unitCost, scripts/unit-pricing.py)
   let c = ((CIVS[p.civId] as any)?.unitCost?.[type] as Partial<Resources> | undefined) ?? UNIT_COST[type];
-  // Faction-specific unit prices are defined explicitly in civs.json; do not add undocumented blanket surcharges here.
+  // doctrines (shared/doctrines.json, the weak side of each state; the price card names them: unitCostParts)
+  const civ = p.civId;
+  if (FOOT.includes(type) && civ === 'greatHuns') c = { ...c, food: (c.food ?? 0) + 1 };
+  if (CAVALRY.includes(type) && type !== 'elephant' && (civ === 'ottoman' || civ === 'england')) c = { ...c, food: (c.food ?? 0) + 1 };
+  if (type === 'elephant' && civ === 'mughal') c = { ...c, food: (c.food ?? 0) + 2 };
+  if (isNaval(type) && civ === 'france') c = { ...c, wood: (c.wood ?? 0) + 1 };
   // Zireh: armouring foot soldiers and riders takes 1 stone more
   if ((FOOT.includes(type) || CAVALRY.includes(type)) && armorOn(p)) c = { ...c, stone: (c.stone ?? 0) + 1 };
   // İspaniya: big ships 2 wood cheaper (Armada)
@@ -131,6 +139,9 @@ export function upgradeCost(p: Player, t: Tile): Partial<Resources> | undefined 
   const lvl = b.level ?? 1;
   if (lvl >= MAX_BUILDING_LEVEL) return undefined;
   let c = UPGRADE_COST[b.type as Workplace][lvl - 1];
+  // doctrines: Qızıl Orda upgrades +1 wood, Monqollar +1 stone
+  if (p.civId === 'goldenHorde') c = { ...c, wood: (c.wood ?? 0) + 1 };
+  if (p.civId === 'mongols') c = { ...c, stone: (c.stone ?? 0) + 1 };
   // Taxıl anbarı: fields grow the city faster but cost 1 wood more to raise
   if (b.type === 'farm' && p.techs.includes('granary')) return cheaper(p, { ...c, wood: (c.wood ?? 0) + 1 });
   return cheaper(p, c);

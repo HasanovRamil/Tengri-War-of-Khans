@@ -139,6 +139,11 @@ static func building_cost(p: Dictionary, type: String) -> Dictionary:
 	var c: Dictionary = Data.buildings.cost[type]
 	if type == "road" and p.civId == "rome":
 		return {}
+	# doctrines (shared/doctrines.json): İspaniya roads +1 wood, Avropa Hunları walls +1 stone
+	if type == "road" and p.civId == "spain":
+		c = _add(c, "wood", 1)
+	if type == "walls" and p.civId == "europeanHuns":
+		c = _add(c, "stone", 1)
 	if type == "walls" and p.civId == "china":
 		c = c.duplicate()
 		c.stone = maxi(0, c.get("stone", 0) - 1)
@@ -146,21 +151,66 @@ static func building_cost(p: Dictionary, type: String) -> Dictionary:
 
 
 static func unit_cost(p: Dictionary, type: String) -> Dictionary:
+	return unit_cost_parts(p, type).cost
+
+
+## A soldier's price and why it is what it is, for the price cards (the same steps as the TypeScript
+## unitCost, in the same order): {cost, base, parts: [{kind, delta, tech?}]}. kind: "strong" (this state's
+## soldier is stronger or weaker: civs.json unitCost), "doctrine" (the state's weak side, doctrines.json),
+## "armor" (Zireh or the state's own armour research), "armada" (İspaniya big ships), "camp" (Ordugah).
+static func unit_cost_parts(p: Dictionary, type: String) -> Dictionary:
 	Data.ensure()
 	var civ: String = p.civId
+	var parts := []
+	var base: Dictionary = Data.units.cost[type]
 	# a state whose own soldier is stronger (or weaker) pays its own price for it (civs.json unitCost)
-	var c: Dictionary = Data.civs.get(civ, {}).get("unitCost", {}).get(type, Data.units.cost[type])
-	# Faction-specific unit prices are defined explicitly in civs.json; no undocumented blanket surcharges.
-	if (foot().has(type) or cavalry().has(type)) and armor_on(p):
+	var c: Dictionary = Data.civs.get(civ, {}).get("unitCost", {}).get(type, base)
+	var step := func(kind: String, before: Dictionary, after: Dictionary, extra := {}) -> void:
+		var delta := {}
+		for k in ["food", "wood", "stone", "gold"]:
+			var d: int = int(after.get(k, 0)) - int(before.get(k, 0))
+			if d != 0:
+				delta[k] = d
+		if not delta.is_empty():
+			var part := {"kind": kind, "delta": delta}
+			part.merge(extra)
+			parts.append(part)
+	step.call("strong", base, c)
+	# doctrines (shared/doctrines.json, the weak side of each state)
+	var cav := cavalry()
+	var before := c
+	if foot().has(type) and civ == "greatHuns":
+		c = _add(c, "food", 1)
+	if cav.has(type) and type != "elephant" and (civ == "ottoman" or civ == "england"):
+		c = _add(c, "food", 1)
+	if type == "elephant" and civ == "mughal":
+		c = _add(c, "food", 2)
+	if is_naval(type) and civ == "france":
+		c = _add(c, "wood", 1)
+	step.call("doctrine", before, c)
+	if (foot().has(type) or cav.has(type)) and armor_on(p):
+		before = c
 		c = _add(c, "stone", 1)
+		step.call("armor", before, c, {"tech": armor_tech(p)})
 	if type == "bigShip" and p.civId == "spain" and c.get("wood", 0):
+		before = c
 		c = c.duplicate()
 		c.wood = maxi(0, c.wood - 2)
-	if not p.techs.has("camp") or not c.get("food", 0):
-		return c
-	c = c.duplicate()
-	c.food = maxi(0, c.food - 1)
-	return c
+		step.call("armada", before, c)
+	if p.techs.has("camp") and c.get("food", 0):
+		before = c
+		c = c.duplicate()
+		c.food = maxi(0, c.food - 1)
+		step.call("camp", before, c, {"tech": "camp"})
+	return {"cost": c, "base": base, "parts": parts}
+
+
+## The research that armours this player's soldiers (Zireh or the state's own one), "" when none
+static func armor_tech(p: Dictionary) -> String:
+	if p.techs.has("armor"):
+		return "armor"
+	var id = Data.civs[p.civId].uniqueTechs.get("armor")
+	return String(id) if id != null and p.techs.has(id) else ""
 
 
 static func upgrade_cost(p: Dictionary, t: Dictionary):
@@ -186,6 +236,11 @@ static func upgrade_cost(p: Dictionary, t: Dictionary):
 	if lvl2 >= max_level():
 		return null
 	var c2: Dictionary = Data.buildings.upgradeCost[b.type][lvl2 - 1]
+	# doctrines: Qızıl Orda upgrades +1 wood, Monqollar +1 stone
+	if p.civId == "goldenHorde":
+		c2 = _add(c2, "wood", 1)
+	if p.civId == "mongols":
+		c2 = _add(c2, "stone", 1)
 	if b.type == "farm" and p.techs.has("granary"):
 		return cheaper(p, _add(c2, "wood", 1))
 	return cheaper(p, c2)

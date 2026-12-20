@@ -1230,7 +1230,7 @@ const withBarracks = (s: GameState, city: City, level = 3) => {
     const hit = previewCombat(g, sp, l).damage;
     const onRider = previewCombat(g, sp, { ...l, type: 'warrior' } as never).damage;
     check(hit > onRider, `spearmen hit lancers harder (${hit} > ${onRider})`);
-    check(JSON.stringify(unitCost(p, 'lancer')) === JSON.stringify({ food: 3, stone: 1, gold: 2 }), 'lancer costs 3 food + 1 stone + 2 gold (Osmanlı riders +1 food)');
+    check(JSON.stringify(unitCost(p, 'lancer')) === JSON.stringify({ food: 4, stone: 1, gold: 2 }), 'lancer costs 3 food + 1 stone + 2 gold (Osmanlı riders +1 food)');
   }
   {
     const { g, p, foe, fx, fy } = mk('macedon');
@@ -1384,9 +1384,9 @@ const withBarracks = (s: GameState, city: City, level = 3) => {
     const { g, p } = mk('rome');
     check(Object.keys(buildingCost(p, 'road')).length === 0, 'Roma: roads are free');
     const sp = mk('spain').p;
-    check((buildingCost(sp, 'road').wood ?? 0) === (buildingCost({ ...sp, civId: 'ottoman' }, 'road').wood ?? 0), 'İspaniya: no undocumented road surcharge');
+    check((buildingCost(sp, 'road').wood ?? 0) === (buildingCost({ ...sp, civId: 'ottoman' }, 'road').wood ?? 0) + 1, 'İspaniya: roads +1 wood');
     const h = mk('europeanHuns').p;
-    check((buildingCost(h, 'walls').stone ?? 0) === (buildingCost({ ...h, civId: 'ottoman' }, 'walls').stone ?? 0), 'Avropa Hunları: no undocumented wall surcharge');
+    check((buildingCost(h, 'walls').stone ?? 0) === (buildingCost({ ...h, civId: 'ottoman' }, 'walls').stone ?? 0) + 1, 'Avropa Hunları: walls +1 stone');
     check(rebellionRounds(mk('macedon').p) === rebellionRounds(p) + 2, 'Makedoniya: rebellion lasts 2 rounds longer');
     check(rebellionRounds(mk('safavid').p) === rebellionRounds(p) + 1, 'Səfəvi: rebellion +1 round');
     check(exchangeRate(mk('safavid').p) === 2 && exchangeRate(p) === 3, 'Səfəvi: market 2 → 1');
@@ -2440,7 +2440,7 @@ for (const kingMoves of [false, true]) {
   check(U.baseOf[RULER_BY_ID.get('ottoman.fatih-sultan-mehmed')!.unitType!] === 'deli', 'Fatih leads with Dəli, not a cannon');
 }
 
-// No undocumented faction-wide unit-cost surcharges: use base prices or explicit civs.json overrides.
+// Doctrine prices (shared/doctrines.json): each state's weak side costs exactly what its text says
 {
   const s = fresh();
   const p = s.players[0];
@@ -2448,16 +2448,16 @@ for (const kingMoves of [false, true]) {
   p.civId = 'europeanHuns';
   check(unitCost(p, 'warrior').food === 2, 'European Huns Piyada costs the base 2 food');
   p.civId = 'greatHuns';
-  check(unitCost(p, 'warrior').food === 2, 'Great Huns Piyada costs the base 2 food');
-  check(unitCost(p, 'spearman').food === 2, 'Great Huns spearman has no undocumented +1 food');
+  check(unitCost(p, 'warrior').food === 3, 'Great Huns: Piyada +1 food (doctrine)');
+  check(unitCost(p, 'spearman').food === 3, 'Great Huns: spearman +1 food (doctrine)');
   p.civId = 'ottoman';
-  check(unitCost(p, 'rider').food === 3, 'Ottoman rider has no undocumented +1 food');
+  check(unitCost(p, 'rider').food === 4, 'Ottoman: riders +1 food (doctrine)');
   p.civId = 'england';
-  check(unitCost(p, 'rider').food === 3, 'English rider has no undocumented +1 food');
+  check(unitCost(p, 'rider').food === 4, 'England: riders +1 food (doctrine)');
   p.civId = 'mughal';
-  check(unitCost(p, 'elephant').food === 4, 'Mughal elephant has no undocumented +2 food');
+  check(unitCost(p, 'elephant').food === 6, 'Mughal: war elephant +2 food (doctrine)');
   p.civId = 'france';
-  check(unitCost(p, 'ship').wood === 5, 'French ship has no undocumented +1 wood');
+  check(unitCost(p, 'ship').wood === 6, 'France: ships +1 wood (doctrine)');
 }
 
 // --- ship cargo: a soldier belongs to exactly one ship, and only its own ship carries it ---
