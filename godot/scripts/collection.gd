@@ -66,6 +66,82 @@ static func rar_i(r: Dictionary) -> int:
 	return maxi(0, RARITIES.find(String(r.get("rarity", "standard"))))
 
 
+## Each rarity's own card frame, drawn in Gemini (art/ui/lp_card_<rarity>.webp, made by
+## scripts/make-card-frames.py): grey stone Standart, blue-silver Nadir, purple crystal Epik, winged gold
+## Əfsanəvi. The art is CARD_ART_W px wide; the corners (CARD_ART_CORNER) hold the ornament and stay whole,
+## the straight sides and the dark inside stretch. CARD_ART_INSET: where the inside window starts in each
+## art. The richer frames are wider, so half of the extra width spills outside the card and half eats into
+## it: every card keeps nearly the same room for its portrait, and the neighbours in a grid do not overlap.
+const CARD_ART_W := 512
+const CARD_ART_CORNER := 200
+const CARD_ART_INSET := [56, 79, 92, 115]
+
+
+static func has_frame_art(k: int) -> bool:
+	return ResourceLoader.exists("res://art/ui/lp_card_%s.webp" % RARITIES[clampi(k, 0, 3)])
+
+
+## The art's scale for a card w x h px (h <= 0: as tall as wide), and how far the frame spills outside it
+static func _frame_fit(k: int, w: float, h: float) -> Vector2:
+	var sc := clampf(minf(w, h if h > 0.0 else w) / CARD_ART_W, 0.05, 2.0)
+	var extra: float = CARD_ART_INSET[k] - CARD_ART_INSET[0]
+	return Vector2(sc, extra * 0.5 * sc)
+
+
+## The card's frame by rarity for a card w px wide (after the scale): its own frame art when there is one,
+## else the low-poly tile tinted by rarity (TINT, or tint) as before; dim: a card the player does not have yet
+static func rarity_box(k: int, w: float, pad: float, dim := false, tint := Color(-1, 0, 0), h := -1.0) -> StyleBoxTexture:
+	k = clampi(k, 0, 3)
+	var sb: StyleBoxTexture
+	if has_frame_art(k):
+		var f := _frame_fit(k, w, h)
+		var p := maxf(pad, CARD_ART_INSET[k] * f.x - f.y)
+		sb = Yurt.small_box("lp_card_" + RARITIES[k], CARD_ART_CORNER, f.x, Vector4(p, p, p, p))
+		sb.expand_margin_left = f.y
+		sb.expand_margin_right = f.y
+		sb.expand_margin_top = f.y
+		sb.expand_margin_bottom = f.y
+		sb.modulate_color = Color(0.55, 0.55, 0.55) if dim else Color.WHITE
+	else:
+		sb = Yurt.small_box("lp_tile", 17, clampf(w / 110.0, 0.4, 1.0), Vector4(pad, pad, pad, pad))
+		var t: Color = TINT[k] if tint.r < 0.0 else tint
+		sb.modulate_color = t * Color(0.55, 0.55, 0.55) if dim else t
+	return sb
+
+
+## The frame art as the back of a card that draws its content itself (the setup screen's ruler cards,
+## which still glow around it when chosen): the first child, so the content stays on top. null when that
+## rarity has no art yet.
+static func frame_overlay(parent: Control, k: int) -> Control:
+	k = clampi(k, 0, 3)
+	if not has_frame_art(k):
+		return null
+	var holder := Control.new()
+	holder.name = "RarityFrame"
+	holder.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	holder.set_anchors_preset(Control.PRESET_FULL_RECT)
+	var tex := UiKit.art("lp_card_" + RARITIES[k])
+	holder.draw.connect(func():
+		# a little finer than on a portrait card: these cards hold a name and a state row near the edge
+		var f := _frame_fit(k, parent.size.x * 0.8, parent.size.y * 0.8)
+		var sb := StyleBoxTexture.new()
+		sb.texture = tex
+		var m := CARD_ART_CORNER
+		sb.texture_margin_left = m
+		sb.texture_margin_right = m
+		sb.texture_margin_top = m
+		sb.texture_margin_bottom = m
+		# drawn at the art's own size, then scaled down, so the corners keep their detail
+		var r := Rect2(-holder.position, parent.size).grow(f.y)
+		holder.draw_set_transform(r.position, 0.0, Vector2(f.x, f.x))
+		holder.draw_style_box(sb, Rect2(Vector2.ZERO, r.size / f.x))
+		holder.draw_set_transform(Vector2.ZERO))
+	parent.resized.connect(holder.queue_redraw)
+	parent.add_child(holder)
+	parent.move_child(holder, 0)
+	return holder
+
+
 ## The Legendary edge, on top of a card's own rarity frame: a soft orange glow outside, a thick gold
 ## rim, a thin light line just inside it and a gold gem on each corner, so the top rarity stands out
 ## from Epik at a glance. It draws over its parent's whole rect (a PanelContainer or a Button alike);
@@ -391,7 +467,9 @@ func _card(id: String, w: float) -> Control:
 	b.focus_mode = Control.FOCUS_NONE
 	b.custom_minimum_size = Vector2(w, w * 1.32) * _u
 	b.tooltip_text = rname(r) if mine else I18n.t(RARITY_NAMES[k])
-	var sb := _box("lp_tile", 17, clampf(w / 110.0, 0.5, 1.0), TINT[k] if mine else TINT[k] * Color(0.55, 0.55, 0.55), 5.0)
+	# small cards (the wide screen) get a finer frame, so the name still fits
+	var fw := w * _u * (0.75 if w < 130.0 else 1.0)
+	var sb := rarity_box(k, fw, 5.0 * _u, not mine, Color(-1, 0, 0), fw * 1.32)
 	for st in ["normal", "hover", "pressed", "focus", "hover_pressed"]:
 		b.add_theme_stylebox_override(st, sb)
 	b.pressed.connect(func():
@@ -400,10 +478,12 @@ func _card(id: String, w: float) -> Control:
 		_build())
 	var v := _v(2)
 	v.set_anchors_preset(Control.PRESET_FULL_RECT)
-	v.offset_left = 6 * _u
-	v.offset_right = -6 * _u
-	v.offset_top = 6 * _u
-	v.offset_bottom = -4 * _u
+	# inside the frame: a Button does not place its children by the style's margins
+	var inn := maxf(6 * _u, sb.content_margin_left)
+	v.offset_left = inn
+	v.offset_right = -inn
+	v.offset_top = inn
+	v.offset_bottom = -maxf(4 * _u, sb.content_margin_bottom - 2 * _u)
 	b.add_child(v)
 	var tex := portrait(r) if mine else null
 	if tex != null:
@@ -434,7 +514,7 @@ func _card(id: String, w: float) -> Control:
 		nm.clip_text = true
 		nm.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 		v.add_child(nm)
-	if k == 3:
+	if k == 3 and not has_frame_art(3):
 		legend_edge(b, _u, 1.0, 10.0, not mine)
 	return b
 
@@ -458,7 +538,7 @@ func _build_detail() -> void:
 	# the portrait
 	var face := PanelContainer.new()
 	face.name = "Portrait"
-	face.add_theme_stylebox_override("panel", _box("lp_tile", 17, 1.0, TINT[k], 8.0))
+	face.add_theme_stylebox_override("panel", rarity_box(k, (290.0 if _wide else 330.0) * _u, 8.0 * _u, false, Color(-1, 0, 0), (290.0 if _wide else 330.0) * _u))
 	face.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	face.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	var sz := 290.0 if _wide else 330.0
@@ -476,7 +556,7 @@ func _build_detail() -> void:
 		q.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 		q.custom_minimum_size = Vector2(sz, sz) * _u
 		face.add_child(q)
-	if k == 3:
+	if k == 3 and not has_frame_art(3):
 		legend_edge(face, _u, 1.0, 12.0)
 	top.add_child(face)
 	# the name, the rarity, the state, the soldier
