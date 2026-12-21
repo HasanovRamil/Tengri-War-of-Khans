@@ -73,6 +73,7 @@ func _screens() -> Array:
 		["crate_open", true, func(): StoreScreen.tab = "chests", func(s): s._show_drops("", [{"rulerId": "europeanHuns.attila", "civId": "europeanHuns", "rarity": "legendary"}], "legendary")],
 		["crate_reveal", true, func(): StoreScreen.tab = "chests", func(s): s._reveal("", [{"rulerId": "europeanHuns.attila", "civId": "europeanHuns", "rarity": "legendary", "duplicate": true, "qut": 3000}], "legendary")],
 		["streak", true, func(): Store.wallet = {"qut": 1250, "streak": {"count": 11, "claimedToday": false, "missed": 0, "restorable": false, "restoreCost": 0, "next": 12}}, null],
+		["streak_two_months", true, func(): Store.wallet = {"qut": 1250, "streak": {"count": 57, "claimedToday": false, "missed": 0, "restorable": false, "restoreCost": 0, "next": 58}}, null],
 		["streak_broken", true, func(): Store.wallet = {"qut": 1250, "streak": {"count": 11, "claimedToday": false, "missed": 1, "restorable": true, "restoreCost": 72, "next": 1}}, null],
 		["leaderboard", true, func(): pass, func(s): s.data = _board(); s._build()],
 		["ledger", true, func(): Store.wallet = {"qut": 1250}, func(s): s.loaded = true; s.error = ""; s.rows = _ledger(); s._build()],

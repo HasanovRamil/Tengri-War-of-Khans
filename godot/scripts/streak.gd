@@ -1,10 +1,13 @@
 class_name StreakScreen
 extends Control
 ## The daily login chain (mock-up 14): "N gün ardıcıl", this week's seven days (taken, today, the next ones;
-## day 7 the big one), the long road to 365 days with its chests, and restoring a broken chain for Qut.
+## day 7 the big one), the next big gift (a Legendary chest after 2 months and after a year), the long road
+## to 365 days with its chests, and restoring a broken chain for Qut.
 ## The rules are the server's (src/game/wallet.ts streakGift / streakState); this page shows Store.wallet.
 
 static var return_to_scene := "home"
+## The stops on the long road (their gifts come from store.json: 60 and 365 are Legendary chests)
+const ROAD := [7, 14, 30, 60, 100, 180, 270, 365]
 
 var _u := 1.0
 var _wide := false
@@ -51,6 +54,21 @@ static func gift_of(n: int) -> Dictionary:
 	return {"qut": 0}
 
 
+## What a stop on the road is called besides its day number: "2 ay", "1 il"
+static func road_name(n: int) -> String:
+	if n == 365:
+		return I18n.t("1 il")
+	if n % 30 == 0:
+		return I18n.t("{n} ay", {"n": n / 30})
+	if n % 7 == 0:
+		return I18n.t("{n} həftə", {"n": n / 7})
+	return ""
+
+
+static func is_legendary(g: Dictionary) -> bool:
+	return String(g.get("chest", "")) == "legendary"
+
+
 static func gift_text(g: Dictionary) -> String:
 	if g.has("chest"):
 		return I18n.t(StoreScreen.CHEST_NAMES.get(String(g.chest), String(g.chest)))
@@ -94,30 +112,28 @@ func _build() -> void:
 	body.add_child(g)
 	if _note != "":
 		body.add_child(Lp.tc(_note, 17.0, Lp.GREEN, u, true))
+	# the next big gift: the nearest Legendary chest on the road and how many days are left
+	var goal := 0
+	for n in ROAD:
+		if n > count and is_legendary(gift_of(n)):
+			goal = n
+			break
+	if goal > 0:
+		body.add_child(_goal(goal, count))
 	# the long road
 	body.add_child(Lp.plank(I18n.t("Uzunmüddətli mükafatlar yolu"), u))
 	var pill := Lp.plate(u, Color.WHITE, 16.0)
 	pill.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	pill.add_child(Lp.tc(I18n.t("{a} / {b} gün", {"a": count, "b": 365}), 16.0, Lp.CREAM, u))
 	body.add_child(pill)
-	var road := Lp.h(u, 6)
+	var road := GridContainer.new()
 	road.name = "Road"
-	road.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	road.alignment = BoxContainer.ALIGNMENT_CENTER
-	for n in [30, 60, 100, 180, 270, 365]:
-		var gift := gift_of(n)
-		var col := Lp.v(u, 4)
-		col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		var pic := "lp_chest_" + String(gift.chest) if gift.has("chest") else "st_coin"
-		var im := Lp.img(pic, Vector2(70, 56), u)
-		if count >= n:
-			im.modulate = Color(0.55, 0.55, 0.55)
-		col.add_child(im)
-		col.add_child(Lp.tc(I18n.t("{n}. gün", {"n": n}), 15.0, Lp.GOLD if count < n else Lp.SOFT, u))
-		var gl := Lp.tc(gift_text(gift), 12.0, Lp.SOFT, u, true)
-		gl.custom_minimum_size.x = 80.0 * u
-		col.add_child(gl)
-		road.add_child(col)
+	road.columns = ROAD.size() if _wide else 4
+	road.add_theme_constant_override("h_separation", int(10 * u))
+	road.add_theme_constant_override("v_separation", int(12 * u))
+	road.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	for n in ROAD:
+		road.add_child(_stop(n, count))
 	body.add_child(road)
 	body.add_child(Lp.bar(float(count) / 365.0, u, 12.0))
 	# restoring
@@ -148,7 +164,7 @@ func _build() -> void:
 func _day(n: int, taken: bool, today: bool, seventh: bool) -> Control:
 	var u := _u
 	var gift := gift_of(n)
-	var tint := Color(1.35, 1.1, 0.75) if seventh or today else Color.WHITE
+	var tint := Color(1.35, 1.1, 0.75) if seventh or today or is_legendary(gift) else Color.WHITE
 	var p := Lp.tile(u, tint, 8.0)
 	p.name = "Day%d" % n
 	var w := (118.0 if _wide else 150.0) * (1.25 if seventh and not _wide else 1.0)
@@ -169,6 +185,54 @@ func _day(n: int, taken: bool, today: bool, seventh: bool) -> Control:
 		b.name = "Take"
 		v.add_child(b)
 	p.add_child(v)
+	return p
+
+
+## "Növbəti böyük hədiyyə": the Legendary chest, its day ("60. gün · 2 ay ard-arda") and the days left
+func _goal(n: int, count: int) -> Control:
+	var u := _u
+	var p := Lp.panel(u, Color(1.3, 1.05, 0.7), 18.0)
+	p.name = "Goal"
+	var h := Lp.h(u, 16)
+	h.add_child(Lp.img("lp_chest_legendary", Vector2(120, 104), u))
+	var v := Lp.v(u, 4)
+	v.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	v.alignment = BoxContainer.ALIGNMENT_CENTER
+	v.add_child(Lp.t(I18n.upper(I18n.t("Növbəti böyük hədiyyə")), 15.0, Lp.SOFT, u))
+	v.add_child(Lp.t(gift_text(gift_of(n)), 24.0, Lp.GOLD, u))
+	var when := I18n.t("{n}. gün", {"n": n}) + " · " + (I18n.t("1 il ard-arda") if n == 365 else I18n.t("{m} ay ard-arda", {"m": n / 30}))
+	v.add_child(Lp.t(when, 16.0, Lp.CREAM, u, true))
+	v.add_child(Lp.t(I18n.t("{d} gün qaldı", {"d": n - count}), 16.0, Lp.GREEN, u))
+	var bar := Lp.bar(float(count) / float(n), u, 10.0)
+	v.add_child(bar)
+	h.add_child(v)
+	p.add_child(h)
+	return p
+
+
+## One stop on the long road: the chest (or Qut), "60. gün", "2 ay"; Legendary stops in gold, taken ones grey
+func _stop(n: int, count: int) -> Control:
+	var u := _u
+	var gift := gift_of(n)
+	var leg := is_legendary(gift)
+	var p := Lp.tile(u, Color(1.4, 1.1, 0.6) if leg else Color.WHITE, 8.0)
+	p.name = "Stop%d" % n
+	p.custom_minimum_size = Vector2(118.0 if _wide else 150.0, 176.0) * u
+	var col := Lp.v(u, 2)
+	col.alignment = BoxContainer.ALIGNMENT_CENTER
+	col.add_child(Lp.tc(I18n.t("{n}. gün", {"n": n}), 15.0, Lp.GOLD if count < n else Lp.SOFT, u))
+	var pic := "lp_chest_" + String(gift.chest) if gift.has("chest") else "st_coin"
+	col.add_child(Lp.img(pic, Vector2(84, 66) if leg else Vector2(70, 56), u))
+	var gl := Lp.tc(gift_text(gift), 13.0, Lp.CREAM if leg else Lp.SOFT, u, true)
+	gl.custom_minimum_size.x = 100.0 * u
+	col.add_child(gl)
+	var nm := road_name(n)
+	if count >= n:
+		col.add_child(Lp.tc("✓ " + I18n.upper(I18n.t("Alındı")), 12.0, Lp.SOFT, u))
+		p.modulate = Color(0.7, 0.68, 0.66)
+	elif nm != "":
+		col.add_child(Lp.tc(I18n.upper(nm), 12.0, Lp.GOLD if leg else Lp.SOFT, u))
+	p.add_child(col)
 	return p
 
 

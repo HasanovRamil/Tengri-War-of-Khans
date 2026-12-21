@@ -273,7 +273,7 @@
     ],
     "starterRulers": 3,
     "streak": {
-      "_doc": "Gündəlik giriş zənciri (365 gün). days: 1..30-cu günlər. Sonra: after (hər gün Qut), monthly: hər 30-cu gündə (60, 90...) növbə ilə sandıq, milestones: o günün hədiyyəsi (aylığın yerinə). xp: hər gün. restore: buraxılan gün windowDays ərzində base + perDay × zəncir, ən çox cap Qut ilə bərpa olunur.",
+      "_doc": "Gündəlik giriş zənciri (365 gün). days: 1..30-cu günlər. Sonra: after (hər gün Qut), monthly: hər 30-cu gündə (90, 120...) növbə ilə sandıq, milestones: o günün hədiyyəsi (aylığın yerinə): 60-cı gün (2 ay ard-arda) və 365-ci gün Əfsanəvi sandıq. xp: hər gün. restore: buraxılan gün windowDays ərzində base + perDay × zəncir, ən çox cap Qut ilə bərpa olunur.",
       "days": [
         {
           "qut": 10
@@ -386,6 +386,9 @@
         ]
       },
       "milestones": {
+        "60": {
+          "chest": "legendary"
+        },
         "100": {
           "chest": "rare"
         },
