@@ -10,8 +10,8 @@ resolves every turn itself and sends each player only what their fog of war allo
 curl -fsSL https://get.docker.com | sh
 
 # get the code
-git clone https://github.com/HRamil/tengri-rise-of-khans.git
-cd tengri-rise-of-khans
+git clone https://github.com/HasanovRamil/Tengri-War-of-Khans.git
+cd Tengri-War-of-Khans
 
 # e-mail login settings (Gmail app password) — this file stays only on the server
 cp server/.env.example server/.env
@@ -46,17 +46,7 @@ Keep it running with pm2: `npm i -g pm2 && pm2 start "npm start" --name tengri &
 ## HTTPS (needed for store builds)
 
 Expo Go accepts plain `http://`, but App Store / Play Store builds need `https://`.
-Point a domain (e.g. `tengri.example.com`) at the server and put Caddy in front:
-
-```
-# /etc/caddy/Caddyfile
-tengri.example.com {
-  reverse_proxy localhost:1313
-}
-```
-
-`apt install caddy`, then use `https://tengri.example.com` in the app. Caddy gets the
-certificate by itself and also proxies the WebSocket (`/ws`).
+The official domain is `https://tengriwarofkhans.com`. Point its A record to the VPS, then install the Caddy config from [`server/Caddyfile`](Caddyfile). Caddy serves the `website/` static landing page and proxies the API, WebSocket, legal pages, downloads and hidden admin path to the same Node backend on `127.0.0.1:1313`. It obtains HTTPS certificates automatically when ports 80 and 443 are reachable.
 
 ## E-mail login
 
