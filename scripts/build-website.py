@@ -2,7 +2,7 @@
 """Build the website's own images and data from the game's art (python3 scripts/build-website.py).
 
 The website (website/) no longer loads anything from GitHub: it gets small, watermarked copies made here.
-  website/img/logo.webp, logo-full.webp, favicon.png, apple-touch-icon.png  the newest brand art (godot/art/brand)
+  website/img/logo.webp, logo-full.webp, favicon.png, apple-touch-icon.png  the newest brand art (godot/art/brand), favicon on a clear background
   website/img/hero.webp                                                     the hero background (store/itch-background.jpg)
   website/img/kings/<civ>.webp                                              ruler cards: 320 px, watermarked
   website/img/shots/<n>.webp                                                game screenshots: 1280 px, watermarked
@@ -10,7 +10,7 @@ The website (website/) no longer loads anything from GitHub: it gets small, wate
 
 Only rulers drawn in the new art style are shown (OLD_STYLE lists the kingdoms still waiting for new art:
 take a kingdom out of that list once its godot/art/kings/<civ>.webp is redrawn, then run this again).
-Screenshots: every .png/.jpg in website/shots-src/ if that folder has any, else store/itch-screenshots/.
+Screenshots: every .png/.jpg in store/website-shots/ (outside website/, so the originals are never served) if it has any, else store/itch-screenshots/.
 Needs Pillow.
 """
 import json
@@ -88,9 +88,12 @@ def main():
     save(fit(medal, 160), os.path.join(IMG, 'logo.webp'), 85)
     full = Image.open(os.path.join(ROOT, 'godot/art/brand/splash.png')).convert('RGBA')
     save(fit(full.crop(full.getbbox()), 560), os.path.join(IMG, 'logo-full.webp'), 85)
-    icon = Image.open(os.path.join(ROOT, 'godot/icon.png')).convert('RGBA')
-    icon.resize((64, 64), Image.LANCZOS).save(os.path.join(IMG, 'favicon.png'))
-    icon.resize((180, 180), Image.LANCZOS).save(os.path.join(IMG, 'apple-touch-icon.png'))
+    # favicon: the medallion alone on a clear background (no dark square)
+    side = max(medal.size)
+    square = Image.new('RGBA', (side, side), (0, 0, 0, 0))
+    square.paste(medal, ((side - medal.width) // 2, (side - medal.height) // 2), medal)
+    square.resize((64, 64), Image.LANCZOS).save(os.path.join(IMG, 'favicon.png'))
+    square.resize((180, 180), Image.LANCZOS).save(os.path.join(IMG, 'apple-touch-icon.png'))
 
     hero = Image.open(os.path.join(ROOT, 'store/itch-background.jpg')).convert('RGB')
     save(fit(hero, 1920), os.path.join(IMG, 'hero.webp'), 70)
@@ -114,7 +117,7 @@ def main():
         json.dump(shown, fh, ensure_ascii=False, separators=(',', ':'))
 
     # screenshots
-    src_dir = os.path.join(OUT, 'shots-src')
+    src_dir = os.path.join(ROOT, 'store', 'website-shots')
     if not (os.path.isdir(src_dir) and any(f.lower().endswith(('.png', '.jpg', '.jpeg')) for f in os.listdir(src_dir))):
         src_dir = os.path.join(ROOT, 'store/itch-screenshots')
     shots_dir = os.path.join(IMG, 'shots')

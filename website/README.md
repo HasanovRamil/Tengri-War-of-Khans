@@ -29,7 +29,7 @@ The site uses only its own files: `img/` (logo, hero, watermarked ruler cards an
 - ruler cards only for kingdoms drawn in the new art style; `OLD_STYLE` in the script lists the kingdoms still
   waiting for new art (take one out once its `godot/art/kings/<civ>.webp` is redrawn, then run the script again);
 - every picture carries the TENGRI medallion and "TENGRI WAR OF KHANS" across it, and is served small;
-- screenshots from `website/shots-src/` if it has any, otherwise `store/itch-screenshots/`.
+- screenshots from `store/website-shots/` (kept outside `website/`, so the full-size originals are never served) if it has any, otherwise `store/itch-screenshots/`.
 
 The page blocks the right-click menu, dragging, printing and the usual save / view-source / developer-tools
 shortcuts. Nothing shown in a browser can be fully protected, which is why the pictures are watermarked copies.
