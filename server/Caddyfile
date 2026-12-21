@@ -1,0 +1,14 @@
+# Official TENGRI site + API on one domain.
+# Adjust the website path if the repository is checked out elsewhere on the VPS.
+tengriwarofkhans.com {
+    @website path / /index.html /styles.css /app.js /config.js /robots.txt /sitemap.xml
+    handle @website {
+        root * /home/ramil/Tengri-War-of-Khans/website
+        file_server
+    }
+
+    # The same Node process serves REST, WebSocket, legal pages, downloads and the private admin path.
+    handle {
+        reverse_proxy 127.0.0.1:1313
+    }
+}
