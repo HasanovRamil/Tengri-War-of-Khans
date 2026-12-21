@@ -911,8 +911,8 @@ function summary(g: Game, userId?: string) {
 
 // ---------- HTTP ----------
 
-// The public address is https://api.ocaq.net/ramilisaugur. The proxy normally strips
-// that prefix; if it ever passes it through, drop it here so both ways work.
+// The public API, policy pages and WebSocket share https://tengriwarofkhans.com.
+// Keep BASE_PATH empty for the official same-domain deployment; set only for a legacy proxy transition.
 const BASE_PATH = (process.env.BASE_PATH ?? '').replace(/\/+$/, '');
 const stripBase = (url: string) => (BASE_PATH && (url === BASE_PATH || url.startsWith(BASE_PATH + '/') || url.startsWith(BASE_PATH + '?')) ? url.slice(BASE_PATH.length) || '/' : url);
 
