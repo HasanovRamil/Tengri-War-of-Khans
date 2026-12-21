@@ -3,7 +3,8 @@
 import { DatabaseSync } from 'node:sqlite';
 import { Economy } from './economy';
 import { admobConfig, fetchAdmobReport, moneyMicros, parseOrder } from './revenue-sources';
-import { Analytics, CATEGORIES, CATEGORY_SQL, Clock, SESSION_TIMEOUT_MS, acquisitionOf, adRevenueFromCsv, categoryOf, normDay, parseCsv, purchaseCategory, toCsv, type RulerInfo } from './analytics';
+import { SiteCounter, isWebGameStart } from './site-counts';
+import { Analytics, SITE_KEYS, CATEGORIES, CATEGORY_SQL, Clock, SESSION_TIMEOUT_MS, acquisitionOf, adRevenueFromCsv, categoryOf, normDay, parseCsv, purchaseCategory, toCsv, type RulerInfo } from './analytics';
 
 const check = (ok: boolean, what: string) => { if (!ok) throw new Error(`FAILED: ${what}`); console.log('ok:', what); };
 const throws = (fn: () => unknown) => { try { fn(); return false; } catch { return true; } };
@@ -15,7 +16,7 @@ const A = new Analytics(db, { utcOffsetMin: 240 });
 
 // ---------- migrations ----------
 check(A.migrate().length === 0, 'migrations run once: a second start applies nothing');
-check((db.prepare(`SELECT COUNT(*) AS n FROM schema_migrations`).get() as { n: number }).n === 1, 'the migration is recorded');
+check((db.prepare(`SELECT COUNT(*) AS n FROM schema_migrations`).get() as { n: number }).n === 2, 'the migrations are recorded');
 
 // ---------- the ledger's categories: SQL and TypeScript agree ----------
 const kinds = ['pack:qut_500', 'refund:qut_500', 'video', 'admin:qut', 'admin:gift', 'migrate', 'chest:standard', 'chest:weekly', 'duplicate', 'starter:chest', 'streak:7:chest', 'ruler', 'collection:Mongol',
@@ -276,4 +277,24 @@ const rep = await fetchAdmobReport({ publisherId: 'pub-1', clientId: 'c', client
 check(rep.length === 1 && rep[0].day === '2026-12-18' && rep[0].earningsMicros === 2_500_000 && rep[0].impressions === 900 && rep[0].currency === 'USD' && calls.length === 2, 'AdMob network report rows are read');
 const o = parseOrder({ state: 'PROCESSED', total: { currencyCode: 'AZN', units: '8', nanos: 490000000 }, tax: { currencyCode: 'AZN', units: '1', nanos: 290000000 }, developerRevenueInBuyerCurrency: { currencyCode: 'AZN', units: '6', nanos: 120000000 } });
 check(o.grossMicros === 8_490_000 && o.taxMicros === 1_290_000 && o.netMicros === 6_120_000 && o.currency === 'AZN' && moneyMicros(undefined) === undefined, "Google's order money is read in micros");
+// ---------- the website's counters ----------
+{
+  const day1 = Date.UTC(2026, 11, 21, 19, 30); // 2026-12-21 23:30 in Baku
+  const day2 = day1 + 60 * 60_000; // 2026-12-22 00:30 in Baku: the next local day
+  const sc = new SiteCounter((k, now) => A.countSite(k, now));
+  check(sc.hit('google_play', '1.2.3.4', day1) && !sc.hit('google_play', '1.2.3.4', day1 + 60_000), 'a second click from the same address within 30 minutes is not counted again');
+  check(sc.hit('itch', '1.2.3.4', day1) && sc.hit('google_play', '5.6.7.8', day1), 'another card, or another address, is counted');
+  check(sc.hit('google_play', '1.2.3.4', day2), 'the same address counts again after 30 minutes');
+  check(!sc.hit('evil', '1.2.3.4', day1) && !sc.hit(undefined, '1.2.3.4', day1) && !sc.hit('<script>', '9.9.9.9', day1), 'only the known keys are counted');
+  const all = A.site(0, day2 + 86_400_000);
+  check(all.totals.google_play === 3 && all.totals.itch === 1 && all.totals.visit === 0 && Object.keys(all.totals).length === SITE_KEYS.length, 'totals per key');
+  check(all.daily.length === 2 && all.daily[0].day === '2026-12-21' && all.daily[0].google_play === 2 && all.daily[1].day === '2026-12-22' && all.daily[1].google_play === 1, 'days follow Baku time');
+  check(all.since === '2026-12-21', 'the first counted day');
+  const one = A.site(A.clock.dayStart(day2), A.clock.dayStart(day2) + 86_400_000);
+  check(one.totals.google_play === 1 && one.totals.itch === 0 && one.daily.length === 1, 'a one-day range');
+  const cols = db.prepare('PRAGMA table_info(site_counts)').all() as { name: string }[];
+  check(cols.map((c) => c.name).join(',') === 'day,key,count', 'the table holds only the day, the key and the number');
+  check(isWebGameStart('GET', '/index.pck', undefined) && isWebGameStart('GET', '/index.pck', 'bytes=0-') && !isWebGameStart('GET', '/index.pck', 'bytes=1000-') && !isWebGameStart('GET', '/index.js', undefined) && !isWebGameStart('HEAD', '/index.pck', undefined), 'a web game start is the first request for the game pack');
+}
+
 console.log('analytics-test: all passed');

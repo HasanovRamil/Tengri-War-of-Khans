@@ -58,6 +58,8 @@ file (it ignores the new tables). At start the server also copies every purchase
 | `GET …/audit?target&admin&action&before` | audit.view | the audit log |
 | `GET/POST …/staff` | staff.manage | give / take the moderator or super role |
 | `GET/POST …/settings` `{collect, reason}` | settings.manage | the collection switch |
+| `POST /api/site/hit?k=<key>` | public | the website's counter (visit, google_play, itch, windows, mac, web); 204, 60/min per IP |
+| `GET …/site?range` | analytics.view | the website: visits, platform-card clicks, browser games started, per day |
 
 `range` = `today | yesterday | last7 | last30 | this_month | prev_month | all | custom&from=YYYY-MM-DD&to=YYYY-MM-DD`
 (days in `REPORT_UTC_OFFSET_MIN`, Baku by default).
@@ -133,3 +135,14 @@ With it on:
 - Manufacturer: Godot has no portable call for it; the model string is kept.
 - Chests are sold only for Qut, so their real-money revenue is always 0.
 - "Other known expenses" has no source in the game yet; the report shows it as not recorded.
+
+## The website's counters (page «Sayt»)
+
+The official site (`website/`) reports, with a beacon, a **visit** when its page opens and a **click** on each
+platform card: Google Play, itch.io, Windows, macOS, the web version. The browser game at `/tengriwarofkhans/`
+counts a **game started** when the engine fetches the game pack (`*.pck`), so a page opened by a crawler is not a
+play. Code: `server/site-counts.ts`, the table `site_counts` (migration `analytics-002`).
+
+Only totals per Baku day are stored (`day, key, count`): no account, cookie, device id or address. Repeats from the
+same address within 30 minutes count once; the address is held only in memory, hashed with a key made at start, and
+forgotten after 30 minutes. These counts do not depend on the collection switch (they hold nothing about a person).
