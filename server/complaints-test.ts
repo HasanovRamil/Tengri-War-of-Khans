@@ -151,6 +151,11 @@ try {
   check(left.every((c: { userId: string | null; userName: string }) => c.userId === null && c.userName === ''), 'a deleted account leaves no name');
   console.log('COMPLAINTS_OK');
 } finally {
-  srv.kill();
-  fs.rmSync(dir, { recursive: true, force: true });
+  // the server writes its files once more when it stops: remove the folder only after it has exited
+  if (srv.exitCode === null && srv.signalCode === null) {
+    const gone = new Promise((r) => srv.once('exit', r));
+    srv.kill();
+    await gone;
+  }
+  fs.rmSync(dir, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 });
 }
