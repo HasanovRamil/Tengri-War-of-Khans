@@ -153,6 +153,25 @@ func tile_at(p: Vector2) -> Vector2i:
 	return Vector2i(roundi((a + b) * 0.5), roundi((b - a) * 0.5))
 
 
+## Where the town on tile c is drawn (its solid part, board pixels), or an empty Rect2 when there is
+## no town there or the tile is under the clouds. A town stands taller than its tile: its roofs reach
+## over the tiles behind it, and a click there must still open the town (see Game.pick_tile).
+func town_rect(c: Vector2i) -> Rect2:
+	var city = cities.get(c)
+	var t := _tile(c)
+	if city == null or t.is_empty() or t.terrain == "fog":
+		return Rect2()
+	var p := to_px(c)
+	var w := TW * CITY_TILE_FIT
+	var h := w * 0.6 # a village or a drawn town: low
+	var pic := _city_picture(city)
+	if pic != null:
+		h = w * (float(pic.get_height()) / maxf(1.0, float(pic.get_width())))
+	# the pictures have a clear margin round the buildings: keep to their solid middle
+	var bottom := p.y + TH * CITY_Y_ANCHOR
+	return Rect2(Vector2(p.x - w * 0.4, bottom - h * 0.82), Vector2(w * 0.8, h * 0.82))
+
+
 func world_rect() -> Rect2:
 	var n := grid.width + grid.height
 	return Rect2(Vector2.ZERO, Vector2(n * TW * 0.5, n * TH * 0.5 + MapArt.PAD + MapArt.DEPTH))

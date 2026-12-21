@@ -131,6 +131,10 @@ jobs:
           timeout 240 xvfb-run -a $GODOT --path godot --rendering-driver opengl3 res://tests/diplomacy_shots.tscn
           echo "Running tap_through (a tap on a town button must not reach the map)"
           timeout 240 xvfb-run -a $GODOT --path godot --rendering-driver opengl3 res://tests/tap_through.tscn
+          echo "Running click_pick (a mouse click lands on the town or soldier it shows; a grey button says why)"
+          timeout 240 xvfb-run -a $GODOT --path godot --rendering-driver opengl3 res://tests/click_pick.tscn
+          echo "Running setup_scroll (a choice on the set-up page keeps the page where it was scrolled)"
+          timeout 240 xvfb-run -a $GODOT --path godot --rendering-driver opengl3 res://tests/setup_scroll.tscn
           echo "Running leave_mid_round (leaving the game while the computers think must not crash)"
           timeout 240 xvfb-run -a $GODOT --path godot --rendering-driver opengl3 res://tests/leave_mid_round.tscn
           echo "Running keep_orders (leaving the game by mistake keeps this round's orders)"

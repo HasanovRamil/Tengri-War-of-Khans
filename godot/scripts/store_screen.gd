@@ -118,7 +118,7 @@ func set_tab(t: String) -> void:
 ## The low-poly store (mock-ups 6–10): "‹ MAĞAZA", the Qut pill and the gear, five tabs, the tab's page
 ## in a scroll, the round buttons at the bottom
 func _build() -> void:
-	var parts := Yurt.frame(self, I18n.t("Mağaza"), _back, {"no_panel": true, "qut_pill": true})
+	var parts := Yurt.frame(self, I18n.t("Mağaza"), _back, {"no_panel": true, "qut_pill": true, "page": "store:" + tab})
 	_timer_label = null
 	_modal = null
 	_built_for = size

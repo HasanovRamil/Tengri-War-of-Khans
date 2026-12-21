@@ -783,8 +783,8 @@ static func input(placeholder: String, text := "", secret := false) -> LineEdit:
 	e.placeholder_text = placeholder
 	e.text = text
 	e.secret = secret
-	e.custom_minimum_size = Vector2(0, 64)
-	e.add_theme_font_size_override("font_size", 24)
+	e.custom_minimum_size = Vector2(0, 76)
+	e.add_theme_font_size_override("font_size", 25)
 	e.add_theme_color_override("font_color", TEXT)
 	e.add_theme_color_override("font_placeholder_color", DIM.darkened(0.2))
 	e.add_theme_color_override("caret_color", GOLD)
@@ -877,20 +877,34 @@ static func nav_page(root: Control, active: String, title_text: String, back: Ca
 	return [f.body, f.bottom, f.head]
 
 
-## Screens with the "keep_scroll" meta rebuild themselves (a poll, a switch): they stay where the
-## player had scrolled to
-static func _scroll_of(root: Control) -> int:
+## A screen that redraws itself in place stays where the player had scrolled to: one with the
+## "keep_scroll" meta always, any other while it shows the same page (`page`, by default its title).
+## A choice (a map type, a game type, a tab of buttons) redraws the whole page, and the list used to
+## jump back to its top after every tap. A screen that moves to another step sets the one-off meta
+## "scroll_top" (or passes another page) to start at the top.
+static func _scroll_of(root: Control, page := "") -> int:
 	var old := root.find_child("PageScroll", true, false) as ScrollContainer
-	return old.scroll_vertical if old != null and root.has_meta("keep_scroll") else 0
+	var same: bool = page != "" and str(root.get_meta("frame_page", "")) == page
+	var top: bool = root.has_meta("scroll_top")
+	if top:
+		root.remove_meta("scroll_top")
+	if page != "":
+		root.set_meta("frame_page", page)
+	if old == null or top:
+		return 0
+	return old.scroll_vertical if root.has_meta("keep_scroll") or same else 0
 
 
 ## The new page has no height until it is laid out
 static func _restore_scroll(sc: ScrollContainer, y: int) -> void:
-	for i in 2:
+	# set on each of the first frames: a page whose parts size themselves a frame later (pictures,
+	# wrapped text) would otherwise clamp the place back towards the top
+	for i in 3:
 		await (Engine.get_main_loop() as SceneTree).process_frame
 		if not is_instance_valid(sc) or not sc.is_inside_tree():
 			return
-	sc.scroll_vertical = y
+		if i > 0:
+			sc.scroll_vertical = y
 
 
 ## A full screen in the yurt frame (the same as nav_page). Returns [body: VBoxContainer, bottom: VBoxContainer]

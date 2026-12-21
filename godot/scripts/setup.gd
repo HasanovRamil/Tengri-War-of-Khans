@@ -263,7 +263,7 @@ func _on_store_message(t: String) -> void:
 func _build() -> void:
 	var titles := {"ai": "Oyunu qur", "hotseat": Layout.one_device(), "create": "Oyun yarat", "join": "Oyuna qoşul", "seat": "Dövləti dəyiş", "room": "Otaq ayarları"}
 	# the yurt frame on a phone and a PC alike
-	var parts := UiKit.nav_page(self, UiKit.nav_section(self), I18n.t(titles[mode]), _back, {"qut_pill": mode in ["ai", "hotseat", "create"]})
+	var parts := UiKit.nav_page(self, UiKit.nav_section(self), I18n.t(titles[mode]), _back, {"qut_pill": mode in ["ai", "hotseat", "create"], "page": "%s:%d" % [mode, step]})
 	_body = parts[0]
 	_body.mouse_filter = Control.MOUSE_FILTER_PASS
 	_bottom = parts[1]
