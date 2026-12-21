@@ -10,7 +10,7 @@ The website (website/) no longer loads anything from GitHub: it gets small, wate
 
 Only rulers drawn in the new art style are shown (OLD_STYLE lists the kingdoms still waiting for new art:
 take a kingdom out of that list once its godot/art/kings/<civ>.webp is redrawn, then run this again).
-Screenshots: every .png/.jpg in website/shots-src/ if that folder has any, else store/itch-screenshots/.
+Screenshots: every .png/.jpg in store/website-shots/ (outside website/, so the originals are never served) if it has any, else store/itch-screenshots/.
 Needs Pillow.
 """
 import json
@@ -114,7 +114,7 @@ def main():
         json.dump(shown, fh, ensure_ascii=False, separators=(',', ':'))
 
     # screenshots
-    src_dir = os.path.join(OUT, 'shots-src')
+    src_dir = os.path.join(ROOT, 'store', 'website-shots')
     if not (os.path.isdir(src_dir) and any(f.lower().endswith(('.png', '.jpg', '.jpeg')) for f in os.listdir(src_dir))):
         src_dir = os.path.join(ROOT, 'store/itch-screenshots')
     shots_dir = os.path.join(IMG, 'shots')
