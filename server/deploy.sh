@@ -92,8 +92,8 @@ done
 if [ "$OK" = 1 ]; then
   cat /tmp/tengri-health
   echo
-  # the app talks to the public HTTPS address (the ocaq.net proxy forwards it to this port)
-  PUBLIC_URL="${PUBLIC_URL:-https://api.ocaq.net/ramilisaugur}"
+  # Official domain reverse proxy forwards /api and /ws to this server.
+  PUBLIC_URL="${PUBLIC_URL:-https://tengriwarofkhans.com}"
   if curl -fsS -m 10 "$PUBLIC_URL/api/health" >/dev/null 2>&1; then
     echo "Hazırdır! Tətbiq bu ünvanla işləyir: $PUBLIC_URL (yoxlandı ✓)"
   else
