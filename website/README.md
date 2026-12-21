@@ -9,6 +9,9 @@ Open `index.html` through a local static server (for example, `npx serve website
 Edit `config.js`:
 - `itchUrl`: the exact published TENGRI itch.io project URL.
 - `playStoreUrl`: the published Google Play listing URL.
+- `windowsDownloadUrl` and `macDownloadUrl`: latest signed release endpoints on the official domain.
+
+The official site is `https://tengriwarofkhans.com`. Configure `/api/*`, `/ws`, legal pages and `/downloads/*` in the production reverse proxy. Never put secrets in website files.
 
 The browser-play card is intentionally marked as coming soon until a real web game export is deployed. Do not present a non-functional embed as playable.
 
