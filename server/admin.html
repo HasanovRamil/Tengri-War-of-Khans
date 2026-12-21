@@ -188,12 +188,12 @@
 </div>
 
 <script>
-const BASE = location.pathname.replace(/\/(admin\/?)?$/, ''); // '/ramilisaugur/', '/ramilisaugur/admin' → '/ramilisaugur'
+const BASE = location.pathname.replace(/\/(admin\/?)?$/, ''); // '/', '/admin' → ''
 const $ = (id) => document.getElementById(id);
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 let token = localStorage.getItem('tengri_admin_token');
-// the analytics pages (players, money, ads, rulers, chests, the audit log) live at /admin/analytics
-document.getElementById('analyticsLink').href = BASE + '/admin/analytics';
+// the analytics pages (players, money, ads, rulers, chests, the audit log) live at /analytics
+document.getElementById('analyticsLink').href = BASE + '/analytics';
 let users = [], games = [], reports = [], promos = [], complaints = [], complaintReport = null, complaintFilter = 'open', tab = 'overview';
 
 async function api(path, opts = {}) {
@@ -234,10 +234,10 @@ $('loginForm').onsubmit = async (e) => {
     try { await api('/api/admin/me', { login: true }); }
     catch (err) {
       // a moderator has no access here, only to the analytics pages
-      const m = await fetch(BASE + '/api/admin/analytics/me', { headers: { Authorization: 'Bearer ' + token } });
+      const m = await fetch(BASE + '/api/analytics/me', { headers: { Authorization: 'Bearer ' + token } });
       if (!m.ok) throw err;
       localStorage.setItem('tengri_admin_token', token);
-      location.href = BASE + '/admin/analytics';
+      location.href = BASE + '/analytics';
       return;
     }
     localStorage.setItem('tengri_admin_token', token);
@@ -722,6 +722,7 @@ async function openGame(id) {
 }
 
 if (token) start(); else showLogin();
+const ADMIN_PATH_SEGMENT = location.pathname.split('/').filter(Boolean)[0] || '';
 </script>
 </body>
 </html>
