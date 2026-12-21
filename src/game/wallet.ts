@@ -22,7 +22,7 @@ export interface Mission { id: string; stat: string; target: number; qut: number
 const Q = (store as unknown as { qut: {
   packs: QutPack[]; chests: Chest[]; chestBanCountries: string[]; chestMinAge: number; starterChest: string; starterOdds?: number[]; starterRulers?: number;
   rotation: { count: number; rarity: Rarity; discount: number };
-  weeklyChest: { cost: number; size: Record<Rarity, number>; weights?: Partial<Record<Rarity, number>> };
+  weeklyChest: { cost: number; size: Record<Rarity, number>; weights?: Partial<Record<Rarity, number>>; rotationFrom?: string };
   streak: {
     days: { qut?: number; chest?: string }[];
     after: { from: number; to: number; qut: number }[];
@@ -315,19 +315,89 @@ export function completeCollection(w: Wallet, e: Entitlements, civId: string, ex
 
 // ---------- the week's chest ----------
 
-/** The week's chest: the same rulers for everyone, chosen by the week number */
-export function weeklyPool(now: number): string[] {
-  const r = seeded(weekNumber(now) * 7727 + 11);
-  const out: string[] = [];
+/** The week's chest before the rotation below: each week on its own, so a Legendary could come back the next week.
+ *  Weeks before qut.weeklyChest.rotationFrom keep it, so a chest that players are already opening never changes. */
+function legacyWeek(week: number): Record<Rarity, string[]> {
+  const r = seeded(week * 7727 + 11);
+  const out = {} as Record<Rarity, string[]>;
   for (const rar of RARITIES) {
     const list = pool(rar).map((x) => x.id);
     for (let i = list.length - 1; i > 0; i--) {
       const j = Math.floor(r() * (i + 1));
       [list[i], list[j]] = [list[j], list[i]];
     }
-    out.push(...list.slice(0, Q.weeklyChest.size[rar]));
+    out[rar] = list.slice(0, Q.weeklyChest.size[rar]);
   }
   return out;
+}
+
+/** The first week of the rotation (qut.weeklyChest.rotationFrom, a Monday in Baku; none = never) */
+export const weeklyRotationFrom = (): number =>
+  Q.weeklyChest.rotationFrom ? weekNumber(Date.parse(`${Q.weeklyChest.rotationFrom}T12:00:00Z`)) : Infinity;
+
+const shuffled = (ids: string[], r: () => number) => {
+  const a = ids.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(r() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+};
+const sameSet = (a: string[], b: string[]) => a.length === b.length && a.every((id) => b.includes(id));
+
+/** The Legendaries' order: every Legendary on sale in a shuffled round, none again until all of them came; the next
+ *  round is shuffled anew and never starts with the one that ended the last round. */
+const LEG_ROUNDS = new Map<string, string[]>();
+function legendaryRound(c: number, ids: string[], from: number): string[] {
+  const key = `${c}:${ids.length}:${from}`;
+  const hit = LEG_ROUNDS.get(key);
+  if (hit) return hit;
+  const round = shuffled(ids, seeded(c * 6151 + 29));
+  const before = c > 0 ? legendaryRound(c - 1, ids, from)[ids.length - 1] : legacyWeek(from - 1).legendary[0];
+  if (round.length > 1 && round[0] === before) [round[0], round[1]] = [round[1], round[0]];
+  LEG_ROUNDS.set(key, round);
+  return round;
+}
+function legendariesOf(week: number, from: number): string[] {
+  const ids = pool('legendary').map((x) => x.id);
+  const k = Math.min(Q.weeklyChest.size.legendary ?? 0, ids.length);
+  const out: string[] = [];
+  for (let i = (week - from) * k; out.length < k; i++) {
+    const id = legendaryRound(Math.floor(i / ids.length), ids, from)[i % ids.length];
+    if (!out.includes(id)) out.push(id);
+  }
+  return out;
+}
+
+/** Standard, Rare and Epic: by chance each week. Some of last week's rulers can come again, never the very same set. */
+const CHANCE_WEEKS = new Map<string, string[]>();
+function chanceOf(rar: Rarity, week: number, from: number): string[] {
+  const ids = pool(rar).map((x) => x.id);
+  const k = Math.min(Q.weeklyChest.size[rar] ?? 0, ids.length);
+  const key = (wk: number) => `${rar}:${wk}:${from}:${ids.length}:${k}`;
+  // walk forward from the last week worked out (each week is checked against the week before it)
+  let wk = week;
+  while (wk > from && !CHANCE_WEEKS.has(key(wk - 1))) wk--;
+  let prev = wk > from ? CHANCE_WEEKS.get(key(wk - 1))! : legacyWeek(from - 1)[rar];
+  for (; wk <= week; wk++) {
+    let pick: string[] = [];
+    for (let attempt = 0; attempt < 20; attempt++) {
+      pick = shuffled(ids, seeded(wk * 7727 + 11 + RARITIES.indexOf(rar) * 104_729 + attempt * 15_485_863)).slice(0, k);
+      if (ids.length <= k || !sameSet(pick, prev)) break;
+    }
+    CHANCE_WEEKS.set(key(wk), pick);
+    prev = pick;
+  }
+  return prev;
+}
+
+/** The week's chest: the same rulers for everyone, chosen by the week number. From qut.weeklyChest.rotationFrom
+ *  on, the Legendary is new every week (a shuffled round of all of them) and the rest come by chance. */
+export function weeklyPool(now: number): string[] {
+  const week = weekNumber(now);
+  const from = weeklyRotationFrom();
+  if (week < from) return RARITIES.flatMap((rar) => legacyWeek(week)[rar]);
+  return RARITIES.flatMap((rar) => (rar === 'legendary' ? legendariesOf(week, from) : chanceOf(rar, week, from)));
 }
 
 const weeklyOf = (w: Wallet, now: number) => {

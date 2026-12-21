@@ -5,7 +5,7 @@ import { revokePurchase, parseProduct, ownsLevel } from '../src/game/store';
 import { ROSTER, RULER_BY_ID, SHOP_CONFIG, collectionOf, onSale, ownsRuler, priceOf } from '../src/game/roster';
 import {
   QUT, addGame, buyRotation, buyRuler, chestBlocker, claimLevel, claimMission, claimStarter, claimStreak, claimVideo, collectionState,
-  completeCollection, creditOnline, openWeekly, weeklyPool, weeklyLeft, weeklyEpicChance, weeklyOdds, creditPack, dayKey, dayNumber, ensureWallet, leaderboardPrize, levelOf, missionsOf, openChest,
+  completeCollection, creditOnline, openWeekly, weeklyPool, weeklyRotationFrom, weeklyLeft, weeklyEpicChance, weeklyOdds, creditPack, dayKey, dayNumber, ensureWallet, leaderboardPrize, levelOf, missionsOf, openChest,
   parseQutPack, refundPack, restoreCost, restoreStreak, rollChest, rotationOf, snapshot, standings, streakGift, streakState, weekEnds,
   weekNumber, xpForLevel, normPromo, type OnlineResult,
 } from '../src/game/wallet';
@@ -176,6 +176,39 @@ ok(ROSTER.filter((r) => r.rarity === 'standard').every((r) => priceOf(r) === 500
   ok(rot.length === 3 && rot.every((id) => RULER_BY_ID.get(id)!.rarity === 'epic'), 'three Epic rulers on sale each week');
   ok(JSON.stringify(rotationOf(T + DAY)) === JSON.stringify(rot) && JSON.stringify(rotationOf(T + 7 * DAY)) !== JSON.stringify(rot), 'the same all week, new the next');
   ok('error' in buyRotation(w, e, 'europeanHuns.uldin', T), 'only this week\'s rulers are in the sale');
+}
+
+// --- the week's chest from qut.weeklyChest.rotationFrom: a new Legendary every week, the rest by chance
+{
+  const WEEK = 7 * DAY;
+  const from = weeklyRotationFrom();
+  ok(from === weekNumber(Date.UTC(2026, 11, 28, 10, 0)), 'the rotation starts on Monday 28 December (Baku)');
+  ok(weekNumber(Date.UTC(2026, 11, 27, 19, 59)) === from - 1, 'Sunday 27 December 23:59 Baku is still the old week');
+  const start = Date.UTC(2026, 11, 28, 10, 0);
+  const rar = (id: string) => RULER_BY_ID.get(id)!.rarity;
+  const legs = ROSTER.filter((r) => r.rarity === 'legendary' && onSale(r)).map((r) => r.id);
+  const weeks = 3 * legs.length + 5;
+  const pools = Array.from({ length: weeks }, (_, i) => weeklyPool(start + i * WEEK));
+  const of = (p: string[], k: string) => p.filter((id) => rar(id) === k);
+  ok(pools.every((p) => p.length === 30 && of(p, 'standard').length === 20 && of(p, 'rare').length === 7 && of(p, 'epic').length === 2 && of(p, 'legendary').length === 1 && new Set(p).size === 30), 'every week: 20 / 7 / 2 / 1, none twice');
+  ok(JSON.stringify(weeklyPool(start + 6 * DAY)) === JSON.stringify(pools[0]) && JSON.stringify(weeklyPool(start + 2 * WEEK + 3 * DAY)) === JSON.stringify(pools[2]), 'the same all week, for everyone');
+  const L = pools.map((p) => of(p, 'legendary')[0]);
+  ok(L.every((id, i) => i === 0 || id !== L[i - 1]), 'the Legendary is never the same two weeks in a row');
+  ok(L[0] !== of(weeklyPool(start - WEEK), 'legendary')[0], 'the first week of the rotation does not repeat the last old week\'s Legendary');
+  let rounds = true;
+  for (let c = 0; c + legs.length <= weeks; c += legs.length) rounds &&= new Set(L.slice(c, c + legs.length)).size === legs.length;
+  ok(rounds, `every round of ${legs.length} weeks brings all ${legs.length} Legendaries, none twice`);
+  ok(L.slice(0, legs.length).join() !== L.slice(legs.length, 2 * legs.length).join(), 'each round of Legendaries is shuffled anew');
+  let sameSet = false, someAgain = false;
+  for (let i = 1; i < weeks; i++) for (const k of ['standard', 'rare', 'epic']) {
+    const a = of(pools[i], k), b = of(pools[i - 1], k);
+    if (a.every((id) => b.includes(id))) sameSet = true;
+    if (k === 'standard' && a.some((id) => b.includes(id))) someAgain = true;
+  }
+  ok(!sameSet, 'Standard, Rare and Epic are never last week\'s very same set');
+  ok(someAgain, 'by chance some of last week\'s rulers can come again');
+  // asked out of order (a fresh server on a later week) gives the same chest
+  ok(JSON.stringify(weeklyPool(start + 40 * WEEK)) === JSON.stringify(weeklyPool(start + 40 * WEEK + DAY)), 'any week is worked out the same way');
 }
 
 // --- the week's chest
