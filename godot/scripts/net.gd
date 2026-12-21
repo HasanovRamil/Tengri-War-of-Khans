@@ -44,6 +44,12 @@ func load_cfg(file := CFG) -> void:
 	if cfg.load(file) != OK and cfg.load(file + ".tmp") != OK:
 		return
 	server = cfg.get_value("net", "server", DEFAULT_SERVER)
+	# Migrate saved installations from the old Ocaq proxy to the official TENGRI origin.
+	var legacy_server := "https://api.ocaq.net/ramilisaugur"
+	if server == legacy_server or server.begins_with(legacy_server + "/"):
+		server = DEFAULT_SERVER
+		cfg.set_value("net", "server", server)
+		cfg.save(file)
 	token = cfg.get_value("net", "token", "")
 	user_name = cfg.get_value("net", "name", "")
 
