@@ -329,7 +329,25 @@ const MIGRATIONS: [string, string][] = [
     CREATE TRIGGER IF NOT EXISTS admin_audit_no_update BEFORE UPDATE ON admin_audit_logs BEGIN SELECT RAISE(ABORT, 'audit log is append-only'); END;
     CREATE TRIGGER IF NOT EXISTS admin_audit_no_delete BEFORE DELETE ON admin_audit_logs BEGIN SELECT RAISE(ABORT, 'audit log is append-only'); END;
   `],
+  // the official website's counters: one number per local day and key (no person, address or device is stored)
+  ['analytics-002', `
+    CREATE TABLE IF NOT EXISTS site_counts (
+      day TEXT NOT NULL,
+      key TEXT NOT NULL,
+      count INTEGER NOT NULL DEFAULT 0,
+      PRIMARY KEY (day, key)
+    );
+  `],
 ];
+
+/**
+ * What the website counts (server/index.ts): visit = the home page opened in a browser; google_play, itch, windows,
+ * mac, web = a click on that platform card; web_play = the browser game actually started loading (the engine
+ * fetched the game pack). Only totals per day, never who.
+ */
+export const SITE_KEYS = ['visit', 'google_play', 'itch', 'windows', 'mac', 'web', 'web_play'] as const;
+export type SiteKey = (typeof SITE_KEYS)[number];
+export const isSiteKey = (k: unknown): k is SiteKey => typeof k === 'string' && (SITE_KEYS as readonly string[]).includes(k);
 
 /** list price in micros of USD (estimated: the catalogue's price, not what the buyer's store charged) */
 const usdMicros = (usd: number | undefined) => (usd === undefined || !Number.isFinite(usd) ? null : Math.round(usd * 1_000_000));
@@ -1124,6 +1142,30 @@ export class Analytics {
     const d = this.db.prepare('SELECT MIN(day) AS d FROM ad_revenue_reports').get() as Row;
     const fromDay = d.d ? this.clock.parseDay(d.d) : undefined;
     return Math.min(Number(r.t ?? Date.now()), fromDay ?? Date.now());
+  }
+
+  // ---------- the website's counters ----------
+
+  /** add one to today's count of `key` */
+  countSite(key: SiteKey, now = Date.now()) {
+    this.db.prepare('INSERT INTO site_counts (day, key, count) VALUES (?, ?, 1) ON CONFLICT(day, key) DO UPDATE SET count = count + 1').run(this.clock.day(now), key);
+  }
+
+  /** the website's counts in [from, to): totals and one row per day that has any count */
+  site(from: number, to: number) {
+    const rows = this.db.prepare('SELECT day, key, count FROM site_counts WHERE day >= ? AND day < ? ORDER BY day').all(this.clock.day(from), this.clock.day(to)) as { day: string; key: string; count: number }[];
+    const zero = () => Object.fromEntries(SITE_KEYS.map((k) => [k, 0])) as Record<SiteKey, number>;
+    const totals = zero();
+    const days = new Map<string, Record<SiteKey, number>>();
+    for (const r of rows) {
+      if (!isSiteKey(r.key)) continue;
+      totals[r.key] += r.count;
+      const d = days.get(r.day) ?? zero();
+      d[r.key] += r.count;
+      days.set(r.day, d);
+    }
+    const first = this.db.prepare('SELECT MIN(day) AS d FROM site_counts').get() as { d: string | null };
+    return { totals, daily: [...days].map(([day, c]) => ({ day, ...c })), since: first.d ?? null };
   }
 
   private write(fn: () => void) {

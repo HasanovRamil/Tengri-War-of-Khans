@@ -30,6 +30,7 @@ import { Economy, type TxOptions } from './economy';
 import { Analytics, sha256, type CatalogPrice } from './analytics';
 import { mountAdminAnalytics, limiter, type AccountRow } from './admin-analytics';
 import { ADMIN_PAGE_HEADERS, adminPathFrom } from './admin-path';
+import { SiteCounter, isWebGameStart } from './site-counts';
 import { admobConfig, fetchAdmobReport, fetchPlayOrder } from './revenue-sources';
 import { QUT, ADMIN_GIFT_MAX_QUT, creditAdminGift, creditPromo, normPromo, addGame, buyRotation, buyRuler, claimLevel, claimMission, claimStarter, claimStreak, claimVideo, collectionState, completeCollection, creditOnline, creditPack, creditVideo, openChest, openWeekly, parseQutPack, payLeaderboard, refundPack, restoreStreak, rotationOf, rulerPrice, snapshot as walletSnapshot, standings, weekEnds, weekNumber, type OnlineResult, type Wallet } from '../src/game/wallet';
 import { COLLECTIONS, ROSTER, RULER_BY_ID, ownsRuler, onSale, playable } from '../src/game/roster';
@@ -1557,13 +1558,35 @@ app.get('/api/app-version', (_req, res) => {
   res.json({ latest: latestBuild(), android: playBuild() });
 });
 
-// Playable Godot Web (HTML5) game at /tengriwarofkhans
-app.get('/tengriwarofkhans', (_req, res) => res.sendFile(path.join(DATA_DIR, 'desktop', 'godot', 'web', 'index.html')));
+// The website's counters (server/site-counts.ts): totals per day, shown on the admin analytics page «Sayt».
+// The site's own script reports a visit and each platform-card click here (a beacon, so the link is not slowed).
+const SITE = new SiteCounter((key, now) => {
+  try { ANALYTICS.countSite(key, now); } catch (e) { console.error('site counts: write failed', e); }
+});
+const sitePerIp = limiter(60, 60_000);
+app.post('/api/site/hit', (req, res) => {
+  // a click from another site, or too many from one address, is answered the same way and not counted
+  const ip = String(req.ip ?? '');
+  if (req.get('sec-fetch-site') !== 'cross-site' && sitePerIp(ip)) SITE.hit(req.query.k, ip);
+  res.setHeader('Cache-Control', 'no-store');
+  res.status(204).end();
+});
+
+// Playable Godot Web (HTML5) game at /tengriwarofkhans/ (the website's «Web version» card). Without the slash the
+// page's own files (index.js, the pack) would be looked for at the root, so that address moves to the slash.
+// (Express also matches the address with the slash here: that one goes on to the files below.)
+app.get('/tengriwarofkhans', (req, res, next) => {
+  const [p, q] = req.originalUrl.split('?');
+  if (p.endsWith('/')) return next();
+  res.redirect(301, 'tengriwarofkhans/' + (q !== undefined ? '?' + q : ''));
+});
 app.use(
   '/tengriwarofkhans',
-  (_req, res, next) => {
+  (req, res, next) => {
     res.setHeader('Cross-Origin-Opener-Policy', 'same-origin');
     res.setHeader('Cross-Origin-Embedder-Policy', 'require-corp');
+    // the engine fetches the game pack only once it runs in a browser: that is one game started on the website
+    if (isWebGameStart(req.method, req.path, req.get('range'))) SITE.hit('web_play', String(req.ip ?? ''));
     next();
   },
   express.static(path.join(DATA_DIR, 'desktop', 'godot', 'web'), {

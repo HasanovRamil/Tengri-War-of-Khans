@@ -190,6 +190,13 @@ export function mountAdminAnalytics(app: Express, d: AdminAnalyticsDeps) {
     res.json(out);
   });
 
+  // the official website: visits, platform-card clicks and browser games started (totals per day, server/site-counts.ts)
+  app.get('/api/admin/analytics/site', staff('analytics.view'), (req, res) => {
+    const r = rangeOf(req);
+    if (!r) return err(res, 400, 'bad_range');
+    res.json({ range: r, ...A.site(r.from, r.to) });
+  });
+
   app.get('/api/admin/analytics/rulers', staff('analytics.view'), (req, res) => {
     const r = req.query.range ? rangeOf(req) : undefined;
     if (req.query.range && !r) return err(res, 400, 'bad_range');
