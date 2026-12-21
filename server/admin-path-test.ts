@@ -61,7 +61,11 @@ try {
   await healthy();
   for (const p of ['/admin', '/admin/', '/admin/analytics', '/ADMIN']) check((await get(p)).status === 404, `${p} answers 404`);
   const bare = await get('/');
-  check(bare.status === 302 && bare.headers.get('location') === 'https://tengriwarofkhans.com/', 'the bare address sends people to the official website');
+  const home = await bare.text();
+  check(bare.status === 200 && home.includes('TENGRI') && !home.includes('analyticsLink'), 'the bare address is the official website, not a redirect (no loop when the domain reaches the server directly)');
+  check((await get('/styles.css')).status === 200 && (await get('/robots.txt')).status === 200 && (await get('/sitemap.xml')).status === 200, 'the website files are served');
+  check((await get('/README.md')).status === 404 && (await get('/readme.md')).status === 404, 'the website README is not served');
+  check(!(await (await get('/sitemap.xml')).text()).includes(good), 'the sitemap does not carry the panel address');
 
   const noSlash = await get(`/${good}`);
   check(noSlash.status === 301 && noSlash.headers.get('location') === `${good}/`, 'the private path without "/" gets it added (relative, so a proxy prefix stays)');

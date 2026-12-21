@@ -6,6 +6,7 @@ RUN cd server && npm ci --omit=dev
 COPY shared shared
 COPY src/game src/game
 COPY server server
+COPY website website
 WORKDIR /app/server
 ENV PORT=1313 DATA_DIR=/data
 EXPOSE 1313

@@ -8,7 +8,7 @@ Kodda hər şey hazırdır (bu sənədlə birlikdə gələn PR). Aşağıdakı a
 
 | Ünvan | Nə verir |
 |---|---|
-| `/` , `/styles.css`, `/robots.txt`, `/sitemap.xml` … | sayt (`website/` qovluğu, Caddy özü verir) |
+| `/` , `/styles.css`, `/robots.txt`, `/sitemap.xml` … | sayt (`website/` qovluğu: Caddy verir; Caddy yoxdursa, oyun serveri özü verir) |
 | `/api/*`, `/ws` | oyun serveri (Node.js, port 1313) |
 | `/privacy`, `/terms`, `/contact`, `/my-data`, `/delete-account` | serverin hüquqi səhifələri (oyundakı eyni mətn) |
 | `/windows`, `/mac`, `/desktop/*` | Windows quraşdırıcısı, macOS (GitHub release `mac-latest`), yeniləmə paketləri |
@@ -93,7 +93,6 @@ nano server/.env
 ```
 ADMIN_EMAILS=admin@gmail.com            # artıq varsa, olduğu kimi qalır
 ADMIN_PATH=<openssl əmrinin nəticəsi>   # və ya öz seçdiyin yol, məs. ad/admin (aşağıya bax)
-SITE_URL=https://tengriwarofkhans.com
 ```
 
 Sonra:
