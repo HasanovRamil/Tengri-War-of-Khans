@@ -1,9 +1,9 @@
 # Tengri serverini VPS-də qurmaq (Ramil üçün)
 
-Server: `217.76.62.247` · istifadəçi: `ramil` · SSH adı: `ocaq-vps` · port: **1313**
+Server: `217.76.62.247` · istifadəçi: `ramil` · SSH adı: `tengri-vps` · port: **1313**
 
 Bütün addımlar `ramil` hesabında edilir — **sudo/root lazım deyil**.
-Əvvəlcə SSH açarı təlimatını bitir ki, `ssh ocaq-vps` işləsin.
+Əvvəlcə SSH açarı təlimatını bitir ki, `ssh tengri-vps` işləsin.
 
 ---
 
@@ -12,7 +12,7 @@ Bütün addımlar `ramil` hesabında edilir — **sudo/root lazım deyil**.
 Windows PowerShell:
 
 ```powershell
-ssh ocaq-vps
+ssh tengri-vps
 ```
 
 Bundan sonrakı əmrlər serverdə (`ramil@vmi3212468:~$`) yazılır.
@@ -27,8 +27,8 @@ cat ~/.ssh/tengri_deploy.pub
 ```
 
 Çıxan sətri (`ssh-ed25519 AAAA... tengri-server`) kopyala, sonra GitHub-da:
-**HRamil/tengri-rise-of-khans → Settings → Deploy keys → Add deploy key**
-- Title: `ocaq-vps`
+**HasanovRamil/Tengri-War-of-Khans → Settings → Deploy keys → Add deploy key**
+- Title: `tengri-vps`
 - Key: kopyaladığın sətir
 - **Allow write access** işarələmə (ancaq oxumaq)
 
@@ -52,8 +52,8 @@ Bu açar ancaq bu repo üçündür və ancaq oxuya bilər; başqa yerdə istifad
 
 ```bash
 cd ~
-git clone github-tengri:HRamil/tengri-rise-of-khans.git
-cd tengri-rise-of-khans
+git clone github-tengri:HasanovRamil/Tengri-War-of-Khans.git
+cd Tengri-War-of-Khans
 ```
 
 ## 4. E-poçt ayarları
@@ -103,17 +103,28 @@ curl.exe http://217.76.62.247:1313/api/health
 - Cavab gəlmirsə, serverin firewall-u 1313 portunu bağlayır. Bunu açmaq üçün root lazımdır —
   **admin-dən xahiş et**: `sudo ufw allow 1313/tcp` (və ya Contabo panelində firewall varsa, orada 1313/TCP-ni aç).
 
-## 7. İctimai ünvan: https://api.ocaq.net/ramilisaugur
+## 7. Rəsmi domen və Caddy
 
-Admin-in HTTPS proksisi `https://api.ocaq.net/ramilisaugur/...` sorğularını bu serverin 1313 portuna ötürür
-(prefiksi silərək; silməsə də server özü silir). Tətbiq bu ünvana özü qoşulur — IP görünmür.
+Rəsmi sayt, API, WebSocket, hüquqi səhifələr və yükləmə linkləri eyni domenlə işləyir:
 
-Yoxlama (brauzerdə və ya Windows-da):
-`curl.exe https://api.ocaq.net/ramilisaugur/api/health` → `{"ok":true,...}`
+- Sayt: `https://tengriwarofkhans.com`
+- API: `https://tengriwarofkhans.com/api`
+- WebSocket: `wss://tengriwarofkhans.com/ws`
+- Məxfilik: `https://tengriwarofkhans.com/privacy`
+- Əlaqə: `https://tengriwarofkhans.com/contact`
+- Hesab silmə: `https://tengriwarofkhans.com/delete-account`
+- Məlumatlarım: `https://tengriwarofkhans.com/my-data`
+- Windows: `https://tengriwarofkhans.com/windows`
+- macOS: `https://tengriwarofkhans.com/mac`
 
-WebSocket ünvanı: `wss://api.ocaq.net/ramilisaugur/ws`. Proksi WebSocket-i ötürmürsə oyun yenə işləyir
-(hər bir neçə saniyədən bir yoxlayır), sadəcə xəbərlər bir az gec gəlir. Admin nginx-də bunu əlavə edə bilər:
-`proxy_http_version 1.1; proxy_set_header Upgrade $http_upgrade; proxy_set_header Connection "upgrade";`
+DNS-də `@` üçün `A` qeydini `217.76.62.247` et, `www` üçün `CNAME` → `tengriwarofkhans.com`. Caddy üçün 80 və 443 portları açıq olmalıdır.
+Repo-dakı `server/Caddyfile`-ı serverdə `/etc/caddy/Caddyfile`-a köçür. Fayldakı sayt qovluğunun yolunu serverdəki real repo qovluğuna uyğunlaşdır, sonra `sudo systemctl reload caddy` et.
+
+Caddy eyni server prosesinə `/api/*`, `/ws`, `/privacy`, `/contact`, `/delete-account`, `/my-data`, `/windows`, `/mac`, `/desktop/*`, `/tengriwarofkhans` və gizli admin path-i ötürür. Kök səhifə və saytın statik faylları `website/` qovluğundan verilir.
+
+Yoxlama:
+`curl.exe https://tengriwarofkhans.com/api/health` → `{"ok":true,...}`
+`wss://tengriwarofkhans.com/ws?token=...` WebSocket bağlantısı üçün istifadə olunur. Caddy WebSocket upgrade-i özü dəstəkləyir.
 
 ## 8. Tətbiqdə
 
@@ -124,7 +135,7 @@ Heç nə yazmaq lazım deyil. Qeydiyyat: istifadəçi adı + e-poçt + şifrə �
 Windows PowerShell-dən bir sətirlə:
 
 ```powershell
-ssh ocaq-vps "cd ~/tengri-rise-of-khans && bash server/deploy.sh"
+ssh tengri-vps "cd ~/Tengri-War-of-Khans && bash server/deploy.sh"
 ```
 
 ## Loglar və idarəetmə
@@ -132,7 +143,7 @@ ssh ocaq-vps "cd ~/tengri-rise-of-khans && bash server/deploy.sh"
 Node/pm2 ilə işləyirsə (serverdə):
 
 ```bash
-cd ~/tengri-rise-of-khans/server
+cd ~/Tengri-War-of-Khans/server
 node_modules/.bin/pm2 status
 node_modules/.bin/pm2 logs tengri       # çıxmaq: Ctrl+C
 node_modules/.bin/pm2 restart tengri
@@ -141,7 +152,7 @@ node_modules/.bin/pm2 restart tengri
 Docker ilə işləyirsə:
 
 ```bash
-cd ~/tengri-rise-of-khans
+cd ~/Tengri-War-of-Khans
 docker compose -f server/docker-compose.yml logs -f
 docker compose -f server/docker-compose.yml restart
 ```
@@ -152,17 +163,22 @@ Oyunlar və hesablar `server/data/` qovluğunda saxlanılır — onu silmə.
 
 - Gmail tətbiq parolu, SSH private key və passphrase heç kimə göndərilmir (Claude-a da).
 - Söhbətdə paylaşılan köhnə Gmail tətbiq parolunu Google hesabından sil, yenisini yarat və ancaq `server/.env`-ə yaz.
-- Mağaza (App Store / Play Store) versiyası üçün HTTPS lazım olacaq: domen + Caddy (bax `README.md`). Bunu admin quracaq, çünki 80/443 portları root tələb edir.
+- Domen və Caddy konfiqurasiyası üçün 80/443 portları və sistem səviyyəli servis ayarları lazımdır; bunu VPS administratoru tətbiq etməlidir.
 
-## Admin paneli
+## Gizli admin paneli
 
-Ünvan: **https://api.ocaq.net/ramilisaugur/admin**
+Admin paneli API ilə eyni Node serverində və eyni `server/deploy.sh` deploy-u ilə işləyir. Ayrı backend və ya ayrıca deploy yoxdur.
 
 1. Əvvəl oyunda adi qaydada qeydiyyatdan keç (istifadəçi adı + e-poçt + şifrə).
-2. Serverdə `nano server/.env` → sətir əlavə et (bir neçə admin vergüllə):
+2. Serverdə `nano server/.env` aç və bu iki parametri yaz:
    `ADMIN_EMAILS=senin@gmail.com`
-3. `bash server/deploy.sh`
-4. Paneli aç və oyundakı istifadəçi adın / e-poçtun və şifrənlə daxil ol.
+   `ADMIN_PATH=64_karakterli_tesadufi_hex_yol`
+3. Gizli path yaratmaq üçün serverdə `openssl rand -hex 32` işlət. Nəticəni `ADMIN_PATH` dəyərinə köçür. Bu dəyəri GitHub-a, sayta, sitemap-ə və ya başqa public fayla yazma.
+4. `bash server/deploy.sh` ilə eyni serveri yenilə.
+5. Panelin ünvanı `https://tengriwarofkhans.com/<ADMIN_PATH>` olacaq; analytics isə sonuna `/analytics` əlavə etməklə açılır.
+6. Panelə oyundakı admin e-poçtu və şifrənlə daxil ol. Gizli URL təkbaşına giriş icazəsi vermir; `ADMIN_EMAILS` və admin autentifikasiyası məcburidir.
+
+Adi `/admin` və `/admin/analytics` ünvanları 404 qaytarır. Admin səhifələri `noindex` başlıqları ilə verilir və sitemap-də yoxdur. Admin API-ləri də autentifikasiya ilə qorunur.
 
 Panel: istifadəçilər (onlayn, son giriş, oyunları, bloklama, bütün cihazlardan çıxartma),
 oyunlar (oyunçular, xal, şəhər, qoşun, ehtiyat, kim gözlənilir, silmə), statistika və serverin vəziyyəti.
@@ -191,7 +207,7 @@ Cihaz/sessiya məlumatı toplama paneldə "Ayarlar"dan açılır və əvvəlcə 
 Oyun alış linkini serverdən alır, alıcı itch.io-da ödəyir, itch onu serverə qaytarır və hökmdar hesaba yazılır. Bunun işləməsi üçün üç şey lazımdır:
 
 1. **itch dashboard → oyun → Edit game → "Sub-products & DLC"** (bu tab yoxdursa, itch bu funksiyanı hesabında hələ açmayıb — itch dəstəyinə yaz: support@itch.io).
-2. Səhifənin altında **Redeem URL**: `https://api.ocaq.net/ramilisaugur/api/store/itch-redeem` → Save. itch bir **secret** göstərəcək.
+2. Səhifənin altında **Redeem URL**: `https://tengriwarofkhans.com/api/store/itch-redeem` → Save. itch bir **secret** göstərəcək.
 3. Hər sətir üçün bir sub-product yarat: siyahı `store/itch-products.csv`-dədir (759 sətir, `npx tsx scripts/store-products.ts` yenidən yaradır).
    itch-də ölkəyə görə qiymət yoxdur, ona görə hər məhsul 3 dəfədir — telefondakı kimi:
    - `king_byzantium_1` — standart qiymət ($1.00), `king_byzantium_1_az` — Azərbaycan 50% ($0.50), `king_byzantium_1_high` — yüksək maaşlı ölkələr +50% ($1.50).
@@ -205,6 +221,6 @@ Oyun alış linkini serverdən alır, alıcı itch.io-da ödəyir, itch onu serv
    ITCH_GAME_URL=https://ramilhasanov00.itch.io/tengri-war-of-khans
    ```
    `ITCH_GAME_URL` oyunun itch səhifəsinin tam ünvanıdır (sonunda `/` olmadan). Sonra `bash server/deploy.sh`.
-5. Yoxla: `https://api.ocaq.net/ramilisaugur/api/health` cavabında `"itch":true` olmalıdır.
-   `https://api.ocaq.net/ramilisaugur/api/store/market` brauzerdə öz ölkəni göstərməlidir (`"country":"AZ","market":"az"`). Başqa ölkə və ya boş göstərirsə, proksi alıcının IP-sini ötürmür (X-Forwarded-For) — onda hamı serverin/proksinin ölkəsinin qiymətini görər, ocaq.net proksisini yoxlamaq lazımdır. Sonra oyunda bir hökmdar al — ödənişdən sonra brauzerdə "Təşəkkürlər!" səhifəsi çıxmalı, oyunda hökmdar 10 saniyə ərzində açılmalıdır.
+5. Yoxla: `https://tengriwarofkhans.com/api/health` cavabında `"itch":true` olmalıdır.
+   `https://tengriwarofkhans.com/api/store/market` brauzerdə öz ölkəni göstərməlidir (`"country":"AZ","market":"az"`). Başqa ölkə və ya boş göstərirsə, proksi alıcının IP-sini ötürmür (X-Forwarded-For) — onda hamı serverin/proksinin ölkəsinin qiymətini görər, TENGRI domeninin reverse-proxy konfiqurasiyasını yoxlamaq lazımdır. Sonra oyunda bir hökmdar al — ödənişdən sonra brauzerdə "Təşəkkürlər!" səhifəsi çıxmalı, oyunda hökmdar 10 saniyə ərzində açılmalıdır.
    Xəta olsa loglarda `itch redeem:` sətrinə bax.
