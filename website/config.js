@@ -2,7 +2,7 @@
 window.TENGRI_SITE_CONFIG = {
   itchUrl: "https://ramilhasanov00.itch.io/tengri-war-of-khans",
   playStoreUrl: "https://play.google.com/store/apps/details?id=net.ocaq.tengri",
-  windowsDownloadUrl: "/downloads/windows/latest",
-  macDownloadUrl: "/downloads/macos/latest",
+  windowsDownloadUrl: "/windows",
+  macDownloadUrl: "/mac",
   officialSiteUrl: "https://tengriwarofkhans.com"
 };
