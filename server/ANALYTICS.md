@@ -1,6 +1,6 @@
 # Admin analytics, player intelligence and economy
 
-Panel: `https://api.ocaq.net/ramilisaugur/admin/analytics` (also the "Analitika →" button in `/admin`).
+Panel: `https://tengriwarofkhans.com/<ADMIN_PATH>/analytics` (the private path is configured only in `server/.env`; the main panel links to it).
 Code: `server/analytics.ts` (tables, queries), `server/admin-analytics.ts` (API, roles), `server/revenue-sources.ts`
 (AdMob Reporting API, Google Play Orders API), `server/admin-analytics.html` (the pages), `godot/scripts/analytics.gd`
 (the app's events). Tests: `server/analytics-test.ts` (no server), `server/analytics-api.ts` (through the server);
