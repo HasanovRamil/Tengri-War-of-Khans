@@ -55,9 +55,10 @@ static func _size_of(c: Control) -> Vector2:
 ## "scroll" (default true); "title_logo": our logo above the title (the login screen on a PC);
 ## "panel_rect": a Rect2 in the reference pixels for the panel instead of the default;
 ## "no_panel": the content stands on the yurt in its own framed sections (section_box), as on the profile;
-## "qut_pill": the account's Qut in the coin pill by the gear (its "+" opens the store).
+## "qut_pill": the account's Qut in the coin pill by the gear (its "+" opens the store);
+## "page": which page this is (default: the title): redrawn as the same page, it keeps its scroll.
 static func frame(root: Control, title_text: String, back: Callable, opts := {}) -> Dictionary:
-	var keep := UiKit._scroll_of(root)
+	var keep := UiKit._scroll_of(root, str(opts.get("page", title_text)))
 	UiKit.clear(root)
 	root.set_meta("full_width", true)
 	var vs := _size_of(root)
@@ -618,8 +619,11 @@ static func field(label_text: String, placeholder: String, text := "", icon := "
 		l.clip_text = true
 		v.add_child(l)
 	var e := UiKit.input(placeholder, text, secret)
+	# the boxes were low for typing a password or an e-mail (54 px on a PC): a fifth taller, never under 64
+	var text_px := roundi(height * 0.34)
+	height = maxf(height * 1.2, 64.0)
 	e.custom_minimum_size = Vector2(0, height)
-	e.add_theme_font_size_override("font_size", roundi(height * 0.34))
+	e.add_theme_font_size_override("font_size", text_px + 2)
 	var left := 16.0
 	if icon != "":
 		left = height * 0.92
