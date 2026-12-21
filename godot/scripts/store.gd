@@ -338,6 +338,7 @@ func sync_account() -> void:
 
 ## An offline game started (counted on the account for the admin panel)
 func count_offline_game() -> void:
+	Net.track("offline_game")
 	if Net.logged_in():
 		Net.call_api("POST", "/api/me/offline-game")
 

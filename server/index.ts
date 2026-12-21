@@ -25,8 +25,11 @@ import { CIV_LIST, CIVS } from '../src/game/civs';
 import { DIFFICULTIES, MAP_SIZES, MAP_TYPES, SCORE_LIMITS, WIN_MODES, distinctColors, newGame } from '../src/game/mapgen';
 import { score } from '../src/game/rules';
 import { RULERS, validRuler } from '../src/game/rulers';
-import { FREE_LEVEL1, RENAMED_CIVS, SALE_HOLD, bestOwnedRuler, buyBlocker, grant, revokeGifts, revokePurchase, type Entitlements, type Sources, itchExternalId, itchMarketOf, itchPaidEnough, ownsLevel, parseItchExternalId, parseItchQut, parseProduct } from '../src/game/store';
+import { FREE_LEVEL1, RENAMED_CIVS, SALE_HOLD, bestOwnedRuler, buyBlocker, grant, revokeGifts, revokePurchase, type Entitlements, type Sources, itchExternalId, itchMarketOf, itchPaidEnough, listPrice, ownsLevel, parseItchExternalId, parseItchQut, parseProduct } from '../src/game/store';
 import { Economy, type TxOptions } from './economy';
+import { Analytics, sha256, type CatalogPrice } from './analytics';
+import { mountAdminAnalytics, limiter, type AccountRow } from './admin-analytics';
+import { admobConfig, fetchAdmobReport, fetchPlayOrder } from './revenue-sources';
 import { QUT, ADMIN_GIFT_MAX_QUT, creditAdminGift, creditPromo, normPromo, addGame, buyRotation, buyRuler, claimLevel, claimMission, claimStarter, claimStreak, claimVideo, collectionState, completeCollection, creditOnline, creditPack, creditVideo, openChest, openWeekly, parseQutPack, payLeaderboard, refundPack, restoreStreak, rotationOf, rulerPrice, snapshot as walletSnapshot, standings, weekEnds, weekNumber, type OnlineResult, type Wallet } from '../src/game/wallet';
 import { COLLECTIONS, ROSTER, RULER_BY_ID, ownsRuler, onSale, playable } from '../src/game/roster';
 import { sendMail, mailOut, readMail, claimMail, claimAllMail, deleteMail, MAIL_MAX_QUT, type Mail } from './mail';
@@ -71,6 +74,15 @@ fs.mkdirSync(path.join(DATA_DIR, 'games'), { recursive: true });
 
 // The economy's record (Qut wallets, rulers, ledger): server/economy.ts. users.json keeps a copy.
 const ECONOMY = new Economy(path.join(DATA_DIR, 'economy.sqlite'));
+// Admin analytics (server/analytics.ts): installations, sessions, purchase records, ad revenue, the audit log. The
+// same SQLite file; its tables come from numbered migrations. Report days follow REPORT_UTC_OFFSET_MIN (Baku: 240).
+const envNum = (k: string, d: number) => { const v = Number(process.env[k]); return process.env[k] !== undefined && process.env[k] !== '' && Number.isFinite(v) ? v : d; };
+const ANALYTICS = new Analytics(ECONOMY.db, {
+  utcOffsetMin: envNum('REPORT_UTC_OFFSET_MIN', 240),
+  playFeeRate: envNum('PLAY_FEE_RATE', 0.15),
+  itchFeeRate: envNum('ITCH_FEE_RATE', 0.10),
+  eventRetentionDays: envNum('ANALYTICS_EVENT_RETENTION_DAYS', 395),
+});
 
 // ---------- e-mail (verification codes) ----------
 // Gmail SMTP: port 587 uses STARTTLS; port 465 uses implicit TLS.
@@ -135,7 +147,7 @@ interface User {
   /** false for accounts made after the starter chest came: no free 1st rulers (missing = older account, keeps them) */
   freeLevel1?: boolean;
   /** Google Play purchases (token → product); verified = checked with Google */
-  purchases?: { productId: string; token: string; at: number; verified: boolean; store?: 'play' | 'itch'; revoked?: number }[];
+  purchases?: { productId: string; token: string; at: number; verified: boolean; store?: 'play' | 'itch'; revoked?: number; orderId?: string; market?: 'world' | 'az' | 'high' }[];
   /** last Play Integrity verdict for this account's app (anti-tamper; see /api/integrity) */
   integrity?: { at: number; app?: string; device?: string[]; licensing?: string };
   /** gifts from an admin */
@@ -915,7 +927,7 @@ app.use('/api/achievements/offline', express.json({ limit: MAX_RECORD_BYTES }));
 app.use(express.json({ limit: '1mb' }));
 app.use((req, res, next) => {
   res.setHeader('Access-Control-Allow-Origin', '*');
-  res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization');
+  res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization, Idempotency-Key, X-Installation-Id');
   res.setHeader('Access-Control-Allow-Methods', 'GET, POST, DELETE, OPTIONS');
   if (req.method === 'OPTIONS') return void res.sendStatus(204);
   next();
@@ -983,8 +995,23 @@ function auth(req: Request, res: Response, next: NextFunction) {
   if (!u || !u.email) return void res.status(401).json({ error: 'Qeydiyyat lazımdır — hesabına daxil ol', signedOut: true });
   if (u.banned) return void res.status(403).json({ error: 'Hesabın bloklanıb' });
   touch(u);
+  linkInstallation(req, u);
   (req as AuthedRequest).user = u;
   next();
+}
+
+// The app sends its installation id (X-Installation-Id) while the admin collects analytics: the account is linked to
+// that installation (at most every 10 minutes per pair). Older links stay: the history of who used it is kept.
+const linkedRecently = new Map<string, number>();
+function linkInstallation(req: Request, u: User) {
+  const inst = req.get('X-Installation-Id');
+  if (!inst || !ANALYTICS.collecting()) return;
+  const k = `${inst}:${u.id}`;
+  const now = Date.now();
+  if ((linkedRecently.get(k) ?? 0) > now - 10 * 60_000) return;
+  if (linkedRecently.size > 50_000) linkedRecently.clear();
+  linkedRecently.set(k, now);
+  try { ANALYTICS.linkAccount(inst, u.id, 'seen', now); } catch (e) { console.error('analytics: link failed', e); }
 }
 
 const bad = (res: Response, msg: string, code = 400) => void res.status(code).json({ error: msg });
@@ -1369,6 +1396,7 @@ function deleteUser(u: User) {
     if (had) pingUser(o.id);
   }
   ECONOMY.forget(u.id);
+  ANALYTICS.forgetUser(u.id);
   users.delete(u.id);
   byToken.delete(u.token);
   if (u.email) {
@@ -1432,6 +1460,8 @@ function exportOf(u: User) {
     qut: u.wallet ?? null,
     mail: (u.mail ?? []).map((m) => ({ at: m.at, kind: m.kind, title: m.title ?? m.key, qut: m.qut ?? 0, read: !!m.read, claimed: !!m.claimed })),
     qutLedger: ECONOMY.ledgerAll(u.id).map((r) => ({ at: r.at, kind: r.kind, delta: r.delta, balance: r.balance, note: r.note })),
+    // installations this account used, its app sessions and app events (only while analytics collection is on)
+    devicesAndSessions: ANALYTICS.exportUser(u.id),
     onlineGames: games,
     reportsFiled: reports.filter((r) => r.reporterId === u.id).map((r) => ({ at: r.at, about: r.targetName, reason: r.reason, note: r.note, status: r.status })),
   };
@@ -1627,6 +1657,24 @@ app.post('/api/me/ping', auth, (req, res) => {
   res.json({ ok: true });
 });
 
+// ---------- app analytics (installations, sessions, events): server/analytics.ts ----------
+// The app asks /api/t/config first and sends nothing while collection is off (the admin's switch; the privacy
+// policy has to describe it before it is turned on). A batch: { installationId, sessionId, device, events[] }.
+// Sign-in is optional (an anonymous installation counts too); events are stored once per installation + event id.
+const eventsPerIp = limiter(120, 60_000);
+const eventsPerInstallation = limiter(30, 60_000);
+app.get('/api/t/config', (_req, res) => void res.json({ collect: ANALYTICS.collecting(), heartbeatSeconds: 60, maxBatch: 100 }));
+app.post('/api/t/events', (req, res) => {
+  if (!ANALYTICS.collecting()) return void res.json({ ok: true, collect: false, accepted: 0 });
+  if (!eventsPerIp(String(req.ip)) || !eventsPerInstallation(String(req.body?.installationId ?? ''))) return void res.status(429).json({ error: 'rate_limited' });
+  const u = userOf(req);
+  let r: ReturnType<typeof ANALYTICS.ingest>;
+  try { r = ANALYTICS.ingest(req.body ?? {}, { userId: u?.id, country: countryOf(req) || undefined }); }
+  catch (e) { console.error('analytics: ingest failed', e); return void res.status(500).json({ error: 'failed' }); }
+  if ('error' in r) return void res.status(400).json({ error: r.error });
+  res.json({ ok: true, collect: true, ...r });
+});
+
 app.post('/api/me/offline-game', auth, (req, res) => {
   const u = (req as AuthedRequest).user;
   (u.usage ??= {}).offlineGames = (u.usage.offlineGames ?? 0) + 1;
@@ -1716,9 +1764,61 @@ async function verifyPlayPurchase(productId: string, token: string): Promise<boo
   const url = `https://androidpublisher.googleapis.com/androidpublisher/v3/applications/${encodeURIComponent(PLAY_PACKAGE)}/purchases/products/${encodeURIComponent(productId)}/tokens/${encodeURIComponent(token)}`;
   const r = await fetch(url, { headers: { Authorization: `Bearer ${await playAccessToken()}` } });
   if (!r.ok) return false;
-  const j = (await r.json()) as { purchaseState?: number };
+  const j = (await r.json()) as { purchaseState?: number; orderId?: string };
+  if (j.orderId) playOrderIds.set(token, j.orderId);
   return j.purchaseState === 0;
 }
+/** the Play order id of each token verified since the start (kept on the purchase for the Orders API) */
+const playOrderIds = new Map<string, string>();
+
+// ---------- purchase records for the admin analytics (server/analytics.ts) ----------
+// The list price is the catalogue's (shared/store.json), in USD: an estimate until Google's order is read.
+function catalogPrice(productId: string, market?: 'world' | 'az' | 'high'): CatalogPrice | undefined {
+  const m = market ?? 'world';
+  const pack = parseQutPack(productId);
+  if (pack) return { usd: m === 'az' ? Math.max(0.3, Math.round(pack.usd * 50) / 100) : m === 'high' ? Math.round(pack.usd * 150) / 100 : pack.usd, market: m };
+  const p = parseProduct(productId) ?? parseItchExternalId(productId)?.product;
+  return p ? { usd: listPrice(p, m), market: m } : undefined;
+}
+/** Bring the account's purchases into the analytics record (new ones added, refunds marked). Idempotent. */
+function recordPurchases(u: User) {
+  for (const x of u.purchases ?? []) {
+    try {
+      ANALYTICS.upsertPurchase({ userId: u.id, store: x.store ?? 'play', productId: x.productId, token: x.token, at: x.at, verified: x.verified, refundedAt: x.revoked, orderId: x.orderId, market: x.market }, catalogPrice(x.productId, x.market));
+    } catch (e) { console.error('analytics: purchase record failed', e); }
+  }
+}
+
+// Google's order for each Play purchase (total, tax, the developer's revenue): GOOGLE_PLAY_PACKAGE and the service
+// account, with "View financial data" in Play Console. PLAY_ORDERS_API=0 turns it off.
+const ORDERS_ON = !!(PLAY_PACKAGE && PLAY_SA_FILE) && process.env.PLAY_ORDERS_API !== '0';
+async function playOrderIdOf(productId: string, token: string): Promise<string | undefined> {
+  const url = `https://androidpublisher.googleapis.com/androidpublisher/v3/applications/${encodeURIComponent(PLAY_PACKAGE)}/purchases/products/${encodeURIComponent(productId)}/tokens/${encodeURIComponent(token)}`;
+  const r = await fetch(url, { headers: { Authorization: `Bearer ${await playAccessToken()}` } });
+  if (!r.ok) return undefined;
+  return ((await r.json()) as { orderId?: string }).orderId;
+}
+async function readPlayOrders(): Promise<void> {
+  if (!ORDERS_ON) return;
+  const byHash = new Map<string, { u: User; x: NonNullable<User['purchases']>[number] }>();
+  for (const u of users.values()) for (const x of u.purchases ?? []) if ((x.store ?? 'play') === 'play') byHash.set(sha256(`play:${x.token}`), { u, x });
+  for (const p of ANALYTICS.ordersToCheck(50)) {
+    const hit = byHash.get(p.tokenHash);
+    if (!hit) continue;
+    try {
+      const orderId = p.orderId ?? hit.x.orderId ?? (await playOrderIdOf(hit.x.productId, hit.x.token));
+      if (!orderId) { ANALYTICS.setOrder('play', hit.x.token, { state: 'NO_ORDER_ID' }); continue; }
+      if (!hit.x.orderId) { hit.x.orderId = orderId; usersDirty = true; recordPurchases(hit.u); }
+      const o = await fetchPlayOrder(PLAY_PACKAGE, orderId, await playAccessToken());
+      ANALYTICS.setOrder('play', hit.x.token, o ?? { state: 'NOT_FOUND' });
+    } catch (e) {
+      console.error('Play orders: read failed (does the service account have "View financial data"?)', e);
+      return;
+    }
+  }
+}
+setTimeout(() => void readPlayOrders(), 2 * 60_000);
+setInterval(() => void readPlayOrders(), 30 * 60_000);
 
 // ---------- refunds: take back what Google paid back ----------
 // Google sends no message when a one-time product is refunded or charged back, so every few hours we
@@ -1752,6 +1852,7 @@ function applyVoided(list: { purchaseToken: string; voidedTimeMillis?: string }[
     for (const x of u.purchases ?? []) {
       if (x.revoked || x.store === 'itch' || !voided.has(x.token)) continue;
       x.revoked = voided.get(x.token)!;
+      recordPurchases(u);
       const pack = parseQutPack(x.productId);
       if (pack) {
         econTx(u, { kind: 'refund', once: [['refund', x.token]] }, (w) => { refundPack(w, pack, Date.now()); return {}; });
@@ -1845,7 +1946,8 @@ app.post('/api/store/purchase', auth, async (req, res) => {
   if (INTEGRITY_ENFORCE && integrityTampered(u.integrity)) return bad(res, 'Tətbiq Google Play tərəfindən tanınmadı', 403);
   const done = econTx(u, { kind: 'play', once: [['store', token]] }, (_w, e) => { grant(e, p.levels, p.civId); return {}; });
   if (!done.ok) return void res.json({ owned: u.owned ?? [], premium: hasPremium(u) });
-  (u.purchases ??= []).push({ productId, token, at: Date.now(), verified: verified === true });
+  (u.purchases ??= []).push({ productId, token, at: Date.now(), verified: verified === true, orderId: playOrderIds.get(token) });
+  recordPurchases(u);
   saveUsers();
   res.json({ owned: u.owned ?? [], premium: hasPremium(u) });
 });
@@ -1961,7 +2063,8 @@ app.get('/api/store/itch-redeem', (req, res) => {
   if (!econTx(u, { kind: 'itch', once: [['store', token]] }, (_w, e) => { grant(e, prod.levels, prod.civId); return {}; }).ok) {
     return void res.send(itchPage('Artıq alınıb', 'Bu alış hesabına əlavə olunub. Oyuna qayıt.'));
   }
-  (u.purchases ??= []).push({ productId: prod.id, token, at: Date.now(), verified: true, store: 'itch' });
+  (u.purchases ??= []).push({ productId: prod.id, token, at: Date.now(), verified: true, store: 'itch', market: bought.market });
+  recordPurchases(u);
   saveUsers();
   res.send(itchPage('Təşəkkürlər!', 'Hökmdar hesabına əlavə olundu. Oyuna qayıt.'));
 });
@@ -1986,7 +2089,8 @@ function redeemItchQut(req: Request, res: Response, u: User, p: Record<string, a
   if (!econTx(u, { kind: 'itch', once: [['store', token]] }, (w) => { creditPack(w, pack, Date.now(), token); return {}; }).ok) {
     return void res.send(itchPage('Artıq alınıb', 'Bu alış hesabına əlavə olunub. Oyuna qayıt.'));
   }
-  (u.purchases ??= []).push({ productId: pack.id, token, at: Date.now(), verified: true, store: 'itch' });
+  (u.purchases ??= []).push({ productId: pack.id, token, at: Date.now(), verified: true, store: 'itch', market: bought.market });
+  recordPurchases(u);
   saveUsers();
   pingUser(u.id, 'wallet');
   res.send(itchPage('Təşəkkürlər!', 'Qut hesabına əlavə olundu. Oyuna qayıt.'));
@@ -2210,7 +2314,8 @@ app.post('/api/wallet/purchase', auth, async (req, res) => {
   if (INTEGRITY_ENFORCE && integrityTampered(u.integrity)) return bad(res, 'Tətbiq Google Play tərəfindən tanınmadı', 403);
   const done = econTx(u, { kind: 'play', once: [['store', token]] }, (w) => { creditPack(w, pack, Date.now(), verified === true ? 'play' : 'play-unchecked'); return {}; });
   if (!done.ok) return void res.json({ credited: false, wallet: walletOut(u, req) });
-  (u.purchases ??= []).push({ productId, token, at: Date.now(), verified: verified === true });
+  (u.purchases ??= []).push({ productId, token, at: Date.now(), verified: verified === true, orderId: playOrderIds.get(token) });
+  recordPurchases(u);
   saveUsers();
   res.json({ credited: true, wallet: walletOut(u, req) });
 });
@@ -3054,8 +3159,21 @@ const ADMIN_EMAILS = new Set(
     .map((e) => e.trim().toLowerCase())
     .filter(Boolean),
 );
+// Moderators (MODERATOR_EMAILS, or given the role in the panel) see the analytics pages without money, e-mail
+// addresses or any change. A super admin can also be given in the panel; the env's admins always stay super.
+const MODERATOR_EMAILS = new Set(
+  (process.env.MODERATOR_EMAILS ?? '')
+    .split(/[,\s]+/)
+    .map((e) => e.trim().toLowerCase())
+    .filter(Boolean),
+);
 const STARTED_AT = Date.now();
-const isAdmin = (u: User) => !!u.email && ADMIN_EMAILS.has(u.email);
+function staffRole(u: User): 'super' | 'moderator' | undefined {
+  if (!u.email) return undefined;
+  if (ADMIN_EMAILS.has(u.email)) return 'super';
+  return ANALYTICS.roleOf(u.email) ?? (MODERATOR_EMAILS.has(u.email) ? 'moderator' : undefined);
+}
+const isAdmin = (u: User) => staffRole(u) === 'super';
 /** Admin accounts always receive Premium entitlements, independently of the stored flag. */
 const hasPremium = (u: User) => !!u.premium || isAdmin(u);
 
@@ -3084,6 +3202,49 @@ const gamesOf = (id: string): Game[] => {
 /** Only the index records (for counts): loads nothing */
 const metasOf = (id: string): GameMeta[] => [...gameIndex.values()].filter((m) => m.seats.some((s) => s.userId === id));
 
+// ---------- the admin audit log ----------
+// Every POST to /api/admin/* by a staff member is recorded once the answer is sent: who, what, which account, the
+// account's state before and after (Qut, premium, ban, rulers), the request without secrets, the reason and the
+// answer's status. The analytics routes write their own, more detailed, entries.
+const auditSnap = (x?: User) => (x ? { qut: x.wallet?.qut ?? 0, premium: !!x.premium, banned: !!x.banned, rulers: (x.owned ?? []).length, gifts: (x.gifts ?? []).length, refunds: (x.purchases ?? []).filter((p) => p.revoked).length } : null);
+const auditBody = (b: unknown) => {
+  if (!b || typeof b !== 'object') return null;
+  const out: Record<string, unknown> = {};
+  for (const [k, v] of Object.entries(b as Record<string, unknown>)) {
+    if (/pass|token|secret|confirm/i.test(k)) { out[k] = '[hidden]'; continue; }
+    out[k] = typeof v === 'string' ? v.slice(0, 200) : v;
+  }
+  return out;
+};
+app.use('/api/admin', (req, res, next) => {
+  if (req.method !== 'POST' || req.path.startsWith('/analytics/')) return next();
+  const route = req.path;
+  const m = /^\/users\/([^/]+)(?:\/[a-z-]+)?$/.exec(route);
+  const targetId = m && m[1] !== 'create' ? decodeURIComponent(m[1]) : typeof req.body?.to === 'string' && req.body.to !== 'all' ? req.body.to : null;
+  const before = auditSnap(targetId ? users.get(targetId) : undefined);
+  res.on('finish', () => {
+    const who = (req as Partial<AuthedRequest>).user;
+    // nobody signed in, or not an admin: the request changed nothing
+    if (!who || res.statusCode === 401 || res.statusCode === 403) return;
+    try {
+      ANALYTICS.audit({
+        adminId: who.id, adminEmail: who.email, role: staffRole(who), action: `POST ${targetId && m ? route.replace(/^\/users\/[^/]+/, '/users/:id') : route}`,
+        targetUser: targetId, previousValue: before ?? undefined,
+        newValue: { request: auditBody(req.body), after: targetId ? auditSnap(users.get(targetId)) : undefined },
+        reason: typeof req.body?.reason === 'string' ? req.body.reason : null, ref: req.get('Idempotency-Key') ?? null, status: res.statusCode,
+      });
+    } catch (e) { console.error('audit: write failed', e); }
+  });
+  next();
+});
+
+// The analytics pages of the admin panel (server/admin-analytics.html)
+app.get('/admin/analytics', (_req, res) => {
+  res.setHeader('Cache-Control', 'no-store');
+  res.setHeader('X-Frame-Options', 'DENY');
+  res.sendFile(path.join(path.dirname(fileURLToPath(import.meta.url)), 'admin-analytics.html'));
+});
+
 // The admin panel opens both at the bare address (https://api.ocaq.net/ramilisaugur/) and at /admin
 app.get(['/', '/admin'], (_req, res) => {
   res.setHeader('Cache-Control', 'no-store');
@@ -3092,8 +3253,86 @@ app.get(['/', '/admin'], (_req, res) => {
 
 app.get('/api/admin/me', adminAuth, (req, res) => {
   const u = (req as AuthedRequest).user;
-  res.json({ name: u.name, email: u.email, premium: hasPremium(u) });
+  res.json({ name: u.name, email: u.email, premium: hasPremium(u), role: staffRole(u) });
 });
+
+// ---------- analytics API (server/admin-analytics.ts) ----------
+{
+  const civShort = new Map(CIV_LIST.map((c) => [c.id as string, c.short]));
+  const catalog = ROSTER.map((r) => ({ id: r.id, name: r.name, rarity: r.rarity, civId: r.civId, civName: civShort.get(r.civId) ?? r.civId }));
+  const legacyOf = new Map(ROSTER.filter((r) => r.legacy).map((r) => [r.legacy as string, r.id]));
+  const label = new Map<string, string>();
+  for (const r of catalog) { const t = `${r.name} (${r.civName})`; label.set(r.id, t); }
+  for (const [old, id] of legacyOf) label.set(old, label.get(id) ?? old);
+  const row = (u: User): AccountRow => ({ id: u.id, name: u.name, username: u.username, email: u.email, createdAt: u.createdAt, lastSeen: u.lastSeen, banned: u.banned, premium: hasPremium(u), usage: u.usage, qut: u.wallet?.qut ?? 0 });
+  const admob = admobConfig(process.env);
+  mountAdminAnalytics(app, {
+    analytics: ANALYTICS,
+    staffOf(req) {
+      const u = byToken.get((req.headers.authorization ?? '').replace(/^Bearer /, ''));
+      if (!u || !u.email) return undefined;
+      if (u.banned) return 'banned';
+      const role = staffRole(u);
+      if (!role) return undefined;
+      touch(u);
+      return { id: u.id, email: u.email, role };
+    },
+    accounts: () => [...users.values()].map(row),
+    account(id) {
+      const u = users.get(id);
+      if (!u) return undefined;
+      // the rulers the account holds by its own records (premium opens the rest without a record)
+      const e = { owned: u.owned, premium: false, freeLevel1: u.freeLevel1 };
+      return { ...row(u), ownedRulers: ROSTER.filter((r) => ownsRuler(e, r)).map((r) => r.id) };
+    },
+    catalog,
+    legacyOf,
+    chestConfig: [...QUT.chests.map((c) => ({ id: c.id, cost: c.cost, odds: c.odds })), { id: 'weekly', cost: QUT.weeklyChest.cost, odds: ['standard', 'rare', 'epic', 'legendary'].map((k) => Number((QUT.weeklyChest.size as Record<string, number>)[k] ?? 0)) }],
+    named: (note) => (note ? note.replace(/[A-Za-z]+\.[a-z0-9-]+|[A-Za-z]+:\d+/g, (k) => label.get(k) ?? k) : note),
+    adjustQut(userId, delta, _reason, by, key) {
+      const u = users.get(userId);
+      if (!u) return { ok: false, error: 'not_found', status: 404 };
+      const r = econTx(u, { kind: 'admin:adjust', idemKey: `adjust:${key}` }, (w) => {
+        if (w.qut + delta < 0) return { error: 'insufficient_balance' };
+        const before = w.qut;
+        w.qut += delta;
+        (w.log ??= []).push({ at: Date.now(), what: 'admin:adjust', qut: delta, note: by || undefined });
+        return { before, after: w.qut };
+      });
+      if (!r.ok) return { ok: false, error: r.error };
+      if (!r.replayed) { saveUsers(); pingUser(u.id, 'wallet'); }
+      const out = r.result as { before: number; after: number };
+      return { ok: true, before: out.before, after: out.after, replayed: r.replayed };
+    },
+    maxAdjust: ADMIN_GIFT_MAX_QUT,
+    envSupers: ADMIN_EMAILS,
+    envModerators: MODERATOR_EMAILS,
+    admob: {
+      configured: !!admob,
+      async sync(from, to) {
+        if (!admob) throw new Error('AdMob API is not configured');
+        return ANALYTICS.importAdRevenue(await fetchAdmobReport(admob, from, to), 'admob_api', 'admob-api');
+      },
+    },
+    orders: { configured: ORDERS_ON },
+    cacheMs: envNum('ANALYTICS_CACHE_MS', 30_000),
+  });
+  // AdMob revises the last days: the last 7 are read again every 6 hours (only with the API's settings)
+  const syncAdmob = async () => {
+    if (!admob) return;
+    try { await ANALYTICS.importAdRevenue(await fetchAdmobReport(admob, ANALYTICS.clock.day(Date.now() - 7 * 86_400_000), ANALYTICS.clock.day(Date.now())), 'admob_api', 'admob-api'); }
+    catch (e) { console.error('AdMob report sync failed', e); }
+  };
+  setTimeout(() => void syncAdmob(), 3 * 60_000);
+  setInterval(() => void syncAdmob(), 6 * 3600_000);
+  // sessions with no heartbeat end; client events past their retention go
+  setInterval(() => { try { ANALYTICS.sweepSessions(); } catch (e) { console.error('analytics: sweep failed', e); } }, 60_000);
+  const prune = () => { try { ANALYTICS.prune(); } catch (e) { console.error('analytics: prune failed', e); } };
+  prune();
+  setInterval(prune, 24 * 3600_000);
+  // purchases made before the analytics record existed, and any refund the record has not seen
+  for (const u of users.values()) recordPurchases(u);
+}
 
 app.get('/api/admin/stats', adminAuth, (_req, res) => {
   const all = [...users.values()];
@@ -3466,6 +3705,7 @@ app.post('/api/admin/users/:id/refund', adminAuth, (req, res) => {
     x.revoked = Date.now();
     const p = parseProduct(x.productId);
     if (p) econTx(u, { kind: 'admin:refund', once: [['refund', x.token]] }, (_w, e) => { revokePurchase(e, p); return {}; });
+    recordPurchases(u);
     saveUsers();
   }
   res.json({ ok: true, owned: u.owned ?? [] });

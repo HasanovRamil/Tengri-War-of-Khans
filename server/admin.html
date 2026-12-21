@@ -99,6 +99,7 @@
       <button data-tab="reports">Şikayətlər <span id="rcount" class="pill bad" hidden></span></button>
       <button data-tab="promos">Kuponlar</button>
     </nav>
+    <a id="analyticsLink" class="act" style="text-decoration:none;padding:8px 12px;border-radius:8px;border:1px solid var(--gold);color:var(--gold);font-weight:700" href="#">Analitika →</a>
     <div class="who"><span id="who"></span> · <a href="#" id="logout" style="color:var(--dim)">Çıxış</a></div>
   </header>
   <main>
@@ -177,6 +178,8 @@ const BASE = location.pathname.replace(/\/(admin\/?)?$/, ''); // '/ramilisaugur/
 const $ = (id) => document.getElementById(id);
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 let token = localStorage.getItem('tengri_admin_token');
+// the analytics pages (players, money, ads, rulers, chests, the audit log) live at /admin/analytics
+document.getElementById('analyticsLink').href = BASE + '/admin/analytics';
 let users = [], games = [], reports = [], promos = [], tab = 'overview';
 
 async function api(path, opts = {}) {
@@ -214,7 +217,15 @@ $('loginForm').onsubmit = async (e) => {
   try {
     const r = await api('/api/auth/login', { method: 'POST', body: { login: $('lname').value, password: $('lpass').value }, login: true });
     token = r.token;
-    await api('/api/admin/me', { login: true });
+    try { await api('/api/admin/me', { login: true }); }
+    catch (err) {
+      // a moderator has no access here, only to the analytics pages
+      const m = await fetch(BASE + '/api/admin/analytics/me', { headers: { Authorization: 'Bearer ' + token } });
+      if (!m.ok) throw err;
+      localStorage.setItem('tengri_admin_token', token);
+      location.href = BASE + '/admin/analytics';
+      return;
+    }
     localStorage.setItem('tengri_admin_token', token);
     start();
   } catch (err) { token = null; $('lerr').textContent = err.message; }
@@ -557,9 +568,11 @@ async function openUser(id) {
     const qut = Number(v);
     if (!/^\d+$/.test(v) || !Number.isInteger(qut) || qut < 1 || qut > 1000000) return alert('Qut 1 ilə 1000000 arasında tam ədəd olmalıdır');
     if (!confirm(`${u.name} adlı oyunçuya ${qut.toLocaleString('az')} QUT hədiyyə edilsin?`)) return;
+    // the reason goes to the audit log with the gift
+    const reason = (prompt('Səbəb (audit jurnalına yazılır):', '') || '').trim();
     $('qgift').disabled = true;
     try {
-      const r = await api(`/api/admin/users/${encodeURIComponent(id)}/qut`, { method: 'POST', body: { qut }, headers: { 'Idempotency-Key': qutKey } });
+      const r = await api(`/api/admin/users/${encodeURIComponent(id)}/qut`, { method: 'POST', body: { qut, reason }, headers: { 'Idempotency-Key': qutKey } });
       qutKey = 'adminqut-' + crypto.randomUUID();
       $('uqut').textContent = Number(r.balance).toLocaleString('az');
       $('gqut').value = '';

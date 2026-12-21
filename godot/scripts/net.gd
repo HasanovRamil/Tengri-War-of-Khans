@@ -21,9 +21,14 @@ var user_name := ""
 
 var _ws: WebSocketPeer
 var _ws_retry := 0.0
+## installation, session and ad events for the admin panel (scripts/analytics.gd); sends nothing unless the server collects
+var analytics: Node
 
 
 func _ready() -> void:
+	analytics = preload("res://scripts/analytics.gd").new()
+	analytics.name = "Analytics"
+	add_child(analytics)
 	load_cfg()
 	# tests and a local server: TENGRI_SERVER=http://127.0.0.1:1313
 	var env := OS.get_environment("TENGRI_SERVER")
@@ -76,8 +81,15 @@ func logged_in() -> bool:
 	return token != ""
 
 
+## An analytics event (scripts/analytics.gd): dropped at once when the server does not collect
+func track(event_name: String, data: Dictionary = {}) -> void:
+	if analytics != null:
+		analytics.track(event_name, data)
+
+
 func logout() -> void:
-	token = ""
+	track("logout")
+	token = """
 	user_name = ""
 	_save()
 	if _ws != null:
@@ -100,6 +112,10 @@ func call_api(method: String, path: String, body = null, extra_headers := {}) ->
 		headers.append("Authorization: Bearer " + token)
 	for k in extra_headers:
 		headers.append("%s: %s" % [k, extra_headers[k]])
+	if analytics != null:
+		var ah: Dictionary = analytics.header()
+		for k in ah:
+			headers.append("%s: %s" % [k, ah[k]])
 	var m := HTTPClient.METHOD_POST if method == "POST" else HTTPClient.METHOD_GET
 	var err := req.request(server + path, headers, m, "" if body == null else JSON.stringify(body))
 	if err != OK:
@@ -165,6 +181,7 @@ func _remember(r: Dictionary) -> Dictionary:
 func start_signup(username: String, email: String, password: String, consent: int, age: Dictionary = {}) -> Dictionary:
 	var body := {"username": username, "email": email, "password": password, "consentVersion": consent}
 	body.merge(age)
+	track("registration_started")
 	return await call_api("POST", "/api/auth/register", body)
 
 
@@ -185,11 +202,17 @@ func report(target: Dictionary, reason: String, note := "") -> Dictionary:
 
 ## Sign-up step 2: the code creates the account and logs in
 func finish_signup(email: String, code: String) -> Dictionary:
-	return _remember(await call_api("POST", "/api/auth/register/verify", {"email": email, "code": code}))
+	var r := _remember(await call_api("POST", "/api/auth/register/verify", {"email": email, "code": code}))
+	if r.ok:
+		track("registration_completed")
+	return r
 
 
 func login(login_name: String, password: String) -> Dictionary:
-	return _remember(await call_api("POST", "/api/auth/login", {"login": login_name, "password": password}))
+	var r := _remember(await call_api("POST", "/api/auth/login", {"login": login_name, "password": password}))
+	if r.ok:
+		track("login", {"method": "password"})
+	return r
 
 
 func start_reset(email: String) -> Dictionary:
@@ -197,7 +220,10 @@ func start_reset(email: String) -> Dictionary:
 
 
 func finish_reset(email: String, code: String, password: String) -> Dictionary:
-	return _remember(await call_api("POST", "/api/auth/reset/verify", {"email": email, "code": code, "password": password}))
+	var r := _remember(await call_api("POST", "/api/auth/reset/verify", {"email": email, "code": code, "password": password}))
+	if r.ok:
+		track("login", {"method": "reset"})
+	return r
 
 
 ## Profil: a new username (shown at once in lobbies and running games too)
