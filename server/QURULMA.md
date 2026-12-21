@@ -27,7 +27,7 @@ cat ~/.ssh/tengri_deploy.pub
 ```
 
 Çıxan sətri (`ssh-ed25519 AAAA... tengri-server`) kopyala, sonra GitHub-da:
-**HasanovRamil/Tengri-War-of-Khans → Settings → Deploy keys → Add deploy key**
+**HasanovRamil/tengri-rise-of-khans → Settings → Deploy keys → Add deploy key**
 - Title: `tengri-vps`
 - Key: kopyaladığın sətir
 - **Allow write access** işarələmə (ancaq oxumaq)
@@ -52,8 +52,8 @@ Bu açar ancaq bu repo üçündür və ancaq oxuya bilər; başqa yerdə istifad
 
 ```bash
 cd ~
-git clone github-tengri:HasanovRamil/Tengri-War-of-Khans.git
-cd Tengri-War-of-Khans
+git clone github-tengri:HasanovRamil/Tengri-War-of-Khans.git tengri-rise-of-khans
+cd tengri-rise-of-khans
 ```
 
 ## 4. E-poçt ayarları
@@ -135,7 +135,7 @@ Heç nə yazmaq lazım deyil. Qeydiyyat: istifadəçi adı + e-poçt + şifrə �
 Windows PowerShell-dən bir sətirlə:
 
 ```powershell
-ssh tengri-vps "cd ~/Tengri-War-of-Khans && bash server/deploy.sh"
+ssh tengri-vps "cd ~/tengri-rise-of-khans && bash server/deploy.sh"
 ```
 
 ## Loglar və idarəetmə
@@ -143,7 +143,7 @@ ssh tengri-vps "cd ~/Tengri-War-of-Khans && bash server/deploy.sh"
 Node/pm2 ilə işləyirsə (serverdə):
 
 ```bash
-cd ~/Tengri-War-of-Khans/server
+cd ~/tengri-rise-of-khans/server
 node_modules/.bin/pm2 status
 node_modules/.bin/pm2 logs tengri       # çıxmaq: Ctrl+C
 node_modules/.bin/pm2 restart tengri
@@ -152,7 +152,7 @@ node_modules/.bin/pm2 restart tengri
 Docker ilə işləyirsə:
 
 ```bash
-cd ~/Tengri-War-of-Khans
+cd ~/tengri-rise-of-khans
 docker compose -f server/docker-compose.yml logs -f
 docker compose -f server/docker-compose.yml restart
 ```
