@@ -10,8 +10,8 @@ resolves every turn itself and sends each player only what their fog of war allo
 curl -fsSL https://get.docker.com | sh
 
 # get the code
-git clone https://github.com/HasanovRamil/Tengri-War-of-Khans.git
-cd Tengri-War-of-Khans
+git clone https://github.com/HasanovRamil/Tengri-War-of-Khans.git tengri-rise-of-khans
+cd tengri-rise-of-khans
 
 # e-mail login settings (Gmail app password) — this file stays only on the server
 cp server/.env.example server/.env
