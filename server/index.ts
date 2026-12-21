@@ -33,6 +33,7 @@ import { admobConfig, fetchAdmobReport, fetchPlayOrder } from './revenue-sources
 import { QUT, ADMIN_GIFT_MAX_QUT, creditAdminGift, creditPromo, normPromo, addGame, buyRotation, buyRuler, claimLevel, claimMission, claimStarter, claimStreak, claimVideo, collectionState, completeCollection, creditOnline, creditPack, creditVideo, openChest, openWeekly, parseQutPack, payLeaderboard, refundPack, restoreStreak, rotationOf, rulerPrice, snapshot as walletSnapshot, standings, weekEnds, weekNumber, type OnlineResult, type Wallet } from '../src/game/wallet';
 import { COLLECTIONS, ROSTER, RULER_BY_ID, ownsRuler, onSale, playable } from '../src/game/roster';
 import { sendMail, mailOut, readMail, claimMail, claimAllMail, deleteMail, MAIL_MAX_QUT, type Mail } from './mail';
+import { bakuDay, checkNew as checkComplaint, digestDue, digestEmail, forgetUser as forgetInComplaints, playerView as complaintsOf, prune as pruneComplaints, replyEmail, REPLY_MAX_CHARS, type Complaint, type ComplaintReply, type DigestState } from './complaints';
 import { relation, removeOffer, refundOffer } from '../src/game/diplomacy';
 import { ensureTurnOrder, isBot, turnOrder } from '../src/game/order';
 import { refloatShips, resolveRound, type Frame } from '../src/game/turn';
@@ -1406,6 +1407,7 @@ function deleteUser(u: User) {
   }
   if (u.username) byUsername.delete(u.username.toLowerCase());
   forgetInReports(u.id);
+  if (forgetInComplaints(complaints, u.id)) void saveComplaints();
   for (const ws of sockets.get(u.id) ?? []) ws.close(4001, 'deleted');
   sockets.delete(u.id);
   saveUsers();
@@ -1464,6 +1466,7 @@ function exportOf(u: User) {
     devicesAndSessions: ANALYTICS.exportUser(u.id),
     onlineGames: games,
     reportsFiled: reports.filter((r) => r.reporterId === u.id).map((r) => ({ at: r.at, about: r.targetName, reason: r.reason, note: r.note, status: r.status })),
+    complaintsFiled: complaintsOf(complaints, u.id).map((c) => ({ at: c.at, category: c.category, text: c.text, status: c.status, answers: c.replies })),
   };
 }
 const sendExport = (res: Response, u: User) => {
@@ -3696,6 +3699,138 @@ app.post('/api/admin/reports/:id', adminAuth, (req, res) => {
   saveReports();
   res.json({ ok: true, name: t?.name ?? null });
 });
+
+// ---------- complaints about the game (server/complaints.ts) ----------
+// A player writes from the game's «Şikayətlər» page; the admins see every complaint in the panel («Oyun
+// şikayətləri»), answer it (a game letter and an e-mail to the account's address) and may add a Qut gift that the
+// player takes from the letter. Once a day the admins get one e-mail: how many complaints came since the last one.
+const COMPLAINTS_FILE = path.join(DATA_DIR, 'complaints.json');
+let complaints: Complaint[] = [];
+let complaintDigest: DigestState = {};
+function loadComplaints() {
+  try {
+    const j = JSON.parse(fs.readFileSync(COMPLAINTS_FILE, 'utf8')) as { list?: Complaint[]; digest?: DigestState };
+    complaints = j.list ?? [];
+    complaintDigest = j.digest ?? {};
+  } catch { complaints = []; complaintDigest = {}; }
+  complaints = pruneComplaints(complaints, Date.now());
+}
+const saveComplaints = () => {
+  complaints = pruneComplaints(complaints, Date.now());
+  return atomicWrite(COMPLAINTS_FILE, JSON.stringify({ list: complaints, digest: complaintDigest })).catch((e) => console.error('save complaints', e));
+};
+loadComplaints();
+setInterval(() => void saveComplaints(), 24 * 3600_000).unref();
+
+// Test runs set MAIL_TEST_OUTBOX: then no letter leaves the server, each one is written to that file instead.
+const MAIL_TEST_OUTBOX = process.env.MAIL_TEST_OUTBOX ?? '';
+async function deliverMail(m: { to: string | string[]; subject: string; text: string; html?: string }): Promise<'sent' | 'off' | 'failed'> {
+  if (MAIL_TEST_OUTBOX) {
+    fs.appendFileSync(MAIL_TEST_OUTBOX, `${JSON.stringify(m)}\n`);
+    return 'sent';
+  }
+  if (!mailer) return 'off';
+  try { await mailer.sendMail({ from: MAIL_FROM, ...m }); return 'sent'; } catch (e) { console.error('complaint mail', e); return 'failed'; }
+}
+
+app.get('/api/complaints', auth, (req, res) => {
+  res.json({ complaints: complaintsOf(complaints, (req as AuthedRequest).user.id) });
+});
+
+app.post('/api/complaints', auth, (req, res) => {
+  const u = (req as AuthedRequest).user;
+  const now = Date.now();
+  const v = checkComplaint(complaints, u.id, req.body?.category, req.body?.text, now);
+  if ('error' in v) return bad(res, v.error, v.error.startsWith('Bu gün') ? 429 : 400);
+  complaints.push({ id: crypto.randomBytes(8).toString('hex'), at: now, userId: u.id, userName: u.name, category: v.category, text: v.text, status: 'open', replies: [] });
+  void saveComplaints();
+  res.json({ ok: true, complaints: complaintsOf(complaints, u.id) });
+});
+
+app.get('/api/admin/complaints', adminAuth, (_req, res) => {
+  res.json([...complaints].sort((a, b) => (a.status === 'open') !== (b.status === 'open') ? (a.status === 'open' ? -1 : 1) : b.at - a.at).map((c) => {
+    const u = c.userId ? users.get(c.userId) : undefined;
+    return { ...c, currentName: u?.name ?? null, hasEmail: !!u?.email, banned: !!u?.banned };
+  }));
+});
+
+// An answer and/or a gift: { text, qut }. The player gets a game letter (with the gift to take) and the same
+// answer at the account's e-mail. A gift alone sends a thank-you letter.
+app.post('/api/admin/complaints/:id/reply', adminAuth, async (req, res) => {
+  const c = complaints.find((x) => x.id === String(req.params.id));
+  if (!c) return bad(res, 'Tapılmadı', 404);
+  const u = c.userId ? users.get(c.userId) : undefined;
+  if (!u) return bad(res, 'Oyunçu artıq yoxdur', 404);
+  const text = String(req.body?.text ?? '').replace(/\r\n?/g, '\n').trim().slice(0, REPLY_MAX_CHARS);
+  const raw = req.body?.qut ?? 0;
+  const qut = typeof raw === 'number' || (typeof raw === 'string' && /^\s*\d*\s*$/.test(raw)) ? Number(raw || 0) : NaN;
+  if (!Number.isInteger(qut) || qut < 0 || qut > MAIL_MAX_QUT) return bad(res, `Qut 0–${MAIL_MAX_QUT} olmalıdır`);
+  if (!text && !qut) return bad(res, 'Cavab yaz və ya hədiyyə seç');
+  const now = Date.now();
+  // a double click sends once
+  const last = c.replies.at(-1);
+  if (last && last.text === text && (last.qut ?? 0) === qut && now - last.at < 15_000) return void res.json({ ok: true, replayed: true, email: last.email });
+  const by = (req as AuthedRequest).user.email ?? '';
+  const reply: ComplaintReply = { at: now, by, text, qut: qut || undefined, email: u.email ? 'sent' : 'no-email' };
+  c.replies.push(reply);
+  c.status = 'answered';
+  sendMail(u, {
+    kind: qut > 0 ? 'reward' : 'system',
+    key: 'Şikayətinə cavab',
+    ...(text ? { body: text } : { bodyKey: 'Şikayətin üçün təşəkkür edirik. Oyunumuza diqqət yetirdiyin bizim üçün dəyərlidir.' }),
+    qut: qut > 0 ? qut : undefined,
+  }, now);
+  pingUser(u.id, 'mail');
+  saveUsers();
+  void saveComplaints();
+  if (u.email) {
+    reply.email = await deliverMail({ to: u.email, ...replyEmail(c, u.name, text, qut) });
+    void saveComplaints();
+  }
+  res.json({ ok: true, email: reply.email });
+});
+
+// open again / close: { status: 'open' | 'closed' }
+app.post('/api/admin/complaints/:id/status', adminAuth, (req, res) => {
+  const c = complaints.find((x) => x.id === String(req.params.id));
+  if (!c) return bad(res, 'Tapılmadı', 404);
+  const status = String(req.body?.status ?? '');
+  if (status !== 'open' && status !== 'closed') return bad(res, 'Əməliyyat səhvdir');
+  c.status = status;
+  c.closedAt = status === 'closed' ? Date.now() : undefined;
+  void saveComplaints();
+  res.json({ ok: true, status: c.status });
+});
+
+// The daily report: COMPLAINTS_REPORT_TO (e-mails, comma-separated; the env's admins when empty), from
+// COMPLAINTS_REPORT_HOUR o'clock Baku time (9 when not set). Counts what came since the last report.
+const COMPLAINTS_REPORT_HOUR = Math.min(23, Math.max(0, Math.floor(envNum('COMPLAINTS_REPORT_HOUR', 9))));
+const complaintReportTo = () => {
+  const own = (process.env.COMPLAINTS_REPORT_TO ?? '').split(/[,\s]+/).map((e) => e.trim().toLowerCase()).filter((e) => e.includes('@'));
+  return own.length ? own : [...ADMIN_EMAILS];
+};
+/** what the next report would say (the panel shows it), from the last report until now */
+const complaintDigestNow = (now = Date.now()) => digestEmail(complaints, reports, complaintDigest.lastAt ?? now - 24 * 3600_000, now);
+let digestBusy = false;
+async function complaintDigestTick(now = Date.now()) {
+  if (digestBusy || !digestDue(now, COMPLAINTS_REPORT_HOUR, complaintDigest)) return;
+  const to = complaintReportTo();
+  if (!to.length) return;
+  digestBusy = true;
+  try {
+    const d = complaintDigestNow(now);
+    const r = await deliverMail({ to, subject: d.subject, text: d.text });
+    if (r === 'sent') complaintDigest = { lastDay: bakuDay(now), lastAt: now };
+    else complaintDigest = { ...complaintDigest, retryAt: now + 3600_000 };
+    void saveComplaints();
+  } finally { digestBusy = false; }
+}
+app.get('/api/admin/complaints/report', adminAuth, (_req, res) => {
+  const d = complaintDigestNow();
+  res.json({ ...d, to: complaintReportTo(), hour: COMPLAINTS_REPORT_HOUR, lastSent: complaintDigest.lastAt ?? null, mail: !!mailer || !!MAIL_TEST_OUTBOX });
+});
+setTimeout(() => void complaintDigestTick(), 5_000).unref();
+setInterval(() => void complaintDigestTick(), 5 * 60_000).unref();
 
 // a purchase that was paid back (itch refunds, or a Play one before the automatic check sees it)
 app.post('/api/admin/users/:id/refund', adminAuth, (req, res) => {

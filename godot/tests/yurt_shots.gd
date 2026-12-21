@@ -62,6 +62,8 @@ func _screens() -> Array:
 		["lobby", true, func(): pass, null],
 		["mail", true, func(): pass, func(s): s.error = ""; s.data = _mail(); s.open_id = "m1"; s._build()],
 		["mail_list", true, func(): pass, func(s): s.error = ""; s.data = _mail(); s.open_id = ""; s._build()],
+		["complaints", true, func(): load("res://scripts/complaints.gd").return_to = "mail", func(s): s.error = ""; s.loaded = true; s.list = _complaints(); s.category = "payment"; s.draft = "Qut paketi aldım, balansa gəlmədi."; s._build()],
+		["complaints_empty", true, func(): pass, func(s): s.error = ""; s.loaded = true; s.list = []; s._build()],
 		["friends_list", true, func(): Friends.invite_game = "", func(s): s.error = ""; s.data = _friends(); s._build()],
 		["friends_requests", true, func(): Friends.invite_game = "", func(s): s.error = ""; s.data = _friends(); s.tab = "requests"; s._build()],
 		["lobby_room", false, func(): Lobby.code_hidden = false, func(s): s.g = _room(); s._build()],
@@ -178,6 +180,14 @@ static func _mail() -> Dictionary:
 		{"id": "m1", "kind": "reward", "title": "Server xətası üçün bağışla", "body": "Dünənki gecikməyə görə hər kəsə kiçik hədiyyə.", "qut": 150, "at": now - 3600000.0, "read": false},
 		{"id": "m2", "kind": "system", "title": "Yeniləmə: yeni görünüş", "body": "Oyunun bütün ekranları yeniləndi.", "at": now - 90000000.0, "read": false},
 		{"id": "m3", "kind": "system", "key": "Xoş gəldin, {name}!", "bodyKey": "Tengri yurduna xoş gəldin. Akademiyada oyunu addım-addım öyrən, sonra dostlarınla onlayn döyüşə çıx. Mükafatlar və xəbərlər bura gələcək.", "params": {"name": "Ramil"}, "at": now - 400000000.0, "read": true}]}
+
+
+## My complaints as the server sends them (server/complaints.ts playerView)
+static func _complaints() -> Array:
+	var now := Time.get_unix_time_from_system() * 1000.0
+	return [
+		{"id": "c2", "at": now - 1800000.0, "category": "bug", "text": "Xəritə bəzən qara görünür, oyunu yenidən açanda düzəlir.", "status": "open", "replies": []},
+		{"id": "c1", "at": now - 90000000.0, "category": "payment", "text": "Qut paketi aldım, amma balansa gəlmədi.", "status": "answered", "replies": [{"at": now - 80000000.0, "text": "Yoxladıq, Qut balansına əlavə olundu. Diqqətin üçün təşəkkür!", "qut": 150}]}]
 
 
 ## The friends list as the server sends it

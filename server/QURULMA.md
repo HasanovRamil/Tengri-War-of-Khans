@@ -168,6 +168,13 @@ Panel: istifadəçilər (onlayn, son giriş, oyunları, bloklama, bütün cihazl
 oyunlar (oyunçular, xal, şəhər, qoşun, ehtiyat, kim gözlənilir, silmə), statistika və serverin vəziyyəti.
 Şifrələr panel də daxil olmaqla heç yerdə görünmür.
 
+### Oyun şikayətləri
+Oyunçular oyunda **Ayarlar → Şikayətlər** və ya **Mesajlar → Şikayətlər** səhifəsindən oyun haqqında şikayət yazır
+(xəta, ödəniş, oyun, başqa). Hamısı paneldə **«Oyun şikayətləri»** bölməsindədir: **Cavab / hədiyyə** ilə yazılan cavab
+oyunçuya oyunda «Mesajlar»a və hesabının e-poçtuna gedir; hədiyyə Qut (0–5000) məktubda gəlir, oyunçu «Götür» ilə götürür.
+Hər gün bir dəfə (`COMPLAINTS_REPORT_HOUR`, Bakı vaxtı, susmaya görə 9) son hesabatdan bəri gələn şikayətlərin sayı
+`COMPLAINTS_REPORT_TO` ünvanlarına (boşdursa `ADMIN_EMAILS`) e-poçtla gəlir. E-poçt üçün yuxarıdakı SMTP ayarları lazımdır.
+
 ## Analitika paneli
 
 Ünvan: **https://api.ocaq.net/ramilisaugur/admin/analytics** (köhnə paneldə "Analitika →" düyməsi).
