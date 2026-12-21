@@ -1,7 +1,17 @@
-; Tengri: War of Khans — Godot 4 client (2D map, camera, units, effects).
-; Compatibility renderer (OpenGL ES 3 / WebGL 2): one path for weak Android phones, Windows and the web.
+; Engine configuration file.
+; It's best edited using the editor UI and not directly,
+; since the parameters that go here are not all obvious.
+;
+; Format:
+;   [section] ; section goes between []
+;   param=value ; assign values to parameters
 
 config_version=5
+
+[admob]
+
+general/android/app_id="ca-app-pub-9978462588406677~2642156269"
+general/ios/enabled=false
 
 [application]
 
@@ -9,14 +19,11 @@ config/name="Tengri: War of Khans"
 config/description="Turn-based tile strategy (Polytopia-like rules)."
 run/main_scene="res://scenes/home.tscn"
 config/features=PackedStringArray("4.7", "GL Compatibility")
-config/icon="res://icon.png"
-config/windows_native_icon="res://icon.ico"
 run/max_fps=60
 boot_splash/bg_color=Color(0.15, 0.1, 0.063, 1)
-boot_splash/show_image=true
 boot_splash/image="res://art/brand/splash.png"
-boot_splash/stretch_mode=1
-boot_splash/use_filter=true
+config/icon="res://icon.png"
+config/windows_native_icon="res://icon.ico"
 
 [audio]
 
@@ -44,12 +51,10 @@ window/size/window_height_override=800
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
 window/handheld/orientation=6
-window/vsync/vsync_mode=1
 
-[input_devices]
+[editor_plugins]
 
-pointing/emulate_touch_from_mouse=false
-pointing/emulate_mouse_from_touch=true
+enabled=PackedStringArray("res://addons/GodotGooglePlayBilling/plugin.cfg", "res://addons/admob/plugin.cfg")
 
 [physics]
 
@@ -62,16 +67,3 @@ renderer/rendering_method.mobile="gl_compatibility"
 textures/vram_compression/import_etc2_astc=true
 anti_aliasing/quality/msaa_3d=1
 environment/defaults/default_clear_color=Color(0.79, 0.84, 0.87, 1)
-
-[editor_plugins]
-
-enabled=PackedStringArray("res://addons/GodotGooglePlayBilling/plugin.cfg", "res://addons/admob/plugin.cfg")
-
-[admob]
-
-; AdMob (rewarded videos on the phone only: scripts/ads.gd). app_id is the AdMob app's id
-; (ca-app-pub-…~…). The ad unit is in
-; shared/store.json (qut.video.adUnit). iOS is not built.
-general/android/enabled=true
-general/android/app_id="ca-app-pub-9978462588406677~2642156269"
-general/ios/enabled=false

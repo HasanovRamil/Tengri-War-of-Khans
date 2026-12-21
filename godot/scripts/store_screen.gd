@@ -219,12 +219,8 @@ func _h(sep := 10.0) -> HBoxContainer:
 	return h
 
 
-## A chest's picture: the Legendary chest is the Epic chest in gold until it has art of its own
+## A chest's picture (art/ui/lp_chest_<id>: standard, rare, epic, legendary)
 func _chest_img(id: String, sz: Vector2) -> TextureRect:
-	if id == "legendary":
-		var t := _img("lp_chest_epic", sz)
-		t.modulate = Color(1.35, 1.0, 0.45)
-		return t
 	return _img("lp_chest_" + id, sz)
 
 

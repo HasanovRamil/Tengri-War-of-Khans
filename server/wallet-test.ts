@@ -265,7 +265,7 @@ ok(ROSTER.filter((r) => r.rarity === 'standard').every((r) => priceOf(r) === 500
   ok([1, 2, 3, 4, 5, 6].map((d) => streakGift(d).qut).join() === '10,10,15,15,20,20' && streakGift(7).chest === 'standard', 'the first week: 10 … 20 Qut, then a Standard chest on day 7');
   ok(streakGift(21).qut === 100, 'day 21: 100 Qut');
   ok(streakGift(14).chest === 'rare' && streakGift(30).chest === 'epic' && streakGift(365).chest === 'legendary', 'day 14 a Rare chest, day 30 an Epic chest, day 365 a Legendary chest');
-  ok(streakGift(60).chest === 'standard' && streakGift(90).chest === 'rare' && streakGift(100).chest === 'rare', 'monthly chests, milestones');
+  ok(streakGift(60).chest === 'legendary' && streakGift(90).chest === 'rare' && streakGift(120).chest === 'standard' && streakGift(100).chest === 'rare', 'two months in a row: a Legendary chest; then monthly chests, milestones');
   ok(streakGift(31).qut === 30 && streakGift(200).qut === 35, 'every day after the first month');
   const e = { owned: [] as string[], freeLevel1: false };
   const w = ensureWallet({});
