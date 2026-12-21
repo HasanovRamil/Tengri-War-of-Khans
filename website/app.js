@@ -5,8 +5,12 @@
   const count = document.getElementById("kingdomCount");
   const config = window.TENGRI_SITE_CONFIG || {};
   document.getElementById("year").textContent = new Date().getFullYear();
-  const play = document.querySelector('.platform-card[href*="play.google.com"]');
+  const play = document.getElementById("playStoreLink");
   if (config.playStoreUrl && play) play.href = config.playStoreUrl;
+  const windows = document.getElementById("windowsLink");
+  const mac = document.getElementById("macLink");
+  if (windows && config.windowsDownloadUrl) windows.href = config.windowsDownloadUrl;
+  if (mac && config.macDownloadUrl) mac.href = config.macDownloadUrl;
   const itch = document.getElementById("itchLink");
   if (config.itchUrl) { itch.href = config.itchUrl; itch.classList.remove("platform-disabled"); }
   else { itch.addEventListener("click", e => { e.preventDefault(); document.getElementById("platformNote").textContent = "The official itch.io project URL has not been added to website/config.js yet."; }); }
