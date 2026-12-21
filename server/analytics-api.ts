@@ -196,6 +196,35 @@ try {
   const eco = await call('GET', '/api/admin/analytics/economy?range=today', boss.token);
   check(eco.period.supply === eco.lifetime.supply && eco.richest.length > 0, 'the economy page');
 
+  // ---------- the website's counters ----------
+  {
+    const web = path.join(dir, 'desktop', 'godot', 'web');
+    fs.mkdirSync(web, { recursive: true });
+    fs.writeFileSync(path.join(web, 'index.html'), '<!doctype html><title>web game</title><script src="index.js"></script>');
+    fs.writeFileSync(path.join(web, 'index.pck'), 'PACK');
+    const hit = (k: string, h: Record<string, string> = {}) => fetch(`${base}/api/site/hit?k=${k}`, { method: 'POST', headers: h });
+    const first = await hit('google_play');
+    check(first.status === 204, 'a click is answered with no content');
+    await hit('google_play');
+    await hit('visit');
+    await hit('itch');
+    await hit('nonsense');
+    await hit('windows', { 'Sec-Fetch-Site': 'cross-site' });
+    const bare = await fetch(`${base}/tengriwarofkhans`, { redirect: 'manual' });
+    check(bare.status === 301 && bare.headers.get('location') === 'tengriwarofkhans/', 'the web game without the slash moves to the slash (its files are relative)');
+    const page = await fetch(`${base}/tengriwarofkhans/`);
+    check(page.status === 200 && (await page.text()).includes('web game') && page.headers.get('cross-origin-embedder-policy') === 'require-corp', 'the web game page is served with its isolation headers');
+    const pck = await fetch(`${base}/tengriwarofkhans/index.pck`);
+    check(pck.status === 200 && (await pck.text()) === 'PACK', 'the game pack is served');
+    await fetch(`${base}/tengriwarofkhans/index.pck`);
+    check((await raw('GET', '/api/admin/analytics/site?range=today')).status === 401, 'the website counts need a sign-in');
+    check((await raw('GET', '/api/admin/analytics/site?range=today', pl2.token)).status === 403, 'a player cannot read the website counts');
+    const site = await call('GET', '/api/admin/analytics/site?range=today', mod.token);
+    const T = site.totals;
+    check(T.google_play === 1 && T.visit === 1 && T.itch === 1 && T.windows === 0 && T.web_play === 1 && T.mac === 0 && site.daily.length === 1, 'website counts: one per address, a cross-site click and unknown keys are not counted, the game start is counted once');
+    check((await raw('GET', '/api/admin/analytics/site?range=nope', boss.token)).status === 400, 'a bad range is refused');
+  }
+
   // ---------- erasure and the data export ----------
   const exp = await call('GET', '/api/me/export', pl.token);
   check(Array.isArray(exp.devicesAndSessions.installations) && exp.devicesAndSessions.installations.length === 2, "the player's data export lists the installations");

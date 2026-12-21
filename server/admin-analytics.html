@@ -128,7 +128,10 @@ const I18N = {
   az: {
     'login.title': 'Analitika paneli', 'login.name': 'İstifadəçi adı və ya e-poçt', 'login.pass': 'Şifrə', 'login.go': 'Daxil ol', 'login.noAccess': 'Bu hesabın analitikaya icazəsi yoxdur',
     'app.sub': 'Analitika və iqtisadiyyat', 'nav.oldPanel': 'Köhnə panel', 'nav.logout': 'Çıxış',
-    'nav.overview': 'İcmal', 'nav.players': 'Oyunçular', 'nav.ads': 'Reklam', 'nav.rulers': 'Hökmdarlar', 'nav.chests': 'Sandıqlar', 'nav.economy': 'Qut iqtisadiyyatı', 'nav.purchases': 'Alışlar', 'nav.reports': 'Maliyyə hesabatı', 'nav.audit': 'Audit jurnalı', 'nav.settings': 'Ayarlar və işçilər',
+    'nav.overview': 'İcmal', 'nav.players': 'Oyunçular', 'nav.ads': 'Reklam', 'nav.rulers': 'Hökmdarlar', 'nav.chests': 'Sandıqlar', 'nav.economy': 'Qut iqtisadiyyatı', 'nav.purchases': 'Alışlar', 'nav.reports': 'Maliyyə hesabatı', 'nav.audit': 'Audit jurnalı', 'nav.settings': 'Ayarlar və işçilər', 'nav.site': 'Sayt',
+    'si.visit': 'Saytı açanlar', 'si.google_play': 'Google Play kliki', 'si.itch': 'itch.io kliki', 'si.windows': 'Windows yükləmə kliki', 'si.mac': 'macOS yükləmə kliki', 'si.web': 'Web version kliki', 'si.web_play': 'Saytda oynayanlar (oyun başladı)',
+    'si.clicks': 'Platforma klikləri', 'si.daily': 'Günlər üzrə', 'si.since': 'Sayğac {d} tarixindən işləyir',
+    'si.note': 'Yalnız gündəlik cəmlər saxlanılır: kim olduğu, cihaz və ya ünvan yazılmır. Eyni ünvandan 30 dəqiqə ərzində təkrar kliklər bir dəfə sayılır. "Saytda oynayanlar" brauzerdə oyun faylı yüklənməyə başlayanda sayılır.',
     'role.super': 'Super admin', 'role.moderator': 'Moderator',
     'range.today': 'Bu gün', 'range.yesterday': 'Dünən', 'range.last7': 'Son 7 gün', 'range.last30': 'Son 30 gün', 'range.this_month': 'Bu ay', 'range.prev_month': 'Keçən ay', 'range.all': 'Bütün vaxt', 'range.custom': 'Tarix aralığı',
     'act.reload': 'Yenilə', 'act.prev': '‹ Əvvəlki', 'act.next': 'Növbəti ›', 'act.more': 'Daha çox', 'act.back': '‹ Siyahıya qayıt', 'act.search': 'Ad, istifadəçi adı, e-poçt və ya ID…', 'act.csv': 'CSV yüklə', 'act.import': 'İdxal et', 'act.sync': 'AdMob API-dən oxu', 'act.save': 'Yadda saxla', 'act.remove': 'Sil', 'act.add': 'Əlavə et', 'act.apply': 'Tətbiq et',
@@ -170,7 +173,10 @@ const I18N = {
   en: {
     'login.title': 'Analytics panel', 'login.name': 'Username or e-mail', 'login.pass': 'Password', 'login.go': 'Sign in', 'login.noAccess': 'This account has no analytics access',
     'app.sub': 'Analytics & economy', 'nav.oldPanel': 'Old panel', 'nav.logout': 'Sign out',
-    'nav.overview': 'Overview', 'nav.players': 'Players', 'nav.ads': 'Advertising', 'nav.rulers': 'Rulers', 'nav.chests': 'Chests', 'nav.economy': 'Qut economy', 'nav.purchases': 'Purchases', 'nav.reports': 'Financial reports', 'nav.audit': 'Audit log', 'nav.settings': 'Settings & staff',
+    'nav.overview': 'Overview', 'nav.players': 'Players', 'nav.ads': 'Advertising', 'nav.rulers': 'Rulers', 'nav.chests': 'Chests', 'nav.economy': 'Qut economy', 'nav.purchases': 'Purchases', 'nav.reports': 'Financial reports', 'nav.audit': 'Audit log', 'nav.settings': 'Settings & staff', 'nav.site': 'Website',
+    'si.visit': 'Site visits', 'si.google_play': 'Google Play clicks', 'si.itch': 'itch.io clicks', 'si.windows': 'Windows download clicks', 'si.mac': 'macOS download clicks', 'si.web': 'Web version clicks', 'si.web_play': 'Played on the site (game started)',
+    'si.clicks': 'Platform clicks', 'si.daily': 'By day', 'si.since': 'Counting since {d}',
+    'si.note': 'Only daily totals are stored: no identity, device or address. Repeated clicks from the same address within 30 minutes count once. "Played on the site" counts when the browser starts loading the game file.',
     'role.super': 'Super admin', 'role.moderator': 'Moderator',
     'range.today': 'Today', 'range.yesterday': 'Yesterday', 'range.last7': 'Last 7 days', 'range.last30': 'Last 30 days', 'range.this_month': 'This month', 'range.prev_month': 'Previous month', 'range.all': 'All time', 'range.custom': 'Custom range',
     'act.reload': 'Reload', 'act.prev': '‹ Previous', 'act.next': 'Next ›', 'act.more': 'Load more', 'act.back': '‹ Back to the list', 'act.search': 'Name, username, e-mail or ID…', 'act.csv': 'Download CSV', 'act.import': 'Import', 'act.sync': 'Read from AdMob API', 'act.save': 'Save', 'act.remove': 'Remove', 'act.add': 'Add', 'act.apply': 'Apply',
@@ -283,6 +289,7 @@ function bars(data, series, height = 170) {
 const SECTIONS = [
   { id: 'overview', perm: 'analytics.view', range: false, icon: '◈' },
   { id: 'players', perm: 'players.view', range: false, icon: '♟' },
+  { id: 'site', perm: 'analytics.view', range: true, icon: '⌂' },
   { id: 'ads', perm: 'analytics.view', range: true, icon: '▶' },
   { id: 'rulers', perm: 'analytics.view', range: false, icon: '♛' },
   { id: 'chests', perm: 'analytics.view', range: true, icon: '▣' },
@@ -370,6 +377,20 @@ const VIEWS = {
     $('pnext').onclick = () => { state.page = page + 1; load(); };
     v.querySelectorAll('tr.click').forEach((tr) => tr.onclick = () => { state.player = tr.dataset.id; load(); });
     $('pq').focus(); $('pq').setSelectionRange(q.length, q.length);
+  },
+
+  async site(v) {
+    const d = await api('/api/admin/analytics/site?' + rangeQuery());
+    const T = d.totals;
+    const keys = ['google_play', 'itch', 'windows', 'mac', 'web'];
+    let h = `<div class="note small">${esc(t('si.note'))}${d.since ? ' ' + esc(t('si.since', { d: d.since })) + '.' : ''}</div>`;
+    h += `<div class="grid">${stat(t('si.visit'), num(T.visit))}${stat(t('si.web_play'), num(T.web_play))}</div>`;
+    h += `<h3>${esc(t('si.clicks'))}</h3><div class="grid">${keys.map((k) => stat(t('si.' + k), num(T[k]))).join('')}</div>`;
+    const colors = { google_play: '#5fb36a', itch: '#e05a5a', windows: '#4f8fd8', mac: '#b9b5aa', web: '#c9a45c' };
+    h += `<h3>${esc(t('si.daily'))}</h3>` + bars(d.daily.map((r) => ({ label: r.day, ...r })), keys.map((k) => ({ key: k, color: colors[k], name: t('si.' + k) })));
+    const cols = ['visit', ...keys, 'web_play'];
+    h += table([t('col.day'), ...cols.map((k) => t('si.' + k))], d.daily.slice().reverse().map((r) => `<tr>${td(esc(r.day))}${cols.map((k) => tdn(num(r[k]))).join('')}</tr>`), cols.map((_, i) => i + 1));
+    v.innerHTML = h;
   },
 
   async ads(v) {

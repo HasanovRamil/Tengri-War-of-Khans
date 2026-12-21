@@ -11,6 +11,18 @@
   if (config.itchUrl) { itch.href = config.itchUrl; itch.classList.remove("platform-disabled"); }
   else { itch.addEventListener("click", e => { e.preventDefault(); document.getElementById("platformNote").textContent = "The official itch.io project URL has not been added to website/config.js yet."; }); }
 
+  // Counting (only totals per day on the game server: no cookie, no account, no address is kept).
+  // A visit when the page opens, and a click on each platform card; a beacon does not slow the link down.
+  const countHit = key => {
+    const url = "/api/site/hit?k=" + encodeURIComponent(key);
+    try { if (navigator.sendBeacon && navigator.sendBeacon(url)) return; } catch (e) { /* fall back to fetch */ }
+    try { fetch(url, { method: "POST", keepalive: true }).catch(() => {}); } catch (e) { /* not counted */ }
+  };
+  countHit("visit");
+  document.querySelectorAll("[data-track]").forEach(a => a.addEventListener("click", () => {
+    if (!a.classList.contains("platform-disabled")) countHit(a.dataset.track);
+  }));
+
   const menu = document.getElementById("menuToggle");
   menu.addEventListener("click", () => document.getElementById("nav").classList.toggle("open"));
   document.querySelectorAll("#nav a").forEach(a => a.addEventListener("click", () => document.getElementById("nav").classList.remove("open")));
