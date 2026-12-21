@@ -1662,15 +1662,17 @@ app.post('/api/me/ping', auth, (req, res) => {
 // policy has to describe it before it is turned on). A batch: { installationId, sessionId, device, events[] }.
 // Sign-in is optional (an anonymous installation counts too); events are stored once per installation + event id.
 const eventsPerIp = limiter(120, 60_000);
+/** an error code for staff tools and the app's background requests (never shown to players, so not translated) */
+const errCode = (error: string) => ({ error });
 const eventsPerInstallation = limiter(30, 60_000);
 app.get('/api/t/config', (_req, res) => void res.json({ collect: ANALYTICS.collecting(), heartbeatSeconds: 60, maxBatch: 100 }));
 app.post('/api/t/events', (req, res) => {
   if (!ANALYTICS.collecting()) return void res.json({ ok: true, collect: false, accepted: 0 });
-  if (!eventsPerIp(String(req.ip)) || !eventsPerInstallation(String(req.body?.installationId ?? ''))) return void res.status(429).json({ error: 'rate_limited' });
+  if (!eventsPerIp(String(req.ip)) || !eventsPerInstallation(String(req.body?.installationId ?? ''))) return void res.status(429).json(errCode('rate_limited'));
   const u = userOf(req);
   let r: ReturnType<typeof ANALYTICS.ingest>;
   try { r = ANALYTICS.ingest(req.body ?? {}, { userId: u?.id, country: countryOf(req) || undefined }); }
-  catch (e) { console.error('analytics: ingest failed', e); return void res.status(500).json({ error: 'failed' }); }
+  catch (e) { console.error('analytics: ingest failed', e); return void res.status(500).json(errCode('failed')); }
   if ('error' in r) return void res.status(400).json({ error: r.error });
   res.json({ ok: true, collect: true, ...r });
 });
@@ -3273,7 +3275,7 @@ app.get('/api/admin/me', adminAuth, (req, res) => {
       if (!u || !u.email) return undefined;
       if (u.banned) return 'banned';
       const role = staffRole(u);
-      if (!role) return undefined;
+      if (!role) return 'forbidden';
       touch(u);
       return { id: u.id, email: u.email, role };
     },
@@ -3291,9 +3293,9 @@ app.get('/api/admin/me', adminAuth, (req, res) => {
     named: (note) => (note ? note.replace(/[A-Za-z]+\.[a-z0-9-]+|[A-Za-z]+:\d+/g, (k) => label.get(k) ?? k) : note),
     adjustQut(userId, delta, _reason, by, key) {
       const u = users.get(userId);
-      if (!u) return { ok: false, error: 'not_found', status: 404 };
+      if (!u) return { ok: false, ...errCode('not_found'), status: 404 };
       const r = econTx(u, { kind: 'admin:adjust', idemKey: `adjust:${key}` }, (w) => {
-        if (w.qut + delta < 0) return { error: 'insufficient_balance' };
+        if (w.qut + delta < 0) return errCode('insufficient_balance');
         const before = w.qut;
         w.qut += delta;
         (w.log ??= []).push({ at: Date.now(), what: 'admin:adjust', qut: delta, note: by || undefined });

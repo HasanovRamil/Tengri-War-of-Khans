@@ -26,7 +26,7 @@ export interface AccountDetail extends AccountRow {
 export interface AdminAnalyticsDeps {
   analytics: Analytics;
   /** the signed-in staff member, or undefined (not signed in / not staff) */
-  staffOf(req: Request): { id: string; email: string; role: StaffRole } | undefined | 'banned';
+  staffOf(req: Request): { id: string; email: string; role: StaffRole } | undefined | 'banned' | 'forbidden';
   accounts(): AccountRow[];
   account(id: string): AccountDetail | undefined;
   catalog: RulerInfo[];
@@ -79,6 +79,8 @@ export function mountAdminAnalytics(app: Express, d: AdminAnalyticsDeps) {
   const staff = (perm: Perm) => (req: Request, res: Response, next: NextFunction) => {
     const s = d.staffOf(req);
     if (s === 'banned') return err(res, 403, 'banned');
+    // signed in, but not staff: a player's token never reads the analytics
+    if (s === 'forbidden') return err(res, 403, 'forbidden');
     if (!s) return err(res, 401, 'not_signed_in');
     if (!can(s.role, perm)) return err(res, 403, 'forbidden');
     if (!perMinute(s.id)) return err(res, 429, 'rate_limited');
