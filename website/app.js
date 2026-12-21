@@ -1,39 +1,81 @@
+// TENGRI: WAR OF KHANS — official website
 (() => {
-  const BASE = "https://raw.githubusercontent.com/HasanovRamil/Tengri-War-of-Khans/main/";
-  const grid = document.getElementById("kingdomGrid");
-  const search = document.getElementById("kingdomSearch");
-  const count = document.getElementById("kingdomCount");
+  const $ = (id) => document.getElementById(id);
   const config = window.TENGRI_SITE_CONFIG || {};
-  document.getElementById("year").textContent = new Date().getFullYear();
-  const play = document.querySelector('.platform-card[href*="play.google.com"]');
-  if (config.playStoreUrl && play) play.href = config.playStoreUrl;
-  const itch = document.getElementById("itchLink");
-  if (config.itchUrl) { itch.href = config.itchUrl; itch.classList.remove("platform-disabled"); }
-  else { itch.addEventListener("click", e => { e.preventDefault(); document.getElementById("platformNote").textContent = "The official itch.io project URL has not been added to website/config.js yet."; }); }
+  $("year").textContent = new Date().getFullYear();
 
-  const menu = document.getElementById("menuToggle");
-  menu.addEventListener("click", () => document.getElementById("nav").classList.toggle("open"));
-  document.querySelectorAll("#nav a").forEach(a => a.addEventListener("click", () => document.getElementById("nav").classList.remove("open")));
+  // store links from config.js
+  if (config.playStoreUrl) document.querySelectorAll('#playStoreLink, .js-play').forEach((a) => { a.href = config.playStoreUrl; });
+  if (config.itchUrl) document.querySelectorAll('#itchLink, .js-itch').forEach((a) => { a.href = config.itchUrl; });
 
-  const displayName = c => c.short || c.name || c.id;
-  let civilizations = [];
-  function render(query = "") {
-    const q = query.trim().toLocaleLowerCase();
-    const filtered = civilizations.filter(c => [c.name,c.short,c.king,c.id].join(" ").toLocaleLowerCase().includes(q));
-    count.textContent = q ? filtered.length + " CIVILIZATIONS FOUND" : "THE GREAT POWERS · " + civilizations.length + " CIVILIZATIONS";
-    grid.innerHTML = filtered.map((c, i) => {
-      const king = c.king || "Legendary ruler";
-      const key = c.id;
-      const portrait = BASE + "godot/art/kings/" + encodeURIComponent(key) + ".webp";
-      const flag = BASE + "godot/art/flags/" + encodeURIComponent(key) + ".webp";
-      return '<article class="kingdom-card"><img src="' + portrait + '" alt="' + escapeHtml(king) + '" loading="lazy" onerror="this.style.display=\'none\'"><img class="card-flag" src="' + flag + '" alt="" loading="lazy" onerror="this.style.display=\'none\'"><span class="card-index">' + String(i+1).padStart(2,"0") + '</span><div class="kingdom-info"><small>' + escapeHtml((c.title || "RULER").toUpperCase()) + '</small><h3>' + escapeHtml(displayName(c)) + '</h3><p>' + escapeHtml(king) + '</p></div></article>';
-    }).join("") || '<div class="loading-state">NO CIVILIZATIONS MATCH YOUR SEARCH.</div>';
-  }
-  function escapeHtml(value) {
-    return String(value).replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
-  }
-  search.addEventListener("input", () => render(search.value));
-  fetch(BASE + "shared/civs.json").then(r => { if (!r.ok) throw new Error("Civilization data unavailable"); return r.json(); })
-    .then(data => { civilizations = Object.values(data).filter(c => c && c.id); render(); })
-    .catch(() => { grid.innerHTML = '<div class="loading-state">KINGDOM DATA COULD NOT BE LOADED. PLEASE REFRESH THE PAGE.</div>'; });
+  // Counting (only totals per day on the game server: no cookie, no account, no address is kept).
+  // A visit when the page opens, and a click on each platform link; a beacon does not slow the link down.
+  const countHit = (key) => {
+    const url = "/api/site/hit?k=" + encodeURIComponent(key);
+    try { if (navigator.sendBeacon && navigator.sendBeacon(url)) return; } catch (e) { /* fall back to fetch */ }
+    try { fetch(url, { method: "POST", keepalive: true }).catch(() => {}); } catch (e) { /* not counted */ }
+  };
+  countHit("visit");
+  document.querySelectorAll("[data-track]").forEach((a) => a.addEventListener("click", () => countHit(a.dataset.track)));
+
+  // navigation: solid bar after the hero, phone menu
+  const nav = $("top");
+  const onScroll = () => nav.classList.toggle("solid", window.scrollY > 40);
+  onScroll();
+  window.addEventListener("scroll", onScroll, { passive: true });
+  const menu = $("menuToggle");
+  const links = $("nav");
+  menu.addEventListener("click", () => { const open = links.classList.toggle("open"); menu.setAttribute("aria-expanded", String(open)); });
+  links.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => { links.classList.remove("open"); menu.setAttribute("aria-expanded", "false"); }));
+
+  // reveal on scroll
+  const io = "IntersectionObserver" in window ? new IntersectionObserver((entries) => entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { rootMargin: "0px 0px -8% 0px" }) : null;
+  const reveal = (root) => root.querySelectorAll(".reveal:not(.in)").forEach((el) => (io ? io.observe(el) : el.classList.add("in")));
+  reveal(document);
+
+  const esc = (v) => String(v).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+  // kingdoms: the site's own watermarked cards (scripts/build-website.py); pictures are backgrounds, not <img>
+  const grid = $("kingdomGrid");
+  const search = $("kingdomSearch");
+  let kingdoms = [];
+  const render = () => {
+    const q = search.value.trim().toLocaleLowerCase();
+    const list = kingdoms.filter((k) => [k.name, k.short, k.king, k.title].join(" ").toLocaleLowerCase().includes(q));
+    grid.innerHTML = list.map((k) => `<article class="k-card reveal"><div class="k-art" style="background-image:url('/img/kings/${encodeURIComponent(k.id)}.webp')"></div><div class="k-info"><small>${esc(k.title || "Ruler")}</small><h3>${esc(k.short)}</h3><p>${esc(k.king)}</p></div></article>`).join("")
+      || '<div class="empty">No kingdom matches your search</div>';
+    reveal(grid);
+  };
+  search.addEventListener("input", render);
+  fetch("/data/kingdoms.json").then((r) => (r.ok ? r.json() : Promise.reject())).then((d) => { kingdoms = d; render(); })
+    .catch(() => { grid.innerHTML = '<div class="empty">The kingdoms could not be loaded. Please refresh the page.</div>'; });
+
+  // screenshots with a viewer
+  const shots = $("shotGrid");
+  const lb = $("lightbox");
+  const lbImg = $("lbImg");
+  const SHOTS = 6;
+  shots.innerHTML = Array.from({ length: SHOTS }, (_, i) => `<div class="shot reveal" role="button" tabindex="0" aria-label="Screenshot ${i + 1}" data-src="/img/shots/${i + 1}.webp" style="background-image:url('/img/shots/${i + 1}.webp')"></div>`).join("");
+  reveal(shots);
+  const open = (src) => { lbImg.style.backgroundImage = `url('${src}')`; lb.hidden = false; };
+  const close = () => { lb.hidden = true; };
+  shots.addEventListener("click", (e) => { const s = e.target.closest(".shot"); if (s) open(s.dataset.src); });
+  shots.addEventListener("keydown", (e) => { const s = e.target.closest(".shot"); if (s && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); open(s.dataset.src); } });
+  $("lbClose").addEventListener("click", close);
+  lb.addEventListener("click", (e) => { if (e.target === lb) close(); });
+
+  // Making copies harder: no right-click menu, no dragging, no save / view-source / developer-tools shortcuts.
+  // Nothing in a browser can be fully protected; the artwork is also served small and watermarked.
+  document.addEventListener("contextmenu", (e) => e.preventDefault());
+  document.addEventListener("dragstart", (e) => e.preventDefault());
+  document.addEventListener("keydown", (e) => {
+    const k = (e.key || "").toLowerCase();
+    if (k === "escape" && !lb.hidden) close();
+    const ctrl = e.ctrlKey || e.metaKey;
+    if (k === "f12" || (ctrl && e.shiftKey && ["i", "j", "c", "k"].includes(k)) || (ctrl && e.altKey && ["i", "j", "c", "u"].includes(k)) || (ctrl && ["u", "s", "p"].includes(k))) {
+      e.preventDefault();
+      e.stopPropagation();
+    }
+  }, true);
+  document.addEventListener("copy", (e) => { if (!(e.target && e.target.closest && e.target.closest("input"))) e.preventDefault(); });
 })();
