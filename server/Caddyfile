@@ -3,7 +3,7 @@
 tengriwarofkhans.com {
     @website path / /index.html /styles.css /app.js /config.js /robots.txt /sitemap.xml
     handle @website {
-        root * /home/ramil/Tengri-War-of-Khans/website
+        root * /home/ramil/tengri-rise-of-khans/website
         file_server
     }
 
