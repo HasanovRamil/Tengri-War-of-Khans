@@ -89,7 +89,7 @@ func track(event_name: String, data: Dictionary = {}) -> void:
 
 func logout() -> void:
 	track("logout")
-	token = """
+	token = ""
 	user_name = ""
 	_save()
 	if _ws != null:
