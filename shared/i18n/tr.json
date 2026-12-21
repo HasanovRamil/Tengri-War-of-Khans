@@ -1745,7 +1745,12 @@
     "{tech} araşdırması: 1 ət ucuz": "{tech} araştırması: 1 yiyecek ucuz",
     "Bədəli": "Bedeli",
     "piyada və atlı hazırlamaq 1 daş baha olur": "piyade ve atlı hazırlamak 1 taş pahalı olur",
-    "tarlanı yüksəltmək 1 taxta baha olur": "tarlayı yükseltmek 1 odun pahalı olur"
+    "tarlanı yüksəltmək 1 taxta baha olur": "tarlayı yükseltmek 1 odun pahalı olur",
+    "Hədəf uzaqdadır: əsgər əvvəl ona yaxınlaşacaq, sonra vuracaq.": "Hedef uzakta: asker önce ona yaklaşacak, sonra vuracak.",
+    "Hədəf bu tur çatmır: əsgər ona doğru gedəcək, amma vura bilməyəcək.": "Hedefe bu tur ulaşılamıyor: asker ona doğru gidecek ama vuramayacak.",
+    "Mühafizəçi şəhərin öz xanasında çıxır. Oradakı əsgəri seçdim: onu ağ nöqtəli xanaya apar.": "Muhafız şehrin kendi karesinde çıkar. Oradaki askeri seçtim: onu beyaz noktalı bir kareye götür.",
+    "Mühafizəçi şəhərin öz xanasında çıxır. Oradakı əsgər bu tur yeriyə bilmir: növbəti turda onu çıxar.": "Muhafız şehrin kendi karesinde çıkar. Oradaki asker bu tur hareket edemez: onu bir sonraki tur çıkar.",
+    "Bu torpaq heç kimin deyil: burada tikmək olmur. Tikmək üçün ağ sərhədinin içindəki xananı seç.": "Bu toprak kimsenin değil: burada inşa edilemez. İnşa etmek için beyaz sınırının içindeki bir kare seç."
   },
   "data": {
     "civs": {

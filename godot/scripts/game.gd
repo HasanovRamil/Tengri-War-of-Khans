@@ -39,6 +39,8 @@ var _mapped := {} ## Böyük xəritə: rival land known without going there
 var _intel := {} ## tiles seen only through spies
 var _marks: MapOverlay
 var _ring: TileRing
+var _hover: TileRing ## PC / browser: the tile under the mouse pointer, before the click
+var _pointer_seen := false ## a real mouse has moved over the game (touch screens send none)
 var _units_layer: Node2D ## units, sorted back to front
 var _ui: Control
 var _top_res: Label
@@ -476,6 +478,46 @@ func train_villager(city_id: String) -> void:
 	order({"kind": "trainVillager", "cityId": city_id})
 
 
+## The guard (militia) comes out on the town's own tile. With a soldier of mine standing there, his
+## button chooses that soldier and says to walk him off (the white dots show where he can go).
+func guard_blocked(city: Dictionary) -> void:
+	var c := Vector2i(int(city.x), int(city.y))
+	var u = Rules.unit_at(plan, c.x, c.y)
+	select_tile(c)
+	if u != null and u.owner == ME and not u.moved and not u.get("fresh", false):
+		say(I18n.t("Mühafizəçi şəhərin öz xanasında çıxır. Oradakı əsgəri seçdim: onu ağ nöqtəli xanaya apar."))
+	elif u != null and u.owner == ME:
+		say(I18n.t("Mühafizəçi şəhərin öz xanasında çıxır. Oradakı əsgər bu tur yeriyə bilmir: növbəti turda onu çıxar."))
+	else:
+		say(I18n.t("Şəhər xanası doludur – mühafizəçi üçün oranı boşalt"))
+
+
+## Why this order cannot be given now (the rules' own words), or "" when it can
+func why_not(o: Dictionary) -> String:
+	if busy or plan.is_empty():
+		return ""
+	var trial := Turn.clone(plan)
+	var ev := []
+	Turn.apply_order(trial, Rules.player(trial, ME), o, ev)
+	for e in ev:
+		if e.kind == "fail":
+			return I18n.t(e.text, e.get("params", {}))
+	return ""
+
+
+## A greyed order button still answers a click: it says why (no money, no free barracks, the limit
+## is full...). A grey button that did nothing read as a click that got lost.
+func explain_when_disabled(b: BaseButton, o: Dictionary) -> void:
+	b.gui_input.connect(func(e: InputEvent):
+		if not b.disabled or not (e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT):
+			return
+		var why := why_not(o)
+		if why == "" and b.tooltip_text != "":
+			why = b.tooltip_text.get_slice("\n", 0)
+		if why != "":
+			say(why))
+
+
 func sees(c: Vector2i) -> bool:
 	return _vis.has(c.y * int(plan.width) + c.x)
 
@@ -614,12 +656,69 @@ func _covers(n: Node, p: Vector2) -> bool:
 func _on_tap(world: Vector2) -> void:
 	if busy or _screen != null:
 		return
-	var c := map.tile_at(world)
+	var c := pick_tile(world)
 	if not map.grid.in_bounds(c):
 		unload_pick = {}
 		select_tile(Vector2i(-1, -1))
 		return
 	tap_tile(c)
+
+
+## The tile under a click or a tap. Soldiers and towns are drawn taller than their tile: a soldier
+## stands up over the tile behind him and a town's roofs reach two tiles back. Only the flat diamond
+## used to count, so a click on a soldier's head or on a town's roofs fell on the tile behind: it
+## chose that tile instead ("this land is not yours"), or sent the chosen soldier there.
+## Now what is drawn in front wins: a soldier first, then a town, else the diamond under the point.
+func pick_tile(world: Vector2) -> Vector2i:
+	var base := map.tile_at(world)
+	if map.grid == null:
+		return base
+	var best := Vector2i(-1, -1)
+	var best_y := -INF
+	for id in units:
+		var v: UnitView2D = units[id]
+		if not v.visible or not map.grid.in_bounds(v.tile):
+			continue
+		if unit_rect(v).has_point(world) and v.position.y > best_y:
+			best_y = v.position.y
+			best = v.tile
+	if best.x >= 0:
+		return best
+	# a town reaches up to two tiles back: look at the tiles in front of the point
+	for dy in range(0, 4):
+		for dx in range(0, 4):
+			var c := base + Vector2i(dx, dy)
+			if not map.grid.in_bounds(c):
+				continue
+			var r := map.town_rect(c)
+			if r.has_area() and r.has_point(world) and map.to_px(c).y > best_y:
+				best_y = map.to_px(c).y
+				best = c
+	return best if best.x >= 0 else base
+
+
+## Can this soldier hit tile c this round? "here": from where he stands; "walk": after walking
+## (the round walks him up to it first, as Turn._approach does); "far": not this round, he only walks
+## towards it; "stuck": he has already walked this round, so the blow will not land.
+func attack_reach(u: Dictionary, c: Vector2i) -> String:
+	var rng := int(Rules.unit_stats(plan, u).get("range", 1))
+	if Rules.idist(u.x, u.y, c.x, c.y) <= rng:
+		return "here"
+	if u.moved:
+		return "stuck" # he has walked this round: the blow will not land (Turn: "Hədəf uzaqdadır")
+	for k in Rules.reachable(plan, u):
+		var xy := Turn._xy(k)
+		if Rules.idist(xy[0], xy[1], c.x, c.y) <= rng:
+			return "walk"
+	return "far"
+
+
+## Where a soldier's figure is drawn on the board (its body, not the clear room round the picture)
+static func unit_rect(v: UnitView2D) -> Rect2:
+	var h := UnitView2D.KING_ART_H if v.unit_type == "king" else UnitView2D.SOLDIER_ART_H * UnitView2D.art_scale(v.unit_type)
+	h *= v.scale.y
+	var half := maxf(h * 0.32, 12.0)
+	return Rect2(v.position + Vector2(-half, 6.0 - h), Vector2(half * 2.0, h))
 
 
 ## A tap on a tile (also used by tests)
@@ -647,8 +746,18 @@ func tap_tile(c: Vector2i) -> void:
 			return
 		if here != null and here.owner != ME and sees(c) and Diplomacy.hostile(plan, ME, here.owner) and not sel.attacked:
 			# the blow is aimed at the tile: whoever stands there when my turn comes is hit
-			if order({"kind": "attack", "unitId": sel.id, "targetId": here.id, "x": c.x, "y": c.y}) and not App.seen_once("tile_attack"):
-				say(I18n.t("Hücum xanaya edilir: sıran çatanda orada hansı düşmən varsa, o vurulur."))
+			var reach_now := attack_reach(sel, c)
+			if order({"kind": "attack", "unitId": sel.id, "targetId": here.id, "x": c.x, "y": c.y}):
+				# say at once whether the blow can land this round: a far target used to be ordered
+				# silently and the round ended with "Hədəfə çatmadı"
+				if reach_now == "walk":
+					say(I18n.t("Hədəf uzaqdadır: əsgər əvvəl ona yaxınlaşacaq, sonra vuracaq."))
+				elif reach_now == "far":
+					say(I18n.t("Hədəf bu tur çatmır: əsgər ona doğru gedəcək, amma vura bilməyəcək."))
+				elif reach_now == "stuck":
+					say(I18n.t("Hədəf uzaqdadır"))
+				elif not App.seen_once("tile_attack"):
+					say(I18n.t("Hücum xanaya edilir: sıran çatanda orada hansı düşmən varsa, o vurulur."))
 			return
 		# Tapping an adjacent empty shore tile while a loaded ship is selected disembarks the first soldier
 		if here == null and Rules.is_naval(sel.type) and sel.get("cargo", []).size() > 0:
@@ -705,7 +814,20 @@ func _show_reach(r: Dictionary) -> void:
 			var at := Vector2i(e.x, e.y)
 			if e.owner != ME and sees(at) and Diplomacy.hostile(plan, ME, e.owner) and Rules.dist(e.x, e.y, sel.x, sel.y) <= rng:
 				foes.append(at)
-	_marks.show_tiles(lit, foes)
+	_marks.show_tiles(lit, foes, _planned_aims())
+
+
+## This round's attack orders as [from, to] tiles (the soldier where my plan has him, the tile aimed at)
+func _planned_aims() -> Array:
+	var out := []
+	for o in orders:
+		if o.get("kind") != "attack" or o.get("x") == null:
+			continue
+		var u = plan.units.get(str(o.get("unitId", "")))
+		if u == null or u.owner != ME:
+			continue
+		out.append([Vector2i(u.x, u.y), Vector2i(int(o.x), int(o.y))])
+	return out
 
 
 # ---------- end of round and replay ----------
@@ -786,6 +908,41 @@ func _process(delta: float) -> void:
 			_replay_step()
 	if selected_id != "" and _ring.visible and units.has(selected_id) and units[selected_id].is_walking():
 		_ring.position = units[selected_id].position
+	_update_hover()
+
+
+func _input(e: InputEvent) -> void:
+	if e is InputEventMouseMotion and e.device != InputEvent.DEVICE_ID_EMULATION:
+		_pointer_seen = true
+
+
+## PC and browser: outline the tile a click would choose (pick_tile), green on my own land, so the
+## player sees before clicking which tile it is and whether it is theirs to build on. Hidden over the
+## interface, while the round is played and on touch screens (no pointer to follow).
+func _update_hover(at := Vector2(-1, -1)) -> void:
+	if _hover == null or rig == null or map == null or map.grid == null:
+		return
+	if DisplayServer.is_touchscreen_available() and not Layout.is_pc():
+		_hover.visible = false
+		return
+	if at.x < 0 and not _pointer_seen:
+		_hover.visible = false
+		return
+	var vp := get_viewport()
+	var sp := vp.get_mouse_position() if at.x < 0 else at
+	var world := rig.get_canvas_transform().affine_inverse() * sp
+	var over_ui := _ui_covers(sp) or vp.gui_get_hovered_control() != null
+	if busy or _screen != null or over_ui or plan.is_empty() or not vp.get_visible_rect().has_point(sp):
+		_hover.visible = false
+		return
+	var c := pick_tile(world)
+	if not map.grid.in_bounds(c) or not explored(c):
+		_hover.visible = false
+		return
+	var t = Rules.tile_at(plan, c.x, c.y)
+	_hover.own = t != null and t.get("owner") == ME
+	_hover.position = map.to_px(c)
+	_hover.visible = true
 
 
 func start_tutorial() -> void:
@@ -1892,12 +2049,23 @@ func _refresh_quick() -> void:
 	TilePanel.btn_h = 44
 	var cid: String = city.id
 	var vc: Dictionary = Data.units.villagerCost
-	_quick.add_child(TilePanel._action_btn("villager", I18n.t("Kəndli"), vc, func(): train_villager(cid), "second", Rules.can_train_villager(plan, ME) and Rules.can_afford(me.resources, vc), me.resources))
+	var vb := TilePanel._action_btn("villager", I18n.t("Kəndli"), vc, func(): train_villager(cid), "second", Rules.can_train_villager(plan, ME) and Rules.can_afford(me.resources, vc), me.resources)
+	explain_when_disabled(vb, {"kind": "trainVillager", "cityId": cid})
+	_quick.add_child(vb)
 	var mc: Dictionary = Rules.unit_cost(me, "militia")
 	var free_tile: bool = Rules.unit_at(plan, city.x, city.y) == null
-	var guard := TilePanel._action_btn(TilePanel._unit_icon_name("militia"), I18n.unit_name("militia", me.civId), mc, func(): order({"kind": "train", "cityId": cid, "unitType": "militia"}), "second", free_tile and Rules.can_train_soldier(plan, ME) and Rules.can_afford(me.resources, mc), me.resources)
+	var guard_order := {"kind": "train", "cityId": cid, "unitType": "militia"}
+	# a soldier on the town's tile does not grey the guard out: the button then chooses that soldier
+	# and says to walk him off (it used to be grey with the reason only in a tooltip)
+	var guard := TilePanel._action_btn(TilePanel._unit_icon_name("militia"), I18n.unit_name("militia", me.civId), mc, func():
+		var town = plan.cities.get(cid)
+		if town != null and Rules.unit_at(plan, town.x, town.y) != null:
+			guard_blocked(town)
+		else:
+			order(guard_order), "second", Rules.can_train_soldier(plan, ME) and Rules.can_afford(me.resources, mc), me.resources)
 	if not free_tile:
 		guard.tooltip_text = I18n.t("Mühafizəçi şəhərin öz torpağında çıxır: əvvəlcə oradakı əsgəri çək")
+	explain_when_disabled(guard, guard_order)
 	_quick.add_child(guard)
 
 
@@ -2121,6 +2289,7 @@ func _unit_type_btn(me: Dictionary, city: Dictionary, ut: String, small := false
 		tip += "\n" + String(line[0])
 	var b := _cmd_btn("swords", name, func(): order({"kind": "train", "cityId": cid, "unitType": ut}), tip)
 	b.disabled = not ok
+	explain_when_disabled(b, {"kind": "train", "cityId": cid, "unitType": ut})
 	var pic: Texture2D = UnitView2D.soldier_art(String(me.civId), ut, int(me.get("ruler", 2)) + 1)
 	var face := TextureRect.new()
 	face.name = "Pic"
@@ -2335,14 +2504,21 @@ func _cmd_btn(icon: String, text: String, cb: Callable, tip: String) -> Button:
 	l.clip_text = true
 	l.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	v.add_child(l)
-	# under the pointer the picture and its label turn gold
+	# under the pointer the one-colour picture and its label turn gold. The picture is looked up each
+	# time: a soldier button swaps its "Pic" for the soldier's painted picture (which keeps its colours),
+	# and the freed icon broke the hover with an error
 	b.mouse_entered.connect(func():
-		if not b.disabled:
-			ic.modulate = UiKit.GOLD
+		var pic := b.find_child("Pic", true, false) as CanvasItem
+		if not b.disabled and pic != null and pic.material != null:
+			pic.modulate = UiKit.GOLD
+		if not b.disabled and is_instance_valid(l):
 			l.add_theme_color_override("font_color", UiKit.TEXT))
 	b.mouse_exited.connect(func():
-		ic.modulate = UiKit.TEXT
-		l.add_theme_color_override("font_color", UiKit.DIM))
+		var pic := b.find_child("Pic", true, false) as CanvasItem
+		if pic != null and pic.material != null:
+			pic.modulate = UiKit.TEXT
+		if is_instance_valid(l):
+			l.add_theme_color_override("font_color", UiKit.DIM))
 	return b
 
 
@@ -3031,6 +3207,9 @@ func _markers() -> void:
 	add_child(_marks)
 	_ring = TileRing.new()
 	add_child(_ring)
+	_hover = TileRing.new()
+	_hover.hover = true
+	add_child(_hover)
 	_units_layer = Node2D.new()
 	_units_layer.y_sort_enabled = true
 	_units_layer.z_index = 2

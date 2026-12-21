@@ -261,7 +261,8 @@ static func build(g, c: Vector2i) -> Control:
 		var rel := "" if owner == g.ME else "  ·  " + I18n.t({"war": "müharibə", "peace": "sülh", "alliance": "ittifaq"}[Diplomacy.relation(s, g.ME, owner)])
 		sub.add_child(_note(I18n.t("Sahibi: {p}", {"p": I18n.player_name(op)}) + rel, 18, Color(op.color).lightened(0.3), sub != box))
 	elif t.terrain != "water" and t.terrain != "ocean" and owner == null:
-		sub.add_child(_note(I18n.t("Bu torpaq sənin deyil."), 18, UiKit.DIM, sub != box))
+		# say where building is possible: "not yours" alone left the player guessing which tiles are
+		sub.add_child(_note(I18n.t("Bu torpaq heç kimin deyil: burada tikmək olmur. Tikmək üçün ağ sərhədinin içindəki xananı seç."), 18, UiKit.DIM, sub != box))
 
 	var sel = s.units.get(g.selected_id)
 	if sel != null and sel.owner == g.ME and (unit_here == null or unit_here.id != sel.id):
@@ -565,11 +566,17 @@ static func _city(g, box: VBoxContainer, city: Dictionary) -> void:
 	var side: bool = box.name == "Side"
 	var vc: Dictionary = Data.units.villagerCost
 	if true:
-		flow.add_child(_action_btn("villager", I18n.t("Kəndli"), vc, func(): g.train_villager(city.id), "second", Rules.can_train_villager(s, g.ME) and Rules.can_afford(me.resources, vc), me.resources))
+		var vb := _action_btn("villager", I18n.t("Kəndli"), vc, func(): g.train_villager(city.id), "second", Rules.can_train_villager(s, g.ME) and Rules.can_afford(me.resources, vc), me.resources)
+		g.explain_when_disabled(vb, {"kind": "trainVillager", "cityId": city.id})
+		flow.add_child(vb)
 	var free_tile: bool = Rules.unit_at(s, city.x, city.y) == null
 	for ut in Rules.trainable_units(s, me, city):
-		# the militia appears on the city tile: while someone stands there it is simply not offered
+		# the militia appears on the city tile: while someone stands there its button chooses that
+		# soldier and says to walk him off (it used to vanish, and nothing said how to get it back)
 		if String(ut) == "militia" and not free_tile:
+			var gb := _action_btn(_unit_icon_name("militia"), I18n.unit_name("militia", me.civId), Rules.unit_cost(me, "militia"), func(): g.guard_blocked(city), "second", true, me.resources)
+			gb.tooltip_text = I18n.t("Mühafizəçi şəhərin öz torpağında çıxır: əvvəlcə oradakı əsgəri çək")
+			flow.add_child(gb)
 			continue
 		# wide screens train the other soldiers from the band's QOŞUN part, at the left
 		if side and String(ut) != "militia":
@@ -579,6 +586,7 @@ static func _city(g, box: VBoxContainer, city: Dictionary) -> void:
 		var has_spot: bool = free_tile if String(ut) == "militia" else (Rules.free_barracks(s, city, Rules.unit_barracks_level(String(ut), String(me.civId), me.get("ruler"))) != null)
 		var ok: bool = Rules.can_afford(me.resources, cost) and (Rules.can_train_ship(s, g.ME) if naval else (Rules.can_train_soldier(s, g.ME) and has_spot))
 		var train_btn: Control = _action_btn(_unit_icon_name(String(ut)), I18n.unit_name(ut, me.civId), cost, func(): g.order({"kind": "train", "cityId": city.id, "unitType": ut}), "second", ok, me.resources)
+		g.explain_when_disabled(train_btn, {"kind": "train", "cityId": city.id, "unitType": ut})
 		# why the price differs from the usual one (the full list is on the soldier cards: Ordu)
 		var reasons := ArmyView.price_reasons(me, String(ut), Rules.unit_cost_parts(me, String(ut)).parts)
 		if not reasons.is_empty():
@@ -587,7 +595,9 @@ static func _city(g, box: VBoxContainer, city: Dictionary) -> void:
 	var t: Dictionary = Rules.tile_at(s, city.x, city.y)
 	for b in Rules.buildable_here(s, me, t):
 		var cost: Dictionary = Rules.building_cost(me, b)
-		flow.add_child(_action_btn(_building_icon_name(String(b)), I18n.building_name(b), cost, func(): g.order({"kind": "build", "x": city.x, "y": city.y, "building": b}), "second", Rules.can_afford(me.resources, cost), me.resources))
+		var bb := _action_btn(_building_icon_name(String(b)), I18n.building_name(b), cost, func(): g.order({"kind": "build", "x": city.x, "y": city.y, "building": b}), "second", Rules.can_afford(me.resources, cost), me.resources)
+		g.explain_when_disabled(bb, {"kind": "build", "x": city.x, "y": city.y, "building": b})
+		flow.add_child(bb)
 	# at most one short hint, the most useful one
 	var hint := ""
 	var hint_col := UiKit.GOLD

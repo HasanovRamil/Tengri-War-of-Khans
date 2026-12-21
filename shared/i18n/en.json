@@ -1745,7 +1745,12 @@
     "{tech} araşdırması: 1 ət ucuz": "{tech} research: 1 food cheaper",
     "Bədəli": "Cost",
     "piyada və atlı hazırlamaq 1 daş baha olur": "foot soldiers and riders cost 1 more stone to train",
-    "tarlanı yüksəltmək 1 taxta baha olur": "upgrading a field costs 1 more wood"
+    "tarlanı yüksəltmək 1 taxta baha olur": "upgrading a field costs 1 more wood",
+    "Hədəf uzaqdadır: əsgər əvvəl ona yaxınlaşacaq, sonra vuracaq.": "The target is out of range: the soldier will close in first, then strike.",
+    "Hədəf bu tur çatmır: əsgər ona doğru gedəcək, amma vura bilməyəcək.": "The target can't be reached this turn: the soldier will move towards it but won't be able to strike.",
+    "Mühafizəçi şəhərin öz xanasında çıxır. Oradakı əsgəri seçdim: onu ağ nöqtəli xanaya apar.": "The militia appears on the city's own tile. I've selected the soldier standing there: move him to a tile with a white dot.",
+    "Mühafizəçi şəhərin öz xanasında çıxır. Oradakı əsgər bu tur yeriyə bilmir: növbəti turda onu çıxar.": "The militia appears on the city's own tile. The soldier standing there can't move this turn: move him out next turn.",
+    "Bu torpaq heç kimin deyil: burada tikmək olmur. Tikmək üçün ağ sərhədinin içindəki xananı seç.": "This land belongs to no one: you can't build here. To build, pick a tile inside your white border."
   },
   "data": {
     "civs": {
