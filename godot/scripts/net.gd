@@ -12,12 +12,19 @@ signal wallet_changed ## Qut changed on the server (a game credited, an itch pay
 signal mail_changed ## a new letter came (server/mail.ts)
 
 const CFG := "user://net.cfg"
-## the game's server, behind the ocaq.net HTTPS proxy (the proxy strips /ramilisaugur)
-const DEFAULT_SERVER := "https://api.ocaq.net/ramilisaugur"
+## the game's server on the official domain (Caddy passes /api and /ws to it; docs/domain-deploy.md)
+const DEFAULT_SERVER := "https://tengriwarofkhans.com"
+## the address builds before the domain move used: the old ocaq.net HTTPS proxy in front of the same server, so the
+## same accounts. A saved copy of it is moved to DEFAULT_SERVER when the sign-in is read (migrate_server), and it
+## answers in its place while the new domain cannot be reached at all (base_url). Remove it once that proxy is gone.
+const LEGACY_SERVERS := ["https://api.ocaq.net/ramilisaugur", "http://api.ocaq.net/ramilisaugur"]
+const LEGACY_SERVER := "https://api.ocaq.net/ramilisaugur"
 
 var server := DEFAULT_SERVER
 var token := ""
 var user_name := ""
+## true while, in this run, the official domain could not be reached and the old proxy answered instead (never saved)
+var _legacy := false
 
 var _ws: WebSocketPeer
 var _ws_retry := 0.0
@@ -43,9 +50,38 @@ func load_cfg(file := CFG) -> void:
 	var cfg := ConfigFile.new()
 	if cfg.load(file) != OK and cfg.load(file + ".tmp") != OK:
 		return
-	server = cfg.get_value("net", "server", DEFAULT_SERVER)
+	var saved := str(cfg.get_value("net", "server", DEFAULT_SERVER))
+	server = migrate_server(saved)
 	token = cfg.get_value("net", "token", "")
 	user_name = cfg.get_value("net", "name", "")
+	# the old address moves to the official domain once, with the sign-in, name and everything else kept
+	if server != saved.strip_edges().trim_suffix("/"):
+		save_cfg(file)
+
+
+## A saved server address as it should be used now: the old ocaq.net proxy (or nothing) becomes the official
+## domain; any other address (a test or local server) stays as it is.
+static func migrate_server(url: String) -> String:
+	var u := url.strip_edges().trim_suffix("/")
+	if u == "" or u.to_lower() in LEGACY_SERVERS:
+		return DEFAULT_SERVER
+	return u
+
+
+## The address requests go to: the saved server, or the old proxy while the official domain cannot be reached
+func base_url() -> String:
+	return LEGACY_SERVER if _legacy and server == DEFAULT_SERVER else server
+
+
+## The official domain could not be reached at all (no such name yet, no certificate yet, nothing listening):
+## the same request goes once more through the old proxy. A timeout or any answer of the server does not count.
+func _use_legacy(result: int) -> bool:
+	if _legacy or server != DEFAULT_SERVER:
+		return false
+	if not (result in [HTTPRequest.RESULT_CANT_RESOLVE, HTTPRequest.RESULT_CANT_CONNECT, HTTPRequest.RESULT_TLS_HANDSHAKE_ERROR, HTTPRequest.RESULT_CONNECTION_ERROR]):
+		return false
+	_legacy = true
+	return true
 
 
 ## Written to a .tmp file first and then put in place, so a phone that closes the app mid-write
@@ -99,6 +135,7 @@ func logout() -> void:
 
 func set_server(url: String) -> void:
 	server = url.strip_edges().trim_suffix("/")
+	_legacy = false
 	_save()
 
 
@@ -117,7 +154,7 @@ func call_api(method: String, path: String, body = null, extra_headers := {}) ->
 		for k in ah:
 			headers.append("%s: %s" % [k, ah[k]])
 	var m := HTTPClient.METHOD_POST if method == "POST" else HTTPClient.METHOD_GET
-	var err := req.request(server + path, headers, m, "" if body == null else JSON.stringify(body))
+	var err := req.request(base_url() + path, headers, m, "" if body == null else JSON.stringify(body))
 	if err != OK:
 		req.queue_free()
 		return _fail(0, I18n.t("Serverə qoşulmaq olmadı. İnterneti yoxla və bir az sonra yenidən cəhd et."))
@@ -126,6 +163,10 @@ func call_api(method: String, path: String, body = null, extra_headers := {}) ->
 	var result: int = res[0]
 	var code: int = res[1]
 	if result != HTTPRequest.RESULT_SUCCESS:
+		if _use_legacy(result):
+			return await call_api(method, path, body, extra_headers)
+		# the old proxy failed too: next time the official domain is tried first again
+		_legacy = false
 		return _fail(0, I18n.t("Serverə qoşulmaq olmadı. İnterneti yoxla və bir az sonra yenidən cəhd et."))
 	var text: String = (res[3] as PackedByteArray).get_string_from_utf8()
 	# a proxy or a server that is down can answer with an HTML page: that is not JSON
@@ -283,7 +324,7 @@ func _connect_ws() -> void:
 	if _ws != null:
 		_ws.close()
 	_ws = WebSocketPeer.new()
-	var url := server.replace("https://", "wss://").replace("http://", "ws://") + "/ws?token=" + token.uri_encode()
+	var url := base_url().replace("https://", "wss://").replace("http://", "ws://") + "/ws?token=" + token.uri_encode()
 	if _ws.connect_to_url(url) != OK:
 		_ws = null
 		_ws_retry = 3.0

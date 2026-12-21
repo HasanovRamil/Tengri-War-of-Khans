@@ -215,7 +215,10 @@ const t = (k, p) => { let s = (I18N[lang] && I18N[lang][k]) ?? I18N.az[k] ?? k; 
 const locale = () => (lang === 'az' ? 'az-Latn-AZ' : 'en-GB');
 
 // ---------- helpers ----------
-const BASE = location.pathname.replace(/\/admin\/analytics\/?$/, '');
+// This page opens only at …/<ADMIN_PATH>/analytics (server/admin-path.ts); the address is not written here.
+// PANEL is the main panel (…/<ADMIN_PATH>/), BASE the server's root in front of it.
+const PANEL = location.pathname.replace(/analytics\/?$/, '');
+const BASE = PANEL.replace(/[^/]+\/$/, '').replace(/\/$/, '');
 const $ = (id) => document.getElementById(id);
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const num = (n, d = 0) => (n === null || n === undefined || Number.isNaN(Number(n)) ? '—' : Number(n).toLocaleString(locale(), { minimumFractionDigits: d, maximumFractionDigits: d }));
@@ -616,7 +619,7 @@ $('loginForm').onsubmit = async (e) => {
   } catch (err) { $('lerr').textContent = err.message; }
 };
 $('logout').onclick = (e) => { e.preventDefault(); showLogin(); };
-$('oldPanel').onclick = (e) => { e.preventDefault(); location.href = BASE + '/admin'; };
+$('oldPanel').onclick = (e) => { e.preventDefault(); location.href = PANEL; };
 $('lang').onchange = () => { lang = $('lang').value; localStorage.setItem('tengri_admin_lang', lang); go(section, false); };
 $('range').onchange = () => { $('customBox').hidden = $('range').value !== 'custom'; if ($('range').value !== 'custom') load(); };
 $('dfrom').onchange = $('dto').onchange = () => { if ($('dfrom').value && $('dto').value) load(); };

@@ -1,0 +1,105 @@
+// The admin panel's private address (server/admin-path.ts): the panel and its analytics open only at ADMIN_PATH,
+// /admin and /admin/analytics answer 404, the admin API still needs an admin account, the address is never printed,
+// and without a valid ADMIN_PATH the panel is closed everywhere. npx tsx admin-path-test.ts
+import { spawn, type ChildProcess } from 'node:child_process';
+import crypto from 'node:crypto';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import privacy from '../shared/privacy.json';
+import { ADMIN_PATH_MIN, adminPathFrom } from './admin-path';
+
+const PORT = 3994;
+const base = `http://127.0.0.1:${PORT}`;
+const check = (ok: boolean, what: string) => { if (!ok) throw new Error(`FAILED: ${what}`); console.log('ok:', what); };
+const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
+
+// ---------- the setting itself ----------
+const good = crypto.randomBytes(24).toString('hex');
+check(adminPathFrom(undefined).path === '' && !adminPathFrom(undefined).error, 'no ADMIN_PATH: the panel is closed, quietly');
+check(adminPathFrom(`/${good}/`).path === good, 'slashes around the value are dropped');
+check(!!adminPathFrom('admin').error && !!adminPathFrom('x'.repeat(ADMIN_PATH_MIN - 1)).error, 'a short or guessable value is refused');
+check(!!adminPathFrom(`${good}/x`).error && !!adminPathFrom(`${good}?a`).error && !!adminPathFrom(`${good}.html`).error, 'only one segment of URL-safe characters');
+check(adminPathFrom('A-b_' + 'c'.repeat(40)).path !== '', 'letters, digits, - and _ are accepted');
+
+// ---------- through the server ----------
+const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'tengri-admin-path-'));
+let log = '';
+function start(env: Record<string, string>): ChildProcess {
+  const srv = spawn(process.execPath, ['--import', 'tsx', 'index.ts'], {
+    env: { ...process.env, PORT: String(PORT), DATA_DIR: dir, DEV_SHOW_CODE: '1', ADMIN_EMAILS: 'boss@example.com', GOOGLE_PLAY_PACKAGE: '', GOOGLE_SERVICE_ACCOUNT_FILE: '', ...env },
+    stdio: ['ignore', 'pipe', 'pipe'],
+  });
+  srv.stdout!.on('data', (d) => { log += String(d); process.stdout.write(d); });
+  srv.stderr!.on('data', (d) => { log += String(d); process.stderr.write(d); });
+  return srv;
+}
+async function stop(srv: ChildProcess) {
+  if (srv.exitCode !== null) return;
+  const gone = new Promise((r) => srv.once('exit', r));
+  srv.kill('SIGTERM');
+  await gone;
+}
+async function healthy() {
+  for (let i = 0; i < 80; i++) { try { await fetch(base + '/api/health'); return; } catch { await sleep(250); } }
+  throw new Error('server did not start');
+}
+const get = (p: string, token?: string) => fetch(base + p, { redirect: 'manual', headers: token ? { Authorization: `Bearer ${token}` } : {} });
+async function account(username: string, email: string) {
+  const post = (p: string, body: unknown) => fetch(base + p, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }).then((r) => r.json());
+  const st = await post('/api/auth/register', { username, email, password: 'parol123', consentVersion: privacy.version, birthYear: 1995, birthMonth: 1 });
+  const me = await post('/api/auth/register/verify', { email, code: st.devCode });
+  return me.token as string;
+}
+
+let srv = start({ ADMIN_PATH: good });
+try {
+  await healthy();
+  for (const p of ['/admin', '/admin/', '/admin/analytics', '/ADMIN']) check((await get(p)).status === 404, `${p} answers 404`);
+  const bare = await get('/');
+  check(bare.status === 302 && bare.headers.get('location') === 'https://tengriwarofkhans.com/', 'the bare address sends people to the official website');
+
+  const noSlash = await get(`/${good}`);
+  check(noSlash.status === 301 && noSlash.headers.get('location') === `${good}/`, 'the private path without "/" gets it added (relative, so a proxy prefix stays)');
+  const panel = await get(`/${good}/`);
+  const html = await panel.text();
+  check(panel.status === 200 && html.includes('analyticsLink'), 'the panel opens at the private path');
+  check(panel.headers.get('cache-control') === 'no-store' && panel.headers.get('x-robots-tag')?.includes('noindex') === true && panel.headers.get('referrer-policy') === 'no-referrer' && panel.headers.get('x-frame-options') === 'DENY', 'the panel is never cached, indexed, framed or sent on as a referrer');
+  check(!html.includes(good), 'the page itself does not carry the address');
+  const an = await get(`/${good}/analytics`);
+  check(an.status === 200 && (await an.text()).includes('oldPanel') && an.headers.get('x-robots-tag')?.includes('noindex') === true, 'the analytics page opens at the private path');
+  check((await get(`/${good}x/`)).status === 404 && (await get(`/${good.slice(0, -1)}/`)).status === 404, 'a near miss of the address answers 404');
+
+  // the admin API keeps its own sign-in and e-mail check
+  check((await get('/api/admin/me')).status === 401, 'admin API, nobody signed in: 401');
+  const player = await account('Oyuncu', 'player@example.com');
+  check((await get('/api/admin/me', player)).status === 403 && (await get('/api/admin/analytics/overview', player)).status === 403, 'admin API, a player: 403');
+  const boss = await account('Boss', 'boss@example.com');
+  check((await get('/api/admin/me', boss)).status === 200, 'admin API, an account from ADMIN_EMAILS: allowed');
+
+  // the public pages the website links to are still here
+  for (const p of ['/privacy', '/terms', '/contact', '/delete-account', '/my-data']) check((await get(p)).status === 200, `${p} opens`);
+  const terms = await (await get('/terms')).text();
+  check(terms.includes(privacy.texts.en.title), 'Terms of Service is the existing rules text (no new wording)');
+  check((await get('/windows')).status === 302 && (await get('/mac')).headers.get('location')?.includes('mac-latest') === true, '/windows and /mac still point to the downloads');
+  const unknown = await get('/api/no-such-thing');
+  check(unknown.status === 404 && (await unknown.json()).error === 'Not found', 'an unknown API path answers JSON 404');
+  check(!log.includes(good), 'the private path is never printed in the log');
+  check(log.includes('admin panel: on'), 'the start line says the panel is on');
+} finally {
+  await stop(srv);
+}
+
+// without a valid ADMIN_PATH the panel is closed everywhere and the reason is printed
+log = '';
+srv = start({ ADMIN_PATH: 'short' });
+try {
+  await healthy();
+  check((await get('/short/')).status === 404 && (await get('/admin')).status === 404 && (await get(`/${good}/`)).status === 404, 'an unusable ADMIN_PATH: no panel at all');
+  check(log.includes('Admin panel closed') && log.includes('admin panel: closed'), 'the log says why the panel is closed');
+  check((await get('/api/health')).status === 200, 'the game API keeps working');
+} finally {
+  await stop(srv);
+  fs.rmSync(dir, { recursive: true, force: true });
+}
+console.log('admin path: all checks passed');

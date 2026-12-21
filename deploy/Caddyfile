@@ -1,0 +1,49 @@
+# Caddy for the official domain, https://tengriwarofkhans.com (docs/domain-deploy.md).
+# Copy to /etc/caddy/Caddyfile on the VPS. TENGRI_ROOT is where this repository is checked out there; set it in
+# the Caddy service's environment or change the default below. Caddy gets and renews the HTTPS certificates itself
+# (ports 80 and 443 must be open).
+#
+#   - www.tengriwarofkhans.com      → 301 to https://tengriwarofkhans.com (same path and query)
+#   - a file that exists in website/ → served by Caddy (the home page, styles, robots.txt, sitemap.xml …)
+#   - everything else               → the Node.js game server on 127.0.0.1:1313: /api/*, the /ws WebSocket,
+#                                      /privacy, /terms, /contact, /my-data, /delete-account, /windows, /mac,
+#                                      /desktop/*, /tengriwarofkhans, the private admin path, and 404 for the rest
+#
+# The private admin path is deliberately NOT written here: Caddy passes every unknown path to the server, which
+# alone knows ADMIN_PATH (server/.env) and answers 404 for /admin, /admin/analytics and any other unknown path.
+
+www.tengriwarofkhans.com {
+	redir https://tengriwarofkhans.com{uri} permanent
+}
+
+tengriwarofkhans.com {
+	encode zstd gzip
+
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		X-Content-Type-Options "nosniff"
+		-Server
+	}
+
+	root * {$TENGRI_ROOT:/home/ramil/tengri-rise-of-khans}/website
+
+	# a real file of the website (README.md and hidden files are never served)
+	@site {
+		file {
+			try_files {path} {path}/index.html
+		}
+		not path /README.md /.*
+	}
+	handle @site {
+		header Referrer-Policy "strict-origin-when-cross-origin"
+		file_server
+	}
+
+	# the game server: API, WebSocket, legal pages, downloads, the private admin pages, 404s
+	handle {
+		reverse_proxy 127.0.0.1:{$TENGRI_PORT:1313}
+	}
+
+
+	# no access log here: Caddy writes none unless asked, so the private admin path never lands in a log file
+}

@@ -43,20 +43,11 @@ cd server && npm ci && npm start          # PORT=1313, DATA_DIR=./data
 
 Keep it running with pm2: `npm i -g pm2 && pm2 start "npm start" --name tengri && pm2 save`.
 
-## HTTPS (needed for store builds)
+## HTTPS: the official domain
 
-Expo Go accepts plain `http://`, but App Store / Play Store builds need `https://`.
-Point a domain (e.g. `tengri.example.com`) at the server and put Caddy in front:
-
-```
-# /etc/caddy/Caddyfile
-tengri.example.com {
-  reverse_proxy localhost:1313
-}
-```
-
-`apt install caddy`, then use `https://tengri.example.com` in the app. Caddy gets the
-certificate by itself and also proxies the WebSocket (`/ws`).
+The game, the website and the admin panel run on `https://tengriwarofkhans.com`. Caddy serves `website/` and passes
+`/api/*`, `/ws`, the legal pages, the downloads and the private admin path (`ADMIN_PATH` in `server/.env`) to this
+server: [`deploy/Caddyfile`](../deploy/Caddyfile). DNS, certificates and the VPS steps: [`docs/domain-deploy.md`](../docs/domain-deploy.md).
 
 ## E-mail login
 
