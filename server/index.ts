@@ -3961,7 +3961,7 @@ app.post('/api/admin/games/:id/delete', adminAuth, (req, res) => {
 
 // Anything else: a plain 404 (no framework page that names the software)
 app.use((req, res) => {
-  if (req.path.startsWith('/api/')) return void res.status(404).json({ error: 'Not found' });
+  if (req.path.startsWith('/api/')) return void res.status(404).json({ error: 'Tapılmadı' });
   res.status(404).type('text/plain').send('Not found');
 });
 

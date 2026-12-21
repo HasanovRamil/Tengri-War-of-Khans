@@ -83,7 +83,7 @@ try {
   check(terms.includes(privacy.texts.en.title), 'Terms of Service is the existing rules text (no new wording)');
   check((await get('/windows')).status === 302 && (await get('/mac')).headers.get('location')?.includes('mac-latest') === true, '/windows and /mac still point to the downloads');
   const unknown = await get('/api/no-such-thing');
-  check(unknown.status === 404 && (await unknown.json()).error === 'Not found', 'an unknown API path answers JSON 404');
+  check(unknown.status === 404 && (await unknown.json()).error === 'Tapılmadı', 'an unknown API path answers JSON 404');
   check(!log.includes(good), 'the private path is never printed in the log');
   check(log.includes('admin panel: on'), 'the start line says the panel is on');
 } finally {
