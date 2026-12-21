@@ -477,6 +477,16 @@ static func open_settings(host: Control, on_text: Callable, actions: Array = [])
 			lb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 			lb.set_meta(l[2], true)
 			links.add_child(lb)
+		# complaints about the game (scripts/complaints.gd): only outside a game, which the page would leave
+		if actions.is_empty():
+			var cp := _card(v, I18n.t("Şikayətlər"), art("yt_i_mail"))
+			cp[1].add_child(label(I18n.t("Oyunda nəsə düz işləmir? Bizə yaz, oxuyub cavab verəcəyik."), 17, DIM))
+			var write := button(I18n.t("Şikayət yaz"), func():
+				cover.queue_free()
+				load("res://scripts/complaints.gd").return_to = "home"
+				App.go("complaints" if Net.logged_in() else "account"), "second")
+			write.set_meta("complaints_open", true)
+			cp[1].add_child(write)
 		# the game's own lines (back to the menu, surrender) side by side
 		if actions.size():
 			var ar := HBoxContainer.new()

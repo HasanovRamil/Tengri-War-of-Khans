@@ -97,6 +97,7 @@
       <button data-tab="users">İstifadəçilər</button>
       <button data-tab="games">Oyunlar</button>
       <button data-tab="reports">Şikayətlər <span id="rcount" class="pill bad" hidden></span></button>
+      <button data-tab="complaints">Oyun şikayətləri <span id="ccount" class="pill bad" hidden></span></button>
       <button data-tab="promos">Kuponlar</button>
     </nav>
     <a id="analyticsLink" class="act" style="text-decoration:none;padding:8px 12px;border-radius:8px;border:1px solid var(--gold);color:var(--gold);font-weight:700" href="#">Analitika →</a>
@@ -125,6 +126,19 @@
       <div class="card scroll"><table><thead><tr>
         <th>Vaxt</th><th>Kim haqqında</th><th>Səbəb</th><th>Qeyd</th><th class="hide-sm">Kim göndərdi</th><th>Qərar</th>
       </tr></thead><tbody id="rbody"></tbody></table></div>
+    </section>
+    <section id="complaints" hidden>
+      <div class="dim" style="margin:4px 0 10px">Oyunçuların oyunun özü haqqında yazdıqları (xəta, ödəniş, balans və s.). Cavab oyunçuya həm oyunda «Mesajlar»a, həm də hesabının e-poçtuna gedir. Hədiyyə Qut məktubla gəlir, oyunçu «Götür» ilə götürür. Bağlanmış və cavablanmış şikayətlər 1 il sonra özü silinir.</div>
+      <div class="dim" id="crep" style="margin:0 0 12px"></div>
+      <div style="display:flex;gap:6px;margin-bottom:10px;flex-wrap:wrap" id="cfilter">
+        <button class="act" data-cf="open">Cavab gözləyir</button>
+        <button class="act" data-cf="answered">Cavablanıb</button>
+        <button class="act" data-cf="closed">Bağlanıb</button>
+        <button class="act" data-cf="all">Hamısı</button>
+      </div>
+      <div class="card scroll"><table><thead><tr>
+        <th>Vaxt</th><th>Oyunçu</th><th>Növ</th><th>Şikayət</th><th>Cavablar</th><th></th>
+      </tr></thead><tbody id="cbody"></tbody></table></div>
     </section>
     <section id="promos" hidden>
       <div class="dim" style="margin:4px 0 10px">Kupon kodu (məs. Instagram üçün): oyunçu mağazanın «Pulsuz» bölməsində yazır və Qut alır. Hər hesab bir kodu bir dəfə işlədə bilər. Say və tarixlər istəyə bağlıdır; boş qalsa, limit yoxdur.</div>
@@ -180,7 +194,7 @@ const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '
 let token = localStorage.getItem('tengri_admin_token');
 // the analytics pages (players, money, ads, rulers, chests, the audit log) live at /admin/analytics
 document.getElementById('analyticsLink').href = BASE + '/admin/analytics';
-let users = [], games = [], reports = [], promos = [], tab = 'overview';
+let users = [], games = [], reports = [], promos = [], complaints = [], complaintReport = null, complaintFilter = 'open', tab = 'overview';
 
 async function api(path, opts = {}) {
   const r = await fetch(BASE + path, {
@@ -235,7 +249,7 @@ $('logout').onclick = (e) => { e.preventDefault(); showLogin(); };
 document.querySelectorAll('nav button').forEach((b) => b.onclick = () => {
   tab = b.dataset.tab;
   document.querySelectorAll('nav button').forEach((x) => x.classList.toggle('on', x === b));
-  ['overview', 'users', 'games', 'reports', 'promos'].forEach((id) => $(id).hidden = id !== tab);
+  ['overview', 'users', 'games', 'reports', 'complaints', 'promos'].forEach((id) => $(id).hidden = id !== tab);
 });
 
 async function start() {
@@ -249,9 +263,9 @@ async function start() {
 
 async function refresh() {
   try {
-    const [st, us, gs, av, rs, ps] = await Promise.all([api('/api/admin/stats'), api('/api/admin/users'), api('/api/admin/games'), api('/api/admin/app-version'), api('/api/admin/reports'), api('/api/admin/promos')]);
-    users = us; games = gs; reports = rs; promos = ps; st.app = av;
-    renderOverview(st); renderUsers(); renderGames(); renderReports(); renderPromos();
+    const [st, us, gs, av, rs, ps, cs, cr] = await Promise.all([api('/api/admin/stats'), api('/api/admin/users'), api('/api/admin/games'), api('/api/admin/app-version'), api('/api/admin/reports'), api('/api/admin/promos'), api('/api/admin/complaints'), api('/api/admin/complaints/report')]);
+    users = us; games = gs; reports = rs; promos = ps; complaints = cs; complaintReport = cr; st.app = av;
+    renderOverview(st); renderUsers(); renderGames(); renderReports(); renderComplaints(); renderPromos();
   } catch (e) { console.warn(e); }
 }
 setInterval(() => { if (token && !document.hidden && $('modal').style.display !== 'flex') refresh(); }, 15000);
@@ -344,6 +358,63 @@ function renderReports() {
         : r.status === 'open' ? `<button onclick="reportAction('${esc(r.id)}','dismiss')">Bağla</button>` : `<span class="pill ok">${ACTIONS[r.action] || 'Bağlandı'}</span> <span class="dim">${ago(r.doneAt)}</span>`}</td>
     </tr>`).join('') : '<tr><td colspan="6" class="dim">Şikayət yoxdur</td></tr>';
 }
+// ---------- complaints about the game: answer (game letter + e-mail) and a Qut gift ----------
+const CATEGORY_AZ = { bug: 'Xəta / texniki', payment: 'Ödəniş və Qut', gameplay: 'Oyun və balans', other: 'Başqa' };
+const MAIL_AZ = { sent: 'e-poçta getdi', 'no-email': 'hesabda e-poçt yoxdur', off: 'serverdə e-poçt qurulmayıb', failed: 'e-poçt getmədi' };
+const C_STATUS = { open: '<span class="pill bad">Cavab gözləyir</span>', answered: '<span class="pill ok">Cavablanıb</span>', closed: '<span class="pill">Bağlanıb</span>' };
+document.querySelectorAll('#cfilter button').forEach((b) => b.onclick = () => { complaintFilter = b.dataset.cf; renderComplaints(); });
+function renderComplaints() {
+  const open = complaints.filter((c) => c.status === 'open').length;
+  $('ccount').textContent = open; $('ccount').hidden = !open;
+  document.querySelectorAll('#cfilter button').forEach((b) => { b.style.borderColor = b.dataset.cf === complaintFilter ? 'var(--gold)' : ''; b.style.color = b.dataset.cf === complaintFilter ? 'var(--gold)' : ''; });
+  const r = complaintReport;
+  $('crep').innerHTML = r ? `Gündəlik hesabat: hər gün saat ${r.hour}:00-dan (Bakı vaxtı) → ${r.to.length ? r.to.map(esc).join(', ') : '<b style="color:var(--bad)">alıcı yoxdur (COMPLAINTS_REPORT_TO və ya ADMIN_EMAILS)</b>'}${r.mail ? '' : ' · <b style="color:var(--bad)">serverdə e-poçt (SMTP) qurulmayıb</b>'} · son göndərilən: ${r.lastSent ? date(r.lastSent) : '—'} · indiyədək yeni: <b>${r.count}</b> <button class="act" onclick="previewReport()">Hesabata bax</button>` : '';
+  const list = complaints.filter((c) => complaintFilter === 'all' || c.status === complaintFilter);
+  $('cbody').innerHTML = list.length ? list.map((c) => `
+    <tr>
+      <td class="dim">${date(c.at)}</td>
+      <td>${c.userId ? `<a href="#" data-user="${esc(c.userId)}" style="color:var(--text);font-weight:700">${esc(c.currentName || c.userName)}</a>${c.banned ? ' <span class="pill bad">Bloklanıb</span>' : ''}${c.hasEmail ? '' : ' <span class="dim">· e-poçt yoxdur</span>'}` : '<span class="dim">silinmiş hesab</span>'}</td>
+      <td>${CATEGORY_AZ[c.category] || esc(c.category)}</td>
+      <td style="white-space:pre-wrap;max-width:420px">${esc(c.text)}</td>
+      <td>${C_STATUS[c.status] || ''}${c.replies.map((x) => `<div class="dim" style="margin-top:6px;white-space:pre-wrap">${date(x.at)} · ${esc(x.by)}${x.qut ? ` · <span class="pill gold">+${x.qut} Qut</span>` : ''} · ${MAIL_AZ[x.email] || ''}${x.text ? '<br>' + esc(x.text) : ''}</div>`).join('')}</td>
+      <td style="white-space:nowrap">${c.userId ? `<button class="act" onclick="replyComplaint('${esc(c.id)}')">Cavab / hədiyyə</button> ` : ''}${c.status === 'closed' ? `<button class="act" onclick="complaintStatus('${esc(c.id)}','open')">Yenidən aç</button>` : `<button class="act" onclick="complaintStatus('${esc(c.id)}','closed')">Bağla</button>`}</td>
+    </tr>`).join('') : '<tr><td colspan="6" class="dim">Bu bölmədə şikayət yoxdur</td></tr>';
+}
+function replyComplaint(id) {
+  const c = complaints.find((x) => x.id === id);
+  if (!c) return;
+  modal(`<h2 style="margin-top:0">${esc(c.currentName || c.userName)}: cavab və hədiyyə</h2>
+    <div class="dim" style="white-space:pre-wrap;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px">${esc(c.text)}</div>
+    <form id="creplyForm" style="margin-top:12px">
+      <label style="display:block;font-weight:700;margin:8px 0 6px">Cavab (oyunda «Mesajlar»a və ${c.hasEmail ? 'oyunçunun e-poçtuna' : 'oyuna (hesabda e-poçt yoxdur)'} gedəcək)</label>
+      <textarea name="text" rows="6" maxlength="2000" style="width:100%;background:var(--bg);border:1px solid var(--line);color:var(--text);border-radius:10px;padding:10px;font:inherit"></textarea>
+      <label style="display:block;font-weight:700;margin:10px 0 6px">Hədiyyə Qut (istəyə görə, 0–5000)</label>
+      <input name="qut" type="number" min="0" max="5000" step="1" value="0" class="search" style="max-width:160px;margin:0">
+      <div class="dim" style="margin-top:6px">Yalnız hədiyyə göndərsən, oyunçu təşəkkür məktubu alacaq.</div>
+      <div class="err" id="creplyErr" style="text-align:left"></div>
+      <button class="act" style="margin-top:12px;background:var(--gold);color:var(--bg);padding:10px 16px">Göndər</button>
+    </form>`);
+  $('creplyForm').onsubmit = async (e) => {
+    e.preventDefault();
+    const f = e.currentTarget, btn = f.querySelector('button');
+    const text = f.text.value.trim(), qut = Number(f.qut.value || 0);
+    if (!text && !qut) { $('creplyErr').textContent = 'Cavab yaz və ya hədiyyə seç'; return; }
+    if (qut && !confirm(`${c.currentName || c.userName} oyunçusuna ${qut} Qut hədiyyə göndərilsin?`)) return;
+    btn.disabled = true;
+    try {
+      const r = await api('/api/admin/complaints/' + encodeURIComponent(id) + '/reply', { method: 'POST', body: { text, qut } });
+      $('mbody').innerHTML = `<h2 style="margin-top:0">Göndərildi</h2><p>Oyunda «Mesajlar»a getdi${qut ? `, +${qut} Qut hədiyyə ilə` : ''}. E-poçt: ${MAIL_AZ[r.email] || '—'}.</p>`;
+    } catch (err) { $('creplyErr').textContent = err.message; btn.disabled = false; }
+  };
+}
+async function complaintStatus(id, status) {
+  try { await api('/api/admin/complaints/' + encodeURIComponent(id) + '/status', { method: 'POST', body: { status } }); refresh(); } catch (e) { alert(e.message); }
+}
+async function previewReport() {
+  const r = await api('/api/admin/complaints/report');
+  modal(`<h2 style="margin-top:0">${esc(r.subject)}</h2><div class="dim">Alıcı: ${esc(r.to.join(', ') || '—')}</div><pre style="white-space:pre-wrap;font:inherit;margin-top:12px">${esc(r.text)}</pre>`);
+}
+
 // ---------- promo codes ----------
 const localDT = (t) => { if (!t) return ''; const d = new Date(t); return new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 16); };
 function promoStatus(p) {

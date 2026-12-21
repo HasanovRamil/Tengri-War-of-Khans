@@ -123,6 +123,14 @@ func _build() -> void:
 	var tabs := Yurt.tabs([["all", I18n.t("Hamısı")], ["reward", I18n.t("Mükafatlar")], ["system", I18n.t("Sistem")]], tab, func(id: String): tab = id; _build(), 50.0 * _u)
 	tabs.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	top.add_child(tabs)
+	var write := Yurt.plate_button(I18n.upper(I18n.t("Şikayətlər")), func():
+		load("res://scripts/complaints.gd").return_to = "mail"
+		App.go("complaints"), null, true, 50.0 * _u)
+	write.name = "Complaints"
+	write.autowrap_mode = TextServer.AUTOWRAP_OFF
+	write.custom_minimum_size.x = 190.0 * _u
+	if _wide:
+		top.add_child(write)
 	if int(data.get("rewards", 0)) > 0:
 		var all := Yurt.gold_button(I18n.upper(I18n.t("Hamısını götür")), func(): _act("/api/mail/claim-all"), not busy, 50.0 * _u)
 		all.name = "ClaimAll"
@@ -130,6 +138,8 @@ func _build() -> void:
 			top.add_child(all)
 		else:
 			body.add_child(all)
+	if not _wide:
+		body.add_child(write)
 	if error != "":
 		var el := _text(error, 17, Color("ff8a80"))
 		el.name = "Error"
