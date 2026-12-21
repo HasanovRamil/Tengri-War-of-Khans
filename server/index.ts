@@ -3250,10 +3250,11 @@ app.get('/admin/analytics', (_req, res) => {
   res.sendFile(path.join(path.dirname(fileURLToPath(import.meta.url)), 'admin-analytics.html'));
 });
 
-// Admin pages are served only at a deployment-specific random URL path.
-const ADMIN_PATH = (process.env.ADMIN_PATH ?? '').trim().replace(/^\/+|\/+$/g, '');
-if (ADMIN_PATH && !/^[A-Za-z0-9_-]{32,128}$/.test(ADMIN_PATH)) {
-  throw new Error('ADMIN_PATH must be 32-128 URL-safe random characters');
+// Serve both admin pages only from an environment-provided high-entropy path.
+// The path is never returned by any public API and adminAuth still protects all data-changing APIs.
+const ADMIN_PATH = (process.env.ADMIN_PATH ?? '').trim().replace(/^\\/+|\\/+$/g, '');
+if (ADMIN_PATH && !/^[A-Za-z0-9_-]{64}$/.test(ADMIN_PATH)) {
+  throw new Error('ADMIN_PATH must be exactly 64 URL-safe random characters');
 }
 if (ADMIN_PATH) {
   app.get([`/${ADMIN_PATH}`, `/${ADMIN_PATH}/`], (_req, res) => {
