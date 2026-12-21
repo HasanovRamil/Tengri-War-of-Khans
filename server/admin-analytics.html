@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Tengri · Analytics</title>
+<style>
+  :root { --bg:#14100d; --panel:#211a15; --panel2:#2d231c; --line:#3e3024; --gold:#d9a441; --gold2:#f0c96a; --text:#f2e8d8; --dim:#a8957c; --ok:#4fbf7f; --bad:#ff8a80; --warn:#f1b24a; --blue:#7fb2e5; --purple:#b58cf0; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:radial-gradient(circle at 20% -10%, #241b13 0, var(--bg) 55%); color:var(--text); font:14px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; min-height:100vh; }
+  a { color:var(--gold2); }
+  .layout { display:flex; min-height:100vh; }
+  aside { width:220px; flex:none; background:linear-gradient(180deg, #1c1511, #120e0b); border-right:1px solid var(--line); padding:18px 12px; position:sticky; top:0; height:100vh; overflow:auto; }
+  aside h1 { margin:0 8px 2px; color:var(--gold); letter-spacing:6px; font-size:20px; }
+  aside .sub { margin:0 8px 18px; color:var(--dim); font-size:12px; }
+  aside button.nav { display:flex; width:100%; text-align:left; background:none; border:0; color:var(--dim); padding:9px 10px; border-radius:8px; font-weight:700; font-size:14px; cursor:pointer; gap:8px; align-items:center; }
+  aside button.nav:hover { color:var(--text); background:var(--panel); }
+  aside button.nav.on { background:linear-gradient(90deg, #4a3818, #2a2017); color:var(--gold2); box-shadow:inset 3px 0 0 var(--gold); }
+  aside .foot { margin-top:18px; padding:10px 8px; border-top:1px solid var(--line); color:var(--dim); font-size:12px; }
+  aside .foot a { color:var(--dim); }
+  main { flex:1; min-width:0; padding:20px 26px 60px; }
+  .top { display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin-bottom:14px; }
+  .top h2 { margin:0; font-size:20px; color:var(--gold2); margin-right:auto; }
+  select, input, textarea { background:var(--panel); border:1px solid var(--line); color:var(--text); border-radius:8px; padding:8px 10px; font:inherit; }
+  textarea { width:100%; min-height:110px; font-family:ui-monospace, monospace; font-size:12px; }
+  button.btn { background:var(--panel2); color:var(--text); border:1px solid var(--line); border-radius:8px; padding:8px 12px; font-weight:700; cursor:pointer; font:inherit; font-weight:700; }
+  button.btn:hover { border-color:var(--gold); }
+  button.btn.gold { background:var(--gold); color:#1b1410; border-color:var(--gold); }
+  button.btn.bad { color:var(--bad); }
+  button.btn:disabled { opacity:.5; cursor:default; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(165px, 1fr)); gap:10px; }
+  .stat { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:12px 14px; position:relative; }
+  .stat .n { font-size:24px; font-weight:900; color:var(--gold2); font-variant-numeric:tabular-nums; line-height:1.2; word-break:break-word; }
+  .stat .l { color:var(--dim); font-size:12px; margin-top:2px; }
+  .stat .tag { position:absolute; top:8px; right:8px; }
+  h3 { margin:22px 0 10px; font-size:13px; text-transform:uppercase; letter-spacing:1.2px; color:var(--dim); }
+  .card { background:var(--panel); border:1px solid var(--line); border-radius:12px; overflow:hidden; }
+  .card.pad { padding:14px 16px; }
+  .scroll { overflow-x:auto; }
+  table { width:100%; border-collapse:collapse; }
+  th, td { text-align:left; padding:8px 10px; border-bottom:1px solid var(--line); vertical-align:middle; white-space:nowrap; }
+  td.wrap { white-space:normal; }
+  th { color:var(--dim); font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.5px; background:var(--panel2); position:sticky; top:0; }
+  td.num, th.num { text-align:right; font-variant-numeric:tabular-nums; }
+  tr:last-child td { border-bottom:0; }
+  tbody tr:hover { background:#2a2119; }
+  tr.click { cursor:pointer; }
+  .pill { display:inline-block; padding:1px 8px; border-radius:20px; font-size:11px; font-weight:800; background:var(--panel2); color:var(--dim); white-space:nowrap; }
+  .pill.ok { background:#1f3d2c; color:var(--ok); } .pill.bad { background:#4a2320; color:var(--bad); } .pill.warn { background:#4a3a18; color:var(--warn); } .pill.gold { background:#4a3a18; color:var(--gold2); } .pill.blue { background:#1d3046; color:var(--blue); }
+  .r-standard { color:#cfc3b0; } .r-rare { color:var(--blue); } .r-epic { color:var(--purple); } .r-legendary { color:var(--gold2); }
+  .dim { color:var(--dim); } .small { font-size:12px; }
+  .note { background:#2a2116; border:1px solid #5a4422; color:#e8d2a6; border-radius:10px; padding:10px 12px; margin:10px 0; font-size:13px; }
+  .note.bad { background:#2e1a18; border-color:#6a2c26; color:#f5c2bc; }
+  .row { display:flex; gap:10px; flex-wrap:wrap; align-items:center; }
+  .cols { display:grid; grid-template-columns:repeat(auto-fit, minmax(320px, 1fr)); gap:14px; }
+  .state { padding:30px; text-align:center; color:var(--dim); }
+  .state.err { color:var(--bad); }
+  .spinner { display:inline-block; width:16px; height:16px; border:2px solid var(--line); border-top-color:var(--gold); border-radius:50%; animation:spin .8s linear infinite; vertical-align:-3px; margin-right:8px; }
+  @keyframes spin { to { transform:rotate(360deg); } }
+  .bar { height:8px; border-radius:4px; background:var(--gold); }
+  .bar.cfg { background:transparent; border:1px dashed var(--dim); height:8px; }
+  .pager { display:flex; gap:8px; align-items:center; justify-content:flex-end; padding:10px; }
+  .kv { display:grid; grid-template-columns:max-content 1fr; gap:4px 14px; }
+  .kv div:nth-child(odd) { color:var(--dim); }
+  svg text { fill:var(--dim); font-size:10px; }
+  .legend span { display:inline-flex; align-items:center; gap:4px; margin-right:12px; font-size:12px; color:var(--dim); }
+  .legend i { display:inline-block; width:10px; height:10px; border-radius:2px; }
+  #login { max-width:360px; margin:12vh auto; background:var(--panel); border:1px solid var(--line); border-radius:18px; padding:26px; }
+  #login h1 { text-align:center; color:var(--gold); letter-spacing:6px; margin:0 0 4px; }
+  #login p { text-align:center; color:var(--dim); margin:0 0 16px; }
+  #login input { width:100%; margin:6px 0 12px; padding:11px; }
+  #login button { width:100%; }
+  .menuBtn { display:none; }
+  @media (max-width:860px) {
+    .layout { display:block; }
+    aside { position:fixed; z-index:20; left:0; top:0; transform:translateX(-100%); transition:transform .2s; box-shadow:0 0 40px #000; }
+    aside.open { transform:none; }
+    main { padding:14px 12px 60px; }
+    .menuBtn { display:inline-block; }
+    .stat .n { font-size:20px; }
+  }
+</style>
+</head>
+<body>
+<div id="login" hidden>
+  <h1>TENGRI</h1>
+  <p data-t="login.title"></p>
+  <form id="loginForm">
+    <input id="lname" autocomplete="username" required data-ph="login.name">
+    <input id="lpass" type="password" autocomplete="current-password" required data-ph="login.pass">
+    <button class="btn gold" data-t="login.go"></button>
+    <div class="state err" id="lerr" style="padding:10px 0 0"></div>
+  </form>
+</div>
+
+<div class="layout" id="app" hidden>
+  <aside id="side">
+    <h1>TENGRI</h1>
+    <div class="sub" data-t="app.sub"></div>
+    <div id="navList"></div>
+    <div class="foot">
+      <div id="who"></div>
+      <div style="margin-top:8px" class="row">
+        <select id="lang"><option value="az">Azərbaycanca</option><option value="en">English</option></select>
+      </div>
+      <div style="margin-top:8px"><a href="#" id="oldPanel" data-t="nav.oldPanel"></a> · <a href="#" id="logout" data-t="nav.logout"></a></div>
+    </div>
+  </aside>
+  <main>
+    <div class="top">
+      <button class="btn menuBtn" id="menuBtn">☰</button>
+      <h2 id="title"></h2>
+      <span id="rangeBox" class="row">
+        <select id="range"></select>
+        <span id="customBox" class="row" hidden><input type="date" id="dfrom"><input type="date" id="dto"></span>
+      </span>
+      <button class="btn" id="reload" data-t="act.reload"></button>
+    </div>
+    <div id="view"></div>
+  </main>
+</div>
+
+<script>
+'use strict';
+// ---------- texts (every word on the page comes from here; add a language by adding a column) ----------
+const I18N = {
+  az: {
+    'login.title': 'Analitika paneli', 'login.name': 'İstifadəçi adı və ya e-poçt', 'login.pass': 'Şifrə', 'login.go': 'Daxil ol', 'login.noAccess': 'Bu hesabın analitikaya icazəsi yoxdur',
+    'app.sub': 'Analitika və iqtisadiyyat', 'nav.oldPanel': 'Köhnə panel', 'nav.logout': 'Çıxış',
+    'nav.overview': 'İcmal', 'nav.players': 'Oyunçular', 'nav.ads': 'Reklam', 'nav.rulers': 'Hökmdarlar', 'nav.chests': 'Sandıqlar', 'nav.economy': 'Qut iqtisadiyyatı', 'nav.purchases': 'Alışlar', 'nav.reports': 'Maliyyə hesabatı', 'nav.audit': 'Audit jurnalı', 'nav.settings': 'Ayarlar və işçilər',
+    'role.super': 'Super admin', 'role.moderator': 'Moderator',
+    'range.today': 'Bu gün', 'range.yesterday': 'Dünən', 'range.last7': 'Son 7 gün', 'range.last30': 'Son 30 gün', 'range.this_month': 'Bu ay', 'range.prev_month': 'Keçən ay', 'range.all': 'Bütün vaxt', 'range.custom': 'Tarix aralığı',
+    'act.reload': 'Yenilə', 'act.prev': '‹ Əvvəlki', 'act.next': 'Növbəti ›', 'act.more': 'Daha çox', 'act.back': '‹ Siyahıya qayıt', 'act.search': 'Ad, istifadəçi adı, e-poçt və ya ID…', 'act.csv': 'CSV yüklə', 'act.import': 'İdxal et', 'act.sync': 'AdMob API-dən oxu', 'act.save': 'Yadda saxla', 'act.remove': 'Sil', 'act.add': 'Əlavə et', 'act.apply': 'Tətbiq et',
+    'st.loading': 'Yüklənir…', 'st.empty': 'Hələ məlumat yoxdur', 'st.error': 'Xəta: {e}', 'st.forbidden': 'Bu bölmə üçün icazən yoxdur',
+    'tag.estimated': 'təxmini', 'tag.confirmed': 'təsdiqlənmiş', 'tag.reported': 'AdMob hesabatı', 'tag.unavailable': 'yoxdur', 'tag.since': 'toplanandan bəri',
+    'ov.players': 'Oyunçular', 'ov.finance': 'Maliyyə', 'ov.economy': 'Qut iqtisadiyyatı',
+    'ov.registered': 'Qeydiyyatlı oyunçu', 'ov.installations': 'Unikal quraşdırma', 'ov.anonymous': 'Anonim quraşdırma', 'ov.signedOut': 'Hesabdan çıxmış quraşdırma', 'ov.dau': 'DAU (bu gün aktiv)', 'ov.wau': 'WAU (7 gün)', 'ov.mau': 'MAU (30 gün)', 'ov.newToday': 'Bu gün qeydiyyat', 'ov.returning': 'Bu gün qayıdan', 'ov.activeSessions': 'İndi açıq sessiya', 'ov.sessions': 'Ümumi sessiya', 'ov.appOpens': 'Hesabların tətbiq açılışı', 'ov.banned': 'Bloklanmış',
+    'ov.accountsOnly': '{n} hesab', 'ov.platforms': 'Platformalar', 'ov.platform': 'Platforma', 'ov.instCount': 'Quraşdırma', 'ov.accCount': 'Hesab',
+    'ov.adToday': 'Bu gün reklam gəliri', 'ov.salesToday': 'Bu gün satış', 'ov.totalToday': 'Bu gün cəmi', 'ov.week': 'Bu həftə (7 gün)', 'ov.month': 'Bu ay', 'ov.lifetime': 'Bütün vaxt', 'ov.tx': 'Uğurlu tranzaksiya', 'ov.refunds': 'Geri qaytarılan', 'ov.arpu': 'ARPU (30 gün)', 'ov.arppu': 'ARPPU (30 gün)', 'ov.paying': 'Ödəyən oyunçu', 'ov.payingPct': 'Ödəyənlərin payı',
+    'ov.supply': 'Oyunçulardakı ümumi Qut', 'ov.earned': 'Qazanılan Qut', 'ov.spent': 'Xərclənən Qut', 'ov.fromAds': 'Reklamdan Qut', 'ov.fromGame': 'Oyundan Qut', 'ov.fromBuy': 'Pulla alınan Qut', 'ov.onChests': 'Sandıqlara Qut', 'ov.onRulers': 'Hökmdarlara Qut', 'ov.fromAdmin': 'Adminlərin verdiyi Qut', 'ov.fromEvents': 'Tədbir/kupon Qutu',
+    'ov.collectOff': 'Cihaz, sessiya və reklam hadisələri toplanmır (Ayarlar). Quraşdırma, DAU (anonim), platforma və reklam göstərişi rəqəmləri yalnız toplama açıldıqdan sonra görünəcək. Qeydiyyatlı oyunçu, gəlir və Qut rəqəmləri artıq realdır.',
+    'ov.estimatedNote': 'Satış məbləğləri kataloq qiyməti ilədir (USD, təxmini); Google sifarişi oxunduqca "təsdiqlənmiş" olur. Reklam gəliri yalnız AdMob hesabatından gəlir.',
+    'pl.name': 'Oyunçu', 'pl.created': 'Qeydiyyat', 'pl.lastSeen': 'Son giriş', 'pl.qut': 'Qut', 'pl.ads': 'Reklam', 'pl.spent': 'Xərcləyib', 'pl.platforms': 'Platforma', 'pl.status': 'Status', 'pl.total': 'Cəmi {n} oyunçu',
+    'sort.lastSeen': 'Son giriş', 'sort.createdAt': 'Qeydiyyat tarixi', 'sort.qut': 'Qut balansı', 'sort.ads': 'Reklam sayı', 'sort.spent': 'Xərc',
+    'pp.info': 'Oyunçu məlumatı', 'pp.finance': 'Maliyyə', 'pp.collection': 'Kolleksiya', 'pp.tx': 'Tranzaksiyalar', 'pp.devices': 'Cihazlar', 'pp.ads': 'Reklam', 'pp.purchases': 'Real pul alışları', 'pp.adjust': 'Qut balansını dəyiş (nəzarətli)',
+    'pp.id': 'Oyunçu ID', 'pp.username': 'İstifadəçi adı', 'pp.email': 'E-poçt', 'pp.registered': 'Qeydiyyat', 'pp.lastLogin': 'Son giriş', 'pp.status': 'Hesab statusu', 'pp.platform': 'Platforma', 'pp.device': 'Cihaz', 'pp.country': 'Ölkə', 'pp.sessions': 'Sessiyalar', 'pp.playtime': 'Oyun vaxtı', 'pp.lastActivity': 'Son fəaliyyət', 'pp.firstInstall': 'İlk quraşdırma', 'pp.offlineGames': 'Oflayn oyunlar',
+    'pp.balance': 'Qut balansı', 'pp.earned': 'Ömür boyu qazanılan', 'pp.spentQ': 'Ömür boyu xərclənən', 'pp.money': 'Real pul (kataloq)', 'pp.buys': 'Alış sayı', 'pp.refunds': 'Geri qaytarma', 'pp.adToday': 'Bu gün reklam', 'pp.adWeek': 'Bu həftə', 'pp.adMonth': 'Bu ay', 'pp.adLife': 'Ömür boyu', 'pp.adQut': 'Reklamdan Qut', 'pp.adLast': 'Son reklam', 'pp.opening': 'Başlanğıc balans (köçürmə)',
+    'pp.trackedOpens': '{a} açılış (hesab) · {b} izlənən', 'pp.unique': 'Unikal hökmdar', 'pp.dups': 'Dublikat düşmə',
+    'pp.delta': 'Miqdar (+ əlavə, − çıx)', 'pp.reason': 'Səbəb (məcburi)', 'pp.adjustDone': 'Balans: {a} → {b}', 'pp.adjustConfirm': '{n} Qut dəyişilsin? Səbəb: {r}',
+    'col.id': 'ID', 'col.time': 'Vaxt', 'col.type': 'Növ', 'col.category': 'Kateqoriya', 'col.amount': 'Miqdar', 'col.before': 'Əvvəlki', 'col.after': 'Yeni', 'col.note': 'Məhsul / qeyd', 'col.ref': 'İstinad', 'col.status': 'Status', 'col.ruler': 'Hökmdar', 'col.rarity': 'Nadirlik', 'col.source': 'Mənbə', 'col.date': 'Tarix', 'col.state': 'Dövlət', 'col.product': 'Məhsul', 'col.store': 'Mağaza', 'col.list': 'Kataloq (USD)', 'col.gross': 'Brüt', 'col.tax': 'Vergi', 'col.net': 'Xalis', 'col.verify': 'Yoxlama', 'col.player': 'Oyunçu', 'col.count': 'Say', 'col.owners': 'Sahiblər', 'col.copies': 'Nüsxə', 'col.storeBuys': 'Qut ilə alış', 'col.chestDrops': 'Sandıqdan', 'col.dupDrops': 'Dublikat', 'col.qutRev': 'Qut gəliri', 'col.moneyRev': 'Pul (USD)', 'col.installation': 'Quraşdırma', 'col.os': 'OS', 'col.app': 'Versiya', 'col.firstSeen': 'İlk', 'col.lastSeen': 'Son', 'col.current': 'İndiki', 'col.admin': 'Admin', 'col.action': 'Əməliyyat', 'col.target': 'Hədəf', 'col.reason': 'Səbəb', 'col.prev': 'Əvvəl', 'col.new': 'Sonra', 'col.day': 'Gün', 'col.email': 'E-poçt', 'col.role': 'Rol', 'col.grantedBy': 'Verən',
+    'cat.': 'Hamısı', 'cat.purchase': 'Qut alışı', 'cat.refund': 'Geri qaytarma', 'cat.ad': 'Reklam mükafatı', 'cat.gameplay': 'Oyun mükafatı', 'cat.event': 'Tədbir / kupon', 'cat.chest': 'Sandıq', 'cat.ruler': 'Hökmdar alışı', 'cat.admin': 'Admin dəyişikliyi', 'cat.spend_other': 'Digər xərc', 'cat.opening': 'Başlanğıc balans', 'cat.inventory': 'Hökmdar hərəkəti', 'cat.other': 'Digər',
+    'src.chest': 'Sandıq', 'src.store_qut': 'Mağaza (Qut)', 'src.real_money': 'Real pul', 'src.event': 'Tədbir / mükafat', 'src.admin': 'Admin', 'src.legacy': 'Köhnə qeyd', 'src.free': 'Pulsuz (1-ci səviyyə)', 'src.': 'Bütün mənbələr',
+    'rar.standard': 'Standart', 'rar.rare': 'Nadir', 'rar.epic': 'Epik', 'rar.legendary': 'Əfsanəvi', 'rar.': 'Bütün nadirliklər',
+    'pc.coins': 'Qut paketi', 'pc.rulers': 'Hökmdar', 'pc.chests': 'Sandıq', 'pc.other': 'Digər', 'pc.': 'Bütün kateqoriyalar',
+    'ps.completed': 'Tamamlanıb', 'ps.refunded': 'Qaytarılıb', 'ps.unverified': 'Yoxlanmayıb', 'ps.': 'Bütün statuslar', 'pv.verified': 'Yoxlanıb', 'pv.unverified': 'Yoxlanmayıb',
+    'ad.events': 'Tətbiqdən gələn reklam hadisələri', 'ad.requests': 'Reklam sorğusu', 'ad.loaded': 'Yüklənən', 'ad.failed': 'Uğursuz sorğu', 'ad.impressions': 'Göstəriş (impression)', 'ad.starts': 'Mükafatlı başlama', 'ad.completions': 'Sona qədər baxılan', 'ad.showFailed': 'Göstərilmədi',
+    'ad.rewards': 'Verilən mükafatlar (server təsdiqli)', 'ad.rewardCount': 'Mükafat sayı', 'ad.rewardQut': 'Verilən Qut', 'ad.rewardPlayers': 'Oyunçu',
+    'ad.revenue': 'Reklam gəliri (AdMob hesabatı)', 'ad.earnings': 'Gəlir', 'ad.ecpm': 'eCPM', 'ad.noReport': 'Bu dövr üçün AdMob hesabatı yoxdur. Gəlir göstərişlərdən hesablanmır: aşağıdan CSV idxal et və ya AdMob API-ni qoş.', 'ad.ilrd': 'Göstəriş səviyyəsində təxmini dəyər (tətbiqdən, yalnız istinad üçün)', 'ad.top': 'Ən çox reklam baxan oyunçular', 'ad.import': 'AdMob gəlir hesabatını idxal et (CSV)', 'ad.importHelp': 'AdMob → Hesabatlar → CSV ixrac. Sütunlar: Date, Estimated earnings (USD), Impressions, Ad unit, Country. Eyni gün yenidən idxal edilsə köhnə sətir yenilənir (ikiqat sayılmır).', 'ad.imported': '{n} sətir yazıldı, {s} keçildi', 'ad.apiOff': 'AdMob API qoşulmayıb (server/.env: ADMOB_PUBLISHER_ID, ADMOB_CLIENT_ID, ADMOB_CLIENT_SECRET, ADMOB_REFRESH_TOKEN).', 'ad.lastImport': 'Son idxal: {t} (ən son gün {d})', 'ad.daily': 'Günlük reklam gəliri', 'ad.rewardsDaily': 'Günlük mükafatlar',
+    'ru.totals': 'Cəmi', 'ru.ownerships': 'Sahiblik (cəmi)', 'ru.uniqueOwned': 'Ən azı bir sahibi olan', 'ru.rulers': 'Oyundakı hökmdar', 'ru.copies': 'Nüsxə (dublikat daxil)', 'ru.popular': 'Ən populyar', 'ru.least': 'Ən az populyar', 'ru.purchased': 'Ən çox alınan', 'ru.obtained': 'Ən çox əldə edilən', 'ru.all': 'Bütün hökmdarlar', 'ru.platform': 'Bütün platformalar', 'ru.allTime': 'Bütün vaxt (əldə etmə tarixi)', 'ru.copiesNote': 'Sahiblik = hökmdarı saxlayan hesab sayı (inventar). Nüsxə = sahiblər + sandıqdan dublikat düşmələri (Quta çevrilib). Premium hesablar inventarsız bütün hökmdarlara sahibdir və sayılmır.',
+    'ch.opened': 'Açılış', 'ch.bought': 'Alınıb (Qut)', 'ch.free': 'Pulsuz açılış', 'ch.qut': 'Xərclənən Qut', 'ch.money': 'Real pul', 'ch.rewards': 'Verilən hökmdar', 'ch.dups': 'Dublikat', 'ch.players': 'Oyunçu', 'ch.actual': 'Faktiki', 'ch.config': 'Qurulmuş', 'ch.noMoney': 'Sandıqlar yalnız Qutla satılır', 'ch.weekly': 'Həftəlik sandıqda "qurulmuş" = sandığın tərkibi (20/7/2/1), şans deyil.', 'ch.note': 'Ehtimallar dəyişdirilmir; bu səhifə yalnız faktiki nəticəni qurulmuş şansla müqayisə edir.',
+    'ec.period': 'Seçilmiş dövr', 'ec.lifetime': 'Bütün vaxt', 'ec.byCat': 'Kateqoriyalar üzrə', 'ec.earned': 'Qazanılan', 'ec.spent': 'Xərclənən', 'ec.richest': 'Ən çox Qutu olanlar', 'ec.daily': 'Günlük Qut axını', 'ec.dup': 'Dublikat kompensasiyası',
+    'pu.stats': 'Dövr üzrə', 'pu.gross': 'Brüt satış (kataloq)', 'pu.fee': 'Platforma komissiyası', 'pu.net': 'Təxmini xalis', 'pu.refunds': 'Geri qaytarma', 'pu.unverified': 'Yoxlanmamış (gəlirə daxil deyil)', 'pu.confirmed': 'Google təsdiqli (valyuta üzrə)', 'pu.count': 'Alış', 'pu.byCat': 'Kateqoriya üzrə',
+    'pu.ordersOff': 'Google Orders API qoşulmayıb: məbləğlər kataloq qiymətidir (təxmini). Xidmət hesabına Play Console-da "View financial data" icazəsi lazımdır.',
+    're.totals': 'Dövrün cəmi', 're.ads': 'Reklam', 're.coins': 'Qut paketləri', 're.rulers': 'Hökmdar satışı', 're.chests': 'Sandıq satışı', 're.other': 'Digər', 're.gross': 'Brüt gəlir', 're.refunds': 'Geri qaytarma', 're.fees': 'Platforma komissiyası (təxmini)', 're.expenses': 'Digər məlum xərclər', 're.net': 'Təxmini xalis', 're.settled': 'Təsdiqlənmiş xalis (Google)', 're.daily': 'Günlər üzrə', 're.feeNote': 'Komissiya: Google Play {p}%, itch.io {i}% (server/.env PLAY_FEE_RATE, ITCH_FEE_RATE). Vergilər təxmində yoxdur; təsdiqlənmiş xalis Google sifarişindən gəlir.', 're.noExpenses': 'qeyd olunmayıb',
+    'au.filter': 'Hədəf oyunçu ID və ya əməliyyat…',
+    'se.collect': 'Cihaz və sessiya analitikası', 'se.collectOn': 'Toplanır', 'se.collectOff': 'Toplanmır', 'se.collectWarn': 'Açmazdan əvvəl məxfilik siyasəti yenilənməlidir: indiki mətn deyir ki, hesabsız oyunlar serverə göndərilmir və analitika izləmə alətləri yoxdur. Açıldıqda tətbiq quraşdırma ID-si, platforma, cihaz modeli, OS və tətbiq versiyası, ekran ölçüsü, sessiyalar və reklam hadisələrini göndərir (IMEI, MAC, reklam ID-si yox).', 'se.turnOn': 'Toplamağı aç', 'se.turnOff': 'Toplamağı söndür', 'se.reasonAsk': 'Səbəb (audit jurnalına yazılır):', 'se.staff': 'İşçilər və rollar', 'se.env': '.env-dən (paneldən dəyişmir)', 'se.addHelp': 'E-poçt hesabın e-poçtu ilə eyni olmalıdır.',
+    'yes': 'hə', 'no': 'yox', 'unknown': 'naməlum',
+  },
+  en: {
+    'login.title': 'Analytics panel', 'login.name': 'Username or e-mail', 'login.pass': 'Password', 'login.go': 'Sign in', 'login.noAccess': 'This account has no analytics access',
+    'app.sub': 'Analytics & economy', 'nav.oldPanel': 'Old panel', 'nav.logout': 'Sign out',
+    'nav.overview': 'Overview', 'nav.players': 'Players', 'nav.ads': 'Advertising', 'nav.rulers': 'Rulers', 'nav.chests': 'Chests', 'nav.economy': 'Qut economy', 'nav.purchases': 'Purchases', 'nav.reports': 'Financial reports', 'nav.audit': 'Audit log', 'nav.settings': 'Settings & staff',
+    'role.super': 'Super admin', 'role.moderator': 'Moderator',
+    'range.today': 'Today', 'range.yesterday': 'Yesterday', 'range.last7': 'Last 7 days', 'range.last30': 'Last 30 days', 'range.this_month': 'This month', 'range.prev_month': 'Previous month', 'range.all': 'All time', 'range.custom': 'Custom range',
+    'act.reload': 'Reload', 'act.prev': '‹ Previous', 'act.next': 'Next ›', 'act.more': 'Load more', 'act.back': '‹ Back to the list', 'act.search': 'Name, username, e-mail or ID…', 'act.csv': 'Download CSV', 'act.import': 'Import', 'act.sync': 'Read from AdMob API', 'act.save': 'Save', 'act.remove': 'Remove', 'act.add': 'Add', 'act.apply': 'Apply',
+    'st.loading': 'Loading…', 'st.empty': 'No data yet', 'st.error': 'Error: {e}', 'st.forbidden': 'You have no access to this section',
+    'tag.estimated': 'estimated', 'tag.confirmed': 'confirmed', 'tag.reported': 'AdMob report', 'tag.unavailable': 'unavailable', 'tag.since': 'since collection',
+    'ov.players': 'Players', 'ov.finance': 'Finance', 'ov.economy': 'Qut economy',
+    'ov.registered': 'Registered players', 'ov.installations': 'Unique installations', 'ov.anonymous': 'Anonymous installations', 'ov.signedOut': 'Signed-out installations', 'ov.dau': 'DAU (active today)', 'ov.wau': 'WAU (7 days)', 'ov.mau': 'MAU (30 days)', 'ov.newToday': 'Registered today', 'ov.returning': 'Returning today', 'ov.activeSessions': 'Open sessions now', 'ov.sessions': 'Total sessions', 'ov.appOpens': 'Account app opens', 'ov.banned': 'Banned',
+    'ov.accountsOnly': '{n} accounts', 'ov.platforms': 'Platforms', 'ov.platform': 'Platform', 'ov.instCount': 'Installations', 'ov.accCount': 'Accounts',
+    'ov.adToday': "Today's ad revenue", 'ov.salesToday': "Today's sales", 'ov.totalToday': 'Today total', 'ov.week': 'This week (7 days)', 'ov.month': 'This month', 'ov.lifetime': 'Lifetime', 'ov.tx': 'Successful transactions', 'ov.refunds': 'Refunded', 'ov.arpu': 'ARPU (30 days)', 'ov.arppu': 'ARPPU (30 days)', 'ov.paying': 'Paying players', 'ov.payingPct': 'Paying share',
+    'ov.supply': 'Qut held by players', 'ov.earned': 'Qut earned', 'ov.spent': 'Qut spent', 'ov.fromAds': 'Qut from ads', 'ov.fromGame': 'Qut from gameplay', 'ov.fromBuy': 'Qut bought with money', 'ov.onChests': 'Qut on chests', 'ov.onRulers': 'Qut on rulers', 'ov.fromAdmin': 'Qut given by admins', 'ov.fromEvents': 'Qut from events/codes',
+    'ov.collectOff': 'Device, session and ad events are not collected (Settings). Installations, anonymous DAU, platforms and ad impressions appear only after collection is on. Registered players, revenue and Qut figures are already real.',
+    'ov.estimatedNote': 'Sales amounts use catalogue prices (USD, estimated) until Google\'s order is read ("confirmed"). Ad revenue comes only from AdMob reports.',
+    'pl.name': 'Player', 'pl.created': 'Registered', 'pl.lastSeen': 'Last login', 'pl.qut': 'Qut', 'pl.ads': 'Ads', 'pl.spent': 'Spent', 'pl.platforms': 'Platform', 'pl.status': 'Status', 'pl.total': '{n} players',
+    'sort.lastSeen': 'Last login', 'sort.createdAt': 'Registration date', 'sort.qut': 'Qut balance', 'sort.ads': 'Ads watched', 'sort.spent': 'Money spent',
+    'pp.info': 'Player information', 'pp.finance': 'Finance', 'pp.collection': 'Collection', 'pp.tx': 'Transactions', 'pp.devices': 'Devices', 'pp.ads': 'Advertising', 'pp.purchases': 'Real-money purchases', 'pp.adjust': 'Change the Qut balance (controlled)',
+    'pp.id': 'Player ID', 'pp.username': 'Username', 'pp.email': 'E-mail', 'pp.registered': 'Registered', 'pp.lastLogin': 'Last login', 'pp.status': 'Account status', 'pp.platform': 'Platform', 'pp.device': 'Device', 'pp.country': 'Country', 'pp.sessions': 'Sessions', 'pp.playtime': 'Playtime', 'pp.lastActivity': 'Last activity', 'pp.firstInstall': 'First installation', 'pp.offlineGames': 'Offline games',
+    'pp.balance': 'Qut balance', 'pp.earned': 'Lifetime earned', 'pp.spentQ': 'Lifetime spent', 'pp.money': 'Real money (catalogue)', 'pp.buys': 'Purchases', 'pp.refunds': 'Refunds', 'pp.adToday': 'Ads today', 'pp.adWeek': 'This week', 'pp.adMonth': 'This month', 'pp.adLife': 'Lifetime', 'pp.adQut': 'Qut from ads', 'pp.adLast': 'Last ad', 'pp.opening': 'Opening balance (migration)',
+    'pp.trackedOpens': '{a} app opens (account) · {b} tracked', 'pp.unique': 'Unique rulers', 'pp.dups': 'Duplicate drops',
+    'pp.delta': 'Amount (+ add, − remove)', 'pp.reason': 'Reason (required)', 'pp.adjustDone': 'Balance: {a} → {b}', 'pp.adjustConfirm': 'Change by {n} Qut? Reason: {r}',
+    'col.id': 'ID', 'col.time': 'Time', 'col.type': 'Type', 'col.category': 'Category', 'col.amount': 'Amount', 'col.before': 'Before', 'col.after': 'After', 'col.note': 'Product / note', 'col.ref': 'Reference', 'col.status': 'Status', 'col.ruler': 'Ruler', 'col.rarity': 'Rarity', 'col.source': 'Source', 'col.date': 'Date', 'col.state': 'State', 'col.product': 'Product', 'col.store': 'Store', 'col.list': 'Catalogue (USD)', 'col.gross': 'Gross', 'col.tax': 'Tax', 'col.net': 'Net', 'col.verify': 'Verification', 'col.player': 'Player', 'col.count': 'Count', 'col.owners': 'Owners', 'col.copies': 'Copies', 'col.storeBuys': 'Bought (Qut)', 'col.chestDrops': 'From chests', 'col.dupDrops': 'Duplicates', 'col.qutRev': 'Qut revenue', 'col.moneyRev': 'Money (USD)', 'col.installation': 'Installation', 'col.os': 'OS', 'col.app': 'Version', 'col.firstSeen': 'First', 'col.lastSeen': 'Last', 'col.current': 'Current', 'col.admin': 'Admin', 'col.action': 'Action', 'col.target': 'Target', 'col.reason': 'Reason', 'col.prev': 'Before', 'col.new': 'After', 'col.day': 'Day', 'col.email': 'E-mail', 'col.role': 'Role', 'col.grantedBy': 'Granted by',
+    'cat.': 'All', 'cat.purchase': 'Qut purchase', 'cat.refund': 'Refund', 'cat.ad': 'Ad reward', 'cat.gameplay': 'Gameplay reward', 'cat.event': 'Event / code', 'cat.chest': 'Chest', 'cat.ruler': 'Ruler purchase', 'cat.admin': 'Admin adjustment', 'cat.spend_other': 'Other spending', 'cat.opening': 'Opening balance', 'cat.inventory': 'Ruler move', 'cat.other': 'Other',
+    'src.chest': 'Chest', 'src.store_qut': 'Store (Qut)', 'src.real_money': 'Real money', 'src.event': 'Event / reward', 'src.admin': 'Admin', 'src.legacy': 'Legacy record', 'src.free': 'Free (level 1)', 'src.': 'All sources',
+    'rar.standard': 'Standard', 'rar.rare': 'Rare', 'rar.epic': 'Epic', 'rar.legendary': 'Legendary', 'rar.': 'All rarities',
+    'pc.coins': 'Qut pack', 'pc.rulers': 'Ruler', 'pc.chests': 'Chest', 'pc.other': 'Other', 'pc.': 'All categories',
+    'ps.completed': 'Completed', 'ps.refunded': 'Refunded', 'ps.unverified': 'Unverified', 'ps.': 'All statuses', 'pv.verified': 'Verified', 'pv.unverified': 'Unverified',
+    'ad.events': 'Ad events from the app', 'ad.requests': 'Ad requests', 'ad.loaded': 'Loaded', 'ad.failed': 'Failed requests', 'ad.impressions': 'Impressions', 'ad.starts': 'Rewarded starts', 'ad.completions': 'Watched to the end', 'ad.showFailed': 'Failed to show',
+    'ad.rewards': 'Rewards granted (server-verified)', 'ad.rewardCount': 'Rewards', 'ad.rewardQut': 'Qut granted', 'ad.rewardPlayers': 'Players',
+    'ad.revenue': 'Ad revenue (AdMob report)', 'ad.earnings': 'Earnings', 'ad.ecpm': 'eCPM', 'ad.noReport': 'No AdMob report for this period. Revenue is never estimated from impressions: import a CSV below or connect the AdMob API.', 'ad.ilrd': 'Impression-level estimate from the app (reference only)', 'ad.top': 'Players who watch the most ads', 'ad.import': 'Import an AdMob revenue report (CSV)', 'ad.importHelp': 'AdMob → Reports → export CSV. Columns: Date, Estimated earnings (USD), Impressions, Ad unit, Country. Importing a day again replaces its rows (never counted twice).', 'ad.imported': '{n} rows saved, {s} skipped', 'ad.apiOff': 'AdMob API not connected (server/.env: ADMOB_PUBLISHER_ID, ADMOB_CLIENT_ID, ADMOB_CLIENT_SECRET, ADMOB_REFRESH_TOKEN).', 'ad.lastImport': 'Last import: {t} (latest day {d})', 'ad.daily': 'Daily ad revenue', 'ad.rewardsDaily': 'Daily rewards',
+    'ru.totals': 'Totals', 'ru.ownerships': 'Ownerships (total)', 'ru.uniqueOwned': 'With at least one owner', 'ru.rulers': 'Rulers in the game', 'ru.copies': 'Copies (incl. duplicates)', 'ru.popular': 'Most popular', 'ru.least': 'Least popular', 'ru.purchased': 'Most purchased', 'ru.obtained': 'Most obtained', 'ru.all': 'All rulers', 'ru.platform': 'All platforms', 'ru.allTime': 'All time (acquisition date)', 'ru.copiesNote': 'Ownerships = accounts holding the ruler (inventory). Copies = owners + duplicate chest drops (paid out as Qut). Premium accounts own every ruler without inventory rows and are not counted.',
+    'ch.opened': 'Openings', 'ch.bought': 'Bought (Qut)', 'ch.free': 'Free openings', 'ch.qut': 'Qut spent', 'ch.money': 'Real money', 'ch.rewards': 'Rulers given', 'ch.dups': 'Duplicates', 'ch.players': 'Players', 'ch.actual': 'Actual', 'ch.config': 'Configured', 'ch.noMoney': 'Chests are sold for Qut only', 'ch.weekly': 'For the weekly chest "configured" = the chest contents (20/7/2/1), not odds.', 'ch.note': 'Odds are never changed here; this page only compares actual results with the configured odds.',
+    'ec.period': 'Selected period', 'ec.lifetime': 'Lifetime', 'ec.byCat': 'By category', 'ec.earned': 'Earned', 'ec.spent': 'Spent', 'ec.richest': 'Largest balances', 'ec.daily': 'Daily Qut flow', 'ec.dup': 'Duplicate compensation',
+    'pu.stats': 'Period', 'pu.gross': 'Gross sales (catalogue)', 'pu.fee': 'Platform fees', 'pu.net': 'Estimated net', 'pu.refunds': 'Refunds', 'pu.unverified': 'Unverified (not revenue)', 'pu.confirmed': 'Confirmed by Google (per currency)', 'pu.count': 'Purchases', 'pu.byCat': 'By category',
+    'pu.ordersOff': 'Google Orders API not connected: amounts are catalogue prices (estimated). The service account needs "View financial data" in Play Console.',
+    're.totals': 'Period totals', 're.ads': 'Advertising', 're.coins': 'Qut packs', 're.rulers': 'Ruler sales', 're.chests': 'Chest sales', 're.other': 'Other', 're.gross': 'Gross revenue', 're.refunds': 'Refunds', 're.fees': 'Platform fees (estimated)', 're.expenses': 'Other known expenses', 're.net': 'Estimated net', 're.settled': 'Confirmed net (Google)', 're.daily': 'By day', 're.feeNote': 'Fees: Google Play {p}%, itch.io {i}% (server/.env PLAY_FEE_RATE, ITCH_FEE_RATE). Taxes are not in the estimate; confirmed net comes from Google\'s order.', 're.noExpenses': 'none recorded',
+    'au.filter': 'Target player ID or action…',
+    'se.collect': 'Device and session analytics', 'se.collectOn': 'Collecting', 'se.collectOff': 'Not collecting', 'se.collectWarn': 'Update the privacy policy before turning this on: the current text says games without an account are not sent to the server and that there are no analytics tracking tools. When on, the app sends an installation ID, platform, device model, OS and app version, screen size, sessions and ad events (no IMEI, MAC or advertising ID).', 'se.turnOn': 'Turn collection on', 'se.turnOff': 'Turn collection off', 'se.reasonAsk': 'Reason (written to the audit log):', 'se.staff': 'Staff and roles', 'se.env': 'from .env (not editable here)', 'se.addHelp': "The e-mail must be the account's e-mail.",
+    'yes': 'yes', 'no': 'no', 'unknown': 'unknown',
+  },
+};
+let lang = localStorage.getItem('tengri_admin_lang') || 'az';
+const t = (k, p) => { let s = (I18N[lang] && I18N[lang][k]) ?? I18N.az[k] ?? k; if (p) for (const [a, b] of Object.entries(p)) s = s.split('{' + a + '}').join(b); return s; };
+const locale = () => (lang === 'az' ? 'az-Latn-AZ' : 'en-GB');
+
+// ---------- helpers ----------
+const BASE = location.pathname.replace(/\/admin\/analytics\/?$/, '');
+const $ = (id) => document.getElementById(id);
+const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const num = (n, d = 0) => (n === null || n === undefined || Number.isNaN(Number(n)) ? '—' : Number(n).toLocaleString(locale(), { minimumFractionDigits: d, maximumFractionDigits: d }));
+const usd = (n) => (n === null || n === undefined ? '—' : '$' + num(n, 2));
+const money = (n, c) => (n === null || n === undefined ? '—' : num(n, 2) + ' ' + esc(c));
+const when = (ts) => (ts ? new Date(ts).toLocaleString(locale(), { dateStyle: 'short', timeStyle: 'short' }) : '—');
+const day = (ts) => (ts ? new Date(ts).toLocaleDateString(locale()) : '—');
+const dur = (s) => { s = Number(s) || 0; const h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60); return h ? `${h}h ${m}m` : `${m}m`; };
+const tag = (k, cls = 'warn') => `<span class="pill ${cls}">${esc(t('tag.' + k))}</span>`;
+const stat = (label, value, extra = '') => `<div class="stat">${extra ? `<span class="tag">${extra}</span>` : ''}<div class="n">${value}</div><div class="l">${esc(label)}</div></div>`;
+const rar = (r) => `<span class="r-${esc(r)}">${esc(t('rar.' + r))}</span>`;
+const loading = () => `<div class="state"><span class="spinner"></span>${esc(t('st.loading'))}</div>`;
+const empty = () => `<div class="state">${esc(t('st.empty'))}</div>`;
+const errBox = (e) => `<div class="state err">${esc(e.status === 403 ? t('st.forbidden') : t('st.error', { e: e.message }))}</div>`;
+const table = (heads, rows, numeric = []) => rows.length ? `<div class="card scroll"><table><thead><tr>${heads.map((h, i) => `<th class="${numeric.includes(i) ? 'num' : ''}">${esc(h)}</th>`).join('')}</tr></thead><tbody>${rows.join('')}</tbody></table></div>` : `<div class="card">${empty()}</div>`;
+const td = (v, cls = '') => `<td class="${cls}">${v}</td>`;
+const tdn = (v) => `<td class="num">${v}</td>`;
+
+let token = localStorage.getItem('tengri_admin_token');
+let me = null;
+let section = 'overview';
+const state = {};
+
+async function api(path, opts = {}) {
+  const r = await fetch(BASE + path, { method: opts.method || 'GET', headers: { 'Content-Type': 'application/json', ...(token ? { Authorization: 'Bearer ' + token } : {}), ...(opts.headers || {}) }, body: opts.body ? JSON.stringify(opts.body) : undefined });
+  if (opts.raw) return r;
+  const j = await r.json().catch(() => ({}));
+  if (r.status === 401) { showLogin(); const e = new Error('401'); e.status = 401; throw e; }
+  if (!r.ok) { const e = new Error(j.error || String(r.status)); e.status = r.status; throw e; }
+  return j;
+}
+const can = (p) => !!me && me.perms.includes(p);
+function rangeQuery() {
+  const r = $('range').value;
+  return r === 'custom' ? `range=custom&from=${encodeURIComponent($('dfrom').value)}&to=${encodeURIComponent($('dto').value)}` : `range=${r}`;
+}
+
+// ---------- tiny SVG bar chart: series [{key, color}], data rows {label, …} ----------
+function bars(data, series, height = 170) {
+  if (!data.length) return `<div class="card">${empty()}</div>`;
+  const w = Math.max(320, data.length * 26), pad = 28;
+  const max = Math.max(1e-9, ...data.map((d) => series.reduce((s, x) => s + Math.max(0, Number(d[x.key]) || 0), 0)));
+  const bw = (w - pad) / data.length;
+  let g = '';
+  data.forEach((d, i) => {
+    let y = height - 18;
+    for (const x of series) {
+      const h = ((Math.max(0, Number(d[x.key]) || 0) / max) * (height - 30));
+      y -= h;
+      g += `<rect x="${pad + i * bw + 2}" y="${y}" width="${Math.max(2, bw - 4)}" height="${h}" fill="${x.color}"><title>${esc(d.label)} · ${esc(x.name)}: ${esc(num(d[x.key], x.dec ?? 0))}</title></rect>`;
+    }
+    if (data.length <= 16 || i % Math.ceil(data.length / 12) === 0) g += `<text x="${pad + i * bw + bw / 2}" y="${height - 4}" text-anchor="middle">${esc(String(d.label).slice(5))}</text>`;
+  });
+  g += `<text x="2" y="12">${esc(num(max, series[0].dec ?? 0))}</text><line x1="${pad}" x2="${w}" y1="${height - 18}" y2="${height - 18}" stroke="#3e3024"/>`;
+  const legend = `<div class="legend">${series.map((x) => `<span><i style="background:${x.color}"></i>${esc(x.name)}</span>`).join('')}</div>`;
+  return `<div class="card pad">${legend}<div class="scroll"><svg width="${w}" height="${height}" role="img">${g}</svg></div></div>`;
+}
+
+// ---------- sections ----------
+const SECTIONS = [
+  { id: 'overview', perm: 'analytics.view', range: false, icon: '◈' },
+  { id: 'players', perm: 'players.view', range: false, icon: '♟' },
+  { id: 'ads', perm: 'analytics.view', range: true, icon: '▶' },
+  { id: 'rulers', perm: 'analytics.view', range: false, icon: '♛' },
+  { id: 'chests', perm: 'analytics.view', range: true, icon: '▣' },
+  { id: 'economy', perm: 'analytics.view', range: true, icon: '◎' },
+  { id: 'purchases', perm: 'finance.view', range: true, icon: '$' },
+  { id: 'reports', perm: 'finance.view', range: true, icon: '▤' },
+  { id: 'audit', perm: 'audit.view', range: false, icon: '✎' },
+  { id: 'settings', perm: 'settings.manage', range: false, icon: '⚙' },
+];
+
+function renderShell() {
+  document.documentElement.lang = lang;
+  document.querySelectorAll('[data-t]').forEach((el) => { el.textContent = t(el.dataset.t); });
+  document.querySelectorAll('[data-ph]').forEach((el) => { el.placeholder = t(el.dataset.ph); });
+  $('navList').innerHTML = SECTIONS.filter((s) => can(s.perm)).map((s) => `<button class="nav ${s.id === section ? 'on' : ''}" data-s="${s.id}"><span>${s.icon}</span>${esc(t('nav.' + s.id))}</button>`).join('');
+  $('navList').querySelectorAll('button').forEach((b) => b.onclick = () => { go(b.dataset.s); $('side').classList.remove('open'); });
+  const cur = $('range').value || 'last30';
+  $('range').innerHTML = ['today', 'yesterday', 'last7', 'last30', 'this_month', 'prev_month', 'all', 'custom'].map((r) => `<option value="${r}">${esc(t('range.' + r))}</option>`).join('');
+  $('range').value = cur;
+  $('lang').value = lang;
+  if (me) $('who').innerHTML = `${esc(me.email)}<br><span class="pill gold">${esc(t('role.' + me.role))}</span>`;
+}
+
+function go(id, push = true) {
+  section = id;
+  if (push) history.replaceState(null, '', '#' + id);
+  renderShell();
+  const s = SECTIONS.find((x) => x.id === id);
+  $('title').textContent = t('nav.' + id);
+  $('rangeBox').hidden = !s.range;
+  $('customBox').hidden = $('range').value !== 'custom';
+  load();
+}
+
+async function load() {
+  const v = $('view');
+  v.innerHTML = loading();
+  try { await VIEWS[section](v); }
+  catch (e) { if (e.status !== 401) v.innerHTML = errBox(e); }
+}
+
+const VIEWS = {
+  async overview(v) {
+    const o = await api('/api/admin/analytics/overview');
+    const P = o.players, E = o.economy, F = o.finance;
+    let h = '';
+    if (!o.collecting) h += `<div class="note">${esc(t('ov.collectOff'))}</div>`;
+    h += `<h3>${esc(t('ov.players'))}</h3><div class="grid">`
+      + stat(t('ov.registered'), num(P.registered)) + stat(t('ov.installations'), num(P.installations), tag('since', 'blue')) + stat(t('ov.anonymous'), num(P.anonymousInstallations), tag('since', 'blue'))
+      + stat(t('ov.signedOut'), num(P.signedOutInstallations), tag('since', 'blue')) + stat(t('ov.dau'), num(P.dau), `<span class="small dim">${esc(t('ov.accountsOnly', { n: P.dauAccounts }))}</span>`)
+      + stat(t('ov.wau'), num(P.wau)) + stat(t('ov.mau'), num(P.mau)) + stat(t('ov.newToday'), num(P.newToday)) + stat(t('ov.returning'), num(P.returningToday))
+      + stat(t('ov.activeSessions'), num(P.activeSessions)) + stat(t('ov.sessions'), num(P.trackedSessions), tag('since', 'blue')) + stat(t('ov.appOpens'), num(P.accountAppOpens)) + stat(t('ov.banned'), num(P.banned)) + '</div>';
+    if (P.platforms.length) h += `<h3>${esc(t('ov.platforms'))}</h3>` + table([t('ov.platform'), t('ov.instCount'), t('ov.accCount')], P.platforms.map((p) => `<tr>${td(esc(p.platform))}${tdn(num(p.installations))}${tdn(num(p.accounts))}</tr>`), [1, 2]);
+    if (F) {
+      const basis = (r) => tag(r.purchases.basis === 'confirmed' ? 'confirmed' : 'estimated', r.purchases.basis === 'confirmed' ? 'ok' : 'warn');
+      const ad = (r) => (r.ads.available ? usd(r.ads.usd) : `<span class="dim">${esc(t('tag.unavailable'))}</span>`);
+      h += `<h3>${esc(t('ov.finance'))}</h3><div class="note small">${esc(t('ov.estimatedNote'))}</div><div class="grid">`
+        + stat(t('ov.adToday'), ad(F.today), F.today.ads.available ? tag('reported', 'ok') : '') + stat(t('ov.salesToday'), usd(F.today.purchases.grossUsd), basis(F.today)) + stat(t('ov.totalToday'), usd(F.today.totalUsd), tag('estimated'))
+        + stat(t('ov.week'), usd(F.week.totalUsd), tag('estimated')) + stat(t('ov.month'), usd(F.month.totalUsd), tag('estimated')) + stat(t('ov.lifetime'), usd(F.lifetime.totalUsd), tag('estimated'))
+        + stat(t('ov.tx'), num(F.lifetime.purchases.count)) + stat(t('ov.refunds'), num(F.lifetime.purchases.refunds.count)) + stat(t('ov.arpu'), usd(F.arpuUsd30), tag('estimated')) + stat(t('ov.arppu'), usd(F.arppuUsd30), tag('estimated'))
+        + stat(t('ov.paying'), num(F.payingUsers)) + stat(t('ov.payingPct'), num(F.payingPercent, 2) + '%') + '</div>';
+    }
+    h += `<h3>${esc(t('ov.economy'))}</h3><div class="grid">`
+      + stat(t('ov.supply'), num(E.supply)) + stat(t('ov.earned'), num(E.earned)) + stat(t('ov.spent'), num(E.spent)) + stat(t('ov.fromAds'), num(E.fromAds)) + stat(t('ov.fromGame'), num(E.fromGameplay))
+      + stat(t('ov.fromBuy'), num(E.fromPurchases)) + stat(t('ov.onChests'), num(E.onChests)) + stat(t('ov.onRulers'), num(E.onRulers)) + stat(t('ov.fromAdmin'), num(E.fromAdmins)) + stat(t('ov.fromEvents'), num(E.fromEvents)) + '</div>';
+    v.innerHTML = h;
+  },
+
+  async players(v) {
+    if (state.player) return playerProfile(v, state.player);
+    const q = state.q || '', sort = state.sort || 'lastSeen', page = state.page || 1;
+    const p = await api(`/api/admin/analytics/players?q=${encodeURIComponent(q)}&sort=${sort}&page=${page}&size=25`);
+    const pages = Math.max(1, Math.ceil(p.total / p.size));
+    const showMoney = can('finance.view');
+    v.innerHTML = `<div class="row" style="margin-bottom:10px"><input id="pq" style="min-width:260px;flex:1;max-width:420px" value="${esc(q)}" placeholder="${esc(t('act.search'))}">
+      <select id="psort">${['lastSeen', 'createdAt', 'qut', 'ads', ...(showMoney ? ['spent'] : [])].map((s) => `<option value="${s}" ${s === sort ? 'selected' : ''}>${esc(t('sort.' + s))}</option>`).join('')}</select>
+      <span class="dim">${esc(t('pl.total', { n: num(p.total) }))}</span></div>`
+      + table([t('pl.name'), t('pl.status'), t('pl.platforms'), t('pl.created'), t('pl.lastSeen'), t('pl.qut'), t('pl.ads'), ...(showMoney ? [t('pl.spent')] : [])],
+        p.rows.map((r) => `<tr class="click" data-id="${esc(r.id)}">${td(`<b>${esc(r.name)}</b>${r.username ? ` <span class="dim">@${esc(r.username)}</span>` : ''}${r.email ? `<div class="dim small">${esc(r.email)}</div>` : ''}`)}${td(r.banned ? '<span class="pill bad">ban</span>' : '<span class="pill ok">OK</span>')}${td(esc(r.platforms.join(', ') || '—'))}${td(day(r.createdAt))}${td(when(r.lastSeen))}${tdn(num(r.qut))}${tdn(num(r.adsWatched))}${showMoney ? tdn(r.purchases ? `${usd(r.spentUsd)} <span class="dim">(${r.purchases})</span>` : '—') : ''}</tr>`), [5, 6, 7])
+      + `<div class="pager"><button class="btn" id="pprev" ${page <= 1 ? 'disabled' : ''}>${esc(t('act.prev'))}</button><span class="dim">${page} / ${pages}</span><button class="btn" id="pnext" ${page >= pages ? 'disabled' : ''}>${esc(t('act.next'))}</button></div>`;
+    let timer;
+    $('pq').oninput = () => { clearTimeout(timer); timer = setTimeout(() => { state.q = $('pq').value; state.page = 1; load(); }, 350); };
+    $('psort').onchange = () => { state.sort = $('psort').value; state.page = 1; load(); };
+    $('pprev').onclick = () => { state.page = page - 1; load(); };
+    $('pnext').onclick = () => { state.page = page + 1; load(); };
+    v.querySelectorAll('tr.click').forEach((tr) => tr.onclick = () => { state.player = tr.dataset.id; load(); });
+    $('pq').focus(); $('pq').setSelectionRange(q.length, q.length);
+  },
+
+  async ads(v) {
+    const a = await api('/api/admin/analytics/ads?' + rangeQuery());
+    const c = a.clientEvents, g = a.rewardsGranted;
+    let h = `<h3>${esc(t('ad.rewards'))}</h3><div class="grid">` + stat(t('ad.rewardCount'), num(g.count)) + stat(t('ad.rewardQut'), num(g.qut)) + stat(t('ad.rewardPlayers'), num(g.players)) + '</div>';
+    if (a.reportedRevenue) {
+      const rev = a.reportedRevenue;
+      h += `<h3>${esc(t('ad.revenue'))}</h3>`;
+      h += rev.available ? `<div class="grid">${rev.reported.map((r) => stat(t('ad.earnings') + ' · ' + r.currency, money(r.earnings, r.currency), tag('reported', 'ok')) + stat(t('ad.impressions') + ' · AdMob', num(r.impressions)) + stat(t('ad.ecpm'), r.ecpm === null ? '—' : money(r.ecpm, r.currency))).join('')}</div>` : `<div class="note">${esc(t('ad.noReport'))}</div>`;
+      if (a.daily.length) h += `<h3>${esc(t('ad.daily'))}</h3>` + bars(a.daily.filter((d) => d.currency === 'USD').map((d) => ({ label: d.day, e: d.earnings })), [{ key: 'e', name: t('ad.earnings') + ' (USD)', color: '#d9a441', dec: 2 }]);
+      if (a.impressionLevelEstimate.length) h += `<div class="note small">${esc(t('ad.ilrd'))}: ${a.impressionLevelEstimate.map((x) => money(x.value, x.currency)).join(', ')} ${tag('estimated')}</div>`;
+    }
+    h += `<h3>${esc(t('ad.events'))} ${tag('since', 'blue')}</h3><div class="grid">` + stat(t('ad.requests'), num(c.requests)) + stat(t('ad.loaded'), num(c.loaded)) + stat(t('ad.failed'), num(c.failedRequests)) + stat(t('ad.impressions'), num(c.impressions))
+      + stat(t('ad.starts'), num(c.rewardedStarts)) + stat(t('ad.completions'), num(c.rewardedCompletions)) + stat(t('ad.showFailed'), num(c.showFailures)) + '</div>';
+    if (a.rewardsDaily.length) h += `<h3>${esc(t('ad.rewardsDaily'))}</h3>` + bars(a.rewardsDaily.map((d) => ({ label: d.day, n: d.rewards })), [{ key: 'n', name: t('ad.rewardCount'), color: '#7fb2e5' }]);
+    h += `<h3>${esc(t('ad.top'))}</h3>` + table([t('col.player'), t('ad.rewardCount'), t('ad.rewardQut'), t('pp.adLast')], a.topPlayers.map((p) => `<tr class="click" data-id="${esc(p.userId)}">${td(esc(p.name ?? p.userId))}${tdn(num(p.n))}${tdn(num(p.qut))}${td(when(p.last))}</tr>`), [1, 2]);
+    if (can('settings.manage')) {
+      h += `<h3>${esc(t('ad.import'))}</h3><div class="card pad"><p class="dim small">${esc(t('ad.importHelp'))}</p>`
+        + (a.lastImport && a.lastImport.t ? `<p class="small">${esc(t('ad.lastImport', { t: when(a.lastImport.t), d: a.lastImport.day }))}</p>` : '')
+        + `<input type="file" id="csvFile" accept=".csv,text/csv"><textarea id="csvText" placeholder="Date,Estimated earnings (USD),Impressions"></textarea><div class="row" style="margin-top:8px"><button class="btn gold" id="csvGo">${esc(t('act.import'))}</button>`
+        + (me.admob ? `<button class="btn" id="syncGo">${esc(t('act.sync'))}</button>` : `<span class="dim small">${esc(t('ad.apiOff'))}</span>`) + `<span id="csvMsg" class="small"></span></div></div>`;
+    }
+    v.innerHTML = h;
+    v.querySelectorAll('tr.click').forEach((tr) => tr.onclick = () => { state.player = tr.dataset.id; go('players'); });
+    if ($('csvFile')) {
+      $('csvFile').onchange = async () => { const f = $('csvFile').files[0]; if (f) $('csvText').value = await f.text(); };
+      $('csvGo').onclick = async () => {
+        try { const r = await api('/api/admin/analytics/ad-revenue/import', { method: 'POST', body: { csv: $('csvText').value } }); $('csvMsg').textContent = t('ad.imported', { n: r.saved, s: r.skipped }); setTimeout(load, 900); }
+        catch (e) { $('csvMsg').textContent = t('st.error', { e: e.message }); }
+      };
+      if ($('syncGo')) $('syncGo').onclick = async () => {
+        $('syncGo').disabled = true;
+        try { const r = await api('/api/admin/analytics/ad-revenue/sync', { method: 'POST', body: {} }); $('csvMsg').textContent = t('ad.imported', { n: r.saved, s: r.skipped }); setTimeout(load, 900); }
+        catch (e) { $('csvMsg').textContent = t('st.error', { e: e.message }); } finally { $('syncGo').disabled = false; }
+      };
+    }
+  },
+
+  async rulers(v) {
+    const f = state.rf || { rarity: '', source: '', platform: '', range: '' };
+    const qs = new URLSearchParams({ rarity: f.rarity, source: f.source, platform: f.platform });
+    if (f.range) { qs.set('range', f.range); }
+    const r = await api('/api/admin/analytics/rulers?' + qs.toString());
+    const sel = (id, opts, val, pre) => `<select id="${id}">${opts.map((o) => `<option value="${o}" ${o === val ? 'selected' : ''}>${esc(t(pre + o))}</option>`).join('')}</select>`;
+    const platforms = state.platforms || [];
+    let h = `<div class="row" style="margin-bottom:10px">${sel('fr', ['', 'standard', 'rare', 'epic', 'legendary'], f.rarity, 'rar.')}${sel('fs', ['', 'chest', 'store_qut', 'real_money', 'event', 'admin', 'legacy'], f.source, 'src.')}
+      <select id="fp"><option value="">${esc(t('ru.platform'))}</option>${platforms.map((p) => `<option ${p === f.platform ? 'selected' : ''}>${esc(p)}</option>`).join('')}</select>
+      <select id="fd"><option value="">${esc(t('ru.allTime'))}</option>${['today', 'last7', 'last30', 'this_month', 'prev_month'].map((x) => `<option value="${x}" ${x === f.range ? 'selected' : ''}>${esc(t('range.' + x))}</option>`).join('')}</select></div>`;
+    h += `<div class="grid">` + stat(t('ru.ownerships'), num(r.totals.ownerships)) + stat(t('ru.uniqueOwned'), num(r.totals.uniqueOwned) + ' / ' + num(r.totals.rulers)) + stat(t('ru.copies'), num(r.totals.copies)) + r.byRarity.map((x) => stat(t('rar.' + x.rarity), num(x.ownerships), `<span class="small dim">${num(x.owned)}/${num(x.rulers)}</span>`)).join('') + '</div>';
+    h += `<div class="note small">${esc(t('ru.copiesNote'))}</div>`;
+    const mini = (title, list, val) => `<div><h3>${esc(title)}</h3>` + table([t('col.ruler'), t('col.rarity'), ''], list.map((x) => `<tr>${td(`${esc(x.name)} <span class="dim small">${esc(x.civName)}</span>`)}${td(rar(x.rarity))}${tdn(num(val(x)))}</tr>`), [2]) + '</div>';
+    h += `<div class="cols">${mini(t('ru.popular'), r.mostPopular, (x) => x.owners)}${mini(t('ru.least'), r.leastPopular, (x) => x.owners)}${mini(t('ru.purchased'), r.mostPurchased, (x) => x.storePurchases + x.moneyPurchases)}${mini(t('ru.obtained'), r.mostObtained, (x) => x.owners + x.duplicateDrops)}</div>`;
+    const showMoney = can('finance.view');
+    const page = state.rpage || 1, size = 50, pages = Math.max(1, Math.ceil(r.rows.length / size));
+    h += `<h3>${esc(t('ru.all'))}</h3>` + table([t('col.ruler'), t('col.state'), t('col.rarity'), t('col.owners'), t('col.copies'), t('col.storeBuys'), t('col.chestDrops'), t('col.dupDrops'), t('col.qutRev'), ...(showMoney ? [t('col.moneyRev')] : [])],
+      r.rows.slice((page - 1) * size, page * size).map((x) => `<tr>${td(esc(x.name))}${td(esc(x.civName))}${td(rar(x.rarity))}${tdn(num(x.owners))}${tdn(num(x.copies))}${tdn(num(x.storePurchases))}${tdn(num(x.chestDrops))}${tdn(num(x.duplicateDrops))}${tdn(num(x.qutRevenue))}${showMoney ? tdn(x.moneyPurchases ? `${usd(x.moneyUsd)} (${x.moneyPurchases})` : '—') : ''}</tr>`), [3, 4, 5, 6, 7, 8, 9])
+      + `<div class="pager"><button class="btn" id="rprev" ${page <= 1 ? 'disabled' : ''}>${esc(t('act.prev'))}</button><span class="dim">${page} / ${pages}</span><button class="btn" id="rnext" ${page >= pages ? 'disabled' : ''}>${esc(t('act.next'))}</button></div>`;
+    v.innerHTML = h;
+    const upd = () => { state.rf = { rarity: $('fr').value, source: $('fs').value, platform: $('fp').value, range: $('fd').value }; state.rpage = 1; load(); };
+    ['fr', 'fs', 'fp', 'fd'].forEach((id) => $(id).onchange = upd);
+    $('rprev').onclick = () => { state.rpage = page - 1; load(); };
+    $('rnext').onclick = () => { state.rpage = page + 1; load(); };
+  },
+
+  async chests(v) {
+    const c = await api('/api/admin/analytics/chests?' + rangeQuery());
+    let h = `<div class="note small">${esc(t('ch.note'))} ${esc(t('ch.noMoney'))}.</div><div class="cols">`;
+    for (const x of c.chests) {
+      h += `<div class="card pad"><div class="row" style="justify-content:space-between"><b style="color:var(--gold2);font-size:16px">${esc(x.id)}</b>${x.cost !== null ? `<span class="pill gold">${num(x.cost)} Qut</span>` : ''}</div>
+        <div class="kv small" style="margin:10px 0"><div>${esc(t('ch.opened'))}</div><div>${num(x.opened)}</div><div>${esc(t('ch.bought'))}</div><div>${num(x.purchases)}</div><div>${esc(t('ch.free'))}</div><div>${num(x.freeOpenings)}</div>
+        <div>${esc(t('ch.qut'))}</div><div>${num(x.qutSpent)}</div><div>${esc(t('ch.money'))}</div><div>${usd(x.moneyRevenueUsd)}</div><div>${esc(t('ch.rewards'))}</div><div>${num(x.rewards)}</div><div>${esc(t('ch.dups'))}</div><div>${num(x.duplicates)}</div><div>${esc(t('ch.players'))}</div><div>${num(x.players)}</div></div>`;
+      h += x.byRarity.map((b) => `<div style="margin:6px 0"><div class="row small" style="justify-content:space-between">${rar(b.rarity)}<span>${num(b.count)} · ${esc(t('ch.actual'))} ${b.actualPercent === null ? '—' : num(b.actualPercent, 1) + '%'} · ${esc(t('ch.config'))} ${b.configuredPercent === null ? '—' : num(b.configuredPercent, 1) + '%'}</span></div>
+        <div style="position:relative;height:10px;background:var(--panel2);border-radius:4px"><div class="bar" style="width:${Math.min(100, b.actualPercent || 0)}%;position:absolute"></div><div style="position:absolute;left:${Math.min(100, b.configuredPercent || 0)}%;top:-2px;width:2px;height:14px;background:var(--text)"></div></div></div>`).join('');
+      if (x.id === 'weekly') h += `<p class="dim small">${esc(t('ch.weekly'))}</p>`;
+      h += '</div>';
+    }
+    v.innerHTML = h + '</div>';
+  },
+
+  async economy(v) {
+    const e = await api('/api/admin/analytics/economy?' + rangeQuery());
+    const P = e.period;
+    let h = `<h3>${esc(t('ec.period'))}</h3><div class="grid">` + stat(t('ov.supply'), num(P.supply)) + stat(t('ov.earned'), num(P.earned)) + stat(t('ov.spent'), num(P.spent)) + stat(t('ov.fromAds'), num(P.fromAds)) + stat(t('ov.fromGame'), num(P.fromGameplay))
+      + stat(t('ov.fromBuy'), num(P.fromPurchases)) + stat(t('ov.fromEvents'), num(P.fromEvents)) + stat(t('ov.fromAdmin'), num(P.fromAdmins)) + stat(t('ov.onChests'), num(P.onChests)) + stat(t('ov.onRulers'), num(P.onRulers)) + stat(t('ec.dup'), num(P.duplicateCompensation)) + '</div>';
+    const daily = {};
+    for (const r of e.series) { const d = (daily[r.day] ??= { label: r.day, earned: 0, spent: 0 }); d.earned += r.earned; d.spent += r.spent; }
+    h += `<h3>${esc(t('ec.daily'))}</h3>` + bars(Object.values(daily), [{ key: 'earned', name: t('ec.earned'), color: '#4fbf7f' }, { key: 'spent', name: t('ec.spent'), color: '#d9a441' }]);
+    h += `<div class="cols"><div><h3>${esc(t('ec.byCat'))}</h3>` + table([t('col.category'), t('ec.earned') + ' · ' + t('ec.period'), t('ec.spent') + ' · ' + t('ec.period'), t('ec.earned') + ' · ' + t('ec.lifetime'), t('ec.spent') + ' · ' + t('ec.lifetime')],
+      Object.keys(P.byCategory).filter((k) => k !== 'inventory').map((k) => `<tr>${td(esc(t('cat.' + k)))}${tdn(num(P.byCategory[k].earned))}${tdn(num(P.byCategory[k].spent))}${tdn(num(e.lifetime.byCategory[k].earned))}${tdn(num(e.lifetime.byCategory[k].spent))}</tr>`), [1, 2, 3, 4]) + '</div>';
+    h += `<div><h3>${esc(t('ec.richest'))}</h3>` + table([t('col.player'), t('pl.qut')], e.richest.map((r) => `<tr class="click" data-id="${esc(r.userId)}">${td(esc(r.name ?? r.userId))}${tdn(num(r.qut))}</tr>`), [1]) + '</div></div>';
+    v.innerHTML = h;
+    v.querySelectorAll('tr.click').forEach((tr) => tr.onclick = () => { state.player = tr.dataset.id; go('players'); });
+  },
+
+  async purchases(v) {
+    const f = state.pf || { status: '', category: '' };
+    const page = state.ppage || 1;
+    const p = await api(`/api/admin/analytics/purchases?${rangeQuery()}&status=${f.status}&category=${f.category}&page=${page}&size=50`);
+    const s = p.stats.purchases;
+    let h = me.orders ? '' : `<div class="note small">${esc(t('pu.ordersOff'))}</div>`;
+    h += `<div class="grid">` + stat(t('pu.count'), num(s.count)) + stat(t('pu.gross'), usd(s.grossUsd), tag(s.basis === 'confirmed' ? 'confirmed' : 'estimated', s.basis === 'confirmed' ? 'ok' : 'warn')) + stat(t('pu.fee'), usd(s.platformFeeUsd), tag('estimated')) + stat(t('pu.net'), usd(s.estimatedNetUsd), tag('estimated'))
+      + stat(t('pu.refunds'), `${usd(s.refunds.grossUsd)} <span class="small dim">(${num(s.refunds.count)})</span>`) + stat(t('pu.unverified'), `${num(s.unverified.count)}`) + Object.entries(s.byCategory).map(([k, x]) => stat(t('pc.' + k), `${usd(x.grossUsd)} <span class="small dim">(${num(x.count)})</span>`)).join('') + '</div>';
+    if (s.confirmed.length) h += `<h3>${esc(t('pu.confirmed'))}</h3>` + table([t('pu.count'), t('col.gross'), t('col.tax'), t('col.net')], s.confirmed.map((c) => `<tr>${tdn(num(c.count))}${tdn(money(c.gross, c.currency))}${tdn(money(c.tax, c.currency))}${tdn(money(c.net, c.currency))}</tr>`), [0, 1, 2, 3]);
+    const pages = Math.max(1, Math.ceil(p.total / p.size));
+    h += `<div class="row" style="margin:14px 0 10px"><select id="fst">${['', 'completed', 'refunded', 'unverified'].map((x) => `<option value="${x}" ${x === f.status ? 'selected' : ''}>${esc(t('ps.' + x))}</option>`).join('')}</select>
+      <select id="fca">${['', 'coins', 'rulers', 'chests', 'other'].map((x) => `<option value="${x}" ${x === f.category ? 'selected' : ''}>${esc(t('pc.' + x))}</option>`).join('')}</select></div>`;
+    h += table([t('col.date'), t('col.player'), t('col.product'), t('col.category'), t('col.store'), t('col.list'), t('col.gross'), t('col.net'), t('col.status'), t('col.verify'), t('col.ref')],
+      p.rows.map((x) => `<tr class="click" data-id="${esc(x.userId)}">${td(when(x.at))}${td(esc(x.name ?? x.userId))}${td(esc(x.productId))}${td(esc(t('pc.' + x.category)))}${td(esc(x.store) + (x.market ? ` <span class="dim">${esc(x.market)}</span>` : ''))}${tdn(usd(x.listUsd))}${tdn(money(x.gross, x.currency))}${tdn(money(x.net, x.currency))}${td(x.status === 'refunded' ? `<span class="pill bad">${esc(t('ps.refunded'))}</span>` : `<span class="pill ok">${esc(t('ps.completed'))}</span>`)}${td(x.verification === 'verified' ? `<span class="pill ok">${esc(t('pv.verified'))}</span>` : `<span class="pill warn">${esc(t('pv.unverified'))}</span>`)}${td(`<span class="dim small">${esc(x.orderRef ?? x.tokenRef)}</span>`)}</tr>`), [5, 6, 7])
+      + `<div class="pager"><button class="btn" id="uprev" ${page <= 1 ? 'disabled' : ''}>${esc(t('act.prev'))}</button><span class="dim">${page} / ${pages}</span><button class="btn" id="unext" ${page >= pages ? 'disabled' : ''}>${esc(t('act.next'))}</button></div>`;
+    v.innerHTML = h;
+    const upd = () => { state.pf = { status: $('fst').value, category: $('fca').value }; state.ppage = 1; load(); };
+    $('fst').onchange = upd; $('fca').onchange = upd;
+    $('uprev').onclick = () => { state.ppage = page - 1; load(); };
+    $('unext').onclick = () => { state.ppage = page + 1; load(); };
+    v.querySelectorAll('tr.click').forEach((tr) => tr.onclick = () => { state.player = tr.dataset.id; go('players'); });
+  },
+
+  async reports(v) {
+    const r = await api('/api/admin/analytics/reports?' + rangeQuery());
+    const T = r.totals;
+    const settled = r.confirmed.filter((c) => c.net !== null);
+    let h = `<div class="row" style="justify-content:flex-end;margin-bottom:6px"><button class="btn gold" id="csvDl">${esc(t('act.csv'))}</button></div>`;
+    h += `<h3>${esc(t('re.totals'))}</h3><div class="grid">` + stat(t('re.ads'), usd(T.adsUsd), tag('reported', 'ok')) + stat(t('re.coins'), usd(T.coinPacksUsd), tag('estimated')) + stat(t('re.rulers'), usd(T.rulersUsd), tag('estimated')) + stat(t('re.chests'), usd(T.chestsUsd)) + stat(t('re.other'), usd(T.otherUsd))
+      + stat(t('re.gross'), usd(T.grossUsd), tag('estimated')) + stat(t('re.refunds'), usd(T.refundsUsd)) + stat(t('re.fees'), usd(T.platformFeeUsd), tag('estimated')) + stat(t('re.expenses'), `<span class="dim small">${esc(t('re.noExpenses'))}</span>`) + stat(t('re.net'), usd(T.estimatedNetUsd), tag('estimated'))
+      + stat(t('re.settled'), settled.length ? settled.map((c) => money(c.net, c.currency)).join('<br>') : `<span class="dim small">${esc(t('tag.unavailable'))}</span>`, settled.length ? tag('confirmed', 'ok') : '') + '</div>';
+    h += `<div class="note small">${esc(t('re.feeNote', { p: num(r.feeRates.play * 100), i: num(r.feeRates.itch * 100) }))}</div>`;
+    if (r.adsByCurrency.some((x) => x.currency !== 'USD')) h += `<div class="note small">${r.adsByCurrency.filter((x) => x.currency !== 'USD').map((x) => money(x.earnings, x.currency)).join(', ')}</div>`;
+    h += `<h3>${esc(t('re.daily'))}</h3>` + bars(r.days.map((d) => ({ label: d.day, a: d.adsUsd, c: d.coinPacksUsd, r: d.rulersUsd + d.chestsUsd + d.otherUsd })), [{ key: 'a', name: t('re.ads'), color: '#7fb2e5', dec: 2 }, { key: 'c', name: t('re.coins'), color: '#d9a441', dec: 2 }, { key: 'r', name: t('re.rulers'), color: '#b58cf0', dec: 2 }]);
+    h += table([t('col.day'), t('re.ads'), t('re.coins'), t('re.rulers'), t('re.gross'), t('re.refunds'), t('re.fees'), t('re.net'), t('pu.count')],
+      [...r.days].reverse().map((d) => `<tr>${td(esc(d.day))}${tdn(d.adsReported ? usd(d.adsUsd) : '—')}${tdn(usd(d.coinPacksUsd))}${tdn(usd(d.rulersUsd))}${tdn(usd(d.grossUsd))}${tdn(usd(d.refundsUsd))}${tdn(usd(d.platformFeeUsd))}${tdn(usd(d.estimatedNetUsd))}${tdn(num(d.purchases))}</tr>`), [1, 2, 3, 4, 5, 6, 7, 8]);
+    v.innerHTML = h;
+    $('csvDl').onclick = async () => {
+      const res = await api('/api/admin/analytics/reports?' + rangeQuery() + '&format=csv', { raw: true });
+      if (!res.ok) return alert(t('st.error', { e: res.status }));
+      const a = document.createElement('a'); a.href = URL.createObjectURL(await res.blob()); a.download = `tengri-revenue-${$('range').value}.csv`; a.click();
+    };
+  },
+
+  async audit(v) {
+    const f = state.af || '';
+    const isId = /^[A-Za-z0-9_-]{6,}$/.test(f) && !/^[a-z.]+$/.test(f);
+    const r = await api(`/api/admin/analytics/audit?${isId ? 'target=' : 'action='}${encodeURIComponent(f)}&limit=100`);
+    const show = (x) => (x === null || x === undefined ? '—' : `<code class="small">${esc(JSON.stringify(x)).slice(0, 300)}</code>`);
+    v.innerHTML = `<div class="row" style="margin-bottom:10px"><input id="af" style="min-width:260px" value="${esc(f)}" placeholder="${esc(t('au.filter'))}"><button class="btn" id="afGo">${esc(t('act.apply'))}</button></div>`
+      + table([t('col.time'), t('col.admin'), t('col.action'), t('col.target'), t('col.prev'), t('col.new'), t('col.reason'), t('col.status')],
+        r.rows.map((x) => `<tr>${td(when(x.at))}${td(esc(x.adminEmail ?? x.adminId) + (x.role ? ` <span class="pill">${esc(x.role)}</span>` : ''))}${td(esc(x.action))}${td(esc(x.targetUser ?? '—'))}${td(show(x.previousValue), 'wrap')}${td(show(x.newValue), 'wrap')}${td(esc(x.reason ?? '—'), 'wrap')}${td(esc(x.status ?? ''))}</tr>`));
+    $('afGo').onclick = () => { state.af = $('af').value.trim(); load(); };
+  },
+
+  async settings(v) {
+    const [s, st] = await Promise.all([api('/api/admin/analytics/settings'), api('/api/admin/analytics/staff')]);
+    let h = `<h3>${esc(t('se.collect'))}</h3><div class="card pad"><p>${s.collect ? `<span class="pill ok">${esc(t('se.collectOn'))}</span>` : `<span class="pill bad">${esc(t('se.collectOff'))}</span>`}</p><div class="note">${esc(t('se.collectWarn'))}</div>
+      <button class="btn ${s.collect ? 'bad' : 'gold'}" id="tog">${esc(t(s.collect ? 'se.turnOff' : 'se.turnOn'))}</button></div>`;
+    h += `<h3>${esc(t('se.staff'))}</h3>` + table([t('col.email'), t('col.role'), t('col.grantedBy'), t('col.date'), ''],
+      [...st.fromEnv.map((x) => `<tr>${td(esc(x.email))}${td(esc(t('role.' + x.role)))}${td(`<span class="dim">${esc(t('se.env'))}</span>`)}${td('—')}${td('')}</tr>`),
+       ...st.granted.map((x) => `<tr>${td(esc(x.email))}${td(esc(t('role.' + x.role)))}${td(esc(x.grantedBy ?? '—'))}${td(day(x.at))}${td(`<button class="btn bad" data-rm="${esc(x.email)}">${esc(t('act.remove'))}</button>`)}</tr>`)]);
+    h += `<div class="card pad" style="margin-top:10px"><div class="row"><input id="se" type="email" placeholder="email@example.com" style="min-width:240px"><select id="sr"><option value="moderator">${esc(t('role.moderator'))}</option><option value="super">${esc(t('role.super'))}</option></select><button class="btn gold" id="sadd">${esc(t('act.add'))}</button></div><p class="dim small">${esc(t('se.addHelp'))}</p></div>`;
+    v.innerHTML = h;
+    $('tog').onclick = async () => {
+      const reason = prompt(t('se.reasonAsk'), '');
+      if (reason === null) return;
+      await api('/api/admin/analytics/settings', { method: 'POST', body: { collect: !s.collect, reason } }).catch((e) => alert(e.message));
+      me = await api('/api/admin/analytics/me'); load();
+    };
+    $('sadd').onclick = async () => { await api('/api/admin/analytics/staff', { method: 'POST', body: { email: $('se').value, role: $('sr').value } }).catch((e) => alert(e.message)); load(); };
+    v.querySelectorAll('[data-rm]').forEach((b) => b.onclick = async () => { if (!confirm(b.dataset.rm + ' ?')) return; await api('/api/admin/analytics/staff', { method: 'POST', body: { email: b.dataset.rm, remove: true } }).catch((e) => alert(e.message)); load(); });
+  },
+};
+
+// ---------- a player's profile ----------
+async function playerProfile(v, id) {
+  const p = await api('/api/admin/analytics/players/' + encodeURIComponent(id));
+  const I = p.info, F = p.finance, C = p.collection;
+  const back = `<button class="btn" id="pback">${esc(t('act.back'))}</button>`;
+  let h = `<div class="row" style="margin-bottom:10px">${back}<h2 style="margin:0;color:var(--text)">${esc(I.name)}</h2>${I.status === 'banned' ? '<span class="pill bad">ban</span>' : '<span class="pill ok">OK</span>'}${I.premium ? '<span class="pill gold">premium</span>' : ''}</div>`;
+  h += `<div class="cols"><div class="card pad"><h3 style="margin-top:0">${esc(t('pp.info'))}</h3><div class="kv">`
+    + [['pp.id', `<code class="small">${esc(I.id)}</code>`], ['pp.username', esc(I.username ?? '—')], ...(I.email ? [['pp.email', esc(I.email)]] : []), ['pp.registered', when(I.createdAt)], ['pp.lastLogin', when(I.lastSeen)], ['pp.status', esc(I.status)],
+      ['pp.platform', esc(I.platform ?? '—')], ['pp.device', esc(I.device ?? '—')], ['pp.country', esc(I.country ?? '—')], ['pp.sessions', esc(t('pp.trackedOpens', { a: num(I.sessions.accountAppOpens), b: num(I.sessions.tracked) }))],
+      ['pp.playtime', `${dur(I.playtimeSeconds.accountCounter)} <span class="dim small">(${dur(I.playtimeSeconds.tracked)} ${esc(t('tag.since'))})</span>`], ['pp.lastActivity', when(I.lastActivity)], ['pp.firstInstall', when(I.firstInstall)], ['pp.offlineGames', num(I.offlineGames)]]
+      .map(([k, val]) => `<div>${esc(t(k))}</div><div>${val}</div>`).join('') + '</div></div>';
+  h += `<div class="card pad"><h3 style="margin-top:0">${esc(t('pp.finance'))}</h3><div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(130px,1fr))">`
+    + stat(t('pp.balance'), num(F.balance)) + stat(t('pp.earned'), num(F.qutEarned)) + stat(t('pp.spentQ'), num(F.qutSpent))
+    + (F.openingBalance ? stat(t('pp.opening'), num(F.openingBalance)) : '')
+    + (F.money ? stat(t('pp.money'), usd(F.money.listUsd), tag('estimated')) + stat(t('pp.buys'), num(F.money.purchases)) + stat(t('pp.refunds'), num(F.money.refunds)) : '')
+    + '</div><h3>' + esc(t('pp.ads')) + '</h3><div class="kv small">'
+    + [['pp.adToday', F.ads.rewardedToday], ['pp.adWeek', F.ads.rewardedWeek], ['pp.adMonth', F.ads.rewardedMonth], ['pp.adLife', F.ads.rewardedLifetime], ['pp.adQut', F.ads.qutFromAds]].map(([k, n]) => `<div>${esc(t(k))}</div><div>${num(n)}</div>`).join('')
+    + `<div>${esc(t('pp.adLast'))}</div><div>${when(F.ads.lastInteraction)}</div>` + Object.entries(F.ads.clientEvents).map(([k, n]) => `<div class="dim">${esc(k)}</div><div>${num(n)}</div>`).join('') + '</div></div></div>';
+  h += `<h3>${esc(t('ec.byCat'))}</h3>` + table([t('col.category'), t('ec.earned'), t('ec.spent'), t('col.count')], Object.entries(F.byCategory).filter(([k]) => k !== 'inventory').map(([k, x]) => `<tr>${td(esc(t('cat.' + k)))}${tdn(num(x.earned))}${tdn(num(x.spent))}${tdn(num(x.count))}</tr>`), [1, 2, 3]);
+  if (can('economy.adjust')) h += `<h3>${esc(t('pp.adjust'))}</h3><div class="card pad"><div class="row"><input id="adjD" type="number" step="1" placeholder="${esc(t('pp.delta'))}" style="width:180px"><input id="adjR" placeholder="${esc(t('pp.reason'))}" style="flex:1;min-width:220px" maxlength="500"><button class="btn gold" id="adjGo">${esc(t('act.save'))}</button><span id="adjMsg" class="small"></span></div></div>`;
+  h += `<h3>${esc(t('pp.collection'))}</h3><div class="grid">` + ['standard', 'rare', 'epic', 'legendary'].map((k) => stat(t('rar.' + k), num(C.stats[k]))).join('') + stat(t('pp.unique'), num(C.stats.unique)) + stat(t('pp.dups'), num(C.stats.duplicateDrops)) + '</div>';
+  h += `<div style="margin-top:10px">` + table([t('col.ruler'), t('col.state'), t('col.rarity'), t('col.date'), t('col.source'), t('col.dupDrops')],
+    [...C.rulers].sort((a, b) => (b.acquiredAt ?? 0) - (a.acquiredAt ?? 0)).map((r) => `<tr>${td(esc(r.name))}${td(esc(r.civName ?? r.civId ?? ''))}${td(rar(r.rarity))}${td(when(r.acquiredAt))}${td(esc(t('src.' + r.source)) + (r.rawSource ? ` <span class="dim small">${esc(r.rawSource)}</span>` : ''))}${tdn(num(r.duplicates))}</tr>`), [5]) + '</div>';
+  if (F.money && F.money.list.length) h += `<h3>${esc(t('pp.purchases'))}</h3>` + table([t('col.date'), t('col.product'), t('col.store'), t('col.list'), t('col.gross'), t('col.tax'), t('col.net'), t('col.status'), t('col.verify')],
+    F.money.list.map((x) => `<tr>${td(when(x.at))}${td(esc(x.productId))}${td(esc(x.store))}${tdn(usd(x.listUsd))}${tdn(money(x.gross, x.currency))}${tdn(money(x.tax, x.currency))}${tdn(money(x.net, x.currency))}${td(esc(t('ps.' + x.status)))}${td(esc(t('pv.' + x.verification)))}</tr>`), [3, 4, 5, 6]);
+  h += `<h3>${esc(t('pp.devices'))}</h3>` + table([t('col.installation'), t('pp.platform'), t('pp.device'), t('col.os'), t('col.app'), t('pp.country'), t('col.firstSeen'), t('col.lastSeen'), t('pp.sessions'), t('col.current')],
+    p.devices.map((d) => `<tr>${td(`<code class="small">${esc(d.installationId)}</code>`)}${td(esc(d.platform ?? '—'))}${td(esc([d.manufacturer, d.model].filter(Boolean).join(' ') || '—'))}${td(esc(d.os ?? '—'))}${td(esc(d.app ?? '—'))}${td(esc(d.country ?? '—'))}${td(when(d.linkedAt))}${td(when(d.lastUsed))}${tdn(num(d.sessions))}${td(d.current ? `<span class="pill ok">${esc(t('yes'))}</span>` : d.loggedOutAt ? `<span class="pill">logout ${esc(day(d.loggedOutAt))}</span>` : '')}</tr>`), [8]);
+  h += `<h3>${esc(t('pp.tx'))}</h3><div class="row" style="margin-bottom:8px"><select id="txc">${['', 'purchase', 'refund', 'ad', 'gameplay', 'event', 'chest', 'ruler', 'admin', 'spend_other', 'opening', 'inventory', 'other'].map((k) => `<option value="${k}">${esc(t('cat.' + k))}</option>`).join('')}</select><input type="date" id="txf"><input type="date" id="txt"><button class="btn" id="txGo">${esc(t('act.apply'))}</button></div><div id="txBox">${loading()}</div><div class="pager"><button class="btn" id="txMore" hidden>${esc(t('act.more'))}</button></div>`;
+  v.innerHTML = h;
+  $('pback').onclick = () => { state.player = null; load(); };
+  let rows = [], next = null;
+  const loadTx = async (more) => {
+    const q = new URLSearchParams({ category: $('txc').value, from: $('txf').value, to: $('txt').value, limit: '50' });
+    if (more && next) q.set('before', next); else rows = [];
+    try {
+      const r = await api(`/api/admin/analytics/players/${encodeURIComponent(id)}/transactions?${q}`);
+      rows = rows.concat(r.rows); next = r.next;
+      $('txBox').innerHTML = table([t('col.id'), t('col.time'), t('col.type'), t('col.category'), t('col.amount'), t('col.before'), t('col.after'), t('col.note'), t('col.ref'), t('col.status')],
+        rows.map((x) => `<tr>${tdn(x.id)}${td(when(x.at))}${td(`<code class="small">${esc(x.type)}</code>`)}${td(esc(t('cat.' + x.category)))}${tdn(`<b style="color:${x.amount > 0 ? 'var(--ok)' : x.amount < 0 ? 'var(--bad)' : 'var(--dim)'}">${x.amount > 0 ? '+' : ''}${num(x.amount)}</b> ${esc(x.currency)}`)}${tdn(num(x.previousBalance))}${tdn(num(x.newBalance))}${td(esc(x.note ?? ''), 'wrap')}${td(`<span class="dim small">${esc(x.ref ?? '')}</span>`)}${td(esc(x.status))}</tr>`), [0, 4, 5, 6]);
+      $('txMore').hidden = !next;
+    } catch (e) { $('txBox').innerHTML = errBox(e); }
+  };
+  $('txGo').onclick = () => loadTx(false);
+  $('txMore').onclick = () => loadTx(true);
+  loadTx(false);
+  if ($('adjGo')) {
+    let key = 'adjust-' + crypto.randomUUID();
+    $('adjGo').onclick = async () => {
+      const d = Number($('adjD').value), reason = $('adjR').value.trim();
+      if (!Number.isInteger(d) || d === 0 || Math.abs(d) > me.maxAdjust || reason.length < 3) { $('adjMsg').textContent = t('pp.delta') + ' / ' + t('pp.reason'); return; }
+      if (!confirm(t('pp.adjustConfirm', { n: (d > 0 ? '+' : '') + d, r: reason }))) return;
+      $('adjGo').disabled = true;
+      try {
+        const r = await api(`/api/admin/analytics/players/${encodeURIComponent(id)}/qut-adjust`, { method: 'POST', body: { delta: d, reason }, headers: { 'Idempotency-Key': key } });
+        key = 'adjust-' + crypto.randomUUID();
+        $('adjMsg').textContent = t('pp.adjustDone', { a: num(r.before), b: num(r.after) });
+        setTimeout(load, 1200);
+      } catch (e) { $('adjMsg').textContent = t('st.error', { e: e.message }); } finally { $('adjGo').disabled = false; }
+    };
+  }
+}
+
+// ---------- start ----------
+function showLogin(msg) {
+  token = null; localStorage.removeItem('tengri_admin_token');
+  $('app').hidden = true; $('login').hidden = false;
+  renderShell();
+  $('lerr').textContent = msg || '';
+}
+$('loginForm').onsubmit = async (e) => {
+  e.preventDefault(); $('lerr').textContent = '';
+  try {
+    const r = await fetch(BASE + '/api/auth/login', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ login: $('lname').value, password: $('lpass').value }) });
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok) { $('lerr').textContent = j.error || r.status; return; }
+    token = j.token;
+    localStorage.setItem('tengri_admin_token', token);
+    start();
+  } catch (err) { $('lerr').textContent = err.message; }
+};
+$('logout').onclick = (e) => { e.preventDefault(); showLogin(); };
+$('oldPanel').onclick = (e) => { e.preventDefault(); location.href = BASE + '/admin'; };
+$('lang').onchange = () => { lang = $('lang').value; localStorage.setItem('tengri_admin_lang', lang); go(section, false); };
+$('range').onchange = () => { $('customBox').hidden = $('range').value !== 'custom'; if ($('range').value !== 'custom') load(); };
+$('dfrom').onchange = $('dto').onchange = () => { if ($('dfrom').value && $('dto').value) load(); };
+$('reload').onclick = () => load();
+$('menuBtn').onclick = () => $('side').classList.toggle('open');
+
+async function start() {
+  renderShell();
+  if (!token) return showLogin();
+  try { me = await api('/api/admin/analytics/me'); }
+  catch (e) { if (e.status === 403) showLogin(t('login.noAccess')); return; }
+  $('login').hidden = true; $('app').hidden = false;
+  // platforms for the ruler filter (from the overview)
+  api('/api/admin/analytics/overview').then((o) => { state.platforms = o.players.platforms.map((p) => p.platform); }).catch(() => {});
+  const want = location.hash.slice(1);
+  const first = SECTIONS.find((s) => s.id === want && can(s.perm)) ?? SECTIONS.find((s) => can(s.perm));
+  go(first.id, false);
+}
+start();
+</script>
+</body>
+</html>

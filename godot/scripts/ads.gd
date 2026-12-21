@@ -33,11 +33,16 @@ func _ready() -> void:
 	_load_cb.on_ad_loaded = _on_loaded
 	_load_cb.on_ad_failed_to_load = _on_load_failed
 	_content_cb.on_ad_dismissed_full_screen_content = _on_dismissed
-	_content_cb.on_ad_failed_to_show_full_screen_content = func(_e: AdError) -> void:
+	# the steps of a rewarded video for the admin analytics (Net.track sends nothing unless the server collects)
+	_content_cb.on_ad_impression = func() -> void:
+		Net.track("ad_impression", {"unit": _unit()})
+	_content_cb.on_ad_failed_to_show_full_screen_content = func(e: AdError) -> void:
+		Net.track("ad_show_failed", {"unit": _unit(), "code": e.code if e != null else -1})
 		_drop_ad()
 		Store.message.emit(I18n.t("Video göstərilmədi, sonra yenə yoxla"))
 	_reward_cb.on_user_earned_reward = func(_item: RewardedItem) -> void:
 		_rewarded = true
+		Net.track("ad_rewarded_complete", {"unit": _unit()})
 	# the privacy policy's promise for every request: the user may be under the age of consent
 	var req := _request_settings()
 	var conf := RequestConfiguration.new()
@@ -85,6 +90,7 @@ func _show() -> void:
 	ssv.custom_data = _account_id
 	ssv.user_id = _account_id
 	_ad.set_server_side_verification_options(ssv)
+	Net.track("ad_rewarded_start", {"unit": _unit()})
 	_ad.show(_reward_cb)
 
 
@@ -99,6 +105,7 @@ func _preload() -> void:
 		r.extras["npa"] = "1"
 	if int(req.get("rdp", 1)) == 1:
 		r.extras["rdp"] = 1
+	Net.track("ad_request", {"unit": _unit()})
 	RewardedAdLoader.new().load(_unit(), r, _load_cb)
 
 
@@ -106,18 +113,24 @@ func _on_loaded(ad: RewardedAd) -> void:
 	_loading = false
 	_ad = ad
 	_ad.full_screen_content_callback = _content_cb
+	Net.track("ad_loaded", {"unit": _unit()})
+	# AdMob's own estimate of what this impression earned (shown apart from the AdMob report, never as revenue)
+	_ad.on_ad_paid = func(v: AdValue) -> void:
+		Net.track("ad_paid", {"unit": _unit(), "valueMicros": v.value_micros, "currency": v.currency_code, "precision": v.precision})
 	if _show_when_loaded:
 		_show()
 
 
-func _on_load_failed(_e: LoadAdError) -> void:
+func _on_load_failed(e: LoadAdError) -> void:
 	_loading = false
+	Net.track("ad_load_failed", {"unit": _unit(), "code": e.code if e != null else -1})
 	if _show_when_loaded:
 		_show_when_loaded = false
 		Store.message.emit(I18n.t("Hazırda video yoxdur, bir az sonra yoxla"))
 
 
 func _on_dismissed() -> void:
+	Net.track("ad_dismissed", {"unit": _unit(), "rewarded": 1 if _rewarded else 0})
 	_drop_ad()
 	if _rewarded:
 		Store.message.emit(I18n.t("Sağ ol! Qut bir neçə saniyəyə hesabına yazılır"))

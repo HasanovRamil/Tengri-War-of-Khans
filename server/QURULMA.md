@@ -168,6 +168,13 @@ Panel: istifadəçilər (onlayn, son giriş, oyunları, bloklama, bütün cihazl
 oyunlar (oyunçular, xal, şəhər, qoşun, ehtiyat, kim gözlənilir, silmə), statistika və serverin vəziyyəti.
 Şifrələr panel də daxil olmaqla heç yerdə görünmür.
 
+## Analitika paneli
+
+Ünvan: **https://api.ocaq.net/ramilisaugur/admin/analytics** (köhnə paneldə "Analitika →" düyməsi).
+Oyunçular, gəlir, reklam, hökmdarlar, sandıqlar, Qut iqtisadiyyatı, alışlar, maliyyə hesabatı (CSV), audit jurnalı.
+Moderatorlar üçün `MODERATOR_EMAILS=...` (və ya paneldə "Ayarlar və işçilər"). Ətraflı: `server/ANALYTICS.md`.
+Cihaz/sessiya məlumatı toplama paneldə "Ayarlar"dan açılır və əvvəlcə məxfilik siyasəti yenilənməlidir.
+
 ## Mağaza (Google Play alışları) və admin
 - `GOOGLE_PLAY_PACKAGE=net.ocaq.tengri` və `GOOGLE_SERVICE_ACCOUNT_FILE=/data/play-service-account.json` — alış kodlarını Google ilə yoxlamaq üçün (ətraflı: `store/PLAY_STORE.md`). Olmasa alışlar "yoxlanmayıb" kimi qəbul olunur.
 - Admin paneldə istifadəçiyə klikləyəndə: **Premium et** (bütün hökmdarlar pulsuz), **Hədiyyə et** (bir hökmdar və ya bütün krallıq), **Geri al**; həmçinin girişlər, tətbiqi açma sayı, tətbiqdə vaxt, onlayn və oflayn oyun sayı.
