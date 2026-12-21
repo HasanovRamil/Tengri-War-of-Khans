@@ -1,5 +1,9 @@
 # Official TENGRI site + API on one domain.
 # Adjust the website path if the repository is checked out elsewhere on the VPS.
+www.tengriwarofkhans.com {
+    redir https://tengriwarofkhans.com{uri} permanent
+}
+
 tengriwarofkhans.com {
     @website path / /index.html /styles.css /app.js /config.js /robots.txt /sitemap.xml
     handle @website {
