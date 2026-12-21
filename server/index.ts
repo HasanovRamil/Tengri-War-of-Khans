@@ -911,13 +911,13 @@ function summary(g: Game, userId?: string) {
 
 // ---------- HTTP ----------
 
-// The public address is https://api.ocaq.net/ramilisaugur. The proxy normally strips
-// that prefix; if it ever passes it through, drop it here so both ways work.
-const BASE_PATH = (process.env.BASE_PATH ?? '/ramilisaugur').replace(/\/+$/, '');
+// The official site, REST API, legal pages and WebSocket share tengriwarofkhans.com.
+// Keep BASE_PATH empty for the same-domain deployment; it may be set temporarily during proxy migration.
+const BASE_PATH = (process.env.BASE_PATH ?? '').replace(/\/+$/, '');
 const stripBase = (url: string) => (BASE_PATH && (url === BASE_PATH || url.startsWith(BASE_PATH + '/') || url.startsWith(BASE_PATH + '?')) ? url.slice(BASE_PATH.length) || '/' : url);
 
 const app = express();
-// behind the ocaq.net HTTPS proxy: req.ip is the client from the last X-Forwarded-For hop
+// Behind the official TENGRI HTTPS reverse proxy.
 app.set('trust proxy', 1);
 app.use(compression());
 app.use((req, _res, next) => {
@@ -3243,18 +3243,28 @@ app.use('/api/admin', (req, res, next) => {
   next();
 });
 
-// The analytics pages of the admin panel (server/admin-analytics.html)
-app.get('/admin/analytics', (_req, res) => {
-  res.setHeader('Cache-Control', 'no-store');
-  res.setHeader('X-Frame-Options', 'DENY');
-  res.sendFile(path.join(path.dirname(fileURLToPath(import.meta.url)), 'admin-analytics.html'));
-});
-
-// The admin panel opens both at the bare address (https://api.ocaq.net/ramilisaugur/) and at /admin
-app.get(['/', '/admin'], (_req, res) => {
-  res.setHeader('Cache-Control', 'no-store');
-  res.sendFile(path.join(path.dirname(fileURLToPath(import.meta.url)), 'admin.html'));
-});
+// Admin HTML routes are available only through a deployment-specific 64-character random path.
+// The secret is loaded from server/.env, is never returned by an API, and is not the authentication mechanism.
+const ADMIN_PATH = (process.env.ADMIN_PATH ?? '').trim().replace(/^\/+|\/+$/g, '');
+if (ADMIN_PATH && !/^[A-Za-z0-9_-]{64}$/.test(ADMIN_PATH)) {
+  throw new Error('ADMIN_PATH must be exactly 64 URL-safe random characters');
+}
+if (ADMIN_PATH) {
+  app.get([`/${ADMIN_PATH}`, `/${ADMIN_PATH}/`], (_req, res) => {
+    res.setHeader('Cache-Control', 'no-store');
+    res.setHeader('X-Robots-Tag', 'noindex, nofollow, noarchive');
+    res.setHeader('X-Frame-Options', 'DENY');
+    res.sendFile(path.join(path.dirname(fileURLToPath(import.meta.url)), 'admin.html'));
+  });
+  app.get(`/${ADMIN_PATH}/analytics`, (_req, res) => {
+    res.setHeader('Cache-Control', 'no-store');
+    res.setHeader('X-Robots-Tag', 'noindex, nofollow, noarchive');
+    res.setHeader('X-Frame-Options', 'DENY');
+    res.sendFile(path.join(path.dirname(fileURLToPath(import.meta.url)), 'admin-analytics.html'));
+  });
+}
+// The previous public admin pages are deliberately unavailable.
+app.get(['/admin', '/admin/analytics'], (_req, res) => res.sendStatus(404));
 
 app.get('/api/admin/me', adminAuth, (req, res) => {
   const u = (req as AuthedRequest).user;
