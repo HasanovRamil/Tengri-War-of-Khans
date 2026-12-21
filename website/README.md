@@ -10,23 +10,27 @@ static page built from the game's existing repository assets and data.
   game server from `shared/privacy.json`, the same rules text players accept in the game — edit the text there, not here.
 - `robots.txt`, `sitemap.xml` (public pages only), `app-ads.txt` (AdMob).
 
-The browser-play card stays marked as coming soon until a real web game export is deployed.
+- Play in browser: `/tengriwarofkhans/` (the game's web build on the server). Clicks on the platform links are counted
+  as daily totals (`data-track`, `/api/site/hit`).
 
 ## Run locally
-Open `index.html` through a local static server (for example, `npx serve website`). The browser fetches civilization
-data and art from the public GitHub repository. The legal pages and download links need the game server.
+Start the game server (`cd server && npm start`): it serves this folder at http://127.0.0.1:1313/, with the legal
+pages and download links.
 
 ## Deploy
-Caddy on the game's VPS serves this folder and passes every other path to the game server: `deploy/Caddyfile`, with the
+The game server serves this folder itself; Caddy on the VPS, where set up, serves it and passes every other path to the game server: `deploy/Caddyfile`, with the
 DNS, SSL and VPS steps in `docs/domain-deploy.md`. A change here is live after `git pull` on the server (`server/deploy.sh`
 does it); Caddy needs no restart.
 
-## Asset source
-All hero art, game screenshots, king portraits, flags, and civilization names are loaded from this repository:
-- `store/itch-background.jpg`
-- `store/itch-screenshots/`
-- `godot/art/kings/`
-- `godot/art/flags/`
-- `shared/civs.json`
+## Images and data (no GitHub loading, protected copies)
+The site uses only its own files: `img/` (logo, hero, watermarked ruler cards and screenshots) and
+`data/kingdoms.json`. They are made from the game's art by `python3 scripts/build-website.py` (needs Pillow):
+- the newest logo from `godot/art/brand/`;
+- ruler cards only for kingdoms drawn in the new art style; `OLD_STYLE` in the script lists the kingdoms still
+  waiting for new art (take one out once its `godot/art/kings/<civ>.webp` is redrawn, then run the script again);
+- every picture carries the TENGRI medallion and "TENGRI WAR OF KHANS" across it, and is served small;
+- screenshots from `website/shots-src/` if it has any, otherwise `store/itch-screenshots/`.
 
-Never put secrets, private game logic or the admin panel's address in website files: everything here is public.
+The page blocks the right-click menu, dragging, printing and the usual save / view-source / developer-tools
+shortcuts. Nothing shown in a browser can be fully protected, which is why the pictures are watermarked copies.
+The original art in this repository is public while the repository is public.
