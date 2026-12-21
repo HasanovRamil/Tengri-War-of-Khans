@@ -2,7 +2,7 @@
 """Build the website's own images and data from the game's art (python3 scripts/build-website.py).
 
 The website (website/) no longer loads anything from GitHub: it gets small, watermarked copies made here.
-  website/img/logo.webp, logo-full.webp, favicon.png, apple-touch-icon.png  the newest brand art (godot/art/brand)
+  website/img/logo.webp, logo-full.webp, favicon.png, apple-touch-icon.png  the newest brand art (godot/art/brand), favicon on a clear background
   website/img/hero.webp                                                     the hero background (store/itch-background.jpg)
   website/img/kings/<civ>.webp                                              ruler cards: 320 px, watermarked
   website/img/shots/<n>.webp                                                game screenshots: 1280 px, watermarked
@@ -88,9 +88,12 @@ def main():
     save(fit(medal, 160), os.path.join(IMG, 'logo.webp'), 85)
     full = Image.open(os.path.join(ROOT, 'godot/art/brand/splash.png')).convert('RGBA')
     save(fit(full.crop(full.getbbox()), 560), os.path.join(IMG, 'logo-full.webp'), 85)
-    icon = Image.open(os.path.join(ROOT, 'godot/icon.png')).convert('RGBA')
-    icon.resize((64, 64), Image.LANCZOS).save(os.path.join(IMG, 'favicon.png'))
-    icon.resize((180, 180), Image.LANCZOS).save(os.path.join(IMG, 'apple-touch-icon.png'))
+    # favicon: the medallion alone on a clear background (no dark square)
+    side = max(medal.size)
+    square = Image.new('RGBA', (side, side), (0, 0, 0, 0))
+    square.paste(medal, ((side - medal.width) // 2, (side - medal.height) // 2), medal)
+    square.resize((64, 64), Image.LANCZOS).save(os.path.join(IMG, 'favicon.png'))
+    square.resize((180, 180), Image.LANCZOS).save(os.path.join(IMG, 'apple-touch-icon.png'))
 
     hero = Image.open(os.path.join(ROOT, 'store/itch-background.jpg')).convert('RGB')
     save(fit(hero, 1920), os.path.join(IMG, 'hero.webp'), 70)
