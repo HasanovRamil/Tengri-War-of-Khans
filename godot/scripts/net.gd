@@ -12,8 +12,8 @@ signal wallet_changed ## Qut changed on the server (a game credited, an itch pay
 signal mail_changed ## a new letter came (server/mail.ts)
 
 const CFG := "user://net.cfg"
-## the game's server, behind the ocaq.net HTTPS proxy (the proxy strips /ramilisaugur)
-const DEFAULT_SERVER := "https://api.ocaq.net/ramilisaugur"
+## the game's server, behind the official TENGRI domain
+const DEFAULT_SERVER := "https://tengriwarofkhans.com"
 
 var server := DEFAULT_SERVER
 var token := ""
