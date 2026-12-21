@@ -188,7 +188,7 @@
 </div>
 
 <script>
-const BASE = location.pathname.replace(/\/(admin\/?)?$/, ''); // '/', '/admin' → ''
+const ADMIN_PATH_SEGMENT = location.pathname.split('/').filter(Boolean)[0] || '';\nconst BASE = '/' + ADMIN_PATH_SEGMENT;
 const $ = (id) => document.getElementById(id);
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 let token = localStorage.getItem('tengri_admin_token');
