@@ -197,7 +197,7 @@ document.getElementById('analyticsLink').href = BASE + '/analytics';
 let users = [], games = [], reports = [], promos = [], complaints = [], complaintReport = null, complaintFilter = 'open', tab = 'overview';
 
 async function api(path, opts = {}) {
-  const r = await fetch(BASE + path, {
+  const r = await fetch(path, {
     method: opts.method || 'GET',
     headers: { 'Content-Type': 'application/json', ...(token ? { Authorization: 'Bearer ' + token } : {}), ...(opts.headers || {}) },
     body: opts.body ? JSON.stringify(opts.body) : undefined,
@@ -234,7 +234,7 @@ $('loginForm').onsubmit = async (e) => {
     try { await api('/api/admin/me', { login: true }); }
     catch (err) {
       // a moderator has no access here, only to the analytics pages
-      const m = await fetch(BASE + '/api/analytics/me', { headers: { Authorization: 'Bearer ' + token } });
+      const m = await fetch('/api/admin/analytics/me', { headers: { Authorization: 'Bearer ' + token } });
       if (!m.ok) throw err;
       localStorage.setItem('tengri_admin_token', token);
       location.href = BASE + '/analytics';
