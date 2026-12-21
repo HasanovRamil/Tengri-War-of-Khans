@@ -3278,10 +3278,6 @@ if (ADMIN.path) {
   app.get(`/${ADMIN.path}/analytics`, page('admin-analytics.html'));
 }
 
-// The bare address is the official website (Caddy serves it at https://tengriwarofkhans.com/); someone who opens
-// the old proxy's bare address is sent there.
-const SITE_URL = (process.env.SITE_URL ?? 'https://tengriwarofkhans.com').replace(/\/+$/, '');
-app.get('/', (_req, res) => res.redirect(302, SITE_URL + '/'));
 
 app.get('/api/admin/me', adminAuth, (req, res) => {
   const u = (req as AuthedRequest).user;
@@ -3966,6 +3962,22 @@ app.post('/api/admin/games/:id/delete', adminAuth, (req, res) => {
   ping(g);
   res.json({ ok: true });
 });
+
+// The official website (website/: the home page, its styles and scripts, robots.txt, sitemap.xml). Caddy can serve
+// these files itself, but the server serves them too, so https://tengriwarofkhans.com/ shows the site whatever
+// proxy is in front. After every route above, so a file never shadows the API, the legal pages or the admin panel.
+// README.md and hidden files are not served.
+{
+  const site = express.static(path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'website'), {
+    index: 'index.html',
+    dotfiles: 'ignore',
+    redirect: false,
+    setHeaders: (res, file) => {
+      if (file.endsWith('.html')) res.setHeader('Cache-Control', 'no-cache');
+    },
+  });
+  app.use((req, res, next) => (/^\/readme\.md$/i.test(req.path) ? next() : site(req, res, next)));
+}
 
 // Anything else: a plain 404 (no framework page that names the software)
 app.use((req, res) => {
