@@ -240,7 +240,7 @@ let section = 'overview';
 const state = {};
 
 async function api(path, opts = {}) {
-  const r = await fetch(BASE + path, { method: opts.method || 'GET', headers: { 'Content-Type': 'application/json', ...(token ? { Authorization: 'Bearer ' + token } : {}), ...(opts.headers || {}) }, body: opts.body ? JSON.stringify(opts.body) : undefined });
+  const r = await fetch(path, { method: opts.method || 'GET', headers: { 'Content-Type': 'application/json', ...(token ? { Authorization: 'Bearer ' + token } : {}), ...(opts.headers || {}) }, body: opts.body ? JSON.stringify(opts.body) : undefined });
   if (opts.raw) return r;
   const j = await r.json().catch(() => ({}));
   if (r.status === 401) { showLogin(); const e = new Error('401'); e.status = 401; throw e; }
@@ -607,7 +607,7 @@ function showLogin(msg) {
 $('loginForm').onsubmit = async (e) => {
   e.preventDefault(); $('lerr').textContent = '';
   try {
-    const r = await fetch(BASE + '/api/auth/login', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ login: $('lname').value, password: $('lpass').value }) });
+    const r = await fetch('/api/auth/login', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ login: $('lname').value, password: $('lpass').value }) });
     const j = await r.json().catch(() => ({}));
     if (!r.ok) { $('lerr').textContent = j.error || r.status; return; }
     token = j.token;
