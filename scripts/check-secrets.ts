@@ -35,7 +35,7 @@ const SECRET_PATTERNS: { name: string; re: RegExp }[] = [
   // a server env name assigned a non-empty string literal in client code, e.g. ITCH_SECRET = "abc"
   {
     name: 'hardcoded server secret',
-    re: /\b(ITCH_SECRET|SMTP_PASS|SMTP_USER|ADMIN_EMAILS|MAIL_FROM|CONTACT_EMAIL|JWT_SECRET|SESSION_SECRET|DB_PASSWORD)\b\s*[:=]\s*["'`][^"'`]+["'`]/,
+    re: /\b(ITCH_SECRET|SMTP_PASS|SMTP_USER|ADMIN_EMAILS|ADMIN_PATH|MAIL_FROM|CONTACT_EMAIL|JWT_SECRET|SESSION_SECRET|DB_PASSWORD)\b\s*[:=]\s*["'`][^"'`]+["'`]/,
   },
 ];
 

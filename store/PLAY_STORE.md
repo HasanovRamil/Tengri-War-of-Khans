@@ -4,8 +4,8 @@
 - `app.json`: paket adı `net.ocaq.tengri`, versionCode 1, ikonlar, splash
 - `eas.json`: `production` profili Play üçün `.aab` yığır
 - `store/icon-512.png`, `store/feature-graphic-1024x500.png`
-- Məxfilik siyasəti: https://api.ocaq.net/ramilisaugur/privacy (server yenilənəndən sonra)
-- Hesab silmə: tətbiqdə (Əsas ekran → Hesabı sil) və https://api.ocaq.net/ramilisaugur/delete-account
+- Məxfilik siyasəti: https://tengriwarofkhans.com/privacy (server yenilənəndən sonra; Play Console-da da bu ünvanı yaz)
+- Hesab silmə: tətbiqdə (Əsas ekran → Hesabı sil) və https://tengriwarofkhans.com/delete-account
 
 > Paket adı (`net.ocaq.tengri`) Play-ə ilk yükləmədən sonra **dəyişmir**. Başqa ad istəyirsənsə, ilk build-dən əvvəl `app.json`-da dəyiş.
 
@@ -61,7 +61,7 @@ Tengri: War of Khans is a turn-based strategy game about the Turkic khaganates a
   - Şəxsi məlumat → **E-poçt ünvanı**, **İstifadəçi adı (User IDs)**: toplanır, paylaşılmır, məqsəd: *Hesab idarəsi*
   - Tətbiq fəaliyyəti → *Digər istifadəçi məzmunu* (online oyun əmrləri): toplanır, paylaşılmır, məqsəd: *Tətbiqin funksionallığı*
 - Məlumat ötürülərkən şifrələnir? **Bəli** (HTTPS)
-- İstifadəçi məlumatın silinməsini istəyə bilər? **Bəli** — link: https://api.ocaq.net/ramilisaugur/delete-account
+- İstifadəçi məlumatın silinməsini istəyə bilər? **Bəli** — link: https://tengriwarofkhans.com/delete-account
   - Tətbiq fəaliyyəti → *Tətbiqdaxili qarşılıqlı əlaqə* (tətbiqi açma sayı, tətbiqdə vaxt, oflayn oyun sayı — yalnız hesaba daxil olanda): toplanır, paylaşılmır, məqsəd: *Analitika*
   - Maliyyə → *Alış tarixçəsi*: toplanır, paylaşılmır, məqsəd: *Tətbiqin funksionallığı* (alınan hökmdarlar başqa cihazda da açılsın)
   - Maliyyə → *Alış tarixçəsi* həm də Qut paketlərini və Qut tarixçəsini (sandıqlar, mükafatlar) əhatə edir.
@@ -97,7 +97,7 @@ Tengri: War of Khans is a turn-based strategy game about the Turkic khaganates a
 Telefonda «Video izlə» düyməsi Google AdMob-un mükafatlı videosunu göstərir (`godot/scripts/ads.gd`). Qutu tətbiq yox, server yazır: video sona qədər baxılanda AdMob serverə `/api/ads/ssv` sorğusu göndərir (Google imzası yoxlanır, hər video bir dəfə, gündə ən çox `qut.video.perDay`). Banner və özü açılan reklam yoxdur. PC, Mac, veb və itch.io buildlərində reklam yoxdur; CI-nin debug APK-sı Gradle build olmadığı üçün onda da video yoxdur — reklamı Play-dən (daxili test) yüklənən AAB-də yoxla.
 
 1. admob.google.com → **Apps → Add app** → Android, «Play-də var» → `net.ocaq.tengri`. App ID (`ca-app-pub-…~…`) → `godot/project.godot`, `[admob]` bölməsi, `general/android/app_id`.
-2. **Ad units → Add → Rewarded**. Mükafat: `10` / `Qut`. **Server-side verification** → callback URL: `https://api.ocaq.net/ramilisaugur/api/ads/ssv`. Ad unit ID (`ca-app-pub-…/…`) → `shared/store.json` → `qut.video.adUnit.android` (sonra `npx tsx scripts/sync-shared.ts`).
+2. **Ad units → Add → Rewarded**. Mükafat: `10` / `Qut`. **Server-side verification** → callback URL: `https://tengriwarofkhans.com/api/ads/ssv`. Ad unit ID (`ca-app-pub-…/…`) → `shared/store.json` → `qut.video.adUnit.android` (sonra `npx tsx scripts/sync-shared.ts`).
 3. **Privacy & messaging → GDPR**: mesaj yaratmaq lazım deyil — hər sorğu `tag_for_under_age_of_consent` ilə gedir, fərdiləşdirilməmiş reklam (`npa=1`) istənir.
 4. **app-ads.txt**: AdMob-un verdiyi sətri saytın kökünə (`/app-ads.txt`) qoy, Play-dəki developer saytı ilə eyni domen olmalıdır.
 5. Play Console: **Contains ads: Bəli**, Data safety (yuxarıda), **Advertising ID** bəyannaməsi: «Bəli, reklam üçün» (SDK `AD_ID` icazəsini özü əlavə edir).

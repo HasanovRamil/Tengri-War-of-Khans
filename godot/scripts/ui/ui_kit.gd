@@ -473,7 +473,7 @@ static func open_settings(host: Control, on_text: Callable, actions: Array = [])
 		pv[1].add_child(links)
 		for l in [["Əlaqə", "/contact", "privacy_contact"], ["Məlumatlarımı yüklə", "/my-data", "privacy_my_data"]]:
 			var page: String = l[1]
-			var lb := button(I18n.t(l[0]), func(): OS.shell_open(Net.server + page), "second")
+			var lb := button(I18n.t(l[0]), func(): OS.shell_open(Net.base_url() + page), "second")
 			lb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 			lb.set_meta(l[2], true)
 			links.add_child(lb)

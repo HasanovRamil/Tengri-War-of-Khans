@@ -188,12 +188,16 @@
 </div>
 
 <script>
-const BASE = location.pathname.replace(/\/(admin\/?)?$/, ''); // '/ramilisaugur/', '/ramilisaugur/admin' → '/ramilisaugur'
+// The panel opens only at its private address, …/<ADMIN_PATH>/ (server/admin-path.ts). The address is not written
+// here: PANEL is this page's own folder, BASE the server's root in front of it (empty on tengriwarofkhans.com,
+// '/ramilisaugur' through the old proxy).
+const PANEL = location.pathname.replace(/[^/]*$/, '');
+const BASE = PANEL.replace(/[^/]+\/$/, '').replace(/\/$/, '');
 const $ = (id) => document.getElementById(id);
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 let token = localStorage.getItem('tengri_admin_token');
-// the analytics pages (players, money, ads, rulers, chests, the audit log) live at /admin/analytics
-document.getElementById('analyticsLink').href = BASE + '/admin/analytics';
+// the analytics pages (players, money, ads, rulers, chests, the audit log) live at …/<ADMIN_PATH>/analytics
+document.getElementById('analyticsLink').href = PANEL + 'analytics';
 let users = [], games = [], reports = [], promos = [], complaints = [], complaintReport = null, complaintFilter = 'open', tab = 'overview';
 
 async function api(path, opts = {}) {
@@ -237,7 +241,7 @@ $('loginForm').onsubmit = async (e) => {
       const m = await fetch(BASE + '/api/admin/analytics/me', { headers: { Authorization: 'Bearer ' + token } });
       if (!m.ok) throw err;
       localStorage.setItem('tengri_admin_token', token);
-      location.href = BASE + '/admin/analytics';
+      location.href = PANEL + 'analytics';
       return;
     }
     localStorage.setItem('tengri_admin_token', token);

@@ -103,17 +103,16 @@ curl.exe http://217.76.62.247:1313/api/health
 - Cavab gəlmirsə, serverin firewall-u 1313 portunu bağlayır. Bunu açmaq üçün root lazımdır —
   **admin-dən xahiş et**: `sudo ufw allow 1313/tcp` (və ya Contabo panelində firewall varsa, orada 1313/TCP-ni aç).
 
-## 7. İctimai ünvan: https://api.ocaq.net/ramilisaugur
+## 7. İctimai ünvan: https://tengriwarofkhans.com
 
-Admin-in HTTPS proksisi `https://api.ocaq.net/ramilisaugur/...` sorğularını bu serverin 1313 portuna ötürür
-(prefiksi silərək; silməsə də server özü silir). Tətbiq bu ünvana özü qoşulur — IP görünmür.
+Rəsmi domen: sayt, API (`/api/...`), WebSocket (`wss://tengriwarofkhans.com/ws`), hüquqi səhifələr və yükləmələr.
+Serverdə Caddy saytı `website/` qovluğundan verir, qalan hər şeyi bu serverin 1313 portuna ötürür (`deploy/Caddyfile`).
+DNS, SSL və Caddy quraşdırması addım-addım: **`docs/domain-deploy.md`**.
 
-Yoxlama (brauzerdə və ya Windows-da):
-`curl.exe https://api.ocaq.net/ramilisaugur/api/health` → `{"ok":true,...}`
+Yoxlama: `curl.exe https://tengriwarofkhans.com/api/health` → `{"ok":true,...}`
 
-WebSocket ünvanı: `wss://api.ocaq.net/ramilisaugur/ws`. Proksi WebSocket-i ötürmürsə oyun yenə işləyir
-(hər bir neçə saniyədən bir yoxlayır), sadəcə xəbərlər bir az gec gəlir. Admin nginx-də bunu əlavə edə bilər:
-`proxy_http_version 1.1; proxy_set_header Upgrade $http_upgrade; proxy_set_header Connection "upgrade";`
+Köhnə ünvan `https://api.ocaq.net/ramilisaugur` (ocaq.net admininin HTTPS proksisi, 1313 portuna) köhnə tətbiq
+versiyaları üçün keçid dövründə işləməyə davam etməlidir; yeni versiyalar yeni domenə keçir.
 
 ## 8. Tətbiqdə
 
@@ -152,17 +151,22 @@ Oyunlar və hesablar `server/data/` qovluğunda saxlanılır — onu silmə.
 
 - Gmail tətbiq parolu, SSH private key və passphrase heç kimə göndərilmir (Claude-a da).
 - Söhbətdə paylaşılan köhnə Gmail tətbiq parolunu Google hesabından sil, yenisini yarat və ancaq `server/.env`-ə yaz.
-- Mağaza (App Store / Play Store) versiyası üçün HTTPS lazım olacaq: domen + Caddy (bax `README.md`). Bunu admin quracaq, çünki 80/443 portları root tələb edir.
+- HTTPS rəsmi domendə Caddy ilə işləyir (`docs/domain-deploy.md`); 80/443 portları və Caddy quraşdırması root tələb edir.
 
 ## Admin paneli
 
-Ünvan: **https://api.ocaq.net/ramilisaugur/admin**
+Ünvan: **https://tengriwarofkhans.com/&lt;ADMIN_PATH&gt;/** — gizli yol yalnız serverin `server/.env` faylındadır.
+`/admin` və `/admin/analytics` hamı üçün 404 qaytarır.
 
 1. Əvvəl oyunda adi qaydada qeydiyyatdan keç (istifadəçi adı + e-poçt + şifrə).
-2. Serverdə `nano server/.env` → sətir əlavə et (bir neçə admin vergüllə):
+2. Serverdə gizli yol yarat: `openssl rand -hex 24` (48 simvol).
+3. `nano server/.env` → sətirlər (bir neçə admin vergüllə):
    `ADMIN_EMAILS=senin@gmail.com`
-3. `bash server/deploy.sh`
-4. Paneli aç və oyundakı istifadəçi adın / e-poçtun və şifrənlə daxil ol.
+   `ADMIN_PATH=<yuxarıdakı əmrin nəticəsi>`
+4. `bash server/deploy.sh`
+5. `https://tengriwarofkhans.com/<ADMIN_PATH>/` aç və oyundakı istifadəçi adın / e-poçtun və şifrənlə daxil ol.
+   Gizli yol tək başına giriş vermir: hesabın e-poçtu `ADMIN_EMAILS`-də olmalıdır. Yolu heç yerdə paylaşma;
+   sızıbsa `ADMIN_PATH`-i dəyiş və deploy et.
 
 Panel: istifadəçilər (onlayn, son giriş, oyunları, bloklama, bütün cihazlardan çıxartma),
 oyunlar (oyunçular, xal, şəhər, qoşun, ehtiyat, kim gözlənilir, silmə), statistika və serverin vəziyyəti.
@@ -177,7 +181,7 @@ Hər gün bir dəfə (`COMPLAINTS_REPORT_HOUR`, Bakı vaxtı, susmaya görə 9) 
 
 ## Analitika paneli
 
-Ünvan: **https://api.ocaq.net/ramilisaugur/admin/analytics** (köhnə paneldə "Analitika →" düyməsi).
+Ünvan: **https://tengriwarofkhans.com/&lt;ADMIN_PATH&gt;/analytics** (əsas paneldə "Analitika →" düyməsi).
 Oyunçular, gəlir, reklam, hökmdarlar, sandıqlar, Qut iqtisadiyyatı, alışlar, maliyyə hesabatı (CSV), audit jurnalı.
 Moderatorlar üçün `MODERATOR_EMAILS=...` (və ya paneldə "Ayarlar və işçilər"). Ətraflı: `server/ANALYTICS.md`.
 Cihaz/sessiya məlumatı toplama paneldə "Ayarlar"dan açılır və əvvəlcə məxfilik siyasəti yenilənməlidir.
@@ -191,7 +195,7 @@ Cihaz/sessiya məlumatı toplama paneldə "Ayarlar"dan açılır və əvvəlcə 
 Oyun alış linkini serverdən alır, alıcı itch.io-da ödəyir, itch onu serverə qaytarır və hökmdar hesaba yazılır. Bunun işləməsi üçün üç şey lazımdır:
 
 1. **itch dashboard → oyun → Edit game → "Sub-products & DLC"** (bu tab yoxdursa, itch bu funksiyanı hesabında hələ açmayıb — itch dəstəyinə yaz: support@itch.io).
-2. Səhifənin altında **Redeem URL**: `https://api.ocaq.net/ramilisaugur/api/store/itch-redeem` → Save. itch bir **secret** göstərəcək.
+2. Səhifənin altında **Redeem URL**: `https://tengriwarofkhans.com/api/store/itch-redeem` → Save. itch bir **secret** göstərəcək.
 3. Hər sətir üçün bir sub-product yarat: siyahı `store/itch-products.csv`-dədir (759 sətir, `npx tsx scripts/store-products.ts` yenidən yaradır).
    itch-də ölkəyə görə qiymət yoxdur, ona görə hər məhsul 3 dəfədir — telefondakı kimi:
    - `king_byzantium_1` — standart qiymət ($1.00), `king_byzantium_1_az` — Azərbaycan 50% ($0.50), `king_byzantium_1_high` — yüksək maaşlı ölkələr +50% ($1.50).
@@ -205,6 +209,6 @@ Oyun alış linkini serverdən alır, alıcı itch.io-da ödəyir, itch onu serv
    ITCH_GAME_URL=https://ramilhasanov00.itch.io/tengri-war-of-khans
    ```
    `ITCH_GAME_URL` oyunun itch səhifəsinin tam ünvanıdır (sonunda `/` olmadan). Sonra `bash server/deploy.sh`.
-5. Yoxla: `https://api.ocaq.net/ramilisaugur/api/health` cavabında `"itch":true` olmalıdır.
-   `https://api.ocaq.net/ramilisaugur/api/store/market` brauzerdə öz ölkəni göstərməlidir (`"country":"AZ","market":"az"`). Başqa ölkə və ya boş göstərirsə, proksi alıcının IP-sini ötürmür (X-Forwarded-For) — onda hamı serverin/proksinin ölkəsinin qiymətini görər, ocaq.net proksisini yoxlamaq lazımdır. Sonra oyunda bir hökmdar al — ödənişdən sonra brauzerdə "Təşəkkürlər!" səhifəsi çıxmalı, oyunda hökmdar 10 saniyə ərzində açılmalıdır.
+5. Yoxla: `https://tengriwarofkhans.com/api/health` cavabında `"itch":true` olmalıdır.
+   `https://tengriwarofkhans.com/api/store/market` brauzerdə öz ölkəni göstərməlidir (`"country":"AZ","market":"az"`). Başqa ölkə və ya boş göstərirsə, proksi alıcının IP-sini ötürmür (X-Forwarded-For) — onda hamı serverin/proksinin ölkəsinin qiymətini görər, Caddy-ni (və önündə Cloudflare varsa onu) yoxlamaq lazımdır. Sonra oyunda bir hökmdar al — ödənişdən sonra brauzerdə "Təşəkkürlər!" səhifəsi çıxmalı, oyunda hökmdar 10 saniyə ərzində açılmalıdır.
    Xəta olsa loglarda `itch redeem:` sətrinə bax.

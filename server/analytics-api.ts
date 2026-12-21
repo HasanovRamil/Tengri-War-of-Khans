@@ -11,6 +11,7 @@ import privacy from '../shared/privacy.json';
 const PORT = 3996;
 const base = `http://127.0.0.1:${PORT}`;
 const SECRET = 'itch-analytics-secret';
+const ADMIN_PATH = crypto.randomBytes(24).toString('hex');
 const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'tengri-analytics-'));
 const adKey = crypto.generateKeyPairSync('ec', { namedCurve: 'prime256v1' });
 const ADMOB_TEST_KEYS = JSON.stringify({ keys: [{ keyId: 7, pem: adKey.publicKey.export({ type: 'spki', format: 'pem' }) }] });
@@ -20,7 +21,7 @@ const adCallback = (userId: string, tx: string) => {
   return `/api/ads/ssv?${data}&signature=${sig}&key_id=7`;
 };
 const srv = spawn(process.execPath, ['--import', 'tsx', 'index.ts'], {
-  env: { ...process.env, ADMOB_TEST_KEYS, PORT: String(PORT), DATA_DIR: dir, DEV_SHOW_CODE: '1', ITCH_SECRET: SECRET, ITCH_GAME_URL: 'https://example.itch.io/tengri', ADMIN_EMAILS: 'boss@example.com', MODERATOR_EMAILS: 'mod@example.com', ANALYTICS_CACHE_MS: '0', GOOGLE_PLAY_PACKAGE: '', GOOGLE_SERVICE_ACCOUNT_FILE: '' },
+  env: { ...process.env, ADMOB_TEST_KEYS, PORT: String(PORT), DATA_DIR: dir, DEV_SHOW_CODE: '1', ITCH_SECRET: SECRET, ITCH_GAME_URL: 'https://example.itch.io/tengri', ADMIN_EMAILS: 'boss@example.com', ADMIN_PATH, MODERATOR_EMAILS: 'mod@example.com', ANALYTICS_CACHE_MS: '0', GOOGLE_PLAY_PACKAGE: '', GOOGLE_SERVICE_ACCOUNT_FILE: '' },
   stdio: 'inherit',
 });
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
@@ -72,7 +73,8 @@ try {
   check((await raw('GET', '/api/admin/analytics/overview')).status === 401, 'nobody signed in: 401');
   check((await raw('GET', '/api/admin/analytics/overview', pl.token)).status === 403, 'a player gets 403 from the analytics');
   check((await raw('GET', '/api/admin/analytics/players', pl.token)).status === 403 && (await raw('GET', `/api/admin/analytics/players/${pl.id}`, pl.token)).status === 403, 'a player cannot read player profiles');
-  check((await raw('GET', '/admin/analytics')).status === 200, 'the analytics page itself opens (the data needs a staff token)');
+  check((await raw('GET', `/${ADMIN_PATH}/analytics`)).status === 200, 'the analytics page itself opens at the private path (the data needs a staff token)');
+  check((await raw('GET', '/admin/analytics')).status === 404, 'the old public /admin/analytics answers 404');
   const meMod = await call('GET', '/api/admin/analytics/me', mod.token);
   check(meMod.role === 'moderator' && !meMod.perms.includes('finance.view'), 'a moderator from MODERATOR_EMAILS has the moderator role');
   check((await raw('POST', '/api/admin/analytics/settings', mod.token, { collect: true })).status === 403, 'a moderator cannot change settings');

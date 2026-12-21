@@ -76,6 +76,9 @@ static func _android_notice() -> bool:
 	return OS.has_feature("android") and OS.has_feature("template")
 
 
+## the game's server on the official domain: the same as Net.DEFAULT_SERVER (net.gd), written out because this
+## script must not load other scripts before a new pack is mounted
+const SERVER := "https://tengriwarofkhans.com"
 const PLAY_URL := "https://play.google.com/store/apps/details?id=net.ocaq.tengri"
 const APK_URL := "https://github.com/HasanovRamil/Tengri-War-of-Khans/releases/download/android-latest/tengri.apk"
 
@@ -106,7 +109,7 @@ func _check_android() -> void:
 		return
 	var api := OS.get_environment("TENGRI_SERVER")
 	if api == "":
-		api = "https://api.ocaq.net/ramilisaugur"
+		api = SERVER
 	var v = await _get_json(api + "/api/app-version?t=%d" % Time.get_unix_time_from_system())
 	if typeof(v) != TYPE_DICTIONARY:
 		return
@@ -121,7 +124,7 @@ func _check_android() -> void:
 
 func server() -> String:
 	var s := OS.get_environment("TENGRI_UPDATE_BASE")
-	return s if s != "" else "https://api.ocaq.net/ramilisaugur/desktop/godot"
+	return s if s != "" else SERVER + "/desktop/godot"
 
 
 func _check() -> void:

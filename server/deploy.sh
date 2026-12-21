@@ -92,13 +92,13 @@ done
 if [ "$OK" = 1 ]; then
   cat /tmp/tengri-health
   echo
-  # the app talks to the public HTTPS address (the ocaq.net proxy forwards it to this port)
-  PUBLIC_URL="${PUBLIC_URL:-https://api.ocaq.net/ramilisaugur}"
+  # the app talks to the official HTTPS address (Caddy forwards /api and /ws to this port, docs/domain-deploy.md)
+  PUBLIC_URL="${PUBLIC_URL:-https://tengriwarofkhans.com}"
   if curl -fsS -m 10 "$PUBLIC_URL/api/health" >/dev/null 2>&1; then
     echo "Hazırdır! Tətbiq bu ünvanla işləyir: $PUBLIC_URL (yoxlandı ✓)"
   else
     echo "Server bu kompüterdə işləyir (port $PORT), amma $PUBLIC_URL cavab vermədi."
-    echo "HTTPS proksinin bu porta yönləndiyini yoxla."
+    echo "DNS-i və Caddy-nin bu porta yönləndiyini yoxla (docs/domain-deploy.md)."
   fi
 else
   echo "Server cavab vermədi. Loglara bax:"

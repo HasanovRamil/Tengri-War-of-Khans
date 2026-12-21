@@ -29,6 +29,7 @@ import { FREE_LEVEL1, RENAMED_CIVS, SALE_HOLD, bestOwnedRuler, buyBlocker, grant
 import { Economy, type TxOptions } from './economy';
 import { Analytics, sha256, type CatalogPrice } from './analytics';
 import { mountAdminAnalytics, limiter, type AccountRow } from './admin-analytics';
+import { ADMIN_PAGE_HEADERS, adminPathFrom } from './admin-path';
 import { admobConfig, fetchAdmobReport, fetchPlayOrder } from './revenue-sources';
 import { QUT, ADMIN_GIFT_MAX_QUT, creditAdminGift, creditPromo, normPromo, addGame, buyRotation, buyRuler, claimLevel, claimMission, claimStarter, claimStreak, claimVideo, collectionState, completeCollection, creditOnline, creditPack, creditVideo, openChest, openWeekly, parseQutPack, payLeaderboard, refundPack, restoreStreak, rotationOf, rulerPrice, snapshot as walletSnapshot, standings, weekEnds, weekNumber, type OnlineResult, type Wallet } from '../src/game/wallet';
 import { COLLECTIONS, ROSTER, RULER_BY_ID, ownsRuler, onSale, playable } from '../src/game/roster';
@@ -911,13 +912,15 @@ function summary(g: Game, userId?: string) {
 
 // ---------- HTTP ----------
 
-// The public address is https://api.ocaq.net/ramilisaugur. The proxy normally strips
-// that prefix; if it ever passes it through, drop it here so both ways work.
+// The official address is https://tengriwarofkhans.com: Caddy serves the website and passes the API, the WebSocket,
+// the legal pages, the downloads and the private admin path to this server (server/Caddyfile, docs/domain-deploy.md).
+// Older game builds still reach it through the old https://api.ocaq.net/ramilisaugur proxy. That proxy normally
+// strips the prefix; if it ever passes it through, drop it here so both ways work.
 const BASE_PATH = (process.env.BASE_PATH ?? '/ramilisaugur').replace(/\/+$/, '');
 const stripBase = (url: string) => (BASE_PATH && (url === BASE_PATH || url.startsWith(BASE_PATH + '/') || url.startsWith(BASE_PATH + '?')) ? url.slice(BASE_PATH.length) || '/' : url);
 
 const app = express();
-// behind the ocaq.net HTTPS proxy: req.ip is the client from the last X-Forwarded-For hop
+// behind one HTTPS proxy (Caddy, or the old ocaq.net proxy): req.ip is the client from the last X-Forwarded-For hop
 app.set('trust proxy', 1);
 app.use(compression());
 app.use((req, _res, next) => {
@@ -1607,6 +1610,11 @@ function privacyHtml(): string {
 
 app.get('/privacy', (_req, res) => {
   res.type('html').send(PAGE('Məxfilik siyasəti — Tengri: War of Khans', privacyHtml()));
+});
+// The terms of use are part of the same rules text (shared/privacy.json: "Terms of Use and Privacy Policy"):
+// the website's Terms of Service link opens the same page, so there is one text and nothing new to agree to.
+app.get('/terms', (_req, res) => {
+  res.type('html').send(PAGE('İstifadə şərtləri və məxfilik siyasəti — Tengri: War of Khans', privacyHtml()));
 });
 
 app.get('/api/me', auth, (req, res) => {
@@ -3243,18 +3251,29 @@ app.use('/api/admin', (req, res, next) => {
   next();
 });
 
-// The analytics pages of the admin panel (server/admin-analytics.html)
-app.get('/admin/analytics', (_req, res) => {
-  res.setHeader('Cache-Control', 'no-store');
-  res.setHeader('X-Frame-Options', 'DENY');
-  res.sendFile(path.join(path.dirname(fileURLToPath(import.meta.url)), 'admin-analytics.html'));
-});
+// The admin panel lives only at the private ADMIN_PATH from server/.env (server/admin-path.ts):
+//   …/<ADMIN_PATH>/            the panel (server/admin.html)
+//   …/<ADMIN_PATH>/analytics   the analytics pages (server/admin-analytics.html)
+// /admin and /admin/analytics are not routes any more and answer 404 like any unknown page. Without a valid
+// ADMIN_PATH the panel pages are closed everywhere. The /api/admin/* calls keep their own sign-in and e-mail check.
+const ADMIN = adminPathFrom(process.env.ADMIN_PATH);
+if (ADMIN.error) console.error(`Admin panel closed: ${ADMIN.error}`);
+if (ADMIN.path) {
+  const page = (file: string) => (_req: Request, res: Response) => {
+    for (const [k, v] of Object.entries(ADMIN_PAGE_HEADERS)) res.setHeader(k, v);
+    res.sendFile(path.join(path.dirname(fileURLToPath(import.meta.url)), file));
+  };
+  // without the trailing slash the panel's relative links would lose the secret segment: add it (relative
+  // redirect, so it also works behind a proxy that keeps a prefix in front)
+  app.get(`/${ADMIN.path}`, (req, res, next) => (req.path === `/${ADMIN.path}` ? res.redirect(301, `${ADMIN.path}/`) : next()));
+  app.get(`/${ADMIN.path}/`, page('admin.html'));
+  app.get(`/${ADMIN.path}/analytics`, page('admin-analytics.html'));
+}
 
-// The admin panel opens both at the bare address (https://api.ocaq.net/ramilisaugur/) and at /admin
-app.get(['/', '/admin'], (_req, res) => {
-  res.setHeader('Cache-Control', 'no-store');
-  res.sendFile(path.join(path.dirname(fileURLToPath(import.meta.url)), 'admin.html'));
-});
+// The bare address is the official website (Caddy serves it at https://tengriwarofkhans.com/); someone who opens
+// the old proxy's bare address is sent there.
+const SITE_URL = (process.env.SITE_URL ?? 'https://tengriwarofkhans.com').replace(/\/+$/, '');
+app.get('/', (_req, res) => res.redirect(302, SITE_URL + '/'));
 
 app.get('/api/admin/me', adminAuth, (req, res) => {
   const u = (req as AuthedRequest).user;
@@ -3940,6 +3959,12 @@ app.post('/api/admin/games/:id/delete', adminAuth, (req, res) => {
   res.json({ ok: true });
 });
 
+// Anything else: a plain 404 (no framework page that names the software)
+app.use((req, res) => {
+  if (req.path.startsWith('/api/')) return void res.status(404).json({ error: 'Tapılmadı' });
+  res.status(404).type('text/plain').send('Not found');
+});
+
 const server = http.createServer(app);
 const wss = new WebSocketServer({ server, verifyClient: ({ req }) => new URL(stripBase(req.url ?? '/'), 'http://x').pathname === '/ws' });
 wss.on('connection', (ws, req) => {
@@ -3995,7 +4020,7 @@ wss.on('connection', (ws, req) => {
 setInterval(() => wss.clients.forEach((c) => c.readyState === WebSocket.OPEN && c.ping()), 25000);
 
 server.listen(PORT, () =>
-  console.log(`Tengri server on :${PORT}, data in ${DATA_DIR}, admins: ${ADMIN_EMAILS.size}, e-mail login: ${EMAIL_AUTH ? `SMTP (${SMTP_HOST}:${SMTP_PORT})` : DEV_SHOW_CODE ? 'dev codes' : 'OFF — configure SMTP_HOST / SMTP_USER / SMTP_PASS / MAIL_FROM'}`),
+  console.log(`Tengri server on :${PORT}, data in ${DATA_DIR}, admins: ${ADMIN_EMAILS.size}, admin panel: ${ADMIN.path ? 'on (private ADMIN_PATH)' : 'closed (no valid ADMIN_PATH)'}, e-mail login: ${EMAIL_AUTH ? `SMTP (${SMTP_HOST}:${SMTP_PORT})` : DEV_SHOW_CODE ? 'dev codes' : 'OFF — configure SMTP_HOST / SMTP_USER / SMTP_PASS / MAIL_FROM'}`),
 );
 // the newest build on Google Play, for the in-game update notice
 playTrackWatch();
