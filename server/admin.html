@@ -192,7 +192,9 @@
 // here: PANEL is this page's own folder, BASE the server's root in front of it (empty on tengriwarofkhans.com,
 // '/ramilisaugur' through the old proxy).
 const PANEL = location.pathname.replace(/[^/]*$/, '');
-const BASE = PANEL.replace(/[^/]+\/$/, '').replace(/\/$/, '');
+// the server says how many path parts the panel address has (data-admin-depth); BASE drops them from PANEL
+const DEPTH = Math.max(1, Number(document.documentElement.dataset.adminDepth) || 1);
+const BASE = PANEL.split('/').slice(0, -(DEPTH + 1)).join('/');
 const $ = (id) => document.getElementById(id);
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 let token = localStorage.getItem('tengri_admin_token');

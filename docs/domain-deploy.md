@@ -92,7 +92,7 @@ nano server/.env
 
 ```
 ADMIN_EMAILS=admin@gmail.com            # artıq varsa, olduğu kimi qalır
-ADMIN_PATH=<openssl əmrinin nəticəsi>   # ən azı 32 simvol: A-Z a-z 0-9 - _
+ADMIN_PATH=<openssl əmrinin nəticəsi>   # və ya öz seçdiyin yol, məs. ad/admin (aşağıya bax)
 SITE_URL=https://tengriwarofkhans.com
 ```
 
@@ -110,6 +110,9 @@ Serverin başlanğıc sətrində `admin panel: on (private ADMIN_PATH)` görünm
 `ADMIN_PATH` boş və ya səhvdirsə panel heç yerdə açılmır (`Admin panel closed: …` sətri səbəbi deyir), oyun isə işləyir.
 
 Gizli yol haqqında:
+- Format: 1–4 hissə, hissələr arasında `/` (məs. `ad/admin`), hər hissədə yalnız `A-Z a-z 0-9 - _`, cəmi ən azı 12 simvol,
+  `api`, `admin`, `privacy` kimi açıq ünvanla başlamır. Panel `https://tengriwarofkhans.com/<ADMIN_PATH>/` ünvanında,
+  analitika `…/<ADMIN_PATH>/analytics` ünvanında açılır. Uzun təsadüfi yol (`openssl rand -hex 24`) ən çətin tapılanıdır.
 - Yolu GitHub-a, sayta, söhbətə, skrinşota yazmayın. Brauzerdə əlfəcin kimi saxlayın.
 - Yol tək başına giriş vermir: panelə yenə `ADMIN_EMAILS`-dəki hesabla (şifrə ilə) daxil olmaq lazımdır;
   bütün `/api/admin/*` sorğuları əvvəlki kimi giriş və admin e-poçtu yoxlaması tələb edir.

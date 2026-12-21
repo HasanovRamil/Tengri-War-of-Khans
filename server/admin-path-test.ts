@@ -18,8 +18,12 @@ const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 const good = crypto.randomBytes(24).toString('hex');
 check(adminPathFrom(undefined).path === '' && !adminPathFrom(undefined).error, 'no ADMIN_PATH: the panel is closed, quietly');
 check(adminPathFrom(`/${good}/`).path === good, 'slashes around the value are dropped');
-check(!!adminPathFrom('admin').error && !!adminPathFrom('x'.repeat(ADMIN_PATH_MIN - 1)).error, 'a short or guessable value is refused');
-check(!!adminPathFrom(`${good}/x`).error && !!adminPathFrom(`${good}?a`).error && !!adminPathFrom(`${good}.html`).error, 'only one segment of URL-safe characters');
+check(adminPathFrom(good).depth === 1, 'one part: depth 1');
+check(!!adminPathFrom('admin').error && !!adminPathFrom('x'.repeat(ADMIN_PATH_MIN - 1)).error, 'a short value is refused');
+check(!!adminPathFrom(`${good}?a`).error && !!adminPathFrom(`${good}.html`).error && !!adminPathFrom(`${good}//x`).error, 'only URL-safe parts with single slashes');
+check(!!adminPathFrom('admin/' + good).error && !!adminPathFrom('api/' + good).error && !!adminPathFrom('ramilisaugur/' + good).error, 'it never starts with a public path or the old proxy prefix');
+check(adminPathFrom('/team-panel/admin/').path === 'team-panel/admin' && adminPathFrom('team-panel/admin').depth === 2, 'a two-part path like name/admin is accepted');
+check(!!adminPathFrom('a1/b2/c3/d4/e5-more').error, 'at most four parts');
 check(adminPathFrom('A-b_' + 'c'.repeat(40)).path !== '', 'letters, digits, - and _ are accepted');
 
 // ---------- through the server ----------
@@ -63,7 +67,7 @@ try {
   check(noSlash.status === 301 && noSlash.headers.get('location') === `${good}/`, 'the private path without "/" gets it added (relative, so a proxy prefix stays)');
   const panel = await get(`/${good}/`);
   const html = await panel.text();
-  check(panel.status === 200 && html.includes('analyticsLink'), 'the panel opens at the private path');
+  check(panel.status === 200 && html.includes('analyticsLink') && html.includes('data-admin-depth="1"'), 'the panel opens at the private path and knows its depth');
   check(panel.headers.get('cache-control') === 'no-store' && panel.headers.get('x-robots-tag')?.includes('noindex') === true && panel.headers.get('referrer-policy') === 'no-referrer' && panel.headers.get('x-frame-options') === 'DENY', 'the panel is never cached, indexed, framed or sent on as a referrer');
   check(!html.includes(good), 'the page itself does not carry the address');
   const an = await get(`/${good}/analytics`);
@@ -86,6 +90,23 @@ try {
   check(unknown.status === 404 && (await unknown.json()).error === 'Tapılmadı', 'an unknown API path answers JSON 404');
   check(!log.includes(good), 'the private path is never printed in the log');
   check(log.includes('admin panel: on'), 'the start line says the panel is on');
+} finally {
+  await stop(srv);
+}
+
+// a two-part path (name/admin): the panel, its analytics and the "/" redirect work, the parts alone do not
+log = '';
+srv = start({ ADMIN_PATH: '/team-panel-x/admin/' });
+try {
+  await healthy();
+  const r = await get('/team-panel-x/admin');
+  check(r.status === 301 && r.headers.get('location') === 'admin/', 'name/admin without "/" gets it added (relative to its last part)');
+  const p2 = await get('/team-panel-x/admin/');
+  const h2 = await p2.text();
+  check(p2.status === 200 && h2.includes('data-admin-depth="2"'), 'the panel opens at name/admin/ and knows it has two parts');
+  check((await get('/team-panel-x/admin/analytics')).status === 200, 'the analytics open at name/admin/analytics');
+  check((await get('/team-panel-x/')).status === 404 && (await get('/admin')).status === 404 && (await get('/team-panel-x/admin/x')).status === 404, 'a part of the path, /admin or more than the path: 404');
+  check(!log.includes('team-panel-x'), 'the path is not printed in the log');
 } finally {
   await stop(srv);
 }

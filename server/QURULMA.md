@@ -159,7 +159,7 @@ Oyunlar və hesablar `server/data/` qovluğunda saxlanılır — onu silmə.
 `/admin` və `/admin/analytics` hamı üçün 404 qaytarır.
 
 1. Əvvəl oyunda adi qaydada qeydiyyatdan keç (istifadəçi adı + e-poçt + şifrə).
-2. Serverdə gizli yol yarat: `openssl rand -hex 24` (48 simvol).
+2. Gizli yolu seç: öz yolun (məs. `ad/admin`, ən azı 12 simvol) və ya təsadüfi `openssl rand -hex 24`. Format: `docs/domain-deploy.md`.
 3. `nano server/.env` → sətirlər (bir neçə admin vergüllə):
    `ADMIN_EMAILS=senin@gmail.com`
    `ADMIN_PATH=<yuxarıdakı əmrin nəticəsi>`

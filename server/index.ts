@@ -3259,13 +3259,21 @@ app.use('/api/admin', (req, res, next) => {
 const ADMIN = adminPathFrom(process.env.ADMIN_PATH);
 if (ADMIN.error) console.error(`Admin panel closed: ${ADMIN.error}`);
 if (ADMIN.path) {
+  // the pages learn how many path parts the panel address has (never the address itself), so they can find the
+  // server's root in front of it: <html … data-admin-depth="N">
+  const html = new Map<string, string>();
   const page = (file: string) => (_req: Request, res: Response) => {
     for (const [k, v] of Object.entries(ADMIN_PAGE_HEADERS)) res.setHeader(k, v);
-    res.sendFile(path.join(path.dirname(fileURLToPath(import.meta.url)), file));
+    let text = html.get(file);
+    if (text === undefined) {
+      text = fs.readFileSync(path.join(path.dirname(fileURLToPath(import.meta.url)), file), 'utf8').replace('<html lang="az">', `<html lang="az" data-admin-depth="${ADMIN.depth}">`);
+      html.set(file, text);
+    }
+    res.type('html').send(text);
   };
-  // without the trailing slash the panel's relative links would lose the secret segment: add it (relative
-  // redirect, so it also works behind a proxy that keeps a prefix in front)
-  app.get(`/${ADMIN.path}`, (req, res, next) => (req.path === `/${ADMIN.path}` ? res.redirect(301, `${ADMIN.path}/`) : next()));
+  // without the trailing slash the panel's relative links would lose the last part: add it (relative redirect to
+  // the last part + "/", so it also works behind a proxy that keeps a prefix in front)
+  app.get(`/${ADMIN.path}`, (req, res, next) => (req.path === `/${ADMIN.path}` ? res.redirect(301, `${ADMIN.path.split('/').pop()}/`) : next()));
   app.get(`/${ADMIN.path}/`, page('admin.html'));
   app.get(`/${ADMIN.path}/analytics`, page('admin-analytics.html'));
 }
