@@ -21,14 +21,16 @@ static func more_button(host: Control, civ: String, level: int, royal := "", ros
 ## A painted picture of a soldier of this state (null = none yet). `level` is 1…3. Soldiers and the
 ## city guard take a neighbouring ruler's picture when theirs is missing, as on the map; commanders
 ## (`variant` 1…level) only their own.
-static func art(civ: String, type: String, level: int, variant := 0) -> Texture2D:
+static func art(civ: String, type: String, level: int, variant := 0, rid := "") -> Texture2D:
+	if type != "commander":
+		return UnitView2D.soldier_art(civ, type, level, rid)
 	if not UnitView2D.SOLDIER_ART_FOLDER.has(civ):
 		return null
 	var folder: String = UnitView2D.SOLDIER_ART_FOLDER[civ]
 	if type == "commander":
 		var p := "res://art/units/%s/T%d/%s_commander_L%d_%d.webp" % [folder, level, civ, level, variant]
 		return load(p) if ResourceLoader.exists(p) else null
-	return UnitView2D.soldier_art(civ, type, level)
+	return null
 
 
 ## A square picture, or a big "?" where there is none yet
@@ -185,7 +187,7 @@ static func open(host: Control, civ: String, level: int, royal := "", roster_id 
 	g.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	var st_s := _card_state(civ, level)
 	for ut in ArmyView.COMMON + ["militia"]:
-		g.add_child(_lp_unit(civ, ut, level, u, st_s))
+		g.add_child(_lp_unit(civ, ut, level, u, st_s, SoldierArt.ruler_of_royal(royal)))
 	ah.add_child(g)
 	var own := royal
 	if own == "":
@@ -196,7 +198,7 @@ static func open(host: Control, civ: String, level: int, royal := "", roster_id 
 	right.add_child(army)
 
 
-static func _lp_unit(civ: String, ut: String, level: int, u: float, st_s: Dictionary) -> Control:
+static func _lp_unit(civ: String, ut: String, level: int, u: float, st_s: Dictionary, rid := "") -> Control:
 	var p := Lp.tile(u, Color.WHITE, 5.0)
 	p.name = "Unit_" + ut
 	p.custom_minimum_size = Vector2(92, 112) * u
@@ -204,7 +206,7 @@ static func _lp_unit(civ: String, ut: String, level: int, u: float, st_s: Dictio
 	p.tooltip_text = "%s\n❤ %d  ⚔ %d  🛡 %d  ➜ %d" % [I18n.unit_name(ut, civ), int(st.hp), int(st.attack), int(st.defense), int(st.move)]
 	p.mouse_filter = Control.MOUSE_FILTER_PASS
 	var v := Lp.v(u, 2)
-	var tex := art(civ, ut, level + 1)
+	var tex := art(civ, ut, level + 1, 0, rid)
 	if tex != null:
 		var t := TextureRect.new()
 		t.texture = tex

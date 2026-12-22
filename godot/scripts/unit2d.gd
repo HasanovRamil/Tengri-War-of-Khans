@@ -84,7 +84,12 @@ static func is_siege(type: String) -> bool:
 	return _siege_types.has(type)
 
 
-static func soldier_art(civ_id: String, type: String, level: int) -> Texture2D:
+## `rid`: the roster ruler who leads. His age decides the dress (SoldierArt), his flag flies beside the soldier.
+static func soldier_art(civ_id: String, type: String, level: int, rid := "") -> Texture2D:
+	if type != "king" and type != "commander" and not type.begins_with("royal_"):
+		var own := SoldierArt.picture(rid if rid != "" else SoldierArt.legacy_ruler(civ_id, level), type)
+		if own != null:
+			return own
 	if not SOLDIER_ART_FOLDER.has(civ_id) or type == "king" or type == "commander":
 		return null
 	# a ruler's 11th that is one of the state's own soldiers (units.json "baseOf": Fatih → Dəli) wears its picture
@@ -244,7 +249,9 @@ func _draw() -> void:
 	# a painted picture (king or soldier) stands on the light; without one, the little figure
 	var art: Texture2D = null
 	if unit_type == "king":
-		art = _load_3d_king(civ, int(get_meta("ruler", 2)))
+		art = roster_king(String(get_meta("rid", "")))
+		if art == null:
+			art = _load_3d_king(civ, int(get_meta("ruler", 2)))
 		if art != null:
 			draw_texture_rect(art, Rect2(Vector2(-30.0, 4.0 - 60.0), Vector2(60.0, 60.0)), false)
 		else:
@@ -253,7 +260,7 @@ func _draw() -> void:
 				var w := KING_ART_H * float(art.get_width()) / float(art.get_height())
 				draw_texture_rect(art, Rect2(Vector2(-w * 0.5, 1.0 - KING_ART_H), Vector2(w, KING_ART_H)), false)
 	else:
-		art = soldier_art(civ, unit_type, int(get_meta("ruler", 2)) + 1)
+		art = soldier_art(civ, unit_type, int(get_meta("ruler", 2)) + 1, String(get_meta("rid", "")))
 		if art != null:
 			var h := SOLDIER_ART_H * art_scale(unit_type)
 			draw_texture_rect(art, Rect2(Vector2(-h * 0.5, FEET_Y + 3.0 - h), Vector2(h, h)), false)
@@ -354,6 +361,17 @@ func _draw_unit_flag(ut: String, cid: String, fallback_col: Color) -> void:
 
 
 static var _king_3d_cache := {}
+
+
+## The roster ruler who leads, when he is painted on his own (art/kings/<roster id>.webp)
+static func roster_king(rid: String) -> Texture2D:
+	if rid == "":
+		return null
+	# kept here: a picture nobody holds is freed before it reaches the screen
+	if not _king_3d_cache.has(rid):
+		var p := "res://art/kings/%s.webp" % rid
+		_king_3d_cache[rid] = load(p) if ResourceLoader.exists(p) else null
+	return _king_3d_cache[rid]
 
 
 func _load_3d_king(cid: String, ridx: int) -> Texture2D:
