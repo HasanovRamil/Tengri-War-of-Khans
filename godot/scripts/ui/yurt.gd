@@ -291,9 +291,12 @@ static func qut_pill(root: Control, r: Rect2, here: String) -> TextureButton:
 	pill.tooltip_text = I18n.t("Mağaza")
 	var k := r.size.x / 204.0
 	var w: Dictionary = Store.wallet
-	var text := "…" if w.is_empty() else "%s Qut" % _thousands(int(w.get("qut", 0)))
+	var qut := int(w.get("qut", 0))
+	var text := "…" if w.is_empty() else "%s Qut" % short_num(qut)
 	if not Net.logged_in():
 		text = I18n.t("Daxil ol")
+	elif not w.is_empty() and absi(qut) >= SHORT_FROM:
+		pill.tooltip_text += " · %s Qut" % _thousands(qut)
 	var l := outlined(text, 18.0 * k, Color.WHITE, 104.0 * k)
 	l.name = "Balance"
 	l.position = Vector2(48 * k, 26.5 * k - l.size.y / 2.0)
@@ -301,6 +304,34 @@ static func qut_pill(root: Control, r: Rect2, here: String) -> TextureButton:
 	if w.is_empty() and Net.logged_in():
 		Store.load_wallet()
 	return pill
+
+
+## Below this a number is shown whole ("9,999"); from here on it is short ("10k")
+const SHORT_FROM := 10000
+
+
+## A big number made short for a small place (the Qut pill): 9,999 stays whole, then 10k, 12.3k, 99.9k,
+## 100k, 999k, 1m, 1.2m, 12.3m, 100m, 1b. One decimal under 100 of the unit, none from 100 on; always
+## cut down, never rounded up, so the pill never shows more Qut than there is (12,399 is 12.3k, not 12.4k).
+static func short_num(n: int) -> String:
+	var a := absi(n)
+	if a < SHORT_FROM:
+		return _thousands(n)
+	var unit := 1000
+	var suffix := "k"
+	if a >= 1000000000:
+		unit = 1000000000
+		suffix = "b"
+	elif a >= 1000000:
+		unit = 1000000
+		suffix = "m"
+	var tenths := a / (unit / 10)
+	var body := ""
+	if tenths < 1000 and tenths % 10 != 0:
+		body = "%d.%d" % [tenths / 10, tenths % 10]
+	else:
+		body = str(a / unit)
+	return ("-" if n < 0 else "") + body + suffix
 
 
 static func _thousands(n: int) -> String:
