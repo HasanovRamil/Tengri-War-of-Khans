@@ -365,8 +365,14 @@ func order(o: Dictionary) -> bool:
 		Sfx.event(e, plan)
 		if e.kind == "attack" and e.get("playerId") == ME:
 			# only a plan: the round is played at "Turu bitir", where an enemy that moves first may leave the target tile
+			# the blow back can kill my own unit: say so plainly, the plan already shows it gone
+			var back := ""
+			if e.get("attackerDied", false):
+				back = " · ⚠ " + I18n.t("cavab zərbəsindən sənin əsgərin həlak olacaq (↩ ilə geri al)")
+			elif int(e.get("retaliation", 0)) > 0:
+				back = " · " + I18n.t("cavab zərbəsi: {r}", {"r": e.retaliation})
 			say(I18n.t("Plan: təxminən {d} zərər", {"d": e.damage}) + (" · " + I18n.t("düşmən həlak ola bilər") if e.killed else "")
-				+ ". " + I18n.t("Düşmən tur sonunda əvvəl yeriyib uzaqlaşsa, zərbə boşa gedə bilər."))
+				+ back + ". " + I18n.t("Düşmən tur sonunda əvvəl yeriyib uzaqlaşsa, zərbə boşa gedə bilər."))
 		else:
 			say(_event_line([e]))
 	if o.kind == "move":
@@ -666,6 +672,10 @@ func _covers(n: Node, p: Vector2) -> bool:
 func _on_tap(world: Vector2) -> void:
 	if busy or _screen != null:
 		return
+	# the score list stayed open over the map whatever was tapped: a tap on the map closes it
+	if _rank_open:
+		_rank_open = false
+		_refresh_cards()
 	var c := pick_tile(world)
 	if not map.grid.in_bounds(c):
 		unload_pick = {}
@@ -856,6 +866,9 @@ func end_turn() -> void:
 	unload_pick = {}
 	if busy or state.over:
 		return
+	if _rank_open:
+		_rank_open = false
+		_refresh_cards()
 	if mode != "online":
 		_save()
 	if mode == "online":
@@ -2415,6 +2428,8 @@ func _next_of(naval: bool) -> void:
 		if Rules.is_naval(String(u.type)) == naval:
 			list.append(u)
 	if list.is_empty():
+		# a tap on "0/0 Gəmi" used to do nothing at all
+		say(I18n.t("Gəmin yoxdur: sahildə {b} tik, sonra şəhərdə gəmi hazırla.", {"b": I18n.building_name("port")}) if naval else I18n.t("Əsgərin yoxdur: şəhərdə əsgər hazırla."))
 		return
 	list.sort_custom(func(a, b):
 		var ra: bool = not a.moved

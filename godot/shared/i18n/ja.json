@@ -624,7 +624,7 @@
     "Döyüş üslubu": "戦闘スタイル",
     "Dövlətini seç": "国を選択",
     "Hər oyunçu üçün növbə ilə bir dövlət seç": "プレイヤーごとに順番に国を選んでください",
-    "Sıran": "あなたの順位",
+    "Sıran": "行動順",
     "Geri al": "取り消す",
     "Əmrlər geri alındı — dəyişib yenidən göndər": "命令を取り消しました — 変更して再送信してください",
     "Geri alındı": "取り消しました",
@@ -1807,7 +1807,15 @@
     "Boş kəndli yoxdur: hamısı işləyir. Şəhərdə yeni kəndli hazırla.": "空いている村人はいません。都市で新しい村人を育成しましょう。",
     "Kəndlilər üçün boş bina yoxdur: şəhər torpağında yeni bina tik.": "村人用の空き建物がありません。都市の土地に新しく建てましょう。",
     "{units}: Qışla {n} lazımdır": "{units}：兵舎 {n} が必要",
-    "{units}: həmin səviyyəli qışla boş olmalıdır": "{units}：その等級の兵舎を空ける必要があります"
+    "{units}: həmin səviyyəli qışla boş olmalıdır": "{units}：その等級の兵舎を空ける必要があります",
+    "cavab zərbəsindən sənin əsgərin həlak olacaq (↩ ilə geri al)": "反撃で自軍ユニットが倒れる（↩ で取り消し）",
+    "cavab zərbəsi: {r}": "反撃：{r}",
+    "Hökmdarın ölüb: {n} tur sonra qayıdır. O vaxta qədər yalnız hərəkət və hücum.": "君主が倒れた：{n} ターン後に復帰。それまでは移動と攻撃のみ。",
+    "hücum edib": "攻撃済み",
+    "Gəmin yoxdur: sahildə {b} tik, sonra şəhərdə gəmi hazırla.": "船がない：海岸に{b}を建て、都市で船を作ろう。",
+    "Əsgərin yoxdur: şəhərdə əsgər hazırla.": "兵士がいない：都市で兵士を作ろう。",
+    "1 oyunçu": "1人",
+    "Bütün hökmdarlar səndədir: sandıqdan yalnız Qut qayıdır, sandığın qiymətindən az.": "すべての君主を所持しています：宝箱は価格より少ない Qut を返すだけです。"
   },
   "data": {
     "civs": {

@@ -624,7 +624,7 @@
     "Döyüş üslubu": "Estilo de combate",
     "Dövlətini seç": "Elige tu estado",
     "Hər oyunçu üçün növbə ilə bir dövlət seç": "Elige una nación para cada jugador, uno tras otro",
-    "Sıran": "Tu puesto",
+    "Sıran": "Orden de turno",
     "Geri al": "Deshacer",
     "Əmrlər geri alındı — dəyişib yenidən göndər": "Órdenes retiradas: cámbialas y vuelve a enviarlas",
     "Geri alındı": "Deshecho",
@@ -1807,7 +1807,15 @@
     "Boş kəndli yoxdur: hamısı işləyir. Şəhərdə yeni kəndli hazırla.": "No hay aldeanos libres: todos trabajan. Entrena uno nuevo en una ciudad.",
     "Kəndlilər üçün boş bina yoxdur: şəhər torpağında yeni bina tik.": "No hay edificios libres para aldeanos: construye uno en tierras de la ciudad.",
     "{units}: Qışla {n} lazımdır": "{units}: requiere Cuartel {n}",
-    "{units}: həmin səviyyəli qışla boş olmalıdır": "{units}: un cuartel de ese nivel debe estar libre"
+    "{units}: həmin səviyyəli qışla boş olmalıdır": "{units}: un cuartel de ese nivel debe estar libre",
+    "cavab zərbəsindən sənin əsgərin həlak olacaq (↩ ilə geri al)": "el contraataque matará a tu unidad (deshaz con ↩)",
+    "cavab zərbəsi: {r}": "contraataque: {r}",
+    "Hökmdarın ölüb: {n} tur sonra qayıdır. O vaxta qədər yalnız hərəkət və hücum.": "Tu gobernante ha muerto: vuelve en {n} turnos. Hasta entonces solo mover y atacar.",
+    "hücum edib": "ha atacado",
+    "Gəmin yoxdur: sahildə {b} tik, sonra şəhərdə gəmi hazırla.": "No tienes barcos: construye un {b} en la costa y luego entrena un barco en la ciudad.",
+    "Əsgərin yoxdur: şəhərdə əsgər hazırla.": "No tienes soldados: entrena uno en una ciudad.",
+    "1 oyunçu": "1 jugador",
+    "Bütün hökmdarlar səndədir: sandıqdan yalnız Qut qayıdır, sandığın qiymətindən az.": "Tienes todos los gobernantes: un cofre solo devuelve Qut, menos de lo que cuesta."
   },
   "data": {
     "civs": {

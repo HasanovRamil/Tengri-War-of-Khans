@@ -325,7 +325,12 @@ func _section(text: String) -> void:
 func _pills(items: Array, current, cb: Callable) -> void:
 	var host: Control = _active_group if _active_group != null else _body
 	# up to four short choices: one row of yurt tabs (gold = chosen)
-	var short := items.size() <= 4 and items.all(func(it): return String(it[1]).length() <= 12)
+	# equal-width tabs: three of 12 letters ("NO ALLIAN…") and four of 6 ("NORM", "KHAG") did not fit a
+	# phone, so the longest one times the count must stay short too
+	var longest := 0
+	for it in items:
+		longest = maxi(longest, String(it[1]).length())
+	var short := items.size() <= 4 and longest <= 12 and longest * items.size() <= 22
 	if short:
 		var row := Yurt.tabs(items.map(func(it): return [str(it[0]), it[1]]), str(current), func(id: String):
 			for it in items:

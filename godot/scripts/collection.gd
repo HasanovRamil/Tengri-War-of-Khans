@@ -510,8 +510,15 @@ func _card(id: String, w: float) -> Control:
 			lock.mouse_filter = Control.MOUSE_FILTER_IGNORE
 			v.add_child(lock)
 	if mine:
-		var nm := _tc(I18n.upper(rname(r)), 12.0 if w < 130.0 else 13.0, CREAM)
-		nm.clip_text = true
+		var name_text := I18n.upper(rname(r))
+		var px := 12.0 if w < 130.0 else 13.0
+		var long_name := name_text.length() > 12
+		# "ALEXANDER THE GREAT" was cut to "ALEXANDER T…": a long name gets two smaller lines
+		var nm := _tc(name_text, px * (0.85 if long_name else 1.0), CREAM, long_name)
+		if long_name:
+			nm.max_lines_visible = 2
+		else:
+			nm.clip_text = true
 		nm.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 		v.add_child(nm)
 	if k == 3 and not has_frame_art(3):

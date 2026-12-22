@@ -726,7 +726,8 @@ static func lang_button(code: String, name: String, on: bool, cb: Callable, heig
 	badge.add_theme_color_override("font_color", ON_GOLD if on else DIM)
 	badge.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	row.add_child(badge)
-	var l := label(name, 20, GOLD if on else TEXT, true)
+	# a long own name ("Bahasa Indonesia") was cut to "Bahasa Indo…" on a phone: smaller letters for it
+	var l := label(name, 20 if name.length() <= 12 else 16, GOLD if on else TEXT, true)
 	l.autowrap_mode = TextServer.AUTOWRAP_OFF
 	l.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -734,7 +735,8 @@ static func lang_button(code: String, name: String, on: bool, cb: Callable, heig
 	l.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	row.add_child(l)
 	var tick := label("✓" if on else "", 22, GOLD, true)
-	tick.custom_minimum_size.x = 22
+	tick.custom_minimum_size.x = 22 if on else 0
+	tick.visible = on
 	tick.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	tick.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	row.add_child(tick)

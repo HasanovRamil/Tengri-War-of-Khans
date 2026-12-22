@@ -624,7 +624,7 @@
     "Döyüş üslubu": "Fighting style",
     "Dövlətini seç": "Choose your state",
     "Hər oyunçu üçün növbə ilə bir dövlət seç": "Pick a nation for each player, one after another",
-    "Sıran": "Your place",
+    "Sıran": "Turn order",
     "Geri al": "Take back",
     "Əmrlər geri alındı — dəyişib yenidən göndər": "Orders taken back — change them and send again",
     "Geri alındı": "Undone",
@@ -1807,7 +1807,15 @@
     "Boş kəndli yoxdur: hamısı işləyir. Şəhərdə yeni kəndli hazırla.": "No idle villagers: all are working. Train a new villager in a city.",
     "Kəndlilər üçün boş bina yoxdur: şəhər torpağında yeni bina tik.": "No free buildings for villagers: build a new one on city land.",
     "{units}: Qışla {n} lazımdır": "{units}: needs Barracks {n}",
-    "{units}: həmin səviyyəli qışla boş olmalıdır": "{units}: a barracks of that level must be free"
+    "{units}: həmin səviyyəli qışla boş olmalıdır": "{units}: a barracks of that level must be free",
+    "cavab zərbəsindən sənin əsgərin həlak olacaq (↩ ilə geri al)": "the blow back will kill your unit (undo with ↩)",
+    "cavab zərbəsi: {r}": "blow back: {r}",
+    "Hökmdarın ölüb: {n} tur sonra qayıdır. O vaxta qədər yalnız hərəkət və hücum.": "Your ruler is dead: back in {n} turns. Until then only move and attack.",
+    "hücum edib": "has attacked",
+    "Gəmin yoxdur: sahildə {b} tik, sonra şəhərdə gəmi hazırla.": "You have no ships: build a {b} on the coast, then train a ship in the city.",
+    "Əsgərin yoxdur: şəhərdə əsgər hazırla.": "You have no soldiers: train one in a city.",
+    "1 oyunçu": "1 player",
+    "Bütün hökmdarlar səndədir: sandıqdan yalnız Qut qayıdır, sandığın qiymətindən az.": "You have every ruler: a chest only gives back Qut, less than it costs."
   },
   "data": {
     "civs": {
