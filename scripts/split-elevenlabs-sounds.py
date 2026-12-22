@@ -38,7 +38,7 @@ def main():
     if len(a) < (MUSIC_AT + 30) * SR:
         sys.exit('the sheet is too short: %.1f s' % (len(a) / SR))
     for i, n in enumerate(NAMES):
-        s = a[int(i * SLOT * SR):int((i + 1) * SLOT * SR)].mean(axis=1)
+        s = a[int(i * SLOT * SR):int((i * SLOT + 5.5) * SR)].mean(axis=1)
         loud = np.nonzero(np.abs(s) > 0.002)[0]
         if len(loud) == 0:
             sys.exit('nothing in the slot of ' + n)
