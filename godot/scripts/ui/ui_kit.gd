@@ -312,7 +312,7 @@ static func round_icon_button(icon: Texture2D, cb: Callable, size := 64.0, tint 
 ## after the text size or the language changed (the screen rebuilds itself with them). `actions` are the game's own lines
 ## under the cards ([text, kind, callable], e.g. back to the menu, surrender); with them, the gold
 ## button at the bottom goes back to the game, without them it closes the window.
-static func open_settings(host: Control, on_text: Callable, actions: Array = []) -> void:
+static func open_settings(host: Control, on_text: Callable, actions: Array = [], on_complain := Callable()) -> void:
 	var cover := ColorRect.new()
 	cover.color = Color(0.04, 0.03, 0.02, 0.72)
 	cover.set_anchors_preset(Control.PRESET_FULL_RECT)
@@ -422,7 +422,7 @@ static func open_settings(host: Control, on_text: Callable, actions: Array = [])
 			Sfx.set_all(not Sfx.all_on())
 			again.call(again))
 		snd[0].add_child(master)
-		var opts := [["sfx", "Effektlər", "speaker"], ["music", "Musiqi", "note"], ["voice", "Səs cavabı", "speech"]]
+		var opts := [["sfx", "Effektlər", "speaker"], ["music", "Musiqi", "note"], ["voice", "Səs cavabı", "i_voice"]]
 		for i in opts.size():
 			var o: Array = opts[i]
 			var key: String = o[0]
@@ -431,6 +431,8 @@ static func open_settings(host: Control, on_text: Callable, actions: Array = [])
 			snd[1].add_child(_switch_row(I18n.t(o[1]), art(o[2]), Sfx.get(key), func():
 				Sfx.set_option(key, not Sfx.get(key))
 				again.call(again)))
+			# how loud: a gold slider under the switch (0 switches the part off)
+			snd[1].add_child(_volume_row(key, I18n.t(o[1]), func(): again.call(again)))
 		# the text size: five "A"s in a tray, the chosen one lit
 		var ts := _card(v, I18n.t("Yazı ölçüsü"), null, "Aa")
 		var tray := PanelContainer.new()
@@ -460,7 +462,7 @@ static func open_settings(host: Control, on_text: Callable, actions: Array = [])
 		cur.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		ts[1].add_child(cur)
 		# the language
-		var lg := _card(v, I18n.t("Dil"), art("m_globe"))
+		var lg := _card(v, I18n.t("Dil"), art("i_globe"))
 		lg[1].add_child(lang_grid(2, func(): cover.queue_free(); retheme(); on_text.call(), 56.0))
 		# the privacy rules: the same text the player accepted at sign-up (scripts/ui/privacy.gd)
 		var pv := _card(v, I18n.t("Məxfilik siyasəti"), art("b_scroll"))
@@ -477,28 +479,54 @@ static func open_settings(host: Control, on_text: Callable, actions: Array = [])
 			lb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 			lb.set_meta(l[2], true)
 			links.add_child(lb)
-		# complaints about the game (scripts/complaints.gd): only outside a game, which the page would leave
-		if actions.is_empty():
-			var cp := _card(v, I18n.t("Şikayətlər"), art("yt_i_mail"))
-			cp[1].add_child(label(I18n.t("Oyunda nəsə düz işləmir? Bizə yaz, oxuyub cavab verəcəyik."), 17, DIM))
-			var write := button(I18n.t("Şikayət yaz"), func():
-				cover.queue_free()
-				load("res://scripts/complaints.gd").return_to = "home"
-				App.go("complaints" if Net.logged_in() else "account"), "second")
-			write.set_meta("complaints_open", true)
+		# a coupon code (from a post): typed here, the server gives its Qut once per account
+		var cc := _card(v, I18n.t("Kupon kodu"), art("i_coupon"))
+		var coupon := button(I18n.t("Kupon kodunu daxil et"), func(): open_coupon(host), "second")
+		coupon.icon = art("i_coupon")
+		coupon.add_theme_constant_override("icon_max_width", 40)
+		coupon.set_meta("coupon_open", true)
+		cc[1].add_child(coupon)
+		# complaints about the game (scripts/complaints.gd); in a game the button saves it and leaves
+		var cp := _card(v, I18n.t("Şikayətlər"), art("i_complaint"))
+		cp[1].add_child(label(I18n.t("Oyunda nəsə düz işləmir? Bizə yaz, oxuyub cavab verəcəyik."), 17, DIM))
+		if not actions.is_empty() and on_complain.is_valid():
+			cp[1].add_child(label(I18n.t("Oyun yadda qalır, şikayətdən sonra ona qayıda bilərsən."), 15, DIM))
+		var write := button(I18n.t("Şikayət yaz"), func():
+			cover.queue_free()
+			if on_complain.is_valid():
+				on_complain.call()
+			else:
+				open_complaints(), "second")
+		write.icon = art("i_complaint")
+		write.add_theme_constant_override("icon_max_width", 40)
+		write.set_meta("complaints_open", true)
+		if actions.is_empty() or on_complain.is_valid():
 			cp[1].add_child(write)
-		# the game's own lines (back to the menu, surrender) side by side
-		if actions.size():
-			var ar := HBoxContainer.new()
-			ar.add_theme_constant_override("separation", 10)
-			v.add_child(ar)
-			for a in actions:
-				var ab := button(a[0], a[2], a[1])
-				ab.custom_minimum_size = Vector2(0, 60)
-				ab.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-				ab.add_theme_font_size_override("font_size", 20)
-				ar.add_child(ab)
+		else:
+			cp[0].get_parent().get_parent().queue_free()
 		fit.call_deferred()
+	# the game's own lines (back to the menu, surrender) side by side in the foot, over the gold
+	# button, so they are always in sight however long the cards are
+	if actions.size():
+		var foot_v := VBoxContainer.new()
+		foot_v.add_theme_constant_override("separation", 10)
+		foot.remove_child(done)
+		foot.add_child(foot_v)
+		var ar := HBoxContainer.new()
+		ar.name = "GameActions"
+		ar.add_theme_constant_override("separation", 10)
+		foot_v.add_child(ar)
+		foot_v.add_child(done)
+		for a in actions:
+			var ab := button(a[0], a[2], a[1])
+			if a.size() > 3:
+				ab.icon = art(a[3])
+				ab.expand_icon = false
+				ab.add_theme_constant_override("icon_max_width", 40)
+			ab.custom_minimum_size = Vector2(0, 60)
+			ab.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+			ab.add_theme_font_size_override("font_size", 20)
+			ar.add_child(ab)
 	build.call(build)
 	# open with a short fade and grow, so the window does not just snap in
 	panel.modulate.a = 0.0
@@ -753,6 +781,191 @@ static func _switch(on: bool) -> Control:
 		sw.draw_circle(c + Vector2(0, 1.5), d / 2.0, Color(0, 0, 0, 0.3))
 		sw.draw_circle(c, d / 2.0, ON_GOLD if on else DIM))
 	return sw
+
+
+## The level of one sound part under its switch: a gold slider and the percent. Dragging changes the
+## sound at once; letting go saves it and redraws the cards (`done`), as a level of 0 switches the part off.
+static func _volume_row(key: String, what: String, done: Callable) -> HBoxContainer:
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 12)
+	row.custom_minimum_size.y = 44
+	var pad := Control.new()
+	pad.custom_minimum_size.x = 58
+	pad.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	row.add_child(pad)
+	var sl := volume_slider(Sfx.level(key) if Sfx.get(key) else 0.0)
+	sl.name = "Volume_" + key
+	sl.tooltip_text = I18n.t("{what}: səs səviyyəsi", {"what": what})
+	row.add_child(sl)
+	var pc := label("%d%%" % roundi(sl.value * 100.0), 18, DIM)
+	pc.custom_minimum_size.x = 62
+	pc.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	pc.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	row.add_child(pc)
+	sl.value_changed.connect(func(x: float):
+		pc.text = "%d%%" % roundi(x * 100.0)
+		Sfx.set_level(key, x, false))
+	var finish := func():
+		Sfx.set_level(key, sl.value, true)
+		if key == "sfx":
+			Sfx.click()
+		done.call_deferred()
+	sl.drag_ended.connect(func(_changed: bool): finish.call())
+	sl.gui_input.connect(func(e: InputEvent):
+		if e is InputEventMouseButton and not e.pressed and e.button_index == MOUSE_BUTTON_LEFT and not sl.has_meta("dragging"):
+			finish.call())
+	sl.drag_started.connect(func(): sl.set_meta("dragging", true))
+	return row
+
+
+## A gold slider 0..1 on a dark track, with a round gold knob (big enough for a thumb)
+static func volume_slider(v: float) -> HSlider:
+	var sl := HSlider.new()
+	sl.min_value = 0.0
+	sl.max_value = 1.0
+	sl.step = 0.05
+	sl.value = v
+	sl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	sl.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	sl.custom_minimum_size = Vector2(120, 40)
+	sl.focus_mode = Control.FOCUS_NONE
+	sl.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	var track := box(Color("201913"), 6, Color(DIM, 0.45))
+	track.set_border_width_all(1)
+	track.content_margin_top = 5
+	track.content_margin_bottom = 5
+	var fill := box(GOLD, 6, GOLD_DEEP)
+	fill.set_border_width_all(1)
+	fill.content_margin_top = 5
+	fill.content_margin_bottom = 5
+	sl.add_theme_stylebox_override("slider", track)
+	sl.add_theme_stylebox_override("grabber_area", fill)
+	sl.add_theme_stylebox_override("grabber_area_highlight", fill)
+	sl.add_theme_icon_override("grabber", _knob(30, GOLD))
+	sl.add_theme_icon_override("grabber_highlight", _knob(30, GOLD.lightened(0.18)))
+	sl.add_theme_icon_override("grabber_disabled", _knob(30, DIM))
+	return sl
+
+
+static var _knobs := {}
+
+
+## A round knob: a gold disc with a dark rim and a light top, as a texture (drawn once per colour)
+static func _knob(d: int, c: Color) -> Texture2D:
+	var k := "%d_%s" % [d, c.to_html()]
+	if _knobs.has(k):
+		return _knobs[k]
+	var img := Image.create(d, d, false, Image.FORMAT_RGBA8)
+	var r := d / 2.0
+	for y in d:
+		for x in d:
+			var dist := Vector2(x + 0.5 - r, y + 0.5 - r).length()
+			var a := clampf(r - dist, 0.0, 1.0)
+			if a <= 0.0:
+				continue
+			var col := c
+			if dist > r - 3.0:
+				col = ON_GOLD
+			elif y < r * 0.7:
+				col = c.lightened(0.25 * (1.0 - y / (r * 0.7)))
+			img.set_pixel(x, y, Color(col, a))
+	var t := ImageTexture.create_from_image(img)
+	_knobs[k] = t
+	return t
+
+
+## The coupon window: type a code from a post, the server gives its Qut once per account
+static func open_coupon(host: Control) -> void:
+	if not Net.logged_in():
+		App.go("account")
+		return
+	var cover := ColorRect.new()
+	cover.color = Color(0.04, 0.03, 0.02, 0.72)
+	cover.set_anchors_preset(Control.PRESET_FULL_RECT)
+	cover.set_meta("coupon", true)
+	cover.gui_input.connect(func(e: InputEvent):
+		if (e is InputEventMouseButton or e is InputEventScreenTouch) and e.pressed:
+			cover.queue_free())
+	host.add_child(cover)
+	var center := CenterContainer.new()
+	center.set_anchors_preset(Control.PRESET_FULL_RECT)
+	center.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	cover.add_child(center)
+	var panel := PanelContainer.new()
+	panel.add_theme_stylebox_override("panel", Yurt.small_box("yt_panel", int(Yurt.PANEL_CORNER), 0.62, Vector4(26, 22, 26, 24)))
+	panel.custom_minimum_size.x = minf(560.0, host.get_viewport_rect().size.x - 28.0)
+	panel.gui_input.connect(func(e: InputEvent): panel.accept_event())
+	center.add_child(panel)
+	var v := VBoxContainer.new()
+	v.add_theme_constant_override("separation", 14)
+	panel.add_child(v)
+	var hr := HBoxContainer.new()
+	hr.add_theme_constant_override("separation", 12)
+	v.add_child(hr)
+	var ic := TextureRect.new()
+	ic.texture = art("i_coupon")
+	ic.custom_minimum_size = Vector2(44, 44)
+	ic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	ic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	hr.add_child(ic)
+	var t := title(I18n.upper(I18n.t("Kupon kodu")), 28, Yurt.LABEL_GOLD)
+	t.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	t.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	hr.add_child(t)
+	hr.add_child(Screens.close_btn(func(): cover.queue_free()))
+	v.add_child(label(I18n.t("Instagram və başqa yerlərdə paylaşdığımız kodu yaz, Qut qazan. Hər kod bir hesaba bir dəfə keçir."), 17, DIM, true))
+	var e := LineEdit.new()
+	e.name = "CouponEdit"
+	e.placeholder_text = I18n.t("Kupon kodu")
+	e.custom_minimum_size.y = 58
+	e.max_length = 32
+	e.add_theme_font_override("font", font("Commissioner_700Bold"))
+	e.add_theme_font_size_override("font_size", 24)
+	e.alignment = HORIZONTAL_ALIGNMENT_CENTER
+	e.text_changed.connect(func(x: String):
+		var up := x.replace("İ", "I").replace("ı", "I").to_upper()
+		if up != x:
+			var col := e.caret_column
+			e.text = up
+			e.caret_column = col)
+	v.add_child(e)
+	var say := label("", 17, DIM, true)
+	say.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	v.add_child(say)
+	var busy := [false]
+	var go := func():
+		var code := e.text.strip_edges().replace("İ", "I").replace("ı", "I").to_upper()
+		if code == "":
+			say.text = I18n.t("Kupon kodunu yaz")
+			say.add_theme_color_override("font_color", DANGER)
+			return
+		if busy[0]:
+			return
+		busy[0] = true
+		say.text = I18n.t("Yoxlanılır…")
+		say.add_theme_color_override("font_color", DIM)
+		var r: Dictionary = await Store.wallet_act("promo", {"code": code})
+		busy[0] = false
+		if not is_instance_valid(say):
+			return
+		if not r.ok:
+			say.text = String(r.get("error", ""))
+			say.add_theme_color_override("font_color", DANGER)
+			return
+		e.text = ""
+		say.text = I18n.t("Kupon qəbul olundu: +{q} Qut", {"q": int(r.result.get("qut", 0))})
+		say.add_theme_color_override("font_color", OK)
+	var ok_b := Yurt.gold_button(I18n.upper(I18n.t("Təsdiqlə")), go, true, 60.0)
+	ok_b.name = "CouponGo"
+	v.add_child(ok_b)
+	e.text_submitted.connect(func(_x): go.call())
+	e.grab_focus.call_deferred()
+
+
+## The complaints page (or the account page first); it comes back to the home screen
+static func open_complaints() -> void:
+	load("res://scripts/complaints.gd").return_to = "home"
+	App.go("complaints" if Net.logged_in() else "account")
 
 
 ## A picture from res://art/ui (the menu icons, the logo, the menu background)

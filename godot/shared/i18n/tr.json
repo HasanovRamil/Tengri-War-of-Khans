@@ -475,7 +475,6 @@
     "Oyun hələ başlamayıb": "Oyun henüz başlamadı",
     "Oyun bitib": "Oyun bitti",
     "Bu tur artıq bitib": "Bu tur zaten bitti",
-    "Tapılmadı": "Bulunamadı",
     "Admini bloklamaq olmaz": "Yönetici engellenemez",
     "Admin hesabını silmək olmaz": "Yönetici hesabı silinemez",
     "Silmə təsdiqlənmədi": "Silme onaylanmadı",
@@ -1779,7 +1778,18 @@
     "Şikayətin göndərildi. Təşəkkür edirik! Cavabımız «Mesajlar» bölməsinə və e-poçtuna gələcək.": "Şikayetin gönderildi. Teşekkürler! Yanıtımız «Mesajlar» bölümüne ve e-postana gelecek.",
     "Cavab yaz və ya hədiyyə seç": "Yanıt yaz veya hediye seç",
     "Şikayətinə cavab": "Şikayetine yanıt",
-    "Şikayətin üçün təşəkkür edirik. Oyunumuza diqqət yetirdiyin bizim üçün dəyərlidir.": "Şikayetin için teşekkür ederiz. Oyunumuza gösterdiğin ilgi bizim için çok değerli."
+    "Şikayətin üçün təşəkkür edirik. Oyunumuza diqqət yetirdiyin bizim üçün dəyərlidir.": "Şikayetin için teşekkür ederiz. Oyunumuza gösterdiğin ilgi bizim için çok değerli.",
+    "Kupon": "Kupon",
+    "Şikayət": "Şikayet",
+    "Nailiyyət": "Başarım",
+    "Bələdçi": "Rehber",
+    "Pəncərə": "Pencere",
+    "Tam ekran": "Tam ekran",
+    "Kupon kodunu daxil et": "Kupon kodunu gir",
+    "Oyun yadda qalır, şikayətdən sonra ona qayıda bilərsən.": "Oyun kaydedilir, şikayetten sonra ona dönebilirsin.",
+    "{what}: səs səviyyəsi": "{what}: ses seviyesi",
+    "Instagram və başqa yerlərdə paylaşdığımız kodu yaz, Qut qazan. Hər kod bir hesaba bir dəfə keçir.": "Instagram'da veya başka yerlerde paylaştığımız kodu yaz, Qut kazan. Her kod bir hesapta bir kez geçer.",
+    "Yoxlanılır…": "Kontrol ediliyor…"
   },
   "data": {
     "civs": {

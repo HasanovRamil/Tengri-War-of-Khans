@@ -73,10 +73,11 @@ func _on_wallet() -> void:
 		_build()
 
 
-## A PC window from 16:10 to 2:1 has the PC mock-up's own layout (home, online); others keep the tall one
+## A landscape screen from 16:10 up (a PC window, a phone turned on its side, 19.5:9 and wider too)
+## has the PC mock-up's own layout, scaled to the height and centred; others keep the tall one
 static func wide_layout(vs: Vector2) -> bool:
 	var a := vs.x / maxf(1.0, vs.y)
-	return a >= 1.58 and a <= 2.05
+	return a >= 1.58
 
 
 func _build() -> void:
@@ -118,8 +119,8 @@ func _build_tall(vs: Vector2) -> void:
 	_top_right(_sx + _sw - 22.0 * _u, 36.0 * _u, 1.0, true)
 	_logo(Rect2(_p(234, 62), Vector2(288, 222) * _u))
 	# from the bottom: the line, the small buttons, the daily chain, the tiles
-	var note_y := vs.y - 24.0 * _u
-	var row_top := vs.y - 92.0 * _u
+	var note_y := vs.y - 18.0 * _u
+	var row_top := vs.y - 118.0 * _u
 	_small_buttons(Vector2(_sx + 22.0 * _u, row_top), 58.0 * _u)
 	_note(note_y)
 	var chain := Rect2(_sx + 46.0 * _u, row_top - 16.0 * _u - 172.0 * _u, 664.0 * _u, 172.0 * _u)
@@ -163,8 +164,8 @@ func _build_wide(vs: Vector2) -> void:
 	for i in tiles.size():
 		_tile(tiles[i], Rect2(at.call(352 + 160 * i, 552), Vector2(sw, sw)), 17.0 * _u, true)
 	_daily_chain(Rect2(at.call(1012, 552), Vector2(312, 168) * _u), true)
-	_small_buttons(Vector2(18.0 * _u, vs.y - 74.0 * _u), 48.0 * _u)
-	_note(vs.y - 16.0 * _u)
+	_small_buttons(Vector2(18.0 * _u, vs.y - 94.0 * _u), 48.0 * _u)
+	_note(vs.y - 14.0 * _u)
 
 
 # ---------- the parts ----------
@@ -242,7 +243,7 @@ func _top_right(right: float, top: float, k: float, two_rows := false) -> void:
 	var bs := 60.0 * _u * k
 	var pw := Vector2(204, 53) * _u * k * 1.05
 	var by := top + (pw.y + 14.0 * _u if two_rows else 0.0)
-	var pill_right := right if two_rows else right - bs * 2.0 - 22.0 * _u
+	var pill_right := right if two_rows else right - bs * 3.0 - 32.0 * _u
 	var pill := Yurt.qut_pill(self, Rect2(Vector2(pill_right - pw.x, top + (0.0 if two_rows else (bs - pw.y) / 2.0)), pw), "home")
 	pill.name = "QutPill"
 	top = by
@@ -254,7 +255,18 @@ func _top_right(right: float, top: float, k: float, two_rows := false) -> void:
 	mail.name = "Mail"
 	mail.tooltip_text = I18n.t("Mesajlar")
 	_nine("lp_sq", 12, Rect2(Vector2.ZERO, mail.size), mail)
-	_icon_in(mail, UiKit.art("yt_i_mail"), 0.6)
+	_icon_in(mail, UiKit.art("i_mail"), 0.62)
+	# friends: the list, the invites (before only from the profile and the online page)
+	var friends := _bare_button(Rect2(right - bs * 3.0 - 20.0 * _u, top, bs, bs), func():
+		if Net.logged_in():
+			Friends.invite_game = ""
+			App.go("friends")
+		else:
+			App.go("account"))
+	friends.name = "Friends"
+	friends.tooltip_text = I18n.t("Dostlar")
+	_nine("lp_sq", 12, Rect2(Vector2.ZERO, friends.size), friends)
+	_icon_in(friends, UiKit.art("m_people"), 0.62)
 	if mail_unread > 0:
 		var badge := Label.new()
 		badge.name = "MailBadge"
@@ -475,25 +487,34 @@ func _daily_chain(r: Rect2, wide: bool) -> void:
 	b.add_child(rl)
 
 
-## The small square buttons at the bottom left: sound, music, achievements, the guide (a PC: fullscreen, quit)
+## The small square buttons at the bottom left, each with its name under it: sound, music, a coupon code,
+## complaints, achievements, the guide (a PC: fullscreen, quit)
 func _small_buttons(at: Vector2, d: float) -> void:
 	var specs: Array = [
-		["hm_r_sound", "", "Effektlər", func(): Sfx.set_option("sfx", not Sfx.get("sfx")); _build(), not Sfx.get("sfx"), "Sound"],
-		["hm_r_music", "", "Musiqi", func(): Sfx.set_option("music", not Sfx.get("music")); _build(), not Sfx.get("music"), "Music"],
-		["hm_r_board", "", "Nailiyyətlər", func(): AchievementsScreen.return_to_scene = "home"; App.go("achievements"), false, "Achievements"],
-		["hm_r_info", "", "Oyun bələdçisi", func(): AcademyScreen.open_guide = true; App.go("academy"), false, "Guide"],
+		["speaker", "Səs", "Effektlər", func(): Sfx.set_option("sfx", not Sfx.get("sfx")); _build(), not Sfx.get("sfx"), "Sound"],
+		["note", "Musiqi", "Musiqi", func(): Sfx.set_option("music", not Sfx.get("music")); _build(), not Sfx.get("music"), "Music"],
+		["i_coupon", "Kupon", "Kupon kodu", func(): UiKit.open_coupon(self), false, "Coupon"],
+		["i_complaint", "Şikayət", "Şikayət yaz", UiKit.open_complaints, false, "Complaints"],
+		["i_award", "Nailiyyət", "Nailiyyətlər", func(): AchievementsScreen.return_to_scene = "home"; App.go("achievements"), false, "Achievements"],
+		["i_info", "Bələdçi", "Oyun bələdçisi", func(): AcademyScreen.open_guide = true; App.go("academy"), false, "Guide"],
 	]
 	if Layout.is_pc():
 		var fs := Layout.is_fullscreen()
-		specs.append(["hm_round", "windowed" if fs else "fullscreen", "Pəncərə rejimi (Esc)" if fs else "Tam ekran (F11)", Layout.toggle_fullscreen, false, "Fullscreen"])
-		specs.append(["hm_round", "m_exit", "Oyundan çıx", Layout.quit_game, false, "Quit"])
+		specs.append(["windowed" if fs else "fullscreen", "Pəncərə" if fs else "Tam ekran", "Pəncərə rejimi (Esc)" if fs else "Tam ekran (F11)", Layout.toggle_fullscreen, false, "Fullscreen"])
+		specs.append(["m_exit", "Oyundan çıx", "Oyundan çıx", Layout.quit_game, false, "Quit"])
+	var step := d + 12.0 * _u
 	for i in specs.size():
 		var sp: Array = specs[i]
-		var b := _picture_button(sp[0], Rect2(at.x + (d + 10.0 * _u) * i, at.y, d, d), sp[3])
+		var b := _picture_button("hm_round", Rect2(at.x + step * i, at.y, d, d), sp[3])
 		b.tooltip_text = I18n.t(sp[2])
 		b.name = sp[5]
-		if sp[1] != "":
-			_icon_in(b, UiKit.art(sp[1]), 0.56)
+		_icon_in(b, UiKit.art(sp[0]), 0.6)
+		if sp[4]:
+			b.get_child(b.get_child_count() - 1).modulate = Color(0.62, 0.6, 0.58)
+		var cap := outlined(I18n.t(sp[1]), 14.0 * _u, CREAM, step - 2.0 * _u)
+		cap.name = "Caption"
+		cap.position = Vector2((d - cap.size.x) / 2.0, d + 2.0 * _u)
+		b.add_child(cap)
 		if sp[4]:
 			b.self_modulate = Color(0.62, 0.6, 0.58)
 			var slash := Control.new()

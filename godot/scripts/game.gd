@@ -2654,15 +2654,19 @@ func _end_btn(text: String, cb: Callable) -> Button:
 ## The gear in the top bar: one window with the settings (sound, text size, language) and, under
 ## them, back to the menu and (online) surrender
 func _open_menu() -> void:
-	var actions := [["⌂ " + I18n.t("Əsas menyu"), "second", func(): _leave("online" if mode == "online" else "home")]]
+	var actions := [[I18n.t("Əsas menyu"), "second", func(): _leave("online" if mode == "online" else "home"), "i_yurt"]]
 	# online: give up. The computer plays my empire from now on; if one person is left, they win
 	if _can_surrender():
-		actions.append(["🏳 " + I18n.t("Təslim ol"), "danger", func():
+		actions.append([I18n.t("Təslim ol"), "danger", func():
 			for c in _ui.get_children():
 				if c.has_meta("settings"):
 					c.queue_free()
-			_ask_surrender()])
-	UiKit.open_settings(_ui, _reopen, actions)
+			_ask_surrender(), "i_flag"])
+	# a complaint: the game is saved, the page opens; «Davam et» brings the player back
+	var complain := func():
+		load("res://scripts/complaints.gd").return_to = "online" if mode == "online" else "home"
+		_leave("complaints" if Net.logged_in() else "account")
+	UiKit.open_settings(_ui, _reopen, actions, complain)
 
 
 ## Open this game again (after a new text size, so the whole screen is built with it)

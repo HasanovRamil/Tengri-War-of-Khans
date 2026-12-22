@@ -1,7 +1,7 @@
 extends Node
 ## Autoload "Sfx": effects, the background music and the soldiers' "ready for orders".
 ## Files: res://audio (made by scripts/make-godot-sounds.py; the battle sounds are the app's).
-## Three switches, saved in user://settings.cfg: effects, music, voice. The voice uses the
+## Three switches and three levels (0..1), saved in user://settings.cfg: effects, music, voice. The voice uses the
 ## device's own speech engine in the chosen language (no recordings), when it has one.
 
 signal changed
@@ -19,6 +19,11 @@ const READY := {
 var sfx := true
 var music := true
 var voice := true
+## how loud each part plays, 0..1 (the sliders of the settings); a switch keeps its level
+var sfx_vol := 1.0
+var music_vol := 0.8
+var voice_vol := 0.8
+const MUSIC_DB := -9.0
 var _streams := {}
 var _players: Array[AudioStreamPlayer] = []
 var _next := 0
@@ -34,6 +39,9 @@ func _ready() -> void:
 		sfx = cfg.get_value("sound", "sfx", true)
 		music = cfg.get_value("sound", "music", true)
 		voice = cfg.get_value("sound", "voice", true)
+		sfx_vol = clampf(float(cfg.get_value("sound", "sfx_vol", sfx_vol)), 0.0, 1.0)
+		music_vol = clampf(float(cfg.get_value("sound", "music_vol", music_vol)), 0.0, 1.0)
+		voice_vol = clampf(float(cfg.get_value("sound", "voice_vol", voice_vol)), 0.0, 1.0)
 	for n in NAMES:
 		var path := "res://audio/%s.mp3" % n
 		if ResourceLoader.exists(path):
@@ -43,7 +51,7 @@ func _ready() -> void:
 		add_child(p)
 		_players.append(p)
 	_music = AudioStreamPlayer.new()
-	_music.volume_db = -9.0
+	_music.volume_db = _music_db()
 	add_child(_music)
 	if ResourceLoader.exists("res://audio/music.ogg"):
 		var m: AudioStream = load("res://audio/music.ogg")
@@ -59,17 +67,51 @@ func _save() -> void:
 	cfg.set_value("sound", "sfx", sfx)
 	cfg.set_value("sound", "music", music)
 	cfg.set_value("sound", "voice", voice)
+	cfg.set_value("sound", "sfx_vol", sfx_vol)
+	cfg.set_value("sound", "music_vol", music_vol)
+	cfg.set_value("sound", "voice_vol", voice_vol)
 	cfg.save(SETTINGS)
 	changed.emit()
 
 
 func set_option(key: String, on: bool) -> void:
 	set(key, on)
+	# switched on at level 0: give it back a level that can be heard
+	if on and level(key) <= 0.0:
+		set(key + "_vol", 0.8)
+		if key == "music" and _music != null:
+			_music.volume_db = _music_db()
 	if key == "music":
 		_apply_music()
 	if key == "voice" and not on and DisplayServer.tts_is_speaking():
 		DisplayServer.tts_stop()
 	_save()
+
+
+## The level of one part ("sfx", "music", "voice"), 0..1
+func level(key: String) -> float:
+	return float(get(key + "_vol"))
+
+
+## Set the level of one part. The music follows at once; `save` false while a slider is dragged
+## (it is saved when the finger lets go). A level above zero switches the part on, zero switches it off.
+func set_level(key: String, v: float, save := true) -> void:
+	v = clampf(v, 0.0, 1.0)
+	set(key + "_vol", v)
+	if v > 0.0 and not bool(get(key)):
+		set(key, true)
+	elif v <= 0.0 and bool(get(key)):
+		set(key, false)
+	if key == "music":
+		if _music != null:
+			_music.volume_db = _music_db()
+		_apply_music()
+	if save:
+		_save()
+
+
+func _music_db() -> float:
+	return MUSIC_DB + linear_to_db(maxf(music_vol, 0.001))
 
 
 ## One switch for everything (the 🔊 button in the game)
@@ -81,6 +123,12 @@ func set_all(on: bool) -> void:
 	sfx = on
 	music = on
 	voice = on
+	if on:
+		for k in ["sfx", "music", "voice"]:
+			if level(k) <= 0.0:
+				set(k + "_vol", 0.8)
+		if _music != null:
+			_music.volume_db = _music_db()
 	_apply_music()
 	if not on and DisplayServer.tts_is_speaking():
 		DisplayServer.tts_stop()
@@ -98,7 +146,7 @@ func _apply_music() -> void:
 
 ## Play an effect (volume 0..1). The same sound twice within 60 ms plays once.
 func play(name: String, volume := 1.0, pitch_jitter := 0.0) -> void:
-	if not sfx or not _streams.has(name):
+	if not sfx or sfx_vol <= 0.0 or not _streams.has(name):
 		return
 	var now := Time.get_ticks_msec()
 	if now - int(_last.get(name, -1000)) < 60:
@@ -107,7 +155,7 @@ func play(name: String, volume := 1.0, pitch_jitter := 0.0) -> void:
 	var p := _players[_next]
 	_next = (_next + 1) % POOL
 	p.stream = _streams[name]
-	p.volume_db = linear_to_db(clampf(volume, 0.01, 1.0))
+	p.volume_db = linear_to_db(clampf(volume * sfx_vol, 0.001, 1.0))
 	p.pitch_scale = 1.0 + randf_range(-pitch_jitter, pitch_jitter)
 	p.play()
 
@@ -165,7 +213,7 @@ func event(e: Dictionary, s: Dictionary, volume := 1.0) -> void:
 
 ## A soldier answers when you pick him (not more often than every 1.2 s)
 func say_ready() -> void:
-	if not voice:
+	if not voice or voice_vol <= 0.0:
 		return
 	var now := Time.get_ticks_msec()
 	if now - _last_voice < 1200:
@@ -180,7 +228,7 @@ func say_ready() -> void:
 	if voices.is_empty():
 		return
 	DisplayServer.tts_stop()
-	DisplayServer.tts_speak(line[0], voices[0], 80, 0.85, 1.0)
+	DisplayServer.tts_speak(line[0], voices[0], roundi(100.0 * voice_vol), 0.85, 1.0)
 
 
 func _voices(lang: String) -> PackedStringArray:
