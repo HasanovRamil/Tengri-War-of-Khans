@@ -6,399 +6,882 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Tengri · Admin</title>
 <style>
-  :root { --bg:#1b1410; --panel:#2a201a; --panel2:#3a2c22; --line:#4a3828; --gold:#e8b64c; --text:#f4e9d8; --dim:#b9a58c; --ok:#4fbf7f; --bad:#ff8a80; }
-  * { box-sizing: border-box; }
-  body { margin:0; background:var(--bg); color:var(--text); font:15px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
-  header { display:flex; align-items:center; gap:14px; padding:14px 20px; border-bottom:1px solid var(--line); position:sticky; top:0; background:var(--bg); z-index:5; flex-wrap:wrap; }
-  header h1 { margin:0; font-size:20px; letter-spacing:4px; color:var(--gold); }
-  header .who { margin-left:auto; color:var(--dim); font-size:13px; }
-  nav { display:flex; gap:4px; background:var(--panel); border-radius:10px; padding:4px; }
-  nav button { background:none; border:0; color:var(--dim); font-weight:700; padding:8px 14px; border-radius:7px; cursor:pointer; font-size:14px; }
-  nav button.on { background:var(--gold); color:var(--bg); }
-  main { padding:20px; max-width:1200px; margin:auto; }
-  .grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(170px, 1fr)); gap:12px; }
-  .stat { background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:14px 16px; }
-  .stat .n { font-size:30px; font-weight:900; color:var(--gold); font-variant-numeric:tabular-nums; }
-  .stat .l { color:var(--dim); font-size:13px; }
-  h2 { font-size:16px; margin:26px 0 10px; }
-  .card { background:var(--panel); border:1px solid var(--line); border-radius:14px; overflow:hidden; }
+  :root { --bg:#14100d; --panel:#211a15; --panel2:#2d231c; --line:#3e3024; --gold:#d9a441; --gold2:#f0c96a; --text:#f2e8d8; --dim:#a8957c; --ok:#4fbf7f; --bad:#ff8a80; --warn:#f1b24a; --blue:#7fb2e5; --purple:#b58cf0; }
+  * { box-sizing:border-box; }
+  [hidden] { display:none !important; }
+  body { margin:0; background:radial-gradient(circle at 20% -10%, #241b13 0, var(--bg) 55%); color:var(--text); font:14px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; min-height:100vh; }
+  a { color:var(--gold2); }
+  .layout { display:flex; min-height:100vh; }
+  aside { width:220px; flex:none; background:linear-gradient(180deg, #1c1511, #120e0b); border-right:1px solid var(--line); padding:18px 12px; position:sticky; top:0; height:100vh; overflow:auto; }
+  aside h1 { margin:0 8px 2px; color:var(--gold); letter-spacing:6px; font-size:20px; }
+  aside .sub { margin:0 8px 14px; color:var(--dim); font-size:12px; }
+  .navGroup { margin:12px 10px 4px; color:var(--dim); font-size:11px; text-transform:uppercase; letter-spacing:1px; opacity:.75; }
+  aside button.nav { display:flex; width:100%; text-align:left; background:none; border:0; color:var(--dim); padding:8px 10px; border-radius:8px; font-weight:700; font-size:14px; cursor:pointer; gap:8px; align-items:center; white-space:nowrap; }
+  aside button.nav:hover { color:var(--text); background:var(--panel); }
+  aside button.nav.on { background:linear-gradient(90deg, #4a3818, #2a2017); color:var(--gold2); box-shadow:inset 3px 0 0 var(--gold); }
+  aside button.nav .ic { width:16px; text-align:center; }
+  aside button.nav .cnt { margin-left:auto; }
+  aside .foot { margin-top:18px; padding:10px 8px; border-top:1px solid var(--line); color:var(--dim); font-size:12px; }
+  aside .foot a { color:var(--dim); }
+  main { flex:1; min-width:0; padding:20px 26px 60px; }
+  .top { display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin-bottom:14px; }
+  .top h2 { margin:0; font-size:20px; color:var(--gold2); margin-right:auto; }
+  select, input, textarea { background:var(--panel); border:1px solid var(--line); color:var(--text); border-radius:8px; padding:8px 10px; font:inherit; }
+  textarea { width:100%; min-height:110px; }
+  textarea.mono { font-family:ui-monospace, monospace; font-size:12px; }
+  label.f { display:flex; flex-direction:column; gap:4px; font-weight:700; font-size:13px; }
+  label.f input { font-weight:400; }
+  button.btn { background:var(--panel2); color:var(--text); border:1px solid var(--line); border-radius:8px; padding:8px 12px; font:inherit; font-weight:700; cursor:pointer; }
+  button.btn:hover { border-color:var(--gold); }
+  button.btn.gold { background:var(--gold); color:#1b1410; border-color:var(--gold); }
+  button.btn.bad { color:var(--bad); }
+  button.btn.solid-bad { background:#c0392b; color:#fff; border-color:#c0392b; }
+  button.btn.on { border-color:var(--gold); color:var(--gold2); }
+  button.btn.sm { padding:5px 9px; font-size:13px; }
+  button.btn:disabled { opacity:.5; cursor:default; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(165px, 1fr)); gap:10px; }
+  .grid.mini { grid-template-columns:repeat(auto-fill, minmax(150px, 1fr)); gap:8px; }
+  .stat { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:12px 14px; position:relative; }
+  .stat .n { font-size:24px; font-weight:900; color:var(--gold2); font-variant-numeric:tabular-nums; line-height:1.2; word-break:break-word; }
+  .stat .l { color:var(--dim); font-size:12px; margin-top:2px; }
+  .stat .tag { position:absolute; top:8px; right:8px; }
+  .grid.mini .stat { padding:9px 11px; border-radius:10px; }
+  .grid.mini .stat .n { font-size:18px; }
+  .kpis { display:grid; grid-template-columns:repeat(auto-fit, minmax(150px, 1fr)); gap:10px; }
+  .kpi { background:linear-gradient(160deg, #2e2418, var(--panel)); border:1px solid #57421f; border-radius:14px; padding:14px 16px; }
+  .kpi .n { font-size:32px; font-weight:900; color:var(--gold2); font-variant-numeric:tabular-nums; line-height:1.1; }
+  .kpi .l { color:var(--text); font-size:13px; font-weight:700; margin-top:4px; }
+  .kpi .s { color:var(--dim); font-size:12px; }
+  .attn { display:flex; flex-direction:column; gap:6px; }
+  .attn .it { display:flex; align-items:center; gap:10px; background:var(--panel); border:1px solid var(--line); border-left:4px solid var(--warn); border-radius:10px; padding:10px 12px; }
+  .attn .it.bad { border-left-color:var(--bad); }
+  .attn .it.ok { border-left-color:var(--ok); }
+  .attn .it span { flex:1; }
+  h3 { margin:22px 0 10px; font-size:13px; text-transform:uppercase; letter-spacing:1.2px; color:var(--dim); }
+  .card { background:var(--panel); border:1px solid var(--line); border-radius:12px; overflow:hidden; }
+  .card.pad { padding:14px 16px; overflow:visible; }
+  .scroll { overflow-x:auto; }
   table { width:100%; border-collapse:collapse; }
-  th, td { text-align:left; padding:10px 12px; border-bottom:1px solid var(--line); vertical-align:middle; }
-  th { color:var(--dim); font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:.5px; background:var(--panel2); }
+  th, td { text-align:left; padding:8px 10px; border-bottom:1px solid var(--line); vertical-align:middle; white-space:nowrap; }
+  td.wrap { white-space:normal; }
+  th { color:var(--dim); font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.5px; background:var(--panel2); position:sticky; top:0; }
+  td.num, th.num { text-align:right; font-variant-numeric:tabular-nums; }
   tr:last-child td { border-bottom:0; }
-  tbody tr:hover { background:#31261e; }
-  tr.click { cursor:pointer; }
-  .dim { color:var(--dim); font-size:13px; }
-  .pill { display:inline-block; padding:2px 8px; border-radius:20px; font-size:12px; font-weight:700; background:var(--panel2); color:var(--dim); white-space:nowrap; }
-  .pill.ok { background:#1f3d2c; color:var(--ok); }
-  .pill.bad { background:#4a2320; color:var(--bad); }
-  .pill.gold { background:#4a3a18; color:var(--gold); }
+  tbody tr:hover { background:#2a2119; }
+  tr.click, [data-user], [data-game] { cursor:pointer; }
+  .pill { display:inline-block; padding:1px 8px; border-radius:20px; font-size:11px; font-weight:800; background:var(--panel2); color:var(--dim); white-space:nowrap; }
+  .pill.ok { background:#1f3d2c; color:var(--ok); } .pill.bad { background:#4a2320; color:var(--bad); } .pill.warn { background:#4a3a18; color:var(--warn); } .pill.gold { background:#4a3a18; color:var(--gold2); } .pill.blue { background:#1d3046; color:var(--blue); }
   .dot { display:inline-block; width:8px; height:8px; border-radius:50%; background:#5a4a3c; margin-right:6px; }
   .dot.on { background:var(--ok); box-shadow:0 0 6px var(--ok); }
-  input.search { width:100%; max-width:340px; background:var(--panel); border:1px solid var(--line); color:var(--text); border-radius:10px; padding:10px 12px; font-size:15px; margin-bottom:12px; }
-  button.act { background:var(--panel2); color:var(--text); border:1px solid var(--line); border-radius:8px; padding:6px 10px; font-weight:700; cursor:pointer; font-size:13px; }
-  button.act:hover { border-color:var(--gold); }
-  button.danger { color:var(--bad); }
-  .bars .row { display:flex; align-items:center; gap:10px; margin:6px 0; }
-  .bars .row span:first-child { width:110px; color:var(--dim); font-size:13px; }
-  .bars .bar { height:10px; background:var(--gold); border-radius:5px; }
+  .r-standard { color:#cfc3b0; } .r-rare { color:var(--blue); } .r-epic { color:var(--purple); } .r-legendary { color:var(--gold2); }
+  .dim { color:var(--dim); } .small { font-size:12px; }
+  .note { background:#2a2116; border:1px solid #5a4422; color:#e8d2a6; border-radius:10px; padding:10px 12px; margin:10px 0; font-size:13px; }
+  .note.bad { background:#2e1a18; border-color:#6a2c26; color:#f5c2bc; }
+  .row { display:flex; gap:10px; flex-wrap:wrap; align-items:center; }
+  .cols { display:grid; grid-template-columns:repeat(auto-fit, minmax(320px, 1fr)); gap:14px; }
+  .state { padding:30px; text-align:center; color:var(--dim); }
+  .state.err { color:var(--bad); }
+  .spinner { display:inline-block; width:16px; height:16px; border:2px solid var(--line); border-top-color:var(--gold); border-radius:50%; animation:spin .8s linear infinite; vertical-align:-3px; margin-right:8px; }
+  @keyframes spin { to { transform:rotate(360deg); } }
+  .bar { height:8px; border-radius:4px; background:var(--gold); }
+  .hbars .r { display:flex; align-items:center; gap:10px; margin:6px 0; }
+  .hbars .r span:first-child { width:120px; color:var(--dim); font-size:13px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .pager { display:flex; gap:8px; align-items:center; justify-content:flex-end; padding:10px; }
+  .kv { display:grid; grid-template-columns:max-content 1fr; gap:4px 14px; }
+  .kv div:nth-child(odd) { color:var(--dim); }
+  svg text { fill:var(--dim); font-size:10px; }
+  .legend span { display:inline-flex; align-items:center; gap:4px; margin-right:12px; font-size:12px; color:var(--dim); }
+  .legend i { display:inline-block; width:10px; height:10px; border-radius:2px; }
+  .swatch { display:inline-block; width:12px; height:12px; border-radius:3px; margin-right:6px; vertical-align:-1px; }
+  .acts { display:flex; gap:8px; flex-wrap:wrap; margin:0 0 12px; }
   #login { max-width:360px; margin:12vh auto; background:var(--panel); border:1px solid var(--line); border-radius:18px; padding:26px; }
   #login h1 { text-align:center; color:var(--gold); letter-spacing:6px; margin:0 0 4px; }
-  #login p { text-align:center; color:var(--dim); margin:0 0 18px; }
-  #login label { display:block; font-weight:700; font-size:14px; margin:12px 0 6px; }
-  #login input { width:100%; background:var(--bg); border:1px solid var(--line); color:var(--text); border-radius:10px; padding:12px; font-size:16px; }
-  #login button { width:100%; margin-top:18px; background:var(--gold); color:var(--bg); border:0; border-radius:10px; padding:13px; font-weight:900; font-size:16px; cursor:pointer; }
-  .err { color:var(--bad); font-weight:700; margin-top:12px; text-align:center; }
-  #createUserModal { position:fixed; inset:0; background:rgba(0,0,0,.72); align-items:center; justify-content:center; padding:16px; z-index:20; overflow:auto; }
-  #createUserModal[hidden] { display:none; }
-  #createUserModal:not([hidden]) { display:flex; }
-  #createUserModal .box { position:relative; background:var(--panel); border:1px solid var(--line); border-radius:16px; padding:20px; width:100%; max-width:520px; max-height:90vh; overflow:auto; }
-  #createUserModal .close { float:right; background:none; border:0; color:var(--dim); font-size:26px; cursor:pointer; line-height:1; }
-  #createUserModal label { display:block; font-weight:700; font-size:14px; margin:12px 0 6px; }
-  #createUserModal input.search { width:100%; }
-  #modal { position:fixed; inset:0; background:rgba(0,0,0,.6); display:none; align-items:flex-start; justify-content:center; padding:5vh 12px; z-index:10; overflow:auto; }
-  #modal .box { background:var(--panel); border:1px solid var(--line); border-radius:16px; padding:20px; width:100%; max-width:820px; }
-  #modal .close { float:right; background:none; border:0; color:var(--dim); font-size:26px; cursor:pointer; line-height:1; }
-  #confirmBox { position:fixed; inset:0; background:rgba(0,0,0,.75); align-items:center; justify-content:center; padding:16px; z-index:30; }
-  #confirmBox[hidden] { display:none; }
-  #confirmBox:not([hidden]) { display:flex; }
-  #confirmBox .box { background:var(--panel); border:1px solid var(--bad); border-radius:16px; padding:22px; width:100%; max-width:460px; }
+  #login p { text-align:center; color:var(--dim); margin:0 0 16px; }
+  #login input { width:100%; margin:6px 0 12px; padding:11px; }
+  #login button { width:100%; }
+  .overlay { position:fixed; inset:0; background:rgba(0,0,0,.7); align-items:flex-start; justify-content:center; padding:5vh 12px; z-index:30; overflow:auto; }
+  .overlay[hidden] { display:none; }
+  .overlay:not([hidden]) { display:flex; }
+  .overlay .box { position:relative; background:var(--panel); border:1px solid var(--line); border-radius:16px; padding:20px; width:100%; max-width:820px; }
+  .overlay .close { float:right; background:none; border:0; color:var(--dim); font-size:26px; cursor:pointer; line-height:1; }
+  .overlay h2 { margin-top:0; }
+  #confirmBox { z-index:40; align-items:center; }
+  #confirmBox .box { border-color:var(--bad); max-width:460px; }
   #confirmBox h2 { margin:0 0 12px; color:var(--bad); font-size:20px; }
   #confirmBox .who { background:var(--bg); border:1px solid var(--line); border-radius:10px; padding:10px 12px; margin-bottom:12px; }
   #confirmBox ul { margin:8px 0 14px; padding-left:20px; color:var(--dim); font-size:14px; }
   #confirmBox .btns { display:flex; gap:10px; justify-content:flex-end; flex-wrap:wrap; }
-  #confirmBox .btns button { padding:10px 16px; font-size:14px; }
-  button.solid-bad { background:#c0392b; color:#fff; border-color:#c0392b; }
-  button.solid-bad:hover { border-color:#fff; }
-  .swatch { display:inline-block; width:12px; height:12px; border-radius:3px; margin-right:6px; vertical-align:-1px; }
-  .scroll { overflow-x:auto; }
-  @media (max-width:640px) { main { padding:12px; } .hide-sm { display:none; } th, td { padding:9px 8px; } }
+  #createUserModal .box { max-width:520px; }
+  #createUserModal form { display:flex; flex-direction:column; gap:10px; }
+  @media (max-width:860px) {
+    .layout { display:block; }
+    aside { position:sticky; z-index:20; width:auto; height:auto; padding:8px 10px 6px; border-right:0; border-bottom:1px solid var(--line); display:flex; flex-wrap:wrap; align-items:center; gap:4px 10px; overflow:visible; }
+    aside h1 { font-size:16px; letter-spacing:4px; margin:0; }
+    aside .sub, .navGroup { display:none; }
+    #navList { order:3; flex-basis:100%; display:flex; gap:4px; overflow-x:auto; padding-bottom:4px; scrollbar-width:none; }
+    #navList::-webkit-scrollbar { display:none; }
+    aside button.nav { width:auto; flex:none; padding:7px 11px; background:var(--panel); font-size:13px; }
+    aside button.nav.on { box-shadow:none; background:var(--gold); color:#1b1410; }
+    aside button.nav .cnt { margin-left:2px; }
+    aside .foot { margin:0 0 0 auto; padding:0; border:0; display:flex; gap:8px; align-items:center; }
+    aside .foot #who { display:none; }
+    aside .foot select { padding:4px 6px; }
+    main { padding:12px 10px 60px; }
+    .top h2 { font-size:17px; }
+    .stat .n { font-size:20px; }
+    .kpis { grid-template-columns:repeat(2, 1fr); }
+    .kpi { padding:11px 12px; }
+    .kpi .n { font-size:24px; }
+    .cols { grid-template-columns:1fr; }
+    .overlay { padding:8px; }
+    .overlay .box { padding:14px; }
+  }
 </style>
 </head>
-<body>
+<body data-admin-panel="unified">
 <div id="login" hidden>
   <h1>TENGRI</h1>
-  <p>Admin paneli</p>
+  <p data-t="login.title"></p>
   <form id="loginForm">
-    <label>İstifadəçi adı və ya e-poçt</label>
-    <input id="lname" autocomplete="username" required>
-    <label>Şifrə</label>
-    <input id="lpass" type="password" autocomplete="current-password" required>
-    <button>Daxil ol</button>
-    <div class="err" id="lerr"></div>
+    <input id="lname" autocomplete="username" required data-ph="login.name">
+    <input id="lpass" type="password" autocomplete="current-password" required data-ph="login.pass">
+    <button class="btn gold" data-t="login.go"></button>
+    <div class="state err" id="lerr" style="padding:10px 0 0"></div>
   </form>
 </div>
 
-<div id="app" hidden>
-  <header>
+<div class="layout" id="app" hidden>
+  <aside id="side">
     <h1>TENGRI</h1>
-    <nav>
-      <button data-tab="overview" class="on">İcmal</button>
-      <button data-tab="users">İstifadəçilər</button>
-      <button data-tab="games">Oyunlar</button>
-      <button data-tab="reports">Şikayətlər <span id="rcount" class="pill bad" hidden></span></button>
-      <button data-tab="complaints">Oyun şikayətləri <span id="ccount" class="pill bad" hidden></span></button>
-      <button data-tab="promos">Kuponlar</button>
-    </nav>
-    <a id="analyticsLink" class="act" style="text-decoration:none;padding:8px 12px;border-radius:8px;border:1px solid var(--gold);color:var(--gold);font-weight:700" href="#">Analitika →</a>
-    <div class="who"><span id="who"></span> · <a href="#" id="logout" style="color:var(--dim)">Çıxış</a></div>
-  </header>
+    <div class="sub" data-t="app.sub"></div>
+    <div id="navList"></div>
+    <div class="foot">
+      <div id="who"></div>
+      <select id="lang" aria-label="Dil"><option value="az">AZ</option><option value="en">EN</option></select>
+      <a href="#" id="logout" data-t="nav.logout"></a>
+    </div>
+  </aside>
   <main>
-    <section id="overview"></section>
-    <section id="users" hidden>
-      <div class="row" style="justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
-        <input class="search" id="usearch" placeholder="Ad və ya e-poçt ilə axtar…">
-        <button class="act" id="createUserBtn">+ Sürətli hesab yarat</button>
-        <button class="act danger" id="resetGiftsBtn">Premium və hədiyyələri sıfırla</button>
-      </div>
-      <div class="card scroll"><table><thead><tr>
-        <th>İstifadəçi</th><th class="hide-sm">E-poçt</th><th>Onlayn oyun</th><th>Oflayn oyun</th><th>Girişlər</th><th>Tətbiqdə vaxt</th><th class="hide-sm">Qeydiyyat</th><th>Son giriş</th><th>Status</th>
-      </tr></thead><tbody id="ubody"></tbody></table></div>
-    </section>
-    <section id="games" hidden>
-      <input class="search" id="gsearch" placeholder="Kod və ya oyunçu adı ilə axtar…">
-      <div class="card scroll"><table><thead><tr>
-        <th>Kod</th><th>Oyunçular</th><th>Status</th><th>Tur</th><th class="hide-sm">Yaradılıb</th><th class="hide-sm">Gözlənilir</th>
-      </tr></thead><tbody id="gbody"></tbody></table></div>
-    </section>
-    <section id="reports" hidden>
-      <div class="dim" style="margin:4px 0 10px">Oyunçuların göndərdiyi şikayətlər. Qaydalara görə hər şikayətə adətən 48 saat ərzində baxılır; bağlanmış şikayətlər 1 il sonra özü silinir.</div>
-      <div class="card scroll"><table><thead><tr>
-        <th>Vaxt</th><th>Kim haqqında</th><th>Səbəb</th><th>Qeyd</th><th class="hide-sm">Kim göndərdi</th><th>Qərar</th>
-      </tr></thead><tbody id="rbody"></tbody></table></div>
-    </section>
-    <section id="complaints" hidden>
-      <div class="dim" style="margin:4px 0 10px">Oyunçuların oyunun özü haqqında yazdıqları (xəta, ödəniş, balans və s.). Cavab oyunçuya həm oyunda «Mesajlar»a, həm də hesabının e-poçtuna gedir. Hədiyyə Qut məktubla gəlir, oyunçu «Götür» ilə götürür. Bağlanmış və cavablanmış şikayətlər 1 il sonra özü silinir.</div>
-      <div class="dim" id="crep" style="margin:0 0 12px"></div>
-      <div style="display:flex;gap:6px;margin-bottom:10px;flex-wrap:wrap" id="cfilter">
-        <button class="act" data-cf="open">Cavab gözləyir</button>
-        <button class="act" data-cf="answered">Cavablanıb</button>
-        <button class="act" data-cf="closed">Bağlanıb</button>
-        <button class="act" data-cf="all">Hamısı</button>
-      </div>
-      <div class="card scroll"><table><thead><tr>
-        <th>Vaxt</th><th>Oyunçu</th><th>Növ</th><th>Şikayət</th><th>Cavablar</th><th></th>
-      </tr></thead><tbody id="cbody"></tbody></table></div>
-    </section>
-    <section id="promos" hidden>
-      <div class="dim" style="margin:4px 0 10px">Kupon kodu (məs. Instagram üçün): oyunçu mağazanın «Pulsuz» bölməsində yazır və Qut alır. Hər hesab bir kodu bir dəfə işlədə bilər. Say və tarixlər istəyə bağlıdır; boş qalsa, limit yoxdur.</div>
-      <form id="promoForm" class="card" style="padding:12px;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;align-items:end">
-        <label>Kod<input class="search" name="code" required minlength="3" maxlength="32" pattern="[A-Za-z0-9_\-]+" placeholder="INSTA100" style="text-transform:uppercase;margin:0"></label>
-        <label>Qut<input class="search" name="qut" type="number" min="1" max="100000" required style="margin:0"></label>
-        <label>Neçə nəfər<input class="search" name="maxUses" type="number" min="1" placeholder="limitsiz" style="margin:0"></label>
-        <label>Başlayır (istəyə bağlı)<input class="search" name="starts" type="datetime-local" style="margin:0"></label>
-        <label>Bitir (istəyə bağlı)<input class="search" name="ends" type="datetime-local" style="margin:0"></label>
-        <label>Qeyd<input class="search" name="note" maxlength="200" placeholder="Instagram, 20 dekabr" style="margin:0"></label>
-        <button class="act" type="submit">Yadda saxla</button>
-        <span id="promoErr" class="dim"></span>
-      </form>
-      <div class="card scroll"><table><thead><tr>
-        <th>Kod</th><th>Qut</th><th>İşlədilib</th><th>Tarix</th><th class="hide-sm">Qeyd</th><th>Status</th><th></th>
-      </tr></thead><tbody id="pbody"></tbody></table></div>
-    </section>
+    <div class="top">
+      <h2 id="title"></h2>
+      <span id="rangeBox" class="row">
+        <select id="range"></select>
+        <span id="customBox" class="row" hidden><input type="date" id="dfrom"><input type="date" id="dto"></span>
+      </span>
+      <button class="btn" id="reload" data-t="act.reload"></button>
+    </div>
+    <div id="view"></div>
   </main>
 </div>
 
-<div id="modal"><div class="box"><button class="close" id="mclose">×</button><div id="mbody"></div></div></div>
-<div id="confirmBox" hidden role="alertdialog" aria-modal="true" aria-labelledby="confirmTitle">
+<!-- a game, a reply, a code's users: one box over the page -->
+<div id="modal" class="overlay" hidden><div class="box"><button class="close" id="mclose" aria-label="Bağla">×</button><div id="mbody"></div></div></div>
+<!-- deleting an account asks first, in its own box (PR #39) -->
+<div id="confirmBox" class="overlay" hidden role="alertdialog" aria-modal="true" aria-labelledby="confirmTitle">
   <div class="box">
     <h2 id="confirmTitle">Dəqiq silmək istəyirsən?</h2>
     <div id="confirmBody"></div>
-    <p class="err" id="confirmErr" style="text-align:left"></p>
+    <p class="state err" id="confirmErr" style="text-align:left;padding:0"></p>
     <div class="btns">
-      <button class="act" id="confirmNo">Ləğv et</button>
-      <button class="act solid-bad" id="confirmYes">Bəli, hesabı sil</button>
+      <button class="btn" id="confirmNo">Ləğv et</button>
+      <button class="btn solid-bad" id="confirmYes">Bəli, hesabı sil</button>
     </div>
   </div>
 </div>
-<div id="createUserModal" class="modal" hidden>
+<div id="createUserModal" class="overlay" hidden>
   <div class="box">
-    <button class="close" id="createUserClose">×</button>
-    <h2 style="margin-top:0">Sürətli hesab yarat</h2>
+    <button class="close" id="createUserClose" aria-label="Bağla">×</button>
+    <h2>Sürətli hesab yarat</h2>
     <form id="createUserForm">
-      <label>Ad</label><input class="search" name="name" required maxlength="40" autocomplete="name">
-      <label>Username</label><input class="search" name="username" required minlength="3" maxlength="20" autocomplete="username">
-      <label>E-poçt</label><input class="search" name="email" type="email" required autocomplete="email">
-      <label>Şifrə</label><input class="search" name="password" type="password" required minlength="6" maxlength="128" autocomplete="new-password">
-      <label style="display:flex;align-items:center;gap:8px;margin:12px 0"><input name="premium" type="checkbox"> Premium hesab</label>
+      <label class="f">Ad<input name="name" required maxlength="40" autocomplete="name"></label>
+      <label class="f">Username<input name="username" required minlength="3" maxlength="20" autocomplete="username"></label>
+      <label class="f">E-poçt<input name="email" type="email" required autocomplete="email"></label>
+      <label class="f">Şifrə<input name="password" type="password" required minlength="6" maxlength="128" autocomplete="new-password"></label>
+      <label class="row"><input name="premium" type="checkbox"> Premium hesab</label>
       <p id="createUserError" class="dim"></p>
-      <button class="act" type="submit">Hesabı yarat</button>
+      <button class="btn gold" type="submit">Hesabı yarat</button>
     </form>
   </div>
 </div>
 
 <script>
-// The panel opens only at its private address, …/<ADMIN_PATH>/ (server/admin-path.ts). The address is not written
-// here: PANEL is this page's own folder, BASE the server's root in front of it (empty on tengriwarofkhans.com,
-// '/ramilisaugur' through the old proxy).
-const PANEL = location.pathname.replace(/[^/]*$/, '');
+'use strict';
+// One admin panel: the numbers, the players and every tool on one page with one menu. It opens at
+// …/<ADMIN_PATH>/ and, for old bookmarks, at …/<ADMIN_PATH>/analytics (server/admin-path.ts); a section is the
+// part after "#", e.g. #players. Super admins see every section, moderators only the analytics ones.
+// ---------- texts (the analytics words in az and en; the tools' own words are Azerbaijani) ----------
+const I18N = {
+  az: {
+    'login.title': 'Analitika paneli', 'login.name': 'İstifadəçi adı və ya e-poçt', 'login.pass': 'Şifrə', 'login.go': 'Daxil ol', 'login.noAccess': 'Bu hesabın analitikaya icazəsi yoxdur',
+    'app.sub': 'Analitika və iqtisadiyyat', 'nav.oldPanel': 'Köhnə panel', 'nav.logout': 'Çıxış',
+    'nav.overview': 'İcmal', 'nav.players': 'Oyunçular', 'nav.ads': 'Reklam', 'nav.rulers': 'Hökmdarlar', 'nav.chests': 'Sandıqlar', 'nav.economy': 'Qut iqtisadiyyatı', 'nav.purchases': 'Alışlar', 'nav.reports': 'Maliyyə hesabatı', 'nav.audit': 'Audit jurnalı', 'nav.settings': 'Ayarlar və işçilər', 'nav.site': 'Sayt',
+    'si.visit': 'Saytı açanlar', 'si.google_play': 'Google Play kliki', 'si.itch': 'itch.io kliki', 'si.windows': 'Windows yükləmə kliki', 'si.mac': 'macOS yükləmə kliki', 'si.web': 'Web version kliki', 'si.web_play': 'Saytda oynayanlar (oyun başladı)',
+    'si.clicks': 'Platforma klikləri', 'si.daily': 'Günlər üzrə', 'si.since': 'Sayğac {d} tarixindən işləyir',
+    'si.note': 'Yalnız gündəlik cəmlər saxlanılır: kim olduğu, cihaz və ya ünvan yazılmır. Eyni ünvandan 30 dəqiqə ərzində təkrar kliklər bir dəfə sayılır. "Saytda oynayanlar" brauzerdə oyun faylı yüklənməyə başlayanda sayılır.',
+    'role.super': 'Super admin', 'role.moderator': 'Moderator',
+    'range.today': 'Bu gün', 'range.yesterday': 'Dünən', 'range.last7': 'Son 7 gün', 'range.last30': 'Son 30 gün', 'range.this_month': 'Bu ay', 'range.prev_month': 'Keçən ay', 'range.all': 'Bütün vaxt', 'range.custom': 'Tarix aralığı',
+    'act.reload': 'Yenilə', 'act.prev': '‹ Əvvəlki', 'act.next': 'Növbəti ›', 'act.more': 'Daha çox', 'act.back': '‹ Siyahıya qayıt', 'act.search': 'Ad, istifadəçi adı, e-poçt və ya ID…', 'act.csv': 'CSV yüklə', 'act.import': 'İdxal et', 'act.sync': 'AdMob API-dən oxu', 'act.save': 'Yadda saxla', 'act.remove': 'Sil', 'act.add': 'Əlavə et', 'act.apply': 'Tətbiq et',
+    'st.loading': 'Yüklənir…', 'st.empty': 'Hələ məlumat yoxdur', 'st.error': 'Xəta: {e}', 'st.forbidden': 'Bu bölmə üçün icazən yoxdur',
+    'tag.estimated': 'təxmini', 'tag.confirmed': 'təsdiqlənmiş', 'tag.reported': 'AdMob hesabatı', 'tag.unavailable': 'yoxdur', 'tag.since': 'toplanandan bəri',
+    'ov.players': 'Oyunçular', 'ov.finance': 'Maliyyə', 'ov.economy': 'Qut iqtisadiyyatı',
+    'ov.registered': 'Qeydiyyatlı oyunçu', 'ov.installations': 'Unikal quraşdırma', 'ov.anonymous': 'Anonim quraşdırma', 'ov.signedOut': 'Hesabdan çıxmış quraşdırma', 'ov.dau': 'DAU (bu gün aktiv)', 'ov.wau': 'WAU (7 gün)', 'ov.mau': 'MAU (30 gün)', 'ov.newToday': 'Bu gün qeydiyyat', 'ov.returning': 'Bu gün qayıdan', 'ov.activeSessions': 'İndi açıq sessiya', 'ov.sessions': 'Ümumi sessiya', 'ov.appOpens': 'Hesabların tətbiq açılışı', 'ov.banned': 'Bloklanmış',
+    'ov.accountsOnly': '{n} hesab', 'ov.platforms': 'Platformalar', 'ov.platform': 'Platforma', 'ov.instCount': 'Quraşdırma', 'ov.accCount': 'Hesab',
+    'ov.adToday': 'Bu gün reklam gəliri', 'ov.salesToday': 'Bu gün satış', 'ov.totalToday': 'Bu gün cəmi', 'ov.week': 'Bu həftə (7 gün)', 'ov.month': 'Bu ay', 'ov.lifetime': 'Bütün vaxt', 'ov.tx': 'Uğurlu tranzaksiya', 'ov.refunds': 'Geri qaytarılan', 'ov.arpu': 'ARPU (30 gün)', 'ov.arppu': 'ARPPU (30 gün)', 'ov.paying': 'Ödəyən oyunçu', 'ov.payingPct': 'Ödəyənlərin payı',
+    'ov.supply': 'Oyunçulardakı ümumi Qut', 'ov.earned': 'Qazanılan Qut', 'ov.spent': 'Xərclənən Qut', 'ov.fromAds': 'Reklamdan Qut', 'ov.fromGame': 'Oyundan Qut', 'ov.fromBuy': 'Pulla alınan Qut', 'ov.onChests': 'Sandıqlara Qut', 'ov.onRulers': 'Hökmdarlara Qut', 'ov.fromAdmin': 'Adminlərin verdiyi Qut', 'ov.fromEvents': 'Tədbir/kupon Qutu',
+    'ov.collectOff': 'Cihaz, sessiya və reklam hadisələri toplanmır (Ayarlar). Quraşdırma, DAU (anonim), platforma və reklam göstərişi rəqəmləri yalnız toplama açıldıqdan sonra görünəcək. Qeydiyyatlı oyunçu, gəlir və Qut rəqəmləri artıq realdır.',
+    'ov.estimatedNote': 'Satış məbləğləri kataloq qiyməti ilədir (USD, təxmini); Google sifarişi oxunduqca "təsdiqlənmiş" olur. Reklam gəliri yalnız AdMob hesabatından gəlir.',
+    'pl.name': 'Oyunçu', 'pl.created': 'Qeydiyyat', 'pl.lastSeen': 'Son giriş', 'pl.qut': 'Qut', 'pl.ads': 'Reklam', 'pl.spent': 'Xərcləyib', 'pl.platforms': 'Platforma', 'pl.status': 'Status', 'pl.total': 'Cəmi {n} oyunçu',
+    'sort.lastSeen': 'Son giriş', 'sort.createdAt': 'Qeydiyyat tarixi', 'sort.qut': 'Qut balansı', 'sort.ads': 'Reklam sayı', 'sort.spent': 'Xərc',
+    'pp.info': 'Oyunçu məlumatı', 'pp.finance': 'Maliyyə', 'pp.collection': 'Kolleksiya', 'pp.tx': 'Tranzaksiyalar', 'pp.devices': 'Cihazlar', 'pp.ads': 'Reklam', 'pp.purchases': 'Real pul alışları', 'pp.adjust': 'Qut balansını dəyiş (nəzarətli)',
+    'pp.id': 'Oyunçu ID', 'pp.username': 'İstifadəçi adı', 'pp.email': 'E-poçt', 'pp.registered': 'Qeydiyyat', 'pp.lastLogin': 'Son giriş', 'pp.status': 'Hesab statusu', 'pp.platform': 'Platforma', 'pp.device': 'Cihaz', 'pp.country': 'Ölkə', 'pp.sessions': 'Sessiyalar', 'pp.playtime': 'Oyun vaxtı', 'pp.lastActivity': 'Son fəaliyyət', 'pp.firstInstall': 'İlk quraşdırma', 'pp.offlineGames': 'Oflayn oyunlar',
+    'pp.balance': 'Qut balansı', 'pp.earned': 'Ömür boyu qazanılan', 'pp.spentQ': 'Ömür boyu xərclənən', 'pp.money': 'Real pul (kataloq)', 'pp.buys': 'Alış sayı', 'pp.refunds': 'Geri qaytarma', 'pp.adToday': 'Bu gün reklam', 'pp.adWeek': 'Bu həftə', 'pp.adMonth': 'Bu ay', 'pp.adLife': 'Ömür boyu', 'pp.adQut': 'Reklamdan Qut', 'pp.adLast': 'Son reklam', 'pp.opening': 'Başlanğıc balans (köçürmə)',
+    'pp.trackedOpens': '{a} açılış (hesab) · {b} izlənən', 'pp.unique': 'Unikal hökmdar', 'pp.dups': 'Dublikat düşmə',
+    'pp.delta': 'Miqdar (+ əlavə, − çıx)', 'pp.reason': 'Səbəb (məcburi)', 'pp.adjustDone': 'Balans: {a} → {b}', 'pp.adjustConfirm': '{n} Qut dəyişilsin? Səbəb: {r}',
+    'col.id': 'ID', 'col.time': 'Vaxt', 'col.type': 'Növ', 'col.category': 'Kateqoriya', 'col.amount': 'Miqdar', 'col.before': 'Əvvəlki', 'col.after': 'Yeni', 'col.note': 'Məhsul / qeyd', 'col.ref': 'İstinad', 'col.status': 'Status', 'col.ruler': 'Hökmdar', 'col.rarity': 'Nadirlik', 'col.source': 'Mənbə', 'col.date': 'Tarix', 'col.state': 'Dövlət', 'col.product': 'Məhsul', 'col.store': 'Mağaza', 'col.list': 'Kataloq (USD)', 'col.gross': 'Brüt', 'col.tax': 'Vergi', 'col.net': 'Xalis', 'col.verify': 'Yoxlama', 'col.player': 'Oyunçu', 'col.count': 'Say', 'col.owners': 'Sahiblər', 'col.copies': 'Nüsxə', 'col.storeBuys': 'Qut ilə alış', 'col.chestDrops': 'Sandıqdan', 'col.dupDrops': 'Dublikat', 'col.qutRev': 'Qut gəliri', 'col.moneyRev': 'Pul (USD)', 'col.installation': 'Quraşdırma', 'col.os': 'OS', 'col.app': 'Versiya', 'col.firstSeen': 'İlk', 'col.lastSeen': 'Son', 'col.current': 'İndiki', 'col.admin': 'Admin', 'col.action': 'Əməliyyat', 'col.target': 'Hədəf', 'col.reason': 'Səbəb', 'col.prev': 'Əvvəl', 'col.new': 'Sonra', 'col.day': 'Gün', 'col.email': 'E-poçt', 'col.role': 'Rol', 'col.grantedBy': 'Verən',
+    'cat.': 'Hamısı', 'cat.purchase': 'Qut alışı', 'cat.refund': 'Geri qaytarma', 'cat.ad': 'Reklam mükafatı', 'cat.gameplay': 'Oyun mükafatı', 'cat.event': 'Tədbir / kupon', 'cat.chest': 'Sandıq', 'cat.ruler': 'Hökmdar alışı', 'cat.admin': 'Admin dəyişikliyi', 'cat.spend_other': 'Digər xərc', 'cat.opening': 'Başlanğıc balans', 'cat.inventory': 'Hökmdar hərəkəti', 'cat.other': 'Digər',
+    'src.chest': 'Sandıq', 'src.store_qut': 'Mağaza (Qut)', 'src.real_money': 'Real pul', 'src.event': 'Tədbir / mükafat', 'src.admin': 'Admin', 'src.legacy': 'Köhnə qeyd', 'src.free': 'Pulsuz (1-ci səviyyə)', 'src.': 'Bütün mənbələr',
+    'rar.standard': 'Standart', 'rar.rare': 'Nadir', 'rar.epic': 'Epik', 'rar.legendary': 'Əfsanəvi', 'rar.': 'Bütün nadirliklər',
+    'pc.coins': 'Qut paketi', 'pc.rulers': 'Hökmdar', 'pc.chests': 'Sandıq', 'pc.other': 'Digər', 'pc.': 'Bütün kateqoriyalar',
+    'ps.completed': 'Tamamlanıb', 'ps.refunded': 'Qaytarılıb', 'ps.unverified': 'Yoxlanmayıb', 'ps.': 'Bütün statuslar', 'pv.verified': 'Yoxlanıb', 'pv.unverified': 'Yoxlanmayıb',
+    'ad.events': 'Tətbiqdən gələn reklam hadisələri', 'ad.requests': 'Reklam sorğusu', 'ad.loaded': 'Yüklənən', 'ad.failed': 'Uğursuz sorğu', 'ad.impressions': 'Göstəriş (impression)', 'ad.starts': 'Mükafatlı başlama', 'ad.completions': 'Sona qədər baxılan', 'ad.showFailed': 'Göstərilmədi',
+    'ad.rewards': 'Verilən mükafatlar (server təsdiqli)', 'ad.rewardCount': 'Mükafat sayı', 'ad.rewardQut': 'Verilən Qut', 'ad.rewardPlayers': 'Oyunçu',
+    'ad.revenue': 'Reklam gəliri (AdMob hesabatı)', 'ad.earnings': 'Gəlir', 'ad.ecpm': 'eCPM', 'ad.noReport': 'Bu dövr üçün AdMob hesabatı yoxdur. Gəlir göstərişlərdən hesablanmır: aşağıdan CSV idxal et və ya AdMob API-ni qoş.', 'ad.ilrd': 'Göstəriş səviyyəsində təxmini dəyər (tətbiqdən, yalnız istinad üçün)', 'ad.top': 'Ən çox reklam baxan oyunçular', 'ad.import': 'AdMob gəlir hesabatını idxal et (CSV)', 'ad.importHelp': 'AdMob → Hesabatlar → CSV ixrac. Sütunlar: Date, Estimated earnings (USD), Impressions, Ad unit, Country. Eyni gün yenidən idxal edilsə köhnə sətir yenilənir (ikiqat sayılmır).', 'ad.imported': '{n} sətir yazıldı, {s} keçildi', 'ad.apiOff': 'AdMob API qoşulmayıb (server/.env: ADMOB_PUBLISHER_ID, ADMOB_CLIENT_ID, ADMOB_CLIENT_SECRET, ADMOB_REFRESH_TOKEN).', 'ad.lastImport': 'Son idxal: {t} (ən son gün {d})', 'ad.daily': 'Günlük reklam gəliri', 'ad.rewardsDaily': 'Günlük mükafatlar',
+    'ru.totals': 'Cəmi', 'ru.ownerships': 'Sahiblik (cəmi)', 'ru.uniqueOwned': 'Ən azı bir sahibi olan', 'ru.rulers': 'Oyundakı hökmdar', 'ru.copies': 'Nüsxə (dublikat daxil)', 'ru.popular': 'Ən populyar', 'ru.least': 'Ən az populyar', 'ru.purchased': 'Ən çox alınan', 'ru.obtained': 'Ən çox əldə edilən', 'ru.all': 'Bütün hökmdarlar', 'ru.platform': 'Bütün platformalar', 'ru.allTime': 'Bütün vaxt (əldə etmə tarixi)', 'ru.copiesNote': 'Sahiblik = hökmdarı saxlayan hesab sayı (inventar). Nüsxə = sahiblər + sandıqdan dublikat düşmələri (Quta çevrilib). Premium hesablar inventarsız bütün hökmdarlara sahibdir və sayılmır.',
+    'ch.opened': 'Açılış', 'ch.bought': 'Alınıb (Qut)', 'ch.free': 'Pulsuz açılış', 'ch.qut': 'Xərclənən Qut', 'ch.money': 'Real pul', 'ch.rewards': 'Verilən hökmdar', 'ch.dups': 'Dublikat', 'ch.players': 'Oyunçu', 'ch.actual': 'Faktiki', 'ch.config': 'Qurulmuş', 'ch.noMoney': 'Sandıqlar yalnız Qutla satılır', 'ch.weekly': 'Həftəlik sandıqda "qurulmuş" = sandığın tərkibi (20/7/2/1), şans deyil.', 'ch.note': 'Ehtimallar dəyişdirilmir; bu səhifə yalnız faktiki nəticəni qurulmuş şansla müqayisə edir.',
+    'ec.period': 'Seçilmiş dövr', 'ec.lifetime': 'Bütün vaxt', 'ec.byCat': 'Kateqoriyalar üzrə', 'ec.earned': 'Qazanılan', 'ec.spent': 'Xərclənən', 'ec.richest': 'Ən çox Qutu olanlar', 'ec.daily': 'Günlük Qut axını', 'ec.dup': 'Dublikat kompensasiyası',
+    'pu.stats': 'Dövr üzrə', 'pu.gross': 'Brüt satış (kataloq)', 'pu.fee': 'Platforma komissiyası', 'pu.net': 'Təxmini xalis', 'pu.refunds': 'Geri qaytarma', 'pu.unverified': 'Yoxlanmamış (gəlirə daxil deyil)', 'pu.confirmed': 'Google təsdiqli (valyuta üzrə)', 'pu.count': 'Alış', 'pu.byCat': 'Kateqoriya üzrə',
+    'pu.ordersOff': 'Google Orders API qoşulmayıb: məbləğlər kataloq qiymətidir (təxmini). Xidmət hesabına Play Console-da "View financial data" icazəsi lazımdır.',
+    're.totals': 'Dövrün cəmi', 're.ads': 'Reklam', 're.coins': 'Qut paketləri', 're.rulers': 'Hökmdar satışı', 're.chests': 'Sandıq satışı', 're.other': 'Digər', 're.gross': 'Brüt gəlir', 're.refunds': 'Geri qaytarma', 're.fees': 'Platforma komissiyası (təxmini)', 're.expenses': 'Digər məlum xərclər', 're.net': 'Təxmini xalis', 're.settled': 'Təsdiqlənmiş xalis (Google)', 're.daily': 'Günlər üzrə', 're.feeNote': 'Komissiya: Google Play {p}%, itch.io {i}% (server/.env PLAY_FEE_RATE, ITCH_FEE_RATE). Vergilər təxmində yoxdur; təsdiqlənmiş xalis Google sifarişindən gəlir.', 're.noExpenses': 'qeyd olunmayıb',
+    'au.filter': 'Hədəf oyunçu ID və ya əməliyyat…',
+    'se.collect': 'Cihaz və sessiya analitikası', 'se.collectOn': 'Toplanır', 'se.collectOff': 'Toplanmır', 'se.collectWarn': 'Açmazdan əvvəl məxfilik siyasəti yenilənməlidir: indiki mətn deyir ki, hesabsız oyunlar serverə göndərilmir və analitika izləmə alətləri yoxdur. Açıldıqda tətbiq quraşdırma ID-si, platforma, cihaz modeli, OS və tətbiq versiyası, ekran ölçüsü, sessiyalar və reklam hadisələrini göndərir (IMEI, MAC, reklam ID-si yox).', 'se.turnOn': 'Toplamağı aç', 'se.turnOff': 'Toplamağı söndür', 'se.reasonAsk': 'Səbəb (audit jurnalına yazılır):', 'se.staff': 'İşçilər və rollar', 'se.env': '.env-dən (paneldən dəyişmir)', 'se.addHelp': 'E-poçt hesabın e-poçtu ilə eyni olmalıdır.',
+    'yes': 'hə', 'no': 'yox', 'unknown': 'naməlum',
+  },
+  en: {
+    'login.title': 'Analytics panel', 'login.name': 'Username or e-mail', 'login.pass': 'Password', 'login.go': 'Sign in', 'login.noAccess': 'This account has no analytics access',
+    'app.sub': 'Analytics & economy', 'nav.oldPanel': 'Old panel', 'nav.logout': 'Sign out',
+    'nav.overview': 'Overview', 'nav.players': 'Players', 'nav.ads': 'Advertising', 'nav.rulers': 'Rulers', 'nav.chests': 'Chests', 'nav.economy': 'Qut economy', 'nav.purchases': 'Purchases', 'nav.reports': 'Financial reports', 'nav.audit': 'Audit log', 'nav.settings': 'Settings & staff', 'nav.site': 'Website',
+    'si.visit': 'Site visits', 'si.google_play': 'Google Play clicks', 'si.itch': 'itch.io clicks', 'si.windows': 'Windows download clicks', 'si.mac': 'macOS download clicks', 'si.web': 'Web version clicks', 'si.web_play': 'Played on the site (game started)',
+    'si.clicks': 'Platform clicks', 'si.daily': 'By day', 'si.since': 'Counting since {d}',
+    'si.note': 'Only daily totals are stored: no identity, device or address. Repeated clicks from the same address within 30 minutes count once. "Played on the site" counts when the browser starts loading the game file.',
+    'role.super': 'Super admin', 'role.moderator': 'Moderator',
+    'range.today': 'Today', 'range.yesterday': 'Yesterday', 'range.last7': 'Last 7 days', 'range.last30': 'Last 30 days', 'range.this_month': 'This month', 'range.prev_month': 'Previous month', 'range.all': 'All time', 'range.custom': 'Custom range',
+    'act.reload': 'Reload', 'act.prev': '‹ Previous', 'act.next': 'Next ›', 'act.more': 'Load more', 'act.back': '‹ Back to the list', 'act.search': 'Name, username, e-mail or ID…', 'act.csv': 'Download CSV', 'act.import': 'Import', 'act.sync': 'Read from AdMob API', 'act.save': 'Save', 'act.remove': 'Remove', 'act.add': 'Add', 'act.apply': 'Apply',
+    'st.loading': 'Loading…', 'st.empty': 'No data yet', 'st.error': 'Error: {e}', 'st.forbidden': 'You have no access to this section',
+    'tag.estimated': 'estimated', 'tag.confirmed': 'confirmed', 'tag.reported': 'AdMob report', 'tag.unavailable': 'unavailable', 'tag.since': 'since collection',
+    'ov.players': 'Players', 'ov.finance': 'Finance', 'ov.economy': 'Qut economy',
+    'ov.registered': 'Registered players', 'ov.installations': 'Unique installations', 'ov.anonymous': 'Anonymous installations', 'ov.signedOut': 'Signed-out installations', 'ov.dau': 'DAU (active today)', 'ov.wau': 'WAU (7 days)', 'ov.mau': 'MAU (30 days)', 'ov.newToday': 'Registered today', 'ov.returning': 'Returning today', 'ov.activeSessions': 'Open sessions now', 'ov.sessions': 'Total sessions', 'ov.appOpens': 'Account app opens', 'ov.banned': 'Banned',
+    'ov.accountsOnly': '{n} accounts', 'ov.platforms': 'Platforms', 'ov.platform': 'Platform', 'ov.instCount': 'Installations', 'ov.accCount': 'Accounts',
+    'ov.adToday': "Today's ad revenue", 'ov.salesToday': "Today's sales", 'ov.totalToday': 'Today total', 'ov.week': 'This week (7 days)', 'ov.month': 'This month', 'ov.lifetime': 'Lifetime', 'ov.tx': 'Successful transactions', 'ov.refunds': 'Refunded', 'ov.arpu': 'ARPU (30 days)', 'ov.arppu': 'ARPPU (30 days)', 'ov.paying': 'Paying players', 'ov.payingPct': 'Paying share',
+    'ov.supply': 'Qut held by players', 'ov.earned': 'Qut earned', 'ov.spent': 'Qut spent', 'ov.fromAds': 'Qut from ads', 'ov.fromGame': 'Qut from gameplay', 'ov.fromBuy': 'Qut bought with money', 'ov.onChests': 'Qut on chests', 'ov.onRulers': 'Qut on rulers', 'ov.fromAdmin': 'Qut given by admins', 'ov.fromEvents': 'Qut from events/codes',
+    'ov.collectOff': 'Device, session and ad events are not collected (Settings). Installations, anonymous DAU, platforms and ad impressions appear only after collection is on. Registered players, revenue and Qut figures are already real.',
+    'ov.estimatedNote': 'Sales amounts use catalogue prices (USD, estimated) until Google\'s order is read ("confirmed"). Ad revenue comes only from AdMob reports.',
+    'pl.name': 'Player', 'pl.created': 'Registered', 'pl.lastSeen': 'Last login', 'pl.qut': 'Qut', 'pl.ads': 'Ads', 'pl.spent': 'Spent', 'pl.platforms': 'Platform', 'pl.status': 'Status', 'pl.total': '{n} players',
+    'sort.lastSeen': 'Last login', 'sort.createdAt': 'Registration date', 'sort.qut': 'Qut balance', 'sort.ads': 'Ads watched', 'sort.spent': 'Money spent',
+    'pp.info': 'Player information', 'pp.finance': 'Finance', 'pp.collection': 'Collection', 'pp.tx': 'Transactions', 'pp.devices': 'Devices', 'pp.ads': 'Advertising', 'pp.purchases': 'Real-money purchases', 'pp.adjust': 'Change the Qut balance (controlled)',
+    'pp.id': 'Player ID', 'pp.username': 'Username', 'pp.email': 'E-mail', 'pp.registered': 'Registered', 'pp.lastLogin': 'Last login', 'pp.status': 'Account status', 'pp.platform': 'Platform', 'pp.device': 'Device', 'pp.country': 'Country', 'pp.sessions': 'Sessions', 'pp.playtime': 'Playtime', 'pp.lastActivity': 'Last activity', 'pp.firstInstall': 'First installation', 'pp.offlineGames': 'Offline games',
+    'pp.balance': 'Qut balance', 'pp.earned': 'Lifetime earned', 'pp.spentQ': 'Lifetime spent', 'pp.money': 'Real money (catalogue)', 'pp.buys': 'Purchases', 'pp.refunds': 'Refunds', 'pp.adToday': 'Ads today', 'pp.adWeek': 'This week', 'pp.adMonth': 'This month', 'pp.adLife': 'Lifetime', 'pp.adQut': 'Qut from ads', 'pp.adLast': 'Last ad', 'pp.opening': 'Opening balance (migration)',
+    'pp.trackedOpens': '{a} app opens (account) · {b} tracked', 'pp.unique': 'Unique rulers', 'pp.dups': 'Duplicate drops',
+    'pp.delta': 'Amount (+ add, − remove)', 'pp.reason': 'Reason (required)', 'pp.adjustDone': 'Balance: {a} → {b}', 'pp.adjustConfirm': 'Change by {n} Qut? Reason: {r}',
+    'col.id': 'ID', 'col.time': 'Time', 'col.type': 'Type', 'col.category': 'Category', 'col.amount': 'Amount', 'col.before': 'Before', 'col.after': 'After', 'col.note': 'Product / note', 'col.ref': 'Reference', 'col.status': 'Status', 'col.ruler': 'Ruler', 'col.rarity': 'Rarity', 'col.source': 'Source', 'col.date': 'Date', 'col.state': 'State', 'col.product': 'Product', 'col.store': 'Store', 'col.list': 'Catalogue (USD)', 'col.gross': 'Gross', 'col.tax': 'Tax', 'col.net': 'Net', 'col.verify': 'Verification', 'col.player': 'Player', 'col.count': 'Count', 'col.owners': 'Owners', 'col.copies': 'Copies', 'col.storeBuys': 'Bought (Qut)', 'col.chestDrops': 'From chests', 'col.dupDrops': 'Duplicates', 'col.qutRev': 'Qut revenue', 'col.moneyRev': 'Money (USD)', 'col.installation': 'Installation', 'col.os': 'OS', 'col.app': 'Version', 'col.firstSeen': 'First', 'col.lastSeen': 'Last', 'col.current': 'Current', 'col.admin': 'Admin', 'col.action': 'Action', 'col.target': 'Target', 'col.reason': 'Reason', 'col.prev': 'Before', 'col.new': 'After', 'col.day': 'Day', 'col.email': 'E-mail', 'col.role': 'Role', 'col.grantedBy': 'Granted by',
+    'cat.': 'All', 'cat.purchase': 'Qut purchase', 'cat.refund': 'Refund', 'cat.ad': 'Ad reward', 'cat.gameplay': 'Gameplay reward', 'cat.event': 'Event / code', 'cat.chest': 'Chest', 'cat.ruler': 'Ruler purchase', 'cat.admin': 'Admin adjustment', 'cat.spend_other': 'Other spending', 'cat.opening': 'Opening balance', 'cat.inventory': 'Ruler move', 'cat.other': 'Other',
+    'src.chest': 'Chest', 'src.store_qut': 'Store (Qut)', 'src.real_money': 'Real money', 'src.event': 'Event / reward', 'src.admin': 'Admin', 'src.legacy': 'Legacy record', 'src.free': 'Free (level 1)', 'src.': 'All sources',
+    'rar.standard': 'Standard', 'rar.rare': 'Rare', 'rar.epic': 'Epic', 'rar.legendary': 'Legendary', 'rar.': 'All rarities',
+    'pc.coins': 'Qut pack', 'pc.rulers': 'Ruler', 'pc.chests': 'Chest', 'pc.other': 'Other', 'pc.': 'All categories',
+    'ps.completed': 'Completed', 'ps.refunded': 'Refunded', 'ps.unverified': 'Unverified', 'ps.': 'All statuses', 'pv.verified': 'Verified', 'pv.unverified': 'Unverified',
+    'ad.events': 'Ad events from the app', 'ad.requests': 'Ad requests', 'ad.loaded': 'Loaded', 'ad.failed': 'Failed requests', 'ad.impressions': 'Impressions', 'ad.starts': 'Rewarded starts', 'ad.completions': 'Watched to the end', 'ad.showFailed': 'Failed to show',
+    'ad.rewards': 'Rewards granted (server-verified)', 'ad.rewardCount': 'Rewards', 'ad.rewardQut': 'Qut granted', 'ad.rewardPlayers': 'Players',
+    'ad.revenue': 'Ad revenue (AdMob report)', 'ad.earnings': 'Earnings', 'ad.ecpm': 'eCPM', 'ad.noReport': 'No AdMob report for this period. Revenue is never estimated from impressions: import a CSV below or connect the AdMob API.', 'ad.ilrd': 'Impression-level estimate from the app (reference only)', 'ad.top': 'Players who watch the most ads', 'ad.import': 'Import an AdMob revenue report (CSV)', 'ad.importHelp': 'AdMob → Reports → export CSV. Columns: Date, Estimated earnings (USD), Impressions, Ad unit, Country. Importing a day again replaces its rows (never counted twice).', 'ad.imported': '{n} rows saved, {s} skipped', 'ad.apiOff': 'AdMob API not connected (server/.env: ADMOB_PUBLISHER_ID, ADMOB_CLIENT_ID, ADMOB_CLIENT_SECRET, ADMOB_REFRESH_TOKEN).', 'ad.lastImport': 'Last import: {t} (latest day {d})', 'ad.daily': 'Daily ad revenue', 'ad.rewardsDaily': 'Daily rewards',
+    'ru.totals': 'Totals', 'ru.ownerships': 'Ownerships (total)', 'ru.uniqueOwned': 'With at least one owner', 'ru.rulers': 'Rulers in the game', 'ru.copies': 'Copies (incl. duplicates)', 'ru.popular': 'Most popular', 'ru.least': 'Least popular', 'ru.purchased': 'Most purchased', 'ru.obtained': 'Most obtained', 'ru.all': 'All rulers', 'ru.platform': 'All platforms', 'ru.allTime': 'All time (acquisition date)', 'ru.copiesNote': 'Ownerships = accounts holding the ruler (inventory). Copies = owners + duplicate chest drops (paid out as Qut). Premium accounts own every ruler without inventory rows and are not counted.',
+    'ch.opened': 'Openings', 'ch.bought': 'Bought (Qut)', 'ch.free': 'Free openings', 'ch.qut': 'Qut spent', 'ch.money': 'Real money', 'ch.rewards': 'Rulers given', 'ch.dups': 'Duplicates', 'ch.players': 'Players', 'ch.actual': 'Actual', 'ch.config': 'Configured', 'ch.noMoney': 'Chests are sold for Qut only', 'ch.weekly': 'For the weekly chest "configured" = the chest contents (20/7/2/1), not odds.', 'ch.note': 'Odds are never changed here; this page only compares actual results with the configured odds.',
+    'ec.period': 'Selected period', 'ec.lifetime': 'Lifetime', 'ec.byCat': 'By category', 'ec.earned': 'Earned', 'ec.spent': 'Spent', 'ec.richest': 'Largest balances', 'ec.daily': 'Daily Qut flow', 'ec.dup': 'Duplicate compensation',
+    'pu.stats': 'Period', 'pu.gross': 'Gross sales (catalogue)', 'pu.fee': 'Platform fees', 'pu.net': 'Estimated net', 'pu.refunds': 'Refunds', 'pu.unverified': 'Unverified (not revenue)', 'pu.confirmed': 'Confirmed by Google (per currency)', 'pu.count': 'Purchases', 'pu.byCat': 'By category',
+    'pu.ordersOff': 'Google Orders API not connected: amounts are catalogue prices (estimated). The service account needs "View financial data" in Play Console.',
+    're.totals': 'Period totals', 're.ads': 'Advertising', 're.coins': 'Qut packs', 're.rulers': 'Ruler sales', 're.chests': 'Chest sales', 're.other': 'Other', 're.gross': 'Gross revenue', 're.refunds': 'Refunds', 're.fees': 'Platform fees (estimated)', 're.expenses': 'Other known expenses', 're.net': 'Estimated net', 're.settled': 'Confirmed net (Google)', 're.daily': 'By day', 're.feeNote': 'Fees: Google Play {p}%, itch.io {i}% (server/.env PLAY_FEE_RATE, ITCH_FEE_RATE). Taxes are not in the estimate; confirmed net comes from Google\'s order.', 're.noExpenses': 'none recorded',
+    'au.filter': 'Target player ID or action…',
+    'se.collect': 'Device and session analytics', 'se.collectOn': 'Collecting', 'se.collectOff': 'Not collecting', 'se.collectWarn': 'Update the privacy policy before turning this on: the current text says games without an account are not sent to the server and that there are no analytics tracking tools. When on, the app sends an installation ID, platform, device model, OS and app version, screen size, sessions and ad events (no IMEI, MAC or advertising ID).', 'se.turnOn': 'Turn collection on', 'se.turnOff': 'Turn collection off', 'se.reasonAsk': 'Reason (written to the audit log):', 'se.staff': 'Staff and roles', 'se.env': 'from .env (not editable here)', 'se.addHelp': "The e-mail must be the account's e-mail.",
+    'yes': 'yes', 'no': 'no', 'unknown': 'unknown',
+  },
+};
+// the words this one panel adds (menu groups, the home screen, the tools' menu items)
+Object.assign(I18N.az, {
+  'app.sub': 'İdarəetmə paneli', 'login.title': 'Admin paneli',
+  'grp.main': 'Əsas', 'grp.money': 'Gəlir və Qut', 'grp.stats': 'Statistika', 'grp.system': 'Sistem',
+  'nav.overview': 'İcmal', 'nav.players': 'Oyunçular', 'nav.games': 'Oyunlar', 'nav.complaints': 'Şikayətlər', 'nav.promos': 'Kuponlar', 'nav.reports': 'Gəlir hesabatı',
+  'home.online': 'İndi onlayn', 'home.openSessions': 'İndi açıq sessiya', 'home.activeToday': 'Bu gün aktiv', 'home.newToday': 'Bu gün qeydiyyat', 'home.players': 'Cəmi oyunçu', 'home.revToday': 'Bu gün gəlir', 'home.revMonth': 'Bu ay gəlir',
+  'home.accounts': '{n} hesab', 'home.newWeek': 'bu həftə {n}', 'home.estimated': 'təxmini, USD',
+  'home.attn': 'Diqqət tələb edir', 'home.allGood': 'Hər şey qaydasındadır: baxılmamış şikayət yoxdur.', 'home.open': 'Aç',
+  'home.reportsOpen': '{n} oyunçu şikayəti baxılmayıb', 'home.complaintsOpen': '{n} oyun şikayəti cavab gözləyir', 'home.playErr': 'Google Play versiyası oxunmur', 'home.noMail': 'Serverdə e-poçt göndərmə qurulmayıb', 'home.collectOff': 'Cihaz və sessiya analitikası söndürülüb (Ayarlar)',
+  'home.games': 'Oyunlar', 'home.civs': 'Ən çox seçilən xalqlar', 'home.app': 'Tətbiq versiyası', 'home.server': 'Server',
+  'home.details': 'Ətraflı',
+});
+Object.assign(I18N.en, {
+  'app.sub': 'Control panel', 'login.title': 'Admin panel',
+  'grp.main': 'Main', 'grp.money': 'Revenue & Qut', 'grp.stats': 'Statistics', 'grp.system': 'System',
+  'nav.overview': 'Overview', 'nav.players': 'Players', 'nav.games': 'Games', 'nav.complaints': 'Complaints', 'nav.promos': 'Promo codes', 'nav.reports': 'Revenue report',
+  'home.online': 'Online now', 'home.openSessions': 'Open sessions now', 'home.activeToday': 'Active today', 'home.newToday': 'Registered today', 'home.players': 'Players', 'home.revToday': 'Revenue today', 'home.revMonth': 'Revenue this month',
+  'home.accounts': '{n} accounts', 'home.newWeek': '{n} this week', 'home.estimated': 'estimated, USD',
+  'home.attn': 'Needs attention', 'home.allGood': 'All clear: no complaints waiting.', 'home.open': 'Open',
+  'home.reportsOpen': '{n} player reports not reviewed', 'home.complaintsOpen': '{n} game complaints waiting for a reply', 'home.playErr': 'Google Play version cannot be read', 'home.noMail': 'E-mail sending is not set up on the server', 'home.collectOff': 'Device and session analytics are off (Settings)',
+  'home.games': 'Games', 'home.civs': 'Most picked states', 'home.app': 'App version', 'home.server': 'Server',
+  'home.details': 'Details',
+});
+let lang = localStorage.getItem('tengri_admin_lang') || 'az';
+const t = (k, p) => { let s = (I18N[lang] && I18N[lang][k]) ?? I18N.az[k] ?? k; if (p) for (const [a, b] of Object.entries(p)) s = s.split('{' + a + '}').join(b); return s; };
+const locale = () => (lang === 'az' ? 'az-Latn-AZ' : 'en-GB');
+
+// ---------- helpers ----------
+// PANEL is the panel's own folder (…/<ADMIN_PATH>/, also when opened as …/analytics), BASE the server's root in
+// front of it (empty on tengriwarofkhans.com, '/ramilisaugur' through the old proxy). The address is not written here.
+const PANEL = location.pathname.replace(/analytics\/?$/, '').replace(/[^/]*$/, '');
 // the server says how many path parts the panel address has (data-admin-depth); BASE drops them from PANEL
 const DEPTH = Math.max(1, Number(document.documentElement.dataset.adminDepth) || 1);
 const BASE = PANEL.split('/').slice(0, -(DEPTH + 1)).join('/');
 const $ = (id) => document.getElementById(id);
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-let token = localStorage.getItem('tengri_admin_token');
-// the analytics pages (players, money, ads, rulers, chests, the audit log) live at …/<ADMIN_PATH>/analytics
-document.getElementById('analyticsLink').href = PANEL + 'analytics';
-let users = [], games = [], reports = [], promos = [], complaints = [], complaintReport = null, complaintFilter = 'open', tab = 'overview';
-
-async function api(path, opts = {}) {
-  const r = await fetch(BASE + path, {
-    method: opts.method || 'GET',
-    headers: { 'Content-Type': 'application/json', ...(token ? { Authorization: 'Bearer ' + token } : {}), ...(opts.headers || {}) },
-    body: opts.body ? JSON.stringify(opts.body) : undefined,
-  });
-  const j = await r.json().catch(() => ({}));
-  if (r.status === 401 || r.status === 403) { if (!opts.login) showLogin(j.error); throw new Error(j.error || 'İcazə yoxdur'); }
-  if (!r.ok) throw new Error(j.error || 'Xəta ' + r.status);
-  return j;
-}
-
-function ago(t) {
-  if (!t) return '—';
-  const s = Math.round((Date.now() - t) / 1000);
+const num = (n, d = 0) => (n === null || n === undefined || Number.isNaN(Number(n)) ? '—' : Number(n).toLocaleString(locale(), { minimumFractionDigits: d, maximumFractionDigits: d }));
+const usd = (n) => (n === null || n === undefined ? '—' : '$' + num(n, 2));
+const money = (n, c) => (n === null || n === undefined ? '—' : num(n, 2) + ' ' + esc(c));
+const when = (ts) => (ts ? new Date(ts).toLocaleString(locale(), { dateStyle: 'short', timeStyle: 'short' }) : '—');
+const day = (ts) => (ts ? new Date(ts).toLocaleDateString(locale()) : '—');
+const dur = (s) => { s = Number(s) || 0; const h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60); return h ? `${h}h ${m}m` : `${m}m`; };
+// the tools' own forms (Azerbaijani): "5 dəq əvvəl", "1g 2s 3dəq"
+function ago(ts) {
+  if (!ts) return '—';
+  const s = Math.round((Date.now() - ts) / 1000);
   if (s < 60) return 'indi';
   if (s < 3600) return Math.floor(s / 60) + ' dəq əvvəl';
   if (s < 86400) return Math.floor(s / 3600) + ' saat əvvəl';
   if (s < 86400 * 30) return Math.floor(s / 86400) + ' gün əvvəl';
-  return new Date(t).toLocaleDateString('az');
+  return new Date(ts).toLocaleDateString('az');
 }
-const date = (t) => t ? new Date(t).toLocaleString('az', { dateStyle: 'short', timeStyle: 'short' }) : '—';
-const dur = (s) => { const d = Math.floor(s / 86400), h = Math.floor(s % 86400 / 3600), m = Math.floor(s % 3600 / 60); return (d ? d + 'g ' : '') + (h ? h + 's ' : '') + m + 'dəq'; };
+const date = (ts) => (ts ? new Date(ts).toLocaleString('az', { dateStyle: 'short', timeStyle: 'short' }) : '—');
+const durAz = (s) => { s = Number(s) || 0; const d = Math.floor(s / 86400), h = Math.floor(s % 86400 / 3600), m = Math.floor(s % 3600 / 60); return (d ? d + 'g ' : '') + (h ? h + 's ' : '') + m + 'dəq'; };
+const tag = (k, cls = 'warn') => `<span class="pill ${cls}">${esc(t('tag.' + k))}</span>`;
+const stat = (label, value, extra = '') => `<div class="stat">${extra ? `<span class="tag">${extra}</span>` : ''}<div class="n">${value}</div><div class="l">${esc(label)}</div></div>`;
+const kpi = (label, value, sub = '') => `<div class="kpi"><div class="n">${value}</div><div class="l">${esc(label)}</div>${sub ? `<div class="s">${sub}</div>` : ''}</div>`;
+const rar = (r) => `<span class="r-${esc(r)}">${esc(t('rar.' + r))}</span>`;
+const loading = () => `<div class="state"><span class="spinner"></span>${esc(t('st.loading'))}</div>`;
+const empty = () => `<div class="state">${esc(t('st.empty'))}</div>`;
+const errBox = (e) => `<div class="state err">${esc(e.status === 403 ? t('st.forbidden') : t('st.error', { e: e.message }))}</div>`;
+const table = (heads, rows, numeric = []) => rows.length ? `<div class="card scroll"><table><thead><tr>${heads.map((h, i) => `<th class="${numeric.includes(i) ? 'num' : ''}">${esc(h)}</th>`).join('')}</tr></thead><tbody>${rows.join('')}</tbody></table></div>` : `<div class="card">${empty()}</div>`;
+const td = (v, cls = '') => `<td class="${cls}">${v}</td>`;
+const tdn = (v) => `<td class="num">${v}</td>`;
 const statusPill = (g) => g.status === 'lobby' ? '<span class="pill gold">Lobbi</span>' : g.status === 'playing' ? '<span class="pill ok">Oynanılır</span>' : '<span class="pill">Bitib</span>';
 
-function showLogin(msg) {
-  token = null; localStorage.removeItem('tengri_admin_token');
-  $('app').hidden = true; $('login').hidden = false; $('lerr').textContent = msg && msg !== 'Qeydiyyat lazımdır — hesabına daxil ol' ? msg : '';
+let token = localStorage.getItem('tengri_admin_token');
+let me = null;
+let section = 'overview';
+const state = {};
+// the open counts shown in the menu (super admins): player reports and game complaints
+const counts = { reports: 0, complaints: 0 };
+
+async function api(path, opts = {}) {
+  const r = await fetch(BASE + path, { method: opts.method || 'GET', headers: { 'Content-Type': 'application/json', ...(token ? { Authorization: 'Bearer ' + token } : {}), ...(opts.headers || {}) }, body: opts.body ? JSON.stringify(opts.body) : undefined });
+  if (opts.raw) return r;
+  const j = await r.json().catch(() => ({}));
+  if (r.status === 401) { showLogin(); const e = new Error(j.error || '401'); e.status = 401; throw e; }
+  if (!r.ok) { const e = new Error(j.error || String(r.status)); e.status = r.status; throw e; }
+  return j;
+}
+// 'super' = the tools that only a super admin has (the /api/admin/* calls outside the analytics)
+const can = (p) => !!me && (p === 'super' ? me.role === 'super' : me.perms.includes(p));
+function rangeQuery() {
+  const r = $('range').value;
+  return r === 'custom' ? `range=custom&from=${encodeURIComponent($('dfrom').value)}&to=${encodeURIComponent($('dto').value)}` : `range=${r}`;
 }
 
-$('loginForm').onsubmit = async (e) => {
-  e.preventDefault(); $('lerr').textContent = '';
-  try {
-    const r = await api('/api/auth/login', { method: 'POST', body: { login: $('lname').value, password: $('lpass').value }, login: true });
-    token = r.token;
-    try { await api('/api/admin/me', { login: true }); }
-    catch (err) {
-      // a moderator has no access here, only to the analytics pages
-      const m = await fetch(BASE + '/api/admin/analytics/me', { headers: { Authorization: 'Bearer ' + token } });
-      if (!m.ok) throw err;
-      localStorage.setItem('tengri_admin_token', token);
-      location.href = PANEL + 'analytics';
-      return;
+// ---------- tiny SVG bar chart: series [{key, color}], data rows {label, …} ----------
+function bars(data, series, height = 170) {
+  if (!data.length) return `<div class="card">${empty()}</div>`;
+  const w = Math.max(320, data.length * 26), pad = 28;
+  const max = Math.max(1e-9, ...data.map((d) => series.reduce((s, x) => s + Math.max(0, Number(d[x.key]) || 0), 0)));
+  const bw = (w - pad) / data.length;
+  let g = '';
+  data.forEach((d, i) => {
+    let y = height - 18;
+    for (const x of series) {
+      const h = ((Math.max(0, Number(d[x.key]) || 0) / max) * (height - 30));
+      y -= h;
+      g += `<rect x="${pad + i * bw + 2}" y="${y}" width="${Math.max(2, bw - 4)}" height="${h}" fill="${x.color}"><title>${esc(d.label)} · ${esc(x.name)}: ${esc(num(d[x.key], x.dec ?? 0))}</title></rect>`;
     }
-    localStorage.setItem('tengri_admin_token', token);
-    start();
-  } catch (err) { token = null; $('lerr').textContent = err.message; }
-};
-$('logout').onclick = (e) => { e.preventDefault(); showLogin(); };
+    if (data.length <= 16 || i % Math.ceil(data.length / 12) === 0) g += `<text x="${pad + i * bw + bw / 2}" y="${height - 4}" text-anchor="middle">${esc(String(d.label).slice(5))}</text>`;
+  });
+  g += `<text x="2" y="12">${esc(num(max, series[0].dec ?? 0))}</text><line x1="${pad}" x2="${w}" y1="${height - 18}" y2="${height - 18}" stroke="#3e3024"/>`;
+  const legend = `<div class="legend">${series.map((x) => `<span><i style="background:${x.color}"></i>${esc(x.name)}</span>`).join('')}</div>`;
+  return `<div class="card pad">${legend}<div class="scroll"><svg width="${w}" height="${height}" role="img">${g}</svg></div></div>`;
+}
 
-document.querySelectorAll('nav button').forEach((b) => b.onclick = () => {
-  tab = b.dataset.tab;
-  document.querySelectorAll('nav button').forEach((x) => x.classList.toggle('on', x === b));
-  ['overview', 'users', 'games', 'reports', 'complaints', 'promos'].forEach((id) => $(id).hidden = id !== tab);
+// ---------- sections: one menu, in groups ----------
+const SECTIONS = [
+  { id: 'overview', perm: 'analytics.view', group: 'main', icon: '◈' },
+  { id: 'players', perm: 'players.view', group: 'main', icon: '♟' },
+  { id: 'games', perm: 'super', group: 'main', icon: '⚔' },
+  { id: 'complaints', perm: 'super', group: 'main', icon: '⚑', count: () => counts.reports + counts.complaints },
+  { id: 'promos', perm: 'super', group: 'main', icon: '✦' },
+  { id: 'reports', perm: 'finance.view', group: 'money', range: true, icon: '▤' },
+  { id: 'purchases', perm: 'finance.view', group: 'money', range: true, icon: '$' },
+  { id: 'ads', perm: 'analytics.view', group: 'money', range: true, icon: '▶' },
+  { id: 'economy', perm: 'analytics.view', group: 'money', range: true, icon: '◎' },
+  { id: 'rulers', perm: 'analytics.view', group: 'stats', range: false, icon: '♛' },
+  { id: 'chests', perm: 'analytics.view', group: 'stats', range: true, icon: '▣' },
+  { id: 'site', perm: 'analytics.view', group: 'stats', range: true, icon: '⌂' },
+  { id: 'audit', perm: 'audit.view', group: 'system', icon: '✎' },
+  { id: 'settings', perm: 'settings.manage', group: 'system', icon: '⚙' },
+];
+
+function renderShell() {
+  document.documentElement.lang = lang;
+  document.querySelectorAll('[data-t]').forEach((el) => { el.textContent = t(el.dataset.t); });
+  document.querySelectorAll('[data-ph]').forEach((el) => { el.placeholder = t(el.dataset.ph); });
+  let h = '', group = '';
+  for (const s of SECTIONS.filter((x) => can(x.perm))) {
+    if (s.group !== group) { group = s.group; h += `<div class="navGroup">${esc(t('grp.' + group))}</div>`; }
+    const n = s.count ? s.count() : 0;
+    h += `<button class="nav ${s.id === section ? 'on' : ''}" data-s="${s.id}"><span class="ic">${s.icon}</span>${esc(t('nav.' + s.id))}${n ? `<span class="pill bad cnt">${n}</span>` : ''}</button>`;
+  }
+  $('navList').innerHTML = h;
+  $('navList').querySelectorAll('button').forEach((b) => b.onclick = () => { state.player = null; go(b.dataset.s); });
+  const on = $('navList').querySelector('.on');
+  if (on && window.matchMedia('(max-width:860px)').matches) on.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+  const cur = $('range').value || 'last30';
+  $('range').innerHTML = ['today', 'yesterday', 'last7', 'last30', 'this_month', 'prev_month', 'all', 'custom'].map((r) => `<option value="${r}">${esc(t('range.' + r))}</option>`).join('');
+  $('range').value = cur;
+  $('lang').value = lang;
+  if (me) $('who').innerHTML = `${esc(me.email)}<br><span class="pill gold">${esc(t('role.' + me.role))}</span>`;
+}
+
+function go(id, push = true) {
+  const s = SECTIONS.find((x) => x.id === id && can(x.perm)) ?? SECTIONS.find((x) => can(x.perm));
+  section = s.id;
+  if (push) history.replaceState(null, '', '#' + section);
+  renderShell();
+  $('title').textContent = t('nav.' + section);
+  $('rangeBox').hidden = !s.range;
+  $('customBox').hidden = $('range').value !== 'custom';
+  load();
+  window.scrollTo(0, 0);
+}
+
+// quiet: keep what is on the screen until the new numbers are in (the automatic refresh)
+async function load(quiet = false) {
+  const v = $('view');
+  if (!quiet) v.innerHTML = loading();
+  try { await VIEWS[section](v); }
+  catch (e) { if (e.status !== 401 && !quiet) v.innerHTML = errBox(e); }
+}
+
+// a player anywhere in the panel (a row, a name in a complaint, a code's user) opens the player's page
+function openPlayer(id) { state.player = id; closeModal(false); go('players'); }
+// a game (from the games list or a player's page) opens in the box over the page
+document.addEventListener('click', (e) => {
+  const u = e.target.closest('[data-user]'); if (u) { e.preventDefault(); return openPlayer(u.dataset.user); }
+  const g = e.target.closest('[data-game]'); if (g) { e.preventDefault(); return openGame(g.dataset.game); }
 });
+const modal = (html) => { $('mbody').innerHTML = html; $('modal').hidden = false; };
+function closeModal(reload = true) { if ($('modal').hidden) return; $('modal').hidden = true; if (reload) load(true); }
+$('mclose').onclick = () => closeModal();
+$('modal').onclick = (e) => { if (e.target === $('modal')) closeModal(); };
 
-async function start() {
+async function refreshCounts() {
+  if (!can('super')) return;
   try {
-    const me = await api('/api/admin/me');
-    $('who').textContent = me.name + ' (' + me.email + ')';
-    $('login').hidden = true; $('app').hidden = false;
-    refresh();
-  } catch { /* showLogin already called */ }
+    const [rs, cs] = await Promise.all([api('/api/admin/reports'), api('/api/admin/complaints')]);
+    const a = rs.filter((r) => r.status === 'open').length, b = cs.filter((c) => c.status === 'open').length;
+    if (a !== counts.reports || b !== counts.complaints) { counts.reports = a; counts.complaints = b; renderShell(); }
+  } catch { /* the next try */ }
 }
+// every 30 seconds: the menu's counts, and the home screen's numbers when it is the one open
+setInterval(() => {
+  if (!token || !me || document.hidden) return;
+  refreshCounts();
+  if (section === 'overview' && $('modal').hidden) load(true);
+}, 30000);
 
-async function refresh() {
-  try {
-    const [st, us, gs, av, rs, ps, cs, cr] = await Promise.all([api('/api/admin/stats'), api('/api/admin/users'), api('/api/admin/games'), api('/api/admin/app-version'), api('/api/admin/reports'), api('/api/admin/promos'), api('/api/admin/complaints'), api('/api/admin/complaints/report')]);
-    users = us; games = gs; reports = rs; promos = ps; complaints = cs; complaintReport = cr; st.app = av;
-    renderOverview(st); renderUsers(); renderGames(); renderReports(); renderComplaints(); renderPromos();
-  } catch (e) { console.warn(e); }
-}
-setInterval(() => { if (token && !document.hidden && $('modal').style.display !== 'flex') refresh(); }, 15000);
+const VIEWS = {
+  // ---------- the home screen: what matters first, then every number, no extra clicks ----------
+  async overview(v) {
+    const sup = can('super');
+    const [o, st, av, rs, cs] = await Promise.all([
+      api('/api/admin/analytics/overview'),
+      sup ? api('/api/admin/stats') : null, sup ? api('/api/admin/app-version') : null,
+      sup ? api('/api/admin/reports') : null, sup ? api('/api/admin/complaints') : null,
+    ]);
+    const P = o.players, E = o.economy, F = o.finance;
+    if (sup) { counts.reports = rs.filter((r) => r.status === 'open').length; counts.complaints = cs.filter((c) => c.status === 'open').length; renderShell(); }
+    let h = '<div class="kpis">'
+      + (st ? kpi(t('home.online'), num(st.onlineNow)) : kpi(t('home.openSessions'), num(P.activeSessions)))
+      + kpi(t('home.activeToday'), num(P.dau), esc(t('home.accounts', { n: num(P.dauAccounts) })))
+      + kpi(t('home.newToday'), num(P.newToday), st ? esc(t('home.newWeek', { n: num(st.newWeek) })) : '')
+      + kpi(t('home.players'), num(P.registered))
+      + (F ? kpi(t('home.revToday'), usd(F.today.totalUsd), esc(t('home.estimated'))) + kpi(t('home.revMonth'), usd(F.month.totalUsd), esc(t('home.estimated'))) : '')
+      + '</div>';
+    if (sup) {
+      const items = [];
+      if (counts.reports) items.push(['bad', t('home.reportsOpen', { n: counts.reports }), 'complaints']);
+      if (counts.complaints) items.push(['bad', t('home.complaintsOpen', { n: counts.complaints }), 'complaints']);
+      if (!av.play || av.play.error) items.push(['warn', t('home.playErr'), '']);
+      if (!st.server.emailAuth) items.push(['warn', t('home.noMail'), '']);
+      if (!o.collecting) items.push(['warn', t('home.collectOff'), can('settings.manage') ? 'settings' : '']);
+      h += `<h3>${esc(t('home.attn'))}</h3><div class="attn">` + (items.length
+        ? items.map(([cls, text, to]) => `<div class="it ${cls}"><span>${esc(text)}</span>${to ? `<button class="btn sm" data-go="${to}">${esc(t('home.open'))}</button>` : ''}</div>`).join('')
+        : `<div class="it ok"><span>${esc(t('home.allGood'))}</span></div>`) + '</div>';
+    } else if (!o.collecting) h += `<div class="note">${esc(t('ov.collectOff'))}</div>`;
 
-function renderOverview(st) {
-  const max = Math.max(1, ...st.topCivs.map((c) => c.n));
-  $('overview').innerHTML = `
-    <div class="grid">
-      ${[['users', 'İstifadəçi'], ['onlineNow', 'İndi onlayn'], ['activeToday', 'Bu gün aktiv'], ['newToday', 'Bu gün qeydiyyat'], ['newWeek', 'Bu həftə qeydiyyat'], ['banned', 'Bloklanıb']]
-        .map(([k, l]) => `<div class="stat"><div class="n">${st[k]}</div><div class="l">${l}</div></div>`).join('')}
-    </div>
-    <h2>Oyunlar</h2>
-    <div class="grid">
-      ${[['games', 'Cəmi'], ['playing', 'Oynanılır'], ['lobby', 'Lobbidə'], ['over', 'Bitib']]
-        .map(([k, l]) => `<div class="stat"><div class="n">${st[k]}</div><div class="l">${l}</div></div>`).join('')}
-    </div>
-    <h2>Ən çox seçilən xalqlar</h2>
-    <div class="card bars" style="padding:14px 16px">
-      ${st.topCivs.length ? st.topCivs.map((c) => `<div class="row"><span>${esc(c.name)}</span><div class="bar" style="width:${Math.max(4, c.n / max * 70)}%"></div><b>${c.n}</b></div>`).join('') : '<span class="dim">Hələ oyun yoxdur</span>'}
-    </div>
-    <h2>Yeniləmə bildirişi</h2>
-    <div class="card" style="padding:14px 16px">
-      <div>Ən yeni build: <b>${st.app.latest || '—'}</b> · Google Play-də: <b>${st.app.android || '—'}</b></div>
-      <div class="dim" style="margin:6px 0 10px">Kompüter və APK özü yenilənir. Play-dən quranlar build-i ${st.app.android || '—'}-dən köhnə olanda oyunu açan kimi «Yeni versiya var» görür. Server Play-dəki versiyanı hər 10 dəqiqədən bir özü yoxlayır, heç nəyə basmaq lazım deyil.</div>
-      ${st.app.play && !st.app.play.error ? `<span class="pill ok">Play (${esc(st.app.play.track)}) avtomatik oxunur: ${st.app.play.build || '—'} · ${ago(st.app.play.checkedAt)}</span>`
-        : `<div><span class="pill bad">Play oxunmur: ${esc((st.app.play && st.app.play.error) || '—')}</span></div>
-           ${st.app.latest && st.app.latest > st.app.android ? `<div style="margin-top:8px"><button onclick="playPublished(${st.app.latest})">Əl ilə: Play-də ${st.app.latest} yayımlandı</button></div>` : ''}`}
-    </div>
-    <h2>Server</h2>
-    <div class="grid">
-      <div class="stat"><div class="n" style="font-size:20px">${dur(st.server.uptime)}</div><div class="l">İşləmə müddəti</div></div>
-      <div class="stat"><div class="n" style="font-size:20px">${st.server.memoryMB} MB</div><div class="l">Yaddaş</div></div>
-      <div class="stat"><div class="n" style="font-size:20px">${esc(st.server.node)}</div><div class="l">Node.js</div></div>
-      <div class="stat"><div class="n" style="font-size:20px">${st.server.emailAuth ? '✓ Aktiv' : '✗ Yox'}</div><div class="l">E-poçt göndərmə</div></div>
-    </div>`;
-}
+    h += `<h3>${esc(t('ov.players'))}</h3><div class="grid mini">`
+      + stat(t('ov.registered'), num(P.registered)) + stat(t('ov.installations'), num(P.installations), tag('since', 'blue')) + stat(t('ov.anonymous'), num(P.anonymousInstallations), tag('since', 'blue'))
+      + stat(t('ov.signedOut'), num(P.signedOutInstallations), tag('since', 'blue')) + stat(t('ov.dau'), num(P.dau), `<span class="small dim">${esc(t('ov.accountsOnly', { n: P.dauAccounts }))}</span>`)
+      + stat(t('ov.wau'), num(P.wau)) + stat(t('ov.mau'), num(P.mau)) + stat(t('ov.newToday'), num(P.newToday)) + (st ? stat('Bu həftə qeydiyyat', num(st.newWeek)) : '') + stat(t('ov.returning'), num(P.returningToday))
+      + (st ? stat('Bu gün aktiv (hesab)', num(st.activeToday)) : '') + stat(t('ov.activeSessions'), num(P.activeSessions)) + stat(t('ov.sessions'), num(P.trackedSessions), tag('since', 'blue')) + stat(t('ov.appOpens'), num(P.accountAppOpens)) + stat(t('ov.banned'), num(P.banned)) + '</div>';
+    if (P.platforms.length) h += `<h3>${esc(t('ov.platforms'))}</h3>` + table([t('ov.platform'), t('ov.instCount'), t('ov.accCount')], P.platforms.map((p) => `<tr>${td(esc(p.platform))}${tdn(num(p.installations))}${tdn(num(p.accounts))}</tr>`), [1, 2]);
+    if (F) {
+      const basis = (r) => tag(r.purchases.basis === 'confirmed' ? 'confirmed' : 'estimated', r.purchases.basis === 'confirmed' ? 'ok' : 'warn');
+      const ad = (r) => (r.ads.available ? usd(r.ads.usd) : `<span class="dim">${esc(t('tag.unavailable'))}</span>`);
+      h += `<h3>${esc(t('ov.finance'))}</h3><div class="note small">${esc(t('ov.estimatedNote'))}</div><div class="grid mini">`
+        + stat(t('ov.adToday'), ad(F.today), F.today.ads.available ? tag('reported', 'ok') : '') + stat(t('ov.salesToday'), usd(F.today.purchases.grossUsd), basis(F.today)) + stat(t('ov.totalToday'), usd(F.today.totalUsd), tag('estimated'))
+        + stat(t('ov.week'), usd(F.week.totalUsd), tag('estimated')) + stat(t('ov.month'), usd(F.month.totalUsd), tag('estimated')) + stat(t('ov.lifetime'), usd(F.lifetime.totalUsd), tag('estimated'))
+        + stat(t('ov.tx'), num(F.lifetime.purchases.count)) + stat(t('ov.refunds'), num(F.lifetime.purchases.refunds.count)) + stat(t('ov.arpu'), usd(F.arpuUsd30), tag('estimated')) + stat(t('ov.arppu'), usd(F.arppuUsd30), tag('estimated'))
+        + stat(t('ov.paying'), num(F.payingUsers)) + stat(t('ov.payingPct'), num(F.payingPercent, 2) + '%') + '</div>';
+    }
+    if (st) {
+      const max = Math.max(1, ...st.topCivs.map((c) => c.n));
+      h += `<div class="cols"><div><h3>${esc(t('home.games'))}</h3><div class="grid mini">`
+        + [['games', 'Cəmi'], ['playing', 'Oynanılır'], ['lobby', 'Lobbidə'], ['over', 'Bitib']].map(([k, l]) => stat(l, num(st[k]))).join('') + '</div></div>'
+        + `<div><h3>${esc(t('home.civs'))}</h3><div class="card pad hbars">`
+        + (st.topCivs.length ? st.topCivs.map((c) => `<div class="r"><span>${esc(c.name)}</span><div class="bar" style="width:${Math.max(4, c.n / max * 60)}%"></div><b>${c.n}</b></div>`).join('') : '<span class="dim">Hələ oyun yoxdur</span>')
+        + '</div></div></div>';
+    }
+    h += `<h3>${esc(t('ov.economy'))}</h3><div class="grid mini">`
+      + stat(t('ov.supply'), num(E.supply)) + stat(t('ov.earned'), num(E.earned)) + stat(t('ov.spent'), num(E.spent)) + stat(t('ov.fromAds'), num(E.fromAds)) + stat(t('ov.fromGame'), num(E.fromGameplay))
+      + stat(t('ov.fromBuy'), num(E.fromPurchases)) + stat(t('ov.onChests'), num(E.onChests)) + stat(t('ov.onRulers'), num(E.onRulers)) + stat(t('ov.fromAdmin'), num(E.fromAdmins)) + stat(t('ov.fromEvents'), num(E.fromEvents)) + '</div>';
+    if (st) {
+      h += `<div class="cols"><div><h3>${esc(t('home.app'))}</h3><div class="card pad">
+        <div>Ən yeni build: <b>${av.latest || '—'}</b> · Google Play-də: <b>${av.android || '—'}</b></div>
+        <div class="dim small" style="margin:6px 0 10px">Kompüter və APK özü yenilənir. Play-dən quranlar build-i ${av.android || '—'}-dən köhnə olanda oyunu açan kimi «Yeni versiya var» görür. Server Play-dəki versiyanı hər 10 dəqiqədən bir özü yoxlayır, heç nəyə basmaq lazım deyil.</div>
+        ${av.play && !av.play.error ? `<span class="pill ok">Play (${esc(av.play.track)}) avtomatik oxunur: ${av.play.build || '—'} · ${ago(av.play.checkedAt)}</span>`
+          : `<div><span class="pill bad">Play oxunmur: ${esc((av.play && av.play.error) || '—')}</span></div>
+             ${av.latest && av.latest > av.android ? `<div style="margin-top:8px"><button class="btn" id="playPub">Əl ilə: Play-də ${av.latest} yayımlandı</button></div>` : ''}`}
+        </div></div>
+        <div><h3>${esc(t('home.server'))}</h3><div class="grid mini">
+          ${stat('İşləmə müddəti', durAz(st.server.uptime))}${stat('Yaddaş', st.server.memoryMB + ' MB')}${stat('Node.js', esc(st.server.node))}${stat('E-poçt göndərmə', st.server.emailAuth ? '✓ Aktiv' : '✗ Yox')}
+        </div></div></div>`;
+    }
+    v.innerHTML = h;
+    v.querySelectorAll('[data-go]').forEach((b) => b.onclick = () => go(b.dataset.go));
+    if ($('playPub')) $('playPub').onclick = async () => {
+      const n = av.latest;
+      if (!confirm('Build ' + n + ' Google Play-də artıq yayımlanıb? Köhnə versiyası olan oyunçular oyunda «Yeni versiya var» görəcək.')) return;
+      try { await api('/api/admin/app-version', { method: 'POST', body: { android: n } }); load(); } catch (e) { alert(e.message); }
+    };
+  },
 
-async function playPublished(n) {
-  if (!confirm('Build ' + n + ' Google Play-də artıq yayımlanıb? Köhnə versiyası olan oyunçular oyunda «Yeni versiya var» görəcək.')) return;
-  try { await api('/api/admin/app-version', { method: 'POST', body: { android: n } }); refresh(); } catch (e) { alert(e.message); }
-}
+  // ---------- players: one list (search, sort, pages) and one page per player with every tool ----------
+  async players(v) {
+    if (state.player) return playerProfile(v, state.player);
+    const sup = can('super');
+    const q = state.q || '', sort = state.sort || 'lastSeen', page = state.page || 1;
+    const [p, all] = await Promise.all([
+      api(`/api/admin/analytics/players?q=${encodeURIComponent(q)}&sort=${sort}&page=${page}&size=25`),
+      // super admins: who is online and how many games, from the account list
+      sup ? api('/api/admin/users').catch(() => []) : [],
+    ]);
+    const extra = new Map(all.map((u) => [u.id, u]));
+    const pages = Math.max(1, Math.ceil(p.total / p.size));
+    const showMoney = can('finance.view');
+    const onlineNow = all.filter((u) => u.online).length;
+    v.innerHTML = (sup ? `<div class="acts"><button class="btn gold" id="createUserBtn">+ Sürətli hesab yarat</button><button class="btn bad" id="resetGiftsBtn">Premium və hədiyyələri sıfırla</button></div>` : '')
+      + `<div class="row" style="margin-bottom:10px"><input id="pq" style="min-width:220px;flex:1;max-width:420px" value="${esc(q)}" placeholder="${esc(t('act.search'))}">
+      <select id="psort">${['lastSeen', 'createdAt', 'qut', 'ads', ...(showMoney ? ['spent'] : [])].map((s) => `<option value="${s}" ${s === sort ? 'selected' : ''}>${esc(t('sort.' + s))}</option>`).join('')}</select>
+      <span class="dim">${esc(t('pl.total', { n: num(p.total) }))}${sup ? ` · <span style="color:var(--ok)">${num(onlineNow)} onlayn</span>` : ''}</span></div>`
+      + table([t('pl.name'), t('pl.status'), ...(sup ? ['Onlayn / oflayn oyun'] : []), t('pl.platforms'), t('pl.created'), t('pl.lastSeen'), t('pl.qut'), t('pl.ads'), ...(showMoney ? [t('pl.spent')] : [])],
+        p.rows.map((r) => {
+          const x = extra.get(r.id);
+          return `<tr class="click" data-user="${esc(r.id)}">${td(`${x ? `<span class="dot ${x.online ? 'on' : ''}"></span>` : ''}<b>${esc(r.name)}</b>${r.username ? ` <span class="dim">@${esc(r.username)}</span>` : ''}${x && x.admin ? ' <span class="pill gold">admin</span>' : ''}${x && x.premium ? ' <span class="pill gold">premium</span>' : ''}${r.email ? `<div class="dim small">${esc(r.email)}</div>` : ''}`)}`
+            + td(r.banned ? '<span class="pill bad">Bloklanıb</span>' : '<span class="pill ok">Aktiv</span>')
+            + (sup ? td(x ? `${x.onlinePlayed}${x.playing ? ` <span class="dim">(${x.playing} aktiv)</span>` : ''} / ${x.offlineGames}` : '—') : '')
+            + `${td(esc(r.platforms.join(', ') || '—'))}${td(day(r.createdAt))}${td(x && x.online ? '<span style="color:var(--ok)">onlayn</span>' : when(r.lastSeen))}${tdn(num(r.qut))}${tdn(num(r.adsWatched))}${showMoney ? tdn(r.purchases ? `${usd(r.spentUsd)} <span class="dim">(${r.purchases})</span>` : '—') : ''}</tr>`;
+        }), sup ? [6, 7, 8] : [5, 6, 7])
+      + `<div class="pager"><button class="btn" id="pprev" ${page <= 1 ? 'disabled' : ''}>${esc(t('act.prev'))}</button><span class="dim">${page} / ${pages}</span><button class="btn" id="pnext" ${page >= pages ? 'disabled' : ''}>${esc(t('act.next'))}</button></div>`;
+    let timer;
+    $('pq').oninput = () => { clearTimeout(timer); timer = setTimeout(() => { state.q = $('pq').value; state.page = 1; load(true).then(() => { $('pq').focus(); $('pq').setSelectionRange($('pq').value.length, $('pq').value.length); }); }, 350); };
+    $('psort').onchange = () => { state.sort = $('psort').value; state.page = 1; load(); };
+    $('pprev').onclick = () => { state.page = page - 1; load(); };
+    $('pnext').onclick = () => { state.page = page + 1; load(); };
+    if (sup) { $('createUserBtn').onclick = openCreateUser; $('resetGiftsBtn').onclick = resetGifts; }
+    if (q) { $('pq').focus(); $('pq').setSelectionRange(q.length, q.length); }
+  },
 
-let civs = null;
-async function civList() { return civs ??= await api('/api/admin/civs'); }
+  // ---------- online games ----------
+  async games(v) {
+    const gs = await api('/api/admin/games');
+    v.innerHTML = `<div class="row" style="margin-bottom:10px"><input id="gq" style="min-width:220px;flex:1;max-width:420px" value="${esc(state.gq || '')}" placeholder="Kod və ya oyunçu adı ilə axtar…"><span class="dim" id="gn"></span></div><div id="gbox"></div>`;
+    const draw = () => {
+      const q = (state.gq || '').trim().toLowerCase();
+      const list = gs.filter((g) => !q || (g.code + ' ' + g.seats.map((s) => s.name).join(' ')).toLowerCase().includes(q));
+      $('gn').textContent = list.length + ' oyun';
+      $('gbox').innerHTML = table(['Kod', 'Oyunçular', 'Status', 'Tur', 'Yaradılıb', 'Gözlənilir'], list.map((g) => `
+        <tr class="click" data-game="${esc(g.id)}">${td(`<b>#${esc(g.code)}</b>`)}${td(g.seats.map((s) => esc(s.name)).join(', ') + (g.settings.aiCount ? ` <span class="dim">+${g.settings.aiCount} AI</span>` : ''), 'wrap')}${td(statusPill(g))}${td(g.round ? g.round + '/' + g.maxRounds : '—')}${td(date(g.createdAt), 'dim')}${td(g.waitingFor.map(esc).join(', ') || '—', 'dim')}</tr>`));
+    };
+    $('gq').oninput = () => { state.gq = $('gq').value; draw(); };
+    draw();
+  },
 
-function renderUsers() {
-  const q = $('usearch').value.trim().toLowerCase();
-  const list = users.filter((u) => !q || (u.name + ' ' + (u.email || '')).toLowerCase().includes(q));
-  $('ubody').innerHTML = list.length ? list.map((u) => `
-    <tr class="click" data-user="${esc(u.id)}">
-      <td><span class="dot ${u.online ? 'on' : ''}"></span><b>${esc(u.name)}</b> ${u.admin ? '<span class="pill gold">admin</span>' : ''} ${u.premium ? '<span class="pill gold">premium</span>' : ''}</td>
-      <td class="hide-sm dim">${esc(u.email)}</td>
-      <td>${u.onlinePlayed}${u.playing ? ` <span class="dim">(${u.playing} aktiv)</span>` : ''}</td>
-      <td>${u.offlineGames}</td>
-      <td>${u.sessions} <span class="dim">(${u.logins} login)</span></td>
-      <td>${dur(u.seconds || 0)}</td>
-      <td class="hide-sm dim">${date(u.createdAt)}</td>
-      <td class="dim">${u.online ? '<span style="color:var(--ok)">onlayn</span>' : ago(u.lastSeen)}</td>
-      <td>${u.banned ? '<span class="pill bad">Bloklanıb</span>' : '<span class="pill ok">Aktiv</span>'}</td>
-    </tr>`).join('') : '<tr><td colspan="9" class="dim">Heç kim tapılmadı</td></tr>';
-}
+  // ---------- both kinds of complaints on one page: about a player, and about the game ----------
+  async complaints(v) {
+    const [rs, cs, cr] = await Promise.all([api('/api/admin/reports'), api('/api/admin/complaints'), api('/api/admin/complaints/report')]);
+    reports = rs; complaints = cs;
+    counts.reports = rs.filter((r) => r.status === 'open').length; counts.complaints = cs.filter((c) => c.status === 'open').length; renderShell();
+    const cf = state.cf || 'open';
+    let h = `<h3>Oyun haqqında ${counts.complaints ? `<span class="pill bad">${counts.complaints} cavab gözləyir</span>` : ''}</h3>
+      <div class="dim small" style="margin:-4px 0 8px">Oyunçuların oyunun özü haqqında yazdıqları (xəta, ödəniş, balans və s.). Cavab oyunçuya həm oyunda «Mesajlar»a, həm də hesabının e-poçtuna gedir. Hədiyyə Qut məktubla gəlir, oyunçu «Götür» ilə götürür. Bağlanmış və cavablanmış şikayətlər 1 il sonra özü silinir.</div>
+      <div class="dim small" style="margin:0 0 10px">${cr ? `Gündəlik hesabat: hər gün saat ${cr.hour}:00-dan (Bakı vaxtı) → ${cr.to.length ? cr.to.map(esc).join(', ') : '<b style="color:var(--bad)">alıcı yoxdur (COMPLAINTS_REPORT_TO və ya ADMIN_EMAILS)</b>'}${cr.mail ? '' : ' · <b style="color:var(--bad)">serverdə e-poçt (SMTP) qurulmayıb</b>'} · son göndərilən: ${cr.lastSent ? date(cr.lastSent) : '—'} · indiyədək yeni: <b>${cr.count}</b> <button class="btn sm" id="prevRep">Hesabata bax</button>` : ''}</div>
+      <div class="row" style="margin-bottom:10px">${[['open', 'Cavab gözləyir'], ['answered', 'Cavablanıb'], ['closed', 'Bağlanıb'], ['all', 'Hamısı']].map(([k, l]) => `<button class="btn sm ${k === cf ? 'on' : ''}" data-cf="${k}">${l}</button>`).join('')}</div>`;
+    const list = cs.filter((c) => cf === 'all' || c.status === cf);
+    h += table(['Vaxt', 'Oyunçu', 'Növ', 'Şikayət', 'Cavablar', ''], list.map((c) => `
+      <tr>${td(date(c.at), 'dim')}${td(c.userId ? `<a href="#" data-user="${esc(c.userId)}" style="color:var(--text);font-weight:700">${esc(c.currentName || c.userName)}</a>${c.banned ? ' <span class="pill bad">Bloklanıb</span>' : ''}${c.hasEmail ? '' : ' <span class="dim">· e-poçt yoxdur</span>'}` : '<span class="dim">silinmiş hesab</span>')}
+        ${td(CATEGORY_AZ[c.category] || esc(c.category))}<td class="wrap" style="white-space:pre-wrap;max-width:420px;min-width:200px">${esc(c.text)}</td>
+        <td class="wrap" style="min-width:160px">${C_STATUS[c.status] || ''}${c.replies.map((x) => `<div class="dim small" style="margin-top:6px;white-space:pre-wrap">${date(x.at)} · ${esc(x.by)}${x.qut ? ` · <span class="pill gold">+${x.qut} Qut</span>` : ''} · ${MAIL_AZ[x.email] || ''}${x.text ? '<br>' + esc(x.text) : ''}</div>`).join('')}</td>
+        <td>${c.userId ? `<button class="btn sm" data-reply="${esc(c.id)}">Cavab / hədiyyə</button> ` : ''}${c.status === 'closed' ? `<button class="btn sm" data-cst="open" data-id="${esc(c.id)}">Yenidən aç</button>` : `<button class="btn sm" data-cst="closed" data-id="${esc(c.id)}">Bağla</button>`}</td></tr>`));
+    h += `<h3>Oyunçu haqqında ${counts.reports ? `<span class="pill bad">${counts.reports} baxılmayıb</span>` : ''}</h3>
+      <div class="dim small" style="margin:-4px 0 8px">Oyunçuların göndərdiyi şikayətlər. Qaydalara görə hər şikayətə adətən 48 saat ərzində baxılır; bağlanmış şikayətlər 1 il sonra özü silinir.</div>`;
+    h += table(['Vaxt', 'Kim haqqında', 'Səbəb', 'Qeyd', 'Kim göndərdi', 'Qərar'], rs.map((r) => `
+      <tr>${td(ago(r.at), 'dim')}${td(`${r.targetId ? `<a href="#" data-user="${esc(r.targetId)}" style="color:var(--text);font-weight:700">${esc(r.currentName || r.targetName)}</a>` : `<b>${esc(r.currentName || r.targetName)}</b>`}${r.currentName && r.currentName !== r.targetName ? ` <span class="dim">(şikayət vaxtı: ${esc(r.targetName)})</span>` : ''}${r.banned ? ' <span class="pill bad">Bloklanıb</span>' : ''}${r.gameId ? ' <span class="dim">· oyunda</span>' : ''}`)}
+        ${td(REASONS[r.reason] || esc(r.reason))}${td(esc(r.note || '—'), 'wrap')}${td(esc(r.reporterName || '—'), 'dim')}
+        <td>${r.status === 'open' && r.targetId ? `<button class="btn sm" data-ra="rename" data-id="${esc(r.id)}">Adı sil</button> <button class="btn sm bad" data-ra="ban" data-id="${esc(r.id)}">Blokla</button> <button class="btn sm" data-ra="dismiss" data-id="${esc(r.id)}">Əsassız</button>`
+          : r.status === 'open' ? `<button class="btn sm" data-ra="dismiss" data-id="${esc(r.id)}">Bağla</button>` : `<span class="pill ok">${ACTIONS[r.action] || 'Bağlandı'}</span> <span class="dim">${ago(r.doneAt)}</span>`}</td></tr>`));
+    v.innerHTML = h;
+    v.querySelectorAll('[data-cf]').forEach((b) => b.onclick = () => { state.cf = b.dataset.cf; load(true); });
+    v.querySelectorAll('[data-reply]').forEach((b) => b.onclick = () => replyComplaint(b.dataset.reply));
+    v.querySelectorAll('[data-cst]').forEach((b) => b.onclick = () => complaintStatus(b.dataset.id, b.dataset.cst));
+    v.querySelectorAll('[data-ra]').forEach((b) => b.onclick = () => reportAction(b.dataset.id, b.dataset.ra));
+    if ($('prevRep')) $('prevRep').onclick = previewReport;
+  },
 
-function renderGames() {
-  const q = $('gsearch').value.trim().toLowerCase();
-  const list = games.filter((g) => !q || (g.code + ' ' + g.seats.map((s) => s.name).join(' ')).toLowerCase().includes(q));
-  $('gbody').innerHTML = list.length ? list.map((g) => `
-    <tr class="click" data-game="${esc(g.id)}">
-      <td><b>#${esc(g.code)}</b></td>
-      <td>${g.seats.map((s) => esc(s.name)).join(', ')}${g.settings.aiCount ? ` <span class="dim">+${g.settings.aiCount} AI</span>` : ''}</td>
-      <td>${statusPill(g)}</td>
-      <td>${g.round ? g.round + '/' + g.maxRounds : '—'}</td>
-      <td class="hide-sm dim">${date(g.createdAt)}</td>
-      <td class="hide-sm dim">${g.waitingFor.map(esc).join(', ') || '—'}</td>
-    </tr>`).join('') : '<tr><td colspan="6" class="dim">Oyun yoxdur</td></tr>';
-}
+  // ---------- promo codes ----------
+  async promos(v) {
+    promos = await api('/api/admin/promos');
+    v.innerHTML = `<div class="dim small" style="margin:0 0 10px">Kupon kodu (məs. Instagram üçün): oyunçu mağazanın «Pulsuz» bölməsində yazır və Qut alır. Hər hesab bir kodu bir dəfə işlədə bilər. Say və tarixlər istəyə bağlıdır; boş qalsa, limit yoxdur.</div>
+      <form id="promoForm" class="card pad" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;align-items:end;margin-bottom:12px">
+        <label class="f">Kod<input name="code" required minlength="3" maxlength="32" pattern="[A-Za-z0-9_\\-]+" placeholder="INSTA100" style="text-transform:uppercase"></label>
+        <label class="f">Qut<input name="qut" type="number" min="1" max="100000" required></label>
+        <label class="f">Neçə nəfər<input name="maxUses" type="number" min="1" placeholder="limitsiz"></label>
+        <label class="f">Başlayır (istəyə bağlı)<input name="starts" type="datetime-local"></label>
+        <label class="f">Bitir (istəyə bağlı)<input name="ends" type="datetime-local"></label>
+        <label class="f">Qeyd<input name="note" maxlength="200" placeholder="Instagram, 20 dekabr"></label>
+        <button class="btn gold" type="submit">Yadda saxla</button>
+        <span id="promoErr" class="dim"></span>
+      </form>`
+      + table(['Kod', 'Qut', 'İşlədilib', 'Tarix', 'Qeyd', 'Status', ''], promos.map((p, i) => `
+        <tr>${td(`<b>${esc(p.code)}</b>`)}${td(p.qut)}${td(p.uses + (p.maxUses ? ' / ' + p.maxUses : ''))}${td((p.starts ? date(p.starts) : '—') + ' → ' + (p.ends ? date(p.ends) : '—'), 'dim')}${td(esc(p.note || ''), 'dim')}${td(promoStatus(p))}
+          <td><button class="btn sm" data-pe="${i}">Dəyiş</button> <button class="btn sm" data-pt="${i}">${p.disabled ? 'Aç' : 'Söndür'}</button> <button class="btn sm" data-pu="${i}">Kimlər işlədib</button></td></tr>`));
+    const f = $('promoForm');
+    f.onsubmit = async (e) => {
+      e.preventDefault();
+      const tm = (x) => (x ? new Date(x).getTime() : undefined);
+      const ok = await savePromo({ code: f.code.value.trim().toUpperCase(), qut: Number(f.qut.value), maxUses: f.maxUses.value ? Number(f.maxUses.value) : undefined, starts: tm(f.starts.value), ends: tm(f.ends.value), note: f.note.value.trim() || undefined, disabled: f.dataset.disabled === '1' });
+      if (ok) load(true);
+    };
+    v.querySelectorAll('[data-pe]').forEach((b) => b.onclick = () => editPromo(Number(b.dataset.pe)));
+    v.querySelectorAll('[data-pt]').forEach((b) => b.onclick = async () => { const p = promos[Number(b.dataset.pt)]; if (await savePromo({ ...p, disabled: !p.disabled })) load(true); });
+    v.querySelectorAll('[data-pu]').forEach((b) => b.onclick = () => promoUsers(Number(b.dataset.pu)));
+  },
 
+  async site(v) {
+    const d = await api('/api/admin/analytics/site?' + rangeQuery());
+    const T = d.totals;
+    const keys = ['google_play', 'itch', 'windows', 'mac', 'web'];
+    let h = `<div class="note small">${esc(t('si.note'))}${d.since ? ' ' + esc(t('si.since', { d: d.since })) + '.' : ''}</div>`;
+    h += `<div class="grid">${stat(t('si.visit'), num(T.visit))}${stat(t('si.web_play'), num(T.web_play))}</div>`;
+    h += `<h3>${esc(t('si.clicks'))}</h3><div class="grid">${keys.map((k) => stat(t('si.' + k), num(T[k]))).join('')}</div>`;
+    const colors = { google_play: '#5fb36a', itch: '#e05a5a', windows: '#4f8fd8', mac: '#b9b5aa', web: '#c9a45c' };
+    h += `<h3>${esc(t('si.daily'))}</h3>` + bars(d.daily.map((r) => ({ label: r.day, ...r })), keys.map((k) => ({ key: k, color: colors[k], name: t('si.' + k) })));
+    const cols = ['visit', ...keys, 'web_play'];
+    h += table([t('col.day'), ...cols.map((k) => t('si.' + k))], d.daily.slice().reverse().map((r) => `<tr>${td(esc(r.day))}${cols.map((k) => tdn(num(r[k]))).join('')}</tr>`), cols.map((_, i) => i + 1));
+    v.innerHTML = h;
+  },
+
+  async ads(v) {
+    const a = await api('/api/admin/analytics/ads?' + rangeQuery());
+    const c = a.clientEvents, g = a.rewardsGranted;
+    let h = `<h3>${esc(t('ad.rewards'))}</h3><div class="grid">` + stat(t('ad.rewardCount'), num(g.count)) + stat(t('ad.rewardQut'), num(g.qut)) + stat(t('ad.rewardPlayers'), num(g.players)) + '</div>';
+    if (a.reportedRevenue) {
+      const rev = a.reportedRevenue;
+      h += `<h3>${esc(t('ad.revenue'))}</h3>`;
+      h += rev.available ? `<div class="grid">${rev.reported.map((r) => stat(t('ad.earnings') + ' · ' + r.currency, money(r.earnings, r.currency), tag('reported', 'ok')) + stat(t('ad.impressions') + ' · AdMob', num(r.impressions)) + stat(t('ad.ecpm'), r.ecpm === null ? '—' : money(r.ecpm, r.currency))).join('')}</div>` : `<div class="note">${esc(t('ad.noReport'))}</div>`;
+      if (a.daily.length) h += `<h3>${esc(t('ad.daily'))}</h3>` + bars(a.daily.filter((d) => d.currency === 'USD').map((d) => ({ label: d.day, e: d.earnings })), [{ key: 'e', name: t('ad.earnings') + ' (USD)', color: '#d9a441', dec: 2 }]);
+      if (a.impressionLevelEstimate.length) h += `<div class="note small">${esc(t('ad.ilrd'))}: ${a.impressionLevelEstimate.map((x) => money(x.value, x.currency)).join(', ')} ${tag('estimated')}</div>`;
+    }
+    h += `<h3>${esc(t('ad.events'))} ${tag('since', 'blue')}</h3><div class="grid">` + stat(t('ad.requests'), num(c.requests)) + stat(t('ad.loaded'), num(c.loaded)) + stat(t('ad.failed'), num(c.failedRequests)) + stat(t('ad.impressions'), num(c.impressions))
+      + stat(t('ad.starts'), num(c.rewardedStarts)) + stat(t('ad.completions'), num(c.rewardedCompletions)) + stat(t('ad.showFailed'), num(c.showFailures)) + '</div>';
+    if (a.rewardsDaily.length) h += `<h3>${esc(t('ad.rewardsDaily'))}</h3>` + bars(a.rewardsDaily.map((d) => ({ label: d.day, n: d.rewards })), [{ key: 'n', name: t('ad.rewardCount'), color: '#7fb2e5' }]);
+    h += `<h3>${esc(t('ad.top'))}</h3>` + table([t('col.player'), t('ad.rewardCount'), t('ad.rewardQut'), t('pp.adLast')], a.topPlayers.map((p) => `<tr class="click" data-user="${esc(p.userId)}">${td(esc(p.name ?? p.userId))}${tdn(num(p.n))}${tdn(num(p.qut))}${td(when(p.last))}</tr>`), [1, 2]);
+    if (can('settings.manage')) {
+      h += `<h3>${esc(t('ad.import'))}</h3><div class="card pad"><p class="dim small">${esc(t('ad.importHelp'))}</p>`
+        + (a.lastImport && a.lastImport.t ? `<p class="small">${esc(t('ad.lastImport', { t: when(a.lastImport.t), d: a.lastImport.day }))}</p>` : '')
+        + `<input type="file" id="csvFile" accept=".csv,text/csv"><textarea id="csvText" placeholder="Date,Estimated earnings (USD),Impressions"></textarea><div class="row" style="margin-top:8px"><button class="btn gold" id="csvGo">${esc(t('act.import'))}</button>`
+        + (me.admob ? `<button class="btn" id="syncGo">${esc(t('act.sync'))}</button>` : `<span class="dim small">${esc(t('ad.apiOff'))}</span>`) + `<span id="csvMsg" class="small"></span></div></div>`;
+    }
+    v.innerHTML = h;
+    if ($('csvFile')) {
+      $('csvFile').onchange = async () => { const f = $('csvFile').files[0]; if (f) $('csvText').value = await f.text(); };
+      $('csvGo').onclick = async () => {
+        try { const r = await api('/api/admin/analytics/ad-revenue/import', { method: 'POST', body: { csv: $('csvText').value } }); $('csvMsg').textContent = t('ad.imported', { n: r.saved, s: r.skipped }); setTimeout(load, 900); }
+        catch (e) { $('csvMsg').textContent = t('st.error', { e: e.message }); }
+      };
+      if ($('syncGo')) $('syncGo').onclick = async () => {
+        $('syncGo').disabled = true;
+        try { const r = await api('/api/admin/analytics/ad-revenue/sync', { method: 'POST', body: {} }); $('csvMsg').textContent = t('ad.imported', { n: r.saved, s: r.skipped }); setTimeout(load, 900); }
+        catch (e) { $('csvMsg').textContent = t('st.error', { e: e.message }); } finally { $('syncGo').disabled = false; }
+      };
+    }
+  },
+
+  async rulers(v) {
+    const f = state.rf || { rarity: '', source: '', platform: '', range: '' };
+    const qs = new URLSearchParams({ rarity: f.rarity, source: f.source, platform: f.platform });
+    if (f.range) { qs.set('range', f.range); }
+    const r = await api('/api/admin/analytics/rulers?' + qs.toString());
+    const sel = (id, opts, val, pre) => `<select id="${id}">${opts.map((o) => `<option value="${o}" ${o === val ? 'selected' : ''}>${esc(t(pre + o))}</option>`).join('')}</select>`;
+    const platforms = state.platforms || [];
+    let h = `<div class="row" style="margin-bottom:10px">${sel('fr', ['', 'standard', 'rare', 'epic', 'legendary'], f.rarity, 'rar.')}${sel('fs', ['', 'chest', 'store_qut', 'real_money', 'event', 'admin', 'legacy'], f.source, 'src.')}
+      <select id="fp"><option value="">${esc(t('ru.platform'))}</option>${platforms.map((p) => `<option ${p === f.platform ? 'selected' : ''}>${esc(p)}</option>`).join('')}</select>
+      <select id="fd"><option value="">${esc(t('ru.allTime'))}</option>${['today', 'last7', 'last30', 'this_month', 'prev_month'].map((x) => `<option value="${x}" ${x === f.range ? 'selected' : ''}>${esc(t('range.' + x))}</option>`).join('')}</select></div>`;
+    h += `<div class="grid">` + stat(t('ru.ownerships'), num(r.totals.ownerships)) + stat(t('ru.uniqueOwned'), num(r.totals.uniqueOwned) + ' / ' + num(r.totals.rulers)) + stat(t('ru.copies'), num(r.totals.copies)) + r.byRarity.map((x) => stat(t('rar.' + x.rarity), num(x.ownerships), `<span class="small dim">${num(x.owned)}/${num(x.rulers)}</span>`)).join('') + '</div>';
+    h += `<div class="note small">${esc(t('ru.copiesNote'))}</div>`;
+    const mini = (title, list, val) => `<div><h3>${esc(title)}</h3>` + table([t('col.ruler'), t('col.rarity'), ''], list.map((x) => `<tr>${td(`${esc(x.name)} <span class="dim small">${esc(x.civName)}</span>`)}${td(rar(x.rarity))}${tdn(num(val(x)))}</tr>`), [2]) + '</div>';
+    h += `<div class="cols">${mini(t('ru.popular'), r.mostPopular, (x) => x.owners)}${mini(t('ru.least'), r.leastPopular, (x) => x.owners)}${mini(t('ru.purchased'), r.mostPurchased, (x) => x.storePurchases + x.moneyPurchases)}${mini(t('ru.obtained'), r.mostObtained, (x) => x.owners + x.duplicateDrops)}</div>`;
+    const showMoney = can('finance.view');
+    const page = state.rpage || 1, size = 50, pages = Math.max(1, Math.ceil(r.rows.length / size));
+    h += `<h3>${esc(t('ru.all'))}</h3>` + table([t('col.ruler'), t('col.state'), t('col.rarity'), t('col.owners'), t('col.copies'), t('col.storeBuys'), t('col.chestDrops'), t('col.dupDrops'), t('col.qutRev'), ...(showMoney ? [t('col.moneyRev')] : [])],
+      r.rows.slice((page - 1) * size, page * size).map((x) => `<tr>${td(esc(x.name))}${td(esc(x.civName))}${td(rar(x.rarity))}${tdn(num(x.owners))}${tdn(num(x.copies))}${tdn(num(x.storePurchases))}${tdn(num(x.chestDrops))}${tdn(num(x.duplicateDrops))}${tdn(num(x.qutRevenue))}${showMoney ? tdn(x.moneyPurchases ? `${usd(x.moneyUsd)} (${x.moneyPurchases})` : '—') : ''}</tr>`), [3, 4, 5, 6, 7, 8, 9])
+      + `<div class="pager"><button class="btn" id="rprev" ${page <= 1 ? 'disabled' : ''}>${esc(t('act.prev'))}</button><span class="dim">${page} / ${pages}</span><button class="btn" id="rnext" ${page >= pages ? 'disabled' : ''}>${esc(t('act.next'))}</button></div>`;
+    v.innerHTML = h;
+    const upd = () => { state.rf = { rarity: $('fr').value, source: $('fs').value, platform: $('fp').value, range: $('fd').value }; state.rpage = 1; load(); };
+    ['fr', 'fs', 'fp', 'fd'].forEach((id) => $(id).onchange = upd);
+    $('rprev').onclick = () => { state.rpage = page - 1; load(); };
+    $('rnext').onclick = () => { state.rpage = page + 1; load(); };
+  },
+
+  async chests(v) {
+    const c = await api('/api/admin/analytics/chests?' + rangeQuery());
+    let h = `<div class="note small">${esc(t('ch.note'))} ${esc(t('ch.noMoney'))}.</div><div class="cols">`;
+    for (const x of c.chests) {
+      h += `<div class="card pad"><div class="row" style="justify-content:space-between"><b style="color:var(--gold2);font-size:16px">${esc(x.id)}</b>${x.cost !== null ? `<span class="pill gold">${num(x.cost)} Qut</span>` : ''}</div>
+        <div class="kv small" style="margin:10px 0"><div>${esc(t('ch.opened'))}</div><div>${num(x.opened)}</div><div>${esc(t('ch.bought'))}</div><div>${num(x.purchases)}</div><div>${esc(t('ch.free'))}</div><div>${num(x.freeOpenings)}</div>
+        <div>${esc(t('ch.qut'))}</div><div>${num(x.qutSpent)}</div><div>${esc(t('ch.money'))}</div><div>${usd(x.moneyRevenueUsd)}</div><div>${esc(t('ch.rewards'))}</div><div>${num(x.rewards)}</div><div>${esc(t('ch.dups'))}</div><div>${num(x.duplicates)}</div><div>${esc(t('ch.players'))}</div><div>${num(x.players)}</div></div>`;
+      h += x.byRarity.map((b) => `<div style="margin:6px 0"><div class="row small" style="justify-content:space-between">${rar(b.rarity)}<span>${num(b.count)} · ${esc(t('ch.actual'))} ${b.actualPercent === null ? '—' : num(b.actualPercent, 1) + '%'} · ${esc(t('ch.config'))} ${b.configuredPercent === null ? '—' : num(b.configuredPercent, 1) + '%'}</span></div>
+        <div style="position:relative;height:10px;background:var(--panel2);border-radius:4px"><div class="bar" style="width:${Math.min(100, b.actualPercent || 0)}%;position:absolute"></div><div style="position:absolute;left:${Math.min(100, b.configuredPercent || 0)}%;top:-2px;width:2px;height:14px;background:var(--text)"></div></div></div>`).join('');
+      if (x.id === 'weekly') h += `<p class="dim small">${esc(t('ch.weekly'))}</p>`;
+      h += '</div>';
+    }
+    v.innerHTML = h + '</div>';
+  },
+
+  async economy(v) {
+    const e = await api('/api/admin/analytics/economy?' + rangeQuery());
+    const P = e.period;
+    let h = `<h3>${esc(t('ec.period'))}</h3><div class="grid">` + stat(t('ov.supply'), num(P.supply)) + stat(t('ov.earned'), num(P.earned)) + stat(t('ov.spent'), num(P.spent)) + stat(t('ov.fromAds'), num(P.fromAds)) + stat(t('ov.fromGame'), num(P.fromGameplay))
+      + stat(t('ov.fromBuy'), num(P.fromPurchases)) + stat(t('ov.fromEvents'), num(P.fromEvents)) + stat(t('ov.fromAdmin'), num(P.fromAdmins)) + stat(t('ov.onChests'), num(P.onChests)) + stat(t('ov.onRulers'), num(P.onRulers)) + stat(t('ec.dup'), num(P.duplicateCompensation)) + '</div>';
+    const daily = {};
+    for (const r of e.series) { const d = (daily[r.day] ??= { label: r.day, earned: 0, spent: 0 }); d.earned += r.earned; d.spent += r.spent; }
+    h += `<h3>${esc(t('ec.daily'))}</h3>` + bars(Object.values(daily), [{ key: 'earned', name: t('ec.earned'), color: '#4fbf7f' }, { key: 'spent', name: t('ec.spent'), color: '#d9a441' }]);
+    h += `<div class="cols"><div><h3>${esc(t('ec.byCat'))}</h3>` + table([t('col.category'), t('ec.earned') + ' · ' + t('ec.period'), t('ec.spent') + ' · ' + t('ec.period'), t('ec.earned') + ' · ' + t('ec.lifetime'), t('ec.spent') + ' · ' + t('ec.lifetime')],
+      Object.keys(P.byCategory).filter((k) => k !== 'inventory').map((k) => `<tr>${td(esc(t('cat.' + k)))}${tdn(num(P.byCategory[k].earned))}${tdn(num(P.byCategory[k].spent))}${tdn(num(e.lifetime.byCategory[k].earned))}${tdn(num(e.lifetime.byCategory[k].spent))}</tr>`), [1, 2, 3, 4]) + '</div>';
+    h += `<div><h3>${esc(t('ec.richest'))}</h3>` + table([t('col.player'), t('pl.qut')], e.richest.map((r) => `<tr class="click" data-user="${esc(r.userId)}">${td(esc(r.name ?? r.userId))}${tdn(num(r.qut))}</tr>`), [1]) + '</div></div>';
+    v.innerHTML = h;
+  },
+
+  async purchases(v) {
+    const f = state.pf || { status: '', category: '' };
+    const page = state.ppage || 1;
+    const p = await api(`/api/admin/analytics/purchases?${rangeQuery()}&status=${f.status}&category=${f.category}&page=${page}&size=50`);
+    const s = p.stats.purchases;
+    let h = me.orders ? '' : `<div class="note small">${esc(t('pu.ordersOff'))}</div>`;
+    h += `<div class="grid">` + stat(t('pu.count'), num(s.count)) + stat(t('pu.gross'), usd(s.grossUsd), tag(s.basis === 'confirmed' ? 'confirmed' : 'estimated', s.basis === 'confirmed' ? 'ok' : 'warn')) + stat(t('pu.fee'), usd(s.platformFeeUsd), tag('estimated')) + stat(t('pu.net'), usd(s.estimatedNetUsd), tag('estimated'))
+      + stat(t('pu.refunds'), `${usd(s.refunds.grossUsd)} <span class="small dim">(${num(s.refunds.count)})</span>`) + stat(t('pu.unverified'), `${num(s.unverified.count)}`) + Object.entries(s.byCategory).map(([k, x]) => stat(t('pc.' + k), `${usd(x.grossUsd)} <span class="small dim">(${num(x.count)})</span>`)).join('') + '</div>';
+    if (s.confirmed.length) h += `<h3>${esc(t('pu.confirmed'))}</h3>` + table([t('pu.count'), t('col.gross'), t('col.tax'), t('col.net')], s.confirmed.map((c) => `<tr>${tdn(num(c.count))}${tdn(money(c.gross, c.currency))}${tdn(money(c.tax, c.currency))}${tdn(money(c.net, c.currency))}</tr>`), [0, 1, 2, 3]);
+    const pages = Math.max(1, Math.ceil(p.total / p.size));
+    h += `<div class="row" style="margin:14px 0 10px"><select id="fst">${['', 'completed', 'refunded', 'unverified'].map((x) => `<option value="${x}" ${x === f.status ? 'selected' : ''}>${esc(t('ps.' + x))}</option>`).join('')}</select>
+      <select id="fca">${['', 'coins', 'rulers', 'chests', 'other'].map((x) => `<option value="${x}" ${x === f.category ? 'selected' : ''}>${esc(t('pc.' + x))}</option>`).join('')}</select></div>`;
+    h += table([t('col.date'), t('col.player'), t('col.product'), t('col.category'), t('col.store'), t('col.list'), t('col.gross'), t('col.net'), t('col.status'), t('col.verify'), t('col.ref')],
+      p.rows.map((x) => `<tr class="click" data-user="${esc(x.userId)}">${td(when(x.at))}${td(esc(x.name ?? x.userId))}${td(esc(x.productId))}${td(esc(t('pc.' + x.category)))}${td(esc(x.store) + (x.market ? ` <span class="dim">${esc(x.market)}</span>` : ''))}${tdn(usd(x.listUsd))}${tdn(money(x.gross, x.currency))}${tdn(money(x.net, x.currency))}${td(x.status === 'refunded' ? `<span class="pill bad">${esc(t('ps.refunded'))}</span>` : `<span class="pill ok">${esc(t('ps.completed'))}</span>`)}${td(x.verification === 'verified' ? `<span class="pill ok">${esc(t('pv.verified'))}</span>` : `<span class="pill warn">${esc(t('pv.unverified'))}</span>`)}${td(`<span class="dim small">${esc(x.orderRef ?? x.tokenRef)}</span>`)}</tr>`), [5, 6, 7])
+      + `<div class="pager"><button class="btn" id="uprev" ${page <= 1 ? 'disabled' : ''}>${esc(t('act.prev'))}</button><span class="dim">${page} / ${pages}</span><button class="btn" id="unext" ${page >= pages ? 'disabled' : ''}>${esc(t('act.next'))}</button></div>`;
+    v.innerHTML = h;
+    const upd = () => { state.pf = { status: $('fst').value, category: $('fca').value }; state.ppage = 1; load(); };
+    $('fst').onchange = upd; $('fca').onchange = upd;
+    $('uprev').onclick = () => { state.ppage = page - 1; load(); };
+    $('unext').onclick = () => { state.ppage = page + 1; load(); };
+  },
+
+  async reports(v) {
+    const r = await api('/api/admin/analytics/reports?' + rangeQuery());
+    const T = r.totals;
+    const settled = r.confirmed.filter((c) => c.net !== null);
+    let h = `<div class="row" style="justify-content:flex-end;margin-bottom:6px"><button class="btn gold" id="csvDl">${esc(t('act.csv'))}</button></div>`;
+    h += `<h3>${esc(t('re.totals'))}</h3><div class="grid">` + stat(t('re.ads'), usd(T.adsUsd), tag('reported', 'ok')) + stat(t('re.coins'), usd(T.coinPacksUsd), tag('estimated')) + stat(t('re.rulers'), usd(T.rulersUsd), tag('estimated')) + stat(t('re.chests'), usd(T.chestsUsd)) + stat(t('re.other'), usd(T.otherUsd))
+      + stat(t('re.gross'), usd(T.grossUsd), tag('estimated')) + stat(t('re.refunds'), usd(T.refundsUsd)) + stat(t('re.fees'), usd(T.platformFeeUsd), tag('estimated')) + stat(t('re.expenses'), `<span class="dim small">${esc(t('re.noExpenses'))}</span>`) + stat(t('re.net'), usd(T.estimatedNetUsd), tag('estimated'))
+      + stat(t('re.settled'), settled.length ? settled.map((c) => money(c.net, c.currency)).join('<br>') : `<span class="dim small">${esc(t('tag.unavailable'))}</span>`, settled.length ? tag('confirmed', 'ok') : '') + '</div>';
+    h += `<div class="note small">${esc(t('re.feeNote', { p: num(r.feeRates.play * 100), i: num(r.feeRates.itch * 100) }))}</div>`;
+    if (r.adsByCurrency.some((x) => x.currency !== 'USD')) h += `<div class="note small">${r.adsByCurrency.filter((x) => x.currency !== 'USD').map((x) => money(x.earnings, x.currency)).join(', ')}</div>`;
+    h += `<h3>${esc(t('re.daily'))}</h3>` + bars(r.days.map((d) => ({ label: d.day, a: d.adsUsd, c: d.coinPacksUsd, r: d.rulersUsd + d.chestsUsd + d.otherUsd })), [{ key: 'a', name: t('re.ads'), color: '#7fb2e5', dec: 2 }, { key: 'c', name: t('re.coins'), color: '#d9a441', dec: 2 }, { key: 'r', name: t('re.rulers'), color: '#b58cf0', dec: 2 }]);
+    h += table([t('col.day'), t('re.ads'), t('re.coins'), t('re.rulers'), t('re.gross'), t('re.refunds'), t('re.fees'), t('re.net'), t('pu.count')],
+      [...r.days].reverse().map((d) => `<tr>${td(esc(d.day))}${tdn(d.adsReported ? usd(d.adsUsd) : '—')}${tdn(usd(d.coinPacksUsd))}${tdn(usd(d.rulersUsd))}${tdn(usd(d.grossUsd))}${tdn(usd(d.refundsUsd))}${tdn(usd(d.platformFeeUsd))}${tdn(usd(d.estimatedNetUsd))}${tdn(num(d.purchases))}</tr>`), [1, 2, 3, 4, 5, 6, 7, 8]);
+    v.innerHTML = h;
+    $('csvDl').onclick = async () => {
+      const res = await api('/api/admin/analytics/reports?' + rangeQuery() + '&format=csv', { raw: true });
+      if (!res.ok) return alert(t('st.error', { e: res.status }));
+      const a = document.createElement('a'); a.href = URL.createObjectURL(await res.blob()); a.download = `tengri-revenue-${$('range').value}.csv`; a.click();
+    };
+  },
+
+  async audit(v) {
+    const f = state.af || '';
+    const isId = /^[A-Za-z0-9_-]{6,}$/.test(f) && !/^[a-z.]+$/.test(f);
+    const r = await api(`/api/admin/analytics/audit?${isId ? 'target=' : 'action='}${encodeURIComponent(f)}&limit=100`);
+    const show = (x) => (x === null || x === undefined ? '—' : `<code class="small">${esc(JSON.stringify(x)).slice(0, 300)}</code>`);
+    v.innerHTML = `<div class="row" style="margin-bottom:10px"><input id="af" style="min-width:260px" value="${esc(f)}" placeholder="${esc(t('au.filter'))}"><button class="btn" id="afGo">${esc(t('act.apply'))}</button></div>`
+      + table([t('col.time'), t('col.admin'), t('col.action'), t('col.target'), t('col.prev'), t('col.new'), t('col.reason'), t('col.status')],
+        r.rows.map((x) => `<tr>${td(when(x.at))}${td(esc(x.adminEmail ?? x.adminId) + (x.role ? ` <span class="pill">${esc(x.role)}</span>` : ''))}${td(esc(x.action))}${td(esc(x.targetUser ?? '—'))}${td(show(x.previousValue), 'wrap')}${td(show(x.newValue), 'wrap')}${td(esc(x.reason ?? '—'), 'wrap')}${td(esc(x.status ?? ''))}</tr>`));
+    $('afGo').onclick = () => { state.af = $('af').value.trim(); load(); };
+  },
+
+  async settings(v) {
+    const [s, st] = await Promise.all([api('/api/admin/analytics/settings'), api('/api/admin/analytics/staff')]);
+    let h = `<h3>${esc(t('se.collect'))}</h3><div class="card pad"><p>${s.collect ? `<span class="pill ok">${esc(t('se.collectOn'))}</span>` : `<span class="pill bad">${esc(t('se.collectOff'))}</span>`}</p><div class="note">${esc(t('se.collectWarn'))}</div>
+      <button class="btn ${s.collect ? 'bad' : 'gold'}" id="tog">${esc(t(s.collect ? 'se.turnOff' : 'se.turnOn'))}</button></div>`;
+    h += `<h3>${esc(t('se.staff'))}</h3>` + table([t('col.email'), t('col.role'), t('col.grantedBy'), t('col.date'), ''],
+      [...st.fromEnv.map((x) => `<tr>${td(esc(x.email))}${td(esc(t('role.' + x.role)))}${td(`<span class="dim">${esc(t('se.env'))}</span>`)}${td('—')}${td('')}</tr>`),
+       ...st.granted.map((x) => `<tr>${td(esc(x.email))}${td(esc(t('role.' + x.role)))}${td(esc(x.grantedBy ?? '—'))}${td(day(x.at))}${td(`<button class="btn bad" data-rm="${esc(x.email)}">${esc(t('act.remove'))}</button>`)}</tr>`)]);
+    h += `<div class="card pad" style="margin-top:10px"><div class="row"><input id="se" type="email" placeholder="email@example.com" style="min-width:240px"><select id="sr"><option value="moderator">${esc(t('role.moderator'))}</option><option value="super">${esc(t('role.super'))}</option></select><button class="btn gold" id="sadd">${esc(t('act.add'))}</button></div><p class="dim small">${esc(t('se.addHelp'))}</p></div>`;
+    v.innerHTML = h;
+    $('tog').onclick = async () => {
+      const reason = prompt(t('se.reasonAsk'), '');
+      if (reason === null) return;
+      await api('/api/admin/analytics/settings', { method: 'POST', body: { collect: !s.collect, reason } }).catch((e) => alert(e.message));
+      me = await api('/api/admin/analytics/me'); load();
+    };
+    $('sadd').onclick = async () => { await api('/api/admin/analytics/staff', { method: 'POST', body: { email: $('se').value, role: $('sr').value } }).catch((e) => alert(e.message)); load(); };
+    v.querySelectorAll('[data-rm]').forEach((b) => b.onclick = async () => { if (!confirm(b.dataset.rm + ' ?')) return; await api('/api/admin/analytics/staff', { method: 'POST', body: { email: b.dataset.rm, remove: true } }).catch((e) => alert(e.message)); load(); });
+  },
+};
+
+// ---------- complaints ----------
+let reports = [], complaints = [], promos = [];
 const REASONS = { name: 'Təhqiramiz ad', cheat: 'Saxtakarlıq', abuse: 'Təhqir / təhdid', other: 'Başqa' };
 const ACTIONS = { rename: 'Ad dəyişdirildi', ban: 'Bloklandı', dismiss: 'Əsassız' };
-function renderReports() {
-  const open = reports.filter((r) => r.status === 'open').length;
-  $('rcount').textContent = open; $('rcount').hidden = !open;
-  $('rbody').innerHTML = reports.length ? reports.map((r) => `
-    <tr>
-      <td class="dim">${ago(r.at)}</td>
-      <td><b>${esc(r.currentName || r.targetName)}</b>${r.currentName && r.currentName !== r.targetName ? ` <span class="dim">(şikayət vaxtı: ${esc(r.targetName)})</span>` : ''}${r.banned ? ' <span class="pill bad">Bloklanıb</span>' : ''}${r.gameId ? ' <span class="dim">· oyunda</span>' : ''}</td>
-      <td>${REASONS[r.reason] || esc(r.reason)}</td>
-      <td>${esc(r.note || '—')}</td>
-      <td class="hide-sm dim">${esc(r.reporterName || '—')}</td>
-      <td>${r.status === 'open' && r.targetId ? `<button onclick="reportAction('${esc(r.id)}','rename')">Adı sil</button> <button onclick="reportAction('${esc(r.id)}','ban')">Blokla</button> <button onclick="reportAction('${esc(r.id)}','dismiss')">Əsassız</button>`
-        : r.status === 'open' ? `<button onclick="reportAction('${esc(r.id)}','dismiss')">Bağla</button>` : `<span class="pill ok">${ACTIONS[r.action] || 'Bağlandı'}</span> <span class="dim">${ago(r.doneAt)}</span>`}</td>
-    </tr>`).join('') : '<tr><td colspan="6" class="dim">Şikayət yoxdur</td></tr>';
-}
-// ---------- complaints about the game: answer (game letter + e-mail) and a Qut gift ----------
 const CATEGORY_AZ = { bug: 'Xəta / texniki', payment: 'Ödəniş və Qut', gameplay: 'Oyun və balans', other: 'Başqa' };
 const MAIL_AZ = { sent: 'e-poçta getdi', 'no-email': 'hesabda e-poçt yoxdur', off: 'serverdə e-poçt qurulmayıb', failed: 'e-poçt getmədi' };
 const C_STATUS = { open: '<span class="pill bad">Cavab gözləyir</span>', answered: '<span class="pill ok">Cavablanıb</span>', closed: '<span class="pill">Bağlanıb</span>' };
-document.querySelectorAll('#cfilter button').forEach((b) => b.onclick = () => { complaintFilter = b.dataset.cf; renderComplaints(); });
-function renderComplaints() {
-  const open = complaints.filter((c) => c.status === 'open').length;
-  $('ccount').textContent = open; $('ccount').hidden = !open;
-  document.querySelectorAll('#cfilter button').forEach((b) => { b.style.borderColor = b.dataset.cf === complaintFilter ? 'var(--gold)' : ''; b.style.color = b.dataset.cf === complaintFilter ? 'var(--gold)' : ''; });
-  const r = complaintReport;
-  $('crep').innerHTML = r ? `Gündəlik hesabat: hər gün saat ${r.hour}:00-dan (Bakı vaxtı) → ${r.to.length ? r.to.map(esc).join(', ') : '<b style="color:var(--bad)">alıcı yoxdur (COMPLAINTS_REPORT_TO və ya ADMIN_EMAILS)</b>'}${r.mail ? '' : ' · <b style="color:var(--bad)">serverdə e-poçt (SMTP) qurulmayıb</b>'} · son göndərilən: ${r.lastSent ? date(r.lastSent) : '—'} · indiyədək yeni: <b>${r.count}</b> <button class="act" onclick="previewReport()">Hesabata bax</button>` : '';
-  const list = complaints.filter((c) => complaintFilter === 'all' || c.status === complaintFilter);
-  $('cbody').innerHTML = list.length ? list.map((c) => `
-    <tr>
-      <td class="dim">${date(c.at)}</td>
-      <td>${c.userId ? `<a href="#" data-user="${esc(c.userId)}" style="color:var(--text);font-weight:700">${esc(c.currentName || c.userName)}</a>${c.banned ? ' <span class="pill bad">Bloklanıb</span>' : ''}${c.hasEmail ? '' : ' <span class="dim">· e-poçt yoxdur</span>'}` : '<span class="dim">silinmiş hesab</span>'}</td>
-      <td>${CATEGORY_AZ[c.category] || esc(c.category)}</td>
-      <td style="white-space:pre-wrap;max-width:420px">${esc(c.text)}</td>
-      <td>${C_STATUS[c.status] || ''}${c.replies.map((x) => `<div class="dim" style="margin-top:6px;white-space:pre-wrap">${date(x.at)} · ${esc(x.by)}${x.qut ? ` · <span class="pill gold">+${x.qut} Qut</span>` : ''} · ${MAIL_AZ[x.email] || ''}${x.text ? '<br>' + esc(x.text) : ''}</div>`).join('')}</td>
-      <td style="white-space:nowrap">${c.userId ? `<button class="act" onclick="replyComplaint('${esc(c.id)}')">Cavab / hədiyyə</button> ` : ''}${c.status === 'closed' ? `<button class="act" onclick="complaintStatus('${esc(c.id)}','open')">Yenidən aç</button>` : `<button class="act" onclick="complaintStatus('${esc(c.id)}','closed')">Bağla</button>`}</td>
-    </tr>`).join('') : '<tr><td colspan="6" class="dim">Bu bölmədə şikayət yoxdur</td></tr>';
-}
 function replyComplaint(id) {
   const c = complaints.find((x) => x.id === id);
   if (!c) return;
-  modal(`<h2 style="margin-top:0">${esc(c.currentName || c.userName)}: cavab və hədiyyə</h2>
+  modal(`<h2>${esc(c.currentName || c.userName)}: cavab və hədiyyə</h2>
     <div class="dim" style="white-space:pre-wrap;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px">${esc(c.text)}</div>
-    <form id="creplyForm" style="margin-top:12px">
-      <label style="display:block;font-weight:700;margin:8px 0 6px">Cavab (oyunda «Mesajlar»a və ${c.hasEmail ? 'oyunçunun e-poçtuna' : 'oyuna (hesabda e-poçt yoxdur)'} gedəcək)</label>
-      <textarea name="text" rows="6" maxlength="2000" style="width:100%;background:var(--bg);border:1px solid var(--line);color:var(--text);border-radius:10px;padding:10px;font:inherit"></textarea>
-      <label style="display:block;font-weight:700;margin:10px 0 6px">Hədiyyə Qut (istəyə görə, 0–5000)</label>
-      <input name="qut" type="number" min="0" max="5000" step="1" value="0" class="search" style="max-width:160px;margin:0">
-      <div class="dim" style="margin-top:6px">Yalnız hədiyyə göndərsən, oyunçu təşəkkür məktubu alacaq.</div>
-      <div class="err" id="creplyErr" style="text-align:left"></div>
-      <button class="act" style="margin-top:12px;background:var(--gold);color:var(--bg);padding:10px 16px">Göndər</button>
+    <form id="creplyForm" style="margin-top:12px;display:flex;flex-direction:column;gap:8px">
+      <label class="f">Cavab (oyunda «Mesajlar»a və ${c.hasEmail ? 'oyunçunun e-poçtuna' : 'oyuna (hesabda e-poçt yoxdur)'} gedəcək)<textarea name="text" rows="6" maxlength="2000"></textarea></label>
+      <label class="f">Hədiyyə Qut (istəyə görə, 0–5000)<input name="qut" type="number" min="0" max="5000" step="1" value="0" style="max-width:160px"></label>
+      <div class="dim small">Yalnız hədiyyə göndərsən, oyunçu təşəkkür məktubu alacaq.</div>
+      <div class="state err" id="creplyErr" style="text-align:left;padding:0"></div>
+      <div><button class="btn gold">Göndər</button></div>
     </form>`);
   $('creplyForm').onsubmit = async (e) => {
     e.preventDefault();
@@ -409,20 +892,25 @@ function replyComplaint(id) {
     btn.disabled = true;
     try {
       const r = await api('/api/admin/complaints/' + encodeURIComponent(id) + '/reply', { method: 'POST', body: { text, qut } });
-      $('mbody').innerHTML = `<h2 style="margin-top:0">Göndərildi</h2><p>Oyunda «Mesajlar»a getdi${qut ? `, +${qut} Qut hədiyyə ilə` : ''}. E-poçt: ${MAIL_AZ[r.email] || '—'}.</p>`;
+      $('mbody').innerHTML = `<h2>Göndərildi</h2><p>Oyunda «Mesajlar»a getdi${qut ? `, +${qut} Qut hədiyyə ilə` : ''}. E-poçt: ${MAIL_AZ[r.email] || '—'}.</p>`;
     } catch (err) { $('creplyErr').textContent = err.message; btn.disabled = false; }
   };
 }
 async function complaintStatus(id, status) {
-  try { await api('/api/admin/complaints/' + encodeURIComponent(id) + '/status', { method: 'POST', body: { status } }); refresh(); } catch (e) { alert(e.message); }
+  try { await api('/api/admin/complaints/' + encodeURIComponent(id) + '/status', { method: 'POST', body: { status } }); load(true); } catch (e) { alert(e.message); }
 }
 async function previewReport() {
   const r = await api('/api/admin/complaints/report');
-  modal(`<h2 style="margin-top:0">${esc(r.subject)}</h2><div class="dim">Alıcı: ${esc(r.to.join(', ') || '—')}</div><pre style="white-space:pre-wrap;font:inherit;margin-top:12px">${esc(r.text)}</pre>`);
+  modal(`<h2>${esc(r.subject)}</h2><div class="dim">Alıcı: ${esc(r.to.join(', ') || '—')}</div><pre style="white-space:pre-wrap;font:inherit;margin-top:12px">${esc(r.text)}</pre>`);
+}
+async function reportAction(id, action) {
+  const ask = { rename: 'Bu oyunçunun adı silinsin və yerinə «Oyuncu123456» kimi ad qoyulsun?', ban: 'Bu hesab bloklansın? Oyunçu daha onlayn oynaya bilməyəcək.', dismiss: 'Şikayət əsassız sayılıb bağlansın?' }[action];
+  if (!confirm(ask)) return;
+  try { await api('/api/admin/reports/' + encodeURIComponent(id), { method: 'POST', body: { action } }); load(true); } catch (e) { alert(e.message); }
 }
 
 // ---------- promo codes ----------
-const localDT = (t) => { if (!t) return ''; const d = new Date(t); return new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 16); };
+const localDT = (ts) => { if (!ts) return ''; const d = new Date(ts); return new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 16); };
 function promoStatus(p) {
   const now = Date.now();
   if (p.disabled) return '<span class="pill">Söndürülüb</span>';
@@ -431,18 +919,6 @@ function promoStatus(p) {
   if (p.maxUses && p.uses >= p.maxUses) return '<span class="pill">Tükənib</span>';
   return '<span class="pill ok">Aktiv</span>';
 }
-function renderPromos() {
-  $('pbody').innerHTML = promos.length ? promos.map((p, i) => `
-    <tr>
-      <td><b>${esc(p.code)}</b></td>
-      <td>${p.qut}</td>
-      <td>${p.uses}${p.maxUses ? ' / ' + p.maxUses : ''}</td>
-      <td class="dim">${p.starts ? date(p.starts) : '—'} → ${p.ends ? date(p.ends) : '—'}</td>
-      <td class="hide-sm dim">${esc(p.note || '')}</td>
-      <td>${promoStatus(p)}</td>
-      <td><button class="act" onclick="editPromo(${i})">Dəyiş</button> <button class="act" onclick="togglePromo(${i})">${p.disabled ? 'Aç' : 'Söndür'}</button> <button class="act" onclick="promoUsers(${i})">Kimlər işlədib</button></td>
-    </tr>`).join('') : '<tr><td colspan="7" class="dim">Hələ kupon yoxdur</td></tr>';
-}
 function editPromo(i) {
   const p = promos[i], f = $('promoForm');
   f.code.value = p.code; f.qut.value = p.qut; f.maxUses.value = p.maxUses ?? ''; f.starts.value = localDT(p.starts); f.ends.value = localDT(p.ends); f.note.value = p.note ?? '';
@@ -450,37 +926,21 @@ function editPromo(i) {
   f.scrollIntoView({ behavior: 'smooth' });
 }
 async function savePromo(body) {
-  try { await api('/api/admin/promos', { method: 'POST', body }); $('promoErr').textContent = ''; refresh(); return true; } catch (e) { $('promoErr').textContent = e.message; return false; }
+  try { await api('/api/admin/promos', { method: 'POST', body }); if ($('promoErr')) $('promoErr').textContent = ''; return true; } catch (e) { if ($('promoErr')) $('promoErr').textContent = e.message; else alert(e.message); return false; }
 }
 // who used a code: name (opens the player), username and when
 async function promoUsers(i) {
   const p = promos[i];
   const list = await api('/api/admin/promos/' + encodeURIComponent(p.code) + '/uses');
-  modal(`<h2 style="margin-top:0">${esc(p.code)}: işlədənlər (${list.length})</h2>
+  modal(`<h2>${esc(p.code)}: işlədənlər (${list.length})</h2>
     <div class="card scroll"><table><thead><tr><th>Oyunçu</th><th>İstifadəçi adı</th><th>Nə vaxt</th></tr></thead><tbody>
       ${list.map((x) => `<tr ${x.name ? `class="click" data-user="${esc(x.userId)}"` : ''}><td>${x.name ? esc(x.name) : '<span class="dim">silinmiş hesab</span>'}</td><td class="dim">${esc(x.username || '')}</td><td>${date(x.at)}</td></tr>`).join('') || '<tr><td colspan="3" class="dim">Hələ heç kim işlətməyib</td></tr>'}
     </tbody></table></div>`);
 }
-async function togglePromo(i) {
-  const p = promos[i];
-  await savePromo({ ...p, disabled: !p.disabled });
-}
-$('promoForm').onsubmit = async (e) => {
-  e.preventDefault();
-  const f = e.currentTarget;
-  const t = (v) => v ? new Date(v).getTime() : undefined;
-  const ok = await savePromo({ code: f.code.value.trim().toUpperCase(), qut: Number(f.qut.value), maxUses: f.maxUses.value ? Number(f.maxUses.value) : undefined, starts: t(f.starts.value), ends: t(f.ends.value), note: f.note.value.trim() || undefined, disabled: f.dataset.disabled === '1' });
-  if (ok) { f.reset(); f.dataset.disabled = ''; }
-};
 
-async function reportAction(id, action) {
-  const ask = { rename: 'Bu oyunçunun adı silinsin və yerinə «Oyuncu123456» kimi ad qoyulsun?', ban: 'Bu hesab bloklansın? Oyunçu daha onlayn oynaya bilməyəcək.', dismiss: 'Şikayət əsassız sayılıb bağlansın?' }[action];
-  if (!confirm(ask)) return;
-  try { await api('/api/admin/reports/' + encodeURIComponent(id), { method: 'POST', body: { action } }); refresh(); } catch (e) { alert(e.message); }
-}
-
+// ---------- the players list's two tools ----------
 // reset every player's Premium and admin-gifted rulers (Qut gifts go by mail from now on)
-$('resetGiftsBtn').onclick = async () => {
+async function resetGifts() {
   try {
     const p = await api('/api/admin/reset-gifts');
     if (!p.players) return alert('Sıfırlanacaq heç nə yoxdur: Premium və ya hədiyyə hökmdarı olan oyunçu yoxdur.');
@@ -489,18 +949,15 @@ $('resetGiftsBtn').onclick = async () => {
     if (prompt(msg) !== 'SIFIRLA') return;
     const r = await api('/api/admin/reset-gifts', { method: 'POST', body: { confirm: 'SIFIRLA' } });
     alert(`Hazırdır: ${r.premium} Premium söndürüldü, ${r.rulersTaken} hədiyyə hökmdar geri alındı.`);
-    refresh();
+    load(true);
   } catch (e) { alert(e.message); }
-};
-
-$('createUserBtn').onclick = () => {
-  $('createUserModal').hidden = false;
-  $('createUserError').textContent = '';
-};
+}
+function openCreateUser() { $('createUserModal').hidden = false; $('createUserError').textContent = ''; }
 $('createUserClose').onclick = () => { $('createUserModal').hidden = true; };
+$('createUserModal').onclick = (e) => { if (e.target === $('createUserModal')) $('createUserModal').hidden = true; };
 $('createUserForm').onsubmit = async (e) => {
   e.preventDefault();
-  const form = new FormData(e.currentTarget);
+  const formEl = e.currentTarget, form = new FormData(formEl);
   const payload = {
     name: String(form.get('name') || '').trim(),
     username: String(form.get('username') || '').trim(),
@@ -508,14 +965,14 @@ $('createUserForm').onsubmit = async (e) => {
     password: String(form.get('password') || ''),
     premium: form.get('premium') === 'on',
   };
-  const submit = e.currentTarget.querySelector('button[type="submit"]');
+  const submit = formEl.querySelector('button[type="submit"]');
   submit.disabled = true;
   $('createUserError').textContent = '';
   try {
     await api('/api/admin/users/create', { method: 'POST', body: payload });
-    e.currentTarget.reset();
+    formEl.reset();
     $('createUserModal').hidden = true;
-    await refresh();
+    load(true);
     alert('Hesab uğurla yaradıldı. E-poçt təsdiqi tələb olunmur.');
   } catch (err) {
     $('createUserError').textContent = err.message || 'Hesab yaradılmadı';
@@ -524,24 +981,12 @@ $('createUserForm').onsubmit = async (e) => {
   }
 };
 
-$('usearch').oninput = renderUsers;
-$('gsearch').oninput = renderGames;
-
-document.addEventListener('click', (e) => {
-  const u = e.target.closest('[data-user]'); if (u) return openUser(u.dataset.user);
-  const g = e.target.closest('[data-game]'); if (g) return openGame(g.dataset.game);
-});
-const modal = (html) => { $('mbody').innerHTML = html; $('modal').style.display = 'flex'; };
-const closeModal = () => { $('modal').style.display = 'none'; refresh(); };
-$('mclose').onclick = closeModal;
-$('modal').onclick = (e) => { if (e.target === $('modal')) closeModal(); };
-
-// the account history: ledger kinds and ruler sources in words
-const RARITY_AZ = { standard: 'Standart', rare: 'Nadir', epic: 'Epik', legendary: 'Əfsanəvi' };
+// ---------- the account history in words: ledger kinds and ruler sources ----------
 const CHEST_AZ = { standard: 'Standart sandıq', rare: 'Nadir sandıq', epic: 'Epik sandıq', legendary: 'Əfsanəvi sandıq', weekly: 'Həftəlik sandıq' };
 function kindText(k) {
+  k = String(k ?? '');
   const ruler = k.endsWith(':ruler+') ? ' → hökmdar əlavə olundu' : k.endsWith(':ruler-') ? ' → hökmdar götürüldü' : '';
-  const base = ruler ? srcText(k.replace(/:ruler[+-]$/, '')) : null;
+  const base = ruler ? (srcText(k.replace(/:ruler[+-]$/, '')) || k.replace(/:ruler[+-]$/, '')) : null;
   if (base) return base + ruler;
   let m;
   if ((m = k.match(/^chest:(\w+)$/))) return CHEST_AZ[m[1]] || 'Sandıq ' + m[1];
@@ -556,94 +1001,143 @@ function kindText(k) {
   if ((m = k.match(/^leaderboard:(.+)$/))) return 'Reytinq mükafatı';
   return ({ duplicate: 'Təkrar hökmdar → QUT', ruler: 'Hökmdar alışı', promo: 'Promo kod', video: 'Video mükafatı', migrate: 'Köhnə hesabdan köçürmə',
     'streak:restore': 'Gündəlik girişi bərpa', 'online:win': 'Onlayn qələbə', 'online:loss': 'Onlayn məğlubiyyət',
-    'admin:qut': 'Admin: QUT hədiyyəsi', 'admin:gift': 'Admin: hökmdar hədiyyəsi', 'admin:revoke': 'Admin: hədiyyə geri alındı',
+    'admin:qut': 'Admin: QUT hədiyyəsi', 'admin:gift': 'Admin: hökmdar hədiyyəsi', 'admin:revoke': 'Admin: hədiyyə geri alındı', 'admin:adjust': 'Admin: balans düzəlişi',
     'admin:refund': 'Admin: iadə', 'admin:reset-gifts': 'Admin: hədiyyələr sıfırlandı', play: 'Google Play alışı', itch: 'itch.io alışı', refund: 'İadə' })[k] || k;
 }
 function srcText(s) {
   return ({ 'wallet:crate': 'Sandıq', 'wallet:chest': 'Sandıq', 'wallet:weekly': 'Həftəlik sandıq', 'wallet:starter': 'Başlanğıc hədiyyəsi',
     'wallet:daily': 'Gündəlik giriş', 'wallet:restore': 'Gündəlik girişi bərpa', 'wallet:level': 'Səviyyə mükafatı', 'wallet:mission': 'Tapşırıq',
     'wallet:purchase': 'Mağaza alışı', 'wallet:promo': 'Promo kod', 'wallet:video': 'Video mükafatı', 'wallet:ruler': 'Mağazadan alış', 'wallet:rotation': 'Mağazadan alış', 'wallet:complete': 'Kolleksiya alışı',
-    'admin:gift': 'Admin hədiyyəsi', play: 'Google Play alışı', itch: 'itch.io alışı', refund: 'İadə', migrate: 'Köhnə hesabdan', owned: 'Əvvəldən', free: 'Pulsuz 1-ci hökmdar (köhnə hesab)' })[s] || s;
+    'admin:gift': 'Admin hədiyyəsi', play: 'Google Play alışı', itch: 'itch.io alışı', refund: 'İadə', migrate: 'Köhnə hesabdan', owned: 'Əvvəldən', free: 'Pulsuz 1-ci hökmdar (köhnə hesab)' })[s] || null;
 }
+let civs = null;
+async function civList() { return civs ??= await api('/api/admin/civs'); }
 
-async function openUser(id) {
-  const u = await api('/api/admin/users/' + encodeURIComponent(id));
-  const row = users.find((x) => x.id === id) || {};
-  modal(`
-    <h2 style="margin-top:0"><span class="dot ${u.online ? 'on' : ''}"></span>${esc(u.name)} ${u.banned ? '<span class="pill bad">Bloklanıb</span>' : ''}</h2>
-    <p class="dim">${esc(u.email)}<br>Qeydiyyat: ${date(u.createdAt)} · Son giriş: ${u.online ? 'onlayn' : ago(u.lastSeen)}</p>
-    ${row.admin ? '' : `<p>
-      <button class="act ${u.banned ? '' : 'danger'}" id="ban">${u.banned ? 'Bloku aç' : 'Blokla'}</button>
-      <button class="act" id="kick">Bütün cihazlardan çıxart</button>
-      <button class="act danger" id="udel">🗑 Hesabı sil</button>
-    </p>`}
-    <h2>İstifadə</h2>
-    <p>Girişlər (login): <b>${u.usage.logins || 0}</b> · Tətbiqi açıb: <b>${u.usage.sessions || 0}</b> · Tətbiqdə vaxt: <b>${dur(u.usage.seconds || 0)}</b><br>
-       Onlayn oyun: <b>${u.onlinePlayed}</b> · Oflayn oyun: <b>${u.usage.offlineGames || 0}</b></p>
-    <h2>Hökmdarlar ${u.premium ? '<span class="pill gold">premium — hamısı açıq</span>' : ''}</h2>
-    <p><button class="act ${u.premium ? 'danger' : ''}" id="prem">${u.premium ? 'Premiumu götür' : 'Premium et (bütün hökmdarlar pulsuz)'}</button></p>
-    <p>Hədiyyə: <select id="gciv"></select> <select id="glvl"><option value="all">Bütün krallıq (3 hökmdar)</option><option value="1">1-ci hökmdar</option><option value="2">2-ci hökmdar</option><option value="3">3-cü hökmdar</option></select>
-       <button class="act" id="gift">🎁 Hədiyyə et</button> <button class="act danger" id="ungift">Geri al</button></p>
-    <h2>Hesabdakı hökmdarlar (${u.premium ? 'premium' : u.rulers.length})</h2>
-    <div class="card scroll"><table><thead><tr><th>Hökmdar</th><th>Nadirlik</th><th>Haradan</th><th>Nə vaxt</th></tr></thead><tbody>
-      ${u.rulers.map((r) => `<tr><td>${esc(r.name)}</td><td>${esc(RARITY_AZ[r.rarity] || r.rarity)}</td><td>${esc(srcText(r.source))}</td><td>${r.at ? date(r.at) : '—'}</td></tr>`).join('') || '<tr><td colspan="4" class="dim">Hökmdar yoxdur</td></tr>'}
-    </tbody></table></div>
-    <h2>Qut</h2>
-    <p>Balans: <b id="uqut">${Number(u.qut || 0).toLocaleString('az')}</b> QUT</p>
-    <p><input id="gqut" type="number" min="1" max="1000000" step="1" placeholder="Miqdar" style="width:120px"> QUT
-       <button class="act" id="qgift">💰 Qut hədiyyə et</button></p>
-    <p class="dim">Qut dərhal oyunçunun balansına düşür, oyunçuya bildiriş məktubu gedir. Bir dəfəyə ən çox 1 000 000 QUT.</p>
-    <h2>Tarixçə (son ${u.ledger.length})</h2>
-    <p class="dim">Hər QUT dəyişikliyi, sandıq, hədiyyə və hesaba düşən hökmdar, yenidən köhnəyə.</p>
-    <div class="card scroll" style="max-height:340px"><table><thead><tr><th>Vaxt</th><th>Nə</th><th>QUT</th><th>Balans</th><th>Qeyd</th></tr></thead><tbody>
-      ${u.ledger.map((l) => `<tr><td>${date(l.at)}</td><td>${esc(kindText(l.kind))}</td><td>${l.delta ? (l.delta > 0 ? '+' : '') + Number(l.delta).toLocaleString('az') : ''}</td><td>${Number(l.balance).toLocaleString('az')}</td><td>${esc(l.note || '')}</td></tr>`).join('') || '<tr><td colspan="5" class="dim">Tarixçə boşdur</td></tr>'}
-    </tbody></table></div>
-    <h2>Məktub göndər</h2>
-    <p><input id="mtitle" placeholder="Başlıq" maxlength="120" style="width:60%"> <input id="mqut" type="number" min="0" max="5000" value="0" style="width:90px"> QUT<br>
-       <textarea id="mbody" placeholder="Mətn" maxlength="2000" rows="3" style="width:90%;margin-top:6px"></textarea><br>
-       <button class="act" id="msend">✉ Bu oyunçuya göndər</button> <button class="act" id="mall">✉ Hamıya göndər</button></p>
-    ${u.purchases.length ? `<p class="dim">Alışlar: ${u.purchases.map((x, i) => esc(x.productId) + (x.store === 'itch' ? ' (itch)' : '') + (x.verified ? '' : ' (yoxlanmayıb)') + ' · ' + date(x.at)
-      + (x.revoked ? ' · <span class="pill bad">iadə edilib ' + date(x.revoked) + '</span>' : ` <button class="act danger" data-refund="${i}">İadə</button>`)).join('<br>')}</p>` : ''}
-    <h2>Oyunları (${u.games.length})</h2>
-    <div class="card scroll"><table><thead><tr><th>Kod</th><th>Oyunçular</th><th>Status</th><th>Tur</th></tr></thead><tbody>
-      ${u.games.map((g) => `<tr class="click" data-game="${esc(g.id)}"><td>#${esc(g.code)}</td><td>${g.seats.map((s) => esc(s.name)).join(', ')}</td><td>${statusPill(g)}</td><td>${g.round ?? '—'}</td></tr>`).join('') || '<tr><td colspan="4" class="dim">Oyun yoxdur</td></tr>'}
-    </tbody></table></div>`);
-  const ban = $('ban');
-  if (ban) ban.onclick = async () => {
+// ---------- a player's page: the numbers and every tool, on one page ----------
+async function playerProfile(v, id) {
+  const sup = can('super');
+  const [p, u] = await Promise.all([
+    api('/api/admin/analytics/players/' + encodeURIComponent(id)),
+    sup ? api('/api/admin/users/' + encodeURIComponent(id)).catch(() => null) : null,
+  ]);
+  const I = p.info, F = p.finance, C = p.collection;
+  const tools = u && !u.admin;
+  let h = `<div class="row" style="margin-bottom:12px"><button class="btn" id="pback">${esc(t('act.back'))}</button><h2 style="margin:0;color:var(--text)">${u ? `<span class="dot ${u.online ? 'on' : ''}"></span>` : ''}${esc(I.name)}</h2>${I.status === 'banned' ? '<span class="pill bad">Bloklanıb</span>' : '<span class="pill ok">Aktiv</span>'}${I.premium ? '<span class="pill gold">premium</span>' : ''}${u && u.admin ? '<span class="pill gold">admin</span>' : ''}${u && u.online ? '<span class="pill ok">onlayn</span>' : ''}</div>`;
+  if (tools) h += `<div class="acts"><button class="btn ${u.banned ? '' : 'bad'}" id="ban">${u.banned ? 'Bloku aç' : 'Blokla'}</button><button class="btn" id="kick">Bütün cihazlardan çıxart</button><button class="btn bad" id="udel">🗑 Hesabı sil</button></div>`;
+  h += `<div class="cols"><div class="card pad"><h3 style="margin-top:0">${esc(t('pp.info'))}</h3><div class="kv">`
+    + [['pp.id', `<code class="small">${esc(I.id)}</code>`], ['pp.username', esc(I.username ?? '—')], ...(I.email ? [['pp.email', esc(I.email)]] : []), ['pp.registered', when(I.createdAt)], ['pp.lastLogin', when(I.lastSeen)], ['pp.status', esc(I.status)],
+      ['pp.platform', esc(I.platform ?? '—')], ['pp.device', esc(I.device ?? '—')], ['pp.country', esc(I.country ?? '—')], ['pp.sessions', esc(t('pp.trackedOpens', { a: num(I.sessions.accountAppOpens), b: num(I.sessions.tracked) }))],
+      ...(u ? [['Girişlər (login)', num(u.usage.logins || 0)], ['Onlayn oyun', num(u.onlinePlayed)]] : []),
+      ['pp.playtime', `${dur(I.playtimeSeconds.accountCounter)} <span class="dim small">(${dur(I.playtimeSeconds.tracked)} ${esc(t('tag.since'))})</span>`], ['pp.lastActivity', when(I.lastActivity)], ['pp.firstInstall', when(I.firstInstall)], ['pp.offlineGames', num(I.offlineGames)]]
+      .filter(([k]) => k).map(([k, val]) => `<div>${esc(t(k))}</div><div>${val}</div>`).join('') + '</div></div>';
+  h += `<div class="card pad"><h3 style="margin-top:0">${esc(t('pp.finance'))}</h3><div class="grid mini" style="grid-template-columns:repeat(auto-fill,minmax(130px,1fr))">`
+    + stat(t('pp.balance'), `<span id="uqut">${num(F.balance)}</span>`) + stat(t('pp.earned'), num(F.qutEarned)) + stat(t('pp.spentQ'), num(F.qutSpent))
+    + (F.openingBalance ? stat(t('pp.opening'), num(F.openingBalance)) : '')
+    + (F.money ? stat(t('pp.money'), usd(F.money.listUsd), tag('estimated')) + stat(t('pp.buys'), num(F.money.purchases)) + stat(t('pp.refunds'), num(F.money.refunds)) : '')
+    + '</div><h3>' + esc(t('pp.ads')) + '</h3><div class="kv small">'
+    + [['pp.adToday', F.ads.rewardedToday], ['pp.adWeek', F.ads.rewardedWeek], ['pp.adMonth', F.ads.rewardedMonth], ['pp.adLife', F.ads.rewardedLifetime], ['pp.adQut', F.ads.qutFromAds]].map(([k, n]) => `<div>${esc(t(k))}</div><div>${num(n)}</div>`).join('')
+    + `<div>${esc(t('pp.adLast'))}</div><div>${when(F.ads.lastInteraction)}</div>` + Object.entries(F.ads.clientEvents).map(([k, n]) => `<div class="dim">${esc(k)}</div><div>${num(n)}</div>`).join('') + '</div></div></div>';
+
+  // the tools: Premium, rulers, Qut and letters next to each other
+  if (u || can('economy.adjust')) {
+    h += '<div class="cols" style="margin-top:14px">';
+    if (u) h += `<div class="card pad"><h3 style="margin-top:0">Premium və hökmdar hədiyyəsi</h3>
+        <p><button class="btn ${u.premium ? 'bad' : ''}" id="prem">${u.premium ? 'Premiumu götür' : 'Premium et (bütün hökmdarlar pulsuz)'}</button></p>
+        <div class="row"><select id="gciv" style="max-width:100%"></select><select id="glvl"><option value="all">Bütün krallıq (3 hökmdar)</option><option value="1">1-ci hökmdar</option><option value="2">2-ci hökmdar</option><option value="3">3-cü hökmdar</option></select></div>
+        <div class="row" style="margin-top:8px"><button class="btn" id="gift">🎁 Hədiyyə et</button><button class="btn bad" id="ungift">Geri al</button></div></div>`;
+    h += `<div class="card pad"><h3 style="margin-top:0">Qut</h3>`
+      + (u ? `<div class="row"><input id="gqut" type="number" min="1" max="1000000" step="1" placeholder="Miqdar" style="width:140px"><button class="btn gold" id="qgift">💰 Qut hədiyyə et</button></div>
+        <p class="dim small">Qut dərhal oyunçunun balansına düşür, oyunçuya bildiriş məktubu gedir. Bir dəfəyə ən çox 1 000 000 QUT.</p>` : '')
+      + (can('economy.adjust') ? `<div class="small" style="font-weight:700;margin:10px 0 6px">${esc(t('pp.adjust'))}</div><div class="row"><input id="adjD" type="number" step="1" placeholder="${esc(t('pp.delta'))}" style="width:180px"><input id="adjR" placeholder="${esc(t('pp.reason'))}" style="flex:1;min-width:160px" maxlength="500"><button class="btn" id="adjGo">${esc(t('act.save'))}</button></div><div id="adjMsg" class="small" style="margin-top:6px"></div>` : '')
+      + '</div>';
+    if (u) h += `<div class="card pad"><h3 style="margin-top:0">Məktub göndər</h3>
+        <div class="row"><input id="mtitle" placeholder="Başlıq" maxlength="120" style="flex:1;min-width:160px"><label class="row small"><input id="mqut" type="number" min="0" max="5000" value="0" style="width:90px"> QUT</label></div>
+        <textarea id="mtext" placeholder="Mətn" maxlength="2000" rows="3" style="margin-top:8px;min-height:70px"></textarea>
+        <div class="row" style="margin-top:8px"><button class="btn" id="msend">✉ Bu oyunçuya göndər</button><button class="btn" id="mall">✉ Hamıya göndər</button></div></div>`;
+    h += '</div>';
+  }
+
+  h += `<h3>${esc(t('ec.byCat'))}</h3>` + table([t('col.category'), t('ec.earned'), t('ec.spent'), t('col.count')], Object.entries(F.byCategory).filter(([k]) => k !== 'inventory').map(([k, x]) => `<tr>${td(esc(t('cat.' + k)))}${tdn(num(x.earned))}${tdn(num(x.spent))}${tdn(num(x.count))}</tr>`), [1, 2, 3]);
+  h += `<h3>${esc(t('pp.collection'))} ${I.premium ? '<span class="pill gold">premium — hamısı açıq</span>' : ''}</h3><div class="grid mini">` + ['standard', 'rare', 'epic', 'legendary'].map((k) => stat(t('rar.' + k), num(C.stats[k]))).join('') + stat(t('pp.unique'), num(C.stats.unique)) + stat(t('pp.dups'), num(C.stats.duplicateDrops)) + '</div>';
+  h += `<div style="margin-top:10px">` + table([t('col.ruler'), t('col.state'), t('col.rarity'), t('col.date'), t('col.source'), t('col.dupDrops')],
+    [...C.rulers].sort((a, b) => (b.acquiredAt ?? 0) - (a.acquiredAt ?? 0)).map((r) => `<tr>${td(esc(r.name))}${td(esc(r.civName ?? r.civId ?? ''))}${td(rar(r.rarity))}${td(when(r.acquiredAt))}${td(esc(t('src.' + r.source)) + (r.rawSource ? ` <span class="dim small">${esc(srcText(r.rawSource) || r.rawSource)}</span>` : ''))}${tdn(num(r.duplicates))}</tr>`), [5]) + '</div>';
+  if (F.money && F.money.list.length) h += `<h3>${esc(t('pp.purchases'))}</h3>` + table([t('col.date'), t('col.product'), t('col.store'), t('col.list'), t('col.gross'), t('col.tax'), t('col.net'), t('col.status'), t('col.verify')],
+    F.money.list.map((x) => `<tr>${td(when(x.at))}${td(esc(x.productId))}${td(esc(x.store))}${tdn(usd(x.listUsd))}${tdn(money(x.gross, x.currency))}${tdn(money(x.tax, x.currency))}${tdn(money(x.net, x.currency))}${td(esc(t('ps.' + x.status)))}${td(esc(t('pv.' + x.verification)))}</tr>`), [3, 4, 5, 6]);
+  // refunds: the store's record of each purchase, with the button that takes its rulers back
+  if (u && u.purchases.length) h += `<h3>Alışın iadəsi</h3>` + table(['Məhsul', 'Mağaza', 'Nə vaxt', ''], u.purchases.map((x, i) => `<tr>${td(esc(x.productId) + (x.verified ? '' : ' <span class="pill warn">yoxlanmayıb</span>'))}${td(x.store === 'itch' ? 'itch.io' : 'Google Play')}${td(date(x.at))}${td(x.revoked ? `<span class="pill bad">iadə edilib ${date(x.revoked)}</span>` : `<button class="btn sm bad" data-refund="${i}">İadə</button>`)}</tr>`));
+  if (u) h += `<h3>Oyunları (${u.games.length})</h3>` + table(['Kod', 'Oyunçular', 'Status', 'Tur'], u.games.map((g) => `<tr class="click" data-game="${esc(g.id)}">${td('#' + esc(g.code))}${td(g.seats.map((s) => esc(s.name)).join(', '), 'wrap')}${td(statusPill(g))}${td(g.round ?? '—')}</tr>`));
+  h += `<h3>${esc(t('pp.devices'))}</h3>` + table([t('col.installation'), t('pp.platform'), t('pp.device'), t('col.os'), t('col.app'), t('pp.country'), t('col.firstSeen'), t('col.lastSeen'), t('pp.sessions'), t('col.current')],
+    p.devices.map((d) => `<tr>${td(`<code class="small">${esc(d.installationId)}</code>`)}${td(esc(d.platform ?? '—'))}${td(esc([d.manufacturer, d.model].filter(Boolean).join(' ') || '—'))}${td(esc(d.os ?? '—'))}${td(esc(d.app ?? '—'))}${td(esc(d.country ?? '—'))}${td(when(d.linkedAt))}${td(when(d.lastUsed))}${tdn(num(d.sessions))}${td(d.current ? `<span class="pill ok">${esc(t('yes'))}</span>` : d.loggedOutAt ? `<span class="pill">logout ${esc(day(d.loggedOutAt))}</span>` : '')}</tr>`), [8]);
+  h += `<h3>${esc(t('pp.tx'))}</h3><div class="row" style="margin-bottom:8px"><select id="txc">${['', 'purchase', 'refund', 'ad', 'gameplay', 'event', 'chest', 'ruler', 'admin', 'spend_other', 'opening', 'inventory', 'other'].map((k) => `<option value="${k}">${esc(t('cat.' + k))}</option>`).join('')}</select><input type="date" id="txf"><input type="date" id="txt"><button class="btn" id="txGo">${esc(t('act.apply'))}</button></div><div id="txBox">${loading()}</div><div class="pager"><button class="btn" id="txMore" hidden>${esc(t('act.more'))}</button></div>`;
+  v.innerHTML = h;
+  $('pback').onclick = () => { state.player = null; load(); };
+
+  // every Qut change, chest, gift and ruler, newest first; the kind in words and its code beside it
+  let rows = [], next = null;
+  const loadTx = async (more) => {
+    const q = new URLSearchParams({ category: $('txc').value, from: $('txf').value, to: $('txt').value, limit: '50' });
+    if (more && next) q.set('before', next); else rows = [];
+    try {
+      const r = await api(`/api/admin/analytics/players/${encodeURIComponent(id)}/transactions?${q}`);
+      rows = rows.concat(r.rows); next = r.next;
+      $('txBox').innerHTML = table([t('col.id'), t('col.time'), t('col.type'), t('col.category'), t('col.amount'), t('col.before'), t('col.after'), t('col.note'), t('col.ref'), t('col.status')],
+        rows.map((x) => `<tr>${tdn(x.id)}${td(when(x.at))}${td(`${esc(kindText(x.type))}${kindText(x.type) !== x.type ? ` <code class="small dim">${esc(x.type)}</code>` : ''}`)}${td(esc(t('cat.' + x.category)))}${tdn(`<b style="color:${x.amount > 0 ? 'var(--ok)' : x.amount < 0 ? 'var(--bad)' : 'var(--dim)'}">${x.amount > 0 ? '+' : ''}${num(x.amount)}</b> ${esc(x.currency)}`)}${tdn(num(x.previousBalance))}${tdn(num(x.newBalance))}${td(esc(x.note ?? ''), 'wrap')}${td(`<span class="dim small">${esc(x.ref ?? '')}</span>`)}${td(esc(x.status))}</tr>`), [0, 4, 5, 6]);
+      $('txMore').hidden = !next;
+    } catch (e) { $('txBox').innerHTML = errBox(e); }
+  };
+  $('txGo').onclick = () => loadTx(false);
+  $('txMore').onclick = () => loadTx(true);
+  loadTx(false);
+
+  if ($('adjGo')) {
+    let key = 'adjust-' + crypto.randomUUID();
+    $('adjGo').onclick = async () => {
+      const d = Number($('adjD').value), reason = $('adjR').value.trim();
+      if (!Number.isInteger(d) || d === 0 || Math.abs(d) > me.maxAdjust || reason.length < 3) { $('adjMsg').textContent = t('pp.delta') + ' / ' + t('pp.reason'); return; }
+      if (!confirm(t('pp.adjustConfirm', { n: (d > 0 ? '+' : '') + d, r: reason }))) return;
+      $('adjGo').disabled = true;
+      try {
+        const r = await api(`/api/admin/analytics/players/${encodeURIComponent(id)}/qut-adjust`, { method: 'POST', body: { delta: d, reason }, headers: { 'Idempotency-Key': key } });
+        key = 'adjust-' + crypto.randomUUID();
+        $('adjMsg').textContent = t('pp.adjustDone', { a: num(r.before), b: num(r.after) });
+        setTimeout(() => load(true), 1200);
+      } catch (e) { $('adjMsg').textContent = t('st.error', { e: e.message }); } finally { $('adjGo').disabled = false; }
+    };
+  }
+  if (!u) return;
+  const again = () => load(true);
+  if ($('ban')) $('ban').onclick = async () => {
     if (!u.banned && !confirm(u.name + ' bloklansın? O, oyuna daxil ola bilməyəcək.')) return;
-    await api(`/api/admin/users/${encodeURIComponent(id)}/ban`, { method: 'POST', body: { banned: !u.banned } });
-    await refresh(); openUser(id);
+    try { await api(`/api/admin/users/${encodeURIComponent(id)}/ban`, { method: 'POST', body: { banned: !u.banned } }); again(); } catch (e) { alert(e.message); }
   };
-  const cl = await civList();
-  $('gciv').innerHTML = cl.map((c) => `<option value="${esc(c.id)}">${esc(c.name)} — ${c.rulers.map(esc).join(' / ')}</option>`).join('');
+  if ($('kick')) $('kick').onclick = async () => {
+    if (!confirm(u.name + ' bütün cihazlardan çıxarılsın? Yenidən daxil olmalı olacaq.')) return;
+    try { await api(`/api/admin/users/${encodeURIComponent(id)}/logout`, { method: 'POST' }); alert('Çıxarıldı'); } catch (e) { alert(e.message); }
+  };
+  if ($('udel')) $('udel').onclick = () => askDeleteUser(u);
   $('prem').onclick = async () => {
-    await api(`/api/admin/users/${encodeURIComponent(id)}/premium`, { method: 'POST', body: { premium: !u.premium } });
-    await refresh(); openUser(id);
+    try { await api(`/api/admin/users/${encodeURIComponent(id)}/premium`, { method: 'POST', body: { premium: !u.premium } }); again(); } catch (e) { alert(e.message); }
   };
+  civList().then((cl) => { if ($('gciv')) $('gciv').innerHTML = cl.map((c) => `<option value="${esc(c.id)}">${esc(c.name)} — ${c.rulers.map(esc).join(' / ')}</option>`).join(''); }).catch(() => {});
   const giftCall = async (revoke) => {
     const civId = $('gciv').value, level = $('glvl').value;
+    if (!civId) return;
     if (revoke && !confirm('Geri alınsın?')) return;
-    await api(`/api/admin/users/${encodeURIComponent(id)}/gift`, { method: 'POST', body: { civId, level, revoke } });
-    openUser(id);
+    try { await api(`/api/admin/users/${encodeURIComponent(id)}/gift`, { method: 'POST', body: { civId, level, revoke } }); again(); } catch (e) { alert(e.message); }
   };
-  document.querySelectorAll('[data-refund]').forEach((b) => b.onclick = async () => {
+  $('gift').onclick = () => giftCall(false);
+  $('ungift').onclick = () => giftCall(true);
+  v.querySelectorAll('[data-refund]').forEach((b) => b.onclick = async () => {
     const x = u.purchases[Number(b.dataset.refund)];
     if (!confirm(x.productId + ' iadə edilib? Bu alışın hökmdarları hesabdan götürüləcək.')) return;
-    await api(`/api/admin/users/${encodeURIComponent(id)}/refund`, { method: 'POST', body: { token: x.token } });
-    openUser(id);
+    try { await api(`/api/admin/users/${encodeURIComponent(id)}/refund`, { method: 'POST', body: { token: x.token } }); again(); } catch (e) { alert(e.message); }
   });
-  const mailCall = async (to) => {
-    const title = $('mtitle').value.trim(), body = $('mbody').value.trim(), qut = Number($('mqut').value) || 0;
-    if (!title) return alert('Başlıq lazımdır');
-    if (to === 'all' && !confirm('Məktub bütün oyunçulara göndərilsin' + (qut ? ` (hər birinə ${qut} QUT)` : '') + '?')) return;
-    try { const r = await api('/api/admin/mail', { method: 'POST', body: { to, title, body, qut } }); alert('Göndərildi: ' + r.sent); } catch (e) { alert(e.message); }
-  };
   // Qut straight into the wallet; one key per gift, so a double click pays once
   let qutKey = 'adminqut-' + crypto.randomUUID();
   $('qgift').onclick = async () => {
-    const v = $('gqut').value.trim();
-    const qut = Number(v);
-    if (!/^\d+$/.test(v) || !Number.isInteger(qut) || qut < 1 || qut > 1000000) return alert('Qut 1 ilə 1000000 arasında tam ədəd olmalıdır');
+    const val = $('gqut').value.trim();
+    const qut = Number(val);
+    if (!/^\d+$/.test(val) || !Number.isInteger(qut) || qut < 1 || qut > 1000000) return alert('Qut 1 ilə 1000000 arasında tam ədəd olmalıdır');
     if (!confirm(`${u.name} adlı oyunçuya ${qut.toLocaleString('az')} QUT hədiyyə edilsin?`)) return;
     // the reason goes to the audit log with the gift
     const reason = (prompt('Səbəb (audit jurnalına yazılır):', '') || '').trim();
@@ -651,23 +1145,19 @@ async function openUser(id) {
     try {
       const r = await api(`/api/admin/users/${encodeURIComponent(id)}/qut`, { method: 'POST', body: { qut, reason }, headers: { 'Idempotency-Key': qutKey } });
       qutKey = 'adminqut-' + crypto.randomUUID();
-      $('uqut').textContent = Number(r.balance).toLocaleString('az');
+      $('uqut').textContent = num(r.balance);
       $('gqut').value = '';
       alert(`Göndərildi: ${qut.toLocaleString('az')} QUT. Yeni balans: ${Number(r.balance).toLocaleString('az')}`);
     } catch (e) { alert(e.message); } finally { $('qgift').disabled = false; }
   };
+  const mailCall = async (to) => {
+    const title = $('mtitle').value.trim(), body = $('mtext').value.trim(), qut = Number($('mqut').value) || 0;
+    if (!title) return alert('Başlıq lazımdır');
+    if (to === 'all' && !confirm('Məktub bütün oyunçulara göndərilsin' + (qut ? ` (hər birinə ${qut} QUT)` : '') + '?')) return;
+    try { const r = await api('/api/admin/mail', { method: 'POST', body: { to, title, body, qut } }); alert('Göndərildi: ' + r.sent); } catch (e) { alert(e.message); }
+  };
   $('msend').onclick = () => mailCall(id);
   $('mall').onclick = () => mailCall('all');
-  $('gift').onclick = () => giftCall(false);
-  $('ungift').onclick = () => giftCall(true);
-  const udel = $('udel');
-  if (udel) udel.onclick = () => askDeleteUser(u);
-  const kick = $('kick');
-  if (kick) kick.onclick = async () => {
-    if (!confirm(u.name + ' bütün cihazlardan çıxarılsın? Yenidən daxil olmalı olacaq.')) return;
-    await api(`/api/admin/users/${encodeURIComponent(id)}/logout`, { method: 'POST' });
-    alert('Çıxarıldı');
-  };
 }
 
 // Deleting an account asks first, in its own box: the account is named, and nothing is sent until "Bəli, hesabı sil".
@@ -692,7 +1182,8 @@ function askDeleteUser(u) {
     try {
       await api(`/api/admin/users/${encodeURIComponent(u.id)}/delete`, { method: 'POST', body: { confirm: u.id } });
       $('confirmBox').hidden = true;
-      closeModal();
+      state.player = null;
+      load();
       alert(u.name + ' hesabı silindi.');
     } catch (e) {
       $('confirmErr').textContent = e.message || 'Silinmədi';
@@ -702,32 +1193,73 @@ function askDeleteUser(u) {
 }
 $('confirmNo').onclick = () => { $('confirmBox').hidden = true; };
 $('confirmBox').onclick = (e) => { if (e.target === $('confirmBox')) $('confirmBox').hidden = true; };
-document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('confirmBox').hidden) $('confirmBox').hidden = true; });
+document.addEventListener('keydown', (e) => {
+  if (e.key !== 'Escape') return;
+  if (!$('confirmBox').hidden) $('confirmBox').hidden = true;
+  else if (!$('createUserModal').hidden) $('createUserModal').hidden = true;
+  else closeModal();
+});
 
+// ---------- a game, in the box over the page ----------
 async function openGame(id) {
+  if (!can('super')) return;
   const g = await api('/api/admin/games/' + encodeURIComponent(id));
   const res = (r) => r ? `🍖${r.food} 🪵${r.wood} 🪨${r.stone} 🪙${r.gold}` : '';
   modal(`
-    <h2 style="margin-top:0">Oyun #${esc(g.code)} ${statusPill(g)}</h2>
+    <h2>Oyun #${esc(g.code)} ${statusPill(g)}</h2>
     <p class="dim">Yaradan: ${esc(g.host)} · ${date(g.createdAt)}${g.mapSize ? ' · Xəritə ' + g.mapSize : ''}${g.round ? ' · Tur ' + g.round + '/' + g.maxRounds : ''}
       · Tur vaxtı: ${g.settings.turnSeconds ? Math.round(g.settings.turnSeconds / 60) + ' dəq' : 'limitsiz'}</p>
-    <div class="card scroll"><table><thead><tr><th>Oyunçu</th><th>Xalq</th><th>Xal</th><th>Şəhər</th><th>Qoşun</th><th class="hide-sm">Kəndli</th><th class="hide-sm">Elm</th><th class="hide-sm">Ehtiyat</th><th>Vəziyyət</th></tr></thead><tbody>
+    <div class="card scroll"><table><thead><tr><th>Oyunçu</th><th>Xalq</th><th>Xal</th><th>Şəhər</th><th>Qoşun</th><th>Kəndli</th><th>Elm</th><th>Ehtiyat</th><th>Vəziyyət</th></tr></thead><tbody>
       ${g.players.map((p) => `<tr>
         <td>${p.color ? `<span class="swatch" style="background:${esc(p.color)}"></span>` : ''}<b>${esc(p.name)}</b></td>
         <td>${esc(p.civ)}</td><td>${p.score ?? '—'}</td><td>${p.cities ?? '—'}</td><td>${p.units ?? '—'}</td>
-        <td class="hide-sm">${p.villagers ?? '—'}</td><td class="hide-sm">${p.techs ?? '—'}</td><td class="hide-sm dim" style="white-space:nowrap">${res(p.resources)}</td>
+        <td>${p.villagers ?? '—'}</td><td>${p.techs ?? '—'}</td><td class="dim">${res(p.resources)}</td>
         <td>${p.alive === undefined ? '<span class="pill gold">Lobbi</span>' : !p.alive ? '<span class="pill bad">Məğlub</span>' : p.rebellion ? '<span class="pill bad">Üsyan ' + p.rebellion + '</span>' : p.isAI ? '<span class="pill">AI</span>' : p.submitted ? '<span class="pill ok">Göndərib</span>' : '<span class="pill gold">Gözlənilir</span>'}</td>
       </tr>`).join('')}
     </tbody></table></div>
-    <p style="margin-top:16px"><button class="act danger" id="gdel">Oyunu sil</button></p>`);
+    <p style="margin-top:16px"><button class="btn bad" id="gdel">Oyunu sil</button></p>`);
   $('gdel').onclick = async () => {
     if (!confirm('Oyun #' + g.code + ' tamamilə silinsin? Bunu geri qaytarmaq olmaz.')) return;
-    await api(`/api/admin/games/${encodeURIComponent(id)}/delete`, { method: 'POST' });
-    closeModal();
+    try { await api(`/api/admin/games/${encodeURIComponent(id)}/delete`, { method: 'POST' }); closeModal(); } catch (e) { alert(e.message); }
   };
 }
 
-if (token) start(); else showLogin();
+// ---------- start ----------
+function showLogin(msg) {
+  token = null; me = null; localStorage.removeItem('tengri_admin_token');
+  $('app').hidden = true; $('login').hidden = false;
+  renderShell();
+  $('lerr').textContent = msg || '';
+}
+$('loginForm').onsubmit = async (e) => {
+  e.preventDefault(); $('lerr').textContent = '';
+  try {
+    const r = await fetch(BASE + '/api/auth/login', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ login: $('lname').value, password: $('lpass').value }) });
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok) { $('lerr').textContent = j.error || r.status; return; }
+    token = j.token;
+    localStorage.setItem('tengri_admin_token', token);
+    start();
+  } catch (err) { $('lerr').textContent = err.message; }
+};
+$('logout').onclick = (e) => { e.preventDefault(); showLogin(); };
+$('lang').onchange = () => { lang = $('lang').value; localStorage.setItem('tengri_admin_lang', lang); go(section, false); };
+$('range').onchange = () => { $('customBox').hidden = $('range').value !== 'custom'; if ($('range').value !== 'custom') load(); };
+$('dfrom').onchange = $('dto').onchange = () => { if ($('dfrom').value && $('dto').value) load(); };
+$('reload').onclick = () => load();
+
+async function start() {
+  renderShell();
+  if (!token) return showLogin();
+  try { me = await api('/api/admin/analytics/me'); }
+  catch (e) { if (e.status === 403) showLogin(t('login.noAccess')); return; }
+  $('login').hidden = true; $('app').hidden = false;
+  // platforms for the ruler filter (from the overview)
+  api('/api/admin/analytics/overview').then((o) => { state.platforms = o.players.platforms.map((p) => p.platform); }).catch(() => {});
+  refreshCounts();
+  go(location.hash.slice(1) || 'overview', false);
+}
+start();
 </script>
 </body>
 </html>

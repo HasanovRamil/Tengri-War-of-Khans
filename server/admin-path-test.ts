@@ -62,7 +62,7 @@ try {
   for (const p of ['/admin', '/admin/', '/admin/analytics', '/ADMIN']) check((await get(p)).status === 404, `${p} answers 404`);
   const bare = await get('/');
   const home = await bare.text();
-  check(bare.status === 200 && home.includes('TENGRI') && !home.includes('analyticsLink'), 'the bare address is the official website, not a redirect (no loop when the domain reaches the server directly)');
+  check(bare.status === 200 && home.includes('TENGRI') && !home.includes('data-admin-panel'), 'the bare address is the official website, not a redirect (no loop when the domain reaches the server directly)');
   check((await get('/styles.css')).status === 200 && (await get('/robots.txt')).status === 200 && (await get('/sitemap.xml')).status === 200, 'the website files are served');
   check((await get('/README.md')).status === 404 && (await get('/readme.md')).status === 404, 'the website README is not served');
   check(!(await (await get('/sitemap.xml')).text()).includes(good), 'the sitemap does not carry the panel address');
@@ -71,11 +71,11 @@ try {
   check(noSlash.status === 301 && noSlash.headers.get('location') === `${good}/`, 'the private path without "/" gets it added (relative, so a proxy prefix stays)');
   const panel = await get(`/${good}/`);
   const html = await panel.text();
-  check(panel.status === 200 && html.includes('analyticsLink') && html.includes('data-admin-depth="1"'), 'the panel opens at the private path and knows its depth');
+  check(panel.status === 200 && html.includes('data-admin-panel="unified"') && html.includes('data-admin-depth="1"'), 'the panel opens at the private path and knows its depth');
   check(panel.headers.get('cache-control') === 'no-store' && panel.headers.get('x-robots-tag')?.includes('noindex') === true && panel.headers.get('referrer-policy') === 'no-referrer' && panel.headers.get('x-frame-options') === 'DENY', 'the panel is never cached, indexed, framed or sent on as a referrer');
   check(!html.includes(good), 'the page itself does not carry the address');
   const an = await get(`/${good}/analytics`);
-  check(an.status === 200 && (await an.text()).includes('oldPanel') && an.headers.get('x-robots-tag')?.includes('noindex') === true, 'the analytics page opens at the private path');
+  check(an.status === 200 && (await an.text()) === html && an.headers.get('x-robots-tag')?.includes('noindex') === true, 'the old analytics address opens the same one panel (old bookmarks keep working)');
   check((await get(`/${good}x/`)).status === 404 && (await get(`/${good.slice(0, -1)}/`)).status === 404, 'a near miss of the address answers 404');
 
   // the admin API keeps its own sign-in and e-mail check

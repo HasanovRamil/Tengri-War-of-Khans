@@ -3275,8 +3275,8 @@ app.use('/api/admin', (req, res, next) => {
 });
 
 // The admin panel lives only at the private ADMIN_PATH from server/.env (server/admin-path.ts):
-//   …/<ADMIN_PATH>/            the panel (server/admin.html)
-//   …/<ADMIN_PATH>/analytics   the analytics pages (server/admin-analytics.html)
+//   …/<ADMIN_PATH>/            the panel (server/admin.html): one page, one menu, the numbers first
+//   …/<ADMIN_PATH>/analytics   the same page (old bookmarks of the former analytics page keep working)
 // /admin and /admin/analytics are not routes any more and answer 404 like any unknown page. Without a valid
 // ADMIN_PATH the panel pages are closed everywhere. The /api/admin/* calls keep their own sign-in and e-mail check.
 const ADMIN = adminPathFrom(process.env.ADMIN_PATH);
@@ -3298,7 +3298,7 @@ if (ADMIN.path) {
   // the last part + "/", so it also works behind a proxy that keeps a prefix in front)
   app.get(`/${ADMIN.path}`, (req, res, next) => (req.path === `/${ADMIN.path}` ? res.redirect(301, `${ADMIN.path.split('/').pop()}/`) : next()));
   app.get(`/${ADMIN.path}/`, page('admin.html'));
-  app.get(`/${ADMIN.path}/analytics`, page('admin-analytics.html'));
+  app.get(`/${ADMIN.path}/analytics`, page('admin.html'));
 }
 
 
