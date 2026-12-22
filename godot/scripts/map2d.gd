@@ -68,6 +68,8 @@ var _order: Array = []
 var _city_tex := {}
 var _drawn_bounds := Rect2i(0, 0, -1, -1) ## the cells the last _draw covered (only those are drawn)
 
+var _drawn_screen := Rect2() ## the part of the board (pixels) the last _draw covered, margin included
+
 static var _tile_tex := {}
 
 
@@ -108,7 +110,7 @@ func _process(_delta: float) -> void:
 	if grid == null:
 		return
 	var now := _visible_tile_bounds()
-	if now != _drawn_bounds:
+	if now != _drawn_bounds or not _drawn_screen.encloses(_screen_rect()):
 		queue_redraw()
 
 
@@ -226,6 +228,11 @@ func _capital_links() -> Dictionary:
 	return out
 
 
+## The part of the board the window shows, in board pixels
+func _screen_rect() -> Rect2:
+	return get_global_transform_with_canvas().affine_inverse() * get_viewport_rect()
+
+
 func _visible_tile_bounds() -> Rect2i:
 	# Convert all four viewport corners back into this map's local isometric space.
 	# Two extra cells keep tall art, bridges and border strokes from popping at the edges.
@@ -278,9 +285,16 @@ func _draw() -> void:
 	var lo := visible.position
 	var hi := visible.end - Vector2i.ONE
 	var visible_indices := PackedInt32Array()
+	# the cells around the screen form a diamond: about half of that square block of cells lies outside it. The margin
+	# keeps what stands taller than its tile (towns, trees, the cloth of a flag) and one more cell for panning.
+	var screen := _screen_rect().grow_individual(TW * 2.0, TH * 3.0, TW * 2.0, TH * 6.0)
+	# asked again once a cell inside the margin comes near the edge
+	_drawn_screen = _screen_rect().grow_individual(TW, TH, TW, TH)
 	for diagonal in range(lo.x + lo.y, hi.x + hi.y + 1):
 		for x in range(maxi(lo.x, diagonal - hi.y), mini(hi.x, diagonal - lo.y) + 1):
 			var y := diagonal - x
+			if not screen.has_point(to_px(Vector2i(x, y))):
+				continue
 			visible_indices.append(grid.index(Vector2i(x, y)))
 	# Bridges stay inside their own water tile, so each is drawn with its tile, back to front:
 	# whatever stands on a tile in front of it (trees, towns) is drawn over it, never under it.

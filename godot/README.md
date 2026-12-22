@@ -174,7 +174,9 @@ Since 2026-11-25 Windows gets the Godot game; the old Electron app (`desktop/`) 
 - **Installer:** every push builds `Tengri-Setup.exe` (Actions → "Godot build" → Artifacts → `Tengri-Setup`).
   On `main` it is also published as an asset of the release **`windows-latest`** (it is over GitHub's 100 MB limit
   for a file in git), with the game pack of the build (`tengri-<build>.pck`); **`…/windows`** redirects to it
-  (`version.json` → `installer`), and `bash server/deploy.sh` downloads the pack to the server (`version.json` → `pck_url`). Per-user install (no admin), Start menu, optional desktop icon, uninstaller (`installer/tengri.iss`).
+  (`version.json` → `installer`), and `bash server/deploy.sh` downloads the pack to the server (`version.json` → `pck_url`).
+  The Web game's own pack (`web/index.pck`, also over 100 MB with the CJK fonts) goes there too, as `web-<build>.pck`;
+  deploy.sh puts it back as `web/index.pck` (`version.json` → `web_pck_url`, `web_sha256`). Per-user install (no admin), Start menu, optional desktop icon, uninstaller (`installer/tengri.iss`).
 - **Updates (`scripts/boot.gd`, autoload `Boot`, must stay first):** the game asks `…/desktop/godot/version.json`
   on start, downloads the new game pack (a few MB) in the background, checks its sha256 and shows
   "Yeni versiya hazırdır · Yenidən başlat". On the next start the pack is mounted before any other autoload.

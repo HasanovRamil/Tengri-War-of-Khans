@@ -1222,7 +1222,7 @@ func _roster_portrait(rid: String) -> Texture2D:
 func _portrait_tex(cid: String, ridx: int) -> Texture2D:
 	for path in [
 		"res://art/portraits/%s_%d.webp" % [cid, ridx],
-		"res://art/portraits/%s.webp" % cid,
+		"res://art/portraits/%s_2.webp" % cid,
 	]:
 		if ResourceLoader.exists(path):
 			return load(path)

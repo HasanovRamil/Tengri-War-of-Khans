@@ -23,6 +23,7 @@
     "scripts/check-pack.ts",
     "scripts/invariants.ts",
     "scripts/turn-order-check.ts",
-    "scripts/price-check.ts"
+    "scripts/price-check.ts",
+    "scripts/stamp-website.ts"
   ]
 }

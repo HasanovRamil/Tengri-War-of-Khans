@@ -49,6 +49,9 @@ var _meta_round: Label
 var _meta_goal: RichTextLabel
 var _meta_goal_icon: TextureRect
 var _pop_card: PanelContainer
+var _pop_sig := "-" ## what the card and the turn-order chip show now
+var _rail_sig := "-"
+var _unit_bar_sig := "" ## the same for the soldier types of the bottom band
 var _rank_card: PanelContainer
 var _rank_open := false
 var _rank_press_y := 0.0  ## where a finger went down on the ranking: a drag is not a tap
@@ -548,7 +551,7 @@ func _redraw() -> void:
 
 func _refresh() -> void:
 	_refresh_hud()
-	_refresh_sheet()
+	_refresh_sheet(false)
 	if _screen != null and _screen_kind != "over":
 		open_screen(_screen_kind)
 	if not unload_pick.is_empty():
@@ -587,6 +590,7 @@ func _sync_units(s: Dictionary, vis := _vis) -> void:
 			_units_layer.add_child(v)
 			var p := Rules.player(s, u.owner)
 			v.set_meta("ruler", int(p.get("ruler", 2)))
+			v.set_meta("rid", SoldierArt.ruler_of(p))
 			v.setup(id, u.type, u.owner, Color(p.color), at, map, p.civId)
 			v.position = _stand(s, at)
 			units[id] = v
@@ -2089,7 +2093,6 @@ func _band_city():
 func _refresh_unit_bar() -> void:
 	if _unit_bar == null:
 		return
-	UiKit.clear(_unit_bar)
 	var city = _band_city()
 	var chosen := map.grid.in_bounds(selected_tile)
 	var on_city = Rules.city_at(plan, selected_tile.x, selected_tile.y) if chosen else null
@@ -2097,12 +2100,22 @@ func _refresh_unit_bar() -> void:
 	if _army_mod != null:
 		_army_mod.visible = show
 	if not show:
+		UiKit.clear(_unit_bar)
+		_unit_bar_sig = ""
 		return
 	var me := Rules.player(plan, ME)
 	var types := []
 	for ut in Rules.trainable_units(plan, me, city):
 		if String(ut) != "militia":
 			types.append(String(ut))
+	# after most taps the bar says the same: then it stays. What its buttons show and allow: the prices, my
+	# resources, the room for soldiers and ships and the free barracks.
+	var sig := str([city.id, _army_page, int(plan.round), get_viewport_rect().size.x >= 1500, me.resources, me.techs.size(), Rules.can_train_soldier(plan, ME), Rules.can_train_ship(plan, ME),
+		types.map(func(ut): return [ut, Rules.unit_cost(me, ut), Rules.free_barracks(plan, city, Rules.unit_barracks_level(ut, String(me.civId), me.get("ruler"))) != null])])
+	if sig == _unit_bar_sig:
+		return
+	_unit_bar_sig = sig
+	UiKit.clear(_unit_bar)
 	_army_prev.visible = false
 	_army_next.visible = false
 	if types.is_empty():
@@ -2290,7 +2303,7 @@ func _unit_type_btn(me: Dictionary, city: Dictionary, ut: String, small := false
 	var b := _cmd_btn("swords", name, func(): order({"kind": "train", "cityId": cid, "unitType": ut}), tip)
 	b.disabled = not ok
 	explain_when_disabled(b, {"kind": "train", "cityId": cid, "unitType": ut})
-	var pic: Texture2D = UnitView2D.soldier_art(String(me.civId), ut, int(me.get("ruler", 2)) + 1)
+	var pic: Texture2D = UnitView2D.soldier_art(String(me.civId), ut, int(me.get("ruler", 2)) + 1, SoldierArt.ruler_of(me))
 	var face := TextureRect.new()
 	face.name = "Pic"
 	face.texture = pic if pic != null else MapArt.icon(TilePanel._unit_icon_name(ut))
@@ -2880,14 +2893,11 @@ func _refresh_cards() -> void:
 			ships += 1
 	var scap := 0
 	for t in plan.tiles:
+		if t.get("owner") != ME:
+			continue
 		var b = t.get("building")
-		if t.get("owner") == ME and b != null and b.type == "port":
+		if b != null and b.type == "port":
 			scap += Rules.port_level(t)
-	var ports := 0
-	for t in plan.tiles:
-		var b = t.get("building")
-		if t.get("owner") == ME and b != null and b.type == "port":
-			ports += 1
 	if not _pop_labels.is_empty():
 		# the idle ones have their own pill beside it on wide screens
 		var fs := ("[color=#a3a8c6][font_size=12] · [/font_size][/color][color=#e9b949][font_size=12]" + I18n.t("{n} boş", {"n": free}) + "[/font_size][/color]") if free > 0 and not _wide else ""
@@ -2897,79 +2907,48 @@ func _refresh_cards() -> void:
 		_pop_labels.swords[0].tooltip_text = I18n.t("Ordu: {n} / {c}", {"n": army, "c": acap})
 		_pop_labels.ship[1].text = "%d[color=#a3a8c6][font_size=12]/%d[/font_size][/color]" % [ships, scap]
 		_pop_labels.ship[0].tooltip_text = I18n.t("Gəmilər: {n} / {c}", {"n": ships, "c": scap})
-	UiKit.clear(_pop_card)
 	# wide screens: the counts are in the top bar, the map's corner stays clear
 	_pop_card.visible = not _wide
-	var v := VBoxContainer.new()
-	v.add_theme_constant_override("separation", 4)
-	v.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_pop_card.add_child(v)
-	if true:
-		# small: one line each, a click goes to the next idle workplace, soldier or ship
-		v.add_theme_constant_override("separation", 3)
-		var fsw := (" [color=#e9b949][font_size=11]" + I18n.t("{n} boş", {"n": free}) + "[/font_size][/color]") if free > 0 else ""
-		var lines := [["villager", vil, cap, " [color=#a8b5c2][font_size=12]" + I18n.t("Kəndli") + "[/font_size][/color]" + fsw, next_free_workplace, I18n.t("Kəndlilər: {w} işləyir · {f} boş", {"w": vil - free, "f": free})],
-			["swords", army, acap, " [color=#a8b5c2][font_size=12]" + I18n.t("Qoşun") + "[/font_size][/color]", func(): _next_of(false), I18n.t("Ordu: {n} / {c}", {"n": army, "c": acap})],
-			["ship", ships, scap, " [color=#a8b5c2][font_size=12]" + I18n.t("Gəmi") + "[/font_size][/color]", func(): _next_of(true), I18n.t("Gəmilər: {n} / {c}", {"n": ships, "c": scap})]]
-		for ln in lines:
-			var row := _card_line(ln[0], ln[1], ln[2], true)
-			var rt: RichTextLabel = row.get_child(1)
-			rt.text += ln[3]
-			row.mouse_filter = Control.MOUSE_FILTER_STOP
-			row.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
-			row.tooltip_text = ln[5]
-			var cb: Callable = ln[4]
-			row.gui_input.connect(func(e: InputEvent):
-				if e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT:
-					cb.call())
-			v.add_child(row)
-			var bar := _card_bar(ln[1], ln[2])
-			bar.custom_minimum_size.y = 3
-			v.add_child(bar)
-		if not _wide:
-			# the phone has no "?" over the soldiers: the army's details open from here
-			var army_info := UiKit.button("⚔ " + I18n.t("Ordu məlumatı"), func(): open_screen("army"), "second")
-			army_info.custom_minimum_size = Vector2(0, 30)
-			army_info.add_theme_font_size_override("font_size", 13)
-			v.add_child(army_info)
-	else:
-		_pop_card_full(v, vil, cap, free, army, acap, ships, scap, ports)
+	# this runs after every tap: the card is built again only when what it says changes
+	var sig := "" if _wide else str([vil, cap, free, army, acap, ships, scap])
+	if sig != _pop_sig:
+		_pop_sig = sig
+		UiKit.clear(_pop_card)
+		if sig != "":
+			_pop_card.add_child(_pop_card_body(vil, cap, free, army, acap, ships, scap))
 	_refresh_rank()
 
 
-func _pop_card_full(v: VBoxContainer, vil: int, cap: int, free: int, army: int, acap: int, ships: int, scap: int, ports: int) -> void:
-	v.add_child(_card_line("villager", vil, cap))
-	v.add_child(_card_bar(vil, cap))
-	# idle villagers stand out in gold: they are the ones to put to work
-	var idle := RichTextLabel.new()
-	idle.bbcode_enabled = true
-	idle.fit_content = true
-	idle.autowrap_mode = TextServer.AUTOWRAP_OFF
-	idle.scroll_active = false
-	idle.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	idle.add_theme_font_override("normal_font", UiKit.font("Commissioner_500Medium"))
-	idle.add_theme_font_override("bold_font", UiKit.font("Commissioner_700Bold"))
-	idle.add_theme_font_size_override("normal_font_size", 14)
-	idle.add_theme_color_override("default_color", UiKit.DIM)
-	var fs := "[color=#e9b949][b]%d[/b][/color]" % free if free > 0 else str(free)
-	idle.text = I18n.t("{w} işləyir · {f} boş", {"w": vil - free, "f": fs})
-	v.add_child(idle)
-	var gap := Control.new()
-	gap.custom_minimum_size.y = 4
-	gap.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	v.add_child(gap)
-	v.add_child(_card_line("swords", army, acap))
-	v.add_child(_card_bar(army, acap))
+## Small: one line each, a click goes to the next idle workplace, soldier or ship
+func _pop_card_body(vil: int, cap: int, free: int, army: int, acap: int, ships: int, scap: int) -> VBoxContainer:
+	var v := VBoxContainer.new()
+	v.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	v.add_theme_constant_override("separation", 3)
+	var fsw := (" [color=#e9b949][font_size=11]" + I18n.t("{n} boş", {"n": free}) + "[/font_size][/color]") if free > 0 else ""
+	var lines := [["villager", vil, cap, " [color=#a8b5c2][font_size=12]" + I18n.t("Kəndli") + "[/font_size][/color]" + fsw, next_free_workplace, I18n.t("Kəndlilər: {w} işləyir · {f} boş", {"w": vil - free, "f": free})],
+		["swords", army, acap, " [color=#a8b5c2][font_size=12]" + I18n.t("Qoşun") + "[/font_size][/color]", func(): _next_of(false), I18n.t("Ordu: {n} / {c}", {"n": army, "c": acap})],
+		["ship", ships, scap, " [color=#a8b5c2][font_size=12]" + I18n.t("Gəmi") + "[/font_size][/color]", func(): _next_of(true), I18n.t("Gəmilər: {n} / {c}", {"n": ships, "c": scap})]]
+	for ln in lines:
+		var row := _card_line(ln[0], ln[1], ln[2], true)
+		var rt: RichTextLabel = row.get_child(1)
+		rt.text += ln[3]
+		row.mouse_filter = Control.MOUSE_FILTER_STOP
+		row.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+		row.tooltip_text = ln[5]
+		var cb: Callable = ln[4]
+		row.gui_input.connect(func(e: InputEvent):
+			if e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT:
+				cb.call())
+		v.add_child(row)
+		var bar := _card_bar(ln[1], ln[2])
+		bar.custom_minimum_size.y = 3
+		v.add_child(bar)
+	# the phone has no "?" over the soldiers: the army's details open from here
 	var army_info := UiKit.button("⚔ " + I18n.t("Ordu məlumatı"), func(): open_screen("army"), "second")
-	army_info.custom_minimum_size = Vector2(0, 34)
+	army_info.custom_minimum_size = Vector2(0, 30)
+	army_info.add_theme_font_size_override("font_size", 13)
 	v.add_child(army_info)
-	if ports > 0 or ships > 0:
-		var gap2 := Control.new()
-		gap2.custom_minimum_size.y = 4
-		gap2.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		v.add_child(gap2)
-		v.add_child(_card_line("ship", ships, scap))
-		v.add_child(_card_bar(ships, scap))
+	return v
 
 
 ## The ranking: everyone's place and score; rivals not met yet stay unnamed
@@ -2982,16 +2961,19 @@ func _refresh_rank() -> void:
 	for i in rows.size():
 		if rows[i].id == ME:
 			mine = i + 1
-	UiKit.clear(_rank_card)
-	var rv := VBoxContainer.new()
-	rv.add_theme_constant_override("separation", 4)
-	rv.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_rank_card.add_child(rv)
 	if _rank_place != null:
 		_rank_place.text = str(mine)
 		_rank_score.text = "/ %d" % rows.size()
 		_btn_rank.tooltip_text = I18n.t("{n} xal", {"n": Rules.score(plan, ME)})
 	_rank_card.visible = _rank_open
+	UiKit.clear(_rank_card)
+	if not _rank_open:
+		_refresh_rail()
+		return
+	var rv := VBoxContainer.new()
+	rv.add_theme_constant_override("separation", 4)
+	rv.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_rank_card.add_child(rv)
 	_rank_card.custom_minimum_size.x = 250
 	if _rank_open:
 		var sc := ScrollContainer.new()
@@ -3049,6 +3031,10 @@ func _refresh_rail() -> void:
 		for pl in TurnOrder.turn_order(plan):
 			_rail_ids.append(pl.id)
 	_rail.visible = _rail_ids.size() > 1 and not state.get("over", false)
+	var sig := "%d/%d" % [_rail_ids.find(ME), _rail_ids.size()]
+	if sig == _rail_sig:
+		return
+	_rail_sig = sig
 	UiKit.clear(_rail)
 	# Keep the turn order unobtrusive on the map. Tapping this compact chip opens
 	# the full order, including the round rotation explanation.
@@ -3153,11 +3139,12 @@ func _card_bar(n: int, cap: int) -> Control:
 	return bg
 
 
-func _refresh_sheet() -> void:
+## bar = false: the soldier types were just drawn by _refresh_hud
+func _refresh_sheet(bar := true) -> void:
 	if _sheet == null:
 		return
 	UiKit.clear(_sheet_body)
-	if _wide:
+	if _wide and bar:
 		_refresh_unit_bar()
 	if busy or not map.grid.in_bounds(selected_tile):
 		_sheet.visible = false
@@ -3300,7 +3287,9 @@ func load_online() -> void:
 		# A failed request may mean the socket/network reconnected or the server restarted.
 		# Force a full state fetch next time instead of trusting a stale revision.
 		_server_rev = -1
-		if r.status == 401:
+		# only when the sign-in is really gone (Net.ends_session): a 401 page of a proxy or a hotel Wi-Fi must not
+		# throw the player out of a running game
+		if r.status == 401 and not Net.logged_in():
 			App.go("account")
 			return
 		net.error = r.error

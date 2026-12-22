@@ -102,7 +102,7 @@ func set_option(key: String, on: bool) -> void:
 			_music.volume_db = _music_db()
 	if key == "music":
 		_apply_music()
-	if key == "voice" and not on and DisplayServer.tts_is_speaking():
+	if key == "voice" and not on and has_voice() and DisplayServer.tts_is_speaking():
 		DisplayServer.tts_stop()
 	_save()
 
@@ -149,7 +149,7 @@ func set_all(on: bool) -> void:
 		if _music != null:
 			_music.volume_db = _music_db()
 	_apply_music()
-	if not on and DisplayServer.tts_is_speaking():
+	if not on and has_voice() and DisplayServer.tts_is_speaking():
 		DisplayServer.tts_stop()
 	_save()
 
@@ -275,9 +275,16 @@ func event(e: Dictionary, s: Dictionary, volume := 1.0) -> void:
 			play("train", volume * 0.6)
 
 
+## The spoken answer needs the device's speech engine. Not on Windows: Godot's driver there frees a finished phrase on
+## Windows' own thread with no lock, and a new phrase (a tap on another soldier) at that moment frees the same one
+## again on ours: the game closed without a word. (platform/windows/tts_driver_onecore.cpp, _dispose_current)
+static func has_voice() -> bool:
+	return OS.get_name() != "Windows" and DisplayServer.has_feature(DisplayServer.FEATURE_TEXT_TO_SPEECH)
+
+
 ## A soldier answers when you pick him (not more often than every 1.2 s)
 func say_ready() -> void:
-	if not voice or voice_vol <= 0.0:
+	if not voice or voice_vol <= 0.0 or not has_voice():
 		return
 	var now := Time.get_ticks_msec()
 	if now - _last_voice < 1200:
@@ -297,6 +304,5 @@ func say_ready() -> void:
 
 func _voices(lang: String) -> PackedStringArray:
 	if not _voice_cache.has(lang):
-		var ok := DisplayServer.has_feature(DisplayServer.FEATURE_TEXT_TO_SPEECH)
-		_voice_cache[lang] = DisplayServer.tts_get_voices_for_language(lang) if ok else PackedStringArray()
+		_voice_cache[lang] = DisplayServer.tts_get_voices_for_language(lang) if has_voice() else PackedStringArray()
 	return _voice_cache[lang]

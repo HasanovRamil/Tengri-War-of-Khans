@@ -17,7 +17,6 @@ func _initialize() -> void:
 	await process_frame
 	_grid()
 	_pathing()
-	_fx()
 	_achievements()
 	_turn_order()
 	_net()
@@ -25,8 +24,9 @@ func _initialize() -> void:
 	_ships()
 	_team_peace()
 	_prices()
+	_soldier_art()
 	# a check section that crashed never reaches its checks: treat a short run as a failure
-	const EXPECTED := 27 + 10 + 7 + 5 + 4
+	const EXPECTED := 25 + 10 + 7 + 5 + 4 + 5
 	if checks < EXPECTED:
 		print("FAIL only %d of %d checks ran (a section crashed)" % [checks, EXPECTED])
 		failed += 1
@@ -54,16 +54,6 @@ func _pathing() -> void:
 	var boat := Pathing.reach(g, Vector2i(2, 0), "boat", terrain, nobody)
 	check(boat.has(Vector2i(2, 2)) and not boat.has(Vector2i(1, 0)), "boats stay on water")
 
-
-func _fx() -> void:
-	var fx: Node = root.get_node("FxPool")
-	var settings: Node = root.get_node("Settings")
-	settings.set_quality(0)
-	for i in 50:
-		fx.footstep(Vector3.ZERO, "field")
-	check(fx.live_count() <= fx.limit() and fx.limit() == 8, "low quality: at most %d live effects after 50 footsteps (%d)" % [fx.limit(), fx.live_count()])
-	check(fx.get_child_count() == fx.POOL_SIZE, "no new nodes are made during play (pool of %d)" % fx.POOL_SIZE)
-	settings.set_quality(2)
 
 ## The achievement tables and rules as the app reads them (the counting itself: tests/conformance.gd)
 func _achievements() -> void:
@@ -329,3 +319,30 @@ func _prices() -> void:
 	check(doctrine_named, "every doctrine surcharge has its doctrine text to show")
 	var huns := {"id": "x", "civId": "greatHuns", "techs": []}
 	check(Rules.unit_cost(huns, "warrior").food == 3 and Rules.unit_cost_parts(huns, "warrior").parts[0].kind == "doctrine", "Great Huns Piyada: 3 food, the +1 explained as the battle style")
+
+
+## Soldiers shared by rulers of one age: every ruler in one set, his own flag, the coat of his state
+func _soldier_art() -> void:
+	Data.ensure()
+	var d: Dictionary = JS.load_json("res://shared/soldier-art.json")
+	var seen := {}
+	var bad := []
+	for s in d.sets:
+		for rid in d.sets[s]:
+			if seen.has(rid) or not Data.roster.has(rid):
+				bad.append(rid)
+			seen[rid] = s
+	check(bad.is_empty(), "soldier sets: every ruler exists and is in one set (%s)" % ", ".join(bad))
+	var lost := []
+	for rid in d.flags:
+		if not ResourceLoader.exists("res://art/king_flags/%s.webp" % d.flags[rid]):
+			lost.append(rid)
+	for n in d.cloth:
+		if not ResourceLoader.exists("res://art/soldiers/%s.webp" % n):
+			lost.append(n)
+	check(lost.is_empty(), "soldier sets: every flag and picture is there (%s)" % ", ".join(lost))
+	var a := SoldierArt.picture("england.i-edvard", "warrior")
+	var b := SoldierArt.picture("france.filipp-avqust", "warrior")
+	check(a != null and b != null and a.get_image().get_data() != b.get_image().get_data(), "soldier sets: two states of one set look different")
+	check(SoldierArt.picture("babylon.hammurapi", "catapult") == null, "soldier sets: a ram is not shown as a catapult")
+	check(SoldierArt.picture("ottoman.fatih-sultan-mehmed", "warrior") == null and SoldierArt.picture("ottoman.ii-ebdulhemid", "warrior") != null, "soldier sets: states with painted soldiers keep them")

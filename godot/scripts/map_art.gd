@@ -116,10 +116,10 @@ static func unit(ci: CanvasItem, type: String, civ: String, at: Vector2, color: 
 	team(ci, top, at, color)
 
 
-## The ruler's painted portrait (for badges)
+## A state's painted portrait (for badges): its third main ruler
 static func portrait(civ: String) -> Texture2D:
 	if not _portraits.has(civ):
-		var p := "res://art/portraits/%s.webp" % civ
+		var p := "res://art/portraits/%s_2.webp" % civ
 		_portraits[civ] = load(p) if ResourceLoader.exists(p) else null
 	return _portraits[civ]
 

@@ -2,7 +2,8 @@
 // link leads to one, each page names itself as canonical, and nothing is left untranslated. npx tsx site-pages-test.ts
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { SITE, buildSitePages } from './site-pages';
+import fs from 'node:fs';
+import { SITE, buildSitePages, stampAssets } from './site-pages';
 
 const check = (ok: boolean, what: string) => { if (!ok) throw new Error(`FAILED: ${what}`); };
 const { pages, sitemap } = buildSitePages(path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'website'));
@@ -22,4 +23,10 @@ for (const [p, make] of pages) {
 check(pages.get('/rulers/attila/')!().includes('<h1>Attila</h1>') && pages.get('/az/rulers/attila/')!().includes('<h1>Atilla</h1>') && pages.get('/ru/rulers/attila/')!().includes('<h1>Аттила</h1>'), 'Attila in his names');
 check(pages.get('/tr/')!().includes('<html lang="tr">') && pages.get('/tr/')!().includes('ücretsiz'), 'the Turkish home page is Turkish without JavaScript');
 check(pages.get('/ja/rulers/attila/')!().includes('<h1>アッティラ</h1>') && pages.get('/zh/')!().includes('<html lang="zh-Hans">'), 'Japanese and Chinese pages');
+{
+  const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'website');
+  const home = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+  check(stampAssets(root, home) === home && /styles\.css\?v=[0-9a-f]{8}"/.test(home), 'website/index.html names the current styles and scripts (npx tsx scripts/stamp-website.ts)');
+  check(/styles\.css\?v=[0-9a-f]{8}"/.test(pages.get('/rulers/attila/')!()), 'the inner pages too');
+}
 console.log(`ok: ${pages.size} website pages`);
