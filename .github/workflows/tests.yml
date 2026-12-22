@@ -176,6 +176,12 @@ jobs:
         if: ${{ !cancelled() }}
         run: npx tsx scripts/godot-i18n-check.ts
 
+      - name: Chinese, Japanese and Korean fonts cover every text
+        if: ${{ !cancelled() }}
+        run: |
+          python3 -m pip install --quiet fonttools
+          python3 scripts/godot-cjk-fonts.py --check
+
       - name: Typecheck
         if: ${{ !cancelled() }}
         run: npx tsc --noEmit

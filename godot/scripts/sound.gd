@@ -19,6 +19,9 @@ const READY := {
 	"de": ["Bereit für deine Befehle!", "de"],
 	"fr": ["Prêts à recevoir vos ordres !", "fr"],
 	"id": ["Siap menerima perintah!", "id"],
+	"zh": ["随时听候命令！", "zh"],
+	"ja": ["命令をどうぞ！", "ja"],
+	"ko": ["명령을 내려 주십시오!", "ko"],
 }
 
 var sfx := true

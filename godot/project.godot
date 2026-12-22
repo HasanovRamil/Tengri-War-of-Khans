@@ -56,6 +56,10 @@ window/handheld/orientation=6
 
 enabled=PackedStringArray("res://addons/GodotGooglePlayBilling/plugin.cfg", "res://addons/admob/plugin.cfg")
 
+[internationalization]
+
+locale/include_text_server_data=true
+
 [physics]
 
 common/physics_ticks_per_second=30

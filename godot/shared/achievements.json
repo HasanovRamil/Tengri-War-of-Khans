@@ -13,7 +13,10 @@
     "pt": "Bronze",
     "de": "Bronze",
     "fr": "Bronze",
-    "id": "Perunggu"
+    "id": "Perunggu",
+    "zh": "青铜",
+    "ja": "ブロンズ",
+    "ko": "브론즈"
    }
   },
   {
@@ -28,7 +31,10 @@
     "pt": "Prata",
     "de": "Silber",
     "fr": "Argent",
-    "id": "Perak"
+    "id": "Perak",
+    "zh": "白银",
+    "ja": "シルバー",
+    "ko": "실버"
    }
   },
   {
@@ -43,7 +49,10 @@
     "pt": "Ouro",
     "de": "Gold",
     "fr": "Or",
-    "id": "Emas"
+    "id": "Emas",
+    "zh": "黄金",
+    "ja": "ゴールド",
+    "ko": "골드"
    }
   },
   {
@@ -58,7 +67,10 @@
     "pt": "Platina",
     "de": "Platin",
     "fr": "Platine",
-    "id": "Platinum"
+    "id": "Platinum",
+    "zh": "铂金",
+    "ja": "プラチナ",
+    "ko": "플래티넘"
    }
   },
   {
@@ -73,7 +85,10 @@
     "pt": "Lendária",
     "de": "Legendär",
     "fr": "Légendaire",
-    "id": "Legendaris"
+    "id": "Legendaris",
+    "zh": "传奇",
+    "ja": "レジェンド",
+    "ko": "전설"
    }
   }
  ],
@@ -90,7 +105,10 @@
     "pt": "Militar",
     "de": "Militär",
     "fr": "Militaire",
-    "id": "Militer"
+    "id": "Militer",
+    "zh": "军事",
+    "ja": "軍事",
+    "ko": "군사"
    }
   },
   {
@@ -105,7 +123,10 @@
     "pt": "Território e conquista",
     "de": "Gebiet & Eroberung",
     "fr": "Territoire et conquête",
-    "id": "Wilayah & Penaklukan"
+    "id": "Wilayah & Penaklukan",
+    "zh": "领土与征服",
+    "ja": "領土と征服",
+    "ko": "영토와 정복"
    }
   },
   {
@@ -120,7 +141,10 @@
     "pt": "Governo",
     "de": "Herrschaft",
     "fr": "Gouvernement",
-    "id": "Pemerintahan"
+    "id": "Pemerintahan",
+    "zh": "统治",
+    "ja": "統治",
+    "ko": "통치"
    }
   },
   {
@@ -135,7 +159,10 @@
     "pt": "Economia e tesouro",
     "de": "Wirtschaft & Schatzkammer",
     "fr": "Économie et trésor",
-    "id": "Ekonomi & Kas"
+    "id": "Ekonomi & Kas",
+    "zh": "经济与国库",
+    "ja": "経済と国庫",
+    "ko": "경제와 국고"
    }
   },
   {
@@ -150,7 +177,10 @@
     "pt": "Construção e cidades",
     "de": "Bauen & Städte",
     "fr": "Construction et villes",
-    "id": "Pembangunan & Kota"
+    "id": "Pembangunan & Kota",
+    "zh": "建造与城市",
+    "ja": "建設と都市",
+    "ko": "건설과 도시"
    }
   },
   {
@@ -165,7 +195,10 @@
     "pt": "Ciência e pesquisa",
     "de": "Wissenschaft & Forschung",
     "fr": "Science et recherche",
-    "id": "Ilmu & Riset"
+    "id": "Ilmu & Riset",
+    "zh": "科学与研究",
+    "ja": "学問と研究",
+    "ko": "과학과 연구"
    }
   },
   {
@@ -180,7 +213,10 @@
     "pt": "Exército e treinamento",
     "de": "Armee & Ausbildung",
     "fr": "Armée et formation",
-    "id": "Pasukan & Pelatihan"
+    "id": "Pasukan & Pelatihan",
+    "zh": "军队与训练",
+    "ja": "軍と訓練",
+    "ko": "군대와 훈련"
    }
   },
   {
@@ -195,7 +231,10 @@
     "pt": "Diplomacia e alianças",
     "de": "Diplomatie & Bündnisse",
     "fr": "Diplomatie et alliances",
-    "id": "Diplomasi & Aliansi"
+    "id": "Diplomasi & Aliansi",
+    "zh": "外交与同盟",
+    "ja": "外交と同盟",
+    "ko": "외교와 동맹"
    }
   },
   {
@@ -210,7 +249,10 @@
     "pt": "Exploração e descoberta",
     "de": "Erkundung & Entdeckung",
     "fr": "Exploration et découverte",
-    "id": "Penjelajahan & Penemuan"
+    "id": "Penjelajahan & Penemuan",
+    "zh": "探索与发现",
+    "ja": "探索と発見",
+    "ko": "탐험과 발견"
    }
   },
   {
@@ -225,7 +267,10 @@
     "pt": "Naval e transporte",
     "de": "Seefahrt & Transport",
     "fr": "Marine et transport",
-    "id": "Laut & Transportasi"
+    "id": "Laut & Transportasi",
+    "zh": "海军与运输",
+    "ja": "海軍と輸送",
+    "ko": "해군과 수송"
    }
   },
   {
@@ -240,7 +285,10 @@
     "pt": "Cercos, ataque e defesa",
     "de": "Belagerung, Angriff & Verteidigung",
     "fr": "Sièges, attaque et défense",
-    "id": "Pengepungan, Serangan & Pertahanan"
+    "id": "Pengepungan, Serangan & Pertahanan",
+    "zh": "围城、进攻与防守",
+    "ja": "攻城・攻撃・防衛",
+    "ko": "공성, 공격과 방어"
    }
   },
   {
@@ -255,7 +303,10 @@
     "pt": "Multijogador e competição",
     "de": "Mehrspieler & Wettkampf",
     "fr": "Multijoueur et compétition",
-    "id": "Multipemain & Kompetisi"
+    "id": "Multipemain & Kompetisi",
+    "zh": "多人与竞技",
+    "ja": "マルチプレイと対戦",
+    "ko": "멀티플레이와 경쟁"
    }
   },
   {
@@ -270,7 +321,10 @@
     "pt": "Dificuldade e desafios",
     "de": "Schwierigkeit & Herausforderungen",
     "fr": "Difficulté et défis",
-    "id": "Kesulitan & Tantangan"
+    "id": "Kesulitan & Tantangan",
+    "zh": "难度与挑战",
+    "ja": "難易度と挑戦",
+    "ko": "난이도와 도전"
    }
   },
   {
@@ -285,7 +339,10 @@
     "pt": "Facções e civilizações",
     "de": "Völker & Zivilisationen",
     "fr": "Factions et civilisations",
-    "id": "Faksi & Peradaban"
+    "id": "Faksi & Peradaban",
+    "zh": "阵营与文明",
+    "ja": "勢力と文明",
+    "ko": "세력과 문명"
    }
   },
   {
@@ -300,7 +357,10 @@
     "pt": "Ocultas e lendárias",
     "de": "Versteckt & Legendär",
     "fr": "Cachés et légendaires",
-    "id": "Tersembunyi & Legendaris"
+    "id": "Tersembunyi & Legendaris",
+    "zh": "隐藏与传奇",
+    "ja": "隠し・伝説",
+    "ko": "숨겨진 업적과 전설"
    }
   }
  ],
@@ -318,7 +378,10 @@
     "pt": "Vença uma batalha",
     "de": "Gewinne eine Schlacht",
     "fr": "Gagnez une bataille",
-    "id": "Menangkan satu pertempuran"
+    "id": "Menangkan satu pertempuran",
+    "zh": "赢得一场战斗",
+    "ja": "戦闘に勝利する",
+    "ko": "전투에서 승리하기"
    },
    "many": {
     "az": "Döyüş qazan: {n}",
@@ -329,7 +392,10 @@
     "pt": "Vença batalhas: {n}",
     "de": "Gewinne Schlachten: {n}",
     "fr": "Gagnez des batailles : {n}",
-    "id": "Menangkan pertempuran: {n}"
+    "id": "Menangkan pertempuran: {n}",
+    "zh": "赢得战斗：{n} 场",
+    "ja": "戦闘に勝利する：{n}回",
+    "ko": "전투 승리: {n}회"
    }
   },
   {
@@ -346,7 +412,10 @@
     "pt": "Vença batalhas numa só partida: {n}",
     "de": "Gewinne Schlachten in einem Spiel: {n}",
     "fr": "Gagnez des batailles en une partie : {n}",
-    "id": "Menangkan pertempuran dalam satu permainan: {n}"
+    "id": "Menangkan pertempuran dalam satu permainan: {n}",
+    "zh": "在一局游戏中赢得战斗：{n} 场",
+    "ja": "1ゲームで戦闘に勝利する：{n}回",
+    "ko": "한 게임에서 전투 승리: {n}회"
    }
   },
   {
@@ -362,7 +431,10 @@
     "pt": "Mate um governante inimigo em batalha",
     "de": "Töte einen feindlichen Herrscher in der Schlacht",
     "fr": "Tuez un souverain ennemi au combat",
-    "id": "Bunuh penguasa musuh dalam pertempuran"
+    "id": "Bunuh penguasa musuh dalam pertempuran",
+    "zh": "在战斗中击杀一位敌方君主",
+    "ja": "戦闘で敵の君主を討つ",
+    "ko": "전투에서 적 통치자 처치하기"
    },
    "many": {
     "az": "Düşmən hökmdarı öldür: {n}",
@@ -373,7 +445,10 @@
     "pt": "Mate governantes inimigos: {n}",
     "de": "Töte feindliche Herrscher: {n}",
     "fr": "Tuez des souverains ennemis : {n}",
-    "id": "Bunuh penguasa musuh: {n}"
+    "id": "Bunuh penguasa musuh: {n}",
+    "zh": "击杀敌方君主：{n} 位",
+    "ja": "敵の君主を討つ：{n}人",
+    "ko": "적 통치자 처치: {n}명"
    }
   },
   {
@@ -389,7 +464,10 @@
     "pt": "Derrote um comandante inimigo",
     "de": "Besiege einen feindlichen Feldherrn",
     "fr": "Vainquez un commandant ennemi",
-    "id": "Kalahkan panglima musuh"
+    "id": "Kalahkan panglima musuh",
+    "zh": "击败一位敌方将领",
+    "ja": "敵の指揮官を倒す",
+    "ko": "적 지휘관 물리치기"
    },
    "many": {
     "az": "Düşmən sərkərdəsi məğlub et: {n}",
@@ -400,7 +478,10 @@
     "pt": "Derrote comandantes inimigos: {n}",
     "de": "Besiege feindliche Feldherren: {n}",
     "fr": "Vainquez des commandants ennemis : {n}",
-    "id": "Kalahkan panglima musuh: {n}"
+    "id": "Kalahkan panglima musuh: {n}",
+    "zh": "击败敌方将领：{n} 位",
+    "ja": "敵の指揮官を倒す：{n}人",
+    "ko": "적 지휘관 격파: {n}명"
    }
   },
   {
@@ -417,7 +498,10 @@
     "pt": "Lance ataques: {n}",
     "de": "Starte Angriffe: {n}",
     "fr": "Lancez des attaques : {n}",
-    "id": "Lancarkan serangan: {n}"
+    "id": "Lancarkan serangan: {n}",
+    "zh": "发动攻击：{n} 次",
+    "ja": "攻撃を仕掛ける：{n}回",
+    "ko": "공격 개시: {n}회"
    }
   },
   {
@@ -433,7 +517,10 @@
     "pt": "Capture seu primeiro território (uma cidade ou aldeia)",
     "de": "Erobere dein erstes Gebiet (eine Stadt oder ein Dorf)",
     "fr": "Prenez votre premier territoire (une ville ou un village)",
-    "id": "Rebut wilayah pertamamu (kota atau desa)"
+    "id": "Rebut wilayah pertamamu (kota atau desa)",
+    "zh": "占领你的第一块领地（城镇或村庄）",
+    "ja": "初めての領土（町または村）を占領する",
+    "ko": "첫 영토 점령하기 (도시 또는 마을)"
    },
    "many": {
     "az": "Ərazi ələ keçir: {n}",
@@ -444,7 +531,10 @@
     "pt": "Capture territórios: {n}",
     "de": "Erobere Gebiete: {n}",
     "fr": "Prenez des territoires : {n}",
-    "id": "Rebut wilayah: {n}"
+    "id": "Rebut wilayah: {n}",
+    "zh": "占领领地：{n} 块",
+    "ja": "領土を占領する：{n}か所",
+    "ko": "영토 점령: {n}곳"
    }
   },
   {
@@ -460,7 +550,10 @@
     "pt": "Tome uma cidade de um rival",
     "de": "Nimm einem Gegner eine Stadt ab",
     "fr": "Prenez une ville à un rival",
-    "id": "Rebut kota dari lawan"
+    "id": "Rebut kota dari lawan",
+    "zh": "从对手手中夺取一座城镇",
+    "ja": "ライバルから町を奪う",
+    "ko": "상대에게서 도시 빼앗기"
    },
    "many": {
     "az": "Rəqiblərdən şəhər al: {n}",
@@ -471,7 +564,10 @@
     "pt": "Tome cidades de rivais: {n}",
     "de": "Nimm Gegnern Städte ab: {n}",
     "fr": "Prenez des villes à vos rivaux : {n}",
-    "id": "Rebut kota dari lawan: {n}"
+    "id": "Rebut kota dari lawan: {n}",
+    "zh": "从对手手中夺取城镇：{n} 座",
+    "ja": "ライバルから町を奪う：{n}か所",
+    "ko": "상대에게서 빼앗은 도시: {n}곳"
    }
   },
   {
@@ -488,7 +584,10 @@
     "pt": "Tenha cidades ao mesmo tempo numa só partida: {n}",
     "de": "Halte in einem Spiel gleichzeitig Städte: {n}",
     "fr": "Tenez des villes en même temps dans une partie : {n}",
-    "id": "Kuasai kota sekaligus dalam satu permainan: {n}"
+    "id": "Kuasai kota sekaligus dalam satu permainan: {n}",
+    "zh": "在一局游戏中同时拥有城镇：{n} 座",
+    "ja": "1ゲームで同時に町を保持する：{n}か所",
+    "ko": "한 게임에서 동시에 보유한 도시: {n}곳"
    }
   },
   {
@@ -505,7 +604,10 @@
     "pt": "Domine casas de terra numa só partida: {n}",
     "de": "Beherrsche in einem Spiel Landfelder: {n}",
     "fr": "Contrôlez des cases de terre dans une partie : {n}",
-    "id": "Kuasai petak tanah dalam satu permainan: {n}"
+    "id": "Kuasai petak tanah dalam satu permainan: {n}",
+    "zh": "在一局游戏中统治土地格子：{n} 格",
+    "ja": "1ゲームで土地のマスを支配する：{n}マス",
+    "ko": "한 게임에서 다스린 땅: {n}칸"
    }
   },
   {
@@ -521,7 +623,10 @@
     "pt": "Elimine um povo da partida",
     "de": "Wirf ein Volk aus dem Spiel",
     "fr": "Éliminez un peuple de la partie",
-    "id": "Singkirkan satu bangsa dari permainan"
+    "id": "Singkirkan satu bangsa dari permainan",
+    "zh": "将一个民族淘汰出局",
+    "ja": "民族をゲームから脱落させる",
+    "ko": "한 민족을 게임에서 탈락시키기"
    },
    "many": {
     "az": "Xalqı oyundan çıxar: {n}",
@@ -532,7 +637,10 @@
     "pt": "Elimine povos da partida: {n}",
     "de": "Wirf Völker aus dem Spiel: {n}",
     "fr": "Éliminez des peuples de la partie : {n}",
-    "id": "Singkirkan bangsa dari permainan: {n}"
+    "id": "Singkirkan bangsa dari permainan: {n}",
+    "zh": "将民族淘汰出局：{n} 个",
+    "ja": "民族をゲームから脱落させる：{n}つ",
+    "ko": "게임에서 탈락시킨 민족: {n}"
    }
   },
   {
@@ -548,7 +656,10 @@
     "pt": "Conclua sua primeira partida",
     "de": "Beende dein erstes Spiel",
     "fr": "Terminez votre première partie",
-    "id": "Selesaikan permainan pertamamu"
+    "id": "Selesaikan permainan pertamamu",
+    "zh": "完成你的第一局游戏",
+    "ja": "初めてゲームを最後までプレイする",
+    "ko": "첫 게임 끝내기"
    },
    "many": {
     "az": "Oyunu sona çatdır: {n}",
@@ -559,7 +670,10 @@
     "pt": "Conclua partidas: {n}",
     "de": "Beende Spiele: {n}",
     "fr": "Terminez des parties : {n}",
-    "id": "Selesaikan permainan: {n}"
+    "id": "Selesaikan permainan: {n}",
+    "zh": "完成游戏：{n} 局",
+    "ja": "ゲームを最後までプレイする：{n}回",
+    "ko": "끝낸 게임: {n}판"
    }
   },
   {
@@ -575,7 +689,10 @@
     "pt": "Vença sua primeira partida",
     "de": "Gewinne dein erstes Spiel",
     "fr": "Gagnez votre première partie",
-    "id": "Menangkan permainan pertamamu"
+    "id": "Menangkan permainan pertamamu",
+    "zh": "赢得你的第一局游戏",
+    "ja": "初めてゲームに勝利する",
+    "ko": "첫 게임에서 승리하기"
    },
    "many": {
     "az": "Qələbə qazan: {n}",
@@ -586,7 +703,10 @@
     "pt": "Vença partidas: {n}",
     "de": "Gewinne Spiele: {n}",
     "fr": "Gagnez des parties : {n}",
-    "id": "Menangkan permainan: {n}"
+    "id": "Menangkan permainan: {n}",
+    "zh": "赢得游戏：{n} 局",
+    "ja": "ゲームに勝利する：{n}回",
+    "ko": "게임 승리: {n}판"
    }
   },
   {
@@ -603,7 +723,10 @@
     "pt": "Governe por turnos: {n}",
     "de": "Herrsche Züge lang: {n}",
     "fr": "Régnez pendant des tours : {n}",
-    "id": "Berkuasa selama giliran: {n}"
+    "id": "Berkuasa selama giliran: {n}",
+    "zh": "统治回合：{n} 回合",
+    "ja": "統治したターン数：{n}",
+    "ko": "통치한 턴: {n}"
    }
   },
   {
@@ -619,7 +742,10 @@
     "pt": "Ganhe seu primeiro comandante",
     "de": "Erhalte deinen ersten Feldherrn",
     "fr": "Obtenez votre premier commandant",
-    "id": "Dapatkan panglima pertamamu"
+    "id": "Dapatkan panglima pertamamu",
+    "zh": "获得你的第一位将领",
+    "ja": "初めての指揮官を得る",
+    "ko": "첫 지휘관 얻기"
    },
    "many": {
     "az": "Sərkərdə qazan: {n}",
@@ -630,7 +756,10 @@
     "pt": "Ganhe comandantes: {n}",
     "de": "Erhalte Feldherren: {n}",
     "fr": "Obtenez des commandants : {n}",
-    "id": "Dapatkan panglima: {n}"
+    "id": "Dapatkan panglima: {n}",
+    "zh": "获得将领：{n} 位",
+    "ja": "指揮官を得る：{n}人",
+    "ko": "얻은 지휘관: {n}명"
    }
   },
   {
@@ -646,7 +775,10 @@
     "pt": "Devolva seu governante ao trono depois de uma rebelião",
     "de": "Bring deinen Herrscher nach einem Aufstand zurück auf den Thron",
     "fr": "Ramenez votre souverain sur le trône après une rébellion",
-    "id": "Kembalikan penguasamu ke takhta setelah pemberontakan"
+    "id": "Kembalikan penguasamu ke takhta setelah pemberontakan",
+    "zh": "叛乱后让你的君主重登王位",
+    "ja": "反乱の後、君主を玉座に戻す",
+    "ko": "반란 뒤 통치자를 다시 왕좌에 앉히기"
    },
    "many": {
     "az": "Hökmdarını taxta qaytar: {n}",
@@ -657,7 +789,10 @@
     "pt": "Restaure seu governante ao trono: {n}",
     "de": "Setze deinen Herrscher wieder auf den Thron: {n}",
     "fr": "Rétablissez votre souverain sur le trône : {n}",
-    "id": "Kembalikan penguasamu ke takhta: {n}"
+    "id": "Kembalikan penguasamu ke takhta: {n}",
+    "zh": "让君主重登王位：{n} 次",
+    "ja": "君主を玉座に戻す：{n}回",
+    "ko": "통치자 복위: {n}회"
    }
   },
   {
@@ -674,7 +809,10 @@
     "pt": "Alcance pontos numa só partida: {n}",
     "de": "Erreiche Punkte in einem Spiel: {n}",
     "fr": "Atteignez des points en une partie : {n}",
-    "id": "Raih poin dalam satu permainan: {n}"
+    "id": "Raih poin dalam satu permainan: {n}",
+    "zh": "在一局游戏中达到分数：{n}",
+    "ja": "1ゲームで得点に到達する：{n}",
+    "ko": "한 게임에서 점수 달성: {n}"
    }
   },
   {
@@ -691,7 +829,10 @@
     "pt": "Eleve uma cidade ao nível {n}",
     "de": "Bring eine Stadt auf Stufe {n}",
     "fr": "Élevez une ville au niveau {n}",
-    "id": "Naikkan kota ke level {n}"
+    "id": "Naikkan kota ke level {n}",
+    "zh": "将一座城镇提升到 {n} 级",
+    "ja": "町をレベル{n}に上げる",
+    "ko": "도시를 레벨 {n}까지 키우기"
    }
   },
   {
@@ -708,7 +849,10 @@
     "pt": "Treine aldeões: {n}",
     "de": "Bilde Dorfbewohner aus: {n}",
     "fr": "Formez des villageois : {n}",
-    "id": "Latih warga: {n}"
+    "id": "Latih warga: {n}",
+    "zh": "训练村民：{n} 名",
+    "ja": "村人を訓練する：{n}人",
+    "ko": "주민 훈련: {n}명"
    }
   },
   {
@@ -725,7 +869,10 @@
     "pt": "Ganhe ouro: {n}",
     "de": "Verdiene Gold: {n}",
     "fr": "Gagnez de l'or : {n}",
-    "id": "Hasilkan emas: {n}"
+    "id": "Hasilkan emas: {n}",
+    "zh": "赚取黄金：{n}",
+    "ja": "ゴールドを稼ぐ：{n}",
+    "ko": "금 획득: {n}"
    }
   },
   {
@@ -742,7 +889,10 @@
     "pt": "Colete comida: {n}",
     "de": "Sammle Nahrung: {n}",
     "fr": "Récoltez de la nourriture : {n}",
-    "id": "Kumpulkan makanan: {n}"
+    "id": "Kumpulkan makanan: {n}",
+    "zh": "采集食物：{n}",
+    "ja": "食料を集める：{n}",
+    "ko": "식량 수집: {n}"
    }
   },
   {
@@ -759,7 +909,10 @@
     "pt": "Colete madeira: {n}",
     "de": "Sammle Holz: {n}",
     "fr": "Récoltez du bois : {n}",
-    "id": "Kumpulkan kayu: {n}"
+    "id": "Kumpulkan kayu: {n}",
+    "zh": "采集木材：{n}",
+    "ja": "木材を集める：{n}",
+    "ko": "목재 수집: {n}"
    }
   },
   {
@@ -776,7 +929,10 @@
     "pt": "Extraia pedra: {n}",
     "de": "Brich Stein: {n}",
     "fr": "Extrayez de la pierre : {n}",
-    "id": "Tambang batu: {n}"
+    "id": "Tambang batu: {n}",
+    "zh": "开采石料：{n}",
+    "ja": "石材を切り出す：{n}",
+    "ko": "석재 채석: {n}"
    }
   },
   {
@@ -793,7 +949,10 @@
     "pt": "Colete recursos no total: {n}",
     "de": "Sammle Ressourcen insgesamt: {n}",
     "fr": "Récoltez des ressources au total : {n}",
-    "id": "Kumpulkan total sumber daya: {n}"
+    "id": "Kumpulkan total sumber daya: {n}",
+    "zh": "采集资源总计：{n}",
+    "ja": "資源を合計で集める：{n}",
+    "ko": "총 자원 수집: {n}"
    }
   },
   {
@@ -810,7 +969,10 @@
     "pt": "Tenha ouro no tesouro ao mesmo tempo: {n}",
     "de": "Halte gleichzeitig Gold in der Schatzkammer: {n}",
     "fr": "Ayez de l'or dans le trésor en même temps : {n}",
-    "id": "Simpan emas di kas sekaligus: {n}"
+    "id": "Simpan emas di kas sekaligus: {n}",
+    "zh": "国库中同时持有黄金：{n}",
+    "ja": "国庫に同時にゴールドを蓄える：{n}",
+    "ko": "국고에 한 번에 보유한 금: {n}"
    }
   },
   {
@@ -827,7 +989,10 @@
     "pt": "Gaste ouro: {n}",
     "de": "Gib Gold aus: {n}",
     "fr": "Dépensez de l'or : {n}",
-    "id": "Belanjakan emas: {n}"
+    "id": "Belanjakan emas: {n}",
+    "zh": "花费黄金：{n}",
+    "ja": "ゴールドを使う：{n}",
+    "ko": "금 사용: {n}"
    }
   },
   {
@@ -843,7 +1008,10 @@
     "pt": "Erga sua primeira construção",
     "de": "Errichte dein erstes Gebäude",
     "fr": "Érigez votre premier bâtiment",
-    "id": "Dirikan bangunan pertamamu"
+    "id": "Dirikan bangunan pertamamu",
+    "zh": "建起你的第一座建筑",
+    "ja": "初めての建物を建てる",
+    "ko": "첫 건물 세우기"
    },
    "many": {
     "az": "Bina tik və ya yüksəlt: {n}",
@@ -854,7 +1022,10 @@
     "pt": "Construa ou melhore construções: {n}",
     "de": "Baue oder verbessere Gebäude: {n}",
     "fr": "Construisez ou améliorez des bâtiments : {n}",
-    "id": "Bangun atau tingkatkan bangunan: {n}"
+    "id": "Bangun atau tingkatkan bangunan: {n}",
+    "zh": "建造或升级建筑：{n} 次",
+    "ja": "建物を建設または強化する：{n}回",
+    "ko": "건물 건설 또는 강화: {n}회"
    }
   },
   {
@@ -871,7 +1042,10 @@
     "pt": "Plante fazendas: {n}",
     "de": "Lege Felder an: {n}",
     "fr": "Établissez des fermes : {n}",
-    "id": "Buka ladang: {n}"
+    "id": "Buka ladang: {n}",
+    "zh": "开辟农田：{n} 块",
+    "ja": "畑を作る：{n}か所",
+    "ko": "농장 건설: {n}개"
    }
   },
   {
@@ -887,7 +1061,10 @@
     "pt": "Abra uma mina de ouro",
     "de": "Eröffne eine Goldmine",
     "fr": "Ouvrez une mine d'or",
-    "id": "Buka tambang emas"
+    "id": "Buka tambang emas",
+    "zh": "开设一座金矿",
+    "ja": "金鉱を開く",
+    "ko": "금광 열기"
    },
    "many": {
     "az": "Qızıl mədəni aç: {n}",
@@ -898,7 +1075,10 @@
     "pt": "Abra minas de ouro: {n}",
     "de": "Eröffne Goldminen: {n}",
     "fr": "Ouvrez des mines d'or : {n}",
-    "id": "Buka tambang emas: {n}"
+    "id": "Buka tambang emas: {n}",
+    "zh": "开设金矿：{n} 座",
+    "ja": "金鉱を開く：{n}か所",
+    "ko": "금광 개발: {n}개"
    }
   },
   {
@@ -914,7 +1094,10 @@
     "pt": "Construa um mercado",
     "de": "Baue einen Markt",
     "fr": "Construisez un marché",
-    "id": "Bangun pasar"
+    "id": "Bangun pasar",
+    "zh": "建造一座市场",
+    "ja": "市場を建てる",
+    "ko": "시장 짓기"
    },
    "many": {
     "az": "Bazar qur: {n}",
@@ -925,7 +1108,10 @@
     "pt": "Construa mercados: {n}",
     "de": "Baue Märkte: {n}",
     "fr": "Construisez des marchés : {n}",
-    "id": "Bangun pasar: {n}"
+    "id": "Bangun pasar: {n}",
+    "zh": "建造市场：{n} 座",
+    "ja": "市場を建てる：{n}か所",
+    "ko": "시장 건설: {n}개"
    }
   },
   {
@@ -942,7 +1128,10 @@
     "pt": "Abra estradas: {n}",
     "de": "Lege Straßen an: {n}",
     "fr": "Tracez des routes : {n}",
-    "id": "Bangun jalan: {n}"
+    "id": "Bangun jalan: {n}",
+    "zh": "修建道路：{n} 段",
+    "ja": "道路を敷く：{n}マス",
+    "ko": "도로 건설: {n}개"
    }
   },
   {
@@ -958,7 +1147,10 @@
     "pt": "Melhore uma construção",
     "de": "Verbessere ein Gebäude",
     "fr": "Améliorez un bâtiment",
-    "id": "Tingkatkan bangunan"
+    "id": "Tingkatkan bangunan",
+    "zh": "升级一座建筑",
+    "ja": "建物を強化する",
+    "ko": "건물 강화하기"
    },
    "many": {
     "az": "Bina yüksəlt: {n}",
@@ -969,7 +1161,10 @@
     "pt": "Melhore construções: {n}",
     "de": "Verbessere Gebäude: {n}",
     "fr": "Améliorez des bâtiments : {n}",
-    "id": "Tingkatkan bangunan: {n}"
+    "id": "Tingkatkan bangunan: {n}",
+    "zh": "升级建筑：{n} 次",
+    "ja": "建物を強化する：{n}回",
+    "ko": "건물 강화: {n}회"
    }
   },
   {
@@ -985,7 +1180,10 @@
     "pt": "Construa um quartel",
     "de": "Baue eine Kaserne",
     "fr": "Construisez une caserne",
-    "id": "Bangun barak"
+    "id": "Bangun barak",
+    "zh": "建造兵营",
+    "ja": "兵舎を建てる",
+    "ko": "병영 짓기"
    },
    "many": {
     "az": "Qışla tik: {n}",
@@ -996,7 +1194,10 @@
     "pt": "Construa quartéis: {n}",
     "de": "Baue Kasernen: {n}",
     "fr": "Construisez des casernes : {n}",
-    "id": "Bangun barak: {n}"
+    "id": "Bangun barak: {n}",
+    "zh": "建造兵营：{n} 座",
+    "ja": "兵舎を建てる：{n}か所",
+    "ko": "병영 건설: {n}개"
    }
   },
   {
@@ -1013,7 +1214,10 @@
     "pt": "Construa cabanas de caça, pomares, madeireiras, pedreiras ou cabanas de pesca: {n}",
     "de": "Baue Jagdhütten, Obstgärten, Holzfällerlager, Steinbrüche oder Fischerhütten: {n}",
     "fr": "Construisez pavillons de chasse, vergers, camps de bûcherons, carrières ou cabanes de pêcheur : {n}",
-    "id": "Bangun pondok pemburu, kebun buah, kamp penebang, tambang batu, atau pondok nelayan: {n}"
+    "id": "Bangun pondok pemburu, kebun buah, kamp penebang, tambang batu, atau pondok nelayan: {n}",
+    "zh": "建造狩猎小屋、果园、伐木场、采石场或渔屋：{n} 座",
+    "ja": "狩猟小屋・果樹園・伐採所・採石場・漁師小屋を建てる：{n}か所",
+    "ko": "사냥꾼 오두막, 과수원, 벌목장, 채석장, 어부 오두막 건설: {n}개"
    }
   },
   {
@@ -1029,7 +1233,10 @@
     "pt": "Faça sua primeira descoberta",
     "de": "Mache deine erste Entdeckung",
     "fr": "Faites votre première découverte",
-    "id": "Buat penemuan pertamamu"
+    "id": "Buat penemuan pertamamu",
+    "zh": "完成你的第一项发现",
+    "ja": "初めての発見をする",
+    "ko": "첫 발견 이루기"
    },
    "many": {
     "az": "Texnologiya öyrən: {n}",
@@ -1040,7 +1247,10 @@
     "pt": "Pesquise tecnologias: {n}",
     "de": "Erforsche Technologien: {n}",
     "fr": "Recherchez des technologies : {n}",
-    "id": "Riset teknologi: {n}"
+    "id": "Riset teknologi: {n}",
+    "zh": "研究科技：{n} 项",
+    "ja": "技術を研究する：{n}",
+    "ko": "기술 연구: {n}개"
    }
   },
   {
@@ -1057,7 +1267,10 @@
     "pt": "Conheça tecnologias numa só partida: {n}",
     "de": "Kenne Technologien in einem Spiel: {n}",
     "fr": "Maîtrisez des technologies en une partie : {n}",
-    "id": "Kuasai teknologi dalam satu permainan: {n}"
+    "id": "Kuasai teknologi dalam satu permainan: {n}",
+    "zh": "在一局游戏中掌握科技：{n} 项",
+    "ja": "1ゲームで習得した技術：{n}",
+    "ko": "한 게임에서 아는 기술: {n}개"
    }
   },
   {
@@ -1073,7 +1286,10 @@
     "pt": "Treine seu primeiro soldado",
     "de": "Bilde deinen ersten Soldaten aus",
     "fr": "Formez votre premier soldat",
-    "id": "Latih prajurit pertamamu"
+    "id": "Latih prajurit pertamamu",
+    "zh": "训练你的第一名士兵",
+    "ja": "初めての兵士を訓練する",
+    "ko": "첫 병사 훈련하기"
    },
    "many": {
     "az": "Əsgər hazırla: {n}",
@@ -1084,7 +1300,10 @@
     "pt": "Treine soldados: {n}",
     "de": "Bilde Soldaten aus: {n}",
     "fr": "Formez des soldats : {n}",
-    "id": "Latih prajurit: {n}"
+    "id": "Latih prajurit: {n}",
+    "zh": "训练士兵：{n} 名",
+    "ja": "兵士を訓練する：{n}人",
+    "ko": "병사 훈련: {n}명"
    }
   },
   {
@@ -1101,7 +1320,10 @@
     "pt": "Tenha um exército ao mesmo tempo: {n} soldados",
     "de": "Stelle gleichzeitig eine Armee auf: {n} Soldaten",
     "fr": "Alignez une armée en même temps : {n} soldats",
-    "id": "Punya pasukan sekaligus: {n} prajurit"
+    "id": "Punya pasukan sekaligus: {n} prajurit",
+    "zh": "同时拥有一支 {n} 名士兵的军队",
+    "ja": "同時に軍を展開する：兵士{n}人",
+    "ko": "동시에 보유한 군대: 병사 {n}명"
    }
   },
   {
@@ -1118,7 +1340,10 @@
     "pt": "Treine cavalaria: {n}",
     "de": "Bilde Kavallerie aus: {n}",
     "fr": "Formez des cavaliers : {n}",
-    "id": "Latih kavaleri: {n}"
+    "id": "Latih kavaleri: {n}",
+    "zh": "训练骑兵：{n} 名",
+    "ja": "騎兵を訓練する：{n}人",
+    "ko": "기병 훈련: {n}명"
    }
   },
   {
@@ -1134,7 +1359,10 @@
     "pt": "Assine um tratado de paz",
     "de": "Unterzeichne einen Friedensvertrag",
     "fr": "Signez un traité de paix",
-    "id": "Tanda tangani perjanjian damai"
+    "id": "Tanda tangani perjanjian damai",
+    "zh": "签订和平条约",
+    "ja": "和平条約を結ぶ",
+    "ko": "평화 조약 맺기"
    },
    "many": {
     "az": "Sülh bağla: {n}",
@@ -1145,7 +1373,10 @@
     "pt": "Assine tratados de paz: {n}",
     "de": "Unterzeichne Friedensverträge: {n}",
     "fr": "Signez des traités de paix : {n}",
-    "id": "Tanda tangani perjanjian damai: {n}"
+    "id": "Tanda tangani perjanjian damai: {n}",
+    "zh": "签订和平条约：{n} 份",
+    "ja": "和平条約を結ぶ：{n}回",
+    "ko": "평화 조약 체결: {n}회"
    }
   },
   {
@@ -1161,7 +1392,10 @@
     "pt": "Forme uma aliança",
     "de": "Schließe ein Bündnis",
     "fr": "Formez une alliance",
-    "id": "Bentuk aliansi"
+    "id": "Bentuk aliansi",
+    "zh": "结成同盟",
+    "ja": "同盟を結ぶ",
+    "ko": "동맹 맺기"
    },
    "many": {
     "az": "İttifaq qur: {n}",
@@ -1172,7 +1406,10 @@
     "pt": "Forme alianças: {n}",
     "de": "Schließe Bündnisse: {n}",
     "fr": "Formez des alliances : {n}",
-    "id": "Bentuk aliansi: {n}"
+    "id": "Bentuk aliansi: {n}",
+    "zh": "结成同盟：{n} 次",
+    "ja": "同盟を結ぶ：{n}回",
+    "ko": "동맹 체결: {n}회"
    }
   },
   {
@@ -1188,7 +1425,10 @@
     "pt": "Feche um acordo",
     "de": "Schließe einen Handel ab",
     "fr": "Concluez un accord",
-    "id": "Tuntaskan kesepakatan"
+    "id": "Tuntaskan kesepakatan",
+    "zh": "达成一笔交易",
+    "ja": "取引を成立させる",
+    "ko": "거래 성사시키기"
    },
    "many": {
     "az": "Razılaşma bağla: {n}",
@@ -1199,7 +1439,10 @@
     "pt": "Feche acordos: {n}",
     "de": "Schließe Handel ab: {n}",
     "fr": "Concluez des accords : {n}",
-    "id": "Tuntaskan kesepakatan: {n}"
+    "id": "Tuntaskan kesepakatan: {n}",
+    "zh": "达成交易：{n} 笔",
+    "ja": "取引を成立させる：{n}回",
+    "ko": "거래 성사: {n}회"
    }
   },
   {
@@ -1215,7 +1458,10 @@
     "pt": "Envie um presente a um aliado",
     "de": "Sende einem Verbündeten ein Geschenk",
     "fr": "Envoyez un cadeau à un allié",
-    "id": "Kirim hadiah ke sekutu"
+    "id": "Kirim hadiah ke sekutu",
+    "zh": "向盟友赠送礼物",
+    "ja": "同盟国に贈り物を送る",
+    "ko": "동맹에게 선물 보내기"
    },
    "many": {
     "az": "Hədiyyə göndər: {n}",
@@ -1226,7 +1472,10 @@
     "pt": "Envie presentes: {n}",
     "de": "Sende Geschenke: {n}",
     "fr": "Envoyez des cadeaux : {n}",
-    "id": "Kirim hadiah: {n}"
+    "id": "Kirim hadiah: {n}",
+    "zh": "赠送礼物：{n} 次",
+    "ja": "贈り物を送る：{n}回",
+    "ko": "선물 보내기: {n}회"
    }
   },
   {
@@ -1242,7 +1491,10 @@
     "pt": "Ganhe tributo com um ultimato",
     "de": "Erhalte Tribut durch ein Ultimatum",
     "fr": "Obtenez un tribut par un ultimatum",
-    "id": "Dapatkan upeti lewat ultimatum"
+    "id": "Dapatkan upeti lewat ultimatum",
+    "zh": "通过最后通牒获得贡赋",
+    "ja": "最後通牒で貢納を勝ち取る",
+    "ko": "최후통첩으로 공물 받아 내기"
    },
    "many": {
     "az": "Xərac al: {n}",
@@ -1253,7 +1505,10 @@
     "pt": "Receba tributos: {n}",
     "de": "Treibe Tribut ein: {n}",
     "fr": "Percevez des tributs : {n}",
-    "id": "Pungut upeti: {n}"
+    "id": "Pungut upeti: {n}",
+    "zh": "收取贡赋：{n} 次",
+    "ja": "貢納を受け取る：{n}回",
+    "ko": "공물 징수: {n}회"
    }
   },
   {
@@ -1270,7 +1525,10 @@
     "pt": "Conheça povos numa só partida: {n}",
     "de": "Triff Völker in einem Spiel: {n}",
     "fr": "Rencontrez des peuples en une partie : {n}",
-    "id": "Temui bangsa dalam satu permainan: {n}"
+    "id": "Temui bangsa dalam satu permainan: {n}",
+    "zh": "在一局游戏中结识民族：{n} 个",
+    "ja": "1ゲームで民族と出会う：{n}",
+    "ko": "한 게임에서 만난 민족: {n}"
    }
   },
   {
@@ -1287,7 +1545,10 @@
     "pt": "Explore {n}% do mapa numa só partida",
     "de": "Erkunde in einem Spiel {n}% der Karte",
     "fr": "Explorez {n} % de la carte en une partie",
-    "id": "Jelajahi {n}% peta dalam satu permainan"
+    "id": "Jelajahi {n}% peta dalam satu permainan",
+    "zh": "在一局游戏中探索 {n}% 的地图",
+    "ja": "1ゲームでマップの{n}%を探索する",
+    "ko": "한 게임에서 지도의 {n}% 탐험하기"
    }
   },
   {
@@ -1304,7 +1565,10 @@
     "pt": "Conheça povos (no total): {n}",
     "de": "Triff Völker (insgesamt): {n}",
     "fr": "Rencontrez des peuples (au total) : {n}",
-    "id": "Temui bangsa (total): {n}"
+    "id": "Temui bangsa (total): {n}",
+    "zh": "结识民族（累计）：{n} 个",
+    "ja": "民族と出会う（累計）：{n}",
+    "ko": "만난 민족 (총합): {n}"
    }
   },
   {
@@ -1320,7 +1584,10 @@
     "pt": "Tome uma aldeia neutra",
     "de": "Beanspruche ein neutrales Dorf",
     "fr": "Prenez un village neutre",
-    "id": "Klaim desa netral"
+    "id": "Klaim desa netral",
+    "zh": "占领一个中立村庄",
+    "ja": "中立の村を手に入れる",
+    "ko": "중립 마을 차지하기"
    },
    "many": {
     "az": "Neytral kənd tut: {n}",
@@ -1331,7 +1598,10 @@
     "pt": "Tome aldeias neutras: {n}",
     "de": "Beanspruche neutrale Dörfer: {n}",
     "fr": "Prenez des villages neutres : {n}",
-    "id": "Klaim desa netral: {n}"
+    "id": "Klaim desa netral: {n}",
+    "zh": "占领中立村庄：{n} 个",
+    "ja": "中立の村を手に入れる：{n}か所",
+    "ko": "차지한 중립 마을: {n}곳"
    }
   },
   {
@@ -1348,7 +1618,10 @@
     "pt": "Conclua partidas em tipos de mapa diferentes: {n}",
     "de": "Beende Spiele auf verschiedenen Kartentypen: {n}",
     "fr": "Terminez des parties sur différents types de carte : {n}",
-    "id": "Selesaikan permainan di jenis peta berbeda: {n}"
+    "id": "Selesaikan permainan di jenis peta berbeda: {n}",
+    "zh": "在不同地图类型上完成游戏：{n} 种",
+    "ja": "異なるマップタイプでゲームを最後までプレイする：{n}種類",
+    "ko": "서로 다른 지도 유형에서 끝낸 게임: {n}"
    }
   },
   {
@@ -1365,7 +1638,10 @@
     "pt": "Vença em tipos de mapa diferentes: {n}",
     "de": "Gewinne auf verschiedenen Kartentypen: {n}",
     "fr": "Gagnez sur différents types de carte : {n}",
-    "id": "Menang di jenis peta berbeda: {n}"
+    "id": "Menang di jenis peta berbeda: {n}",
+    "zh": "在不同地图类型上获胜：{n} 种",
+    "ja": "異なるマップタイプで勝利する：{n}種類",
+    "ko": "서로 다른 지도 유형에서 승리: {n}"
    }
   },
   {
@@ -1381,7 +1657,10 @@
     "pt": "Lance seu primeiro navio",
     "de": "Lass dein erstes Schiff vom Stapel",
     "fr": "Mettez à l'eau votre premier navire",
-    "id": "Luncurkan kapal pertamamu"
+    "id": "Luncurkan kapal pertamamu",
+    "zh": "让你的第一艘船下水",
+    "ja": "初めての船を進水させる",
+    "ko": "첫 배 띄우기"
    },
    "many": {
     "az": "Gəmi inşa et: {n}",
@@ -1392,7 +1671,10 @@
     "pt": "Construa navios: {n}",
     "de": "Baue Schiffe: {n}",
     "fr": "Construisez des navires : {n}",
-    "id": "Bangun kapal: {n}"
+    "id": "Bangun kapal: {n}",
+    "zh": "建造船只：{n} 艘",
+    "ja": "船を建造する：{n}隻",
+    "ko": "배 건조: {n}척"
    }
   },
   {
@@ -1408,7 +1690,10 @@
     "pt": "Coloque um soldado a bordo de um navio",
     "de": "Bring einen Soldaten an Bord eines Schiffes",
     "fr": "Faites monter un soldat à bord d'un navire",
-    "id": "Naikkan prajurit ke kapal"
+    "id": "Naikkan prajurit ke kapal",
+    "zh": "让一名士兵登船",
+    "ja": "兵士を船に乗せる",
+    "ko": "병사를 배에 태우기"
    },
    "many": {
     "az": "Gəmiyə mindir: {n}",
@@ -1419,7 +1704,10 @@
     "pt": "Embarque soldados: {n}",
     "de": "Schiffe Soldaten ein: {n}",
     "fr": "Embarquez des soldats : {n}",
-    "id": "Naikkan prajurit ke kapal: {n}"
+    "id": "Naikkan prajurit ke kapal: {n}",
+    "zh": "士兵登船：{n} 次",
+    "ja": "兵士を乗船させる：{n}回",
+    "ko": "병사 승선: {n}회"
    }
   },
   {
@@ -1435,7 +1723,10 @@
     "pt": "Desembarque tropas numa costa",
     "de": "Lande Truppen an einer Küste",
     "fr": "Débarquez des troupes sur un rivage",
-    "id": "Daratkan pasukan di pantai"
+    "id": "Daratkan pasukan di pantai",
+    "zh": "让部队在海岸登陆",
+    "ja": "部隊を岸に上陸させる",
+    "ko": "해안에 병력 상륙시키기"
    },
    "many": {
     "az": "Desant çıxar: {n}",
@@ -1446,7 +1737,10 @@
     "pt": "Desembarque tropas: {n}",
     "de": "Lande Truppen: {n}",
     "fr": "Débarquez des troupes : {n}",
-    "id": "Daratkan pasukan: {n}"
+    "id": "Daratkan pasukan: {n}",
+    "zh": "部队登陆：{n} 次",
+    "ja": "部隊を上陸させる：{n}回",
+    "ko": "병력 상륙: {n}회"
    }
   },
   {
@@ -1462,7 +1756,10 @@
     "pt": "Vença uma batalha com um navio",
     "de": "Gewinne eine Schlacht mit einem Schiff",
     "fr": "Gagnez une bataille avec un navire",
-    "id": "Menangkan pertempuran dengan kapal"
+    "id": "Menangkan pertempuran dengan kapal",
+    "zh": "用船只赢得一场战斗",
+    "ja": "船で戦闘に勝利する",
+    "ko": "배로 전투에서 승리하기"
    },
    "many": {
     "az": "Gəmi ilə döyüş qazan: {n}",
@@ -1473,7 +1770,10 @@
     "pt": "Vença batalhas com navios: {n}",
     "de": "Gewinne Schlachten mit Schiffen: {n}",
     "fr": "Gagnez des batailles avec des navires : {n}",
-    "id": "Menangkan pertempuran dengan kapal: {n}"
+    "id": "Menangkan pertempuran dengan kapal: {n}",
+    "zh": "用船只赢得战斗：{n} 场",
+    "ja": "船で戦闘に勝利する：{n}回",
+    "ko": "배로 전투 승리: {n}회"
    }
   },
   {
@@ -1489,7 +1789,10 @@
     "pt": "Melhore um navio",
     "de": "Verbessere ein Schiff",
     "fr": "Améliorez un navire",
-    "id": "Tingkatkan kapal"
+    "id": "Tingkatkan kapal",
+    "zh": "升级一艘船",
+    "ja": "船を強化する",
+    "ko": "배 강화하기"
    },
    "many": {
     "az": "Gəmi yüksəlt: {n}",
@@ -1500,7 +1803,10 @@
     "pt": "Melhore navios: {n}",
     "de": "Verbessere Schiffe: {n}",
     "fr": "Améliorez des navires : {n}",
-    "id": "Tingkatkan kapal: {n}"
+    "id": "Tingkatkan kapal: {n}",
+    "zh": "升级船只：{n} 次",
+    "ja": "船を強化する：{n}回",
+    "ko": "배 강화: {n}회"
    }
   },
   {
@@ -1516,7 +1822,10 @@
     "pt": "Construa um porto",
     "de": "Baue einen Hafen",
     "fr": "Construisez un port",
-    "id": "Bangun pelabuhan"
+    "id": "Bangun pelabuhan",
+    "zh": "建造一座港口",
+    "ja": "港を建てる",
+    "ko": "항구 짓기"
    },
    "many": {
     "az": "Liman tik: {n}",
@@ -1527,7 +1836,10 @@
     "pt": "Construa portos: {n}",
     "de": "Baue Häfen: {n}",
     "fr": "Construisez des ports : {n}",
-    "id": "Bangun pelabuhan: {n}"
+    "id": "Bangun pelabuhan: {n}",
+    "zh": "建造港口：{n} 座",
+    "ja": "港を建てる：{n}か所",
+    "ko": "항구 건설: {n}개"
    }
   },
   {
@@ -1543,7 +1855,10 @@
     "pt": "Tome uma capital inimiga",
     "de": "Nimm eine feindliche Hauptstadt ein",
     "fr": "Prenez une capitale ennemie",
-    "id": "Rebut ibu kota musuh"
+    "id": "Rebut ibu kota musuh",
+    "zh": "攻占一座敌方首都",
+    "ja": "敵の首都を奪う",
+    "ko": "적의 수도 점령하기"
    },
    "many": {
     "az": "Paytaxt al: {n}",
@@ -1554,7 +1869,10 @@
     "pt": "Tome capitais: {n}",
     "de": "Nimm Hauptstädte ein: {n}",
     "fr": "Prenez des capitales : {n}",
-    "id": "Rebut ibu kota: {n}"
+    "id": "Rebut ibu kota: {n}",
+    "zh": "攻占首都：{n} 座",
+    "ja": "首都を奪う：{n}か所",
+    "ko": "수도 점령: {n}곳"
    }
   },
   {
@@ -1570,7 +1888,10 @@
     "pt": "Invada uma cidade murada",
     "de": "Stürme eine ummauerte Stadt",
     "fr": "Prenez d'assaut une ville fortifiée",
-    "id": "Serbu kota bertembok"
+    "id": "Serbu kota bertembok",
+    "zh": "攻破一座有城墙的城镇",
+    "ja": "城壁のある町を攻め落とす",
+    "ko": "성벽 도시 함락하기"
    },
    "many": {
     "az": "Divarlı şəhər al: {n}",
@@ -1581,7 +1902,10 @@
     "pt": "Invada cidades muradas: {n}",
     "de": "Stürme ummauerte Städte: {n}",
     "fr": "Prenez d'assaut des villes fortifiées : {n}",
-    "id": "Serbu kota bertembok: {n}"
+    "id": "Serbu kota bertembok: {n}",
+    "zh": "攻破有城墙的城镇：{n} 座",
+    "ja": "城壁のある町を攻め落とす：{n}か所",
+    "ko": "성벽 도시 함락: {n}곳"
    }
   },
   {
@@ -1597,7 +1921,10 @@
     "pt": "Cerque uma cidade com muralhas",
     "de": "Ummauere eine Stadt",
     "fr": "Fortifiez une ville",
-    "id": "Bangun tembok kota"
+    "id": "Bangun tembok kota",
+    "zh": "为一座城镇修建城墙",
+    "ja": "町に城壁を築く",
+    "ko": "도시에 성벽 두르기"
    },
    "many": {
     "az": "Divar hör: {n}",
@@ -1608,7 +1935,10 @@
     "pt": "Construa muralhas: {n}",
     "de": "Baue Mauern: {n}",
     "fr": "Construisez des remparts : {n}",
-    "id": "Bangun tembok: {n}"
+    "id": "Bangun tembok: {n}",
+    "zh": "修建城墙：{n} 座",
+    "ja": "城壁を築く：{n}か所",
+    "ko": "성벽 건설: {n}개"
    }
   },
   {
@@ -1624,7 +1954,10 @@
     "pt": "Ataque terras inimigas",
     "de": "Überfalle feindliches Land",
     "fr": "Menez un raid en terre ennemie",
-    "id": "Serbu tanah musuh"
+    "id": "Serbu tanah musuh",
+    "zh": "突袭敌方土地",
+    "ja": "敵の土地を略奪する",
+    "ko": "적 땅 습격하기"
    },
    "many": {
     "az": "Basqın et: {n}",
@@ -1635,7 +1968,10 @@
     "pt": "Faça ataques: {n}",
     "de": "Führe Überfälle durch: {n}",
     "fr": "Menez des raids : {n}",
-    "id": "Lakukan penyerbuan: {n}"
+    "id": "Lakukan penyerbuan: {n}",
+    "zh": "发动突袭：{n} 次",
+    "ja": "略奪を行う：{n}回",
+    "ko": "습격 수행: {n}회"
    }
   },
   {
@@ -1651,7 +1987,10 @@
     "pt": "Destrua uma construção inimiga",
     "de": "Zerstöre ein feindliches Gebäude",
     "fr": "Détruisez un bâtiment ennemi",
-    "id": "Hancurkan bangunan musuh"
+    "id": "Hancurkan bangunan musuh",
+    "zh": "摧毁一座敌方建筑",
+    "ja": "敵の建物を破壊する",
+    "ko": "적 건물 파괴하기"
    },
    "many": {
     "az": "Düşmən binası dağıt: {n}",
@@ -1662,7 +2001,10 @@
     "pt": "Destrua construções inimigas: {n}",
     "de": "Zerstöre feindliche Gebäude: {n}",
     "fr": "Détruisez des bâtiments ennemis : {n}",
-    "id": "Hancurkan bangunan musuh: {n}"
+    "id": "Hancurkan bangunan musuh: {n}",
+    "zh": "摧毁敌方建筑：{n} 座",
+    "ja": "敵の建物を破壊する：{n}棟",
+    "ko": "적 건물 파괴: {n}개"
    }
   },
   {
@@ -1678,7 +2020,10 @@
     "pt": "Vença sem perder uma única cidade",
     "de": "Gewinne, ohne eine einzige Stadt zu verlieren",
     "fr": "Gagnez sans perdre une seule ville",
-    "id": "Menang tanpa kehilangan satu kota pun"
+    "id": "Menang tanpa kehilangan satu kota pun",
+    "zh": "在不丢失任何城镇的情况下获胜",
+    "ja": "町を1つも失わずに勝利する",
+    "ko": "도시를 하나도 잃지 않고 승리하기"
    },
    "many": {
     "az": "Şəhər itirmədən qələbə: {n}",
@@ -1689,7 +2034,10 @@
     "pt": "Vitórias sem perder uma cidade: {n}",
     "de": "Siege ohne Stadtverlust: {n}",
     "fr": "Victoires sans perdre de ville : {n}",
-    "id": "Menang tanpa kehilangan kota: {n}"
+    "id": "Menang tanpa kehilangan kota: {n}",
+    "zh": "不丢失城镇获胜：{n} 次",
+    "ja": "町を失わずに勝利：{n}回",
+    "ko": "도시를 잃지 않은 승리: {n}회"
    }
   },
   {
@@ -1705,7 +2053,10 @@
     "pt": "Conclua sua primeira partida online",
     "de": "Beende dein erstes Onlinespiel",
     "fr": "Terminez votre première partie en ligne",
-    "id": "Selesaikan permainan online pertamamu"
+    "id": "Selesaikan permainan online pertamamu",
+    "zh": "完成你的第一局在线游戏",
+    "ja": "初めてオンラインゲームを最後までプレイする",
+    "ko": "첫 온라인 게임 끝내기"
    },
    "many": {
     "az": "Online oyun bitir: {n}",
@@ -1716,7 +2067,10 @@
     "pt": "Conclua partidas online: {n}",
     "de": "Beende Onlinespiele: {n}",
     "fr": "Terminez des parties en ligne : {n}",
-    "id": "Selesaikan permainan online: {n}"
+    "id": "Selesaikan permainan online: {n}",
+    "zh": "完成在线游戏：{n} 局",
+    "ja": "オンラインゲームを最後までプレイする：{n}回",
+    "ko": "끝낸 온라인 게임: {n}판"
    }
   },
   {
@@ -1732,7 +2086,10 @@
     "pt": "Vença sua primeira partida online",
     "de": "Gewinne dein erstes Onlinespiel",
     "fr": "Gagnez votre première partie en ligne",
-    "id": "Menangkan permainan online pertamamu"
+    "id": "Menangkan permainan online pertamamu",
+    "zh": "赢得你的第一局在线游戏",
+    "ja": "初めてオンラインゲームに勝利する",
+    "ko": "첫 온라인 게임에서 승리하기"
    },
    "many": {
     "az": "Online qələbə: {n}",
@@ -1743,7 +2100,10 @@
     "pt": "Vitórias online: {n}",
     "de": "Online-Siege: {n}",
     "fr": "Victoires en ligne : {n}",
-    "id": "Kemenangan online: {n}"
+    "id": "Kemenangan online: {n}",
+    "zh": "在线胜利：{n} 次",
+    "ja": "オンラインでの勝利：{n}回",
+    "ko": "온라인 승리: {n}회"
    }
   },
   {
@@ -1759,7 +2119,10 @@
     "pt": "Vença uma batalha contra um jogador real",
     "de": "Gewinne eine Schlacht gegen einen echten Spieler",
     "fr": "Gagnez une bataille contre un vrai joueur",
-    "id": "Menangkan pertempuran melawan pemain sungguhan"
+    "id": "Menangkan pertempuran melawan pemain sungguhan",
+    "zh": "在与真人玩家的战斗中获胜",
+    "ja": "実際のプレイヤーとの戦闘に勝利する",
+    "ko": "실제 플레이어와의 전투에서 승리하기"
    },
    "many": {
     "az": "Canlı oyunçulara qarşı döyüş qazan: {n}",
@@ -1770,7 +2133,10 @@
     "pt": "Vença batalhas contra jogadores reais: {n}",
     "de": "Gewinne Schlachten gegen echte Spieler: {n}",
     "fr": "Gagnez des batailles contre de vrais joueurs : {n}",
-    "id": "Menangkan pertempuran melawan pemain sungguhan: {n}"
+    "id": "Menangkan pertempuran melawan pemain sungguhan: {n}",
+    "zh": "在与真人玩家的战斗中获胜：{n} 场",
+    "ja": "実際のプレイヤーとの戦闘に勝利する：{n}回",
+    "ko": "실제 플레이어와의 전투 승리: {n}회"
    }
   },
   {
@@ -1786,7 +2152,10 @@
     "pt": "Tome uma cidade de um jogador real",
     "de": "Nimm einem echten Spieler eine Stadt ab",
     "fr": "Prenez une ville à un vrai joueur",
-    "id": "Rebut kota dari pemain sungguhan"
+    "id": "Rebut kota dari pemain sungguhan",
+    "zh": "从真人玩家手中夺取一座城镇",
+    "ja": "実際のプレイヤーから町を奪う",
+    "ko": "실제 플레이어에게서 도시 빼앗기"
    },
    "many": {
     "az": "Canlı oyunçulardan şəhər al: {n}",
@@ -1797,7 +2166,10 @@
     "pt": "Tome cidades de jogadores reais: {n}",
     "de": "Nimm echten Spielern Städte ab: {n}",
     "fr": "Prenez des villes à de vrais joueurs : {n}",
-    "id": "Rebut kota dari pemain sungguhan: {n}"
+    "id": "Rebut kota dari pemain sungguhan: {n}",
+    "zh": "从真人玩家手中夺取城镇：{n} 座",
+    "ja": "実際のプレイヤーから町を奪う：{n}か所",
+    "ko": "실제 플레이어에게서 빼앗은 도시: {n}곳"
    }
   },
   {
@@ -1813,7 +2185,10 @@
     "pt": "Vença uma partida em equipe",
     "de": "Gewinne ein Teamspiel",
     "fr": "Gagnez une partie en équipe",
-    "id": "Menangkan permainan tim"
+    "id": "Menangkan permainan tim",
+    "zh": "赢得一局组队游戏",
+    "ja": "チーム戦に勝利する",
+    "ko": "팀 게임에서 승리하기"
    },
    "many": {
     "az": "Komanda oyununda qələbə: {n}",
@@ -1824,7 +2199,10 @@
     "pt": "Vitórias em partidas em equipe: {n}",
     "de": "Teamspiel-Siege: {n}",
     "fr": "Victoires en équipe : {n}",
-    "id": "Kemenangan permainan tim: {n}"
+    "id": "Kemenangan permainan tim: {n}",
+    "zh": "组队游戏胜利：{n} 次",
+    "ja": "チーム戦での勝利：{n}回",
+    "ko": "팀 게임 승리: {n}회"
    }
   },
   {
@@ -1840,7 +2218,10 @@
     "pt": "Conclua uma partida online com pelo menos 4 jogadores reais",
     "de": "Beende ein Onlinespiel mit mindestens 4 echten Spielern",
     "fr": "Terminez une partie en ligne avec au moins 4 vrais joueurs",
-    "id": "Selesaikan permainan online dengan minimal 4 pemain sungguhan"
+    "id": "Selesaikan permainan online dengan minimal 4 pemain sungguhan",
+    "zh": "完成一局至少有 4 名真人玩家的在线游戏",
+    "ja": "実際のプレイヤー4人以上のオンラインゲームを最後までプレイする",
+    "ko": "실제 플레이어 4명 이상과 온라인 게임 끝내기"
    },
    "many": {
     "az": "4+ canlı oyunçulu oyun bitir: {n}",
@@ -1851,7 +2232,10 @@
     "pt": "Conclua partidas com 4+ jogadores reais: {n}",
     "de": "Beende Spiele mit 4+ echten Spielern: {n}",
     "fr": "Terminez des parties avec 4+ vrais joueurs : {n}",
-    "id": "Selesaikan permainan dengan 4+ pemain sungguhan: {n}"
+    "id": "Selesaikan permainan dengan 4+ pemain sungguhan: {n}",
+    "zh": "完成有 4 名以上真人玩家的游戏：{n} 局",
+    "ja": "実際のプレイヤー4人以上のゲームを最後までプレイ：{n}回",
+    "ko": "실제 플레이어 4명 이상과 끝낸 게임: {n}판"
    }
   },
   {
@@ -1867,7 +2251,10 @@
     "pt": "Vença uma partida online com pelo menos 4 jogadores reais",
     "de": "Gewinne ein Onlinespiel mit mindestens 4 echten Spielern",
     "fr": "Gagnez une partie en ligne avec au moins 4 vrais joueurs",
-    "id": "Menangkan permainan online dengan minimal 4 pemain sungguhan"
+    "id": "Menangkan permainan online dengan minimal 4 pemain sungguhan",
+    "zh": "赢得一局至少有 4 名真人玩家的在线游戏",
+    "ja": "実際のプレイヤー4人以上のオンラインゲームで勝利する",
+    "ko": "실제 플레이어 4명 이상과의 온라인 게임에서 승리하기"
    },
    "many": {
     "az": "4+ canlı oyunçulu oyunda qələbə: {n}",
@@ -1878,7 +2265,10 @@
     "pt": "Vitórias em partidas com 4+ jogadores reais: {n}",
     "de": "Siege in Spielen mit 4+ echten Spielern: {n}",
     "fr": "Victoires dans des parties à 4+ vrais joueurs : {n}",
-    "id": "Kemenangan dalam permainan dengan 4+ pemain sungguhan: {n}"
+    "id": "Kemenangan dalam permainan dengan 4+ pemain sungguhan: {n}",
+    "zh": "在有 4 名以上真人玩家的游戏中获胜：{n} 次",
+    "ja": "実際のプレイヤー4人以上のゲームでの勝利：{n}回",
+    "ko": "실제 플레이어 4명 이상과의 게임 승리: {n}회"
    }
   },
   {
@@ -1894,7 +2284,10 @@
     "pt": "Vença na dificuldade Fácil",
     "de": "Gewinne auf Schwierigkeit Leicht",
     "fr": "Gagnez en difficulté Facile",
-    "id": "Menang di tingkat kesulitan Mudah"
+    "id": "Menang di tingkat kesulitan Mudah",
+    "zh": "在简单难度下获胜",
+    "ja": "難易度「やさしい」で勝利する",
+    "ko": "쉬움 난이도에서 승리하기"
    },
    "many": {
     "az": "Asan çətinlikdə qələbə: {n}",
@@ -1905,7 +2298,10 @@
     "pt": "Vitórias na dificuldade Fácil: {n}",
     "de": "Siege auf Schwierigkeit Leicht: {n}",
     "fr": "Victoires en difficulté Facile : {n}",
-    "id": "Kemenangan di tingkat Mudah: {n}"
+    "id": "Kemenangan di tingkat Mudah: {n}",
+    "zh": "简单难度胜利：{n} 次",
+    "ja": "難易度「やさしい」での勝利：{n}回",
+    "ko": "쉬움 난이도 승리: {n}회"
    }
   },
   {
@@ -1921,7 +2317,10 @@
     "pt": "Vença na dificuldade Normal",
     "de": "Gewinne auf Schwierigkeit Normal",
     "fr": "Gagnez en difficulté Normale",
-    "id": "Menang di tingkat kesulitan Normal"
+    "id": "Menang di tingkat kesulitan Normal",
+    "zh": "在普通难度下获胜",
+    "ja": "難易度「ふつう」で勝利する",
+    "ko": "보통 난이도에서 승리하기"
    },
    "many": {
     "az": "Normal çətinlikdə qələbə: {n}",
@@ -1932,7 +2331,10 @@
     "pt": "Vitórias na dificuldade Normal: {n}",
     "de": "Siege auf Schwierigkeit Normal: {n}",
     "fr": "Victoires en difficulté Normale : {n}",
-    "id": "Kemenangan di tingkat Normal: {n}"
+    "id": "Kemenangan di tingkat Normal: {n}",
+    "zh": "普通难度胜利：{n} 次",
+    "ja": "難易度「ふつう」での勝利：{n}回",
+    "ko": "보통 난이도 승리: {n}회"
    }
   },
   {
@@ -1948,7 +2350,10 @@
     "pt": "Vença na dificuldade Difícil",
     "de": "Gewinne auf Schwierigkeit Schwer",
     "fr": "Gagnez en difficulté Difficile",
-    "id": "Menang di tingkat kesulitan Sulit"
+    "id": "Menang di tingkat kesulitan Sulit",
+    "zh": "在困难难度下获胜",
+    "ja": "難易度「むずかしい」で勝利する",
+    "ko": "어려움 난이도에서 승리하기"
    },
    "many": {
     "az": "Çətin çətinlikdə qələbə: {n}",
@@ -1959,7 +2364,10 @@
     "pt": "Vitórias na dificuldade Difícil: {n}",
     "de": "Siege auf Schwierigkeit Schwer: {n}",
     "fr": "Victoires en difficulté Difficile : {n}",
-    "id": "Kemenangan di tingkat Sulit: {n}"
+    "id": "Kemenangan di tingkat Sulit: {n}",
+    "zh": "困难难度胜利：{n} 次",
+    "ja": "難易度「むずかしい」での勝利：{n}回",
+    "ko": "어려움 난이도 승리: {n}회"
    }
   },
   {
@@ -1975,7 +2383,10 @@
     "pt": "Vença na dificuldade Khagan",
     "de": "Gewinne auf Schwierigkeit Khagan",
     "fr": "Gagnez en difficulté Khagan",
-    "id": "Menang di tingkat kesulitan Khagan"
+    "id": "Menang di tingkat kesulitan Khagan",
+    "zh": "在可汗难度下获胜",
+    "ja": "難易度「カガン」で勝利する",
+    "ko": "카간 난이도에서 승리하기"
    },
    "many": {
     "az": "Xaqan çətinlikdə qələbə: {n}",
@@ -1986,7 +2397,10 @@
     "pt": "Vitórias na dificuldade Khagan: {n}",
     "de": "Siege auf Schwierigkeit Khagan: {n}",
     "fr": "Victoires en difficulté Khagan : {n}",
-    "id": "Kemenangan di tingkat Khagan: {n}"
+    "id": "Kemenangan di tingkat Khagan: {n}",
+    "zh": "可汗难度胜利：{n} 次",
+    "ja": "難易度「カガン」での勝利：{n}回",
+    "ko": "카간 난이도 승리: {n}회"
    }
   },
   {
@@ -2002,7 +2416,10 @@
     "pt": "Vença no modo Conquista",
     "de": "Gewinne im Modus Eroberung",
     "fr": "Gagnez en mode Conquête",
-    "id": "Menang dalam mode Penaklukan"
+    "id": "Menang dalam mode Penaklukan",
+    "zh": "在征服模式下获胜",
+    "ja": "征服モードで勝利する",
+    "ko": "정복 모드에서 승리하기"
    },
    "many": {
     "az": "Fəth rejimində qələbə: {n}",
@@ -2013,7 +2430,10 @@
     "pt": "Vitórias por Conquista: {n}",
     "de": "Eroberungssiege: {n}",
     "fr": "Victoires par conquête : {n}",
-    "id": "Kemenangan Penaklukan: {n}"
+    "id": "Kemenangan Penaklukan: {n}",
+    "zh": "征服胜利：{n} 次",
+    "ja": "征服での勝利：{n}回",
+    "ko": "정복 승리: {n}회"
    }
   },
   {
@@ -2029,7 +2449,10 @@
     "pt": "Vença no modo Limite de pontos",
     "de": "Gewinne im Modus Punktelimit",
     "fr": "Gagnez en mode Limite de points",
-    "id": "Menang dalam mode Batas Skor"
+    "id": "Menang dalam mode Batas Skor",
+    "zh": "在分数上限模式下获胜",
+    "ja": "スコア上限モードで勝利する",
+    "ko": "점수 제한 모드에서 승리하기"
    },
    "many": {
     "az": "Xal limiti rejimində qələbə: {n}",
@@ -2040,7 +2463,10 @@
     "pt": "Vitórias por Limite de pontos: {n}",
     "de": "Punktelimit-Siege: {n}",
     "fr": "Victoires en Limite de points : {n}",
-    "id": "Kemenangan Batas Skor: {n}"
+    "id": "Kemenangan Batas Skor: {n}",
+    "zh": "分数上限胜利：{n} 次",
+    "ja": "スコア上限での勝利：{n}回",
+    "ko": "점수 제한 승리: {n}회"
    }
   },
   {
@@ -2056,7 +2482,10 @@
     "pt": "Vença por Conquista ou Limite de pontos antes do fim do turno 60",
     "de": "Gewinne Eroberung oder Punktelimit, bevor Zug 60 vorbei ist",
     "fr": "Gagnez en Conquête ou en Limite de points avant la fin du tour 60",
-    "id": "Menang Penaklukan atau Batas Skor sebelum giliran 60 berakhir"
+    "id": "Menang Penaklukan atau Batas Skor sebelum giliran 60 berakhir",
+    "zh": "在第 60 回合结束前赢得征服或分数上限胜利",
+    "ja": "ターン60が終わる前に征服またはスコア上限で勝利する",
+    "ko": "60턴이 끝나기 전에 정복 또는 점수 제한으로 승리하기"
    },
    "many": {
     "az": "Fəth və ya xal limitində 60 turdan tez qələbə: {n}",
@@ -2067,7 +2496,10 @@
     "pt": "Vitórias por Conquista ou Limite de pontos em até 60 turnos: {n}",
     "de": "Eroberungs- oder Punktelimit-Siege innerhalb von 60 Zügen: {n}",
     "fr": "Victoires en Conquête ou en Limite de points en 60 tours : {n}",
-    "id": "Kemenangan Penaklukan atau Batas Skor dalam 60 giliran: {n}"
+    "id": "Kemenangan Penaklukan atau Batas Skor dalam 60 giliran: {n}",
+    "zh": "60 回合内的征服或分数上限胜利：{n} 次",
+    "ja": "60ターン以内の征服またはスコア上限での勝利：{n}回",
+    "ko": "60턴 이내 정복 또는 점수 제한 승리: {n}회"
    }
   },
   {
@@ -2083,7 +2515,10 @@
     "pt": "Vença num mapa Enorme ou Gigante",
     "de": "Gewinne auf einer riesigen oder gigantischen Karte",
     "fr": "Gagnez sur une carte Énorme ou Gigantesque",
-    "id": "Menang di peta Raksasa atau Kolosal"
+    "id": "Menang di peta Raksasa atau Kolosal",
+    "zh": "在巨大或超大地图上获胜",
+    "ja": "特大または超大マップで勝利する",
+    "ko": "거대하거나 매우 큰 지도에서 승리하기"
    },
    "many": {
     "az": "Böyük xəritələrdə qələbə: {n}",
@@ -2094,7 +2529,10 @@
     "pt": "Vitórias em mapas Enormes ou Gigantes: {n}",
     "de": "Siege auf riesigen oder gigantischen Karten: {n}",
     "fr": "Victoires sur cartes Énormes ou Gigantesques : {n}",
-    "id": "Kemenangan di peta Raksasa atau Kolosal: {n}"
+    "id": "Kemenangan di peta Raksasa atau Kolosal: {n}",
+    "zh": "巨大或超大地图胜利：{n} 次",
+    "ja": "特大または超大マップでの勝利：{n}回",
+    "ko": "거대하거나 매우 큰 지도에서 승리: {n}회"
    }
   },
   {
@@ -2110,7 +2548,10 @@
     "pt": "Vença uma partida com pelo menos 8 povos",
     "de": "Gewinne ein Spiel mit mindestens 8 Völkern",
     "fr": "Gagnez une partie avec au moins 8 peuples",
-    "id": "Menangkan permainan dengan minimal 8 bangsa"
+    "id": "Menangkan permainan dengan minimal 8 bangsa",
+    "zh": "在至少有 8 个民族的游戏中获胜",
+    "ja": "8民族以上のゲームで勝利する",
+    "ko": "8개 이상 민족이 참가한 게임에서 승리하기"
    },
    "many": {
     "az": "8+ xalqlı oyunda qələbə: {n}",
@@ -2121,7 +2562,10 @@
     "pt": "Vitórias com 8+ povos: {n}",
     "de": "Siege mit 8+ Völkern: {n}",
     "fr": "Victoires avec 8+ peuples : {n}",
-    "id": "Kemenangan dengan 8+ bangsa: {n}"
+    "id": "Kemenangan dengan 8+ bangsa: {n}",
+    "zh": "8 个以上民族的胜利：{n} 次",
+    "ja": "8民族以上での勝利：{n}回",
+    "ko": "8개 이상 민족과의 승리: {n}회"
    }
   },
   {
@@ -2137,7 +2581,10 @@
     "pt": "Vença no modo Sem alianças",
     "de": "Gewinne im Modus ohne Bündnisse",
     "fr": "Gagnez en mode Sans alliance",
-    "id": "Menang dalam mode Tanpa Aliansi"
+    "id": "Menang dalam mode Tanpa Aliansi",
+    "zh": "在无同盟模式下获胜",
+    "ja": "同盟なしモードで勝利する",
+    "ko": "동맹 없음 모드에서 승리하기"
    },
    "many": {
     "az": "İttifaqsız rejimdə qələbə: {n}",
@@ -2148,7 +2595,10 @@
     "pt": "Vitórias no modo Sem alianças: {n}",
     "de": "Siege ohne Bündnisse: {n}",
     "fr": "Victoires Sans alliance : {n}",
-    "id": "Kemenangan Tanpa Aliansi: {n}"
+    "id": "Kemenangan Tanpa Aliansi: {n}",
+    "zh": "无同盟胜利：{n} 次",
+    "ja": "同盟なしでの勝利：{n}回",
+    "ko": "동맹 없음 승리: {n}회"
    }
   },
   {
@@ -2164,7 +2614,10 @@
     "pt": "Vença com todas as vagas de rivais do mapa ocupadas",
     "de": "Gewinne, wenn jeder Gegnerplatz der Karte besetzt ist",
     "fr": "Gagnez avec toutes les places de rivaux de la carte occupées",
-    "id": "Menang dengan semua kursi lawan di peta terisi"
+    "id": "Menang dengan semua kursi lawan di peta terisi",
+    "zh": "在地图所有对手席位都被占满时获胜",
+    "ja": "マップのライバル枠がすべて埋まった状態で勝利する",
+    "ko": "지도의 모든 상대 자리가 찬 게임에서 승리하기"
    },
    "many": {
     "az": "Tam dolu xəritədə qələbə: {n}",
@@ -2175,7 +2628,10 @@
     "pt": "Vitórias em mapa cheio: {n}",
     "de": "Siege auf voller Karte: {n}",
     "fr": "Victoires sur une carte complète : {n}",
-    "id": "Kemenangan di peta penuh: {n}"
+    "id": "Kemenangan di peta penuh: {n}",
+    "zh": "满员地图胜利：{n} 次",
+    "ja": "満員のマップでの勝利：{n}回",
+    "ko": "꽉 찬 지도에서 승리: {n}회"
    }
   },
   {
@@ -2192,7 +2648,10 @@
     "pt": "Conclua partidas com estados diferentes: {n}",
     "de": "Beende Spiele mit verschiedenen Staaten: {n}",
     "fr": "Terminez des parties avec différents États : {n}",
-    "id": "Selesaikan permainan dengan negara berbeda: {n}"
+    "id": "Selesaikan permainan dengan negara berbeda: {n}",
+    "zh": "用不同国家完成游戏：{n} 个",
+    "ja": "異なる国でゲームを最後までプレイする：{n}か国",
+    "ko": "서로 다른 국가로 끝낸 게임: {n}"
    }
   },
   {
@@ -2209,7 +2668,10 @@
     "pt": "Vença com estados diferentes: {n}",
     "de": "Gewinne mit verschiedenen Staaten: {n}",
     "fr": "Gagnez avec différents États : {n}",
-    "id": "Menang dengan negara berbeda: {n}"
+    "id": "Menang dengan negara berbeda: {n}",
+    "zh": "用不同国家获胜：{n} 个",
+    "ja": "異なる国で勝利する：{n}か国",
+    "ko": "서로 다른 국가로 승리: {n}"
    }
   },
   {
@@ -2225,7 +2687,10 @@
     "pt": "Vença com um estado túrquico",
     "de": "Gewinne mit einem türkischen Staat",
     "fr": "Gagnez avec un État turc",
-    "id": "Menang dengan negara Turk"
+    "id": "Menang dengan negara Turk",
+    "zh": "用一个突厥国家获胜",
+    "ja": "テュルク系の国で勝利する",
+    "ko": "튀르크 국가로 승리하기"
    },
    "many": {
     "az": "Türk dövlətləri ilə qələbə: {n}",
@@ -2236,7 +2701,10 @@
     "pt": "Vitórias com estados túrquicos: {n}",
     "de": "Siege mit türkischen Staaten: {n}",
     "fr": "Victoires avec des États turcs : {n}",
-    "id": "Kemenangan dengan negara Turk: {n}"
+    "id": "Kemenangan dengan negara Turk: {n}",
+    "zh": "突厥国家胜利：{n} 次",
+    "ja": "テュルク系の国での勝利：{n}回",
+    "ko": "튀르크 국가로 승리: {n}회"
    }
   },
   {
@@ -2252,7 +2720,10 @@
     "pt": "Vença com um estado mundial",
     "de": "Gewinne mit einem Weltstaat",
     "fr": "Gagnez avec un État du monde",
-    "id": "Menang dengan negara dunia"
+    "id": "Menang dengan negara dunia",
+    "zh": "用一个世界国家获胜",
+    "ja": "世界の国で勝利する",
+    "ko": "세계 국가로 승리하기"
    },
    "many": {
     "az": "Dünya dövlətləri ilə qələbə: {n}",
@@ -2263,7 +2734,10 @@
     "pt": "Vitórias com estados mundiais: {n}",
     "de": "Siege mit Weltstaaten: {n}",
     "fr": "Victoires avec des États du monde : {n}",
-    "id": "Kemenangan dengan negara dunia: {n}"
+    "id": "Kemenangan dengan negara dunia: {n}",
+    "zh": "世界国家胜利：{n} 次",
+    "ja": "世界の国での勝利：{n}回",
+    "ko": "세계 국가로 승리: {n}회"
    }
   },
   {
@@ -2280,7 +2754,10 @@
     "pt": "Vença com estados túrquicos diferentes: {n}",
     "de": "Gewinne mit verschiedenen türkischen Staaten: {n}",
     "fr": "Gagnez avec différents États turcs : {n}",
-    "id": "Menang dengan negara Turk berbeda: {n}"
+    "id": "Menang dengan negara Turk berbeda: {n}",
+    "zh": "用不同的突厥国家获胜：{n} 个",
+    "ja": "異なるテュルク系の国で勝利する：{n}か国",
+    "ko": "서로 다른 튀르크 국가로 승리: {n}"
    }
   },
   {
@@ -2297,7 +2774,10 @@
     "pt": "Vença com estados mundiais diferentes: {n}",
     "de": "Gewinne mit verschiedenen Weltstaaten: {n}",
     "fr": "Gagnez avec différents États du monde : {n}",
-    "id": "Menang dengan negara dunia berbeda: {n}"
+    "id": "Menang dengan negara dunia berbeda: {n}",
+    "zh": "用不同的世界国家获胜：{n} 个",
+    "ja": "異なる世界の国で勝利する：{n}か国",
+    "ko": "서로 다른 세계 국가로 승리: {n}"
    }
   },
   {
@@ -2313,7 +2793,10 @@
     "pt": "Vença tendo só uma cidade na dificuldade Difícil ou Khagan",
     "de": "Gewinne auf Schwer oder Khagan, während du nur eine Stadt hältst",
     "fr": "Gagnez en ne tenant qu'une seule ville en difficulté Difficile ou Khagan",
-    "id": "Menang hanya dengan satu kota di tingkat kesulitan Sulit atau Khagan"
+    "id": "Menang hanya dengan satu kota di tingkat kesulitan Sulit atau Khagan",
+    "zh": "在困难或可汗难度下仅凭一座城镇获胜",
+    "ja": "難易度「むずかしい」か「カガン」で、町を1つだけ保持して勝利する",
+    "ko": "어려움 또는 카간 난이도에서 도시 하나만으로 승리하기"
    },
    "many": null
   },
@@ -2330,7 +2813,10 @@
     "pt": "Vença sem ganhar uma única batalha na dificuldade Difícil ou Khagan",
     "de": "Gewinne auf Schwer oder Khagan, ohne eine einzige Schlacht zu gewinnen",
     "fr": "Gagnez sans remporter une seule bataille en difficulté Difficile ou Khagan",
-    "id": "Menang tanpa memenangkan satu pertempuran pun di tingkat kesulitan Sulit atau Khagan"
+    "id": "Menang tanpa memenangkan satu pertempuran pun di tingkat kesulitan Sulit atau Khagan",
+    "zh": "在困难或可汗难度下不赢一场战斗而获胜",
+    "ja": "難易度「むずかしい」か「カガン」で、戦闘に1度も勝たずに勝利する",
+    "ko": "어려움 또는 카간 난이도에서 전투를 한 번도 이기지 않고 승리하기"
    },
    "many": null
   },
@@ -2347,7 +2833,10 @@
     "pt": "Vença sem perder um único soldado na dificuldade Difícil ou Khagan",
     "de": "Gewinne auf Schwer oder Khagan, ohne einen einzigen Soldaten zu verlieren",
     "fr": "Gagnez sans perdre un seul soldat en difficulté Difficile ou Khagan",
-    "id": "Menang tanpa kehilangan satu prajurit pun di tingkat kesulitan Sulit atau Khagan"
+    "id": "Menang tanpa kehilangan satu prajurit pun di tingkat kesulitan Sulit atau Khagan",
+    "zh": "在困难或可汗难度下不损失一名士兵而获胜",
+    "ja": "難易度「むずかしい」か「カガン」で、兵士を1人も失わずに勝利する",
+    "ko": "어려움 또는 카간 난이도에서 병사를 한 명도 잃지 않고 승리하기"
    },
    "many": null
   },
@@ -2364,7 +2853,10 @@
     "pt": "Sobreviva a uma rebelião e vença",
     "de": "Überstehe einen Aufstand und gewinne",
     "fr": "Survivez à une rébellion et gagnez",
-    "id": "Bertahan dari pemberontakan dan menang"
+    "id": "Bertahan dari pemberontakan dan menang",
+    "zh": "挺过叛乱并获胜",
+    "ja": "反乱を乗り越えて勝利する",
+    "ko": "반란을 이겨 내고 승리하기"
    },
    "many": null
   },
@@ -2381,7 +2873,10 @@
     "pt": "Vença por Conquista na dificuldade Khagan",
     "de": "Gewinne Eroberung auf Schwierigkeit Khagan",
     "fr": "Gagnez en Conquête en difficulté Khagan",
-    "id": "Menang Penaklukan di tingkat kesulitan Khagan"
+    "id": "Menang Penaklukan di tingkat kesulitan Khagan",
+    "zh": "在可汗难度下赢得征服胜利",
+    "ja": "難易度「カガン」で征服勝利する",
+    "ko": "카간 난이도에서 정복 승리하기"
    },
    "many": null
   },
@@ -2398,7 +2893,10 @@
     "pt": "Vença num mapa Gigante na dificuldade Khagan",
     "de": "Gewinne auf einer gigantischen Karte auf Schwierigkeit Khagan",
     "fr": "Gagnez sur une carte Gigantesque en difficulté Khagan",
-    "id": "Menang di peta Kolosal pada tingkat kesulitan Khagan"
+    "id": "Menang di peta Kolosal pada tingkat kesulitan Khagan",
+    "zh": "在可汗难度下于超大地图获胜",
+    "ja": "難易度「カガン」の超大マップで勝利する",
+    "ko": "카간 난이도의 매우 큰 지도에서 승리하기"
    },
    "many": null
   },
@@ -2415,7 +2913,10 @@
     "pt": "Vença por Conquista ou Limite de pontos antes do fim do turno 30",
     "de": "Gewinne Eroberung oder Punktelimit, bevor Zug 30 vorbei ist",
     "fr": "Gagnez en Conquête ou en Limite de points avant la fin du tour 30",
-    "id": "Menang Penaklukan atau Batas Skor sebelum giliran 30 berakhir"
+    "id": "Menang Penaklukan atau Batas Skor sebelum giliran 30 berakhir",
+    "zh": "在第 30 回合结束前赢得征服或分数上限胜利",
+    "ja": "ターン30が終わる前に征服またはスコア上限で勝利する",
+    "ko": "30턴이 끝나기 전에 정복 또는 점수 제한으로 승리하기"
    },
    "many": null
   },
@@ -2432,7 +2933,10 @@
     "pt": "Perca sua capital e mesmo assim vença",
     "de": "Verliere deine Hauptstadt und gewinne trotzdem",
     "fr": "Perdez votre capitale et gagnez quand même",
-    "id": "Kehilangan ibu kota tetapi tetap menang"
+    "id": "Kehilangan ibu kota tetapi tetap menang",
+    "zh": "失去首都后仍然获胜",
+    "ja": "首都を失ってもなお勝利する",
+    "ko": "수도를 잃고도 승리하기"
    },
    "many": null
   },
@@ -2450,7 +2954,10 @@
     "pt": "Ganhe conquistas: {n}",
     "de": "Verdiene Erfolge: {n}",
     "fr": "Obtenez des succès : {n}",
-    "id": "Raih pencapaian: {n}"
+    "id": "Raih pencapaian: {n}",
+    "zh": "获得成就：{n} 个",
+    "ja": "実績を獲得する：{n}個",
+    "ko": "업적 달성: {n}개"
    }
   }
  ],
@@ -2470,7 +2977,10 @@
     "pt": "Primeiro Sangue",
     "de": "Erstes Blut",
     "fr": "Premier sang",
-    "id": "Darah Pertama"
+    "id": "Darah Pertama",
+    "zh": "第一滴血",
+    "ja": "初陣の血",
+    "ko": "첫 피"
    },
    "rewards": [
     "medal"
@@ -2491,7 +3001,10 @@
     "pt": "Guarda da Fronteira",
     "de": "Grenzwächter",
     "fr": "Garde-frontière",
-    "id": "Penjaga Perbatasan"
+    "id": "Penjaga Perbatasan",
+    "zh": "戍边者",
+    "ja": "国境の守り手",
+    "ko": "국경 수비대"
    },
    "rewards": [
     "medal"
@@ -2512,7 +3025,10 @@
     "pt": "Alp",
     "de": "Alp",
     "fr": "Alp",
-    "id": "Alp"
+    "id": "Alp",
+    "zh": "阿尔普勇士",
+    "ja": "アルプ",
+    "ko": "알프"
    },
    "rewards": [
     "medal"
@@ -2533,7 +3049,10 @@
     "pt": "Lobo de Guerra",
     "de": "Kriegswolf",
     "fr": "Loup de guerre",
-    "id": "Serigala Perang"
+    "id": "Serigala Perang",
+    "zh": "战狼",
+    "ja": "戦の狼",
+    "ko": "전쟁 늑대"
    },
    "rewards": [
     "medal"
@@ -2554,7 +3073,10 @@
     "pt": "Centurião",
     "de": "Zenturio",
     "fr": "Centurion",
-    "id": "Perwira Seratus"
+    "id": "Perwira Seratus",
+    "zh": "百夫长",
+    "ja": "百人隊長",
+    "ko": "백인대장"
    },
    "rewards": [
     "medal",
@@ -2576,7 +3098,10 @@
     "pt": "Comandante de Mil",
     "de": "Herr über Tausend",
     "fr": "Chef de mille",
-    "id": "Panglima Seribu"
+    "id": "Panglima Seribu",
+    "zh": "千夫长",
+    "ja": "千人隊長",
+    "ko": "천인대장"
    },
    "rewards": [
     "medal",
@@ -2598,7 +3123,10 @@
     "pt": "Senhor de Dez Mil",
     "de": "Herr über Zehntausend",
     "fr": "Seigneur de dix mille",
-    "id": "Penguasa Sepuluh Ribu"
+    "id": "Penguasa Sepuluh Ribu",
+    "zh": "万户之主",
+    "ja": "万人の主",
+    "ko": "만인의 군주"
    },
    "rewards": [
     "medal",
@@ -2621,7 +3149,10 @@
     "pt": "Herói dos Heróis",
     "de": "Held der Helden",
     "fr": "Héros des héros",
-    "id": "Pahlawan dari Segala Pahlawan"
+    "id": "Pahlawan dari Segala Pahlawan",
+    "zh": "英雄中的英雄",
+    "ja": "英雄の中の英雄",
+    "ko": "영웅 중의 영웅"
    },
    "rewards": [
     "medal",
@@ -2644,7 +3175,10 @@
     "pt": "Um Dia Feroz",
     "de": "Ein wilder Tag",
     "fr": "Une rude journée",
-    "id": "Hari yang Ganas"
+    "id": "Hari yang Ganas",
+    "zh": "激战之日",
+    "ja": "激しき一日",
+    "ko": "치열한 하루"
    },
    "rewards": [
     "medal"
@@ -2665,7 +3199,10 @@
     "pt": "Campo Sangrento",
     "de": "Blutiges Feld",
     "fr": "Champ sanglant",
-    "id": "Medan Berdarah"
+    "id": "Medan Berdarah",
+    "zh": "血染沙场",
+    "ja": "血染めの戦場",
+    "ko": "피의 전장"
    },
    "rewards": [
     "medal"
@@ -2686,7 +3223,10 @@
     "pt": "Enchente Imparável",
     "de": "Unaufhaltsame Flut",
     "fr": "Déferlante irrésistible",
-    "id": "Banjir Tak Terbendung"
+    "id": "Banjir Tak Terbendung",
+    "zh": "势不可挡",
+    "ja": "止まらぬ奔流",
+    "ko": "멈출 수 없는 홍수"
    },
    "rewards": [
     "medal",
@@ -2708,7 +3248,10 @@
     "pt": "Saga das Cem Batalhas",
     "de": "Saga der hundert Schlachten",
     "fr": "Saga des cent batailles",
-    "id": "Hikayat Seratus Pertempuran"
+    "id": "Hikayat Seratus Pertempuran",
+    "zh": "百战史诗",
+    "ja": "百戦の叙事詩",
+    "ko": "백 전투의 서사시"
    },
    "rewards": [
     "medal",
@@ -2731,7 +3274,10 @@
     "pt": "Abala-Tronos",
     "de": "Thronerschütterer",
     "fr": "Ébranleur de trônes",
-    "id": "Pengguncang Takhta"
+    "id": "Pengguncang Takhta",
+    "zh": "撼动王座",
+    "ja": "玉座を揺るがす者",
+    "ko": "왕좌를 흔드는 자"
    },
    "rewards": [
     "medal"
@@ -2752,7 +3298,10 @@
     "pt": "Quebra-Coroas",
     "de": "Kronenbrecher",
     "fr": "Briseur de couronnes",
-    "id": "Pematah Mahkota"
+    "id": "Pematah Mahkota",
+    "zh": "碎冠者",
+    "ja": "王冠を砕く者",
+    "ko": "왕관을 깨뜨리는 자"
    },
    "rewards": [
     "medal",
@@ -2774,7 +3323,10 @@
     "pt": "Flagelo dos Governantes",
     "de": "Fluch der Herrscher",
     "fr": "Fléau des souverains",
-    "id": "Momok Para Penguasa"
+    "id": "Momok Para Penguasa",
+    "zh": "君王克星",
+    "ja": "君主たちの災い",
+    "ko": "통치자들의 재앙"
    },
    "rewards": [
     "medal",
@@ -2797,7 +3349,10 @@
     "pt": "Khagan dos Khagans",
     "de": "Khagan der Khagane",
     "fr": "Khagan des khagans",
-    "id": "Khagan dari Segala Khagan"
+    "id": "Khagan dari Segala Khagan",
+    "zh": "可汗之可汗",
+    "ja": "カガンの中のカガン",
+    "ko": "카간 중의 카간"
    },
    "rewards": [
     "medal",
@@ -2820,7 +3375,10 @@
     "pt": "Caçador de Comandantes",
     "de": "Feldherrenjäger",
     "fr": "Chasseur de commandants",
-    "id": "Pemburu Panglima"
+    "id": "Pemburu Panglima",
+    "zh": "将领猎手",
+    "ja": "指揮官狩り",
+    "ko": "지휘관 사냥꾼"
    },
    "rewards": [
     "medal"
@@ -2841,7 +3399,10 @@
     "pt": "Tomador de Estandartes",
     "de": "Bannerräuber",
     "fr": "Preneur d'étendards",
-    "id": "Perampas Panji"
+    "id": "Perampas Panji",
+    "zh": "夺旗者",
+    "ja": "旗を奪う者",
+    "ko": "깃발을 빼앗는 자"
    },
    "rewards": [
     "medal"
@@ -2862,7 +3423,10 @@
     "pt": "Campeão dos Campeões",
     "de": "Champion der Champions",
     "fr": "Champion des champions",
-    "id": "Juara dari Segala Juara"
+    "id": "Juara dari Segala Juara",
+    "zh": "冠军中的冠军",
+    "ja": "勇者の中の勇者",
+    "ko": "용사 중의 용사"
    },
    "rewards": [
     "medal",
@@ -2884,7 +3448,10 @@
     "pt": "Golpe Inicial",
     "de": "Eröffnungsschlag",
     "fr": "Coup d'envoi",
-    "id": "Serangan Pembuka"
+    "id": "Serangan Pembuka",
+    "zh": "先发制人",
+    "ja": "先制の一撃",
+    "ko": "첫 일격"
    },
    "rewards": [
     "medal"
@@ -2905,7 +3472,10 @@
     "pt": "Mestre do Assalto",
     "de": "Meister des Sturms",
     "fr": "Maître de l'assaut",
-    "id": "Ahli Serbuan"
+    "id": "Ahli Serbuan",
+    "zh": "突击大师",
+    "ja": "強襲の達人",
+    "ko": "돌격의 달인"
    },
    "rewards": [
     "medal"
@@ -2926,7 +3496,10 @@
     "pt": "Punho de Ferro",
     "de": "Eiserne Faust",
     "fr": "Poing de fer",
-    "id": "Tinju Besi"
+    "id": "Tinju Besi",
+    "zh": "铁拳",
+    "ja": "鉄の拳",
+    "ko": "철권"
    },
    "rewards": [
     "medal",
@@ -2948,7 +3521,10 @@
     "pt": "Marcha Sem Fim",
     "de": "Endloser Marsch",
     "fr": "Marche sans fin",
-    "id": "Barisan Tanpa Akhir"
+    "id": "Barisan Tanpa Akhir",
+    "zh": "无尽征途",
+    "ja": "果てなき行軍",
+    "ko": "끝없는 진군"
    },
    "rewards": [
     "medal",
@@ -2971,7 +3547,10 @@
     "pt": "Primeiro Chão",
     "de": "Erster Boden",
     "fr": "Premières terres",
-    "id": "Tanah Pertama"
+    "id": "Tanah Pertama",
+    "zh": "第一片土地",
+    "ja": "最初の土地",
+    "ko": "첫 땅"
    },
    "rewards": [
     "medal"
@@ -2992,7 +3571,10 @@
     "pt": "Construtor da Pátria",
     "de": "Heimatbauer",
     "fr": "Bâtisseur de patrie",
-    "id": "Pembangun Tanah Air"
+    "id": "Pembangun Tanah Air",
+    "zh": "家园缔造者",
+    "ja": "祖国の建設者",
+    "ko": "조국의 건설자"
    },
    "rewards": [
     "medal"
@@ -3013,7 +3595,10 @@
     "pt": "Domínio do Bei",
     "de": "Reich des Beys",
     "fr": "Domaine du bey",
-    "id": "Wilayah Bey"
+    "id": "Wilayah Bey",
+    "zh": "贝伊领地",
+    "ja": "ベイの領地",
+    "ko": "베이의 영지"
    },
    "rewards": [
     "medal"
@@ -3034,7 +3619,10 @@
     "pt": "Reunidor de Terras",
     "de": "Landsammler",
     "fr": "Rassembleur de terres",
-    "id": "Pengumpul Tanah"
+    "id": "Pengumpul Tanah",
+    "zh": "聚土者",
+    "ja": "土地を集める者",
+    "ko": "땅을 모으는 자"
    },
    "rewards": [
     "medal"
@@ -3055,7 +3643,10 @@
     "pt": "Conquistador",
     "de": "Eroberer",
     "fr": "Conquérant",
-    "id": "Penakluk"
+    "id": "Penakluk",
+    "zh": "征服者",
+    "ja": "征服者",
+    "ko": "정복자"
    },
    "rewards": [
     "medal"
@@ -3076,7 +3667,10 @@
     "pt": "Ilkhan",
     "de": "Ilkhan",
     "fr": "Ilkhan",
-    "id": "Ilkhan"
+    "id": "Ilkhan",
+    "zh": "伊儿汗",
+    "ja": "イルハン",
+    "ko": "일칸"
    },
    "rewards": [
     "medal",
@@ -3098,7 +3692,10 @@
     "pt": "Conquistador do Mundo",
     "de": "Eroberer der Welt",
     "fr": "Conquérant du monde",
-    "id": "Penakluk Dunia"
+    "id": "Penakluk Dunia",
+    "zh": "世界征服者",
+    "ja": "世界の征服者",
+    "ko": "세계의 정복자"
    },
    "rewards": [
     "medal",
@@ -3121,7 +3718,10 @@
     "pt": "Tudo Sob o Céu",
     "de": "Alles unter dem Himmel",
     "fr": "Tout ce qui est sous le ciel",
-    "id": "Seluruh Kolong Langit"
+    "id": "Seluruh Kolong Langit",
+    "zh": "普天之下",
+    "ja": "天下のすべて",
+    "ko": "하늘 아래 모든 것"
    },
    "rewards": [
     "medal",
@@ -3144,7 +3744,10 @@
     "pt": "Cai uma Bandeira Estrangeira",
     "de": "Eine fremde Flagge fällt",
     "fr": "Un drapeau étranger tombe",
-    "id": "Bendera Asing Tumbang"
+    "id": "Bendera Asing Tumbang",
+    "zh": "异旗倒下",
+    "ja": "異国の旗が落ちる",
+    "ko": "적의 깃발이 쓰러지다"
    },
    "rewards": [
     "medal"
@@ -3165,7 +3768,10 @@
     "pt": "Tomador de Fortes",
     "de": "Festungsbezwinger",
     "fr": "Preneur de forts",
-    "id": "Perebut Benteng"
+    "id": "Perebut Benteng",
+    "zh": "拔寨者",
+    "ja": "砦を奪う者",
+    "ko": "요새 점령자"
    },
    "rewards": [
     "medal"
@@ -3186,7 +3792,10 @@
     "pt": "Senhor das Cidades",
     "de": "Herr der Städte",
     "fr": "Maître des villes",
-    "id": "Penguasa Kota-Kota"
+    "id": "Penguasa Kota-Kota",
+    "zh": "城市之主",
+    "ja": "都市の主",
+    "ko": "도시의 주인"
    },
    "rewards": [
     "medal",
@@ -3208,7 +3817,10 @@
     "pt": "Quebra-Impérios",
     "de": "Reichsbrecher",
     "fr": "Briseur d'empires",
-    "id": "Penghancur Kekaisaran"
+    "id": "Penghancur Kekaisaran",
+    "zh": "帝国粉碎者",
+    "ja": "帝国を砕く者",
+    "ko": "제국 파괴자"
    },
    "rewards": [
     "medal",
@@ -3231,7 +3843,10 @@
     "pt": "Três Cidades",
     "de": "Drei Städte",
     "fr": "Trois villes",
-    "id": "Tiga Kota"
+    "id": "Tiga Kota",
+    "zh": "三城",
+    "ja": "三つの町",
+    "ko": "세 도시"
    },
    "rewards": [
     "medal"
@@ -3252,7 +3867,10 @@
     "pt": "Beilhique de Cinco Cidades",
     "de": "Beylik der fünf Städte",
     "fr": "Beylicat des cinq villes",
-    "id": "Beylik Lima Kota"
+    "id": "Beylik Lima Kota",
+    "zh": "五城贝伊国",
+    "ja": "五つの町のベイリク",
+    "ko": "다섯 도시의 베일리크"
    },
    "rewards": [
     "medal"
@@ -3273,7 +3891,10 @@
     "pt": "Oito Estrelas",
     "de": "Acht Sterne",
     "fr": "Huit étoiles",
-    "id": "Delapan Bintang"
+    "id": "Delapan Bintang",
+    "zh": "八星",
+    "ja": "八つの星",
+    "ko": "여덟 별"
    },
    "rewards": [
     "medal",
@@ -3295,7 +3916,10 @@
     "pt": "Doze Portões",
     "de": "Zwölf Tore",
     "fr": "Douze portes",
-    "id": "Dua Belas Gerbang"
+    "id": "Dua Belas Gerbang",
+    "zh": "十二城门",
+    "ja": "十二の門",
+    "ko": "열두 성문"
    },
    "rewards": [
     "medal",
@@ -3318,7 +3942,10 @@
     "pt": "Senhor de Vinte Coroas",
     "de": "Herr der zwanzig Kronen",
     "fr": "Seigneur des vingt couronnes",
-    "id": "Penguasa Dua Puluh Mahkota"
+    "id": "Penguasa Dua Puluh Mahkota",
+    "zh": "二十冠之主",
+    "ja": "二十の王冠の主",
+    "ko": "스무 왕관의 군주"
    },
    "rewards": [
     "medal",
@@ -3341,7 +3968,10 @@
     "pt": "Pastagem",
     "de": "Weideland",
     "fr": "Pâturage",
-    "id": "Padang Rumput"
+    "id": "Padang Rumput",
+    "zh": "牧场",
+    "ja": "牧草地",
+    "ko": "목초지"
    },
    "rewards": [
     "medal"
@@ -3362,7 +3992,10 @@
     "pt": "Yurt da Estepe",
     "de": "Steppenjurte",
     "fr": "Yourte des steppes",
-    "id": "Yurt Stepa"
+    "id": "Yurt Stepa",
+    "zh": "草原毡帐",
+    "ja": "草原のユルト",
+    "ko": "초원의 유르트"
    },
    "rewards": [
     "medal"
@@ -3383,7 +4016,10 @@
     "pt": "Reino Vasto",
     "de": "Weites Reich",
     "fr": "Vaste royaume",
-    "id": "Wilayah Luas"
+    "id": "Wilayah Luas",
+    "zh": "广袤疆域",
+    "ja": "広大な王国",
+    "ko": "광대한 왕국"
    },
    "rewards": [
     "medal",
@@ -3405,7 +4041,10 @@
     "pt": "Sem Fronteiras",
     "de": "Grenzenlos",
     "fr": "Sans limites",
-    "id": "Tanpa Batas"
+    "id": "Tanpa Batas",
+    "zh": "无边无际",
+    "ja": "果てなき大地",
+    "ko": "끝없는 영토"
    },
    "rewards": [
     "medal",
@@ -3428,7 +4067,10 @@
     "pt": "Entrou para a História",
     "de": "In die Geschichte eingegangen",
     "fr": "Entré dans l'histoire",
-    "id": "Tercatat dalam Sejarah"
+    "id": "Tercatat dalam Sejarah",
+    "zh": "载入史册",
+    "ja": "歴史の彼方へ",
+    "ko": "역사 속으로"
    },
    "rewards": [
     "medal"
@@ -3449,7 +4091,10 @@
     "pt": "Juiz das Nações",
     "de": "Richter der Völker",
     "fr": "Juge des nations",
-    "id": "Hakim Bangsa-Bangsa"
+    "id": "Hakim Bangsa-Bangsa",
+    "zh": "万国裁决者",
+    "ja": "諸民族の裁き手",
+    "ko": "민족들의 심판자"
    },
    "rewards": [
     "medal",
@@ -3471,7 +4116,10 @@
     "pt": "O Último de Pé",
     "de": "Der Letzte, der steht",
     "fr": "Le dernier debout",
-    "id": "Yang Terakhir Bertahan"
+    "id": "Yang Terakhir Bertahan",
+    "zh": "最后的幸存者",
+    "ja": "最後に立つ者",
+    "ko": "최후의 생존자"
    },
    "rewards": [
     "medal",
@@ -3494,7 +4142,10 @@
     "pt": "Mudador de Eras",
     "de": "Wandler der Zeitalter",
     "fr": "Celui qui change les époques",
-    "id": "Pengubah Zaman"
+    "id": "Pengubah Zaman",
+    "zh": "改天换代",
+    "ja": "時代を変える者",
+    "ko": "시대를 바꾸는 자"
    },
    "rewards": [
     "medal",
@@ -3517,7 +4168,10 @@
     "pt": "Ascensão",
     "de": "Aufstieg",
     "fr": "Ascension",
-    "id": "Naik Takhta"
+    "id": "Naik Takhta",
+    "zh": "登基",
+    "ja": "即位",
+    "ko": "즉위"
    },
    "rewards": [
     "medal"
@@ -3538,7 +4192,10 @@
     "pt": "Jovem Bei",
     "de": "Junger Bey",
     "fr": "Jeune bey",
-    "id": "Bey Muda"
+    "id": "Bey Muda",
+    "zh": "年轻的贝伊",
+    "ja": "若きベイ",
+    "ko": "젊은 베이"
    },
    "rewards": [
     "medal"
@@ -3559,7 +4216,10 @@
     "pt": "Governante Experiente",
     "de": "Erfahrener Herrscher",
     "fr": "Souverain aguerri",
-    "id": "Penguasa Berpengalaman"
+    "id": "Penguasa Berpengalaman",
+    "zh": "老练的君主",
+    "ja": "熟練の君主",
+    "ko": "노련한 통치자"
    },
    "rewards": [
     "medal"
@@ -3580,7 +4240,10 @@
     "pt": "Ancião do Kurultai",
     "de": "Ältester des Kurultai",
     "fr": "Ancien du kurultai",
-    "id": "Tetua Kurultai"
+    "id": "Tetua Kurultai",
+    "zh": "忽里勒台元老",
+    "ja": "クリルタイの長老",
+    "ko": "쿠릴타이의 원로"
    },
    "rewards": [
     "medal"
@@ -3601,7 +4264,10 @@
     "pt": "Fundador de Dinastia",
     "de": "Begründer einer Dynastie",
     "fr": "Fondateur de dynastie",
-    "id": "Pendiri Dinasti"
+    "id": "Pendiri Dinasti",
+    "zh": "王朝缔造者",
+    "ja": "王朝の開祖",
+    "ko": "왕조의 창시자"
    },
    "rewards": [
     "medal",
@@ -3623,7 +4289,10 @@
     "pt": "Governante das Eras",
     "de": "Herrscher der Zeitalter",
     "fr": "Souverain des âges",
-    "id": "Penguasa Sepanjang Zaman"
+    "id": "Penguasa Sepanjang Zaman",
+    "zh": "千古之君",
+    "ja": "時代の支配者",
+    "ko": "시대의 통치자"
    },
    "rewards": [
     "medal",
@@ -3646,7 +4315,10 @@
     "pt": "Khan Eterno",
     "de": "Ewiger Khan",
     "fr": "Khan éternel",
-    "id": "Khan Abadi"
+    "id": "Khan Abadi",
+    "zh": "永恒之汗",
+    "ja": "永遠のハン",
+    "ko": "영원한 칸"
    },
    "rewards": [
     "medal",
@@ -3669,7 +4341,10 @@
     "pt": "Primeiro Triunfo",
     "de": "Erster Triumph",
     "fr": "Premier triomphe",
-    "id": "Kejayaan Pertama"
+    "id": "Kejayaan Pertama",
+    "zh": "首次凯旋",
+    "ja": "最初の凱旋",
+    "ko": "첫 승리"
    },
    "rewards": [
     "medal"
@@ -3690,7 +4365,10 @@
     "pt": "Estrada da Vitória",
     "de": "Weg des Sieges",
     "fr": "Route de la victoire",
-    "id": "Jalan Kemenangan"
+    "id": "Jalan Kemenangan",
+    "zh": "胜利之路",
+    "ja": "勝利の道",
+    "ko": "승리의 길"
    },
    "rewards": [
     "medal"
@@ -3711,7 +4389,10 @@
     "pt": "Dez Triunfos",
     "de": "Zehn Triumphe",
     "fr": "Dix triomphes",
-    "id": "Sepuluh Kejayaan"
+    "id": "Sepuluh Kejayaan",
+    "zh": "十次凯旋",
+    "ja": "十度の凱旋",
+    "ko": "열 번의 승리"
    },
    "rewards": [
     "medal"
@@ -3732,7 +4413,10 @@
     "pt": "Escolhido pelo Destino",
     "de": "Vom Schicksal erwählt",
     "fr": "Élu du destin",
-    "id": "Pilihan Takdir"
+    "id": "Pilihan Takdir",
+    "zh": "天命所归",
+    "ja": "運命に選ばれし者",
+    "ko": "운명이 택한 자"
    },
    "rewards": [
     "medal",
@@ -3754,7 +4438,10 @@
     "pt": "Khan dos Triunfos",
     "de": "Khan der Triumphe",
     "fr": "Khan des triomphes",
-    "id": "Khan Kejayaan"
+    "id": "Khan Kejayaan",
+    "zh": "凯旋之汗",
+    "ja": "凱旋のハン",
+    "ko": "승리의 칸"
    },
    "rewards": [
     "medal",
@@ -3777,7 +4464,10 @@
     "pt": "Escolhido de Tengri",
     "de": "Erwählter Tengris",
     "fr": "Élu de Tengri",
-    "id": "Pilihan Tengri"
+    "id": "Pilihan Tengri",
+    "zh": "Tengri 之选",
+    "ja": "Tengriに選ばれし者",
+    "ko": "Tengri가 택한 자"
    },
    "rewards": [
     "medal",
@@ -3800,7 +4490,10 @@
     "pt": "Longo Reinado",
     "de": "Lange Herrschaft",
     "fr": "Long règne",
-    "id": "Masa Pemerintahan Panjang"
+    "id": "Masa Pemerintahan Panjang",
+    "zh": "长久统治",
+    "ja": "長き治世",
+    "ko": "긴 통치"
    },
    "rewards": [
     "medal"
@@ -3821,7 +4514,10 @@
     "pt": "Através das Gerações",
     "de": "Über Generationen",
     "fr": "À travers les générations",
-    "id": "Lintas Generasi"
+    "id": "Lintas Generasi",
+    "zh": "代代相传",
+    "ja": "世代を越えて",
+    "ko": "대를 이어"
    },
    "rewards": [
     "medal"
@@ -3842,7 +4538,10 @@
     "pt": "Trono de Mil Turnos",
     "de": "Thron der tausend Züge",
     "fr": "Trône des mille tours",
-    "id": "Takhta Seribu Giliran"
+    "id": "Takhta Seribu Giliran",
+    "zh": "千回合王座",
+    "ja": "千ターンの玉座",
+    "ko": "천 턴의 왕좌"
    },
    "rewards": [
     "medal",
@@ -3864,7 +4563,10 @@
     "pt": "O Próprio Tempo",
     "de": "Die Zeit selbst",
     "fr": "Le temps lui-même",
-    "id": "Sang Waktu"
+    "id": "Sang Waktu",
+    "zh": "时间本身",
+    "ja": "時そのもの",
+    "ko": "시간 그 자체"
    },
    "rewards": [
     "medal",
@@ -3887,7 +4589,10 @@
     "pt": "Comandante Leal",
     "de": "Treuer Feldherr",
     "fr": "Commandant fidèle",
-    "id": "Panglima Setia"
+    "id": "Panglima Setia",
+    "zh": "忠诚的将领",
+    "ja": "忠実な指揮官",
+    "ko": "충직한 지휘관"
    },
    "rewards": [
     "medal"
@@ -3908,7 +4613,10 @@
     "pt": "Conselho de Comandantes",
     "de": "Rat der Feldherren",
     "fr": "Conseil des commandants",
-    "id": "Dewan Panglima"
+    "id": "Dewan Panglima",
+    "zh": "将领议会",
+    "ja": "指揮官会議",
+    "ko": "지휘관 회의"
    },
    "rewards": [
     "medal"
@@ -3929,7 +4637,10 @@
     "pt": "Horda de Heróis",
     "de": "Horde der Helden",
     "fr": "Horde de héros",
-    "id": "Gerombolan Pahlawan"
+    "id": "Gerombolan Pahlawan",
+    "zh": "英雄云集",
+    "ja": "英雄の軍勢",
+    "ko": "영웅의 무리"
    },
    "rewards": [
     "medal",
@@ -3951,7 +4662,10 @@
     "pt": "Nome Pronunciado",
     "de": "Ein Name, den man nennt",
     "fr": "Un nom prononcé",
-    "id": "Nama yang Disebut"
+    "id": "Nama yang Disebut",
+    "zh": "声名初起",
+    "ja": "名が語られる",
+    "ko": "회자되는 이름"
    },
    "rewards": [
     "medal"
@@ -3972,7 +4686,10 @@
     "pt": "Renomado",
     "de": "Berühmt",
     "fr": "Renommé",
-    "id": "Termasyhur"
+    "id": "Termasyhur",
+    "zh": "威名远扬",
+    "ja": "名声",
+    "ko": "명성 높은 자"
    },
    "rewards": [
     "medal"
@@ -3993,7 +4710,10 @@
     "pt": "Cantado em Epopeias",
     "de": "In Epen besungen",
     "fr": "Chanté dans les épopées",
-    "id": "Dikisahkan dalam Epos"
+    "id": "Dikisahkan dalam Epos",
+    "zh": "史诗传颂",
+    "ja": "叙事詩に歌われる",
+    "ko": "서사시에 노래된 자"
    },
    "rewards": [
     "medal",
@@ -4015,7 +4735,10 @@
     "pt": "Grande Khagan",
     "de": "Großkhagan",
     "fr": "Grand Khagan",
-    "id": "Khagan Agung"
+    "id": "Khagan Agung",
+    "zh": "伟大可汗",
+    "ja": "大カガン",
+    "ko": "위대한 카간"
    },
    "rewards": [
     "medal",
@@ -4038,7 +4761,10 @@
     "pt": "Povoado em Crescimento",
     "de": "Wachsende Siedlung",
     "fr": "Bourgade en croissance",
-    "id": "Permukiman yang Tumbuh"
+    "id": "Permukiman yang Tumbuh",
+    "zh": "成长中的聚落",
+    "ja": "成長する集落",
+    "ko": "커지는 정착지"
    },
    "rewards": [
     "medal"
@@ -4059,7 +4785,10 @@
     "pt": "Cidade de Verdade",
     "de": "Wahre Stadt",
     "fr": "Une vraie ville",
-    "id": "Kota Sejati"
+    "id": "Kota Sejati",
+    "zh": "真正的城市",
+    "ja": "真の都市",
+    "ko": "진정한 도시"
    },
    "rewards": [
     "medal"
@@ -4080,7 +4809,10 @@
     "pt": "Pérola da Capital",
     "de": "Perle der Hauptstadt",
     "fr": "Perle de la capitale",
-    "id": "Mutiara Ibu Kota"
+    "id": "Mutiara Ibu Kota",
+    "zh": "首都明珠",
+    "ja": "首都の真珠",
+    "ko": "수도의 진주"
    },
    "rewards": [
     "medal",
@@ -4102,7 +4834,10 @@
     "pt": "Umbigo do Mundo",
     "de": "Nabel der Welt",
     "fr": "Nombril du monde",
-    "id": "Pusat Dunia"
+    "id": "Pusat Dunia",
+    "zh": "世界之脐",
+    "ja": "世界のへそ",
+    "ko": "세상의 배꼽"
    },
    "rewards": [
     "medal",
@@ -4125,7 +4860,10 @@
     "pt": "Povo Trabalhador",
     "de": "Fleißiges Volk",
     "fr": "Peuple laborieux",
-    "id": "Rakyat Pekerja Keras"
+    "id": "Rakyat Pekerja Keras",
+    "zh": "勤劳的人民",
+    "ja": "勤勉な民",
+    "ko": "부지런한 백성"
    },
    "rewards": [
     "medal"
@@ -4146,7 +4884,10 @@
     "pt": "Acampamento Farto",
     "de": "Reiches Lager",
     "fr": "Campement prospère",
-    "id": "Perkemahan Makmur"
+    "id": "Perkemahan Makmur",
+    "zh": "丰饶营地",
+    "ja": "豊かな野営地",
+    "ko": "풍요로운 진영"
    },
    "rewards": [
     "medal"
@@ -4167,7 +4908,10 @@
     "pt": "Pai do Povo",
     "de": "Vater des Volkes",
     "fr": "Père du peuple",
-    "id": "Bapak Rakyat"
+    "id": "Bapak Rakyat",
+    "zh": "人民之父",
+    "ja": "民の父",
+    "ko": "백성의 아버지"
    },
    "rewards": [
     "medal",
@@ -4189,7 +4933,10 @@
     "pt": "Voz das Multidões",
     "de": "Stimme der Massen",
     "fr": "Voix des multitudes",
-    "id": "Suara Rakyat Banyak"
+    "id": "Suara Rakyat Banyak",
+    "zh": "万众之声",
+    "ja": "万民の声",
+    "ko": "만인의 목소리"
    },
    "rewards": [
     "medal",
@@ -4212,7 +4959,10 @@
     "pt": "Volta ao Trono",
     "de": "Rückkehr auf den Thron",
     "fr": "Retour sur le trône",
-    "id": "Kembali ke Takhta"
+    "id": "Kembali ke Takhta",
+    "zh": "重登王位",
+    "ja": "玉座への帰還",
+    "ko": "왕좌로의 귀환"
    },
    "rewards": [
     "medal",
@@ -4235,7 +4985,10 @@
     "pt": "Primeira Moeda",
     "de": "Erste Münze",
     "fr": "Première pièce",
-    "id": "Koin Pertama"
+    "id": "Koin Pertama",
+    "zh": "第一枚金币",
+    "ja": "最初の硬貨",
+    "ko": "첫 동전"
    },
    "rewards": [
     "medal"
@@ -4256,7 +5009,10 @@
     "pt": "Bolsa Cheia",
     "de": "Voller Beutel",
     "fr": "Bourse pleine",
-    "id": "Pundi Penuh"
+    "id": "Pundi Penuh",
+    "zh": "钱袋满满",
+    "ja": "ふくらんだ財布",
+    "ko": "두둑한 지갑"
    },
    "rewards": [
     "medal"
@@ -4277,7 +5033,10 @@
     "pt": "Mercador",
     "de": "Händler",
     "fr": "Marchand",
-    "id": "Saudagar"
+    "id": "Saudagar",
+    "zh": "商人",
+    "ja": "商人",
+    "ko": "상인"
    },
    "rewards": [
     "medal"
@@ -4298,7 +5057,10 @@
     "pt": "Tesoureiro",
     "de": "Schatzmeister",
     "fr": "Trésorier",
-    "id": "Bendahara"
+    "id": "Bendahara",
+    "zh": "司库",
+    "ja": "財務官",
+    "ko": "재무관"
    },
    "rewards": [
     "medal",
@@ -4320,7 +5082,10 @@
     "pt": "Portão Dourado",
     "de": "Goldenes Tor",
     "fr": "Porte d'or",
-    "id": "Gerbang Emas"
+    "id": "Gerbang Emas",
+    "zh": "黄金之门",
+    "ja": "黄金の門",
+    "ko": "황금 문"
    },
    "rewards": [
     "medal",
@@ -4343,7 +5108,10 @@
     "pt": "Celeiro Cheio",
     "de": "Voller Kornspeicher",
     "fr": "Grenier plein",
-    "id": "Lumbung Penuh"
+    "id": "Lumbung Penuh",
+    "zh": "粮仓充盈",
+    "ja": "満ちた穀物庫",
+    "ko": "가득 찬 곳간"
    },
    "rewards": [
     "medal"
@@ -4364,7 +5132,10 @@
     "pt": "Fartura",
     "de": "Überfluss",
     "fr": "Abondance",
-    "id": "Kelimpahan"
+    "id": "Kelimpahan",
+    "zh": "富足",
+    "ja": "豊穣",
+    "ko": "풍요"
    },
    "rewards": [
     "medal"
@@ -4385,7 +5156,10 @@
     "pt": "Um Povo Que Nunca Passa Fome",
     "de": "Ein Volk ohne Hunger",
     "fr": "Un peuple jamais affamé",
-    "id": "Rakyat Tak Pernah Lapar"
+    "id": "Rakyat Tak Pernah Lapar",
+    "zh": "永不挨饿的人民",
+    "ja": "飢えを知らぬ民",
+    "ko": "굶주림 모르는 백성"
    },
    "rewards": [
     "medal",
@@ -4407,7 +5181,10 @@
     "pt": "Lenhador",
     "de": "Holzsammler",
     "fr": "Ramasseur de bois",
-    "id": "Pengumpul Kayu"
+    "id": "Pengumpul Kayu",
+    "zh": "拾柴人",
+    "ja": "薪集め",
+    "ko": "나무꾼"
    },
    "rewards": [
     "medal"
@@ -4428,7 +5205,10 @@
     "pt": "Senhor da Floresta",
     "de": "Herr des Waldes",
     "fr": "Seigneur de la forêt",
-    "id": "Penguasa Hutan"
+    "id": "Penguasa Hutan",
+    "zh": "森林之主",
+    "ja": "森の主",
+    "ko": "숲의 군주"
    },
    "rewards": [
     "medal"
@@ -4449,7 +5229,10 @@
     "pt": "Terra de Mil Árvores",
     "de": "Land der tausend Bäume",
     "fr": "Terre des mille arbres",
-    "id": "Negeri Seribu Pohon"
+    "id": "Negeri Seribu Pohon",
+    "zh": "千树之地",
+    "ja": "千本の木の国",
+    "ko": "천 그루 나무의 땅"
    },
    "rewards": [
     "medal",
@@ -4471,7 +5254,10 @@
     "pt": "Cortador de Pedras",
     "de": "Steinmetz",
     "fr": "Tailleur de pierre",
-    "id": "Pemotong Batu"
+    "id": "Pemotong Batu",
+    "zh": "石匠",
+    "ja": "石切り",
+    "ko": "석공"
    },
    "rewards": [
     "medal"
@@ -4492,7 +5278,10 @@
     "pt": "Mestre da Montanha",
     "de": "Herr des Berges",
     "fr": "Maître de la montagne",
-    "id": "Penguasa Gunung"
+    "id": "Penguasa Gunung",
+    "zh": "山之主",
+    "ja": "山の主",
+    "ko": "산의 주인"
    },
    "rewards": [
     "medal"
@@ -4513,7 +5302,10 @@
     "pt": "Pedra sobre Pedra",
     "de": "Stein auf Stein",
     "fr": "Pierre sur pierre",
-    "id": "Batu demi Batu"
+    "id": "Batu demi Batu",
+    "zh": "垒石成山",
+    "ja": "石の上に石",
+    "ko": "돌 위에 돌"
    },
    "rewards": [
     "medal",
@@ -4535,7 +5327,10 @@
     "pt": "Terra Rica",
     "de": "Reiches Land",
     "fr": "Terre riche",
-    "id": "Tanah Kaya"
+    "id": "Tanah Kaya",
+    "zh": "富饶之地",
+    "ja": "豊かな土地",
+    "ko": "풍요로운 땅"
    },
    "rewards": [
     "medal"
@@ -4556,7 +5351,10 @@
     "pt": "Fonte de Abundância",
     "de": "Quelle des Überflusses",
     "fr": "Source d'abondance",
-    "id": "Mata Air Kemakmuran"
+    "id": "Mata Air Kemakmuran",
+    "zh": "丰饶之源",
+    "ja": "豊かさの泉",
+    "ko": "풍요의 샘"
    },
    "rewards": [
     "medal",
@@ -4578,7 +5376,10 @@
     "pt": "Mar de Riquezas",
     "de": "Meer des Reichtums",
     "fr": "Mer de richesses",
-    "id": "Lautan Kekayaan"
+    "id": "Lautan Kekayaan",
+    "zh": "财富之海",
+    "ja": "富の海",
+    "ko": "부의 바다"
    },
    "rewards": [
     "medal",
@@ -4601,7 +5402,10 @@
     "pt": "Pequeno Tesouro",
     "de": "Kleiner Hort",
     "fr": "Petit magot",
-    "id": "Simpanan Kecil"
+    "id": "Simpanan Kecil",
+    "zh": "小有积蓄",
+    "ja": "小さな蓄え",
+    "ko": "작은 보물"
    },
    "rewards": [
     "medal"
@@ -4622,7 +5426,10 @@
     "pt": "Baú de Ouro",
     "de": "Goldene Truhe",
     "fr": "Coffre d'or",
-    "id": "Peti Emas"
+    "id": "Peti Emas",
+    "zh": "黄金宝箱",
+    "ja": "黄金の箱",
+    "ko": "황금 상자"
    },
    "rewards": [
     "medal"
@@ -4643,7 +5450,10 @@
     "pt": "Tesouro de Creso",
     "de": "Schatz des Krösus",
     "fr": "Trésor de Crésus",
-    "id": "Harta Karun Kroisos"
+    "id": "Harta Karun Kroisos",
+    "zh": "克罗伊斯的宝藏",
+    "ja": "クロイソスの財宝",
+    "ko": "크로이소스의 보물"
    },
    "rewards": [
     "medal",
@@ -4665,7 +5475,10 @@
     "pt": "Mão Aberta",
     "de": "Offene Hand",
     "fr": "Main ouverte",
-    "id": "Tangan Terbuka"
+    "id": "Tangan Terbuka",
+    "zh": "慷慨解囊",
+    "ja": "気前のよい手",
+    "ko": "열린 손"
    },
    "rewards": [
     "medal"
@@ -4686,7 +5499,10 @@
     "pt": "Grande Gastador",
     "de": "Großer Verschwender",
     "fr": "Grand dépensier",
-    "id": "Dermawan Besar"
+    "id": "Dermawan Besar",
+    "zh": "挥金如土",
+    "ja": "大盤振る舞い",
+    "ko": "큰손"
    },
    "rewards": [
     "medal"
@@ -4707,7 +5523,10 @@
     "pt": "Khan Generoso",
     "de": "Großzügiger Khan",
     "fr": "Khan généreux",
-    "id": "Khan yang Murah Hati"
+    "id": "Khan yang Murah Hati",
+    "zh": "慷慨的可汗",
+    "ja": "寛大なハン",
+    "ko": "관대한 칸"
    },
    "rewards": [
     "medal",
@@ -4729,7 +5548,10 @@
     "pt": "Primeiro Tijolo",
     "de": "Erster Ziegel",
     "fr": "Première brique",
-    "id": "Bata Pertama"
+    "id": "Bata Pertama",
+    "zh": "第一块砖",
+    "ja": "最初のレンガ",
+    "ko": "첫 벽돌"
    },
    "rewards": [
     "medal"
@@ -4750,7 +5572,10 @@
     "pt": "Construtor",
     "de": "Baumeister",
     "fr": "Bâtisseur",
-    "id": "Pembangun"
+    "id": "Pembangun",
+    "zh": "建造者",
+    "ja": "建設者",
+    "ko": "건축가"
    },
    "rewards": [
     "medal"
@@ -4771,7 +5596,10 @@
     "pt": "Arquiteto",
     "de": "Architekt",
     "fr": "Architecte",
-    "id": "Arsitek"
+    "id": "Arsitek",
+    "zh": "建筑师",
+    "ja": "建築家",
+    "ko": "설계자"
    },
    "rewards": [
     "medal"
@@ -4792,7 +5620,10 @@
     "pt": "Urbanista",
     "de": "Stadtplaner",
     "fr": "Urbaniste",
-    "id": "Perencana Kota"
+    "id": "Perencana Kota",
+    "zh": "城市规划师",
+    "ja": "都市計画家",
+    "ko": "도시 계획가"
    },
    "rewards": [
     "medal"
@@ -4813,7 +5644,10 @@
     "pt": "Grande Arquiteto",
     "de": "Großer Architekt",
     "fr": "Grand architecte",
-    "id": "Arsitek Agung"
+    "id": "Arsitek Agung",
+    "zh": "大建筑师",
+    "ja": "大建築家",
+    "ko": "위대한 건축가"
    },
    "rewards": [
     "medal",
@@ -4835,7 +5669,10 @@
     "pt": "Inscrição em Pedra",
     "de": "Steininschrift",
     "fr": "Inscription sur pierre",
-    "id": "Prasasti Batu"
+    "id": "Prasasti Batu",
+    "zh": "石刻铭文",
+    "ja": "石の碑文",
+    "ko": "돌에 새긴 비문"
    },
    "rewards": [
     "medal",
@@ -4858,7 +5695,10 @@
     "pt": "Monumentos Eternos",
     "de": "Ewige Denkmäler",
     "fr": "Monuments éternels",
-    "id": "Monumen Abadi"
+    "id": "Monumen Abadi",
+    "zh": "永恒丰碑",
+    "ja": "永遠の記念碑",
+    "ko": "영원한 기념비"
    },
    "rewards": [
     "medal",
@@ -4881,7 +5721,10 @@
     "pt": "Fazendeiro",
     "de": "Bauer",
     "fr": "Fermier",
-    "id": "Petani"
+    "id": "Petani",
+    "zh": "农夫",
+    "ja": "農夫",
+    "ko": "농부"
    },
    "rewards": [
     "medal"
@@ -4902,7 +5745,10 @@
     "pt": "Campos de Trigo",
     "de": "Getreidefelder",
     "fr": "Champs de blé",
-    "id": "Ladang Gandum"
+    "id": "Ladang Gandum",
+    "zh": "麦田",
+    "ja": "穀物の畑",
+    "ko": "곡식의 들판"
    },
    "rewards": [
     "medal"
@@ -4923,7 +5769,10 @@
     "pt": "Mãe Terra",
     "de": "Mutter Erde",
     "fr": "Terre nourricière",
-    "id": "Ibu Pertiwi"
+    "id": "Ibu Pertiwi",
+    "zh": "大地母亲",
+    "ja": "母なる大地",
+    "ko": "어머니 대지"
    },
    "rewards": [
     "medal",
@@ -4945,7 +5794,10 @@
     "pt": "Veio de Ouro",
     "de": "Goldader",
     "fr": "Filon d'or",
-    "id": "Urat Emas"
+    "id": "Urat Emas",
+    "zh": "金脉",
+    "ja": "金の鉱脈",
+    "ko": "황금 광맥"
    },
    "rewards": [
     "medal"
@@ -4966,7 +5818,10 @@
     "pt": "Minerador",
     "de": "Bergmann",
     "fr": "Mineur",
-    "id": "Penambang"
+    "id": "Penambang",
+    "zh": "矿工",
+    "ja": "鉱夫",
+    "ko": "광부"
    },
    "rewards": [
     "medal"
@@ -4987,7 +5842,10 @@
     "pt": "Montanha de Ouro",
     "de": "Goldberg",
     "fr": "Montagne d'or",
-    "id": "Gunung Emas"
+    "id": "Gunung Emas",
+    "zh": "金山",
+    "ja": "黄金の山",
+    "ko": "황금 산"
    },
    "rewards": [
     "medal",
@@ -5009,7 +5867,10 @@
     "pt": "Dia de Feira",
     "de": "Markttag",
     "fr": "Jour de marché",
-    "id": "Hari Pasar"
+    "id": "Hari Pasar",
+    "zh": "集市日",
+    "ja": "市の日",
+    "ko": "장날"
    },
    "rewards": [
     "medal"
@@ -5030,7 +5891,10 @@
     "pt": "Caravançará",
     "de": "Karawanserei",
     "fr": "Caravansérail",
-    "id": "Karavanserai"
+    "id": "Karavanserai",
+    "zh": "商队驿站",
+    "ja": "キャラバンサライ",
+    "ko": "카라반사라이"
    },
    "rewards": [
     "medal"
@@ -5051,7 +5915,10 @@
     "pt": "Rota da Seda",
     "de": "Seidenstraße",
     "fr": "Route de la soie",
-    "id": "Jalur Sutra"
+    "id": "Jalur Sutra",
+    "zh": "丝绸之路",
+    "ja": "シルクロード",
+    "ko": "실크로드"
    },
    "rewards": [
     "medal",
@@ -5073,7 +5940,10 @@
     "pt": "Trilha",
     "de": "Trampelpfad",
     "fr": "Sentier",
-    "id": "Jalan Setapak"
+    "id": "Jalan Setapak",
+    "zh": "小径",
+    "ja": "小道",
+    "ko": "오솔길"
    },
    "rewards": [
     "medal"
@@ -5094,7 +5964,10 @@
     "pt": "Rota das Caravanas",
     "de": "Karawanenroute",
     "fr": "Route caravanière",
-    "id": "Rute Karavan"
+    "id": "Rute Karavan",
+    "zh": "商队之路",
+    "ja": "隊商路",
+    "ko": "카라반 길"
    },
    "rewards": [
     "medal"
@@ -5115,7 +5988,10 @@
     "pt": "Rede de Estradas",
     "de": "Straßennetz",
     "fr": "Réseau de routes",
-    "id": "Jaringan Jalan"
+    "id": "Jaringan Jalan",
+    "zh": "道路网",
+    "ja": "道路網",
+    "ko": "도로망"
    },
    "rewards": [
     "medal",
@@ -5137,7 +6013,10 @@
     "pt": "Melhor Ainda",
     "de": "Noch besser",
     "fr": "Encore mieux",
-    "id": "Makin Baik"
+    "id": "Makin Baik",
+    "zh": "更上一层",
+    "ja": "さらに良く",
+    "ko": "더 나아지다"
    },
    "rewards": [
     "medal"
@@ -5158,7 +6037,10 @@
     "pt": "Rumo à Perfeição",
     "de": "Auf dem Weg zur Perfektion",
     "fr": "Vers la perfection",
-    "id": "Menuju Kesempurnaan"
+    "id": "Menuju Kesempurnaan",
+    "zh": "精益求精",
+    "ja": "完璧を目指して",
+    "ko": "완벽을 향해"
    },
    "rewards": [
     "medal"
@@ -5179,7 +6061,10 @@
     "pt": "Toque de Mestre",
     "de": "Meisterhand",
     "fr": "La touche du maître",
-    "id": "Sentuhan Ahli"
+    "id": "Sentuhan Ahli",
+    "zh": "大师手笔",
+    "ja": "匠の技",
+    "ko": "장인의 손길"
    },
    "rewards": [
     "medal",
@@ -5201,7 +6086,10 @@
     "pt": "Cidade Impecável",
     "de": "Makellose Stadt",
     "fr": "Ville parfaite",
-    "id": "Kota Tanpa Cela"
+    "id": "Kota Tanpa Cela",
+    "zh": "完美之城",
+    "ja": "完璧な都市",
+    "ko": "흠 없는 도시"
    },
    "rewards": [
     "medal",
@@ -5224,7 +6112,10 @@
     "pt": "Lar dos Soldados",
     "de": "Heim der Soldaten",
     "fr": "Maison des soldats",
-    "id": "Rumah Prajurit"
+    "id": "Rumah Prajurit",
+    "zh": "士兵之家",
+    "ja": "兵士の家",
+    "ko": "병사의 집"
    },
    "rewards": [
     "medal"
@@ -5245,7 +6136,10 @@
     "pt": "Acampamento de Guerra",
     "de": "Kriegslager",
     "fr": "Camp de guerre",
-    "id": "Kamp Perang"
+    "id": "Kamp Perang",
+    "zh": "战营",
+    "ja": "戦の野営地",
+    "ko": "전쟁 진영"
    },
    "rewards": [
     "medal"
@@ -5266,7 +6160,10 @@
     "pt": "Herdade",
     "de": "Gehöft",
     "fr": "Domaine familial",
-    "id": "Wisma"
+    "id": "Wisma",
+    "zh": "家园",
+    "ja": "家屋敷",
+    "ko": "농가"
    },
    "rewards": [
     "medal"
@@ -5287,7 +6184,10 @@
     "pt": "Lar dos Ofícios",
     "de": "Herd des Handwerks",
     "fr": "Foyer des artisans",
-    "id": "Pusat Kerajinan"
+    "id": "Pusat Kerajinan",
+    "zh": "工艺之炉",
+    "ja": "工芸の炉",
+    "ko": "공예의 화덕"
    },
    "rewards": [
     "medal"
@@ -5308,7 +6208,10 @@
     "pt": "Terras Ricas",
     "de": "Reiche Ländereien",
     "fr": "Terres fertiles",
-    "id": "Negeri Makmur"
+    "id": "Negeri Makmur",
+    "zh": "富饶诸地",
+    "ja": "豊かな地方",
+    "ko": "기름진 땅"
    },
    "rewards": [
     "medal",
@@ -5330,7 +6233,10 @@
     "pt": "Primeira Descoberta",
     "de": "Erste Entdeckung",
     "fr": "Première découverte",
-    "id": "Penemuan Pertama"
+    "id": "Penemuan Pertama",
+    "zh": "第一项发现",
+    "ja": "最初の発見",
+    "ko": "첫 발견"
    },
    "rewards": [
     "medal"
@@ -5351,7 +6257,10 @@
     "pt": "Aprendiz",
     "de": "Lehrling",
     "fr": "Apprenti",
-    "id": "Murid"
+    "id": "Murid",
+    "zh": "学徒",
+    "ja": "見習い",
+    "ko": "견습생"
    },
    "rewards": [
     "medal"
@@ -5372,7 +6281,10 @@
     "pt": "Estudioso",
     "de": "Gelehrter",
     "fr": "Lettré",
-    "id": "Cendekiawan"
+    "id": "Cendekiawan",
+    "zh": "学者",
+    "ja": "学者",
+    "ko": "학자"
    },
    "rewards": [
     "medal"
@@ -5393,7 +6305,10 @@
     "pt": "Sábio",
     "de": "Weiser",
     "fr": "Sage",
-    "id": "Orang Bijak"
+    "id": "Orang Bijak",
+    "zh": "贤者",
+    "ja": "賢者",
+    "ko": "현자"
    },
    "rewards": [
     "medal"
@@ -5414,7 +6329,10 @@
     "pt": "Tesouro do Saber",
     "de": "Schatzkammer des Wissens",
     "fr": "Trésor du savoir",
-    "id": "Gudang Ilmu"
+    "id": "Gudang Ilmu",
+    "zh": "知识宝库",
+    "ja": "知の宝庫",
+    "ko": "지식의 보고"
    },
    "rewards": [
     "medal",
@@ -5436,7 +6354,10 @@
     "pt": "Contador de Estrelas",
     "de": "Sternenzähler",
     "fr": "Compteur d'étoiles",
-    "id": "Penghitung Bintang"
+    "id": "Penghitung Bintang",
+    "zh": "观星者",
+    "ja": "星を数える者",
+    "ko": "별을 세는 자"
    },
    "rewards": [
     "medal",
@@ -5459,7 +6380,10 @@
     "pt": "Oceano de Sabedoria",
     "de": "Ozean der Weisheit",
     "fr": "Océan de sagesse",
-    "id": "Samudra Kearifan"
+    "id": "Samudra Kearifan",
+    "zh": "智慧之海",
+    "ja": "英知の大海",
+    "ko": "지혜의 바다"
    },
    "rewards": [
     "medal",
@@ -5482,7 +6406,10 @@
     "pt": "Despertar",
     "de": "Erwachen",
     "fr": "Éveil",
-    "id": "Kebangkitan"
+    "id": "Kebangkitan",
+    "zh": "觉醒",
+    "ja": "目覚め",
+    "ko": "깨달음"
    },
    "rewards": [
     "medal"
@@ -5503,7 +6430,10 @@
     "pt": "Casa do Saber",
     "de": "Haus der Gelehrsamkeit",
     "fr": "Maison du savoir",
-    "id": "Rumah Ilmu"
+    "id": "Rumah Ilmu",
+    "zh": "学问之家",
+    "ja": "学びの館",
+    "ko": "배움의 집"
    },
    "rewards": [
     "medal"
@@ -5524,7 +6454,10 @@
     "pt": "Grande Biblioteca",
     "de": "Große Bibliothek",
     "fr": "Grande bibliothèque",
-    "id": "Perpustakaan Agung"
+    "id": "Perpustakaan Agung",
+    "zh": "大图书馆",
+    "ja": "大図書館",
+    "ko": "대도서관"
    },
    "rewards": [
     "medal",
@@ -5546,7 +6479,10 @@
     "pt": "À Frente do Seu Tempo",
     "de": "Seiner Zeit voraus",
     "fr": "En avance sur son temps",
-    "id": "Mendahului Zaman"
+    "id": "Mendahului Zaman",
+    "zh": "超越时代",
+    "ja": "時代の先駆け",
+    "ko": "시대를 앞서다"
    },
    "rewards": [
     "medal",
@@ -5569,7 +6505,10 @@
     "pt": "Primeiro Recruta",
     "de": "Erster Rekrut",
     "fr": "Première recrue",
-    "id": "Rekrut Pertama"
+    "id": "Rekrut Pertama",
+    "zh": "第一名新兵",
+    "ja": "最初の新兵",
+    "ko": "첫 신병"
    },
    "rewards": [
     "medal"
@@ -5590,7 +6529,10 @@
     "pt": "Esquadra de Dez",
     "de": "Zehnertrupp",
     "fr": "Escouade de dix",
-    "id": "Regu Sepuluh"
+    "id": "Regu Sepuluh",
+    "zh": "十人小队",
+    "ja": "十人隊",
+    "ko": "십인대"
    },
    "rewards": [
     "medal"
@@ -5611,7 +6553,10 @@
     "pt": "Companhia",
     "de": "Kompanie",
     "fr": "Compagnie",
-    "id": "Kompi"
+    "id": "Kompi",
+    "zh": "连队",
+    "ja": "中隊",
+    "ko": "중대"
    },
    "rewards": [
     "medal"
@@ -5632,7 +6577,10 @@
     "pt": "Regimento",
     "de": "Regiment",
     "fr": "Régiment",
-    "id": "Resimen"
+    "id": "Resimen",
+    "zh": "团",
+    "ja": "連隊",
+    "ko": "연대"
    },
    "rewards": [
     "medal"
@@ -5653,7 +6601,10 @@
     "pt": "Exército",
     "de": "Armee",
     "fr": "Armée",
-    "id": "Bala Tentara"
+    "id": "Bala Tentara",
+    "zh": "大军",
+    "ja": "軍隊",
+    "ko": "군대"
    },
    "rewards": [
     "medal",
@@ -5675,7 +6626,10 @@
     "pt": "Tumen",
     "de": "Tümen",
     "fr": "Tümen",
-    "id": "Tumen"
+    "id": "Tumen",
+    "zh": "万户",
+    "ja": "トゥメン",
+    "ko": "투멘"
    },
    "rewards": [
     "medal",
@@ -5698,7 +6652,10 @@
     "pt": "Horda Sem Fim",
     "de": "Endlose Horde",
     "fr": "Horde sans fin",
-    "id": "Gerombolan Tanpa Akhir"
+    "id": "Gerombolan Tanpa Akhir",
+    "zh": "无尽大军",
+    "ja": "果てなき大軍",
+    "ko": "끝없는 대군"
    },
    "rewards": [
     "medal",
@@ -5721,7 +6678,10 @@
     "pt": "Guarda",
     "de": "Garde",
     "fr": "Garde",
-    "id": "Pengawal"
+    "id": "Pengawal",
+    "zh": "近卫",
+    "ja": "親衛隊",
+    "ko": "근위대"
    },
    "rewards": [
     "medal"
@@ -5742,7 +6702,10 @@
     "pt": "Grande Hoste",
     "de": "Großes Heer",
     "fr": "Grande armée",
-    "id": "Bala Agung"
+    "id": "Bala Agung",
+    "zh": "浩荡大军",
+    "ja": "大軍勢",
+    "ko": "대군세"
    },
    "rewards": [
     "medal"
@@ -5763,7 +6726,10 @@
     "pt": "Abala-Terras",
     "de": "Erderschütterer",
     "fr": "Ébranleur de la terre",
-    "id": "Pengguncang Bumi"
+    "id": "Pengguncang Bumi",
+    "zh": "撼地者",
+    "ja": "大地を揺るがす者",
+    "ko": "대지를 뒤흔드는 자"
    },
    "rewards": [
     "medal",
@@ -5785,7 +6751,10 @@
     "pt": "Cobrindo o Horizonte",
     "de": "Bis zum Horizont",
     "fr": "Jusqu'à l'horizon",
-    "id": "Menutupi Cakrawala"
+    "id": "Menutupi Cakrawala",
+    "zh": "遮天蔽日",
+    "ja": "地平を覆う",
+    "ko": "지평선을 뒤덮다"
    },
    "rewards": [
     "medal",
@@ -5808,7 +6777,10 @@
     "pt": "Bando Montado",
     "de": "Reitertrupp",
     "fr": "Bande montée",
-    "id": "Rombongan Berkuda"
+    "id": "Rombongan Berkuda",
+    "zh": "骑兵队",
+    "ja": "騎馬の一団",
+    "ko": "기마대"
    },
    "rewards": [
     "medal"
@@ -5829,7 +6801,10 @@
     "pt": "Cavaleiro Nobre",
     "de": "Kavalier",
     "fr": "Cavalier émérite",
-    "id": "Kavalier"
+    "id": "Kavalier",
+    "zh": "骑士",
+    "ja": "騎士",
+    "ko": "기사"
    },
    "rewards": [
     "medal"
@@ -5850,7 +6825,10 @@
     "pt": "Tempestade da Estepe",
     "de": "Sturm der Steppe",
     "fr": "Tempête de la steppe",
-    "id": "Badai Stepa"
+    "id": "Badai Stepa",
+    "zh": "草原风暴",
+    "ja": "草原の嵐",
+    "ko": "초원의 폭풍"
    },
    "rewards": [
     "medal",
@@ -5872,7 +6850,10 @@
     "pt": "Mil Cascos",
     "de": "Tausend Hufe",
     "fr": "Mille sabots",
-    "id": "Seribu Derap Kuda"
+    "id": "Seribu Derap Kuda",
+    "zh": "千蹄",
+    "ja": "千の蹄",
+    "ko": "천 개의 말발굽"
    },
    "rewards": [
     "medal",
@@ -5895,7 +6876,10 @@
     "pt": "Bandeira Branca",
     "de": "Weiße Flagge",
     "fr": "Drapeau blanc",
-    "id": "Bendera Putih"
+    "id": "Bendera Putih",
+    "zh": "白旗",
+    "ja": "白旗",
+    "ko": "백기"
    },
    "rewards": [
     "medal"
@@ -5916,7 +6900,10 @@
     "pt": "Pacificador",
     "de": "Friedensstifter",
     "fr": "Artisan de paix",
-    "id": "Juru Damai"
+    "id": "Juru Damai",
+    "zh": "和平缔造者",
+    "ja": "和平の使者",
+    "ko": "평화의 중재자"
    },
    "rewards": [
     "medal"
@@ -5937,7 +6924,10 @@
     "pt": "Paz Eterna",
     "de": "Ewiger Frieden",
     "fr": "Paix éternelle",
-    "id": "Damai Abadi"
+    "id": "Damai Abadi",
+    "zh": "永久和平",
+    "ja": "永遠の平和",
+    "ko": "영원한 평화"
    },
    "rewards": [
     "medal",
@@ -5959,7 +6949,10 @@
     "pt": "Irmãos de Juramento",
     "de": "Blutsbrüder",
     "fr": "Frères jurés",
-    "id": "Saudara Sumpah"
+    "id": "Saudara Sumpah",
+    "zh": "结义兄弟",
+    "ja": "誓いの兄弟",
+    "ko": "의형제"
    },
    "rewards": [
     "medal"
@@ -5980,7 +6973,10 @@
     "pt": "Mestre das Alianças",
     "de": "Meister der Bündnisse",
     "fr": "Maître des alliances",
-    "id": "Ahli Aliansi"
+    "id": "Ahli Aliansi",
+    "zh": "同盟大师",
+    "ja": "同盟の達人",
+    "ko": "동맹의 달인"
    },
    "rewards": [
     "medal"
@@ -6001,7 +6997,10 @@
     "pt": "Grande Confederação",
     "de": "Große Konföderation",
     "fr": "Grande confédération",
-    "id": "Konfederasi Agung"
+    "id": "Konfederasi Agung",
+    "zh": "大联盟",
+    "ja": "大連合",
+    "ko": "대연합"
    },
    "rewards": [
     "medal",
@@ -6023,7 +7022,10 @@
     "pt": "Aperto de Mão",
     "de": "Handschlag",
     "fr": "Poignée de main",
-    "id": "Jabat Tangan"
+    "id": "Jabat Tangan",
+    "zh": "握手",
+    "ja": "握手",
+    "ko": "악수"
    },
    "rewards": [
     "medal"
@@ -6044,7 +7046,10 @@
     "pt": "Enviado",
     "de": "Gesandter",
     "fr": "Émissaire",
-    "id": "Utusan"
+    "id": "Utusan",
+    "zh": "使节",
+    "ja": "使節",
+    "ko": "사절"
    },
    "rewards": [
     "medal"
@@ -6065,7 +7070,10 @@
     "pt": "Grão-Vizir",
     "de": "Großwesir",
     "fr": "Grand vizir",
-    "id": "Wazir Agung"
+    "id": "Wazir Agung",
+    "zh": "大维齐尔",
+    "ja": "大宰相",
+    "ko": "대재상"
    },
    "rewards": [
     "medal",
@@ -6087,7 +7095,10 @@
     "pt": "Sinal de Amizade",
     "de": "Zeichen der Freundschaft",
     "fr": "Gage d'amitié",
-    "id": "Tanda Persahabatan"
+    "id": "Tanda Persahabatan",
+    "zh": "友谊信物",
+    "ja": "友好の証",
+    "ko": "우정의 징표"
    },
    "rewards": [
     "medal"
@@ -6108,7 +7119,10 @@
     "pt": "Benfeitor",
     "de": "Wohltäter",
     "fr": "Bienfaiteur",
-    "id": "Dermawan"
+    "id": "Dermawan",
+    "zh": "恩主",
+    "ja": "恩人",
+    "ko": "후원자"
    },
    "rewards": [
     "medal"
@@ -6129,7 +7143,10 @@
     "pt": "Ponte da Amizade",
     "de": "Brücke der Freundschaft",
     "fr": "Pont de l'amitié",
-    "id": "Jembatan Persahabatan"
+    "id": "Jembatan Persahabatan",
+    "zh": "友谊之桥",
+    "ja": "友好の架け橋",
+    "ko": "우정의 다리"
    },
    "rewards": [
     "medal",
@@ -6151,7 +7168,10 @@
     "pt": "Tributo",
     "de": "Tribut",
     "fr": "Tribut",
-    "id": "Upeti"
+    "id": "Upeti",
+    "zh": "贡赋",
+    "ja": "貢納",
+    "ko": "공물"
    },
    "rewards": [
     "medal"
@@ -6172,7 +7192,10 @@
     "pt": "Senhor Temido",
     "de": "Gefürchteter Herr",
     "fr": "Seigneur redouté",
-    "id": "Penguasa yang Ditakuti"
+    "id": "Penguasa yang Ditakuti",
+    "zh": "威慑之主",
+    "ja": "恐るべき支配者",
+    "ko": "공포의 군주"
    },
    "rewards": [
     "medal",
@@ -6194,7 +7217,10 @@
     "pt": "Vizinhos",
     "de": "Nachbarn",
     "fr": "Voisins",
-    "id": "Tetangga"
+    "id": "Tetangga",
+    "zh": "邻邦",
+    "ja": "隣人",
+    "ko": "이웃"
    },
    "rewards": [
     "medal"
@@ -6215,7 +7241,10 @@
     "pt": "Hospitaleiro",
     "de": "Gastfreundlich",
     "fr": "Hospitalier",
-    "id": "Ramah Tamah"
+    "id": "Ramah Tamah",
+    "zh": "热情好客",
+    "ja": "もてなし上手",
+    "ko": "환대하는 자"
    },
    "rewards": [
     "medal"
@@ -6236,7 +7265,10 @@
     "pt": "Encruzilhada das Nações",
     "de": "Kreuzweg der Völker",
     "fr": "Carrefour des nations",
-    "id": "Persimpangan Bangsa"
+    "id": "Persimpangan Bangsa",
+    "zh": "万国交汇",
+    "ja": "諸民族の十字路",
+    "ko": "민족들의 교차로"
    },
    "rewards": [
     "medal",
@@ -6258,7 +7290,10 @@
     "pt": "Kurultai Mundial",
     "de": "Welt-Kurultai",
     "fr": "Kurultai mondial",
-    "id": "Kurultai Dunia"
+    "id": "Kurultai Dunia",
+    "zh": "世界忽里勒台",
+    "ja": "世界のクリルタイ",
+    "ko": "세계 쿠릴타이"
    },
    "rewards": [
     "medal",
@@ -6281,7 +7316,10 @@
     "pt": "Primeiros Passos",
     "de": "Erste Schritte",
     "fr": "Premiers pas",
-    "id": "Langkah Pertama"
+    "id": "Langkah Pertama",
+    "zh": "第一步",
+    "ja": "最初の一歩",
+    "ko": "첫걸음"
    },
    "rewards": [
     "medal"
@@ -6302,7 +7340,10 @@
     "pt": "Batedor",
     "de": "Kundschafter",
     "fr": "Éclaireur",
-    "id": "Pengintai"
+    "id": "Pengintai",
+    "zh": "斥候",
+    "ja": "斥候",
+    "ko": "정찰병"
    },
    "rewards": [
     "medal"
@@ -6323,7 +7364,10 @@
     "pt": "Andarilho",
     "de": "Wanderer",
     "fr": "Voyageur",
-    "id": "Pengembara"
+    "id": "Pengembara",
+    "zh": "旅人",
+    "ja": "旅人",
+    "ko": "나그네"
    },
    "rewards": [
     "medal"
@@ -6344,7 +7388,10 @@
     "pt": "Viajante",
     "de": "Reisender",
     "fr": "Grand voyageur",
-    "id": "Penjelajah"
+    "id": "Penjelajah",
+    "zh": "远行者",
+    "ja": "航海者",
+    "ko": "항해자"
    },
    "rewards": [
     "medal",
@@ -6366,7 +7413,10 @@
     "pt": "Conhece Cada Pedra",
     "de": "Kennt jeden Stein",
     "fr": "Connaît chaque pierre",
-    "id": "Hafal Setiap Batu"
+    "id": "Hafal Setiap Batu",
+    "zh": "了如指掌",
+    "ja": "石ひとつまで知る者",
+    "ko": "돌 하나까지 아는 자"
    },
    "rewards": [
     "medal",
@@ -6389,7 +7439,10 @@
     "pt": "Novos Rostos",
     "de": "Neue Gesichter",
     "fr": "Nouveaux visages",
-    "id": "Wajah Baru"
+    "id": "Wajah Baru",
+    "zh": "新面孔",
+    "ja": "新しい顔ぶれ",
+    "ko": "새로운 얼굴"
    },
    "rewards": [
     "medal"
@@ -6410,7 +7463,10 @@
     "pt": "Caminho dos Enviados",
     "de": "Weg der Gesandten",
     "fr": "La voie des émissaires",
-    "id": "Jalan Para Utusan"
+    "id": "Jalan Para Utusan",
+    "zh": "使节之路",
+    "ja": "使節の道",
+    "ko": "사절의 길"
    },
    "rewards": [
     "medal"
@@ -6431,7 +7487,10 @@
     "pt": "Viajado",
     "de": "Weitgereist",
     "fr": "Bourlingueur",
-    "id": "Banyak Pengalaman"
+    "id": "Banyak Pengalaman",
+    "zh": "见多识广",
+    "ja": "旅慣れた者",
+    "ko": "여행의 달인"
    },
    "rewards": [
     "medal",
@@ -6453,7 +7512,10 @@
     "pt": "Ancião da Aldeia",
     "de": "Dorfältester",
     "fr": "Ancien du village",
-    "id": "Tetua Desa"
+    "id": "Tetua Desa",
+    "zh": "村长",
+    "ja": "村の長老",
+    "ko": "마을 원로"
    },
    "rewards": [
     "medal"
@@ -6474,7 +7536,10 @@
     "pt": "União dos Acampamentos",
     "de": "Bund der Lager",
     "fr": "Union des campements",
-    "id": "Persatuan Perkemahan"
+    "id": "Persatuan Perkemahan",
+    "zh": "营地联合",
+    "ja": "野営地の連合",
+    "ko": "진영의 연합"
    },
    "rewards": [
     "medal"
@@ -6495,7 +7560,10 @@
     "pt": "Unificador de Clãs",
     "de": "Einiger der Clans",
     "fr": "Unificateur des clans",
-    "id": "Pemersatu Klan"
+    "id": "Pemersatu Klan",
+    "zh": "部族统一者",
+    "ja": "氏族を束ねる者",
+    "ko": "씨족의 통합자"
    },
    "rewards": [
     "medal",
@@ -6517,7 +7585,10 @@
     "pt": "Horizontes Diferentes",
     "de": "Andere Horizonte",
     "fr": "Horizons divers",
-    "id": "Cakrawala Berbeda"
+    "id": "Cakrawala Berbeda",
+    "zh": "不同的地平线",
+    "ja": "異なる地平",
+    "ko": "다른 지평선"
    },
    "rewards": [
     "medal"
@@ -6538,7 +7609,10 @@
     "pt": "Todas as Terras",
     "de": "Jedes Land",
     "fr": "Toutes les terres",
-    "id": "Setiap Negeri"
+    "id": "Setiap Negeri",
+    "zh": "每一片土地",
+    "ja": "あらゆる大地",
+    "ko": "모든 땅"
    },
    "rewards": [
     "medal"
@@ -6559,7 +7633,10 @@
     "pt": "Vitória em Toda Parte",
     "de": "Sieg überall",
     "fr": "La victoire partout",
-    "id": "Menang di Mana-mana"
+    "id": "Menang di Mana-mana",
+    "zh": "处处凯旋",
+    "ja": "どこでも勝利",
+    "ko": "어디서나 승리"
    },
    "rewards": [
     "medal",
@@ -6581,7 +7658,10 @@
     "pt": "Quatro Cantos do Mundo",
     "de": "Vier Ecken der Welt",
     "fr": "Les quatre coins du monde",
-    "id": "Empat Penjuru Dunia"
+    "id": "Empat Penjuru Dunia",
+    "zh": "四方天下",
+    "ja": "世界の四隅",
+    "ko": "세상의 네 귀퉁이"
    },
    "rewards": [
     "medal",
@@ -6604,7 +7684,10 @@
     "pt": "Primeira Vela",
     "de": "Erstes Segel",
     "fr": "Première voile",
-    "id": "Layar Pertama"
+    "id": "Layar Pertama",
+    "zh": "首次扬帆",
+    "ja": "最初の帆",
+    "ko": "첫 돛"
    },
    "rewards": [
     "medal"
@@ -6625,7 +7708,10 @@
     "pt": "Pequena Frota",
     "de": "Kleine Flotte",
     "fr": "Petite flotte",
-    "id": "Armada Kecil"
+    "id": "Armada Kecil",
+    "zh": "小型舰队",
+    "ja": "小さな艦隊",
+    "ko": "작은 함대"
    },
    "rewards": [
     "medal"
@@ -6646,7 +7732,10 @@
     "pt": "Khan dos Mares",
     "de": "Khan der Meere",
     "fr": "Khan des mers",
-    "id": "Khan Lautan"
+    "id": "Khan Lautan",
+    "zh": "海上之汗",
+    "ja": "海のハン",
+    "ko": "바다의 칸"
    },
    "rewards": [
     "medal"
@@ -6667,7 +7756,10 @@
     "pt": "Armada",
     "de": "Armada",
     "fr": "Armada",
-    "id": "Armada"
+    "id": "Armada",
+    "zh": "无敌舰队",
+    "ja": "大艦隊",
+    "ko": "아르마다"
    },
    "rewards": [
     "medal",
@@ -6689,7 +7781,10 @@
     "pt": "Todos a Bordo",
     "de": "Alle an Bord",
     "fr": "Tous à bord",
-    "id": "Semua Naik Kapal"
+    "id": "Semua Naik Kapal",
+    "zh": "全员登船",
+    "ja": "全員乗船",
+    "ko": "모두 승선"
    },
    "rewards": [
     "medal"
@@ -6710,7 +7805,10 @@
     "pt": "Via Aquática",
     "de": "Wasserweg",
     "fr": "Voie navigable",
-    "id": "Jalur Air"
+    "id": "Jalur Air",
+    "zh": "水路",
+    "ja": "水の道",
+    "ko": "물길"
    },
    "rewards": [
     "medal"
@@ -6731,7 +7829,10 @@
     "pt": "Caravana Marítima",
     "de": "Seekarawane",
     "fr": "Caravane maritime",
-    "id": "Karavan Laut"
+    "id": "Karavan Laut",
+    "zh": "海上商队",
+    "ja": "海の隊商",
+    "ko": "바다의 카라반"
    },
    "rewards": [
     "medal"
@@ -6752,7 +7853,10 @@
     "pt": "Ponte sobre o Oceano",
     "de": "Brücke über den Ozean",
     "fr": "Pont sur l'océan",
-    "id": "Jembatan di Atas Samudra"
+    "id": "Jembatan di Atas Samudra",
+    "zh": "跨洋之桥",
+    "ja": "大洋を越える橋",
+    "ko": "대양을 잇는 다리"
    },
    "rewards": [
     "medal",
@@ -6774,7 +7878,10 @@
     "pt": "Cabeça de Praia",
     "de": "Brückenkopf",
     "fr": "Tête de pont",
-    "id": "Tumpuan Pantai"
+    "id": "Tumpuan Pantai",
+    "zh": "滩头阵地",
+    "ja": "橋頭堡",
+    "ko": "교두보"
    },
    "rewards": [
     "medal"
@@ -6795,7 +7902,10 @@
     "pt": "Fuzileiro",
     "de": "Marinesoldat",
     "fr": "Fusilier marin",
-    "id": "Marinir"
+    "id": "Marinir",
+    "zh": "海军陆战队",
+    "ja": "海兵",
+    "ko": "해병"
    },
    "rewards": [
     "medal"
@@ -6816,7 +7926,10 @@
     "pt": "Marcha pelo Mar",
     "de": "Marsch über das Meer",
     "fr": "Marche à travers la mer",
-    "id": "Berbaris Menyeberangi Laut"
+    "id": "Berbaris Menyeberangi Laut",
+    "zh": "跨海远征",
+    "ja": "海を越える行軍",
+    "ko": "바다 건너 진군"
    },
    "rewards": [
     "medal",
@@ -6838,7 +7951,10 @@
     "pt": "Sobre as Ondas",
     "de": "Auf den Wellen",
     "fr": "Sur les flots",
-    "id": "Di Atas Ombak"
+    "id": "Di Atas Ombak",
+    "zh": "乘风破浪",
+    "ja": "波の上で",
+    "ko": "파도 위에서"
    },
    "rewards": [
     "medal"
@@ -6859,7 +7975,10 @@
     "pt": "Lobo do Mar",
     "de": "Seewolf",
     "fr": "Loup de mer",
-    "id": "Serigala Laut"
+    "id": "Serigala Laut",
+    "zh": "海狼",
+    "ja": "海の狼",
+    "ko": "바다 늑대"
    },
    "rewards": [
     "medal"
@@ -6880,7 +7999,10 @@
     "pt": "Grande Almirante",
     "de": "Großadmiral",
     "fr": "Grand amiral",
-    "id": "Laksamana Agung"
+    "id": "Laksamana Agung",
+    "zh": "大元帅",
+    "ja": "大提督",
+    "ko": "대제독"
    },
    "rewards": [
     "medal",
@@ -6902,7 +8024,10 @@
     "pt": "Novo Mastro",
     "de": "Neuer Mast",
     "fr": "Nouveau mât",
-    "id": "Tiang Baru"
+    "id": "Tiang Baru",
+    "zh": "新桅杆",
+    "ja": "新しいマスト",
+    "ko": "새 돛대"
    },
    "rewards": [
     "medal"
@@ -6923,7 +8048,10 @@
     "pt": "Construtor Naval",
     "de": "Schiffbauer",
     "fr": "Charpentier de marine",
-    "id": "Pembuat Kapal"
+    "id": "Pembuat Kapal",
+    "zh": "造船匠",
+    "ja": "船大工",
+    "ko": "조선공"
    },
    "rewards": [
     "medal"
@@ -6944,7 +8072,10 @@
     "pt": "Senhor dos Mares",
     "de": "Herr der Meere",
     "fr": "Maître des mers",
-    "id": "Penguasa Lautan"
+    "id": "Penguasa Lautan",
+    "zh": "海洋霸主",
+    "ja": "海の覇者",
+    "ko": "바다의 주인"
    },
    "rewards": [
     "medal",
@@ -6966,7 +8097,10 @@
     "pt": "Cidade Portuária",
     "de": "Hafenstadt",
     "fr": "Ville portuaire",
-    "id": "Kota Pelabuhan"
+    "id": "Kota Pelabuhan",
+    "zh": "港口城镇",
+    "ja": "港町",
+    "ko": "항구 도시"
    },
    "rewards": [
     "medal"
@@ -6987,7 +8121,10 @@
     "pt": "Ao Longo da Costa",
     "de": "Entlang der Küste",
     "fr": "Le long de la côte",
-    "id": "Sepanjang Pesisir"
+    "id": "Sepanjang Pesisir",
+    "zh": "沿海而行",
+    "ja": "海岸沿いに",
+    "ko": "해안을 따라"
    },
    "rewards": [
     "medal"
@@ -7008,7 +8145,10 @@
     "pt": "Império Marítimo",
     "de": "Seereich",
     "fr": "Empire maritime",
-    "id": "Kekaisaran Maritim"
+    "id": "Kekaisaran Maritim",
+    "zh": "海上帝国",
+    "ja": "海洋帝国",
+    "ko": "해양 제국"
    },
    "rewards": [
     "medal",
@@ -7030,7 +8170,10 @@
     "pt": "A Capital Cai",
     "de": "Die Hauptstadt fällt",
     "fr": "La capitale tombe",
-    "id": "Ibu Kota Jatuh"
+    "id": "Ibu Kota Jatuh",
+    "zh": "首都陷落",
+    "ja": "首都陥落",
+    "ko": "수도 함락"
    },
    "rewards": [
     "medal"
@@ -7051,7 +8194,10 @@
     "pt": "Tomador de Tronos",
     "de": "Thronräuber",
     "fr": "Preneur de trônes",
-    "id": "Perebut Takhta"
+    "id": "Perebut Takhta",
+    "zh": "夺位者",
+    "ja": "玉座を奪う者",
+    "ko": "왕좌를 빼앗는 자"
    },
    "rewards": [
     "medal",
@@ -7073,7 +8219,10 @@
     "pt": "Conquistador de Capitais",
     "de": "Eroberer der Hauptstädte",
     "fr": "Conquérant des capitales",
-    "id": "Penakluk Ibu Kota"
+    "id": "Penakluk Ibu Kota",
+    "zh": "首都征服者",
+    "ja": "首都の征服者",
+    "ko": "수도의 정복자"
    },
    "rewards": [
     "medal",
@@ -7096,7 +8245,10 @@
     "pt": "Dono da Maçã Dourada",
     "de": "Hüter des Goldenen Apfels",
     "fr": "Détenteur de la Pomme d'or",
-    "id": "Pemilik Apel Emas"
+    "id": "Pemilik Apel Emas",
+    "zh": "金苹果之主",
+    "ja": "黄金のリンゴを握る者",
+    "ko": "황금 사과의 주인"
    },
    "rewards": [
     "medal",
@@ -7119,7 +8271,10 @@
     "pt": "As Muralhas Caem",
     "de": "Die Mauern fallen",
     "fr": "Les murs s'effondrent",
-    "id": "Tembok Runtuh"
+    "id": "Tembok Runtuh",
+    "zh": "城墙崩塌",
+    "ja": "城壁崩落",
+    "ko": "무너지는 성벽"
    },
    "rewards": [
     "medal"
@@ -7140,7 +8295,10 @@
     "pt": "Quebra-Portões",
     "de": "Torbrecher",
     "fr": "Brise-portes",
-    "id": "Pendobrak Gerbang"
+    "id": "Pendobrak Gerbang",
+    "zh": "破门者",
+    "ja": "門を破る者",
+    "ko": "성문 파괴자"
    },
    "rewards": [
     "medal",
@@ -7162,7 +8320,10 @@
     "pt": "Mestre do Trabuco",
     "de": "Meister des Triboks",
     "fr": "Maître du trébuchet",
-    "id": "Ahli Trebuset"
+    "id": "Ahli Trebuset",
+    "zh": "投石机大师",
+    "ja": "トレビュシェットの達人",
+    "ko": "트레뷰셋의 달인"
    },
    "rewards": [
     "medal",
@@ -7185,7 +8346,10 @@
     "pt": "Cerca de Pedra",
     "de": "Steinzaun",
     "fr": "Clôture de pierre",
-    "id": "Pagar Batu"
+    "id": "Pagar Batu",
+    "zh": "石墙",
+    "ja": "石の柵",
+    "ko": "돌담"
    },
    "rewards": [
     "medal"
@@ -7206,7 +8370,10 @@
     "pt": "Cidade-Fortaleza",
     "de": "Festungsstadt",
     "fr": "Ville forteresse",
-    "id": "Kota Benteng"
+    "id": "Kota Benteng",
+    "zh": "要塞城镇",
+    "ja": "城塞都市",
+    "ko": "요새 도시"
    },
    "rewards": [
     "medal"
@@ -7227,7 +8394,10 @@
     "pt": "Grande Muralha",
     "de": "Große Mauer",
     "fr": "Grande Muraille",
-    "id": "Tembok Besar"
+    "id": "Tembok Besar",
+    "zh": "长城",
+    "ja": "万里の長城",
+    "ko": "만리장성"
    },
    "rewards": [
     "medal",
@@ -7249,7 +8419,10 @@
     "pt": "Saqueador",
     "de": "Plünderer",
     "fr": "Pillard",
-    "id": "Penyerbu"
+    "id": "Penyerbu",
+    "zh": "劫掠者",
+    "ja": "略奪者",
+    "ko": "약탈자"
    },
    "rewards": [
     "medal"
@@ -7270,7 +8443,10 @@
     "pt": "Ataque na Fronteira",
     "de": "Grenzüberfall",
     "fr": "Raid frontalier",
-    "id": "Serbuan Perbatasan"
+    "id": "Serbuan Perbatasan",
+    "zh": "边境突袭",
+    "ja": "国境の襲撃",
+    "ko": "국경 습격"
    },
    "rewards": [
     "medal"
@@ -7291,7 +8467,10 @@
     "pt": "Estradas Poeirentas",
     "de": "Staubige Straßen",
     "fr": "Routes poussiéreuses",
-    "id": "Jalan Berdebu"
+    "id": "Jalan Berdebu",
+    "zh": "尘土飞扬",
+    "ja": "土煙の道",
+    "ko": "먼지 날리는 길"
    },
    "rewards": [
     "medal",
@@ -7313,7 +8492,10 @@
     "pt": "Fogo na Estepe",
     "de": "Steppenbrand",
     "fr": "Feu de la steppe",
-    "id": "Api Stepa"
+    "id": "Api Stepa",
+    "zh": "草原之火",
+    "ja": "草原の炎",
+    "ko": "초원의 불길"
    },
    "rewards": [
     "medal",
@@ -7336,7 +8518,10 @@
     "pt": "Campo em Chamas",
     "de": "Brennendes Feld",
     "fr": "Champ en flammes",
-    "id": "Ladang Terbakar"
+    "id": "Ladang Terbakar",
+    "zh": "燃烧的田野",
+    "ja": "燃える畑",
+    "ko": "불타는 들판"
    },
    "rewards": [
     "medal"
@@ -7357,7 +8542,10 @@
     "pt": "Pilhador",
     "de": "Verwüster",
     "fr": "Spoliateur",
-    "id": "Penjarah"
+    "id": "Penjarah",
+    "zh": "掠夺者",
+    "ja": "荒らす者",
+    "ko": "약탈의 명수"
    },
    "rewards": [
     "medal"
@@ -7378,7 +8566,10 @@
     "pt": "Cinzas e Fumaça",
     "de": "Asche und Rauch",
     "fr": "Cendres et fumée",
-    "id": "Abu dan Asap"
+    "id": "Abu dan Asap",
+    "zh": "灰烬与浓烟",
+    "ja": "灰と煙",
+    "ko": "재와 연기"
    },
    "rewards": [
     "medal",
@@ -7400,7 +8591,10 @@
     "pt": "Intocável",
     "de": "Unantastbar",
     "fr": "Intouchable",
-    "id": "Tak Tersentuh"
+    "id": "Tak Tersentuh",
+    "zh": "不可触碰",
+    "ja": "不可侵",
+    "ko": "아무도 건드릴 수 없는"
    },
    "rewards": [
     "medal",
@@ -7422,7 +8616,10 @@
     "pt": "Fortaleza Inquebrável",
     "de": "Unbezwingbare Festung",
     "fr": "Forteresse imprenable",
-    "id": "Benteng Tak Tergoyahkan"
+    "id": "Benteng Tak Tergoyahkan",
+    "zh": "坚不可摧的要塞",
+    "ja": "難攻不落の要塞",
+    "ko": "난공불락의 요새"
    },
    "rewards": [
     "medal",
@@ -7445,7 +8642,10 @@
     "pt": "O Portão de Ferro",
     "de": "Das Eiserne Tor",
     "fr": "La Porte de fer",
-    "id": "Gerbang Besi"
+    "id": "Gerbang Besi",
+    "zh": "铁门关",
+    "ja": "鉄の門",
+    "ko": "철문"
    },
    "rewards": [
     "medal",
@@ -7468,7 +8668,10 @@
     "pt": "Entre na Arena",
     "de": "Betritt die Arena",
     "fr": "Entrée dans l'arène",
-    "id": "Masuki Arena"
+    "id": "Masuki Arena",
+    "zh": "踏入竞技场",
+    "ja": "闘技場へ",
+    "ko": "투기장 입장"
    },
    "rewards": [
     "medal"
@@ -7489,7 +8692,10 @@
     "pt": "Membro do Kurultai",
     "de": "Mitglied des Kurultai",
     "fr": "Membre du kurultai",
-    "id": "Anggota Kurultai"
+    "id": "Anggota Kurultai",
+    "zh": "忽里勒台成员",
+    "ja": "クリルタイの一員",
+    "ko": "쿠릴타이의 일원"
    },
    "rewards": [
     "medal"
@@ -7510,7 +8716,10 @@
     "pt": "Rosto Conhecido",
     "de": "Bekanntes Gesicht",
     "fr": "Visage familier",
-    "id": "Wajah yang Dikenal"
+    "id": "Wajah yang Dikenal",
+    "zh": "熟面孔",
+    "ja": "おなじみの顔",
+    "ko": "낯익은 얼굴"
    },
    "rewards": [
     "medal"
@@ -7531,7 +8740,10 @@
     "pt": "Campeão da Arena",
     "de": "Champion der Arena",
     "fr": "Champion de l'arène",
-    "id": "Juara Arena"
+    "id": "Juara Arena",
+    "zh": "竞技场冠军",
+    "ja": "闘技場の覇者",
+    "ko": "투기장의 챔피언"
    },
    "rewards": [
     "medal",
@@ -7553,7 +8765,10 @@
     "pt": "Lenda Online",
     "de": "Online-Legende",
     "fr": "Légende en ligne",
-    "id": "Legenda Online"
+    "id": "Legenda Online",
+    "zh": "在线传奇",
+    "ja": "オンラインの伝説",
+    "ko": "온라인 전설"
    },
    "rewards": [
     "medal",
@@ -7576,7 +8791,10 @@
     "pt": "Veterano de Cem Guerras",
     "de": "Veteran aus hundert Kriegen",
     "fr": "Vétéran de cent guerres",
-    "id": "Veteran Seratus Perang"
+    "id": "Veteran Seratus Perang",
+    "zh": "百战老兵",
+    "ja": "百戦の古強者",
+    "ko": "백 전쟁의 베테랑"
    },
    "rewards": [
     "medal",
@@ -7599,7 +8817,10 @@
     "pt": "Vitória sobre os Rivais",
     "de": "Sieg über Rivalen",
     "fr": "Victoire sur les rivaux",
-    "id": "Kemenangan atas Lawan"
+    "id": "Kemenangan atas Lawan",
+    "zh": "战胜对手",
+    "ja": "ライバルへの勝利",
+    "ko": "라이벌에 대한 승리"
    },
    "rewards": [
     "medal"
@@ -7620,7 +8841,10 @@
     "pt": "Temido pelos Rivais",
     "de": "Von Rivalen gefürchtet",
     "fr": "Redouté des rivaux",
-    "id": "Ditakuti Lawan"
+    "id": "Ditakuti Lawan",
+    "zh": "令对手畏惧",
+    "ja": "ライバルに恐れられる者",
+    "ko": "라이벌이 두려워하는 자"
    },
    "rewards": [
     "medal",
@@ -7642,7 +8866,10 @@
     "pt": "Khan da Arena",
     "de": "Khan der Arena",
     "fr": "Khan de l'arène",
-    "id": "Khan Arena"
+    "id": "Khan Arena",
+    "zh": "竞技场之汗",
+    "ja": "闘技場のハン",
+    "ko": "투기장의 칸"
    },
    "rewards": [
     "medal",
@@ -7664,7 +8891,10 @@
     "pt": "Rival Invencível",
     "de": "Unschlagbarer Rivale",
     "fr": "Rival invincible",
-    "id": "Lawan Tak Terkalahkan"
+    "id": "Lawan Tak Terkalahkan",
+    "zh": "不败之敌",
+    "ja": "無敵のライバル",
+    "ko": "무적의 라이벌"
    },
    "rewards": [
     "medal",
@@ -7687,7 +8917,10 @@
     "pt": "Escolhido pelo Kurultai",
     "de": "Vom Kurultai erwählt",
     "fr": "Élu par le kurultai",
-    "id": "Pilihan Kurultai"
+    "id": "Pilihan Kurultai",
+    "zh": "忽里勒台之选",
+    "ja": "クリルタイに選ばれし者",
+    "ko": "쿠릴타이가 택한 자"
    },
    "rewards": [
     "medal",
@@ -7710,7 +8943,10 @@
     "pt": "Espadas Cruzadas",
     "de": "Klingen kreuzen sich",
     "fr": "Les épées se croisent",
-    "id": "Pedang Beradu"
+    "id": "Pedang Beradu",
+    "zh": "刀剑相交",
+    "ja": "交わる剣",
+    "ko": "칼이 맞부딪치다"
    },
    "rewards": [
     "medal"
@@ -7731,7 +8967,10 @@
     "pt": "Duelista",
     "de": "Duellant",
     "fr": "Duelliste",
-    "id": "Petarung Duel"
+    "id": "Petarung Duel",
+    "zh": "决斗者",
+    "ja": "決闘者",
+    "ko": "결투가"
    },
    "rewards": [
     "medal"
@@ -7752,7 +8991,10 @@
     "pt": "Quebra-Rivais",
     "de": "Rivalenbrecher",
     "fr": "Briseur de rivaux",
-    "id": "Pematah Lawan"
+    "id": "Pematah Lawan",
+    "zh": "对手粉碎者",
+    "ja": "ライバルを砕く者",
+    "ko": "라이벌 파괴자"
    },
    "rewards": [
     "medal",
@@ -7774,7 +9016,10 @@
     "pt": "O Forte do Vizinho",
     "de": "Die Festung des Nachbarn",
     "fr": "Le fort du voisin",
-    "id": "Benteng Tetangga"
+    "id": "Benteng Tetangga",
+    "zh": "邻家要塞",
+    "ja": "隣人の砦",
+    "ko": "이웃의 요새"
    },
    "rewards": [
     "medal"
@@ -7795,7 +9040,10 @@
     "pt": "Disputa de Terras",
     "de": "Landfehde",
     "fr": "Querelle de terres",
-    "id": "Sengketa Tanah"
+    "id": "Sengketa Tanah",
+    "zh": "土地之争",
+    "ja": "土地争い",
+    "ko": "땅 다툼"
    },
    "rewards": [
     "medal",
@@ -7817,7 +9065,10 @@
     "pt": "Ombro a Ombro",
     "de": "Schulter an Schulter",
     "fr": "Coude à coude",
-    "id": "Bahu-membahu"
+    "id": "Bahu-membahu",
+    "zh": "并肩作战",
+    "ja": "肩を並べて",
+    "ko": "어깨를 나란히"
    },
    "rewards": [
     "medal"
@@ -7838,7 +9089,10 @@
     "pt": "Irmandade",
     "de": "Bruderschaft",
     "fr": "Fraternité",
-    "id": "Persaudaraan"
+    "id": "Persaudaraan",
+    "zh": "兄弟情谊",
+    "ja": "兄弟の絆",
+    "ko": "형제애"
    },
    "rewards": [
     "medal",
@@ -7860,7 +9114,10 @@
     "pt": "Grande Kurultai",
     "de": "Großer Kurultai",
     "fr": "Grand kurultai",
-    "id": "Kurultai Agung"
+    "id": "Kurultai Agung",
+    "zh": "大忽里勒台",
+    "ja": "大クリルタイ",
+    "ko": "대쿠릴타이"
    },
    "rewards": [
     "medal"
@@ -7881,7 +9138,10 @@
     "pt": "Arena Lotada",
     "de": "Volle Arena",
     "fr": "Arène bondée",
-    "id": "Arena Penuh Sesak"
+    "id": "Arena Penuh Sesak",
+    "zh": "人满为患的竞技场",
+    "ja": "満員の闘技場",
+    "ko": "붐비는 투기장"
    },
    "rewards": [
     "medal",
@@ -7903,7 +9163,10 @@
     "pt": "Acima de Todos",
     "de": "Über allen",
     "fr": "Au-dessus de tous",
-    "id": "Di Atas Segalanya"
+    "id": "Di Atas Segalanya",
+    "zh": "凌驾众人",
+    "ja": "頂点に立つ",
+    "ko": "모두의 위에"
    },
    "rewards": [
     "medal",
@@ -7926,7 +9189,10 @@
     "pt": "Primeira Prova",
     "de": "Erste Prüfung",
     "fr": "Première épreuve",
-    "id": "Ujian Pertama"
+    "id": "Ujian Pertama",
+    "zh": "初次试炼",
+    "ja": "最初の試練",
+    "ko": "첫 시련"
    },
    "rewards": [
     "medal"
@@ -7947,7 +9213,10 @@
     "pt": "Passo Firme",
     "de": "Fester Schritt",
     "fr": "Pas assuré",
-    "id": "Langkah Mantap"
+    "id": "Langkah Mantap",
+    "zh": "稳步前行",
+    "ja": "確かな一歩",
+    "ko": "흔들림 없는 걸음"
    },
    "rewards": [
     "medal"
@@ -7968,7 +9237,10 @@
     "pt": "Rival à Altura",
     "de": "Würdiger Gegner",
     "fr": "Rival digne",
-    "id": "Lawan Sepadan"
+    "id": "Lawan Sepadan",
+    "zh": "可敬的对手",
+    "ja": "好敵手",
+    "ko": "강력한 라이벌"
    },
    "rewards": [
     "medal"
@@ -7989,7 +9261,10 @@
     "pt": "General Experiente",
     "de": "Erfahrener General",
     "fr": "Général aguerri",
-    "id": "Jenderal Berpengalaman"
+    "id": "Jenderal Berpengalaman",
+    "zh": "老练的将军",
+    "ja": "歴戦の将軍",
+    "ko": "노련한 장군"
    },
    "rewards": [
     "medal"
@@ -8010,7 +9285,10 @@
     "pt": "Khan Habilidoso",
     "de": "Geschickter Khan",
     "fr": "Khan habile",
-    "id": "Khan Terampil"
+    "id": "Khan Terampil",
+    "zh": "精明的可汗",
+    "ja": "熟達のハン",
+    "ko": "숙련된 칸"
    },
    "rewards": [
     "medal",
@@ -8032,7 +9310,10 @@
     "pt": "O Caminho Difícil",
     "de": "Der harte Weg",
     "fr": "La route difficile",
-    "id": "Jalan yang Berat"
+    "id": "Jalan yang Berat",
+    "zh": "艰难之路",
+    "ja": "険しい道",
+    "ko": "험난한 길"
    },
    "rewards": [
     "medal"
@@ -8053,7 +9334,10 @@
     "pt": "Vontade de Ferro",
     "de": "Eiserner Wille",
     "fr": "Volonté de fer",
-    "id": "Tekad Besi"
+    "id": "Tekad Besi",
+    "zh": "钢铁意志",
+    "ja": "鉄の意志",
+    "ko": "강철 의지"
    },
    "rewards": [
     "medal",
@@ -8075,7 +9359,10 @@
     "pt": "Posto à Prova",
     "de": "Erprobt und bewährt",
     "fr": "Éprouvé",
-    "id": "Teruji"
+    "id": "Teruji",
+    "zh": "久经考验",
+    "ja": "試練を経た者",
+    "ko": "검증된 자"
    },
    "rewards": [
     "medal",
@@ -8098,7 +9385,10 @@
     "pt": "Digno de um Khagan",
     "de": "Eines Khagans würdig",
     "fr": "Digne d'un khagan",
-    "id": "Layak Menjadi Khagan"
+    "id": "Layak Menjadi Khagan",
+    "zh": "无愧可汗之名",
+    "ja": "カガンにふさわしい",
+    "ko": "카간의 자격"
    },
    "rewards": [
     "medal",
@@ -8120,7 +9410,10 @@
     "pt": "Filho do Céu Azul",
     "de": "Sohn des Blauen Himmels",
     "fr": "Fils du Ciel bleu",
-    "id": "Putra Langit Biru"
+    "id": "Putra Langit Biru",
+    "zh": "苍天之子",
+    "ja": "青き天の子",
+    "ko": "푸른 하늘의 아들"
    },
    "rewards": [
     "medal",
@@ -8143,7 +9436,10 @@
     "pt": "O Maior dos Khagans",
     "de": "Größter der Khagane",
     "fr": "Le plus grand des khagans",
-    "id": "Khagan Teragung"
+    "id": "Khagan Teragung",
+    "zh": "最伟大的可汗",
+    "ja": "最も偉大なカガン",
+    "ko": "가장 위대한 카간"
    },
    "rewards": [
     "medal",
@@ -8166,7 +9462,10 @@
     "pt": "Conquiste Todos",
     "de": "Erobere sie alle",
     "fr": "Tous les conquérir",
-    "id": "Taklukkan Semuanya"
+    "id": "Taklukkan Semuanya",
+    "zh": "尽数征服",
+    "ja": "すべてを征服せよ",
+    "ko": "모두를 정복하라"
    },
    "rewards": [
     "medal"
@@ -8187,7 +9486,10 @@
     "pt": "Corrente de Conquistas",
     "de": "Kette der Eroberungen",
     "fr": "Chaîne de conquêtes",
-    "id": "Rantai Penaklukan"
+    "id": "Rantai Penaklukan",
+    "zh": "连番征服",
+    "ja": "征服の連鎖",
+    "ko": "정복의 연쇄"
    },
    "rewards": [
     "medal",
@@ -8209,7 +9511,10 @@
     "pt": "O Mapa Inteiro É Meu",
     "de": "Die ganze Karte gehört mir",
     "fr": "Toute la carte est à moi",
-    "id": "Seluruh Peta Milikku"
+    "id": "Seluruh Peta Milikku",
+    "zh": "全图归我",
+    "ja": "マップはすべて我がもの",
+    "ko": "지도 전체가 내 것"
    },
    "rewards": [
     "medal",
@@ -8232,7 +9537,10 @@
     "pt": "Corrida pelos Pontos",
     "de": "Wettlauf um Punkte",
     "fr": "Course aux points",
-    "id": "Berburu Poin"
+    "id": "Berburu Poin",
+    "zh": "分数竞赛",
+    "ja": "得点レース",
+    "ko": "점수 경쟁"
    },
    "rewards": [
     "medal"
@@ -8253,7 +9561,10 @@
     "pt": "Com Maestria",
     "de": "Mit Meisterschaft",
     "fr": "Avec maîtrise",
-    "id": "Dengan Keahlian"
+    "id": "Dengan Keahlian",
+    "zh": "技艺精湛",
+    "ja": "巧みに",
+    "ko": "능숙하게"
    },
    "rewards": [
     "medal"
@@ -8274,7 +9585,10 @@
     "pt": "Pontuação de Ouro",
     "de": "Goldene Punktzahl",
     "fr": "Score d'or",
-    "id": "Skor Emas"
+    "id": "Skor Emas",
+    "zh": "黄金分数",
+    "ja": "黄金のスコア",
+    "ko": "황금 점수"
    },
    "rewards": [
     "medal",
@@ -8296,7 +9610,10 @@
     "pt": "Vitória Rápida",
     "de": "Schneller Sieg",
     "fr": "Victoire rapide",
-    "id": "Kemenangan Kilat"
+    "id": "Kemenangan Kilat",
+    "zh": "速胜",
+    "ja": "迅速な勝利",
+    "ko": "신속한 승리"
    },
    "rewards": [
     "medal"
@@ -8317,7 +9634,10 @@
     "pt": "Marcha Relâmpago",
     "de": "Blitzmarsch",
     "fr": "Marche éclair",
-    "id": "Serbuan Secepat Kilat"
+    "id": "Serbuan Secepat Kilat",
+    "zh": "闪电进军",
+    "ja": "電撃の行軍",
+    "ko": "번개 같은 진군"
    },
    "rewards": [
     "medal",
@@ -8339,7 +9659,10 @@
     "pt": "Um Mundo Vasto",
     "de": "Eine weite Welt",
     "fr": "Un vaste monde",
-    "id": "Dunia yang Luas"
+    "id": "Dunia yang Luas",
+    "zh": "广阔世界",
+    "ja": "広い世界",
+    "ko": "넓은 세상"
    },
    "rewards": [
     "medal"
@@ -8360,7 +9683,10 @@
     "pt": "Conquistador Gigante",
     "de": "Gigantischer Eroberer",
     "fr": "Conquérant géant",
-    "id": "Penakluk Raksasa"
+    "id": "Penakluk Raksasa",
+    "zh": "巨人征服者",
+    "ja": "巨人の征服者",
+    "ko": "거대한 정복자"
    },
    "rewards": [
     "medal",
@@ -8382,7 +9708,10 @@
     "pt": "Entre Muitas Nações",
     "de": "Unter vielen Völkern",
     "fr": "Parmi de nombreuses nations",
-    "id": "Di Antara Banyak Bangsa"
+    "id": "Di Antara Banyak Bangsa",
+    "zh": "万国之中",
+    "ja": "多くの民族の中で",
+    "ko": "수많은 민족 사이에서"
    },
    "rewards": [
     "medal"
@@ -8403,7 +9732,10 @@
     "pt": "Khan da Multidão",
     "de": "Khan der Menge",
     "fr": "Khan de la foule",
-    "id": "Khan di Tengah Keramaian"
+    "id": "Khan di Tengah Keramaian",
+    "zh": "群雄之汗",
+    "ja": "群衆のハン",
+    "ko": "군중의 칸"
    },
    "rewards": [
     "medal",
@@ -8425,7 +9757,10 @@
     "pt": "Lobo Solitário",
     "de": "Einsamer Wolf",
     "fr": "Loup solitaire",
-    "id": "Serigala Penyendiri"
+    "id": "Serigala Penyendiri",
+    "zh": "孤狼",
+    "ja": "一匹狼",
+    "ko": "외로운 늑대"
    },
    "rewards": [
     "medal"
@@ -8446,7 +9781,10 @@
     "pt": "Não Precisa de Ninguém",
     "de": "Braucht niemanden",
     "fr": "N'a besoin de personne",
-    "id": "Tak Butuh Siapa Pun"
+    "id": "Tak Butuh Siapa Pun",
+    "zh": "无需他人",
+    "ja": "誰も必要としない",
+    "ko": "아무도 필요 없다"
    },
    "rewards": [
     "medal",
@@ -8468,7 +9806,10 @@
     "pt": "Contra Todos",
     "de": "Gegen alle",
     "fr": "Contre tous",
-    "id": "Melawan Semua"
+    "id": "Melawan Semua",
+    "zh": "与众为敌",
+    "ja": "全員を敵に",
+    "ko": "모두에 맞서"
    },
    "rewards": [
     "medal",
@@ -8490,7 +9831,10 @@
     "pt": "Saído da Multidão",
     "de": "Aus dem Getümmel",
     "fr": "Sorti de la mêlée",
-    "id": "Keluar dari Kerumunan"
+    "id": "Keluar dari Kerumunan",
+    "zh": "脱颖而出",
+    "ja": "群れの中から",
+    "ko": "무리 속에서"
    },
    "rewards": [
     "medal",
@@ -8513,7 +9857,10 @@
     "pt": "Bandeiras Diferentes",
     "de": "Verschiedene Banner",
     "fr": "Bannières diverses",
-    "id": "Panji-Panji Berbeda"
+    "id": "Panji-Panji Berbeda",
+    "zh": "不同旗帜",
+    "ja": "さまざまな旗",
+    "ko": "서로 다른 깃발"
    },
    "rewards": [
     "medal"
@@ -8534,7 +9881,10 @@
     "pt": "Historiador",
     "de": "Historiker",
     "fr": "Historien",
-    "id": "Sejarawan"
+    "id": "Sejarawan",
+    "zh": "历史学家",
+    "ja": "歴史家",
+    "ko": "역사가"
    },
    "rewards": [
     "medal"
@@ -8555,7 +9905,10 @@
     "pt": "Através das Eras",
     "de": "Durch die Zeitalter",
     "fr": "À travers les âges",
-    "id": "Melintasi Zaman"
+    "id": "Melintasi Zaman",
+    "zh": "穿越时代",
+    "ja": "時代を越えて",
+    "ko": "시대를 넘어"
    },
    "rewards": [
     "medal",
@@ -8577,7 +9930,10 @@
     "pt": "Khan de Todos os Estados",
     "de": "Khan jedes Staates",
     "fr": "Khan de tous les États",
-    "id": "Khan Segala Negara"
+    "id": "Khan Segala Negara",
+    "zh": "万国之汗",
+    "ja": "すべての国のハン",
+    "ko": "모든 국가의 칸"
    },
    "rewards": [
     "medal",
@@ -8600,7 +9956,10 @@
     "pt": "Sob Três Bandeiras",
     "de": "Unter drei Bannern",
     "fr": "Sous trois bannières",
-    "id": "Di Bawah Tiga Panji"
+    "id": "Di Bawah Tiga Panji",
+    "zh": "三面旗帜之下",
+    "ja": "三つの旗の下で",
+    "ko": "세 깃발 아래"
    },
    "rewards": [
     "medal"
@@ -8621,7 +9980,10 @@
     "pt": "Khan de Muitas Faces",
     "de": "Khan der vielen Gesichter",
     "fr": "Khan aux mille visages",
-    "id": "Khan Seribu Wajah"
+    "id": "Khan Seribu Wajah",
+    "zh": "千面可汗",
+    "ja": "千の顔を持つハン",
+    "ko": "천의 얼굴을 가진 칸"
    },
    "rewards": [
     "medal",
@@ -8643,7 +10005,10 @@
     "pt": "Reescritor da História",
     "de": "Neuschreiber der Geschichte",
     "fr": "Celui qui réécrit l'histoire",
-    "id": "Penulis Ulang Sejarah"
+    "id": "Penulis Ulang Sejarah",
+    "zh": "改写历史",
+    "ja": "歴史を書き換える者",
+    "ko": "역사를 다시 쓰는 자"
    },
    "rewards": [
     "medal",
@@ -8666,7 +10031,10 @@
     "pt": "Toda a História É Minha",
     "de": "Die ganze Geschichte gehört mir",
     "fr": "Toute l'histoire est à moi",
-    "id": "Seluruh Sejarah Milikku"
+    "id": "Seluruh Sejarah Milikku",
+    "zh": "历史尽归我手",
+    "ja": "歴史はすべて我がもの",
+    "ko": "모든 역사가 내 것"
    },
    "rewards": [
     "medal",
@@ -8689,7 +10057,10 @@
     "pt": "Rastro do Lobo Cinzento",
     "de": "Spur des Grauen Wolfs",
     "fr": "Sur la piste du loup gris",
-    "id": "Jejak Serigala Abu-abu"
+    "id": "Jejak Serigala Abu-abu",
+    "zh": "灰狼之迹",
+    "ja": "灰色の狼の足跡",
+    "ko": "회색 늑대의 발자취"
    },
    "rewards": [
     "medal"
@@ -8710,7 +10081,10 @@
     "pt": "Ergenekon",
     "de": "Ergenekon",
     "fr": "Ergenekon",
-    "id": "Ergenekon"
+    "id": "Ergenekon",
+    "zh": "额尔古涅昆",
+    "ja": "エルゲネコン",
+    "ko": "에르게네콘"
    },
    "rewards": [
     "medal"
@@ -8731,7 +10105,10 @@
     "pt": "Pilar do Mundo Túrquico",
     "de": "Säule der Turkwelt",
     "fr": "Pilier du monde turc",
-    "id": "Pilar Dunia Turk"
+    "id": "Pilar Dunia Turk",
+    "zh": "突厥世界之柱",
+    "ja": "テュルク世界の柱",
+    "ko": "튀르크 세계의 기둥"
    },
    "rewards": [
     "medal",
@@ -8753,7 +10130,10 @@
     "pt": "Terras Distantes",
     "de": "Ferne Länder",
     "fr": "Terres lointaines",
-    "id": "Negeri Jauh"
+    "id": "Negeri Jauh",
+    "zh": "遥远之地",
+    "ja": "遥かなる地",
+    "ko": "머나먼 땅"
    },
    "rewards": [
     "medal"
@@ -8774,7 +10154,10 @@
     "pt": "Andarilho do Mundo",
     "de": "Weltenwanderer",
     "fr": "Vagabond du monde",
-    "id": "Pengembara Dunia"
+    "id": "Pengembara Dunia",
+    "zh": "环游世界",
+    "ja": "世界の放浪者",
+    "ko": "세계의 방랑자"
    },
    "rewards": [
     "medal"
@@ -8795,7 +10178,10 @@
     "pt": "Governante de Todos os Continentes",
     "de": "Herrscher aller Kontinente",
     "fr": "Maître de tous les continents",
-    "id": "Penguasa Segala Benua"
+    "id": "Penguasa Segala Benua",
+    "zh": "诸大陆之主",
+    "ja": "全大陸の支配者",
+    "ko": "모든 대륙의 통치자"
    },
    "rewards": [
     "medal",
@@ -8817,7 +10203,10 @@
     "pt": "Reinos Túrquicos",
     "de": "Türkische Reiche",
     "fr": "Royaumes turcs",
-    "id": "Negeri-Negeri Turk"
+    "id": "Negeri-Negeri Turk",
+    "zh": "突厥诸国",
+    "ja": "テュルクの諸国",
+    "ko": "튀르크의 왕국들"
    },
    "rewards": [
     "medal"
@@ -8838,7 +10227,10 @@
     "pt": "Galhos da Mesma Árvore",
     "de": "Zweige eines Baumes",
     "fr": "Branches d'un même arbre",
-    "id": "Cabang dari Satu Pohon"
+    "id": "Cabang dari Satu Pohon",
+    "zh": "同根之枝",
+    "ja": "一本の木の枝",
+    "ko": "한 나무의 가지들"
    },
    "rewards": [
     "medal",
@@ -8860,7 +10252,10 @@
     "pt": "Turan",
     "de": "Turan",
     "fr": "Touran",
-    "id": "Turan"
+    "id": "Turan",
+    "zh": "图兰",
+    "ja": "トゥラン",
+    "ko": "투란"
    },
    "rewards": [
     "medal",
@@ -8883,7 +10278,10 @@
     "pt": "Terras Estrangeiras",
     "de": "Fremde Länder",
     "fr": "Terres étrangères",
-    "id": "Negeri Asing"
+    "id": "Negeri Asing",
+    "zh": "异域",
+    "ja": "異国の地",
+    "ko": "이국의 땅"
    },
    "rewards": [
     "medal"
@@ -8904,7 +10302,10 @@
     "pt": "Berço das Civilizações",
     "de": "Wiege der Zivilisationen",
     "fr": "Berceau des civilisations",
-    "id": "Buaian Peradaban"
+    "id": "Buaian Peradaban",
+    "zh": "文明摇篮",
+    "ja": "文明のゆりかご",
+    "ko": "문명의 요람"
    },
    "rewards": [
     "medal",
@@ -8926,7 +10327,10 @@
     "pt": "Os Quatro Ventos",
     "de": "Alle vier Winde",
     "fr": "Aux quatre vents",
-    "id": "Empat Penjuru Angin"
+    "id": "Empat Penjuru Angin",
+    "zh": "四面八方",
+    "ja": "四方の風",
+    "ko": "사방의 바람"
    },
    "rewards": [
     "medal",
@@ -8949,7 +10353,10 @@
     "pt": "A Fortaleza Solitária",
     "de": "Die einsame Festung",
     "fr": "La forteresse solitaire",
-    "id": "Benteng Terakhir"
+    "id": "Benteng Terakhir",
+    "zh": "孤城",
+    "ja": "孤高の要塞",
+    "ko": "고독한 요새"
    },
    "rewards": [
     "medal",
@@ -8973,7 +10380,10 @@
     "pt": "Vitória Sem Espada",
     "de": "Sieg ohne Schwert",
     "fr": "Victoire sans épée",
-    "id": "Menang Tanpa Pedang"
+    "id": "Menang Tanpa Pedang",
+    "zh": "不战而胜",
+    "ja": "剣なき勝利",
+    "ko": "칼 없는 승리"
    },
    "rewards": [
     "medal",
@@ -8997,7 +10407,10 @@
     "pt": "Nem um Fio de Cabelo Perdido",
     "de": "Kein Haar gekrümmt",
     "fr": "Sans perdre un cheveu",
-    "id": "Tak Sehelai Rambut Pun Hilang"
+    "id": "Tak Sehelai Rambut Pun Hilang",
+    "zh": "毫发无损",
+    "ja": "髪一本失わず",
+    "ko": "머리카락 하나 잃지 않고"
    },
    "rewards": [
     "medal",
@@ -9021,7 +10434,10 @@
     "pt": "Renascido das Cinzas",
     "de": "Aus der Asche geboren",
     "fr": "Né des cendres",
-    "id": "Bangkit dari Abu"
+    "id": "Bangkit dari Abu",
+    "zh": "浴火重生",
+    "ja": "灰の中から",
+    "ko": "잿더미에서 태어나다"
    },
    "rewards": [
     "medal",
@@ -9045,7 +10461,10 @@
     "pt": "Céu e Terra em Um",
     "de": "Himmel und Erde vereint",
     "fr": "Le Ciel et la Terre ne font qu'un",
-    "id": "Langit dan Bumi Menyatu"
+    "id": "Langit dan Bumi Menyatu",
+    "zh": "天地合一",
+    "ja": "天と地はひとつ",
+    "ko": "하늘과 땅이 하나로"
    },
    "rewards": [
     "medal",
@@ -9069,7 +10488,10 @@
     "pt": "Jahangir, Conquistador do Mundo",
     "de": "Dschahangir, Bezwinger der Welt",
     "fr": "Jahangir, conquérant du monde",
-    "id": "Jahangir, Penakluk Dunia"
+    "id": "Jahangir, Penakluk Dunia",
+    "zh": "贾汉吉尔，世界征服者",
+    "ja": "世界を征する者ジャハーンギール",
+    "ko": "자한기르, 세계를 거머쥔 자"
    },
    "rewards": [
     "medal",
@@ -9093,7 +10515,10 @@
     "pt": "Vim, Vi, Tomei",
     "de": "Ich kam, ich sah, ich nahm",
     "fr": "Je suis venu, j'ai vu, j'ai pris",
-    "id": "Aku Datang, Aku Melihat, Aku Merebut"
+    "id": "Aku Datang, Aku Melihat, Aku Merebut",
+    "zh": "我来，我见，我夺取",
+    "ja": "来た、見た、奪った",
+    "ko": "왔노라, 보았노라, 차지했노라"
    },
    "rewards": [
     "medal",
@@ -9117,7 +10542,10 @@
     "pt": "Até o Último Suspiro",
     "de": "Bis zum letzten Atemzug",
     "fr": "Jusqu'au dernier souffle",
-    "id": "Hingga Napas Terakhir"
+    "id": "Hingga Napas Terakhir",
+    "zh": "战至最后一息",
+    "ja": "最後の一息まで",
+    "ko": "마지막 숨까지"
    },
    "rewards": [
     "medal",
@@ -9141,7 +10569,10 @@
     "pt": "Caçador de Conquistas",
     "de": "Erfolgsjäger",
     "fr": "Chasseur de succès",
-    "id": "Pemburu Pencapaian"
+    "id": "Pemburu Pencapaian",
+    "zh": "成就猎人",
+    "ja": "実績ハンター",
+    "ko": "업적 사냥꾼"
    },
    "rewards": [
     "medal",
@@ -9163,7 +10594,10 @@
     "pt": "Herói da Epopeia",
     "de": "Held des Epos",
     "fr": "Héros de l'épopée",
-    "id": "Pahlawan Epos"
+    "id": "Pahlawan Epos",
+    "zh": "史诗英雄",
+    "ja": "叙事詩の英雄",
+    "ko": "서사시의 영웅"
    },
    "rewards": [
     "medal",
@@ -9186,7 +10620,10 @@
     "pt": "A Escolha Eterna de Tengri",
     "de": "Tengris ewige Wahl",
     "fr": "L'élu éternel de Tengri",
-    "id": "Pilihan Abadi Tengri"
+    "id": "Pilihan Abadi Tengri",
+    "zh": "Tengri 的永恒之选",
+    "ja": "Tengriの永遠の選択",
+    "ko": "Tengri의 영원한 선택"
    },
    "rewards": [
     "medal",
@@ -9208,7 +10645,10 @@
     "pt": "Moldura de bronze",
     "de": "Bronzerahmen",
     "fr": "Cadre de bronze",
-    "id": "Bingkai perunggu"
+    "id": "Bingkai perunggu",
+    "zh": "青铜头像框",
+    "ja": "ブロンズフレーム",
+    "ko": "브론즈 테두리"
    }
   },
   {
@@ -9223,7 +10663,10 @@
     "pt": "Moldura de prata",
     "de": "Silberrahmen",
     "fr": "Cadre d'argent",
-    "id": "Bingkai perak"
+    "id": "Bingkai perak",
+    "zh": "白银头像框",
+    "ja": "シルバーフレーム",
+    "ko": "실버 테두리"
    }
   },
   {
@@ -9238,7 +10681,10 @@
     "pt": "Moldura de ouro",
     "de": "Goldrahmen",
     "fr": "Cadre d'or",
-    "id": "Bingkai emas"
+    "id": "Bingkai emas",
+    "zh": "黄金头像框",
+    "ja": "ゴールドフレーム",
+    "ko": "골드 테두리"
    }
   },
   {
@@ -9253,7 +10699,10 @@
     "pt": "Moldura de platina",
     "de": "Platinrahmen",
     "fr": "Cadre de platine",
-    "id": "Bingkai platinum"
+    "id": "Bingkai platinum",
+    "zh": "铂金头像框",
+    "ja": "プラチナフレーム",
+    "ko": "플래티넘 테두리"
    }
   },
   {
@@ -9268,7 +10717,10 @@
     "pt": "Moldura lendária",
     "de": "Legendärer Rahmen",
     "fr": "Cadre légendaire",
-    "id": "Bingkai legendaris"
+    "id": "Bingkai legendaris",
+    "zh": "传奇头像框",
+    "ja": "レジェンドフレーム",
+    "ko": "전설 테두리"
    }
   }
  ]

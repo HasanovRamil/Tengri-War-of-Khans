@@ -260,7 +260,10 @@
         "pt": "Azab",
         "de": "Azab",
         "fr": "Azab",
-        "id": "Azab"
+        "id": "Azab",
+        "zh": "阿扎布",
+        "ja": "アザプ",
+        "ko": "아자프"
       },
       "spearman": {
         "az": "Mızraqlı azab",
@@ -271,7 +274,10 @@
         "pt": "Lanceiro azab",
         "de": "Azab-Speerträger",
         "fr": "Lancier azab",
-        "id": "Prajurit tombak Azab"
+        "id": "Prajurit tombak Azab",
+        "zh": "阿扎布长矛兵",
+        "ja": "アザプ槍兵",
+        "ko": "아자프 창병"
       },
       "rider": {
         "az": "Timarlı sipahi",
@@ -282,7 +288,10 @@
         "pt": "Sipahi timariota",
         "de": "Timar-Sipahi",
         "fr": "Sipahi timariote",
-        "id": "Sipahi Timar"
+        "id": "Sipahi Timar",
+        "zh": "蒂马尔西帕希",
+        "ja": "ティマール・スィパーヒー",
+        "ko": "티마르 시파히"
       },
       "horseArcher": {
         "az": "Akıncı",
@@ -293,7 +302,10 @@
         "pt": "Akinji",
         "de": "Akıncı",
         "fr": "Akindji",
-        "id": "Akinji"
+        "id": "Akinji",
+        "zh": "阿金基",
+        "ja": "アクンジュ",
+        "ko": "아큰즈"
       },
       "catapult": {
         "az": "Şahi topu",
@@ -304,7 +316,10 @@
         "pt": "Canhão Shahi",
         "de": "Schahi-Kanone",
         "fr": "Canon Shahi",
-        "id": "Meriam Syahi"
+        "id": "Meriam Syahi",
+        "zh": "沙希火炮",
+        "ja": "シャーヒー砲",
+        "ko": "샤히 대포"
       },
       "boat": {
         "az": "Kayık",
@@ -315,7 +330,10 @@
         "pt": "Caíque",
         "de": "Kayık",
         "fr": "Caïque",
-        "id": "Kayık"
+        "id": "Kayık",
+        "zh": "卡伊克小艇",
+        "ja": "カユク",
+        "ko": "카이크"
       },
       "bigShip": {
         "az": "Baştarda",
@@ -326,7 +344,10 @@
         "pt": "Bastarda",
         "de": "Bastarda",
         "fr": "Bastarde",
-        "id": "Bastarda"
+        "id": "Bastarda",
+        "zh": "巴斯塔达战舰",
+        "ja": "バスタルダ",
+        "ko": "바스타르다"
       }
     },
     "unitCost": {
@@ -740,7 +761,10 @@
         "pt": "Arqueiro montado da Horda",
         "de": "Berittener Bogenschütze der Horde",
         "fr": "Archer monté de la Horde",
-        "id": "Pemanah berkuda Gerombolan"
+        "id": "Pemanah berkuda Gerombolan",
+        "zh": "金帐骑射手",
+        "ja": "オルドの騎馬弓兵",
+        "ko": "칸국 기마 궁수"
       }
     },
     "unitCost": {
@@ -839,7 +863,10 @@
         "pt": "Arqueiro montado búlgaro",
         "de": "Bulgarischer berittener Bogenschütze",
         "fr": "Archer monté bulgare",
-        "id": "Pemanah berkuda Bulgar"
+        "id": "Pemanah berkuda Bulgar",
+        "zh": "保加尔骑射手",
+        "ja": "ブルガールの騎馬弓兵",
+        "ko": "불가르 기마 궁수"
       }
     },
     "unitCost": {
@@ -930,7 +957,10 @@
         "pt": "Arqueiro montado ávaro",
         "de": "Awarischer berittener Bogenschütze",
         "fr": "Archer monté avar",
-        "id": "Pemanah berkuda Avar"
+        "id": "Pemanah berkuda Avar",
+        "zh": "阿瓦尔骑射手",
+        "ja": "アヴァールの騎馬弓兵",
+        "ko": "아바르 기마 궁수"
       }
     },
     "unitCost": {
@@ -2102,7 +2132,10 @@
         "pt": "Saqueador turcomano",
         "de": "Turkmenischer Plünderer",
         "fr": "Pillard turkmène",
-        "id": "Penyerbu Turkmen"
+        "id": "Penyerbu Turkmen",
+        "zh": "土库曼劫掠者",
+        "ja": "トゥルクメンの襲撃兵",
+        "ko": "투르크멘 습격병"
       }
     },
     "unitCost": {
@@ -2320,7 +2353,10 @@
         "pt": "Cavaleiro pesado arsiya",
         "de": "Arsiya-Schwerreiter",
         "fr": "Cavalier lourd arsiya",
-        "id": "Penunggang berat Arsiya"
+        "id": "Penunggang berat Arsiya",
+        "zh": "阿尔西亚重骑兵",
+        "ja": "アルスィヤ重騎兵",
+        "ko": "아르시야 중기병"
       },
       "steppeArcher": {
         "az": "Xəzər atlı oxçusu",
@@ -2331,7 +2367,10 @@
         "pt": "Arqueiro montado cazar",
         "de": "Chasarischer berittener Bogenschütze",
         "fr": "Archer monté khazar",
-        "id": "Pemanah berkuda Khazar"
+        "id": "Pemanah berkuda Khazar",
+        "zh": "可萨骑射手",
+        "ja": "ハザールの騎馬弓兵",
+        "ko": "하자르 기마 궁수"
       }
     }
   },
@@ -2470,7 +2509,10 @@
         "pt": "Ghulam caracânida",
         "de": "Karachanidischer Ghulam",
         "fr": "Ghulam qarakhanide",
-        "id": "Ghulam Karakhaniyah"
+        "id": "Ghulam Karakhaniyah",
+        "zh": "喀喇汗古拉姆",
+        "ja": "カラハン朝のグラーム",
+        "ko": "카라한 굴람"
       },
       "steppeArcher": {
         "az": "Qaraxani atlı oxçusu",
@@ -2481,7 +2523,10 @@
         "pt": "Arqueiro caracânida",
         "de": "Karachanidischer Bogenschütze",
         "fr": "Archer qarakhanide",
-        "id": "Pemanah Karakhaniyah"
+        "id": "Pemanah Karakhaniyah",
+        "zh": "喀喇汗弓箭手",
+        "ja": "カラハン朝の弓兵",
+        "ko": "카라한 궁수"
       }
     }
   },
@@ -2558,7 +2603,10 @@
         "pt": "Cavaleiro kangly-kipchak",
         "de": "Kangly-Kiptschak-Reiter",
         "fr": "Cavalier kangly-kiptchak",
-        "id": "Penunggang Kangly-Kipchak"
+        "id": "Penunggang Kangly-Kipchak",
+        "zh": "康里-钦察骑兵",
+        "ja": "カンクリ・キプチャク騎兵",
+        "ko": "캉글리-킵차크 기병"
       },
       "steppeArcher": {
         "az": "Türkmən atlı oxçusu",
@@ -2569,7 +2617,10 @@
         "pt": "Arqueiro montado turcomano",
         "de": "Turkmenischer berittener Bogenschütze",
         "fr": "Archer monté turkmène",
-        "id": "Pemanah berkuda Turkmen"
+        "id": "Pemanah berkuda Turkmen",
+        "zh": "土库曼骑射手",
+        "ja": "トゥルクメンの騎馬弓兵",
+        "ko": "투르크멘 기마 궁수"
       }
     }
   },
@@ -2647,7 +2698,10 @@
         "pt": "Cavaleiro do palácio mameluco",
         "de": "Mamluken-Palastreiter",
         "fr": "Cavalier mamelouk du palais",
-        "id": "Penunggang istana Mamluk"
+        "id": "Penunggang istana Mamluk",
+        "zh": "马穆鲁克宫廷骑兵",
+        "ja": "マムルークの宮廷騎兵",
+        "ko": "맘루크 궁정 기병"
       }
     },
     "unitCost": {
@@ -2731,7 +2785,10 @@
         "pt": "Arqueiro heftalita",
         "de": "Hephthalitischer Bogenschütze",
         "fr": "Archer hephtalite",
-        "id": "Pemanah Heftalit"
+        "id": "Pemanah Heftalit",
+        "zh": "嚈哒弓箭手",
+        "ja": "エフタル弓兵",
+        "ko": "에프탈 궁수"
       }
     },
     "unitCost": {
@@ -2812,7 +2869,10 @@
         "pt": "Arqueiro eldiguzida",
         "de": "Eldiguzidischer Bogenschütze",
         "fr": "Archer eldiguzide",
-        "id": "Pemanah Eldiguziyah"
+        "id": "Pemanah Eldiguziyah",
+        "zh": "伊尔德尼兹弓箭手",
+        "ja": "イルデニズ朝の弓兵",
+        "ko": "엘디귀즈 궁수"
       }
     }
   },
@@ -2887,7 +2947,10 @@
         "pt": "Carro de guerra",
         "de": "Streitwagen",
         "fr": "Char",
-        "id": "Kereta perang"
+        "id": "Kereta perang",
+        "zh": "战车",
+        "ja": "戦車",
+        "ko": "전차"
       },
       "horseArcher": {
         "az": "Araba oxçusu",
@@ -2898,7 +2961,10 @@
         "pt": "Arqueiro em carro de guerra",
         "de": "Streitwagen-Bogenschütze",
         "fr": "Archer sur char",
-        "id": "Pemanah kereta perang"
+        "id": "Pemanah kereta perang",
+        "zh": "战车弓手",
+        "ja": "戦車弓兵",
+        "ko": "전차 궁수"
       }
     },
     "unitCost": {
@@ -3051,7 +3117,10 @@
         "pt": "Arqueiro tártaro lipka",
         "de": "Lipka-Tataren-Bogenschütze",
         "fr": "Archer tatar lipka",
-        "id": "Pemanah Tatar Lipka"
+        "id": "Pemanah Tatar Lipka",
+        "zh": "利普卡鞑靼弓箭手",
+        "ja": "リプカ・タタールの弓兵",
+        "ko": "립카 타타르 궁수"
       }
     },
     "unitCost": {
@@ -3336,7 +3405,10 @@
         "pt": "Imortais",
         "de": "Unsterbliche",
         "fr": "Immortels",
-        "id": "Abadi"
+        "id": "Abadi",
+        "zh": "不死军",
+        "ja": "不死隊",
+        "ko": "불사대"
       }
     }
   },
@@ -3411,7 +3483,10 @@
         "pt": "Carro de guerra",
         "de": "Streitwagen",
         "fr": "Char",
-        "id": "Kereta perang"
+        "id": "Kereta perang",
+        "zh": "战车",
+        "ja": "戦車",
+        "ko": "전차"
       },
       "horseArcher": {
         "az": "Araba oxçusu",
@@ -3422,7 +3497,10 @@
         "pt": "Arqueiro em carro de guerra",
         "de": "Streitwagen-Bogenschütze",
         "fr": "Archer sur char",
-        "id": "Pemanah kereta perang"
+        "id": "Pemanah kereta perang",
+        "zh": "战车弓手",
+        "ja": "戦車弓兵",
+        "ko": "전차 궁수"
       }
     }
   },
@@ -3559,7 +3637,10 @@
         "pt": "Carro de guerra",
         "de": "Streitwagen",
         "fr": "Char",
-        "id": "Kereta perang"
+        "id": "Kereta perang",
+        "zh": "战车",
+        "ja": "戦車",
+        "ko": "전차"
       },
       "horseArcher": {
         "az": "Araba oxçusu",
@@ -3570,7 +3651,10 @@
         "pt": "Arqueiro em carro de guerra",
         "de": "Streitwagen-Bogenschütze",
         "fr": "Archer sur char",
-        "id": "Pemanah kereta perang"
+        "id": "Pemanah kereta perang",
+        "zh": "战车弓手",
+        "ja": "戦車弓兵",
+        "ko": "전차 궁수"
       },
       "boru": {
         "az": "Ağır döyüş arabası",
@@ -3581,7 +3665,10 @@
         "pt": "Carro de guerra pesado",
         "de": "Schwerer Streitwagen",
         "fr": "Char lourd",
-        "id": "Kereta perang berat"
+        "id": "Kereta perang berat",
+        "zh": "重型战车",
+        "ja": "重戦車",
+        "ko": "중전차"
       }
     },
     "unitCost": {
@@ -3917,7 +4004,10 @@
         "pt": "Cavaleiro kipchak",
         "de": "Kiptschak-Reiter",
         "fr": "Cavalier kiptchak",
-        "id": "Penunggang Kipchak"
+        "id": "Penunggang Kipchak",
+        "zh": "钦察骑兵",
+        "ja": "キプチャク騎兵",
+        "ko": "킵차크 기병"
       }
     }
   },
@@ -3996,7 +4086,10 @@
         "pt": "Corredor",
         "de": "Läufer",
         "fr": "Coureur",
-        "id": "Pelari"
+        "id": "Pelari",
+        "zh": "快跑兵",
+        "ja": "走兵",
+        "ko": "전령"
       },
       "horseArcher": {
         "az": "Qaçan nizə atan",
@@ -4007,7 +4100,10 @@
         "pt": "Corredor de azagaia",
         "de": "Speerläufer",
         "fr": "Coureur au javelot",
-        "id": "Pelari lembing"
+        "id": "Pelari lembing",
+        "zh": "标枪快跑兵",
+        "ja": "投槍走兵",
+        "ko": "투창 전령"
       },
       "phalanx": {
         "az": "İmpi",
@@ -4018,7 +4114,10 @@
         "pt": "Impi",
         "de": "Impi",
         "fr": "Impi",
-        "id": "Impi"
+        "id": "Impi",
+        "zh": "因皮",
+        "ja": "インピ",
+        "ko": "임피"
       }
     },
     "unitCost": {
@@ -4167,7 +4266,10 @@
         "pt": "Corredor",
         "de": "Läufer",
         "fr": "Coureur",
-        "id": "Pelari"
+        "id": "Pelari",
+        "zh": "快跑兵",
+        "ja": "走兵",
+        "ko": "전령"
       },
       "horseArcher": {
         "az": "Bola atan",
@@ -4178,7 +4280,10 @@
         "pt": "Lançador de boleadeiras",
         "de": "Bolawerfer",
         "fr": "Lanceur de bolas",
-        "id": "Pelempar bola"
+        "id": "Pelempar bola",
+        "zh": "流星索投手",
+        "ja": "ボーラ投げ",
+        "ko": "볼라 투척병"
       }
     }
   },
@@ -4254,7 +4359,10 @@
         "pt": "Corredor",
         "de": "Läufer",
         "fr": "Coureur",
-        "id": "Pelari"
+        "id": "Pelari",
+        "zh": "快跑兵",
+        "ja": "走兵",
+        "ko": "전령"
       },
       "horseArcher": {
         "az": "Qaçan nizə atan",
@@ -4265,7 +4373,10 @@
         "pt": "Corredor de azagaia",
         "de": "Speerläufer",
         "fr": "Coureur au javelot",
-        "id": "Pelari lembing"
+        "id": "Pelari lembing",
+        "zh": "标枪快跑兵",
+        "ja": "投槍走兵",
+        "ko": "투창 전령"
       }
     }
   },

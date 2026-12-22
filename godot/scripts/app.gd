@@ -4,7 +4,7 @@ extends Node
 
 const SETTINGS := "user://settings.cfg"
 const SAVE := "user://save.json"
-const LANGS := [["az", "Azərbaycanca"], ["tr", "Türkçe"], ["en", "English"], ["ru", "Русский"], ["es", "Español"], ["pt", "Português"], ["de", "Deutsch"], ["fr", "Français"], ["id", "Bahasa Indonesia"]]
+const LANGS := [["az", "Azərbaycanca"], ["tr", "Türkçe"], ["en", "English"], ["ru", "Русский"], ["es", "Español"], ["pt", "Português"], ["de", "Deutsch"], ["fr", "Français"], ["id", "Bahasa Indonesia"], ["zh", "简体中文"], ["ja", "日本語"], ["ko", "한국어"]]
 
 ## Text size, chosen in Settings: -2 … +2 (0 = the middle, which is already a little larger than
 ## the sizes written in the code). Every font size set on a control is multiplied when the control
@@ -89,6 +89,7 @@ func _device_lang() -> String:
 
 func set_lang(l: String) -> void:
 	I18n.lang = l
+	UiKit.refresh_fallbacks()
 	var cfg := ConfigFile.new()
 	cfg.load(SETTINGS)
 	cfg.set_value("app", "lang", l)
