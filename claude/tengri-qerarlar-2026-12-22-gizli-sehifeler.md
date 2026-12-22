@@ -17,6 +17,9 @@ Alt sıra düymələri (əsas ekran və başqa ekranların zolağı) bir görün
 ## Səs
 `Sfx`-də hər hissənin səviyyəsi var: sfx_vol, music_vol, voice_vol (0..1, user://settings.cfg). Ayarlarda hər açarın altında qızılı sürgü və faiz. 0 = həmin hissə bağlanır; 0-da açar açılsa səviyyə 80%-ə qayıdır.
 
+## Telefon yana çevriləndə
+Əsas ekran 16:10-dan geniş hər ekranda (PC pəncərəsi, yana çevrilmiş telefon, 19.5:9 da) geniş düzülüşü işlədir; əvvəl 2:1-dən geniş telefon ortada kiçik dar sütun göstərirdi. Tam ekran və "Oyundan çıx" düymələri yalnız PC-dədir (Layout.is_pc), telefonda yoxdur. home_shots-a "phone_side" (1560×720) ölçüsü əlavə olundu.
+
 ## Fayllar
 godot/scripts/sound.gd, ui/ui_kit.gd, home.gd, game.gd, store_screen.gd, ui/yurt.gd, tests/settings_shots.gd, shared/i18n/*.json.
 Yalnız tətbiq dəyişir: server deploy lazım deyil, yeni AAB lazımdır.

@@ -73,10 +73,11 @@ func _on_wallet() -> void:
 		_build()
 
 
-## A PC window from 16:10 to 2:1 has the PC mock-up's own layout (home, online); others keep the tall one
+## A landscape screen from 16:10 up (a PC window, a phone turned on its side, 19.5:9 and wider too)
+## has the PC mock-up's own layout, scaled to the height and centred; others keep the tall one
 static func wide_layout(vs: Vector2) -> bool:
 	var a := vs.x / maxf(1.0, vs.y)
-	return a >= 1.58 and a <= 2.05
+	return a >= 1.58
 
 
 func _build() -> void:
