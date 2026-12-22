@@ -95,8 +95,7 @@ static func resolve_round(prev: Dictionary, orders: Dictionary, frames = null) -
 			snap.call()
 
 	# Faza 1: Tikinti, arasdirma, diplomatiya ve ordu cixarma (hami ucun birinci isleyir)
-	# A ruler's death (rebellion) stops income only: the army still obeys and what is left in the
-	# treasury may still be spent, e.g. to defend the cities.
+	# After a ruler's death (rebellion) only the army on the map still obeys: apply_order refuses the rest (LEADERLESS_KINDS).
 	for p in ordered:
 		if not p.alive:
 			continue
@@ -730,7 +729,14 @@ static func _xy(k: String) -> Array:
 	return [int(parts[0]), int(parts[1])]
 
 
+## Between a ruler's death and his return only the soldiers, ships and commanders left on the map take orders: they walk,
+## sail, board and land, and fight. No capture, training, building, research, raid or diplomacy (Ramil, 2026-12-22).
+const LEADERLESS_KINDS := ["move", "attack", "embark", "disembark"]
+
+
 static func _apply_inner(s: Dictionary, p: Dictionary, o: Dictionary, ev: Array) -> void:
+	if p.rebellion > 0 and not LEADERLESS_KINDS.has(o.kind):
+		return _fail(ev, p, "Hökmdarın ölüb! {n} tur sonra sağalacaq. O vaxta qədər yalnız hərəkət və hücum etmək olar.", {"n": int(p.rebellion)})
 	match o.kind:
 		"move":
 			var u = s.units.get(o.unitId)

@@ -2160,7 +2160,7 @@ const withBarracks = (s: GameState, city: City, level = 3) => {
   check(sailed.units[boat.id]?.x === c.x + 2 && !!sailed.units[boat.id]?.cargo?.some((u) => u.id === rider.id), 'embark then sail: the ship sails with the soldier aboard');
 }
 
-// --- a ruler's death stops income, not the army: the player still moves, fights and spends what is left ---
+// --- after a ruler's death only the army on the map obeys: it moves and fights; nothing is trained, built or captured ---
 {
   const g = fresh();
   const [a, b] = g.players;
@@ -2181,6 +2181,34 @@ const withBarracks = (s: GameState, city: City, level = 3) => {
   check(after.units[walker.id]?.x === c.x - 1, 'rebellion: the soldiers still march');
   check((after.units[foe.id]?.hp ?? 0) < foe.hp, 'rebellion: the soldiers still fight');
   check(after.players[0].resources.gold === gold && after.players[0].rebellion === 1, 'rebellion: no income comes in');
+
+  // the same orders that work with a ruler are refused without him, and work again when he is back
+  const town = Object.values(g.cities).find((x) => x.owner === a.id)!;
+  const village = Object.values(g.cities).find((x) => !x.owner)!;
+  a.resources = { food: 99, wood: 99, stone: 99, gold: 99 };
+  delete g.units[walker.id];
+  delete g.units[striker.id];
+  const taker = spawnUnit(g, a, 'warrior', village.x, village.y);
+  taker.fresh = taker.moved = taker.attacked = false;
+  const tech = availableTechs(a, g.diplomacyMode)[0];
+  const banned: Order[] = [
+    { kind: 'trainVillager', cityId: town.id },
+    { kind: 'train', cityId: town.id, unitType: 'militia' },
+    { kind: 'capture', unitId: taker.id },
+    { kind: 'research', techId: tech },
+  ];
+  for (const o of banned) {
+    for (const rebellion of [2, 0]) {
+      const t = structuredClone(g);
+      t.players[0].rebellion = rebellion;
+      const ev: GameEvent[] = [];
+      applyOrder(t, t.players[0], o, ev);
+      const refused = ev.some((e) => e.kind === 'fail');
+      check(refused === rebellion > 0, `${o.kind}: ${rebellion ? 'refused while the ruler is dead' : 'allowed with a ruler'} (${JSON.stringify(ev.find((e) => e.kind === 'fail'))})`);
+    }
+  }
+  a.rebellion = 2;
+  check(planAI(g, a.id).every((o) => ['move', 'attack', 'embark', 'disembark'].includes(o.kind)), 'the computer without its ruler only moves and fights');
 }
 
 // --- an enemy ship took the tile my ship sailed for: mine sails up beside it and strikes, it does not stay back (2026-12-15) ---

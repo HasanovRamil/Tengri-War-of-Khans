@@ -58,6 +58,7 @@ var _rank_press_y := 0.0  ## where a finger went down on the ranking: a drag is 
 var _rail: PanelContainer
 var _rail_ids: Array = [] ## this round's order (ids), as the side list shows it
 var _acting := "" ## whose moves the replay shows now
+var _king_note: PanelContainer ## "your ruler is dead", at the start of each round without him
 var _starter: PanelContainer ## the "who goes first" banner
 var _dip_badge: Label
 var _hint: Label
@@ -1225,7 +1226,7 @@ func _finish_replay() -> void:
 			ME = hs[0]
 	_new_round()
 	_save()
-	say(_round_summary())
+	_announce_round()
 	_show_failed_orders()
 	round_done.emit()
 	if state.over and mode == "ai" and not record.is_empty():
@@ -1356,6 +1357,39 @@ func _event_line(ev: Array, s := {}) -> String:
 			"commander":
 				return I18n.t("Yeni sərkərdə: {n}", {"n": I18n.unit_name("commander", pl.civId if pl != null else "")})
 	return ""
+
+
+## A new round begins: its line, and while my ruler is dead how long until he is back
+func _announce_round() -> void:
+	say(_round_summary())
+	if is_instance_valid(_king_note):
+		_king_note.queue_free()
+	var left := int(Rules.player(state, ME).get("rebellion", 0))
+	if state.over or left <= 0 or not Rules.player(state, ME).alive:
+		return
+	_king_note = PanelContainer.new()
+	_king_note.name = "KingNote"
+	var sb := UiKit.box(Color(UiKit.PANEL, 0.97), 20, UiKit.DANGER)
+	sb.set_border_width_all(2)
+	sb.set_content_margin_all(18)
+	_king_note.add_theme_stylebox_override("panel", sb)
+	_king_note.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var v := VBoxContainer.new()
+	v.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_king_note.add_child(v)
+	for l in [_rail_label("☠️ " + I18n.t("Hökmdarın ölüb!"), 26, UiKit.DANGER, true), _rail_label(I18n.t("{n} tur sonra sağalacaq", {"n": left}), 22, UiKit.GOLD, true), UiKit.label(I18n.t("O vaxta qədər ordun yalnız hərəkət və hücum edə bilər"), 16, UiKit.TEXT, true)]:
+		l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		l.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		l.custom_minimum_size.x = 380
+		v.add_child(l)
+	_ui.add_child(_king_note)
+	_king_note.set_anchors_and_offsets_preset(Control.PRESET_CENTER, Control.PRESET_MODE_MINSIZE)
+	_king_note.grow_horizontal = Control.GROW_DIRECTION_BOTH
+	_king_note.grow_vertical = Control.GROW_DIRECTION_BOTH
+	var tw := _king_note.create_tween()
+	tw.tween_interval(3.0)
+	tw.tween_property(_king_note, "modulate:a", 0.0, 0.4)
+	tw.tween_callback(_king_note.queue_free)
 
 
 func _round_summary() -> String:
@@ -2052,7 +2086,7 @@ func _refresh_quick() -> void:
 	TilePanel.btn_h = 44
 	var cid: String = city.id
 	var vc: Dictionary = Data.units.villagerCost
-	var vb := TilePanel._action_btn("villager", I18n.t("Kəndli"), vc, func(): train_villager(cid), "second", Rules.can_train_villager(plan, ME) and Rules.can_afford(me.resources, vc), me.resources)
+	var vb := TilePanel._action_btn("villager", I18n.t("Kəndli"), vc, func(): train_villager(cid), "second", me.rebellion == 0 and Rules.can_train_villager(plan, ME) and Rules.can_afford(me.resources, vc), me.resources)
 	explain_when_disabled(vb, {"kind": "trainVillager", "cityId": cid})
 	_quick.add_child(vb)
 	var mc: Dictionary = Rules.unit_cost(me, "militia")
@@ -2065,7 +2099,7 @@ func _refresh_quick() -> void:
 		if town != null and Rules.unit_at(plan, town.x, town.y) != null:
 			guard_blocked(town)
 		else:
-			order(guard_order), "second", Rules.can_train_soldier(plan, ME) and Rules.can_afford(me.resources, mc), me.resources)
+			order(guard_order), "second", me.rebellion == 0 and Rules.can_train_soldier(plan, ME) and Rules.can_afford(me.resources, mc), me.resources)
 	if not free_tile:
 		guard.tooltip_text = I18n.t("Mühafizəçi şəhərin öz torpağında çıxır: əvvəlcə oradakı əsgəri çək")
 	explain_when_disabled(guard, guard_order)
@@ -2109,7 +2143,7 @@ func _refresh_unit_bar() -> void:
 			types.append(String(ut))
 	# after most taps the bar says the same: then it stays. What its buttons show and allow: the prices, my
 	# resources, the room for soldiers and ships and the free barracks.
-	var sig := str([city.id, _army_page, int(plan.round), get_viewport_rect().size.x >= 1500, me.resources, me.techs.size(), Rules.can_train_soldier(plan, ME), Rules.can_train_ship(plan, ME),
+	var sig := str([city.id, me.rebellion, _army_page, int(plan.round), get_viewport_rect().size.x >= 1500, me.resources, me.techs.size(), Rules.can_train_soldier(plan, ME), Rules.can_train_ship(plan, ME),
 		types.map(func(ut): return [ut, Rules.unit_cost(me, ut), Rules.free_barracks(plan, city, Rules.unit_barracks_level(ut, String(me.civId), me.get("ruler"))) != null])])
 	if sig == _unit_bar_sig:
 		return
@@ -2293,7 +2327,7 @@ func _unit_type_btn(me: Dictionary, city: Dictionary, ut: String, small := false
 	var cost: Dictionary = Rules.unit_cost(me, ut)
 	var naval := Rules.is_naval(ut)
 	var spot = Rules.free_barracks(plan, city, Rules.unit_barracks_level(ut, String(me.civId), me.get("ruler")))
-	var ok: bool = not busy and Rules.can_afford(me.resources, cost) and (Rules.can_train_ship(plan, ME) if naval else (Rules.can_train_soldier(plan, ME) and spot != null))
+	var ok: bool = not busy and me.rebellion == 0 and Rules.can_afford(me.resources, cost) and (Rules.can_train_ship(plan, ME) if naval else (Rules.can_train_soldier(plan, ME) and spot != null))
 	var cid: String = city.id
 	var name := I18n.unit_name(ut, me.civId)
 	var tip := name + " · " + UiKit.cost_text(cost)
@@ -3319,7 +3353,7 @@ func load_online() -> void:
 			_wait_layer.queue_free()
 			_wait = null
 		start(view)
-		say(_round_summary())
+		_announce_round()
 		if not net.submitted and not _bot_me():
 			_restore_orders(d.get("draftOrders"))
 		# the opening draw: once per online game, in its first round
@@ -3351,7 +3385,7 @@ func load_online() -> void:
 				Turn.apply_order(plan, Rules.player(plan, ME), o, ev)
 				orders.append(o)
 			_redraw()
-		say(_round_summary())
+		_announce_round()
 		if state.over and not _shown_over:
 			_shown_over = true
 			_game_over()
