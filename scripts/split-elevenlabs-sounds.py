@@ -46,8 +46,12 @@ def main():
         write(n + '.mp3', s, ['-b:a', '96k'])
         print('%-14s %.2f s  peak %.2f' % (n, len(s) / SR, np.abs(s).max()))
     m = a[int(MUSIC_AT * SR):]
-    loud = np.nonzero(np.abs(m).max(axis=1) > 0.002)[0]
+    # the loop's own edges are cuts in full sound: find them, then join end and start without a step
+    loud = np.nonzero(np.abs(m).max(axis=1) > 0.05)[0]
     m = m[loud[0]:loud[-1] + 1]
+    k = int(0.02 * SR)
+    fade = np.linspace(0, 1, k)[:, None]
+    m = np.concatenate([m[-k:] * (1 - fade) + m[:k] * fade, m[k:-k]])
     write('music.ogg', m, ['-c:a', 'libvorbis', '-q:a', '2'])
     print('music          %.2f s' % (len(m) / SR))
 
