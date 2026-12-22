@@ -100,7 +100,9 @@ With it on:
 ## Money: where each figure comes from
 
 - **Purchases** count as revenue only when completed and verified (Play checked with Google, or an itch redeem).
-  Unverified (Play not configured), refunded and duplicate tokens are listed apart and never added.
+  Purchases taken while Play was not configured are asked about again (30 s after a start, every 30 minutes, or
+  "Google ilə yoxla" on the purchases page: `POST …/purchases/recheck`, finance.view) and become verified if paid.
+  Unverified, refunded and duplicate tokens are listed apart and never added.
   - *Estimated*: the catalogue list price in USD (`shared/store.json`).
   - *Confirmed*: Google's order (`GET applications/{pkg}/orders/{orderId}`): total, tax and
     `developerRevenueInBuyerCurrency` (net after Google's fee), per currency. Read every 30 minutes for new purchases

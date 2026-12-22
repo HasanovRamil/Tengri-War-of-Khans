@@ -849,7 +849,7 @@ static func _portrait(p: Dictionary, sz := 88.0) -> Control:
 ## A soldier's or ship's picture in a frame of its owner's colour, next to its name (as the king has
 ## his portrait); nations without painted soldiers get the icon of the unit's kind
 static func _unit_face(p: Dictionary, u: Dictionary, sz := 76.0) -> Control:
-	var pic: Texture2D = UnitView2D.soldier_art(String(p.civId), String(u.type), int(p.get("ruler", 2)) + 1)
+	var pic: Texture2D = UnitView2D.soldier_art(String(p.civId), String(u.type), int(p.get("ruler", 2)) + 1, SoldierArt.ruler_of(p))
 	var icon: Texture2D = null if pic != null else MapArt.icon(_unit_icon_name(String(u.type)))
 	var c := Control.new()
 	c.custom_minimum_size = Vector2(sz, sz)

@@ -1,0 +1,133 @@
+"""Shared soldier pictures (Gemini, 1024 px, one soldier beside a flag pole) -> godot/art/soldiers/.
+
+  python3 scripts/make-soldier-art.py <folder with <set>_<type>.webp|png>
+
+Writes <set>_<type>.webp (256 px, transparent), for the sets that several countries share also
+<set>_<type>.tint.webp (alpha = how much of the pixel is the coat, red = its light), and the outline of the
+flag cloth of every picture into shared/soldier-art.json ("cloth"). The game puts the ruler's own flag on
+that cloth and dyes the coat in the country's colour (godot/scripts/soldier_art.gd)."""
+import importlib.util, json, sys
+from multiprocessing import Pool
+from pathlib import Path
+import cv2
+import numpy as np
+from PIL import Image
+
+ROOT = Path(__file__).resolve().parent.parent
+spec = importlib.util.spec_from_file_location('king_art', ROOT / 'scripts/make-king-art.py')
+king = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(king)
+OUT = ROOT / 'godot/art/soldiers'
+DATA = ROOT / 'shared/soldier-art.json'
+SIZE = 256
+
+
+def clear_ground(path, img):
+    """What the cut-out leaves of the studio floor and the shadow: the backdrop's own hue, only lighter or darker"""
+    im = np.asarray(Image.open(path).convert('RGB')).astype(np.float32)
+    a = np.asarray(img).copy()
+    ratio = im / np.median(im[:40].reshape(-1, 3), 0)
+    spread, light = ratio.max(2) - ratio.min(2), ratio.mean(2)
+    m = (spread < .06) & (light > .55) & (light < 1.25)
+    m[:int(len(m) * .66)] = False
+    # sand under the feet
+    floor = (spread < .16) & (light > .7) & (np.arange(len(m))[:, None] > len(m) * .9)
+    m |= floor
+    m = cv2.morphologyEx((m & (a[..., 3] > 0)).astype(np.uint8), cv2.MORPH_OPEN, np.ones((3, 3), np.uint8))
+    n, lab, st, _ = cv2.connectedComponentsWithStats(m)
+    clear = cv2.dilate((a[..., 3] == 0).astype(np.uint8), np.ones((7, 7), np.uint8)) > 0
+    keep = np.zeros(n, bool)
+    for c in range(1, n):
+        keep[c] = st[c, cv2.CC_STAT_AREA] > 120 and (st[c, cv2.CC_STAT_AREA] > 900 or clear[lab == c].any())
+    gone = cv2.dilate(keep[lab].astype(np.uint8), np.ones((5, 5), np.uint8)) > 0
+    a[..., 3] = np.where(gone & ((spread < .1) | floor), 0, a[..., 3])
+    n, lab, st, _ = cv2.connectedComponentsWithStats((a[..., 3] > 0).astype(np.uint8))
+    small = np.zeros(n, bool)
+    small[1:] = st[1:, cv2.CC_STAT_AREA] < 700
+    a[..., 3] = np.where(small[lab], 0, a[..., 3])
+    return Image.fromarray(a, 'RGBA')
+
+
+def pole_right(alpha):
+    """x just right of the standing pole: the thin band (12-40 px) that runs down below the flag"""
+    h, w = alpha.shape
+    ys = np.where(alpha.any(1))[0]
+    lo, hi = ys[0] + int((ys[-1] - ys[0]) * .50), ys[0] + int((ys[-1] - ys[0]) * .88)
+    share = alpha[lo:hi].mean(0)
+    x = w - 1
+    while x > 0 and share[x] < .85:
+        x -= 1
+    return x + 1
+
+
+def cloth(alpha, x0):
+    """The flag: the biggest piece right of the pole, as (left, right, tops, bottoms)"""
+    a = alpha.copy()
+    a[:, :x0 + 1] = False
+    n, lab, st, _ = cv2.connectedComponentsWithStats(a.astype(np.uint8), connectivity=4)
+    m = (lab == 1 + np.argmax(st[1:, cv2.CC_STAT_AREA])).astype(np.uint8)
+    m = cv2.morphologyEx(m, cv2.MORPH_OPEN, np.ones((3, 3), np.uint8)) > 0
+    xs = np.where(m.sum(0) > 6)[0]
+    l, r = int(xs[0]), int(xs[-1])
+    top = [int(np.where(m[:, x])[0][0]) if m[:, x].any() else 0 for x in range(l, r + 1)]
+    bot = [int(np.where(m[:, x])[0][-1]) if m[:, x].any() else 0 for x in range(l, r + 1)]
+    return l, r, top, bot
+
+
+def coat(img, x0):
+    """The strong blue coat of a shared set, left of the pole"""
+    a = np.asarray(img).astype(np.float32)
+    hsv = cv2.cvtColor((a[..., :3] / 255).astype(np.float32), cv2.COLOR_RGB2HSV)
+    hue, sat, val = hsv[..., 0], hsv[..., 1], hsv[..., 2]
+    m = ((hue > 195) & (hue < 240) & (sat > .38) & (a[..., 3] > 100)).astype(np.uint8)
+    m[:, max(0, x0 - 6):] = 0
+    n, lab, st, _ = cv2.connectedComponentsWithStats(m)
+    keep = np.zeros(n, bool)
+    keep[1:] = st[1:, cv2.CC_STAT_AREA] > 12
+    w = cv2.GaussianBlur(keep[lab].astype(np.float32), (3, 3), 0)
+    if keep.sum() == 0:
+        return None
+    ref = np.percentile(val[keep[lab]], 90)
+    out = np.zeros(a.shape, np.uint8)
+    out[..., :3] = np.clip(val / ref, 0, 1)[..., None] * 255
+    out[..., 3] = np.clip(w, 0, 1) * 255
+    return Image.fromarray(out, 'RGBA')
+
+
+def write(data):
+    lines = [f'{json.dumps(k)}:{json.dumps(v, ensure_ascii=False, separators=(",", ":"))}' for k, v in data.items()]
+    DATA.write_text('{\n' + ',\n'.join(lines) + '\n}\n')
+
+
+def one(job):
+    path, tint = job
+    img = king.cutout(path)
+    # a drawn sword is as grey as the floor, so men on foot are left as the first cut made them
+    if path.stem.split('_')[1] in ('rider', 'horseArcher', 'catapult') or path.stem in ('persia_archer', 'persia_spearman'):
+        img = clear_ground(path, img)
+    img = king.fit(img, SIZE)
+    alpha = np.asarray(img)[..., 3] > 110
+    x0 = pole_right(alpha)
+    l, r, top, bot = cloth(alpha, x0)
+    name = path.stem
+    img.save(OUT / f'{name}.webp', 'WEBP', lossless=True, quality=100, method=6)
+    if tint:
+        t = coat(img, x0)
+        if t is not None:
+            t.save(OUT / f'{name}.tint.webp', 'WEBP', lossless=True, quality=100, method=6)
+    return name, {'x': l, 'top': top, 'bottom': bot}
+
+
+if __name__ == '__main__':
+    OUT.mkdir(parents=True, exist_ok=True)
+    data = json.loads(DATA.read_text())
+    shared = {k.split('.')[0] for k in data['coats']}
+    jobs = [(p, p.stem.split('_')[0] in shared) for p in sorted(Path(sys.argv[1]).iterdir()) if p.suffix in ('.webp', '.png')]
+    with Pool(2) as pool:
+        for name, c in pool.map(one, jobs):
+            data['cloth'][name] = c
+            if not (50 < len(c['top']) < 130):
+                print('look at the flag of', name, len(c['top']))
+    data['cloth'] = dict(sorted(data['cloth'].items()))
+    write(data)
+    print(len(jobs), 'pictures')
