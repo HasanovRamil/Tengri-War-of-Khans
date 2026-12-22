@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """Build the website's own images and data from the game's art (python3 scripts/build-website.py).
 
-The website (website/) no longer loads anything from GitHub: it gets small, watermarked copies made here.
+The website (website/) no longer loads anything from GitHub: it gets small, copies made here, the rulers with the TENGRI medallion on the body.
   website/img/logo.webp, logo-full.webp, favicon.png, apple-touch-icon.png  the newest brand art (godot/art/brand), favicon on a clear background
   website/img/hero.webp                                                     the hero background (store/itch-background.jpg)
-  website/img/kings/<civ>.webp                                              ruler cards: 320 px, watermarked
-  website/img/shots/<n>.webp                                                game screenshots: 1280 px, watermarked
+  website/img/kings/<civ>.webp                                              ruler cards: 320 px, marked
+  website/img/shots/<n>.webp                                                game screenshots: 1280 px
   website/data/kingdoms.json                                                the kingdoms shown on the site
 
 Only rulers drawn in the new art style are shown (OLD_STYLE lists the kingdoms still waiting for new art:
@@ -18,9 +18,9 @@ import os
 import sys
 
 try:
-    from PIL import Image, ImageDraw, ImageFont
+    from PIL import Image
 except ImportError:  # --data needs no Pillow
-    Image = ImageDraw = ImageFont = None
+    Image = None
 
 ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
 OUT = os.path.join(ROOT, 'website')
@@ -32,49 +32,30 @@ OLD_STYLE = {
     'karakoyunlu', 'khwarazm', 'mongols', 'persia', 'poland', 'prussia', 'saka', 'spain',
 }
 LOGO = None
-MARK = 'TENGRI WAR OF KHANS'
-
-
-def font(size):
-    for f in ('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf', '/Library/Fonts/Arial Bold.ttf', 'C:/Windows/Fonts/arialbd.ttf'):
-        if os.path.exists(f):
-            return ImageFont.truetype(f, size)
-    return ImageFont.load_default()
 
 
 def fit(im, width):
     return im if im.width <= width else im.resize((width, round(im.height * width / im.width)), Image.LANCZOS)
 
 
-def watermark(im, logo, text_size, text_alpha, logo_share, logo_alpha):
-    """A copy taken from the site is no use to anyone: "TENGRI WAR OF KHANS" in diagonal rows over the whole
-    picture and the TENGRI medallion large in the middle"""
-    im = im.convert('RGBA')
-    w, h = im.size
-    # the rows of text, drawn on a larger square, turned 30 degrees and cut back to the picture
-    side = int((w * w + h * h) ** 0.5) + 2
-    layer = Image.new('RGBA', (side, side), (0, 0, 0, 0))
-    d = ImageDraw.Draw(layer)
-    f = font(text_size)
-    tw, th = d.textbbox((0, 0), MARK, font=f)[2:]
-    step_x, step_y = tw + text_size * 2, th * 3
-    for row, y in enumerate(range(0, side, step_y)):
-        for x in range(-tw + (row % 2) * step_x // 2, side, step_x):
-            d.text((x, y), MARK, font=f, fill=(255, 255, 255, text_alpha), stroke_width=1, stroke_fill=(0, 0, 0, text_alpha // 2))
-    layer = layer.rotate(30, resample=Image.BICUBIC)
-    layer = layer.crop(((side - w) // 2, (side - h) // 2, (side - w) // 2 + w, (side - h) // 2 + h))
-    # only over the picture itself, never floating over its transparent background
-    from PIL import ImageChops
-    layer.putalpha(ImageChops.multiply(layer.getchannel('A'), im.getchannel('A')))
-    out = Image.alpha_composite(im, layer)
-    # the medallion
-    size = int(min(w, h) * logo_share)
+# screenshots (store/website-shots/) that show a ruler large: where the medallion goes, as centre x, centre y and size
+# in the 1280 px picture. Check these when the screenshots are replaced.
+SHOT_KINGS = {'2.jpg': (365, 345, 104), '6.jpg': (180, 368, 160)}
+
+
+def stamp(im, logo, x, y, size):
+    """The TENGRI medallion, half clear, with its centre at x, y"""
+    out = im.convert('RGBA')
     m = logo.resize((size, round(size * logo.height / logo.width)), Image.LANCZOS)
-    a = m.getchannel('A').point(lambda v: v * logo_alpha // 255)
-    m.putalpha(a)
-    out.alpha_composite(m, ((w - m.width) // 2, (h - m.height) // 2))
-    out.putalpha(ImageChops.lighter(im.getchannel('A'), out.getchannel('A')))
+    m.putalpha(m.getchannel('A').point(lambda v: v * 150 // 255))
+    out.alpha_composite(m, (round(x - m.width / 2), round(y - m.height / 2)))
     return out
+
+
+def watermark(im, logo):
+    """The medallion over the ruler's body like a shield: a copied picture still says whose it is and the face stays
+    free (Ramil, 2026-12-22). The rulers stand on the left of the picture, faces in the upper half."""
+    return stamp(im, logo, im.width * 0.36, im.height * 0.75, round(min(im.size) * 0.46))
 
 
 def save(im, path, quality=72):
@@ -101,7 +82,7 @@ def main():
     hero = Image.open(os.path.join(ROOT, 'store/itch-background.jpg')).convert('RGB')
     save(fit(hero, 1920), os.path.join(IMG, 'hero.webp'), 70)
 
-    # kingdoms: only the new art style, as small watermarked cards
+    # kingdoms: only the new art style, as small marked cards
     civs = json.load(open(os.path.join(ROOT, 'shared/civs.json'), encoding='utf-8'))
     kings_dir = os.path.join(IMG, 'kings')
     os.makedirs(kings_dir, exist_ok=True)
@@ -113,7 +94,7 @@ def main():
         if cid in OLD_STYLE or not os.path.exists(src):
             continue
         im = fit(Image.open(src).convert('RGBA'), 320)
-        save(watermark(im, LOGO, 13, 160, 0.6, 140), os.path.join(kings_dir, f'{cid}.webp'), 74)
+        save(watermark(im, LOGO), os.path.join(kings_dir, f'{cid}.webp'), 74)
         shown.append(cid)
     write_kingdoms(civs, shown)
     ruler_cards(civs)
@@ -129,13 +110,15 @@ def main():
     files = sorted(f for f in os.listdir(src_dir) if f.lower().endswith(('.png', '.jpg', '.jpeg')))
     for i, f in enumerate(files, 1):
         im = fit(Image.open(os.path.join(src_dir, f)).convert('RGB'), 1280)
-        save(watermark(im, LOGO, max(18, im.width // 45), 70, 0.45, 110), os.path.join(shots_dir, f'{i}.webp'), 72)
+        if src_dir.endswith('website-shots') and f in SHOT_KINGS:
+            im = stamp(im, LOGO, *SHOT_KINGS[f]).convert('RGB')
+        save(im, os.path.join(shots_dir, f'{i}.webp'), 72)
     print(f'logo, hero, {len(shown)} kingdoms ({len(OLD_STYLE)} waiting for new art), {len(files)} screenshots from {os.path.relpath(src_dir, ROOT)}')
 
 
 def ruler_cards(civs):
     """website/img/rulers/<civ>_<level>.webp: the three main rulers of each kingdom for their own pages
-    (server/site-pages.ts), watermarked like the cards; kingdoms in OLD_STYLE get a page without a picture"""
+    (server/site-pages.ts), marked like the cards; kingdoms in OLD_STYLE get a page without a picture"""
     global LOGO
     if LOGO is None:
         LOGO = Image.open(os.path.join(ROOT, 'godot/art/brand/icon_fg_432.png')).convert('RGBA')
@@ -151,7 +134,7 @@ def ruler_cards(civs):
             if cid in OLD_STYLE or not os.path.exists(src):
                 continue
             im = fit(Image.open(src).convert('RGBA'), 320)
-            save(watermark(im, LOGO, 13, 160, 0.6, 140), os.path.join(out, f'{cid}_{level}.webp'), 74)
+            save(watermark(im, LOGO), os.path.join(out, f'{cid}_{level}.webp'), 74)
             n += 1
     print(f'{n} ruler pictures')
 

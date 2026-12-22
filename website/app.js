@@ -100,7 +100,7 @@
 
   const esc = (v) => String(v).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
-  // kingdoms: the site's own watermarked cards (scripts/build-website.py); pictures are backgrounds, not <img>
+  // kingdoms: the site's own marked cards (scripts/build-website.py); pictures are backgrounds, not <img>
   const grid = $("kingdomGrid");
   const search = $("kingdomSearch");
   let kingdoms = [];
@@ -137,7 +137,7 @@
   lb.addEventListener("click", (e) => { if (e.target === lb) close(); });
 
   // Making copies harder: no right-click menu, no dragging, no save / view-source / developer-tools shortcuts.
-  // Nothing in a browser can be fully protected; the artwork is also served small and watermarked.
+  // Nothing in a browser can be fully protected; the artwork is served small, and a page cannot stop a screenshot.
   document.addEventListener("contextmenu", (e) => e.preventDefault());
   document.addEventListener("dragstart", (e) => e.preventDefault());
   document.addEventListener("keydown", (e) => {

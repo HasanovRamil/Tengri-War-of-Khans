@@ -45,14 +45,14 @@ DNS, SSL and VPS steps in `docs/domain-deploy.md`. A change here is live after `
 does it); Caddy needs no restart.
 
 ## Images and data (no GitHub loading, protected copies)
-The site uses only its own files: `img/` (logo, hero, watermarked ruler cards and screenshots) and
+The site uses only its own files: `img/` (logo, hero, marked ruler cards, screenshots) and
 `data/kingdoms.json`. They are made from the game's art by `python3 scripts/build-website.py` (needs Pillow):
 - the newest logo from `godot/art/brand/`;
 - ruler cards only for kingdoms drawn in the new art style; `OLD_STYLE` in the script lists the kingdoms still
   waiting for new art (take one out once its `godot/art/kings/<civ>.webp` is redrawn, then run the script again);
-- every picture carries the TENGRI medallion and "TENGRI WAR OF KHANS" across it, and is served small;
+- every ruler carries the TENGRI medallion over the body, never over the face; screenshots carry it only over a ruler shown large (`SHOT_KINGS` in the script); all are served small;
 - screenshots from `store/website-shots/` (kept outside `website/`, so the full-size originals are never served) if it has any, otherwise `store/itch-screenshots/`.
 
 The page blocks the right-click menu, dragging, printing and the usual save / view-source / developer-tools
-shortcuts. Nothing shown in a browser can be fully protected, which is why the pictures are watermarked copies.
+shortcuts. Nothing shown in a browser can be fully protected, and a web page cannot stop a screenshot, so only small copies are served.
 The original art in this repository is public while the repository is public.
