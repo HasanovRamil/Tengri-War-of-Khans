@@ -126,7 +126,7 @@ curl -s  https://tengriwarofkhans.com/api/health       # {"ok":true,...}
 curl -sI https://tengriwarofkhans.com/privacy          # 200
 curl -sI https://tengriwarofkhans.com/terms            # 200
 curl -sI https://tengriwarofkhans.com/contact          # 200
-curl -sI https://tengriwarofkhans.com/windows          # 302 → /desktop/godot/Tengri-Setup.exe
+curl -sI https://tengriwarofkhans.com/windows          # 302 → GitHub release windows-latest/Tengri-Setup.exe
 curl -sI https://tengriwarofkhans.com/mac              # 302 → GitHub mac-latest
 curl -sI https://tengriwarofkhans.com/admin            # 404
 curl -sI https://tengriwarofkhans.com/admin/analytics  # 404

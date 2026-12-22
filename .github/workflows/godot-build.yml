@@ -11,10 +11,11 @@ name: Godot build (Android APK/AAB, Windows, macOS, Web)
 # - tengri.aab: Play Store release bundle (built automatically when ANDROID_KEYSTORE_BASE64,
 #   ANDROID_KEYSTORE_USER, ANDROID_KEYSTORE_PASS and ANDROID_KEY_PASS secrets are set).
 #
-# Windows: on main the build is also published on the godot-dist branch — the installer
-# (Tengri-Setup.exe), the game pack of this build and version.json. `bash server/deploy.sh`
-# puts them on the server (/desktop/godot/...); installed games download the new pack and
-# offer "Yenidən başlat" (scripts/boot.gd). macOS: Tengri-macOS.zip (universal .app, ad-hoc signed,
+# Windows: on main the build is published for `bash server/deploy.sh`: version.json and the Web build
+# on the godot-dist branch, the installer (Tengri-Setup.exe) and the game pack of this build (tengri-<build>.pck)
+# as assets of the GitHub release windows-latest (both grew past GitHub's 100 MB limit for a file in git).
+# deploy.sh downloads the pack to the server (/desktop/godot/...); installed games download the new pack and
+# offer "Yenidən başlat" (scripts/boot.gd); version.json → installer and …/windows point to the release. macOS: Tengri-macOS.zip (universal .app, ad-hoc signed,
 # not notarized) is too big for a git branch (>100 MB), so it is a GitHub release asset (tag mac-latest);
 # …/mac on the server points there. Installed Macs update from the same packs as Windows. When the build's "base" changes (engine version,
 # project.godot or the global classes) a pack is not enough: the game offers the installer.
@@ -371,7 +372,7 @@ jobs:
           path: build/godot/windows
           enableCrossOsArchive: true
 
-  # main only: put the installer, the pack and version.json on the godot-dist branch for deploy.sh
+  # main only: the installer and the pack → release windows-latest, version.json and the Web build → godot-dist (deploy.sh)
   publish:
     if: github.ref == 'refs/heads/main'
     needs: [build, installer]
@@ -419,18 +420,30 @@ jobs:
             gh release create mac-latest -R "$R" --title "Tengri: War of Khans — macOS" --latest=false \
               --notes "Mac versiyası (Apple Silicon və Intel). Zip-i aç, oyunu Applications qovluğuna at; ilk dəfə sağ klik → Open."
           gh release upload mac-latest build/godot/macos/Tengri-macOS.zip -R "$R" --clobber
+      - name: Installer and game pack → release windows-latest
+        if: steps.newest.outputs.ok == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          R=${{ github.repository }}
+          gh release view windows-latest -R "$R" > /dev/null 2>&1 || \
+            gh release create windows-latest -R "$R" --title "Tengri: War of Khans — Windows" --latest=false \
+              --notes "Windows quraşdırıcısı (Tengri-Setup.exe) və serverin yeniləmə paketi (tengri-<build>.pck)."
+          gh release upload windows-latest build/godot/setup/Tengri-Setup.exe build/godot/dist/tengri-$BUILD.pck -R "$R" --clobber
       - name: Publish on godot-dist
         if: steps.newest.outputs.ok == 'true'
         run: |
           N=$BUILD
+          REL="https://github.com/${{ github.repository }}/releases/download"
           mkdir -p dist
-          mv build/godot/dist/tengri-$N.pck build/godot/setup/Tengri-Setup.exe dist/
           mv build/godot/web dist/web
           BASE=$(jq -r .base godot/build.json)
-          SHA=$(sha256sum dist/tengri-$N.pck | cut -d' ' -f1)
+          SHA=$(sha256sum build/godot/dist/tengri-$N.pck | cut -d' ' -f1)
+          # pck: the file name, downloaded by deploy.sh from pck_url; installer: a full address (scripts/boot.gd opens it as is)
           jq -n --argjson build $N --arg base "$BASE" --arg pck "tengri-$N.pck" --arg sha "$SHA" \
-            --arg mac "https://github.com/${{ github.repository }}/releases/download/mac-latest/Tengri-macOS.zip" --arg commit "${GITHUB_SHA::7}" --arg date "$(date -u +%FT%TZ)" \
-            '{build: $build, base: $base, pck: $pck, sha256: $sha, installer: "Tengri-Setup.exe", mac: $mac, commit: $commit, date: $date}' > dist/version.json
+            --arg pckurl "$REL/windows-latest/tengri-$N.pck" --arg installer "$REL/windows-latest/Tengri-Setup.exe" \
+            --arg mac "$REL/mac-latest/Tengri-macOS.zip" --arg commit "${GITHUB_SHA::7}" --arg date "$(date -u +%FT%TZ)" \
+            '{build: $build, base: $base, pck: $pck, pck_url: $pckurl, sha256: $sha, installer: $installer, mac: $mac, commit: $commit, date: $date}' > dist/version.json
           cat dist/version.json
           cd dist
           git init -q -b godot-dist
@@ -439,6 +452,19 @@ jobs:
           git add .
           git commit -q -m "Windows/macOS build $N (${GITHUB_SHA::7})"
           git push -q --force "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" godot-dist
+      # only after godot-dist names the new pack: the older packs are no longer needed on the release
+      - name: Remove older game packs from windows-latest
+        if: steps.newest.outputs.ok == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          R=${{ github.repository }}
+          for a in $(gh release view windows-latest -R "$R" --json assets --jq '.assets[].name'); do
+            case "$a" in
+              tengri-$BUILD.pck) ;;
+              tengri-*.pck) gh release delete-asset windows-latest "$a" -R "$R" --yes || true ;;
+            esac
+          done
   # main only: the same builds on itch.io (butler), each with a version number. Windows goes as the
   # game folder (Tengri.exe + Tengri.pck), not the installer: the itch app installs it once and then
   # downloads only what changed in each new version — no setup to run again. Channels named

@@ -1597,8 +1597,12 @@ app.use(
   }),
 );
 
-// a short link to the Windows installer: …/windows
-app.get('/windows', (_req, res) => res.redirect(302, 'desktop/godot/Tengri-Setup.exe'));
+// a short link to the Windows installer: …/windows. Over GitHub's 100 MB limit for a file in git, so main builds put it
+// on the release windows-latest and version.json names that address; an older build kept it next to version.json.
+app.get('/windows', (_req, res) => {
+  const installer = String(readBuildFile(path.join(DATA_DIR, 'desktop', 'godot', 'version.json')).installer ?? '');
+  res.redirect(302, installer.startsWith('https://github.com/') ? installer : 'desktop/godot/Tengri-Setup.exe');
+});
 // …/mac: the macOS game (a zipped .app over 100 MB, so a GitHub release asset made by CI; not notarized, so the first start is right-click → Open)
 app.get('/mac', (_req, res) => res.redirect(302, 'https://github.com/HasanovRamil/Tengri-War-of-Khans/releases/download/mac-latest/Tengri-macOS.zip'));
 

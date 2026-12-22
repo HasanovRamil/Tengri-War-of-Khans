@@ -96,9 +96,19 @@ try {
   check(c2.replayed && c2.wallet.qut === c.wallet.qut && c2.result.drops[0].rulerId === drop.rulerId, 'the same request again: the first answer, no second charge');
   const meNow = await call('GET', '/api/me', T);
   check(meNow.owned.includes(drop.rulerId), 'the account (and so every phone) holds it');
-  // two chests at once on Qut for one: exactly one opens
-  const both = await Promise.all([raw('POST', '/api/shop/crate', T, { id: 'standard' }, { ...AZ, 'Idempotency-Key': 'chest-0002-abcd' }), raw('POST', '/api/shop/crate', T, { id: 'standard' }, { ...AZ, 'Idempotency-Key': 'chest-0003-abcd' })]);
-  check(both.filter((r) => r.status === 200).length === 1, 'two chests at once on Qut for one: exactly one opens');
+  // two chests at once on Qut for one: exactly one opens. A ruler the account already has pays Qut back
+  // (result.dupQut), and that refund can pay for the next chest (the test used to fail whenever a chest dropped a
+  // duplicate). So a second chest counts as correct only when a refund really paid for it, and either way each
+  // chest that opened is charged exactly once.
+  const crate = (k: string) => raw('POST', '/api/shop/crate', T, { id: 'standard' }, { ...AZ, 'Idempotency-Key': k });
+  const qNow = (await call('GET', '/api/wallet', T, undefined, AZ)).qut as number;
+  check(qNow >= 500, 'enough Qut for a chest');
+  const both = await Promise.all([crate('chest-0002-abcd'), crate('chest-0003-abcd')]);
+  const openedTwo = both.filter((r) => r.status === 200);
+  const refunds = openedTwo.map((r) => r.json.result.dupQut as number);
+  const qAfter = (await call('GET', '/api/wallet', T, undefined, AZ)).qut as number;
+  check(openedTwo.length === 1 || (openedTwo.length === 2 && (qNow >= 1000 || refunds.some((d) => qNow - 500 + d >= 500))), 'two chests at once on Qut for one: exactly one opens (a second only when the balance or the first one\'s refund paid for it)');
+  check(qAfter === qNow - 500 * openedTwo.length + refunds.reduce((a, d) => a + d, 0) && qAfter >= 0, 'each chest that opened is charged once, the balance never below 0');
 
   const rulers = await call('GET', '/api/rulers', T);
   check(rulers.length === 602 && rulers.some((r: any) => r.owned), 'the roster with prices and what is owned');
