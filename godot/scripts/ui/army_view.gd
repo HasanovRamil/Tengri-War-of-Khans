@@ -96,14 +96,14 @@ static func build(civ: String, level: int, columns := 2, compact := false, real_
 	for ut in ordered:
 		var own := army.has(ut)
 		var newest := own and army.find(ut) == level
-		grid.add_child(_card(civ, ut, real_s if pid != "" else card_s, own, newest, 1 if royal != "" and own else army.find(ut), pid))
+		grid.add_child(_card(civ, ut, real_s if pid != "" else card_s, own, newest, 1 if royal != "" and own else army.find(ut), pid, SoldierArt.ruler_of_royal(royal)))
 	if compact:
 		var rest := UiKit.label(I18n.t("+ 9 adi əsgər: piyada, nizəçi, oxçu, atlı, atlı oxçu, mancanaq və 3 gəmi"), 14, UiKit.DIM)
 		v.add_child(rest)
 	return v
 
 
-static func _card(civ: String, ut: String, card_s: Dictionary, own: bool, newest: bool, slot: int, pid := "") -> Control:
+static func _card(civ: String, ut: String, card_s: Dictionary, own: bool, newest: bool, slot: int, pid := "", rid := "") -> Control:
 	var card := PanelContainer.new()
 	card.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	var sb := UiKit.box(Color("3f342b") if own else UiKit.PANEL, 12, UiKit.GOLD if own else UiKit.LINE)
@@ -121,7 +121,7 @@ static func _card(civ: String, ut: String, card_s: Dictionary, own: bool, newest
 	var ruler := int(Rules.ruler_level(Rules.player(card_s, pid if pid != "" else "_card")))
 	var col_hex = Rules.player(card_s, pid).get("color") if pid != "" else null
 	var team := Color(String(col_hex)) if col_hex != null else Color(String(Data.civ(civ).get("color", "#e9b949")))
-	row.add_child(unit_picture(civ, ut, ruler, team, 64.0))
+	row.add_child(unit_picture(civ, ut, ruler, team, 64.0, rid))
 	var cv := VBoxContainer.new()
 	cv.add_theme_constant_override("separation", 4)
 	cv.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -215,12 +215,12 @@ static func delta_text(delta: Dictionary) -> String:
 
 ## A soldier's picture in a square of `sz`: the painted one of this state and ruler (art/units), or,
 ## for a state without painted soldiers, the map's own little figure in the player's colour
-static func unit_picture(civ: String, ut: String, ruler: int, team: Color, sz := 64.0) -> Control:
+static func unit_picture(civ: String, ut: String, ruler: int, team: Color, sz := 64.0, rid := "") -> Control:
 	var pic := Control.new()
 	pic.custom_minimum_size = Vector2(sz, sz)
 	pic.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	pic.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var art: Texture2D = UnitView2D.soldier_art(civ, ut, ruler + 1)
+	var art: Texture2D = UnitView2D.soldier_art(civ, ut, ruler + 1, rid)
 	if art == null:
 		pic.material = MapArt.material()
 	pic.draw.connect(func():

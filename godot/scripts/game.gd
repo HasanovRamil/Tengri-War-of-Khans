@@ -587,6 +587,7 @@ func _sync_units(s: Dictionary, vis := _vis) -> void:
 			_units_layer.add_child(v)
 			var p := Rules.player(s, u.owner)
 			v.set_meta("ruler", int(p.get("ruler", 2)))
+			v.set_meta("rid", SoldierArt.ruler_of(p))
 			v.setup(id, u.type, u.owner, Color(p.color), at, map, p.civId)
 			v.position = _stand(s, at)
 			units[id] = v
@@ -2290,7 +2291,7 @@ func _unit_type_btn(me: Dictionary, city: Dictionary, ut: String, small := false
 	var b := _cmd_btn("swords", name, func(): order({"kind": "train", "cityId": cid, "unitType": ut}), tip)
 	b.disabled = not ok
 	explain_when_disabled(b, {"kind": "train", "cityId": cid, "unitType": ut})
-	var pic: Texture2D = UnitView2D.soldier_art(String(me.civId), ut, int(me.get("ruler", 2)) + 1)
+	var pic: Texture2D = UnitView2D.soldier_art(String(me.civId), ut, int(me.get("ruler", 2)) + 1, SoldierArt.ruler_of(me))
 	var face := TextureRect.new()
 	face.name = "Pic"
 	face.texture = pic if pic != null else MapArt.icon(TilePanel._unit_icon_name(ut))
