@@ -109,6 +109,26 @@ func _run() -> void:
 					await _frames(3)
 					await _shot("%s_%s_%d" % [sz[0], t, k])
 
+	# a big Qut is short on the pill (10k, 12.3k, 1.2m), a small one whole; never rounded up
+	for c in [[0, "0"], [950, "950"], [9999, "9,999"], [10000, "10k"], [12345, "12.3k"], [12399, "12.3k"], [99999, "99.9k"],
+			[100000, "100k"], [123456, "123k"], [999999, "999k"], [1000000, "1m"], [1250000, "1.2m"], [12345678, "12.3m"],
+			[100000000, "100m"], [1000000000, "1b"], [-12345, "-12.3k"]]:
+		_check(Yurt.short_num(int(c[0])) == String(c[1]), "short_num(%d) is %s (got %s)" % [c[0], c[1], Yurt.short_num(int(c[0]))])
+	for sz in [["phone", Vector2i(390, 844)], ["pc", Vector2i(1280, 800)]]:
+		get_window().size = sz[1]
+		await _frames(4)
+		for q in [[9999, "9,999 Qut"], [12500, "12.5k Qut"], [1250000, "1.2m Qut"]]:
+			Store.wallet = _wallet(int(q[0]))
+			for scene in ["store", "home"]:
+				StoreScreen.tab = "chests"
+				App.go(scene)
+				await _frames(12)
+				var cs = get_tree().current_scene
+				var bal := cs.find_child("Balance", true, false) as Label if cs != null else null
+				_check(bal != null and bal.text == String(q[1]), "%s %s: the pill says %s (got %s)" % [sz[0], scene, q[1], bal.text if bal != null else "none"])
+				_on_screen(cs, "QutPill", "%s %s big Qut" % [sz[0], scene])
+				await _shot("big_qut_%s_%s_%d" % [sz[0], scene, int(q[0])])
+
 	# the chest asks before it spends Qut
 	get_window().size = Vector2i(756, 1344)
 	await _frames(4)
