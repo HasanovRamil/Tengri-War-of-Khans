@@ -365,8 +365,13 @@ static var _king_3d_cache := {}
 
 ## The roster ruler who leads, when he is painted on his own (art/kings/<roster id>.webp)
 static func roster_king(rid: String) -> Texture2D:
-	var p := "res://art/kings/%s.webp" % rid
-	return load(p) if rid != "" and ResourceLoader.exists(p) else null
+	if rid == "":
+		return null
+	# kept here: a picture nobody holds is freed before it reaches the screen
+	if not _king_3d_cache.has(rid):
+		var p := "res://art/kings/%s.webp" % rid
+		_king_3d_cache[rid] = load(p) if ResourceLoader.exists(p) else null
+	return _king_3d_cache[rid]
 
 
 func _load_3d_king(cid: String, ridx: int) -> Texture2D:
