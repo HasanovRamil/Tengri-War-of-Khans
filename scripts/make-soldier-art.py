@@ -22,6 +22,14 @@ DATA = ROOT / 'shared/soldier-art.json'
 SIZE = 256
 
 
+# rulers' own soldiers (royal_*) with legs of a horse, camel or wheels to see the ground between
+MOUNTED = tuple('royal_' + x for x in (
+    'macedon_boyuk_isgender france_napoleon france_sarlman mongols_cingiz_xan europeanhuns_attila egypt_ii_ramses ayyubid_selaheddin mali_mansa_musa poland_iii_yan_sobieski sassanid_i_xosrov_enusirevan '
+    'ottoman_osman_qazi goldenhorde_batu_xan bulgar_krum persia_i_dara persia_kserks rome_i_konstantin maratha_i_baji_rao russia_ii_yekaterina china_tayzong_tan '
+    'akkoyunlu_uzun_hesen karakoyunlu_cahan_sah ghaznavid_qezneli_mahmud khwarazm_celaleddin_menguberdi mamluk_sultan_baybars lithuania_vitovt hungary_matyas_korvin '
+    'byzantium_i_yustinian sassanid_i_sapur').split())
+
+
 def clear_ground(path, img):
     """What the cut-out leaves of the studio floor and the shadow: the backdrop's own hue, only lighter or darker"""
     im = np.asarray(Image.open(path).convert('RGB')).astype(np.float32)
@@ -122,7 +130,7 @@ def one(job):
     path, tint = job
     img = king.cutout(path)
     # a drawn sword is as grey as the floor, so men on foot are left as the first cut made them
-    if path.stem.split('_')[1] in ('rider', 'horseArcher', 'catapult', 'boat', 'ship', 'bigShip') or path.stem in ('persia_archer', 'persia_spearman'):
+    if path.stem in MOUNTED or path.stem.split('_')[1] in ('rider', 'horseArcher', 'catapult', 'boat', 'ship', 'bigShip') or path.stem in ('persia_archer', 'persia_spearman'):
         img = clear_ground(path, img)
     img = king.fit(img, SIZE)
     alpha = np.asarray(img)[..., 3] > 110

@@ -586,7 +586,7 @@ func _states() -> void:
 	var own: Array = [royal] if royal != "" else Rules.army_of(sel).slice(0, lvl + 1)
 	var own_names := PackedStringArray()
 	for ut in own:
-		own_names.append(I18n.unit_name(String(ut), sel))
+		own_names.append(I18n.unit_name(String(ut), sel, picked_rid))
 	var al := UiKit.label("⚔ " + ArmyView.count_text(sel, lvl, royal) + (" · " + ", ".join(own_names) if own_names.size() else ""), 15, UiKit.GOLD, true)
 	al.name = "ArmyLine"
 	al.size_flags_horizontal = Control.SIZE_EXPAND_FILL

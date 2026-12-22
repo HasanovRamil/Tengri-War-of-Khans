@@ -289,6 +289,14 @@ COST = {
     'cav': {'food': 3, 'gold': 3}, 'archer': {'food': 2, 'wood': 2, 'gold': 2}, 'foot': {'food': 3, 'gold': 2},
 }
 
+def renamed(units, rid, uid):
+    """A ruler whose 11th has a name of its own age: its figure too, and it is no longer his state's own soldier"""
+    x = _names.RENAME.get(rid)
+    if x:
+        if x['look']:
+            units['looks'][uid] = x['look']
+        units['baseOf'].pop(uid, None)
+
 def write_units(rulers):
     path = ROOT / 'shared/units.json'
     units = json.loads(path.read_text())
@@ -306,8 +314,9 @@ def write_units(rulers):
         if own:
             # the state's own soldier: its class, look, trait and painting (units.json "baseOf")
             _soldier_into(units, uid, own, u)
+            renamed(units, r['id'], uid)
             continue
-        c = classes(u, r['id'])
+        c = classes({**u, 'name': u.get('was', u['name'])}, r['id'])
         base = {'hp': u['hp'], 'attack': u['attack'], 'defense': u['defense'], 'move': u['move'], 'range': u['range']}
         if c['naval']:
             base['naval'] = True
@@ -330,6 +339,7 @@ def write_units(rulers):
             units['archers'].append(uid)
         if c['pike']:
             units['pikes'].append(uid)
+        renamed(units, r['id'], uid)
     text = json.dumps(units, ensure_ascii=False, indent=2) + '\n'
     if '--check' in sys.argv:
         if path.read_text() != text:
@@ -395,6 +405,13 @@ def soldier_name(civ, a):
     un = civs[civ].get('unitNames', {}).get(a)
     return un['az'] if un else units_tbl['names'].get(a, a)
 
+# the common soldiers were renamed after the 11ths were dealt out: the deal goes on by the name of that day,
+# or a new word for a soldier would hand a ruler another one
+DEALT_AS = {'fireLance': 'Od nizəsi', 'shieldArchers': 'Qalxan və ox', 'catapult': 'Mancanaq / Top'}
+
+def dealt_name(civ, a):
+    return soldier_name(civ, a) if a not in DEALT_AS or a in civs[civ].get('unitNames', {}) else DEALT_AS[a]
+
 def _soldier_into(units, uid, a, u):
     base = {k: u[k] for k in ('hp', 'attack', 'defense', 'move', 'range')}
     units['base'][uid] = base
@@ -438,19 +455,20 @@ for r in rulers:
         sys.exit(f"{r['id']}: its 11th is only a {why}, and its state has no soldier of its own to lead with")
     lvl = int(r['legacy'].split(':')[1]) if r['legacy'] else 0
     army = civs[r['civId']]['army']
-    free = lambda a: soldier_name(r['civId'], a).lower() not in taken
+    free = lambda a: dealt_name(r['civId'], a).lower() not in taken
     # a state's soldier that only repeats a common soldier's name (Ağır döyüş arabası) is the last choice
-    plainish = lambda a: any(n in soldier_name(r['civId'], a).lower() for n in common_names(r['civId']))
+    plainish = lambda a: any(n in dealt_name(r['civId'], a).lower() for n in common_names(r['civId']))
     if lvl and army[lvl - 1] in own and free(army[lvl - 1]) and not plainish(army[lvl - 1]):
         pick = army[lvl - 1]
     else:
         pick = min(own, key=lambda a: (plainish(a), not free(a), used[(r['civId'], a)], own.index(a)))
     used[(r['civId'], pick)] += 1
     name = soldier_name(r['civId'], pick)
-    if name.lower() in taken:
+    dealt = dealt_name(r['civId'], pick)
+    if dealt.lower() in taken:
         # every soldier of the state is someone's 11th already: this ruler's own company of them
-        name = f"{name} ({r['name']})"
-    taken.add(name.lower())
+        name, dealt = f"{name} ({r['name']})", f"{dealt} ({r['name']})"
+    taken.add(dealt.lower())
     b = balance({k: units_tbl['base'][pick].get(k, 1) for k in ('hp', 'attack', 'defense', 'move', 'range')})
     r['unique'] = {'name': name, 'role': role_of(pick), **b, 'basedOn': pick}
     if why == 'yeni':
@@ -460,7 +478,28 @@ for r in rulers:
     r['unique']['pdf'] = {'name': src_row['unit'], **{k: src_row[k] for k in ('hp', 'attack', 'defense', 'move')}}
     REPLACED.append((r['id'], src_row['unit'], why, r['unique']['name']))
 
+# ---- names that fit the man and his age (scripts/soldier-names.py): no Strelets for Ryurik, no redcoats in 1066 ----
+import importlib.util
+_spec = importlib.util.spec_from_file_location('soldier_names', ROOT / 'scripts/soldier-names.py')
+_names = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(_names)
+if set(_names.RENAME) - {r['id'] for r in rulers}:
+    sys.exit('soldier-names.py renames rulers who are not here: ' + str(sorted(set(_names.RENAME) - {r['id'] for r in rulers})))
+for r in rulers:
+    if r['id'] in _names.RENAME:
+        r['unique']['was'] = r['unique']['name']
+        r['unique']['name'] = _names.RENAME[r['id']]['name']
+    u, a = r['unique'], r['unique'].get('basedOn')
+    look = _names.RENAME.get(r['id'], {}).get('look') or units_tbl['looks'].get(a, a)
+    # a man with a gun is no "Oxçu" and no "Nizəçi"
+    if a and u['range'] >= 2 and a not in units_tbl['cavalry']:
+        u['role'] = 'Tüfəngçi' if look in ('teppo', 'guard', 'grenadier', 'janissary') else 'Oxçu'
+twice = [n for n, k in collections.Counter(r['unique']['name'].lower() for r in rulers).items() if k > 1]
+if twice:
+    sys.exit(f'two rulers lead with the same soldier: {twice}')
 write_units(rulers)
+for r in rulers:
+    r['unique'].pop('was', None)
 
 out = {
     '_doc': 'Generated by scripts/build-roster.py from docs/roster/pdf-extract.json (the ruler catalogue PDF). Do not edit by hand.',

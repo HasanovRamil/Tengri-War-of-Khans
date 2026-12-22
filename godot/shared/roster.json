@@ -650,7 +650,7 @@
    "legacy": null,
    "portrait": "ottoman.orxan-qazi",
    "unique": {
-    "name": "Yaya və Müsəlləm",
+    "name": "Yaya Oxçusu",
     "role": "Təşkilat piyadası",
     "hp": 12,
     "attack": 3,
@@ -719,7 +719,7 @@
    "portrait": "ottoman.ii-murad",
    "unique": {
     "name": "Yeniçəri",
-    "role": "Nizəçi",
+    "role": "Tüfəngçi",
     "hp": 12,
     "attack": 3,
     "defense": 2,
@@ -839,7 +839,7 @@
    "portrait": null,
    "unique": {
     "name": "Yeniçəri (III Mustafa)",
-    "role": "Nizəçi",
+    "role": "Tüfəngçi",
     "hp": 12,
     "attack": 3,
     "defense": 2,
@@ -864,7 +864,7 @@
    "legacy": null,
    "portrait": null,
    "unique": {
-    "name": "Nizam Qalxançısı",
+    "name": "Qapıqulu Piyadası",
     "role": "Piyada",
     "hp": 12,
     "attack": 2,
@@ -927,8 +927,8 @@
    "legacy": null,
    "portrait": null,
    "unique": {
-    "name": "Yeniçəri (II Mahmud)",
-    "role": "Nizəçi",
+    "name": "Mənsurə Əsgəri",
+    "role": "Tüfəngçi",
     "hp": 12,
     "attack": 3,
     "defense": 2,
@@ -985,7 +985,7 @@
    "portrait": null,
    "unique": {
     "name": "Yeniçəri (III Murad)",
-    "role": "Nizəçi",
+    "role": "Tüfəngçi",
     "hp": 12,
     "attack": 3,
     "defense": 2,
@@ -1042,7 +1042,7 @@
    "portrait": null,
    "unique": {
     "name": "Yeniçəri (I İbrahim)",
-    "role": "Nizəçi",
+    "role": "Tüfəngçi",
     "hp": 12,
     "attack": 3,
     "defense": 2,
@@ -1099,7 +1099,7 @@
    "portrait": null,
    "unique": {
     "name": "Yeniçəri (III Əhməd)",
-    "role": "Nizəçi",
+    "role": "Tüfəngçi",
     "hp": 12,
     "attack": 3,
     "defense": 2,
@@ -1117,7 +1117,7 @@
    "legacy": null,
    "portrait": null,
    "unique": {
-    "name": "Dəli (Əbdülməcid)",
+    "name": "Nizamiyyə Atlısı",
     "role": "Süvari",
     "hp": 12,
     "attack": 3,
@@ -1136,7 +1136,7 @@
    "legacy": null,
    "portrait": null,
    "unique": {
-    "name": "Sipahi (Əbdüləziz)",
+    "name": "Nizamiyyə Atlısı (Əbdüləziz)",
     "role": "Süvari",
     "hp": 13,
     "attack": 3,
@@ -1393,7 +1393,7 @@
    "portrait": "safavid.sah-sefi",
    "unique": {
     "name": "Tüfəngçi",
-    "role": "Oxçu",
+    "role": "Tüfəngçi",
     "hp": 12,
     "attack": 4,
     "defense": 1,
@@ -3867,7 +3867,7 @@
    "portrait": null,
    "unique": {
     "name": "Bərqəndaz tüfəngçi (II Şah Aləm)",
-    "role": "Oxçu",
+    "role": "Tüfəngçi",
     "hp": 12,
     "attack": 4,
     "defense": 1,
@@ -4207,7 +4207,7 @@
    "legacy": "france:1",
    "portrait": "france_0",
    "unique": {
-    "name": "İmperator Qvardiyası",
+    "name": "Fransa Qvardiyası",
     "role": "Ağır piyada",
     "hp": 15,
     "attack": 3,
@@ -4232,7 +4232,7 @@
    "legacy": null,
    "portrait": "france.iv-filipp",
    "unique": {
-    "name": "Kirasir Alayı",
+    "name": "Fransa Cəngavər Alayı",
     "role": "Ağır süvari",
     "hp": 13,
     "attack": 3,
@@ -4318,8 +4318,8 @@
    "legacy": null,
    "portrait": "france.filipp-avqust",
    "unique": {
-    "name": "İmperator qvardiyası (Filipp Avqust)",
-    "role": "Nizəçi",
+    "name": "Kral Arbaletçisi",
+    "role": "Oxçu",
     "hp": 12,
     "attack": 3,
     "defense": 2,
@@ -4337,8 +4337,8 @@
    "legacy": null,
    "portrait": null,
    "unique": {
-    "name": "İmperator qvardiyası (IX Lüdovik)",
-    "role": "Nizəçi",
+    "name": "Kral Arbaletçisi (IX Lüdovik)",
+    "role": "Oxçu",
     "hp": 12,
     "attack": 3,
     "defense": 2,
@@ -4375,8 +4375,8 @@
    "legacy": null,
    "portrait": "france.xlodviq",
    "unique": {
-    "name": "İmperator qvardiyası (Xlodviq)",
-    "role": "Nizəçi",
+    "name": "Frank Balta Atanı",
+    "role": "Oxçu",
     "hp": 12,
     "attack": 3,
     "defense": 2,
@@ -4394,7 +4394,7 @@
    "legacy": null,
    "portrait": "france.hugo-kapet",
    "unique": {
-    "name": "Kirasir (Hugo Kapet)",
+    "name": "Fransa Cəngavəri",
     "role": "Süvari",
     "hp": 13,
     "attack": 3,
@@ -4413,8 +4413,8 @@
    "legacy": null,
    "portrait": "france.vii-karl",
    "unique": {
-    "name": "İmperator qvardiyası (VII Karl)",
-    "role": "Nizəçi",
+    "name": "Fransa Sərbəst Oxçusu",
+    "role": "Oxçu",
     "hp": 12,
     "attack": 3,
     "defense": 2,
@@ -4432,7 +4432,7 @@
    "legacy": null,
    "portrait": null,
    "unique": {
-    "name": "Kirasir (XI Lüdovik)",
+    "name": "Jandarm Cəngavəri",
     "role": "Süvari",
     "hp": 13,
     "attack": 3,
@@ -4451,8 +4451,8 @@
    "legacy": null,
    "portrait": "france.xiii-ludovik",
    "unique": {
-    "name": "İmperator qvardiyası (XIII Lüdovik)",
-    "role": "Nizəçi",
+    "name": "Kral Müşketyoru",
+    "role": "Tüfəngçi",
     "hp": 12,
     "attack": 3,
     "defense": 2,
@@ -4489,8 +4489,8 @@
    "legacy": null,
    "portrait": null,
    "unique": {
-    "name": "İmperator qvardiyası (Lui-Filipp)",
-    "role": "Nizəçi",
+    "name": "Milli Qvardiya",
+    "role": "Tüfəngçi",
     "hp": 12,
     "attack": 3,
     "defense": 2,
@@ -4707,7 +4707,7 @@
    "legacy": "russia:2",
    "portrait": "russia_1",
    "unique": {
-    "name": "Krım Don Kazakı",
+    "name": "Don Kazakı",
     "role": "Elit süvari",
     "hp": 12,
     "attack": 3,
@@ -4800,7 +4800,7 @@
    "legacy": null,
    "portrait": "russia.i-aleksandr",
    "unique": {
-    "name": "Qrenadir Qalxançısı",
+    "name": "Pavlovski Qrenadiri",
     "role": "Piyada",
     "hp": 15,
     "attack": 3,
@@ -4825,7 +4825,7 @@
    "legacy": null,
    "portrait": "russia.ii-aleksandr",
    "unique": {
-    "name": "Sibir Oxçusu",
+    "name": "Sibir Atıcısı",
     "role": "Oxçu",
     "hp": 12,
     "attack": 4,
@@ -4850,7 +4850,7 @@
    "legacy": null,
    "portrait": null,
    "unique": {
-    "name": "Kazak",
+    "name": "Drujina Atlısı",
     "role": "Süvari",
     "hp": 12,
     "attack": 4,
@@ -4869,7 +4869,7 @@
    "legacy": null,
    "portrait": "russia.i-vladimir",
    "unique": {
-    "name": "Strelets",
+    "name": "Kiyev Oxçusu",
     "role": "Oxçu",
     "hp": 12,
     "attack": 3,
@@ -4888,7 +4888,7 @@
    "legacy": null,
    "portrait": null,
    "unique": {
-    "name": "Preobrajenski alayı (Aleksandr Nevski)",
+    "name": "Novqorod Oxçusu",
     "role": "Oxçu",
     "hp": 12,
     "attack": 3,
@@ -4907,7 +4907,7 @@
    "legacy": null,
    "portrait": null,
    "unique": {
-    "name": "Kazak (Dmitri Donskoy)",
+    "name": "Drujina Atlısı (Dmitri Donskoy)",
     "role": "Süvari",
     "hp": 12,
     "attack": 4,
@@ -4926,7 +4926,7 @@
    "legacy": null,
    "portrait": "russia.ryurik",
    "unique": {
-    "name": "Strelets (Ryurik)",
+    "name": "Varyaq Oxçusu",
     "role": "Oxçu",
     "hp": 12,
     "attack": 3,
@@ -4945,7 +4945,7 @@
    "legacy": null,
    "portrait": null,
    "unique": {
-    "name": "Preobrajenski alayı (Oleq)",
+    "name": "Varyaq Oxçusu (Oleq)",
     "role": "Oxçu",
     "hp": 12,
     "attack": 3,
@@ -4984,7 +4984,7 @@
    "portrait": null,
    "unique": {
     "name": "Strelets (I Mixail Romanov)",
-    "role": "Oxçu",
+    "role": "Tüfəngçi",
     "hp": 12,
     "attack": 3,
     "defense": 2,
@@ -5003,7 +5003,7 @@
    "portrait": null,
    "unique": {
     "name": "Preobrajenski alayı (I Yelizaveta)",
-    "role": "Oxçu",
+    "role": "Tüfəngçi",
     "hp": 12,
     "attack": 3,
     "defense": 2,
@@ -5040,8 +5040,8 @@
    "legacy": null,
    "portrait": "russia.i-nikolay",
    "unique": {
-    "name": "Strelets (I Nikolay)",
-    "role": "Oxçu",
+    "name": "Rus Yegeri",
+    "role": "Tüfəngçi",
     "hp": 12,
     "attack": 3,
     "defense": 2,
@@ -5060,7 +5060,7 @@
    "portrait": null,
    "unique": {
     "name": "Preobrajenski alayı (III Aleksandr)",
-    "role": "Oxçu",
+    "role": "Tüfəngçi",
     "hp": 12,
     "attack": 3,
     "defense": 2,
@@ -5114,7 +5114,7 @@
    "legacy": "china:3",
    "portrait": "china_2",
    "unique": {
-    "name": "Çukonu arbaletçisi (Kansi)",
+    "name": "Mançu Oxçusu",
     "role": "Oxçu",
     "hp": 12,
     "attack": 3,
@@ -5158,7 +5158,7 @@
    "legacy": null,
    "portrait": null,
    "unique": {
-    "name": "Od Nizəsi",
+    "name": "Min Od Nizəçisi",
     "role": "Yaxın hücum",
     "hp": 12,
     "attack": 4,
@@ -5176,7 +5176,7 @@
    "legacy": null,
    "portrait": "china.yonqle",
    "unique": {
-    "name": "Od nizəsi (Yonqle)",
+    "name": "Min Od Nizəçisi (Yonqle)",
     "role": "Piyada",
     "hp": 12,
     "attack": 4,
@@ -5246,7 +5246,7 @@
    "legacy": null,
    "portrait": "china.tsyanlun",
    "unique": {
-    "name": "Od nizəsi (Tsyanlun)",
+    "name": "Səkkiz Bayraq Piyadası (Tsyanlun)",
     "role": "Piyada",
     "hp": 12,
     "attack": 4,
@@ -5284,7 +5284,7 @@
    "legacy": null,
    "portrait": "china.nurhaci",
    "unique": {
-    "name": "Od nizəsi (Nurhaçi)",
+    "name": "Səkkiz Bayraq Piyadası",
     "role": "Piyada",
     "hp": 12,
     "attack": 4,
@@ -5303,7 +5303,7 @@
    "legacy": null,
    "portrait": "china.yoncjen",
    "unique": {
-    "name": "Çukonu arbaletçisi (Yonçjen)",
+    "name": "Mançu Oxçusu (Yonçjen)",
     "role": "Oxçu",
     "hp": 12,
     "attack": 3,
@@ -5322,7 +5322,7 @@
    "legacy": null,
    "portrait": null,
    "unique": {
-    "name": "Od nizəsi (Sun Taizu)",
+    "name": "Sun Od Nizəçisi",
     "role": "Piyada",
     "hp": 12,
     "attack": 4,
@@ -5360,7 +5360,7 @@
    "legacy": null,
    "portrait": null,
    "unique": {
-    "name": "Od nizəsi (Sui Yandi)",
+    "name": "Sui Zirehli Piyadası",
     "role": "Piyada",
     "hp": 12,
     "attack": 4,
@@ -5542,7 +5542,7 @@
    "portrait": null,
    "unique": {
     "name": "Teppo tüfəngçisi (Uesuqi Kenşin)",
-    "role": "Piyada",
+    "role": "Tüfəngçi",
     "hp": 12,
     "attack": 4,
     "defense": 1,
@@ -5598,8 +5598,8 @@
    "legacy": null,
    "portrait": null,
    "unique": {
-    "name": "Teppo tüfəngçisi (Qodaiqo)",
-    "role": "Piyada",
+    "name": "Samuray Oxçusu",
+    "role": "Oxçu",
     "hp": 12,
     "attack": 4,
     "defense": 1,
@@ -5705,7 +5705,7 @@
    "legacy": "mongols:2",
    "portrait": "mongols_1",
    "unique": {
-    "name": "Mongol Baaturları",
+    "name": "Monqol Ağır Baaturları",
     "role": "Ağır piyada/süvari",
     "hp": 13,
     "attack": 3,
@@ -5969,7 +5969,7 @@
    "portrait": "spain.iii-filipp",
    "unique": {
     "name": "Arkebuzçu",
-    "role": "Oxçu",
+    "role": "Tüfəngçi",
     "hp": 12,
     "attack": 3,
     "defense": 2,
@@ -6019,7 +6019,7 @@
    "legacy": null,
    "portrait": "spain.ii-karl",
    "unique": {
-    "name": "Konkistador (II Karl)",
+    "name": "İspan Kirasiri",
     "role": "Süvari",
     "hp": 13,
     "attack": 3,
@@ -6038,7 +6038,7 @@
    "legacy": null,
    "portrait": null,
    "unique": {
-    "name": "Tersio pikineri (IV Karl)",
+    "name": "İspan Xətt Piyadası",
     "role": "Nizəçi",
     "hp": 12,
     "attack": 2,
@@ -6057,7 +6057,7 @@
    "legacy": null,
    "portrait": "spain.x-alfonso-mudrik",
    "unique": {
-    "name": "Konkistador (X Alfonso Müdrik)",
+    "name": "Kastiliya Cəngavəri",
     "role": "Süvari",
     "hp": 13,
     "attack": 3,
@@ -6076,8 +6076,8 @@
    "legacy": null,
    "portrait": null,
    "unique": {
-    "name": "Arkebuzçu (II İzabella)",
-    "role": "Oxçu",
+    "name": "Kasador Atıcısı",
+    "role": "Tüfəngçi",
     "hp": 12,
     "attack": 3,
     "defense": 2,
@@ -6095,7 +6095,7 @@
    "legacy": null,
    "portrait": null,
    "unique": {
-    "name": "Tersio pikineri (XII Alfonso)",
+    "name": "İspan Xətt Piyadası (XII Alfonso)",
     "role": "Nizəçi",
     "hp": 12,
     "attack": 2,
@@ -6182,7 +6182,7 @@
    "legacy": null,
    "portrait": "england.i-edvard",
    "unique": {
-    "name": "Şotland Dağlısı",
+    "name": "Uels Piyadası",
     "role": "Yaxın hücum",
     "hp": 12,
     "attack": 4,
@@ -6275,7 +6275,7 @@
    "legacy": null,
    "portrait": "england.i-vilyam-fateh",
    "unique": {
-    "name": "Qırmızı mundirli",
+    "name": "Norman Oxçusu",
     "role": "Oxçu",
     "hp": 12,
     "attack": 3,
@@ -6294,7 +6294,7 @@
    "legacy": null,
    "portrait": "england.i-ricard-sirurek",
    "unique": {
-    "name": "Şotland dağlısı (I Riçard Şirürək)",
+    "name": "İngilis Piyada Cəngavəri",
     "role": "Piyada",
     "hp": 12,
     "attack": 4,
@@ -6313,7 +6313,7 @@
    "legacy": null,
    "portrait": "england.ii-henri",
    "unique": {
-    "name": "Qırmızı mundirli (II Henri)",
+    "name": "İngilis Arbaletçisi",
     "role": "Oxçu",
     "hp": 12,
     "attack": 3,
@@ -6332,7 +6332,7 @@
    "legacy": null,
    "portrait": "england.oliver-kromvel",
    "unique": {
-    "name": "Şotland dağlısı (Oliver Kromvel)",
+    "name": "Yeni Ordu Piyadası",
     "role": "Piyada",
     "hp": 12,
     "attack": 4,
@@ -6351,7 +6351,7 @@
    "legacy": null,
    "portrait": null,
    "unique": {
-    "name": "Qırmızı mundirli (Etelstan)",
+    "name": "Anqlosakson Oxçusu",
     "role": "Oxçu",
     "hp": 12,
     "attack": 3,
@@ -6370,7 +6370,7 @@
    "legacy": null,
    "portrait": null,
    "unique": {
-    "name": "Şotland dağlısı (Torpaqsız Con)",
+    "name": "İngilis Piyada Cəngavəri (Torpaqsız Con)",
     "role": "Piyada",
     "hp": 12,
     "attack": 4,
@@ -6389,7 +6389,7 @@
    "legacy": null,
    "portrait": null,
    "unique": {
-    "name": "Qırmızı mundirli (III Riçard)",
+    "name": "York Oxçusu",
     "role": "Oxçu",
     "hp": 12,
     "attack": 3,
@@ -6408,7 +6408,7 @@
    "legacy": null,
    "portrait": null,
    "unique": {
-    "name": "Şotland dağlısı (VII Henri)",
+    "name": "Kral Yeomeni",
     "role": "Piyada",
     "hp": 12,
     "attack": 4,
@@ -6427,8 +6427,8 @@
    "legacy": null,
    "portrait": "england.i-ceyms",
    "unique": {
-    "name": "Qırmızı mundirli (I Ceyms)",
-    "role": "Oxçu",
+    "name": "İngilis Müşketyoru",
+    "role": "Tüfəngçi",
     "hp": 12,
     "attack": 3,
     "defense": 2,
@@ -6466,7 +6466,7 @@
    "portrait": null,
    "unique": {
     "name": "Qırmızı mundirli (Kraliça Anna)",
-    "role": "Oxçu",
+    "role": "Tüfəngçi",
     "hp": 12,
     "attack": 3,
     "defense": 2,
@@ -6854,7 +6854,7 @@
    "portrait": "afshar_2",
    "unique": {
     "name": "Cəzayirçi",
-    "role": "Oxçu",
+    "role": "Tüfəngçi",
     "hp": 12,
     "attack": 3,
     "defense": 2,
@@ -8388,7 +8388,7 @@
    "legacy": "egypt:1",
    "portrait": "egypt_0",
    "unique": {
-    "name": "Medjay Qoruyucusu",
+    "name": "Giza Qoruyucusu",
     "role": "Piyada",
     "hp": 12,
     "attack": 5,
@@ -8532,7 +8532,7 @@
    "legacy": null,
    "portrait": null,
    "unique": {
-    "name": "Medjay (Narmer)",
+    "name": "Nil Oxçusu",
     "role": "Oxçu",
     "hp": 12,
     "attack": 4,
@@ -8608,7 +8608,7 @@
    "legacy": null,
    "portrait": "egypt.i-ptolemey",
    "unique": {
-    "name": "Firon arabası (I Ptolemey)",
+    "name": "Ptolemey Atlısı",
     "role": "Süvari",
     "hp": 13,
     "attack": 3,
@@ -8753,7 +8753,7 @@
    "legacy": "poland:3",
    "portrait": "poland_2",
    "unique": {
-    "name": "Qrunvald Kazakı",
+    "name": "Qrunvald Atlısı",
     "role": "Sürətli atlı",
     "hp": 12,
     "attack": 4,
@@ -8891,7 +8891,7 @@
    "legacy": null,
    "portrait": "poland.iv-kazimir-yagellon",
    "unique": {
-    "name": "Pansirni atlısı (IV Kazimir Yagellon)",
+    "name": "Polşa Cəngavəri",
     "role": "Süvari",
     "hp": 13,
     "attack": 3,
@@ -9148,7 +9148,7 @@
    "legacy": "hungary:1",
    "portrait": "hungary_0",
    "unique": {
-    "name": "Macar Husarı",
+    "name": "Macar Yüngül Atlısı",
     "role": "Sürətli süvari",
     "hp": 12,
     "attack": 3,
@@ -9173,7 +9173,7 @@
    "legacy": "hungary:2",
    "portrait": "hungary_1",
    "unique": {
-    "name": "Qara Ordu Tüfəngçisi",
+    "name": "Macar Arbaletçisi",
     "role": "Uzaqmənzilli",
     "hp": 12,
     "attack": 3,
@@ -9273,7 +9273,7 @@
    "legacy": null,
    "portrait": "hungary.arpad",
    "unique": {
-    "name": "Macar husarı (Arpad)",
+    "name": "Macar Axıncısı",
     "role": "Süvari",
     "hp": 12,
     "attack": 3,
@@ -9292,7 +9292,7 @@
    "legacy": null,
    "portrait": null,
    "unique": {
-    "name": "Qara ordu tüfəngçisi (I Laslo)",
+    "name": "Macar Oxçusu",
     "role": "Oxçu",
     "hp": 12,
     "attack": 3,
@@ -9311,7 +9311,7 @@
    "legacy": null,
    "portrait": null,
    "unique": {
-    "name": "Qara ordu atlısı (Kalman)",
+    "name": "Macar Cəngavəri",
     "role": "Süvari",
     "hp": 13,
     "attack": 3,
@@ -9330,7 +9330,7 @@
    "legacy": null,
    "portrait": null,
    "unique": {
-    "name": "Macar husarı (Béla III)",
+    "name": "Macar Yüngül Atlısı (Béla III)",
     "role": "Süvari",
     "hp": 12,
     "attack": 3,
@@ -9349,7 +9349,7 @@
    "legacy": null,
    "portrait": "hungary.karl-robert",
    "unique": {
-    "name": "Qara ordu tüfəngçisi (Karl Robert)",
+    "name": "Macar Arbaletçisi (Karl Robert)",
     "role": "Oxçu",
     "hp": 12,
     "attack": 3,
@@ -9707,7 +9707,7 @@
    "legacy": null,
    "portrait": null,
    "unique": {
-    "name": "Varyaq qvardiyası (II Feodosi)",
+    "name": "Palatin Piyadası",
     "role": "Piyada",
     "hp": 12,
     "attack": 4,
@@ -9840,7 +9840,7 @@
    "legacy": null,
    "portrait": null,
    "unique": {
-    "name": "Varyaq qvardiyası (İrina)",
+    "name": "Taqma Piyadası",
     "role": "Piyada",
     "hp": 12,
     "attack": 4,
@@ -10281,7 +10281,7 @@
    "legacy": "assyria:3",
    "portrait": "assyria_2",
    "unique": {
-    "name": "Qalxan və ox",
+    "name": "Qalxanlı oxçu",
     "role": "Oxçu",
     "hp": 15,
     "attack": 2,
@@ -10325,7 +10325,7 @@
    "legacy": "assyria:2",
    "portrait": "assyria_1",
    "unique": {
-    "name": "Qalxan və Oxçu",
+    "name": "Qalxanlı Oxçu Alayı",
     "role": "Müdafiə/Oxçu",
     "hp": 15,
     "attack": 2,
@@ -10463,7 +10463,7 @@
    "legacy": null,
    "portrait": null,
    "unique": {
-    "name": "Qalxan və ox (Asarhaddon)",
+    "name": "Qalxanlı oxçu (Asarhaddon)",
     "role": "Oxçu",
     "hp": 15,
     "attack": 2,
@@ -10501,7 +10501,7 @@
    "legacy": null,
    "portrait": null,
    "unique": {
-    "name": "Qalxan və ox (II Aşşur-ubalit)",
+    "name": "Qalxanlı oxçu (II Aşşur-ubalit)",
     "role": "Oxçu",
     "hp": 15,
     "attack": 2,
@@ -10765,7 +10765,7 @@
    "legacy": "austria:1",
    "portrait": "austria_0",
    "unique": {
-    "name": "Qrenadir Alayı",
+    "name": "Landsknext Alayı",
     "role": "Ağır piyada",
     "hp": 13,
     "attack": 3,
@@ -10783,7 +10783,7 @@
    "legacy": "austria:2",
    "portrait": "austria_1",
    "unique": {
-    "name": "Pandur Yüngül Piyadası",
+    "name": "Xorvat Yüngül Piyadası",
     "role": "Kəşfiyyat/Hücum",
     "hp": 12,
     "attack": 2,
@@ -10883,7 +10883,7 @@
    "legacy": null,
    "portrait": "austria.i-rudolf",
    "unique": {
-    "name": "Pandur",
+    "name": "Avstriya Arbaletçisi",
     "role": "Oxçu",
     "hp": 12,
     "attack": 2,
@@ -10940,7 +10940,7 @@
    "legacy": null,
    "portrait": null,
    "unique": {
-    "name": "Qrenadir (II Rudolf)",
+    "name": "Landsknext",
     "role": "Piyada",
     "hp": 13,
     "attack": 3,
@@ -10978,7 +10978,7 @@
    "legacy": "sweden:3",
    "portrait": "sweden_2",
    "unique": {
-    "name": "Karolin",
+    "name": "İsveç Sarı Alayı",
     "role": "Piyada",
     "hp": 13,
     "attack": 3,
@@ -11065,7 +11065,7 @@
    "legacy": null,
    "portrait": null,
    "unique": {
-    "name": "Hakkapelitta",
+    "name": "Fin Draqunu",
     "role": "Süvari",
     "hp": 13,
     "attack": 3,
@@ -11116,7 +11116,7 @@
    "legacy": null,
    "portrait": null,
    "unique": {
-    "name": "Karolin (Kristina)",
+    "name": "İsveç Mavi Alayı",
     "role": "Piyada",
     "hp": 13,
     "attack": 3,
@@ -11135,7 +11135,7 @@
    "legacy": null,
    "portrait": null,
    "unique": {
-    "name": "Hakkapelitta (XIV Erik)",
+    "name": "Fin Atlısı",
     "role": "Süvari",
     "hp": 13,
     "attack": 3,
@@ -11173,7 +11173,7 @@
    "legacy": null,
    "portrait": "sweden.i-oskar",
    "unique": {
-    "name": "Hakkapelitta (I Oskar)",
+    "name": "İsveç Husarı",
     "role": "Süvari",
     "hp": 13,
     "attack": 3,
@@ -11311,7 +11311,7 @@
    "legacy": null,
    "portrait": "portugal.i-juan",
    "unique": {
-    "name": "Arkebuzçu (I Juan)",
+    "name": "Portuqal Arbaletçisi",
     "role": "Oxçu",
     "hp": 12,
     "attack": 3,
@@ -11330,7 +11330,7 @@
    "legacy": null,
    "portrait": null,
    "unique": {
-    "name": "Arkebuzçu (I Dinis)",
+    "name": "Portuqal Arbaletçisi (I Dinis)",
     "role": "Oxçu",
     "hp": 12,
     "attack": 3,
@@ -11369,7 +11369,7 @@
    "portrait": "portugal.iv-juan",
    "unique": {
     "name": "Arkebuzçu (IV Juan)",
-    "role": "Oxçu",
+    "role": "Tüfəngçi",
     "hp": 12,
     "attack": 3,
     "defense": 2,
@@ -11407,7 +11407,7 @@
    "portrait": "netherlands_2",
    "unique": {
     "name": "Dəniz piyadası (III Vilhelm)",
-    "role": "Oxçu",
+    "role": "Tüfəngçi",
     "hp": 12,
     "attack": 3,
     "defense": 2,
@@ -11432,7 +11432,7 @@
    "legacy": "netherlands:1",
    "portrait": "netherlands_0",
    "unique": {
-    "name": "Moris Piyadası",
+    "name": "Geuzen Piyadası",
     "role": "Ağır piyada",
     "hp": 13,
     "attack": 3,
@@ -11502,7 +11502,7 @@
    "portrait": null,
    "unique": {
     "name": "Dəniz piyadası (Jan de Witt)",
-    "role": "Oxçu",
+    "role": "Tüfəngçi",
     "hp": 12,
     "attack": 3,
     "defense": 2,
@@ -11747,7 +11747,7 @@
    "legacy": "zulu:3",
    "portrait": "zulu_2",
    "unique": {
-    "name": "Uthulwana Alayı",
+    "name": "Fasimba Alayı",
     "role": "Elit hücum piyadası",
     "hp": 10,
     "attack": 4,
@@ -11822,7 +11822,7 @@
    "legacy": null,
    "portrait": null,
    "unique": {
-    "name": "Sərhəd Qaçağı",
+    "name": "Uthulwana Kəşfiyyatçısı",
     "role": "Kəşfiyyat",
     "hp": 12,
     "attack": 3,

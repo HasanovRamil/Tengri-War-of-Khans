@@ -26,7 +26,7 @@ func _initialize() -> void:
 	_prices()
 	_soldier_art()
 	# a check section that crashed never reaches its checks: treat a short run as a failure
-	const EXPECTED := 25 + 10 + 7 + 5 + 4 + 6
+	const EXPECTED := 25 + 10 + 7 + 5 + 4 + 9
 	if checks < EXPECTED:
 		print("FAIL only %d of %d checks ran (a section crashed)" % [checks, EXPECTED])
 		failed += 1
@@ -344,6 +344,21 @@ func _soldier_art() -> void:
 	var a := SoldierArt.picture("england.i-edvard", "warrior")
 	var b := SoldierArt.picture("france.filipp-avqust", "warrior")
 	check(a != null and b != null and a.get_image().get_data() != b.get_image().get_data(), "soldier sets: two states of one set look different")
-	check(SoldierArt.picture("england.i-edvard", "ship") != null and SoldierArt.picture("rome.neron", "bigShip") != null and SoldierArt.picture("rome.neron", "boat") == null, "soldier sets: a set sails the ships of its fleet")
-	check(SoldierArt.picture("babylon.hammurapi", "catapult") == null, "soldier sets: a ram is not shown as a catapult")
+	check(SoldierArt.picture("england.i-edvard", "ship") != null and SoldierArt.picture("rome.neron", "bigShip") != null and SoldierArt.picture("rome.neron", "boat") != null, "soldier sets: a set sails the ships of its fleet")
+	check(SoldierArt.picture("babylon.hammurapi", "catapult") != null and SoldierArt.royal_picture("royal_rome_sezar") != null and SoldierArt.royal_picture("royal_rome_kaliqula") != null, "soldier sets: the ancient stone-throwers and the rulers' own soldiers are painted")
+	var state_kinds := {}
+	for folder in DirAccess.get_directories_at("res://art/units"):
+		for l in 3:
+			for f in ResourceLoader.list_directory("res://art/units/%s/T%d" % [folder, l + 1]):
+				state_kinds[f.get_slice("_L", 0)] = true
+	var bad_kind := []
+	for t in d.royal:
+		var kind := String(d.royal[t])
+		var who := SoldierArt.ruler_of_royal(t)
+		if who == "" or not (d.cloth.has(kind) if kind.begins_with("royal_") else state_kinds.has("%s_%s" % [who.get_slice(".", 0), kind])):
+			bad_kind.append(t)
+	check(bad_kind.is_empty(), "soldier sets: every shared painting of a ruler's own soldier is there (%s)" % ", ".join(bad_kind))
+	I18n.lang = "az"
+	check(I18n.unit_name("catapult", "aztec", "aztec.i-montesuma") == "Sapandçı" and I18n.unit_name("catapult", "rome", "rome.neron") == "Ballista" and I18n.unit_name("catapult", "france", "france.napoleon") == "Top" and I18n.unit_name("catapult", "france", "france.filipp-avqust") == "Mancanaq" and I18n.unit_name("archer", "france", "france.napoleon") == "Tüfəngçi" and I18n.unit_name("archer", "france", "france.filipp-avqust") == "Oxçu", "soldier names: the word fits the man in the picture")
+	check(I18n.unit_name("royal_russia_ryurik", "russia") == "Varyaq Oxçusu", "soldier names: no Strelets for Ryurik")
 	check(SoldierArt.picture("ottoman.fatih-sultan-mehmed", "warrior") == null and SoldierArt.picture("ottoman.ii-ebdulhemid", "warrior") != null, "soldier sets: states with painted soldiers keep them")

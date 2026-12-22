@@ -89,10 +89,14 @@ static func tech_text(id: String) -> String:
 	return r[1] if r != null else String(Data.all_techs.get(id, {}).get("text", ""))
 
 
-static func unit_name(type: String, civ := "") -> String:
+## `rid`: the ruler who leads. The soldiers of his age have their own words (a musketeer is no "Oxçu", a slinger no "Mancanaq")
+static func unit_name(type: String, civ := "", rid := "") -> String:
 	if type == "commander" and civ != "" and Data.commanders.has(civ):
 		var c: Dictionary = Data.commanders[civ]
 		return c.get(lang, c.az)
+	var shown = SoldierArt.name_of(rid, civ, type)
+	if shown != null:
+		return String(shown.get(lang, shown.az))
 	# a state's own name for a common unit (Əfşar topu = Zənburək)
 	if civ != "" and Data.civs.has(civ):
 		var un = Data.civs[civ].get("unitNames", {}).get(type)
@@ -101,7 +105,7 @@ static func unit_name(type: String, civ := "") -> String:
 	# a ruler's 11th that is one of the state's own soldiers takes that soldier's name (and its translation)
 	var own = Data.units.get("baseOf", {}).get(type)
 	if own != null:
-		return unit_name(String(own), civ)
+		return unit_name(String(own), civ, rid)
 	if type == "ship" and civ != "":
 		var row = _data("civs", civ)
 		return row[4] if row != null else String(Data.civs[civ].shipName)

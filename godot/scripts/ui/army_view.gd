@@ -141,7 +141,7 @@ static func _card(civ: String, ut: String, card_s: Dictionary, own: bool, newest
 		badge.add_theme_stylebox_override("normal", bs)
 		badge.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		top.add_child(badge)
-	var nm := UiKit.label(I18n.unit_name(ut, civ), 16, UiKit.GOLD if own else UiKit.TEXT, true)
+	var nm := UiKit.label(I18n.unit_name(ut, civ, rid), 16, UiKit.GOLD if own else UiKit.TEXT, true)
 	nm.autowrap_mode = TextServer.AUTOWRAP_OFF
 	nm.clip_text = true
 	nm.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
@@ -189,7 +189,7 @@ static func price_reasons(buyer: Dictionary, ut: String, parts: Array) -> Array:
 		var why := ""
 		match String(part.kind):
 			"strong":
-				why = I18n.t("Bu dövlətin {u} adi əsgərdən güclüdür: qiyməti gücünə görədir", {"u": I18n.unit_name(ut, civ)}) if up else I18n.t("Bu dövlətin {u} adi əsgərdən zəifdir: ucuzdur", {"u": I18n.unit_name(ut, civ)})
+				why = I18n.t("Bu dövlətin {u} adi əsgərdən güclüdür: qiyməti gücünə görədir", {"u": I18n.unit_name(ut, civ, SoldierArt.ruler_of(buyer))}) if up else I18n.t("Bu dövlətin {u} adi əsgərdən zəifdir: ucuzdur", {"u": I18n.unit_name(ut, civ, SoldierArt.ruler_of(buyer))})
 			"doctrine":
 				var doc := I18n.civ_doctrine(civ)
 				why = I18n.t("Döyüş üslubu") + ": " + (String(doc[1]) if doc.size() >= 2 else "")

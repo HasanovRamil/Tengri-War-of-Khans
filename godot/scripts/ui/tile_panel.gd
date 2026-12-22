@@ -272,7 +272,7 @@ static func build(g, c: Vector2i) -> Control:
 			flow.add_child(_action_btn("fire", label, {}, func(): g.order({"kind": "raid", "unitId": sel.id, "x": c.x, "y": c.y, "target": target}), "danger"))
 		if Rules.is_naval(sel.type) and sel.get("cargo", []).size() and Rules.idist(sel.x, sel.y, c.x, c.y) == 1 and (Rules.is_land(t) or t.get("road", false)) and unit_here == null:
 			for cu in sel.cargo:
-				flow.add_child(_action_btn("down", I18n.t("Düş: {u}", {"u": I18n.unit_name(cu.type, me.civId)}), {}, func(): g.order({"kind": "disembark", "shipId": sel.id, "unitId": cu.id, "x": c.x, "y": c.y}), "main"))
+				flow.add_child(_action_btn("down", I18n.t("Düş: {u}", {"u": I18n.unit_name(cu.type, me.civId, SoldierArt.ruler_of(me))}), {}, func(): g.order({"kind": "disembark", "shipId": sel.id, "unitId": cu.id, "x": c.x, "y": c.y}), "main"))
 
 	if city != null and city.get("owner") == g.ME:
 		_city(g, box, city)
@@ -383,7 +383,7 @@ static func _unit(g, box: VBoxContainer, u: Dictionary) -> void:
 	col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	col.add_theme_constant_override("separation", 3 if narrow else 5)
 	row.add_child(col)
-	var name := I18n.t(String(Data.civs[p.civId].get("title", ""))) if u.type == "king" else I18n.unit_name(u.type, p.civId)
+	var name := I18n.t(String(Data.civs[p.civId].get("title", ""))) if u.type == "king" else I18n.unit_name(u.type, p.civId, SoldierArt.ruler_of(p))
 	if u.type == "king":
 		name = I18n.ruler_name(p) if narrow else I18n.ruler_name(p) + " · " + name
 	elif u.get("name"):
@@ -500,12 +500,12 @@ static func _unit(g, box: VBoxContainer, u: Dictionary) -> void:
 		for sh in ships:
 			var label := I18n.t("Gəmiyə min")
 			if ships.size() > 1:
-				label += " %s %s (%d/%d)" % [_dir_arrow(g.map.to_px(Vector2i(sh.x, sh.y)) - g.map.to_px(Vector2i(u.x, u.y))), I18n.unit_name(sh.type, p.civId), sh.get("cargo", []).size(), sh.get("cargo", []).size() + Rules.cargo_room(sh)]
+				label += " %s %s (%d/%d)" % [_dir_arrow(g.map.to_px(Vector2i(sh.x, sh.y)) - g.map.to_px(Vector2i(u.x, u.y))), I18n.unit_name(sh.type, p.civId, SoldierArt.ruler_of(p)), sh.get("cargo", []).size(), sh.get("cargo", []).size() + Rules.cargo_room(sh)]
 			var ship_id: String = sh.id
 			flow.add_child(_action_btn("ship", label, {}, func(): g.order({"kind": "embark", "unitId": u.id, "shipId": ship_id}), "main"))
 	if Rules.is_naval(u.type):
 		for cu in u.get("cargo", []):
-			flow.add_child(_action_btn("down", I18n.t("{u} endir", {"u": I18n.unit_name(cu.type, p.civId)}) + " (%d)" % int(cu.hp), {}, func(): g.start_unload(u.id, cu.id), "main"))
+			flow.add_child(_action_btn("down", I18n.t("{u} endir", {"u": I18n.unit_name(cu.type, p.civId, SoldierArt.ruler_of(p))}) + " (%d)" % int(cu.hp), {}, func(): g.start_unload(u.id, cu.id), "main"))
 		var info: Dictionary = Rules.ship_upgrade_info(s, u)
 		if not info.has("text"):
 			flow.add_child(_action_btn("up", I18n.t("Gəmini böyüt"), info.cost, func(): g.order({"kind": "upgradeShip", "unitId": u.id}), "second", Rules.can_afford(Rules.player(s, g.ME).resources, info.cost)))
@@ -585,7 +585,7 @@ static func _city(g, box: VBoxContainer, city: Dictionary) -> void:
 		var naval := Rules.is_naval(ut)
 		var has_spot: bool = free_tile if String(ut) == "militia" else (Rules.free_barracks(s, city, Rules.unit_barracks_level(String(ut), String(me.civId), me.get("ruler"))) != null)
 		var ok: bool = Rules.can_afford(me.resources, cost) and (Rules.can_train_ship(s, g.ME) if naval else (Rules.can_train_soldier(s, g.ME) and has_spot))
-		var train_btn: Control = _action_btn(_unit_icon_name(String(ut)), I18n.unit_name(ut, me.civId), cost, func(): g.order({"kind": "train", "cityId": city.id, "unitType": ut}), "second", ok, me.resources)
+		var train_btn: Control = _action_btn(_unit_icon_name(String(ut)), I18n.unit_name(ut, me.civId, SoldierArt.ruler_of(me)), cost, func(): g.order({"kind": "train", "cityId": city.id, "unitType": ut}), "second", ok, me.resources)
 		g.explain_when_disabled(train_btn, {"kind": "train", "cityId": city.id, "unitType": ut})
 		# why the price differs from the usual one (the full list is on the soldier cards: Ordu)
 		var reasons := ArmyView.price_reasons(me, String(ut), Rules.unit_cost_parts(me, String(ut)).parts)
@@ -869,7 +869,7 @@ static func _port_text(me: Dictionary, lvl: int) -> String:
 		var need := int(Data.units.shipPortLevel.get(ut, 1))
 		if need <= lvl and need > best_lv:
 			best_lv = need
-			best = I18n.unit_name(ut, String(me.civId))
+			best = I18n.unit_name(ut, String(me.civId), SoldierArt.ruler_of(me))
 	return best
 
 

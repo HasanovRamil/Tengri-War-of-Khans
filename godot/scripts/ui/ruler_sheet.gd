@@ -203,7 +203,7 @@ static func _lp_unit(civ: String, ut: String, level: int, u: float, st_s: Dictio
 	p.name = "Unit_" + ut
 	p.custom_minimum_size = Vector2(92, 112) * u
 	var st: Dictionary = Rules.unit_stats(st_s, {"type": ut, "owner": "_card"})
-	p.tooltip_text = "%s\n❤ %d  ⚔ %d  🛡 %d  ➜ %d" % [I18n.unit_name(ut, civ), int(st.hp), int(st.attack), int(st.defense), int(st.move)]
+	p.tooltip_text = "%s\n❤ %d  ⚔ %d  🛡 %d  ➜ %d" % [I18n.unit_name(ut, civ, rid), int(st.hp), int(st.attack), int(st.defense), int(st.move)]
 	p.mouse_filter = Control.MOUSE_FILTER_PASS
 	var v := Lp.v(u, 2)
 	var tex := art(civ, ut, level + 1, 0, rid)
@@ -220,7 +220,7 @@ static func _lp_unit(civ: String, ut: String, level: int, u: float, st_s: Dictio
 		q.custom_minimum_size = Vector2(70, 64) * u
 		q.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 		v.add_child(q)
-	var nm := Lp.tc(I18n.unit_name(ut, civ), 12.0, Lp.CREAM, u, true)
+	var nm := Lp.tc(I18n.unit_name(ut, civ, rid), 12.0, Lp.CREAM, u, true)
 	nm.custom_minimum_size.x = 80.0 * u
 	v.add_child(nm)
 	p.add_child(v)
