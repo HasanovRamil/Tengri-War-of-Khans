@@ -14,6 +14,11 @@ const READY := {
 	"tr": ["Emrinize hazırız!", "tr"],
 	"en": ["Ready for orders!", "en"],
 	"ru": ["Готовы к приказу!", "ru"],
+	"es": ["¡Listos para tus órdenes!", "es"],
+	"pt": ["Prontos para suas ordens!", "pt"],
+	"de": ["Bereit für deine Befehle!", "de"],
+	"fr": ["Prêts à recevoir vos ordres !", "fr"],
+	"id": ["Siap menerima perintah!", "id"],
 }
 
 var sfx := true

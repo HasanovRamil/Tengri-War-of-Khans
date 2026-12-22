@@ -4,7 +4,7 @@ extends Node
 
 const SETTINGS := "user://settings.cfg"
 const SAVE := "user://save.json"
-const LANGS := [["az", "Azərbaycanca"], ["tr", "Türkçe"], ["en", "English"], ["ru", "Русский"]]
+const LANGS := [["az", "Azərbaycanca"], ["tr", "Türkçe"], ["en", "English"], ["ru", "Русский"], ["es", "Español"], ["pt", "Português"], ["de", "Deutsch"], ["fr", "Français"], ["id", "Bahasa Indonesia"]]
 
 ## Text size, chosen in Settings: -2 … +2 (0 = the middle, which is already a little larger than
 ## the sizes written in the code). Every font size set on a control is multiplied when the control
@@ -78,6 +78,9 @@ func _scale_text(c) -> void:
 
 func _device_lang() -> String:
 	var l := OS.get_locale_language()
+	# older Android reports Indonesian with its old code "in"
+	if l == "in":
+		l = "id"
 	for x in LANGS:
 		if x[0] == l:
 			return l

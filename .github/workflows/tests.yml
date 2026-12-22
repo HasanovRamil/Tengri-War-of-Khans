@@ -65,6 +65,10 @@ jobs:
         if: ${{ !cancelled() }}
         run: npx tsx scripts/achievements-test.ts
 
+      - name: Godot texts translated in every language
+        if: ${{ !cancelled() }}
+        run: npx tsx scripts/godot-i18n-check.ts
+
       - name: AI simulation
         if: ${{ !cancelled() && github.event_name != 'pull_request' }}
         run: npm run simulate

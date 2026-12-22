@@ -45,7 +45,7 @@ func _ready() -> void:
 	await _frames(2)
 	App.seen_once("first_ai_game")
 	var keep_lang: String = I18n.lang
-	var langs := ["az", "tr", "en", "ru"]
+	var langs: Array = App.LANGS.map(func(x): return x[0])
 	if OS.get_environment("QA_LANG") != "":
 		langs = [OS.get_environment("QA_LANG")]
 	var login := OS.get_environment("QA_LOGIN")

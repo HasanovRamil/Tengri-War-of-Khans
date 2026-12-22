@@ -1789,7 +1789,12 @@
     "Oyun yadda qalır, şikayətdən sonra ona qayıda bilərsən.": "The game is saved, you can come back to it after the complaint.",
     "{what}: səs səviyyəsi": "{what}: volume",
     "Instagram və başqa yerlərdə paylaşdığımız kodu yaz, Qut qazan. Hər kod bir hesaba bir dəfə keçir.": "Type a code we shared on Instagram or elsewhere and get Qut. Each code works once per account.",
-    "Yoxlanılır…": "Checking…"
+    "Yoxlanılır…": "Checking…",
+    "Həftəlik": "Weekly",
+    "Səndə olmayanlar": "Not owned",
+    "Burada artıq kəndli işləyir": "A villager already works here",
+    "Krallıq təklifi artıq əlçatan deyil": "The kingdom offer is no longer available",
+    "Ödəniş açılmadı": "Could not open the payment"
   },
   "data": {
     "civs": {

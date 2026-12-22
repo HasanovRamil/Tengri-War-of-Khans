@@ -19,6 +19,31 @@
       "Uldız",
       "Rua",
       "Attila"
+    ],
+    "es": [
+      "Uldin",
+      "Rua",
+      "Atila"
+    ],
+    "pt": [
+      "Uldin",
+      "Rua",
+      "Átila"
+    ],
+    "de": [
+      "Uldin",
+      "Rua",
+      "Attila"
+    ],
+    "fr": [
+      "Uldin",
+      "Rua",
+      "Attila"
+    ],
+    "id": [
+      "Uldin",
+      "Rua",
+      "Attila"
     ]
   },
   "greatHuns": {
@@ -41,6 +66,31 @@
       "Teoman",
       "Kiyuk",
       "Mete Han"
+    ],
+    "es": [
+      "Touman",
+      "Jizhu",
+      "Modu Chanyu"
+    ],
+    "pt": [
+      "Touman",
+      "Jizhu",
+      "Modu Chanyu"
+    ],
+    "de": [
+      "Touman",
+      "Jizhu",
+      "Modu Chanyu"
+    ],
+    "fr": [
+      "Touman",
+      "Jizhu",
+      "Modu Chanyu"
+    ],
+    "id": [
+      "Touman",
+      "Jizhu",
+      "Modu Chanyu"
     ]
   },
   "ottoman": {
@@ -63,6 +113,31 @@
       "Yavuz Sultan Selim",
       "Fatih Sultan Mehmed",
       "Kanuni Sultan Süleyman"
+    ],
+    "es": [
+      "Selim el Severo",
+      "Mehmed el Conquistador",
+      "Solimán el Magnífico"
+    ],
+    "pt": [
+      "Selim, o Terrível",
+      "Mehmed, o Conquistador",
+      "Solimão, o Magnífico"
+    ],
+    "de": [
+      "Selim der Gestrenge",
+      "Mehmed der Eroberer",
+      "Süleyman der Prächtige"
+    ],
+    "fr": [
+      "Sélim le Terrible",
+      "Mehmed le Conquérant",
+      "Soliman le Magnifique"
+    ],
+    "id": [
+      "Selim yang Bengis",
+      "Muhammad Al-Fatih",
+      "Suleiman Agung"
     ]
   },
   "safavid": {
@@ -85,6 +160,31 @@
       "Şah Tahmasb",
       "Şah İsmail",
       "Şah Abbas"
+    ],
+    "es": [
+      "Sah Tahmasp",
+      "Sah Ismail",
+      "Sah Abbas"
+    ],
+    "pt": [
+      "Xá Tahmasp",
+      "Xá Ismail",
+      "Xá Abbas"
+    ],
+    "de": [
+      "Schah Tahmasp",
+      "Schah Ismail",
+      "Schah Abbas"
+    ],
+    "fr": [
+      "Chah Tahmasp",
+      "Chah Ismaïl",
+      "Chah Abbas"
+    ],
+    "id": [
+      "Syah Tahmasp",
+      "Syah Ismail",
+      "Syah Abbas"
     ]
   },
   "gokturk": {
@@ -107,6 +207,31 @@
       "Bumin Kağan",
       "Bilge Kağan",
       "Mukan Kağan"
+    ],
+    "es": [
+      "Bumin Kagan",
+      "Bilge Kagan",
+      "Muqan Kagan"
+    ],
+    "pt": [
+      "Bumin Qaghan",
+      "Bilge Qaghan",
+      "Muqan Qaghan"
+    ],
+    "de": [
+      "Bumin Khagan",
+      "Bilge Khagan",
+      "Muqan Khagan"
+    ],
+    "fr": [
+      "Bumin Khagan",
+      "Bilge Khagan",
+      "Muqan Khagan"
+    ],
+    "id": [
+      "Bumin Qaghan",
+      "Bilge Qaghan",
+      "Muqan Qaghan"
     ]
   },
   "seljuk": {
@@ -129,6 +254,31 @@
       "Tuğrul Bey",
       "Alparslan",
       "Melikşah"
+    ],
+    "es": [
+      "Tughril Beg",
+      "Alp Arslan",
+      "Malik Sah"
+    ],
+    "pt": [
+      "Tughril Beg",
+      "Alp Arslan",
+      "Malik Shah"
+    ],
+    "de": [
+      "Tughrul Beg",
+      "Alp Arslan",
+      "Malik Schah"
+    ],
+    "fr": [
+      "Toghrul-Beg",
+      "Alp Arslan",
+      "Malik Shah"
+    ],
+    "id": [
+      "Tughril Beg",
+      "Alp Arslan",
+      "Malik Syah"
     ]
   },
   "timurid": {
@@ -151,6 +301,31 @@
       "Uluğ Bey",
       "Şahruh",
       "Emir Timur"
+    ],
+    "es": [
+      "Ulugh Beg",
+      "Sah Rukh",
+      "Tamerlán"
+    ],
+    "pt": [
+      "Ulugh Beg",
+      "Shah Rukh",
+      "Tamerlão"
+    ],
+    "de": [
+      "Ulugh Beg",
+      "Schah Ruch",
+      "Timur"
+    ],
+    "fr": [
+      "Ulugh Beg",
+      "Shah Rukh",
+      "Tamerlan"
+    ],
+    "id": [
+      "Ulugh Beg",
+      "Syah Rukh",
+      "Timur Lenk"
     ]
   },
   "goldenHorde": {
@@ -173,6 +348,31 @@
       "Toktamış",
       "Özbek Han",
       "Batu Han"
+    ],
+    "es": [
+      "Toqtamish",
+      "Uzbeg Kan",
+      "Batu Kan"
+    ],
+    "pt": [
+      "Tokhtamysh",
+      "Uzbeg Khan",
+      "Batu Khan"
+    ],
+    "de": [
+      "Toktamisch",
+      "Usbek Khan",
+      "Batu Khan"
+    ],
+    "fr": [
+      "Tokhtamych",
+      "Özbeg Khan",
+      "Batu Khan"
+    ],
+    "id": [
+      "Tokhtamysh",
+      "Uzbeg Khan",
+      "Batu Khan"
     ]
   },
   "bulgar": {
@@ -195,6 +395,31 @@
       "Asparuh",
       "Tervel",
       "Kurum"
+    ],
+    "es": [
+      "Asparuh",
+      "Tervel",
+      "Krum"
+    ],
+    "pt": [
+      "Asparukh",
+      "Tervel",
+      "Krum"
+    ],
+    "de": [
+      "Asparuch",
+      "Terwel",
+      "Krum"
+    ],
+    "fr": [
+      "Asparoukh",
+      "Tervel",
+      "Kroum"
+    ],
+    "id": [
+      "Asparukh",
+      "Tervel",
+      "Krum"
     ]
   },
   "avar": {
@@ -217,6 +442,31 @@
       "Avraam Kağan",
       "II. Bayan",
       "I. Bayan"
+    ],
+    "es": [
+      "Kagan Abraham",
+      "Bayan II",
+      "Bayan I"
+    ],
+    "pt": [
+      "Khagan Abraão",
+      "Bayan II",
+      "Bayan I"
+    ],
+    "de": [
+      "Khagan Abraham",
+      "Baian II.",
+      "Baian I."
+    ],
+    "fr": [
+      "Khagan Abraham",
+      "Bayan II",
+      "Bayan Ier"
+    ],
+    "id": [
+      "Khagan Abraham",
+      "Bayan II",
+      "Bayan I"
     ]
   },
   "persia": {
@@ -239,6 +489,31 @@
       "Serhas",
       "I. Darius",
       "Büyük Kiros"
+    ],
+    "es": [
+      "Jerjes",
+      "Darío I",
+      "Ciro el Grande"
+    ],
+    "pt": [
+      "Xerxes",
+      "Dario I",
+      "Ciro, o Grande"
+    ],
+    "de": [
+      "Xerxes",
+      "Dareios I.",
+      "Kyros der Große"
+    ],
+    "fr": [
+      "Xerxès",
+      "Darius Ier",
+      "Cyrus le Grand"
+    ],
+    "id": [
+      "Xerxes",
+      "Darius I",
+      "Koresh Agung"
     ]
   },
   "macedon": {
@@ -261,6 +536,31 @@
       "II. Antigonos Gonatas",
       "II. Filip",
       "Büyük İskender"
+    ],
+    "es": [
+      "Antígono II Gónatas",
+      "Filipo II",
+      "Alejandro Magno"
+    ],
+    "pt": [
+      "Antígono II Gônatas",
+      "Filipe II",
+      "Alexandre, o Grande"
+    ],
+    "de": [
+      "Antigonos II. Gonatas",
+      "Philipp II.",
+      "Alexander der Große"
+    ],
+    "fr": [
+      "Antigone II Gonatas",
+      "Philippe II",
+      "Alexandre le Grand"
+    ],
+    "id": [
+      "Antigonos II Gonatas",
+      "Filipus II",
+      "Aleksander Agung"
     ]
   },
   "rome": {
@@ -282,6 +582,31 @@
     "tr": [
       "Jül Sezar",
       "Traianus",
+      "Augustus"
+    ],
+    "es": [
+      "Julio César",
+      "Trajano",
+      "Augusto"
+    ],
+    "pt": [
+      "Júlio César",
+      "Trajano",
+      "Augusto"
+    ],
+    "de": [
+      "Julius Caesar",
+      "Trajan",
+      "Augustus"
+    ],
+    "fr": [
+      "Jules César",
+      "Trajan",
+      "Auguste"
+    ],
+    "id": [
+      "Julius Caesar",
+      "Trajanus",
       "Augustus"
     ]
   },
@@ -305,6 +630,31 @@
       "Babür",
       "Evrengzib",
       "Ekber Şah"
+    ],
+    "es": [
+      "Babur",
+      "Aurangzeb",
+      "Akbar"
+    ],
+    "pt": [
+      "Babur",
+      "Aurangzeb",
+      "Akbar"
+    ],
+    "de": [
+      "Babur",
+      "Aurangzeb",
+      "Akbar"
+    ],
+    "fr": [
+      "Babur",
+      "Aurangzeb",
+      "Akbar"
+    ],
+    "id": [
+      "Babur",
+      "Aurangzeb",
+      "Akbar"
     ]
   },
   "maratha": {
@@ -327,6 +677,31 @@
       "Sambhaji",
       "Şivaji",
       "I. Baji Rao"
+    ],
+    "es": [
+      "Sambhaji",
+      "Shivaji",
+      "Baji Rao I"
+    ],
+    "pt": [
+      "Sambhaji",
+      "Shivaji",
+      "Baji Rao I"
+    ],
+    "de": [
+      "Sambhaji",
+      "Shivaji",
+      "Baji Rao I."
+    ],
+    "fr": [
+      "Sambhaji",
+      "Shivaji",
+      "Bajirao Ier"
+    ],
+    "id": [
+      "Sambhaji",
+      "Shivaji",
+      "Baji Rao I"
     ]
   },
   "france": {
@@ -349,6 +724,31 @@
       "XIV. Louis",
       "Şarlman",
       "Napolyon"
+    ],
+    "es": [
+      "Luis XIV",
+      "Carlomagno",
+      "Napoleón"
+    ],
+    "pt": [
+      "Luís XIV",
+      "Carlos Magno",
+      "Napoleão"
+    ],
+    "de": [
+      "Ludwig XIV.",
+      "Karl der Große",
+      "Napoleon"
+    ],
+    "fr": [
+      "Louis XIV",
+      "Charlemagne",
+      "Napoléon"
+    ],
+    "id": [
+      "Louis XIV",
+      "Karel Agung",
+      "Napoleon"
     ]
   },
   "prussia": {
@@ -371,6 +771,31 @@
       "Friedrich Wilhelm",
       "I. Wilhelm",
       "Büyük Friedrich"
+    ],
+    "es": [
+      "Federico Guillermo",
+      "Guillermo I",
+      "Federico el Grande"
+    ],
+    "pt": [
+      "Frederico Guilherme",
+      "Guilherme I",
+      "Frederico, o Grande"
+    ],
+    "de": [
+      "Friedrich Wilhelm",
+      "Wilhelm I.",
+      "Friedrich der Große"
+    ],
+    "fr": [
+      "Frédéric-Guillaume",
+      "Guillaume Ier",
+      "Frédéric le Grand"
+    ],
+    "id": [
+      "Friedrich Wilhelm",
+      "Wilhelm I",
+      "Friedrich Agung"
     ]
   },
   "russia": {
@@ -393,6 +818,31 @@
       "IV. İvan",
       "II. Katerina",
       "I. Petro"
+    ],
+    "es": [
+      "Iván IV",
+      "Catalina la Grande",
+      "Pedro el Grande"
+    ],
+    "pt": [
+      "Ivan IV",
+      "Catarina, a Grande",
+      "Pedro, o Grande"
+    ],
+    "de": [
+      "Iwan IV.",
+      "Katharina die Große",
+      "Peter der Große"
+    ],
+    "fr": [
+      "Ivan IV",
+      "Catherine la Grande",
+      "Pierre le Grand"
+    ],
+    "id": [
+      "Ivan IV",
+      "Yekaterina Agung",
+      "Pyotr Agung"
     ]
   },
   "china": {
@@ -415,6 +865,31 @@
       "Qin Shi Huang",
       "Han Wudi",
       "Kangxi"
+    ],
+    "es": [
+      "Qin Shi Huang",
+      "Emperador Wu de Han",
+      "Emperador Kangxi"
+    ],
+    "pt": [
+      "Qin Shi Huang",
+      "Imperador Wu de Han",
+      "Imperador Kangxi"
+    ],
+    "de": [
+      "Qin Shihuangdi",
+      "Kaiser Wu von Han",
+      "Kangxi-Kaiser"
+    ],
+    "fr": [
+      "Qin Shi Huang",
+      "Empereur Wu des Han",
+      "Empereur Kangxi"
+    ],
+    "id": [
+      "Qin Shi Huang",
+      "Kaisar Wu dari Han",
+      "Kaisar Kangxi"
     ]
   },
   "japan": {
@@ -437,6 +912,31 @@
       "Nobunaga",
       "Hideyoşi",
       "İeyasu"
+    ],
+    "es": [
+      "Nobunaga",
+      "Hideyoshi",
+      "Ieyasu"
+    ],
+    "pt": [
+      "Nobunaga",
+      "Hideyoshi",
+      "Ieyasu"
+    ],
+    "de": [
+      "Nobunaga",
+      "Hideyoshi",
+      "Ieyasu"
+    ],
+    "fr": [
+      "Nobunaga",
+      "Hideyoshi",
+      "Ieyasu"
+    ],
+    "id": [
+      "Nobunaga",
+      "Hideyoshi",
+      "Ieyasu"
     ]
   },
   "mongols": {
@@ -459,6 +959,31 @@
       "Ögeday",
       "Kubilay Han",
       "Cengiz Han"
+    ],
+    "es": [
+      "Ogodei",
+      "Kublai Kan",
+      "Gengis Kan"
+    ],
+    "pt": [
+      "Ögedei",
+      "Kublai Khan",
+      "Gengis Khan"
+    ],
+    "de": [
+      "Ögedei",
+      "Kublai Khan",
+      "Dschingis Khan"
+    ],
+    "fr": [
+      "Ögedei",
+      "Kubilai Khan",
+      "Gengis Khan"
+    ],
+    "id": [
+      "Ögedei",
+      "Kubilai Khan",
+      "Jenghis Khan"
     ]
   },
   "spain": {
@@ -481,6 +1006,31 @@
       "I. Isabel",
       "II. Felipe",
       "V. Karl"
+    ],
+    "es": [
+      "Isabel I",
+      "Felipe II",
+      "Carlos V"
+    ],
+    "pt": [
+      "Isabel I",
+      "Filipe II",
+      "Carlos V"
+    ],
+    "de": [
+      "Isabella I.",
+      "Philipp II.",
+      "Karl V."
+    ],
+    "fr": [
+      "Isabelle Ire",
+      "Philippe II",
+      "Charles Quint"
+    ],
+    "id": [
+      "Isabella I",
+      "Filipus II",
+      "Karl V"
     ]
   },
   "england": {
@@ -502,6 +1052,31 @@
     "tr": [
       "Büyük Alfred",
       "I. Elizabeth",
+      "Victoria"
+    ],
+    "es": [
+      "Alfredo el Grande",
+      "Isabel I",
+      "Victoria"
+    ],
+    "pt": [
+      "Alfredo, o Grande",
+      "Elizabeth I",
+      "Vitória"
+    ],
+    "de": [
+      "Alfred der Große",
+      "Elisabeth I.",
+      "Victoria"
+    ],
+    "fr": [
+      "Alfred le Grand",
+      "Élisabeth Ire",
+      "Victoria"
+    ],
+    "id": [
+      "Alfred Agung",
+      "Elizabeth I",
       "Victoria"
     ]
   },
@@ -525,6 +1100,31 @@
       "Sultan Yakub",
       "Kara Yülük Osman",
       "Uzun Hasan"
+    ],
+    "es": [
+      "Sultán Yaqub",
+      "Qara Yuluk Osman",
+      "Uzun Hasan"
+    ],
+    "pt": [
+      "Sultão Yaqub",
+      "Qara Yuluk Osman",
+      "Uzun Hasan"
+    ],
+    "de": [
+      "Sultan Yaqub",
+      "Qara Yuluk Osman",
+      "Uzun Hasan"
+    ],
+    "fr": [
+      "Sultan Yaqub",
+      "Qara Yuluk Osman",
+      "Uzun Hasan"
+    ],
+    "id": [
+      "Sultan Yaqub",
+      "Qara Yuluk Osman",
+      "Uzun Hasan"
     ]
   },
   "karakoyunlu": {
@@ -547,6 +1147,31 @@
       "İskender Bey",
       "Kara Yusuf",
       "Cihan Şah"
+    ],
+    "es": [
+      "Iskandar Beg",
+      "Qara Yusuf",
+      "Jahan Sah"
+    ],
+    "pt": [
+      "Iskander Beg",
+      "Qara Yusuf",
+      "Jahan Shah"
+    ],
+    "de": [
+      "Iskandar Beg",
+      "Qara Yusuf",
+      "Dschahan Schah"
+    ],
+    "fr": [
+      "Iskander Beg",
+      "Qara Yusuf",
+      "Jahan Shah"
+    ],
+    "id": [
+      "Iskandar Beg",
+      "Qara Yusuf",
+      "Jahan Syah"
     ]
   },
   "afshar": {
@@ -569,6 +1194,31 @@
       "Adil Şah",
       "Şahruh Şah",
       "Nadir Şah"
+    ],
+    "es": [
+      "Adil Sah",
+      "Shahrokh Sah",
+      "Nader Sah"
+    ],
+    "pt": [
+      "Adil Xá",
+      "Shahrokh Xá",
+      "Nader Xá"
+    ],
+    "de": [
+      "Adil Schah",
+      "Schahrokh Schah",
+      "Nader Schah"
+    ],
+    "fr": [
+      "Adel Chah",
+      "Shahrokh Chah",
+      "Nader Chah"
+    ],
+    "id": [
+      "Adil Syah",
+      "Syahrukh Syah",
+      "Nadir Syah"
     ]
   },
   "ghaznavid": {
@@ -591,6 +1241,31 @@
       "I. Mesud",
       "Sebüktegin",
       "Gazneli Mahmud"
+    ],
+    "es": [
+      "Masud I",
+      "Sabuktigin",
+      "Mahmud de Gazni"
+    ],
+    "pt": [
+      "Mas'ud I",
+      "Sabuktigin",
+      "Mahmud de Gázni"
+    ],
+    "de": [
+      "Masud I.",
+      "Sebüktigin",
+      "Mahmud von Ghazni"
+    ],
+    "fr": [
+      "Massoud Ier",
+      "Sebüktigin",
+      "Mahmud de Ghazni"
+    ],
+    "id": [
+      "Mas'ud I",
+      "Sabuktigin",
+      "Mahmud dari Ghazni"
     ]
   },
   "khazar": {
@@ -613,6 +1288,31 @@
       "Yusuf Kağan",
       "Bulan Kağan",
       "Busir Kağan"
+    ],
+    "es": [
+      "Kagan José",
+      "Kagan Bulan",
+      "Kagan Busir"
+    ],
+    "pt": [
+      "Khagan José",
+      "Khagan Bulan",
+      "Khagan Busir"
+    ],
+    "de": [
+      "Khagan Joseph",
+      "Khagan Bulan",
+      "Khagan Busir"
+    ],
+    "fr": [
+      "Khagan Joseph",
+      "Khagan Bulan",
+      "Khagan Busir"
+    ],
+    "id": [
+      "Khagan Yusuf",
+      "Khagan Bulan",
+      "Khagan Busir"
     ]
   },
   "uyghur": {
@@ -635,6 +1335,31 @@
       "Kutluk Bilge Kül Kağan",
       "Moyun Çor",
       "Bögü Kağan"
+    ],
+    "es": [
+      "Qutlugh Bilge Kul Kagan",
+      "Bayanchur",
+      "Bogu Kagan"
+    ],
+    "pt": [
+      "Qutlugh Bilge Kul Qaghan",
+      "Bayanchur",
+      "Bogu Qaghan"
+    ],
+    "de": [
+      "Kutlug Bilge Kül Khagan",
+      "Bayanchur",
+      "Bögü Khagan"
+    ],
+    "fr": [
+      "Qutlugh Bilge Kül Qaghan",
+      "Bayanchur",
+      "Bögü Qaghan"
+    ],
+    "id": [
+      "Qutlugh Bilge Kul Qaghan",
+      "Bayanchur",
+      "Bogu Qaghan"
     ]
   },
   "karakhanid": {
@@ -657,6 +1382,31 @@
       "Satuk Buğra Han",
       "Tamgaç Buğra Han",
       "Yusuf Kadir Han"
+    ],
+    "es": [
+      "Satuq Bughra Kan",
+      "Tamghach Bughra Kan",
+      "Yusuf Qadir Kan"
+    ],
+    "pt": [
+      "Satuq Bughra Khan",
+      "Tamghach Bughra Khan",
+      "Yusuf Qadir Khan"
+    ],
+    "de": [
+      "Satuq Bughra Khan",
+      "Tamghach Bughra Khan",
+      "Yusuf Qadir Khan"
+    ],
+    "fr": [
+      "Satuq Bughra Khan",
+      "Tamghach Bughra Khan",
+      "Yusuf Qadir Khan"
+    ],
+    "id": [
+      "Satuq Bughra Khan",
+      "Tamghach Bughra Khan",
+      "Yusuf Qadir Khan"
     ]
   },
   "khwarazm": {
@@ -679,6 +1429,31 @@
       "Atsız",
       "Celaleddin Harezmşah",
       "Alaeddin Tekiş"
+    ],
+    "es": [
+      "Atsiz",
+      "Jalal ad-Din Mingburnu",
+      "Ala ad-Din Tekish"
+    ],
+    "pt": [
+      "Atsiz",
+      "Jalal ad-Din Mingburnu",
+      "Ala ad-Din Tekish"
+    ],
+    "de": [
+      "Atsiz",
+      "Dschalal ad-Din Mingburnu",
+      "Ala ad-Din Tekisch"
+    ],
+    "fr": [
+      "Atsiz",
+      "Jalal ad-Din Mingburnu",
+      "Ala ad-Din Tekish"
+    ],
+    "id": [
+      "Atsiz",
+      "Jalaluddin Mingburnu",
+      "Alauddin Tekish"
     ]
   },
   "mamluk": {
@@ -701,6 +1476,31 @@
       "Kutuz",
       "Kalavun",
       "Baybars"
+    ],
+    "es": [
+      "Qutuz",
+      "Qalawun",
+      "Baibars"
+    ],
+    "pt": [
+      "Qutuz",
+      "Qalawun",
+      "Baibars"
+    ],
+    "de": [
+      "Qutuz",
+      "Qalawun",
+      "Baibars"
+    ],
+    "fr": [
+      "Qutuz",
+      "Qalawun",
+      "Baybars"
+    ],
+    "id": [
+      "Qutuz",
+      "Qalawun",
+      "Baibars"
     ]
   },
   "hephthalite": {
@@ -723,6 +1523,31 @@
       "Mihirakula",
       "Toramana",
       "Ahşunvar"
+    ],
+    "es": [
+      "Mihirakula",
+      "Toramana",
+      "Akhshunwar"
+    ],
+    "pt": [
+      "Mihirakula",
+      "Toramana",
+      "Akhshunwar"
+    ],
+    "de": [
+      "Mihirakula",
+      "Toramana",
+      "Akhschunwar"
+    ],
+    "fr": [
+      "Mihirakula",
+      "Toramana",
+      "Akhshunwar"
+    ],
+    "id": [
+      "Mihirakula",
+      "Toramana",
+      "Akhshunwar"
     ]
   },
   "eldiguzid": {
@@ -745,6 +1570,31 @@
       "Kızıl Arslan",
       "Şemseddin İldeniz",
       "Cihan Pehlivan"
+    ],
+    "es": [
+      "Qizil Arslan",
+      "Shams al-Din Ildeniz",
+      "Muhammad Jahan Pahlavan"
+    ],
+    "pt": [
+      "Qizil Arslan",
+      "Shams al-Din Eldiguz",
+      "Muhammad Jahan Pahlavan"
+    ],
+    "de": [
+      "Qizil Arslan",
+      "Schams ad-Din Eldiguz",
+      "Muhammad Dschahan Pahlawan"
+    ],
+    "fr": [
+      "Qizil Arslan",
+      "Chams al-Din Eldiguz",
+      "Muhammad Jahan Pahlavan"
+    ],
+    "id": [
+      "Qizil Arslan",
+      "Syamsuddin Eldiguz",
+      "Muhammad Jahan Pahlavan"
     ]
   },
   "egypt": {
@@ -767,6 +1617,31 @@
       "Keops",
       "II. Ramses",
       "III. Thutmose"
+    ],
+    "es": [
+      "Keops",
+      "Ramsés II",
+      "Tutmosis III"
+    ],
+    "pt": [
+      "Quéops",
+      "Ramsés II",
+      "Tutmés III"
+    ],
+    "de": [
+      "Cheops",
+      "Ramses II.",
+      "Thutmosis III."
+    ],
+    "fr": [
+      "Khéops",
+      "Ramsès II",
+      "Thoutmôsis III"
+    ],
+    "id": [
+      "Khufu",
+      "Ramses II",
+      "Thutmose III"
     ]
   },
   "poland": {
@@ -789,6 +1664,31 @@
       "I. Bolesław",
       "III. Jan Sobieski",
       "II. Vladislav Jagello"
+    ],
+    "es": [
+      "Boleslao I",
+      "Juan III Sobieski",
+      "Vladislao II Jagellón"
+    ],
+    "pt": [
+      "Boleslau I",
+      "João III Sobieski",
+      "Ladislau II Jagelão"
+    ],
+    "de": [
+      "Bolesław I.",
+      "Johann III. Sobieski",
+      "Władysław II. Jagiełło"
+    ],
+    "fr": [
+      "Boleslas Ier",
+      "Jean III Sobieski",
+      "Ladislas II Jagellon"
+    ],
+    "id": [
+      "Bolesław I",
+      "Jan III Sobieski",
+      "Władysław II Jagiełło"
     ]
   },
   "lithuania": {
@@ -808,6 +1708,31 @@
       "Витовт"
     ],
     "tr": [
+      "Mindaugas",
+      "Gediminas",
+      "Vytautas"
+    ],
+    "es": [
+      "Mindaugas",
+      "Gediminas",
+      "Vitautas"
+    ],
+    "pt": [
+      "Mindaugas",
+      "Gediminas",
+      "Vytautas"
+    ],
+    "de": [
+      "Mindaugas",
+      "Gediminas",
+      "Vytautas"
+    ],
+    "fr": [
+      "Mindaugas",
+      "Gediminas",
+      "Vytautas"
+    ],
+    "id": [
       "Mindaugas",
       "Gediminas",
       "Vytautas"
@@ -833,6 +1758,31 @@
       "I. István",
       "Büyük Lajos",
       "Matyas Korvin"
+    ],
+    "es": [
+      "Esteban I",
+      "Luis el Grande",
+      "Matías Corvino"
+    ],
+    "pt": [
+      "Estêvão I",
+      "Luís, o Grande",
+      "Matias Corvino"
+    ],
+    "de": [
+      "Stephan I.",
+      "Ludwig der Große",
+      "Matthias Corvinus"
+    ],
+    "fr": [
+      "Étienne Ier",
+      "Louis le Grand",
+      "Matthias Corvin"
+    ],
+    "id": [
+      "Stefan I",
+      "Louis Agung",
+      "Matthias Corvinus"
     ]
   },
   "ayyubid": {
@@ -855,6 +1805,31 @@
       "el-Kâmil",
       "el-Adil",
       "Selahaddin Eyyubi"
+    ],
+    "es": [
+      "al-Kamil",
+      "al-Adil",
+      "Saladino"
+    ],
+    "pt": [
+      "al-Kamil",
+      "al-Adil",
+      "Saladino"
+    ],
+    "de": [
+      "al-Kamil",
+      "al-Adil",
+      "Saladin"
+    ],
+    "fr": [
+      "al-Kamil",
+      "al-Adil",
+      "Saladin"
+    ],
+    "id": [
+      "al-Kamil",
+      "al-Adil",
+      "Salahuddin Al-Ayyubi"
     ]
   },
   "byzantium": {
@@ -877,6 +1852,31 @@
       "Herakleios",
       "II. Basileios",
       "I. Justinianus"
+    ],
+    "es": [
+      "Heraclio",
+      "Basilio II",
+      "Justiniano I"
+    ],
+    "pt": [
+      "Heráclio",
+      "Basílio II",
+      "Justiniano I"
+    ],
+    "de": [
+      "Herakleios",
+      "Basileios II.",
+      "Justinian I."
+    ],
+    "fr": [
+      "Héraclius",
+      "Basile II",
+      "Justinien Ier"
+    ],
+    "id": [
+      "Herakleios",
+      "Basileios II",
+      "Yustinianus I"
     ]
   },
   "sassanid": {
@@ -899,6 +1899,31 @@
       "I. Erdeşir",
       "I. Şapur",
       "I. Hüsrev Nuşirevan"
+    ],
+    "es": [
+      "Ardacher I",
+      "Sapor I",
+      "Cosroes I Anushirvan"
+    ],
+    "pt": [
+      "Artaxes I",
+      "Sapor I",
+      "Cosroes I Anushirvan"
+    ],
+    "de": [
+      "Ardaschir I.",
+      "Schapur I.",
+      "Chosrau I. Anuschirwan"
+    ],
+    "fr": [
+      "Ardachir Ier",
+      "Shapur Ier",
+      "Khosro Ier Anushirvan"
+    ],
+    "id": [
+      "Ardasyir I",
+      "Syapur I",
+      "Khosrau I Anushirvan"
     ]
   },
   "babylon": {
@@ -921,6 +1946,31 @@
       "Nabopolassar",
       "Hammurabi",
       "II. Nebukadnezar"
+    ],
+    "es": [
+      "Nabopolasar",
+      "Hammurabi",
+      "Nabucodonosor II"
+    ],
+    "pt": [
+      "Nabopolassar",
+      "Hamurábi",
+      "Nabucodonosor II"
+    ],
+    "de": [
+      "Nabopolassar",
+      "Hammurabi",
+      "Nebukadnezar II."
+    ],
+    "fr": [
+      "Nabopolassar",
+      "Hammurabi",
+      "Nabuchodonosor II"
+    ],
+    "id": [
+      "Nabopolassar",
+      "Hammurabi",
+      "Nebukadnezar II"
     ]
   },
   "assyria": {
@@ -943,6 +1993,31 @@
       "II. Sargon",
       "III. Tiglat-Pileser",
       "Asurbanipal"
+    ],
+    "es": [
+      "Sargón II",
+      "Tiglatpileser III",
+      "Asurbanipal"
+    ],
+    "pt": [
+      "Sargão II",
+      "Teglatefalasar III",
+      "Assurbanípal"
+    ],
+    "de": [
+      "Sargon II.",
+      "Tiglat-Pileser III.",
+      "Assurbanipal"
+    ],
+    "fr": [
+      "Sargon II",
+      "Teglath-Phalasar III",
+      "Assurbanipal"
+    ],
+    "id": [
+      "Sargon II",
+      "Tiglath-Pileser III",
+      "Ashurbanipal"
     ]
   },
   "hittite": {
@@ -965,6 +2040,31 @@
       "I. Murşili",
       "II. Muvatalli",
       "I. Şuppiluliuma"
+    ],
+    "es": [
+      "Mursili I",
+      "Muwatalli II",
+      "Suppiluliuma I"
+    ],
+    "pt": [
+      "Mursili I",
+      "Muwatalli II",
+      "Suppiluliuma I"
+    ],
+    "de": [
+      "Muršili I.",
+      "Muwatalli II.",
+      "Šuppiluliuma I."
+    ],
+    "fr": [
+      "Mursili Ier",
+      "Muwatalli II",
+      "Suppiluliuma Ier"
+    ],
+    "id": [
+      "Mursili I",
+      "Muwatalli II",
+      "Suppiluliuma I"
     ]
   },
   "austria": {
@@ -986,6 +2086,31 @@
     "tr": [
       "I. Maximilian",
       "I. Leopold",
+      "Maria Theresia"
+    ],
+    "es": [
+      "Maximiliano I",
+      "Leopoldo I",
+      "María Teresa"
+    ],
+    "pt": [
+      "Maximiliano I",
+      "Leopoldo I",
+      "Maria Teresa"
+    ],
+    "de": [
+      "Maximilian I.",
+      "Leopold I.",
+      "Maria Theresia"
+    ],
+    "fr": [
+      "Maximilien Ier",
+      "Léopold Ier",
+      "Marie-Thérèse"
+    ],
+    "id": [
+      "Maximilian I",
+      "Leopold I",
       "Maria Theresia"
     ]
   },
@@ -1009,6 +2134,31 @@
       "XII. Karl (Demirbaş Şarl)",
       "X. Karl Gustav",
       "II. Gustav Adolf"
+    ],
+    "es": [
+      "Carlos XII",
+      "Carlos X Gustavo",
+      "Gustavo Adolfo"
+    ],
+    "pt": [
+      "Carlos XII",
+      "Carlos X Gustavo",
+      "Gustavo Adolfo"
+    ],
+    "de": [
+      "Karl XII.",
+      "Karl X. Gustav",
+      "Gustav II. Adolf"
+    ],
+    "fr": [
+      "Charles XII",
+      "Charles X Gustave",
+      "Gustave II Adolphe"
+    ],
+    "id": [
+      "Karl XII",
+      "Karl X Gustav",
+      "Gustavus Adolphus"
     ]
   },
   "portugal": {
@@ -1031,6 +2181,31 @@
       "I. Afonso",
       "II. João",
       "I. Manuel"
+    ],
+    "es": [
+      "Alfonso I",
+      "Juan II",
+      "Manuel I"
+    ],
+    "pt": [
+      "D. Afonso Henriques",
+      "D. João II",
+      "D. Manuel I"
+    ],
+    "de": [
+      "Afonso I.",
+      "Johann II.",
+      "Manuel I."
+    ],
+    "fr": [
+      "Alphonse Ier",
+      "Jean II",
+      "Manuel Ier"
+    ],
+    "id": [
+      "Afonso I",
+      "João II",
+      "Manuel I"
     ]
   },
   "netherlands": {
@@ -1053,6 +2228,31 @@
       "Sessiz Wilhelm",
       "Oranjlı Maurits",
       "III. Willem"
+    ],
+    "es": [
+      "Guillermo el Taciturno",
+      "Mauricio de Orange",
+      "Guillermo III"
+    ],
+    "pt": [
+      "Guilherme, o Taciturno",
+      "Maurício de Orange",
+      "Guilherme III"
+    ],
+    "de": [
+      "Wilhelm der Schweiger",
+      "Moritz von Oranien",
+      "Wilhelm III."
+    ],
+    "fr": [
+      "Guillaume le Taciturne",
+      "Maurice de Nassau",
+      "Guillaume III"
+    ],
+    "id": [
+      "Willem si Pendiam",
+      "Maurits dari Oranje",
+      "Willem III"
     ]
   },
   "georgia": {
@@ -1075,6 +2275,31 @@
       "V. Giorgi",
       "Kraliçe Tamar",
       "Kurucu IV. David"
+    ],
+    "es": [
+      "Jorge V",
+      "Reina Tamar",
+      "David IV el Constructor"
+    ],
+    "pt": [
+      "Jorge V",
+      "Rainha Tamar",
+      "Davi IV, o Construtor"
+    ],
+    "de": [
+      "Georg V.",
+      "Königin Tamar",
+      "David IV. der Erbauer"
+    ],
+    "fr": [
+      "Georges V",
+      "Reine Tamar",
+      "David IV le Bâtisseur"
+    ],
+    "id": [
+      "Giorgi V",
+      "Ratu Tamar",
+      "David IV Sang Pembangun"
     ]
   },
   "zulu": {
@@ -1097,6 +2322,31 @@
       "Dingane",
       "Cetshwayo",
       "Şaka Zulu"
+    ],
+    "es": [
+      "Dingane",
+      "Cetshwayo",
+      "Shaka Zulú"
+    ],
+    "pt": [
+      "Dingane",
+      "Cetshwayo",
+      "Shaka Zulu"
+    ],
+    "de": [
+      "Dingane",
+      "Cetshwayo",
+      "Shaka Zulu"
+    ],
+    "fr": [
+      "Dingane",
+      "Cetshwayo",
+      "Shaka Zulu"
+    ],
+    "id": [
+      "Dingane",
+      "Cetshwayo",
+      "Shaka Zulu"
     ]
   },
   "mali": {
@@ -1119,6 +2369,31 @@
       "Mansa Süleyman",
       "Sundiata Keita",
       "Mansa Musa"
+    ],
+    "es": [
+      "Mansa Suleyman",
+      "Sundiata Keita",
+      "Mansa Musa"
+    ],
+    "pt": [
+      "Mansa Suleyman",
+      "Sundiata Keita",
+      "Mansa Musa"
+    ],
+    "de": [
+      "Mansa Suleyman",
+      "Sundiata Keita",
+      "Mansa Musa"
+    ],
+    "fr": [
+      "Mansa Souleymane",
+      "Soundiata Keïta",
+      "Mansa Moussa"
+    ],
+    "id": [
+      "Mansa Sulaiman",
+      "Sundiata Keita",
+      "Mansa Musa"
     ]
   },
   "inca": {
@@ -1138,6 +2413,31 @@
       "Тупак Инка Юпанки"
     ],
     "tr": [
+      "Huayna Capac",
+      "Pachacuti",
+      "Tupac Inca Yupanqui"
+    ],
+    "es": [
+      "Huayna Cápac",
+      "Pachacútec",
+      "Túpac Inca Yupanqui"
+    ],
+    "pt": [
+      "Huayna Capac",
+      "Pachacuti",
+      "Túpac Inca Yupanqui"
+    ],
+    "de": [
+      "Huayna Cápac",
+      "Pachacútec",
+      "Túpac Inca Yupanqui"
+    ],
+    "fr": [
+      "Huayna Capac",
+      "Pachacutec",
+      "Tupac Inca Yupanqui"
+    ],
+    "id": [
       "Huayna Capac",
       "Pachacuti",
       "Tupac Inca Yupanqui"
@@ -1163,6 +2463,31 @@
       "Itzcoatl",
       "I. Moctezuma",
       "Ahuitzotl"
+    ],
+    "es": [
+      "Itzcóatl",
+      "Moctezuma I",
+      "Ahuízotl"
+    ],
+    "pt": [
+      "Itzcóatl",
+      "Montezuma I",
+      "Ahuítzotl"
+    ],
+    "de": [
+      "Itzcóatl",
+      "Moctezuma I.",
+      "Ahuítzotl"
+    ],
+    "fr": [
+      "Itzcoatl",
+      "Moctezuma Ier",
+      "Ahuitzotl"
+    ],
+    "id": [
+      "Itzcoatl",
+      "Moctezuma I",
+      "Ahuitzotl"
     ]
   },
   "sparta": {
@@ -1185,6 +2510,31 @@
       "I. Kleomenes",
       "I. Leonidas",
       "II. Agesilaos"
+    ],
+    "es": [
+      "Cleómenes I",
+      "Leónidas I",
+      "Agesilao II"
+    ],
+    "pt": [
+      "Cleômenes I",
+      "Leônidas I",
+      "Agesilau II"
+    ],
+    "de": [
+      "Kleomenes I.",
+      "Leonidas I.",
+      "Agesilaos II."
+    ],
+    "fr": [
+      "Cléomène Ier",
+      "Léonidas Ier",
+      "Agésilas II"
+    ],
+    "id": [
+      "Kleomenes I",
+      "Leonidas I",
+      "Agesilaos II"
     ]
   },
   "vikings": {
@@ -1207,6 +2557,31 @@
       "Kemiksiz Ivar",
       "Harald Hardrada",
       "Büyük Knut"
+    ],
+    "es": [
+      "Ivar el Deshuesado",
+      "Harald Hardrada",
+      "Canuto el Grande"
+    ],
+    "pt": [
+      "Ivar, o Sem-Ossos",
+      "Haroldo Hardrada",
+      "Canuto, o Grande"
+    ],
+    "de": [
+      "Ivar der Knochenlose",
+      "Harald Hardrada",
+      "Knut der Große"
+    ],
+    "fr": [
+      "Ivar le Désossé",
+      "Harald Hardrada",
+      "Knut le Grand"
+    ],
+    "id": [
+      "Ivar si Tanpa Tulang",
+      "Harald Hardrada",
+      "Knut Agung"
     ]
   },
   "saka": {
@@ -1228,6 +2603,31 @@
     "tr": [
       "Skunha",
       "Tomris",
+      "Madyes"
+    ],
+    "es": [
+      "Skunkha",
+      "Tomiris",
+      "Madies"
+    ],
+    "pt": [
+      "Skunkha",
+      "Tômiris",
+      "Madyes"
+    ],
+    "de": [
+      "Skunkha",
+      "Tomyris",
+      "Madyes"
+    ],
+    "fr": [
+      "Skunkha",
+      "Tomyris",
+      "Madyès"
+    ],
+    "id": [
+      "Skunkha",
+      "Tomyris",
       "Madyes"
     ]
   }

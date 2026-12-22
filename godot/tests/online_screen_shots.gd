@@ -1,5 +1,5 @@
 extends Node
-## The online screen at phone, tall phone, tablet and PC sizes, in all four languages, with open games
+## The online screen at phone, tall phone, tablet and PC sizes, in every language, with open games
 ## and my games, empty, and without a bought ruler; checks that every button is there, on the screen,
 ## and opens its screen. No server: the lists are filled in by the test.
 ## xvfb-run -a godot --path godot --rendering-driver opengl3 res://tests/online_screen_shots.tscn
@@ -94,7 +94,7 @@ func _run() -> void:
 		await _frames(4)
 		await _shot("scrolled_" + s[0])
 	get_window().size = Vector2i(720, 1280)
-	for l in ["en", "tr", "ru"]:
+	for l in App.LANGS.map(func(x): return x[0]).filter(func(c): return c != "az"):
 		App.set_lang(l)
 		App.go("online")
 		await _frames(4)

@@ -113,7 +113,7 @@ func _ready() -> void:
 	await _shot("popup")
 
 	# every text has its translation (texts asked for in another language with none are collected)
-	for lang in ["en", "ru", "tr"]:
+	for lang in App.LANGS.map(func(x): return x[0]).filter(func(c): return c != "az"):
 		I18n.lang = lang
 		I18n.missing = {}
 		App.go("achievements")

@@ -215,6 +215,11 @@ const WORDS := {
 	"tr": {"restart": "Yeni sürüm hazır", "restart_btn": "Yeniden başlat", "installer": "Yeni sürüm var", "installer_btn": "İndir", "update": "Yeni sürüm var", "update_btn": "Güncelle"},
 	"en": {"restart": "A new version is ready", "restart_btn": "Restart", "installer": "A new version is out", "installer_btn": "Download", "update": "A new version is out", "update_btn": "Update"},
 	"ru": {"restart": "Новая версия готова", "restart_btn": "Перезапустить", "installer": "Есть новая версия", "installer_btn": "Скачать", "update": "Есть новая версия", "update_btn": "Обновить"},
+	"es": {"restart": "Hay una nueva versión lista", "restart_btn": "Reiniciar", "installer": "Hay una nueva versión", "installer_btn": "Descargar", "update": "Hay una nueva versión", "update_btn": "Actualizar"},
+	"pt": {"restart": "Uma nova versão está pronta", "restart_btn": "Reiniciar", "installer": "Há uma nova versão", "installer_btn": "Baixar", "update": "Há uma nova versão", "update_btn": "Atualizar"},
+	"de": {"restart": "Eine neue Version ist bereit", "restart_btn": "Neu starten", "installer": "Eine neue Version ist da", "installer_btn": "Herunterladen", "update": "Eine neue Version ist da", "update_btn": "Aktualisieren"},
+	"fr": {"restart": "Une nouvelle version est prête", "restart_btn": "Redémarrer", "installer": "Une nouvelle version est disponible", "installer_btn": "Télécharger", "update": "Une nouvelle version est disponible", "update_btn": "Mettre à jour"},
+	"id": {"restart": "Versi baru sudah siap", "restart_btn": "Mulai ulang", "installer": "Ada versi baru", "installer_btn": "Unduh", "update": "Ada versi baru", "update_btn": "Perbarui"},
 }
 
 
@@ -222,7 +227,8 @@ func _show() -> void:
 	if _bar != null:
 		_bar.queue_free()
 	# the game's language (looked up now, by path: the pack is mounted by this time)
-	var w: Dictionary = WORDS.get(load("res://scripts/i18n.gd").lang, WORDS.az)
+	var gl: String = load("res://scripts/i18n.gd").lang
+	var w: Dictionary = WORDS.get(gl, WORDS.az if gl == "az" else WORDS.en)
 	var kind: String = _offer.kind
 	_bar = CanvasLayer.new()
 	_bar.layer = 100
