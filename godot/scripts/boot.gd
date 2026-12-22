@@ -57,8 +57,8 @@ func _ready() -> void:
 	if not _can_update():
 		return
 	# a reinstall (newer built-in game) makes downloaded packs useless
-	if build == built_in:
-		_clean(-1)
+	# (and a pack that was still running when the next one came goes now)
+	_clean(-1 if build == built_in else build)
 	_check.call_deferred()
 
 
@@ -175,13 +175,15 @@ func _download(v: Dictionary) -> bool:
 	return true
 
 
-## Remove downloaded packs except `keep` (-1: all)
+## Remove downloaded packs except `keep` (-1: all) and the one this game is running from: Godot opens the pack again
+## for every picture, sound and screen it loads, so without it the running game could load nothing more (it closed or
+## stood still some time after a new version had come in the background). The next start removes it.
 func _clean(keep: int) -> void:
 	var d := DirAccess.open(DIR)
 	if d == null:
 		return
 	for f in d.get_files():
-		if f.begins_with("tengri-") and f != "tengri-%d.pck" % keep:
+		if f.begins_with("tengri-") and f != "tengri-%d.pck" % keep and (build == built_in or f != "tengri-%d.pck" % build):
 			d.remove(f)
 	if keep < 0 and FileAccess.file_exists(CURRENT):
 		d.remove("current.json")

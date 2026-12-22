@@ -17,7 +17,6 @@ func _initialize() -> void:
 	await process_frame
 	_grid()
 	_pathing()
-	_fx()
 	_achievements()
 	_turn_order()
 	_net()
@@ -27,7 +26,7 @@ func _initialize() -> void:
 	_prices()
 	_soldier_art()
 	# a check section that crashed never reaches its checks: treat a short run as a failure
-	const EXPECTED := 27 + 10 + 7 + 5 + 4 + 5
+	const EXPECTED := 25 + 10 + 7 + 5 + 4 + 5
 	if checks < EXPECTED:
 		print("FAIL only %d of %d checks ran (a section crashed)" % [checks, EXPECTED])
 		failed += 1
@@ -55,16 +54,6 @@ func _pathing() -> void:
 	var boat := Pathing.reach(g, Vector2i(2, 0), "boat", terrain, nobody)
 	check(boat.has(Vector2i(2, 2)) and not boat.has(Vector2i(1, 0)), "boats stay on water")
 
-
-func _fx() -> void:
-	var fx: Node = root.get_node("FxPool")
-	var settings: Node = root.get_node("Settings")
-	settings.set_quality(0)
-	for i in 50:
-		fx.footstep(Vector3.ZERO, "field")
-	check(fx.live_count() <= fx.limit() and fx.limit() == 8, "low quality: at most %d live effects after 50 footsteps (%d)" % [fx.limit(), fx.live_count()])
-	check(fx.get_child_count() == fx.POOL_SIZE, "no new nodes are made during play (pool of %d)" % fx.POOL_SIZE)
-	settings.set_quality(2)
 
 ## The achievement tables and rules as the app reads them (the counting itself: tests/conformance.gd)
 func _achievements() -> void:

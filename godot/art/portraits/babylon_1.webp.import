@@ -15,9 +15,9 @@ dest_files=["res://.godot/imported/babylon_1.webp-4114d7263fe28d0f0fd3867dd5cb1b
 
 [params]
 
-compress/mode=0
+compress/mode=1
 compress/high_quality=false
-compress/lossy_quality=0.7
+compress/lossy_quality=0.85
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
 compress/hdr_compression=1

@@ -61,7 +61,7 @@ func setup(tree_: Array, known_: Array, available_: Array, civ_: String, cost_: 
 	mouse_filter = Control.MOUSE_FILTER_STOP
 	focus_mode = Control.FOCUS_NONE
 	# the chosen ruler's portrait (portraits/<civ>.webp is an older picture for some states)
-	for p in ["res://art/portraits/%s_%d.webp" % [civ, ruler_], "res://art/portraits/%s.webp" % civ, "res://art/flags/%s.webp" % civ]:
+	for p in ["res://art/portraits/%s_%d.webp" % [civ, ruler_], "res://art/portraits/%s_2.webp" % civ, "res://art/flags/%s.webp" % civ]:
 		if ResourceLoader.exists(p):
 			_portrait = load(p)
 			break

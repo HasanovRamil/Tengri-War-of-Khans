@@ -15,9 +15,9 @@ dest_files=["res://.godot/imported/vikings.webp-011f1d8bd062641553d8c3903afb2560
 
 [params]
 
-compress/mode=0
+compress/mode=1
 compress/high_quality=false
-compress/lossy_quality=0.7
+compress/lossy_quality=0.9
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
 compress/hdr_compression=1

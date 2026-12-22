@@ -111,7 +111,7 @@ static func open(host: Control, civ: String, level: int, royal := "", roster_id 
 	left.add_child(lv)
 	var tex: Texture2D = CollectionScreen.portrait(r) if not r.is_empty() else null
 	if tex == null:
-		for p in ["res://art/portraits/%s_%d.webp" % [civ, level], "res://art/portraits/%s.webp" % civ]:
+		for p in ["res://art/portraits/%s_%d.webp" % [civ, level], "res://art/portraits/%s_2.webp" % civ]:
 			if ResourceLoader.exists(p):
 				tex = load(p)
 				break
