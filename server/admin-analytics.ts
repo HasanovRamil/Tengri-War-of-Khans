@@ -42,6 +42,8 @@ export interface AdminAnalyticsDeps {
   envModerators: Set<string>;
   admob: { configured: boolean; sync(from: string, to: string): Promise<{ saved: number; skipped: number }> };
   orders: { configured: boolean };
+  /** ask Google again about the Play purchases still marked unverified */
+  play: { configured: boolean; recheck(): Promise<{ checked: number; verified: number; notPaid: number; notFound: number; left: number }> };
   /** how long the heaviest summaries are reused (ms); 0 = never */
   cacheMs?: number;
 }
@@ -101,7 +103,7 @@ export function mountAdminAnalytics(app: Express, d: AdminAnalyticsDeps) {
 
   app.get('/api/admin/analytics/me', staff('analytics.view'), (req, res) => {
     const s = (req as StaffRequest).staff;
-    res.json({ email: s.email, role: s.role, perms: PERMS[s.role], collecting: A.collecting(), admob: d.admob.configured, orders: d.orders.configured, maxAdjust: d.maxAdjust, timeZoneOffsetMin: A.clock.offsetMin });
+    res.json({ email: s.email, role: s.role, perms: PERMS[s.role], collecting: A.collecting(), admob: d.admob.configured, orders: d.orders.configured, play: d.play.configured, maxAdjust: d.maxAdjust, timeZoneOffsetMin: A.clock.offsetMin });
   });
 
   app.get('/api/admin/analytics/overview', staff('analytics.view'), (req, res) => {
@@ -238,6 +240,20 @@ export function mountAdminAnalytics(app: Express, d: AdminAnalyticsDeps) {
     const list = A.purchaseList({ from: r.from, to: r.to, status: String(req.query.status ?? '') || undefined, category: String(req.query.category ?? '') || undefined, userId: String(req.query.userId ?? '') || undefined, page: Number(req.query.page) || 1, size: Number(req.query.size) || 50 });
     const names = new Map(d.accounts().map((x) => [x.id, x.name]));
     res.json({ range: r, stats: A.revenue(r.from, r.to), ...list, rows: list.rows.map((x) => ({ ...x, name: names.get(x.userId) ?? null })) });
+  });
+
+  app.post('/api/admin/analytics/purchases/recheck', staff('finance.view'), async (req, res) => {
+    const s = (req as StaffRequest).staff;
+    if (!d.play.configured) return err(res, 409, 'play_not_configured');
+    try {
+      const r = await d.play.recheck();
+      memo.clear(); // the overview's revenue counts the newly verified ones at once
+      A.audit({ adminId: s.id, adminEmail: s.email, role: s.role, action: 'purchases.recheck', newValue: r, status: 200 });
+      res.json(r);
+    } catch (e) {
+      console.error('play recheck failed', e);
+      err(res, 502, 'play_failed');
+    }
   });
 
   app.get('/api/admin/analytics/reports', staff('finance.view'), (req, res) => {

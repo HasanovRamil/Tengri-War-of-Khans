@@ -250,6 +250,7 @@ const I18N = {
     'ch.opened': 'Açılış', 'ch.bought': 'Alınıb (Qut)', 'ch.free': 'Pulsuz açılış', 'ch.qut': 'Xərclənən Qut', 'ch.money': 'Real pul', 'ch.rewards': 'Verilən hökmdar', 'ch.dups': 'Dublikat', 'ch.players': 'Oyunçu', 'ch.actual': 'Faktiki', 'ch.config': 'Qurulmuş', 'ch.noMoney': 'Sandıqlar yalnız Qutla satılır', 'ch.weekly': 'Həftəlik sandıqda "qurulmuş" = sandığın tərkibi (20/7/2/1), şans deyil.', 'ch.note': 'Ehtimallar dəyişdirilmir; bu səhifə yalnız faktiki nəticəni qurulmuş şansla müqayisə edir.',
     'ec.period': 'Seçilmiş dövr', 'ec.lifetime': 'Bütün vaxt', 'ec.byCat': 'Kateqoriyalar üzrə', 'ec.earned': 'Qazanılan', 'ec.spent': 'Xərclənən', 'ec.richest': 'Ən çox Qutu olanlar', 'ec.daily': 'Günlük Qut axını', 'ec.dup': 'Dublikat kompensasiyası',
     'pu.stats': 'Dövr üzrə', 'pu.gross': 'Brüt satış (kataloq)', 'pu.fee': 'Platforma komissiyası', 'pu.net': 'Təxmini xalis', 'pu.refunds': 'Geri qaytarma', 'pu.unverified': 'Yoxlanmamış (gəlirə daxil deyil)', 'pu.confirmed': 'Google təsdiqli (valyuta üzrə)', 'pu.count': 'Alış', 'pu.byCat': 'Kateqoriya üzrə',
+    'pu.recheck': 'Google ilə yoxla', 'pu.playOn': 'Google Play yoxlaması qoşulub', 'pu.playOff': 'Google Play yoxlaması qoşulmayıb: serverdə GOOGLE_PLAY_PACKAGE və GOOGLE_SERVICE_ACCOUNT_FILE lazımdır.', 'pu.checking': 'Google-dan soruşulur…', 'pu.nothing': 'Yoxlanmamış Play alışı yoxdur.', 'pu.rechecked': 'Təsdiqləndi: {v}. Ödənilməyib: {n}. Google tapmadı: {f}.', 'pu.playFailed': 'Google cavab vermədi və ya icazə yoxdur. Alışlar dəyişmədi.',
     'pu.ordersOff': 'Google Orders API qoşulmayıb: məbləğlər kataloq qiymətidir (təxmini). Xidmət hesabına Play Console-da "View financial data" icazəsi lazımdır.',
     're.totals': 'Dövrün cəmi', 're.ads': 'Reklam', 're.coins': 'Qut paketləri', 're.rulers': 'Hökmdar satışı', 're.chests': 'Sandıq satışı', 're.other': 'Digər', 're.gross': 'Brüt gəlir', 're.refunds': 'Geri qaytarma', 're.fees': 'Platforma komissiyası (təxmini)', 're.expenses': 'Digər məlum xərclər', 're.net': 'Təxmini xalis', 're.settled': 'Təsdiqlənmiş xalis (Google)', 're.daily': 'Günlər üzrə', 're.feeNote': 'Komissiya: Google Play {p}%, itch.io {i}% (server/.env PLAY_FEE_RATE, ITCH_FEE_RATE). Vergilər təxmində yoxdur; təsdiqlənmiş xalis Google sifarişindən gəlir.', 're.noExpenses': 'qeyd olunmayıb',
     'au.filter': 'Hədəf oyunçu ID və ya əməliyyat…',
@@ -295,6 +296,7 @@ const I18N = {
     'ch.opened': 'Openings', 'ch.bought': 'Bought (Qut)', 'ch.free': 'Free openings', 'ch.qut': 'Qut spent', 'ch.money': 'Real money', 'ch.rewards': 'Rulers given', 'ch.dups': 'Duplicates', 'ch.players': 'Players', 'ch.actual': 'Actual', 'ch.config': 'Configured', 'ch.noMoney': 'Chests are sold for Qut only', 'ch.weekly': 'For the weekly chest "configured" = the chest contents (20/7/2/1), not odds.', 'ch.note': 'Odds are never changed here; this page only compares actual results with the configured odds.',
     'ec.period': 'Selected period', 'ec.lifetime': 'Lifetime', 'ec.byCat': 'By category', 'ec.earned': 'Earned', 'ec.spent': 'Spent', 'ec.richest': 'Largest balances', 'ec.daily': 'Daily Qut flow', 'ec.dup': 'Duplicate compensation',
     'pu.stats': 'Period', 'pu.gross': 'Gross sales (catalogue)', 'pu.fee': 'Platform fees', 'pu.net': 'Estimated net', 'pu.refunds': 'Refunds', 'pu.unverified': 'Unverified (not revenue)', 'pu.confirmed': 'Confirmed by Google (per currency)', 'pu.count': 'Purchases', 'pu.byCat': 'By category',
+    'pu.recheck': 'Check with Google', 'pu.playOn': 'Google Play check connected', 'pu.playOff': 'Google Play check not connected: the server needs GOOGLE_PLAY_PACKAGE and GOOGLE_SERVICE_ACCOUNT_FILE.', 'pu.checking': 'Asking Google…', 'pu.nothing': 'No unverified Play purchases.', 'pu.rechecked': 'Verified: {v}. Not paid: {n}. Not found by Google: {f}.', 'pu.playFailed': 'Google did not answer or access is missing. No purchase was changed.',
     'pu.ordersOff': 'Google Orders API not connected: amounts are catalogue prices (estimated). The service account needs "View financial data" in Play Console.',
     're.totals': 'Period totals', 're.ads': 'Advertising', 're.coins': 'Qut packs', 're.rulers': 'Ruler sales', 're.chests': 'Chest sales', 're.other': 'Other', 're.gross': 'Gross revenue', 're.refunds': 'Refunds', 're.fees': 'Platform fees (estimated)', 're.expenses': 'Other known expenses', 're.net': 'Estimated net', 're.settled': 'Confirmed net (Google)', 're.daily': 'By day', 're.feeNote': 'Fees: Google Play {p}%, itch.io {i}% (server/.env PLAY_FEE_RATE, ITCH_FEE_RATE). Taxes are not in the estimate; confirmed net comes from Google\'s order.', 're.noExpenses': 'none recorded',
     'au.filter': 'Target player ID or action…',
@@ -796,6 +798,8 @@ const VIEWS = {
     const p = await api(`/api/admin/analytics/purchases?${rangeQuery()}&status=${f.status}&category=${f.category}&page=${page}&size=50`);
     const s = p.stats.purchases;
     let h = me.orders ? '' : `<div class="note small">${esc(t('pu.ordersOff'))}</div>`;
+    h += me.play ? `<div class="row" style="margin-bottom:10px"><span class="pill ok">${esc(t('pu.playOn'))}</span><button class="btn gold" id="playGo">${esc(t('pu.recheck'))}</button><span class="small dim" id="playMsg" role="status">${esc(state.playMsg || '')}</span></div>` : `<div class="note small">${esc(t('pu.playOff'))}</div>`;
+    state.playMsg = '';
     h += `<div class="grid">` + stat(t('pu.count'), num(s.count)) + stat(t('pu.gross'), usd(s.grossUsd), tag(s.basis === 'confirmed' ? 'confirmed' : 'estimated', s.basis === 'confirmed' ? 'ok' : 'warn')) + stat(t('pu.fee'), usd(s.platformFeeUsd), tag('estimated')) + stat(t('pu.net'), usd(s.estimatedNetUsd), tag('estimated'))
       + stat(t('pu.refunds'), `${usd(s.refunds.grossUsd)} <span class="small dim">(${num(s.refunds.count)})</span>`) + stat(t('pu.unverified'), `${num(s.unverified.count)}`) + Object.entries(s.byCategory).map(([k, x]) => stat(t('pc.' + k), `${usd(x.grossUsd)} <span class="small dim">(${num(x.count)})</span>`)).join('') + '</div>';
     if (s.confirmed.length) h += `<h3>${esc(t('pu.confirmed'))}</h3>` + table([t('pu.count'), t('col.gross'), t('col.tax'), t('col.net')], s.confirmed.map((c) => `<tr>${tdn(num(c.count))}${tdn(money(c.gross, c.currency))}${tdn(money(c.tax, c.currency))}${tdn(money(c.net, c.currency))}</tr>`), [0, 1, 2, 3]);
@@ -808,6 +812,19 @@ const VIEWS = {
     v.innerHTML = h;
     const upd = () => { state.pf = { status: $('fst').value, category: $('fca').value }; state.ppage = 1; load(); };
     $('fst').onchange = upd; $('fca').onchange = upd;
+    if ($('playGo')) $('playGo').onclick = async () => {
+      $('playGo').disabled = true;
+      $('playMsg').textContent = t('pu.checking');
+      try {
+        const r = await api('/api/admin/analytics/purchases/recheck', { method: 'POST', body: {} });
+        state.playMsg = r.checked ? t('pu.rechecked', { v: r.verified, n: r.notPaid, f: r.notFound }) : t('pu.nothing');
+        load();
+      } catch (e) {
+        if (!$('playGo')) return;
+        $('playMsg').textContent = e.message === 'play_failed' ? t('pu.playFailed') : t('st.error', { e: e.message });
+        $('playGo').disabled = false;
+      }
+    };
     $('uprev').onclick = () => { state.ppage = page - 1; load(); };
     $('unext').onclick = () => { state.ppage = page + 1; load(); };
   },

@@ -1830,6 +1830,48 @@ function recordPurchases(u: User) {
   }
 }
 
+// A purchase accepted while Google could not be asked (no service account yet) is kept as unverified. Once Google can
+// be asked, it is asked again: at the start, every 30 minutes, and from the admin panel's button. Only a "paid" answer
+// changes anything (unverified → verified); the player's rulers and Qut are never touched here.
+interface RecheckResult { checked: number; verified: number; notPaid: number; notFound: number; left: number }
+const PLAY_ON = !!(PLAY_PACKAGE && PLAY_SA_FILE);
+let recheckRun: Promise<RecheckResult> | undefined;
+function recheckPlayPurchases(): Promise<RecheckResult> {
+  // one run at a time: a click during the timer's run waits for the same answer
+  recheckRun ??= recheckPlayNow().finally(() => { recheckRun = undefined; });
+  return recheckRun;
+}
+async function recheckPlayNow(): Promise<RecheckResult> {
+  const out: RecheckResult = { checked: 0, verified: 0, notPaid: 0, notFound: 0, left: 0 };
+  if (!PLAY_ON) return out;
+  const open: { u: User; x: NonNullable<User['purchases']>[number] }[] = [];
+  for (const u of users.values()) for (const x of u.purchases ?? []) if ((x.store ?? 'play') === 'play' && !x.verified && !x.revoked) open.push({ u, x });
+  open.sort((a, b) => b.x.at - a.x.at);
+  try {
+    for (const { u, x } of open.slice(0, 100)) {
+      const url = `${PLAY_API}/androidpublisher/v3/applications/${encodeURIComponent(PLAY_PACKAGE)}/purchases/products/${encodeURIComponent(x.productId)}/tokens/${encodeURIComponent(x.token)}`;
+      const r = await fetch(url, { headers: { Authorization: `Bearer ${await playAccessToken()}` }, signal: AbortSignal.timeout(15_000) });
+      // Google does not know this token; any other failure (no permission, Google down) says nothing about the purchase
+      if (r.status === 400 || r.status === 404 || r.status === 410) { out.checked++; out.notFound++; continue; }
+      if (!r.ok) throw new Error(`purchases.products.get ${r.status}`);
+      const j = (await r.json()) as { purchaseState?: number; orderId?: string };
+      out.checked++;
+      if (j.purchaseState !== 0) { out.notPaid++; continue; }
+      x.verified = true;
+      if (j.orderId && !x.orderId) x.orderId = j.orderId;
+      out.verified++;
+      recordPurchases(u);
+    }
+  } finally {
+    if (out.verified) saveUsers();
+  }
+  out.left = open.length - out.verified;
+  return out;
+}
+const recheckQuietly = () => void recheckPlayPurchases().catch((e) => console.error('Play recheck failed', e));
+setTimeout(recheckQuietly, 30_000).unref();
+setInterval(recheckQuietly, 30 * 60_000).unref();
+
 // Google's order for each Play purchase (total, tax, the developer's revenue): GOOGLE_PLAY_PACKAGE and the service
 // account, with "View financial data" in Play Console. PLAY_ORDERS_API=0 turns it off.
 const ORDERS_ON = !!(PLAY_PACKAGE && PLAY_SA_FILE) && process.env.PLAY_ORDERS_API !== '0';
@@ -3371,6 +3413,7 @@ app.get('/api/admin/me', adminAuth, (req, res) => {
       },
     },
     orders: { configured: ORDERS_ON },
+    play: { configured: PLAY_ON, recheck: recheckPlayPurchases },
     cacheMs: envNum('ANALYTICS_CACHE_MS', 30_000),
   });
   // AdMob revises the last days: the last 7 are read again every 6 hours (only with the API's settings)
