@@ -246,6 +246,16 @@ legendary_ids = {r['id'] for r in rulers if r['rarity'] == 'legendary'}
 if legendary_ids != LEGENDARY:
     sys.exit('shared/store.json shop.legendary must name the 602 list\'s Legendaries: add ' + str(sorted(legendary_ids - LEGENDARY)) + ', drop ' + str(sorted(LEGENDARY - legendary_ids)))
 
+# ---- portraits: a ruler painted on his own (godot/art/kings/<ruler id>.webp, the flag of his own reign) ----
+KINGS = ROOT / 'godot/art/kings'
+ids = {r['id'] for r in rulers}
+for f in KINGS.glob('*.*.webp'):
+    if f.stem not in ids:
+        sys.exit(f'godot/art/kings/{f.name}: no ruler has this id')
+for r in rulers:
+    if (KINGS / f"{r['id']}.webp").exists():
+        r['portrait'] = r['id']
+
 # ---- the 11th units as soldiers of the engine (shared/units.json, keys "royal_*") ----
 # Each ruler's own soldier is a unit type of its own, so both engines (TS and Godot) read it from the same
 # tables as every other soldier: stats, cost, class (cavalry / foot / archers / pikes), look and barracks.
