@@ -288,7 +288,7 @@ func _where(s: Dictionary) -> Dictionary:
 ## scripts/price-check.ts (the hash must match), and the price card's steps add up to the price
 func _prices() -> void:
 	Data.ensure()
-	var text := ""
+	var text := PackedStringArray()  # joined at the end: += on a text of some MB copies it every time (minutes)
 	var parts_ok := true
 	var doctrine_named := true
 	for civ in Data.civ_ids:
@@ -301,7 +301,7 @@ func _prices() -> void:
 			for t in Data.units.cost:
 				var info: Dictionary = Rules.unit_cost_parts(p, t)
 				var c: Dictionary = info.cost
-				text += "%s/%s/%s:%d,%d,%d,%d;" % [civ, "+".join(PackedStringArray(techs)), t, int(c.get("food", 0)), int(c.get("wood", 0)), int(c.get("stone", 0)), int(c.get("gold", 0))]
+				text.append("%s/%s/%s:%d,%d,%d,%d;" % [civ, "+".join(PackedStringArray(techs)), t, int(c.get("food", 0)), int(c.get("wood", 0)), int(c.get("stone", 0)), int(c.get("gold", 0))])
 				var sum := {}
 				for k in ["food", "wood", "stone", "gold"]:
 					sum[k] = int(info.base.get(k, 0))
@@ -313,7 +313,7 @@ func _prices() -> void:
 				for k in ["food", "wood", "stone", "gold"]:
 					if sum[k] != int(c.get(k, 0)):
 						parts_ok = false
-	var h := text.sha256_text().left(16)
+	var h := "".join(text).sha256_text().left(16)
 	check(h == "c726384aa68a7f07", "every unit price of every state equals the TypeScript engine (%s)" % h)
 	check(parts_ok, "the price card's steps add up to the real price for every state and soldier")
 	check(doctrine_named, "every doctrine surcharge has its doctrine text to show")
