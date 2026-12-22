@@ -1,7 +1,7 @@
 /**
  * The admin panel's private address.
  *
- * The panel pages (server/admin.html and server/admin-analytics.html) are served only under ADMIN_PATH in
+ * The panel page (server/admin.html, at …/ and, for old bookmarks, …/analytics) is served only under ADMIN_PATH in
  * server/.env: https://tengriwarofkhans.com/<ADMIN_PATH>/ and …/<ADMIN_PATH>/analytics.
  * The public /admin and /admin/analytics answer 404 like any unknown page. The path only hides the pages: every
  * /api/admin/* call still needs a signed-in account whose e-mail is in ADMIN_EMAILS (or a moderator for analytics).

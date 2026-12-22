@@ -7,7 +7,7 @@
   "scripts": {
     "start": "tsx index.ts",
     "dev": "tsx watch index.ts",
-    "test": "tsx economy-test.ts && tsx complaints-test.ts && tsx analytics-test.ts && tsx analytics-api.ts && tsx wallet-test.ts && tsx wallet-api.ts && tsx smoke.ts && tsx lobby-expiry.ts && tsx admin-delete.ts && tsx stay-signed-in.ts && tsx privacy-consent.ts && tsx admin-path-test.ts"
+    "test": "tsx economy-test.ts && tsx complaints-test.ts && tsx analytics-test.ts && tsx analytics-api.ts && tsx wallet-test.ts && tsx wallet-api.ts && tsx smoke.ts && tsx lobby-expiry.ts && tsx admin-delete.ts && tsx stay-signed-in.ts && tsx privacy-consent.ts && tsx admin-path-test.ts && tsx admin-panel-test.ts"
   },
   "dependencies": {
     "compression": "^1.8.1",

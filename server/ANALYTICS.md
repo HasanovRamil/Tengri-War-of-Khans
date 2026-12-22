@@ -2,7 +2,7 @@
 
 Panel: `https://tengriwarofkhans.com/<ADMIN_PATH>/analytics` (also the "Analitika →" button in the main panel). `ADMIN_PATH` is the private path from `server/.env` (see `docs/domain-deploy.md`); `/admin/analytics` answers 404.
 Code: `server/analytics.ts` (tables, queries), `server/admin-analytics.ts` (API, roles), `server/revenue-sources.ts`
-(AdMob Reporting API, Google Play Orders API), `server/admin-analytics.html` (the pages), `godot/scripts/analytics.gd`
+(AdMob Reporting API, Google Play Orders API), `server/admin.html` (the one admin page, also at …/analytics), `godot/scripts/analytics.gd`
 (the app's events). Tests: `server/analytics-test.ts` (no server), `server/analytics-api.ts` (through the server);
 both run in `npm test` (CI "Server smoke test").
 
