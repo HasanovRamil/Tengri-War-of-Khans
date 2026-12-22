@@ -90,6 +90,14 @@ try {
   const terms = await (await get('/terms')).text();
   check(terms.includes(privacy.texts.en.title), 'Terms of Service is the existing rules text (no new wording)');
   check((await get('/windows')).status === 302 && (await get('/mac')).headers.get('location')?.includes('mac-latest') === true, '/windows and /mac still point to the downloads');
+  check((await get('/windows')).headers.get('location') === 'desktop/godot/Tengri-Setup.exe', '/windows without a version.json: the installer next to it, as before');
+  const rel = 'https://github.com/HasanovRamil/Tengri-War-of-Khans/releases/download/windows-latest/Tengri-Setup.exe';
+  fs.mkdirSync(path.join(dir, 'desktop', 'godot'), { recursive: true });
+  fs.writeFileSync(path.join(dir, 'desktop', 'godot', 'version.json'), JSON.stringify({ build: 2400, installer: rel }));
+  check((await get('/windows')).headers.get('location') === rel, '/windows: the installer on the release windows-latest that version.json names');
+  fs.writeFileSync(path.join(dir, 'desktop', 'godot', 'version.json'), JSON.stringify({ build: 2400, installer: 'https://example.com/x.exe' }));
+  check((await get('/windows')).headers.get('location') === 'desktop/godot/Tengri-Setup.exe', '/windows never sends players to another site');
+  fs.rmSync(path.join(dir, 'desktop'), { recursive: true });
   const unknown = await get('/api/no-such-thing');
   check(unknown.status === 404 && (await unknown.json()).error === 'Tapılmadı', 'an unknown API path answers JSON 404');
   check(!log.includes(good), 'the private path is never printed in the log');

@@ -20,13 +20,36 @@ else
   echo "(Windows versiyası hələ qurulmayıb — desktop-dist branch-i yoxdur)"
 fi
 
-# Windows (Godot): installer, the newest game pack and version.json (GitHub Actions, branch godot-dist).
-# The installed game downloads the pack and offers "Yenidən başlat"; /windows gives the installer.
+# Windows (Godot): version.json and the Web build (GitHub Actions, branch godot-dist), and the newest game pack
+# (release windows-latest: over GitHub's 100 MB limit for a file in git). The installed game downloads the pack
+# and offers "Yenidən başlat"; /windows and version.json → installer point to the installer on the release.
 if git fetch -q origin "+godot-dist:refs/remotes/origin/godot-dist" 2>/dev/null; then
-  mkdir -p "$DESKTOP_DIR/godot.new"
-  git archive origin/godot-dist | tar -x -C "$DESKTOP_DIR/godot.new"
-  rm -rf "$DESKTOP_DIR/godot" && mv "$DESKTOP_DIR/godot.new" "$DESKTOP_DIR/godot"
-  echo "== Windows (Godot) versiyası: $(cat "$DESKTOP_DIR/godot/version.json" 2>/dev/null)"
+  NEW="$DESKTOP_DIR/godot.new"
+  rm -rf "$NEW" && mkdir -p "$NEW"
+  git archive origin/godot-dist | tar -x -C "$NEW"
+  jfield() { sed -n "s/.*\"$1\": *\"\([^\"]*\)\".*/\1/p" "$NEW/version.json" 2>/dev/null | head -1 || true; }
+  PCK="$(jfield pck)"; PCK_URL="$(jfield pck_url)"; PCK_SHA="$(jfield sha256)"
+  OK=1
+  if [ -n "$PCK" ] && [ ! -f "$NEW/$PCK" ]; then
+    if [ -f "$DESKTOP_DIR/godot/$PCK" ]; then
+      cp "$DESKTOP_DIR/godot/$PCK" "$NEW/$PCK"
+    elif [ -n "$PCK_URL" ]; then
+      echo "== Oyun paketi endirilir: $PCK"
+      curl -fsSL --retry 3 -o "$NEW/$PCK" "$PCK_URL" || OK=0
+    else
+      OK=0
+    fi
+    if [ "$OK" = 1 ] && [ -n "$PCK_SHA" ] && [ "$(sha256sum "$NEW/$PCK" | cut -d' ' -f1)" != "$PCK_SHA" ]; then
+      echo "(oyun paketinin sha256-sı uyğun gəlmir)"; OK=0
+    fi
+  fi
+  if [ "$OK" = 1 ]; then
+    rm -rf "$DESKTOP_DIR/godot" && mv "$NEW" "$DESKTOP_DIR/godot"
+    echo "== Windows (Godot) versiyası: $(cat "$DESKTOP_DIR/godot/version.json" 2>/dev/null)"
+  else
+    rm -rf "$NEW"
+    echo "(Windows (Godot): $PCK endirilmədi — köhnə versiya qalır. Sonra yenidən: bash server/deploy.sh)"
+  fi
 else
   echo "(Windows (Godot) versiyası hələ qurulmayıb — godot-dist branch-i yoxdur)"
 fi
