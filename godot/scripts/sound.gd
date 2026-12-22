@@ -1,14 +1,25 @@
 extends Node
 ## Autoload "Sfx": effects, the background music and the soldiers' "ready for orders".
-## Files: res://audio (made by scripts/make-godot-sounds.py; the battle sounds are the app's).
+## Files: res://audio, made with ElevenLabs (scripts/split-elevenlabs-sounds.py cuts the sheet; godot/README.md).
 ## Three switches and three levels (0..1), saved in user://settings.cfg: effects, music, voice. The voice uses the
 ## device's own speech engine in the chosen language (no recordings), when it has one.
 
 signal changed
 
 const SETTINGS := "user://settings.cfg"
-const POOL := 8
-const NAMES := ["anchor", "arrow1", "arrow2", "build", "capture", "catapult", "click", "defeat", "elephant", "horse", "levelup", "naval", "research", "step", "sword1", "sword2", "turn", "victory"]
+const POOL := 12
+const NAMES := ["anchor", "arrow1", "arrow2", "build", "camel", "cannon", "capture", "catapult", "click", "defeat", "elephant", "elephant_move", "horse", "horse_move", "levelup", "musket", "naval", "raid", "research", "ship_move", "step", "sword1", "sword2", "train", "turn", "victory"]
+## A sound that has no file yet plays its older neighbour
+const FALLBACK := {"cannon": "naval", "musket": "arrow1", "camel": "horse", "horse_move": "horse", "elephant_move": "step", "raid": "catapult", "train": "step"}
+## States whose siege engine is painted as a cannon (the others: a catapult until they know gunpowder)
+const CANNON_CIVS := ["ottoman", "safavid", "mughal", "afshar"]
+const CANNONS := ["horseArtillery", "regimentalGun", "zamburak"]
+const CAMELS := ["zamburak", "fireCamel", "camelArcher", "desertCamel", "royal_timurid_xelil_sultan", "royal_persia_kserks", "royal_mali_mansa_musa"]
+## Shooters with a firearm: by the figure they are drawn with (units.json "looks"), and rulers' own ones drawn as archers
+const GUN_LOOKS := ["janissary", "teppo", "guard", "grenadier"]
+const GUNS := ["royal_ottoman_yavuz_sultan_selim", "royal_safavid_sah_tehmasib", "royal_mughal_ovrengzib", "royal_france_iv_henri", "royal_prussia_boyuk_kurfurst_fridrix_vilhelm", "royal_russia_iv_ivan", "royal_japan_oda_nobunaqa", "royal_spain_ii_filipp", "royal_afshar_adil_sah", "royal_hungary_boyuk_layos", "royal_portugal_ii_juan"]
+## Marches are heard often: quieter than fights
+const MOVE_VOLUME := {"ship_move": 0.6, "elephant_move": 0.6, "camel": 0.35, "horse_move": 0.45, "step": 0.5}
 const READY := {
 	"az": ["Əmrə hazırıq!", "az"],
 	"tr": ["Emrinize hazırız!", "tr"],
@@ -154,6 +165,8 @@ func _apply_music() -> void:
 
 ## Play an effect (volume 0..1). The same sound twice within 60 ms plays once.
 func play(name: String, volume := 1.0, pitch_jitter := 0.0) -> void:
+	if not _streams.has(name):
+		name = FALLBACK.get(name, "")
 	if not sfx or sfx_vol <= 0.0 or not _streams.has(name):
 		return
 	var now := Time.get_ticks_msec()
@@ -172,20 +185,58 @@ func click() -> void:
 	play("click", 0.5, 0.05)
 
 
-## The fighting sound for a unit: blades, hooves, a trumpeting elephant, arrows, cannon at sea or the siege engine
-func attack(type: String, rng: int, volume := 1.0) -> void:
+## The figure a unit is drawn with ("elephant", "catapult", "teppo"…): its own, or the one in units.json "looks"
+static func _look(type: String) -> String:
+	var l = Data.units.get("looks", {}).get(type)
+	return l if l is String else type
+
+
+static func _is_camel(type: String) -> bool:
+	return CAMELS.has(type) or CAMELS.has(String(Data.units.get("baseOf", {}).get(type, "")))
+
+
+## Which fighting sound a unit makes: cannon at sea, siege engine or gun, elephant, camel, musket, arrows, hooves or blades
+static func attack_name(type: String, rng: int, civ := "", techs: Array = []) -> String:
+	var look := _look(type)
+	if Rules.is_naval(type):
+		return "naval"
+	if CANNONS.has(type):
+		return "cannon"
 	if type == "catapult":
-		play("catapult", volume)
-	elif Rules.is_naval(type):
-		play("naval", volume)
-	elif type == "elephant":
-		play("elephant", volume)
-	elif rng >= 2:
-		play("arrow1" if randf() < 0.5 else "arrow2", volume)
-	elif Rules.cavalry().has(type):
-		play("horse", volume)
-	else:
-		play("sword1" if randf() < 0.5 else "sword2", volume)
+		return "cannon" if CANNON_CIVS.has(civ) or techs.has("gunpowder") else "catapult"
+	if look == "catapult":
+		return "catapult"
+	if look == "elephant":
+		return "elephant"
+	if rng >= 2:
+		if GUNS.has(type) or GUN_LOOKS.has(look):
+			return "musket"
+		return "arrow"
+	if _is_camel(type):
+		return "camel"
+	if Rules.cavalry().has(type):
+		return "horse"
+	return "sword"
+
+
+## Which sound a unit makes on the move: waves and timber, heavy feet, a camel, hooves or marching
+static func move_name(type: String) -> String:
+	if Rules.is_naval(type):
+		return "ship_move"
+	if _look(type) == "elephant":
+		return "elephant_move"
+	if _is_camel(type):
+		return "camel"
+	if Rules.cavalry().has(type):
+		return "horse_move"
+	return "step"
+
+
+func attack(type: String, rng: int, volume := 1.0, civ := "", techs: Array = []) -> void:
+	var n := attack_name(type, rng, civ, techs)
+	if n == "arrow" or n == "sword":
+		n += "1" if randf() < 0.5 else "2"
+	play(n, volume, 0.04)
 
 
 ## The sound of what happened (a replay step, an order of ours)
@@ -194,19 +245,18 @@ func event(e: Dictionary, s: Dictionary, volume := 1.0) -> void:
 		"attack":
 			var u = s.units.get(e.get("unitId", ""))
 			if u != null:
-				attack(u.type, int(Rules.unit_stats(s, u).get("range", 1)), volume)
+				var owner: Dictionary = Rules.player(s, u.owner)
+				attack(u.type, int(Rules.unit_stats(s, u).get("range", 1)), volume, String(owner.get("civId", "")), owner.get("techs", []))
 			else:
 				play("sword1", volume)
 		"raid":
-			play("catapult" if e.get("destroyed") else "sword2", volume * 0.8)
+			play("raid" if e.get("destroyed") else "sword2", volume * 0.8)
 		"move":
 			var u = s.units.get(e.get("unitId", ""))
-			if u != null and Rules.cavalry().has(u.type):
-				play("horse", volume * 0.35)
-			elif u != null and Rules.is_naval(u.type):
-				pass
-			else:
-				play("step", volume * 0.5, 0.08)
+			var n: String = move_name(u.type) if u != null else "step"
+			play(n, volume * float(MOVE_VOLUME.get(n, 0.5)), 0.08)
+		"embark", "disembark":
+			play("step", volume * 0.5, 0.08)
 		"build", "upgrade", "repair", "demolish", "clearForest":
 			play("build", volume * 0.7)
 		"levelUp":
@@ -215,8 +265,14 @@ func event(e: Dictionary, s: Dictionary, volume := 1.0) -> void:
 			play("research", volume * 0.7)
 		"capture":
 			play("capture", volume)
-		"commander", "train":
-			play("step", volume * 0.4)
+		"train":
+			var u = s.units.get(e.get("unitId", ""))
+			if u != null and Rules.is_naval(u.type):
+				play("anchor", volume * 0.6)
+			else:
+				play("train", volume * 0.5)
+		"commander":
+			play("train", volume * 0.6)
 
 
 ## The spoken answer needs the device's speech engine. Not on Windows: Godot's driver there frees a finished phrase on

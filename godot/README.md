@@ -118,9 +118,12 @@ lets soldiers answer "Əmrə hazırıq!" through the device's speech engine (whe
 for the language; Azerbaijani falls back to a Turkish voice). Switches: effects, music, voice on
 the home screen (saved in `user://settings.cfg`), and one 🔊/🔇 button in the game.
 Sounds play for button clicks, orders (build, upgrade, move, attack…), every replay step, the
-round's drum, captures, level-ups, research, victory and defeat. All files are synthesised:
-`python3 scripts/make-godot-sounds.py` (needs numpy, scipy, ffmpeg) writes `godot/audio/*.mp3`
-and the 48 s seamless `music.ogg`; the battle sounds are copied from the app's `assets/sounds`.
+round's drum, captures, level-ups, research, victory and defeat. Which unit makes which sound
+(cannon, catapult, musket, elephant, camel, ship under way…) is decided in `scripts/sound.gd`
+(`attack_name`, `move_name`) and checked by `tests/sound_map.gd`. All files are made with ElevenLabs:
+download the sheet from the flow, then `python3 scripts/split-elevenlabs-sounds.py <sheet>` (needs
+numpy, ffmpeg) writes `godot/audio/*.mp3` and the seamless `music.ogg`.
+(`scripts/make-godot-sounds.py` made the older synthesised set and would overwrite these.)
 
 ## Builds (export_presets.cfg)
 

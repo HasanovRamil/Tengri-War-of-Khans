@@ -99,6 +99,7 @@ jobs:
           # surface here instead of shipping.
           $GODOT --headless --path godot -s res://tests/parse_check.gd
           $GODOT --headless --path godot -s res://tests/run_tests.gd
+          $GODOT --headless --path godot -s res://tests/sound_map.gd
           $GODOT --headless --path godot -s res://tests/conformance.gd
 
       - name: Capture TypeScript/Godot conformance states
