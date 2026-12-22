@@ -4,19 +4,24 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#0b0a09">
-  <meta name="description" content="TENGRI: WAR OF KHANS — a turn-based grand strategy game. Lead legendary khanates, build an empire and shape history. Free on Android, Windows, macOS and in your browser.">
-  <title>TENGRI: WAR OF KHANS — Official Website</title>
-  <link rel="canonical" href="https://tengriwarofkhans.com/">
+  <meta name="description" data-i18n-attr="content:meta.description" content="TENGRI: WAR OF KHANS — a turn-based grand strategy game. Lead legendary khanates, build an empire and shape history. Free on Android, Windows, macOS and in your browser.">
+  <title data-i18n="meta.title">TENGRI: WAR OF KHANS — Official Website</title>
+  <link rel="canonical" id="canonical" href="https://tengriwarofkhans.com/">
+  <link rel="alternate" hreflang="en" href="https://tengriwarofkhans.com/">
+  <link rel="alternate" hreflang="az" href="https://tengriwarofkhans.com/?lang=az">
+  <link rel="alternate" hreflang="tr" href="https://tengriwarofkhans.com/?lang=tr">
+  <link rel="alternate" hreflang="ru" href="https://tengriwarofkhans.com/?lang=ru">
+  <link rel="alternate" hreflang="x-default" href="https://tengriwarofkhans.com/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="TENGRI: WAR OF KHANS">
   <meta property="og:title" content="TENGRI: WAR OF KHANS — Official Website">
-  <meta property="og:description" content="Lead legendary khanates, build an empire and shape history.">
+  <meta property="og:description" data-i18n-attr="content:meta.ogDescription" content="Lead legendary khanates, build an empire and shape history.">
   <meta property="og:url" content="https://tengriwarofkhans.com/">
   <meta property="og:image" content="https://tengriwarofkhans.com/img/logo-full.webp">
   <link rel="icon" type="image/png" href="/img/favicon.png">
   <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Alegreya+SC:wght@500;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/styles.css">
 </head>
 <body>
@@ -32,14 +37,25 @@
     <symbol id="i-scroll" viewBox="0 0 24 24"><path fill="currentColor" d="M6 3h11a3 3 0 0 1 3 3v1h-3v11a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3v-1h3V6a3 3 0 0 1 3-3zm3 5v1.6h6V8zm0 3.6v1.6h6v-1.6z"/></symbol>
     <symbol id="i-users" viewBox="0 0 24 24"><path fill="currentColor" d="M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zm7.5 0a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM2 19c0-3 3.1-5.5 7-5.5s7 2.5 7 5.5v1H2zm15.5-5.3c2.6.3 4.5 2.1 4.5 4.3v2h-4v-1c0-2-.2-3.6-.5-5.3z"/></symbol>
     <symbol id="i-arrow" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M7 17 17 7M9 7h8v8"/></symbol>
+    <symbol id="i-caret" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="m7 10 5 5 5-5"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
     <symbol id="i-down" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 4v13m-6-6 6 6 6-6M5 20h14"/></symbol>
   </svg>
 
   <header class="nav" id="top">
-    <a class="brand" href="#home" aria-label="TENGRI: War of Khans — home"><span class="brand-logo" aria-hidden="true"></span><span class="brand-name">TENGRI<small>WAR OF KHANS</small></span></a>
-    <nav class="nav-links" id="nav"><a href="#game">The game</a><a href="#kingdoms">Kingdoms</a><a href="#screens">Screenshots</a><a href="#download">Download</a></nav>
-    <a class="btn btn-gold btn-sm nav-cta" href="/tengriwarofkhans/" target="_blank" rel="noopener" data-track="web"><svg><use href="#i-play"/></svg>Play now</a>
-    <button class="menu" id="menuToggle" aria-label="Menu" aria-expanded="false"><span></span><span></span></button>
+    <a class="brand" href="#home" aria-label="TENGRI: War of Khans — home" data-i18n-attr="aria-label:nav.home"><span class="brand-logo" aria-hidden="true"></span><span class="brand-name">TENGRI<small>WAR OF KHANS</small></span></a>
+    <nav class="nav-links" id="nav"><a href="#game" data-i18n="nav.game">The game</a><a href="#kingdoms" data-i18n="nav.kingdoms">Kingdoms</a><a href="#screens" data-i18n="nav.screens">Screenshots</a><a href="#download" data-i18n="nav.download">Download</a></nav>
+    <div class="lang" id="lang">
+      <button class="lang-btn" id="langBtn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="langMenu" aria-label="Language" data-i18n-attr="aria-label:lang.label"><svg><use href="#i-globe"/></svg><span id="langCode">EN</span><svg class="lang-caret"><use href="#i-caret"/></svg></button>
+      <div class="lang-menu" id="langMenu" hidden>
+        <a href="/?lang=az" hreflang="az" lang="az" data-lang="az"><b>AZ</b><span>Azərbaycanca</span><svg class="lang-tick"><use href="#i-check"/></svg></a>
+        <a href="/?lang=tr" hreflang="tr" lang="tr" data-lang="tr"><b>TR</b><span>Türkçe</span><svg class="lang-tick"><use href="#i-check"/></svg></a>
+        <a href="/" hreflang="en" lang="en" data-lang="en"><b>EN</b><span>English</span><svg class="lang-tick"><use href="#i-check"/></svg></a>
+        <a href="/?lang=ru" hreflang="ru" lang="ru" data-lang="ru"><b>RU</b><span>Русский</span><svg class="lang-tick"><use href="#i-check"/></svg></a>
+      </div>
+    </div>
+    <a class="btn btn-gold btn-sm nav-cta" href="/tengriwarofkhans/" target="_blank" rel="noopener" data-track="web" aria-label="Play now" data-i18n-attr="aria-label:cta.playNow"><svg><use href="#i-play"/></svg><span data-i18n="cta.playNow">Play now</span></a>
+    <button class="menu" id="menuToggle" aria-label="Menu" data-i18n-attr="aria-label:nav.menu" aria-expanded="false"><span></span><span></span></button>
   </header>
 
   <main>
@@ -47,68 +63,68 @@
       <div class="hero-bg" aria-hidden="true"></div>
       <div class="hero-inner">
         <div class="hero-logo" role="img" aria-label="TENGRI: War of Khans"></div>
-        <p class="eyebrow">Turn-based grand strategy</p>
-        <h1>Rise from the steppe.<br><span>Rule your destiny.</span></h1>
-        <p class="lead">Unite the khanates, command legendary rulers and forge an empire that echoes through history. Free to play on Android, Windows, macOS and in your browser, with one account everywhere.</p>
+        <p class="eyebrow" data-i18n="hero.eyebrow">Turn-based grand strategy</p>
+        <h1 data-i18n-html="hero.title">Rise from the steppe.<br><span>Rule your destiny.</span></h1>
+        <p class="lead" data-i18n="hero.lead">Unite the khanates, command legendary rulers and forge an empire that echoes through history. Free to play on Android, Windows, macOS and in your browser, with one account everywhere.</p>
         <div class="hero-cta">
-          <a class="btn btn-gold" href="/tengriwarofkhans/" target="_blank" rel="noopener" data-track="web"><svg><use href="#i-play"/></svg>Play in browser</a>
-          <a class="btn btn-ghost" href="#download"><svg><use href="#i-down"/></svg>Download</a>
+          <a class="btn btn-gold" href="/tengriwarofkhans/" target="_blank" rel="noopener" data-track="web"><svg><use href="#i-play"/></svg><span data-i18n="cta.playBrowser">Play in browser</span></a>
+          <a class="btn btn-ghost" href="#download"><svg><use href="#i-down"/></svg><span data-i18n="nav.download">Download</span></a>
         </div>
-        <div class="hero-platforms" aria-label="Platforms">
+        <div class="hero-platforms" aria-label="Platforms" data-i18n-attr="aria-label:hero.platforms">
           <a href="https://play.google.com/store/apps/details?id=net.ocaq.tengri" target="_blank" rel="noopener" data-track="google_play" class="js-play" title="Google Play"><svg><use href="#i-gplay"/></svg></a>
           <a href="/windows" data-track="windows" title="Windows"><svg><use href="#i-windows"/></svg></a>
           <a href="/mac" data-track="mac" title="macOS"><svg><use href="#i-apple"/></svg></a>
           <a href="https://ramilhasanov00.itch.io/tengri-war-of-khans" target="_blank" rel="noopener" data-track="itch" class="js-itch" title="itch.io"><svg><use href="#i-itch"/></svg></a>
         </div>
       </div>
-      <a class="scroll-hint" href="#game" aria-label="Scroll down"><span></span></a>
+      <a class="scroll-hint" href="#game" aria-label="Scroll down" data-i18n-attr="aria-label:hero.scroll"><span></span></a>
     </section>
 
     <section class="section" id="game">
       <div class="wrap">
-        <p class="eyebrow reveal">The age of khans</p>
-        <h2 class="reveal">History is not<br><span>yet written.</span></h2>
+        <p class="eyebrow reveal" data-i18n="game.eyebrow">The age of khans</p>
+        <h2 class="reveal" data-i18n-html="game.title">History is not<br><span>yet written.</span></h2>
         <div class="features">
-          <article class="feature reveal"><svg><use href="#i-crown"/></svg><h3>Legendary rulers</h3><p>Collect historic khans, sultans and emperors. Each one brings an elite unit and a play style of their own.</p></article>
-          <article class="feature reveal"><svg><use href="#i-sword"/></svg><h3>Every turn counts</h3><p>Give your orders, end the turn and watch the world move at once. Plan ahead, because your rivals do.</p></article>
-          <article class="feature reveal"><svg><use href="#i-scroll"/></svg><h3>Grow an empire</h3><p>Found cities, research technologies, build an economy and an army strong enough to hold what you take.</p></article>
-          <article class="feature reveal"><svg><use href="#i-users"/></svg><h3>Play your way</h3><p>Against the computer, with friends on one device, or online against players from around the world.</p></article>
+          <article class="feature reveal"><svg><use href="#i-crown"/></svg><h3 data-i18n="f1.title">Legendary rulers</h3><p data-i18n="f1.text">Collect historic khans, sultans and emperors. Each one brings an elite unit and a play style of their own.</p></article>
+          <article class="feature reveal"><svg><use href="#i-sword"/></svg><h3 data-i18n="f2.title">Every turn counts</h3><p data-i18n="f2.text">Give your orders, end the turn and watch the world move at once. Plan ahead, because your rivals do.</p></article>
+          <article class="feature reveal"><svg><use href="#i-scroll"/></svg><h3 data-i18n="f3.title">Grow an empire</h3><p data-i18n="f3.text">Found cities, research technologies, build an economy and an army strong enough to hold what you take.</p></article>
+          <article class="feature reveal"><svg><use href="#i-users"/></svg><h3 data-i18n="f4.title">Play your way</h3><p data-i18n="f4.text">Against the computer, with friends on one device, or online against players from around the world.</p></article>
         </div>
-        <div class="stats reveal"><div><strong>50+</strong><span>Civilizations</span></div><div><strong>600+</strong><span>Historic rulers</span></div><div><strong>4</strong><span>Platforms</span></div><div><strong>1</strong><span>Account everywhere</span></div></div>
+        <div class="stats reveal"><div><strong>50+</strong><span data-i18n="stats.civs">Civilizations</span></div><div><strong>600+</strong><span data-i18n="stats.rulers">Historic rulers</span></div><div><strong>4</strong><span data-i18n="stats.platforms">Platforms</span></div><div><strong>1</strong><span data-i18n="stats.account">Account everywhere</span></div></div>
       </div>
     </section>
 
     <section class="section section-dark" id="kingdoms">
       <div class="wrap">
         <div class="head-row">
-          <div><p class="eyebrow reveal">Choose your legacy</p><h2 class="reveal">The <span>kingdoms</span></h2></div>
-          <label class="search reveal"><svg viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" d="m20 20-4.5-4.5M11 18a7 7 0 1 1 0-14 7 7 0 0 1 0 14z"/></svg><input id="kingdomSearch" type="search" placeholder="Search kingdoms or rulers" aria-label="Search kingdoms or rulers"></label>
+          <div><p class="eyebrow reveal" data-i18n="kingdoms.eyebrow">Choose your legacy</p><h2 class="reveal" data-i18n-html="kingdoms.title">The <span>kingdoms</span></h2></div>
+          <label class="search reveal"><svg viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" d="m20 20-4.5-4.5M11 18a7 7 0 1 1 0-14 7 7 0 0 1 0 14z"/></svg><input id="kingdomSearch" type="search" placeholder="Search kingdoms or rulers" aria-label="Search kingdoms or rulers" data-i18n-attr="placeholder:kingdoms.search; aria-label:kingdoms.search"></label>
         </div>
-        <div class="kingdoms" id="kingdomGrid"><div class="empty">Summoning the kingdoms…</div></div>
+        <div class="kingdoms" id="kingdomGrid"><div class="empty" data-i18n="kingdoms.loading">Summoning the kingdoms…</div></div>
       </div>
     </section>
 
     <section class="section" id="screens">
       <div class="wrap">
-        <p class="eyebrow reveal">A glimpse into the empire</p>
-        <h2 class="reveal">The world of <span>Tengri</span></h2>
+        <p class="eyebrow reveal" data-i18n="screens.eyebrow">A glimpse into the empire</p>
+        <h2 class="reveal" data-i18n-html="screens.title">The world of <span>Tengri</span></h2>
         <div class="shots" id="shotGrid"></div>
       </div>
     </section>
 
     <section class="section download" id="download">
       <div class="wrap">
-        <p class="eyebrow reveal">Your empire is waiting</p>
-        <h2 class="reveal">Will you be <span>remembered?</span></h2>
-        <p class="sub reveal">Choose your platform and begin your rise. One account works on every platform.</p>
+        <p class="eyebrow reveal" data-i18n="download.eyebrow">Your empire is waiting</p>
+        <h2 class="reveal" data-i18n-html="download.title">Will you be <span>remembered?</span></h2>
+        <p class="sub reveal" data-i18n="download.sub">Choose your platform and begin your rise. One account works on every platform.</p>
         <div class="platforms">
-          <a class="platform reveal" id="playStoreLink" data-track="google_play" href="https://play.google.com/store/apps/details?id=net.ocaq.tengri" target="_blank" rel="noopener"><span class="p-icon"><svg><use href="#i-gplay"/></svg></span><span class="p-text"><small>Android · Get it on</small><strong>Google Play</strong></span><svg class="p-go"><use href="#i-arrow"/></svg></a>
-          <a class="platform reveal" id="windowsLink" data-track="windows" href="/windows"><span class="p-icon"><svg><use href="#i-windows"/></svg></span><span class="p-text"><small>Download for</small><strong>Windows</strong></span><svg class="p-go"><use href="#i-down"/></svg></a>
-          <a class="platform reveal" id="macLink" data-track="mac" href="/mac"><span class="p-icon"><svg><use href="#i-apple"/></svg></span><span class="p-text"><small>Download for</small><strong>macOS</strong></span><svg class="p-go"><use href="#i-down"/></svg></a>
-          <a class="platform reveal" id="itchLink" data-track="itch" href="https://ramilhasanov00.itch.io/tengri-war-of-khans" target="_blank" rel="noopener"><span class="p-icon"><svg><use href="#i-itch"/></svg></span><span class="p-text"><small>Windows · macOS on</small><strong>itch.io</strong></span><svg class="p-go"><use href="#i-arrow"/></svg></a>
-          <a class="platform platform-web reveal" id="webLink" data-track="web" href="/tengriwarofkhans/" target="_blank" rel="noopener"><span class="p-icon"><svg><use href="#i-globe"/></svg></span><span class="p-text"><small>No download</small><strong>Play in browser</strong></span><svg class="p-go"><use href="#i-play"/></svg></a>
+          <a class="platform reveal" id="playStoreLink" data-track="google_play" href="https://play.google.com/store/apps/details?id=net.ocaq.tengri" target="_blank" rel="noopener"><span class="p-icon"><svg><use href="#i-gplay"/></svg></span><span class="p-text"><small data-i18n="download.play">Android · Get it on</small><strong>Google Play</strong></span><svg class="p-go"><use href="#i-arrow"/></svg></a>
+          <a class="platform reveal" id="windowsLink" data-track="windows" href="/windows"><span class="p-icon"><svg><use href="#i-windows"/></svg></span><span class="p-text"><small data-i18n="download.for">Download for</small><strong>Windows</strong></span><svg class="p-go"><use href="#i-down"/></svg></a>
+          <a class="platform reveal" id="macLink" data-track="mac" href="/mac"><span class="p-icon"><svg><use href="#i-apple"/></svg></span><span class="p-text"><small data-i18n="download.for">Download for</small><strong>macOS</strong></span><svg class="p-go"><use href="#i-down"/></svg></a>
+          <a class="platform reveal" id="itchLink" data-track="itch" href="https://ramilhasanov00.itch.io/tengri-war-of-khans" target="_blank" rel="noopener"><span class="p-icon"><svg><use href="#i-itch"/></svg></span><span class="p-text"><small data-i18n="download.itch">Windows · macOS on</small><strong>itch.io</strong></span><svg class="p-go"><use href="#i-arrow"/></svg></a>
+          <a class="platform platform-web reveal" id="webLink" data-track="web" href="/tengriwarofkhans/" target="_blank" rel="noopener"><span class="p-icon"><svg><use href="#i-globe"/></svg></span><span class="p-text"><small data-i18n="download.web">No download</small><strong data-i18n="cta.playBrowser">Play in browser</strong></span><svg class="p-go"><use href="#i-play"/></svg></a>
         </div>
-        <small class="note" id="platformNote">The macOS build is not notarized yet: on the first start, right-click the app and choose Open.</small>
+        <small class="note" id="platformNote" data-i18n="download.macNote">The macOS build is not notarized yet: on the first start, right-click the app and choose Open.</small>
       </div>
     </section>
   </main>
@@ -116,13 +132,13 @@
   <footer class="footer">
     <div class="wrap footer-inner">
       <a class="brand" href="#home"><span class="brand-logo" aria-hidden="true"></span><span class="brand-name">TENGRI<small>WAR OF KHANS</small></span></a>
-      <nav class="legal" aria-label="Legal"><a href="/privacy">Privacy Policy</a><a href="/terms">Terms of Service</a><a href="/contact">Contact</a><a href="/delete-account">Delete account</a></nav>
-      <p class="copy">© <span id="year"></span> TENGRI: WAR OF KHANS. All rights reserved. The artwork may not be copied or reused.</p>
+      <nav class="legal" aria-label="Legal" data-i18n-attr="aria-label:footer.legal"><a href="/privacy" data-i18n="footer.privacy">Privacy Policy</a><a href="/terms" data-i18n="footer.terms">Terms of Service</a><a href="/contact" data-i18n="footer.contact">Contact</a><a href="/delete-account" data-i18n="footer.delete">Delete account</a></nav>
+      <p class="copy">© <span id="year"></span> TENGRI: WAR OF KHANS. <span data-i18n="footer.rights">All rights reserved. The artwork may not be copied or reused.</span></p>
     </div>
   </footer>
 
-  <div class="lightbox" id="lightbox" hidden><div class="lb-img" id="lbImg"></div><button class="lb-close" id="lbClose" aria-label="Close">×</button></div>
+  <div class="lightbox" id="lightbox" hidden><div class="lb-img" id="lbImg"></div><button class="lb-close" id="lbClose" aria-label="Close" data-i18n-attr="aria-label:screens.close">×</button></div>
 
-  <script src="/config.js"></script><script src="/app.js"></script>
+  <script src="/config.js"></script><script src="/i18n.js"></script><script src="/app.js"></script>
 </body>
 </html>

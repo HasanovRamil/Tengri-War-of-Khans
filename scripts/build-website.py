@@ -11,13 +11,16 @@ The website (website/) no longer loads anything from GitHub: it gets small, wate
 Only rulers drawn in the new art style are shown (OLD_STYLE lists the kingdoms still waiting for new art:
 take a kingdom out of that list once its godot/art/kings/<civ>.webp is redrawn, then run this again).
 Screenshots: every .png/.jpg in store/website-shots/ (outside website/, so the originals are never served) if it has any, else store/itch-screenshots/.
-Needs Pillow.
+Needs Pillow. `python3 scripts/build-website.py --data` writes only website/data/kingdoms.json (names in every language).
 """
 import json
 import os
 import sys
 
-from PIL import Image, ImageDraw, ImageFont
+try:
+    from PIL import Image, ImageDraw, ImageFont
+except ImportError:  # --data needs no Pillow
+    Image = ImageDraw = ImageFont = None
 
 ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
 OUT = os.path.join(ROOT, 'website')
@@ -111,10 +114,8 @@ def main():
             continue
         im = fit(Image.open(src).convert('RGBA'), 320)
         save(watermark(im, LOGO, 13, 160, 0.6, 140), os.path.join(kings_dir, f'{cid}.webp'), 74)
-        shown.append({'id': cid, 'name': c.get('name', cid), 'short': c.get('short') or c.get('name') or cid,
-                      'king': c.get('king', ''), 'title': c.get('title', ''), 'group': c.get('group', '')})
-    with open(os.path.join(OUT, 'data', 'kingdoms.json') if os.path.isdir(os.path.join(OUT, 'data')) else _mk(os.path.join(OUT, 'data', 'kingdoms.json')), 'w', encoding='utf-8') as fh:
-        json.dump(shown, fh, ensure_ascii=False, separators=(',', ':'))
+        shown.append(cid)
+    write_kingdoms(civs, shown)
 
     # screenshots
     src_dir = os.path.join(ROOT, 'store', 'website-shots')
@@ -131,10 +132,47 @@ def main():
     print(f'logo, hero, {len(shown)} kingdoms ({len(OLD_STYLE)} waiting for new art), {len(files)} screenshots from {os.path.relpath(src_dir, ROOT)}')
 
 
+# the site's languages besides Azerbaijani (the game's own: godot/scripts/app.gd LANGS, website/i18n.js)
+LANGS = ('tr', 'en', 'ru')
+
+
+def write_kingdoms(civs, ids):
+    """website/data/kingdoms.json: each kingdom in Azerbaijani, and in "t" its name, short name, ruler and title in
+    the other languages, from the game's own translations (shared/i18n/<lang>.json data.civs: name, short, title, king)"""
+    tables = {}
+    for lang in LANGS:
+        with open(os.path.join(ROOT, 'shared/i18n', f'{lang}.json'), encoding='utf-8') as fh:
+            tables[lang] = json.load(fh).get('data', {}).get('civs', {})
+    out = []
+    for cid in ids:
+        c = civs[cid]
+        k = {'id': cid, 'name': c.get('name', cid), 'short': c.get('short') or c.get('name') or cid,
+             'king': c.get('king', ''), 'title': c.get('title', ''), 'group': c.get('group', ''), 't': {}}
+        for lang, tb in tables.items():
+            r = tb.get(cid)
+            if r and len(r) > 3:
+                k['t'][lang] = {'name': r[0], 'short': r[1], 'title': r[2], 'king': r[3]}
+        out.append(k)
+    path = _mk(os.path.join(OUT, 'data', 'kingdoms.json'))
+    with open(path, 'w', encoding='utf-8') as fh:
+        json.dump(out, fh, ensure_ascii=False, separators=(',', ':'))
+    return out
+
+
+def data_only():
+    """--data: only website/data/kingdoms.json again, for the kingdoms whose cards are already built (no images)"""
+    with open(os.path.join(ROOT, 'shared/civs.json'), encoding='utf-8') as fh:
+        civs = json.load(fh)
+    kings_dir = os.path.join(IMG, 'kings')
+    ids = [cid for cid in civs if os.path.exists(os.path.join(kings_dir, f'{cid}.webp'))]
+    write_kingdoms(civs, ids)
+    print(f'{len(ids)} kingdoms in {len(LANGS) + 1} languages')
+
+
 def _mk(path):
     os.makedirs(os.path.dirname(path), exist_ok=True)
     return path
 
 
 if __name__ == '__main__':
-    sys.exit(main())
+    sys.exit(data_only() if '--data' in sys.argv[1:] else main())

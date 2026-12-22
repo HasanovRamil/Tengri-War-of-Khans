@@ -1,6 +1,33 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://tengriwarofkhans.com/</loc></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url><loc>https://tengriwarofkhans.com/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tengriwarofkhans.com/"/>
+    <xhtml:link rel="alternate" hreflang="az" href="https://tengriwarofkhans.com/?lang=az"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://tengriwarofkhans.com/?lang=tr"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://tengriwarofkhans.com/?lang=ru"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tengriwarofkhans.com/"/>
+  </url>
+  <url><loc>https://tengriwarofkhans.com/?lang=az</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tengriwarofkhans.com/"/>
+    <xhtml:link rel="alternate" hreflang="az" href="https://tengriwarofkhans.com/?lang=az"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://tengriwarofkhans.com/?lang=tr"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://tengriwarofkhans.com/?lang=ru"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tengriwarofkhans.com/"/>
+  </url>
+  <url><loc>https://tengriwarofkhans.com/?lang=tr</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tengriwarofkhans.com/"/>
+    <xhtml:link rel="alternate" hreflang="az" href="https://tengriwarofkhans.com/?lang=az"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://tengriwarofkhans.com/?lang=tr"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://tengriwarofkhans.com/?lang=ru"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tengriwarofkhans.com/"/>
+  </url>
+  <url><loc>https://tengriwarofkhans.com/?lang=ru</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tengriwarofkhans.com/"/>
+    <xhtml:link rel="alternate" hreflang="az" href="https://tengriwarofkhans.com/?lang=az"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://tengriwarofkhans.com/?lang=tr"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://tengriwarofkhans.com/?lang=ru"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tengriwarofkhans.com/"/>
+  </url>
   <url><loc>https://tengriwarofkhans.com/privacy</loc></url>
   <url><loc>https://tengriwarofkhans.com/terms</loc></url>
   <url><loc>https://tengriwarofkhans.com/contact</loc></url>
