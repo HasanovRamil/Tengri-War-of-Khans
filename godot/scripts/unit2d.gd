@@ -317,7 +317,7 @@ func _load_unit_flag(cid: String) -> Texture2D:
 	return _unit_flag_cache[cid]
 
 
-## Esgerler ve gemilerde ucbucaq bayraq, Serkerdelerde kral kimi kvadrat/duzbucaqli bayraq
+## Hamida duzbucaqli bayraq: esgerler ve gemilerde kicik, Serkerdelerde kral kimi boyuk
 func _draw_unit_flag(ut: String, cid: String, fallback_col: Color) -> void:
 	# 3D kral spayti onsuz da oz bayragini tutur, ikinci bayraq cekme
 	if ut == "king":
@@ -344,18 +344,15 @@ func _draw_unit_flag(ut: String, cid: String, fallback_col: Color) -> void:
 			draw_rect(rect, fallback_col)
 		draw_rect(rect, Color("e6c15a"), false, 1.1)
 	else:
-		# Butun diger esgerler ve gemiler: ucbucaq bayraq (pennant)
-		var pts := PackedVector2Array([
-			top_pos + Vector2(1.0, 0.0),
-			top_pos + Vector2(1.0 + flag_w, flag_h * 0.5),
-			top_pos + Vector2(1.0, flag_h),
-		])
+		# Butun diger esgerler ve gemiler: kicik duzbucaqli bayraq (ucbucaq yox, Ramil 2026-12-22)
+		var small := Rect2(top_pos + Vector2(1.0, 0.0), Vector2(flag_w, flag_h))
 		if tex != null:
-			var uvs := PackedVector2Array([Vector2(0.0, 0.0), Vector2(1.0, 0.5), Vector2(0.0, 1.0)])
-			draw_polygon(pts, PackedColorArray([Color.WHITE, Color.WHITE, Color.WHITE]), uvs, tex)
+			draw_texture_rect(tex, small, false)
 		else:
-			draw_colored_polygon(pts, fallback_col)
-		draw_polyline(PackedVector2Array([pts[0], pts[1], pts[2], pts[0]]), Color(0.15, 0.12, 0.08, 0.55), 0.8, true)
+			draw_rect(small, fallback_col)
+		draw_rect(small, Color(0.15, 0.12, 0.08, 0.55), false, 0.8)
+
+
 static var _king_3d_cache := {}
 
 
