@@ -12,8 +12,9 @@ name: Godot build (Android APK/AAB, Windows, macOS, Web)
 #   ANDROID_KEYSTORE_USER, ANDROID_KEYSTORE_PASS and ANDROID_KEY_PASS secrets are set).
 #
 # Windows: on main the build is published for `bash server/deploy.sh`: version.json and the Web build
-# on the godot-dist branch, the installer (Tengri-Setup.exe) and the game pack of this build (tengri-<build>.pck)
-# as assets of the GitHub release windows-latest (both grew past GitHub's 100 MB limit for a file in git).
+# on the godot-dist branch, the installer (Tengri-Setup.exe), the game pack of this build (tengri-<build>.pck)
+# and the Web build's own pack (web/index.pck as web-<build>.pck) as assets of the GitHub release windows-latest
+# (all three grew past GitHub's 100 MB limit for a file in git).
 # deploy.sh downloads the pack to the server (/desktop/godot/...); installed games download the new pack and
 # offer "Yenidən başlat" (scripts/boot.gd); version.json → installer and …/windows point to the release. macOS: Tengri-macOS.zip (universal .app, ad-hoc signed,
 # not notarized) is too big for a git branch (>100 MB), so it is a GitHub release asset (tag mac-latest);
@@ -431,8 +432,10 @@ jobs:
           R=${{ github.repository }}
           gh release view windows-latest -R "$R" > /dev/null 2>&1 || \
             gh release create windows-latest -R "$R" --title "Tengri: War of Khans — Windows" --latest=false \
-              --notes "Windows quraşdırıcısı (Tengri-Setup.exe) və serverin yeniləmə paketi (tengri-<build>.pck)."
-          gh release upload windows-latest build/godot/setup/Tengri-Setup.exe build/godot/dist/tengri-$BUILD.pck -R "$R" --clobber
+              --notes "Windows quraşdırıcısı (Tengri-Setup.exe), serverin yeniləmə paketi (tengri-<build>.pck) və Web oyunun paketi (web-<build>.pck)."
+          # the Web game's pack (web/index.pck) is over 100 MB too: deploy.sh puts it back as web/index.pck
+          cp build/godot/web/index.pck build/godot/web-$BUILD.pck
+          gh release upload windows-latest build/godot/setup/Tengri-Setup.exe build/godot/dist/tengri-$BUILD.pck build/godot/web-$BUILD.pck -R "$R" --clobber
       - name: Publish on godot-dist
         if: steps.newest.outputs.ok == 'true'
         run: |
@@ -440,13 +443,17 @@ jobs:
           REL="https://github.com/${{ github.repository }}/releases/download"
           mkdir -p dist
           mv build/godot/web dist/web
+          WEB_SHA=$(sha256sum dist/web/index.pck | cut -d' ' -f1)
+          rm dist/web/index.pck
           BASE=$(jq -r .base godot/build.json)
           SHA=$(sha256sum build/godot/dist/tengri-$N.pck | cut -d' ' -f1)
-          # pck: the file name, downloaded by deploy.sh from pck_url; installer: a full address (scripts/boot.gd opens it as is)
+          # pck: the file name, downloaded by deploy.sh from pck_url; installer: a full address (scripts/boot.gd opens it as is);
+          # web_pck_url: the Web game's web/index.pck, downloaded by deploy.sh
           jq -n --argjson build $N --arg base "$BASE" --arg pck "tengri-$N.pck" --arg sha "$SHA" \
             --arg pckurl "$REL/windows-latest/tengri-$N.pck" --arg installer "$REL/windows-latest/Tengri-Setup.exe" \
+            --arg weburl "$REL/windows-latest/web-$N.pck" --arg websha "$WEB_SHA" \
             --arg mac "$REL/mac-latest/Tengri-macOS.zip" --arg commit "${GITHUB_SHA::7}" --arg date "$(date -u +%FT%TZ)" \
-            '{build: $build, base: $base, pck: $pck, pck_url: $pckurl, sha256: $sha, installer: $installer, mac: $mac, commit: $commit, date: $date}' > dist/version.json
+            '{build: $build, base: $base, pck: $pck, pck_url: $pckurl, sha256: $sha, web_pck_url: $weburl, web_sha256: $websha, installer: $installer, mac: $mac, commit: $commit, date: $date}' > dist/version.json
           cat dist/version.json
           cd dist
           git init -q -b godot-dist
@@ -464,8 +471,8 @@ jobs:
           R=${{ github.repository }}
           for a in $(gh release view windows-latest -R "$R" --json assets --jq '.assets[].name'); do
             case "$a" in
-              tengri-$BUILD.pck) ;;
-              tengri-*.pck) gh release delete-asset windows-latest "$a" -R "$R" --yes || true ;;
+              tengri-$BUILD.pck|web-$BUILD.pck) ;;
+              tengri-*.pck|web-*.pck) gh release delete-asset windows-latest "$a" -R "$R" --yes || true ;;
             esac
           done
   # main only: the same builds on itch.io (butler), each with a version number. Windows goes as the
