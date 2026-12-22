@@ -1,0 +1,29 @@
+/* the ruler and kingdom pages (server/site-pages.ts), on top of styles.css */
+.page-main{padding:108px 0 64px}
+.page-cta{margin-left:auto}
+.crumbs{font-size:13px;color:var(--muted);margin-bottom:28px}
+.crumbs a:hover,.names a:hover,.more:hover{text-decoration:underline}
+.page h1{font-size:clamp(34px,5vw,58px);margin-bottom:18px}
+.page section{margin-top:42px}
+.page section h2{font-size:clamp(21px,2.6vw,29px);margin-bottom:14px}
+.page section ul{padding-left:20px;margin:0 0 14px}
+.lead-text{font-size:18px;color:#d9d1c2;max-width:680px}
+.aka{color:var(--muted)}
+.ruler{display:grid;grid-template-columns:minmax(200px,320px) 1fr;gap:40px;align-items:center}
+.ruler.no-art{display:block}
+.ruler img,.r-card img{width:100%;height:auto;aspect-ratio:1;object-fit:contain}
+.unit{display:flex;flex-wrap:wrap;gap:12px;margin:0}
+.unit div{min-width:104px;padding:12px 16px;border:1px solid var(--line);border-radius:14px;background:var(--panel)}
+.unit dt{font-size:13px;color:var(--muted)}
+.unit dd{margin:2px 0 0;font-size:24px;font-weight:700;color:var(--gold2)}
+.page section .names{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.names li{padding:6px 14px;border:1px solid var(--line);border-radius:999px;font-size:14px;color:#d8d1c4}
+.names a,.more{color:var(--gold2)}
+.r-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:28px}
+.r-card{padding:20px;border:1px solid var(--line);border-radius:var(--radius);background:var(--panel)}
+.r-card:hover{border-color:var(--gold)}
+.r-card h3{font-size:21px;margin:10px 0 6px}
+.r-card p{margin:0;color:var(--muted);font-size:14px}
+.page-play{display:flex;flex-wrap:wrap;gap:14px;margin-top:48px}
+.page .legal a[aria-current]{color:var(--gold2)}
+@media (max-width:760px){.ruler{grid-template-columns:1fr;gap:16px}.ruler img{max-width:260px;margin:0 auto;display:block}.page-main{padding-top:92px}}

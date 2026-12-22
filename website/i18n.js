@@ -10,16 +10,16 @@ window.TENGRI_I18N = {
   FALLBACK: "en",
   T: {
     "meta.title": {
-      en: "TENGRI: WAR OF KHANS — Official Website",
-      az: "TENGRI: WAR OF KHANS — Rəsmi sayt",
-      tr: "TENGRI: WAR OF KHANS — Resmî site",
-      ru: "TENGRI: WAR OF KHANS — Официальный сайт",
+      en: "Tengri: War of Khans — free turn-based strategy game",
+      az: "Tengri: War of Khans — pulsuz növbəli strategiya oyunu",
+      tr: "Tengri: War of Khans — ücretsiz sıra tabanlı strateji oyunu",
+      ru: "Tengri: War of Khans — бесплатная пошаговая стратегия",
     },
     "meta.description": {
-      en: "TENGRI: WAR OF KHANS — a turn-based grand strategy game. Lead legendary khanates, build an empire and shape history. Free on Android, Windows, macOS and in your browser.",
-      az: "TENGRI: WAR OF KHANS — növbəli qlobal strategiya oyunu. Əfsanəvi xanlıqlara başçılıq et, imperiya qur və tarixi dəyiş. Android, Windows, macOS və brauzerdə pulsuz.",
-      tr: "TENGRI: WAR OF KHANS — sıra tabanlı büyük strateji oyunu. Efsanevi hanlıklara liderlik et, bir imparatorluk kur ve tarihi şekillendir. Android, Windows, macOS ve tarayıcıda ücretsiz.",
-      ru: "TENGRI: WAR OF KHANS — пошаговая глобальная стратегия. Веди легендарные ханства, строй империю и меняй историю. Бесплатно на Android, Windows, macOS и в браузере.",
+      en: "Free turn-based strategy game in your browser. Lead Attila, Genghis Khan, Suleiman, Timur, Caesar or Napoleon and build an empire. Also on Windows and macOS.",
+      az: "Brauzerdə pulsuz növbəli strategiya oyunu. Atilla, Çingiz Xan, Sultan Süleyman, Əmir Teymur, Şah İsmayıl və ya Napoleon ilə imperiya qur. Windows və macOS-da da var.",
+      tr: "Tarayıcıda ücretsiz sıra tabanlı strateji oyunu. Attila, Cengiz Han, Kanuni, Fatih, Timur veya Napolyon ile imparatorluğunu kur. Windows ve macOS'ta da var.",
+      ru: "Бесплатная пошаговая стратегия в браузере. Веди Аттилу, Чингисхана, Сулеймана, Тимура, Цезаря или Наполеона и строй империю. Также на Windows и macOS.",
     },
     "meta.ogDescription": {
       en: "Lead legendary khanates, build an empire and shape history.",
@@ -28,6 +28,7 @@ window.TENGRI_I18N = {
       ru: "Веди легендарные ханства, строй империю и меняй историю.",
     },
     "lang.label": { en: "Language", az: "Dil", tr: "Dil", ru: "Язык" },
+    "nav.rulers": { en: "Rulers", az: "Hökmdarlar", tr: "Hükümdarlar", ru: "Правители" },
     "nav.home": { en: "TENGRI: War of Khans — home", az: "TENGRI: War of Khans — ana səhifə", tr: "TENGRI: War of Khans — ana sayfa", ru: "TENGRI: War of Khans — на главную" },
     "nav.game": { en: "The game", az: "Oyun", tr: "Oyun", ru: "Об игре" },
     "nav.kingdoms": { en: "Kingdoms", az: "Dövlətlər", tr: "Devletler", ru: "Государства" },

@@ -31,6 +31,7 @@ import { Analytics, sha256, type CatalogPrice } from './analytics';
 import { mountAdminAnalytics, limiter, type AccountRow } from './admin-analytics';
 import { ADMIN_PAGE_HEADERS, adminPathFrom } from './admin-path';
 import { SiteCounter, isWebGameStart } from './site-counts';
+import { buildSitePages } from './site-pages';
 import { admobConfig, fetchAdmobReport, fetchPlayOrder } from './revenue-sources';
 import { QUT, ADMIN_GIFT_MAX_QUT, creditAdminGift, creditPromo, normPromo, addGame, buyRotation, buyRuler, claimLevel, claimMission, claimStarter, claimStreak, claimVideo, collectionState, completeCollection, creditOnline, creditPack, creditVideo, openChest, openWeekly, parseQutPack, payLeaderboard, refundPack, restoreStreak, rotationOf, rulerPrice, snapshot as walletSnapshot, standings, weekEnds, weekNumber, type OnlineResult, type Wallet } from '../src/game/wallet';
 import { COLLECTIONS, ROSTER, RULER_BY_ID, ownsRuler, onSale, playable } from '../src/game/roster';
@@ -3989,6 +3990,19 @@ app.post('/api/admin/games/:id/delete', adminAuth, (req, res) => {
   ping(g);
   res.json({ ok: true });
 });
+
+// The website's ruler, kingdom and translated home pages (server/site-pages.ts), made once at start
+{
+  const { pages, sitemap } = buildSitePages(path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'website'));
+  app.get('/sitemap-rulers.xml', (_req, res) => void res.type('application/xml').send(sitemap));
+  app.get(/^\/(?:(?:az|tr|ru)(?:\/|$)|rulers(?:\/|$)|kingdoms(?:\/|$))/, (req, res, next) => {
+    const page = pages.get(req.path);
+    if (page) return void res.type('html').setHeader('Cache-Control', 'no-cache').send(page);
+    // one address per page: without the last slash → with it
+    if (pages.has(req.path + '/')) return void res.redirect(301, req.path + '/');
+    next();
+  });
+}
 
 // The official website (website/: the home page, its styles and scripts, robots.txt, sitemap.xml). Caddy can serve
 // these files itself, but the server serves them too, so https://tengriwarofkhans.com/ shows the site whatever

@@ -18,7 +18,7 @@ The site speaks the game's languages: Azerbaijani, Turkish, English and Russian 
 - `index.html` holds the English text, so the page reads in English before the script runs, without JavaScript and for
   search engines. `i18n.js` has every text in the four languages; an element names its text with `data-i18n`,
   `data-i18n-html` (text with `<br>`/`<span>`) or `data-i18n-attr="placeholder:key; aria-label:key"`.
-- Which language: `?lang=az|tr|en|ru` in the address, else the one picked before in this browser (localStorage), else the
+- Which language: `/az/`, `/tr/`, `/ru/` (or the older `?lang=az|tr|en|ru`) in the address, else the one picked before in this browser (localStorage), else the
   browser's first language that the game has, else English. The picker in the top bar keeps the pick and puts it in the
   address, so a shared link opens in that language. `hreflang` links in the page and `sitemap.xml` name the four addresses.
 - The kingdoms' names, rulers and titles come from the game's own translations (`shared/i18n/<lang>.json` data.civs):
@@ -26,6 +26,14 @@ The site speaks the game's languages: Azerbaijani, Turkish, English and Russian 
 - A new language: one entry in `LANGS` and one text per key in `i18n.js`, one more in `LANGS` of
   `scripts/build-website.py`, a menu row in `index.html` and an `hreflang` line in `index.html` and `sitemap.xml`.
 - The legal pages (`/privacy`, `/terms`, `/contact`, …) come from the game server (`server/index.ts`, `shared/privacy.json`), not from this folder.
+
+## Ruler and kingdom pages (search engines)
+`server/site-pages.ts` makes them when the server starts, from `shared/*.json`, in the four languages: `/rulers/`,
+`/rulers/<name>/` (the three main rulers of each kingdom), `/kingdoms/<id>/` (with every ruler of the catalogue) and the
+translated home pages `/az/`, `/tr/`, `/ru/`. They are listed in `/sitemap-rulers.xml`. Their look is `pages.css`, their
+pictures `img/rulers/` (`python3 scripts/build-website.py --rulers`). Names of the other rulers in English, Turkish and
+Russian: `server/ruler-names.json`. A change there needs a server restart (`server/deploy.sh`). Test: `npx tsx
+site-pages-test.ts` in `server/`.
 
 ## Run locally
 Start the game server (`cd server && npm start`): it serves this folder at http://127.0.0.1:1313/, with the legal

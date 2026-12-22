@@ -11,7 +11,7 @@ The website (website/) no longer loads anything from GitHub: it gets small, wate
 Only rulers drawn in the new art style are shown (OLD_STYLE lists the kingdoms still waiting for new art:
 take a kingdom out of that list once its godot/art/kings/<civ>.webp is redrawn, then run this again).
 Screenshots: every .png/.jpg in store/website-shots/ (outside website/, so the originals are never served) if it has any, else store/itch-screenshots/.
-Needs Pillow. `python3 scripts/build-website.py --data` writes only website/data/kingdoms.json (names in every language).
+Needs Pillow. `python3 scripts/build-website.py --data` writes only website/data/kingdoms.json (names in every language), `--rulers` only website/img/rulers/.
 """
 import json
 import os
@@ -116,6 +116,7 @@ def main():
         save(watermark(im, LOGO, 13, 160, 0.6, 140), os.path.join(kings_dir, f'{cid}.webp'), 74)
         shown.append(cid)
     write_kingdoms(civs, shown)
+    ruler_cards(civs)
 
     # screenshots
     src_dir = os.path.join(ROOT, 'store', 'website-shots')
@@ -130,6 +131,29 @@ def main():
         im = fit(Image.open(os.path.join(src_dir, f)).convert('RGB'), 1280)
         save(watermark(im, LOGO, max(18, im.width // 45), 70, 0.45, 110), os.path.join(shots_dir, f'{i}.webp'), 72)
     print(f'logo, hero, {len(shown)} kingdoms ({len(OLD_STYLE)} waiting for new art), {len(files)} screenshots from {os.path.relpath(src_dir, ROOT)}')
+
+
+def ruler_cards(civs):
+    """website/img/rulers/<civ>_<level>.webp: the three main rulers of each kingdom for their own pages
+    (server/site-pages.ts), watermarked like the cards; kingdoms in OLD_STYLE get a page without a picture"""
+    global LOGO
+    if LOGO is None:
+        LOGO = Image.open(os.path.join(ROOT, 'godot/art/brand/icon_fg_432.png')).convert('RGBA')
+        LOGO = LOGO.crop(LOGO.getbbox())
+    out = os.path.join(IMG, 'rulers')
+    os.makedirs(out, exist_ok=True)
+    for f in os.listdir(out):
+        os.remove(os.path.join(out, f))
+    n = 0
+    for cid in civs:
+        for level in (1, 2, 3):
+            src = os.path.join(ROOT, 'godot/art/kings', f'{cid}_{level - 1}.webp')
+            if cid in OLD_STYLE or not os.path.exists(src):
+                continue
+            im = fit(Image.open(src).convert('RGBA'), 320)
+            save(watermark(im, LOGO, 13, 160, 0.6, 140), os.path.join(out, f'{cid}_{level}.webp'), 74)
+            n += 1
+    print(f'{n} ruler pictures')
 
 
 # the site's languages besides Azerbaijani (the game's own: godot/scripts/app.gd LANGS, website/i18n.js)
@@ -175,4 +199,7 @@ def _mk(path):
 
 
 if __name__ == '__main__':
+    if '--rulers' in sys.argv[1:]:
+        with open(os.path.join(ROOT, 'shared/civs.json'), encoding='utf-8') as civ_file:
+            sys.exit(ruler_cards(json.load(civ_file)))
     sys.exit(data_only() if '--data' in sys.argv[1:] else main())
