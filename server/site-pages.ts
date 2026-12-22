@@ -9,6 +9,7 @@
 // instead of getting hundreds of near-empty pages, which search engines treat as spam. Their names in English, Turkish
 // and Russian are in server/ruler-names.json; one missing there is left out, never guessed; the newer
 // languages show the English name. The texts are in server/site-texts.ts.
+import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';
@@ -175,6 +176,16 @@ ${Object.keys(civs).map((id) => `<section><h2><a href="${prefix(l)}${kingPath(id
   return layout(l, '/rulers/', { title: t('listTitle', l), desc: t('listDesc', l), crumbs: [[t('rulers', l), `${prefix(l)}/rulers/`]], body });
 }
 
+/** The page's own styles and scripts with the hash of their content in the address: a changed file is a new address,
+ *  so no browser mixes a new page with an old cached style */
+export function stampAssets(root: string, html: string): string {
+  return html.replace(/((?:href|src)="\/([\w-]+\.(?:css|js)))(?:\?v=[0-9a-f]+)?"/g, (m, address: string, file: string) => {
+    const f = path.join(root, file);
+    if (!fs.existsSync(f)) return m;
+    return `${address}?v=${crypto.createHash('sha256').update(fs.readFileSync(f)).digest('hex').slice(0, 8)}"`;
+  });
+}
+
 /** website/index.html with the texts of website/i18n.js put in, so the page is in its language before any script runs */
 function homePage(root: string, l: Lang): string {
   const box: { window: { TENGRI_I18N?: { T: Record<string, Record<string, string>> } } } = { window: {} };
@@ -206,6 +217,7 @@ export function buildSitePages(root: string): { pages: Map<string, () => string>
     for (const id of Object.keys(civs)) pages.set(prefix(l) + kingPath(id), () => kingdomPage(root, l, id));
     for (const r of main) pages.set(prefix(l) + rulerPath(r), () => rulerPage(root, l, r));
   }
+  for (const [p, make] of pages) pages.set(p, () => stampAssets(root, make()));
   let sitemap = '';
   const makeSitemap = () => {
     const entries = paths.flatMap((p) => {
