@@ -844,7 +844,6 @@
     "tur həll olunur...": "正在结算回合...",
     "Özəlliklər": "特性",
     "Başlanğıc: {tech}": "初始：{tech}",
-    "Neytral kənd – bir tur orada dayanıb tut": "中立村庄——在那里停留一回合即可占领",
     "Neytral kənd": "中立村庄",
     "Şəhəri tut": "占领城市",
     "Kəndi tut": "占领村庄",
@@ -1798,7 +1797,17 @@
     "Səndə olmayanlar": "未拥有",
     "Burada artıq kəndli işləyir": "这里已有村民在劳作",
     "Krallıq təklifi artıq əlçatan deyil": "王国礼包已不再提供",
-    "Ödəniş açılmadı": "无法打开支付"
+    "Ödəniş açılmadı": "无法打开支付",
+    "HƏR": "移动",
+    "MƏS": "射程",
+    "Neytral kənd – əsgərin turu burada başlasın, sonra «Kəndi tut» düyməsini bas": "中立村庄——让士兵在此开始回合，然后点击「占领村庄」",
+    "Plan: təxminən {d} zərər": "计划：约 {d} 点伤害",
+    "düşmən həlak ola bilər": "敌人可能阵亡",
+    "Düşmən tur sonunda əvvəl yeriyib uzaqlaşsa, zərbə boşa gedə bilər.": "若敌人在回合结束时先行离开，这次攻击可能落空。",
+    "Boş kəndli yoxdur: hamısı işləyir. Şəhərdə yeni kəndli hazırla.": "没有空闲村民：都在工作。请在城市训练新村民。",
+    "Kəndlilər üçün boş bina yoxdur: şəhər torpağında yeni bina tik.": "没有空闲建筑给村民：请在城市土地上新建。",
+    "{units}: Qışla {n} lazımdır": "{units}：需要 {n} 级兵营",
+    "{units}: həmin səviyyəli qışla boş olmalıdır": "{units}：需要该等级的兵营空出来"
   },
   "data": {
     "civs": {

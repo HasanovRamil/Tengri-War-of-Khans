@@ -844,7 +844,6 @@
     "tur həll olunur...": "resolving the turn...",
     "Özəlliklər": "Traits",
     "Başlanğıc: {tech}": "Start: {tech}",
-    "Neytral kənd – bir tur orada dayanıb tut": "Neutral village – stay there one turn to take it",
     "Neytral kənd": "Neutral village",
     "Şəhəri tut": "Take city",
     "Kəndi tut": "Take village",
@@ -1798,7 +1797,17 @@
     "Səndə olmayanlar": "Not owned",
     "Burada artıq kəndli işləyir": "A villager already works here",
     "Krallıq təklifi artıq əlçatan deyil": "The kingdom offer is no longer available",
-    "Ödəniş açılmadı": "Could not open the payment"
+    "Ödəniş açılmadı": "Could not open the payment",
+    "HƏR": "MOV",
+    "MƏS": "RNG",
+    "Neytral kənd – əsgərin turu burada başlasın, sonra «Kəndi tut» düyməsini bas": "Neutral village – start a turn here with a soldier, then press «Take village»",
+    "Plan: təxminən {d} zərər": "Plan: about {d} damage",
+    "düşmən həlak ola bilər": "the enemy may fall",
+    "Düşmən tur sonunda əvvəl yeriyib uzaqlaşsa, zərbə boşa gedə bilər.": "If the enemy moves away first at the end of the turn, the blow may miss.",
+    "Boş kəndli yoxdur: hamısı işləyir. Şəhərdə yeni kəndli hazırla.": "No idle villagers: all are working. Train a new villager in a city.",
+    "Kəndlilər üçün boş bina yoxdur: şəhər torpağında yeni bina tik.": "No free buildings for villagers: build a new one on city land.",
+    "{units}: Qışla {n} lazımdır": "{units}: needs Barracks {n}",
+    "{units}: həmin səviyyəli qışla boş olmalıdır": "{units}: a barracks of that level must be free"
   },
   "data": {
     "civs": {

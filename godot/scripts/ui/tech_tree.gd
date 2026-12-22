@@ -47,6 +47,8 @@ var _ptr := {} # pointer index -> position
 var _start := {}
 var _moved := false
 var _cam_key := ""
+var _placed := false # this tree has been placed once: later resizes keep it still
+var _placed_size := Vector2.ZERO
 
 
 ## `ruler_`: which of the state's three rulers leads (0…2): his own portrait goes in the centre
@@ -161,16 +163,39 @@ func _min_zoom() -> float:
 func _on_resized() -> void:
 	if size.x < 2:
 		return
-	if _cams.has(_cam_key):
-		# the player moved the camera before (the screen is rebuilt after every order): keep it
-		var k: Array = _cams[_cam_key]
+	if _cams.has(_cam_key) or _placed:
+		# The camera is kept: after the screen is rebuilt (after every order), and while the info panel under
+		# the tree grows and shrinks with each pick. Centring again would make the tree jump, so the top
+		# edge stays where it was and the camera moves only to keep the picked research in view.
+		var k: Array = _cams.get(_cam_key, [_cam, _zoom, _placed_size])
 		_zoom = k[1]
-		_cam = k[0] + (size - k[2]) / 2
+		_cam = k[0] + Vector2((size.x - k[2].x) / 2, 0)
+		_reveal_picked()
+		if _cams.has(_cam_key):
+			_keep()
 	else:
-		# start at a readable size, centred on the ruler
+		# start at a readable size, centred on the ruler (not remembered until the player moves it)
 		center(maxf(_min_zoom(), 0.8))
 		_cams.erase(_cam_key)
+	_placed = true
+	_placed_size = size
 	queue_redraw()
+
+
+## Scroll as little as needed so the picked research is not cut off by the bottom (or top) edge
+func _reveal_picked() -> void:
+	if picked == "":
+		return
+	for n in _nodes:
+		if n.tech.id != picked:
+			continue
+		var p := _s(n.pos)
+		var r := (NODE / 2 + 12) * _zoom
+		if p.y + r > size.y:
+			_cam.y -= p.y + r - size.y
+		elif p.y - r < 0:
+			_cam.y -= p.y - r
+		return
 
 
 func center(z: float) -> void:

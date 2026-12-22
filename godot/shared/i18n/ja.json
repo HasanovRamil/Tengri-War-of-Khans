@@ -844,7 +844,6 @@
     "tur həll olunur...": "ターンを処理中...",
     "Özəlliklər": "特性",
     "Başlanğıc: {tech}": "初期研究：{tech}",
-    "Neytral kənd – bir tur orada dayanıb tut": "中立の村 – 1ターン留まると占領できます",
     "Neytral kənd": "中立の村",
     "Şəhəri tut": "都市を占領",
     "Kəndi tut": "村を占領",
@@ -1798,7 +1797,17 @@
     "Səndə olmayanlar": "未所持",
     "Burada artıq kəndli işləyir": "ここではすでに村人が働いています",
     "Krallıq təklifi artıq əlçatan deyil": "王国パックはもう購入できません",
-    "Ödəniş açılmadı": "支払いを開けませんでした"
+    "Ödəniş açılmadı": "支払いを開けませんでした",
+    "HƏR": "移動",
+    "MƏS": "射程",
+    "Neytral kənd – əsgərin turu burada başlasın, sonra «Kəndi tut» düyməsini bas": "中立の村 – 兵士がここでターンを始めたら「村を占領」を押す",
+    "Plan: təxminən {d} zərər": "予定：約 {d} ダメージ",
+    "düşmən həlak ola bilər": "敵を倒せるかもしれません",
+    "Düşmən tur sonunda əvvəl yeriyib uzaqlaşsa, zərbə boşa gedə bilər.": "ターン終了時に敵が先に移動すると、攻撃は空振りになることがあります。",
+    "Boş kəndli yoxdur: hamısı işləyir. Şəhərdə yeni kəndli hazırla.": "空いている村人はいません。都市で新しい村人を育成しましょう。",
+    "Kəndlilər üçün boş bina yoxdur: şəhər torpağında yeni bina tik.": "村人用の空き建物がありません。都市の土地に新しく建てましょう。",
+    "{units}: Qışla {n} lazımdır": "{units}：兵舎 {n} が必要",
+    "{units}: həmin səviyyəli qışla boş olmalıdır": "{units}：その等級の兵舎を空ける必要があります"
   },
   "data": {
     "civs": {

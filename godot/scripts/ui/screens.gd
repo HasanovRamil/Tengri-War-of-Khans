@@ -155,7 +155,9 @@ static func research(g) -> Control:
 	col.add_child(v)
 
 	var mode = s.get("diplomacyMode", "")
-	var tech_cost := func(t: Dictionary) -> int: return Data.tech_cost(t, cities, me.civId, me.techs, mode)
+	# priced as the round prices it (turn.gd: the tech's own entry): a state's own research (★) keeps its own
+	# tier there, while the tree copy takes the tier of the slot it fills, so the tree used to show a wrong price
+	var tech_cost := func(t: Dictionary) -> int: return Data.tech_cost(Data.all_techs.get(t.id, t), cities, me.civId, me.techs, mode)
 	var holder := Control.new()
 	holder.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	holder.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -512,20 +514,23 @@ static func _dip_people_card(g, s: Dictionary, me: Dictionary, p: Dictionary, no
 	v.add_child(row)
 	var room := Diplomacy.has_offer_room(s, g.ME, p.id)
 	# the friendly step first, then a trade, the hostile ones last
+	# without Embassy the offers can't be sent (the note at the top says so): no buttons that do nothing
 	if rel == "war":
-		row.add_child(UiKit.button("🕊 " + I18n.t("Sülh təklif et"), func(): g.order({"kind": "offer", "to": p.id, "give": {}, "want": {}, "treaty": "peace"}), "main", can_talk and room))
-		row.add_child(UiKit.button("🪙5 + 🕊", func(): g.order({"kind": "offer", "to": p.id, "give": {"gold": 5}, "want": {}, "treaty": "peace"}), "second", can_talk and room and me.resources.gold >= 5))
+		if can_talk:
+			row.add_child(UiKit.button("🕊 " + I18n.t("Sülh təklif et"), func(): g.order({"kind": "offer", "to": p.id, "give": {}, "want": {}, "treaty": "peace"}), "main", room))
+			row.add_child(UiKit.button("🪙5 + 🕊", func(): g.order({"kind": "offer", "to": p.id, "give": {"gold": 5}, "want": {}, "treaty": "peace"}), "second", room and me.resources.gold >= 5))
 	elif rel == "peace":
 		row.add_child(UiKit.button("🤝 " + I18n.t("İttifaq təklif et"), func(): g.order({"kind": "offer", "to": p.id, "give": {}, "want": {}, "treaty": "alliance"}), "second", can_ally and room and not s.get("teamMode", false)))
 	else:
 		row.add_child(UiKit.button("🎁 " + I18n.t("Hədiyyə göndər"), func(): composer(g, p, "gift"), "main"))
-	row.add_child(UiKit.button("📜 " + I18n.t("Təklif hazırla"), func(): composer(g, p, "trade"), "second", can_talk and room))
+	if can_talk:
+		row.add_child(UiKit.button("📜 " + I18n.t("Təklif hazırla"), func(): composer(g, p, "trade"), "second", room))
 	var strong: bool = mine >= theirs * Diplomacy.DEMAND_RATIO
-	if rel != "alliance":
-		row.add_child(UiKit.button("✊ " + I18n.t("Tələb et"), func(): composer(g, p, "demand"), "danger", can_talk and room and strong))
+	if rel != "alliance" and can_talk:
+		row.add_child(UiKit.button("✊ " + I18n.t("Tələb et"), func(): composer(g, p, "demand"), "danger", room and strong))
 	if rel != "war":
 		row.add_child(UiKit.button("⚔ " + I18n.t("Müharibə elan et"), func(): g.order({"kind": "declareWar", "target": p.id}), "danger"))
-	if rel != "alliance" and not strong:
+	if rel != "alliance" and not strong and can_talk:
 		v.add_child(UiKit.label(I18n.t("Tələb etmək üçün ordun ondan ən azı 1,5 qat güclü olmalıdır"), 13, UiKit.DIM))
 	return parts[0]
 

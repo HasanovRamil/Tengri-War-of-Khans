@@ -255,7 +255,7 @@ static func build(g, c: Vector2i) -> Control:
 		sub.add_child(tag)
 		_capture_row(g, s, box, city, unit_here)
 	elif city != null and city.get("owner") == null:
-		sub.add_child(_note(I18n.t("Neytral kənd – bir tur orada dayanıb tut"), 18, UiKit.DIM, sub != box))
+		sub.add_child(_note(I18n.t("Neytral kənd – əsgərin turu burada başlasın, sonra «Kəndi tut» düyməsini bas"), 18, UiKit.DIM, sub != box))
 	elif owner != null and not (city != null and city.get("owner") == g.ME) and owner != g.ME:
 		var op: Dictionary = Rules.player(s, owner)
 		var rel := "" if owner == g.ME else "  ·  " + I18n.t({"war": "müharibə", "peace": "sülh", "alliance": "ittifaq"}[Diplomacy.relation(s, g.ME, owner)])
@@ -451,7 +451,7 @@ static func _unit(g, box: VBoxContainer, u: Dictionary) -> void:
 		var delta := actual - baseline
 		var delta_color := "#65d69a" if delta > 0 else ("#ff7777" if delta < 0 else "#aab2bd")
 		var delta_text := "+" + str(delta) if delta > 0 else str(delta)
-		parts.append("%s %d [color=%s](%s)[/color]" % [pair[0], actual, delta_color, delta_text])
+		parts.append("%s %d [color=%s](%s)[/color]" % [I18n.t(pair[0]), actual, delta_color, delta_text])
 	compare.text = " · ".join(parts)
 	col.add_child(compare)
 	# the band keeps it short: the comparison with the standard soldier is in the tip
@@ -574,7 +574,7 @@ static func _city(g, box: VBoxContainer, city: Dictionary) -> void:
 		# the militia appears on the city tile: while someone stands there its button chooses that
 		# soldier and says to walk him off (it used to vanish, and nothing said how to get it back)
 		if String(ut) == "militia" and not free_tile:
-			var gb := _action_btn(_unit_icon_name("militia"), I18n.unit_name("militia", me.civId), Rules.unit_cost(me, "militia"), func(): g.guard_blocked(city), "second", true, me.resources)
+			var gb := _action_btn(_unit_icon_name("militia"), "⚠ " + I18n.unit_name("militia", me.civId), Rules.unit_cost(me, "militia"), func(): g.guard_blocked(city), "second", true, me.resources)
 			gb.tooltip_text = I18n.t("Mühafizəçi şəhərin öz torpağında çıxır: əvvəlcə oradakı əsgəri çək")
 			flow.add_child(gb)
 			continue
@@ -601,7 +601,11 @@ static func _city(g, box: VBoxContainer, city: Dictionary) -> void:
 	# at most one short hint, the most useful one
 	var hint := ""
 	var hint_col := UiKit.GOLD
-	if b_lvl == 0:
+	var locked := _barracks_locked(s, me, city)
+	if not free_tile and Rules.trainable_units(s, me, city).has("militia"):
+		# phones show no tooltips: say it under the buttons
+		hint = I18n.t("Şəhər xanası doludur – mühafizəçi üçün oranı boşalt")
+	elif b_lvl == 0:
 		hint = I18n.t("Ordu üçün şəhər torpağında Qışla tik")
 	elif Rules.free_barracks(s, city, 1) == null:
 		hint = I18n.t("Bütün qışlalar doludur – əsgəri qışladan çək və ya yeni qışla tik.")
@@ -610,6 +614,47 @@ static func _city(g, box: VBoxContainer, city: Dictionary) -> void:
 		hint_col = UiKit.TURQ
 	if hint != "" and not side:
 		box.add_child(UiKit.label(hint, 14, hint_col))
+	# soldiers the research opened that this city can't train yet: say what the barracks lacks
+	# (they used to be missing from the list with no word why)
+	if locked != "" and not side and b_lvl > 0:
+		box.add_child(UiKit.label(locked, 14, UiKit.DIM))
+
+
+## "Nizəçi: Qışla 2 lazımdır" for researched soldiers missing from the city's list ("" = none)
+static func _barracks_locked(s: Dictionary, me: Dictionary, city: Dictionary) -> String:
+	var can: Array = Rules.trainable_units(s, me, city)
+	var b_lvl: int = Rules.city_barracks_level(s, city.id)
+	var royal := Rules.royal_unit_of(me)
+	var army: Array = Rules.army_of(String(me.civId))
+	var want := []
+	for id in me.techs:
+		var tech = Data.all_techs.get(id)
+		if tech != null:
+			for ut in tech.get("unlocksUnits", []):
+				if not want.has(ut):
+					want.append(ut)
+	if royal != "" and not want.has(royal):
+		want.append(royal)
+	var need_lvl := {}
+	var busy := []
+	for ut in want:
+		if can.has(ut) or Rules.is_naval(ut) or (royal != "" and army.has(ut) and ut != royal):
+			continue
+		if String(me.civId) == "persia" and ut == "horseArcher":
+			continue
+		var lvl: int = Rules.unit_barracks_level(String(ut), String(me.civId), me.get("ruler"))
+		if lvl > b_lvl:
+			if not need_lvl.has(lvl):
+				need_lvl[lvl] = []
+			need_lvl[lvl].append(I18n.unit_name(ut, me.civId))
+		else:
+			busy.append(I18n.unit_name(ut, me.civId))
+	var lines := PackedStringArray()
+	for need in need_lvl:
+		lines.append(I18n.t("{units}: Qışla {n} lazımdır", {"units": ", ".join(PackedStringArray(need_lvl[need])), "n": need}))
+	if not busy.is_empty():
+		lines.append(I18n.t("{units}: həmin səviyyəli qışla boş olmalıdır", {"units": ", ".join(PackedStringArray(busy))}))
+	return "\n".join(lines)
 
 
 ## Count cities and other markets connected to this market tile via roads/cities/markets

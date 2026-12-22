@@ -363,7 +363,12 @@ func order(o: Dictionary) -> bool:
 		_sync_draft()
 	for e in ev:
 		Sfx.event(e, plan)
-		say(_event_line([e]))
+		if e.kind == "attack" and e.get("playerId") == ME:
+			# only a plan: the round is played at "Turu bitir", where an enemy that moves first may leave the target tile
+			say(I18n.t("Plan: təxminən {d} zərər", {"d": e.damage}) + (" · " + I18n.t("düşmən həlak ola bilər") if e.killed else "")
+				+ ". " + I18n.t("Düşmən tur sonunda əvvəl yeriyib uzaqlaşsa, zərbə boşa gedə bilər."))
+		else:
+			say(_event_line([e]))
 	if o.kind == "move":
 		var foe = Rules.unit_at(state, int(o.x), int(o.y))
 		if foe != null and foe.owner != ME and Diplomacy.hostile(state, ME, foe.owner):
@@ -752,7 +757,14 @@ func tap_tile(c: Vector2i) -> void:
 		if here != null and here.owner != ME and sees(c) and Diplomacy.hostile(plan, ME, here.owner) and not sel.attacked:
 			# the blow is aimed at the tile: whoever stands there when my turn comes is hit
 			var reach_now := attack_reach(sel, c)
+			var att_id: String = sel.id
 			if order({"kind": "attack", "unitId": sel.id, "targetId": here.id, "x": c.x, "y": c.y}):
+				# the panel follows the attacker (a kill moves it onto the target's tile in the plan); it used
+				# to keep showing the empty tile it left
+				var au = plan.units.get(att_id)
+				var at := Vector2i(int(au.x), int(au.y)) if au != null else c
+				if at != selected_tile:
+					select_tile(at)
 				# say at once whether the blow can land this round: a far target used to be ordered
 				# silently and the round ended with "Hədəfə çatmadı"
 				if reach_now == "walk":
@@ -784,7 +796,9 @@ func select_tile(c: Vector2i) -> void:
 	var u = Rules.unit_at(plan, c.x, c.y) if map.grid.in_bounds(c) and sees(c) else null
 	var was := selected_id
 	selected_id = u.id if u != null and u.owner == ME else ""
-	if selected_id != "" and selected_id != was and not busy:
+	# "Ready for orders!" is the soldiers' line (plural): not the ruler or a commander, and only while the soldier can act
+	if selected_id != "" and selected_id != was and not busy and u.type != "king" and u.type != "commander" \
+			and not u.get("moved", false) and not u.get("attacked", false) and not u.get("fresh", false):
 		Sfx.say_ready()
 	if map.grid.in_bounds(c):
 		selected.emit(c)
@@ -2457,7 +2471,12 @@ func next_free_workplace() -> void:
 	if busy or _screen != null:
 		return
 	var list := _free_workplaces()
-	if list.is_empty() or Rules.free_villagers(plan, ME) == 0:
+	# a tap that did nothing looked broken: say why
+	if Rules.free_villagers(plan, ME) == 0:
+		say(I18n.t("Boş kəndli yoxdur: hamısı işləyir. Şəhərdə yeni kəndli hazırla."))
+		return
+	if list.is_empty():
+		say(I18n.t("Kəndlilər üçün boş bina yoxdur: şəhər torpağında yeni bina tik."))
 		return
 	var at := 0
 	for i in list.size():
