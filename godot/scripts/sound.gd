@@ -17,7 +17,7 @@ const CANNONS := ["horseArtillery", "regimentalGun", "zamburak"]
 const CAMELS := ["zamburak", "fireCamel", "camelArcher", "desertCamel", "royal_timurid_xelil_sultan", "royal_persia_kserks", "royal_mali_mansa_musa"]
 ## Shooters with a firearm: by the figure they are drawn with (units.json "looks"), and rulers' own ones drawn as archers
 const GUN_LOOKS := ["janissary", "teppo", "guard", "grenadier"]
-const GUNS := ["royal_ottoman_yavuz_sultan_selim", "royal_safavid_sah_tehmasib", "royal_mughal_ovrengzib", "royal_france_iv_henri", "royal_prussia_boyuk_kurfurst_fridrix_vilhelm", "royal_russia_iv_ivan", "royal_japan_oda_nobunaqa", "royal_spain_ii_filipp", "royal_afshar_adil_sah", "royal_hungary_boyuk_layos", "royal_portugal_ii_juan"]
+const GUNS := ["royal_ottoman_yavuz_sultan_selim", "royal_safavid_sah_tehmasib", "royal_mughal_ovrengzib", "royal_france_iv_henri", "royal_prussia_boyuk_kurfurst_fridrix_vilhelm", "royal_russia_iv_ivan", "royal_japan_oda_nobunaqa", "royal_spain_ii_filipp", "royal_afshar_adil_sah", "royal_portugal_ii_juan"]
 ## Marches are heard often: quieter than fights
 const MOVE_VOLUME := {"ship_move": 0.6, "elephant_move": 0.6, "camel": 0.35, "horse_move": 0.45, "step": 0.5}
 const READY := {

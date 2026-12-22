@@ -2170,7 +2170,7 @@ func _refresh_unit_bar() -> void:
 		# no barracks yet: the first soldier stands there greyed, and says what opens it
 		var locked := _unit_type_btn(me, city, "warrior")
 		locked.disabled = true
-		_act_text(locked, I18n.unit_name("warrior", me.civId))
+		_act_text(locked, I18n.unit_name("warrior", me.civId, SoldierArt.ruler_of(me)))
 		locked.tooltip_text = I18n.t("Ordu üçün şəhər torpağında Qışla tik")
 		var lock := _icon_rect("lock", 18, UiKit.TEXT)
 		lock.position = Vector2(locked.custom_minimum_size.x - 24, 6)
@@ -2344,7 +2344,7 @@ func _unit_type_btn(me: Dictionary, city: Dictionary, ut: String, small := false
 	var spot = Rules.free_barracks(plan, city, Rules.unit_barracks_level(ut, String(me.civId), me.get("ruler")))
 	var ok: bool = not busy and me.rebellion == 0 and Rules.can_afford(me.resources, cost) and (Rules.can_train_ship(plan, ME) if naval else (Rules.can_train_soldier(plan, ME) and spot != null))
 	var cid: String = city.id
-	var name := I18n.unit_name(ut, me.civId)
+	var name := I18n.unit_name(ut, me.civId, SoldierArt.ruler_of(me))
 	var tip := name + " · " + UiKit.cost_text(cost)
 	for line in ArmyView.price_reasons(me, ut, Rules.unit_cost_parts(me, ut).parts):
 		tip += "\n" + String(line[0])

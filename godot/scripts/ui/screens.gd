@@ -1033,7 +1033,7 @@ static func game_statistics(state: Dictionary) -> Control:
 				var types: Dictionary = st.get("trainedByType", {})
 				var breakdown := PackedStringArray()
 				for unit_type in types:
-					breakdown.append("%s %d" % [I18n.unit_name(String(unit_type), p.civId), int(types[unit_type])])
+					breakdown.append("%s %d" % [I18n.unit_name(String(unit_type), p.civId, SoldierArt.ruler_of(p)), int(types[unit_type])])
 				var detail := UiKit.label(" · ".join(breakdown) if not breakdown.is_empty() else I18n.t("Hələ əsgər çıxarılmayıb"), 14, UiKit.DIM)
 				detail.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 				detail.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART

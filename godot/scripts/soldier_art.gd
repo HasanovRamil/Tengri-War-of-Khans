@@ -48,6 +48,28 @@ static func ruler_of_royal(unit_type: String) -> String:
 	return String(_by_royal.get(unit_type, ""))
 
 
+## What the picture of a common soldier shows ({az, en, …}), null when the common word is right
+static func name_of(rid: String, civ: String, type: String):
+	_ensure()
+	return _data.names.get(_set_of.get(rid, civ), {}).get(type)
+
+
+## The picture of a ruler's own 11th soldier: painted for him, or the state's soldier of that kind ("royal" in the json)
+static func royal_picture(unit_type: String) -> Texture2D:
+	var rid := ruler_of_royal(unit_type)
+	if rid == "":
+		return null
+	if not _made.has(unit_type):
+		var like := royal_kind(unit_type)
+		_made[unit_type] = _make(rid, like if like.begins_with("royal_") else unit_type)
+	return _made[unit_type]
+
+
+static func royal_kind(unit_type: String) -> String:
+	_ensure()
+	return String(_data.royal.get(unit_type, ""))
+
+
 ## The picture of a common soldier of this ruler, null when his set has none
 static func picture(rid: String, type: String) -> Texture2D:
 	_ensure()
@@ -68,7 +90,8 @@ static func _make(rid: String, name: String) -> Texture2D:
 	var img := _image(DIR + name + ".webp")
 	var civ := String(Data.roster[rid].civId)
 	# a colour for the ruler himself comes before the one of his state ("" = the coat stays blue)
-	var coat: String = _data.coats.get("%s.%s" % [_set_of[rid], rid], _data.coats.get("%s.%s" % [_set_of[rid], civ], ""))
+	var dress := String(_set_of.get(rid, ""))
+	var coat: String = _data.coats.get("%s.%s" % [dress, rid], _data.coats.get("%s.%s" % [dress, civ], ""))
 	if coat != "" and ResourceLoader.exists(DIR + name + ".tint.webp"):
 		_dye(img, _image(DIR + name + ".tint.webp"), Color(coat))
 	var flag := flag_of(rid)
