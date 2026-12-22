@@ -232,11 +232,11 @@ static func band(root: Control, vs: Vector2, wide: bool, u: float, items: Array 
 	var top := vs.y - note_h - d - 4.0 * u
 	if items.is_empty():
 		items = [
-			["hm_r_sound", "", "Effektlər", func(): Sfx.set_option("sfx", not Sfx.get("sfx")); _rebuild(root), not Sfx.get("sfx"), "Sound"],
-			["hm_r_music", "", "Musiqi", func(): Sfx.set_option("music", not Sfx.get("music")); _rebuild(root), not Sfx.get("music"), "Music"],
-			["hm_r_board", "", "Nailiyyətlər", func(): AchievementsScreen.return_to_scene = _here(root); App.go("achievements"), false, "Achievements"],
-			["hm_round", "m_home", "Ana menyu", func(): App.go("home"), false, "Home"],
-			["hm_r_info", "", "Oyun bələdçisi", func(): AcademyScreen.open_guide = true; App.go("academy"), false, "Guide"],
+			["hm_round", "speaker", "Effektlər", func(): Sfx.set_option("sfx", not Sfx.get("sfx")); _rebuild(root), not Sfx.get("sfx"), "Sound"],
+			["hm_round", "note", "Musiqi", func(): Sfx.set_option("music", not Sfx.get("music")); _rebuild(root), not Sfx.get("music"), "Music"],
+			["hm_round", "i_award", "Nailiyyətlər", func(): AchievementsScreen.return_to_scene = _here(root); App.go("achievements"), false, "Achievements"],
+			["hm_round", "i_yurt", "Ana menyu", func(): App.go("home"), false, "Home"],
+			["hm_round", "i_info", "Oyun bələdçisi", func(): AcademyScreen.open_guide = true; App.go("academy"), false, "Guide"],
 		]
 	var gap := d + 10.0 * k
 	var x0 := (16.0 if wide else 22.0) * u
@@ -246,9 +246,11 @@ static func band(root: Control, vs: Vector2, wide: bool, u: float, items: Array 
 		rb.tooltip_text = I18n.t(s[2])
 		rb.name = s[5]
 		if s[1] != "":
-			icon_in(rb, UiKit.art(s[1]), 0.56)
+			icon_in(rb, UiKit.art(s[1]), 0.6)
 		if s[4]:
 			rb.self_modulate = Color(0.62, 0.6, 0.58)
+			if s[1] != "":
+				rb.get_child(rb.get_child_count() - 1).modulate = Color(0.62, 0.6, 0.58)
 			var slash := Control.new()
 			slash.set_anchors_preset(Control.PRESET_FULL_RECT)
 			slash.mouse_filter = Control.MOUSE_FILTER_IGNORE
