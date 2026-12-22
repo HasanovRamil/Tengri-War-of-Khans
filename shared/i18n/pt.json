@@ -844,7 +844,6 @@
     "tur həll olunur...": "calculando o turno...",
     "Özəlliklər": "Características",
     "Başlanğıc: {tech}": "Início: {tech}",
-    "Neytral kənd – bir tur orada dayanıb tut": "Aldeia neutra – fique lá um turno para tomá-la",
     "Neytral kənd": "Aldeia neutra",
     "Şəhəri tut": "Tomar cidade",
     "Kəndi tut": "Tomar aldeia",
@@ -1798,7 +1797,17 @@
     "Səndə olmayanlar": "Não obtidos",
     "Burada artıq kəndli işləyir": "Já há um aldeão trabalhando aqui",
     "Krallıq təklifi artıq əlçatan deyil": "A oferta do reino não está mais disponível",
-    "Ödəniş açılmadı": "Não foi possível abrir o pagamento"
+    "Ödəniş açılmadı": "Não foi possível abrir o pagamento",
+    "HƏR": "MOV",
+    "MƏS": "ALC",
+    "Neytral kənd – əsgərin turu burada başlasın, sonra «Kəndi tut» düyməsini bas": "Aldeia neutra – comece um turno aqui com um soldado e toque em «Tomar aldeia»",
+    "Plan: təxminən {d} zərər": "Plano: cerca de {d} de dano",
+    "düşmən həlak ola bilər": "o inimigo pode cair",
+    "Düşmən tur sonunda əvvəl yeriyib uzaqlaşsa, zərbə boşa gedə bilər.": "Se o inimigo se mover antes no fim do turno, o golpe pode falhar.",
+    "Boş kəndli yoxdur: hamısı işləyir. Şəhərdə yeni kəndli hazırla.": "Não há aldeões livres: todos trabalham. Treine um novo numa cidade.",
+    "Kəndlilər üçün boş bina yoxdur: şəhər torpağında yeni bina tik.": "Não há edifícios livres para aldeões: construa um em terras da cidade.",
+    "{units}: Qışla {n} lazımdır": "{units}: requer Quartel {n}",
+    "{units}: həmin səviyyəli qışla boş olmalıdır": "{units}: um quartel desse nível precisa estar livre"
   },
   "data": {
     "civs": {

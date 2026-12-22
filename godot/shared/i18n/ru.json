@@ -844,7 +844,6 @@
     "tur həll olunur...": "ход обрабатывается...",
     "Özəlliklər": "Особенности",
     "Başlanğıc: {tech}": "Старт: {tech}",
-    "Neytral kənd – bir tur orada dayanıb tut": "Нейтральная деревня – простойте там один ход, чтобы захватить",
     "Neytral kənd": "Нейтральная деревня",
     "Şəhəri tut": "Захватить город",
     "Kəndi tut": "Захватить деревню",
@@ -1798,7 +1797,17 @@
     "Səndə olmayanlar": "Нет у тебя",
     "Burada artıq kəndli işləyir": "Здесь уже работает крестьянин",
     "Krallıq təklifi artıq əlçatan deyil": "Предложение королевства больше недоступно",
-    "Ödəniş açılmadı": "Не удалось открыть оплату"
+    "Ödəniş açılmadı": "Не удалось открыть оплату",
+    "HƏR": "ХОД",
+    "MƏS": "ДАЛ",
+    "Neytral kənd – əsgərin turu burada başlasın, sonra «Kəndi tut» düyməsini bas": "Нейтральная деревня – начните ход здесь солдатом, затем нажмите «Захватить деревню»",
+    "Plan: təxminən {d} zərər": "План: около {d} урона",
+    "düşmən həlak ola bilər": "враг может погибнуть",
+    "Düşmən tur sonunda əvvəl yeriyib uzaqlaşsa, zərbə boşa gedə bilər.": "Если враг в конце хода сдвинется первым, удар может не состояться.",
+    "Boş kəndli yoxdur: hamısı işləyir. Şəhərdə yeni kəndli hazırla.": "Свободных крестьян нет: все работают. Обучите нового в городе.",
+    "Kəndlilər üçün boş bina yoxdur: şəhər torpağında yeni bina tik.": "Нет свободных зданий для крестьян: постройте новое на земле города.",
+    "{units}: Qışla {n} lazımdır": "{units}: нужны казармы {n}",
+    "{units}: həmin səviyyəli qışla boş olmalıdır": "{units}: казармы этого уровня должны быть свободны"
   },
   "data": {
     "civs": {

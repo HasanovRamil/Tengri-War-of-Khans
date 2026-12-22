@@ -844,7 +844,6 @@
     "tur həll olunur...": "calcul du tour...",
     "Özəlliklər": "Traits",
     "Başlanğıc: {tech}": "Départ : {tech}",
-    "Neytral kənd – bir tur orada dayanıb tut": "Village neutre – restez-y un tour pour le prendre",
     "Neytral kənd": "Village neutre",
     "Şəhəri tut": "Prendre la ville",
     "Kəndi tut": "Prendre le village",
@@ -1798,7 +1797,17 @@
     "Səndə olmayanlar": "Non possédés",
     "Burada artıq kəndli işləyir": "Un villageois travaille déjà ici",
     "Krallıq təklifi artıq əlçatan deyil": "L'offre du royaume n'est plus disponible",
-    "Ödəniş açılmadı": "Impossible d'ouvrir le paiement"
+    "Ödəniş açılmadı": "Impossible d'ouvrir le paiement",
+    "HƏR": "MVT",
+    "MƏS": "POR",
+    "Neytral kənd – əsgərin turu burada başlasın, sonra «Kəndi tut» düyməsini bas": "Village neutre – commencez un tour ici avec un soldat, puis touchez « Prendre le village »",
+    "Plan: təxminən {d} zərər": "Plan : environ {d} dégâts",
+    "düşmən həlak ola bilər": "l'ennemi peut tomber",
+    "Düşmən tur sonunda əvvəl yeriyib uzaqlaşsa, zərbə boşa gedə bilər.": "Si l'ennemi se déplace d'abord en fin de tour, le coup peut manquer.",
+    "Boş kəndli yoxdur: hamısı işləyir. Şəhərdə yeni kəndli hazırla.": "Aucun villageois libre : tous travaillent. Formez-en un dans une ville.",
+    "Kəndlilər üçün boş bina yoxdur: şəhər torpağında yeni bina tik.": "Aucun bâtiment libre pour les villageois : construisez-en un sur les terres de la ville.",
+    "{units}: Qışla {n} lazımdır": "{units} : nécessite Caserne {n}",
+    "{units}: həmin səviyyəli qışla boş olmalıdır": "{units} : une caserne de ce niveau doit être libre"
   },
   "data": {
     "civs": {

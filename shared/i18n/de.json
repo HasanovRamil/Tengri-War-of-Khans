@@ -844,7 +844,6 @@
     "tur həll olunur...": "Zug wird berechnet...",
     "Özəlliklər": "Eigenschaften",
     "Başlanğıc: {tech}": "Start: {tech}",
-    "Neytral kənd – bir tur orada dayanıb tut": "Neutrales Dorf – bleib einen Zug dort, um es einzunehmen",
     "Neytral kənd": "Neutrales Dorf",
     "Şəhəri tut": "Stadt einnehmen",
     "Kəndi tut": "Dorf einnehmen",
@@ -1798,7 +1797,17 @@
     "Səndə olmayanlar": "Fehlend",
     "Burada artıq kəndli işləyir": "Hier arbeitet schon ein Dorfbewohner",
     "Krallıq təklifi artıq əlçatan deyil": "Das Königreich-Angebot ist nicht mehr verfügbar",
-    "Ödəniş açılmadı": "Die Zahlung konnte nicht geöffnet werden"
+    "Ödəniş açılmadı": "Die Zahlung konnte nicht geöffnet werden",
+    "HƏR": "BEW",
+    "MƏS": "RW",
+    "Neytral kənd – əsgərin turu burada başlasın, sonra «Kəndi tut» düyməsini bas": "Neutrales Dorf – beginne einen Zug hier mit einem Soldaten, dann tippe auf «Dorf einnehmen»",
+    "Plan: təxminən {d} zərər": "Plan: etwa {d} Schaden",
+    "düşmən həlak ola bilər": "der Feind kann fallen",
+    "Düşmən tur sonunda əvvəl yeriyib uzaqlaşsa, zərbə boşa gedə bilər.": "Zieht der Feind am Zugende zuerst weg, kann der Schlag ins Leere gehen.",
+    "Boş kəndli yoxdur: hamısı işləyir. Şəhərdə yeni kəndli hazırla.": "Keine freien Dorfbewohner: alle arbeiten. Bilde in einer Stadt einen neuen aus.",
+    "Kəndlilər üçün boş bina yoxdur: şəhər torpağında yeni bina tik.": "Keine freien Gebäude für Dorfbewohner: baue ein neues auf Stadtland.",
+    "{units}: Qışla {n} lazımdır": "{units}: braucht Kaserne {n}",
+    "{units}: həmin səviyyəli qışla boş olmalıdır": "{units}: eine Kaserne dieser Stufe muss frei sein"
   },
   "data": {
     "civs": {

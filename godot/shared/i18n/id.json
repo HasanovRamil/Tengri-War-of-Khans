@@ -844,7 +844,6 @@
     "tur həll olunur...": "memproses giliran...",
     "Özəlliklər": "Ciri khas",
     "Başlanğıc: {tech}": "Awal: {tech}",
-    "Neytral kənd – bir tur orada dayanıb tut": "Desa netral – tinggal di sana satu giliran untuk merebutnya",
     "Neytral kənd": "Desa netral",
     "Şəhəri tut": "Rebut kota",
     "Kəndi tut": "Rebut desa",
@@ -1798,7 +1797,17 @@
     "Səndə olmayanlar": "Belum dimiliki",
     "Burada artıq kəndli işləyir": "Sudah ada warga yang bekerja di sini",
     "Krallıq təklifi artıq əlçatan deyil": "Penawaran kerajaan sudah tidak tersedia",
-    "Ödəniş açılmadı": "Tidak bisa membuka pembayaran"
+    "Ödəniş açılmadı": "Tidak bisa membuka pembayaran",
+    "HƏR": "GRK",
+    "MƏS": "JRK",
+    "Neytral kənd – əsgərin turu burada başlasın, sonra «Kəndi tut» düyməsini bas": "Desa netral – mulai giliran di sini dengan prajurit, lalu tekan «Rebut desa»",
+    "Plan: təxminən {d} zərər": "Rencana: sekitar {d} kerusakan",
+    "düşmən həlak ola bilər": "musuh bisa gugur",
+    "Düşmən tur sonunda əvvəl yeriyib uzaqlaşsa, zərbə boşa gedə bilər.": "Jika musuh bergerak lebih dulu di akhir giliran, serangan bisa meleset.",
+    "Boş kəndli yoxdur: hamısı işləyir. Şəhərdə yeni kəndli hazırla.": "Tidak ada penduduk desa yang menganggur: semua bekerja. Latih yang baru di kota.",
+    "Kəndlilər üçün boş bina yoxdur: şəhər torpağında yeni bina tik.": "Tidak ada bangunan kosong untuk penduduk: bangun yang baru di tanah kota.",
+    "{units}: Qışla {n} lazımdır": "{units}: perlu Barak {n}",
+    "{units}: həmin səviyyəli qışla boş olmalıdır": "{units}: barak level itu harus kosong"
   },
   "data": {
     "civs": {

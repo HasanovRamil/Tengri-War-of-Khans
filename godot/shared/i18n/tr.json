@@ -844,7 +844,6 @@
     "tur həll olunur...": "tur çözülüyor...",
     "Özəlliklər": "Özellikler",
     "Başlanğıc: {tech}": "Başlangıç: {tech}",
-    "Neytral kənd – bir tur orada dayanıb tut": "Tarafsız köy – almak için bir tur orada kal",
     "Neytral kənd": "Tarafsız köy",
     "Şəhəri tut": "Şehri al",
     "Kəndi tut": "Köyü al",
@@ -1798,7 +1797,17 @@
     "Səndə olmayanlar": "Sende olmayanlar",
     "Burada artıq kəndli işləyir": "Burada zaten bir köylü çalışıyor",
     "Krallıq təklifi artıq əlçatan deyil": "Krallık teklifi artık mevcut değil",
-    "Ödəniş açılmadı": "Ödeme açılamadı"
+    "Ödəniş açılmadı": "Ödeme açılamadı",
+    "HƏR": "HAR",
+    "MƏS": "MNZ",
+    "Neytral kənd – əsgərin turu burada başlasın, sonra «Kəndi tut» düyməsini bas": "Tarafsız köy – askerin turu burada başlasın, sonra «Köyü al» düğmesine bas",
+    "Plan: təxminən {d} zərər": "Plan: yaklaşık {d} hasar",
+    "düşmən həlak ola bilər": "düşman ölebilir",
+    "Düşmən tur sonunda əvvəl yeriyib uzaqlaşsa, zərbə boşa gedə bilər.": "Düşman tur sonunda önce hareket edip uzaklaşırsa, darbe boşa gidebilir.",
+    "Boş kəndli yoxdur: hamısı işləyir. Şəhərdə yeni kəndli hazırla.": "Boşta köylü yok: hepsi çalışıyor. Şehirde yeni köylü yetiştir.",
+    "Kəndlilər üçün boş bina yoxdur: şəhər torpağında yeni bina tik.": "Köylüler için boş bina yok: şehir toprağında yeni bina kur.",
+    "{units}: Qışla {n} lazımdır": "{units}: Kışla {n} gerekir",
+    "{units}: həmin səviyyəli qışla boş olmalıdır": "{units}: o seviyede bir kışla boş olmalı"
   },
   "data": {
     "civs": {
