@@ -20,35 +20,44 @@ else
   echo "(Windows versiyası hələ qurulmayıb — desktop-dist branch-i yoxdur)"
 fi
 
-# Windows (Godot): version.json and the Web build (GitHub Actions, branch godot-dist), and the newest game pack
-# (release windows-latest: over GitHub's 100 MB limit for a file in git). The installed game downloads the pack
+# Windows (Godot): version.json and the Web build (GitHub Actions, branch godot-dist), and the newest game pack and
+# the Web game's pack (release windows-latest: over GitHub's 100 MB limit for a file in git). The installed game downloads the pack
 # and offers "Yenidən başlat"; /windows and version.json → installer point to the installer on the release.
 if git fetch -q origin "+godot-dist:refs/remotes/origin/godot-dist" 2>/dev/null; then
   NEW="$DESKTOP_DIR/godot.new"
   rm -rf "$NEW" && mkdir -p "$NEW"
   git archive origin/godot-dist | tar -x -C "$NEW"
   jfield() { sed -n "s/.*\"$1\": *\"\([^\"]*\)\".*/\1/p" "$NEW/version.json" 2>/dev/null | head -1 || true; }
-  PCK="$(jfield pck)"; PCK_URL="$(jfield pck_url)"; PCK_SHA="$(jfield sha256)"
+  # a file the release holds (over GitHub's 100 MB limit for git): the copy already on the server if it is the same,
+  # otherwise downloaded; its sha256 must match version.json. fetch_big <path in godot/> <url> <sha256>
   OK=1
-  if [ -n "$PCK" ] && [ ! -f "$NEW/$PCK" ]; then
-    if [ -f "$DESKTOP_DIR/godot/$PCK" ]; then
-      cp "$DESKTOP_DIR/godot/$PCK" "$NEW/$PCK"
-    elif [ -n "$PCK_URL" ]; then
-      echo "== Oyun paketi endirilir: $PCK"
-      curl -fsSL --retry 3 -o "$NEW/$PCK" "$PCK_URL" || OK=0
+  fetch_big() {
+    local rel="$1" url="$2" sha="$3"
+    [ -n "$rel" ] && [ ! -f "$NEW/$rel" ] || return 0
+    mkdir -p "$(dirname "$NEW/$rel")"
+    if [ -n "$sha" ] && [ -f "$DESKTOP_DIR/godot/$rel" ] && [ "$(sha256sum "$DESKTOP_DIR/godot/$rel" | cut -d' ' -f1)" = "$sha" ]; then
+      cp "$DESKTOP_DIR/godot/$rel" "$NEW/$rel"
+    elif [ -n "$url" ]; then
+      echo "== Endirilir: $rel"
+      curl -fsSL --retry 3 -o "$NEW/$rel" "$url" || { echo "($rel endirilmədi)"; OK=0; return 0; }
     else
-      OK=0
+      echo "($rel yoxdur)"; OK=0; return 0
     fi
-    if [ "$OK" = 1 ] && [ -n "$PCK_SHA" ] && [ "$(sha256sum "$NEW/$PCK" | cut -d' ' -f1)" != "$PCK_SHA" ]; then
-      echo "(oyun paketinin sha256-sı uyğun gəlmir)"; OK=0
+    if [ -n "$sha" ] && [ "$(sha256sum "$NEW/$rel" | cut -d' ' -f1)" != "$sha" ]; then
+      echo "($rel: sha256 uyğun gəlmir)"; OK=0
     fi
-  fi
+  }
+  PCK="$(jfield pck)"
+  fetch_big "$PCK" "$(jfield pck_url)" "$(jfield sha256)"
+  # the Web game's pack: only when this build names it (older builds kept web/index.pck in git)
+  WEB_URL="$(jfield web_pck_url)"
+  [ -n "$WEB_URL" ] && fetch_big "web/index.pck" "$WEB_URL" "$(jfield web_sha256)"
   if [ "$OK" = 1 ]; then
     rm -rf "$DESKTOP_DIR/godot" && mv "$NEW" "$DESKTOP_DIR/godot"
     echo "== Windows (Godot) versiyası: $(cat "$DESKTOP_DIR/godot/version.json" 2>/dev/null)"
   else
     rm -rf "$NEW"
-    echo "(Windows (Godot): $PCK endirilmədi — köhnə versiya qalır. Sonra yenidən: bash server/deploy.sh)"
+    echo "(Windows/Web (Godot): yeni versiya endirilmədi — köhnə versiya qalır. Sonra yenidən: bash server/deploy.sh)"
   fi
 else
   echo "(Windows (Godot) versiyası hələ qurulmayıb — godot-dist branch-i yoxdur)"
