@@ -11,11 +11,21 @@ const TERRAIN := {"field": "Tarla", "forest": "Meşə", "mountain": "Dağ", "wat
 
 
 static func _table() -> Dictionary:
-	if lang == "az":
+	return _table_of(lang)
+
+
+static func _table_of(l: String) -> Dictionary:
+	if l == "az":
 		return {}
-	if not _tables.has(lang):
-		_tables[lang] = JS.load_json("res://shared/i18n/%s.json" % lang)
-	return _tables[lang]
+	if not _tables.has(l):
+		var tb = JS.load_json("res://shared/i18n/%s.json" % l)
+		_tables[l] = tb if tb is Dictionary else {}
+	return _tables[l]
+
+
+## Where a language has no text of its own, English is shown (Turkish falls back to Azerbaijani, as before)
+static func fallback() -> String:
+	return "az" if lang in ["az", "tr"] else "en"
 
 
 ## t("{city}: şəhər xanası doludur", params); "@tech:id" and "@t:text" in params are translated
@@ -26,7 +36,7 @@ static var missing = null
 
 static func t(az: String, params := {}) -> String:
 	var tb := _table()
-	var out: String = tb.get("ui", {}).get(az, az) if tb.size() else az
+	var out: String = tb.get("ui", {}).get(az, _table_of(fallback()).get("ui", {}).get(az, az)) if tb.size() else az
 	if missing != null and tb.size() and not tb.get("ui", {}).has(az) and az.strip_edges() != "":
 		missing[az] = true
 	for _pass in 2:

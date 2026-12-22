@@ -255,43 +255,78 @@
         "az": "Azab",
         "en": "Azab",
         "ru": "Азап",
-        "tr": "Azap"
+        "tr": "Azap",
+        "es": "Azap",
+        "pt": "Azab",
+        "de": "Azab",
+        "fr": "Azab",
+        "id": "Azab"
       },
       "spearman": {
         "az": "Mızraqlı azab",
         "en": "Azab spearman",
         "ru": "Азап-копейщик",
-        "tr": "Mızraklı azap"
+        "tr": "Mızraklı azap",
+        "es": "Lancero azap",
+        "pt": "Lanceiro azab",
+        "de": "Azab-Speerträger",
+        "fr": "Lancier azab",
+        "id": "Prajurit tombak Azab"
       },
       "rider": {
         "az": "Timarlı sipahi",
         "en": "Timariot sipahi",
         "ru": "Тимариот-сипахи",
-        "tr": "Tımarlı sipahi"
+        "tr": "Tımarlı sipahi",
+        "es": "Sipahi timariota",
+        "pt": "Sipahi timariota",
+        "de": "Timar-Sipahi",
+        "fr": "Sipahi timariote",
+        "id": "Sipahi Timar"
       },
       "horseArcher": {
         "az": "Akıncı",
         "en": "Akinji",
         "ru": "Акынджи",
-        "tr": "Akıncı"
+        "tr": "Akıncı",
+        "es": "Akinci",
+        "pt": "Akinji",
+        "de": "Akıncı",
+        "fr": "Akindji",
+        "id": "Akinji"
       },
       "catapult": {
         "az": "Şahi topu",
         "en": "Şahi cannon",
         "ru": "Пушка шахи",
-        "tr": "Şahi topu"
+        "tr": "Şahi topu",
+        "es": "Cañón Shahi",
+        "pt": "Canhão Shahi",
+        "de": "Schahi-Kanone",
+        "fr": "Canon Shahi",
+        "id": "Meriam Syahi"
       },
       "boat": {
         "az": "Kayık",
         "en": "Kayık",
         "ru": "Каюк",
-        "tr": "Kayık"
+        "tr": "Kayık",
+        "es": "Caique",
+        "pt": "Caíque",
+        "de": "Kayık",
+        "fr": "Caïque",
+        "id": "Kayık"
       },
       "bigShip": {
         "az": "Baştarda",
         "en": "Bastarda",
         "ru": "Баштарда",
-        "tr": "Baştarda"
+        "tr": "Baştarda",
+        "es": "Bastarda",
+        "pt": "Bastarda",
+        "de": "Bastarda",
+        "fr": "Bastarde",
+        "id": "Bastarda"
       }
     },
     "unitCost": {
@@ -700,7 +735,12 @@
         "az": "Ordu atlı oxçusu",
         "en": "Horde horse archer",
         "ru": "Ордынский лучник",
-        "tr": "Ordu atlı okçusu"
+        "tr": "Ordu atlı okçusu",
+        "es": "Arquero a caballo de la Horda",
+        "pt": "Arqueiro montado da Horda",
+        "de": "Berittener Bogenschütze der Horde",
+        "fr": "Archer monté de la Horde",
+        "id": "Pemanah berkuda Gerombolan"
       }
     },
     "unitCost": {
@@ -794,7 +834,12 @@
         "az": "Bulqar atlı oxçusu",
         "en": "Bulgar horse archer",
         "ru": "Булгарский лучник",
-        "tr": "Bulgar atlı okçusu"
+        "tr": "Bulgar atlı okçusu",
+        "es": "Arquero a caballo búlgaro",
+        "pt": "Arqueiro montado búlgaro",
+        "de": "Bulgarischer berittener Bogenschütze",
+        "fr": "Archer monté bulgare",
+        "id": "Pemanah berkuda Bulgar"
       }
     },
     "unitCost": {
@@ -880,7 +925,12 @@
         "az": "Avar atlı oxçusu",
         "en": "Avar horse archer",
         "ru": "Аварский лучник",
-        "tr": "Avar atlı okçusu"
+        "tr": "Avar atlı okçusu",
+        "es": "Arquero a caballo ávaro",
+        "pt": "Arqueiro montado ávaro",
+        "de": "Awarischer berittener Bogenschütze",
+        "fr": "Archer monté avar",
+        "id": "Pemanah berkuda Avar"
       }
     },
     "unitCost": {
@@ -2047,7 +2097,12 @@
         "az": "Türkmən basqınçısı",
         "en": "Turkmen raider",
         "ru": "Туркменский налётчик",
-        "tr": "Türkmen akıncısı"
+        "tr": "Türkmen akıncısı",
+        "es": "Saqueador turcomano",
+        "pt": "Saqueador turcomano",
+        "de": "Turkmenischer Plünderer",
+        "fr": "Pillard turkmène",
+        "id": "Penyerbu Turkmen"
       }
     },
     "unitCost": {
@@ -2260,13 +2315,23 @@
         "az": "Arsiya ağır atlısı",
         "en": "Arsiya heavy rider",
         "ru": "Всадник арсии",
-        "tr": "Arsiya ağır atlısı"
+        "tr": "Arsiya ağır atlısı",
+        "es": "Jinete pesado arsiya",
+        "pt": "Cavaleiro pesado arsiya",
+        "de": "Arsiya-Schwerreiter",
+        "fr": "Cavalier lourd arsiya",
+        "id": "Penunggang berat Arsiya"
       },
       "steppeArcher": {
         "az": "Xəzər atlı oxçusu",
         "en": "Khazar horse archer",
         "ru": "Хазарский лучник",
-        "tr": "Hazar atlı okçusu"
+        "tr": "Hazar atlı okçusu",
+        "es": "Arquero a caballo jázaro",
+        "pt": "Arqueiro montado cazar",
+        "de": "Chasarischer berittener Bogenschütze",
+        "fr": "Archer monté khazar",
+        "id": "Pemanah berkuda Khazar"
       }
     }
   },
@@ -2400,13 +2465,23 @@
         "az": "Qaraxani qulamı",
         "en": "Karakhanid ghulam",
         "ru": "Караханидский гулям",
-        "tr": "Karahanlı gulamı"
+        "tr": "Karahanlı gulamı",
+        "es": "Gulam karajánida",
+        "pt": "Ghulam caracânida",
+        "de": "Karachanidischer Ghulam",
+        "fr": "Ghulam qarakhanide",
+        "id": "Ghulam Karakhaniyah"
       },
       "steppeArcher": {
         "az": "Qaraxani atlı oxçusu",
         "en": "Karakhanid archer",
         "ru": "Караханидский лучник",
-        "tr": "Karahanlı okçusu"
+        "tr": "Karahanlı okçusu",
+        "es": "Arquero karajánida",
+        "pt": "Arqueiro caracânida",
+        "de": "Karachanidischer Bogenschütze",
+        "fr": "Archer qarakhanide",
+        "id": "Pemanah Karakhaniyah"
       }
     }
   },
@@ -2478,13 +2553,23 @@
         "az": "Qanqlı-Qıpçaq atlısı",
         "en": "Kangly-Kipchak rider",
         "ru": "Всадник-канглы",
-        "tr": "Kanglı-Kıpçak atlısı"
+        "tr": "Kanglı-Kıpçak atlısı",
+        "es": "Jinete kangli-kipchak",
+        "pt": "Cavaleiro kangly-kipchak",
+        "de": "Kangly-Kiptschak-Reiter",
+        "fr": "Cavalier kangly-kiptchak",
+        "id": "Penunggang Kangly-Kipchak"
       },
       "steppeArcher": {
         "az": "Türkmən atlı oxçusu",
         "en": "Turkmen horse archer",
         "ru": "Туркменский лучник",
-        "tr": "Türkmen atlı okçusu"
+        "tr": "Türkmen atlı okçusu",
+        "es": "Arquero a caballo turcomano",
+        "pt": "Arqueiro montado turcomano",
+        "de": "Turkmenischer berittener Bogenschütze",
+        "fr": "Archer monté turkmène",
+        "id": "Pemanah berkuda Turkmen"
       }
     }
   },
@@ -2557,7 +2642,12 @@
         "az": "Məmlük saray atlısı",
         "en": "Mamluk palace rider",
         "ru": "Дворцовый мамлюк",
-        "tr": "Memlük saray atlısı"
+        "tr": "Memlük saray atlısı",
+        "es": "Jinete mameluco de palacio",
+        "pt": "Cavaleiro do palácio mameluco",
+        "de": "Mamluken-Palastreiter",
+        "fr": "Cavalier mamelouk du palais",
+        "id": "Penunggang istana Mamluk"
       }
     },
     "unitCost": {
@@ -2636,7 +2726,12 @@
         "az": "Eftalit atlı oxçusu",
         "en": "Hephthalite archer",
         "ru": "Эфталитский лучник",
-        "tr": "Eftalit atlı okçusu"
+        "tr": "Eftalit atlı okçusu",
+        "es": "Arquero heftalita",
+        "pt": "Arqueiro heftalita",
+        "de": "Hephthalitischer Bogenschütze",
+        "fr": "Archer hephtalite",
+        "id": "Pemanah Heftalit"
       }
     },
     "unitCost": {
@@ -2712,7 +2807,12 @@
         "az": "Eldəniz atlı oxçusu",
         "en": "Eldiguzid archer",
         "ru": "Лучник Ильдегизидов",
-        "tr": "İldeniz atlı okçusu"
+        "tr": "İldeniz atlı okçusu",
+        "es": "Arquero ildegízida",
+        "pt": "Arqueiro eldiguzida",
+        "de": "Eldiguzidischer Bogenschütze",
+        "fr": "Archer eldiguzide",
+        "id": "Pemanah Eldiguziyah"
       }
     }
   },
@@ -2782,13 +2882,23 @@
         "az": "Döyüş arabası",
         "en": "Chariot",
         "ru": "Колесница",
-        "tr": "Savaş arabası"
+        "tr": "Savaş arabası",
+        "es": "Carro",
+        "pt": "Carro de guerra",
+        "de": "Streitwagen",
+        "fr": "Char",
+        "id": "Kereta perang"
       },
       "horseArcher": {
         "az": "Araba oxçusu",
         "en": "Chariot archer",
         "ru": "Колесничий лучник",
-        "tr": "Araba okçusu"
+        "tr": "Araba okçusu",
+        "es": "Arquero en carro",
+        "pt": "Arqueiro em carro de guerra",
+        "de": "Streitwagen-Bogenschütze",
+        "fr": "Archer sur char",
+        "id": "Pemanah kereta perang"
       }
     },
     "unitCost": {
@@ -2936,7 +3046,12 @@
         "az": "Lipka tatar oxçusu",
         "en": "Lipka Tatar archer",
         "ru": "Конный лучник липков",
-        "tr": "Lipka Tatar okçusu"
+        "tr": "Lipka Tatar okçusu",
+        "es": "Arquero tártaro lipka",
+        "pt": "Arqueiro tártaro lipka",
+        "de": "Lipka-Tataren-Bogenschütze",
+        "fr": "Archer tatar lipka",
+        "id": "Pemanah Tatar Lipka"
       }
     },
     "unitCost": {
@@ -3216,7 +3331,12 @@
         "az": "Ölümsüzlər",
         "en": "Immortals",
         "ru": "Бессмертные",
-        "tr": "Ölümsüzler"
+        "tr": "Ölümsüzler",
+        "es": "Inmortales",
+        "pt": "Imortais",
+        "de": "Unsterbliche",
+        "fr": "Immortels",
+        "id": "Abadi"
       }
     }
   },
@@ -3286,13 +3406,23 @@
         "az": "Döyüş arabası",
         "en": "Chariot",
         "ru": "Колесница",
-        "tr": "Savaş arabası"
+        "tr": "Savaş arabası",
+        "es": "Carro",
+        "pt": "Carro de guerra",
+        "de": "Streitwagen",
+        "fr": "Char",
+        "id": "Kereta perang"
       },
       "horseArcher": {
         "az": "Araba oxçusu",
         "en": "Chariot archer",
         "ru": "Колесничий лучник",
-        "tr": "Araba okçusu"
+        "tr": "Araba okçusu",
+        "es": "Arquero en carro",
+        "pt": "Arqueiro em carro de guerra",
+        "de": "Streitwagen-Bogenschütze",
+        "fr": "Archer sur char",
+        "id": "Pemanah kereta perang"
       }
     }
   },
@@ -3424,19 +3554,34 @@
         "az": "Döyüş arabası",
         "en": "Chariot",
         "ru": "Колесница",
-        "tr": "Savaş arabası"
+        "tr": "Savaş arabası",
+        "es": "Carro",
+        "pt": "Carro de guerra",
+        "de": "Streitwagen",
+        "fr": "Char",
+        "id": "Kereta perang"
       },
       "horseArcher": {
         "az": "Araba oxçusu",
         "en": "Chariot archer",
         "ru": "Колесничий лучник",
-        "tr": "Araba okçusu"
+        "tr": "Araba okçusu",
+        "es": "Arquero en carro",
+        "pt": "Arqueiro em carro de guerra",
+        "de": "Streitwagen-Bogenschütze",
+        "fr": "Archer sur char",
+        "id": "Pemanah kereta perang"
       },
       "boru": {
         "az": "Ağır döyüş arabası",
         "en": "Heavy chariot",
         "ru": "Тяжёлая колесница",
-        "tr": "Ağır savaş arabası"
+        "tr": "Ağır savaş arabası",
+        "es": "Carro pesado",
+        "pt": "Carro de guerra pesado",
+        "de": "Schwerer Streitwagen",
+        "fr": "Char lourd",
+        "id": "Kereta perang berat"
       }
     },
     "unitCost": {
@@ -3767,7 +3912,12 @@
         "az": "Qıpçaq atlısı",
         "en": "Kipchak rider",
         "ru": "Кыпчакский всадник",
-        "tr": "Kıpçak atlısı"
+        "tr": "Kıpçak atlısı",
+        "es": "Jinete kipchak",
+        "pt": "Cavaleiro kipchak",
+        "de": "Kiptschak-Reiter",
+        "fr": "Cavalier kiptchak",
+        "id": "Penunggang Kipchak"
       }
     }
   },
@@ -3841,19 +3991,34 @@
         "az": "Qaçan döyüşçü",
         "en": "Runner",
         "ru": "Бегущий воин",
-        "tr": "Koşucu savaşçı"
+        "tr": "Koşucu savaşçı",
+        "es": "Corredor",
+        "pt": "Corredor",
+        "de": "Läufer",
+        "fr": "Coureur",
+        "id": "Pelari"
       },
       "horseArcher": {
         "az": "Qaçan nizə atan",
         "en": "Javelin runner",
         "ru": "Метатель дротиков",
-        "tr": "Koşan cirit atıcı"
+        "tr": "Koşan cirit atıcı",
+        "es": "Corredor con jabalinas",
+        "pt": "Corredor de azagaia",
+        "de": "Speerläufer",
+        "fr": "Coureur au javelot",
+        "id": "Pelari lembing"
       },
       "phalanx": {
         "az": "İmpi",
         "en": "Impi",
         "ru": "Импи",
-        "tr": "İmpi"
+        "tr": "İmpi",
+        "es": "Impi",
+        "pt": "Impi",
+        "de": "Impi",
+        "fr": "Impi",
+        "id": "Impi"
       }
     },
     "unitCost": {
@@ -3997,13 +4162,23 @@
         "az": "Qaçan döyüşçü",
         "en": "Runner",
         "ru": "Бегущий воин",
-        "tr": "Koşucu savaşçı"
+        "tr": "Koşucu savaşçı",
+        "es": "Corredor",
+        "pt": "Corredor",
+        "de": "Läufer",
+        "fr": "Coureur",
+        "id": "Pelari"
       },
       "horseArcher": {
         "az": "Bola atan",
         "en": "Bola thrower",
         "ru": "Метатель бола",
-        "tr": "Bola atıcı"
+        "tr": "Bola atıcı",
+        "es": "Lanzador de boleadoras",
+        "pt": "Lançador de boleadeiras",
+        "de": "Bolawerfer",
+        "fr": "Lanceur de bolas",
+        "id": "Pelempar bola"
       }
     }
   },
@@ -4074,13 +4249,23 @@
         "az": "Qaçan döyüşçü",
         "en": "Runner",
         "ru": "Бегущий воин",
-        "tr": "Koşucu savaşçı"
+        "tr": "Koşucu savaşçı",
+        "es": "Corredor",
+        "pt": "Corredor",
+        "de": "Läufer",
+        "fr": "Coureur",
+        "id": "Pelari"
       },
       "horseArcher": {
         "az": "Qaçan nizə atan",
         "en": "Javelin runner",
         "ru": "Метатель дротиков",
-        "tr": "Koşan cirit atıcı"
+        "tr": "Koşan cirit atıcı",
+        "es": "Corredor con jabalinas",
+        "pt": "Corredor de azagaia",
+        "de": "Speerläufer",
+        "fr": "Coureur au javelot",
+        "id": "Pelari lembing"
       }
     }
   },

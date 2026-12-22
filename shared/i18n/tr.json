@@ -1789,7 +1789,12 @@
     "Oyun yadda qalır, şikayətdən sonra ona qayıda bilərsən.": "Oyun kaydedilir, şikayetten sonra ona dönebilirsin.",
     "{what}: səs səviyyəsi": "{what}: ses seviyesi",
     "Instagram və başqa yerlərdə paylaşdığımız kodu yaz, Qut qazan. Hər kod bir hesaba bir dəfə keçir.": "Instagram'da veya başka yerlerde paylaştığımız kodu yaz, Qut kazan. Her kod bir hesapta bir kez geçer.",
-    "Yoxlanılır…": "Kontrol ediliyor…"
+    "Yoxlanılır…": "Kontrol ediliyor…",
+    "Həftəlik": "Haftalık",
+    "Səndə olmayanlar": "Sende olmayanlar",
+    "Burada artıq kəndli işləyir": "Burada zaten bir köylü çalışıyor",
+    "Krallıq təklifi artıq əlçatan deyil": "Krallık teklifi artık mevcut değil",
+    "Ödəniş açılmadı": "Ödeme açılamadı"
   },
   "data": {
     "civs": {

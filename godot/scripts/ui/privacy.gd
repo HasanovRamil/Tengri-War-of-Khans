@@ -32,10 +32,10 @@ static func version() -> int:
 	return int(data().get("version", 1))
 
 
-## The text in the chosen language; Azerbaijani when there is none
+## The text in the chosen language; English when there is none (Azerbaijani for Turkish)
 static func text() -> Dictionary:
 	var texts: Dictionary = data().get("texts", {})
-	return texts.get(I18n.lang, texts.get("az", {}))
+	return texts.get(I18n.lang, texts.get(I18n.fallback(), texts.get("az", {})))
 
 
 ## Paragraphs as BBCode: **bold** → [b], lines that start with "• " become one bulleted list

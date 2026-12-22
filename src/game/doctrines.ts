@@ -4,4 +4,4 @@ import doctrinesJson from '../../shared/doctrines.json';
 
 export type DoctrineLang = 'az' | 'en' | 'ru' | 'tr';
 
-export const DOCTRINES = doctrinesJson as Partial<Record<CivId, Record<DoctrineLang, [string, string]>>>;
+export const DOCTRINES = doctrinesJson as unknown as Partial<Record<CivId, Record<DoctrineLang, [string, string]>>>;

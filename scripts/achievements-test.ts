@@ -35,6 +35,9 @@ function ok(cond: unknown, what: string) {
 }
 
 const LANGS = ['az', 'en', 'tr', 'ru'] as const;
+// the Godot game's other languages (godot/scripts/app.gd LANGS): their texts live in the same file
+const MORE_LANGS = ['es', 'pt', 'de', 'fr', 'id'];
+const any = (t: object) => t as Record<string, string>;
 const canon = (v: unknown): string => JSON.stringify(v, (_k, x) => (x && typeof x === 'object' && !Array.isArray(x) ? Object.fromEntries(Object.keys(x).sort().map((k) => [k, x[k]])) : x));
 const hash = (v: unknown) => crypto.createHash('sha256').update(canon(v)).digest('hex');
 
@@ -83,9 +86,18 @@ const hash = (v: unknown) => crypto.createHash('sha256').update(canon(v)).digest
     ok(/[Ѐ-ӿ]/.test(t.ru), `${where}: ru is Cyrillic`);
     ok(/^[\x20-\x7E]+$/.test(t.en), `${where}: en is plain Latin`);
     ok(!/ə/i.test(t.tr), `${where}: no ə in Turkish`);
+    for (const l of MORE_LANGS) {
+      const v = any(t)[l];
+      ok(typeof v === 'string' && v.trim() !== '', `${where}: ${l} text`);
+      ok(!/[Ѐ-ӿəƏ]/.test(v ?? ''), `${where}: no Cyrillic or ə in ${l}`);
+    }
   }
   for (const s of ACH.stats) if (s.many) for (const l of LANGS) ok(s.many[l].includes('{n}'), `${s.id}: ${l} template has {n}`);
   for (const l of LANGS) ok(new Set(all.map((a) => a.name[l])).size === all.length, `names unique in ${l}`);
+  for (const l of MORE_LANGS) {
+    for (const s of ACH.stats) if (s.many) ok(any(s.many)[l]?.includes('{n}'), `${s.id}: ${l} template has {n}`);
+    ok(new Set(all.map((a) => any(a.name)[l])).size === all.length, `names unique in ${l}`);
+  }
   ok(ACH.frames.length === ACH.rarities.length, 'a frame per rarity');
 }
 

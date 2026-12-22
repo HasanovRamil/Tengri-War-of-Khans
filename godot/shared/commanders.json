@@ -3,336 +3,616 @@
   "az": "Loqad",
   "en": "Logas",
   "ru": "Логад",
-  "tr": "Logad"
+  "tr": "Logad",
+  "es": "Logas",
+  "pt": "Lógade",
+  "de": "Logas",
+  "fr": "Logade",
+  "id": "Logas"
  },
  "greatHuns": {
   "az": "Tümənbaşı",
   "en": "Tumen commander",
   "ru": "Темник",
-  "tr": "Tümen Beyi"
+  "tr": "Tümen Beyi",
+  "es": "Comandante de tumen",
+  "pt": "Comandante de tumen",
+  "de": "Tümen-Befehlshaber",
+  "fr": "Commandant de tümen",
+  "id": "Panglima tumen"
  },
  "ottoman": {
   "az": "Paşa",
   "en": "Pasha",
   "ru": "Паша",
-  "tr": "Paşa"
+  "tr": "Paşa",
+  "es": "Pachá",
+  "pt": "Paxá",
+  "de": "Pascha",
+  "fr": "Pacha",
+  "id": "Pasya"
  },
  "safavid": {
   "az": "Qorçubaşı",
   "en": "Qurchibashi",
   "ru": "Курчибаши",
-  "tr": "Korucubaşı"
+  "tr": "Korucubaşı",
+  "es": "Qurchibashi",
+  "pt": "Qurchibashi",
+  "de": "Qurchibaschi",
+  "fr": "Qurchibashi",
+  "id": "Qurchibashi"
  },
  "gokturk": {
   "az": "Tarxan",
   "en": "Tarkhan",
   "ru": "Тархан",
-  "tr": "Tarkan"
+  "tr": "Tarkan",
+  "es": "Tarkhan",
+  "pt": "Tarkhan",
+  "de": "Tarkhan",
+  "fr": "Tarkhan",
+  "id": "Tarkhan"
  },
  "seljuk": {
   "az": "Sübaşı",
   "en": "Subashi",
   "ru": "Субаши",
-  "tr": "Subaşı"
+  "tr": "Subaşı",
+  "es": "Subashi",
+  "pt": "Subashi",
+  "de": "Subaschi",
+  "fr": "Subashi",
+  "id": "Subashi"
  },
  "timurid": {
   "az": "Əmirül-ümərə",
   "en": "Amir al-umara",
   "ru": "Эмир аль-умара",
-  "tr": "Emirü'l-ümera"
+  "tr": "Emirü'l-ümera",
+  "es": "Amir al-umara",
+  "pt": "Amir al-umara",
+  "de": "Amir al-umara",
+  "fr": "Amir al-umara",
+  "id": "Amir al-umara"
  },
  "goldenHorde": {
   "az": "Bəylərbəyi",
   "en": "Beylerbey",
   "ru": "Беклярбек",
-  "tr": "Beylerbeyi"
+  "tr": "Beylerbeyi",
+  "es": "Beylerbey",
+  "pt": "Beylerbey",
+  "de": "Beylerbey",
+  "fr": "Beylerbey",
+  "id": "Beylerbey"
  },
  "bulgar": {
   "az": "Boyla",
   "en": "Boila",
   "ru": "Боила",
-  "tr": "Boyla"
+  "tr": "Boyla",
+  "es": "Boila",
+  "pt": "Boila",
+  "de": "Boila",
+  "fr": "Boïla",
+  "id": "Boila"
  },
  "avar": {
   "az": "Tudun",
   "en": "Tudun",
   "ru": "Тудун",
-  "tr": "Tudun"
+  "tr": "Tudun",
+  "es": "Tudun",
+  "pt": "Tudun",
+  "de": "Tudun",
+  "fr": "Tudun",
+  "id": "Tudun"
  },
  "persia": {
   "az": "Spadapati",
   "en": "Spadapati",
   "ru": "Спадапати",
-  "tr": "Spadapati"
+  "tr": "Spadapati",
+  "es": "Spadapati",
+  "pt": "Spadapati",
+  "de": "Spadapati",
+  "fr": "Spadapati",
+  "id": "Spadapati"
  },
  "macedon": {
   "az": "Strateq",
   "en": "Strategos",
   "ru": "Стратег",
-  "tr": "Strateg"
+  "tr": "Strateg",
+  "es": "Estratego",
+  "pt": "Estratego",
+  "de": "Strategos",
+  "fr": "Stratège",
+  "id": "Strategos"
  },
  "rome": {
   "az": "Legat",
   "en": "Legate",
   "ru": "Легат",
-  "tr": "Legatus"
+  "tr": "Legatus",
+  "es": "Legado",
+  "pt": "Legado",
+  "de": "Legat",
+  "fr": "Légat",
+  "id": "Legatus"
  },
  "france": {
   "az": "Marşal",
   "en": "Marshal",
   "ru": "Маршал",
-  "tr": "Mareşal"
+  "tr": "Mareşal",
+  "es": "Mariscal",
+  "pt": "Marechal",
+  "de": "Marschall",
+  "fr": "Maréchal",
+  "id": "Marsekal"
  },
  "mughal": {
   "az": "Mənsəbdar",
   "en": "Mansabdar",
   "ru": "Мансабдар",
-  "tr": "Mansabdar"
+  "tr": "Mansabdar",
+  "es": "Mansabdar",
+  "pt": "Mansabdar",
+  "de": "Mansabdar",
+  "fr": "Mansabdar",
+  "id": "Mansabdar"
  },
  "maratha": {
   "az": "Senapati",
   "en": "Senapati",
   "ru": "Сенапати",
-  "tr": "Senapati"
+  "tr": "Senapati",
+  "es": "Senapati",
+  "pt": "Senapati",
+  "de": "Senapati",
+  "fr": "Senapati",
+  "id": "Senapati"
  },
  "russia": {
   "az": "Voyevoda",
   "en": "Voivode",
   "ru": "Воевода",
-  "tr": "Voyvoda"
+  "tr": "Voyvoda",
+  "es": "Voivoda",
+  "pt": "Voivoda",
+  "de": "Woiwode",
+  "fr": "Voïvode",
+  "id": "Voivoda"
  },
  "spain": {
   "az": "Kapitan-general",
   "en": "Captain general",
   "ru": "Генерал-капитан",
-  "tr": "Kaptan general"
+  "tr": "Kaptan general",
+  "es": "Capitán general",
+  "pt": "Capitão-general",
+  "de": "Generalkapitän",
+  "fr": "Capitaine général",
+  "id": "Kapten jenderal"
  },
  "prussia": {
   "az": "Feldmarşal",
   "en": "Field marshal",
   "ru": "Фельдмаршал",
-  "tr": "Feldmareşal"
+  "tr": "Feldmareşal",
+  "es": "Mariscal de campo",
+  "pt": "Marechal de campo",
+  "de": "Feldmarschall",
+  "fr": "Feld-maréchal",
+  "id": "Marsekal lapangan"
  },
  "england": {
   "az": "Admiral",
   "en": "Admiral",
   "ru": "Адмирал",
-  "tr": "Amiral"
+  "tr": "Amiral",
+  "es": "Almirante",
+  "pt": "Almirante",
+  "de": "Admiral",
+  "fr": "Amiral",
+  "id": "Laksamana"
  },
  "china": {
   "az": "Tszyantszyun",
   "en": "Jiangjun",
   "ru": "Цзянцзюнь",
-  "tr": "Jiangjun"
+  "tr": "Jiangjun",
+  "es": "Jiangjun",
+  "pt": "Jiangjun",
+  "de": "Jiangjun",
+  "fr": "Jiangjun",
+  "id": "Jiangjun"
  },
  "mongols": {
   "az": "Noyan",
   "en": "Noyan",
   "ru": "Нойон",
-  "tr": "Noyan"
+  "tr": "Noyan",
+  "es": "Noyan",
+  "pt": "Noyan",
+  "de": "Noyan",
+  "fr": "Noyan",
+  "id": "Noyan"
  },
  "japan": {
   "az": "Taişo",
   "en": "Taishō",
   "ru": "Тайсё",
-  "tr": "Taişo"
+  "tr": "Taişo",
+  "es": "Taisho",
+  "pt": "Taishō",
+  "de": "Taishō",
+  "fr": "Taishō",
+  "id": "Taishō"
  },
  "akkoyunlu": {
   "az": "Əmir",
   "en": "Amir",
   "ru": "Эмир",
-  "tr": "Emir"
+  "tr": "Emir",
+  "es": "Emir",
+  "pt": "Emir",
+  "de": "Emir",
+  "fr": "Émir",
+  "id": "Amir"
  },
  "karakoyunlu": {
   "az": "Bəy",
   "en": "Bey",
   "ru": "Бек",
-  "tr": "Bey"
+  "tr": "Bey",
+  "es": "Bey",
+  "pt": "Bei",
+  "de": "Bey",
+  "fr": "Bey",
+  "id": "Bey"
  },
  "afshar": {
   "az": "Sərdar",
   "en": "Sardar",
   "ru": "Сардар",
-  "tr": "Serdar"
+  "tr": "Serdar",
+  "es": "Sardar",
+  "pt": "Sardar",
+  "de": "Sardar",
+  "fr": "Sardar",
+  "id": "Sardar"
  },
  "ghaznavid": {
   "az": "Hacib",
   "en": "Hajib",
   "ru": "Хаджиб",
-  "tr": "Hacib"
+  "tr": "Hacib",
+  "es": "Hajib",
+  "pt": "Hajib",
+  "de": "Hadschib",
+  "fr": "Hajib",
+  "id": "Hajib"
  },
  "khazar": {
   "az": "Tarxan",
   "en": "Tarkhan",
   "ru": "Тархан",
-  "tr": "Tarkan"
+  "tr": "Tarkan",
+  "es": "Tarkhan",
+  "pt": "Tarkhan",
+  "de": "Tarkhan",
+  "fr": "Tarkhan",
+  "id": "Tarkhan"
  },
  "uyghur": {
   "az": "Sengün",
   "en": "Sengün",
   "ru": "Сенгюн",
-  "tr": "Sengün"
+  "tr": "Sengün",
+  "es": "Sengün",
+  "pt": "Sengün",
+  "de": "Sengün",
+  "fr": "Sengün",
+  "id": "Sengün"
  },
  "karakhanid": {
   "az": "Sübaşı",
   "en": "Subashi",
   "ru": "Субаши",
-  "tr": "Subaşı"
+  "tr": "Subaşı",
+  "es": "Subashi",
+  "pt": "Subashi",
+  "de": "Subaschi",
+  "fr": "Subashi",
+  "id": "Subashi"
  },
  "khwarazm": {
   "az": "Sipəhsalar",
   "en": "Sipahsalar",
   "ru": "Сипахсалар",
-  "tr": "Sipehsalar"
+  "tr": "Sipehsalar",
+  "es": "Sipahsalar",
+  "pt": "Sipahsalar",
+  "de": "Sipahsalar",
+  "fr": "Sipahsalar",
+  "id": "Sipahsalar"
  },
  "mamluk": {
   "az": "Əmir",
   "en": "Amir",
   "ru": "Эмир",
-  "tr": "Emir"
+  "tr": "Emir",
+  "es": "Emir",
+  "pt": "Emir",
+  "de": "Emir",
+  "fr": "Émir",
+  "id": "Amir"
  },
  "hephthalite": {
   "az": "Tarxan",
   "en": "Tarkhan",
   "ru": "Тархан",
-  "tr": "Tarkan"
+  "tr": "Tarkan",
+  "es": "Tarkhan",
+  "pt": "Tarkhan",
+  "de": "Tarkhan",
+  "fr": "Tarkhan",
+  "id": "Tarkhan"
  },
  "eldiguzid": {
   "az": "Əmir",
   "en": "Amir",
   "ru": "Эмир",
-  "tr": "Emir"
+  "tr": "Emir",
+  "es": "Emir",
+  "pt": "Emir",
+  "de": "Emir",
+  "fr": "Émir",
+  "id": "Amir"
  },
  "egypt": {
   "az": "Mer-meşa",
   "en": "Mer-mesha",
   "ru": "Мер-меша",
-  "tr": "Mer-meşa"
+  "tr": "Mer-meşa",
+  "es": "Mer-mesha",
+  "pt": "Mer-mesha",
+  "de": "Mer-mescha",
+  "fr": "Mer-mesha",
+  "id": "Mer-mesha"
  },
  "poland": {
   "az": "Hetman",
   "en": "Hetman",
   "ru": "Гетман",
-  "tr": "Hetman"
+  "tr": "Hetman",
+  "es": "Hetman",
+  "pt": "Hetman",
+  "de": "Hetman",
+  "fr": "Hetman",
+  "id": "Hetman"
  },
  "lithuania": {
   "az": "Voyevoda",
   "en": "Voivode",
   "ru": "Воевода",
-  "tr": "Voyvoda"
+  "tr": "Voyvoda",
+  "es": "Voivoda",
+  "pt": "Voivoda",
+  "de": "Woiwode",
+  "fr": "Voïvode",
+  "id": "Voivoda"
  },
  "hungary": {
   "az": "Kapitan",
   "en": "Captain",
   "ru": "Капитан",
-  "tr": "Kaptan"
+  "tr": "Kaptan",
+  "es": "Capitán",
+  "pt": "Capitão",
+  "de": "Hauptmann",
+  "fr": "Capitaine",
+  "id": "Kapten"
  },
  "ayyubid": {
   "az": "Əmir",
   "en": "Amir",
   "ru": "Эмир",
-  "tr": "Emir"
+  "tr": "Emir",
+  "es": "Emir",
+  "pt": "Emir",
+  "de": "Emir",
+  "fr": "Émir",
+  "id": "Amir"
  },
  "byzantium": {
   "az": "Domestik",
   "en": "Domestikos",
   "ru": "Доместик",
-  "tr": "Domestikos"
+  "tr": "Domestikos",
+  "es": "Doméstico",
+  "pt": "Doméstico",
+  "de": "Domestikos",
+  "fr": "Domestique",
+  "id": "Domestikos"
  },
  "sassanid": {
   "az": "Spahbed",
   "en": "Spahbed",
   "ru": "Спахбед",
-  "tr": "Spahbed"
+  "tr": "Spahbed",
+  "es": "Spahbed",
+  "pt": "Spahbed",
+  "de": "Spahbed",
+  "fr": "Spahbed",
+  "id": "Spahbed"
  },
  "babylon": {
   "az": "Rab-tabbahi",
   "en": "Rab-tabbahi",
   "ru": "Раб-таббахи",
-  "tr": "Rab-tabbahi"
+  "tr": "Rab-tabbahi",
+  "es": "Rab-tabbahi",
+  "pt": "Rab-tabbahi",
+  "de": "Rab-tabbahi",
+  "fr": "Rab-tabbahi",
+  "id": "Rab-tabbahi"
  },
  "assyria": {
   "az": "Turtanu",
   "en": "Turtanu",
   "ru": "Туртан",
-  "tr": "Turtanu"
+  "tr": "Turtanu",
+  "es": "Turtanu",
+  "pt": "Turtanu",
+  "de": "Turtanu",
+  "fr": "Turtanu",
+  "id": "Turtanu"
  },
  "hittite": {
   "az": "Qal-meşedi",
   "en": "Gal-mesedi",
   "ru": "Гал-мешеди",
-  "tr": "Gal-meşedi"
+  "tr": "Gal-meşedi",
+  "es": "Gal-mesedi",
+  "pt": "Gal-mesedi",
+  "de": "Gal-mesedi",
+  "fr": "Gal-mesedi",
+  "id": "Gal-mesedi"
  },
  "austria": {
   "az": "Feldmarşal",
   "en": "Field marshal",
   "ru": "Фельдмаршал",
-  "tr": "Feldmareşal"
+  "tr": "Feldmareşal",
+  "es": "Mariscal de campo",
+  "pt": "Marechal de campo",
+  "de": "Feldmarschall",
+  "fr": "Feld-maréchal",
+  "id": "Marsekal lapangan"
  },
  "sweden": {
   "az": "Feldmarşal",
   "en": "Field marshal",
   "ru": "Фельдмаршал",
-  "tr": "Feldmareşal"
+  "tr": "Feldmareşal",
+  "es": "Mariscal de campo",
+  "pt": "Marechal de campo",
+  "de": "Feldmarschall",
+  "fr": "Feld-maréchal",
+  "id": "Marsekal lapangan"
  },
  "portugal": {
   "az": "Kapitan-mor",
   "en": "Captain-major",
   "ru": "Капитан-мор",
-  "tr": "Kaptan-mor"
+  "tr": "Kaptan-mor",
+  "es": "Capitán mayor",
+  "pt": "Capitão-mor",
+  "de": "Generalkapitän",
+  "fr": "Capitaine-major",
+  "id": "Kapten-mayor"
  },
  "netherlands": {
   "az": "Leytenant-admiral",
   "en": "Lieutenant-admiral",
   "ru": "Лейтенант-адмирал",
-  "tr": "Teğmen amiral"
+  "tr": "Teğmen amiral",
+  "es": "Teniente almirante",
+  "pt": "Tenente-almirante",
+  "de": "Leutnant-Admiral",
+  "fr": "Lieutenant-amiral",
+  "id": "Letnan laksamana"
  },
  "georgia": {
   "az": "Amirspasalar",
   "en": "Amirspasalar",
   "ru": "Амирспасалар",
-  "tr": "Amirspasalar"
+  "tr": "Amirspasalar",
+  "es": "Amirspasalar",
+  "pt": "Amirspasalar",
+  "de": "Amirspasalar",
+  "fr": "Amirspasalar",
+  "id": "Amirspasalar"
  },
  "zulu": {
   "az": "İnduna",
   "en": "Induna",
   "ru": "Индуна",
-  "tr": "İnduna"
+  "tr": "İnduna",
+  "es": "Induna",
+  "pt": "Induna",
+  "de": "Induna",
+  "fr": "Induna",
+  "id": "Induna"
  },
  "mali": {
   "az": "Farin",
   "en": "Farin",
   "ru": "Фарин",
-  "tr": "Farin"
+  "tr": "Farin",
+  "es": "Farin",
+  "pt": "Farin",
+  "de": "Farin",
+  "fr": "Farin",
+  "id": "Farin"
  },
  "inca": {
   "az": "Apuskipay",
   "en": "Apusquipay",
   "ru": "Апускипай",
-  "tr": "Apuskipay"
+  "tr": "Apuskipay",
+  "es": "Apusquipay",
+  "pt": "Apusquipay",
+  "de": "Apusquipay",
+  "fr": "Apusquipay",
+  "id": "Apusquipay"
  },
  "aztec": {
   "az": "Tlakatekatl",
   "en": "Tlacateccatl",
   "ru": "Тлакатеккатль",
-  "tr": "Tlakatekatl"
+  "tr": "Tlakatekatl",
+  "es": "Tlacateccatl",
+  "pt": "Tlacateccatl",
+  "de": "Tlacateccatl",
+  "fr": "Tlacateccatl",
+  "id": "Tlacateccatl"
  },
  "sparta": {
   "az": "Polemarx",
   "en": "Polemarch",
   "ru": "Полемарх",
-  "tr": "Polemarkos"
+  "tr": "Polemarkos",
+  "es": "Polemarca",
+  "pt": "Polemarco",
+  "de": "Polemarch",
+  "fr": "Polémarque",
+  "id": "Polemarkhos"
  },
  "vikings": {
   "az": "Yarl",
   "en": "Jarl",
   "ru": "Ярл",
-  "tr": "Jarl"
+  "tr": "Jarl",
+  "es": "Jarl",
+  "pt": "Jarl",
+  "de": "Jarl",
+  "fr": "Jarl",
+  "id": "Jarl"
  },
  "saka": {
   "az": "Tarxan",
   "en": "Tarkhan",
   "ru": "Тархан",
-  "tr": "Tarkan"
+  "tr": "Tarkan",
+  "es": "Tarkhan",
+  "pt": "Tarkhan",
+  "de": "Tarkhan",
+  "fr": "Tarkhan",
+  "id": "Tarkhan"
  }
 }

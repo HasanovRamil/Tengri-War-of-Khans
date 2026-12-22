@@ -434,7 +434,7 @@ static func cosmetics(unlocked: Array) -> Dictionary:
 static func text(t, lang: String) -> String:
 	if typeof(t) != TYPE_DICTIONARY:
 		return ""
-	return String(t.get(lang, t.get("az", "")))
+	return String(t.get(lang, t.get("az" if lang in ["az", "tr"] else "en", t.get("az", ""))))
 
 
 ## An achievement's description: what has to be done (the stat's template with the target)

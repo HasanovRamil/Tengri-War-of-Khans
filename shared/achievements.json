@@ -8,7 +8,12 @@
     "az": "Tunc",
     "en": "Bronze",
     "tr": "Bronz",
-    "ru": "Бронза"
+    "ru": "Бронза",
+    "es": "Bronce",
+    "pt": "Bronze",
+    "de": "Bronze",
+    "fr": "Bronze",
+    "id": "Perunggu"
    }
   },
   {
@@ -18,7 +23,12 @@
     "az": "Gümüş",
     "en": "Silver",
     "tr": "Gümüş",
-    "ru": "Серебро"
+    "ru": "Серебро",
+    "es": "Plata",
+    "pt": "Prata",
+    "de": "Silber",
+    "fr": "Argent",
+    "id": "Perak"
    }
   },
   {
@@ -28,7 +38,12 @@
     "az": "Qızıl",
     "en": "Gold",
     "tr": "Altın",
-    "ru": "Золото"
+    "ru": "Золото",
+    "es": "Oro",
+    "pt": "Ouro",
+    "de": "Gold",
+    "fr": "Or",
+    "id": "Emas"
    }
   },
   {
@@ -38,7 +53,12 @@
     "az": "Platin",
     "en": "Platinum",
     "tr": "Platin",
-    "ru": "Платина"
+    "ru": "Платина",
+    "es": "Platino",
+    "pt": "Platina",
+    "de": "Platin",
+    "fr": "Platine",
+    "id": "Platinum"
    }
   },
   {
@@ -48,7 +68,12 @@
     "az": "Əfsanəvi",
     "en": "Legendary",
     "tr": "Efsanevi",
-    "ru": "Легенда"
+    "ru": "Легенда",
+    "es": "Legendario",
+    "pt": "Lendária",
+    "de": "Legendär",
+    "fr": "Légendaire",
+    "id": "Legendaris"
    }
   }
  ],
@@ -60,7 +85,12 @@
     "az": "Hərbi",
     "en": "Military",
     "tr": "Askerî",
-    "ru": "Военные"
+    "ru": "Военные",
+    "es": "Militar",
+    "pt": "Militar",
+    "de": "Militär",
+    "fr": "Militaire",
+    "id": "Militer"
    }
   },
   {
@@ -70,7 +100,12 @@
     "az": "Ərazi və fəth",
     "en": "Territory & Conquest",
     "tr": "Toprak ve Fetih",
-    "ru": "Земли и завоевания"
+    "ru": "Земли и завоевания",
+    "es": "Territorio y conquista",
+    "pt": "Território e conquista",
+    "de": "Gebiet & Eroberung",
+    "fr": "Territoire et conquête",
+    "id": "Wilayah & Penaklukan"
    }
   },
   {
@@ -80,7 +115,12 @@
     "az": "Hökmdarlıq",
     "en": "Rulership",
     "tr": "Hükümdarlık",
-    "ru": "Правление"
+    "ru": "Правление",
+    "es": "Gobierno",
+    "pt": "Governo",
+    "de": "Herrschaft",
+    "fr": "Gouvernement",
+    "id": "Pemerintahan"
    }
   },
   {
@@ -90,7 +130,12 @@
     "az": "İqtisadiyyat və xəzinə",
     "en": "Economy & Treasury",
     "tr": "Ekonomi ve Hazine",
-    "ru": "Экономика и казна"
+    "ru": "Экономика и казна",
+    "es": "Economía y tesoro",
+    "pt": "Economia e tesouro",
+    "de": "Wirtschaft & Schatzkammer",
+    "fr": "Économie et trésor",
+    "id": "Ekonomi & Kas"
    }
   },
   {
@@ -100,7 +145,12 @@
     "az": "Tikinti və şəhər",
     "en": "Construction & Cities",
     "tr": "İnşaat ve Şehir",
-    "ru": "Строительство и города"
+    "ru": "Строительство и города",
+    "es": "Construcción y ciudades",
+    "pt": "Construção e cidades",
+    "de": "Bauen & Städte",
+    "fr": "Construction et villes",
+    "id": "Pembangunan & Kota"
    }
   },
   {
@@ -110,7 +160,12 @@
     "az": "Elm və kəşf",
     "en": "Science & Research",
     "tr": "Bilim ve Araştırma",
-    "ru": "Наука и исследования"
+    "ru": "Наука и исследования",
+    "es": "Ciencia e investigación",
+    "pt": "Ciência e pesquisa",
+    "de": "Wissenschaft & Forschung",
+    "fr": "Science et recherche",
+    "id": "Ilmu & Riset"
    }
   },
   {
@@ -120,7 +175,12 @@
     "az": "Ordu və təlim",
     "en": "Army & Training",
     "tr": "Ordu ve Eğitim",
-    "ru": "Армия и обучение"
+    "ru": "Армия и обучение",
+    "es": "Ejército y entrenamiento",
+    "pt": "Exército e treinamento",
+    "de": "Armee & Ausbildung",
+    "fr": "Armée et formation",
+    "id": "Pasukan & Pelatihan"
    }
   },
   {
@@ -130,7 +190,12 @@
     "az": "Diplomatiya və ittifaq",
     "en": "Diplomacy & Alliances",
     "tr": "Diplomasi ve İttifaklar",
-    "ru": "Дипломатия и союзы"
+    "ru": "Дипломатия и союзы",
+    "es": "Diplomacia y alianzas",
+    "pt": "Diplomacia e alianças",
+    "de": "Diplomatie & Bündnisse",
+    "fr": "Diplomatie et alliances",
+    "id": "Diplomasi & Aliansi"
    }
   },
   {
@@ -140,7 +205,12 @@
     "az": "Kəşfiyyat və xəritə",
     "en": "Exploration & Discovery",
     "tr": "Keşif ve Harita",
-    "ru": "Разведка и карта"
+    "ru": "Разведка и карта",
+    "es": "Exploración y descubrimiento",
+    "pt": "Exploração e descoberta",
+    "de": "Erkundung & Entdeckung",
+    "fr": "Exploration et découverte",
+    "id": "Penjelajahan & Penemuan"
    }
   },
   {
@@ -150,7 +220,12 @@
     "az": "Dəniz və daşıma",
     "en": "Naval & Transport",
     "tr": "Deniz ve Taşıma",
-    "ru": "Флот и перевозки"
+    "ru": "Флот и перевозки",
+    "es": "Naval y transporte",
+    "pt": "Naval e transporte",
+    "de": "Seefahrt & Transport",
+    "fr": "Marine et transport",
+    "id": "Laut & Transportasi"
    }
   },
   {
@@ -160,7 +235,12 @@
     "az": "Mühasirə, hücum, müdafiə",
     "en": "Sieges, Attack & Defense",
     "tr": "Kuşatma, Saldırı, Savunma",
-    "ru": "Осада, штурм и оборона"
+    "ru": "Осада, штурм и оборона",
+    "es": "Asedios, ataque y defensa",
+    "pt": "Cercos, ataque e defesa",
+    "de": "Belagerung, Angriff & Verteidigung",
+    "fr": "Sièges, attaque et défense",
+    "id": "Pengepungan, Serangan & Pertahanan"
    }
   },
   {
@@ -170,7 +250,12 @@
     "az": "Online və rəqabət",
     "en": "Multiplayer & Competition",
     "tr": "Çevrim İçi ve Rekabet",
-    "ru": "Сетевая игра"
+    "ru": "Сетевая игра",
+    "es": "Multijugador y competición",
+    "pt": "Multijogador e competição",
+    "de": "Mehrspieler & Wettkampf",
+    "fr": "Multijoueur et compétition",
+    "id": "Multipemain & Kompetisi"
    }
   },
   {
@@ -180,7 +265,12 @@
     "az": "Çətinlik və sınaqlar",
     "en": "Difficulty & Challenges",
     "tr": "Zorluk ve Sınavlar",
-    "ru": "Сложность и испытания"
+    "ru": "Сложность и испытания",
+    "es": "Dificultad y desafíos",
+    "pt": "Dificuldade e desafios",
+    "de": "Schwierigkeit & Herausforderungen",
+    "fr": "Difficulté et défis",
+    "id": "Kesulitan & Tantangan"
    }
   },
   {
@@ -190,7 +280,12 @@
     "az": "Dövlətlər və sivilizasiyalar",
     "en": "Factions & Civilizations",
     "tr": "Devletler ve Medeniyetler",
-    "ru": "Державы и цивилизации"
+    "ru": "Державы и цивилизации",
+    "es": "Facciones y civilizaciones",
+    "pt": "Facções e civilizações",
+    "de": "Völker & Zivilisationen",
+    "fr": "Factions et civilisations",
+    "id": "Faksi & Peradaban"
    }
   },
   {
@@ -200,7 +295,12 @@
     "az": "Gizli və əfsanəvi",
     "en": "Hidden & Legendary",
     "tr": "Gizli ve Efsanevi",
-    "ru": "Тайные и легендарные"
+    "ru": "Тайные и легендарные",
+    "es": "Ocultos y legendarios",
+    "pt": "Ocultas e lendárias",
+    "de": "Versteckt & Legendär",
+    "fr": "Cachés et légendaires",
+    "id": "Tersembunyi & Legendaris"
    }
   }
  ],
@@ -213,13 +313,23 @@
     "az": "Döyüşdə qalib gəl",
     "en": "Win a battle",
     "tr": "Bir savaş kazan",
-    "ru": "Выиграй сражение"
+    "ru": "Выиграй сражение",
+    "es": "Gana una batalla",
+    "pt": "Vença uma batalha",
+    "de": "Gewinne eine Schlacht",
+    "fr": "Gagnez une bataille",
+    "id": "Menangkan satu pertempuran"
    },
    "many": {
     "az": "Döyüş qazan: {n}",
     "en": "Win battles: {n}",
     "tr": "Savaş kazan: {n}",
-    "ru": "Выиграй сражения: {n}"
+    "ru": "Выиграй сражения: {n}",
+    "es": "Gana batallas: {n}",
+    "pt": "Vença batalhas: {n}",
+    "de": "Gewinne Schlachten: {n}",
+    "fr": "Gagnez des batailles : {n}",
+    "id": "Menangkan pertempuran: {n}"
    }
   },
   {
@@ -231,7 +341,12 @@
     "az": "Bir oyunda döyüş qazan: {n}",
     "en": "Win battles in one game: {n}",
     "tr": "Tek oyunda savaş kazan: {n}",
-    "ru": "Выиграй сражения за одну игру: {n}"
+    "ru": "Выиграй сражения за одну игру: {n}",
+    "es": "Gana batallas en una sola partida: {n}",
+    "pt": "Vença batalhas numa só partida: {n}",
+    "de": "Gewinne Schlachten in einem Spiel: {n}",
+    "fr": "Gagnez des batailles en une partie : {n}",
+    "id": "Menangkan pertempuran dalam satu permainan: {n}"
    }
   },
   {
@@ -242,13 +357,23 @@
     "az": "Düşmən hökmdarını döyüşdə öldür",
     "en": "Slay an enemy ruler in battle",
     "tr": "Düşman hükümdarını savaşta öldür",
-    "ru": "Срази вражеского правителя в бою"
+    "ru": "Срази вражеского правителя в бою",
+    "es": "Mata a un gobernante enemigo en batalla",
+    "pt": "Mate um governante inimigo em batalha",
+    "de": "Töte einen feindlichen Herrscher in der Schlacht",
+    "fr": "Tuez un souverain ennemi au combat",
+    "id": "Bunuh penguasa musuh dalam pertempuran"
    },
    "many": {
     "az": "Düşmən hökmdarı öldür: {n}",
     "en": "Slay enemy rulers: {n}",
     "tr": "Düşman hükümdarı öldür: {n}",
-    "ru": "Срази вражеских правителей: {n}"
+    "ru": "Срази вражеских правителей: {n}",
+    "es": "Mata gobernantes enemigos: {n}",
+    "pt": "Mate governantes inimigos: {n}",
+    "de": "Töte feindliche Herrscher: {n}",
+    "fr": "Tuez des souverains ennemis : {n}",
+    "id": "Bunuh penguasa musuh: {n}"
    }
   },
   {
@@ -259,13 +384,23 @@
     "az": "Düşmən sərkərdəsini məğlub et",
     "en": "Defeat an enemy commander",
     "tr": "Düşman komutanını yen",
-    "ru": "Победи вражеского полководца"
+    "ru": "Победи вражеского полководца",
+    "es": "Derrota a un comandante enemigo",
+    "pt": "Derrote um comandante inimigo",
+    "de": "Besiege einen feindlichen Feldherrn",
+    "fr": "Vainquez un commandant ennemi",
+    "id": "Kalahkan panglima musuh"
    },
    "many": {
     "az": "Düşmən sərkərdəsi məğlub et: {n}",
     "en": "Defeat enemy commanders: {n}",
     "tr": "Düşman komutanı yen: {n}",
-    "ru": "Победи вражеских полководцев: {n}"
+    "ru": "Победи вражеских полководцев: {n}",
+    "es": "Derrota comandantes enemigos: {n}",
+    "pt": "Derrote comandantes inimigos: {n}",
+    "de": "Besiege feindliche Feldherren: {n}",
+    "fr": "Vainquez des commandants ennemis : {n}",
+    "id": "Kalahkan panglima musuh: {n}"
    }
   },
   {
@@ -277,7 +412,12 @@
     "az": "Hücum et: {n}",
     "en": "Launch attacks: {n}",
     "tr": "Saldırı yap: {n}",
-    "ru": "Проведи атаки: {n}"
+    "ru": "Проведи атаки: {n}",
+    "es": "Lanza ataques: {n}",
+    "pt": "Lance ataques: {n}",
+    "de": "Starte Angriffe: {n}",
+    "fr": "Lancez des attaques : {n}",
+    "id": "Lancarkan serangan: {n}"
    }
   },
   {
@@ -288,13 +428,23 @@
     "az": "İlk ərazini (şəhər və ya kənd) ələ keçir",
     "en": "Capture your first territory (a town or village)",
     "tr": "İlk toprağını (şehir ya da köy) ele geçir",
-    "ru": "Захвати первую территорию (город или деревню)"
+    "ru": "Захвати первую территорию (город или деревню)",
+    "es": "Captura tu primer territorio (una ciudad o aldea)",
+    "pt": "Capture seu primeiro território (uma cidade ou aldeia)",
+    "de": "Erobere dein erstes Gebiet (eine Stadt oder ein Dorf)",
+    "fr": "Prenez votre premier territoire (une ville ou un village)",
+    "id": "Rebut wilayah pertamamu (kota atau desa)"
    },
    "many": {
     "az": "Ərazi ələ keçir: {n}",
     "en": "Capture territories: {n}",
     "tr": "Toprak ele geçir: {n}",
-    "ru": "Захвати территории: {n}"
+    "ru": "Захвати территории: {n}",
+    "es": "Captura territorios: {n}",
+    "pt": "Capture territórios: {n}",
+    "de": "Erobere Gebiete: {n}",
+    "fr": "Prenez des territoires : {n}",
+    "id": "Rebut wilayah: {n}"
    }
   },
   {
@@ -305,13 +455,23 @@
     "az": "Rəqibdən şəhər al",
     "en": "Take a town from a rival",
     "tr": "Rakipten şehir al",
-    "ru": "Отбей город у соперника"
+    "ru": "Отбей город у соперника",
+    "es": "Arrebata una ciudad a un rival",
+    "pt": "Tome uma cidade de um rival",
+    "de": "Nimm einem Gegner eine Stadt ab",
+    "fr": "Prenez une ville à un rival",
+    "id": "Rebut kota dari lawan"
    },
    "many": {
     "az": "Rəqiblərdən şəhər al: {n}",
     "en": "Take towns from rivals: {n}",
     "tr": "Rakiplerden şehir al: {n}",
-    "ru": "Отбей города у соперников: {n}"
+    "ru": "Отбей города у соперников: {n}",
+    "es": "Arrebata ciudades a rivales: {n}",
+    "pt": "Tome cidades de rivais: {n}",
+    "de": "Nimm Gegnern Städte ab: {n}",
+    "fr": "Prenez des villes à vos rivaux : {n}",
+    "id": "Rebut kota dari lawan: {n}"
    }
   },
   {
@@ -323,7 +483,12 @@
     "az": "Bir oyunda eyni anda şəhərə sahib ol: {n}",
     "en": "Hold towns at once in one game: {n}",
     "tr": "Bir oyunda aynı anda şehre sahip ol: {n}",
-    "ru": "Владей городами одновременно: {n}"
+    "ru": "Владей городами одновременно: {n}",
+    "es": "Controla ciudades a la vez en una partida: {n}",
+    "pt": "Tenha cidades ao mesmo tempo numa só partida: {n}",
+    "de": "Halte in einem Spiel gleichzeitig Städte: {n}",
+    "fr": "Tenez des villes en même temps dans une partie : {n}",
+    "id": "Kuasai kota sekaligus dalam satu permainan: {n}"
    }
   },
   {
@@ -335,7 +500,12 @@
     "az": "Bir oyunda torpaq xanasına sahib ol: {n}",
     "en": "Rule tiles of land in one game: {n}",
     "tr": "Bir oyunda toprak karesine hükmet: {n}",
-    "ru": "Владей клетками земли в одной игре: {n}"
+    "ru": "Владей клетками земли в одной игре: {n}",
+    "es": "Gobierna casillas de tierra en una partida: {n}",
+    "pt": "Domine casas de terra numa só partida: {n}",
+    "de": "Beherrsche in einem Spiel Landfelder: {n}",
+    "fr": "Contrôlez des cases de terre dans une partie : {n}",
+    "id": "Kuasai petak tanah dalam satu permainan: {n}"
    }
   },
   {
@@ -346,13 +516,23 @@
     "az": "Bir xalqı oyundan çıxar",
     "en": "Knock a people out of the game",
     "tr": "Bir halkı oyundan çıkar",
-    "ru": "Выбей народ из игры"
+    "ru": "Выбей народ из игры",
+    "es": "Elimina a un pueblo de la partida",
+    "pt": "Elimine um povo da partida",
+    "de": "Wirf ein Volk aus dem Spiel",
+    "fr": "Éliminez un peuple de la partie",
+    "id": "Singkirkan satu bangsa dari permainan"
    },
    "many": {
     "az": "Xalqı oyundan çıxar: {n}",
     "en": "Knock peoples out of the game: {n}",
     "tr": "Halkı oyundan çıkar: {n}",
-    "ru": "Выбей народы из игры: {n}"
+    "ru": "Выбей народы из игры: {n}",
+    "es": "Elimina pueblos de la partida: {n}",
+    "pt": "Elimine povos da partida: {n}",
+    "de": "Wirf Völker aus dem Spiel: {n}",
+    "fr": "Éliminez des peuples de la partie : {n}",
+    "id": "Singkirkan bangsa dari permainan: {n}"
    }
   },
   {
@@ -363,13 +543,23 @@
     "az": "İlk oyununu sona çatdır",
     "en": "Finish your first game",
     "tr": "İlk oyununu bitir",
-    "ru": "Доиграй первую партию"
+    "ru": "Доиграй первую партию",
+    "es": "Termina tu primera partida",
+    "pt": "Conclua sua primeira partida",
+    "de": "Beende dein erstes Spiel",
+    "fr": "Terminez votre première partie",
+    "id": "Selesaikan permainan pertamamu"
    },
    "many": {
     "az": "Oyunu sona çatdır: {n}",
     "en": "Finish games: {n}",
     "tr": "Oyun bitir: {n}",
-    "ru": "Доиграй партии: {n}"
+    "ru": "Доиграй партии: {n}",
+    "es": "Termina partidas: {n}",
+    "pt": "Conclua partidas: {n}",
+    "de": "Beende Spiele: {n}",
+    "fr": "Terminez des parties : {n}",
+    "id": "Selesaikan permainan: {n}"
    }
   },
   {
@@ -380,13 +570,23 @@
     "az": "İlk qələbəni qazan",
     "en": "Win your first game",
     "tr": "İlk zaferini kazan",
-    "ru": "Одержи первую победу"
+    "ru": "Одержи первую победу",
+    "es": "Gana tu primera partida",
+    "pt": "Vença sua primeira partida",
+    "de": "Gewinne dein erstes Spiel",
+    "fr": "Gagnez votre première partie",
+    "id": "Menangkan permainan pertamamu"
    },
    "many": {
     "az": "Qələbə qazan: {n}",
     "en": "Win games: {n}",
     "tr": "Zafer kazan: {n}",
-    "ru": "Одержи победы: {n}"
+    "ru": "Одержи победы: {n}",
+    "es": "Gana partidas: {n}",
+    "pt": "Vença partidas: {n}",
+    "de": "Gewinne Spiele: {n}",
+    "fr": "Gagnez des parties : {n}",
+    "id": "Menangkan permainan: {n}"
    }
   },
   {
@@ -398,7 +598,12 @@
     "az": "Tur boyu hökm sür: {n}",
     "en": "Rule for turns: {n}",
     "tr": "Tur boyunca hükmet: {n}",
-    "ru": "Правь на протяжении ходов: {n}"
+    "ru": "Правь на протяжении ходов: {n}",
+    "es": "Gobierna durante turnos: {n}",
+    "pt": "Governe por turnos: {n}",
+    "de": "Herrsche Züge lang: {n}",
+    "fr": "Régnez pendant des tours : {n}",
+    "id": "Berkuasa selama giliran: {n}"
    }
   },
   {
@@ -409,13 +614,23 @@
     "az": "İlk sərkərdəni qazan",
     "en": "Gain your first commander",
     "tr": "İlk komutanını kazan",
-    "ru": "Получи первого полководца"
+    "ru": "Получи первого полководца",
+    "es": "Consigue tu primer comandante",
+    "pt": "Ganhe seu primeiro comandante",
+    "de": "Erhalte deinen ersten Feldherrn",
+    "fr": "Obtenez votre premier commandant",
+    "id": "Dapatkan panglima pertamamu"
    },
    "many": {
     "az": "Sərkərdə qazan: {n}",
     "en": "Gain commanders: {n}",
     "tr": "Komutan kazan: {n}",
-    "ru": "Получи полководцев: {n}"
+    "ru": "Получи полководцев: {n}",
+    "es": "Consigue comandantes: {n}",
+    "pt": "Ganhe comandantes: {n}",
+    "de": "Erhalte Feldherren: {n}",
+    "fr": "Obtenez des commandants : {n}",
+    "id": "Dapatkan panglima: {n}"
    }
   },
   {
@@ -426,13 +641,23 @@
     "az": "Üsyandan sonra hökmdarını taxta qaytar",
     "en": "Bring your ruler back to the throne after a rebellion",
     "tr": "İsyandan sonra hükümdarını tahta geri getir",
-    "ru": "Верни правителя на трон после мятежа"
+    "ru": "Верни правителя на трон после мятежа",
+    "es": "Devuelve a tu gobernante al trono tras una rebelión",
+    "pt": "Devolva seu governante ao trono depois de uma rebelião",
+    "de": "Bring deinen Herrscher nach einem Aufstand zurück auf den Thron",
+    "fr": "Ramenez votre souverain sur le trône après une rébellion",
+    "id": "Kembalikan penguasamu ke takhta setelah pemberontakan"
    },
    "many": {
     "az": "Hökmdarını taxta qaytar: {n}",
     "en": "Restore your ruler to the throne: {n}",
     "tr": "Hükümdarını tahta döndür: {n}",
-    "ru": "Верни правителя на трон: {n}"
+    "ru": "Верни правителя на трон: {n}",
+    "es": "Restaura a tu gobernante en el trono: {n}",
+    "pt": "Restaure seu governante ao trono: {n}",
+    "de": "Setze deinen Herrscher wieder auf den Thron: {n}",
+    "fr": "Rétablissez votre souverain sur le trône : {n}",
+    "id": "Kembalikan penguasamu ke takhta: {n}"
    }
   },
   {
@@ -444,7 +669,12 @@
     "az": "Bir oyunda xal topla: {n}",
     "en": "Reach points in one game: {n}",
     "tr": "Bir oyunda puan topla: {n}",
-    "ru": "Набери очков за одну игру: {n}"
+    "ru": "Набери очков за одну игру: {n}",
+    "es": "Alcanza puntos en una partida: {n}",
+    "pt": "Alcance pontos numa só partida: {n}",
+    "de": "Erreiche Punkte in einem Spiel: {n}",
+    "fr": "Atteignez des points en une partie : {n}",
+    "id": "Raih poin dalam satu permainan: {n}"
    }
   },
   {
@@ -456,7 +686,12 @@
     "az": "Şəhəri bu səviyyəyə qaldır: {n}",
     "en": "Raise a town to level {n}",
     "tr": "Bir şehri bu seviyeye çıkar: {n}",
-    "ru": "Подними город до уровня {n}"
+    "ru": "Подними город до уровня {n}",
+    "es": "Sube una ciudad al nivel {n}",
+    "pt": "Eleve uma cidade ao nível {n}",
+    "de": "Bring eine Stadt auf Stufe {n}",
+    "fr": "Élevez une ville au niveau {n}",
+    "id": "Naikkan kota ke level {n}"
    }
   },
   {
@@ -468,7 +703,12 @@
     "az": "Kəndli yetişdir: {n}",
     "en": "Train villagers: {n}",
     "tr": "Köylü yetiştir: {n}",
-    "ru": "Обучи крестьян: {n}"
+    "ru": "Обучи крестьян: {n}",
+    "es": "Entrena aldeanos: {n}",
+    "pt": "Treine aldeões: {n}",
+    "de": "Bilde Dorfbewohner aus: {n}",
+    "fr": "Formez des villageois : {n}",
+    "id": "Latih warga: {n}"
    }
   },
   {
@@ -480,7 +720,12 @@
     "az": "Qızıl qazan: {n}",
     "en": "Earn gold: {n}",
     "tr": "Altın kazan: {n}",
-    "ru": "Заработай золота: {n}"
+    "ru": "Заработай золота: {n}",
+    "es": "Gana oro: {n}",
+    "pt": "Ganhe ouro: {n}",
+    "de": "Verdiene Gold: {n}",
+    "fr": "Gagnez de l'or : {n}",
+    "id": "Hasilkan emas: {n}"
    }
   },
   {
@@ -492,7 +737,12 @@
     "az": "Ərzaq topla: {n}",
     "en": "Gather food: {n}",
     "tr": "Yiyecek topla: {n}",
-    "ru": "Собери еды: {n}"
+    "ru": "Собери еды: {n}",
+    "es": "Recolecta comida: {n}",
+    "pt": "Colete comida: {n}",
+    "de": "Sammle Nahrung: {n}",
+    "fr": "Récoltez de la nourriture : {n}",
+    "id": "Kumpulkan makanan: {n}"
    }
   },
   {
@@ -504,7 +754,12 @@
     "az": "Taxta topla: {n}",
     "en": "Gather wood: {n}",
     "tr": "Odun topla: {n}",
-    "ru": "Собери дерева: {n}"
+    "ru": "Собери дерева: {n}",
+    "es": "Recolecta madera: {n}",
+    "pt": "Colete madeira: {n}",
+    "de": "Sammle Holz: {n}",
+    "fr": "Récoltez du bois : {n}",
+    "id": "Kumpulkan kayu: {n}"
    }
   },
   {
@@ -516,7 +771,12 @@
     "az": "Daş çıxart: {n}",
     "en": "Quarry stone: {n}",
     "tr": "Taş çıkar: {n}",
-    "ru": "Добудь камня: {n}"
+    "ru": "Добудь камня: {n}",
+    "es": "Extrae piedra: {n}",
+    "pt": "Extraia pedra: {n}",
+    "de": "Brich Stein: {n}",
+    "fr": "Extrayez de la pierre : {n}",
+    "id": "Tambang batu: {n}"
    }
   },
   {
@@ -528,7 +788,12 @@
     "az": "Cəmi resurs topla: {n}",
     "en": "Gather resources in total: {n}",
     "tr": "Toplam kaynak topla: {n}",
-    "ru": "Собери ресурсов всего: {n}"
+    "ru": "Собери ресурсов всего: {n}",
+    "es": "Recolecta recursos en total: {n}",
+    "pt": "Colete recursos no total: {n}",
+    "de": "Sammle Ressourcen insgesamt: {n}",
+    "fr": "Récoltez des ressources au total : {n}",
+    "id": "Kumpulkan total sumber daya: {n}"
    }
   },
   {
@@ -540,7 +805,12 @@
     "az": "Xəzinədə eyni anda qızıl saxla: {n}",
     "en": "Hold gold in the treasury at once: {n}",
     "tr": "Hazinede aynı anda altın biriktir: {n}",
-    "ru": "Накопи золота в казне: {n}"
+    "ru": "Накопи золота в казне: {n}",
+    "es": "Ten oro en el tesoro a la vez: {n}",
+    "pt": "Tenha ouro no tesouro ao mesmo tempo: {n}",
+    "de": "Halte gleichzeitig Gold in der Schatzkammer: {n}",
+    "fr": "Ayez de l'or dans le trésor en même temps : {n}",
+    "id": "Simpan emas di kas sekaligus: {n}"
    }
   },
   {
@@ -552,7 +822,12 @@
     "az": "Qızıl xərclə: {n}",
     "en": "Spend gold: {n}",
     "tr": "Altın harca: {n}",
-    "ru": "Потрать золота: {n}"
+    "ru": "Потрать золота: {n}",
+    "es": "Gasta oro: {n}",
+    "pt": "Gaste ouro: {n}",
+    "de": "Gib Gold aus: {n}",
+    "fr": "Dépensez de l'or : {n}",
+    "id": "Belanjakan emas: {n}"
    }
   },
   {
@@ -563,13 +838,23 @@
     "az": "İlk binanı tik",
     "en": "Raise your first building",
     "tr": "İlk binanı kur",
-    "ru": "Возведи первую постройку"
+    "ru": "Возведи первую постройку",
+    "es": "Levanta tu primer edificio",
+    "pt": "Erga sua primeira construção",
+    "de": "Errichte dein erstes Gebäude",
+    "fr": "Érigez votre premier bâtiment",
+    "id": "Dirikan bangunan pertamamu"
    },
    "many": {
     "az": "Bina tik və ya yüksəlt: {n}",
     "en": "Build or upgrade buildings: {n}",
     "tr": "Bina kur ya da yükselt: {n}",
-    "ru": "Построй или улучши постройки: {n}"
+    "ru": "Построй или улучши постройки: {n}",
+    "es": "Construye o mejora edificios: {n}",
+    "pt": "Construa ou melhore construções: {n}",
+    "de": "Baue oder verbessere Gebäude: {n}",
+    "fr": "Construisez ou améliorez des bâtiments : {n}",
+    "id": "Bangun atau tingkatkan bangunan: {n}"
    }
   },
   {
@@ -581,7 +866,12 @@
     "az": "Tarla sal: {n}",
     "en": "Plant farms: {n}",
     "tr": "Tarla kur: {n}",
-    "ru": "Заложи поля: {n}"
+    "ru": "Заложи поля: {n}",
+    "es": "Planta granjas: {n}",
+    "pt": "Plante fazendas: {n}",
+    "de": "Lege Felder an: {n}",
+    "fr": "Établissez des fermes : {n}",
+    "id": "Buka ladang: {n}"
    }
   },
   {
@@ -592,13 +882,23 @@
     "az": "Qızıl mədəni aç",
     "en": "Open a gold mine",
     "tr": "Altın madeni aç",
-    "ru": "Открой золотой рудник"
+    "ru": "Открой золотой рудник",
+    "es": "Abre una mina de oro",
+    "pt": "Abra uma mina de ouro",
+    "de": "Eröffne eine Goldmine",
+    "fr": "Ouvrez une mine d'or",
+    "id": "Buka tambang emas"
    },
    "many": {
     "az": "Qızıl mədəni aç: {n}",
     "en": "Open gold mines: {n}",
     "tr": "Altın madeni aç: {n}",
-    "ru": "Открой золотые рудники: {n}"
+    "ru": "Открой золотые рудники: {n}",
+    "es": "Abre minas de oro: {n}",
+    "pt": "Abra minas de ouro: {n}",
+    "de": "Eröffne Goldminen: {n}",
+    "fr": "Ouvrez des mines d'or : {n}",
+    "id": "Buka tambang emas: {n}"
    }
   },
   {
@@ -609,13 +909,23 @@
     "az": "Bazar qur",
     "en": "Build a market",
     "tr": "Pazar kur",
-    "ru": "Построй рынок"
+    "ru": "Построй рынок",
+    "es": "Construye un mercado",
+    "pt": "Construa um mercado",
+    "de": "Baue einen Markt",
+    "fr": "Construisez un marché",
+    "id": "Bangun pasar"
    },
    "many": {
     "az": "Bazar qur: {n}",
     "en": "Build markets: {n}",
     "tr": "Pazar kur: {n}",
-    "ru": "Построй рынки: {n}"
+    "ru": "Построй рынки: {n}",
+    "es": "Construye mercados: {n}",
+    "pt": "Construa mercados: {n}",
+    "de": "Baue Märkte: {n}",
+    "fr": "Construisez des marchés : {n}",
+    "id": "Bangun pasar: {n}"
    }
   },
   {
@@ -627,7 +937,12 @@
     "az": "Yol çək: {n}",
     "en": "Lay roads: {n}",
     "tr": "Yol döşe: {n}",
-    "ru": "Проложи дороги: {n}"
+    "ru": "Проложи дороги: {n}",
+    "es": "Traza caminos: {n}",
+    "pt": "Abra estradas: {n}",
+    "de": "Lege Straßen an: {n}",
+    "fr": "Tracez des routes : {n}",
+    "id": "Bangun jalan: {n}"
    }
   },
   {
@@ -638,13 +953,23 @@
     "az": "Binanı yüksəlt",
     "en": "Upgrade a building",
     "tr": "Bir binayı yükselt",
-    "ru": "Улучши постройку"
+    "ru": "Улучши постройку",
+    "es": "Mejora un edificio",
+    "pt": "Melhore uma construção",
+    "de": "Verbessere ein Gebäude",
+    "fr": "Améliorez un bâtiment",
+    "id": "Tingkatkan bangunan"
    },
    "many": {
     "az": "Bina yüksəlt: {n}",
     "en": "Upgrade buildings: {n}",
     "tr": "Bina yükselt: {n}",
-    "ru": "Улучши постройки: {n}"
+    "ru": "Улучши постройки: {n}",
+    "es": "Mejora edificios: {n}",
+    "pt": "Melhore construções: {n}",
+    "de": "Verbessere Gebäude: {n}",
+    "fr": "Améliorez des bâtiments : {n}",
+    "id": "Tingkatkan bangunan: {n}"
    }
   },
   {
@@ -655,13 +980,23 @@
     "az": "Qışla tik",
     "en": "Build barracks",
     "tr": "Kışla kur",
-    "ru": "Построй казарму"
+    "ru": "Построй казарму",
+    "es": "Construye un cuartel",
+    "pt": "Construa um quartel",
+    "de": "Baue eine Kaserne",
+    "fr": "Construisez une caserne",
+    "id": "Bangun barak"
    },
    "many": {
     "az": "Qışla tik: {n}",
     "en": "Build barracks: {n}",
     "tr": "Kışla kur: {n}",
-    "ru": "Построй казармы: {n}"
+    "ru": "Построй казармы: {n}",
+    "es": "Construye cuarteles: {n}",
+    "pt": "Construa quartéis: {n}",
+    "de": "Baue Kasernen: {n}",
+    "fr": "Construisez des casernes : {n}",
+    "id": "Bangun barak: {n}"
    }
   },
   {
@@ -673,7 +1008,12 @@
     "az": "Ovçu, bağ, odunçu, daş ocağı və ya balıqçılıq qur: {n}",
     "en": "Build hunters, orchards, lumber camps, quarries or fisheries: {n}",
     "tr": "Avcı, bahçe, oduncu, taş ocağı ya da balıkçı kur: {n}",
-    "ru": "Построй охотничьи, сады, лесопилки, каменоломни или рыбные промыслы: {n}"
+    "ru": "Построй охотничьи, сады, лесопилки, каменоломни или рыбные промыслы: {n}",
+    "es": "Construye cabañas de caza, huertos, aserraderos, canteras o cabañas de pesca: {n}",
+    "pt": "Construa cabanas de caça, pomares, madeireiras, pedreiras ou cabanas de pesca: {n}",
+    "de": "Baue Jagdhütten, Obstgärten, Holzfällerlager, Steinbrüche oder Fischerhütten: {n}",
+    "fr": "Construisez pavillons de chasse, vergers, camps de bûcherons, carrières ou cabanes de pêcheur : {n}",
+    "id": "Bangun pondok pemburu, kebun buah, kamp penebang, tambang batu, atau pondok nelayan: {n}"
    }
   },
   {
@@ -684,13 +1024,23 @@
     "az": "İlk kəşfini et",
     "en": "Make your first discovery",
     "tr": "İlk keşfini yap",
-    "ru": "Соверши первое открытие"
+    "ru": "Соверши первое открытие",
+    "es": "Haz tu primer descubrimiento",
+    "pt": "Faça sua primeira descoberta",
+    "de": "Mache deine erste Entdeckung",
+    "fr": "Faites votre première découverte",
+    "id": "Buat penemuan pertamamu"
    },
    "many": {
     "az": "Texnologiya öyrən: {n}",
     "en": "Research technologies: {n}",
     "tr": "Teknoloji araştır: {n}",
-    "ru": "Изучи технологии: {n}"
+    "ru": "Изучи технологии: {n}",
+    "es": "Investiga tecnologías: {n}",
+    "pt": "Pesquise tecnologias: {n}",
+    "de": "Erforsche Technologien: {n}",
+    "fr": "Recherchez des technologies : {n}",
+    "id": "Riset teknologi: {n}"
    }
   },
   {
@@ -702,7 +1052,12 @@
     "az": "Bir oyunda texnologiyaya sahib ol: {n}",
     "en": "Know technologies in one game: {n}",
     "tr": "Bir oyunda teknolojiye sahip ol: {n}",
-    "ru": "Владей технологиями в одной игре: {n}"
+    "ru": "Владей технологиями в одной игре: {n}",
+    "es": "Conoce tecnologías en una partida: {n}",
+    "pt": "Conheça tecnologias numa só partida: {n}",
+    "de": "Kenne Technologien in einem Spiel: {n}",
+    "fr": "Maîtrisez des technologies en une partie : {n}",
+    "id": "Kuasai teknologi dalam satu permainan: {n}"
    }
   },
   {
@@ -713,13 +1068,23 @@
     "az": "İlk əsgərini hazırla",
     "en": "Train your first soldier",
     "tr": "İlk askerini yetiştir",
-    "ru": "Обучи первого воина"
+    "ru": "Обучи первого воина",
+    "es": "Entrena tu primer soldado",
+    "pt": "Treine seu primeiro soldado",
+    "de": "Bilde deinen ersten Soldaten aus",
+    "fr": "Formez votre premier soldat",
+    "id": "Latih prajurit pertamamu"
    },
    "many": {
     "az": "Əsgər hazırla: {n}",
     "en": "Train soldiers: {n}",
     "tr": "Asker yetiştir: {n}",
-    "ru": "Обучи воинов: {n}"
+    "ru": "Обучи воинов: {n}",
+    "es": "Entrena soldados: {n}",
+    "pt": "Treine soldados: {n}",
+    "de": "Bilde Soldaten aus: {n}",
+    "fr": "Formez des soldats : {n}",
+    "id": "Latih prajurit: {n}"
    }
   },
   {
@@ -731,7 +1096,12 @@
     "az": "Eyni anda ordu saxla: {n} əsgər",
     "en": "Field an army at once: {n} soldiers",
     "tr": "Aynı anda ordu besle: {n} asker",
-    "ru": "Держи армию одновременно: {n} воинов"
+    "ru": "Держи армию одновременно: {n} воинов",
+    "es": "Ten un ejército a la vez: {n} soldados",
+    "pt": "Tenha um exército ao mesmo tempo: {n} soldados",
+    "de": "Stelle gleichzeitig eine Armee auf: {n} Soldaten",
+    "fr": "Alignez une armée en même temps : {n} soldats",
+    "id": "Punya pasukan sekaligus: {n} prajurit"
    }
   },
   {
@@ -743,7 +1113,12 @@
     "az": "Atlı hazırla: {n}",
     "en": "Train cavalry: {n}",
     "tr": "Atlı yetiştir: {n}",
-    "ru": "Обучи всадников: {n}"
+    "ru": "Обучи всадников: {n}",
+    "es": "Entrena caballería: {n}",
+    "pt": "Treine cavalaria: {n}",
+    "de": "Bilde Kavallerie aus: {n}",
+    "fr": "Formez des cavaliers : {n}",
+    "id": "Latih kavaleri: {n}"
    }
   },
   {
@@ -754,13 +1129,23 @@
     "az": "Sülh müqaviləsi bağla",
     "en": "Sign a peace treaty",
     "tr": "Barış antlaşması imzala",
-    "ru": "Заключи мир"
+    "ru": "Заключи мир",
+    "es": "Firma un tratado de paz",
+    "pt": "Assine um tratado de paz",
+    "de": "Unterzeichne einen Friedensvertrag",
+    "fr": "Signez un traité de paix",
+    "id": "Tanda tangani perjanjian damai"
    },
    "many": {
     "az": "Sülh bağla: {n}",
     "en": "Sign peace treaties: {n}",
     "tr": "Barış imzala: {n}",
-    "ru": "Заключи мирные договоры: {n}"
+    "ru": "Заключи мирные договоры: {n}",
+    "es": "Firma tratados de paz: {n}",
+    "pt": "Assine tratados de paz: {n}",
+    "de": "Unterzeichne Friedensverträge: {n}",
+    "fr": "Signez des traités de paix : {n}",
+    "id": "Tanda tangani perjanjian damai: {n}"
    }
   },
   {
@@ -771,13 +1156,23 @@
     "az": "İttifaq qur",
     "en": "Form an alliance",
     "tr": "İttifak kur",
-    "ru": "Заключи союз"
+    "ru": "Заключи союз",
+    "es": "Forma una alianza",
+    "pt": "Forme uma aliança",
+    "de": "Schließe ein Bündnis",
+    "fr": "Formez une alliance",
+    "id": "Bentuk aliansi"
    },
    "many": {
     "az": "İttifaq qur: {n}",
     "en": "Form alliances: {n}",
     "tr": "İttifak kur: {n}",
-    "ru": "Заключи союзы: {n}"
+    "ru": "Заключи союзы: {n}",
+    "es": "Forma alianzas: {n}",
+    "pt": "Forme alianças: {n}",
+    "de": "Schließe Bündnisse: {n}",
+    "fr": "Formez des alliances : {n}",
+    "id": "Bentuk aliansi: {n}"
    }
   },
   {
@@ -788,13 +1183,23 @@
     "az": "Razılaşma bağla",
     "en": "Close a deal",
     "tr": "Anlaşma yap",
-    "ru": "Заключи сделку"
+    "ru": "Заключи сделку",
+    "es": "Cierra un acuerdo",
+    "pt": "Feche um acordo",
+    "de": "Schließe einen Handel ab",
+    "fr": "Concluez un accord",
+    "id": "Tuntaskan kesepakatan"
    },
    "many": {
     "az": "Razılaşma bağla: {n}",
     "en": "Close deals: {n}",
     "tr": "Anlaşma yap: {n}",
-    "ru": "Заключи сделки: {n}"
+    "ru": "Заключи сделки: {n}",
+    "es": "Cierra acuerdos: {n}",
+    "pt": "Feche acordos: {n}",
+    "de": "Schließe Handel ab: {n}",
+    "fr": "Concluez des accords : {n}",
+    "id": "Tuntaskan kesepakatan: {n}"
    }
   },
   {
@@ -805,13 +1210,23 @@
     "az": "Müttəfiqə hədiyyə göndər",
     "en": "Send a gift to an ally",
     "tr": "Müttefike hediye gönder",
-    "ru": "Отправь дар союзнику"
+    "ru": "Отправь дар союзнику",
+    "es": "Envía un regalo a un aliado",
+    "pt": "Envie um presente a um aliado",
+    "de": "Sende einem Verbündeten ein Geschenk",
+    "fr": "Envoyez un cadeau à un allié",
+    "id": "Kirim hadiah ke sekutu"
    },
    "many": {
     "az": "Hədiyyə göndər: {n}",
     "en": "Send gifts: {n}",
     "tr": "Hediye gönder: {n}",
-    "ru": "Отправь дары: {n}"
+    "ru": "Отправь дары: {n}",
+    "es": "Envía regalos: {n}",
+    "pt": "Envie presentes: {n}",
+    "de": "Sende Geschenke: {n}",
+    "fr": "Envoyez des cadeaux : {n}",
+    "id": "Kirim hadiah: {n}"
    }
   },
   {
@@ -822,13 +1237,23 @@
     "az": "Ultimatumla xərac al",
     "en": "Win tribute with an ultimatum",
     "tr": "Ültimatomla haraç al",
-    "ru": "Получи дань ультиматумом"
+    "ru": "Получи дань ультиматумом",
+    "es": "Consigue un tributo con un ultimátum",
+    "pt": "Ganhe tributo com um ultimato",
+    "de": "Erhalte Tribut durch ein Ultimatum",
+    "fr": "Obtenez un tribut par un ultimatum",
+    "id": "Dapatkan upeti lewat ultimatum"
    },
    "many": {
     "az": "Xərac al: {n}",
     "en": "Collect tribute: {n}",
     "tr": "Haraç al: {n}",
-    "ru": "Получи дань: {n}"
+    "ru": "Получи дань: {n}",
+    "es": "Cobra tributos: {n}",
+    "pt": "Receba tributos: {n}",
+    "de": "Treibe Tribut ein: {n}",
+    "fr": "Percevez des tributs : {n}",
+    "id": "Pungut upeti: {n}"
    }
   },
   {
@@ -840,7 +1265,12 @@
     "az": "Bir oyunda xalqla tanış ol: {n}",
     "en": "Meet peoples in one game: {n}",
     "tr": "Bir oyunda halkla tanış: {n}",
-    "ru": "Познакомься с народами за одну игру: {n}"
+    "ru": "Познакомься с народами за одну игру: {n}",
+    "es": "Conoce pueblos en una partida: {n}",
+    "pt": "Conheça povos numa só partida: {n}",
+    "de": "Triff Völker in einem Spiel: {n}",
+    "fr": "Rencontrez des peuples en une partie : {n}",
+    "id": "Temui bangsa dalam satu permainan: {n}"
    }
   },
   {
@@ -852,7 +1282,12 @@
     "az": "Bir oyunda xəritənin {n}%-ni kəşf et",
     "en": "Explore {n}% of the map in one game",
     "tr": "Bir oyunda haritanın %{n} kadarını keşfet",
-    "ru": "Исследуй {n}% карты за одну игру"
+    "ru": "Исследуй {n}% карты за одну игру",
+    "es": "Explora el {n}% del mapa en una partida",
+    "pt": "Explore {n}% do mapa numa só partida",
+    "de": "Erkunde in einem Spiel {n}% der Karte",
+    "fr": "Explorez {n} % de la carte en une partie",
+    "id": "Jelajahi {n}% peta dalam satu permainan"
    }
   },
   {
@@ -864,7 +1299,12 @@
     "az": "Xalqlarla tanış ol (cəmi): {n}",
     "en": "Meet peoples (in total): {n}",
     "tr": "Halklarla tanış (toplam): {n}",
-    "ru": "Познакомься с народами (всего): {n}"
+    "ru": "Познакомься с народами (всего): {n}",
+    "es": "Conoce pueblos (en total): {n}",
+    "pt": "Conheça povos (no total): {n}",
+    "de": "Triff Völker (insgesamt): {n}",
+    "fr": "Rencontrez des peuples (au total) : {n}",
+    "id": "Temui bangsa (total): {n}"
    }
   },
   {
@@ -875,13 +1315,23 @@
     "az": "Neytral kəndi tut",
     "en": "Claim a neutral village",
     "tr": "Tarafsız bir köyü al",
-    "ru": "Займи нейтральную деревню"
+    "ru": "Займи нейтральную деревню",
+    "es": "Reclama una aldea neutral",
+    "pt": "Tome uma aldeia neutra",
+    "de": "Beanspruche ein neutrales Dorf",
+    "fr": "Prenez un village neutre",
+    "id": "Klaim desa netral"
    },
    "many": {
     "az": "Neytral kənd tut: {n}",
     "en": "Claim neutral villages: {n}",
     "tr": "Tarafsız köy al: {n}",
-    "ru": "Займи нейтральные деревни: {n}"
+    "ru": "Займи нейтральные деревни: {n}",
+    "es": "Reclama aldeas neutrales: {n}",
+    "pt": "Tome aldeias neutras: {n}",
+    "de": "Beanspruche neutrale Dörfer: {n}",
+    "fr": "Prenez des villages neutres : {n}",
+    "id": "Klaim desa netral: {n}"
    }
   },
   {
@@ -893,7 +1343,12 @@
     "az": "Müxtəlif xəritə növlərində oyun bitir: {n}",
     "en": "Finish games on different map types: {n}",
     "tr": "Farklı harita türlerinde oyun bitir: {n}",
-    "ru": "Доиграй на разных типах карт: {n}"
+    "ru": "Доиграй на разных типах карт: {n}",
+    "es": "Termina partidas en distintos tipos de mapa: {n}",
+    "pt": "Conclua partidas em tipos de mapa diferentes: {n}",
+    "de": "Beende Spiele auf verschiedenen Kartentypen: {n}",
+    "fr": "Terminez des parties sur différents types de carte : {n}",
+    "id": "Selesaikan permainan di jenis peta berbeda: {n}"
    }
   },
   {
@@ -905,7 +1360,12 @@
     "az": "Müxtəlif xəritə növlərində qalib gəl: {n}",
     "en": "Win on different map types: {n}",
     "tr": "Farklı harita türlerinde kazan: {n}",
-    "ru": "Победи на разных типах карт: {n}"
+    "ru": "Победи на разных типах карт: {n}",
+    "es": "Gana en distintos tipos de mapa: {n}",
+    "pt": "Vença em tipos de mapa diferentes: {n}",
+    "de": "Gewinne auf verschiedenen Kartentypen: {n}",
+    "fr": "Gagnez sur différents types de carte : {n}",
+    "id": "Menang di jenis peta berbeda: {n}"
    }
   },
   {
@@ -916,13 +1376,23 @@
     "az": "İlk gəmini suya burax",
     "en": "Launch your first ship",
     "tr": "İlk gemini suya indir",
-    "ru": "Спусти на воду первый корабль"
+    "ru": "Спусти на воду первый корабль",
+    "es": "Bota tu primer barco",
+    "pt": "Lance seu primeiro navio",
+    "de": "Lass dein erstes Schiff vom Stapel",
+    "fr": "Mettez à l'eau votre premier navire",
+    "id": "Luncurkan kapal pertamamu"
    },
    "many": {
     "az": "Gəmi inşa et: {n}",
     "en": "Build ships: {n}",
     "tr": "Gemi inşa et: {n}",
-    "ru": "Построй корабли: {n}"
+    "ru": "Построй корабли: {n}",
+    "es": "Construye barcos: {n}",
+    "pt": "Construa navios: {n}",
+    "de": "Baue Schiffe: {n}",
+    "fr": "Construisez des navires : {n}",
+    "id": "Bangun kapal: {n}"
    }
   },
   {
@@ -933,13 +1403,23 @@
     "az": "Əsgəri gəmiyə mindir",
     "en": "Put a soldier aboard a ship",
     "tr": "Askeri gemiye bindir",
-    "ru": "Посади воина на корабль"
+    "ru": "Посади воина на корабль",
+    "es": "Sube un soldado a un barco",
+    "pt": "Coloque um soldado a bordo de um navio",
+    "de": "Bring einen Soldaten an Bord eines Schiffes",
+    "fr": "Faites monter un soldat à bord d'un navire",
+    "id": "Naikkan prajurit ke kapal"
    },
    "many": {
     "az": "Gəmiyə mindir: {n}",
     "en": "Embark soldiers: {n}",
     "tr": "Gemiye bindir: {n}",
-    "ru": "Посади воинов на корабли: {n}"
+    "ru": "Посади воинов на корабли: {n}",
+    "es": "Embarca soldados: {n}",
+    "pt": "Embarque soldados: {n}",
+    "de": "Schiffe Soldaten ein: {n}",
+    "fr": "Embarquez des soldats : {n}",
+    "id": "Naikkan prajurit ke kapal: {n}"
    }
   },
   {
@@ -950,13 +1430,23 @@
     "az": "Sahilə desant çıxar",
     "en": "Land troops on a shore",
     "tr": "Kıyıya çıkarma yap",
-    "ru": "Высади десант"
+    "ru": "Высади десант",
+    "es": "Desembarca tropas en una costa",
+    "pt": "Desembarque tropas numa costa",
+    "de": "Lande Truppen an einer Küste",
+    "fr": "Débarquez des troupes sur un rivage",
+    "id": "Daratkan pasukan di pantai"
    },
    "many": {
     "az": "Desant çıxar: {n}",
     "en": "Land troops: {n}",
     "tr": "Çıkarma yap: {n}",
-    "ru": "Высади десанты: {n}"
+    "ru": "Высади десанты: {n}",
+    "es": "Desembarca tropas: {n}",
+    "pt": "Desembarque tropas: {n}",
+    "de": "Lande Truppen: {n}",
+    "fr": "Débarquez des troupes : {n}",
+    "id": "Daratkan pasukan: {n}"
    }
   },
   {
@@ -967,13 +1457,23 @@
     "az": "Gəmi ilə döyüşdə qalib gəl",
     "en": "Win a battle with a ship",
     "tr": "Gemiyle bir savaş kazan",
-    "ru": "Выиграй бой кораблём"
+    "ru": "Выиграй бой кораблём",
+    "es": "Gana una batalla con un barco",
+    "pt": "Vença uma batalha com um navio",
+    "de": "Gewinne eine Schlacht mit einem Schiff",
+    "fr": "Gagnez une bataille avec un navire",
+    "id": "Menangkan pertempuran dengan kapal"
    },
    "many": {
     "az": "Gəmi ilə döyüş qazan: {n}",
     "en": "Win battles with ships: {n}",
     "tr": "Gemiyle savaş kazan: {n}",
-    "ru": "Выиграй бои кораблями: {n}"
+    "ru": "Выиграй бои кораблями: {n}",
+    "es": "Gana batallas con barcos: {n}",
+    "pt": "Vença batalhas com navios: {n}",
+    "de": "Gewinne Schlachten mit Schiffen: {n}",
+    "fr": "Gagnez des batailles avec des navires : {n}",
+    "id": "Menangkan pertempuran dengan kapal: {n}"
    }
   },
   {
@@ -984,13 +1484,23 @@
     "az": "Gəmini yüksəlt",
     "en": "Upgrade a ship",
     "tr": "Gemiyi yükselt",
-    "ru": "Улучши корабль"
+    "ru": "Улучши корабль",
+    "es": "Mejora un barco",
+    "pt": "Melhore um navio",
+    "de": "Verbessere ein Schiff",
+    "fr": "Améliorez un navire",
+    "id": "Tingkatkan kapal"
    },
    "many": {
     "az": "Gəmi yüksəlt: {n}",
     "en": "Upgrade ships: {n}",
     "tr": "Gemi yükselt: {n}",
-    "ru": "Улучши корабли: {n}"
+    "ru": "Улучши корабли: {n}",
+    "es": "Mejora barcos: {n}",
+    "pt": "Melhore navios: {n}",
+    "de": "Verbessere Schiffe: {n}",
+    "fr": "Améliorez des navires : {n}",
+    "id": "Tingkatkan kapal: {n}"
    }
   },
   {
@@ -1001,13 +1511,23 @@
     "az": "Liman tik",
     "en": "Build a port",
     "tr": "Liman kur",
-    "ru": "Построй порт"
+    "ru": "Построй порт",
+    "es": "Construye un puerto",
+    "pt": "Construa um porto",
+    "de": "Baue einen Hafen",
+    "fr": "Construisez un port",
+    "id": "Bangun pelabuhan"
    },
    "many": {
     "az": "Liman tik: {n}",
     "en": "Build ports: {n}",
     "tr": "Liman kur: {n}",
-    "ru": "Построй порты: {n}"
+    "ru": "Построй порты: {n}",
+    "es": "Construye puertos: {n}",
+    "pt": "Construa portos: {n}",
+    "de": "Baue Häfen: {n}",
+    "fr": "Construisez des ports : {n}",
+    "id": "Bangun pelabuhan: {n}"
    }
   },
   {
@@ -1018,13 +1538,23 @@
     "az": "Düşmən paytaxtını al",
     "en": "Take an enemy capital",
     "tr": "Düşman başkentini al",
-    "ru": "Возьми вражескую столицу"
+    "ru": "Возьми вражескую столицу",
+    "es": "Toma una capital enemiga",
+    "pt": "Tome uma capital inimiga",
+    "de": "Nimm eine feindliche Hauptstadt ein",
+    "fr": "Prenez une capitale ennemie",
+    "id": "Rebut ibu kota musuh"
    },
    "many": {
     "az": "Paytaxt al: {n}",
     "en": "Take capitals: {n}",
     "tr": "Başkent al: {n}",
-    "ru": "Возьми столицы: {n}"
+    "ru": "Возьми столицы: {n}",
+    "es": "Toma capitales: {n}",
+    "pt": "Tome capitais: {n}",
+    "de": "Nimm Hauptstädte ein: {n}",
+    "fr": "Prenez des capitales : {n}",
+    "id": "Rebut ibu kota: {n}"
    }
   },
   {
@@ -1035,13 +1565,23 @@
     "az": "Divarlı şəhəri hücumla al",
     "en": "Storm a walled town",
     "tr": "Surlu bir şehri fethet",
-    "ru": "Возьми штурмом город со стенами"
+    "ru": "Возьми штурмом город со стенами",
+    "es": "Asalta una ciudad amurallada",
+    "pt": "Invada uma cidade murada",
+    "de": "Stürme eine ummauerte Stadt",
+    "fr": "Prenez d'assaut une ville fortifiée",
+    "id": "Serbu kota bertembok"
    },
    "many": {
     "az": "Divarlı şəhər al: {n}",
     "en": "Storm walled towns: {n}",
     "tr": "Surlu şehir fethet: {n}",
-    "ru": "Возьми штурмом города со стенами: {n}"
+    "ru": "Возьми штурмом города со стенами: {n}",
+    "es": "Asalta ciudades amuralladas: {n}",
+    "pt": "Invada cidades muradas: {n}",
+    "de": "Stürme ummauerte Städte: {n}",
+    "fr": "Prenez d'assaut des villes fortifiées : {n}",
+    "id": "Serbu kota bertembok: {n}"
    }
   },
   {
@@ -1052,13 +1592,23 @@
     "az": "Şəhərə divar hör",
     "en": "Wall a town",
     "tr": "Şehre sur ör",
-    "ru": "Обнеси город стеной"
+    "ru": "Обнеси город стеной",
+    "es": "Amuralla una ciudad",
+    "pt": "Cerque uma cidade com muralhas",
+    "de": "Ummauere eine Stadt",
+    "fr": "Fortifiez une ville",
+    "id": "Bangun tembok kota"
    },
    "many": {
     "az": "Divar hör: {n}",
     "en": "Build walls: {n}",
     "tr": "Sur ör: {n}",
-    "ru": "Построй стены: {n}"
+    "ru": "Построй стены: {n}",
+    "es": "Construye murallas: {n}",
+    "pt": "Construa muralhas: {n}",
+    "de": "Baue Mauern: {n}",
+    "fr": "Construisez des remparts : {n}",
+    "id": "Bangun tembok: {n}"
    }
   },
   {
@@ -1069,13 +1619,23 @@
     "az": "Düşmən torpağına basqın et",
     "en": "Raid enemy land",
     "tr": "Düşman toprağına akın yap",
-    "ru": "Соверши набег на вражеские земли"
+    "ru": "Соверши набег на вражеские земли",
+    "es": "Saquea tierras enemigas",
+    "pt": "Ataque terras inimigas",
+    "de": "Überfalle feindliches Land",
+    "fr": "Menez un raid en terre ennemie",
+    "id": "Serbu tanah musuh"
    },
    "many": {
     "az": "Basqın et: {n}",
     "en": "Carry out raids: {n}",
     "tr": "Akın yap: {n}",
-    "ru": "Соверши набеги: {n}"
+    "ru": "Соверши набеги: {n}",
+    "es": "Realiza incursiones: {n}",
+    "pt": "Faça ataques: {n}",
+    "de": "Führe Überfälle durch: {n}",
+    "fr": "Menez des raids : {n}",
+    "id": "Lakukan penyerbuan: {n}"
    }
   },
   {
@@ -1086,13 +1646,23 @@
     "az": "Düşmən binasını dağıt",
     "en": "Destroy an enemy building",
     "tr": "Düşman binasını yık",
-    "ru": "Разрушь вражескую постройку"
+    "ru": "Разрушь вражескую постройку",
+    "es": "Destruye un edificio enemigo",
+    "pt": "Destrua uma construção inimiga",
+    "de": "Zerstöre ein feindliches Gebäude",
+    "fr": "Détruisez un bâtiment ennemi",
+    "id": "Hancurkan bangunan musuh"
    },
    "many": {
     "az": "Düşmən binası dağıt: {n}",
     "en": "Destroy enemy buildings: {n}",
     "tr": "Düşman binası yık: {n}",
-    "ru": "Разрушь вражеские постройки: {n}"
+    "ru": "Разрушь вражеские постройки: {n}",
+    "es": "Destruye edificios enemigos: {n}",
+    "pt": "Destrua construções inimigas: {n}",
+    "de": "Zerstöre feindliche Gebäude: {n}",
+    "fr": "Détruisez des bâtiments ennemis : {n}",
+    "id": "Hancurkan bangunan musuh: {n}"
    }
   },
   {
@@ -1103,13 +1673,23 @@
     "az": "Heç bir şəhər itirmədən qalib gəl",
     "en": "Win without losing a single town",
     "tr": "Hiç şehir kaybetmeden kazan",
-    "ru": "Победи, не потеряв ни одного города"
+    "ru": "Победи, не потеряв ни одного города",
+    "es": "Gana sin perder ni una ciudad",
+    "pt": "Vença sem perder uma única cidade",
+    "de": "Gewinne, ohne eine einzige Stadt zu verlieren",
+    "fr": "Gagnez sans perdre une seule ville",
+    "id": "Menang tanpa kehilangan satu kota pun"
    },
    "many": {
     "az": "Şəhər itirmədən qələbə: {n}",
     "en": "Wins without losing a town: {n}",
     "tr": "Şehir kaybetmeden zafer: {n}",
-    "ru": "Победы без потери городов: {n}"
+    "ru": "Победы без потери городов: {n}",
+    "es": "Victorias sin perder una ciudad: {n}",
+    "pt": "Vitórias sem perder uma cidade: {n}",
+    "de": "Siege ohne Stadtverlust: {n}",
+    "fr": "Victoires sans perdre de ville : {n}",
+    "id": "Menang tanpa kehilangan kota: {n}"
    }
   },
   {
@@ -1120,13 +1700,23 @@
     "az": "İlk online oyununu bitir",
     "en": "Finish your first online game",
     "tr": "İlk çevrim içi oyununu bitir",
-    "ru": "Доиграй первую сетевую партию"
+    "ru": "Доиграй первую сетевую партию",
+    "es": "Termina tu primera partida en línea",
+    "pt": "Conclua sua primeira partida online",
+    "de": "Beende dein erstes Onlinespiel",
+    "fr": "Terminez votre première partie en ligne",
+    "id": "Selesaikan permainan online pertamamu"
    },
    "many": {
     "az": "Online oyun bitir: {n}",
     "en": "Finish online games: {n}",
     "tr": "Çevrim içi oyun bitir: {n}",
-    "ru": "Доиграй сетевые партии: {n}"
+    "ru": "Доиграй сетевые партии: {n}",
+    "es": "Termina partidas en línea: {n}",
+    "pt": "Conclua partidas online: {n}",
+    "de": "Beende Onlinespiele: {n}",
+    "fr": "Terminez des parties en ligne : {n}",
+    "id": "Selesaikan permainan online: {n}"
    }
   },
   {
@@ -1137,13 +1727,23 @@
     "az": "İlk online qələbəni qazan",
     "en": "Win your first online game",
     "tr": "İlk çevrim içi zaferini kazan",
-    "ru": "Одержи первую сетевую победу"
+    "ru": "Одержи первую сетевую победу",
+    "es": "Gana tu primera partida en línea",
+    "pt": "Vença sua primeira partida online",
+    "de": "Gewinne dein erstes Onlinespiel",
+    "fr": "Gagnez votre première partie en ligne",
+    "id": "Menangkan permainan online pertamamu"
    },
    "many": {
     "az": "Online qələbə: {n}",
     "en": "Online wins: {n}",
     "tr": "Çevrim içi zafer: {n}",
-    "ru": "Сетевые победы: {n}"
+    "ru": "Сетевые победы: {n}",
+    "es": "Victorias en línea: {n}",
+    "pt": "Vitórias online: {n}",
+    "de": "Online-Siege: {n}",
+    "fr": "Victoires en ligne : {n}",
+    "id": "Kemenangan online: {n}"
    }
   },
   {
@@ -1154,13 +1754,23 @@
     "az": "Canlı oyunçunun əsgərinə qalib gəl",
     "en": "Win a battle against a real player",
     "tr": "Gerçek bir oyuncuya karşı savaş kazan",
-    "ru": "Выиграй бой против живого игрока"
+    "ru": "Выиграй бой против живого игрока",
+    "es": "Gana una batalla contra un jugador real",
+    "pt": "Vença uma batalha contra um jogador real",
+    "de": "Gewinne eine Schlacht gegen einen echten Spieler",
+    "fr": "Gagnez une bataille contre un vrai joueur",
+    "id": "Menangkan pertempuran melawan pemain sungguhan"
    },
    "many": {
     "az": "Canlı oyunçulara qarşı döyüş qazan: {n}",
     "en": "Win battles against real players: {n}",
     "tr": "Gerçek oyunculara karşı savaş kazan: {n}",
-    "ru": "Выиграй бои против живых игроков: {n}"
+    "ru": "Выиграй бои против живых игроков: {n}",
+    "es": "Gana batallas contra jugadores reales: {n}",
+    "pt": "Vença batalhas contra jogadores reais: {n}",
+    "de": "Gewinne Schlachten gegen echte Spieler: {n}",
+    "fr": "Gagnez des batailles contre de vrais joueurs : {n}",
+    "id": "Menangkan pertempuran melawan pemain sungguhan: {n}"
    }
   },
   {
@@ -1171,13 +1781,23 @@
     "az": "Canlı oyunçudan şəhər al",
     "en": "Take a town from a real player",
     "tr": "Gerçek bir oyuncudan şehir al",
-    "ru": "Отбей город у живого игрока"
+    "ru": "Отбей город у живого игрока",
+    "es": "Arrebata una ciudad a un jugador real",
+    "pt": "Tome uma cidade de um jogador real",
+    "de": "Nimm einem echten Spieler eine Stadt ab",
+    "fr": "Prenez une ville à un vrai joueur",
+    "id": "Rebut kota dari pemain sungguhan"
    },
    "many": {
     "az": "Canlı oyunçulardan şəhər al: {n}",
     "en": "Take towns from real players: {n}",
     "tr": "Gerçek oyunculardan şehir al: {n}",
-    "ru": "Отбей города у живых игроков: {n}"
+    "ru": "Отбей города у живых игроков: {n}",
+    "es": "Arrebata ciudades a jugadores reales: {n}",
+    "pt": "Tome cidades de jogadores reais: {n}",
+    "de": "Nimm echten Spielern Städte ab: {n}",
+    "fr": "Prenez des villes à de vrais joueurs : {n}",
+    "id": "Rebut kota dari pemain sungguhan: {n}"
    }
   },
   {
@@ -1188,13 +1808,23 @@
     "az": "Komanda oyununda qalib gəl",
     "en": "Win a team game",
     "tr": "Takım oyununda kazan",
-    "ru": "Победи в командной игре"
+    "ru": "Победи в командной игре",
+    "es": "Gana una partida por equipos",
+    "pt": "Vença uma partida em equipe",
+    "de": "Gewinne ein Teamspiel",
+    "fr": "Gagnez une partie en équipe",
+    "id": "Menangkan permainan tim"
    },
    "many": {
     "az": "Komanda oyununda qələbə: {n}",
     "en": "Team game wins: {n}",
     "tr": "Takım oyununda zafer: {n}",
-    "ru": "Победы в командных играх: {n}"
+    "ru": "Победы в командных играх: {n}",
+    "es": "Victorias en partidas por equipos: {n}",
+    "pt": "Vitórias em partidas em equipe: {n}",
+    "de": "Teamspiel-Siege: {n}",
+    "fr": "Victoires en équipe : {n}",
+    "id": "Kemenangan permainan tim: {n}"
    }
   },
   {
@@ -1205,13 +1835,23 @@
     "az": "Ən azı 4 canlı oyunçulu online oyun bitir",
     "en": "Finish an online game with at least 4 real players",
     "tr": "En az 4 gerçek oyunculu bir çevrim içi oyun bitir",
-    "ru": "Доиграй сетевую партию минимум с 4 живыми игроками"
+    "ru": "Доиграй сетевую партию минимум с 4 живыми игроками",
+    "es": "Termina una partida en línea con al menos 4 jugadores reales",
+    "pt": "Conclua uma partida online com pelo menos 4 jogadores reais",
+    "de": "Beende ein Onlinespiel mit mindestens 4 echten Spielern",
+    "fr": "Terminez une partie en ligne avec au moins 4 vrais joueurs",
+    "id": "Selesaikan permainan online dengan minimal 4 pemain sungguhan"
    },
    "many": {
     "az": "4+ canlı oyunçulu oyun bitir: {n}",
     "en": "Finish games with 4+ real players: {n}",
     "tr": "4+ gerçek oyunculu oyun bitir: {n}",
-    "ru": "Доиграй партии с 4+ живыми игроками: {n}"
+    "ru": "Доиграй партии с 4+ живыми игроками: {n}",
+    "es": "Termina partidas con 4+ jugadores reales: {n}",
+    "pt": "Conclua partidas com 4+ jogadores reais: {n}",
+    "de": "Beende Spiele mit 4+ echten Spielern: {n}",
+    "fr": "Terminez des parties avec 4+ vrais joueurs : {n}",
+    "id": "Selesaikan permainan dengan 4+ pemain sungguhan: {n}"
    }
   },
   {
@@ -1222,13 +1862,23 @@
     "az": "Ən azı 4 canlı oyunçulu online oyunda qalib gəl",
     "en": "Win an online game with at least 4 real players",
     "tr": "En az 4 gerçek oyunculu bir çevrim içi oyunu kazan",
-    "ru": "Победи в сетевой партии минимум с 4 живыми игроками"
+    "ru": "Победи в сетевой партии минимум с 4 живыми игроками",
+    "es": "Gana una partida en línea con al menos 4 jugadores reales",
+    "pt": "Vença uma partida online com pelo menos 4 jogadores reais",
+    "de": "Gewinne ein Onlinespiel mit mindestens 4 echten Spielern",
+    "fr": "Gagnez une partie en ligne avec au moins 4 vrais joueurs",
+    "id": "Menangkan permainan online dengan minimal 4 pemain sungguhan"
    },
    "many": {
     "az": "4+ canlı oyunçulu oyunda qələbə: {n}",
     "en": "Wins in games with 4+ real players: {n}",
     "tr": "4+ gerçek oyunculu oyunda zafer: {n}",
-    "ru": "Победы в партиях с 4+ живыми игроками: {n}"
+    "ru": "Победы в партиях с 4+ живыми игроками: {n}",
+    "es": "Victorias en partidas con 4+ jugadores reales: {n}",
+    "pt": "Vitórias em partidas com 4+ jogadores reais: {n}",
+    "de": "Siege in Spielen mit 4+ echten Spielern: {n}",
+    "fr": "Victoires dans des parties à 4+ vrais joueurs : {n}",
+    "id": "Kemenangan dalam permainan dengan 4+ pemain sungguhan: {n}"
    }
   },
   {
@@ -1239,13 +1889,23 @@
     "az": "Asan çətinlikdə qalib gəl",
     "en": "Win on Easy difficulty",
     "tr": "Kolay zorlukta kazan",
-    "ru": "Победи на сложности «Легко»"
+    "ru": "Победи на сложности «Легко»",
+    "es": "Gana en dificultad Fácil",
+    "pt": "Vença na dificuldade Fácil",
+    "de": "Gewinne auf Schwierigkeit Leicht",
+    "fr": "Gagnez en difficulté Facile",
+    "id": "Menang di tingkat kesulitan Mudah"
    },
    "many": {
     "az": "Asan çətinlikdə qələbə: {n}",
     "en": "Wins on Easy difficulty: {n}",
     "tr": "Kolay zorlukta zafer: {n}",
-    "ru": "Победы на сложности «Легко»: {n}"
+    "ru": "Победы на сложности «Легко»: {n}",
+    "es": "Victorias en dificultad Fácil: {n}",
+    "pt": "Vitórias na dificuldade Fácil: {n}",
+    "de": "Siege auf Schwierigkeit Leicht: {n}",
+    "fr": "Victoires en difficulté Facile : {n}",
+    "id": "Kemenangan di tingkat Mudah: {n}"
    }
   },
   {
@@ -1256,13 +1916,23 @@
     "az": "Normal çətinlikdə qalib gəl",
     "en": "Win on Normal difficulty",
     "tr": "Normal zorlukta kazan",
-    "ru": "Победи на сложности «Нормально»"
+    "ru": "Победи на сложности «Нормально»",
+    "es": "Gana en dificultad Normal",
+    "pt": "Vença na dificuldade Normal",
+    "de": "Gewinne auf Schwierigkeit Normal",
+    "fr": "Gagnez en difficulté Normale",
+    "id": "Menang di tingkat kesulitan Normal"
    },
    "many": {
     "az": "Normal çətinlikdə qələbə: {n}",
     "en": "Wins on Normal difficulty: {n}",
     "tr": "Normal zorlukta zafer: {n}",
-    "ru": "Победы на сложности «Нормально»: {n}"
+    "ru": "Победы на сложности «Нормально»: {n}",
+    "es": "Victorias en dificultad Normal: {n}",
+    "pt": "Vitórias na dificuldade Normal: {n}",
+    "de": "Siege auf Schwierigkeit Normal: {n}",
+    "fr": "Victoires en difficulté Normale : {n}",
+    "id": "Kemenangan di tingkat Normal: {n}"
    }
   },
   {
@@ -1273,13 +1943,23 @@
     "az": "Çətin çətinlikdə qalib gəl",
     "en": "Win on Hard difficulty",
     "tr": "Zor zorlukta kazan",
-    "ru": "Победи на сложности «Сложно»"
+    "ru": "Победи на сложности «Сложно»",
+    "es": "Gana en dificultad Difícil",
+    "pt": "Vença na dificuldade Difícil",
+    "de": "Gewinne auf Schwierigkeit Schwer",
+    "fr": "Gagnez en difficulté Difficile",
+    "id": "Menang di tingkat kesulitan Sulit"
    },
    "many": {
     "az": "Çətin çətinlikdə qələbə: {n}",
     "en": "Wins on Hard difficulty: {n}",
     "tr": "Zor zorlukta zafer: {n}",
-    "ru": "Победы на сложности «Сложно»: {n}"
+    "ru": "Победы на сложности «Сложно»: {n}",
+    "es": "Victorias en dificultad Difícil: {n}",
+    "pt": "Vitórias na dificuldade Difícil: {n}",
+    "de": "Siege auf Schwierigkeit Schwer: {n}",
+    "fr": "Victoires en difficulté Difficile : {n}",
+    "id": "Kemenangan di tingkat Sulit: {n}"
    }
   },
   {
@@ -1290,13 +1970,23 @@
     "az": "Xaqan çətinlikdə qalib gəl",
     "en": "Win on Khagan difficulty",
     "tr": "Kağan zorlukta kazan",
-    "ru": "Победи на сложности «Каган»"
+    "ru": "Победи на сложности «Каган»",
+    "es": "Gana en dificultad Kagan",
+    "pt": "Vença na dificuldade Khagan",
+    "de": "Gewinne auf Schwierigkeit Khagan",
+    "fr": "Gagnez en difficulté Khagan",
+    "id": "Menang di tingkat kesulitan Khagan"
    },
    "many": {
     "az": "Xaqan çətinlikdə qələbə: {n}",
     "en": "Wins on Khagan difficulty: {n}",
     "tr": "Kağan zorlukta zafer: {n}",
-    "ru": "Победы на сложности «Каган»: {n}"
+    "ru": "Победы на сложности «Каган»: {n}",
+    "es": "Victorias en dificultad Kagan: {n}",
+    "pt": "Vitórias na dificuldade Khagan: {n}",
+    "de": "Siege auf Schwierigkeit Khagan: {n}",
+    "fr": "Victoires en difficulté Khagan : {n}",
+    "id": "Kemenangan di tingkat Khagan: {n}"
    }
   },
   {
@@ -1307,13 +1997,23 @@
     "az": "Fəth rejimində qalib gəl",
     "en": "Win in Conquest mode",
     "tr": "Fetih modunda kazan",
-    "ru": "Победи в режиме «Завоевание»"
+    "ru": "Победи в режиме «Завоевание»",
+    "es": "Gana en modo Conquista",
+    "pt": "Vença no modo Conquista",
+    "de": "Gewinne im Modus Eroberung",
+    "fr": "Gagnez en mode Conquête",
+    "id": "Menang dalam mode Penaklukan"
    },
    "many": {
     "az": "Fəth rejimində qələbə: {n}",
     "en": "Conquest wins: {n}",
     "tr": "Fetih modunda zafer: {n}",
-    "ru": "Победы в режиме «Завоевание»: {n}"
+    "ru": "Победы в режиме «Завоевание»: {n}",
+    "es": "Victorias por Conquista: {n}",
+    "pt": "Vitórias por Conquista: {n}",
+    "de": "Eroberungssiege: {n}",
+    "fr": "Victoires par conquête : {n}",
+    "id": "Kemenangan Penaklukan: {n}"
    }
   },
   {
@@ -1324,13 +2024,23 @@
     "az": "Xal limiti rejimində qalib gəl",
     "en": "Win in Score Limit mode",
     "tr": "Puan limiti modunda kazan",
-    "ru": "Победи в режиме «Лимит очков»"
+    "ru": "Победи в режиме «Лимит очков»",
+    "es": "Gana en modo Límite de puntos",
+    "pt": "Vença no modo Limite de pontos",
+    "de": "Gewinne im Modus Punktelimit",
+    "fr": "Gagnez en mode Limite de points",
+    "id": "Menang dalam mode Batas Skor"
    },
    "many": {
     "az": "Xal limiti rejimində qələbə: {n}",
     "en": "Score Limit wins: {n}",
     "tr": "Puan limiti modunda zafer: {n}",
-    "ru": "Победы в режиме «Лимит очков»: {n}"
+    "ru": "Победы в режиме «Лимит очков»: {n}",
+    "es": "Victorias por Límite de puntos: {n}",
+    "pt": "Vitórias por Limite de pontos: {n}",
+    "de": "Punktelimit-Siege: {n}",
+    "fr": "Victoires en Limite de points : {n}",
+    "id": "Kemenangan Batas Skor: {n}"
    }
   },
   {
@@ -1341,13 +2051,23 @@
     "az": "Fəth və ya xal limiti rejimində 60 tur bitməmiş qalib gəl",
     "en": "Win Conquest or Score Limit before turn 60 is over",
     "tr": "Fetih ya da puan limiti modunda 60. tur bitmeden kazan",
-    "ru": "Победи в «Завоевании» или «Лимите очков» до конца 60-го хода"
+    "ru": "Победи в «Завоевании» или «Лимите очков» до конца 60-го хода",
+    "es": "Gana por Conquista o Límite de puntos antes de que termine el turno 60",
+    "pt": "Vença por Conquista ou Limite de pontos antes do fim do turno 60",
+    "de": "Gewinne Eroberung oder Punktelimit, bevor Zug 60 vorbei ist",
+    "fr": "Gagnez en Conquête ou en Limite de points avant la fin du tour 60",
+    "id": "Menang Penaklukan atau Batas Skor sebelum giliran 60 berakhir"
    },
    "many": {
     "az": "Fəth və ya xal limitində 60 turdan tez qələbə: {n}",
     "en": "Conquest or Score Limit wins within 60 turns: {n}",
     "tr": "Fetih ya da puan limitinde 60 turdan önce zafer: {n}",
-    "ru": "Победы в «Завоевании» или «Лимите очков» за 60 ходов: {n}"
+    "ru": "Победы в «Завоевании» или «Лимите очков» за 60 ходов: {n}",
+    "es": "Victorias por Conquista o Límite de puntos en 60 turnos: {n}",
+    "pt": "Vitórias por Conquista ou Limite de pontos em até 60 turnos: {n}",
+    "de": "Eroberungs- oder Punktelimit-Siege innerhalb von 60 Zügen: {n}",
+    "fr": "Victoires en Conquête ou en Limite de points en 60 tours : {n}",
+    "id": "Kemenangan Penaklukan atau Batas Skor dalam 60 giliran: {n}"
    }
   },
   {
@@ -1358,13 +2078,23 @@
     "az": "Nəhəng və ya massiv xəritədə qalib gəl",
     "en": "Win on a Huge or Massive map",
     "tr": "Dev ya da devasa haritada kazan",
-    "ru": "Победи на огромной или гигантской карте"
+    "ru": "Победи на огромной или гигантской карте",
+    "es": "Gana en un mapa Enorme o Gigantesco",
+    "pt": "Vença num mapa Enorme ou Gigante",
+    "de": "Gewinne auf einer riesigen oder gigantischen Karte",
+    "fr": "Gagnez sur une carte Énorme ou Gigantesque",
+    "id": "Menang di peta Raksasa atau Kolosal"
    },
    "many": {
     "az": "Böyük xəritələrdə qələbə: {n}",
     "en": "Wins on Huge or Massive maps: {n}",
     "tr": "Büyük haritalarda zafer: {n}",
-    "ru": "Победы на огромных картах: {n}"
+    "ru": "Победы на огромных картах: {n}",
+    "es": "Victorias en mapas Enormes o Gigantescos: {n}",
+    "pt": "Vitórias em mapas Enormes ou Gigantes: {n}",
+    "de": "Siege auf riesigen oder gigantischen Karten: {n}",
+    "fr": "Victoires sur cartes Énormes ou Gigantesques : {n}",
+    "id": "Kemenangan di peta Raksasa atau Kolosal: {n}"
    }
   },
   {
@@ -1375,13 +2105,23 @@
     "az": "Ən azı 8 xalqlı oyunda qalib gəl",
     "en": "Win a game with at least 8 peoples",
     "tr": "En az 8 halkın olduğu oyunda kazan",
-    "ru": "Победи в игре минимум с 8 народами"
+    "ru": "Победи в игре минимум с 8 народами",
+    "es": "Gana una partida con al menos 8 pueblos",
+    "pt": "Vença uma partida com pelo menos 8 povos",
+    "de": "Gewinne ein Spiel mit mindestens 8 Völkern",
+    "fr": "Gagnez une partie avec au moins 8 peuples",
+    "id": "Menangkan permainan dengan minimal 8 bangsa"
    },
    "many": {
     "az": "8+ xalqlı oyunda qələbə: {n}",
     "en": "Wins with 8+ peoples: {n}",
     "tr": "8+ halklı oyunda zafer: {n}",
-    "ru": "Победы в играх с 8+ народами: {n}"
+    "ru": "Победы в играх с 8+ народами: {n}",
+    "es": "Victorias con 8+ pueblos: {n}",
+    "pt": "Vitórias com 8+ povos: {n}",
+    "de": "Siege mit 8+ Völkern: {n}",
+    "fr": "Victoires avec 8+ peuples : {n}",
+    "id": "Kemenangan dengan 8+ bangsa: {n}"
    }
   },
   {
@@ -1392,13 +2132,23 @@
     "az": "İttifaqsız rejimdə qalib gəl",
     "en": "Win in No Alliances mode",
     "tr": "İttifaksız modda kazan",
-    "ru": "Победи в режиме «Без союзов»"
+    "ru": "Победи в режиме «Без союзов»",
+    "es": "Gana en modo Sin alianzas",
+    "pt": "Vença no modo Sem alianças",
+    "de": "Gewinne im Modus ohne Bündnisse",
+    "fr": "Gagnez en mode Sans alliance",
+    "id": "Menang dalam mode Tanpa Aliansi"
    },
    "many": {
     "az": "İttifaqsız rejimdə qələbə: {n}",
     "en": "No Alliances wins: {n}",
     "tr": "İttifaksız modda zafer: {n}",
-    "ru": "Победы в режиме «Без союзов»: {n}"
+    "ru": "Победы в режиме «Без союзов»: {n}",
+    "es": "Victorias en Sin alianzas: {n}",
+    "pt": "Vitórias no modo Sem alianças: {n}",
+    "de": "Siege ohne Bündnisse: {n}",
+    "fr": "Victoires Sans alliance : {n}",
+    "id": "Kemenangan Tanpa Aliansi: {n}"
    }
   },
   {
@@ -1409,13 +2159,23 @@
     "az": "Xəritənin bütün rəqib yerləri dolu ikən qalib gəl",
     "en": "Win with every rival seat of the map taken",
     "tr": "Haritadaki tüm rakip yerleri doluyken kazan",
-    "ru": "Победи, когда заняты все места соперников на карте"
+    "ru": "Победи, когда заняты все места соперников на карте",
+    "es": "Gana con todos los puestos rivales del mapa ocupados",
+    "pt": "Vença com todas as vagas de rivais do mapa ocupadas",
+    "de": "Gewinne, wenn jeder Gegnerplatz der Karte besetzt ist",
+    "fr": "Gagnez avec toutes les places de rivaux de la carte occupées",
+    "id": "Menang dengan semua kursi lawan di peta terisi"
    },
    "many": {
     "az": "Tam dolu xəritədə qələbə: {n}",
     "en": "Wins on a full map: {n}",
     "tr": "Tam dolu haritada zafer: {n}",
-    "ru": "Победы на заполненной карте: {n}"
+    "ru": "Победы на заполненной карте: {n}",
+    "es": "Victorias en un mapa lleno: {n}",
+    "pt": "Vitórias em mapa cheio: {n}",
+    "de": "Siege auf voller Karte: {n}",
+    "fr": "Victoires sur une carte complète : {n}",
+    "id": "Kemenangan di peta penuh: {n}"
    }
   },
   {
@@ -1427,7 +2187,12 @@
     "az": "Müxtəlif dövlətlərlə oyun bitir: {n}",
     "en": "Finish games with different states: {n}",
     "tr": "Farklı devletlerle oyun bitir: {n}",
-    "ru": "Доиграй за разные державы: {n}"
+    "ru": "Доиграй за разные державы: {n}",
+    "es": "Termina partidas con distintos estados: {n}",
+    "pt": "Conclua partidas com estados diferentes: {n}",
+    "de": "Beende Spiele mit verschiedenen Staaten: {n}",
+    "fr": "Terminez des parties avec différents États : {n}",
+    "id": "Selesaikan permainan dengan negara berbeda: {n}"
    }
   },
   {
@@ -1439,7 +2204,12 @@
     "az": "Müxtəlif dövlətlərlə qalib gəl: {n}",
     "en": "Win with different states: {n}",
     "tr": "Farklı devletlerle kazan: {n}",
-    "ru": "Победи разными державами: {n}"
+    "ru": "Победи разными державами: {n}",
+    "es": "Gana con distintos estados: {n}",
+    "pt": "Vença com estados diferentes: {n}",
+    "de": "Gewinne mit verschiedenen Staaten: {n}",
+    "fr": "Gagnez avec différents États : {n}",
+    "id": "Menang dengan negara berbeda: {n}"
    }
   },
   {
@@ -1450,13 +2220,23 @@
     "az": "Türk dövləti ilə qalib gəl",
     "en": "Win with a Turkic state",
     "tr": "Bir Türk devletiyle kazan",
-    "ru": "Победи тюркской державой"
+    "ru": "Победи тюркской державой",
+    "es": "Gana con un estado túrquico",
+    "pt": "Vença com um estado túrquico",
+    "de": "Gewinne mit einem türkischen Staat",
+    "fr": "Gagnez avec un État turc",
+    "id": "Menang dengan negara Turk"
    },
    "many": {
     "az": "Türk dövlətləri ilə qələbə: {n}",
     "en": "Wins with Turkic states: {n}",
     "tr": "Türk devletleriyle zafer: {n}",
-    "ru": "Победы тюркскими державами: {n}"
+    "ru": "Победы тюркскими державами: {n}",
+    "es": "Victorias con estados túrquicos: {n}",
+    "pt": "Vitórias com estados túrquicos: {n}",
+    "de": "Siege mit türkischen Staaten: {n}",
+    "fr": "Victoires avec des États turcs : {n}",
+    "id": "Kemenangan dengan negara Turk: {n}"
    }
   },
   {
@@ -1467,13 +2247,23 @@
     "az": "Dünya dövləti ilə qalib gəl",
     "en": "Win with a world state",
     "tr": "Bir dünya devletiyle kazan",
-    "ru": "Победи мировой державой"
+    "ru": "Победи мировой державой",
+    "es": "Gana con un estado mundial",
+    "pt": "Vença com um estado mundial",
+    "de": "Gewinne mit einem Weltstaat",
+    "fr": "Gagnez avec un État du monde",
+    "id": "Menang dengan negara dunia"
    },
    "many": {
     "az": "Dünya dövlətləri ilə qələbə: {n}",
     "en": "Wins with world states: {n}",
     "tr": "Dünya devletleriyle zafer: {n}",
-    "ru": "Победы мировыми державами: {n}"
+    "ru": "Победы мировыми державами: {n}",
+    "es": "Victorias con estados mundiales: {n}",
+    "pt": "Vitórias com estados mundiais: {n}",
+    "de": "Siege mit Weltstaaten: {n}",
+    "fr": "Victoires avec des États du monde : {n}",
+    "id": "Kemenangan dengan negara dunia: {n}"
    }
   },
   {
@@ -1485,7 +2275,12 @@
     "az": "Müxtəlif türk dövlətləri ilə qalib gəl: {n}",
     "en": "Win with different Turkic states: {n}",
     "tr": "Farklı Türk devletleriyle kazan: {n}",
-    "ru": "Победи разными тюркскими державами: {n}"
+    "ru": "Победи разными тюркскими державами: {n}",
+    "es": "Gana con distintos estados túrquicos: {n}",
+    "pt": "Vença com estados túrquicos diferentes: {n}",
+    "de": "Gewinne mit verschiedenen türkischen Staaten: {n}",
+    "fr": "Gagnez avec différents États turcs : {n}",
+    "id": "Menang dengan negara Turk berbeda: {n}"
    }
   },
   {
@@ -1497,7 +2292,12 @@
     "az": "Müxtəlif dünya dövlətləri ilə qalib gəl: {n}",
     "en": "Win with different world states: {n}",
     "tr": "Farklı dünya devletleriyle kazan: {n}",
-    "ru": "Победи разными мировыми державами: {n}"
+    "ru": "Победи разными мировыми державами: {n}",
+    "es": "Gana con distintos estados mundiales: {n}",
+    "pt": "Vença com estados mundiais diferentes: {n}",
+    "de": "Gewinne mit verschiedenen Weltstaaten: {n}",
+    "fr": "Gagnez avec différents États du monde : {n}",
+    "id": "Menang dengan negara dunia berbeda: {n}"
    }
   },
   {
@@ -1508,7 +2308,12 @@
     "az": "Yalnız bir şəhərlə qalib gəl (Çətin və ya Xaqan çətinlikdə)",
     "en": "Win while holding just one town on Hard or Khagan difficulty",
     "tr": "Tek bir şehirle kazan (Zor ya da Kağan zorlukta)",
-    "ru": "Победи, владея лишь одним городом на сложности «Сложно» или «Каган»"
+    "ru": "Победи, владея лишь одним городом на сложности «Сложно» или «Каган»",
+    "es": "Gana con una sola ciudad en dificultad Difícil o Kagan",
+    "pt": "Vença tendo só uma cidade na dificuldade Difícil ou Khagan",
+    "de": "Gewinne auf Schwer oder Khagan, während du nur eine Stadt hältst",
+    "fr": "Gagnez en ne tenant qu'une seule ville en difficulté Difficile ou Khagan",
+    "id": "Menang hanya dengan satu kota di tingkat kesulitan Sulit atau Khagan"
    },
    "many": null
   },
@@ -1520,7 +2325,12 @@
     "az": "Bir döyüş belə qazanmadan qalib gəl (Çətin və ya Xaqan çətinlikdə)",
     "en": "Win without winning a single battle on Hard or Khagan difficulty",
     "tr": "Tek bir savaş kazanmadan zafer kazan (Zor ya da Kağan zorlukta)",
-    "ru": "Победи, не выиграв ни одного сражения на сложности «Сложно» или «Каган»"
+    "ru": "Победи, не выиграв ни одного сражения на сложности «Сложно» или «Каган»",
+    "es": "Gana sin ganar ni una batalla en dificultad Difícil o Kagan",
+    "pt": "Vença sem ganhar uma única batalha na dificuldade Difícil ou Khagan",
+    "de": "Gewinne auf Schwer oder Khagan, ohne eine einzige Schlacht zu gewinnen",
+    "fr": "Gagnez sans remporter une seule bataille en difficulté Difficile ou Khagan",
+    "id": "Menang tanpa memenangkan satu pertempuran pun di tingkat kesulitan Sulit atau Khagan"
    },
    "many": null
   },
@@ -1532,7 +2342,12 @@
     "az": "Bir əsgər belə itirmədən qalib gəl (Çətin və ya Xaqan çətinlikdə)",
     "en": "Win without losing a single soldier on Hard or Khagan difficulty",
     "tr": "Tek bir asker kaybetmeden kazan (Zor ya da Kağan zorlukta)",
-    "ru": "Победи, не потеряв ни одного воина на сложности «Сложно» или «Каган»"
+    "ru": "Победи, не потеряв ни одного воина на сложности «Сложно» или «Каган»",
+    "es": "Gana sin perder ni un soldado en dificultad Difícil o Kagan",
+    "pt": "Vença sem perder um único soldado na dificuldade Difícil ou Khagan",
+    "de": "Gewinne auf Schwer oder Khagan, ohne einen einzigen Soldaten zu verlieren",
+    "fr": "Gagnez sans perdre un seul soldat en difficulté Difficile ou Khagan",
+    "id": "Menang tanpa kehilangan satu prajurit pun di tingkat kesulitan Sulit atau Khagan"
    },
    "many": null
   },
@@ -1544,7 +2359,12 @@
     "az": "Üsyandan sağ çıxıb qalib gəl",
     "en": "Survive a rebellion and win",
     "tr": "Bir isyandan sağ çıkıp kazan",
-    "ru": "Переживи мятеж и победи"
+    "ru": "Переживи мятеж и победи",
+    "es": "Sobrevive a una rebelión y gana",
+    "pt": "Sobreviva a uma rebelião e vença",
+    "de": "Überstehe einen Aufstand und gewinne",
+    "fr": "Survivez à une rébellion et gagnez",
+    "id": "Bertahan dari pemberontakan dan menang"
    },
    "many": null
   },
@@ -1556,7 +2376,12 @@
     "az": "Xaqan çətinliyində Fəth rejimində qalib gəl",
     "en": "Win Conquest on Khagan difficulty",
     "tr": "Kağan zorluğunda Fetih modunu kazan",
-    "ru": "Победи в «Завоевании» на сложности «Каган»"
+    "ru": "Победи в «Завоевании» на сложности «Каган»",
+    "es": "Gana por Conquista en dificultad Kagan",
+    "pt": "Vença por Conquista na dificuldade Khagan",
+    "de": "Gewinne Eroberung auf Schwierigkeit Khagan",
+    "fr": "Gagnez en Conquête en difficulté Khagan",
+    "id": "Menang Penaklukan di tingkat kesulitan Khagan"
    },
    "many": null
   },
@@ -1568,7 +2393,12 @@
     "az": "Xaqan çətinliyində massiv xəritədə qalib gəl",
     "en": "Win on a Massive map on Khagan difficulty",
     "tr": "Kağan zorluğunda devasa haritada kazan",
-    "ru": "Победи на гигантской карте на сложности «Каган»"
+    "ru": "Победи на гигантской карте на сложности «Каган»",
+    "es": "Gana en un mapa Gigantesco en dificultad Kagan",
+    "pt": "Vença num mapa Gigante na dificuldade Khagan",
+    "de": "Gewinne auf einer gigantischen Karte auf Schwierigkeit Khagan",
+    "fr": "Gagnez sur une carte Gigantesque en difficulté Khagan",
+    "id": "Menang di peta Kolosal pada tingkat kesulitan Khagan"
    },
    "many": null
   },
@@ -1580,7 +2410,12 @@
     "az": "Fəth və ya xal limiti rejimində 30 tur bitməmiş qalib gəl",
     "en": "Win Conquest or Score Limit before turn 30 is over",
     "tr": "Fetih ya da puan limiti modunda 30. tur bitmeden kazan",
-    "ru": "Победи в «Завоевании» или «Лимите очков» до конца 30-го хода"
+    "ru": "Победи в «Завоевании» или «Лимите очков» до конца 30-го хода",
+    "es": "Gana por Conquista o Límite de puntos antes de que termine el turno 30",
+    "pt": "Vença por Conquista ou Limite de pontos antes do fim do turno 30",
+    "de": "Gewinne Eroberung oder Punktelimit, bevor Zug 30 vorbei ist",
+    "fr": "Gagnez en Conquête ou en Limite de points avant la fin du tour 30",
+    "id": "Menang Penaklukan atau Batas Skor sebelum giliran 30 berakhir"
    },
    "many": null
   },
@@ -1592,7 +2427,12 @@
     "az": "Paytaxtını itirib yenə qalib gəl",
     "en": "Lose your capital and still win",
     "tr": "Başkentini kaybedip yine de kazan",
-    "ru": "Потеряй столицу и всё равно победи"
+    "ru": "Потеряй столицу и всё равно победи",
+    "es": "Pierde tu capital y aun así gana",
+    "pt": "Perca sua capital e mesmo assim vença",
+    "de": "Verliere deine Hauptstadt und gewinne trotzdem",
+    "fr": "Perdez votre capitale et gagnez quand même",
+    "id": "Kehilangan ibu kota tetapi tetap menang"
    },
    "many": null
   },
@@ -1605,7 +2445,12 @@
     "az": "Nailiyyət qazan: {n}",
     "en": "Earn achievements: {n}",
     "tr": "Başarım kazan: {n}",
-    "ru": "Получи достижения: {n}"
+    "ru": "Получи достижения: {n}",
+    "es": "Consigue logros: {n}",
+    "pt": "Ganhe conquistas: {n}",
+    "de": "Verdiene Erfolge: {n}",
+    "fr": "Obtenez des succès : {n}",
+    "id": "Raih pencapaian: {n}"
    }
   }
  ],
@@ -1620,7 +2465,12 @@
     "az": "İlk qan",
     "en": "First Blood",
     "tr": "İlk Kan",
-    "ru": "Первая кровь"
+    "ru": "Первая кровь",
+    "es": "Primera sangre",
+    "pt": "Primeiro Sangue",
+    "de": "Erstes Blut",
+    "fr": "Premier sang",
+    "id": "Darah Pertama"
    },
    "rewards": [
     "medal"
@@ -1636,7 +2486,12 @@
     "az": "Sərhəd keşikçisi",
     "en": "Border Guard",
     "tr": "Sınır Muhafızı",
-    "ru": "Пограничный страж"
+    "ru": "Пограничный страж",
+    "es": "Guardia de frontera",
+    "pt": "Guarda da Fronteira",
+    "de": "Grenzwächter",
+    "fr": "Garde-frontière",
+    "id": "Penjaga Perbatasan"
    },
    "rewards": [
     "medal"
@@ -1652,7 +2507,12 @@
     "az": "Alp",
     "en": "Alp",
     "tr": "Alp",
-    "ru": "Алп"
+    "ru": "Алп",
+    "es": "Alp",
+    "pt": "Alp",
+    "de": "Alp",
+    "fr": "Alp",
+    "id": "Alp"
    },
    "rewards": [
     "medal"
@@ -1668,7 +2528,12 @@
     "az": "Döyüş qurdu",
     "en": "War Wolf",
     "tr": "Savaş Kurdu",
-    "ru": "Боевой волк"
+    "ru": "Боевой волк",
+    "es": "Lobo de guerra",
+    "pt": "Lobo de Guerra",
+    "de": "Kriegswolf",
+    "fr": "Loup de guerre",
+    "id": "Serigala Perang"
    },
    "rewards": [
     "medal"
@@ -1684,7 +2549,12 @@
     "az": "Yüzbaşı",
     "en": "Centurion",
     "tr": "Yüzbaşı",
-    "ru": "Сотник"
+    "ru": "Сотник",
+    "es": "Centurión",
+    "pt": "Centurião",
+    "de": "Zenturio",
+    "fr": "Centurion",
+    "id": "Perwira Seratus"
    },
    "rewards": [
     "medal",
@@ -1701,7 +2571,12 @@
     "az": "Minbaşı",
     "en": "Commander of a Thousand",
     "tr": "Binbaşı",
-    "ru": "Тысячник"
+    "ru": "Тысячник",
+    "es": "Comandante de mil",
+    "pt": "Comandante de Mil",
+    "de": "Herr über Tausend",
+    "fr": "Chef de mille",
+    "id": "Panglima Seribu"
    },
    "rewards": [
     "medal",
@@ -1718,7 +2593,12 @@
     "az": "Tümən başı",
     "en": "Lord of Ten Thousand",
     "tr": "Tümen Başı",
-    "ru": "Темник"
+    "ru": "Темник",
+    "es": "Señor de diez mil",
+    "pt": "Senhor de Dez Mil",
+    "de": "Herr über Zehntausend",
+    "fr": "Seigneur de dix mille",
+    "id": "Penguasa Sepuluh Ribu"
    },
    "rewards": [
     "medal",
@@ -1736,7 +2616,12 @@
     "az": "Ərənlərin ərəni",
     "en": "Hero of Heroes",
     "tr": "Erenlerin Ereni",
-    "ru": "Герой героев"
+    "ru": "Герой героев",
+    "es": "Héroe de héroes",
+    "pt": "Herói dos Heróis",
+    "de": "Held der Helden",
+    "fr": "Héros des héros",
+    "id": "Pahlawan dari Segala Pahlawan"
    },
    "rewards": [
     "medal",
@@ -1754,7 +2639,12 @@
     "az": "Qızğın gün",
     "en": "A Fierce Day",
     "tr": "Kızgın Gün",
-    "ru": "Жаркий день"
+    "ru": "Жаркий день",
+    "es": "Un día feroz",
+    "pt": "Um Dia Feroz",
+    "de": "Ein wilder Tag",
+    "fr": "Une rude journée",
+    "id": "Hari yang Ganas"
    },
    "rewards": [
     "medal"
@@ -1770,7 +2660,12 @@
     "az": "Qanlı səhra",
     "en": "Bloody Field",
     "tr": "Kanlı Ova",
-    "ru": "Кровавое поле"
+    "ru": "Кровавое поле",
+    "es": "Campo sangriento",
+    "pt": "Campo Sangrento",
+    "de": "Blutiges Feld",
+    "fr": "Champ sanglant",
+    "id": "Medan Berdarah"
    },
    "rewards": [
     "medal"
@@ -1786,7 +2681,12 @@
     "az": "Yenilməz sel",
     "en": "Unstoppable Flood",
     "tr": "Durdurulamaz Sel",
-    "ru": "Неудержимый поток"
+    "ru": "Неудержимый поток",
+    "es": "Torrente imparable",
+    "pt": "Enchente Imparável",
+    "de": "Unaufhaltsame Flut",
+    "fr": "Déferlante irrésistible",
+    "id": "Banjir Tak Terbendung"
    },
    "rewards": [
     "medal",
@@ -1803,7 +2703,12 @@
     "az": "Yüz döyüşlük dastan",
     "en": "Saga of a Hundred Battles",
     "tr": "Yüz Savaşlık Destan",
-    "ru": "Сказ о ста битвах"
+    "ru": "Сказ о ста битвах",
+    "es": "Saga de cien batallas",
+    "pt": "Saga das Cem Batalhas",
+    "de": "Saga der hundert Schlachten",
+    "fr": "Saga des cent batailles",
+    "id": "Hikayat Seratus Pertempuran"
    },
    "rewards": [
     "medal",
@@ -1821,7 +2726,12 @@
     "az": "Taxt sarsıdan",
     "en": "Throne Shaker",
     "tr": "Taht Sarsan",
-    "ru": "Сотрясатель тронов"
+    "ru": "Сотрясатель тронов",
+    "es": "Sacudetronos",
+    "pt": "Abala-Tronos",
+    "de": "Thronerschütterer",
+    "fr": "Ébranleur de trônes",
+    "id": "Pengguncang Takhta"
    },
    "rewards": [
     "medal"
@@ -1837,7 +2747,12 @@
     "az": "Tac yıxan",
     "en": "Crown Breaker",
     "tr": "Taç Kıran",
-    "ru": "Сокрушитель корон"
+    "ru": "Сокрушитель корон",
+    "es": "Rompecoronas",
+    "pt": "Quebra-Coroas",
+    "de": "Kronenbrecher",
+    "fr": "Briseur de couronnes",
+    "id": "Pematah Mahkota"
    },
    "rewards": [
     "medal",
@@ -1854,7 +2769,12 @@
     "az": "Hökmdarlar qənimi",
     "en": "Bane of Rulers",
     "tr": "Hükümdarların Belası",
-    "ru": "Гроза правителей"
+    "ru": "Гроза правителей",
+    "es": "Azote de gobernantes",
+    "pt": "Flagelo dos Governantes",
+    "de": "Fluch der Herrscher",
+    "fr": "Fléau des souverains",
+    "id": "Momok Para Penguasa"
    },
    "rewards": [
     "medal",
@@ -1872,7 +2792,12 @@
     "az": "Xaqanlar xaqanı",
     "en": "Khagan of Khagans",
     "tr": "Kağanlar Kağanı",
-    "ru": "Каган каганов"
+    "ru": "Каган каганов",
+    "es": "Kagan de kaganes",
+    "pt": "Khagan dos Khagans",
+    "de": "Khagan der Khagane",
+    "fr": "Khagan des khagans",
+    "id": "Khagan dari Segala Khagan"
    },
    "rewards": [
     "medal",
@@ -1890,7 +2815,12 @@
     "az": "Sərkərdə ovçusu",
     "en": "Commander Hunter",
     "tr": "Komutan Avcısı",
-    "ru": "Охотник на полководцев"
+    "ru": "Охотник на полководцев",
+    "es": "Cazador de comandantes",
+    "pt": "Caçador de Comandantes",
+    "de": "Feldherrenjäger",
+    "fr": "Chasseur de commandants",
+    "id": "Pemburu Panglima"
    },
    "rewards": [
     "medal"
@@ -1906,7 +2836,12 @@
     "az": "Bayraq endirən",
     "en": "Banner Taker",
     "tr": "Sancak İndiren",
-    "ru": "Срыватель знамён"
+    "ru": "Срыватель знамён",
+    "es": "Captor de estandartes",
+    "pt": "Tomador de Estandartes",
+    "de": "Bannerräuber",
+    "fr": "Preneur d'étendards",
+    "id": "Perampas Panji"
    },
    "rewards": [
     "medal"
@@ -1922,7 +2857,12 @@
     "az": "Qəhrəmanlar qəhrəmanı",
     "en": "Champion of Champions",
     "tr": "Kahramanlar Kahramanı",
-    "ru": "Победитель героев"
+    "ru": "Победитель героев",
+    "es": "Campeón de campeones",
+    "pt": "Campeão dos Campeões",
+    "de": "Champion der Champions",
+    "fr": "Champion des champions",
+    "id": "Juara dari Segala Juara"
    },
    "rewards": [
     "medal",
@@ -1939,7 +2879,12 @@
     "az": "İlk hücum",
     "en": "Opening Strike",
     "tr": "İlk Hamle",
-    "ru": "Первый удар"
+    "ru": "Первый удар",
+    "es": "Golpe inicial",
+    "pt": "Golpe Inicial",
+    "de": "Eröffnungsschlag",
+    "fr": "Coup d'envoi",
+    "id": "Serangan Pembuka"
    },
    "rewards": [
     "medal"
@@ -1955,7 +2900,12 @@
     "az": "Hücum ustası",
     "en": "Master of Assault",
     "tr": "Hücum Ustası",
-    "ru": "Мастер натиска"
+    "ru": "Мастер натиска",
+    "es": "Maestro del asalto",
+    "pt": "Mestre do Assalto",
+    "de": "Meister des Sturms",
+    "fr": "Maître de l'assaut",
+    "id": "Ahli Serbuan"
    },
    "rewards": [
     "medal"
@@ -1971,7 +2921,12 @@
     "az": "Polad yumruq",
     "en": "Iron Fist",
     "tr": "Demir Yumruk",
-    "ru": "Железный кулак"
+    "ru": "Железный кулак",
+    "es": "Puño de hierro",
+    "pt": "Punho de Ferro",
+    "de": "Eiserne Faust",
+    "fr": "Poing de fer",
+    "id": "Tinju Besi"
    },
    "rewards": [
     "medal",
@@ -1988,7 +2943,12 @@
     "az": "Sonsuz yürüş",
     "en": "Endless March",
     "tr": "Sonsuz Yürüyüş",
-    "ru": "Бесконечный поход"
+    "ru": "Бесконечный поход",
+    "es": "Marcha sin fin",
+    "pt": "Marcha Sem Fim",
+    "de": "Endloser Marsch",
+    "fr": "Marche sans fin",
+    "id": "Barisan Tanpa Akhir"
    },
    "rewards": [
     "medal",
@@ -2006,7 +2966,12 @@
     "az": "İlk torpaq",
     "en": "First Ground",
     "tr": "İlk Toprak",
-    "ru": "Первая земля"
+    "ru": "Первая земля",
+    "es": "Primer terreno",
+    "pt": "Primeiro Chão",
+    "de": "Erster Boden",
+    "fr": "Premières terres",
+    "id": "Tanah Pertama"
    },
    "rewards": [
     "medal"
@@ -2022,7 +2987,12 @@
     "az": "Yurd genişlədən",
     "en": "Homeland Builder",
     "tr": "Yurt Genişleten",
-    "ru": "Расширитель юрта"
+    "ru": "Расширитель юрта",
+    "es": "Constructor de la patria",
+    "pt": "Construtor da Pátria",
+    "de": "Heimatbauer",
+    "fr": "Bâtisseur de patrie",
+    "id": "Pembangun Tanah Air"
    },
    "rewards": [
     "medal"
@@ -2038,7 +3008,12 @@
     "az": "Bəy torpağı",
     "en": "Bey's Domain",
     "tr": "Bey Toprağı",
-    "ru": "Владения бея"
+    "ru": "Владения бея",
+    "es": "Dominio del bey",
+    "pt": "Domínio do Bei",
+    "de": "Reich des Beys",
+    "fr": "Domaine du bey",
+    "id": "Wilayah Bey"
    },
    "rewards": [
     "medal"
@@ -2054,7 +3029,12 @@
     "az": "Ölkə yığan",
     "en": "Land Gatherer",
     "tr": "Diyar Toplayan",
-    "ru": "Собиратель земель"
+    "ru": "Собиратель земель",
+    "es": "Reunidor de tierras",
+    "pt": "Reunidor de Terras",
+    "de": "Landsammler",
+    "fr": "Rassembleur de terres",
+    "id": "Pengumpul Tanah"
    },
    "rewards": [
     "medal"
@@ -2070,7 +3050,12 @@
     "az": "Fatih",
     "en": "Conqueror",
     "tr": "Fatih",
-    "ru": "Завоеватель"
+    "ru": "Завоеватель",
+    "es": "Conquistador",
+    "pt": "Conquistador",
+    "de": "Eroberer",
+    "fr": "Conquérant",
+    "id": "Penakluk"
    },
    "rewards": [
     "medal"
@@ -2086,7 +3071,12 @@
     "az": "Elxan",
     "en": "Ilkhan",
     "tr": "İlhan",
-    "ru": "Ильхан"
+    "ru": "Ильхан",
+    "es": "Ilkán",
+    "pt": "Ilkhan",
+    "de": "Ilkhan",
+    "fr": "Ilkhan",
+    "id": "Ilkhan"
    },
    "rewards": [
     "medal",
@@ -2103,7 +3093,12 @@
     "az": "Dünya fatehi",
     "en": "Conqueror of the World",
     "tr": "Cihan Fatihi",
-    "ru": "Покоритель мира"
+    "ru": "Покоритель мира",
+    "es": "Conquistador del mundo",
+    "pt": "Conquistador do Mundo",
+    "de": "Eroberer der Welt",
+    "fr": "Conquérant du monde",
+    "id": "Penakluk Dunia"
    },
    "rewards": [
     "medal",
@@ -2121,7 +3116,12 @@
     "az": "Göy altındakı hər yer",
     "en": "All Beneath the Sky",
     "tr": "Gök Kubbe Altındaki Her Yer",
-    "ru": "Всё под небом"
+    "ru": "Всё под небом",
+    "es": "Todo bajo el cielo",
+    "pt": "Tudo Sob o Céu",
+    "de": "Alles unter dem Himmel",
+    "fr": "Tout ce qui est sous le ciel",
+    "id": "Seluruh Kolong Langit"
    },
    "rewards": [
     "medal",
@@ -2139,7 +3139,12 @@
     "az": "Yad bayraq endi",
     "en": "A Foreign Flag Falls",
     "tr": "Yabancı Bayrak İndi",
-    "ru": "Чужой флаг спущен"
+    "ru": "Чужой флаг спущен",
+    "es": "Cae una bandera extranjera",
+    "pt": "Cai uma Bandeira Estrangeira",
+    "de": "Eine fremde Flagge fällt",
+    "fr": "Un drapeau étranger tombe",
+    "id": "Bendera Asing Tumbang"
    },
    "rewards": [
     "medal"
@@ -2155,7 +3160,12 @@
     "az": "Qala alan",
     "en": "Fort Taker",
     "tr": "Kale Alan",
-    "ru": "Взявший крепости"
+    "ru": "Взявший крепости",
+    "es": "Tomador de fortalezas",
+    "pt": "Tomador de Fortes",
+    "de": "Festungsbezwinger",
+    "fr": "Preneur de forts",
+    "id": "Perebut Benteng"
    },
    "rewards": [
     "medal"
@@ -2171,7 +3181,12 @@
     "az": "Şəhərlər yiyəsi",
     "en": "Master of Cities",
     "tr": "Şehirler Sahibi",
-    "ru": "Хозяин городов"
+    "ru": "Хозяин городов",
+    "es": "Señor de ciudades",
+    "pt": "Senhor das Cidades",
+    "de": "Herr der Städte",
+    "fr": "Maître des villes",
+    "id": "Penguasa Kota-Kota"
    },
    "rewards": [
     "medal",
@@ -2188,7 +3203,12 @@
     "az": "İmperiya yıxan",
     "en": "Empire Breaker",
     "tr": "İmparatorluk Yıkan",
-    "ru": "Сокрушитель империй"
+    "ru": "Сокрушитель империй",
+    "es": "Rompeimperios",
+    "pt": "Quebra-Impérios",
+    "de": "Reichsbrecher",
+    "fr": "Briseur d'empires",
+    "id": "Penghancur Kekaisaran"
    },
    "rewards": [
     "medal",
@@ -2206,7 +3226,12 @@
     "az": "Üç şəhər",
     "en": "Three Towns",
     "tr": "Üç Şehir",
-    "ru": "Три города"
+    "ru": "Три города",
+    "es": "Tres ciudades",
+    "pt": "Três Cidades",
+    "de": "Drei Städte",
+    "fr": "Trois villes",
+    "id": "Tiga Kota"
    },
    "rewards": [
     "medal"
@@ -2222,7 +3247,12 @@
     "az": "Beşşəhər bəyliyi",
     "en": "Five-Town Beylik",
     "tr": "Beş Şehirli Beylik",
-    "ru": "Бейлик пяти городов"
+    "ru": "Бейлик пяти городов",
+    "es": "Beylik de cinco ciudades",
+    "pt": "Beilhique de Cinco Cidades",
+    "de": "Beylik der fünf Städte",
+    "fr": "Beylicat des cinq villes",
+    "id": "Beylik Lima Kota"
    },
    "rewards": [
     "medal"
@@ -2238,7 +3268,12 @@
     "az": "Səkkiz ulduz",
     "en": "Eight Stars",
     "tr": "Sekiz Yıldız",
-    "ru": "Восемь звёзд"
+    "ru": "Восемь звёзд",
+    "es": "Ocho estrellas",
+    "pt": "Oito Estrelas",
+    "de": "Acht Sterne",
+    "fr": "Huit étoiles",
+    "id": "Delapan Bintang"
    },
    "rewards": [
     "medal",
@@ -2255,7 +3290,12 @@
     "az": "On iki qapı",
     "en": "Twelve Gates",
     "tr": "On İki Kapı",
-    "ru": "Двенадцать ворот"
+    "ru": "Двенадцать ворот",
+    "es": "Doce puertas",
+    "pt": "Doze Portões",
+    "de": "Zwölf Tore",
+    "fr": "Douze portes",
+    "id": "Dua Belas Gerbang"
    },
    "rewards": [
     "medal",
@@ -2273,7 +3313,12 @@
     "az": "İyirmi tacın sahibi",
     "en": "Lord of Twenty Crowns",
     "tr": "Yirmi Tacın Sahibi",
-    "ru": "Владыка двадцати корон"
+    "ru": "Владыка двадцати корон",
+    "es": "Señor de veinte coronas",
+    "pt": "Senhor de Vinte Coroas",
+    "de": "Herr der zwanzig Kronen",
+    "fr": "Seigneur des vingt couronnes",
+    "id": "Penguasa Dua Puluh Mahkota"
    },
    "rewards": [
     "medal",
@@ -2291,7 +3336,12 @@
     "az": "Otlaq",
     "en": "Pasture",
     "tr": "Otlak",
-    "ru": "Пастбище"
+    "ru": "Пастбище",
+    "es": "Pastizal",
+    "pt": "Pastagem",
+    "de": "Weideland",
+    "fr": "Pâturage",
+    "id": "Padang Rumput"
    },
    "rewards": [
     "medal"
@@ -2307,7 +3357,12 @@
     "az": "Çöl yurdu",
     "en": "Steppe Yurt",
     "tr": "Bozkır Yurdu",
-    "ru": "Степной юрт"
+    "ru": "Степной юрт",
+    "es": "Yurta de la estepa",
+    "pt": "Yurt da Estepe",
+    "de": "Steppenjurte",
+    "fr": "Yourte des steppes",
+    "id": "Yurt Stepa"
    },
    "rewards": [
     "medal"
@@ -2323,7 +3378,12 @@
     "az": "Geniş el",
     "en": "Vast Realm",
     "tr": "Geniş İl",
-    "ru": "Обширный край"
+    "ru": "Обширный край",
+    "es": "Vasto reino",
+    "pt": "Reino Vasto",
+    "de": "Weites Reich",
+    "fr": "Vaste royaume",
+    "id": "Wilayah Luas"
    },
    "rewards": [
     "medal",
@@ -2340,7 +3400,12 @@
     "az": "Ucsuz-bucaqsız",
     "en": "Boundless",
     "tr": "Uçsuz Bucaksız",
-    "ru": "Бескрайний"
+    "ru": "Бескрайний",
+    "es": "Sin límites",
+    "pt": "Sem Fronteiras",
+    "de": "Grenzenlos",
+    "fr": "Sans limites",
+    "id": "Tanpa Batas"
    },
    "rewards": [
     "medal",
@@ -2358,7 +3423,12 @@
     "az": "Tarixə qovuşdu",
     "en": "Gone into History",
     "tr": "Tarihe Karıştı",
-    "ru": "Ушёл в историю"
+    "ru": "Ушёл в историю",
+    "es": "Pasó a la historia",
+    "pt": "Entrou para a História",
+    "de": "In die Geschichte eingegangen",
+    "fr": "Entré dans l'histoire",
+    "id": "Tercatat dalam Sejarah"
    },
    "rewards": [
     "medal"
@@ -2374,7 +3444,12 @@
     "az": "Xalqlar hakimi",
     "en": "Judge of Nations",
     "tr": "Halkların Hâkimi",
-    "ru": "Вершитель народов"
+    "ru": "Вершитель народов",
+    "es": "Juez de naciones",
+    "pt": "Juiz das Nações",
+    "de": "Richter der Völker",
+    "fr": "Juge des nations",
+    "id": "Hakim Bangsa-Bangsa"
    },
    "rewards": [
     "medal",
@@ -2391,7 +3466,12 @@
     "az": "Sonuncu ayaqda qalan",
     "en": "Last One Standing",
     "tr": "Ayakta Kalan Son Kişi",
-    "ru": "Последний устоявший"
+    "ru": "Последний устоявший",
+    "es": "El último en pie",
+    "pt": "O Último de Pé",
+    "de": "Der Letzte, der steht",
+    "fr": "Le dernier debout",
+    "id": "Yang Terakhir Bertahan"
    },
    "rewards": [
     "medal",
@@ -2409,7 +3489,12 @@
     "az": "Dövran dəyişən",
     "en": "Changer of Ages",
     "tr": "Devran Değiştiren",
-    "ru": "Меняющий эпохи"
+    "ru": "Меняющий эпохи",
+    "es": "Cambiador de eras",
+    "pt": "Mudador de Eras",
+    "de": "Wandler der Zeitalter",
+    "fr": "Celui qui change les époques",
+    "id": "Pengubah Zaman"
    },
    "rewards": [
     "medal",
@@ -2427,7 +3512,12 @@
     "az": "Taxta çıxış",
     "en": "Ascension",
     "tr": "Tahta Çıkış",
-    "ru": "Восшествие"
+    "ru": "Восшествие",
+    "es": "Ascensión",
+    "pt": "Ascensão",
+    "de": "Aufstieg",
+    "fr": "Ascension",
+    "id": "Naik Takhta"
    },
    "rewards": [
     "medal"
@@ -2443,7 +3533,12 @@
     "az": "Gənc bəy",
     "en": "Young Bey",
     "tr": "Genç Bey",
-    "ru": "Молодой бей"
+    "ru": "Молодой бей",
+    "es": "Joven bey",
+    "pt": "Jovem Bei",
+    "de": "Junger Bey",
+    "fr": "Jeune bey",
+    "id": "Bey Muda"
    },
    "rewards": [
     "medal"
@@ -2459,7 +3554,12 @@
     "az": "Təcrübəli hökmdar",
     "en": "Seasoned Ruler",
     "tr": "Tecrübeli Hükümdar",
-    "ru": "Опытный правитель"
+    "ru": "Опытный правитель",
+    "es": "Gobernante veterano",
+    "pt": "Governante Experiente",
+    "de": "Erfahrener Herrscher",
+    "fr": "Souverain aguerri",
+    "id": "Penguasa Berpengalaman"
    },
    "rewards": [
     "medal"
@@ -2475,7 +3575,12 @@
     "az": "Qurultay ağsaqqalı",
     "en": "Elder of the Kurultai",
     "tr": "Kurultay Aksakalı",
-    "ru": "Старейшина курултая"
+    "ru": "Старейшина курултая",
+    "es": "Anciano del kurultái",
+    "pt": "Ancião do Kurultai",
+    "de": "Ältester des Kurultai",
+    "fr": "Ancien du kurultai",
+    "id": "Tetua Kurultai"
    },
    "rewards": [
     "medal"
@@ -2491,7 +3596,12 @@
     "az": "Sülalə qurucusu",
     "en": "Founder of a Dynasty",
     "tr": "Hanedan Kurucusu",
-    "ru": "Основатель династии"
+    "ru": "Основатель династии",
+    "es": "Fundador de una dinastía",
+    "pt": "Fundador de Dinastia",
+    "de": "Begründer einer Dynastie",
+    "fr": "Fondateur de dynastie",
+    "id": "Pendiri Dinasti"
    },
    "rewards": [
     "medal",
@@ -2508,7 +3618,12 @@
     "az": "Əsrlərin hökmdarı",
     "en": "Ruler of the Ages",
     "tr": "Asırların Hükümdarı",
-    "ru": "Правитель веков"
+    "ru": "Правитель веков",
+    "es": "Gobernante de las eras",
+    "pt": "Governante das Eras",
+    "de": "Herrscher der Zeitalter",
+    "fr": "Souverain des âges",
+    "id": "Penguasa Sepanjang Zaman"
    },
    "rewards": [
     "medal",
@@ -2526,7 +3641,12 @@
     "az": "Əbədi xan",
     "en": "Eternal Khan",
     "tr": "Ebedî Han",
-    "ru": "Вечный хан"
+    "ru": "Вечный хан",
+    "es": "Kan eterno",
+    "pt": "Khan Eterno",
+    "de": "Ewiger Khan",
+    "fr": "Khan éternel",
+    "id": "Khan Abadi"
    },
    "rewards": [
     "medal",
@@ -2544,7 +3664,12 @@
     "az": "İlk zəfər",
     "en": "First Triumph",
     "tr": "İlk Zafer",
-    "ru": "Первый триумф"
+    "ru": "Первый триумф",
+    "es": "Primer triunfo",
+    "pt": "Primeiro Triunfo",
+    "de": "Erster Triumph",
+    "fr": "Premier triomphe",
+    "id": "Kejayaan Pertama"
    },
    "rewards": [
     "medal"
@@ -2560,7 +3685,12 @@
     "az": "Zəfər yolu",
     "en": "Road of Victory",
     "tr": "Zafer Yolu",
-    "ru": "Путь побед"
+    "ru": "Путь побед",
+    "es": "Camino de la victoria",
+    "pt": "Estrada da Vitória",
+    "de": "Weg des Sieges",
+    "fr": "Route de la victoire",
+    "id": "Jalan Kemenangan"
    },
    "rewards": [
     "medal"
@@ -2576,7 +3706,12 @@
     "az": "On zəfərli",
     "en": "Ten Triumphs",
     "tr": "On Zaferli",
-    "ru": "Десять триумфов"
+    "ru": "Десять триумфов",
+    "es": "Diez triunfos",
+    "pt": "Dez Triunfos",
+    "de": "Zehn Triumphe",
+    "fr": "Dix triomphes",
+    "id": "Sepuluh Kejayaan"
    },
    "rewards": [
     "medal"
@@ -2592,7 +3727,12 @@
     "az": "Taleyin seçdiyi",
     "en": "Chosen by Fate",
     "tr": "Kaderin Seçtiği",
-    "ru": "Избранник судьбы"
+    "ru": "Избранник судьбы",
+    "es": "Elegido por el destino",
+    "pt": "Escolhido pelo Destino",
+    "de": "Vom Schicksal erwählt",
+    "fr": "Élu du destin",
+    "id": "Pilihan Takdir"
    },
    "rewards": [
     "medal",
@@ -2609,7 +3749,12 @@
     "az": "Zəfərlər xanı",
     "en": "Khan of Triumphs",
     "tr": "Zaferler Hanı",
-    "ru": "Хан триумфов"
+    "ru": "Хан триумфов",
+    "es": "Kan de los triunfos",
+    "pt": "Khan dos Triunfos",
+    "de": "Khan der Triumphe",
+    "fr": "Khan des triomphes",
+    "id": "Khan Kejayaan"
    },
    "rewards": [
     "medal",
@@ -2627,7 +3772,12 @@
     "az": "Tanrının seçdiyi",
     "en": "Chosen of Tengri",
     "tr": "Tanrı'nın Seçtiği",
-    "ru": "Избранник Тенгри"
+    "ru": "Избранник Тенгри",
+    "es": "Elegido de Tengri",
+    "pt": "Escolhido de Tengri",
+    "de": "Erwählter Tengris",
+    "fr": "Élu de Tengri",
+    "id": "Pilihan Tengri"
    },
    "rewards": [
     "medal",
@@ -2645,7 +3795,12 @@
     "az": "Uzun ömür",
     "en": "Long Reign",
     "tr": "Uzun Saltanat",
-    "ru": "Долгое правление"
+    "ru": "Долгое правление",
+    "es": "Largo reinado",
+    "pt": "Longo Reinado",
+    "de": "Lange Herrschaft",
+    "fr": "Long règne",
+    "id": "Masa Pemerintahan Panjang"
    },
    "rewards": [
     "medal"
@@ -2661,7 +3816,12 @@
     "az": "Nəsillər boyu",
     "en": "Through Generations",
     "tr": "Nesiller Boyu",
-    "ru": "Через поколения"
+    "ru": "Через поколения",
+    "es": "A través de generaciones",
+    "pt": "Através das Gerações",
+    "de": "Über Generationen",
+    "fr": "À travers les générations",
+    "id": "Lintas Generasi"
    },
    "rewards": [
     "medal"
@@ -2677,7 +3837,12 @@
     "az": "Min turluq taxt",
     "en": "Throne of a Thousand Turns",
     "tr": "Bin Turluk Taht",
-    "ru": "Трон тысячи ходов"
+    "ru": "Трон тысячи ходов",
+    "es": "Trono de mil turnos",
+    "pt": "Trono de Mil Turnos",
+    "de": "Thron der tausend Züge",
+    "fr": "Trône des mille tours",
+    "id": "Takhta Seribu Giliran"
    },
    "rewards": [
     "medal",
@@ -2694,7 +3859,12 @@
     "az": "Zamanın özü",
     "en": "Time Itself",
     "tr": "Zamanın Kendisi",
-    "ru": "Само время"
+    "ru": "Само время",
+    "es": "El tiempo mismo",
+    "pt": "O Próprio Tempo",
+    "de": "Die Zeit selbst",
+    "fr": "Le temps lui-même",
+    "id": "Sang Waktu"
    },
    "rewards": [
     "medal",
@@ -2712,7 +3882,12 @@
     "az": "Sadiq sərkərdə",
     "en": "Loyal Commander",
     "tr": "Sadık Komutan",
-    "ru": "Верный полководец"
+    "ru": "Верный полководец",
+    "es": "Comandante leal",
+    "pt": "Comandante Leal",
+    "de": "Treuer Feldherr",
+    "fr": "Commandant fidèle",
+    "id": "Panglima Setia"
    },
    "rewards": [
     "medal"
@@ -2728,7 +3903,12 @@
     "az": "Sərkərdələr şurası",
     "en": "Council of Commanders",
     "tr": "Komutanlar Divanı",
-    "ru": "Совет полководцев"
+    "ru": "Совет полководцев",
+    "es": "Consejo de comandantes",
+    "pt": "Conselho de Comandantes",
+    "de": "Rat der Feldherren",
+    "fr": "Conseil des commandants",
+    "id": "Dewan Panglima"
    },
    "rewards": [
     "medal"
@@ -2744,7 +3924,12 @@
     "az": "Qəhrəmanlar ordası",
     "en": "Horde of Heroes",
     "tr": "Kahramanlar Ordusu",
-    "ru": "Орда героев"
+    "ru": "Орда героев",
+    "es": "Horda de héroes",
+    "pt": "Horda de Heróis",
+    "de": "Horde der Helden",
+    "fr": "Horde de héros",
+    "id": "Gerombolan Pahlawan"
    },
    "rewards": [
     "medal",
@@ -2761,7 +3946,12 @@
     "az": "Adı eşidilən",
     "en": "Name Spoken",
     "tr": "Adı Duyulan",
-    "ru": "Громкое имя"
+    "ru": "Громкое имя",
+    "es": "Un nombre pronunciado",
+    "pt": "Nome Pronunciado",
+    "de": "Ein Name, den man nennt",
+    "fr": "Un nom prononcé",
+    "id": "Nama yang Disebut"
    },
    "rewards": [
     "medal"
@@ -2777,7 +3967,12 @@
     "az": "Şöhrətli",
     "en": "Renowned",
     "tr": "Şöhretli",
-    "ru": "Прославленный"
+    "ru": "Прославленный",
+    "es": "Renombrado",
+    "pt": "Renomado",
+    "de": "Berühmt",
+    "fr": "Renommé",
+    "id": "Termasyhur"
    },
    "rewards": [
     "medal"
@@ -2793,7 +3988,12 @@
     "az": "Dastanlara düşən",
     "en": "Sung in Epics",
     "tr": "Destanlara Giren",
-    "ru": "Воспетый в эпосах"
+    "ru": "Воспетый в эпосах",
+    "es": "Cantado en epopeyas",
+    "pt": "Cantado em Epopeias",
+    "de": "In Epen besungen",
+    "fr": "Chanté dans les épopées",
+    "id": "Dikisahkan dalam Epos"
    },
    "rewards": [
     "medal",
@@ -2810,7 +4010,12 @@
     "az": "Ulu xaqan",
     "en": "Great Khagan",
     "tr": "Ulu Kağan",
-    "ru": "Великий каган"
+    "ru": "Великий каган",
+    "es": "Gran Kagan",
+    "pt": "Grande Khagan",
+    "de": "Großkhagan",
+    "fr": "Grand Khagan",
+    "id": "Khagan Agung"
    },
    "rewards": [
     "medal",
@@ -2828,7 +4033,12 @@
     "az": "Böyüyən qəsəbə",
     "en": "Growing Settlement",
     "tr": "Büyüyen Kasaba",
-    "ru": "Растущее поселение"
+    "ru": "Растущее поселение",
+    "es": "Asentamiento creciente",
+    "pt": "Povoado em Crescimento",
+    "de": "Wachsende Siedlung",
+    "fr": "Bourgade en croissance",
+    "id": "Permukiman yang Tumbuh"
    },
    "rewards": [
     "medal"
@@ -2844,7 +4054,12 @@
     "az": "Şəhər",
     "en": "True City",
     "tr": "Gerçek Şehir",
-    "ru": "Настоящий город"
+    "ru": "Настоящий город",
+    "es": "Una verdadera ciudad",
+    "pt": "Cidade de Verdade",
+    "de": "Wahre Stadt",
+    "fr": "Une vraie ville",
+    "id": "Kota Sejati"
    },
    "rewards": [
     "medal"
@@ -2860,7 +4075,12 @@
     "az": "Paytaxt incisi",
     "en": "Pearl of the Capital",
     "tr": "Başkentin İncisi",
-    "ru": "Жемчужина столицы"
+    "ru": "Жемчужина столицы",
+    "es": "Perla de la capital",
+    "pt": "Pérola da Capital",
+    "de": "Perle der Hauptstadt",
+    "fr": "Perle de la capitale",
+    "id": "Mutiara Ibu Kota"
    },
    "rewards": [
     "medal",
@@ -2877,7 +4097,12 @@
     "az": "Dünyanın göbəyi",
     "en": "Navel of the World",
     "tr": "Dünyanın Göbeği",
-    "ru": "Пуп земли"
+    "ru": "Пуп земли",
+    "es": "Ombligo del mundo",
+    "pt": "Umbigo do Mundo",
+    "de": "Nabel der Welt",
+    "fr": "Nombril du monde",
+    "id": "Pusat Dunia"
    },
    "rewards": [
     "medal",
@@ -2895,7 +4120,12 @@
     "az": "Zəhmətkeş el",
     "en": "Hardworking Folk",
     "tr": "Çalışkan Halk",
-    "ru": "Трудолюбивый народ"
+    "ru": "Трудолюбивый народ",
+    "es": "Pueblo trabajador",
+    "pt": "Povo Trabalhador",
+    "de": "Fleißiges Volk",
+    "fr": "Peuple laborieux",
+    "id": "Rakyat Pekerja Keras"
    },
    "rewards": [
     "medal"
@@ -2911,7 +4141,12 @@
     "az": "Bərəkətli oba",
     "en": "Bountiful Camp",
     "tr": "Bereketli Oba",
-    "ru": "Обильное кочевье"
+    "ru": "Обильное кочевье",
+    "es": "Campamento próspero",
+    "pt": "Acampamento Farto",
+    "de": "Reiches Lager",
+    "fr": "Campement prospère",
+    "id": "Perkemahan Makmur"
    },
    "rewards": [
     "medal"
@@ -2927,7 +4162,12 @@
     "az": "Xalqın atası",
     "en": "Father of the People",
     "tr": "Halkın Babası",
-    "ru": "Отец народа"
+    "ru": "Отец народа",
+    "es": "Padre del pueblo",
+    "pt": "Pai do Povo",
+    "de": "Vater des Volkes",
+    "fr": "Père du peuple",
+    "id": "Bapak Rakyat"
    },
    "rewards": [
     "medal",
@@ -2944,7 +4184,12 @@
     "az": "Milyonların səsi",
     "en": "Voice of Multitudes",
     "tr": "Kalabalıkların Sesi",
-    "ru": "Голос множеств"
+    "ru": "Голос множеств",
+    "es": "Voz de las multitudes",
+    "pt": "Voz das Multidões",
+    "de": "Stimme der Massen",
+    "fr": "Voix des multitudes",
+    "id": "Suara Rakyat Banyak"
    },
    "rewards": [
     "medal",
@@ -2962,7 +4207,12 @@
     "az": "Taxta qayıdış",
     "en": "Return to the Throne",
     "tr": "Tahta Dönüş",
-    "ru": "Возвращение на трон"
+    "ru": "Возвращение на трон",
+    "es": "Regreso al trono",
+    "pt": "Volta ao Trono",
+    "de": "Rückkehr auf den Thron",
+    "fr": "Retour sur le trône",
+    "id": "Kembali ke Takhta"
    },
    "rewards": [
     "medal",
@@ -2980,7 +4230,12 @@
     "az": "İlk sikkə",
     "en": "First Coin",
     "tr": "İlk Sikke",
-    "ru": "Первая монета"
+    "ru": "Первая монета",
+    "es": "Primera moneda",
+    "pt": "Primeira Moeda",
+    "de": "Erste Münze",
+    "fr": "Première pièce",
+    "id": "Koin Pertama"
    },
    "rewards": [
     "medal"
@@ -2996,7 +4251,12 @@
     "az": "Dolu kisə",
     "en": "Full Purse",
     "tr": "Dolu Kese",
-    "ru": "Полный кошель"
+    "ru": "Полный кошель",
+    "es": "Bolsa llena",
+    "pt": "Bolsa Cheia",
+    "de": "Voller Beutel",
+    "fr": "Bourse pleine",
+    "id": "Pundi Penuh"
    },
    "rewards": [
     "medal"
@@ -3012,7 +4272,12 @@
     "az": "Tacir",
     "en": "Merchant",
     "tr": "Tüccar",
-    "ru": "Купец"
+    "ru": "Купец",
+    "es": "Mercader",
+    "pt": "Mercador",
+    "de": "Händler",
+    "fr": "Marchand",
+    "id": "Saudagar"
    },
    "rewards": [
     "medal"
@@ -3028,7 +4293,12 @@
     "az": "Xəzinədar",
     "en": "Treasurer",
     "tr": "Hazinedar",
-    "ru": "Казначей"
+    "ru": "Казначей",
+    "es": "Tesorero",
+    "pt": "Tesoureiro",
+    "de": "Schatzmeister",
+    "fr": "Trésorier",
+    "id": "Bendahara"
    },
    "rewards": [
     "medal",
@@ -3045,7 +4315,12 @@
     "az": "Qızıl qapı",
     "en": "Golden Gate",
     "tr": "Altın Kapı",
-    "ru": "Золотые врата"
+    "ru": "Золотые врата",
+    "es": "Puerta de oro",
+    "pt": "Portão Dourado",
+    "de": "Goldenes Tor",
+    "fr": "Porte d'or",
+    "id": "Gerbang Emas"
    },
    "rewards": [
     "medal",
@@ -3063,7 +4338,12 @@
     "az": "Dolu anbar",
     "en": "Full Granary",
     "tr": "Dolu Ambar",
-    "ru": "Полный амбар"
+    "ru": "Полный амбар",
+    "es": "Granero lleno",
+    "pt": "Celeiro Cheio",
+    "de": "Voller Kornspeicher",
+    "fr": "Grenier plein",
+    "id": "Lumbung Penuh"
    },
    "rewards": [
     "medal"
@@ -3079,7 +4359,12 @@
     "az": "Bolluq",
     "en": "Abundance",
     "tr": "Bolluk",
-    "ru": "Изобилие"
+    "ru": "Изобилие",
+    "es": "Abundancia",
+    "pt": "Fartura",
+    "de": "Überfluss",
+    "fr": "Abondance",
+    "id": "Kelimpahan"
    },
    "rewards": [
     "medal"
@@ -3095,7 +4380,12 @@
     "az": "Ac qalmayan el",
     "en": "A People Never Hungry",
     "tr": "Aç Kalmayan İl",
-    "ru": "Народ без голода"
+    "ru": "Народ без голода",
+    "es": "Un pueblo que nunca pasa hambre",
+    "pt": "Um Povo Que Nunca Passa Fome",
+    "de": "Ein Volk ohne Hunger",
+    "fr": "Un peuple jamais affamé",
+    "id": "Rakyat Tak Pernah Lapar"
    },
    "rewards": [
     "medal",
@@ -3112,7 +4402,12 @@
     "az": "Odun yığan",
     "en": "Woodgatherer",
     "tr": "Odun Toplayan",
-    "ru": "Дровосек"
+    "ru": "Дровосек",
+    "es": "Leñador",
+    "pt": "Lenhador",
+    "de": "Holzsammler",
+    "fr": "Ramasseur de bois",
+    "id": "Pengumpul Kayu"
    },
    "rewards": [
     "medal"
@@ -3128,7 +4423,12 @@
     "az": "Meşə ağası",
     "en": "Lord of the Forest",
     "tr": "Orman Ağası",
-    "ru": "Хозяин леса"
+    "ru": "Хозяин леса",
+    "es": "Señor del bosque",
+    "pt": "Senhor da Floresta",
+    "de": "Herr des Waldes",
+    "fr": "Seigneur de la forêt",
+    "id": "Penguasa Hutan"
    },
    "rewards": [
     "medal"
@@ -3144,7 +4444,12 @@
     "az": "Min ağaclı yurd",
     "en": "Land of a Thousand Trees",
     "tr": "Bin Ağaçlı Yurt",
-    "ru": "Край тысячи деревьев"
+    "ru": "Край тысячи деревьев",
+    "es": "Tierra de mil árboles",
+    "pt": "Terra de Mil Árvores",
+    "de": "Land der tausend Bäume",
+    "fr": "Terre des mille arbres",
+    "id": "Negeri Seribu Pohon"
    },
    "rewards": [
     "medal",
@@ -3161,7 +4466,12 @@
     "az": "Daşyonan",
     "en": "Stonecutter",
     "tr": "Taşçı",
-    "ru": "Каменотёс"
+    "ru": "Каменотёс",
+    "es": "Cantero",
+    "pt": "Cortador de Pedras",
+    "de": "Steinmetz",
+    "fr": "Tailleur de pierre",
+    "id": "Pemotong Batu"
    },
    "rewards": [
     "medal"
@@ -3177,7 +4487,12 @@
     "az": "Dağ ustası",
     "en": "Master of the Mountain",
     "tr": "Dağ Ustası",
-    "ru": "Мастер гор"
+    "ru": "Мастер гор",
+    "es": "Señor de la montaña",
+    "pt": "Mestre da Montanha",
+    "de": "Herr des Berges",
+    "fr": "Maître de la montagne",
+    "id": "Penguasa Gunung"
    },
    "rewards": [
     "medal"
@@ -3193,7 +4508,12 @@
     "az": "Daş üstündə daş",
     "en": "Stone upon Stone",
     "tr": "Taş Üstüne Taş",
-    "ru": "Камень на камне"
+    "ru": "Камень на камне",
+    "es": "Piedra sobre piedra",
+    "pt": "Pedra sobre Pedra",
+    "de": "Stein auf Stein",
+    "fr": "Pierre sur pierre",
+    "id": "Batu demi Batu"
    },
    "rewards": [
     "medal",
@@ -3210,7 +4530,12 @@
     "az": "Zəngin diyar",
     "en": "Rich Land",
     "tr": "Zengin Diyar",
-    "ru": "Богатый край"
+    "ru": "Богатый край",
+    "es": "Tierra rica",
+    "pt": "Terra Rica",
+    "de": "Reiches Land",
+    "fr": "Terre riche",
+    "id": "Tanah Kaya"
    },
    "rewards": [
     "medal"
@@ -3226,7 +4551,12 @@
     "az": "Bərəkət qaynağı",
     "en": "Wellspring of Plenty",
     "tr": "Bereket Kaynağı",
-    "ru": "Источник изобилия"
+    "ru": "Источник изобилия",
+    "es": "Manantial de abundancia",
+    "pt": "Fonte de Abundância",
+    "de": "Quelle des Überflusses",
+    "fr": "Source d'abondance",
+    "id": "Mata Air Kemakmuran"
    },
    "rewards": [
     "medal",
@@ -3243,7 +4573,12 @@
     "az": "Var-dövlət dənizi",
     "en": "Sea of Wealth",
     "tr": "Servet Denizi",
-    "ru": "Море богатства"
+    "ru": "Море богатства",
+    "es": "Mar de riquezas",
+    "pt": "Mar de Riquezas",
+    "de": "Meer des Reichtums",
+    "fr": "Mer de richesses",
+    "id": "Lautan Kekayaan"
    },
    "rewards": [
     "medal",
@@ -3261,7 +4596,12 @@
     "az": "Kiçik xəzinə",
     "en": "Small Hoard",
     "tr": "Küçük Hazine",
-    "ru": "Малый клад"
+    "ru": "Малый клад",
+    "es": "Pequeño tesoro",
+    "pt": "Pequeno Tesouro",
+    "de": "Kleiner Hort",
+    "fr": "Petit magot",
+    "id": "Simpanan Kecil"
    },
    "rewards": [
     "medal"
@@ -3277,7 +4617,12 @@
     "az": "Qızıl sandıq",
     "en": "Golden Chest",
     "tr": "Altın Sandık",
-    "ru": "Золотой сундук"
+    "ru": "Золотой сундук",
+    "es": "Cofre dorado",
+    "pt": "Baú de Ouro",
+    "de": "Goldene Truhe",
+    "fr": "Coffre d'or",
+    "id": "Peti Emas"
    },
    "rewards": [
     "medal"
@@ -3293,7 +4638,12 @@
     "az": "Qarunun xəzinəsi",
     "en": "Treasure of Croesus",
     "tr": "Karun'un Hazinesi",
-    "ru": "Сокровища Креза"
+    "ru": "Сокровища Креза",
+    "es": "El tesoro de Creso",
+    "pt": "Tesouro de Creso",
+    "de": "Schatz des Krösus",
+    "fr": "Trésor de Crésus",
+    "id": "Harta Karun Kroisos"
    },
    "rewards": [
     "medal",
@@ -3310,7 +4660,12 @@
     "az": "Səxavətli əl",
     "en": "Open Hand",
     "tr": "Cömert El",
-    "ru": "Щедрая рука"
+    "ru": "Щедрая рука",
+    "es": "Mano abierta",
+    "pt": "Mão Aberta",
+    "de": "Offene Hand",
+    "fr": "Main ouverte",
+    "id": "Tangan Terbuka"
    },
    "rewards": [
     "medal"
@@ -3326,7 +4681,12 @@
     "az": "Böyük xərc",
     "en": "Grand Spender",
     "tr": "Büyük Harcama",
-    "ru": "Большие траты"
+    "ru": "Большие траты",
+    "es": "Gran derrochador",
+    "pt": "Grande Gastador",
+    "de": "Großer Verschwender",
+    "fr": "Grand dépensier",
+    "id": "Dermawan Besar"
    },
    "rewards": [
     "medal"
@@ -3342,7 +4702,12 @@
     "az": "Əli açıq xan",
     "en": "Generous Khan",
     "tr": "Eli Açık Han",
-    "ru": "Щедрый хан"
+    "ru": "Щедрый хан",
+    "es": "Kan generoso",
+    "pt": "Khan Generoso",
+    "de": "Großzügiger Khan",
+    "fr": "Khan généreux",
+    "id": "Khan yang Murah Hati"
    },
    "rewards": [
     "medal",
@@ -3359,7 +4724,12 @@
     "az": "İlk kərpic",
     "en": "First Brick",
     "tr": "İlk Tuğla",
-    "ru": "Первый кирпич"
+    "ru": "Первый кирпич",
+    "es": "Primer ladrillo",
+    "pt": "Primeiro Tijolo",
+    "de": "Erster Ziegel",
+    "fr": "Première brique",
+    "id": "Bata Pertama"
    },
    "rewards": [
     "medal"
@@ -3375,7 +4745,12 @@
     "az": "Usta",
     "en": "Builder",
     "tr": "Usta",
-    "ru": "Строитель"
+    "ru": "Строитель",
+    "es": "Constructor",
+    "pt": "Construtor",
+    "de": "Baumeister",
+    "fr": "Bâtisseur",
+    "id": "Pembangun"
    },
    "rewards": [
     "medal"
@@ -3391,7 +4766,12 @@
     "az": "Memar",
     "en": "Architect",
     "tr": "Mimar",
-    "ru": "Зодчий"
+    "ru": "Зодчий",
+    "es": "Arquitecto",
+    "pt": "Arquiteto",
+    "de": "Architekt",
+    "fr": "Architecte",
+    "id": "Arsitek"
    },
    "rewards": [
     "medal"
@@ -3407,7 +4787,12 @@
     "az": "Şəhərsalan",
     "en": "City Planner",
     "tr": "Şehir Kurucu",
-    "ru": "Градостроитель"
+    "ru": "Градостроитель",
+    "es": "Urbanista",
+    "pt": "Urbanista",
+    "de": "Stadtplaner",
+    "fr": "Urbaniste",
+    "id": "Perencana Kota"
    },
    "rewards": [
     "medal"
@@ -3423,7 +4808,12 @@
     "az": "Ulu memar",
     "en": "Grand Architect",
     "tr": "Ulu Mimar",
-    "ru": "Великий зодчий"
+    "ru": "Великий зодчий",
+    "es": "Gran arquitecto",
+    "pt": "Grande Arquiteto",
+    "de": "Großer Architekt",
+    "fr": "Grand architecte",
+    "id": "Arsitek Agung"
    },
    "rewards": [
     "medal",
@@ -3440,7 +4830,12 @@
     "az": "Daş kitabə",
     "en": "Stone Inscription",
     "tr": "Taş Kitabe",
-    "ru": "Каменная надпись"
+    "ru": "Каменная надпись",
+    "es": "Inscripción en piedra",
+    "pt": "Inscrição em Pedra",
+    "de": "Steininschrift",
+    "fr": "Inscription sur pierre",
+    "id": "Prasasti Batu"
    },
    "rewards": [
     "medal",
@@ -3458,7 +4853,12 @@
     "az": "Əbədi abidələr",
     "en": "Eternal Monuments",
     "tr": "Ebedî Anıtlar",
-    "ru": "Вечные памятники"
+    "ru": "Вечные памятники",
+    "es": "Monumentos eternos",
+    "pt": "Monumentos Eternos",
+    "de": "Ewige Denkmäler",
+    "fr": "Monuments éternels",
+    "id": "Monumen Abadi"
    },
    "rewards": [
     "medal",
@@ -3476,7 +4876,12 @@
     "az": "Əkinçi",
     "en": "Farmer",
     "tr": "Çiftçi",
-    "ru": "Земледелец"
+    "ru": "Земледелец",
+    "es": "Granjero",
+    "pt": "Fazendeiro",
+    "de": "Bauer",
+    "fr": "Fermier",
+    "id": "Petani"
    },
    "rewards": [
     "medal"
@@ -3492,7 +4897,12 @@
     "az": "Sünbül çölü",
     "en": "Fields of Grain",
     "tr": "Başak Ovası",
-    "ru": "Хлебные нивы"
+    "ru": "Хлебные нивы",
+    "es": "Campos de trigo",
+    "pt": "Campos de Trigo",
+    "de": "Getreidefelder",
+    "fr": "Champs de blé",
+    "id": "Ladang Gandum"
    },
    "rewards": [
     "medal"
@@ -3508,7 +4918,12 @@
     "az": "Ana torpaq",
     "en": "Mother Earth",
     "tr": "Ana Toprak",
-    "ru": "Мать-земля"
+    "ru": "Мать-земля",
+    "es": "Madre tierra",
+    "pt": "Mãe Terra",
+    "de": "Mutter Erde",
+    "fr": "Terre nourricière",
+    "id": "Ibu Pertiwi"
    },
    "rewards": [
     "medal",
@@ -3525,7 +4940,12 @@
     "az": "Qızıl damarı",
     "en": "Vein of Gold",
     "tr": "Altın Damarı",
-    "ru": "Золотая жила"
+    "ru": "Золотая жила",
+    "es": "Veta de oro",
+    "pt": "Veio de Ouro",
+    "de": "Goldader",
+    "fr": "Filon d'or",
+    "id": "Urat Emas"
    },
    "rewards": [
     "medal"
@@ -3541,7 +4961,12 @@
     "az": "Mədənçi",
     "en": "Miner",
     "tr": "Madenci",
-    "ru": "Рудокоп"
+    "ru": "Рудокоп",
+    "es": "Minero",
+    "pt": "Minerador",
+    "de": "Bergmann",
+    "fr": "Mineur",
+    "id": "Penambang"
    },
    "rewards": [
     "medal"
@@ -3557,7 +4982,12 @@
     "az": "Qızıl dağ",
     "en": "Mountain of Gold",
     "tr": "Altın Dağ",
-    "ru": "Золотая гора"
+    "ru": "Золотая гора",
+    "es": "Montaña de oro",
+    "pt": "Montanha de Ouro",
+    "de": "Goldberg",
+    "fr": "Montagne d'or",
+    "id": "Gunung Emas"
    },
    "rewards": [
     "medal",
@@ -3574,7 +5004,12 @@
     "az": "Bazar günü",
     "en": "Market Day",
     "tr": "Pazar Günü",
-    "ru": "Базарный день"
+    "ru": "Базарный день",
+    "es": "Día de mercado",
+    "pt": "Dia de Feira",
+    "de": "Markttag",
+    "fr": "Jour de marché",
+    "id": "Hari Pasar"
    },
    "rewards": [
     "medal"
@@ -3590,7 +5025,12 @@
     "az": "Karvansaray",
     "en": "Caravanserai",
     "tr": "Kervansaray",
-    "ru": "Караван-сарай"
+    "ru": "Караван-сарай",
+    "es": "Caravasar",
+    "pt": "Caravançará",
+    "de": "Karawanserei",
+    "fr": "Caravansérail",
+    "id": "Karavanserai"
    },
    "rewards": [
     "medal"
@@ -3606,7 +5046,12 @@
     "az": "İpək yolu",
     "en": "Silk Road",
     "tr": "İpek Yolu",
-    "ru": "Шёлковый путь"
+    "ru": "Шёлковый путь",
+    "es": "Ruta de la Seda",
+    "pt": "Rota da Seda",
+    "de": "Seidenstraße",
+    "fr": "Route de la soie",
+    "id": "Jalur Sutra"
    },
    "rewards": [
     "medal",
@@ -3623,7 +5068,12 @@
     "az": "Cığır",
     "en": "Footpath",
     "tr": "Patika",
-    "ru": "Тропа"
+    "ru": "Тропа",
+    "es": "Sendero",
+    "pt": "Trilha",
+    "de": "Trampelpfad",
+    "fr": "Sentier",
+    "id": "Jalan Setapak"
    },
    "rewards": [
     "medal"
@@ -3639,7 +5089,12 @@
     "az": "Karvan yolu",
     "en": "Caravan Route",
     "tr": "Kervan Yolu",
-    "ru": "Караванный путь"
+    "ru": "Караванный путь",
+    "es": "Ruta de caravanas",
+    "pt": "Rota das Caravanas",
+    "de": "Karawanenroute",
+    "fr": "Route caravanière",
+    "id": "Rute Karavan"
    },
    "rewards": [
     "medal"
@@ -3655,7 +5110,12 @@
     "az": "Yollar şəbəkəsi",
     "en": "Web of Roads",
     "tr": "Yollar Ağı",
-    "ru": "Сеть дорог"
+    "ru": "Сеть дорог",
+    "es": "Red de caminos",
+    "pt": "Rede de Estradas",
+    "de": "Straßennetz",
+    "fr": "Réseau de routes",
+    "id": "Jaringan Jalan"
    },
    "rewards": [
     "medal",
@@ -3672,7 +5132,12 @@
     "az": "Daha yaxşısı",
     "en": "Better Still",
     "tr": "Daha İyisi",
-    "ru": "Ещё лучше"
+    "ru": "Ещё лучше",
+    "es": "Aún mejor",
+    "pt": "Melhor Ainda",
+    "de": "Noch besser",
+    "fr": "Encore mieux",
+    "id": "Makin Baik"
    },
    "rewards": [
     "medal"
@@ -3688,7 +5153,12 @@
     "az": "Mükəmməlliyə doğru",
     "en": "Toward Perfection",
     "tr": "Mükemmelliğe Doğru",
-    "ru": "К совершенству"
+    "ru": "К совершенству",
+    "es": "Hacia la perfección",
+    "pt": "Rumo à Perfeição",
+    "de": "Auf dem Weg zur Perfektion",
+    "fr": "Vers la perfection",
+    "id": "Menuju Kesempurnaan"
    },
    "rewards": [
     "medal"
@@ -3704,7 +5174,12 @@
     "az": "Usta əli",
     "en": "Master's Touch",
     "tr": "Usta Eli",
-    "ru": "Рука мастера"
+    "ru": "Рука мастера",
+    "es": "Toque de maestro",
+    "pt": "Toque de Mestre",
+    "de": "Meisterhand",
+    "fr": "La touche du maître",
+    "id": "Sentuhan Ahli"
    },
    "rewards": [
     "medal",
@@ -3721,7 +5196,12 @@
     "az": "Qüsursuz şəhər",
     "en": "Flawless City",
     "tr": "Kusursuz Şehir",
-    "ru": "Безупречный город"
+    "ru": "Безупречный город",
+    "es": "Ciudad impecable",
+    "pt": "Cidade Impecável",
+    "de": "Makellose Stadt",
+    "fr": "Ville parfaite",
+    "id": "Kota Tanpa Cela"
    },
    "rewards": [
     "medal",
@@ -3739,7 +5219,12 @@
     "az": "Əsgər yurdu",
     "en": "Soldiers' Home",
     "tr": "Asker Yurdu",
-    "ru": "Дом воинов"
+    "ru": "Дом воинов",
+    "es": "Hogar de soldados",
+    "pt": "Lar dos Soldados",
+    "de": "Heim der Soldaten",
+    "fr": "Maison des soldats",
+    "id": "Rumah Prajurit"
    },
    "rewards": [
     "medal"
@@ -3755,7 +5240,12 @@
     "az": "Ordugah",
     "en": "War Camp",
     "tr": "Ordugâh",
-    "ru": "Военный стан"
+    "ru": "Военный стан",
+    "es": "Campamento de guerra",
+    "pt": "Acampamento de Guerra",
+    "de": "Kriegslager",
+    "fr": "Camp de guerre",
+    "id": "Kamp Perang"
    },
    "rewards": [
     "medal"
@@ -3771,7 +5261,12 @@
     "az": "Təsərrüfat",
     "en": "Homestead",
     "tr": "Çiftlik",
-    "ru": "Хозяйство"
+    "ru": "Хозяйство",
+    "es": "Hacienda",
+    "pt": "Herdade",
+    "de": "Gehöft",
+    "fr": "Domaine familial",
+    "id": "Wisma"
    },
    "rewards": [
     "medal"
@@ -3787,7 +5282,12 @@
     "az": "Sənət ocağı",
     "en": "Hearth of Crafts",
     "tr": "Zanaat Ocağı",
-    "ru": "Очаг ремёсел"
+    "ru": "Очаг ремёсел",
+    "es": "Cuna de oficios",
+    "pt": "Lar dos Ofícios",
+    "de": "Herd des Handwerks",
+    "fr": "Foyer des artisans",
+    "id": "Pusat Kerajinan"
    },
    "rewards": [
     "medal"
@@ -3803,7 +5303,12 @@
     "az": "Zəngin torpaqlar",
     "en": "Rich Lands",
     "tr": "Zengin Topraklar",
-    "ru": "Богатые земли"
+    "ru": "Богатые земли",
+    "es": "Tierras ricas",
+    "pt": "Terras Ricas",
+    "de": "Reiche Ländereien",
+    "fr": "Terres fertiles",
+    "id": "Negeri Makmur"
    },
    "rewards": [
     "medal",
@@ -3820,7 +5325,12 @@
     "az": "İlk kəşf",
     "en": "First Discovery",
     "tr": "İlk Keşif",
-    "ru": "Первое открытие"
+    "ru": "Первое открытие",
+    "es": "Primer descubrimiento",
+    "pt": "Primeira Descoberta",
+    "de": "Erste Entdeckung",
+    "fr": "Première découverte",
+    "id": "Penemuan Pertama"
    },
    "rewards": [
     "medal"
@@ -3836,7 +5346,12 @@
     "az": "Şagird",
     "en": "Apprentice",
     "tr": "Çırak",
-    "ru": "Ученик"
+    "ru": "Ученик",
+    "es": "Aprendiz",
+    "pt": "Aprendiz",
+    "de": "Lehrling",
+    "fr": "Apprenti",
+    "id": "Murid"
    },
    "rewards": [
     "medal"
@@ -3852,7 +5367,12 @@
     "az": "Alim",
     "en": "Scholar",
     "tr": "Âlim",
-    "ru": "Учёный"
+    "ru": "Учёный",
+    "es": "Erudito",
+    "pt": "Estudioso",
+    "de": "Gelehrter",
+    "fr": "Lettré",
+    "id": "Cendekiawan"
    },
    "rewards": [
     "medal"
@@ -3868,7 +5388,12 @@
     "az": "Müdrik",
     "en": "Sage",
     "tr": "Bilge",
-    "ru": "Мудрец"
+    "ru": "Мудрец",
+    "es": "Sabio",
+    "pt": "Sábio",
+    "de": "Weiser",
+    "fr": "Sage",
+    "id": "Orang Bijak"
    },
    "rewards": [
     "medal"
@@ -3884,7 +5409,12 @@
     "az": "Biliklər xəzinəsi",
     "en": "Treasury of Knowledge",
     "tr": "Bilgi Hazinesi",
-    "ru": "Сокровищница знаний"
+    "ru": "Сокровищница знаний",
+    "es": "Tesoro del saber",
+    "pt": "Tesouro do Saber",
+    "de": "Schatzkammer des Wissens",
+    "fr": "Trésor du savoir",
+    "id": "Gudang Ilmu"
    },
    "rewards": [
     "medal",
@@ -3901,7 +5431,12 @@
     "az": "Ulduzları sayan",
     "en": "Counter of Stars",
     "tr": "Yıldızları Sayan",
-    "ru": "Считающий звёзды"
+    "ru": "Считающий звёзды",
+    "es": "Contador de estrellas",
+    "pt": "Contador de Estrelas",
+    "de": "Sternenzähler",
+    "fr": "Compteur d'étoiles",
+    "id": "Penghitung Bintang"
    },
    "rewards": [
     "medal",
@@ -3919,7 +5454,12 @@
     "az": "Bilik dənizi",
     "en": "Ocean of Wisdom",
     "tr": "Bilgi Denizi",
-    "ru": "Океан мудрости"
+    "ru": "Океан мудрости",
+    "es": "Océano de sabiduría",
+    "pt": "Oceano de Sabedoria",
+    "de": "Ozean der Weisheit",
+    "fr": "Océan de sagesse",
+    "id": "Samudra Kearifan"
    },
    "rewards": [
     "medal",
@@ -3937,7 +5477,12 @@
     "az": "Oyanış",
     "en": "Awakening",
     "tr": "Uyanış",
-    "ru": "Пробуждение"
+    "ru": "Пробуждение",
+    "es": "Despertar",
+    "pt": "Despertar",
+    "de": "Erwachen",
+    "fr": "Éveil",
+    "id": "Kebangkitan"
    },
    "rewards": [
     "medal"
@@ -3953,7 +5498,12 @@
     "az": "Elm evi",
     "en": "House of Learning",
     "tr": "İlim Evi",
-    "ru": "Дом знаний"
+    "ru": "Дом знаний",
+    "es": "Casa del saber",
+    "pt": "Casa do Saber",
+    "de": "Haus der Gelehrsamkeit",
+    "fr": "Maison du savoir",
+    "id": "Rumah Ilmu"
    },
    "rewards": [
     "medal"
@@ -3969,7 +5519,12 @@
     "az": "Kitabxana",
     "en": "Great Library",
     "tr": "Büyük Kütüphane",
-    "ru": "Великая библиотека"
+    "ru": "Великая библиотека",
+    "es": "Gran biblioteca",
+    "pt": "Grande Biblioteca",
+    "de": "Große Bibliothek",
+    "fr": "Grande bibliothèque",
+    "id": "Perpustakaan Agung"
    },
    "rewards": [
     "medal",
@@ -3986,7 +5541,12 @@
     "az": "Dövrünü qabaqlayan",
     "en": "Ahead of Its Time",
     "tr": "Çağını Aşan",
-    "ru": "Опередивший время"
+    "ru": "Опередивший время",
+    "es": "Adelantado a su tiempo",
+    "pt": "À Frente do Seu Tempo",
+    "de": "Seiner Zeit voraus",
+    "fr": "En avance sur son temps",
+    "id": "Mendahului Zaman"
    },
    "rewards": [
     "medal",
@@ -4004,7 +5564,12 @@
     "az": "İlk əsgər",
     "en": "First Recruit",
     "tr": "İlk Asker",
-    "ru": "Первый рекрут"
+    "ru": "Первый рекрут",
+    "es": "Primer recluta",
+    "pt": "Primeiro Recruta",
+    "de": "Erster Rekrut",
+    "fr": "Première recrue",
+    "id": "Rekrut Pertama"
    },
    "rewards": [
     "medal"
@@ -4020,7 +5585,12 @@
     "az": "Onluq",
     "en": "Squad of Ten",
     "tr": "Onluk",
-    "ru": "Десяток"
+    "ru": "Десяток",
+    "es": "Escuadra de diez",
+    "pt": "Esquadra de Dez",
+    "de": "Zehnertrupp",
+    "fr": "Escouade de dix",
+    "id": "Regu Sepuluh"
    },
    "rewards": [
     "medal"
@@ -4036,7 +5606,12 @@
     "az": "Yüzlük",
     "en": "Company",
     "tr": "Yüzlük",
-    "ru": "Сотня"
+    "ru": "Сотня",
+    "es": "Compañía",
+    "pt": "Companhia",
+    "de": "Kompanie",
+    "fr": "Compagnie",
+    "id": "Kompi"
    },
    "rewards": [
     "medal"
@@ -4052,7 +5627,12 @@
     "az": "Alay",
     "en": "Regiment",
     "tr": "Alay",
-    "ru": "Полк"
+    "ru": "Полк",
+    "es": "Regimiento",
+    "pt": "Regimento",
+    "de": "Regiment",
+    "fr": "Régiment",
+    "id": "Resimen"
    },
    "rewards": [
     "medal"
@@ -4068,7 +5648,12 @@
     "az": "Ordu",
     "en": "Army",
     "tr": "Ordu",
-    "ru": "Войско"
+    "ru": "Войско",
+    "es": "Ejército",
+    "pt": "Exército",
+    "de": "Armee",
+    "fr": "Armée",
+    "id": "Bala Tentara"
    },
    "rewards": [
     "medal",
@@ -4085,7 +5670,12 @@
     "az": "Tümən",
     "en": "Tumen",
     "tr": "Tümen",
-    "ru": "Тумен"
+    "ru": "Тумен",
+    "es": "Tumen",
+    "pt": "Tumen",
+    "de": "Tümen",
+    "fr": "Tümen",
+    "id": "Tumen"
    },
    "rewards": [
     "medal",
@@ -4103,7 +5693,12 @@
     "az": "Sonsuz orda",
     "en": "Endless Horde",
     "tr": "Sonsuz Orda",
-    "ru": "Бесконечная орда"
+    "ru": "Бесконечная орда",
+    "es": "Horda sin fin",
+    "pt": "Horda Sem Fim",
+    "de": "Endlose Horde",
+    "fr": "Horde sans fin",
+    "id": "Gerombolan Tanpa Akhir"
    },
    "rewards": [
     "medal",
@@ -4121,7 +5716,12 @@
     "az": "Keşik",
     "en": "Guard",
     "tr": "Keşik",
-    "ru": "Стража"
+    "ru": "Стража",
+    "es": "Guardia",
+    "pt": "Guarda",
+    "de": "Garde",
+    "fr": "Garde",
+    "id": "Pengawal"
    },
    "rewards": [
     "medal"
@@ -4137,7 +5737,12 @@
     "az": "Böyük qoşun",
     "en": "Great Host",
     "tr": "Büyük Ordu",
-    "ru": "Великое воинство"
+    "ru": "Великое воинство",
+    "es": "Gran hueste",
+    "pt": "Grande Hoste",
+    "de": "Großes Heer",
+    "fr": "Grande armée",
+    "id": "Bala Agung"
    },
    "rewards": [
     "medal"
@@ -4153,7 +5758,12 @@
     "az": "Yeri titrədən",
     "en": "Earthshaker",
     "tr": "Yeri Titreten",
-    "ru": "Сотрясатель земли"
+    "ru": "Сотрясатель земли",
+    "es": "Sacudetierras",
+    "pt": "Abala-Terras",
+    "de": "Erderschütterer",
+    "fr": "Ébranleur de la terre",
+    "id": "Pengguncang Bumi"
    },
    "rewards": [
     "medal",
@@ -4170,7 +5780,12 @@
     "az": "Üfüqü örtən",
     "en": "Covering the Horizon",
     "tr": "Ufku Örten",
-    "ru": "Застилающий горизонт"
+    "ru": "Застилающий горизонт",
+    "es": "Cubriendo el horizonte",
+    "pt": "Cobrindo o Horizonte",
+    "de": "Bis zum Horizont",
+    "fr": "Jusqu'à l'horizon",
+    "id": "Menutupi Cakrawala"
    },
    "rewards": [
     "medal",
@@ -4188,7 +5803,12 @@
     "az": "Atlı dəstə",
     "en": "Mounted Band",
     "tr": "Atlı Bölük",
-    "ru": "Конный отряд"
+    "ru": "Конный отряд",
+    "es": "Banda montada",
+    "pt": "Bando Montado",
+    "de": "Reitertrupp",
+    "fr": "Bande montée",
+    "id": "Rombongan Berkuda"
    },
    "rewards": [
     "medal"
@@ -4204,7 +5824,12 @@
     "az": "Süvari",
     "en": "Cavalier",
     "tr": "Süvari",
-    "ru": "Кавалерист"
+    "ru": "Кавалерист",
+    "es": "Caballero",
+    "pt": "Cavaleiro Nobre",
+    "de": "Kavalier",
+    "fr": "Cavalier émérite",
+    "id": "Kavalier"
    },
    "rewards": [
     "medal"
@@ -4220,7 +5845,12 @@
     "az": "Çölün tufanı",
     "en": "Storm of the Steppe",
     "tr": "Bozkırın Fırtınası",
-    "ru": "Буря степи"
+    "ru": "Буря степи",
+    "es": "Tormenta de la estepa",
+    "pt": "Tempestade da Estepe",
+    "de": "Sturm der Steppe",
+    "fr": "Tempête de la steppe",
+    "id": "Badai Stepa"
    },
    "rewards": [
     "medal",
@@ -4237,7 +5867,12 @@
     "az": "Min at nalı",
     "en": "A Thousand Hooves",
     "tr": "Bin Nal",
-    "ru": "Тысяча копыт"
+    "ru": "Тысяча копыт",
+    "es": "Mil cascos",
+    "pt": "Mil Cascos",
+    "de": "Tausend Hufe",
+    "fr": "Mille sabots",
+    "id": "Seribu Derap Kuda"
    },
    "rewards": [
     "medal",
@@ -4255,7 +5890,12 @@
     "az": "Ağ bayraq",
     "en": "White Flag",
     "tr": "Beyaz Bayrak",
-    "ru": "Белый флаг"
+    "ru": "Белый флаг",
+    "es": "Bandera blanca",
+    "pt": "Bandeira Branca",
+    "de": "Weiße Flagge",
+    "fr": "Drapeau blanc",
+    "id": "Bendera Putih"
    },
    "rewards": [
     "medal"
@@ -4271,7 +5911,12 @@
     "az": "Sülhsevər",
     "en": "Peacemaker",
     "tr": "Barışsever",
-    "ru": "Миротворец"
+    "ru": "Миротворец",
+    "es": "Pacificador",
+    "pt": "Pacificador",
+    "de": "Friedensstifter",
+    "fr": "Artisan de paix",
+    "id": "Juru Damai"
    },
    "rewards": [
     "medal"
@@ -4287,7 +5932,12 @@
     "az": "Əbədi sülh",
     "en": "Eternal Peace",
     "tr": "Ebedî Barış",
-    "ru": "Вечный мир"
+    "ru": "Вечный мир",
+    "es": "Paz eterna",
+    "pt": "Paz Eterna",
+    "de": "Ewiger Frieden",
+    "fr": "Paix éternelle",
+    "id": "Damai Abadi"
    },
    "rewards": [
     "medal",
@@ -4304,7 +5954,12 @@
     "az": "And içmiş",
     "en": "Sworn Brothers",
     "tr": "Kan Kardeşi",
-    "ru": "Побратимы"
+    "ru": "Побратимы",
+    "es": "Hermanos jurados",
+    "pt": "Irmãos de Juramento",
+    "de": "Blutsbrüder",
+    "fr": "Frères jurés",
+    "id": "Saudara Sumpah"
    },
    "rewards": [
     "medal"
@@ -4320,7 +5975,12 @@
     "az": "İttifaqlar ustası",
     "en": "Master of Alliances",
     "tr": "İttifaklar Ustası",
-    "ru": "Мастер союзов"
+    "ru": "Мастер союзов",
+    "es": "Maestro de alianzas",
+    "pt": "Mestre das Alianças",
+    "de": "Meister der Bündnisse",
+    "fr": "Maître des alliances",
+    "id": "Ahli Aliansi"
    },
    "rewards": [
     "medal"
@@ -4336,7 +5996,12 @@
     "az": "Böyük konfederasiya",
     "en": "Grand Confederation",
     "tr": "Büyük Konfederasyon",
-    "ru": "Великая конфедерация"
+    "ru": "Великая конфедерация",
+    "es": "Gran confederación",
+    "pt": "Grande Confederação",
+    "de": "Große Konföderation",
+    "fr": "Grande confédération",
+    "id": "Konfederasi Agung"
    },
    "rewards": [
     "medal",
@@ -4353,7 +6018,12 @@
     "az": "Əl sıxışma",
     "en": "Handshake",
     "tr": "Tokalaşma",
-    "ru": "Рукопожатие"
+    "ru": "Рукопожатие",
+    "es": "Apretón de manos",
+    "pt": "Aperto de Mão",
+    "de": "Handschlag",
+    "fr": "Poignée de main",
+    "id": "Jabat Tangan"
    },
    "rewards": [
     "medal"
@@ -4369,7 +6039,12 @@
     "az": "Elçi",
     "en": "Envoy",
     "tr": "Elçi",
-    "ru": "Посол"
+    "ru": "Посол",
+    "es": "Enviado",
+    "pt": "Enviado",
+    "de": "Gesandter",
+    "fr": "Émissaire",
+    "id": "Utusan"
    },
    "rewards": [
     "medal"
@@ -4385,7 +6060,12 @@
     "az": "Böyük vəzir",
     "en": "Grand Vizier",
     "tr": "Sadrazam",
-    "ru": "Великий визирь"
+    "ru": "Великий визирь",
+    "es": "Gran visir",
+    "pt": "Grão-Vizir",
+    "de": "Großwesir",
+    "fr": "Grand vizir",
+    "id": "Wazir Agung"
    },
    "rewards": [
     "medal",
@@ -4402,7 +6082,12 @@
     "az": "Ərməğan",
     "en": "Token of Friendship",
     "tr": "Armağan",
-    "ru": "Знак дружбы"
+    "ru": "Знак дружбы",
+    "es": "Muestra de amistad",
+    "pt": "Sinal de Amizade",
+    "de": "Zeichen der Freundschaft",
+    "fr": "Gage d'amitié",
+    "id": "Tanda Persahabatan"
    },
    "rewards": [
     "medal"
@@ -4418,7 +6103,12 @@
     "az": "Comərd",
     "en": "Benefactor",
     "tr": "Cömert",
-    "ru": "Благодетель"
+    "ru": "Благодетель",
+    "es": "Benefactor",
+    "pt": "Benfeitor",
+    "de": "Wohltäter",
+    "fr": "Bienfaiteur",
+    "id": "Dermawan"
    },
    "rewards": [
     "medal"
@@ -4434,7 +6124,12 @@
     "az": "Dostluq körpüsü",
     "en": "Bridge of Friendship",
     "tr": "Dostluk Köprüsü",
-    "ru": "Мост дружбы"
+    "ru": "Мост дружбы",
+    "es": "Puente de amistad",
+    "pt": "Ponte da Amizade",
+    "de": "Brücke der Freundschaft",
+    "fr": "Pont de l'amitié",
+    "id": "Jembatan Persahabatan"
    },
    "rewards": [
     "medal",
@@ -4451,7 +6146,12 @@
     "az": "Xərac",
     "en": "Tribute",
     "tr": "Haraç",
-    "ru": "Дань"
+    "ru": "Дань",
+    "es": "Tributo",
+    "pt": "Tributo",
+    "de": "Tribut",
+    "fr": "Tribut",
+    "id": "Upeti"
    },
    "rewards": [
     "medal"
@@ -4467,7 +6167,12 @@
     "az": "Qorxu salan",
     "en": "Dread Lord",
     "tr": "Korku Salan",
-    "ru": "Наводящий страх"
+    "ru": "Наводящий страх",
+    "es": "Señor temido",
+    "pt": "Senhor Temido",
+    "de": "Gefürchteter Herr",
+    "fr": "Seigneur redouté",
+    "id": "Penguasa yang Ditakuti"
    },
    "rewards": [
     "medal",
@@ -4484,7 +6189,12 @@
     "az": "Qonşular",
     "en": "Neighbors",
     "tr": "Komşular",
-    "ru": "Соседи"
+    "ru": "Соседи",
+    "es": "Vecinos",
+    "pt": "Vizinhos",
+    "de": "Nachbarn",
+    "fr": "Voisins",
+    "id": "Tetangga"
    },
    "rewards": [
     "medal"
@@ -4500,7 +6210,12 @@
     "az": "Qonaqpərvər",
     "en": "Hospitable",
     "tr": "Misafirperver",
-    "ru": "Гостеприимный"
+    "ru": "Гостеприимный",
+    "es": "Hospitalario",
+    "pt": "Hospitaleiro",
+    "de": "Gastfreundlich",
+    "fr": "Hospitalier",
+    "id": "Ramah Tamah"
    },
    "rewards": [
     "medal"
@@ -4516,7 +6231,12 @@
     "az": "Xalqlar qovşağı",
     "en": "Crossroads of Nations",
     "tr": "Halkların Kavşağı",
-    "ru": "Перекрёсток народов"
+    "ru": "Перекрёсток народов",
+    "es": "Encrucijada de naciones",
+    "pt": "Encruzilhada das Nações",
+    "de": "Kreuzweg der Völker",
+    "fr": "Carrefour des nations",
+    "id": "Persimpangan Bangsa"
    },
    "rewards": [
     "medal",
@@ -4533,7 +6253,12 @@
     "az": "Dünya qurultayı",
     "en": "World Kurultai",
     "tr": "Dünya Kurultayı",
-    "ru": "Всемирный курултай"
+    "ru": "Всемирный курултай",
+    "es": "Kurultái mundial",
+    "pt": "Kurultai Mundial",
+    "de": "Welt-Kurultai",
+    "fr": "Kurultai mondial",
+    "id": "Kurultai Dunia"
    },
    "rewards": [
     "medal",
@@ -4551,7 +6276,12 @@
     "az": "İlk addımlar",
     "en": "First Steps",
     "tr": "İlk Adımlar",
-    "ru": "Первые шаги"
+    "ru": "Первые шаги",
+    "es": "Primeros pasos",
+    "pt": "Primeiros Passos",
+    "de": "Erste Schritte",
+    "fr": "Premiers pas",
+    "id": "Langkah Pertama"
    },
    "rewards": [
     "medal"
@@ -4567,7 +6297,12 @@
     "az": "Kəşfiyyatçı",
     "en": "Scout",
     "tr": "Keşifçi",
-    "ru": "Разведчик"
+    "ru": "Разведчик",
+    "es": "Explorador",
+    "pt": "Batedor",
+    "de": "Kundschafter",
+    "fr": "Éclaireur",
+    "id": "Pengintai"
    },
    "rewards": [
     "medal"
@@ -4583,7 +6318,12 @@
     "az": "Yolçu",
     "en": "Wayfarer",
     "tr": "Yolcu",
-    "ru": "Странник"
+    "ru": "Странник",
+    "es": "Caminante",
+    "pt": "Andarilho",
+    "de": "Wanderer",
+    "fr": "Voyageur",
+    "id": "Pengembara"
    },
    "rewards": [
     "medal"
@@ -4599,7 +6339,12 @@
     "az": "Səyyah",
     "en": "Voyager",
     "tr": "Seyyah",
-    "ru": "Путешественник"
+    "ru": "Путешественник",
+    "es": "Viajero",
+    "pt": "Viajante",
+    "de": "Reisender",
+    "fr": "Grand voyageur",
+    "id": "Penjelajah"
    },
    "rewards": [
     "medal",
@@ -4616,7 +6361,12 @@
     "az": "Hər daşı tanıyan",
     "en": "Knows Every Stone",
     "tr": "Her Taşı Bilen",
-    "ru": "Знающий каждый камень"
+    "ru": "Знающий каждый камень",
+    "es": "Conoce cada piedra",
+    "pt": "Conhece Cada Pedra",
+    "de": "Kennt jeden Stein",
+    "fr": "Connaît chaque pierre",
+    "id": "Hafal Setiap Batu"
    },
    "rewards": [
     "medal",
@@ -4634,7 +6384,12 @@
     "az": "Yeni simalar",
     "en": "New Faces",
     "tr": "Yeni Yüzler",
-    "ru": "Новые лица"
+    "ru": "Новые лица",
+    "es": "Caras nuevas",
+    "pt": "Novos Rostos",
+    "de": "Neue Gesichter",
+    "fr": "Nouveaux visages",
+    "id": "Wajah Baru"
    },
    "rewards": [
     "medal"
@@ -4650,7 +6405,12 @@
     "az": "Elçilər yolu",
     "en": "Path of Envoys",
     "tr": "Elçiler Yolu",
-    "ru": "Путь послов"
+    "ru": "Путь послов",
+    "es": "Camino de los enviados",
+    "pt": "Caminho dos Enviados",
+    "de": "Weg der Gesandten",
+    "fr": "La voie des émissaires",
+    "id": "Jalan Para Utusan"
    },
    "rewards": [
     "medal"
@@ -4666,7 +6426,12 @@
     "az": "Dünyagörmüş",
     "en": "Well-Traveled",
     "tr": "Dünya Görmüş",
-    "ru": "Повидавший мир"
+    "ru": "Повидавший мир",
+    "es": "Trotamundos",
+    "pt": "Viajado",
+    "de": "Weitgereist",
+    "fr": "Bourlingueur",
+    "id": "Banyak Pengalaman"
    },
    "rewards": [
     "medal",
@@ -4683,7 +6448,12 @@
     "az": "Kənd ağsaqqalı",
     "en": "Village Elder",
     "tr": "Köy Aksakalı",
-    "ru": "Сельский старейшина"
+    "ru": "Сельский старейшина",
+    "es": "Anciano de la aldea",
+    "pt": "Ancião da Aldeia",
+    "de": "Dorfältester",
+    "fr": "Ancien du village",
+    "id": "Tetua Desa"
    },
    "rewards": [
     "medal"
@@ -4699,7 +6469,12 @@
     "az": "Obalar birliyi",
     "en": "Union of Camps",
     "tr": "Obalar Birliği",
-    "ru": "Союз кочевий"
+    "ru": "Союз кочевий",
+    "es": "Unión de campamentos",
+    "pt": "União dos Acampamentos",
+    "de": "Bund der Lager",
+    "fr": "Union des campements",
+    "id": "Persatuan Perkemahan"
    },
    "rewards": [
     "medal"
@@ -4715,7 +6490,12 @@
     "az": "Elləri birləşdirən",
     "en": "Uniter of Clans",
     "tr": "Boyları Birleştiren",
-    "ru": "Объединитель родов"
+    "ru": "Объединитель родов",
+    "es": "Unificador de clanes",
+    "pt": "Unificador de Clãs",
+    "de": "Einiger der Clans",
+    "fr": "Unificateur des clans",
+    "id": "Pemersatu Klan"
    },
    "rewards": [
     "medal",
@@ -4732,7 +6512,12 @@
     "az": "Fərqli üfüqlər",
     "en": "Different Horizons",
     "tr": "Farklı Ufuklar",
-    "ru": "Иные горизонты"
+    "ru": "Иные горизонты",
+    "es": "Horizontes distintos",
+    "pt": "Horizontes Diferentes",
+    "de": "Andere Horizonte",
+    "fr": "Horizons divers",
+    "id": "Cakrawala Berbeda"
    },
    "rewards": [
     "medal"
@@ -4748,7 +6533,12 @@
     "az": "Bütün torpaqlar",
     "en": "Every Land",
     "tr": "Bütün Topraklar",
-    "ru": "Все земли"
+    "ru": "Все земли",
+    "es": "Todas las tierras",
+    "pt": "Todas as Terras",
+    "de": "Jedes Land",
+    "fr": "Toutes les terres",
+    "id": "Setiap Negeri"
    },
    "rewards": [
     "medal"
@@ -4764,7 +6554,12 @@
     "az": "Hər yerdə zəfər",
     "en": "Victory Everywhere",
     "tr": "Her Yerde Zafer",
-    "ru": "Победа везде"
+    "ru": "Победа везде",
+    "es": "Victoria en todas partes",
+    "pt": "Vitória em Toda Parte",
+    "de": "Sieg überall",
+    "fr": "La victoire partout",
+    "id": "Menang di Mana-mana"
    },
    "rewards": [
     "medal",
@@ -4781,7 +6576,12 @@
     "az": "Dünyanın dörd bucağı",
     "en": "Four Corners of the World",
     "tr": "Dünyanın Dört Bucağı",
-    "ru": "Четыре края света"
+    "ru": "Четыре края света",
+    "es": "Los cuatro confines del mundo",
+    "pt": "Quatro Cantos do Mundo",
+    "de": "Vier Ecken der Welt",
+    "fr": "Les quatre coins du monde",
+    "id": "Empat Penjuru Dunia"
    },
    "rewards": [
     "medal",
@@ -4799,7 +6599,12 @@
     "az": "İlk yelkən",
     "en": "First Sail",
     "tr": "İlk Yelken",
-    "ru": "Первый парус"
+    "ru": "Первый парус",
+    "es": "Primera vela",
+    "pt": "Primeira Vela",
+    "de": "Erstes Segel",
+    "fr": "Première voile",
+    "id": "Layar Pertama"
    },
    "rewards": [
     "medal"
@@ -4815,7 +6620,12 @@
     "az": "Kiçik donanma",
     "en": "Small Fleet",
     "tr": "Küçük Filo",
-    "ru": "Малый флот"
+    "ru": "Малый флот",
+    "es": "Pequeña flota",
+    "pt": "Pequena Frota",
+    "de": "Kleine Flotte",
+    "fr": "Petite flotte",
+    "id": "Armada Kecil"
    },
    "rewards": [
     "medal"
@@ -4831,7 +6641,12 @@
     "az": "Dəniz xanı",
     "en": "Sea Khan",
     "tr": "Deniz Hanı",
-    "ru": "Морской хан"
+    "ru": "Морской хан",
+    "es": "Kan del mar",
+    "pt": "Khan dos Mares",
+    "de": "Khan der Meere",
+    "fr": "Khan des mers",
+    "id": "Khan Lautan"
    },
    "rewards": [
     "medal"
@@ -4847,7 +6662,12 @@
     "az": "Armada",
     "en": "Armada",
     "tr": "Armada",
-    "ru": "Армада"
+    "ru": "Армада",
+    "es": "Armada",
+    "pt": "Armada",
+    "de": "Armada",
+    "fr": "Armada",
+    "id": "Armada"
    },
    "rewards": [
     "medal",
@@ -4864,7 +6684,12 @@
     "az": "Göyərtədə",
     "en": "All Aboard",
     "tr": "Güvertede",
-    "ru": "На борту"
+    "ru": "На борту",
+    "es": "Todos a bordo",
+    "pt": "Todos a Bordo",
+    "de": "Alle an Bord",
+    "fr": "Tous à bord",
+    "id": "Semua Naik Kapal"
    },
    "rewards": [
     "medal"
@@ -4880,7 +6705,12 @@
     "az": "Su yolu",
     "en": "Waterway",
     "tr": "Su Yolu",
-    "ru": "Водный путь"
+    "ru": "Водный путь",
+    "es": "Vía navegable",
+    "pt": "Via Aquática",
+    "de": "Wasserweg",
+    "fr": "Voie navigable",
+    "id": "Jalur Air"
    },
    "rewards": [
     "medal"
@@ -4896,7 +6726,12 @@
     "az": "Dəniz karvanı",
     "en": "Sea Caravan",
     "tr": "Deniz Kervanı",
-    "ru": "Морской караван"
+    "ru": "Морской караван",
+    "es": "Caravana marítima",
+    "pt": "Caravana Marítima",
+    "de": "Seekarawane",
+    "fr": "Caravane maritime",
+    "id": "Karavan Laut"
    },
    "rewards": [
     "medal"
@@ -4912,7 +6747,12 @@
     "az": "Okean körpüsü",
     "en": "Bridge over the Ocean",
     "tr": "Okyanus Köprüsü",
-    "ru": "Мост через океан"
+    "ru": "Мост через океан",
+    "es": "Puente sobre el océano",
+    "pt": "Ponte sobre o Oceano",
+    "de": "Brücke über den Ozean",
+    "fr": "Pont sur l'océan",
+    "id": "Jembatan di Atas Samudra"
    },
    "rewards": [
     "medal",
@@ -4929,7 +6769,12 @@
     "az": "Sahilə çıxış",
     "en": "Beachhead",
     "tr": "Kıyıbaşı",
-    "ru": "Плацдарм"
+    "ru": "Плацдарм",
+    "es": "Cabeza de playa",
+    "pt": "Cabeça de Praia",
+    "de": "Brückenkopf",
+    "fr": "Tête de pont",
+    "id": "Tumpuan Pantai"
    },
    "rewards": [
     "medal"
@@ -4945,7 +6790,12 @@
     "az": "Dəniz piyadası",
     "en": "Marine",
     "tr": "Deniz Piyadesi",
-    "ru": "Морской пехотинец"
+    "ru": "Морской пехотинец",
+    "es": "Infante de marina",
+    "pt": "Fuzileiro",
+    "de": "Marinesoldat",
+    "fr": "Fusilier marin",
+    "id": "Marinir"
    },
    "rewards": [
     "medal"
@@ -4961,7 +6811,12 @@
     "az": "Dəniz aşırı yürüş",
     "en": "March Across the Sea",
     "tr": "Deniz Aşırı Sefer",
-    "ru": "Поход за море"
+    "ru": "Поход за море",
+    "es": "Marcha a través del mar",
+    "pt": "Marcha pelo Mar",
+    "de": "Marsch über das Meer",
+    "fr": "Marche à travers la mer",
+    "id": "Berbaris Menyeberangi Laut"
    },
    "rewards": [
     "medal",
@@ -4978,7 +6833,12 @@
     "az": "Dalğalar üstündə",
     "en": "Upon the Waves",
     "tr": "Dalgalar Üstünde",
-    "ru": "На волнах"
+    "ru": "На волнах",
+    "es": "Sobre las olas",
+    "pt": "Sobre as Ondas",
+    "de": "Auf den Wellen",
+    "fr": "Sur les flots",
+    "id": "Di Atas Ombak"
    },
    "rewards": [
     "medal"
@@ -4994,7 +6854,12 @@
     "az": "Dəniz qurdu",
     "en": "Sea Wolf",
     "tr": "Deniz Kurdu",
-    "ru": "Морской волк"
+    "ru": "Морской волк",
+    "es": "Lobo de mar",
+    "pt": "Lobo do Mar",
+    "de": "Seewolf",
+    "fr": "Loup de mer",
+    "id": "Serigala Laut"
    },
    "rewards": [
     "medal"
@@ -5010,7 +6875,12 @@
     "az": "Kapudan paşa",
     "en": "Grand Admiral",
     "tr": "Kaptan-ı Derya",
-    "ru": "Великий адмирал"
+    "ru": "Великий адмирал",
+    "es": "Gran almirante",
+    "pt": "Grande Almirante",
+    "de": "Großadmiral",
+    "fr": "Grand amiral",
+    "id": "Laksamana Agung"
    },
    "rewards": [
     "medal",
@@ -5027,7 +6897,12 @@
     "az": "Yeni dor ağacı",
     "en": "New Mast",
     "tr": "Yeni Direk",
-    "ru": "Новая мачта"
+    "ru": "Новая мачта",
+    "es": "Nuevo mástil",
+    "pt": "Novo Mastro",
+    "de": "Neuer Mast",
+    "fr": "Nouveau mât",
+    "id": "Tiang Baru"
    },
    "rewards": [
     "medal"
@@ -5043,7 +6918,12 @@
     "az": "Gəmiqayıran",
     "en": "Shipwright",
     "tr": "Gemi Ustası",
-    "ru": "Корабел"
+    "ru": "Корабел",
+    "es": "Carpintero de ribera",
+    "pt": "Construtor Naval",
+    "de": "Schiffbauer",
+    "fr": "Charpentier de marine",
+    "id": "Pembuat Kapal"
    },
    "rewards": [
     "medal"
@@ -5059,7 +6939,12 @@
     "az": "Dənizlərin hakimi",
     "en": "Master of the Seas",
     "tr": "Denizlerin Hâkimi",
-    "ru": "Владыка морей"
+    "ru": "Владыка морей",
+    "es": "Señor de los mares",
+    "pt": "Senhor dos Mares",
+    "de": "Herr der Meere",
+    "fr": "Maître des mers",
+    "id": "Penguasa Lautan"
    },
    "rewards": [
     "medal",
@@ -5076,7 +6961,12 @@
     "az": "Liman şəhəri",
     "en": "Harbor Town",
     "tr": "Liman Şehri",
-    "ru": "Портовый город"
+    "ru": "Портовый город",
+    "es": "Ciudad portuaria",
+    "pt": "Cidade Portuária",
+    "de": "Hafenstadt",
+    "fr": "Ville portuaire",
+    "id": "Kota Pelabuhan"
    },
    "rewards": [
     "medal"
@@ -5092,7 +6982,12 @@
     "az": "Sahil boyu",
     "en": "Along the Coast",
     "tr": "Kıyı Boyunca",
-    "ru": "Вдоль побережья"
+    "ru": "Вдоль побережья",
+    "es": "A lo largo de la costa",
+    "pt": "Ao Longo da Costa",
+    "de": "Entlang der Küste",
+    "fr": "Le long de la côte",
+    "id": "Sepanjang Pesisir"
    },
    "rewards": [
     "medal"
@@ -5108,7 +7003,12 @@
     "az": "Dəniz imperiyası",
     "en": "Maritime Empire",
     "tr": "Deniz İmparatorluğu",
-    "ru": "Морская империя"
+    "ru": "Морская империя",
+    "es": "Imperio marítimo",
+    "pt": "Império Marítimo",
+    "de": "Seereich",
+    "fr": "Empire maritime",
+    "id": "Kekaisaran Maritim"
    },
    "rewards": [
     "medal",
@@ -5125,7 +7025,12 @@
     "az": "Paytaxt düşdü",
     "en": "The Capital Falls",
     "tr": "Başkent Düştü",
-    "ru": "Столица пала"
+    "ru": "Столица пала",
+    "es": "Cae la capital",
+    "pt": "A Capital Cai",
+    "de": "Die Hauptstadt fällt",
+    "fr": "La capitale tombe",
+    "id": "Ibu Kota Jatuh"
    },
    "rewards": [
     "medal"
@@ -5141,7 +7046,12 @@
     "az": "Taxtları alan",
     "en": "Taker of Thrones",
     "tr": "Tahtları Alan",
-    "ru": "Взявший троны"
+    "ru": "Взявший троны",
+    "es": "Tomador de tronos",
+    "pt": "Tomador de Tronos",
+    "de": "Thronräuber",
+    "fr": "Preneur de trônes",
+    "id": "Perebut Takhta"
    },
    "rewards": [
     "medal",
@@ -5158,7 +7068,12 @@
     "az": "Paytaxtlar fatehi",
     "en": "Conqueror of Capitals",
     "tr": "Başkentler Fatihi",
-    "ru": "Покоритель столиц"
+    "ru": "Покоритель столиц",
+    "es": "Conquistador de capitales",
+    "pt": "Conquistador de Capitais",
+    "de": "Eroberer der Hauptstädte",
+    "fr": "Conquérant des capitales",
+    "id": "Penakluk Ibu Kota"
    },
    "rewards": [
     "medal",
@@ -5176,7 +7091,12 @@
     "az": "Qızıl almanın sahibi",
     "en": "Holder of the Golden Apple",
     "tr": "Kızıl Elma'nın Sahibi",
-    "ru": "Обладатель Красного яблока"
+    "ru": "Обладатель Красного яблока",
+    "es": "Dueño de la Manzana Dorada",
+    "pt": "Dono da Maçã Dourada",
+    "de": "Hüter des Goldenen Apfels",
+    "fr": "Détenteur de la Pomme d'or",
+    "id": "Pemilik Apel Emas"
    },
    "rewards": [
     "medal",
@@ -5194,7 +7114,12 @@
     "az": "Divarlar yıxıldı",
     "en": "The Walls Come Down",
     "tr": "Surlar Yıkıldı",
-    "ru": "Стены пали"
+    "ru": "Стены пали",
+    "es": "Caen las murallas",
+    "pt": "As Muralhas Caem",
+    "de": "Die Mauern fallen",
+    "fr": "Les murs s'effondrent",
+    "id": "Tembok Runtuh"
    },
    "rewards": [
     "medal"
@@ -5210,7 +7135,12 @@
     "az": "Qala qapısı",
     "en": "Gatebreaker",
     "tr": "Kapı Kıran",
-    "ru": "Ломатель ворот"
+    "ru": "Ломатель ворот",
+    "es": "Rompepuertas",
+    "pt": "Quebra-Portões",
+    "de": "Torbrecher",
+    "fr": "Brise-portes",
+    "id": "Pendobrak Gerbang"
    },
    "rewards": [
     "medal",
@@ -5227,7 +7157,12 @@
     "az": "Mancanaq ustası",
     "en": "Master of the Trebuchet",
     "tr": "Mancınık Ustası",
-    "ru": "Мастер требушетов"
+    "ru": "Мастер требушетов",
+    "es": "Maestro del trabuquete",
+    "pt": "Mestre do Trabuco",
+    "de": "Meister des Triboks",
+    "fr": "Maître du trébuchet",
+    "id": "Ahli Trebuset"
    },
    "rewards": [
     "medal",
@@ -5245,7 +7180,12 @@
     "az": "Daş hasar",
     "en": "Stone Fence",
     "tr": "Taş Çit",
-    "ru": "Каменная ограда"
+    "ru": "Каменная ограда",
+    "es": "Cerca de piedra",
+    "pt": "Cerca de Pedra",
+    "de": "Steinzaun",
+    "fr": "Clôture de pierre",
+    "id": "Pagar Batu"
    },
    "rewards": [
     "medal"
@@ -5261,7 +7201,12 @@
     "az": "Qala şəhər",
     "en": "Fortress Town",
     "tr": "Kale Şehir",
-    "ru": "Город-крепость"
+    "ru": "Город-крепость",
+    "es": "Ciudad fortaleza",
+    "pt": "Cidade-Fortaleza",
+    "de": "Festungsstadt",
+    "fr": "Ville forteresse",
+    "id": "Kota Benteng"
    },
    "rewards": [
     "medal"
@@ -5277,7 +7222,12 @@
     "az": "Böyük sədd",
     "en": "Great Wall",
     "tr": "Büyük Sur",
-    "ru": "Великая стена"
+    "ru": "Великая стена",
+    "es": "Gran Muralla",
+    "pt": "Grande Muralha",
+    "de": "Große Mauer",
+    "fr": "Grande Muraille",
+    "id": "Tembok Besar"
    },
    "rewards": [
     "medal",
@@ -5294,7 +7244,12 @@
     "az": "Akıncı",
     "en": "Raider",
     "tr": "Akıncı",
-    "ru": "Налётчик"
+    "ru": "Налётчик",
+    "es": "Saqueador",
+    "pt": "Saqueador",
+    "de": "Plünderer",
+    "fr": "Pillard",
+    "id": "Penyerbu"
    },
    "rewards": [
     "medal"
@@ -5310,7 +7265,12 @@
     "az": "Sərhəd basqını",
     "en": "Border Raid",
     "tr": "Sınır Akını",
-    "ru": "Пограничный набег"
+    "ru": "Пограничный набег",
+    "es": "Incursión fronteriza",
+    "pt": "Ataque na Fronteira",
+    "de": "Grenzüberfall",
+    "fr": "Raid frontalier",
+    "id": "Serbuan Perbatasan"
    },
    "rewards": [
     "medal"
@@ -5326,7 +7286,12 @@
     "az": "Tozlu yollar",
     "en": "Dusty Roads",
     "tr": "Tozlu Yollar",
-    "ru": "Пыльные дороги"
+    "ru": "Пыльные дороги",
+    "es": "Caminos polvorientos",
+    "pt": "Estradas Poeirentas",
+    "de": "Staubige Straßen",
+    "fr": "Routes poussiéreuses",
+    "id": "Jalan Berdebu"
    },
    "rewards": [
     "medal",
@@ -5343,7 +7308,12 @@
     "az": "Çöl yanğını",
     "en": "Steppe Fire",
     "tr": "Bozkır Yangını",
-    "ru": "Степной пожар"
+    "ru": "Степной пожар",
+    "es": "Fuego en la estepa",
+    "pt": "Fogo na Estepe",
+    "de": "Steppenbrand",
+    "fr": "Feu de la steppe",
+    "id": "Api Stepa"
    },
    "rewards": [
     "medal",
@@ -5361,7 +7331,12 @@
     "az": "Yanan tarla",
     "en": "Burning Field",
     "tr": "Yanan Tarla",
-    "ru": "Горящее поле"
+    "ru": "Горящее поле",
+    "es": "Campo en llamas",
+    "pt": "Campo em Chamas",
+    "de": "Brennendes Feld",
+    "fr": "Champ en flammes",
+    "id": "Ladang Terbakar"
    },
    "rewards": [
     "medal"
@@ -5377,7 +7352,12 @@
     "az": "Dağıdıcı",
     "en": "Despoiler",
     "tr": "Yıkıcı",
-    "ru": "Разоритель"
+    "ru": "Разоритель",
+    "es": "Expoliador",
+    "pt": "Pilhador",
+    "de": "Verwüster",
+    "fr": "Spoliateur",
+    "id": "Penjarah"
    },
    "rewards": [
     "medal"
@@ -5393,7 +7373,12 @@
     "az": "Kül və tüstü",
     "en": "Ash and Smoke",
     "tr": "Kül ve Duman",
-    "ru": "Пепел и дым"
+    "ru": "Пепел и дым",
+    "es": "Ceniza y humo",
+    "pt": "Cinzas e Fumaça",
+    "de": "Asche und Rauch",
+    "fr": "Cendres et fumée",
+    "id": "Abu dan Asap"
    },
    "rewards": [
     "medal",
@@ -5410,7 +7395,12 @@
     "az": "Toxunulmaz",
     "en": "Untouchable",
     "tr": "Dokunulmaz",
-    "ru": "Неприкосновенный"
+    "ru": "Неприкосновенный",
+    "es": "Intocable",
+    "pt": "Intocável",
+    "de": "Unantastbar",
+    "fr": "Intouchable",
+    "id": "Tak Tersentuh"
    },
    "rewards": [
     "medal",
@@ -5427,7 +7417,12 @@
     "az": "Sarsılmaz qala",
     "en": "Unbreakable Fortress",
     "tr": "Sarsılmaz Kale",
-    "ru": "Несокрушимая крепость"
+    "ru": "Несокрушимая крепость",
+    "es": "Fortaleza inquebrantable",
+    "pt": "Fortaleza Inquebrável",
+    "de": "Unbezwingbare Festung",
+    "fr": "Forteresse imprenable",
+    "id": "Benteng Tak Tergoyahkan"
    },
    "rewards": [
     "medal",
@@ -5445,7 +7440,12 @@
     "az": "Dəmir qapı",
     "en": "The Iron Gate",
     "tr": "Demir Kapı",
-    "ru": "Железные врата"
+    "ru": "Железные врата",
+    "es": "La Puerta de Hierro",
+    "pt": "O Portão de Ferro",
+    "de": "Das Eiserne Tor",
+    "fr": "La Porte de fer",
+    "id": "Gerbang Besi"
    },
    "rewards": [
     "medal",
@@ -5463,7 +7463,12 @@
     "az": "Meydana çıx",
     "en": "Enter the Arena",
     "tr": "Meydana Çık",
-    "ru": "Выйти на арену"
+    "ru": "Выйти на арену",
+    "es": "Entra en la arena",
+    "pt": "Entre na Arena",
+    "de": "Betritt die Arena",
+    "fr": "Entrée dans l'arène",
+    "id": "Masuki Arena"
    },
    "rewards": [
     "medal"
@@ -5479,7 +7484,12 @@
     "az": "Qurultay üzvü",
     "en": "Kurultai Member",
     "tr": "Kurultay Üyesi",
-    "ru": "Участник курултая"
+    "ru": "Участник курултая",
+    "es": "Miembro del kurultái",
+    "pt": "Membro do Kurultai",
+    "de": "Mitglied des Kurultai",
+    "fr": "Membre du kurultai",
+    "id": "Anggota Kurultai"
    },
    "rewards": [
     "medal"
@@ -5495,7 +7505,12 @@
     "az": "Tanınmış sima",
     "en": "Familiar Face",
     "tr": "Tanınan Yüz",
-    "ru": "Знакомое лицо"
+    "ru": "Знакомое лицо",
+    "es": "Cara conocida",
+    "pt": "Rosto Conhecido",
+    "de": "Bekanntes Gesicht",
+    "fr": "Visage familier",
+    "id": "Wajah yang Dikenal"
    },
    "rewards": [
     "medal"
@@ -5511,7 +7526,12 @@
     "az": "Meydan qəhrəmanı",
     "en": "Champion of the Arena",
     "tr": "Meydan Kahramanı",
-    "ru": "Герой арены"
+    "ru": "Герой арены",
+    "es": "Campeón de la arena",
+    "pt": "Campeão da Arena",
+    "de": "Champion der Arena",
+    "fr": "Champion de l'arène",
+    "id": "Juara Arena"
    },
    "rewards": [
     "medal",
@@ -5528,7 +7548,12 @@
     "az": "Online əfsanə",
     "en": "Online Legend",
     "tr": "Çevrim İçi Efsane",
-    "ru": "Сетевая легенда"
+    "ru": "Сетевая легенда",
+    "es": "Leyenda en línea",
+    "pt": "Lenda Online",
+    "de": "Online-Legende",
+    "fr": "Légende en ligne",
+    "id": "Legenda Online"
    },
    "rewards": [
     "medal",
@@ -5546,7 +7571,12 @@
     "az": "Yüz döyüşün sahibi",
     "en": "Veteran of a Hundred Wars",
     "tr": "Yüz Savaşın Sahibi",
-    "ru": "Ветеран ста войн"
+    "ru": "Ветеран ста войн",
+    "es": "Veterano de cien guerras",
+    "pt": "Veterano de Cem Guerras",
+    "de": "Veteran aus hundert Kriegen",
+    "fr": "Vétéran de cent guerres",
+    "id": "Veteran Seratus Perang"
    },
    "rewards": [
     "medal",
@@ -5564,7 +7594,12 @@
     "az": "Canlı zəfər",
     "en": "Victory over Rivals",
     "tr": "Rakiplere Zafer",
-    "ru": "Победа над соперниками"
+    "ru": "Победа над соперниками",
+    "es": "Victoria sobre los rivales",
+    "pt": "Vitória sobre os Rivais",
+    "de": "Sieg über Rivalen",
+    "fr": "Victoire sur les rivaux",
+    "id": "Kemenangan atas Lawan"
    },
    "rewards": [
     "medal"
@@ -5580,7 +7615,12 @@
     "az": "Rəqiblərin qorxusu",
     "en": "Feared by Rivals",
     "tr": "Rakiplerin Korkusu",
-    "ru": "Страх соперников"
+    "ru": "Страх соперников",
+    "es": "Temido por los rivales",
+    "pt": "Temido pelos Rivais",
+    "de": "Von Rivalen gefürchtet",
+    "fr": "Redouté des rivaux",
+    "id": "Ditakuti Lawan"
    },
    "rewards": [
     "medal",
@@ -5597,7 +7637,12 @@
     "az": "Meydanın xanı",
     "en": "Khan of the Arena",
     "tr": "Meydanın Hanı",
-    "ru": "Хан арены"
+    "ru": "Хан арены",
+    "es": "Kan de la arena",
+    "pt": "Khan da Arena",
+    "de": "Khan der Arena",
+    "fr": "Khan de l'arène",
+    "id": "Khan Arena"
    },
    "rewards": [
     "medal",
@@ -5614,7 +7659,12 @@
     "az": "Yenilməz rəqib",
     "en": "Unbeatable Rival",
     "tr": "Yenilmez Rakip",
-    "ru": "Непобедимый соперник"
+    "ru": "Непобедимый соперник",
+    "es": "Rival imbatible",
+    "pt": "Rival Invencível",
+    "de": "Unschlagbarer Rivale",
+    "fr": "Rival invincible",
+    "id": "Lawan Tak Terkalahkan"
    },
    "rewards": [
     "medal",
@@ -5632,7 +7682,12 @@
     "az": "Qurultayın seçdiyi",
     "en": "Chosen by the Kurultai",
     "tr": "Kurultayın Seçtiği",
-    "ru": "Избранник курултая"
+    "ru": "Избранник курултая",
+    "es": "Elegido por el kurultái",
+    "pt": "Escolhido pelo Kurultai",
+    "de": "Vom Kurultai erwählt",
+    "fr": "Élu par le kurultai",
+    "id": "Pilihan Kurultai"
    },
    "rewards": [
     "medal",
@@ -5650,7 +7705,12 @@
     "az": "Qılınclar çarpışır",
     "en": "Swords Cross",
     "tr": "Kılıçlar Çarpışır",
-    "ru": "Скрещённые клинки"
+    "ru": "Скрещённые клинки",
+    "es": "Cruce de espadas",
+    "pt": "Espadas Cruzadas",
+    "de": "Klingen kreuzen sich",
+    "fr": "Les épées se croisent",
+    "id": "Pedang Beradu"
    },
    "rewards": [
     "medal"
@@ -5666,7 +7726,12 @@
     "az": "Duelçi",
     "en": "Duelist",
     "tr": "Düellocu",
-    "ru": "Дуэлянт"
+    "ru": "Дуэлянт",
+    "es": "Duelista",
+    "pt": "Duelista",
+    "de": "Duellant",
+    "fr": "Duelliste",
+    "id": "Petarung Duel"
    },
    "rewards": [
     "medal"
@@ -5682,7 +7747,12 @@
     "az": "Rəqib qıran",
     "en": "Rival Breaker",
     "tr": "Rakip Kıran",
-    "ru": "Сокрушитель соперников"
+    "ru": "Сокрушитель соперников",
+    "es": "Rompe rivales",
+    "pt": "Quebra-Rivais",
+    "de": "Rivalenbrecher",
+    "fr": "Briseur de rivaux",
+    "id": "Pematah Lawan"
    },
    "rewards": [
     "medal",
@@ -5699,7 +7769,12 @@
     "az": "Qonşunun qalası",
     "en": "The Neighbor's Fort",
     "tr": "Komşunun Kalesi",
-    "ru": "Крепость соседа"
+    "ru": "Крепость соседа",
+    "es": "El fuerte del vecino",
+    "pt": "O Forte do Vizinho",
+    "de": "Die Festung des Nachbarn",
+    "fr": "Le fort du voisin",
+    "id": "Benteng Tetangga"
    },
    "rewards": [
     "medal"
@@ -5715,7 +7790,12 @@
     "az": "Torpaq davası",
     "en": "Land Feud",
     "tr": "Toprak Kavgası",
-    "ru": "Спор за землю"
+    "ru": "Спор за землю",
+    "es": "Disputa de tierras",
+    "pt": "Disputa de Terras",
+    "de": "Landfehde",
+    "fr": "Querelle de terres",
+    "id": "Sengketa Tanah"
    },
    "rewards": [
     "medal",
@@ -5732,7 +7812,12 @@
     "az": "Çiyin-çiyinə",
     "en": "Shoulder to Shoulder",
     "tr": "Omuz Omuza",
-    "ru": "Плечом к плечу"
+    "ru": "Плечом к плечу",
+    "es": "Hombro con hombro",
+    "pt": "Ombro a Ombro",
+    "de": "Schulter an Schulter",
+    "fr": "Coude à coude",
+    "id": "Bahu-membahu"
    },
    "rewards": [
     "medal"
@@ -5748,7 +7833,12 @@
     "az": "Qardaşlıq",
     "en": "Brotherhood",
     "tr": "Kardeşlik",
-    "ru": "Братство"
+    "ru": "Братство",
+    "es": "Hermandad",
+    "pt": "Irmandade",
+    "de": "Bruderschaft",
+    "fr": "Fraternité",
+    "id": "Persaudaraan"
    },
    "rewards": [
     "medal",
@@ -5765,7 +7855,12 @@
     "az": "Böyük qurultay",
     "en": "Great Kurultai",
     "tr": "Büyük Kurultay",
-    "ru": "Великий курултай"
+    "ru": "Великий курултай",
+    "es": "Gran kurultái",
+    "pt": "Grande Kurultai",
+    "de": "Großer Kurultai",
+    "fr": "Grand kurultai",
+    "id": "Kurultai Agung"
    },
    "rewards": [
     "medal"
@@ -5781,7 +7876,12 @@
     "az": "Kalabalıq meydan",
     "en": "Crowded Arena",
     "tr": "Kalabalık Meydan",
-    "ru": "Шумная арена"
+    "ru": "Шумная арена",
+    "es": "Arena abarrotada",
+    "pt": "Arena Lotada",
+    "de": "Volle Arena",
+    "fr": "Arène bondée",
+    "id": "Arena Penuh Sesak"
    },
    "rewards": [
     "medal",
@@ -5798,7 +7898,12 @@
     "az": "Hamıdan üstün",
     "en": "Above All",
     "tr": "Herkesten Üstün",
-    "ru": "Превыше всех"
+    "ru": "Превыше всех",
+    "es": "Por encima de todos",
+    "pt": "Acima de Todos",
+    "de": "Über allen",
+    "fr": "Au-dessus de tous",
+    "id": "Di Atas Segalanya"
    },
    "rewards": [
     "medal",
@@ -5816,7 +7921,12 @@
     "az": "İlk sınaq",
     "en": "First Trial",
     "tr": "İlk Sınav",
-    "ru": "Первое испытание"
+    "ru": "Первое испытание",
+    "es": "Primera prueba",
+    "pt": "Primeira Prova",
+    "de": "Erste Prüfung",
+    "fr": "Première épreuve",
+    "id": "Ujian Pertama"
    },
    "rewards": [
     "medal"
@@ -5832,7 +7942,12 @@
     "az": "Arxayın addım",
     "en": "Steady Step",
     "tr": "Emin Adım",
-    "ru": "Уверенный шаг"
+    "ru": "Уверенный шаг",
+    "es": "Paso firme",
+    "pt": "Passo Firme",
+    "de": "Fester Schritt",
+    "fr": "Pas assuré",
+    "id": "Langkah Mantap"
    },
    "rewards": [
     "medal"
@@ -5848,7 +7963,12 @@
     "az": "Layiqli rəqib",
     "en": "Worthy Rival",
     "tr": "Layık Rakip",
-    "ru": "Достойный соперник"
+    "ru": "Достойный соперник",
+    "es": "Rival digno",
+    "pt": "Rival à Altura",
+    "de": "Würdiger Gegner",
+    "fr": "Rival digne",
+    "id": "Lawan Sepadan"
    },
    "rewards": [
     "medal"
@@ -5864,7 +7984,12 @@
     "az": "Təcrübəli sərkərdə",
     "en": "Seasoned General",
     "tr": "Tecrübeli Komutan",
-    "ru": "Опытный полководец"
+    "ru": "Опытный полководец",
+    "es": "General veterano",
+    "pt": "General Experiente",
+    "de": "Erfahrener General",
+    "fr": "Général aguerri",
+    "id": "Jenderal Berpengalaman"
    },
    "rewards": [
     "medal"
@@ -5880,7 +8005,12 @@
     "az": "Bacarıqlı xan",
     "en": "Skilled Khan",
     "tr": "Becerikli Han",
-    "ru": "Искусный хан"
+    "ru": "Искусный хан",
+    "es": "Kan hábil",
+    "pt": "Khan Habilidoso",
+    "de": "Geschickter Khan",
+    "fr": "Khan habile",
+    "id": "Khan Terampil"
    },
    "rewards": [
     "medal",
@@ -5897,7 +8027,12 @@
     "az": "Çətin yol",
     "en": "The Hard Road",
     "tr": "Zorlu Yol",
-    "ru": "Трудный путь"
+    "ru": "Трудный путь",
+    "es": "El camino difícil",
+    "pt": "O Caminho Difícil",
+    "de": "Der harte Weg",
+    "fr": "La route difficile",
+    "id": "Jalan yang Berat"
    },
    "rewards": [
     "medal"
@@ -5913,7 +8048,12 @@
     "az": "Polad iradə",
     "en": "Iron Will",
     "tr": "Çelik İrade",
-    "ru": "Стальная воля"
+    "ru": "Стальная воля",
+    "es": "Voluntad de hierro",
+    "pt": "Vontade de Ferro",
+    "de": "Eiserner Wille",
+    "fr": "Volonté de fer",
+    "id": "Tekad Besi"
    },
    "rewards": [
     "medal",
@@ -5930,7 +8070,12 @@
     "az": "Sınaqlardan keçən",
     "en": "Tried and Tested",
     "tr": "Sınavlardan Geçen",
-    "ru": "Прошедший испытания"
+    "ru": "Прошедший испытания",
+    "es": "Probado y comprobado",
+    "pt": "Posto à Prova",
+    "de": "Erprobt und bewährt",
+    "fr": "Éprouvé",
+    "id": "Teruji"
    },
    "rewards": [
     "medal",
@@ -5948,7 +8093,12 @@
     "az": "Xaqana layiq",
     "en": "Worthy of a Khagan",
     "tr": "Kağana Layık",
-    "ru": "Достойный кагана"
+    "ru": "Достойный кагана",
+    "es": "Digno de un Kagan",
+    "pt": "Digno de um Khagan",
+    "de": "Eines Khagans würdig",
+    "fr": "Digne d'un khagan",
+    "id": "Layak Menjadi Khagan"
    },
    "rewards": [
     "medal",
@@ -5965,7 +8115,12 @@
     "az": "Göy Tanrının oğlu",
     "en": "Son of the Blue Sky",
     "tr": "Gök Tanrı'nın Oğlu",
-    "ru": "Сын Синего Неба"
+    "ru": "Сын Синего Неба",
+    "es": "Hijo del Cielo Azul",
+    "pt": "Filho do Céu Azul",
+    "de": "Sohn des Blauen Himmels",
+    "fr": "Fils du Ciel bleu",
+    "id": "Putra Langit Biru"
    },
    "rewards": [
     "medal",
@@ -5983,7 +8138,12 @@
     "az": "Xaqanların ən böyüyü",
     "en": "Greatest of Khagans",
     "tr": "Kağanların En Büyüğü",
-    "ru": "Величайший из каганов"
+    "ru": "Величайший из каганов",
+    "es": "El más grande de los kaganes",
+    "pt": "O Maior dos Khagans",
+    "de": "Größter der Khagane",
+    "fr": "Le plus grand des khagans",
+    "id": "Khagan Teragung"
    },
    "rewards": [
     "medal",
@@ -6001,7 +8161,12 @@
     "az": "Hamısını fəth et",
     "en": "Conquer Them All",
     "tr": "Hepsini Fethet",
-    "ru": "Покори всех"
+    "ru": "Покори всех",
+    "es": "Conquístalos a todos",
+    "pt": "Conquiste Todos",
+    "de": "Erobere sie alle",
+    "fr": "Tous les conquérir",
+    "id": "Taklukkan Semuanya"
    },
    "rewards": [
     "medal"
@@ -6017,7 +8182,12 @@
     "az": "Fəthlər silsiləsi",
     "en": "Chain of Conquests",
     "tr": "Fetihler Zinciri",
-    "ru": "Цепь завоеваний"
+    "ru": "Цепь завоеваний",
+    "es": "Cadena de conquistas",
+    "pt": "Corrente de Conquistas",
+    "de": "Kette der Eroberungen",
+    "fr": "Chaîne de conquêtes",
+    "id": "Rantai Penaklukan"
    },
    "rewards": [
     "medal",
@@ -6034,7 +8204,12 @@
     "az": "Bütün xəritə mənimdir",
     "en": "The Whole Map Is Mine",
     "tr": "Bütün Harita Benim",
-    "ru": "Вся карта моя"
+    "ru": "Вся карта моя",
+    "es": "Todo el mapa es mío",
+    "pt": "O Mapa Inteiro É Meu",
+    "de": "Die ganze Karte gehört mir",
+    "fr": "Toute la carte est à moi",
+    "id": "Seluruh Peta Milikku"
    },
    "rewards": [
     "medal",
@@ -6052,7 +8227,12 @@
     "az": "Xal yarışı",
     "en": "Race for Points",
     "tr": "Puan Yarışı",
-    "ru": "Гонка за очками"
+    "ru": "Гонка за очками",
+    "es": "Carrera por los puntos",
+    "pt": "Corrida pelos Pontos",
+    "de": "Wettlauf um Punkte",
+    "fr": "Course aux points",
+    "id": "Berburu Poin"
    },
    "rewards": [
     "medal"
@@ -6068,7 +8248,12 @@
     "az": "Ustalıqla",
     "en": "With Mastery",
     "tr": "Ustalıkla",
-    "ru": "Мастерски"
+    "ru": "Мастерски",
+    "es": "Con maestría",
+    "pt": "Com Maestria",
+    "de": "Mit Meisterschaft",
+    "fr": "Avec maîtrise",
+    "id": "Dengan Keahlian"
    },
    "rewards": [
     "medal"
@@ -6084,7 +8269,12 @@
     "az": "Qızıl xal",
     "en": "Golden Score",
     "tr": "Altın Puan",
-    "ru": "Золотой счёт"
+    "ru": "Золотой счёт",
+    "es": "Puntuación de oro",
+    "pt": "Pontuação de Ouro",
+    "de": "Goldene Punktzahl",
+    "fr": "Score d'or",
+    "id": "Skor Emas"
    },
    "rewards": [
     "medal",
@@ -6101,7 +8291,12 @@
     "az": "Tez zəfər",
     "en": "Swift Victory",
     "tr": "Hızlı Zafer",
-    "ru": "Быстрая победа"
+    "ru": "Быстрая победа",
+    "es": "Victoria veloz",
+    "pt": "Vitória Rápida",
+    "de": "Schneller Sieg",
+    "fr": "Victoire rapide",
+    "id": "Kemenangan Kilat"
    },
    "rewards": [
     "medal"
@@ -6117,7 +8312,12 @@
     "az": "İldırım yürüşü",
     "en": "Lightning March",
     "tr": "Yıldırım Yürüyüşü",
-    "ru": "Молниеносный поход"
+    "ru": "Молниеносный поход",
+    "es": "Marcha relámpago",
+    "pt": "Marcha Relâmpago",
+    "de": "Blitzmarsch",
+    "fr": "Marche éclair",
+    "id": "Serbuan Secepat Kilat"
    },
    "rewards": [
     "medal",
@@ -6134,7 +8334,12 @@
     "az": "Geniş dünya",
     "en": "A Wide World",
     "tr": "Geniş Dünya",
-    "ru": "Широкий мир"
+    "ru": "Широкий мир",
+    "es": "Un mundo amplio",
+    "pt": "Um Mundo Vasto",
+    "de": "Eine weite Welt",
+    "fr": "Un vaste monde",
+    "id": "Dunia yang Luas"
    },
    "rewards": [
     "medal"
@@ -6150,7 +8355,12 @@
     "az": "Nəhəng fateh",
     "en": "Giant Conqueror",
     "tr": "Dev Fatih",
-    "ru": "Великан-завоеватель"
+    "ru": "Великан-завоеватель",
+    "es": "Conquistador gigante",
+    "pt": "Conquistador Gigante",
+    "de": "Gigantischer Eroberer",
+    "fr": "Conquérant géant",
+    "id": "Penakluk Raksasa"
    },
    "rewards": [
     "medal",
@@ -6167,7 +8377,12 @@
     "az": "Xalqlar arasında",
     "en": "Among Many Nations",
     "tr": "Halklar Arasında",
-    "ru": "Среди народов"
+    "ru": "Среди народов",
+    "es": "Entre muchas naciones",
+    "pt": "Entre Muitas Nações",
+    "de": "Unter vielen Völkern",
+    "fr": "Parmi de nombreuses nations",
+    "id": "Di Antara Banyak Bangsa"
    },
    "rewards": [
     "medal"
@@ -6183,7 +8398,12 @@
     "az": "Kalabalığın xanı",
     "en": "Khan of the Crowd",
     "tr": "Kalabalığın Hanı",
-    "ru": "Хан многолюдья"
+    "ru": "Хан многолюдья",
+    "es": "Kan de la multitud",
+    "pt": "Khan da Multidão",
+    "de": "Khan der Menge",
+    "fr": "Khan de la foule",
+    "id": "Khan di Tengah Keramaian"
    },
    "rewards": [
     "medal",
@@ -6200,7 +8420,12 @@
     "az": "Tək qurd",
     "en": "Lone Wolf",
     "tr": "Yalnız Kurt",
-    "ru": "Одинокий волк"
+    "ru": "Одинокий волк",
+    "es": "Lobo solitario",
+    "pt": "Lobo Solitário",
+    "de": "Einsamer Wolf",
+    "fr": "Loup solitaire",
+    "id": "Serigala Penyendiri"
    },
    "rewards": [
     "medal"
@@ -6216,7 +8441,12 @@
     "az": "Kimsəyə möhtac deyil",
     "en": "Needs No One",
     "tr": "Kimseye Muhtaç Değil",
-    "ru": "Никому не обязан"
+    "ru": "Никому не обязан",
+    "es": "No necesita a nadie",
+    "pt": "Não Precisa de Ninguém",
+    "de": "Braucht niemanden",
+    "fr": "N'a besoin de personne",
+    "id": "Tak Butuh Siapa Pun"
    },
    "rewards": [
     "medal",
@@ -6233,7 +8463,12 @@
     "az": "Hamıya qarşı",
     "en": "Against Everyone",
     "tr": "Herkese Karşı",
-    "ru": "Против всех"
+    "ru": "Против всех",
+    "es": "Contra todos",
+    "pt": "Contra Todos",
+    "de": "Gegen alle",
+    "fr": "Contre tous",
+    "id": "Melawan Semua"
    },
    "rewards": [
     "medal",
@@ -6250,7 +8485,12 @@
     "az": "Sıxlıqdan çıxan",
     "en": "Out of the Throng",
     "tr": "Kalabalıktan Sıyrılan",
-    "ru": "Вырвавшийся из толпы"
+    "ru": "Вырвавшийся из толпы",
+    "es": "Fuera de la multitud",
+    "pt": "Saído da Multidão",
+    "de": "Aus dem Getümmel",
+    "fr": "Sorti de la mêlée",
+    "id": "Keluar dari Kerumunan"
    },
    "rewards": [
     "medal",
@@ -6268,7 +8508,12 @@
     "az": "Fərqli bayraqlar",
     "en": "Different Banners",
     "tr": "Farklı Sancaklar",
-    "ru": "Разные знамёна"
+    "ru": "Разные знамёна",
+    "es": "Estandartes distintos",
+    "pt": "Bandeiras Diferentes",
+    "de": "Verschiedene Banner",
+    "fr": "Bannières diverses",
+    "id": "Panji-Panji Berbeda"
    },
    "rewards": [
     "medal"
@@ -6284,7 +8529,12 @@
     "az": "Tarixçi",
     "en": "Historian",
     "tr": "Tarihçi",
-    "ru": "Историк"
+    "ru": "Историк",
+    "es": "Historiador",
+    "pt": "Historiador",
+    "de": "Historiker",
+    "fr": "Historien",
+    "id": "Sejarawan"
    },
    "rewards": [
     "medal"
@@ -6300,7 +8550,12 @@
     "az": "Çağlar boyu",
     "en": "Through the Ages",
     "tr": "Çağlar Boyu",
-    "ru": "Сквозь века"
+    "ru": "Сквозь века",
+    "es": "A través de las eras",
+    "pt": "Através das Eras",
+    "de": "Durch die Zeitalter",
+    "fr": "À travers les âges",
+    "id": "Melintasi Zaman"
    },
    "rewards": [
     "medal",
@@ -6317,7 +8572,12 @@
     "az": "Bütün dövlətlərin xanı",
     "en": "Khan of Every State",
     "tr": "Tüm Devletlerin Hanı",
-    "ru": "Хан всех держав"
+    "ru": "Хан всех держав",
+    "es": "Kan de todos los estados",
+    "pt": "Khan de Todos os Estados",
+    "de": "Khan jedes Staates",
+    "fr": "Khan de tous les États",
+    "id": "Khan Segala Negara"
    },
    "rewards": [
     "medal",
@@ -6335,7 +8595,12 @@
     "az": "Üç bayraq altında",
     "en": "Under Three Banners",
     "tr": "Üç Sancak Altında",
-    "ru": "Под тремя знамёнами"
+    "ru": "Под тремя знамёнами",
+    "es": "Bajo tres estandartes",
+    "pt": "Sob Três Bandeiras",
+    "de": "Unter drei Bannern",
+    "fr": "Sous trois bannières",
+    "id": "Di Bawah Tiga Panji"
    },
    "rewards": [
     "medal"
@@ -6351,7 +8616,12 @@
     "az": "Çoxüzlü xan",
     "en": "Many-Faced Khan",
     "tr": "Çok Yüzlü Han",
-    "ru": "Многоликий хан"
+    "ru": "Многоликий хан",
+    "es": "Kan de mil caras",
+    "pt": "Khan de Muitas Faces",
+    "de": "Khan der vielen Gesichter",
+    "fr": "Khan aux mille visages",
+    "id": "Khan Seribu Wajah"
    },
    "rewards": [
     "medal",
@@ -6368,7 +8638,12 @@
     "az": "Tarixi yenidən yazan",
     "en": "Rewriter of History",
     "tr": "Tarihi Yeniden Yazan",
-    "ru": "Переписавший историю"
+    "ru": "Переписавший историю",
+    "es": "Reescritor de la historia",
+    "pt": "Reescritor da História",
+    "de": "Neuschreiber der Geschichte",
+    "fr": "Celui qui réécrit l'histoire",
+    "id": "Penulis Ulang Sejarah"
    },
    "rewards": [
     "medal",
@@ -6386,7 +8661,12 @@
     "az": "Bütün tarix mənimdir",
     "en": "All of History Is Mine",
     "tr": "Bütün Tarih Benim",
-    "ru": "Вся история моя"
+    "ru": "Вся история моя",
+    "es": "Toda la historia es mía",
+    "pt": "Toda a História É Minha",
+    "de": "Die ganze Geschichte gehört mir",
+    "fr": "Toute l'histoire est à moi",
+    "id": "Seluruh Sejarah Milikku"
    },
    "rewards": [
     "medal",
@@ -6404,7 +8684,12 @@
     "az": "Bozqurdun izi",
     "en": "Track of the Grey Wolf",
     "tr": "Bozkurt'un İzi",
-    "ru": "След серого волка"
+    "ru": "След серого волка",
+    "es": "Rastro del Lobo Gris",
+    "pt": "Rastro do Lobo Cinzento",
+    "de": "Spur des Grauen Wolfs",
+    "fr": "Sur la piste du loup gris",
+    "id": "Jejak Serigala Abu-abu"
    },
    "rewards": [
     "medal"
@@ -6420,7 +8705,12 @@
     "az": "Ergenekon",
     "en": "Ergenekon",
     "tr": "Ergenekon",
-    "ru": "Эргенекон"
+    "ru": "Эргенекон",
+    "es": "Ergenekon",
+    "pt": "Ergenekon",
+    "de": "Ergenekon",
+    "fr": "Ergenekon",
+    "id": "Ergenekon"
    },
    "rewards": [
     "medal"
@@ -6436,7 +8726,12 @@
     "az": "Türk dünyasının sütunu",
     "en": "Pillar of the Turkic World",
     "tr": "Türk Dünyasının Direği",
-    "ru": "Опора тюркского мира"
+    "ru": "Опора тюркского мира",
+    "es": "Pilar del mundo túrquico",
+    "pt": "Pilar do Mundo Túrquico",
+    "de": "Säule der Turkwelt",
+    "fr": "Pilier du monde turc",
+    "id": "Pilar Dunia Turk"
    },
    "rewards": [
     "medal",
@@ -6453,7 +8748,12 @@
     "az": "Uzaq ellər",
     "en": "Distant Lands",
     "tr": "Uzak Diyarlar",
-    "ru": "Далёкие края"
+    "ru": "Далёкие края",
+    "es": "Tierras lejanas",
+    "pt": "Terras Distantes",
+    "de": "Ferne Länder",
+    "fr": "Terres lointaines",
+    "id": "Negeri Jauh"
    },
    "rewards": [
     "medal"
@@ -6469,7 +8769,12 @@
     "az": "Dünya səyyahı",
     "en": "World Wanderer",
     "tr": "Dünya Gezgini",
-    "ru": "Странник мира"
+    "ru": "Странник мира",
+    "es": "Errante del mundo",
+    "pt": "Andarilho do Mundo",
+    "de": "Weltenwanderer",
+    "fr": "Vagabond du monde",
+    "id": "Pengembara Dunia"
    },
    "rewards": [
     "medal"
@@ -6485,7 +8790,12 @@
     "az": "Bütün qitələrin hakimi",
     "en": "Ruler of All Continents",
     "tr": "Tüm Kıtaların Hâkimi",
-    "ru": "Властелин всех континентов"
+    "ru": "Властелин всех континентов",
+    "es": "Soberano de todos los continentes",
+    "pt": "Governante de Todos os Continentes",
+    "de": "Herrscher aller Kontinente",
+    "fr": "Maître de tous les continents",
+    "id": "Penguasa Segala Benua"
    },
    "rewards": [
     "medal",
@@ -6502,7 +8812,12 @@
     "az": "Türk elləri",
     "en": "Turkic Realms",
     "tr": "Türk İlleri",
-    "ru": "Тюркские земли"
+    "ru": "Тюркские земли",
+    "es": "Reinos túrquicos",
+    "pt": "Reinos Túrquicos",
+    "de": "Türkische Reiche",
+    "fr": "Royaumes turcs",
+    "id": "Negeri-Negeri Turk"
    },
    "rewards": [
     "medal"
@@ -6518,7 +8833,12 @@
     "az": "Bir ağacın budaqları",
     "en": "Branches of One Tree",
     "tr": "Bir Ağacın Dalları",
-    "ru": "Ветви одного древа"
+    "ru": "Ветви одного древа",
+    "es": "Ramas de un mismo árbol",
+    "pt": "Galhos da Mesma Árvore",
+    "de": "Zweige eines Baumes",
+    "fr": "Branches d'un même arbre",
+    "id": "Cabang dari Satu Pohon"
    },
    "rewards": [
     "medal",
@@ -6535,7 +8855,12 @@
     "az": "Turan",
     "en": "Turan",
     "tr": "Turan",
-    "ru": "Туран"
+    "ru": "Туран",
+    "es": "Turán",
+    "pt": "Turan",
+    "de": "Turan",
+    "fr": "Touran",
+    "id": "Turan"
    },
    "rewards": [
     "medal",
@@ -6553,7 +8878,12 @@
     "az": "Yad ölkələr",
     "en": "Foreign Lands",
     "tr": "Yabancı Ülkeler",
-    "ru": "Чужие страны"
+    "ru": "Чужие страны",
+    "es": "Tierras extranjeras",
+    "pt": "Terras Estrangeiras",
+    "de": "Fremde Länder",
+    "fr": "Terres étrangères",
+    "id": "Negeri Asing"
    },
    "rewards": [
     "medal"
@@ -6569,7 +8899,12 @@
     "az": "Sivilizasiyalar beşiyi",
     "en": "Cradle of Civilizations",
     "tr": "Medeniyetler Beşiği",
-    "ru": "Колыбель цивилизаций"
+    "ru": "Колыбель цивилизаций",
+    "es": "Cuna de civilizaciones",
+    "pt": "Berço das Civilizações",
+    "de": "Wiege der Zivilisationen",
+    "fr": "Berceau des civilisations",
+    "id": "Buaian Peradaban"
    },
    "rewards": [
     "medal",
@@ -6586,7 +8921,12 @@
     "az": "Dünyanın dörd tərəfi",
     "en": "All Four Winds",
     "tr": "Dört Bir Yan",
-    "ru": "Все четыре стороны"
+    "ru": "Все четыре стороны",
+    "es": "Los cuatro vientos",
+    "pt": "Os Quatro Ventos",
+    "de": "Alle vier Winde",
+    "fr": "Aux quatre vents",
+    "id": "Empat Penjuru Angin"
    },
    "rewards": [
     "medal",
@@ -6604,7 +8944,12 @@
     "az": "Tək qala",
     "en": "The Lone Fortress",
     "tr": "Tek Kale",
-    "ru": "Одинокая крепость"
+    "ru": "Одинокая крепость",
+    "es": "La fortaleza solitaria",
+    "pt": "A Fortaleza Solitária",
+    "de": "Die einsame Festung",
+    "fr": "La forteresse solitaire",
+    "id": "Benteng Terakhir"
    },
    "rewards": [
     "medal",
@@ -6623,7 +8968,12 @@
     "az": "Qılıncsız qələbə",
     "en": "Victory Without a Sword",
     "tr": "Kılıçsız Zafer",
-    "ru": "Победа без меча"
+    "ru": "Победа без меча",
+    "es": "Victoria sin espada",
+    "pt": "Vitória Sem Espada",
+    "de": "Sieg ohne Schwert",
+    "fr": "Victoire sans épée",
+    "id": "Menang Tanpa Pedang"
    },
    "rewards": [
     "medal",
@@ -6642,7 +8992,12 @@
     "az": "Bir tük də əskik olmadı",
     "en": "Not a Hair Lost",
     "tr": "Kılı Bile Kıpırdamadı",
-    "ru": "Ни волоска не потеряно"
+    "ru": "Ни волоска не потеряно",
+    "es": "Ni un pelo perdido",
+    "pt": "Nem um Fio de Cabelo Perdido",
+    "de": "Kein Haar gekrümmt",
+    "fr": "Sans perdre un cheveu",
+    "id": "Tak Sehelai Rambut Pun Hilang"
    },
    "rewards": [
     "medal",
@@ -6661,7 +9016,12 @@
     "az": "Küldən doğulan",
     "en": "Born from the Ashes",
     "tr": "Küllerinden Doğan",
-    "ru": "Возрождённый из пепла"
+    "ru": "Возрождённый из пепла",
+    "es": "Nacido de las cenizas",
+    "pt": "Renascido das Cinzas",
+    "de": "Aus der Asche geboren",
+    "fr": "Né des cendres",
+    "id": "Bangkit dari Abu"
    },
    "rewards": [
     "medal",
@@ -6680,7 +9040,12 @@
     "az": "Göy və yer bir oldu",
     "en": "Heaven and Earth as One",
     "tr": "Gök ile Yer Bir Oldu",
-    "ru": "Небо и земля едины"
+    "ru": "Небо и земля едины",
+    "es": "Cielo y tierra unidos",
+    "pt": "Céu e Terra em Um",
+    "de": "Himmel und Erde vereint",
+    "fr": "Le Ciel et la Terre ne font qu'un",
+    "id": "Langit dan Bumi Menyatu"
    },
    "rewards": [
     "medal",
@@ -6699,7 +9064,12 @@
     "az": "Cahangir",
     "en": "Jahangir, Seizer of the World",
     "tr": "Cihangir",
-    "ru": "Джахангир — покоритель мира"
+    "ru": "Джахангир — покоритель мира",
+    "es": "Jahangir, conquistador del mundo",
+    "pt": "Jahangir, Conquistador do Mundo",
+    "de": "Dschahangir, Bezwinger der Welt",
+    "fr": "Jahangir, conquérant du monde",
+    "id": "Jahangir, Penakluk Dunia"
    },
    "rewards": [
     "medal",
@@ -6718,7 +9088,12 @@
     "az": "Gəldim, gördüm, aldım",
     "en": "I Came, I Saw, I Took",
     "tr": "Geldim, Gördüm, Aldım",
-    "ru": "Пришёл, увидел, взял"
+    "ru": "Пришёл, увидел, взял",
+    "es": "Llegué, vi, tomé",
+    "pt": "Vim, Vi, Tomei",
+    "de": "Ich kam, ich sah, ich nahm",
+    "fr": "Je suis venu, j'ai vu, j'ai pris",
+    "id": "Aku Datang, Aku Melihat, Aku Merebut"
    },
    "rewards": [
     "medal",
@@ -6737,7 +9112,12 @@
     "az": "Son nəfəsə qədər",
     "en": "To the Last Breath",
     "tr": "Son Nefese Kadar",
-    "ru": "До последнего вздоха"
+    "ru": "До последнего вздоха",
+    "es": "Hasta el último aliento",
+    "pt": "Até o Último Suspiro",
+    "de": "Bis zum letzten Atemzug",
+    "fr": "Jusqu'au dernier souffle",
+    "id": "Hingga Napas Terakhir"
    },
    "rewards": [
     "medal",
@@ -6756,7 +9136,12 @@
     "az": "Nailiyyət ovçusu",
     "en": "Achievement Hunter",
     "tr": "Başarım Avcısı",
-    "ru": "Охотник за достижениями"
+    "ru": "Охотник за достижениями",
+    "es": "Cazador de logros",
+    "pt": "Caçador de Conquistas",
+    "de": "Erfolgsjäger",
+    "fr": "Chasseur de succès",
+    "id": "Pemburu Pencapaian"
    },
    "rewards": [
     "medal",
@@ -6773,7 +9158,12 @@
     "az": "Dastan qəhrəmanı",
     "en": "Hero of the Epic",
     "tr": "Destan Kahramanı",
-    "ru": "Герой эпоса"
+    "ru": "Герой эпоса",
+    "es": "Héroe de la epopeya",
+    "pt": "Herói da Epopeia",
+    "de": "Held des Epos",
+    "fr": "Héros de l'épopée",
+    "id": "Pahlawan Epos"
    },
    "rewards": [
     "medal",
@@ -6791,7 +9181,12 @@
     "az": "Tanrının əbədi seçimi",
     "en": "Tengri's Eternal Choice",
     "tr": "Tanrı'nın Ebedî Seçimi",
-    "ru": "Вечный избранник Тенгри"
+    "ru": "Вечный избранник Тенгри",
+    "es": "La elección eterna de Tengri",
+    "pt": "A Escolha Eterna de Tengri",
+    "de": "Tengris ewige Wahl",
+    "fr": "L'élu éternel de Tengri",
+    "id": "Pilihan Abadi Tengri"
    },
    "rewards": [
     "medal",
@@ -6808,7 +9203,12 @@
     "az": "Tunc çərçivə",
     "en": "Bronze frame",
     "tr": "Bronz çerçeve",
-    "ru": "Бронзовая рамка"
+    "ru": "Бронзовая рамка",
+    "es": "Marco de bronce",
+    "pt": "Moldura de bronze",
+    "de": "Bronzerahmen",
+    "fr": "Cadre de bronze",
+    "id": "Bingkai perunggu"
    }
   },
   {
@@ -6818,7 +9218,12 @@
     "az": "Gümüş çərçivə",
     "en": "Silver frame",
     "tr": "Gümüş çerçeve",
-    "ru": "Серебряная рамка"
+    "ru": "Серебряная рамка",
+    "es": "Marco de plata",
+    "pt": "Moldura de prata",
+    "de": "Silberrahmen",
+    "fr": "Cadre d'argent",
+    "id": "Bingkai perak"
    }
   },
   {
@@ -6828,7 +9233,12 @@
     "az": "Qızıl çərçivə",
     "en": "Gold frame",
     "tr": "Altın çerçeve",
-    "ru": "Золотая рамка"
+    "ru": "Золотая рамка",
+    "es": "Marco de oro",
+    "pt": "Moldura de ouro",
+    "de": "Goldrahmen",
+    "fr": "Cadre d'or",
+    "id": "Bingkai emas"
    }
   },
   {
@@ -6838,7 +9248,12 @@
     "az": "Platin çərçivə",
     "en": "Platinum frame",
     "tr": "Platin çerçeve",
-    "ru": "Платиновая рамка"
+    "ru": "Платиновая рамка",
+    "es": "Marco de platino",
+    "pt": "Moldura de platina",
+    "de": "Platinrahmen",
+    "fr": "Cadre de platine",
+    "id": "Bingkai platinum"
    }
   },
   {
@@ -6848,7 +9263,12 @@
     "az": "Əfsanəvi çərçivə",
     "en": "Legendary frame",
     "tr": "Efsanevi çerçeve",
-    "ru": "Легендарная рамка"
+    "ru": "Легендарная рамка",
+    "es": "Marco legendario",
+    "pt": "Moldura lendária",
+    "de": "Legendärer Rahmen",
+    "fr": "Cadre légendaire",
+    "id": "Bingkai legendaris"
    }
   }
  ]

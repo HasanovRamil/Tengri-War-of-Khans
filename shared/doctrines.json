@@ -15,6 +15,26 @@
   "tr": [
    "Yağma: akınlar ×1,5 hasar verir ve her akın +2 altın",
    "Sur +1 taş"
+  ],
+  "es": [
+   "Saqueo: las incursiones hacen ×1,5 de daño y dan +2 de oro cada una",
+   "Las murallas cuestan +1 de piedra"
+  ],
+  "pt": [
+   "Saque: ataques causam ×1,5 de dano e dão +2 de ouro cada",
+   "Muralhas custam +1 de pedra"
+  ],
+  "de": [
+   "Plünderung: Überfälle verursachen ×1,5 Schaden und bringen je +2 Gold",
+   "Mauern kosten +1 Stein"
+  ],
+  "fr": [
+   "Pillage : les raids infligent ×1,5 dégâts et rapportent +2 or chacun",
+   "Les remparts coûtent +1 pierre"
+  ],
+  "id": [
+   "Penjarahan: serbuan memberi kerusakan ×1,5 dan masing-masing +2 emas",
+   "Tembok butuh +1 batu"
   ]
  },
  "greatHuns": {
@@ -33,6 +53,26 @@
   "tr": [
    "Atlı okçu ateşten sonra hâlâ yürüyebilir",
    "Piyade +1 yiyecek"
+  ],
+  "es": [
+   "Los arqueros a caballo pueden seguir cabalgando después de disparar",
+   "Los soldados de a pie cuestan +1 de comida"
+  ],
+  "pt": [
+   "Arqueiros montados ainda podem cavalgar depois de atirar",
+   "Soldados a pé custam +1 de comida"
+  ],
+  "de": [
+   "Berittene Bogenschützen können nach dem Schuss weiterreiten",
+   "Fußsoldaten kosten +1 Nahrung"
+  ],
+  "fr": [
+   "Les archers montés peuvent encore se déplacer après avoir tiré",
+   "Les fantassins coûtent +1 nourriture"
+  ],
+  "id": [
+   "Pemanah berkuda masih bisa bergerak setelah menembak",
+   "Prajurit jalan kaki butuh +1 makanan"
   ]
  },
  "gokturk": {
@@ -51,6 +91,26 @@
   "tr": [
    "Atlılar Dağcılık olmadan da dağa çıkar",
    "Deniz araştırmaları +%20"
+  ],
+  "es": [
+   "Los jinetes suben montañas incluso sin Montañismo",
+   "Investigación marítima +20%"
+  ],
+  "pt": [
+   "Cavaleiros escalam montanhas mesmo sem Montanhismo",
+   "Pesquisas do Mar +20%"
+  ],
+  "de": [
+   "Reiter besteigen Berge auch ohne Bergsteigen",
+   "Seeforschung +20%"
+  ],
+  "fr": [
+   "Les cavaliers gravissent les montagnes même sans l'Alpinisme",
+   "Recherches maritimes +20 %"
+  ],
+  "id": [
+   "Penunggang bisa mendaki gunung meski tanpa Pendakian Gunung",
+   "Riset laut +20%"
   ]
  },
  "seljuk": {
@@ -69,6 +129,26 @@
   "tr": [
    "Atlılar düşman toprağında +1 hareket",
    "Surlar zayıf (×2,5)"
+  ],
+  "es": [
+   "Jinetes +1 de movimiento en tierra enemiga",
+   "Murallas más débiles (×2,5)"
+  ],
+  "pt": [
+   "Cavaleiros +1 de movimento em terra inimiga",
+   "Muralhas mais fracas (×2,5)"
+  ],
+  "de": [
+   "Reiter +1 Bewegung im Feindesland",
+   "Schwächere Mauern (×2,5)"
+  ],
+  "fr": [
+   "Cavaliers +1 mouvement en terre ennemie",
+   "Remparts plus faibles (×2,5)"
+  ],
+  "id": [
+   "Penunggang +1 gerak di tanah musuh",
+   "Tembok lebih lemah (×2,5)"
   ]
  },
  "ottoman": {
@@ -87,6 +167,26 @@
   "tr": [
    "Alınan şehrin yapıları çalışmaya devam eder",
    "Atlılar +1 yiyecek"
+  ],
+  "es": [
+   "Los edificios de una ciudad capturada siguen funcionando",
+   "Los jinetes cuestan +1 de comida"
+  ],
+  "pt": [
+   "As construções de uma cidade capturada continuam funcionando",
+   "Cavaleiros custam +1 de comida"
+  ],
+  "de": [
+   "Die Gebäude einer eroberten Stadt arbeiten weiter",
+   "Reiter kosten +1 Nahrung"
+  ],
+  "fr": [
+   "Les bâtiments d'une ville prise continuent de fonctionner",
+   "Les cavaliers coûtent +1 nourriture"
+  ],
+  "id": [
+   "Bangunan di kota yang direbut tetap berfungsi",
+   "Penunggang butuh +1 makanan"
   ]
  },
  "safavid": {
@@ -105,6 +205,26 @@
   "tr": [
    "Pazarda 2 ver → 1 al",
    "İsyan 1 tur uzun"
+  ],
+  "es": [
+   "Mercado: da 2 → recibe 1",
+   "La rebelión dura 1 ronda más"
+  ],
+  "pt": [
+   "Mercado: dê 2 → receba 1",
+   "A rebelião dura 1 rodada a mais"
+  ],
+  "de": [
+   "Markt: gib 2 → erhalte 1",
+   "Aufstand dauert 1 Runde länger"
+  ],
+  "fr": [
+   "Marché : donnez 2 → recevez 1",
+   "La rébellion dure 1 tour de plus"
+  ],
+  "id": [
+   "Pasar: beri 2 → dapat 1",
+   "Pemberontakan berlangsung 1 ronde lebih lama"
   ]
  },
  "timurid": {
@@ -123,6 +243,26 @@
   "tr": [
    "Şehir alınca 5 altın ganimet",
    "Barış teklifleri 1 tur geç ulaşır"
+  ],
+  "es": [
+   "Botín de 5 de oro por cada ciudad tomada",
+   "Las ofertas de paz llegan con 1 ronda de retraso"
+  ],
+  "pt": [
+   "5 de ouro de saque por cidade tomada",
+   "Propostas de paz chegam 1 rodada atrasadas"
+  ],
+  "de": [
+   "5 Gold Beute für jede eingenommene Stadt",
+   "Friedensangebote kommen 1 Runde später an"
+  ],
+  "fr": [
+   "5 or de butin pour chaque ville prise",
+   "Les offres de paix arrivent avec 1 tour de retard"
+  ],
+  "id": [
+   "Rampasan 5 emas untuk tiap kota yang direbut",
+   "Tawaran damai tiba terlambat 1 ronde"
   ]
  },
  "goldenHorde": {
@@ -141,6 +281,26 @@
   "tr": [
    "Barışta alınan altın haraç +%50",
    "Yapı yükseltme +1 odun"
+  ],
+  "es": [
+   "Tributo en oro recibido en paz +50%",
+   "Mejoras de edificios +1 de madera"
+  ],
+  "pt": [
+   "Tributo em ouro recebido na paz +50%",
+   "Melhorias de construções +1 de madeira"
+  ],
+  "de": [
+   "Im Frieden erhaltener Goldtribut +50%",
+   "Gebäudeverbesserungen +1 Holz"
+  ],
+  "fr": [
+   "Tribut en or reçu en paix +50 %",
+   "Améliorations de bâtiments +1 bois"
+  ],
+  "id": [
+   "Upeti emas yang diterima saat damai +50%",
+   "Peningkatan bangunan +1 kayu"
   ]
  },
  "mongols": {
@@ -159,6 +319,26 @@
   "tr": [
    "Akın, yapının bir turluk gelirini ganimet getirir",
    "Yapı yükseltme +1 taş"
+  ],
+  "es": [
+   "Una incursión saquea una ronda de producción del edificio",
+   "Mejoras de edificios +1 de piedra"
+  ],
+  "pt": [
+   "Um ataque saqueia uma rodada da produção da construção",
+   "Melhorias de construções +1 de pedra"
+  ],
+  "de": [
+   "Ein Überfall erbeutet den Ertrag einer Runde des Gebäudes",
+   "Gebäudeverbesserungen +1 Stein"
+  ],
+  "fr": [
+   "Un raid pille un tour de production du bâtiment",
+   "Améliorations de bâtiments +1 pierre"
+  ],
+  "id": [
+   "Serbuan menjarah hasil bangunan selama satu ronde",
+   "Peningkatan bangunan +1 batu"
   ]
  },
  "macedon": {
@@ -177,6 +357,26 @@
   "tr": [
    "Kral +2 saldırı",
    "İsyan 2 tur uzun"
+  ],
+  "es": [
+   "El rey +2 de ataque",
+   "La rebelión dura 2 rondas más"
+  ],
+  "pt": [
+   "O rei +2 de ataque",
+   "A rebelião dura 2 rodadas a mais"
+  ],
+  "de": [
+   "Der König +2 Angriff",
+   "Aufstand dauert 2 Runden länger"
+  ],
+  "fr": [
+   "Le roi +2 attaque",
+   "La rébellion dure 2 tours de plus"
+  ],
+  "id": [
+   "Raja +2 serangan",
+   "Pemberontakan berlangsung 2 ronde lebih lama"
   ]
  },
  "rome": {
@@ -195,6 +395,26 @@
   "tr": [
    "Yollar bedava",
    "Atlılar −1 saldırı"
+  ],
+  "es": [
+   "Los caminos son gratis",
+   "Jinetes −1 de ataque"
+  ],
+  "pt": [
+   "Estradas são grátis",
+   "Cavaleiros −1 de ataque"
+  ],
+  "de": [
+   "Straßen sind kostenlos",
+   "Reiter −1 Angriff"
+  ],
+  "fr": [
+   "Les routes sont gratuites",
+   "Cavaliers −1 attaque"
+  ],
+  "id": [
+   "Jalan gratis",
+   "Penunggang −1 serangan"
   ]
  },
  "persia": {
@@ -213,6 +433,26 @@
   "tr": [
    "İsyanda da sadık şehirler gelir verir",
    "Atlı okçu yok"
+  ],
+  "es": [
+   "Las ciudades leales siguen pagando durante la rebelión",
+   "Sin arqueros a caballo"
+  ],
+  "pt": [
+   "Cidades leais continuam pagando durante a rebelião",
+   "Sem arqueiros montados"
+  ],
+  "de": [
+   "Treue Städte zahlen auch während eines Aufstands",
+   "Keine berittenen Bogenschützen"
+  ],
+  "fr": [
+   "Les villes loyales paient même pendant une rébellion",
+   "Pas d'archers montés"
+  ],
+  "id": [
+   "Kota yang setia tetap membayar saat pemberontakan",
+   "Tanpa pemanah berkuda"
   ]
  },
  "mughal": {
@@ -231,6 +471,26 @@
   "tr": [
    "Fil yanındaki top +2 saldırı",
    "Savaş fili +2 yiyecek"
+  ],
+  "es": [
+   "Un cañón junto a un elefante +2 de ataque",
+   "Los elefantes de guerra cuestan +2 de comida"
+  ],
+  "pt": [
+   "Um canhão ao lado de um elefante +2 de ataque",
+   "Elefantes de guerra custam +2 de comida"
+  ],
+  "de": [
+   "Kanone neben einem Elefanten +2 Angriff",
+   "Kriegselefanten kosten +2 Nahrung"
+  ],
+  "fr": [
+   "Un canon à côté d'un éléphant +2 attaque",
+   "Les éléphants de guerre coûtent +2 nourriture"
+  ],
+  "id": [
+   "Meriam di sebelah gajah +2 serangan",
+   "Gajah perang butuh +2 makanan"
   ]
  },
  "maratha": {
@@ -249,6 +509,26 @@
   "tr": [
    "Dağcılık yarı fiyatına",
    "Piyade açık arazide −1 savunma"
+  ],
+  "es": [
+   "Montañismo a mitad de precio",
+   "Soldados de a pie −1 de defensa en campo abierto"
+  ],
+  "pt": [
+   "Montanhismo pela metade do preço",
+   "Soldados a pé −1 de defesa em campo aberto"
+  ],
+  "de": [
+   "Bergsteigen zum halben Preis",
+   "Fußsoldaten −1 Verteidigung auf offenem Feld"
+  ],
+  "fr": [
+   "L'Alpinisme à moitié prix",
+   "Fantassins −1 défense en terrain découvert"
+  ],
+  "id": [
+   "Pendakian Gunung setengah harga",
+   "Prajurit jalan kaki −1 pertahanan di medan terbuka"
   ]
  },
  "france": {
@@ -267,6 +547,26 @@
   "tr": [
    "Top yanındaki top +2 saldırı",
    "Gemiler +1 odun"
+  ],
+  "es": [
+   "Un cañón junto a otro cañón +2 de ataque",
+   "Los barcos cuestan +1 de madera"
+  ],
+  "pt": [
+   "Um canhão ao lado de outro canhão +2 de ataque",
+   "Navios custam +1 de madeira"
+  ],
+  "de": [
+   "Kanone neben einer anderen Kanone +2 Angriff",
+   "Schiffe kosten +1 Holz"
+  ],
+  "fr": [
+   "Un canon à côté d'un autre canon +2 attaque",
+   "Les navires coûtent +1 bois"
+  ],
+  "id": [
+   "Meriam di sebelah meriam lain +2 serangan",
+   "Kapal butuh +1 kayu"
   ]
  },
  "prussia": {
@@ -285,6 +585,26 @@
   "tr": [
    "Piyade eğitildiği tur hareket eder",
    "Şehirler yavaş büyür (+1 büyüme)"
+  ],
+  "es": [
+   "Los soldados de a pie actúan en la ronda en que se entrenan",
+   "Las ciudades crecen más despacio (+1 de crecimiento necesario)"
+  ],
+  "pt": [
+   "Soldados a pé agem na rodada em que são treinados",
+   "Cidades crescem mais devagar (+1 de crescimento necessário)"
+  ],
+  "de": [
+   "Fußsoldaten handeln in der Runde ihrer Ausbildung",
+   "Städte wachsen langsamer (+1 Wachstum nötig)"
+  ],
+  "fr": [
+   "Les fantassins agissent dès le tour de leur formation",
+   "Les villes grandissent plus lentement (+1 de croissance requis)"
+  ],
+  "id": [
+   "Prajurit jalan kaki beraksi pada ronde ia dilatih",
+   "Kota berkembang lebih lambat (butuh +1 pertumbuhan)"
   ]
  },
  "russia": {
@@ -303,6 +623,26 @@
   "tr": [
    "Rus toprağında düşman −1 hareket (kış)",
    "Araştırma +%10"
+  ],
+  "es": [
+   "Enemigos −1 de movimiento en tierra rusa (invierno)",
+   "Investigación +10%"
+  ],
+  "pt": [
+   "Inimigos −1 de movimento em terras russas (inverno)",
+   "Pesquisas +10%"
+  ],
+  "de": [
+   "Feinde −1 Bewegung auf russischem Land (Winter)",
+   "Forschung +10%"
+  ],
+  "fr": [
+   "Ennemis −1 mouvement en terre russe (hiver)",
+   "Recherche +10 %"
+  ],
+  "id": [
+   "Musuh −1 gerak di tanah Rusia (musim dingin)",
+   "Riset +10%"
   ]
  },
  "china": {
@@ -321,6 +661,26 @@
   "tr": [
    "Sur −1 taş",
    "Atlılar düşman toprağında −1 hareket"
+  ],
+  "es": [
+   "Las murallas cuestan −1 de piedra",
+   "Jinetes −1 de movimiento en tierra enemiga"
+  ],
+  "pt": [
+   "Muralhas custam −1 de pedra",
+   "Cavaleiros −1 de movimento em terra inimiga"
+  ],
+  "de": [
+   "Mauern kosten −1 Stein",
+   "Reiter −1 Bewegung im Feindesland"
+  ],
+  "fr": [
+   "Les remparts coûtent −1 pierre",
+   "Cavaliers −1 mouvement en terre ennemie"
+  ],
+  "id": [
+   "Tembok butuh −1 batu",
+   "Penunggang −1 gerak di tanah musuh"
   ]
  },
  "japan": {
@@ -339,6 +699,26 @@
   "tr": [
    "Canı 3'ten az samuray +2 saldırı",
    "Diplomasi ve istihbarat araştırmaları +%20"
+  ],
+  "es": [
+   "Un samurái con menos de 3 de salud +2 de ataque",
+   "Investigación de diplomacia e inteligencia +20%"
+  ],
+  "pt": [
+   "Um samurai com menos de 3 de vida +2 de ataque",
+   "Pesquisas de diplomacia e inteligência +20%"
+  ],
+  "de": [
+   "Samurai unter 3 Leben +2 Angriff",
+   "Diplomatie- und Aufklärungsforschung +20%"
+  ],
+  "fr": [
+   "Un samouraï sous 3 de vie +2 attaque",
+   "Recherches de diplomatie et de renseignement +20 %"
+  ],
+  "id": [
+   "Samurai dengan nyawa di bawah 3 +2 serangan",
+   "Riset diplomasi dan intelijen +20%"
   ]
  },
  "spain": {
@@ -357,6 +737,26 @@
   "tr": [
    "Deniz aşırı şehirler +2 altın",
    "Yol +1 odun"
+  ],
+  "es": [
+   "Ciudades de ultramar +2 de oro",
+   "Los caminos cuestan +1 de madera"
+  ],
+  "pt": [
+   "Cidades ultramarinas +2 de ouro",
+   "Estradas custam +1 de madeira"
+  ],
+  "de": [
+   "Überseestädte +2 Gold",
+   "Straßen kosten +1 Holz"
+  ],
+  "fr": [
+   "Villes d'outre-mer +2 or",
+   "Les routes coûtent +1 bois"
+  ],
+  "id": [
+   "Kota seberang laut +2 emas",
+   "Jalan butuh +1 kayu"
   ]
  },
  "england": {
@@ -375,6 +775,26 @@
   "tr": [
    "Limanlı şehir +1 altın, gemiler 1 kare uzağı görür",
    "Atlılar +1 yiyecek"
+  ],
+  "es": [
+   "Ciudades portuarias +1 de oro, los barcos ven 1 casilla más lejos",
+   "Los jinetes cuestan +1 de comida"
+  ],
+  "pt": [
+   "Cidades portuárias +1 de ouro, navios enxergam 1 casa mais longe",
+   "Cavaleiros custam +1 de comida"
+  ],
+  "de": [
+   "Hafenstädte +1 Gold, Schiffe sehen 1 Feld weiter",
+   "Reiter kosten +1 Nahrung"
+  ],
+  "fr": [
+   "Villes portuaires +1 or, les navires voient 1 case plus loin",
+   "Les cavaliers coûtent +1 nourriture"
+  ],
+  "id": [
+   "Kota pelabuhan +1 emas, kapal melihat 1 petak lebih jauh",
+   "Penunggang butuh +1 makanan"
   ]
  }
 }
