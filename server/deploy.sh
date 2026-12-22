@@ -43,6 +43,23 @@ if git fetch -q origin "+godot-dist:refs/remotes/origin/godot-dist" 2>/dev/null;
       echo "(oyun paketinin sha256-sı uyğun gəlmir)"; OK=0
     fi
   fi
+  # the Web game's pack is on the release too (over 100 MB): same file as the Windows pack → copy, else download
+  WEB_URL="$(jfield web_pck_url)"; WEB_SHA="$(jfield web_sha256)"
+  if [ "$OK" = 1 ] && [ -n "$WEB_URL" ] && [ ! -f "$NEW/web/index.pck" ]; then
+    mkdir -p "$NEW/web"
+    if [ -n "$WEB_SHA" ] && [ "$WEB_SHA" = "$PCK_SHA" ] && [ -f "$NEW/$PCK" ]; then
+      cp "$NEW/$PCK" "$NEW/web/index.pck"
+    elif [ -n "$WEB_SHA" ] && [ -f "$DESKTOP_DIR/godot/web/index.pck" ] && \
+         [ "$(sha256sum "$DESKTOP_DIR/godot/web/index.pck" | cut -d' ' -f1)" = "$WEB_SHA" ]; then
+      cp "$DESKTOP_DIR/godot/web/index.pck" "$NEW/web/index.pck"
+    else
+      echo "== Web oyun paketi endirilir"
+      curl -fsSL --retry 3 -o "$NEW/web/index.pck" "$WEB_URL" || OK=0
+    fi
+    if [ "$OK" = 1 ] && [ -n "$WEB_SHA" ] && [ "$(sha256sum "$NEW/web/index.pck" | cut -d' ' -f1)" != "$WEB_SHA" ]; then
+      echo "(Web oyun paketinin sha256-sı uyğun gəlmir)"; OK=0
+    fi
+  fi
   if [ "$OK" = 1 ]; then
     rm -rf "$DESKTOP_DIR/godot" && mv "$NEW" "$DESKTOP_DIR/godot"
     echo "== Windows (Godot) versiyası: $(cat "$DESKTOP_DIR/godot/version.json" 2>/dev/null)"
