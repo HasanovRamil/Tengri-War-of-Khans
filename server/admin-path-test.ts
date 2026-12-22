@@ -63,7 +63,7 @@ try {
   const bare = await get('/');
   const home = await bare.text();
   check(bare.status === 200 && home.includes('TENGRI') && !home.includes('data-admin-panel'), 'the bare address is the official website, not a redirect (no loop when the domain reaches the server directly)');
-  check((await get('/styles.css')).status === 200 && (await get('/robots.txt')).status === 200 && (await get('/sitemap.xml')).status === 200, 'the website files are served');
+  check((await get('/styles.css')).status === 200 && (await get('/i18n.js')).status === 200 && (await get('/robots.txt')).status === 200 && (await get('/sitemap.xml')).status === 200, 'the website files are served');
   check((await get('/README.md')).status === 404 && (await get('/readme.md')).status === 404, 'the website README is not served');
   check(!(await (await get('/sitemap.xml')).text()).includes(good), 'the sitemap does not carry the panel address');
 

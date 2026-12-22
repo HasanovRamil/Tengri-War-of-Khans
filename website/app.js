@@ -4,6 +4,68 @@
   const config = window.TENGRI_SITE_CONFIG || {};
   $("year").textContent = new Date().getFullYear();
 
+  // ---------- languages (website/i18n.js: the game's languages) ----------
+  // The language is the one in the address (?lang=az), else the one picked here before, else the browser's first
+  // language the game has, else English. A pick is kept in this browser (localStorage, nothing is sent anywhere).
+  const I18N = window.TENGRI_I18N || { LANGS: [["en", "English"]], FALLBACK: "en", T: {} };
+  const CODES = I18N.LANGS.map((l) => l[0]);
+  const known = (code) => { const c = String(code || "").toLowerCase().split(/[-_]/)[0]; return CODES.includes(c) ? c : ""; };
+  const stored = () => { try { return localStorage.getItem("tengri-lang"); } catch (e) { return null; } };
+  const fromBrowser = () => (navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language]).map(known).find(Boolean);
+  let lang = known(new URLSearchParams(location.search).get("lang")) || known(stored()) || fromBrowser() || I18N.FALLBACK;
+  const t = (key, params) => {
+    const e = I18N.T[key];
+    let out = e ? (e[lang] ?? e[I18N.FALLBACK] ?? "") : key;
+    if (params) Object.keys(params).forEach((k) => { out = out.split("{" + k + "}").join(String(params[k])); });
+    return out;
+  };
+  const SITE = "https://tengriwarofkhans.com/";
+  const langChanged = []; // what the rest of the page redraws after a new pick
+  const applyLang = () => {
+    document.documentElement.lang = lang;
+    document.querySelectorAll("[data-i18n]").forEach((el) => { el.textContent = t(el.dataset.i18n); });
+    document.querySelectorAll("[data-i18n-html]").forEach((el) => { el.innerHTML = t(el.dataset.i18nHtml); });
+    document.querySelectorAll("[data-i18n-attr]").forEach((el) => el.dataset.i18nAttr.split(";").forEach((pair) => {
+      const [attr, key] = pair.split(":").map((x) => x.trim());
+      if (attr && key) el.setAttribute(attr, t(key));
+    }));
+    const canon = $("canonical");
+    if (canon) canon.href = lang === I18N.FALLBACK ? SITE : SITE + "?lang=" + lang;
+    $("langCode").textContent = lang.toUpperCase();
+    document.querySelectorAll("#langMenu [data-lang]").forEach((a) => {
+      const on = a.dataset.lang === lang;
+      a.classList.toggle("on", on);
+      if (on) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current");
+    });
+  };
+  applyLang();
+
+  // the language picker in the bar
+  const langBtn = $("langBtn");
+  const langMenu = $("langMenu");
+  const setMenu = (open) => { langMenu.hidden = !open; langBtn.setAttribute("aria-expanded", String(open)); };
+  langBtn.addEventListener("click", (e) => {
+    e.stopPropagation();
+    // one menu at a time on a phone
+    $("nav").classList.remove("open");
+    $("menuToggle").setAttribute("aria-expanded", "false");
+    setMenu(langMenu.hidden);
+  });
+  document.addEventListener("click", (e) => { if (!langMenu.hidden && !e.target.closest("#lang")) setMenu(false); });
+  langMenu.querySelectorAll("[data-lang]").forEach((a) => a.addEventListener("click", (e) => {
+    e.preventDefault();
+    lang = a.dataset.lang;
+    try { localStorage.setItem("tengri-lang", lang); } catch (err) { /* only this visit */ }
+    // the address names the language, so a shared link opens in it (English: the plain address)
+    const q = new URLSearchParams(location.search);
+    if (lang === I18N.FALLBACK) q.delete("lang"); else q.set("lang", lang);
+    const qs = q.toString();
+    try { history.replaceState(null, "", location.pathname + (qs ? "?" + qs : "") + location.hash); } catch (err) { /* the address stays */ }
+    setMenu(false);
+    applyLang();
+    langChanged.forEach((f) => f());
+  }));
+
   // store links from config.js
   if (config.playStoreUrl) document.querySelectorAll('#playStoreLink, .js-play').forEach((a) => { a.href = config.playStoreUrl; });
   if (config.itchUrl) document.querySelectorAll('#itchLink, .js-itch').forEach((a) => { a.href = config.itchUrl; });
@@ -25,7 +87,7 @@
   window.addEventListener("scroll", onScroll, { passive: true });
   const menu = $("menuToggle");
   const links = $("nav");
-  menu.addEventListener("click", () => { const open = links.classList.toggle("open"); menu.setAttribute("aria-expanded", String(open)); });
+  menu.addEventListener("click", () => { setMenu(false); const open = links.classList.toggle("open"); menu.setAttribute("aria-expanded", String(open)); });
   links.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => { links.classList.remove("open"); menu.setAttribute("aria-expanded", "false"); }));
 
   // reveal on scroll
@@ -40,23 +102,30 @@
   const search = $("kingdomSearch");
   let kingdoms = [];
   const render = () => {
-    const q = search.value.trim().toLocaleLowerCase();
-    const list = kingdoms.filter((k) => [k.name, k.short, k.king, k.title].join(" ").toLocaleLowerCase().includes(q));
-    grid.innerHTML = list.map((k) => `<article class="k-card reveal"><div class="k-art" style="background-image:url('/img/kings/${encodeURIComponent(k.id)}.webp')"></div><div class="k-info"><small>${esc(k.title || "Ruler")}</small><h3>${esc(k.short)}</h3><p>${esc(k.king)}</p></div></article>`).join("")
-      || '<div class="empty">No kingdom matches your search</div>';
+    const q = search.value.trim().toLocaleLowerCase(lang);
+    // the kingdom in the chosen language (the game's own translations); Azerbaijani is the data itself
+    const inLang = (k) => (lang !== "az" && k.t && k.t[lang]) || k;
+    // a search finds a kingdom by its name in the chosen language and in Azerbaijani
+    const list = kingdoms.filter((k) => { const n = inLang(k); return [n.name, n.short, n.king, n.title, k.name, k.short, k.king].join(" ").toLocaleLowerCase(lang).includes(q); });
+    grid.innerHTML = list.map((k) => { const n = inLang(k); return `<article class="k-card reveal"><div class="k-art" style="background-image:url('/img/kings/${encodeURIComponent(k.id)}.webp')"></div><div class="k-info"><small>${esc(n.title || t("kingdoms.ruler"))}</small><h3>${esc(n.short)}</h3><p>${esc(n.king)}</p></div></article>`; }).join("")
+      || `<div class="empty">${esc(t("kingdoms.none"))}</div>`;
     reveal(grid);
   };
+  let failed = false;
+  const showFailed = () => { grid.innerHTML = `<div class="empty">${esc(t("kingdoms.failed"))}</div>`; };
   search.addEventListener("input", render);
+  langChanged.push(() => { if (failed) showFailed(); else if (kingdoms.length) render(); });
   fetch("/data/kingdoms.json").then((r) => (r.ok ? r.json() : Promise.reject())).then((d) => { kingdoms = d; render(); })
-    .catch(() => { grid.innerHTML = '<div class="empty">The kingdoms could not be loaded. Please refresh the page.</div>'; });
+    .catch(() => { failed = true; showFailed(); });
 
   // screenshots with a viewer
   const shots = $("shotGrid");
   const lb = $("lightbox");
   const lbImg = $("lbImg");
   const SHOTS = 6;
-  shots.innerHTML = Array.from({ length: SHOTS }, (_, i) => `<div class="shot reveal" role="button" tabindex="0" aria-label="Screenshot ${i + 1}" data-src="/img/shots/${i + 1}.webp" style="background-image:url('/img/shots/${i + 1}.webp')"></div>`).join("");
+  shots.innerHTML = Array.from({ length: SHOTS }, (_, i) => `<div class="shot reveal" role="button" tabindex="0" aria-label="${esc(t("screens.shot", { n: i + 1 }))}" data-src="/img/shots/${i + 1}.webp" style="background-image:url('/img/shots/${i + 1}.webp')"></div>`).join("");
   reveal(shots);
+  langChanged.push(() => shots.querySelectorAll(".shot").forEach((el, i) => el.setAttribute("aria-label", t("screens.shot", { n: i + 1 }))));
   const open = (src) => { lbImg.style.backgroundImage = `url('${src}')`; lb.hidden = false; };
   const close = () => { lb.hidden = true; };
   shots.addEventListener("click", (e) => { const s = e.target.closest(".shot"); if (s) open(s.dataset.src); });
@@ -71,6 +140,7 @@
   document.addEventListener("keydown", (e) => {
     const k = (e.key || "").toLowerCase();
     if (k === "escape" && !lb.hidden) close();
+    if (k === "escape" && !langMenu.hidden) { setMenu(false); langBtn.focus(); }
     const ctrl = e.ctrlKey || e.metaKey;
     if (k === "f12" || (ctrl && e.shiftKey && ["i", "j", "c", "k"].includes(k)) || (ctrl && e.altKey && ["i", "j", "c", "u"].includes(k)) || (ctrl && ["u", "s", "p"].includes(k))) {
       e.preventDefault();
