@@ -55,7 +55,10 @@ static func picture(rid: String, type: String) -> Texture2D:
 		return null
 	var key := rid + "|" + type
 	if not _made.has(key):
-		_made[key] = _make(rid, "%s_%s" % [_set_of[rid], type])
+		var dress: String = _set_of[rid]
+		if Rules.is_naval(type):
+			dress = _data.fleets.get(dress, dress)
+		_made[key] = _make(rid, "%s_%s" % [dress, type])
 	return _made[key]
 
 

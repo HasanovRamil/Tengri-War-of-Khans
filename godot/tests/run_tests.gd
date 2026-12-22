@@ -26,7 +26,7 @@ func _initialize() -> void:
 	_prices()
 	_soldier_art()
 	# a check section that crashed never reaches its checks: treat a short run as a failure
-	const EXPECTED := 25 + 10 + 7 + 5 + 4 + 5
+	const EXPECTED := 25 + 10 + 7 + 5 + 4 + 6
 	if checks < EXPECTED:
 		print("FAIL only %d of %d checks ran (a section crashed)" % [checks, EXPECTED])
 		failed += 1
@@ -344,5 +344,6 @@ func _soldier_art() -> void:
 	var a := SoldierArt.picture("england.i-edvard", "warrior")
 	var b := SoldierArt.picture("france.filipp-avqust", "warrior")
 	check(a != null and b != null and a.get_image().get_data() != b.get_image().get_data(), "soldier sets: two states of one set look different")
+	check(SoldierArt.picture("england.i-edvard", "ship") != null and SoldierArt.picture("rome.neron", "bigShip") != null and SoldierArt.picture("rome.neron", "boat") == null, "soldier sets: a set sails the ships of its fleet")
 	check(SoldierArt.picture("babylon.hammurapi", "catapult") == null, "soldier sets: a ram is not shown as a catapult")
 	check(SoldierArt.picture("ottoman.fatih-sultan-mehmed", "warrior") == null and SoldierArt.picture("ottoman.ii-ebdulhemid", "warrior") != null, "soldier sets: states with painted soldiers keep them")

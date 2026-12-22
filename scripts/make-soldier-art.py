@@ -74,6 +74,25 @@ def cloth(alpha, x0):
     return l, r, top, bot
 
 
+def masthead_cloth(alpha):
+    """A ship's flag: right of the highest point of the picture, down to the first row where nothing is left of it"""
+    y0 = int(np.where(alpha.any(1))[0][0])
+    row = np.where(alpha[y0 + 2])[0]
+    x0 = int(row[0])
+    while alpha[y0 + 2, x0]:
+        x0 += 1
+    a = alpha.copy()
+    a[:, :x0 + 1] = False
+    n = a[:, x0 + 1:x0 + 12].sum(1)
+    first = y0 + int(np.where(n[y0:] > 7)[0][0])
+    last = first
+    while n[last + 1] > 3:
+        last += 1
+    a[:first] = False
+    a[last + 14:] = False
+    return cloth(a, x0)
+
+
 def coat(img, x0):
     """The strong blue coat of a shared set, left of the pole"""
     a = np.asarray(img).astype(np.float32)
@@ -103,12 +122,16 @@ def one(job):
     path, tint = job
     img = king.cutout(path)
     # a drawn sword is as grey as the floor, so men on foot are left as the first cut made them
-    if path.stem.split('_')[1] in ('rider', 'horseArcher', 'catapult') or path.stem in ('persia_archer', 'persia_spearman'):
+    if path.stem.split('_')[1] in ('rider', 'horseArcher', 'catapult', 'boat', 'ship', 'bigShip') or path.stem in ('persia_archer', 'persia_spearman'):
         img = clear_ground(path, img)
     img = king.fit(img, SIZE)
     alpha = np.asarray(img)[..., 3] > 110
-    x0 = pole_right(alpha)
-    l, r, top, bot = cloth(alpha, x0)
+    if path.stem.split('_')[1] in ('boat', 'ship', 'bigShip'):
+        x0 = 0
+        l, r, top, bot = masthead_cloth(alpha)
+    else:
+        x0 = pole_right(alpha)
+        l, r, top, bot = cloth(alpha, x0)
     name = path.stem
     img.save(OUT / f'{name}.webp', 'WEBP', lossless=True, quality=100, method=6)
     if tint:
@@ -116,6 +139,19 @@ def one(job):
         if t is not None:
             t.save(OUT / f'{name}.tint.webp', 'WEBP', lossless=True, quality=100, method=6)
     return name, {'x': l, 'top': top, 'bottom': bot}
+
+
+READY = {'galley': 'sparta/T3/sparta', 'junk': 'mongols/T3/mongols', 'longship': 'vikings/T3/vikings'}
+
+
+def ready_ships():
+    """Ships that were painted earlier for one state and serve other sets too: only their flag is new"""
+    for name, src in READY.items():
+        for kind in ('ship', 'bigShip'):
+            img = Image.open(ROOT / f'godot/art/units/{src}_{kind}_L3.webp').convert('RGBA')
+            l, r, top, bot = masthead_cloth(np.asarray(img)[..., 3] > 127)
+            img.save(OUT / f'{name}_{kind}.webp', 'WEBP', lossless=True, quality=100, method=6)
+            yield f'{name}_{kind}', {'x': l, 'top': top, 'bottom': bot}
 
 
 if __name__ == '__main__':
@@ -126,8 +162,9 @@ if __name__ == '__main__':
     with Pool(2) as pool:
         for name, c in pool.map(one, jobs):
             data['cloth'][name] = c
-            if not (50 < len(c['top']) < 130):
+            if not (25 < len(c['top']) < 130):
                 print('look at the flag of', name, len(c['top']))
+    data['cloth'].update(ready_ships())
     data['cloth'] = dict(sorted(data['cloth'].items()))
     write(data)
     print(len(jobs), 'pictures')
