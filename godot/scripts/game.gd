@@ -1388,7 +1388,7 @@ func _announce_round() -> void:
 	_king_note.grow_horizontal = Control.GROW_DIRECTION_BOTH
 	_king_note.grow_vertical = Control.GROW_DIRECTION_BOTH
 	var tw := _king_note.create_tween()
-	tw.tween_interval(3.0)
+	tw.tween_interval(7.0) # it lets taps through, so the player can play on under it
 	tw.tween_property(_king_note, "modulate:a", 0.0, 0.4)
 	tw.tween_callback(_king_note.queue_free)
 
@@ -3102,6 +3102,8 @@ func _starter_name() -> String:
 
 ## "Turu bitir" was pressed: a short banner says who goes first in this round
 func _show_starter() -> void:
+	if is_instance_valid(_king_note):
+		_king_note.queue_free()
 	_refresh_rail()
 	if _rail_ids.size() < 2:
 		return
