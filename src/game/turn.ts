@@ -159,8 +159,7 @@ export function resolveRound(prev: GameState, orders: Record<string, Order[]>, f
   }
 
   // Faza 1: Tikinti, arasdirma, diplomatiya ve ordu cixarma (hami ucun birinci isleyir)
-  // A ruler's death (rebellion) stops income only: the army still obeys and what is left in the
-  // treasury may still be spent, e.g. to defend the cities.
+  // After a ruler's death (rebellion) only the army on the map still obeys: applyOrder refuses the rest (LEADERLESS_KINDS).
   for (const p of ordered) {
     if (!p.alive) continue;
     for (const o of orders[p.id] ?? []) {
@@ -678,7 +677,12 @@ export function applyOrder(s: GameState, p: Player, o: Order, ev: GameEvent[]): 
   updateExplored(s, p.id);
 }
 
+/** Between a ruler's death and his return only the soldiers, ships and commanders left on the map take orders: they walk,
+ *  sail, board and land, and fight. No capture, training, building, research, raid or diplomacy (Ramil, 2026-12-22). */
+export const LEADERLESS_KINDS = new Set<Order['kind']>(['move', 'attack', 'embark', 'disembark']);
+
 function applyOrderInner(s: GameState, p: Player, o: Order, ev: GameEvent[]): void {
+  if (p.rebellion > 0 && !LEADERLESS_KINDS.has(o.kind)) return fail(ev, p, 'Hökmdarın ölüb! {n} tur sonra sağalacaq. O vaxta qədər yalnız hərəkət və hücum etmək olar.', { n: p.rebellion });
   switch (o.kind) {
     case 'move': {
       const u = s.units[o.unitId];
