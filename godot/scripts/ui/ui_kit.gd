@@ -468,6 +468,8 @@ static func open_settings(host: Control, on_text: Callable, actions: Array = [],
 			again.call(again))
 		snd[0].add_child(master)
 		var opts := [["sfx", "Effektlər", "speaker"], ["music", "Musiqi", "note"], ["voice", "Səs cavabı", "i_voice"]]
+		if not Sfx.has_voice():
+			opts.pop_back()
 		for i in opts.size():
 			var o: Array = opts[i]
 			var key: String = o[0]

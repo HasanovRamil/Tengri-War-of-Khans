@@ -90,7 +90,7 @@ def main():
         os.remove(os.path.join(kings_dir, f))
     shown = []
     for cid, c in civs.items():
-        src = os.path.join(ROOT, 'godot/art/kings', f'{cid}.webp')
+        src = os.path.join(ROOT, 'godot/art/kings', f'{cid}_2.webp')
         if cid in OLD_STYLE or not os.path.exists(src):
             continue
         im = fit(Image.open(src).convert('RGBA'), 320)

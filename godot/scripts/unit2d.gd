@@ -360,7 +360,7 @@ func _load_3d_king(cid: String, ridx: int) -> Texture2D:
 	var key := "%s_%d" % [cid, ridx]
 	if not _king_3d_cache.has(key):
 		var p1 := "res://art/kings/%s_%d.webp" % [cid, ridx]
-		var p2 := "res://art/kings/%s.webp" % cid
+		var p2 := "res://art/kings/%s_2.webp" % cid
 		if ResourceLoader.exists(p1):
 			_king_3d_cache[key] = load(p1)
 		elif ResourceLoader.exists(p2):

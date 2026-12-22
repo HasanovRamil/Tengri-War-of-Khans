@@ -84,6 +84,9 @@ jobs:
           test -f godot/addons/admob/android/bin/package.gd || printf '# This file is dynamically generated.\nconst VERSION := "v%s"\n' "$ADMOB" > godot/addons/admob/android/bin/package.gd
           find godot/addons/admob/android/bin -maxdepth 2 | head -20
 
+      - name: Painted pictures as lossy WebP (new ones often come with a lossless import)
+        run: python3 scripts/art-imports.py
+
       - name: Check shared tables, rules and conformance
         run: |
           GODOT=~/godot/Godot_v${GODOT_VERSION}-stable_linux.x86_64
