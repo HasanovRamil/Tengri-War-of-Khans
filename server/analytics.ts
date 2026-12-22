@@ -535,7 +535,7 @@ export class Analytics {
    *  token itself is never stored here. Returns true when a row was added. */
   upsertPurchase(p: PurchaseInput, price?: CatalogPrice): boolean {
     const h = sha256(`${p.store}:${p.token}`);
-    const have = this.db.prepare('SELECT id, status, order_id AS orderId FROM purchases WHERE token_hash = ?').get(h) as { id: number; status: string; orderId: string | null } | undefined;
+    const have = this.db.prepare('SELECT id, status, verification, order_id AS orderId FROM purchases WHERE token_hash = ?').get(h) as { id: number; status: string; verification: string; orderId: string | null } | undefined;
     if (!have) {
       this.db.prepare(`INSERT INTO purchases (user_id, store, product_id, category, token_hash, order_id, at, status, verification, market, list_usd_micros, refunded_at)
         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`).run(p.userId, p.store, p.productId, purchaseCategory(p.productId), h, p.orderId ?? null, p.at,
@@ -543,6 +543,8 @@ export class Analytics {
       return true;
     }
     if (p.refundedAt && have.status !== 'refunded') this.db.prepare(`UPDATE purchases SET status = 'refunded', refunded_at = ? WHERE id = ?`).run(p.refundedAt, have.id);
+    // checked with Google later (never the other way round)
+    if (p.verified && have.verification !== 'verified') this.db.prepare(`UPDATE purchases SET verification = 'verified' WHERE id = ?`).run(have.id);
     if (p.orderId && !have.orderId) this.db.prepare('UPDATE purchases SET order_id = ? WHERE id = ?').run(p.orderId, have.id);
     return false;
   }
