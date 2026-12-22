@@ -1,9 +1,9 @@
 extends Node
-## The home screen at phone, tall phone, tablet and PC sizes, without and with a saved game, in all
+## The home screen at phone, tall phone, tablet, PC and phone-on-its-side sizes, without and with a saved game, in all
 ## four languages; checks that every button is there, on the screen, and opens its screen:
 ## xvfb-run -a godot --path godot --rendering-driver opengl3 res://tests/home_shots.tscn
 var OUT := _tmp_dir("godot_home")
-const SIZES := [["phone", Vector2i(720, 1280)], ["tall", Vector2i(540, 1170)], ["tablet", Vector2i(900, 1200)], ["pc", Vector2i(1280, 800)]]
+const SIZES := [["phone", Vector2i(720, 1280)], ["tall", Vector2i(540, 1170)], ["tablet", Vector2i(900, 1200)], ["pc", Vector2i(1280, 800)], ["phone_side", Vector2i(1560, 720)]]
 var fails := 0
 
 

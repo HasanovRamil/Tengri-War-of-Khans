@@ -53,6 +53,38 @@ func _ready() -> void:
 	g._open_menu()
 	await get_tree().create_timer(0.5).timeout
 	await _shot("2_menu")
+	# back to the menu stays in sight however long the cards are (it sits in the foot, not the scroll)
+	var acts: Control = g._ui.find_child("GameActions", true, false)
+	if acts == null or not acts.is_visible_in_tree() or not get_viewport().get_visible_rect().encloses(acts.get_global_rect()):
+		_die("SETTINGS_FAILED: «Əsas menyu» is not in sight in the game's settings")
+		return
+	# a level slider: moving it changes the sound at once and keeps the switch in step
+	var vol: HSlider = g._ui.find_child("Volume_music", true, false)
+	if vol == null:
+		_die("SETTINGS_FAILED: no level slider for the music")
+		return
+	var keep_level: float = Sfx.level("music")
+	vol.value = 0.3
+	if absf(Sfx.level("music") - 0.3) > 0.01:
+		_die("SETTINGS_FAILED: the music slider did not change the level (%s)" % Sfx.level("music"))
+		return
+	vol.value = 0.0
+	if Sfx.get("music"):
+		_die("SETTINGS_FAILED: the music slider at 0 left the music on")
+		return
+	Sfx.set_option("music", true)
+	if Sfx.level("music") <= 0.0:
+		_die("SETTINGS_FAILED: the music switched on at level 0")
+		return
+	Sfx.set_level("music", keep_level)
+	for sc in g._ui.find_children("*", "ScrollContainer", true, false):
+		if sc.is_visible_in_tree():
+			sc.scroll_vertical = 100000
+	await _frames(3)
+	await _shot("2c_menu_end")
+	if g._ui.find_child("Volume_music", true, false) == null:
+		_die("SETTINGS_FAILED: the settings closed")
+		return
 	# a switch only redraws the cards: the window stays open and the sound goes off and on again
 	var before: bool = Sfx.all_on()
 	var master: Button = null

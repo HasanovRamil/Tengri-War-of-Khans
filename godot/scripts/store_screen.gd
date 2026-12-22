@@ -881,6 +881,8 @@ func _tab_free() -> void:
 	var w: Dictionary = Store.wallet
 	var g := _grid(2 if _wide else 1, 14)
 	_content.add_child(g)
+	# a promo code (from Instagram and the like): its Qut, once per account; first, so it is found
+	g.add_child(_promo_card())
 	# a video: +10 Qut (phone apps only: the PC and itch.io builds have no ads)
 	var v: Dictionary = w.get("video", {}) if w.get("video") is Dictionary else {}
 	var vn := int(v.get("n", 0))
@@ -933,8 +935,6 @@ func _tab_free() -> void:
 	# the week's leaderboard
 	var lb: Dictionary = w.get("leaderboard", {}) if w.get("leaderboard") is Dictionary else {}
 	g.add_child(_free_row("lp_f_trophy", I18n.t("Həftəlik liderlik"), I18n.t("{p} xal · {g} oyun", {"p": int(lb.get("pts", 0)), "g": int(lb.get("games", 0))}) + " · " + _week_left_text(), 0.0, I18n.t("Bax"), true, func(): LeaderboardScreen.return_to_scene = "store"; App.go("leaderboard"), "LeaderboardRow"))
-	# a promo code (from Instagram and the like): its Qut, once per account
-	g.add_child(_promo_card())
 	# the level and the day's missions
 	var level := int(w.get("level", 1))
 	var pending := int(w.get("levelPending", 0))

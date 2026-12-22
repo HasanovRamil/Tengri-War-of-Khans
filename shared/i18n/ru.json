@@ -475,7 +475,6 @@
     "Oyun hələ başlamayıb": "Игра ещё не началась",
     "Oyun bitib": "Игра окончена",
     "Bu tur artıq bitib": "Этот ход уже завершён",
-    "Tapılmadı": "Не найдено",
     "Admini bloklamaq olmaz": "Администратора блокировать нельзя",
     "Admin hesabını silmək olmaz": "Учётную запись администратора удалить нельзя",
     "Silmə təsdiqlənmədi": "Удаление не подтверждено",
@@ -1779,7 +1778,18 @@
     "Şikayətin göndərildi. Təşəkkür edirik! Cavabımız «Mesajlar» bölməsinə və e-poçtuna gələcək.": "Жалоба отправлена. Спасибо! Наш ответ придёт в «Сообщения» и на твою почту.",
     "Cavab yaz və ya hədiyyə seç": "Напиши ответ или выбери подарок",
     "Şikayətinə cavab": "Ответ на твою жалобу",
-    "Şikayətin üçün təşəkkür edirik. Oyunumuza diqqət yetirdiyin bizim üçün dəyərlidir.": "Спасибо за жалобу. Нам очень важно твоё внимание к игре."
+    "Şikayətin üçün təşəkkür edirik. Oyunumuza diqqət yetirdiyin bizim üçün dəyərlidir.": "Спасибо за жалобу. Нам очень важно твоё внимание к игре.",
+    "Kupon": "Промокод",
+    "Şikayət": "Жалоба",
+    "Nailiyyət": "Награды",
+    "Bələdçi": "Справка",
+    "Pəncərə": "Окно",
+    "Tam ekran": "Весь экран",
+    "Kupon kodunu daxil et": "Ввести промокод",
+    "Oyun yadda qalır, şikayətdən sonra ona qayıda bilərsən.": "Игра сохранится, после жалобы ты сможешь к ней вернуться.",
+    "{what}: səs səviyyəsi": "{what}: громкость",
+    "Instagram və başqa yerlərdə paylaşdığımız kodu yaz, Qut qazan. Hər kod bir hesaba bir dəfə keçir.": "Введи код, который мы опубликовали в Instagram или в другом месте, и получи Qut. Каждый код действует один раз на аккаунт.",
+    "Yoxlanılır…": "Проверяем…"
   },
   "data": {
     "civs": {

@@ -475,7 +475,6 @@
     "Oyun hələ başlamayıb": "The game hasn't started yet",
     "Oyun bitib": "The game is over",
     "Bu tur artıq bitib": "This turn is already over",
-    "Tapılmadı": "Not found",
     "Admini bloklamaq olmaz": "An admin can't be blocked",
     "Admin hesabını silmək olmaz": "An admin account can't be deleted",
     "Silmə təsdiqlənmədi": "Deletion was not confirmed",
@@ -1779,7 +1778,18 @@
     "Şikayətin göndərildi. Təşəkkür edirik! Cavabımız «Mesajlar» bölməsinə və e-poçtuna gələcək.": "Your complaint was sent. Thank you! Our reply will come to Messages and to your e-mail.",
     "Cavab yaz və ya hədiyyə seç": "Write a reply or choose a gift",
     "Şikayətinə cavab": "Reply to your complaint",
-    "Şikayətin üçün təşəkkür edirik. Oyunumuza diqqət yetirdiyin bizim üçün dəyərlidir.": "Thank you for your complaint. Your attention to our game means a lot to us."
+    "Şikayətin üçün təşəkkür edirik. Oyunumuza diqqət yetirdiyin bizim üçün dəyərlidir.": "Thank you for your complaint. Your attention to our game means a lot to us.",
+    "Kupon": "Promo",
+    "Şikayət": "Complaint",
+    "Nailiyyət": "Awards",
+    "Bələdçi": "Guide",
+    "Pəncərə": "Window",
+    "Tam ekran": "Fullscreen",
+    "Kupon kodunu daxil et": "Enter a promo code",
+    "Oyun yadda qalır, şikayətdən sonra ona qayıda bilərsən.": "The game is saved, you can come back to it after the complaint.",
+    "{what}: səs səviyyəsi": "{what}: volume",
+    "Instagram və başqa yerlərdə paylaşdığımız kodu yaz, Qut qazan. Hər kod bir hesaba bir dəfə keçir.": "Type a code we shared on Instagram or elsewhere and get Qut. Each code works once per account.",
+    "Yoxlanılır…": "Checking…"
   },
   "data": {
     "civs": {
