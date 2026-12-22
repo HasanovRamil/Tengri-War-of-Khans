@@ -28,15 +28,59 @@ static func font(name: String) -> FontFile:
 	if not _fonts.has(name):
 		# load() and not load_dynamic_font(): in an exported game only the imported font is packed
 		var f: FontFile = load("res://fonts/%s.ttf" % name)
-		# emoji and symbols come from bundled fonts: the web build has no system fonts
+		# emoji, symbols and Chinese/Japanese/Korean come from bundled fonts: the web build has no system fonts
 		if not name.begins_with("Noto"):
-			f.fallbacks = [font("NotoEmoji"), font("NotoSansSymbols2"), font("NotoSansMath")]
+			f.fallbacks = _fallbacks(name)
 		# Alegreya draws old-style figures by default ("0" like a small "o", "(0)" → "(o)"): use lining figures
 		if name.begins_with("Alegreya"):
 			var ts := TextServerManager.get_primary_interface()
 			f.opentype_feature_overrides = {ts.name_to_tag("lnum"): 1, ts.name_to_tag("onum"): 0}
 		_fonts[name] = f
 	return _fonts[name]
+
+
+## The weight the Chinese/Japanese/Korean letters take next to each of the game's fonts
+const CJK_WEIGHT := {"Commissioner_500Medium": 500, "Commissioner_700Bold": 700, "Alegreya_800ExtraBold": 800}
+static var _cjk := {}
+static var _cjk_first := ""
+
+
+static func _fallbacks(name: String) -> Array[Font]:
+	var out: Array[Font] = [font("NotoEmoji"), font("NotoSansSymbols2"), font("NotoSansMath")]
+	for c in cjk_order():
+		out.append(_cjk_font(c, int(CJK_WEIGHT.get(name, 500))))
+	return out
+
+
+## Han characters are shared by the three languages but drawn differently: the chosen language's font comes first
+static func cjk_order() -> Array:
+	match I18n.lang:
+		"ja":
+			return ["JP", "SC", "KR"]
+		"ko":
+			return ["KR", "SC", "JP"]
+	return ["SC", "JP", "KR"]
+
+
+static func _cjk_font(region: String, weight: int) -> Font:
+	var key := "%s%d" % [region, weight]
+	if not _cjk.has(key):
+		var v := FontVariation.new()
+		v.base_font = load("res://fonts/NotoSans%s.ttf" % region)
+		v.variation_opentype = {TextServerManager.get_primary_interface().name_to_tag("wght"): weight}
+		_cjk[key] = v
+	return _cjk[key]
+
+
+## After a change of language: put that language's Chinese/Japanese/Korean font first in every loaded font
+static func refresh_fallbacks() -> void:
+	var first: String = cjk_order()[0]
+	if first == _cjk_first:
+		return
+	_cjk_first = first
+	for name in _fonts:
+		if not String(name).begins_with("Noto"):
+			_fonts[name].fallbacks = _fallbacks(name)
 
 
 static func theme() -> Theme:
@@ -88,6 +132,7 @@ static func theme() -> Theme:
 ## Forget the theme so the next screen gets one with the new text size
 static func retheme() -> void:
 	_theme = null
+	refresh_fallbacks()
 
 
 static func box(c: Color, radius := 14, border := Color(0, 0, 0, 0), bottom := 0) -> StyleBoxFlat:

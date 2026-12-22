@@ -220,6 +220,9 @@ const WORDS := {
 	"de": {"restart": "Eine neue Version ist bereit", "restart_btn": "Neu starten", "installer": "Eine neue Version ist da", "installer_btn": "Herunterladen", "update": "Eine neue Version ist da", "update_btn": "Aktualisieren"},
 	"fr": {"restart": "Une nouvelle version est prête", "restart_btn": "Redémarrer", "installer": "Une nouvelle version est disponible", "installer_btn": "Télécharger", "update": "Une nouvelle version est disponible", "update_btn": "Mettre à jour"},
 	"id": {"restart": "Versi baru sudah siap", "restart_btn": "Mulai ulang", "installer": "Ada versi baru", "installer_btn": "Unduh", "update": "Ada versi baru", "update_btn": "Perbarui"},
+	"zh": {"restart": "新版本已就绪", "restart_btn": "重新启动", "installer": "有新版本", "installer_btn": "下载", "update": "有新版本", "update_btn": "更新"},
+	"ja": {"restart": "新しいバージョンの準備ができました", "restart_btn": "再起動", "installer": "新しいバージョンがあります", "installer_btn": "ダウンロード", "update": "新しいバージョンがあります", "update_btn": "アップデート"},
+	"ko": {"restart": "새 버전이 준비됐어요", "restart_btn": "다시 시작", "installer": "새 버전이 나왔어요", "installer_btn": "다운로드", "update": "새 버전이 나왔어요", "update_btn": "업데이트"},
 }
 
 

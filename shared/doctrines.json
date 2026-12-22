@@ -35,6 +35,18 @@
   "id": [
    "Penjarahan: serbuan memberi kerusakan ×1,5 dan masing-masing +2 emas",
    "Tembok butuh +1 batu"
+  ],
+  "zh": [
+   "劫掠：突袭造成 ×1.5 伤害，且每次 +2 黄金",
+   "城墙多花 1 石料"
+  ],
+  "ja": [
+   "略奪：襲撃のダメージ×1.5、1回ごとに+2ゴールド",
+   "城壁の石材+1"
+  ],
+  "ko": [
+   "약탈: 습격 피해 ×1.5, 습격마다 금 +2",
+   "성벽 석재 +1"
   ]
  },
  "greatHuns": {
@@ -73,6 +85,18 @@
   "id": [
    "Pemanah berkuda masih bisa bergerak setelah menembak",
    "Prajurit jalan kaki butuh +1 makanan"
+  ],
+  "zh": [
+   "骑射手射击后仍可移动",
+   "步兵多花 1 食物"
+  ],
+  "ja": [
+   "騎馬弓兵は射撃後も移動できる",
+   "歩兵の食料+1"
+  ],
+  "ko": [
+   "기마 궁수가 사격 후에도 이동 가능",
+   "보병 식량 +1"
   ]
  },
  "gokturk": {
@@ -111,6 +135,18 @@
   "id": [
    "Penunggang bisa mendaki gunung meski tanpa Pendakian Gunung",
    "Riset laut +20%"
+  ],
+  "zh": [
+   "骑兵无需“登山”也能攀登山地",
+   "海洋研究 +20%"
+  ],
+  "ja": [
+   "騎兵は登山なしでも山に登れる",
+   "海の研究+20%"
+  ],
+  "ko": [
+   "등반술 없이도 기병이 산에 오름",
+   "바다 연구 +20%"
   ]
  },
  "seljuk": {
@@ -149,6 +185,18 @@
   "id": [
    "Penunggang +1 gerak di tanah musuh",
    "Tembok lebih lemah (×2,5)"
+  ],
+  "zh": [
+   "骑兵在敌方土地上移动 +1",
+   "城墙较弱（×2.5）"
+  ],
+  "ja": [
+   "敵地で騎兵の移動+1",
+   "城壁が弱い（×2.5）"
+  ],
+  "ko": [
+   "적 땅에서 기병 이동 +1",
+   "약한 성벽 (×2.5)"
   ]
  },
  "ottoman": {
@@ -187,6 +235,18 @@
   "id": [
    "Bangunan di kota yang direbut tetap berfungsi",
    "Penunggang butuh +1 makanan"
+  ],
+  "zh": [
+   "被占领城市的建筑继续运作",
+   "骑兵多花 1 食物"
+  ],
+  "ja": [
+   "占領した都市の建物が稼働し続ける",
+   "騎兵の食料+1"
+  ],
+  "ko": [
+   "점령한 도시의 건물이 계속 작동",
+   "기병 식량 +1"
   ]
  },
  "safavid": {
@@ -225,6 +285,18 @@
   "id": [
    "Pasar: beri 2 → dapat 1",
    "Pemberontakan berlangsung 1 ronde lebih lama"
+  ],
+  "zh": [
+   "市场：给出 2 → 获得 1",
+   "叛乱多持续 1 轮"
+  ],
+  "ja": [
+   "市場：2を渡す → 1をもらう",
+   "反乱が1ラウンド長く続く"
+  ],
+  "ko": [
+   "시장: 2 주고 → 1 받기",
+   "반란이 1라운드 더 길어짐"
   ]
  },
  "timurid": {
@@ -263,6 +335,18 @@
   "id": [
    "Rampasan 5 emas untuk tiap kota yang direbut",
    "Tawaran damai tiba terlambat 1 ronde"
+  ],
+  "zh": [
+   "每占领一座城市掠得 5 黄金",
+   "和平提议晚 1 轮送达"
+  ],
+  "ja": [
+   "都市を占領するたびに5ゴールドの戦利品",
+   "和平の提案が1ラウンド遅れて届く"
+  ],
+  "ko": [
+   "점령한 도시마다 전리품 금 5",
+   "평화 제안이 1라운드 늦게 도착"
   ]
  },
  "goldenHorde": {
@@ -301,6 +385,18 @@
   "id": [
    "Upeti emas yang diterima saat damai +50%",
    "Peningkatan bangunan +1 kayu"
+  ],
+  "zh": [
+   "和平时收到的黄金贡赋 +50%",
+   "建筑升级多花 1 木材"
+  ],
+  "ja": [
+   "和平で受け取る貢納ゴールド+50%",
+   "建物の強化に木材+1"
+  ],
+  "ko": [
+   "평화 조약으로 받는 금 공물 +50%",
+   "건물 강화 목재 +1"
   ]
  },
  "mongols": {
@@ -339,6 +435,18 @@
   "id": [
    "Serbuan menjarah hasil bangunan selama satu ronde",
    "Peningkatan bangunan +1 batu"
+  ],
+  "zh": [
+   "突袭可掠夺建筑一轮的产出",
+   "建筑升级多花 1 石料"
+  ],
+  "ja": [
+   "襲撃で建物の1ラウンド分の産出を奪う",
+   "建物の強化に石材+1"
+  ],
+  "ko": [
+   "습격 시 건물의 1라운드 생산량을 약탈",
+   "건물 강화 석재 +1"
   ]
  },
  "macedon": {
@@ -377,6 +485,18 @@
   "id": [
    "Raja +2 serangan",
    "Pemberontakan berlangsung 2 ronde lebih lama"
+  ],
+  "zh": [
+   "国王攻击 +2",
+   "叛乱多持续 2 轮"
+  ],
+  "ja": [
+   "王の攻撃+2",
+   "反乱が2ラウンド長く続く"
+  ],
+  "ko": [
+   "왕 공격 +2",
+   "반란이 2라운드 더 길어짐"
   ]
  },
  "rome": {
@@ -415,6 +535,18 @@
   "id": [
    "Jalan gratis",
    "Penunggang −1 serangan"
+  ],
+  "zh": [
+   "道路免费",
+   "骑兵攻击 −1"
+  ],
+  "ja": [
+   "道路が無料",
+   "騎兵の攻撃−1"
+  ],
+  "ko": [
+   "도로 무료",
+   "기병 공격 −1"
   ]
  },
  "persia": {
@@ -453,6 +585,18 @@
   "id": [
    "Kota yang setia tetap membayar saat pemberontakan",
    "Tanpa pemanah berkuda"
+  ],
+  "zh": [
+   "忠诚的城市在叛乱期间仍会缴纳",
+   "没有骑射手"
+  ],
+  "ja": [
+   "忠実な都市は反乱中も収入を納める",
+   "騎馬弓兵なし"
+  ],
+  "ko": [
+   "충성스러운 도시는 반란 중에도 금을 냄",
+   "기마 궁수 없음"
   ]
  },
  "mughal": {
@@ -491,6 +635,18 @@
   "id": [
    "Meriam di sebelah gajah +2 serangan",
    "Gajah perang butuh +2 makanan"
+  ],
+  "zh": [
+   "战象旁边的火炮攻击 +2",
+   "战象多花 2 食物"
+  ],
+  "ja": [
+   "象の隣の大砲は攻撃+2",
+   "戦象の食料+2"
+  ],
+  "ko": [
+   "코끼리 옆 대포 공격 +2",
+   "전투 코끼리 식량 +2"
   ]
  },
  "maratha": {
@@ -529,6 +685,18 @@
   "id": [
    "Pendakian Gunung setengah harga",
    "Prajurit jalan kaki −1 pertahanan di medan terbuka"
+  ],
+  "zh": [
+   "“登山”半价",
+   "步兵在开阔地防御 −1"
+  ],
+  "ja": [
+   "登山が半額",
+   "平地で歩兵の防御−1"
+  ],
+  "ko": [
+   "등반술 반값",
+   "개활지에서 보병 방어 −1"
   ]
  },
  "france": {
@@ -567,6 +735,18 @@
   "id": [
    "Meriam di sebelah meriam lain +2 serangan",
    "Kapal butuh +1 kayu"
+  ],
+  "zh": [
+   "身旁有另一门火炮的火炮攻击 +2",
+   "船只多花 1 木材"
+  ],
+  "ja": [
+   "別の大砲の隣の大砲は攻撃+2",
+   "船の木材+1"
+  ],
+  "ko": [
+   "다른 대포 옆 대포 공격 +2",
+   "배 목재 +1"
   ]
  },
  "prussia": {
@@ -605,6 +785,18 @@
   "id": [
    "Prajurit jalan kaki beraksi pada ronde ia dilatih",
    "Kota berkembang lebih lambat (butuh +1 pertumbuhan)"
+  ],
+  "zh": [
+   "步兵训练当轮即可行动",
+   "城市成长较慢（所需增长 +1）"
+  ],
+  "ja": [
+   "歩兵は訓練したラウンドに行動できる",
+   "都市の成長が遅い（必要成長+1）"
+  ],
+  "ko": [
+   "보병이 훈련된 라운드에 바로 행동",
+   "도시 성장이 느림 (필요 성장 +1)"
   ]
  },
  "russia": {
@@ -643,6 +835,18 @@
   "id": [
    "Musuh −1 gerak di tanah Rusia (musim dingin)",
    "Riset +10%"
+  ],
+  "zh": [
+   "敌人在俄罗斯土地上移动 −1（寒冬）",
+   "研究 +10%"
+  ],
+  "ja": [
+   "ロシアの土地では敵の移動−1（冬）",
+   "研究+10%"
+  ],
+  "ko": [
+   "러시아 땅에서 적 이동 −1 (겨울)",
+   "연구 +10%"
   ]
  },
  "china": {
@@ -681,6 +885,18 @@
   "id": [
    "Tembok butuh −1 batu",
    "Penunggang −1 gerak di tanah musuh"
+  ],
+  "zh": [
+   "城墙花费石料 −1",
+   "骑兵在敌方土地上移动 −1"
+  ],
+  "ja": [
+   "城壁の石材−1",
+   "敵地で騎兵の移動−1"
+  ],
+  "ko": [
+   "성벽 석재 −1",
+   "적 땅에서 기병 이동 −1"
   ]
  },
  "japan": {
@@ -719,6 +935,18 @@
   "id": [
    "Samurai dengan nyawa di bawah 3 +2 serangan",
    "Riset diplomasi dan intelijen +20%"
+  ],
+  "zh": [
+   "生命低于 3 的武士攻击 +2",
+   "外交与情报研究 +20%"
+  ],
+  "ja": [
+   "体力3未満の侍は攻撃+2",
+   "外交と諜報の研究+20%"
+  ],
+  "ko": [
+   "체력 3 미만 사무라이 공격 +2",
+   "외교·첩보 연구 +20%"
   ]
  },
  "spain": {
@@ -757,6 +985,18 @@
   "id": [
    "Kota seberang laut +2 emas",
    "Jalan butuh +1 kayu"
+  ],
+  "zh": [
+   "海外城市 +2 黄金",
+   "道路多花 1 木材"
+  ],
+  "ja": [
+   "海外の都市+2ゴールド",
+   "道路の木材+1"
+  ],
+  "ko": [
+   "해외 도시 금 +2",
+   "도로 목재 +1"
   ]
  },
  "england": {
@@ -795,6 +1035,18 @@
   "id": [
    "Kota pelabuhan +1 emas, kapal melihat 1 petak lebih jauh",
    "Penunggang butuh +1 makanan"
+  ],
+  "zh": [
+   "港口城市 +1 黄金，船只视野 +1 格",
+   "骑兵多花 1 食物"
+  ],
+  "ja": [
+   "港のある都市+1ゴールド、船の視界+1マス",
+   "騎兵の食料+1"
+  ],
+  "ko": [
+   "항구 도시 금 +1, 배 시야 +1칸",
+   "기병 식량 +1"
   ]
  }
 }

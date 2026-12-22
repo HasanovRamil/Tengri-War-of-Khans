@@ -8,7 +8,10 @@
   "pt": "Lógade",
   "de": "Logas",
   "fr": "Logade",
-  "id": "Logas"
+  "id": "Logas",
+  "zh": "洛加德",
+  "ja": "ロガス",
+  "ko": "로가스"
  },
  "greatHuns": {
   "az": "Tümənbaşı",
@@ -19,7 +22,10 @@
   "pt": "Comandante de tumen",
   "de": "Tümen-Befehlshaber",
   "fr": "Commandant de tümen",
-  "id": "Panglima tumen"
+  "id": "Panglima tumen",
+  "zh": "万骑长",
+  "ja": "万人隊長",
+  "ko": "만호장"
  },
  "ottoman": {
   "az": "Paşa",
@@ -30,7 +36,10 @@
   "pt": "Paxá",
   "de": "Pascha",
   "fr": "Pacha",
-  "id": "Pasya"
+  "id": "Pasya",
+  "zh": "帕夏",
+  "ja": "パシャ",
+  "ko": "파샤"
  },
  "safavid": {
   "az": "Qorçubaşı",
@@ -41,7 +50,10 @@
   "pt": "Qurchibashi",
   "de": "Qurchibaschi",
   "fr": "Qurchibashi",
-  "id": "Qurchibashi"
+  "id": "Qurchibashi",
+  "zh": "豁儿赤巴失",
+  "ja": "コルチバシ",
+  "ko": "코르치바시"
  },
  "gokturk": {
   "az": "Tarxan",
@@ -52,7 +64,10 @@
   "pt": "Tarkhan",
   "de": "Tarkhan",
   "fr": "Tarkhan",
-  "id": "Tarkhan"
+  "id": "Tarkhan",
+  "zh": "达干",
+  "ja": "タルカン",
+  "ko": "타르칸"
  },
  "seljuk": {
   "az": "Sübaşı",
@@ -63,7 +78,10 @@
   "pt": "Subashi",
   "de": "Subaschi",
   "fr": "Subashi",
-  "id": "Subashi"
+  "id": "Subashi",
+  "zh": "苏巴什",
+  "ja": "スバシ",
+  "ko": "수바시"
  },
  "timurid": {
   "az": "Əmirül-ümərə",
@@ -74,7 +92,10 @@
   "pt": "Amir al-umara",
   "de": "Amir al-umara",
   "fr": "Amir al-umara",
-  "id": "Amir al-umara"
+  "id": "Amir al-umara",
+  "zh": "大埃米尔",
+  "ja": "アミール・アルウマラー",
+  "ko": "아미르 알우마라"
  },
  "goldenHorde": {
   "az": "Bəylərbəyi",
@@ -85,7 +106,10 @@
   "pt": "Beylerbey",
   "de": "Beylerbey",
   "fr": "Beylerbey",
-  "id": "Beylerbey"
+  "id": "Beylerbey",
+  "zh": "贝勒贝伊",
+  "ja": "ベイレルベイ",
+  "ko": "베일레르베이"
  },
  "bulgar": {
   "az": "Boyla",
@@ -96,7 +120,10 @@
   "pt": "Boila",
   "de": "Boila",
   "fr": "Boïla",
-  "id": "Boila"
+  "id": "Boila",
+  "zh": "波伊拉",
+  "ja": "ボイラ",
+  "ko": "보일라"
  },
  "avar": {
   "az": "Tudun",
@@ -107,7 +134,10 @@
   "pt": "Tudun",
   "de": "Tudun",
   "fr": "Tudun",
-  "id": "Tudun"
+  "id": "Tudun",
+  "zh": "吐屯",
+  "ja": "トゥドゥン",
+  "ko": "투둔"
  },
  "persia": {
   "az": "Spadapati",
@@ -118,7 +148,10 @@
   "pt": "Spadapati",
   "de": "Spadapati",
   "fr": "Spadapati",
-  "id": "Spadapati"
+  "id": "Spadapati",
+  "zh": "斯帕达帕提",
+  "ja": "スパダパティ",
+  "ko": "스파다파티"
  },
  "macedon": {
   "az": "Strateq",
@@ -129,7 +162,10 @@
   "pt": "Estratego",
   "de": "Strategos",
   "fr": "Stratège",
-  "id": "Strategos"
+  "id": "Strategos",
+  "zh": "将军",
+  "ja": "ストラテゴス",
+  "ko": "스트라테고스"
  },
  "rome": {
   "az": "Legat",
@@ -140,7 +176,10 @@
   "pt": "Legado",
   "de": "Legat",
   "fr": "Légat",
-  "id": "Legatus"
+  "id": "Legatus",
+  "zh": "副将",
+  "ja": "レガトゥス",
+  "ko": "레가투스"
  },
  "france": {
   "az": "Marşal",
@@ -151,7 +190,10 @@
   "pt": "Marechal",
   "de": "Marschall",
   "fr": "Maréchal",
-  "id": "Marsekal"
+  "id": "Marsekal",
+  "zh": "元帅",
+  "ja": "元帥",
+  "ko": "원수"
  },
  "mughal": {
   "az": "Mənsəbdar",
@@ -162,7 +204,10 @@
   "pt": "Mansabdar",
   "de": "Mansabdar",
   "fr": "Mansabdar",
-  "id": "Mansabdar"
+  "id": "Mansabdar",
+  "zh": "曼萨布达尔",
+  "ja": "マンサブダール",
+  "ko": "만사브다르"
  },
  "maratha": {
   "az": "Senapati",
@@ -173,7 +218,10 @@
   "pt": "Senapati",
   "de": "Senapati",
   "fr": "Senapati",
-  "id": "Senapati"
+  "id": "Senapati",
+  "zh": "塞纳帕提",
+  "ja": "セーナーパティ",
+  "ko": "세나파티"
  },
  "russia": {
   "az": "Voyevoda",
@@ -184,7 +232,10 @@
   "pt": "Voivoda",
   "de": "Woiwode",
   "fr": "Voïvode",
-  "id": "Voivoda"
+  "id": "Voivoda",
+  "zh": "督军",
+  "ja": "ヴォエヴォダ",
+  "ko": "보예보다"
  },
  "spain": {
   "az": "Kapitan-general",
@@ -195,7 +246,10 @@
   "pt": "Capitão-general",
   "de": "Generalkapitän",
   "fr": "Capitaine général",
-  "id": "Kapten jenderal"
+  "id": "Kapten jenderal",
+  "zh": "总司令",
+  "ja": "総司令官",
+  "ko": "총사령관"
  },
  "prussia": {
   "az": "Feldmarşal",
@@ -206,7 +260,10 @@
   "pt": "Marechal de campo",
   "de": "Feldmarschall",
   "fr": "Feld-maréchal",
-  "id": "Marsekal lapangan"
+  "id": "Marsekal lapangan",
+  "zh": "陆军元帅",
+  "ja": "元帥",
+  "ko": "육군 원수"
  },
  "england": {
   "az": "Admiral",
@@ -217,7 +274,10 @@
   "pt": "Almirante",
   "de": "Admiral",
   "fr": "Amiral",
-  "id": "Laksamana"
+  "id": "Laksamana",
+  "zh": "海军上将",
+  "ja": "提督",
+  "ko": "제독"
  },
  "china": {
   "az": "Tszyantszyun",
@@ -228,7 +288,10 @@
   "pt": "Jiangjun",
   "de": "Jiangjun",
   "fr": "Jiangjun",
-  "id": "Jiangjun"
+  "id": "Jiangjun",
+  "zh": "将军",
+  "ja": "将軍",
+  "ko": "장군"
  },
  "mongols": {
   "az": "Noyan",
@@ -239,7 +302,10 @@
   "pt": "Noyan",
   "de": "Noyan",
   "fr": "Noyan",
-  "id": "Noyan"
+  "id": "Noyan",
+  "zh": "那颜",
+  "ja": "ノヤン",
+  "ko": "노얀"
  },
  "japan": {
   "az": "Taişo",
@@ -250,7 +316,10 @@
   "pt": "Taishō",
   "de": "Taishō",
   "fr": "Taishō",
-  "id": "Taishō"
+  "id": "Taishō",
+  "zh": "大将",
+  "ja": "大将",
+  "ko": "다이쇼"
  },
  "akkoyunlu": {
   "az": "Əmir",
@@ -261,7 +330,10 @@
   "pt": "Emir",
   "de": "Emir",
   "fr": "Émir",
-  "id": "Amir"
+  "id": "Amir",
+  "zh": "埃米尔",
+  "ja": "アミール",
+  "ko": "아미르"
  },
  "karakoyunlu": {
   "az": "Bəy",
@@ -272,7 +344,10 @@
   "pt": "Bei",
   "de": "Bey",
   "fr": "Bey",
-  "id": "Bey"
+  "id": "Bey",
+  "zh": "贝伊",
+  "ja": "ベイ",
+  "ko": "베이"
  },
  "afshar": {
   "az": "Sərdar",
@@ -283,7 +358,10 @@
   "pt": "Sardar",
   "de": "Sardar",
   "fr": "Sardar",
-  "id": "Sardar"
+  "id": "Sardar",
+  "zh": "萨达尔",
+  "ja": "サルダール",
+  "ko": "사르다르"
  },
  "ghaznavid": {
   "az": "Hacib",
@@ -294,7 +372,10 @@
   "pt": "Hajib",
   "de": "Hadschib",
   "fr": "Hajib",
-  "id": "Hajib"
+  "id": "Hajib",
+  "zh": "哈吉布",
+  "ja": "ハージブ",
+  "ko": "하집"
  },
  "khazar": {
   "az": "Tarxan",
@@ -305,7 +386,10 @@
   "pt": "Tarkhan",
   "de": "Tarkhan",
   "fr": "Tarkhan",
-  "id": "Tarkhan"
+  "id": "Tarkhan",
+  "zh": "达干",
+  "ja": "タルカン",
+  "ko": "타르칸"
  },
  "uyghur": {
   "az": "Sengün",
@@ -316,7 +400,10 @@
   "pt": "Sengün",
   "de": "Sengün",
   "fr": "Sengün",
-  "id": "Sengün"
+  "id": "Sengün",
+  "zh": "将军",
+  "ja": "センギュン",
+  "ko": "셍귄"
  },
  "karakhanid": {
   "az": "Sübaşı",
@@ -327,7 +414,10 @@
   "pt": "Subashi",
   "de": "Subaschi",
   "fr": "Subashi",
-  "id": "Subashi"
+  "id": "Subashi",
+  "zh": "苏巴什",
+  "ja": "スバシ",
+  "ko": "수바시"
  },
  "khwarazm": {
   "az": "Sipəhsalar",
@@ -338,7 +428,10 @@
   "pt": "Sipahsalar",
   "de": "Sipahsalar",
   "fr": "Sipahsalar",
-  "id": "Sipahsalar"
+  "id": "Sipahsalar",
+  "zh": "大司令",
+  "ja": "シパフサーラール",
+  "ko": "시파흐살라르"
  },
  "mamluk": {
   "az": "Əmir",
@@ -349,7 +442,10 @@
   "pt": "Emir",
   "de": "Emir",
   "fr": "Émir",
-  "id": "Amir"
+  "id": "Amir",
+  "zh": "埃米尔",
+  "ja": "アミール",
+  "ko": "아미르"
  },
  "hephthalite": {
   "az": "Tarxan",
@@ -360,7 +456,10 @@
   "pt": "Tarkhan",
   "de": "Tarkhan",
   "fr": "Tarkhan",
-  "id": "Tarkhan"
+  "id": "Tarkhan",
+  "zh": "达干",
+  "ja": "タルカン",
+  "ko": "타르칸"
  },
  "eldiguzid": {
   "az": "Əmir",
@@ -371,7 +470,10 @@
   "pt": "Emir",
   "de": "Emir",
   "fr": "Émir",
-  "id": "Amir"
+  "id": "Amir",
+  "zh": "埃米尔",
+  "ja": "アミール",
+  "ko": "아미르"
  },
  "egypt": {
   "az": "Mer-meşa",
@@ -382,7 +484,10 @@
   "pt": "Mer-mesha",
   "de": "Mer-mescha",
   "fr": "Mer-mesha",
-  "id": "Mer-mesha"
+  "id": "Mer-mesha",
+  "zh": "军队统帅",
+  "ja": "メル・メシャ",
+  "ko": "메르메샤"
  },
  "poland": {
   "az": "Hetman",
@@ -393,7 +498,10 @@
   "pt": "Hetman",
   "de": "Hetman",
   "fr": "Hetman",
-  "id": "Hetman"
+  "id": "Hetman",
+  "zh": "盖特曼",
+  "ja": "ヘトマン",
+  "ko": "헤트만"
  },
  "lithuania": {
   "az": "Voyevoda",
@@ -404,7 +512,10 @@
   "pt": "Voivoda",
   "de": "Woiwode",
   "fr": "Voïvode",
-  "id": "Voivoda"
+  "id": "Voivoda",
+  "zh": "督军",
+  "ja": "ヴォエヴォダ",
+  "ko": "보예보다"
  },
  "hungary": {
   "az": "Kapitan",
@@ -415,7 +526,10 @@
   "pt": "Capitão",
   "de": "Hauptmann",
   "fr": "Capitaine",
-  "id": "Kapten"
+  "id": "Kapten",
+  "zh": "统领",
+  "ja": "隊長",
+  "ko": "대장"
  },
  "ayyubid": {
   "az": "Əmir",
@@ -426,7 +540,10 @@
   "pt": "Emir",
   "de": "Emir",
   "fr": "Émir",
-  "id": "Amir"
+  "id": "Amir",
+  "zh": "埃米尔",
+  "ja": "アミール",
+  "ko": "아미르"
  },
  "byzantium": {
   "az": "Domestik",
@@ -437,7 +554,10 @@
   "pt": "Doméstico",
   "de": "Domestikos",
   "fr": "Domestique",
-  "id": "Domestikos"
+  "id": "Domestikos",
+  "zh": "御林军统领",
+  "ja": "ドメスティコス",
+  "ko": "도메스티코스"
  },
  "sassanid": {
   "az": "Spahbed",
@@ -448,7 +568,10 @@
   "pt": "Spahbed",
   "de": "Spahbed",
   "fr": "Spahbed",
-  "id": "Spahbed"
+  "id": "Spahbed",
+  "zh": "斯帕贝德",
+  "ja": "スパフベド",
+  "ko": "스파흐베드"
  },
  "babylon": {
   "az": "Rab-tabbahi",
@@ -459,7 +582,10 @@
   "pt": "Rab-tabbahi",
   "de": "Rab-tabbahi",
   "fr": "Rab-tabbahi",
-  "id": "Rab-tabbahi"
+  "id": "Rab-tabbahi",
+  "zh": "拉布塔巴希",
+  "ja": "ラブ・タッバヒ",
+  "ko": "랍타바히"
  },
  "assyria": {
   "az": "Turtanu",
@@ -470,7 +596,10 @@
   "pt": "Turtanu",
   "de": "Turtanu",
   "fr": "Turtanu",
-  "id": "Turtanu"
+  "id": "Turtanu",
+  "zh": "图尔塔努",
+  "ja": "トゥルタヌ",
+  "ko": "투르타누"
  },
  "hittite": {
   "az": "Qal-meşedi",
@@ -481,7 +610,10 @@
   "pt": "Gal-mesedi",
   "de": "Gal-mesedi",
   "fr": "Gal-mesedi",
-  "id": "Gal-mesedi"
+  "id": "Gal-mesedi",
+  "zh": "卫队长",
+  "ja": "ガル・メシェディ",
+  "ko": "갈메세디"
  },
  "austria": {
   "az": "Feldmarşal",
@@ -492,7 +624,10 @@
   "pt": "Marechal de campo",
   "de": "Feldmarschall",
   "fr": "Feld-maréchal",
-  "id": "Marsekal lapangan"
+  "id": "Marsekal lapangan",
+  "zh": "陆军元帅",
+  "ja": "元帥",
+  "ko": "육군 원수"
  },
  "sweden": {
   "az": "Feldmarşal",
@@ -503,7 +638,10 @@
   "pt": "Marechal de campo",
   "de": "Feldmarschall",
   "fr": "Feld-maréchal",
-  "id": "Marsekal lapangan"
+  "id": "Marsekal lapangan",
+  "zh": "陆军元帅",
+  "ja": "元帥",
+  "ko": "육군 원수"
  },
  "portugal": {
   "az": "Kapitan-mor",
@@ -514,7 +652,10 @@
   "pt": "Capitão-mor",
   "de": "Generalkapitän",
   "fr": "Capitaine-major",
-  "id": "Kapten-mayor"
+  "id": "Kapten-mayor",
+  "zh": "总督船长",
+  "ja": "総隊長",
+  "ko": "카피탕모르"
  },
  "netherlands": {
   "az": "Leytenant-admiral",
@@ -525,7 +666,10 @@
   "pt": "Tenente-almirante",
   "de": "Leutnant-Admiral",
   "fr": "Lieutenant-amiral",
-  "id": "Letnan laksamana"
+  "id": "Letnan laksamana",
+  "zh": "海军中将",
+  "ja": "副提督",
+  "ko": "부제독"
  },
  "georgia": {
   "az": "Amirspasalar",
@@ -536,7 +680,10 @@
   "pt": "Amirspasalar",
   "de": "Amirspasalar",
   "fr": "Amirspasalar",
-  "id": "Amirspasalar"
+  "id": "Amirspasalar",
+  "zh": "阿米尔斯帕萨拉尔",
+  "ja": "アミルスパサラール",
+  "ko": "아미르스파살라르"
  },
  "zulu": {
   "az": "İnduna",
@@ -547,7 +694,10 @@
   "pt": "Induna",
   "de": "Induna",
   "fr": "Induna",
-  "id": "Induna"
+  "id": "Induna",
+  "zh": "因杜纳",
+  "ja": "インドゥナ",
+  "ko": "인두나"
  },
  "mali": {
   "az": "Farin",
@@ -558,7 +708,10 @@
   "pt": "Farin",
   "de": "Farin",
   "fr": "Farin",
-  "id": "Farin"
+  "id": "Farin",
+  "zh": "法林",
+  "ja": "ファリン",
+  "ko": "파린"
  },
  "inca": {
   "az": "Apuskipay",
@@ -569,7 +722,10 @@
   "pt": "Apusquipay",
   "de": "Apusquipay",
   "fr": "Apusquipay",
-  "id": "Apusquipay"
+  "id": "Apusquipay",
+  "zh": "阿普斯基帕伊",
+  "ja": "アプスキパイ",
+  "ko": "아푸스키파이"
  },
  "aztec": {
   "az": "Tlakatekatl",
@@ -580,7 +736,10 @@
   "pt": "Tlacateccatl",
   "de": "Tlacateccatl",
   "fr": "Tlacateccatl",
-  "id": "Tlacateccatl"
+  "id": "Tlacateccatl",
+  "zh": "特拉卡特卡特尔",
+  "ja": "トラカテッカトル",
+  "ko": "틀라카테카틀"
  },
  "sparta": {
   "az": "Polemarx",
@@ -591,7 +750,10 @@
   "pt": "Polemarco",
   "de": "Polemarch",
   "fr": "Polémarque",
-  "id": "Polemarkhos"
+  "id": "Polemarkhos",
+  "zh": "军事执政官",
+  "ja": "ポレマルコス",
+  "ko": "폴레마르코스"
  },
  "vikings": {
   "az": "Yarl",
@@ -602,7 +764,10 @@
   "pt": "Jarl",
   "de": "Jarl",
   "fr": "Jarl",
-  "id": "Jarl"
+  "id": "Jarl",
+  "zh": "雅尔",
+  "ja": "ヤール",
+  "ko": "야를"
  },
  "saka": {
   "az": "Tarxan",
@@ -613,6 +778,9 @@
   "pt": "Tarkhan",
   "de": "Tarkhan",
   "fr": "Tarkhan",
-  "id": "Tarkhan"
+  "id": "Tarkhan",
+  "zh": "达干",
+  "ja": "タルカン",
+  "ko": "타르칸"
  }
 }

@@ -36,7 +36,7 @@ function ok(cond: unknown, what: string) {
 
 const LANGS = ['az', 'en', 'tr', 'ru'] as const;
 // the Godot game's other languages (godot/scripts/app.gd LANGS): their texts live in the same file
-const MORE_LANGS = ['es', 'pt', 'de', 'fr', 'id'];
+const MORE_LANGS = ['es', 'pt', 'de', 'fr', 'id', 'zh', 'ja', 'ko'];
 const any = (t: object) => t as Record<string, string>;
 const canon = (v: unknown): string => JSON.stringify(v, (_k, x) => (x && typeof x === 'object' && !Array.isArray(x) ? Object.fromEntries(Object.keys(x).sort().map((k) => [k, x[k]])) : x));
 const hash = (v: unknown) => crypto.createHash('sha256').update(canon(v)).digest('hex');
