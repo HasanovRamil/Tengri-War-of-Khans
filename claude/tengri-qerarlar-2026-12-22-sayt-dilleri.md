@@ -11,6 +11,9 @@
 - `hreflang` linkləri səhifədə və `sitemap.xml`-də. Kiçik telefonda (≤420px) zolaqdakı «Oyna» düyməsi yalnız ikondur,
   planşetdə (≤1000px) zolaqda loqonun yanındakı yazı gizlənir ki, dil düyməsinə yer qalsın.
 
+## PR
+#100
+
 ## Fayllar
 `website/i18n.js` (yeni), `website/index.html`, `website/app.js`, `website/styles.css`, `website/data/kingdoms.json`,
 `website/sitemap.xml`, `website/README.md`, `scripts/build-website.py`, `server/admin-path-test.ts`.
