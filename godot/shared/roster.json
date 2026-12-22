@@ -123,7 +123,7 @@
    "name": "Ernək",
    "rarity": "standard",
    "legacy": null,
-   "portrait": null,
+   "portrait": "europeanHuns.ernek",
    "unique": {
     "name": "Qara dəniz Akınçısı",
     "role": "Atlı oxçu",
@@ -348,7 +348,7 @@
    "name": "Ho-han-ye",
    "rarity": "standard",
    "legacy": null,
-   "portrait": null,
+   "portrait": "greatHuns.ho-han-ye",
    "unique": {
     "name": "Şanyü Mühafizəçisi",
     "role": "Ağır süvari",
@@ -630,7 +630,7 @@
    "name": "Osman Qazi",
    "rarity": "epic",
    "legacy": null,
-   "portrait": null,
+   "portrait": "ottoman.osman-qazi",
    "unique": {
     "name": "Alp Qazi Atlısı",
     "role": "Zərbə süvarisi",
@@ -648,7 +648,7 @@
    "name": "Orxan Qazi",
    "rarity": "rare",
    "legacy": null,
-   "portrait": null,
+   "portrait": "ottoman.orxan-qazi",
    "unique": {
     "name": "Yaya və Müsəlləm",
     "role": "Təşkilat piyadası",
@@ -666,7 +666,7 @@
    "name": "I Murad",
    "rarity": "rare",
    "legacy": null,
-   "portrait": null,
+   "portrait": "ottoman.i-murad",
    "unique": {
     "name": "Acəmi Ocağı Nizəçisi",
     "role": "Müdafiəçi",
@@ -691,7 +691,7 @@
    "name": "Yıldırım Bəyazid",
    "rarity": "rare",
    "legacy": null,
-   "portrait": null,
+   "portrait": "ottoman.yildirim-beyazid",
    "unique": {
     "name": "Dəli Akınçı",
     "role": "Sürətli süvari",
@@ -716,7 +716,7 @@
    "name": "II Murad",
    "rarity": "rare",
    "legacy": null,
-   "portrait": null,
+   "portrait": "ottoman.ii-murad",
    "unique": {
     "name": "Yeniçəri",
     "role": "Nizəçi",
@@ -742,7 +742,7 @@
    "name": "IV Murad",
    "rarity": "rare",
    "legacy": null,
-   "portrait": null,
+   "portrait": "ottoman.iv-murad",
    "unique": {
     "name": "Sipahi",
     "role": "Süvari",
@@ -786,7 +786,7 @@
    "name": "I Əhməd",
    "rarity": "standard",
    "legacy": null,
-   "portrait": null,
+   "portrait": "ottoman.i-ehmed",
    "unique": {
     "name": "Saray Bostançısı",
     "role": "Mühafizə",
@@ -887,7 +887,7 @@
    "name": "II Bəyazid",
    "rarity": "rare",
    "legacy": null,
-   "portrait": null,
+   "portrait": "ottoman.ii-beyazid",
    "unique": {
     "name": "Dəli (II Bəyazid)",
     "role": "Süvari",
@@ -906,7 +906,7 @@
    "name": "I Mehmed Çələbi",
    "rarity": "rare",
    "legacy": null,
-   "portrait": null,
+   "portrait": "ottoman.i-mehmed-celebi",
    "unique": {
     "name": "Sipahi (I Mehmed Çələbi)",
     "role": "Süvari",
@@ -1228,7 +1228,7 @@
    "name": "II Şah İsmayıl",
    "rarity": "standard",
    "legacy": null,
-   "portrait": null,
+   "portrait": "safavid.ii-sah-ismayil",
    "unique": {
     "name": "Qəzvin Mühafizi",
     "role": "Piyada",
@@ -1253,7 +1253,7 @@
    "name": "II Şah Abbas",
    "rarity": "rare",
    "legacy": null,
-   "portrait": null,
+   "portrait": "safavid.ii-sah-abbas",
    "unique": {
     "name": "Qəndəhar Atlısı",
     "role": "Süvari",
@@ -1296,7 +1296,7 @@
    "name": "Sultan Hüseyn",
    "rarity": "standard",
    "legacy": null,
-   "portrait": null,
+   "portrait": "safavid.sultan-huseyn",
    "unique": {
     "name": "İsfahan Qalaçısı",
     "role": "Qala müdafiəsi",
@@ -1390,7 +1390,7 @@
    "name": "Şah Səfi",
    "rarity": "standard",
    "legacy": null,
-   "portrait": null,
+   "portrait": "safavid.sah-sefi",
    "unique": {
     "name": "Tüfəngçi",
     "role": "Oxçu",
@@ -1496,7 +1496,7 @@
    "name": "Qutluq İlteriş",
    "rarity": "rare",
    "legacy": null,
-   "portrait": null,
+   "portrait": "gokturk.qutluq-ilteris",
    "unique": {
     "name": "İstiqlal Süvarisi",
     "role": "Zərbə atlısı",
@@ -1514,7 +1514,7 @@
    "name": "İşbara Xaqan",
    "rarity": "standard",
    "legacy": null,
-   "portrait": null,
+   "portrait": "gokturk.isbara-xaqan",
    "unique": {
     "name": "Altay Nizəçisi",
     "role": "Piyada",
@@ -1564,7 +1564,7 @@
    "name": "Qapağan Xaqan",
    "rarity": "rare",
    "legacy": null,
-   "portrait": null,
+   "portrait": "gokturk.qapagan-xaqan",
    "unique": {
     "name": "Börü atlısı",
     "role": "Süvari",
@@ -1583,7 +1583,7 @@
    "name": "İstemi Xaqan",
    "rarity": "rare",
    "legacy": null,
-   "portrait": null,
+   "portrait": "gokturk.istemi-xaqan",
    "unique": {
     "name": "Tarxan oxçusu (İstemi Xaqan)",
     "role": "Atlı oxçu",
@@ -1715,7 +1715,7 @@
    "name": "I Əlaəddin Keyqubad",
    "rarity": "rare",
    "legacy": null,
-   "portrait": null,
+   "portrait": "seljuk.i-elaeddin-keyqubad",
    "unique": {
     "name": "Alanya Dənizçisi",
     "role": "Dəniz döyüşçüsü",
@@ -1733,7 +1733,7 @@
    "name": "I Qılınc Arslan",
    "rarity": "rare",
    "legacy": null,
-   "portrait": null,
+   "portrait": "seljuk.i-qilinc-arslan",
    "unique": {
     "name": "İznik Süvarisi",
     "role": "Süvari",
@@ -1758,7 +1758,7 @@
    "name": "I Rüknəddin",
    "rarity": "standard",
    "legacy": null,
-   "portrait": null,
+   "portrait": "seljuk.i-rukneddin",
    "unique": {
     "name": "Anadolu Nizəçisi",
     "role": "Piyada",
@@ -1826,7 +1826,7 @@
    "name": "Çağrı bəy",
    "rarity": "rare",
    "legacy": null,
-   "portrait": null,
+   "portrait": "seljuk.cagri-bey",
    "unique": {
     "name": "Qulam",
     "role": "Süvari",
@@ -1997,7 +1997,7 @@
    "name": "Xəlil Sultan",
    "rarity": "standard",
    "legacy": null,
-   "portrait": null,
+   "portrait": "timurid.xelil-sultan",
    "unique": {
     "name": "Od Dəvəsi",
     "role": "Xüsusi hücum",
@@ -2022,7 +2022,7 @@
    "name": "Əbu Səid",
    "rarity": "standard",
    "legacy": null,
-   "portrait": null,
+   "portrait": "timurid.ebu-seid",
    "unique": {
     "name": "Mavəraünnəhr Atlısı",
     "role": "Süvari",
@@ -2047,7 +2047,7 @@
    "name": "Hüseyn Bayqara",
    "rarity": "rare",
    "legacy": null,
-   "portrait": null,
+   "portrait": "timurid.huseyn-bayqara",
    "unique": {
     "name": "Herat Mühafizi",
     "role": "Piyada",
@@ -2340,7 +2340,7 @@
    "name": "Əhməd xan",
    "rarity": "rare",
    "legacy": null,
-   "portrait": null,
+   "portrait": "goldenHorde.ehmed-xan",
    "unique": {
     "name": "Bahadur",
     "role": "Süvari",
@@ -2535,7 +2535,7 @@
    "name": "Omurtag",
    "rarity": "standard",
    "legacy": null,
-   "portrait": null,
+   "portrait": "bulgar.omurtag",
    "unique": {
     "name": "Pliska Qalaçısı",
     "role": "Müdafiəçi",
@@ -2629,7 +2629,7 @@
    "name": "II İvan Asen",
    "rarity": "rare",
    "legacy": null,
-   "portrait": null,
+   "portrait": "bulgar.ii-ivan-asen",
    "unique": {
     "name": "Bolyar atlısı",
     "role": "Süvari",
@@ -2667,7 +2667,7 @@
    "name": "Samuil",
    "rarity": "standard",
    "legacy": null,
-   "portrait": null,
+   "portrait": "bulgar.samuil",
    "unique": {
     "name": "Bulqar atlı oxçusu (Samuil)",
     "role": "Atlı oxçu",
@@ -2892,7 +2892,7 @@
    "name": "I Kambiz",
    "rarity": "standard",
    "legacy": null,
-   "portrait": null,
+   "portrait": "persia.i-kambiz",
    "unique": {
     "name": "Səhra Nizəçisi",
     "role": "Piyada",
@@ -2967,7 +2967,7 @@
    "name": "III Dara",
    "rarity": "standard",
    "legacy": null,
-   "portrait": null,
+   "portrait": "persia.iii-dara",
    "unique": {
     "name": "Satraplıq Atlısı",
     "role": "Süvari",
@@ -2992,7 +2992,7 @@
    "name": "II Kambiz",
    "rarity": "rare",
    "legacy": null,
-   "portrait": null,
+   "portrait": "persia.ii-kambiz",
    "unique": {
     "name": "Əhəməni arabası",
     "role": "Süvari",
@@ -3110,7 +3110,7 @@
    "name": "Perdikka",
    "rarity": "standard",
    "legacy": null,
-   "portrait": null,
+   "portrait": "macedon.perdikka",
    "unique": {
     "name": "Pella Süvarisi",
     "role": "Süvari",
@@ -3160,7 +3160,7 @@
    "name": "V Filipp",
    "rarity": "standard",
    "legacy": null,
-   "portrait": null,
+   "portrait": "macedon.v-filipp",
    "unique": {
     "name": "Kinoskefalay Oxçusu",
     "role": "Oxçu",
@@ -3210,7 +3210,7 @@
    "name": "I Antiqon Birgöz",
    "rarity": "rare",
    "legacy": null,
-   "portrait": null,
+   "portrait": "macedon.i-antiqon-birgoz",
    "unique": {
     "name": "Falanqa",
     "role": "Nizəçi",
@@ -3366,7 +3366,7 @@
    "name": "Hadrian",
    "rarity": "rare",
    "legacy": null,
-   "portrait": null,
+   "portrait": "rome.hadrian",
    "unique": {
     "name": "Limes Mühəndisi",
     "role": "İnşa/Müdafiə",
@@ -3391,7 +3391,7 @@
    "name": "Tiberi",
    "rarity": "standard",
    "legacy": null,
-   "portrait": null,
+   "portrait": "rome.tiberi",
    "unique": {
     "name": "Alman Sərhədçisi",
     "role": "Piyada",
@@ -3441,7 +3441,7 @@
    "name": "Vespasian",
    "rarity": "standard",
    "legacy": null,
-   "portrait": null,
+   "portrait": "rome.vespasian",
    "unique": {
     "name": "Pretorian",
     "role": "Piyada",
@@ -3467,7 +3467,7 @@
    "name": "Mark Avreli",
    "rarity": "rare",
    "legacy": null,
-   "portrait": null,
+   "portrait": "rome.mark-avreli",
    "unique": {
     "name": "Dunay Legioneri",
     "role": "Müdafiəçi",
@@ -3492,7 +3492,7 @@
    "name": "Diokletian",
    "rarity": "rare",
    "legacy": null,
-   "portrait": null,
+   "portrait": "rome.diokletian",
    "unique": {
     "name": "Limitanei Qoruyucusu",
     "role": "Qala müdafiəsi",
@@ -3517,7 +3517,7 @@
    "name": "Neron",
    "rarity": "rare",
    "legacy": null,
-   "portrait": null,
+   "portrait": "rome.neron",
    "unique": {
     "name": "Legioner (Neron)",
     "role": "Piyada",
@@ -3536,7 +3536,7 @@
    "name": "Septimi Sever",
    "rarity": "rare",
    "legacy": null,
-   "portrait": null,
+   "portrait": "rome.septimi-sever",
    "unique": {
     "name": "Pretorian (Septimi Sever)",
     "role": "Piyada",
@@ -3650,7 +3650,7 @@
    "name": "Avrelian",
    "rarity": "standard",
    "legacy": null,
-   "portrait": null,
+   "portrait": "rome.avrelian",
    "unique": {
     "name": "Pretorian (Avrelian)",
     "role": "Piyada",
@@ -3764,7 +3764,7 @@
    "name": "Cəhangir",
    "rarity": "rare",
    "legacy": null,
-   "portrait": null,
+   "portrait": "mughal.cehangir",
    "unique": {
     "name": "Mənsəbdar Atlısı",
     "role": "Ağır süvari",
@@ -3789,7 +3789,7 @@
    "name": "Humayun",
    "rarity": "standard",
    "legacy": null,
-   "portrait": null,
+   "portrait": "mughal.humayun",
    "unique": {
     "name": "Dehli Qvardiyaçısı",
     "role": "Piyada",
@@ -3814,7 +3814,7 @@
    "name": "Şah Cahan",
    "rarity": "epic",
    "legacy": null,
-   "portrait": null,
+   "portrait": "mughal.sah-cahan",
    "unique": {
     "name": "Aqra Mühafizi",
     "role": "Müdafiəçi",
@@ -3839,7 +3839,7 @@
    "name": "Bəhadur şah",
    "rarity": "standard",
    "legacy": null,
-   "portrait": null,
+   "portrait": "mughal.behadur-sah",
    "unique": {
     "name": "Dekkan Süvarisi",
     "role": "Süvari",
@@ -3996,7 +3996,7 @@
    "name": "Madhavrao I",
    "rarity": "standard",
    "legacy": null,
-   "portrait": null,
+   "portrait": "maratha.madhavrao-i",
    "unique": {
     "name": "Peşva qvardiyası",
     "role": "Süvari",
@@ -4047,7 +4047,7 @@
    "name": "I Şahu",
    "rarity": "standard",
    "legacy": null,
-   "portrait": null,
+   "portrait": "maratha.i-sahu",
    "unique": {
     "name": "Satara Nizəçisi",
     "role": "Piyada",
@@ -4097,7 +4097,7 @@
    "name": "Nanasaheb",
    "rarity": "standard",
    "legacy": null,
-   "portrait": null,
+   "portrait": "maratha.nanasaheb",
    "unique": {
     "name": "Bargir atlısı (Nanasaheb)",
     "role": "Süvari",
@@ -4230,7 +4230,7 @@
    "name": "IV Filipp",
    "rarity": "rare",
    "legacy": null,
-   "portrait": null,
+   "portrait": "france.iv-filipp",
    "unique": {
     "name": "Kirasir Alayı",
     "role": "Ağır süvari",
@@ -4248,7 +4248,7 @@
    "name": "I Fransisk",
    "rarity": "standard",
    "legacy": null,
-   "portrait": null,
+   "portrait": "france.i-fransisk",
    "unique": {
     "name": "Jandarm Atlısı",
     "role": "Süvari",
@@ -4266,7 +4266,7 @@
    "name": "IV Henri",
    "rarity": "standard",
    "legacy": null,
-   "portrait": null,
+   "portrait": "france.iv-henri",
    "unique": {
     "name": "Qaskon Arkebuzçusu",
     "role": "Uzaqmənzilli",
@@ -4316,7 +4316,7 @@
    "name": "Filipp Avqust",
    "rarity": "rare",
    "legacy": null,
-   "portrait": null,
+   "portrait": "france.filipp-avqust",
    "unique": {
     "name": "İmperator qvardiyası (Filipp Avqust)",
     "role": "Nizəçi",
@@ -4354,7 +4354,7 @@
    "name": "XVI Lüdovik",
    "rarity": "rare",
    "legacy": null,
-   "portrait": null,
+   "portrait": "france.xvi-ludovik",
    "unique": {
     "name": "Kirasir (XVI Lüdovik)",
     "role": "Süvari",
@@ -4392,7 +4392,7 @@
    "name": "Hugo Kapet",
    "rarity": "standard",
    "legacy": null,
-   "portrait": null,
+   "portrait": "france.hugo-kapet",
    "unique": {
     "name": "Kirasir (Hugo Kapet)",
     "role": "Süvari",
@@ -4449,7 +4449,7 @@
    "name": "XIII Lüdovik",
    "rarity": "standard",
    "legacy": null,
-   "portrait": null,
+   "portrait": "france.xiii-ludovik",
    "unique": {
     "name": "İmperator qvardiyası (XIII Lüdovik)",
     "role": "Nizəçi",
@@ -4468,7 +4468,7 @@
    "name": "XV Lüdovik",
    "rarity": "standard",
    "legacy": null,
-   "portrait": null,
+   "portrait": "france.xv-ludovik",
    "unique": {
     "name": "Kirasir (XV Lüdovik)",
     "role": "Süvari",
@@ -4567,7 +4567,7 @@
    "name": "Böyük Kürfürst Fridrix Vilhelm",
    "rarity": "standard",
    "legacy": null,
-   "portrait": null,
+   "portrait": "prussia.boyuk-kurfurst-fridrix-vilhelm",
    "unique": {
     "name": "Brandenburq Müşketyoru",
     "role": "Uzaqmənzilli",
@@ -4592,7 +4592,7 @@
    "name": "I Fridrix",
    "rarity": "standard",
    "legacy": null,
-   "portrait": null,
+   "portrait": "prussia.i-fridrix",
    "unique": {
     "name": "Berlin Qvardiyaçısı",
     "role": "Müdafiəçi",
@@ -4642,7 +4642,7 @@
    "name": "III Fridrix Vilhelm",
    "rarity": "standard",
    "legacy": null,
-   "portrait": null,
+   "portrait": "prussia.iii-fridrix-vilhelm",
    "unique": {
     "name": "Qrenadir",
     "role": "Piyada",
@@ -4748,7 +4748,7 @@
    "name": "III İvan",
    "rarity": "rare",
    "legacy": null,
-   "portrait": null,
+   "portrait": "russia.iii-ivan",
    "unique": {
     "name": "Moskva Nizəçisi",
     "role": "Müdafiəçi",
@@ -4773,7 +4773,7 @@
    "name": "Aleksey Mixayloviç",
    "rarity": "standard",
    "legacy": null,
-   "portrait": null,
+   "portrait": "russia.aleksey-mixaylovic",
    "unique": {
     "name": "Reytar Atlısı",
     "role": "Süvari",
@@ -4798,7 +4798,7 @@
    "name": "I Aleksandr",
    "rarity": "rare",
    "legacy": null,
-   "portrait": null,
+   "portrait": "russia.i-aleksandr",
    "unique": {
     "name": "Qrenadir Qalxançısı",
     "role": "Piyada",
@@ -4823,7 +4823,7 @@
    "name": "II Aleksandr",
    "rarity": "standard",
    "legacy": null,
-   "portrait": null,
+   "portrait": "russia.ii-aleksandr",
    "unique": {
     "name": "Sibir Oxçusu",
     "role": "Oxçu",
@@ -4867,7 +4867,7 @@
    "name": "I Vladimir",
    "rarity": "rare",
    "legacy": null,
-   "portrait": null,
+   "portrait": "russia.i-vladimir",
    "unique": {
     "name": "Strelets",
     "role": "Oxçu",
@@ -5019,7 +5019,7 @@
    "name": "I Pavel",
    "rarity": "standard",
    "legacy": null,
-   "portrait": null,
+   "portrait": "russia.i-pavel",
    "unique": {
     "name": "Kazak (I Pavel)",
     "role": "Süvari",
@@ -5038,7 +5038,7 @@
    "name": "I Nikolay",
    "rarity": "standard",
    "legacy": null,
-   "portrait": null,
+   "portrait": "russia.i-nikolay",
    "unique": {
     "name": "Strelets (I Nikolay)",
     "role": "Oxçu",
@@ -5138,7 +5138,7 @@
    "name": "Tayzong (Tan)",
    "rarity": "epic",
    "legacy": null,
-   "portrait": null,
+   "portrait": "china.tayzong-tan",
    "unique": {
     "name": "Tan Süvarisi",
     "role": "Süvari",
@@ -5174,7 +5174,7 @@
    "name": "Yonqle",
    "rarity": "rare",
    "legacy": null,
-   "portrait": null,
+   "portrait": "china.yonqle",
    "unique": {
     "name": "Od nizəsi (Yonqle)",
     "role": "Piyada",
@@ -5200,7 +5200,7 @@
    "name": "Ven-di",
    "rarity": "standard",
    "legacy": null,
-   "portrait": null,
+   "portrait": "china.ven-di",
    "unique": {
     "name": "Sədd Qoruyucusu",
     "role": "Müdafiəçi",
@@ -5225,7 +5225,7 @@
    "name": "Vu Zetyan",
    "rarity": "epic",
    "legacy": null,
-   "portrait": null,
+   "portrait": "china.vu-zetyan",
    "unique": {
     "name": "Çukonu arbaletçisi (Vu Zetyan)",
     "role": "Oxçu",
@@ -5244,7 +5244,7 @@
    "name": "Tsyanlun",
    "rarity": "epic",
    "legacy": null,
-   "portrait": null,
+   "portrait": "china.tsyanlun",
    "unique": {
     "name": "Od nizəsi (Tsyanlun)",
     "role": "Piyada",
@@ -5263,7 +5263,7 @@
    "name": "Liu Banq",
    "rarity": "rare",
    "legacy": null,
-   "portrait": null,
+   "portrait": "china.liu-banq",
    "unique": {
     "name": "Çukonu arbaletçisi (Liu Banq)",
     "role": "Oxçu",
@@ -5282,7 +5282,7 @@
    "name": "Nurhaçi",
    "rarity": "rare",
    "legacy": null,
-   "portrait": null,
+   "portrait": "china.nurhaci",
    "unique": {
     "name": "Od nizəsi (Nurhaçi)",
     "role": "Piyada",
@@ -5445,7 +5445,7 @@
    "name": "Minamoto Yoritomo",
    "rarity": "rare",
    "legacy": null,
-   "portrait": null,
+   "portrait": "japan.minamoto-yoritomo",
    "unique": {
     "name": "Kamakura Atlısı",
     "role": "Süvari",
@@ -5470,7 +5470,7 @@
    "name": "Aşikaga Takauci",
    "rarity": "standard",
    "legacy": null,
-   "portrait": null,
+   "portrait": "japan.asikaga-takauci",
    "unique": {
     "name": "Aşiqaru Nizəçisi",
     "role": "Müdafiəçi",
@@ -5495,7 +5495,7 @@
    "name": "Meyci",
    "rarity": "rare",
    "legacy": null,
-   "portrait": null,
+   "portrait": "japan.meyci",
    "unique": {
     "name": "Müasir Piyada",
     "role": "Piyada",
@@ -5558,7 +5558,7 @@
    "name": "Tokuqava İemitsu",
    "rarity": "standard",
    "legacy": null,
-   "portrait": null,
+   "portrait": "japan.tokuqava-iemitsu",
    "unique": {
     "name": "Sohei rahib döyüşçü (Tokuqava İemitsu)",
     "role": "Piyada",
@@ -5615,7 +5615,7 @@
    "name": "Date Masamune",
    "rarity": "standard",
    "legacy": null,
-   "portrait": null,
+   "portrait": "japan.date-masamune",
    "unique": {
     "name": "Sohei rahib döyüşçü (Date Masamune)",
     "role": "Piyada",
@@ -5634,7 +5634,7 @@
    "name": "Hojo Tokimune",
    "rarity": "standard",
    "legacy": null,
-   "portrait": null,
+   "portrait": "japan.hojo-tokimune",
    "unique": {
     "name": "Samuray (Hojo Tokimune)",
     "role": "Piyada",
@@ -5721,7 +5721,7 @@
    "name": "Güyük",
    "rarity": "standard",
    "legacy": null,
-   "portrait": null,
+   "portrait": "mongols.guyuk",
    "unique": {
     "name": "Qaraqorum Oxçusu",
     "role": "Atlı oxçu",
@@ -5797,7 +5797,7 @@
    "name": "Hülakü xan",
    "rarity": "epic",
    "legacy": null,
-   "portrait": null,
+   "portrait": "mongols.hulaku-xan",
    "unique": {
     "name": "Monqol Baaturları",
     "role": "Piyada",
@@ -5816,7 +5816,7 @@
    "name": "Qazan xan",
    "rarity": "rare",
    "legacy": null,
-   "portrait": null,
+   "portrait": "mongols.qazan-xan",
    "unique": {
     "name": "Minqan atlısı (Qazan xan)",
     "role": "Süvari",
@@ -5941,7 +5941,7 @@
    "name": "Ferdinand Araqonlu",
    "rarity": "rare",
    "legacy": null,
-   "portrait": null,
+   "portrait": "spain.ferdinand-araqonlu",
    "unique": {
     "name": "Rekonkista Atlısı",
     "role": "Süvari",
@@ -5966,7 +5966,7 @@
    "name": "III Filipp",
    "rarity": "standard",
    "legacy": null,
-   "portrait": null,
+   "portrait": "spain.iii-filipp",
    "unique": {
     "name": "Arkebuzçu",
     "role": "Oxçu",
@@ -5992,7 +5992,7 @@
    "name": "III Karl",
    "rarity": "standard",
    "legacy": null,
-   "portrait": null,
+   "portrait": "spain.iii-karl",
    "unique": {
     "name": "Qvardiya Qrenadiri",
     "role": "Piyada",
@@ -6017,7 +6017,7 @@
    "name": "II Karl",
    "rarity": "standard",
    "legacy": null,
-   "portrait": null,
+   "portrait": "spain.ii-karl",
    "unique": {
     "name": "Konkistador (II Karl)",
     "role": "Süvari",
@@ -6055,7 +6055,7 @@
    "name": "X Alfonso Müdrik",
    "rarity": "standard",
    "legacy": null,
-   "portrait": null,
+   "portrait": "spain.x-alfonso-mudrik",
    "unique": {
     "name": "Konkistador (X Alfonso Müdrik)",
     "role": "Süvari",
@@ -6180,7 +6180,7 @@
    "name": "I Edvard",
    "rarity": "standard",
    "legacy": null,
-   "portrait": null,
+   "portrait": "england.i-edvard",
    "unique": {
     "name": "Şotland Dağlısı",
     "role": "Yaxın hücum",
@@ -6198,7 +6198,7 @@
    "name": "III Edvard",
    "rarity": "standard",
    "legacy": null,
-   "portrait": null,
+   "portrait": "england.iii-edvard",
    "unique": {
     "name": "Kresi Oxçusu",
     "role": "Oxçu",
@@ -6223,7 +6223,7 @@
    "name": "V Henri",
    "rarity": "standard",
    "legacy": null,
-   "portrait": null,
+   "portrait": "england.v-henri",
    "unique": {
     "name": "Azenkur Nizəçisi",
     "role": "Müdafiəçi",
@@ -6248,7 +6248,7 @@
    "name": "VIII Henri",
    "rarity": "rare",
    "legacy": null,
-   "portrait": null,
+   "portrait": "england.viii-henri",
    "unique": {
     "name": "Tüdor Qvardiyası",
     "role": "Piyada",
@@ -6273,7 +6273,7 @@
    "name": "I Vilyam Fateh",
    "rarity": "epic",
    "legacy": null,
-   "portrait": null,
+   "portrait": "england.i-vilyam-fateh",
    "unique": {
     "name": "Qırmızı mundirli",
     "role": "Oxçu",
@@ -6292,7 +6292,7 @@
    "name": "I Riçard Şirürək",
    "rarity": "epic",
    "legacy": null,
-   "portrait": null,
+   "portrait": "england.i-ricard-sirurek",
    "unique": {
     "name": "Şotland dağlısı (I Riçard Şirürək)",
     "role": "Piyada",
@@ -6311,7 +6311,7 @@
    "name": "II Henri",
    "rarity": "rare",
    "legacy": null,
-   "portrait": null,
+   "portrait": "england.ii-henri",
    "unique": {
     "name": "Qırmızı mundirli (II Henri)",
     "role": "Oxçu",
@@ -6330,7 +6330,7 @@
    "name": "Oliver Kromvel",
    "rarity": "rare",
    "legacy": null,
-   "portrait": null,
+   "portrait": "england.oliver-kromvel",
    "unique": {
     "name": "Şotland dağlısı (Oliver Kromvel)",
     "role": "Piyada",
@@ -6425,7 +6425,7 @@
    "name": "I Ceyms",
    "rarity": "standard",
    "legacy": null,
-   "portrait": null,
+   "portrait": "england.i-ceyms",
    "unique": {
     "name": "Qırmızı mundirli (I Ceyms)",
     "role": "Oxçu",
@@ -6557,7 +6557,7 @@
    "name": "Qara Osman oğlu Əli bəy",
    "rarity": "standard",
    "legacy": null,
-   "portrait": null,
+   "portrait": "akkoyunlu.qara-osman-oglu-eli-bey",
    "unique": {
     "name": "Diyarbəkir Mühafizi",
     "role": "Müdafiəçi",
@@ -6757,7 +6757,7 @@
    "name": "Bayram Xoca",
    "rarity": "standard",
    "legacy": null,
-   "portrait": null,
+   "portrait": "karakoyunlu.bayram-xoca",
    "unique": {
     "name": "Van Qalaçısı",
     "role": "Müdafiəçi",
@@ -7027,7 +7027,7 @@
    "name": "Mədud",
    "rarity": "standard",
    "legacy": null,
-   "portrait": null,
+   "portrait": "ghaznavid.medud",
    "unique": {
     "name": "Qala Qoruyucusu",
     "role": "Müdafiəçi",
@@ -7102,7 +7102,7 @@
    "name": "Alptəkin",
    "rarity": "rare",
    "legacy": null,
-   "portrait": null,
+   "portrait": "ghaznavid.alptekin",
    "unique": {
     "name": "Döyüş fili (Alptəkin)",
     "role": "Döyüş fili",
@@ -7227,7 +7227,7 @@
    "name": "Barcil",
    "rarity": "standard",
    "legacy": null,
-   "portrait": null,
+   "portrait": "khazar.barcil",
    "unique": {
     "name": "İtil Qalaçısı",
     "role": "Müdafiəçi",
@@ -7351,7 +7351,7 @@
    "name": "Alp Qutluq",
    "rarity": "standard",
    "legacy": null,
-   "portrait": null,
+   "portrait": "uyghur.alp-qutluq",
    "unique": {
     "name": "Orxon Atlısı",
     "role": "Süvari",
@@ -7495,7 +7495,7 @@
    "name": "Əli Arslan xan",
    "rarity": "standard",
    "legacy": null,
-   "portrait": null,
+   "portrait": "karakhanid.eli-arslan-xan",
    "unique": {
     "name": "Balasaqun Mühafizi",
     "role": "Piyada",
@@ -7695,7 +7695,7 @@
    "name": "İlarslan",
    "rarity": "standard",
    "legacy": null,
-   "portrait": null,
+   "portrait": "khwarazm.ilarslan",
    "unique": {
     "name": "Ürgənc Qalaçısı",
     "role": "Müdafiəçi",
@@ -7770,7 +7770,7 @@
    "name": "Əlaəddin Məhəmməd",
    "rarity": "rare",
    "legacy": null,
-   "portrait": null,
+   "portrait": "khwarazm.elaeddin-mehemmed",
    "unique": {
     "name": "Qanqlı-Qıpçaq atlısı (Əlaəddin Məhəmməd)",
     "role": "Süvari",
@@ -7877,7 +7877,7 @@
    "name": "Aybək",
    "rarity": "standard",
    "legacy": null,
-   "portrait": null,
+   "portrait": "mamluk.aybek",
    "unique": {
     "name": "Qahirə Mühafizi",
     "role": "Piyada",
@@ -8240,7 +8240,7 @@
    "name": "Nüsrətəddin Əbu Bəkr",
    "rarity": "standard",
    "legacy": null,
-   "portrait": null,
+   "portrait": "eldiguzid.nusreteddin-ebu-bekr",
    "unique": {
     "name": "Təbriz Mühafizi",
     "role": "Piyada",
@@ -8360,7 +8360,7 @@
    "name": "Xatşepsut",
    "rarity": "rare",
    "legacy": null,
-   "portrait": null,
+   "portrait": "egypt.xatsepsut",
    "unique": {
     "name": "Medjay",
     "role": "Oxçu",
@@ -8411,7 +8411,7 @@
    "name": "Menkaure",
    "rarity": "standard",
    "legacy": null,
-   "portrait": null,
+   "portrait": "egypt.menkaure",
    "unique": {
     "name": "Nil Qalaçısı",
     "role": "Müdafiəçi",
@@ -8461,7 +8461,7 @@
    "name": "Tutanxamon",
    "rarity": "rare",
    "legacy": null,
-   "portrait": null,
+   "portrait": "egypt.tutanxamon",
    "unique": {
     "name": "Tebes Mühafizi",
     "role": "Müdafiəçi",
@@ -8486,7 +8486,7 @@
    "name": "Akhenaton",
    "rarity": "rare",
    "legacy": null,
-   "portrait": null,
+   "portrait": "egypt.akhenaton",
    "unique": {
     "name": "Amarna Oxçusu",
     "role": "Oxçu",
@@ -8511,7 +8511,7 @@
    "name": "VII Kleopatra",
    "rarity": "epic",
    "legacy": null,
-   "portrait": null,
+   "portrait": "egypt.vii-kleopatra",
    "unique": {
     "name": "Nubiya oxçusu (VII Kleopatra)",
     "role": "Oxçu",
@@ -8530,7 +8530,7 @@
    "name": "Narmer",
    "rarity": "rare",
    "legacy": null,
-   "portrait": null,
+   "portrait": "egypt.narmer",
    "unique": {
     "name": "Medjay (Narmer)",
     "role": "Oxçu",
@@ -8549,7 +8549,7 @@
    "name": "I Ahmose",
    "rarity": "rare",
    "legacy": null,
-   "portrait": null,
+   "portrait": "egypt.i-ahmose",
    "unique": {
     "name": "Firon arabası (I Ahmose)",
     "role": "Süvari",
@@ -8568,7 +8568,7 @@
    "name": "I Seti",
    "rarity": "rare",
    "legacy": null,
-   "portrait": null,
+   "portrait": "egypt.i-seti",
    "unique": {
     "name": "Nubiya oxçusu (I Seti)",
     "role": "Oxçu",
@@ -8587,7 +8587,7 @@
    "name": "III Amenhotep",
    "rarity": "rare",
    "legacy": null,
-   "portrait": null,
+   "portrait": "egypt.iii-amenhotep",
    "unique": {
     "name": "Medjay (III Amenhotep)",
     "role": "Oxçu",
@@ -8606,7 +8606,7 @@
    "name": "I Ptolemey",
    "rarity": "rare",
    "legacy": null,
-   "portrait": null,
+   "portrait": "egypt.i-ptolemey",
    "unique": {
     "name": "Firon arabası (I Ptolemey)",
     "role": "Süvari",
@@ -8776,7 +8776,7 @@
    "name": "Mieszko I",
    "rarity": "standard",
    "legacy": null,
-   "portrait": null,
+   "portrait": "poland.mieszko-i",
    "unique": {
     "name": "Drujina Piyadası",
     "role": "Piyada",
@@ -8801,7 +8801,7 @@
    "name": "Kazimir III Böyük",
    "rarity": "rare",
    "legacy": null,
-   "portrait": null,
+   "portrait": "poland.kazimir-iii-boyuk",
    "unique": {
     "name": "Krakov Qalaçısı",
     "role": "Müdafiəçi",
@@ -8826,7 +8826,7 @@
    "name": "Stefan Batory",
    "rarity": "rare",
    "legacy": null,
-   "portrait": null,
+   "portrait": "poland.stefan-batory",
    "unique": {
     "name": "Hayduk Piyadası",
     "role": "Yaxın hücum",
@@ -8870,7 +8870,7 @@
    "name": "III Ziqmund Vaza",
    "rarity": "standard",
    "legacy": null,
-   "portrait": null,
+   "portrait": "poland.iii-ziqmund-vaza",
    "unique": {
     "name": "Qanadlı husar (III Ziqmund Vaza)",
     "role": "Süvari",
@@ -8889,7 +8889,7 @@
    "name": "IV Kazimir Yagellon",
    "rarity": "standard",
    "legacy": null,
-   "portrait": null,
+   "portrait": "poland.iv-kazimir-yagellon",
    "unique": {
     "name": "Pansirni atlısı (IV Kazimir Yagellon)",
     "role": "Süvari",
@@ -9014,7 +9014,7 @@
    "name": "Algirdas",
    "rarity": "standard",
    "legacy": null,
-   "portrait": null,
+   "portrait": "lithuania.algirdas",
    "unique": {
     "name": "Vilna Nizəçisi",
     "role": "Piyada",
@@ -9039,7 +9039,7 @@
    "name": "Kęstutis",
    "rarity": "standard",
    "legacy": null,
-   "portrait": null,
+   "portrait": "lithuania.kestutis",
    "unique": {
     "name": "Meşə Kəşfiyyatçısı",
     "role": "Kəşfiyyat",
@@ -9196,7 +9196,7 @@
    "name": "Béla IV",
    "rarity": "standard",
    "legacy": null,
-   "portrait": null,
+   "portrait": "hungary.bela-iv",
    "unique": {
     "name": "Buda Qalaçısı",
     "role": "Müdafiəçi",
@@ -9271,7 +9271,7 @@
    "name": "Arpad",
    "rarity": "rare",
    "legacy": null,
-   "portrait": null,
+   "portrait": "hungary.arpad",
    "unique": {
     "name": "Macar husarı (Arpad)",
     "role": "Süvari",
@@ -9347,7 +9347,7 @@
    "name": "Karl Robert",
    "rarity": "standard",
    "legacy": null,
-   "portrait": null,
+   "portrait": "hungary.karl-robert",
    "unique": {
     "name": "Qara ordu tüfəngçisi (Karl Robert)",
     "role": "Oxçu",
@@ -9442,7 +9442,7 @@
    "name": "əl-Əfzəl",
    "rarity": "standard",
    "legacy": null,
-   "portrait": null,
+   "portrait": "ayyubid.el-efzel",
    "unique": {
     "name": "Dəməşq Mühafizi",
     "role": "Piyada",
@@ -9492,7 +9492,7 @@
    "name": "əs-Salih Əyyub",
    "rarity": "rare",
    "legacy": null,
-   "portrait": null,
+   "portrait": "ayyubid.es-salih-eyyub",
    "unique": {
     "name": "Kürd atlısı (əs-Salih Əyyub)",
     "role": "Süvari",
@@ -9630,7 +9630,7 @@
    "name": "I Bazil",
    "rarity": "standard",
    "legacy": null,
-   "portrait": null,
+   "portrait": "byzantium.i-bazil",
    "unique": {
     "name": "Tema Nizəçisi",
     "role": "Müdafiəçi",
@@ -9680,7 +9680,7 @@
    "name": "XI Konstantin",
    "rarity": "standard",
    "legacy": null,
-   "portrait": null,
+   "portrait": "byzantium.xi-konstantin",
    "unique": {
     "name": "Bizans Qala Müdafiəçisi",
     "role": "Müdafiəçi",
@@ -9743,7 +9743,7 @@
    "name": "VIII Mixail Paleoloq",
    "rarity": "rare",
    "legacy": null,
-   "portrait": null,
+   "portrait": "byzantium.viii-mixail-paleoloq",
    "unique": {
     "name": "Klibanofor (VIII Mixail Paleoloq)",
     "role": "Süvari",
@@ -9932,7 +9932,7 @@
    "name": "II Şapur",
    "rarity": "standard",
    "legacy": null,
-   "portrait": null,
+   "portrait": "sassanid.ii-sapur",
    "unique": {
     "name": "Səhra Atlısı",
     "role": "Süvari",
@@ -9982,7 +9982,7 @@
    "name": "II Xosrov Pərviz",
    "rarity": "standard",
    "legacy": null,
-   "portrait": null,
+   "portrait": "sassanid.ii-xosrov-perviz",
    "unique": {
     "name": "Oxçu Alayı",
     "role": "Oxçu",
@@ -10007,7 +10007,7 @@
    "name": "V Bəhram Gur",
    "rarity": "rare",
    "legacy": null,
-   "portrait": null,
+   "portrait": "sassanid.v-behram-gur",
    "unique": {
     "name": "Klibanari",
     "role": "Süvari",
@@ -10178,7 +10178,7 @@
    "name": "Belşassar",
    "rarity": "standard",
    "legacy": null,
-   "portrait": null,
+   "portrait": "babylon.belsassar",
    "unique": {
     "name": "Fərat Qalaçısı",
     "role": "Müdafiəçi",
@@ -10203,7 +10203,7 @@
    "name": "Nabonid",
    "rarity": "rare",
    "legacy": null,
-   "portrait": null,
+   "portrait": "babylon.nabonid",
    "unique": {
     "name": "Sapandçı",
     "role": "Oxçu",
@@ -10348,7 +10348,7 @@
    "name": "I Tiqlatpalasar",
    "rarity": "standard",
    "legacy": null,
-   "portrait": null,
+   "portrait": "assyria.i-tiqlatpalasar",
    "unique": {
     "name": "Nineviya Nizəçisi",
     "role": "Piyada",
@@ -10398,7 +10398,7 @@
    "name": "Sinxerib",
    "rarity": "rare",
    "legacy": null,
-   "portrait": null,
+   "portrait": "assyria.sinxerib",
    "unique": {
     "name": "Mühasirə Oxçusu",
     "role": "Oxçu",
@@ -10423,7 +10423,7 @@
    "name": "I Şamşi-Adad",
    "rarity": "rare",
    "legacy": null,
-   "portrait": null,
+   "portrait": "assyria.i-samsi-adad",
    "unique": {
     "name": "Assur arabası (I Şamşi-Adad)",
     "role": "Süvari",
@@ -10442,7 +10442,7 @@
    "name": "II Aşşurnasirpal",
    "rarity": "rare",
    "legacy": null,
-   "portrait": null,
+   "portrait": "assyria.ii-assurnasirpal",
    "unique": {
     "name": "Assur arabası (II Aşşurnasirpal)",
     "role": "Süvari",
@@ -10594,7 +10594,7 @@
    "name": "I Hattusili",
    "rarity": "standard",
    "legacy": null,
-   "portrait": null,
+   "portrait": "hittite.i-hattusili",
    "unique": {
     "name": "Hattuşa Mühafizi",
     "role": "Piyada",
@@ -10806,7 +10806,7 @@
    "name": "I Ferdinand",
    "rarity": "standard",
    "legacy": null,
-   "portrait": null,
+   "portrait": "austria.i-ferdinand",
    "unique": {
     "name": "Vyana Qalaçısı",
     "role": "Müdafiəçi",
@@ -10856,7 +10856,7 @@
    "name": "I Frans İosif",
    "rarity": "rare",
    "legacy": null,
-   "portrait": null,
+   "portrait": "austria.i-frans-iosif",
    "unique": {
     "name": "Dunay Ulanı",
     "role": "Süvari",
@@ -10881,7 +10881,7 @@
    "name": "I Rudolf",
    "rarity": "rare",
    "legacy": null,
-   "portrait": null,
+   "portrait": "austria.i-rudolf",
    "unique": {
     "name": "Pandur",
     "role": "Oxçu",
@@ -10900,7 +10900,7 @@
    "name": "VI Karl",
    "rarity": "standard",
    "legacy": null,
-   "portrait": null,
+   "portrait": "austria.vi-karl",
    "unique": {
     "name": "Qrenadir (VI Karl)",
     "role": "Piyada",
@@ -11038,7 +11038,7 @@
    "name": "I Qustav Vasa",
    "rarity": "standard",
    "legacy": null,
-   "portrait": null,
+   "portrait": "sweden.i-qustav-vasa",
    "unique": {
     "name": "Dalarna Nizəçisi",
     "role": "Müdafiəçi",
@@ -11171,7 +11171,7 @@
    "name": "I Oskar",
    "rarity": "standard",
    "legacy": null,
-   "portrait": null,
+   "portrait": "sweden.i-oskar",
    "unique": {
     "name": "Hakkapelitta (I Oskar)",
     "role": "Süvari",
@@ -11259,7 +11259,7 @@
    "name": "I Sebastiao",
    "rarity": "standard",
    "legacy": null,
-   "portrait": null,
+   "portrait": "portugal.i-sebastiao",
    "unique": {
     "name": "Lissabon Nizəçisi",
     "role": "Piyada",
@@ -11309,7 +11309,7 @@
    "name": "I Juan",
    "rarity": "rare",
    "legacy": null,
-   "portrait": null,
+   "portrait": "portugal.i-juan",
    "unique": {
     "name": "Arkebuzçu (I Juan)",
     "role": "Oxçu",
@@ -11366,7 +11366,7 @@
    "name": "IV Juan",
    "rarity": "standard",
    "legacy": null,
-   "portrait": null,
+   "portrait": "portugal.iv-juan",
    "unique": {
     "name": "Arkebuzçu (IV Juan)",
     "role": "Oxçu",
@@ -11473,7 +11473,7 @@
    "name": "Frederik Hendrik",
    "rarity": "standard",
    "legacy": null,
-   "portrait": null,
+   "portrait": "netherlands.frederik-hendrik",
    "unique": {
     "name": "Moris piyadası (Frederik Hendrik)",
     "role": "Nizəçi",
@@ -12113,7 +12113,7 @@
    "name": "Atahualpa",
    "rarity": "rare",
    "legacy": null,
-   "portrait": null,
+   "portrait": "inca.atahualpa",
    "unique": {
     "name": "And Dağlısı",
     "role": "Piyada",
@@ -12319,7 +12319,7 @@
    "name": "II Montesuma",
    "rarity": "rare",
    "legacy": null,
-   "portrait": null,
+   "portrait": "aztec.ii-montesuma",
    "unique": {
     "name": "Göl Qayıqçısı",
     "role": "Çay/Dəniz",
@@ -12770,7 +12770,7 @@
    "name": "Harald Mavidiş",
    "rarity": "rare",
    "legacy": null,
-   "portrait": null,
+   "portrait": "vikings.harald-mavidis",
    "unique": {
     "name": "Ulfhednar (Harald Mavidiş)",
     "role": "Piyada",
@@ -12789,7 +12789,7 @@
    "name": "Ragnar Lodbrok",
    "rarity": "rare",
    "legacy": null,
-   "portrait": null,
+   "portrait": "vikings.ragnar-lodbrok",
    "unique": {
     "name": "Huskarl (Ragnar Lodbrok)",
     "role": "Piyada",
@@ -12808,7 +12808,7 @@
    "name": "Sven Çəngəlsaqqal",
    "rarity": "standard",
    "legacy": null,
-   "portrait": null,
+   "portrait": "vikings.sven-cengelsaqqal",
    "unique": {
     "name": "Ulfhednar (Sven Çəngəlsaqqal)",
     "role": "Piyada",
@@ -13009,7 +13009,7 @@
    "name": "IV Balduin (maskalı kral)",
    "rarity": "rare",
    "legacy": null,
-   "portrait": null,
+   "portrait": "jerusalem.iv-balduin-maskali-kral",
    "unique": {
     "name": "Məbəd Cəngavəri (Templar)",
     "role": "Elit ağır süvari",
@@ -13184,7 +13184,7 @@
    "name": "Qodfrua Bulyonlu",
    "rarity": "rare",
    "legacy": null,
-   "portrait": null,
+   "portrait": "jerusalem.qodfrua-bulyonlu",
    "unique": {
     "name": "Səlib Nizəçisi (Qodfrua Bulyonlu)",
     "role": "Müdafiəçi",
