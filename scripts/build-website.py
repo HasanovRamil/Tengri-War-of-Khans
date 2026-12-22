@@ -140,7 +140,7 @@ def ruler_cards(civs):
 
 
 # the site's languages besides Azerbaijani (the game's own: godot/scripts/app.gd LANGS, website/i18n.js)
-LANGS = ('tr', 'en', 'ru')
+LANGS = ('tr', 'en', 'ru', 'es', 'pt', 'de', 'fr', 'id', 'zh', 'ja', 'ko')
 
 
 def write_kingdoms(civs, ids):

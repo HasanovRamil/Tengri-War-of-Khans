@@ -3991,13 +3991,13 @@ app.post('/api/admin/games/:id/delete', adminAuth, (req, res) => {
   res.json({ ok: true });
 });
 
-// The website's ruler, kingdom and translated home pages (server/site-pages.ts), made once at start
+// The website's ruler, kingdom and translated home pages (server/site-pages.ts), made when asked for
 {
   const { pages, sitemap } = buildSitePages(path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'website'));
-  app.get('/sitemap-rulers.xml', (_req, res) => void res.type('application/xml').send(sitemap));
-  app.get(/^\/(?:(?:az|tr|ru)(?:\/|$)|rulers(?:\/|$)|kingdoms(?:\/|$))/, (req, res, next) => {
+  app.get('/sitemap-rulers.xml', (_req, res) => void res.type('application/xml').send(sitemap()));
+  app.get(/^\/(?:(?:az|tr|ru|es|pt|de|fr|id|zh|ja|ko)(?:\/|$)|rulers(?:\/|$)|kingdoms(?:\/|$))/, (req, res, next) => {
     const page = pages.get(req.path);
-    if (page) return void res.type('html').setHeader('Cache-Control', 'no-cache').send(page);
+    if (page) return void res.type('html').setHeader('Cache-Control', 'no-cache').send(page());
     // one address per page: without the last slash → with it
     if (pages.has(req.path + '/')) return void res.redirect(301, req.path + '/');
     next();

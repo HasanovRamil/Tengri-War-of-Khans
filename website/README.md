@@ -14,23 +14,23 @@ static page built from the game's existing repository assets and data.
   as daily totals (`data-track`, `/api/site/hit`).
 
 ## Languages
-The site speaks the game's languages: Azerbaijani, Turkish, English and Russian (`godot/scripts/app.gd` `LANGS`).
+The site speaks the game's twelve languages (`godot/scripts/app.gd` `LANGS`).
 - `index.html` holds the English text, so the page reads in English before the script runs, without JavaScript and for
-  search engines. `i18n.js` has every text in the four languages; an element names its text with `data-i18n`,
+  search engines. `i18n.js` has every text in all of them; an element names its text with `data-i18n`,
   `data-i18n-html` (text with `<br>`/`<span>`) or `data-i18n-attr="placeholder:key; aria-label:key"`.
-- Which language: `/az/`, `/tr/`, `/ru/` (or the older `?lang=az|tr|en|ru`) in the address, else the one picked before in this browser (localStorage), else the
+- Which language: `/az/`, `/tr/`, `/es/`, … (or the older `?lang=az`) in the address, else the one picked before in this browser (localStorage), else the
   browser's first language that the game has, else English. The picker in the top bar keeps the pick and puts it in the
-  address, so a shared link opens in that language. `hreflang` links in the page and `sitemap.xml` name the four addresses.
+  address, so a shared link opens in that language. `hreflang` links in the page and `sitemap.xml` name every address.
 - The kingdoms' names, rulers and titles come from the game's own translations (`shared/i18n/<lang>.json` data.civs):
   `python3 scripts/build-website.py --data` writes them into `data/kingdoms.json` (no images, no Pillow needed).
 - A new language: one entry in `LANGS` and one text per key in `i18n.js`, one more in `LANGS` of
-  `scripts/build-website.py`, a menu row in `index.html` and an `hreflang` line in `index.html` and `sitemap.xml`.
+  `scripts/build-website.py`, one in `server/site-texts.ts` (with its texts) and in the paths of `server/index.ts` and `server/admin-path.ts`, a menu row in `index.html` and an `hreflang` line in `index.html` and `sitemap.xml`.
 - The legal pages (`/privacy`, `/terms`, `/contact`, …) come from the game server (`server/index.ts`, `shared/privacy.json`), not from this folder.
 
 ## Ruler and kingdom pages (search engines)
-`server/site-pages.ts` makes them when the server starts, from `shared/*.json`, in the four languages: `/rulers/`,
+`server/site-pages.ts` makes them when the server starts, from `shared/*.json`, in every language (texts: `server/site-texts.ts`): `/rulers/`,
 `/rulers/<name>/` (the three main rulers of each kingdom), `/kingdoms/<id>/` (with every ruler of the catalogue) and the
-translated home pages `/az/`, `/tr/`, `/ru/`. They are listed in `/sitemap-rulers.xml`. Their look is `pages.css`, their
+translated home pages `/az/`, `/tr/`, …. They are listed in `/sitemap-rulers.xml`. Their look is `pages.css`, their
 pictures `img/rulers/` (`python3 scripts/build-website.py --rulers`). Names of the other rulers in English, Turkish and
 Russian: `server/ruler-names.json`. A change there needs a server restart (`server/deploy.sh`). Test: `npx tsx
 site-pages-test.ts` in `server/`.

@@ -12,7 +12,7 @@
   const known = (code) => { const c = String(code || "").toLowerCase().split(/[-_]/)[0]; return CODES.includes(c) ? c : ""; };
   const stored = () => { try { return localStorage.getItem("tengri-lang"); } catch (e) { return null; } };
   const fromBrowser = () => (navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language]).map(known).find(Boolean);
-  const pathLang = () => { const m = location.pathname.match(/^\/(az|tr|ru)\/?$/); return m ? m[1] : ""; };
+  const pathLang = () => { const m = location.pathname.match(/^\/([a-z]{2})\/?$/); return m ? known(m[1]) : ""; };
   let lang = pathLang() || known(new URLSearchParams(location.search).get("lang")) || known(stored()) || fromBrowser() || I18N.FALLBACK;
   const t = (key, params) => {
     const e = I18N.T[key];
@@ -23,7 +23,7 @@
   const SITE = "https://tengriwarofkhans.com/";
   const langChanged = []; // what the rest of the page redraws after a new pick
   const applyLang = () => {
-    document.documentElement.lang = lang;
+    document.documentElement.lang = lang === "zh" ? "zh-Hans" : lang;
     document.querySelectorAll("[data-i18n]").forEach((el) => { el.textContent = t(el.dataset.i18n); });
     document.querySelectorAll("[data-i18n-html]").forEach((el) => { el.innerHTML = t(el.dataset.i18nHtml); });
     document.querySelectorAll("[data-i18n-attr]").forEach((el) => el.dataset.i18nAttr.split(";").forEach((pair) => {

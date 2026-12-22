@@ -1,27 +1,35 @@
-// The official website's pages for search engines: one page per ruler and per kingdom, in the site's four languages.
-//   /rulers/                    every ruler, by kingdom          (/az/rulers/, /tr/rulers/, /ru/rulers/)
+// The official website's pages for search engines: one page per ruler and per kingdom, in the game's twelve languages.
+//   /rulers/                    every ruler, by kingdom          (/az/rulers/, /tr/rulers/, …)
 //   /rulers/attila/             a ruler with his own texts in the game (the three main rulers of each kingdom)
 //   /kingdoms/ottoman/          a kingdom with all of its rulers
-//   /az/ /tr/ /ru/              the home page in that language, already translated for crawlers without JavaScript
+//   /az/ /tr/ /ru/ /es/ …       the home page in that language, already translated for crawlers without JavaScript
 //   /sitemap-rulers.xml         all of the above, with their language versions
 // Everything is made at start from the game's own tables (shared/*.json), so a change in the game changes the site.
 // The other rulers of the catalogue have no text of their own in the game: they are listed on their kingdom's page
 // instead of getting hundreds of near-empty pages, which search engines treat as spam. Their names in English, Turkish
-// and Russian are in server/ruler-names.json; one missing there is left out in that language, never guessed.
+// and Russian are in server/ruler-names.json; one missing there is left out, never guessed; the newer
+// languages show the English name. The texts are in server/site-texts.ts.
 import fs from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';
 import civsJson from '../shared/civs.json';
+import de from '../shared/i18n/de.json';
 import en from '../shared/i18n/en.json';
+import es from '../shared/i18n/es.json';
+import fr from '../shared/i18n/fr.json';
+import idn from '../shared/i18n/id.json';
+import ja from '../shared/i18n/ja.json';
+import ko from '../shared/i18n/ko.json';
+import pt from '../shared/i18n/pt.json';
 import ru from '../shared/i18n/ru.json';
 import tr from '../shared/i18n/tr.json';
+import zh from '../shared/i18n/zh.json';
 import roster from '../shared/roster.json';
 import rulersJson from '../shared/rulers.json';
 import extraNames from './ruler-names.json';
+import { HREFLANG, LANGS, OWN_NAME, T, type Lang } from './site-texts';
 
 export const SITE = 'https://tengriwarofkhans.com';
-export const LANGS = ['en', 'az', 'tr', 'ru'] as const;
-export type Lang = (typeof LANGS)[number];
 
 type Civ = { name: string; short: string; title: string; strengths: string[]; weakness: string; levels: { title: string; hero: string; text: string }[] };
 type Kingdom = { name: string; short: string; title: string; strengths: string[]; weakness: string; levels: { title: string; text: string }[] };
@@ -30,7 +38,9 @@ type Unit = { name: string; hp: number; attack: number; defense: number; move: n
 const civs = civsJson as unknown as Record<string, Civ>;
 const rulerNames = rulersJson as unknown as Record<string, Record<string, string[]>>;
 const extra = extraNames as Record<string, Record<string, string>>;
-const tables: Record<string, Record<string, string[]>> = { en: en.data.civs, tr: tr.data.civs, ru: ru.data.civs } as never;
+const tables: Record<string, Record<string, string[]>> = {
+  en: en.data.civs, tr: tr.data.civs, ru: ru.data.civs, es: es.data.civs, pt: pt.data.civs, de: de.data.civs, fr: fr.data.civs, id: idn.data.civs, zh: zh.data.civs, ja: ja.data.civs, ko: ko.data.civs,
+} as never;
 
 /** A kingdom in a language. The translations are a flat list: name, short, title, king, ship, strengths…, weakness, then title/hero/text per level */
 function kingdom(id: string, lang: Lang): Kingdom {
@@ -49,56 +59,9 @@ const SPECIAL: Record<string, string> = { ə: 'e', ı: 'i', ł: 'l', æ: 'ae', �
 export const slug = (s: string) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[əıłæøß]/g, (c) => SPECIAL[c]).replace(/['’]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const kebab = (id: string) => id.replace(/[A-Z]/g, (c) => '-' + c.toLowerCase());
 
-const T = {
-  rulers: { en: 'Rulers', az: 'Hökmdarlar', tr: 'Hükümdarlar', ru: 'Правители' },
-  home: { en: 'Home', az: 'Ana səhifə', tr: 'Ana sayfa', ru: 'Главная' },
-  play: { en: 'Play in browser', az: 'Brauzerdə oyna', tr: 'Tarayıcıda oyna', ru: 'Играть в браузере' },
-  download: { en: 'Download', az: 'Yüklə', tr: 'İndir', ru: 'Скачать' },
-  rulerTitle: { en: '{r} ({k}) — strategy game ruler | Tengri', az: '{r} ({k}) — strategiya oyunu | Tengri', tr: '{r} ({k}) — strateji oyunu | Tengri', ru: '{r} ({k}) — стратегия | Tengri' },
-  rulerDesc: {
-    en: 'Play as {r} in Tengri: War of Khans, a free turn-based strategy game. {k}: {x}.',
-    az: 'Tengri: War of Khans pulsuz növbəli strategiya oyununda {r} ilə oyna. {k}: {x}.',
-    tr: 'Ücretsiz sıra tabanlı strateji oyunu Tengri: War of Khans\'ta {r} ile oyna. {k}: {x}.',
-    ru: '{r} в бесплатной пошаговой стратегии Tengri: War of Khans. {k}: {x}.',
-  },
-  rulerLead: {
-    en: '{r} is a playable ruler of the {k} in Tengri: War of Khans, a turn-based strategy game you can start free in your browser.',
-    az: '{r} Tengri: War of Khans oyununda oynaya biləcəyin hökmdardır. Dövləti: {k}. Bu, brauzerdə pulsuz başlaya biləcəyin növbəli strategiya oyunudur.',
-    tr: '{r}, Tengri: War of Khans oyununda oynanabilen bir hükümdardır. Devleti: {k}. Bu, tarayıcıda ücretsiz başlayabileceğin sıra tabanlı bir strateji oyunudur.',
-    ru: '{r} — правитель, за которого можно играть в Tengri: War of Khans. Государство: {k}. Это пошаговая стратегия, которую можно бесплатно начать в браузере.',
-  },
-  privacy: { en: 'Privacy Policy', az: 'Məxfilik siyasəti', tr: 'Gizlilik politikası', ru: 'Политика конфиденциальности' },
-  terms: { en: 'Terms of Service', az: 'İstifadə şərtləri', tr: 'Kullanım koşulları', ru: 'Условия использования' },
-  contact: { en: 'Contact', az: 'Əlaqə', tr: 'İletişim', ru: 'Контакты' },
-  era: { en: 'In the game', az: 'Oyunda', tr: 'Oyunda', ru: 'В игре' },
-  unit: { en: 'Elite unit', az: 'Elit əsgər', tr: 'Seçkin birlik', ru: 'Элитный отряд' },
-  hp: { en: 'Health', az: 'Can', tr: 'Can', ru: 'Здоровье' },
-  attack: { en: 'Attack', az: 'Hücum', tr: 'Saldırı', ru: 'Атака' },
-  defense: { en: 'Defence', az: 'Müdafiə', tr: 'Savunma', ru: 'Защита' },
-  move: { en: 'Movement', az: 'Hərəkət', tr: 'Hareket', ru: 'Ход' },
-  range: { en: 'Range', az: 'Məsafə', tr: 'Menzil', ru: 'Дальность' },
-  strengths: { en: 'Strengths of the {k}', az: 'Dövlətin güclü tərəfləri: {k}', tr: 'Devletin güçlü yanları: {k}', ru: 'Сильные стороны: {k}' },
-  weakness: { en: 'Weakness', az: 'Zəif tərəfi', tr: 'Zayıf yanı', ru: 'Слабая сторона' },
-  names: { en: 'Name in other languages', az: 'Başqa dillərdə adı', tr: 'Diğer dillerdeki adı', ru: 'Имя на других языках' },
-  others: { en: 'Other rulers of the {k}', az: 'Bu dövlətin digər hökmdarları: {k}', tr: 'Bu devletin diğer hükümdarları: {k}', ru: 'Другие правители: {k}' },
-  allOf: { en: 'All rulers: {k}', az: 'Bütün hökmdarlar: {k}', tr: 'Bütün hükümdarlar: {k}', ru: 'Все правители: {k}' },
-  kingTitle: { en: '{k}: rulers and army | Tengri: War of Khans', az: '{k}: hökmdarlar və ordu | Tengri: War of Khans', tr: '{k}: hükümdarlar ve ordu | Tengri: War of Khans', ru: '{k}: правители и армия | Tengri: War of Khans' },
-  kingDesc: {
-    en: '{k} in the free turn-based strategy game Tengri: War of Khans. Rulers: {l} and more.',
-    az: 'Tengri: War of Khans pulsuz növbəli strategiya oyununda {k}. Hökmdarlar: {l} və başqaları.',
-    tr: 'Ücretsiz sıra tabanlı strateji oyunu Tengri: War of Khans\'ta {k}. Hükümdarlar: {l} ve diğerleri.',
-    ru: '{k} в бесплатной пошаговой стратегии Tengri: War of Khans. Правители: {l} и другие.',
-  },
-  listTitle: { en: 'All rulers: Attila, Genghis Khan, Suleiman | Tengri: War of Khans', az: 'Bütün hökmdarlar: Atilla, Çingiz Xan, Süleyman | Tengri: War of Khans', tr: 'Tüm hükümdarlar: Attila, Cengiz Han, Kanuni | Tengri: War of Khans', ru: 'Все правители: Аттила, Чингисхан, Сулейман | Tengri: War of Khans' },
-  listDesc: {
-    en: 'Every khan, sultan, shah, king and emperor in the free turn-based strategy game Tengri: War of Khans, by kingdom.',
-    az: 'Tengri: War of Khans pulsuz növbəli strategiya oyunundakı bütün xanlar, sultanlar, şahlar, krallar və imperatorlar, dövlətlər üzrə.',
-    tr: 'Ücretsiz sıra tabanlı strateji oyunu Tengri: War of Khans\'taki bütün hanlar, sultanlar, şahlar, krallar ve imparatorlar, devletlere göre.',
-    ru: 'Все ханы, султаны, шахи, короли и императоры бесплатной пошаговой стратегии Tengri: War of Khans по государствам.',
-  },
-  homeTitle: { en: 'Tengri: War of Khans — free turn-based strategy game', az: 'Tengri: War of Khans — pulsuz növbəli strategiya oyunu', tr: 'Tengri: War of Khans — ücretsiz sıra tabanlı strateji oyunu', ru: 'Tengri: War of Khans — бесплатная пошаговая стратегия' },
-} satisfies Record<string, Record<Lang, string>>;
 const t = (k: keyof typeof T, l: Lang, p: Record<string, string> = {}) => T[k][l].replace(/\{(\w)\}/g, (_, x: string) => p[x] ?? '');
+
+const stop = (l: Lang) => (l === 'zh' || l === 'ja' ? '。' : '.');
 
 type Ruler = { id: string; civ: string; level: number; slug: string; unit: Unit; names: Partial<Record<Lang, string>> };
 const all: Ruler[] = roster.rulers.filter((r) => r.civId in civs).map((r) => {
@@ -121,7 +84,7 @@ const rulerPath = (r: Ruler) => `/rulers/${r.slug}/`;
 const kingPath = (id: string) => `/kingdoms/${kebab(id)}/`;
 
 const imageOf = (root: string, r: Ruler) => { const p = `/img/rulers/${r.civ}_${r.level}.webp`; return fs.existsSync(path.join(root, p)) ? p : ''; };
-const alternates = (p: string) => [...LANGS.map((l) => [l, SITE + prefix(l) + p]), ['x-default', SITE + p]];
+const alternates = (p: string) => [...LANGS.map((l) => [HREFLANG(l), SITE + prefix(l) + p]), ['x-default', SITE + p]];
 /** JSON inside a <script>: "<" escaped so a text can never close the element */
 const ld = (o: unknown) => `<script type="application/ld+json">${JSON.stringify(o).replace(/</g, '\\u003c')}</script>`;
 
@@ -130,7 +93,7 @@ function layout(l: Lang, p: string, o: { title: string; desc: string; image?: st
   const image = SITE + (o.image || '/img/logo-full.webp');
   const crumbs: [string, string][] = [[t('home', l), prefix(l) + '/'], ...o.crumbs];
   return `<!doctype html>
-<html lang="${l}">
+<html lang="${HREFLANG(l)}">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0b0a09">
 <title>${esc(o.title)}</title>
@@ -151,17 +114,19 @@ ${ld({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElem
 ${o.body}
 <p class="page-play"><a class="btn btn-gold" href="/tengriwarofkhans/">${esc(t('play', l))}</a> <a class="btn btn-ghost" href="${prefix(l)}/#download">${esc(t('download', l))}</a></p>
 </main>
-<footer class="footer"><div class="wrap footer-inner"><nav class="legal"><a href="${prefix(l)}/rulers/">${esc(t('rulers', l))}</a><a href="/privacy">${esc(t('privacy', l))}</a><a href="/terms">${esc(t('terms', l))}</a><a href="/contact">${esc(t('contact', l))}</a></nav><nav class="legal">${LANGS.map((x) => `<a href="${prefix(x)}${p}" hreflang="${x}" lang="${x}"${x === l ? ' aria-current="true"' : ''}>${{ en: 'English', az: 'Azərbaycanca', tr: 'Türkçe', ru: 'Русский' }[x]}</a>`).join('')}</nav></div></footer>
+<footer class="footer"><div class="wrap footer-inner"><nav class="legal"><a href="${prefix(l)}/rulers/">${esc(t('rulers', l))}</a><a href="/privacy">${esc(t('privacy', l))}</a><a href="/terms">${esc(t('terms', l))}</a><a href="/contact">${esc(t('contact', l))}</a></nav><nav class="legal">${LANGS.map((x) => `<a href="${prefix(x)}${p}" hreflang="${HREFLANG(x)}" lang="${HREFLANG(x)}"${x === l ? ' aria-current="true"' : ''}>${OWN_NAME[x]}</a>`).join('')}</nav></div></footer>
 </body>
 </html>
 `;
 }
 
 const link = (l: Lang, r: Ruler) => `<a href="${prefix(l)}${rulerPath(r)}">${esc(r.names[l])}</a>`;
-/** the kingdom's rulers with a name in this language: the main ones (strongest first) as links, the rest as text */
+/** the kingdom's rulers: the main ones (strongest first) as links, the rest as text. Azerbaijani, Turkish and Russian have
+ * their own names for the rest; the other languages show the English name, marked as English */
 function rulerList(l: Lang, civ: string, except?: Ruler): string {
-  const of = all.filter((r) => r.civ === civ && r !== except && r.names[l]);
-  const items = [...of.filter((r) => r.level).sort((a, b) => b.level - a.level).map((r) => link(l, r)), ...of.filter((r) => !r.level).map((r) => esc(r.names[l]))];
+  const own = (r: Ruler) => r.names[l] ?? (l === 'tr' || l === 'ru' ? undefined : r.names.en);
+  const of = all.filter((r) => r.civ === civ && r !== except && own(r));
+  const items = [...of.filter((r) => r.level).sort((a, b) => b.level - a.level).map((r) => link(l, r)), ...of.filter((r) => !r.level).map((r) => (r.names[l] ? esc(r.names[l]) : `<span lang="en">${esc(own(r))}</span>`))];
   return `<ul class="names">${items.map((x) => `<li>${x}</li>`).join('')}</ul>`;
 }
 
@@ -171,15 +136,15 @@ function rulerPage(root: string, l: Lang, r: Ruler): string {
   const lv = k.levels[r.level - 1];
   const image = imageOf(root, r);
   const seen = new Set([name]);
-  const other = LANGS.filter((x) => { const n = r.names[x]!; if (seen.has(n)) return false; seen.add(n); return true; }).map((x) => `<span lang="${x}">${esc(r.names[x])}</span>`);
+  const other = LANGS.filter((x) => { const n = r.names[x]!; if (seen.has(n)) return false; seen.add(n); return true; }).map((x) => `<span lang="${HREFLANG(x)}">${esc(r.names[x])}</span>`);
   const stats = (['hp', 'attack', 'defense', 'move', 'range'] as const).map((s) => `<div><dt>${esc(t(s, l))}</dt><dd>${r.unit[s]}</dd></div>`).join('');
   const body = `<article class="ruler${image ? '' : ' no-art'}">
 ${image ? `<img src="${image}" alt="${esc(`${name} — ${k.name}, Tengri: War of Khans`)}" width="320" height="320">` : ''}
 <div><p class="eyebrow">${esc(k.short)} · ${esc(k.title)}</p><h1>${esc(name)}</h1><p class="lead-text">${esc(t('rulerLead', l, { r: name, k: k.name }))}</p>
 ${other.length ? `<p class="aka">${esc(t('names', l))}: ${other.join(', ')}</p>` : ''}</div></article>
-<section><h2>${esc(t('era', l))}</h2><p><strong>${esc(lv.title)}.</strong> ${esc(lv.text)}.</p></section>
+<section><h2>${esc(t('era', l))}</h2><p><strong>${esc(lv.title)}.</strong> ${esc(lv.text)}${stop(l)}</p></section>
 <section><h2>${esc(t('unit', l))}${l === 'az' ? `: ${esc(r.unit.name)}` : ''}</h2><dl class="unit">${stats}</dl></section>
-<section><h2>${esc(t('strengths', l, { k: k.name }))}</h2><ul>${k.strengths.map((s) => `<li>${esc(s)}</li>`).join('')}</ul><p>${esc(t('weakness', l))}: ${esc(k.weakness)}.</p></section>
+<section><h2>${esc(t('strengths', l, { k: k.name }))}</h2><ul>${k.strengths.map((s) => `<li>${esc(s)}</li>`).join('')}</ul><p>${esc(t('weakness', l))}: ${esc(k.weakness)}${stop(l)}</p></section>
 <section><h2>${esc(t('others', l, { k: k.name }))}</h2>${rulerList(l, r.civ, r)}<p><a class="more" href="${prefix(l)}${kingPath(r.civ)}">${esc(k.name)} →</a></p></section>`;
   return layout(l, rulerPath(r), {
     title: t('rulerTitle', l, { r: name, k: k.short }), desc: t('rulerDesc', l, { r: name, k: k.name, x: lv.text }), image,
@@ -196,7 +161,7 @@ function kingdomPage(root: string, l: Lang, id: string): string {
     return `<a class="r-card" href="${prefix(l)}${rulerPath(r)}">${image ? `<img src="${image}" alt="${esc(r.names[l])}" width="320" height="320" loading="lazy">` : ''}<h3>${esc(r.names[l])}</h3><p>${esc(lv.text)}</p></a>`;
   }).join('');
   const body = `<p class="eyebrow">${esc(k.title)}</p><h1>${esc(k.name)}</h1><div class="r-cards">${cards}</div>
-<section><h2>${esc(t('strengths', l, { k: k.short }))}</h2><ul>${k.strengths.map((s) => `<li>${esc(s)}</li>`).join('')}</ul><p>${esc(t('weakness', l))}: ${esc(k.weakness)}.</p></section>
+<section><h2>${esc(t('strengths', l, { k: k.short }))}</h2><ul>${k.strengths.map((s) => `<li>${esc(s)}</li>`).join('')}</ul><p>${esc(t('weakness', l))}: ${esc(k.weakness)}${stop(l)}</p></section>
 <section><h2>${esc(t('allOf', l, { k: k.name }))}</h2>${rulerList(l, id)}</section>`;
   return layout(l, kingPath(id), {
     title: t('kingTitle', l, { k: k.name }), desc: t('kingDesc', l, { k: k.name, l: mains.map((r) => r.names[l]).join(', ') }), image: mains.map((r) => imageOf(root, r)).find(Boolean),
@@ -224,24 +189,30 @@ function homePage(root: string, l: Lang): string {
     return s.replace(new RegExp(`(\\s${attr})="[^"]*"`), (_, a) => `${a}="${esc(text(key))}"`);
   }, m));
   const url = `${SITE}${prefix(l)}/`;
-  return html.replace('<html lang="en">', `<html lang="${l}">`)
+  return html.replace('<html lang="en">', `<html lang="${HREFLANG(l)}">`)
     .replace(/(id="canonical" href=")[^"]*/, `$1${url}`)
     .replace(/(property="og:url" content=")[^"]*/, `$1${url}`)
     .replace(/(property="og:title" content=")[^"]*/, `$1${esc(t('homeTitle', l))}`)
     .replace('href="/rulers/"', `href="${prefix(l)}/rulers/"`);
 }
 
-/** every page by its address, and the sitemap that lists them */
-export function buildSitePages(root: string): { pages: Map<string, string>; sitemap: string } {
-  const pages = new Map<string, string>();
+/** Every page by its address, made when it is asked for (12 languages: thousands of pages, few of them open at once), and the sitemap that lists them */
+export function buildSitePages(root: string): { pages: Map<string, () => string>; sitemap: () => string } {
+  const pages = new Map<string, () => string>();
   const paths = ['/rulers/', ...Object.keys(civs).map(kingPath), ...main.map(rulerPath)];
   for (const l of LANGS) {
-    if (l !== 'en') pages.set(`${prefix(l)}/`, homePage(root, l));
-    pages.set(`${prefix(l)}/rulers/`, listPage(l));
-    for (const id of Object.keys(civs)) pages.set(prefix(l) + kingPath(id), kingdomPage(root, l, id));
-    for (const r of main) pages.set(prefix(l) + rulerPath(r), rulerPage(root, l, r));
+    if (l !== 'en') pages.set(`${prefix(l)}/`, () => homePage(root, l));
+    pages.set(`${prefix(l)}/rulers/`, () => listPage(l));
+    for (const id of Object.keys(civs)) pages.set(prefix(l) + kingPath(id), () => kingdomPage(root, l, id));
+    for (const r of main) pages.set(prefix(l) + rulerPath(r), () => rulerPage(root, l, r));
   }
-  const entry = (p: string, l: Lang) => `<url><loc>${SITE}${prefix(l)}${p}</loc>${alternates(p).map(([h, u]) => `<xhtml:link rel="alternate" hreflang="${h}" href="${u}"/>`).join('')}</url>`;
-  const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${paths.flatMap((p) => LANGS.map((l) => entry(p, l))).join('\n')}\n</urlset>\n`;
-  return { pages, sitemap };
+  let sitemap = '';
+  const makeSitemap = () => {
+    const entries = paths.flatMap((p) => {
+      const links = alternates(p).map(([h, u]) => `<xhtml:link rel="alternate" hreflang="${h}" href="${u}"/>`).join('');
+      return LANGS.map((l) => `<url><loc>${SITE}${prefix(l)}${p}</loc>${links}</url>`);
+    });
+    return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${entries.join('\n')}\n</urlset>\n`;
+  };
+  return { pages, sitemap: () => (sitemap ||= makeSitemap()) };
 }
