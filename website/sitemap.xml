@@ -2,30 +2,182 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url><loc>https://tengriwarofkhans.com/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://tengriwarofkhans.com/"/>
-    <xhtml:link rel="alternate" hreflang="az" href="https://tengriwarofkhans.com/?lang=az"/>
-    <xhtml:link rel="alternate" hreflang="tr" href="https://tengriwarofkhans.com/?lang=tr"/>
-    <xhtml:link rel="alternate" hreflang="ru" href="https://tengriwarofkhans.com/?lang=ru"/>
+    <xhtml:link rel="alternate" hreflang="az" href="https://tengriwarofkhans.com/az/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://tengriwarofkhans.com/tr/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://tengriwarofkhans.com/ru/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://tengriwarofkhans.com/es/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://tengriwarofkhans.com/pt/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://tengriwarofkhans.com/de/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://tengriwarofkhans.com/fr/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://tengriwarofkhans.com/id/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://tengriwarofkhans.com/zh/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://tengriwarofkhans.com/ja/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://tengriwarofkhans.com/ko/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://tengriwarofkhans.com/"/>
   </url>
-  <url><loc>https://tengriwarofkhans.com/?lang=az</loc>
+  <url><loc>https://tengriwarofkhans.com/az/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://tengriwarofkhans.com/"/>
-    <xhtml:link rel="alternate" hreflang="az" href="https://tengriwarofkhans.com/?lang=az"/>
-    <xhtml:link rel="alternate" hreflang="tr" href="https://tengriwarofkhans.com/?lang=tr"/>
-    <xhtml:link rel="alternate" hreflang="ru" href="https://tengriwarofkhans.com/?lang=ru"/>
+    <xhtml:link rel="alternate" hreflang="az" href="https://tengriwarofkhans.com/az/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://tengriwarofkhans.com/tr/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://tengriwarofkhans.com/ru/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://tengriwarofkhans.com/es/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://tengriwarofkhans.com/pt/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://tengriwarofkhans.com/de/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://tengriwarofkhans.com/fr/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://tengriwarofkhans.com/id/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://tengriwarofkhans.com/zh/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://tengriwarofkhans.com/ja/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://tengriwarofkhans.com/ko/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://tengriwarofkhans.com/"/>
   </url>
-  <url><loc>https://tengriwarofkhans.com/?lang=tr</loc>
+  <url><loc>https://tengriwarofkhans.com/tr/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://tengriwarofkhans.com/"/>
-    <xhtml:link rel="alternate" hreflang="az" href="https://tengriwarofkhans.com/?lang=az"/>
-    <xhtml:link rel="alternate" hreflang="tr" href="https://tengriwarofkhans.com/?lang=tr"/>
-    <xhtml:link rel="alternate" hreflang="ru" href="https://tengriwarofkhans.com/?lang=ru"/>
+    <xhtml:link rel="alternate" hreflang="az" href="https://tengriwarofkhans.com/az/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://tengriwarofkhans.com/tr/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://tengriwarofkhans.com/ru/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://tengriwarofkhans.com/es/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://tengriwarofkhans.com/pt/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://tengriwarofkhans.com/de/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://tengriwarofkhans.com/fr/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://tengriwarofkhans.com/id/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://tengriwarofkhans.com/zh/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://tengriwarofkhans.com/ja/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://tengriwarofkhans.com/ko/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://tengriwarofkhans.com/"/>
   </url>
-  <url><loc>https://tengriwarofkhans.com/?lang=ru</loc>
+  <url><loc>https://tengriwarofkhans.com/ru/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://tengriwarofkhans.com/"/>
-    <xhtml:link rel="alternate" hreflang="az" href="https://tengriwarofkhans.com/?lang=az"/>
-    <xhtml:link rel="alternate" hreflang="tr" href="https://tengriwarofkhans.com/?lang=tr"/>
-    <xhtml:link rel="alternate" hreflang="ru" href="https://tengriwarofkhans.com/?lang=ru"/>
+    <xhtml:link rel="alternate" hreflang="az" href="https://tengriwarofkhans.com/az/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://tengriwarofkhans.com/tr/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://tengriwarofkhans.com/ru/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://tengriwarofkhans.com/es/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://tengriwarofkhans.com/pt/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://tengriwarofkhans.com/de/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://tengriwarofkhans.com/fr/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://tengriwarofkhans.com/id/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://tengriwarofkhans.com/zh/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://tengriwarofkhans.com/ja/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://tengriwarofkhans.com/ko/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tengriwarofkhans.com/"/>
+  </url>
+  <url><loc>https://tengriwarofkhans.com/es/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tengriwarofkhans.com/"/>
+    <xhtml:link rel="alternate" hreflang="az" href="https://tengriwarofkhans.com/az/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://tengriwarofkhans.com/tr/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://tengriwarofkhans.com/ru/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://tengriwarofkhans.com/es/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://tengriwarofkhans.com/pt/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://tengriwarofkhans.com/de/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://tengriwarofkhans.com/fr/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://tengriwarofkhans.com/id/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://tengriwarofkhans.com/zh/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://tengriwarofkhans.com/ja/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://tengriwarofkhans.com/ko/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tengriwarofkhans.com/"/>
+  </url>
+  <url><loc>https://tengriwarofkhans.com/pt/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tengriwarofkhans.com/"/>
+    <xhtml:link rel="alternate" hreflang="az" href="https://tengriwarofkhans.com/az/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://tengriwarofkhans.com/tr/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://tengriwarofkhans.com/ru/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://tengriwarofkhans.com/es/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://tengriwarofkhans.com/pt/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://tengriwarofkhans.com/de/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://tengriwarofkhans.com/fr/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://tengriwarofkhans.com/id/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://tengriwarofkhans.com/zh/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://tengriwarofkhans.com/ja/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://tengriwarofkhans.com/ko/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tengriwarofkhans.com/"/>
+  </url>
+  <url><loc>https://tengriwarofkhans.com/de/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tengriwarofkhans.com/"/>
+    <xhtml:link rel="alternate" hreflang="az" href="https://tengriwarofkhans.com/az/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://tengriwarofkhans.com/tr/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://tengriwarofkhans.com/ru/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://tengriwarofkhans.com/es/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://tengriwarofkhans.com/pt/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://tengriwarofkhans.com/de/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://tengriwarofkhans.com/fr/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://tengriwarofkhans.com/id/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://tengriwarofkhans.com/zh/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://tengriwarofkhans.com/ja/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://tengriwarofkhans.com/ko/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tengriwarofkhans.com/"/>
+  </url>
+  <url><loc>https://tengriwarofkhans.com/fr/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tengriwarofkhans.com/"/>
+    <xhtml:link rel="alternate" hreflang="az" href="https://tengriwarofkhans.com/az/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://tengriwarofkhans.com/tr/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://tengriwarofkhans.com/ru/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://tengriwarofkhans.com/es/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://tengriwarofkhans.com/pt/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://tengriwarofkhans.com/de/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://tengriwarofkhans.com/fr/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://tengriwarofkhans.com/id/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://tengriwarofkhans.com/zh/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://tengriwarofkhans.com/ja/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://tengriwarofkhans.com/ko/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tengriwarofkhans.com/"/>
+  </url>
+  <url><loc>https://tengriwarofkhans.com/id/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tengriwarofkhans.com/"/>
+    <xhtml:link rel="alternate" hreflang="az" href="https://tengriwarofkhans.com/az/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://tengriwarofkhans.com/tr/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://tengriwarofkhans.com/ru/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://tengriwarofkhans.com/es/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://tengriwarofkhans.com/pt/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://tengriwarofkhans.com/de/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://tengriwarofkhans.com/fr/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://tengriwarofkhans.com/id/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://tengriwarofkhans.com/zh/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://tengriwarofkhans.com/ja/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://tengriwarofkhans.com/ko/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tengriwarofkhans.com/"/>
+  </url>
+  <url><loc>https://tengriwarofkhans.com/zh/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tengriwarofkhans.com/"/>
+    <xhtml:link rel="alternate" hreflang="az" href="https://tengriwarofkhans.com/az/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://tengriwarofkhans.com/tr/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://tengriwarofkhans.com/ru/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://tengriwarofkhans.com/es/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://tengriwarofkhans.com/pt/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://tengriwarofkhans.com/de/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://tengriwarofkhans.com/fr/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://tengriwarofkhans.com/id/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://tengriwarofkhans.com/zh/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://tengriwarofkhans.com/ja/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://tengriwarofkhans.com/ko/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tengriwarofkhans.com/"/>
+  </url>
+  <url><loc>https://tengriwarofkhans.com/ja/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tengriwarofkhans.com/"/>
+    <xhtml:link rel="alternate" hreflang="az" href="https://tengriwarofkhans.com/az/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://tengriwarofkhans.com/tr/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://tengriwarofkhans.com/ru/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://tengriwarofkhans.com/es/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://tengriwarofkhans.com/pt/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://tengriwarofkhans.com/de/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://tengriwarofkhans.com/fr/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://tengriwarofkhans.com/id/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://tengriwarofkhans.com/zh/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://tengriwarofkhans.com/ja/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://tengriwarofkhans.com/ko/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tengriwarofkhans.com/"/>
+  </url>
+  <url><loc>https://tengriwarofkhans.com/ko/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tengriwarofkhans.com/"/>
+    <xhtml:link rel="alternate" hreflang="az" href="https://tengriwarofkhans.com/az/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://tengriwarofkhans.com/tr/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://tengriwarofkhans.com/ru/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://tengriwarofkhans.com/es/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://tengriwarofkhans.com/pt/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://tengriwarofkhans.com/de/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://tengriwarofkhans.com/fr/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://tengriwarofkhans.com/id/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://tengriwarofkhans.com/zh/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://tengriwarofkhans.com/ja/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://tengriwarofkhans.com/ko/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://tengriwarofkhans.com/"/>
   </url>
   <url><loc>https://tengriwarofkhans.com/privacy</loc></url>

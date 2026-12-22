@@ -2,3 +2,4 @@ User-agent: *
 Allow: /
 
 Sitemap: https://tengriwarofkhans.com/sitemap.xml
+Sitemap: https://tengriwarofkhans.com/sitemap-rulers.xml

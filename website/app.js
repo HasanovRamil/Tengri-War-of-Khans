@@ -5,14 +5,15 @@
   $("year").textContent = new Date().getFullYear();
 
   // ---------- languages (website/i18n.js: the game's languages) ----------
-  // The language is the one in the address (?lang=az), else the one picked here before, else the browser's first
+  // The language is the one in the address (/az/, or the older ?lang=az), else the one picked here before, else the browser's first
   // language the game has, else English. A pick is kept in this browser (localStorage, nothing is sent anywhere).
   const I18N = window.TENGRI_I18N || { LANGS: [["en", "English"]], FALLBACK: "en", T: {} };
   const CODES = I18N.LANGS.map((l) => l[0]);
   const known = (code) => { const c = String(code || "").toLowerCase().split(/[-_]/)[0]; return CODES.includes(c) ? c : ""; };
   const stored = () => { try { return localStorage.getItem("tengri-lang"); } catch (e) { return null; } };
   const fromBrowser = () => (navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language]).map(known).find(Boolean);
-  let lang = known(new URLSearchParams(location.search).get("lang")) || known(stored()) || fromBrowser() || I18N.FALLBACK;
+  const pathLang = () => { const m = location.pathname.match(/^\/([a-z]{2})\/?$/); return m ? known(m[1]) : ""; };
+  let lang = pathLang() || known(new URLSearchParams(location.search).get("lang")) || known(stored()) || fromBrowser() || I18N.FALLBACK;
   const t = (key, params) => {
     const e = I18N.T[key];
     let out = e ? (e[lang] ?? e[I18N.FALLBACK] ?? "") : key;
@@ -22,7 +23,7 @@
   const SITE = "https://tengriwarofkhans.com/";
   const langChanged = []; // what the rest of the page redraws after a new pick
   const applyLang = () => {
-    document.documentElement.lang = lang;
+    document.documentElement.lang = lang === "zh" ? "zh-Hans" : lang;
     document.querySelectorAll("[data-i18n]").forEach((el) => { el.textContent = t(el.dataset.i18n); });
     document.querySelectorAll("[data-i18n-html]").forEach((el) => { el.innerHTML = t(el.dataset.i18nHtml); });
     document.querySelectorAll("[data-i18n-attr]").forEach((el) => el.dataset.i18nAttr.split(";").forEach((pair) => {
@@ -30,7 +31,9 @@
       if (attr && key) el.setAttribute(attr, t(key));
     }));
     const canon = $("canonical");
-    if (canon) canon.href = lang === I18N.FALLBACK ? SITE : SITE + "?lang=" + lang;
+    if (canon) canon.href = lang === I18N.FALLBACK ? SITE : SITE + lang + "/";
+    const rl = $("rulersLink");
+    if (rl) rl.href = (lang === I18N.FALLBACK ? "/" : "/" + lang + "/") + "rulers/";
     $("langCode").textContent = lang.toUpperCase();
     document.querySelectorAll("#langMenu [data-lang]").forEach((a) => {
       const on = a.dataset.lang === lang;
@@ -58,9 +61,9 @@
     try { localStorage.setItem("tengri-lang", lang); } catch (err) { /* only this visit */ }
     // the address names the language, so a shared link opens in it (English: the plain address)
     const q = new URLSearchParams(location.search);
-    if (lang === I18N.FALLBACK) q.delete("lang"); else q.set("lang", lang);
+    q.delete("lang");
     const qs = q.toString();
-    try { history.replaceState(null, "", location.pathname + (qs ? "?" + qs : "") + location.hash); } catch (err) { /* the address stays */ }
+    try { history.replaceState(null, "", (lang === I18N.FALLBACK ? "/" : "/" + lang + "/") + (qs ? "?" + qs : "") + location.hash); } catch (err) { /* the address stays */ }
     setMenu(false);
     applyLang();
     langChanged.forEach((f) => f());
@@ -97,7 +100,7 @@
 
   const esc = (v) => String(v).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
-  // kingdoms: the site's own watermarked cards (scripts/build-website.py); pictures are backgrounds, not <img>
+  // kingdoms: the site's own marked cards (scripts/build-website.py); pictures are backgrounds, not <img>
   const grid = $("kingdomGrid");
   const search = $("kingdomSearch");
   let kingdoms = [];
@@ -107,7 +110,7 @@
     const inLang = (k) => (lang !== "az" && k.t && k.t[lang]) || k;
     // a search finds a kingdom by its name in the chosen language and in Azerbaijani
     const list = kingdoms.filter((k) => { const n = inLang(k); return [n.name, n.short, n.king, n.title, k.name, k.short, k.king].join(" ").toLocaleLowerCase(lang).includes(q); });
-    grid.innerHTML = list.map((k) => { const n = inLang(k); return `<article class="k-card reveal"><div class="k-art" style="background-image:url('/img/kings/${encodeURIComponent(k.id)}.webp')"></div><div class="k-info"><small>${esc(n.title || t("kingdoms.ruler"))}</small><h3>${esc(n.short)}</h3><p>${esc(n.king)}</p></div></article>`; }).join("")
+    grid.innerHTML = list.map((k) => { const n = inLang(k); return `<a class="k-card reveal" href="${lang === I18N.FALLBACK ? "" : "/" + lang}/kingdoms/${k.id.replace(/[A-Z]/g, (c) => "-" + c.toLowerCase())}/"><div class="k-art" style="background-image:url('/img/kings/${encodeURIComponent(k.id)}.webp')"></div><div class="k-info"><small>${esc(n.title || t("kingdoms.ruler"))}</small><h3>${esc(n.short)}</h3><p>${esc(n.king)}</p></div></a>`; }).join("")
       || `<div class="empty">${esc(t("kingdoms.none"))}</div>`;
     reveal(grid);
   };
@@ -134,7 +137,7 @@
   lb.addEventListener("click", (e) => { if (e.target === lb) close(); });
 
   // Making copies harder: no right-click menu, no dragging, no save / view-source / developer-tools shortcuts.
-  // Nothing in a browser can be fully protected; the artwork is also served small and watermarked.
+  // Nothing in a browser can be fully protected; the artwork is served small, and a page cannot stop a screenshot.
   document.addEventListener("contextmenu", (e) => e.preventDefault());
   document.addEventListener("dragstart", (e) => e.preventDefault());
   document.addEventListener("keydown", (e) => {

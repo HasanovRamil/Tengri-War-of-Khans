@@ -16,7 +16,7 @@ export const ADMIN_PATH_MIN = 12;
 const MAX_SEGMENTS = 4;
 
 /** First segments the server, the website, Caddy or the old proxy prefix already use: they would shadow them */
-const TAKEN = new Set(['api', 'ws', 'admin', 'privacy', 'terms', 'contact', 'my-data', 'delete-account', 'desktop', 'windows', 'mac', 'tengriwarofkhans', 'app-ads.txt', 'robots.txt', 'sitemap.xml', 'index.html', 'ramilisaugur']);
+const TAKEN = new Set(['api', 'ws', 'admin', 'privacy', 'terms', 'contact', 'my-data', 'delete-account', 'desktop', 'windows', 'mac', 'tengriwarofkhans', 'app-ads.txt', 'robots.txt', 'sitemap.xml', 'index.html', 'sitemap-rulers.xml', 'rulers', 'kingdoms', 'az', 'tr', 'ru', 'es', 'pt', 'de', 'fr', 'id', 'zh', 'ja', 'ko', 'ramilisaugur']);
 
 /** `path` without slashes at the ends, e.g. "panel-name/admin"; `depth` = its number of segments */
 export type AdminPath = { path: string; depth: number; error?: undefined } | { path: ''; depth: 0; error: string };
