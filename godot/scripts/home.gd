@@ -164,7 +164,7 @@ func _build_wide(vs: Vector2) -> void:
 	for i in tiles.size():
 		_tile(tiles[i], Rect2(at.call(352 + 160 * i, 552), Vector2(sw, sw)), 17.0 * _u, true)
 	_daily_chain(Rect2(at.call(1012, 552), Vector2(312, 168) * _u), true)
-	_small_buttons(Vector2(18.0 * _u, vs.y - 94.0 * _u), 48.0 * _u)
+	_small_buttons(Vector2(18.0 * _u, vs.y - 172.0 * _u), 48.0 * _u, 4)
 	_note(vs.y - 14.0 * _u)
 
 
@@ -497,8 +497,9 @@ func _daily_chain(r: Rect2, wide: bool) -> void:
 
 
 ## The small square buttons at the bottom left, each with its name under it: sound, music, a coupon code,
-## complaints, achievements, the guide (a PC: fullscreen, quit)
-func _small_buttons(at: Vector2, d: float) -> void:
+## complaints, achievements, the guide (a PC: fullscreen, quit). per_row: a PC has them in two rows, in one
+## they lay over the store's tile
+func _small_buttons(at: Vector2, d: float, per_row := 99) -> void:
 	var specs: Array = [
 		["speaker", "Səs", "Effektlər", func(): Sfx.set_option("sfx", not Sfx.get("sfx")); _build(), not Sfx.get("sfx"), "Sound"],
 		["note", "Musiqi", "Musiqi", func(): Sfx.set_option("music", not Sfx.get("music")); _build(), not Sfx.get("music"), "Music"],
@@ -514,7 +515,7 @@ func _small_buttons(at: Vector2, d: float) -> void:
 	var step := d + 12.0 * _u
 	for i in specs.size():
 		var sp: Array = specs[i]
-		var b := _picture_button("hm_round", Rect2(at.x + step * i, at.y, d, d), sp[3])
+		var b := _picture_button("hm_round", Rect2(at.x + step * (i % per_row), at.y + (d + 30.0 * _u) * (i / per_row), d, d), sp[3])
 		b.tooltip_text = I18n.t(sp[2])
 		b.name = sp[5]
 		_icon_in(b, UiKit.art(sp[0]), 0.6)

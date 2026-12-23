@@ -19,15 +19,17 @@ static func _icon(name: String, sz := 20.0) -> TextureRect:
 
 ## Wide screens: one part of the bottom band, a dark panel with its name in a small gold tab on the
 ## top edge ("QOŞUN", "ŞƏHƏR"...). The panel is drawn below the tab, so nothing clips the tab.
-static func module(caption: String) -> PanelContainer:
+## strong: the part to look at first, with a gold rim and a bright caption
+static func module(caption: String, strong := false) -> PanelContainer:
 	var p := PanelContainer.new()
 	var e := StyleBoxEmpty.new()
-	e.content_margin_left = 10
-	e.content_margin_right = 10
+	e.content_margin_left = 10 if strong else 18
+	e.content_margin_right = 10 if strong else 18
 	e.content_margin_top = 18
-	e.content_margin_bottom = 6
+	e.content_margin_bottom = 6 if strong else 15
 	p.add_theme_stylebox_override("panel", e)
 	p.set_meta("caption", caption)
+	p.set_meta("strong", strong)
 	p.mouse_filter = Control.MOUSE_FILTER_STOP
 	p.draw.connect(func(): _draw_module(p))
 	return p
@@ -45,17 +47,22 @@ static func _module_box() -> StyleBoxTexture:
 static func _draw_module(p: Control) -> void:
 	# the carved yurt box of the menus, its corners drawn small to fit the low band
 	p.draw_style_box(_module_box(), Rect2(Vector2(0, 8), p.size - Vector2(0, 8)))
+	var strong: bool = p.get_meta("strong", false)
+	if strong:
+		var rim := UiKit.box(Color(UiKit.GOLD, 0.07), 10, UiKit.GOLD)
+		rim.set_border_width_all(2)
+		p.draw_style_box(rim, Rect2(Vector2(0, 8), p.size - Vector2(0, 8)))
 	var cap := String(p.get_meta("caption", ""))
 	if cap == "":
 		return
 	var f := UiKit.font("Commissioner_700Bold")
-	var fs := 12
+	var fs := 14 if strong else 12
 	var w := f.get_string_size(cap, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x + 30.0
 	var r := Rect2(Vector2(roundf((p.size.x - w) / 2.0), 0), Vector2(w, 17))
-	var tab := UiKit.box(Color("31271e"), 8, UiKit.GOLD)
+	var tab := UiKit.box(UiKit.GOLD if strong else Color("31271e"), 8, UiKit.GOLD)
 	tab.set_border_width_all(1)
 	p.draw_style_box(tab, r)
-	p.draw_string(f, Vector2(r.position.x + 15, r.position.y + 13), cap, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, UiKit.GOLD)
+	p.draw_string(f, Vector2(r.position.x + 15, r.position.y + 13), cap, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, UiKit.ON_GOLD if strong else UiKit.GOLD)
 
 
 ## The caption of the unit's part of the band: the ruler, a commander, a ship, else a soldier
@@ -178,7 +185,7 @@ static func build(g, c: Vector2i) -> Control:
 	var unit_here = u
 	var city = Rules.city_at(s, c.x, c.y)
 	var outer: Control = box
-	btn_h = 44 if g._wide else 52
+	btn_h = 42 if g._wide else 52
 	if true:
 		# each thing in its own captioned part: the unit standing here (its health and strength) and
 		# the city, building or land under it; side by side on a wide screen, one over the other on
@@ -192,7 +199,7 @@ static func build(g, c: Vector2i) -> Control:
 		var has_place: bool = city != null or (under != null and String(under.get("type", "")) != "") or t.get("owner") == g.ME
 		if u != null:
 			var um := module(unit_caption(u))
-			um.custom_minimum_size.x = 390 if has_place and g._wide else 0
+			um.custom_minimum_size.x = (340 if city != null else 400) if has_place and g._wide else 0
 			um.size_flags_horizontal = Control.SIZE_FILL if has_place and g._wide else Control.SIZE_EXPAND_FILL
 			row.add_child(um)
 			var ucol := VBoxContainer.new()
@@ -283,16 +290,11 @@ static func build(g, c: Vector2i) -> Control:
 		_land(g, box, t)
 	_leaderless(g, box, first_own)
 	if box.name == "Side":
-		# the side column has no room for a line of notes under its buttons: they join the name's
-		# line, smaller and cut short if long (the whole text on hover)
-		var head_row = box.get_node_or_null("HeadRow")
+		# the notes stand on one line under the buttons, smaller and cut short if long (the whole text on hover)
 		for ch in box.get_children():
 			if ch is Label:
-				if head_row != null:
-					box.remove_child(ch)
-					head_row.add_child(ch)
-					ch.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-					ch.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+				box.move_child(ch, -1)
+				ch.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 				ch.add_theme_font_size_override("font_size", 14)
 				ch.autowrap_mode = TextServer.AUTOWRAP_OFF
 				ch.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
@@ -560,6 +562,11 @@ static func _city(g, box: VBoxContainer, city: Dictionary) -> void:
 		row = HBoxContainer.new()
 		row.add_theme_constant_override("separation", 10)
 		box.add_child(row)
+	# beside a soldier (wide screen) the part is narrow: how the city grows takes its own line
+	if box.name == "Side" and Rules.unit_at(s, city.x, city.y) != null:
+		row = HBoxContainer.new()
+		row.add_theme_constant_override("separation", 10)
+		box.add_child(row)
 	var tags := PackedStringArray()
 	if city.isCapital:
 		tags.append(I18n.t("Paytaxt"))
@@ -575,7 +582,7 @@ static func _city(g, box: VBoxContainer, city: Dictionary) -> void:
 	gl.autowrap_mode = TextServer.AUTOWRAP_OFF
 	row.add_child(gl)
 	var bar := Panel.new()
-	bar.custom_minimum_size = Vector2(120 if g._wide else 90, 8)
+	bar.custom_minimum_size = Vector2(90, 8)
 	bar.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	bar.size_flags_horizontal = Control.SIZE_SHRINK_CENTER if g._wide else Control.SIZE_EXPAND_FILL
 	bar.add_theme_stylebox_override("panel", UiKit.box(UiKit.PANEL2, 4))
@@ -597,15 +604,15 @@ static func _city(g, box: VBoxContainer, city: Dictionary) -> void:
 		flow.add_child(vb)
 	var free_tile: bool = Rules.unit_at(s, city.x, city.y) == null
 	for ut in ArmyView.in_order(Rules.trainable_units(s, me, city)):
+		# wide screens train every soldier from the band's QOŞUN part, at the left
+		if side:
+			continue
 		# the militia appears on the city tile: while someone stands there its button chooses that
 		# soldier and says to walk him off (it used to vanish, and nothing said how to get it back)
 		if String(ut) == "militia" and not free_tile:
 			var gb := _action_btn(_unit_icon_name("militia"), "⚠ " + I18n.unit_name("militia", me.civId), Rules.unit_cost(me, "militia"), func(): g.guard_blocked(city), "second", true, me.resources)
 			gb.tooltip_text = I18n.t("Mühafizəçi şəhərin öz torpağında çıxır: əvvəlcə oradakı əsgəri çək")
 			flow.add_child(gb)
-			continue
-		# wide screens train the other soldiers from the band's QOŞUN part, at the left
-		if side and String(ut) != "militia":
 			continue
 		var cost: Dictionary = Rules.unit_cost(me, ut)
 		var naval := Rules.is_naval(ut)

@@ -71,7 +71,7 @@ var _btn_dip: Button
 var _btn_tech: Button
 var _btn_rank: Button
 var _unit_bar: HBoxContainer ## wide screens: the soldier types to train, left of the bottom band
-var _quick: HBoxContainer ## wide screens: train a villager or a guard in the capital, with nothing selected
+var _quick: HBoxContainer ## wide screens: train a villager in the capital, with nothing selected
 var _idle_pill: PanelContainer ## wide screens: "Boş işçi: N" in the top bar
 var _idle_text: RichTextLabel
 var _goal_bar: ProgressBar ## wide screens: the score toward the limit, under the round
@@ -1786,7 +1786,7 @@ func _hud() -> void:
 	var dock := PanelContainer.new()
 	# wide screens: one low band along the bottom edge, as in classic strategy games (mini map on
 	# the left, the selection in the middle, commands and End turn on the right); it never grows
-	var band_h := 106.0
+	var band_h := 150.0
 	if wide_layout:
 		var bk := Yurt.small_box("yt_panel_s", 43, 0.42, Vector4(10, 8, 10, 8))
 		dock.add_theme_stylebox_override("panel", bk)
@@ -1822,7 +1822,8 @@ func _hud() -> void:
 		dv.custom_minimum_size.y = band_h
 		band_v.add_child(dv)
 		# left: QOŞUN, the soldier types this city can train, a page at a time with < and >
-		_army_mod = TilePanel.module(I18n.upper(I18n.t("Qoşun")))
+		# It takes a third of the band: small, it was lost among the other parts
+		_army_mod = TilePanel.module(I18n.upper(I18n.t("Qoşun")), true)
 		dv.add_child(_army_mod)
 		var left := HBoxContainer.new()
 		left.add_theme_constant_override("separation", 4)
@@ -1835,7 +1836,8 @@ func _hud() -> void:
 		_army_prev = _page_btn("‹", -1)
 		left.add_child(_army_prev)
 		_unit_bar = HBoxContainer.new()
-		_unit_bar.add_theme_constant_override("separation", 5)
+		_unit_bar.add_theme_constant_override("separation", 6)
+		_unit_bar.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		left.add_child(_unit_bar)
 		_army_next = _page_btn("›", 1)
 		left.add_child(_army_next)
@@ -1863,7 +1865,7 @@ func _hud() -> void:
 	_hint.visible = not wide_layout
 	# wide screens: the line of what is still open this round says more than the general hint
 	if wide_layout:
-		# with nothing chosen, the capital's part: its name, what is still open, villager and guard
+		# with nothing chosen, the capital's part: its name, what is still open, a villager
 		_idle_mod = TilePanel.module(I18n.upper(I18n.t("Şəhər")))
 		_idle_mod.size_flags_vertical = Control.SIZE_EXPAND_FILL
 		content_host.add_child(_idle_mod)
@@ -1892,7 +1894,7 @@ func _hud() -> void:
 		_todo.add_theme_font_size_override("normal_font_size", 15)
 		_todo.add_theme_font_size_override("bold_font_size", 15)
 		idle_top.add_child(_todo)
-		# and the two things a capital trains most: a villager and a guard
+		# and the villager; the soldiers are in the QOŞUN part
 		_quick = HBoxContainer.new()
 		_quick.add_theme_constant_override("separation", 10)
 		idle_v.add_child(_quick)
@@ -1915,7 +1917,8 @@ func _hud() -> void:
 		sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_SHOW_NEVER
 	_sheet_body = MarginContainer.new()
 	_sheet_body.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	_sheet_body.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
+	# the parts of the wide band are all as tall as the band
+	_sheet_body.size_flags_vertical = Control.SIZE_EXPAND_FILL if wide_layout else Control.SIZE_SHRINK_BEGIN
 	sc.add_child(_sheet_body)
 
 	# ---- actions: research, diplomacy, undo and the gold end-turn button ----
@@ -1932,7 +1935,7 @@ func _hud() -> void:
 			row.add_child(c)
 		_btn_end = _end_btn(I18n.t("Turu bitir"), end_turn)
 		_btn_end.tooltip_text = I18n.t("Əmrləri təsdiqlə və turu bitir")
-		_btn_end.custom_minimum_size = Vector2(230, band_h - 8.0)
+		_btn_end.custom_minimum_size = Vector2(230, 98)
 		(_btn_end.get_node("Text") as Label).add_theme_font_size_override("font_size", 28)
 		row.add_child(_btn_end)
 	else:
@@ -2032,7 +2035,7 @@ func _hud() -> void:
 	_pop_card.minimum_size_changed.connect(lift)
 	if true:
 		# a small card at the top right of the map, so the bottom of the map stays clear
-		_pop_card.custom_minimum_size.x = 140
+		_pop_card.custom_minimum_size.x = 196
 		# phone: at the top right of the map (the gear moved up into the bar), across from the order
 		_pop_card.set_anchors_and_offsets_preset(Control.PRESET_TOP_RIGHT, Control.PRESET_MODE_MINSIZE, 10)
 		_pop_card.grow_horizontal = Control.GROW_DIRECTION_BEGIN
@@ -2101,7 +2104,7 @@ func _refresh_wide() -> void:
 		_todo.text = ("[color=#e9b949]•[/color] " + "   [color=#e9b949]•[/color] ".join(parts)) if parts.size() else "[color=#57a85a]✓[/color] " + I18n.t("Bu tur üçün hər şey hazırdır")
 
 
-## Wide screens: Villager and Guard from the capital, shown while nothing is selected
+## Wide screens: a villager from the capital, shown while nothing is selected (soldiers: the QOŞUN part)
 func _refresh_quick() -> void:
 	if _quick == null:
 		return
@@ -2122,21 +2125,6 @@ func _refresh_quick() -> void:
 	var vb := TilePanel._action_btn("villager", I18n.t("Kəndli"), vc, func(): train_villager(cid), "second", me.rebellion == 0 and Rules.can_train_villager(plan, ME) and Rules.can_afford(me.resources, vc), me.resources)
 	explain_when_disabled(vb, {"kind": "trainVillager", "cityId": cid})
 	_quick.add_child(vb)
-	var mc: Dictionary = Rules.unit_cost(me, "militia")
-	var free_tile: bool = Rules.unit_at(plan, city.x, city.y) == null
-	var guard_order := {"kind": "train", "cityId": cid, "unitType": "militia"}
-	# a soldier on the town's tile does not grey the guard out: the button then chooses that soldier
-	# and says to walk him off (it used to be grey with the reason only in a tooltip)
-	var guard := TilePanel._action_btn(TilePanel._unit_icon_name("militia"), I18n.unit_name("militia", me.civId), mc, func():
-		var town = plan.cities.get(cid)
-		if town != null and Rules.unit_at(plan, town.x, town.y) != null:
-			guard_blocked(town)
-		else:
-			order(guard_order), "second", me.rebellion == 0 and Rules.can_train_soldier(plan, ME) and Rules.can_afford(me.resources, mc), me.resources)
-	if not free_tile:
-		guard.tooltip_text = I18n.t("Mühafizəçi şəhərin öz torpağında çıxır: əvvəlcə oradakı əsgəri çək")
-	explain_when_disabled(guard, guard_order)
-	_quick.add_child(guard)
 
 
 ## Wide screens: the city whose orders the band shows: the chosen city of mine, else the capital
@@ -2153,8 +2141,7 @@ func _band_city():
 	return cities[0]
 
 
-## Wide screens: the QOŞUN part, one button per soldier type the city can train (the guard has its
-## own button in the city's part), a page at a time; it shows for my city or with nothing chosen, and
+## Wide screens: the QOŞUN part, one card per soldier type the city can train, the guard first, a page at a time; it shows for my city or with nothing chosen, and
 ## steps aside for a field or a unit away from my cities, so the map keeps its room
 func _refresh_unit_bar() -> void:
 	if _unit_bar == null:
@@ -2165,6 +2152,7 @@ func _refresh_unit_bar() -> void:
 	var show: bool = city != null and not busy and (not chosen or (on_city != null and on_city.get("owner") == ME))
 	if _army_mod != null:
 		_army_mod.visible = show
+		_army_mod.custom_minimum_size.x = roundf(get_viewport_rect().size.x / 3.0)
 	if not show:
 		UiKit.clear(_unit_bar)
 		_unit_bar_sig = ""
@@ -2172,11 +2160,11 @@ func _refresh_unit_bar() -> void:
 	var me := Rules.player(plan, ME)
 	var types := []
 	for ut in ArmyView.in_order(Rules.trainable_units(plan, me, city)):
-		if String(ut) != "militia":
-			types.append(String(ut))
+		types.append(String(ut))
+	var guard_free: bool = Rules.unit_at(plan, city.x, city.y) == null
 	# after most taps the bar says the same: then it stays. What its buttons show and allow: the prices, my
 	# resources, the room for soldiers and ships and the free barracks.
-	var sig := str([city.id, me.rebellion, _army_page, int(plan.round), get_viewport_rect().size.x >= 1500, me.resources, me.techs.size(), Rules.can_train_soldier(plan, ME), Rules.can_train_ship(plan, ME),
+	var sig := str([city.id, guard_free, get_viewport_rect().size.x, me.rebellion, _army_page, int(plan.round), me.resources, me.techs.size(), Rules.can_train_soldier(plan, ME), Rules.can_train_ship(plan, ME),
 		types.map(func(ut): return [ut, Rules.unit_cost(me, ut), Rules.free_barracks(plan, city, Rules.unit_barracks_level(ut, String(me.civId), me.get("ruler"))) != null])])
 	if sig == _unit_bar_sig:
 		return
@@ -2184,20 +2172,10 @@ func _refresh_unit_bar() -> void:
 	UiKit.clear(_unit_bar)
 	_army_prev.visible = false
 	_army_next.visible = false
-	if types.is_empty():
-		# no barracks yet: the first soldier stands there greyed, and says what opens it
-		var locked := _unit_type_btn(me, city, "warrior")
-		locked.disabled = true
-		_act_text(locked, I18n.unit_name("warrior", me.civId, SoldierArt.ruler_of(me)))
-		locked.tooltip_text = I18n.t("Ordu üçün şəhər torpağında Qışla tik")
-		var lock := _icon_rect("lock", 18, UiKit.TEXT)
-		lock.position = Vector2(locked.custom_minimum_size.x - 24, 6)
-		locked.add_child(lock)
-		_unit_bar.add_child(locked)
-		return
 	# as many as fit beside the city's part; the rest behind < and >
-	var per := 5 if get_viewport_rect().size.x >= 1500 else 4
+	var per := 5 if get_viewport_rect().size.x >= 1700 else 4
 	if types.size() > per:
+		per = 4 # < and > take their room too
 		var pages := ceili(types.size() / float(per))
 		_army_page = clampi(_army_page, 0, pages - 1)
 		_army_prev.visible = true
@@ -2207,7 +2185,50 @@ func _refresh_unit_bar() -> void:
 	else:
 		_army_page = 0
 	for i in range(_army_page * per, mini(types.size(), (_army_page + 1) * per)):
-		_unit_bar.add_child(_unit_type_btn(me, city, types[i], true))
+		_unit_bar.add_child(_unit_type_btn(me, city, types[i]))
+	# the free places show the soldiers still to come, greyed under a lock; a click says what opens them
+	var room := per - _unit_bar.get_children().filter(func(c): return not c.is_queued_for_deletion()).size()
+	if types.size() < per:
+		for ut in _locked_types(me, types).slice(0, room):
+			_unit_bar.add_child(_locked_type_btn(me, city, ut))
+
+
+## The land soldiers this state can still open, in the usual order
+func _locked_types(me: Dictionary, have: Array) -> Array:
+	var royal := Rules.royal_unit_of(me)
+	var own: Array = Rules.army_of(String(me.civId))
+	var out := []
+	for ut in ArmyView.COMMON:
+		if have.has(ut) or Rules.is_naval(ut) or (String(me.civId) == "persia" and ut == "horseArcher"):
+			continue
+		if royal != "" and own.has(ut) and ut != royal:
+			continue
+		out.append(ut)
+	return out
+
+
+func _locked_type_btn(me: Dictionary, city: Dictionary, ut: String) -> Button:
+	var b := _unit_type_btn(me, city, ut)
+	b.disabled = true
+	var name := I18n.unit_name(ut, me.civId, SoldierArt.ruler_of(me))
+	_act_text(b, name)
+	var need := Rules.unit_barracks_level(ut, String(me.civId), me.get("ruler"))
+	if Rules.city_barracks_level(plan, city.id) == 0:
+		b.tooltip_text = I18n.t("Ordu üçün şəhər torpağında Qışla tik")
+	elif Rules.city_barracks_level(plan, city.id) < need:
+		b.tooltip_text = I18n.t("{units}: Qışla {n} lazımdır", {"units": name, "n": need})
+	else:
+		b.tooltip_text = why_not({"kind": "train", "cityId": city.id, "unitType": ut})
+	var lock := _icon_rect("lock", 20, UiKit.TEXT)
+	lock.name = "Lock"
+	b.add_child(lock)
+	lock.set_anchors_and_offsets_preset(Control.PRESET_TOP_RIGHT, Control.PRESET_MODE_MINSIZE, 12)
+	lock.offset_left -= 8
+	lock.offset_right -= 8
+	# still to come, but readable
+	(b.find_child("Pic", true, false) as Control).modulate.a = 0.6
+	(b.find_child("Text", true, false) as Control).modulate.a = 0.85
+	return b
 
 
 ## Wide screens: < or > beside the soldier types
@@ -2355,27 +2376,60 @@ func _idle_chip() -> PanelContainer:
 	return pill
 
 
+static var _trim_cache := {}
+
+
+## A soldier's picture without the clear room round it, so he fills his card
+static func _trimmed(pic: Texture2D) -> Texture2D:
+	if not _trim_cache.has(pic):
+		var out := pic
+		var img := pic.get_image()
+		if img != null and not img.is_empty():
+			if img.is_compressed():
+				img.decompress()
+			var used := img.get_used_rect()
+			if used.has_area():
+				var at := AtlasTexture.new()
+				at.atlas = pic
+				at.region = Rect2(used)
+				out = at
+		_trim_cache[pic] = out
+	return _trim_cache[pic]
+
+
 ## A soldier type to train: its picture, its name and its price; dim when it cannot be trained now
-func _unit_type_btn(me: Dictionary, city: Dictionary, ut: String, small := false) -> Button:
+func _unit_type_btn(me: Dictionary, city: Dictionary, ut: String) -> Button:
 	var cost: Dictionary = Rules.unit_cost(me, ut)
 	var naval := Rules.is_naval(ut)
 	var spot = Rules.free_barracks(plan, city, Rules.unit_barracks_level(ut, String(me.civId), me.get("ruler")))
-	var ok: bool = not busy and me.rebellion == 0 and Rules.can_afford(me.resources, cost) and (Rules.can_train_ship(plan, ME) if naval else (Rules.can_train_soldier(plan, ME) and spot != null))
+	# the guard comes out on the city's own tile, not from a barracks
+	var guard := ut == "militia"
+	var blocked: bool = guard and Rules.unit_at(plan, city.x, city.y) != null
+	if guard and not blocked:
+		spot = city
+	var ok: bool = blocked or not busy and me.rebellion == 0 and Rules.can_afford(me.resources, cost) and (Rules.can_train_ship(plan, ME) if naval else (Rules.can_train_soldier(plan, ME) and spot != null))
 	var cid: String = city.id
 	var name := I18n.unit_name(ut, me.civId, SoldierArt.ruler_of(me))
 	var tip := name + " · " + UiKit.cost_text(cost)
 	for line in ArmyView.price_reasons(me, ut, Rules.unit_cost_parts(me, ut).parts):
 		tip += "\n" + String(line[0])
-	var b := _cmd_btn("swords", name, func(): order({"kind": "train", "cityId": cid, "unitType": ut}), tip)
+	var b := _cmd_btn("swords", name, func():
+		if blocked:
+			guard_blocked(city)
+		else:
+			order({"kind": "train", "cityId": cid, "unitType": ut}), tip)
 	b.disabled = not ok
+	if blocked:
+		name = "⚠ " + name
+		b.tooltip_text = I18n.t("Mühafizəçi şəhərin öz torpağında çıxır: əvvəlcə oradakı əsgəri çək")
 	explain_when_disabled(b, {"kind": "train", "cityId": cid, "unitType": ut})
 	var pic: Texture2D = UnitView2D.soldier_art(String(me.civId), ut, int(me.get("ruler", 2)) + 1, SoldierArt.ruler_of(me))
 	var face := TextureRect.new()
 	face.name = "Pic"
-	face.texture = pic if pic != null else MapArt.icon(TilePanel._unit_icon_name(ut))
+	face.texture = _trimmed(pic) if pic != null else MapArt.icon(TilePanel._unit_icon_name(ut))
 	face.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	face.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	face.custom_minimum_size = Vector2(44, 44) if small else Vector2(42, 42)
+	face.custom_minimum_size = Vector2(66, 66)
 	face.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	face.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var old: Control = b.find_child("Pic", true, false)
@@ -2388,17 +2442,17 @@ func _unit_type_btn(me: Dictionary, city: Dictionary, ut: String, small := false
 	face.name = "Pic"
 	v.add_theme_constant_override("separation", 0)
 	# the price, small, under the name; red when it cannot be paid
-	if small:
-		b.custom_minimum_size = Vector2(62, 74)
-		v.find_child("Text", true, false).visible = false
-	var price := UiKit.label(UiKit.cost_text(cost), 10 if small else 11, UiKit.TEXT if Rules.can_afford(me.resources, cost) else UiKit.DANGER, true)
+	b.custom_minimum_size = Vector2(80, 114)
+	b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	var title: Label = v.find_child("Text", true, false)
+	title.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	title.add_theme_color_override("font_color", UiKit.TEXT)
+	var price := UiKit.label(UiKit.cost_text(cost), 13, UiKit.TEXT if Rules.can_afford(me.resources, cost) else UiKit.DANGER, true)
 	price.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	price.autowrap_mode = TextServer.AUTOWRAP_OFF
 	price.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	v.add_child(price)
 	_act_text(b, name)
-	if small:
-		v.find_child("Text", true, false).visible = false
 	return b
 
 
@@ -3005,15 +3059,15 @@ func _refresh_cards() -> void:
 	_refresh_rank()
 
 
-## Small: one line each, a click goes to the next idle workplace, soldier or ship
+## One line each, big enough to read and to hit with a thumb, a click goes to the next idle workplace, soldier or ship
 func _pop_card_body(vil: int, cap: int, free: int, army: int, acap: int, ships: int, scap: int) -> VBoxContainer:
 	var v := VBoxContainer.new()
 	v.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	v.add_theme_constant_override("separation", 3)
-	var fsw := (" [color=#e9b949][font_size=11]" + I18n.t("{n} boş", {"n": free}) + "[/font_size][/color]") if free > 0 else ""
-	var lines := [["villager", vil, cap, " [color=#a8b5c2][font_size=12]" + I18n.t("Kəndli") + "[/font_size][/color]" + fsw, next_free_workplace, I18n.t("Kəndlilər: {w} işləyir · {f} boş", {"w": vil - free, "f": free})],
-		["swords", army, acap, " [color=#a8b5c2][font_size=12]" + I18n.t("Qoşun") + "[/font_size][/color]", func(): _next_of(false), I18n.t("Ordu: {n} / {c}", {"n": army, "c": acap})],
-		["ship", ships, scap, " [color=#a8b5c2][font_size=12]" + I18n.t("Gəmi") + "[/font_size][/color]", func(): _next_of(true), I18n.t("Gəmilər: {n} / {c}", {"n": ships, "c": scap})]]
+	v.add_theme_constant_override("separation", 5)
+	var fsw := (" [color=#e9b949][font_size=15]" + I18n.t("{n} boş", {"n": free}) + "[/font_size][/color]") if free > 0 else ""
+	var lines := [["villager", vil, cap, " [color=#a8b5c2][font_size=16]" + I18n.t("Kəndli") + "[/font_size][/color]" + fsw, next_free_workplace, I18n.t("Kəndlilər: {w} işləyir · {f} boş", {"w": vil - free, "f": free})],
+		["swords", army, acap, " [color=#a8b5c2][font_size=16]" + I18n.t("Qoşun") + "[/font_size][/color]", func(): _next_of(false), I18n.t("Ordu: {n} / {c}", {"n": army, "c": acap})],
+		["ship", ships, scap, " [color=#a8b5c2][font_size=16]" + I18n.t("Gəmi") + "[/font_size][/color]", func(): _next_of(true), I18n.t("Gəmilər: {n} / {c}", {"n": ships, "c": scap})]]
 	for ln in lines:
 		var row := _card_line(ln[0], ln[1], ln[2], true)
 		var rt: RichTextLabel = row.get_child(1)
@@ -3027,12 +3081,12 @@ func _pop_card_body(vil: int, cap: int, free: int, army: int, acap: int, ships: 
 				cb.call())
 		v.add_child(row)
 		var bar := _card_bar(ln[1], ln[2])
-		bar.custom_minimum_size.y = 3
+		bar.custom_minimum_size.y = 5
 		v.add_child(bar)
 	# the phone has no "?" over the soldiers: the army's details open from here
 	var army_info := UiKit.button("⚔ " + I18n.t("Ordu məlumatı"), func(): open_screen("army"), "second")
-	army_info.custom_minimum_size = Vector2(0, 30)
-	army_info.add_theme_font_size_override("font_size", 13)
+	army_info.custom_minimum_size = Vector2(0, 44)
+	army_info.add_theme_font_size_override("font_size", 17)
 	v.add_child(army_info)
 	return v
 
@@ -3196,7 +3250,7 @@ func _card_line(icon: String, n: int, cap: int, small := false) -> Control:
 	var h := HBoxContainer.new()
 	h.add_theme_constant_override("separation", 6)
 	h.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	h.add_child(_icon_rect(icon, 16 if small else 24))
+	h.add_child(_icon_rect(icon, 24))
 	var t := RichTextLabel.new()
 	t.bbcode_enabled = true
 	t.fit_content = true
@@ -3206,9 +3260,9 @@ func _card_line(icon: String, n: int, cap: int, small := false) -> Control:
 	t.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	t.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	t.add_theme_font_override("normal_font", UiKit.font("Commissioner_700Bold"))
-	t.add_theme_font_size_override("normal_font_size", 14 if small else 20)
+	t.add_theme_font_size_override("normal_font_size", 20)
 	t.add_theme_color_override("default_color", UiKit.TEXT)
-	t.text = "%d[color=#a3a8c6][font_size=%d]/%d[/font_size][/color]" % [n, 11 if small else 16, cap]
+	t.text = "%d[color=#a3a8c6][font_size=%d]/%d[/font_size][/color]" % [n, 15 if small else 16, cap]
 	h.add_child(t)
 	return h
 

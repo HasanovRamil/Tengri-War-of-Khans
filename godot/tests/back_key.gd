@@ -7,6 +7,7 @@ var bad := 0
 
 func _ready() -> void:
 	get_window().size = Vector2i(540, 1170)
+	Net.token = "" # signed out: a late answer of the server must not change the screen under the test
 	_expect(not get_tree().quit_on_go_back, "Back does not close the app by itself")
 	# the tree keeps this node while the scenes change under it
 	get_parent().remove_child.call_deferred(self)
@@ -50,13 +51,14 @@ func _ready() -> void:
 		var now := get_tree().current_scene.scene_file_path
 		_expect(now.ends_with("/home.tscn"), "Back leads home from %s (at %s)" % [from.get_file(), now.get_file()])
 	# a window on the home screen closes, the app stays
+	await _go("home", 40)
 	var home := get_tree().current_scene
-	UiKit.open_coupon(home)
+	UiKit.open_settings(home, func(): pass)
 	await _frames(5)
 	await _back()
 	var left := 0
 	for c in home.get_children():
-		if c.has_meta("coupon"):
+		if c.has_meta("settings") and not c.is_queued_for_deletion():
 			left += 1
 	_expect(left == 0 and get_tree().current_scene == home, "Back closes a window on the home screen")
 	print("RESULT ", "OK" if bad == 0 else "FAIL")

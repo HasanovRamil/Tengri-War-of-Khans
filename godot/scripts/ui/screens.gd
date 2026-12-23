@@ -853,7 +853,7 @@ static func soldiers(g) -> Control:
 	var more := RulerSheet.more_button(g._ui, String(me.civId), Rules.ruler_level(me), Rules.royal_unit_of(me), String(me.get("rulerId", "")) if me.get("rulerId") is String else "")
 	more.size_flags_horizontal = Control.SIZE_SHRINK_END
 	parts[1].add_child(more)
-	parts[1].add_child(ArmyView.build(String(me.civId), Rules.ruler_level(me), 3, false, g.plan, g.ME, Rules.royal_unit_of(me)))
+	parts[1].add_child(ArmyView.build(String(me.civId), Rules.ruler_level(me), 3 if g._wide else 1, false, g.plan, g.ME, Rules.royal_unit_of(me)))
 	return parts[0]
 
 

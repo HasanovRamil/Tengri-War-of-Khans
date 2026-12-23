@@ -36,3 +36,14 @@ Hər qoşun hərəkət edəndə öz səsini çıxarmalıdır (`sound.gd`, `move_
 | "Back in 1 turns" | `n` = 1 olanda `1 …` açarı (varsa) götürülür: "Back in 1 turn"; 11 dildə | `i18n.gd`, `shared/i18n/*.json` |
 
 Yeni testlər: `back_key.tscn`, `click_pick`-ə yeriyən əsgər və şəhər şəkli, `rules-test`-ə kral və qışla, `run_tests`-ə tək say. Hamısı kompüterdə yoxlanıb, telefonda hələ yox.
+
+## Görünüş: kompüter və telefon (Ramil: "ikonlardan tutmuş hər şeyə bax")
+
+| Nə idi | İndi | Fayl |
+|---|---|---|
+| Kompüterdə şəhərə basanda QOŞUN hissəsi alt zolaqda itirdi (~8%) | Zolağın 1/3-i, qızılı haşiyə, böyük kartlar: şəkil, ad, qiymət. Mühafizəçi də buradadır, bağlı əsgərlər qıfılla durur, basanda səbəbi deyir | `game.gd` (`_refresh_unit_bar`, `_locked_type_btn`), `tile_panel.gd` |
+| Araşdırma ağacı birinci açılışda ekrandan kənarda qalırdı (kompüterdə boş, telefonda yuxarıda) | Oyunçu toxunana qədər kralın ətrafında mərkəzdə durur | `tech_tree.gd` |
+| Kompüterdə ana ekranın kiçik düymələri MAĞAZA-nın üstünə minirdi | İki sıra | `home.gd` |
+| Bina qeydi başlıqda kəsilirdi | Düymələrin altında, tam sətir | `tile_panel.gd` |
+| Yazılar oyma çərçivənin kənarına dəyirdi | Kənar boşluqları artırılıb | `yurt.gd`, `ui_kit.gd`, `tile_panel.gd` |
+| Telefonda kəndli / qoşun / gəmi kartı xırda idi | ~1,4 dəfə böyük | `game.gd` (`_pop_card_body`) |

@@ -590,7 +590,7 @@ static func open_settings(host: Control, on_text: Callable, actions: Array = [],
 static func _card(into: Control, text: String, icon: Texture2D, glyph := "") -> Array:
 	var card := PanelContainer.new()
 	# the carved yurt box of the menus, its corners drawn small
-	var cs := Yurt.box_of("yt_panel_s", 43, 0.5, Vector4(16, 10, 16, 14))
+	var cs := Yurt.box_of("yt_panel_s", 43, 0.5, Vector4(22, 14, 22, 16))
 	card.add_theme_stylebox_override("panel", cs)
 	into.add_child(card)
 	var v := VBoxContainer.new()

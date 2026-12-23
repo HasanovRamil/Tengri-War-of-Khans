@@ -163,7 +163,9 @@ func _min_zoom() -> float:
 func _on_resized() -> void:
 	if size.x < 2:
 		return
-	if _cams.has(_cam_key) or _placed:
+	# until the player moves the tree or picks something it is centred again: the screen gets its final size
+	# in steps, and a tree placed at the first, tiny size stayed out of sight above the top edge
+	if _cams.has(_cam_key) or (_placed and picked != ""):
 		# The camera is kept: after the screen is rebuilt (after every order), and while the info panel under
 		# the tree grows and shrinks with each pick. Centring again would make the tree jump, so the top
 		# edge stays where it was and the camera moves only to keep the picked research in view.
