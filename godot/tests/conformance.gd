@@ -1,6 +1,7 @@
 extends SceneTree
 ## Conformance: the GDScript engine must play exactly like the TypeScript engine.
 ## Fixtures: npx tsx scripts/conformance.ts  →  tests/conformance/games.json
+## (after any change of a rule or of the computer player: run it again and commit games.json with the change)
 ## Run:      godot --headless --path godot -s res://tests/conformance.gd [-- quick]
 ## Per game: the new map, then for every round the computer's orders and the state after the round.
 ## On the first difference the Godot state is written to /tmp/godot_conf_G_R.json; compare with
