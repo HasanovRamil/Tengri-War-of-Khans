@@ -39,6 +39,8 @@ export const EVENT_NAMES = [
   'app_open', 'app_background', 'app_foreground', 'heartbeat', 'session_ended',
   'login', 'logout', 'registration_started', 'registration_completed',
   'offline_game',
+  // where a player goes and what they play (the "Davranış" page): a scene opened, a game begun / ended / left, the lesson
+  'screen', 'game_start', 'game_end', 'game_leave', 'tutorial_step', 'tutorial_end',
   'ad_request', 'ad_loaded', 'ad_load_failed', 'ad_impression', 'ad_rewarded_start', 'ad_rewarded_complete', 'ad_show_failed', 'ad_dismissed', 'ad_paid',
 ] as const;
 export type EventName = (typeof EVENT_NAMES)[number];
@@ -59,6 +61,12 @@ const EVENT_FIELDS: Partial<Record<EventName, Record<string, 'str' | 'int'>>> = 
   ad_paid: { unit: 'str', valueMicros: 'int', currency: 'str', precision: 'int' },
   login: { method: 'str' },
   registration_started: { step: 'str' },
+  screen: { name: 'str' },
+  game_start: { mode: 'str', resumed: 'int' },
+  game_end: { mode: 'str', result: 'str', rounds: 'int' },
+  game_leave: { mode: 'str', rounds: 'int' },
+  tutorial_step: { step: 'str', n: 'int' },
+  tutorial_end: { step: 'str', n: 'int', done: 'int' },
 };
 /** a session with no heartbeat for this long has ended (the phone may have killed the app without a word) */
 export const SESSION_TIMEOUT_MS = 5 * 60_000;
@@ -338,6 +346,11 @@ const MIGRATIONS: [string, string][] = [
       PRIMARY KEY (day, key)
     );
   `],
+  // where each session was last (a screen, a game's mode, a lesson step): the page «Davranış» shows where players leave
+  ['analytics-003', `
+    ALTER TABLE app_sessions ADD COLUMN last_screen TEXT;
+    ALTER TABLE app_sessions ADD COLUMN last_screen_at INTEGER;
+  `],
 ];
 
 /**
@@ -507,6 +520,16 @@ export class Analytics {
       if (name === 'session_ended') this.db.prepare(`UPDATE app_sessions SET ended_at = MAX(?, started_at), end_reason = 'client' WHERE session_id = ? AND installation_id = ? AND ended_at IS NULL`).run(at, sid, inst);
       // back in the foreground after the session had already timed out: the same app run goes on
       if (name === 'app_foreground' || name === 'heartbeat') this.db.prepare(`UPDATE app_sessions SET ended_at = NULL, end_reason = NULL WHERE session_id = ? AND installation_id = ? AND end_reason = 'timeout'`).run(sid, inst);
+    }
+    // where the session is now: the scene, or inside a game its mode, or the lesson's step
+    if (sid) {
+      let place: string | null = null;
+      if (name === 'screen' && data?.name) place = String(data.name);
+      else if (name === 'game_start' && data?.mode) place = 'game:' + String(data.mode);
+      else if (name === 'tutorial_step' && data?.step) place = 'tutorial:' + String(data.step);
+      else if (name === 'tutorial_end') place = data?.done ? 'game:ai' : 'tutorial:' + String(data?.step ?? '');
+      else if (name === 'game_end' && data?.mode) place = 'game_over:' + String(data.mode);
+      if (place) this.db.prepare(`UPDATE app_sessions SET last_screen = ?, last_screen_at = ? WHERE session_id = ? AND installation_id = ? AND (last_screen_at IS NULL OR last_screen_at <= ?)`).run(clampStr(place, 48), at, sid, inst, at);
     }
     if (name === 'logout') {
       this.db.prepare(`UPDATE installations SET auth_state = 'signed_out' WHERE installation_id = ?`).run(inst);
@@ -1149,6 +1172,171 @@ export class Analytics {
   // ---------- the website's counters ----------
 
   /** add one to today's count of `key` */
+  // ---------- behaviour: how long, where, what, and who comes back (the page «Davranış») ----------
+
+  /**
+   * What players do between two times, from the app's own events (scripts/analytics.gd). A "player" here is an
+   * installation (an account on two phones counts twice, a phone without an account once).
+   *   - sessions: how many, how long in the foreground (heartbeat seconds), the spread in buckets, per day
+   *   - exits: where the sessions that ended were last (a scene, a game's mode, a lesson step)
+   *   - screens: opens, players and the foreground time on each scene (time in the background is not counted;
+   *     one stretch is capped at 30 minutes)
+   *   - modes: games begun, won, lost and left unfinished, per mode
+   *   - tutorial: how many reached each step of the lesson and how many finished it
+   *   - funnel and retention: the installations first seen in the period; D1/D7/D30 = came back on that day
+   */
+  behavior(from: number, to: number, now = Date.now()) {
+    this.sweepSessions(now);
+    const c = this.clock;
+    const today = c.dayStart(now);
+    const MIN = 60_000;
+    const CAP = 30 * MIN;
+
+    // ---- sessions ----
+    const sess = this.db.prepare(`SELECT session_id AS sid, installation_id AS inst, started_at AS s, last_seen AS l, ended_at AS e, active_seconds AS a, last_screen AS ls
+      FROM app_sessions WHERE started_at >= ? AND started_at < ?`).all(from, to) as { sid: string; inst: string; s: number; l: number; e: number | null; a: number; ls: string | null }[];
+    // a session killed before its first heartbeat still lasted from its first to its last event (at most a minute)
+    const secs = (x: { s: number; l: number; a: number }) => x.a > 0 ? x.a : Math.min(60, Math.max(0, Math.round((x.l - x.s) / 1000)));
+    const lengths = sess.map(secs).sort((a, b) => a - b);
+    const players = new Set(sess.map((x) => x.inst));
+    const total = lengths.reduce((a, b) => a + b, 0);
+    const median = lengths.length ? (lengths.length % 2 ? lengths[(lengths.length - 1) / 2] : (lengths[lengths.length / 2 - 1] + lengths[lengths.length / 2]) / 2) : 0;
+    const BUCKETS: [string, number][] = [['lt1', 60], ['1_5', 300], ['5_15', 900], ['15_30', 1800], ['30_60', 3600], ['60p', Infinity]];
+    const buckets = BUCKETS.map(([k]) => ({ key: k, sessions: 0 }));
+    for (const v of lengths) buckets[BUCKETS.findIndex(([, hi]) => v < hi)].sessions++;
+    const perDay = new Map<string, { sessions: number; players: Set<string>; seconds: number }>();
+    for (const x of sess) {
+      const d = c.day(x.s);
+      const row = perDay.get(d) ?? { sessions: 0, players: new Set<string>(), seconds: 0 };
+      row.sessions++; row.players.add(x.inst); row.seconds += secs(x);
+      perDay.set(d, row);
+    }
+    const daily = [...perDay.entries()].sort(([a], [b]) => (a < b ? -1 : 1)).map(([day, r]) => ({
+      day, sessions: r.sessions, players: r.players.size, avgMinutes: round2(r.seconds / r.sessions / 60), minutesPerPlayer: round2(r.seconds / r.players.size / 60),
+    }));
+
+    // ---- where the ended sessions were last ----
+    const ended = sess.filter((x) => x.e !== null);
+    const exitCount = new Map<string, number>();
+    for (const x of ended) exitCount.set(x.ls ?? 'unknown', (exitCount.get(x.ls ?? 'unknown') ?? 0) + 1);
+    const exits = [...exitCount.entries()].sort((a, b) => b[1] - a[1]).map(([place, n]) => ({ place, sessions: n, percent: round2((n / ended.length) * 100) }));
+    // the sessions that ended in under a minute: where people give up at once
+    const quick = new Map<string, number>();
+    for (const x of ended) if (secs(x) < 60) quick.set(x.ls ?? 'unknown', (quick.get(x.ls ?? 'unknown') ?? 0) + 1);
+
+    // ---- screens: opens, players, foreground time ----
+    const lastSeen = new Map(sess.map((x) => [x.sid, x.l]));
+    const ev = this.db.prepare(`SELECT installation_id AS inst, session_id AS sid, name, at, data FROM player_events
+      WHERE name IN ('screen', 'app_background', 'app_foreground', 'session_ended') AND at >= ? AND at < ? AND session_id IS NOT NULL
+      ORDER BY session_id, at, id LIMIT 500000`).all(from, to) as { inst: string; sid: string; name: string; at: number; data: string | null }[];
+    const scr = new Map<string, { opens: number; players: Set<string>; ms: number }>();
+    const slot = (k: string) => { let r = scr.get(k); if (!r) { r = { opens: 0, players: new Set(), ms: 0 }; scr.set(k, r); } return r; };
+    let cur: string | null = null, curAt = 0, paused = false, curSid = '';
+    const close = (at: number) => { if (cur !== null && !paused) slot(cur).ms += Math.max(0, Math.min(CAP, at - curAt)); };
+    const endSession = () => { if (cur !== null) close(Math.min(lastSeen.get(curSid) ?? curAt, curAt + CAP)); cur = null; paused = false; };
+    for (const e of ev) {
+      if (e.sid !== curSid) { endSession(); curSid = e.sid; }
+      if (e.name === 'screen') {
+        let nm = 'unknown';
+        try { nm = String(JSON.parse(e.data ?? '{}').name ?? 'unknown'); } catch { /* an old row */ }
+        close(e.at);
+        cur = nm; curAt = e.at; paused = false;
+        const r = slot(nm); r.opens++; r.players.add(e.inst);
+      } else if (e.name === 'app_background') { close(e.at); paused = true; }
+      else if (e.name === 'app_foreground') { paused = false; curAt = e.at; }
+      else if (e.name === 'session_ended') { close(e.at); cur = null; }
+    }
+    endSession();
+    const screens = [...scr.entries()].map(([name, r]) => ({ name, opens: r.opens, players: r.players.size, minutes: round2(r.ms / MIN), avgMinutes: r.opens ? round2(r.ms / r.opens / MIN) : 0 }))
+      .sort((a, b) => b.players - a.players || b.opens - a.opens);
+
+    // ---- game modes ----
+    const modeRows = this.db.prepare(`SELECT name, json_extract(data, '$.mode') AS mode, json_extract(data, '$.result') AS result, COALESCE(json_extract(data, '$.resumed'), 0) AS resumed, COUNT(*) AS n,
+        COUNT(DISTINCT installation_id) AS players, AVG(json_extract(data, '$.rounds')) AS rounds
+      FROM player_events WHERE name IN ('game_start', 'game_end', 'game_leave') AND at >= ? AND at < ? GROUP BY name, mode, result, resumed`).all(from, to) as { name: string; mode: string | null; result: string | null; resumed: number; n: number; players: number; rounds: number | null }[];
+    const modes = new Map<string, { mode: string; started: number; opened: number; players: number; won: number; lost: number; left: number; avgRoundsLeft: number | null; avgRoundsEnd: number | null }>();
+    const m = (k: string | null) => { const key = k ?? 'unknown'; let r = modes.get(key); if (!r) { r = { mode: key, started: 0, opened: 0, players: 0, won: 0, lost: 0, left: 0, avgRoundsLeft: null, avgRoundsEnd: null }; modes.set(key, r); } return r; };
+    for (const r of modeRows) {
+      const x = m(r.mode);
+      if (r.name === 'game_start' && Number(r.resumed) === 1) x.opened += r.n;
+      else if (r.name === 'game_start') { x.started += r.n; x.players = Math.max(x.players, r.players); }
+      else if (r.name === 'game_leave') { x.left += r.n; x.avgRoundsLeft = r.rounds === null ? null : round2(r.rounds); }
+      else if (r.result === 'won') { x.won += r.n; x.avgRoundsEnd = r.rounds === null ? x.avgRoundsEnd : round2(r.rounds); }
+      else x.lost += r.n;
+    }
+
+    // ---- the lesson ----
+    const tsteps = this.db.prepare(`SELECT json_extract(data, '$.n') AS n, json_extract(data, '$.step') AS step, COUNT(DISTINCT installation_id) AS players
+      FROM player_events WHERE name = 'tutorial_step' AND at >= ? AND at < ? GROUP BY n ORDER BY n`).all(from, to) as { n: number | null; step: string | null; players: number }[];
+    const tend = this.db.prepare(`SELECT json_extract(data, '$.done') AS done, json_extract(data, '$.step') AS step, COUNT(DISTINCT installation_id) AS players
+      FROM player_events WHERE name = 'tutorial_end' AND at >= ? AND at < ? GROUP BY done, step`).all(from, to) as { done: number | null; step: string | null; players: number }[];
+    const tStarted = tsteps.find((r) => Number(r.n) === 0)?.players ?? tsteps[0]?.players ?? 0;
+    const tutorial = {
+      started: tStarted,
+      finished: tend.filter((r) => Number(r.done) === 1).reduce((a, r) => a + r.players, 0),
+      steps: tsteps.filter((r) => r.n !== null).map((r) => ({ n: Number(r.n), step: r.step ?? '', players: r.players, percent: tStarted ? round2((r.players / tStarted) * 100) : 0 })),
+      closedAt: tend.filter((r) => Number(r.done) !== 1).map((r) => ({ step: r.step ?? '', players: r.players })).sort((a, b) => b.players - a.players),
+    };
+
+    // ---- new installations: the funnel and who came back ----
+    const cohort = this.db.prepare('SELECT installation_id AS inst, first_seen AS f FROM installations WHERE first_seen >= ? AND first_seen < ?').all(from, to) as { inst: string; f: number }[];
+    const has = (name: string, extra = '') => Number((this.db.prepare(`SELECT COUNT(DISTINCT e.installation_id) AS n FROM player_events e JOIN installations i USING (installation_id)
+      WHERE i.first_seen >= ? AND i.first_seen < ? AND e.name = ? ${extra}`).get(from, to, name) as { n: number }).n);
+    const days = new Map<string, Set<number>>();
+    for (const r of this.db.prepare(`SELECT s.installation_id AS inst, s.started_at AS s FROM app_sessions s JOIN installations i USING (installation_id)
+      WHERE i.first_seen >= ? AND i.first_seen < ?`).all(from, to) as { inst: string; s: number }[]) {
+      let set = days.get(r.inst); if (!set) { set = new Set(); days.set(r.inst, set); }
+      set.add(c.dayStart(r.s));
+    }
+    const ret = (n: number) => {
+      let eligible = 0, back = 0;
+      for (const x of cohort) {
+        const d0 = c.dayStart(x.f);
+        if (d0 + n * DAY > today) continue; // that day has not come yet
+        eligible++;
+        if (days.get(x.inst)?.has(d0 + n * DAY)) back++;
+      }
+      return { day: n, eligible, back, percent: eligible ? round2((back / eligible) * 100) : null };
+    };
+    const anotherDay = cohort.filter((x) => [...(days.get(x.inst) ?? [])].some((d) => d > c.dayStart(x.f))).length;
+    const installs = cohort.length;
+    const step = (key: string, n: number) => ({ key, players: n, percent: installs ? round2((n / installs) * 100) : 0 });
+    const funnel = [
+      step('installed', installs),
+      step('tutorial_started', has('tutorial_step')),
+      step('tutorial_finished', has('tutorial_end', `AND json_extract(e.data, '$.done') = 1`)),
+      step('game_started', has('game_start', `AND COALESCE(json_extract(e.data, '$.resumed'), 0) = 0`)),
+      step('game_finished', has('game_end')),
+      step('registration_started', has('registration_started')),
+      step('registration_completed', has('registration_completed')),
+      step('came_back', anotherDay),
+    ];
+    // per first day: how many were new and how many came back on day 1, 7 and 30
+    const byDay = new Map<number, string[]>();
+    for (const x of cohort) { const d0 = c.dayStart(x.f); const l = byDay.get(d0) ?? []; l.push(x.inst); byDay.set(d0, l); }
+    const cohorts = [...byDay.entries()].sort((a, b) => b[0] - a[0]).slice(0, 60).map(([d0, list]) => {
+      const at = (n: number) => d0 + n * DAY > today ? null : round2((list.filter((i) => days.get(i)?.has(d0 + n * DAY)).length / list.length) * 100);
+      return { day: c.day(d0), installs: list.length, d1: at(1), d7: at(7), d30: at(30) };
+    });
+
+    return {
+      collecting: this.collecting(),
+      sessions: {
+        count: sess.length, players: players.size, totalHours: round2(total / 3600),
+        avgMinutes: sess.length ? round2(total / sess.length / 60) : 0, medianMinutes: round2(median / 60),
+        minutesPerPlayer: players.size ? round2(total / players.size / 60) : 0,
+        sessionsPerPlayer: players.size ? round2(sess.length / players.size) : 0,
+        buckets, daily,
+      },
+      exits, quickExits: [...quick.entries()].sort((a, b) => b[1] - a[1]).map(([place, n]) => ({ place, sessions: n })),
+      screens,
+      modes: [...modes.values()].sort((a, b) => b.started + b.opened - a.started - a.opened),
+      tutorial,
+      funnel,
+      retention: { d1: ret(1), d7: ret(7), d30: ret(30), cohorts },
+    };
+  }
+
   countSite(key: SiteKey, now = Date.now()) {
     this.db.prepare('INSERT INTO site_counts (day, key, count) VALUES (?, ?, 1) ON CONFLICT(day, key) DO UPDATE SET count = count + 1').run(this.clock.day(now), key);
   }

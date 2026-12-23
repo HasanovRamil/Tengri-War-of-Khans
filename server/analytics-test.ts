@@ -16,7 +16,7 @@ const A = new Analytics(db, { utcOffsetMin: 240 });
 
 // ---------- migrations ----------
 check(A.migrate().length === 0, 'migrations run once: a second start applies nothing');
-check((db.prepare(`SELECT COUNT(*) AS n FROM schema_migrations`).get() as { n: number }).n === 2, 'the migrations are recorded');
+check((db.prepare(`SELECT COUNT(*) AS n FROM schema_migrations`).get() as { n: number }).n === 3, 'the migrations are recorded');
 
 // ---------- the ledger's categories: SQL and TypeScript agree ----------
 const kinds = ['pack:qut_500', 'refund:qut_500', 'video', 'admin:qut', 'admin:gift', 'migrate', 'chest:standard', 'chest:weekly', 'duplicate', 'starter:chest', 'streak:7:chest', 'ruler', 'collection:Mongol',
@@ -295,6 +295,53 @@ check(o.grossMicros === 8_490_000 && o.taxMicros === 1_290_000 && o.netMicros ==
   const cols = db.prepare('PRAGMA table_info(site_counts)').all() as { name: string }[];
   check(cols.map((c) => c.name).join(',') === 'day,key,count', 'the table holds only the day, the key and the number');
   check(isWebGameStart('GET', '/index.pck', undefined) && isWebGameStart('GET', '/index.pck', 'bytes=0-') && !isWebGameStart('GET', '/index.pck', 'bytes=1000-') && !isWebGameStart('GET', '/index.js', undefined) && !isWebGameStart('HEAD', '/index.pck', undefined), 'a web game start is the first request for the game pack');
+}
+
+// ---------- behaviour: session length, where players leave, screens, modes, the lesson, who comes back ----------
+{
+  const e2 = new Economy(':memory:');
+  const B = new Analytics(e2.db as DatabaseSync, { utcOffsetMin: 240 });
+  B.setSetting('collect', '1', 'test', T0);
+  const D = 86_400_000, M = 60_000;
+  let n = 0;
+  const ev = (name: string, at: number, data?: Record<string, unknown>) => ({ id: `bev-${String(++n).padStart(8, '0')}`, name, at, data });
+  const send = (inst: string, sid: string, at: number, events: ReturnType<typeof ev>[]) => B.ingest({ installationId: inst, sessionId: sid, device: { platform: 'Android', app: '1.0' }, events }, { now: at });
+  // player 1, day 0: home 2 min, the lesson to step 3 then closed, 2 min in the background, the setup screen, a game left at round 4
+  const P1 = 'inst-beh-111111', P2 = 'inst-beh-222222';
+  send(P1, 'sess-beh-1-a', T0 + 20 * M, [
+    ev('app_open', T0), ev('screen', T0, { name: 'home' }),
+    ev('screen', T0 + 2 * M, { name: 'game' }), ev('game_start', T0 + 2 * M, { mode: 'ai' }),
+    ev('tutorial_step', T0 + 2 * M, { step: 'intro', n: 0 }), ev('tutorial_step', T0 + 3 * M, { step: 'king', n: 1 }), ev('tutorial_step', T0 + 4 * M, { step: 'move', n: 2 }),
+    ev('tutorial_end', T0 + 5 * M, { step: 'move', n: 2, done: 0 }),
+    ev('heartbeat', T0 + 5 * M, { seconds: 60 }), ev('heartbeat', T0 + 6 * M, { seconds: 60 }),
+    ev('app_background', T0 + 6 * M, { seconds: 0 }), ev('app_foreground', T0 + 8 * M),
+    ev('screen', T0 + 8 * M, { name: 'setup' }), ev('screen', T0 + 9 * M, { name: 'game' }), ev('game_start', T0 + 9 * M, { mode: 'hotseat' }),
+    ev('heartbeat', T0 + 9 * M, { seconds: 60 }), ev('game_leave', T0 + 12 * M, { mode: 'hotseat', rounds: 4 }),
+    ev('session_ended', T0 + 12 * M, { seconds: 120 }),
+  ]);
+  const s1 = (e2.db as DatabaseSync).prepare(`SELECT last_screen AS l FROM app_sessions WHERE session_id = 'sess-beh-1-a'`).get() as { l: string };
+  check(s1.l === 'game:hotseat', 'a session keeps where it was last (inside a game: its mode)');
+  // player 1 comes back on day 1 and wins a game; player 2 is new on day 0, opens the app for 30 s and is gone
+  send(P1, 'sess-beh-1-b', T0 + D + 10 * M, [ev('app_open', T0 + D), ev('screen', T0 + D, { name: 'game' }), ev('game_start', T0 + D, { mode: 'ai' }), ev('heartbeat', T0 + D + M, { seconds: 60 }), ev('game_end', T0 + D + 2 * M, { mode: 'ai', result: 'won', rounds: 30 }), ev('session_ended', T0 + D + 2 * M, { seconds: 60 })]);
+  send(P2, 'sess-beh-2-a', T0 + 30_000, [ev('app_open', T0), ev('screen', T0, { name: 'home' })]);
+  const b = B.behavior(B.clock.dayStart(T0), B.clock.dayStart(T0) + 2 * D, T0 + D + 20 * M);
+  check(b.sessions.count === 3 && b.sessions.players === 2, 'sessions and players in the period');
+  check(b.sessions.buckets.find((x) => x.key === 'lt1')!.sessions === 1 && b.sessions.buckets.find((x) => x.key === '5_15')!.sessions === 1, 'session lengths fall in their buckets (a killed app counts its last event)');
+  check(b.exits.some((x) => x.place === 'home' && x.sessions === 1) && b.exits.some((x) => x.place === 'game:hotseat'), 'where the ended sessions were last');
+  check(b.quickExits.length === 1 && b.quickExits[0].place === 'home', 'sessions shorter than a minute and where they ended');
+  const home = b.screens.find((x) => x.name === 'home')!, setup = b.screens.find((x) => x.name === 'setup')!, game = b.screens.find((x) => x.name === 'game')!;
+  check(home.players === 2 && home.opens === 2, 'screen opens and players');
+  check(setup.minutes === 1, 'the time on a screen is its foreground time');
+  check(game.minutes === 4 + 3 + 2, 'time in the background is not counted');
+  const ai = b.modes.find((x) => x.mode === 'ai')!, hs = b.modes.find((x) => x.mode === 'hotseat')!;
+  check(ai.started === 2 && ai.won === 1 && hs.started === 1 && hs.left === 1 && hs.avgRoundsLeft === 4, 'games begun, won and left per mode');
+  check(b.tutorial.started === 1 && b.tutorial.finished === 0 && b.tutorial.steps.length === 3 && b.tutorial.closedAt[0].step === 'move', 'the lesson: steps reached and where it was closed');
+  check(b.funnel.find((x) => x.key === 'installed')!.players === 2 && b.funnel.find((x) => x.key === 'tutorial_started')!.players === 1 && b.funnel.find((x) => x.key === 'came_back')!.players === 1, 'the funnel of new installations');
+  check(b.retention.d1.eligible === 2 && b.retention.d1.back === 1 && b.retention.d1.percent === 50 && b.retention.d7.eligible === 0, 'day-1 retention; day 7 has not come yet');
+  check(b.retention.cohorts[0].installs === 2 && b.retention.cohorts[0].d1 === 50 && b.retention.cohorts[0].d7 === null, 'retention per first day');
+  const off = B.ingest({ installationId: P2, sessionId: 'sess-beh-2-a', events: [ev('screen', T0, { name: 'home', secret: 'x' })] }, { now: T0 });
+  check('accepted' in off && (e2.db as DatabaseSync).prepare(`SELECT data FROM player_events WHERE event_id = ?`).get(`bev-${String(n).padStart(8, '0')}`) !== undefined, 'a screen event is stored');
+  check(!JSON.stringify(B.behavior(0, T0 + 2 * D, T0 + D)).includes('secret'), 'fields an event does not know are dropped');
 }
 
 console.log('analytics-test: all passed');

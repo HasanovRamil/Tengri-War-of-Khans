@@ -199,6 +199,13 @@ export function mountAdminAnalytics(app: Express, d: AdminAnalyticsDeps) {
     res.json({ range: r, ...A.site(r.from, r.to) });
   });
 
+  // what players do in the app: session length, where they leave, screens, modes, the lesson, who comes back
+  app.get('/api/admin/analytics/behavior', staff('analytics.view'), (req, res) => {
+    const r = rangeOf(req);
+    if (!r) return err(res, 400, 'bad_range');
+    res.json({ range: r, ...A.behavior(r.from, r.to) });
+  });
+
   app.get('/api/admin/analytics/rulers', staff('analytics.view'), (req, res) => {
     const r = req.query.range ? rangeOf(req) : undefined;
     if (req.query.range && !r) return err(res, 400, 'bad_range');
