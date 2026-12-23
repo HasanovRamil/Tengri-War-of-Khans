@@ -6,6 +6,10 @@ extends PanelContainer
 ## says why and moves on by itself after a few seconds — nobody has to press anything to go on.
 ## A gold ring pulses on the tile to tap, and the button to press glows. "Ötür" skips a step,
 ## "✕" ends the lesson. Shown on the first game against the computer and from "Təlim" on the home screen.
+## The three fight steps (take a village, strike an enemy soldier, take a weak enemy town): in the lesson's own
+## game the board is set up for them close by (a ready soldier, a weak enemy, a small enemy town) and the
+## computer leaves those alone; in the first ordinary game a fight step shows only when its target is near,
+## otherwise it is passed over at once.
 
 const STEPS := [
 	{"id": "intro", "manual": true},
@@ -21,6 +25,9 @@ const STEPS := [
 	{"id": "practice_upgrade"},
 	{"id": "practice_barracks"},
 	{"id": "practice_train"},
+	{"id": "fight_village"},
+	{"id": "fight_attack"},
+	{"id": "fight_city"},
 	{"id": "outro", "manual": true},
 ]
 
@@ -36,6 +43,13 @@ var _glow: Tween
 var _glowing: Control
 var _auto: SceneTreeTimer ## a step that can't be done moves on by itself
 var _research_empty := false
+const FIGHTS := ["fight_village", "fight_attack", "fight_city"]
+const NEAR := 4 ## the first ordinary game: a fight step shows only when its target is this close to my soldier
+var _fighter := "" ## my soldier for the fight steps
+var _target := Vector2i(-1, -1) ## the village / town to take
+var _foe := "" ## the enemy soldier to strike
+var _sent := false ## this round's capture or strike is ordered: now "Turu bitir"
+var _taken := 0 ## the village and the town taken (the last card says so only when both were)
 
 
 static func make(game) -> Tutorial:
@@ -303,8 +317,19 @@ func _show() -> void:
 				return
 			_say(I18n.t("TƏCRÜBƏ 5/5 — Əsgər hazırla"), I18n.t("Paytaxta toxun və açıq olan əsgərlərdən birini hazırla."))
 			_point(Vector2i(cap.x, cap.y))
+		"fight_village", "fight_attack", "fight_city":
+			if g.busy:
+				_say(I18n.t("Rəqiblər düşünür…"))
+				return # the round is being played: set up when it is over (_on_round)
+			if not _setup_fight():
+				_skip_fight()
+				return
+			_render_fight()
 		"outro":
-			_say(I18n.t("Təlim tamamlandı"), I18n.t("Afərin! Hər tur resurs gəlir (yuxarıda görünür). Əsgər hazırlamaq üçün şəhər torpağında Qışla tik. Qışlanı 2-ci səviyyəyə qaldırmaq üçün Dəmirçilik və Atçılıq, 3-cü səviyyəyə qaldırmaq üçün Oxçuluq və Mühasirə araşdırmaları lazımdır. Şəhərlər böyüdükcə daha çox kəndli və əsgər yeri verir. Kəndləri tut, yol çək, qonşularla danış. Uğurlar!"))
+			if _taken >= 2:
+				_say(I18n.t("Təlim tamamlandı!"), I18n.t("Afərin! Bina tikdin, kəndli və əsgər hazırladın, kənd və düşmən şəhəri tutdun. Bu oyunu davam etdirə bilərsən. Ana ekranda «Yeni oyun» ilə kompüterə qarşı öz oyununu qur, «Onlayn oyun» ilə dostunla oyna."))
+			else:
+				_say(I18n.t("Təlim tamamlandı!"), I18n.t("Afərin! Bina tikdin, kəndli və əsgər hazırladın. Bu oyunu davam etdirə bilərsən. Ana ekranda «Yeni oyun» ilə kompüterə qarşı öz oyununu qur, «Onlayn oyun» ilə dostunla oyna."))
 
 
 func _point(c: Vector2i) -> void:
@@ -336,10 +361,14 @@ func next_step() -> void:
 		finish()
 		return
 	step += 1
+	_target = Vector2i(-1, -1)
+	_foe = ""
+	_sent = false
 	_show()
 
 
 func finish() -> void:
+	g.tutorial_guard = {}
 	_stop_glow()
 	if is_instance_valid(_ring):
 		_ring.queue_free()
@@ -348,6 +377,11 @@ func finish() -> void:
 
 
 func _on_order(o: Dictionary) -> void:
+	if _id() in FIGHTS and _ready_fight():
+		if (o.kind == "capture" and str(o.get("unitId")) == _fighter) or (o.kind == "attack" and str(o.get("targetId")) == _foe and _foe != ""):
+			_sent = true
+		_render_fight()
+		return
 	match _id():
 		"move":
 			if o.kind == "move":
@@ -380,6 +414,9 @@ func _on_order(o: Dictionary) -> void:
 
 
 func _on_select(c: Vector2i) -> void:
+	if _id() in FIGHTS and _ready_fight():
+		_render_fight()
+		return
 	match _id():
 		"king":
 			var u = Rules.unit_at(g.plan, c.x, c.y)
@@ -416,3 +453,297 @@ func _on_screen_closed(kind: String) -> void:
 func _on_round() -> void:
 	if _id() == "end":
 		next_step()
+	elif _id() in FIGHTS:
+		if not _ready_fight():
+			_show() # it began while the round was played: set it up now
+			return
+		_sent = false
+		match _id():
+			"fight_village", "fight_city":
+				var c = Rules.city_at(g.state, _target.x, _target.y)
+				if c != null and c.get("owner") == g.ME:
+					_taken += 1
+					next_step()
+					return
+			"fight_attack":
+				if not g.state.units.has(_foe):
+					next_step()
+					return
+		_render_fight()
+
+
+# ---------- the fight steps ----------
+
+
+func _ready_fight() -> bool:
+	return _fighter != "" and (_foe != "" if _id() == "fight_attack" else _target.x >= 0)
+
+
+## Pick (or, in the lesson's own game, set up) what this fight step is about. False: it can't be done here.
+func _setup_fight() -> bool:
+	if _ready_fight():
+		return true
+	match _id():
+		"fight_village":
+			return _setup_village()
+		"fight_attack":
+			return _setup_foe()
+		"fight_city":
+			return _setup_town()
+	return false
+
+
+func _skip_fight() -> void:
+	if g.tutorial_game:
+		var why := {
+			"fight_village": I18n.t("Yaxında tutulacaq kənd yoxdur."),
+			"fight_attack": I18n.t("Düşmən əsgəri artıq yoxdur."),
+			"fight_city": I18n.t("Yaxında tutulacaq düşmən şəhəri yoxdur."),
+		}
+		_skip_soon(why[_id()])
+		return
+	# the first ordinary game: nothing near to fight for, so no waiting; go on at once
+	_text.text = ""
+	_hint.visible = false
+	var at := step
+	(func(): if is_inside_tree() and step == at: next_step()).call_deferred()
+
+
+## My soldier that fights: the one set up / picked, or (first ordinary game) my soldier nearest to the target
+func _soldier():
+	var u = g.plan.units.get(_fighter)
+	return u if u != null and u.owner == g.ME else null
+
+
+func _is_soldier(u: Dictionary) -> bool:
+	return u.owner == g.ME and not (u.type in ["king", "commander", "militia"]) and not Rules.is_naval(u.type)
+
+
+func _enemy_id() -> String:
+	for p in g.plan.players:
+		if p.alive and p.id != g.ME and Diplomacy.hostile(g.plan, g.ME, p.id):
+			return p.id
+	return ""
+
+
+func _free_village_near(c: Vector2i, r: int, not_at := Vector2i(-1, -1)):
+	var best = null
+	var bd := 999
+	for id in g.plan.cities:
+		var v: Dictionary = g.plan.cities[id]
+		if v.get("owner") != null or Vector2i(v.x, v.y) == not_at or Rules.unit_at(g.plan, v.x, v.y) != null:
+			continue
+		var d := Rules.idist(v.x, v.y, c.x, c.y)
+		if d <= r and d < bd:
+			best = v
+			bd = d
+	return best
+
+
+## A free land tile next to c (no town, no one standing there), the one nearest to "toward"
+func _free_next_to(c: Vector2i, toward: Vector2i):
+	var best = null
+	var bd := 999.0
+	for t in Rules.neighbors(g.plan, c.x, c.y):
+		if not Rules.is_land(t) or t.terrain == "mountain" or t.get("cityId"):
+			continue
+		if Rules.unit_at(g.plan, t.x, t.y) != null or Rules.unit_at(g.state, t.x, t.y) != null:
+			continue
+		var d := Rules.dist(t.x, t.y, toward.x, toward.y)
+		if d < bd:
+			best = t
+			bd = d
+	return best
+
+
+static func _new_unit(s: Dictionary, id: String, owner: String, type: String, x: int, y: int, hp := -1) -> Dictionary:
+	var u := {"id": id, "owner": owner, "type": type, "x": x, "y": y, "hp": 0, "startX": x, "startY": y, "moved": false, "attacked": false, "fresh": false}
+	u.hp = hp if hp > 0 else int(Rules.unit_stats(s, u).hp)
+	return u
+
+
+## The clouds lift over the lesson's target and around it, so the gold ring is not on a cloud
+static func _reveal(s: Dictionary, pid: String, c: Vector2i) -> void:
+	Rules.update_explored(s, pid)
+	var p := Rules.player(s, pid)
+	var w: int = s.width
+	for dy in range(-1, 2):
+		for dx in range(-1, 2):
+			var x := c.x + dx
+			var y := c.y + dy
+			if x >= 0 and y >= 0 and x < w and y < int(s.height):
+				p.explored[y * w + x] = 1
+
+
+func _guard(unit_id: String, tile: Vector2i, city_id := "") -> void:
+	var gd: Dictionary = g.tutorial_guard
+	if gd.is_empty():
+		gd.merge({"me": g.ME, "units": [], "tiles": [], "cities": []})
+	if unit_id != "":
+		gd.units.append(unit_id)
+	gd.tiles.append("%d,%d" % [tile.x, tile.y])
+	if city_id != "":
+		gd.cities.append(city_id)
+	g.tutorial_guard = gd
+
+
+func _setup_village() -> bool:
+	if g.tutorial_game:
+		# the lesson: a ready rider next to the capital, on the side of the nearest free village
+		var cap = _capital()
+		if cap == null:
+			return false
+		var v = _free_village_near(Vector2i(cap.x, cap.y), 5)
+		if v == null:
+			return false
+		var spot = _free_next_to(Vector2i(cap.x, cap.y), Vector2i(v.x, v.y))
+		if spot == null:
+			return false
+		var me: String = g.ME
+		var at := Vector2i(v.x, v.y)
+		g.patch_state(func(s):
+			s.units["tut1"] = _new_unit(s, "tut1", me, "rider", spot.x, spot.y)
+			_reveal(s, me, at))
+		_fighter = "tut1"
+		_target = Vector2i(v.x, v.y)
+		_guard(_fighter, _target)
+		_guard("", Vector2i(spot.x, spot.y))
+		return true
+	# the first ordinary game: only when one of my soldiers has a free village near
+	var bd := 999
+	for id in g.plan.units:
+		var u: Dictionary = g.plan.units[id]
+		if not _is_soldier(u):
+			continue
+		var v = _free_village_near(Vector2i(u.x, u.y), NEAR)
+		if v == null:
+			continue
+		var d := Rules.idist(u.x, u.y, v.x, v.y)
+		if d < bd:
+			bd = d
+			_fighter = u.id
+			_target = Vector2i(v.x, v.y)
+	return _fighter != ""
+
+
+func _setup_foe() -> bool:
+	var f = _soldier()
+	if f == null:
+		# the first ordinary game may come here without the village step: any soldier of mine
+		for id in g.plan.units:
+			if _is_soldier(g.plan.units[id]):
+				_fighter = id
+				f = g.plan.units[id]
+				break
+	if f == null:
+		return false
+	if g.tutorial_game:
+		# the lesson: a weak enemy foot soldier right next to my rider (one blow takes it down)
+		var foe_owner := _enemy_id()
+		var spot = _free_next_to(Vector2i(f.x, f.y), Vector2i(f.x, f.y + 1))
+		if foe_owner == "" or spot == null:
+			return false
+		g.patch_state(func(s): s.units["tut2"] = _new_unit(s, "tut2", foe_owner, "warrior", spot.x, spot.y, 1))
+		_foe = "tut2"
+		_guard(_foe, Vector2i(spot.x, spot.y))
+		return true
+	# the first ordinary game: a seen enemy soldier close by that my soldier beats without dying
+	for id in g.plan.units:
+		var e: Dictionary = g.plan.units[id]
+		if e.owner == g.ME or not Diplomacy.hostile(g.plan, g.ME, e.owner) or e.type == "king" or not g.sees(Vector2i(e.x, e.y)):
+			continue
+		if Rules.idist(e.x, e.y, f.x, f.y) > 2:
+			continue
+		var pc: Dictionary = Rules.preview_combat(g.plan, f, e)
+		if not pc.get("attackerDied", false):
+			_foe = e.id
+			return true
+	return false
+
+
+func _setup_town() -> bool:
+	var f = _soldier()
+	if f == null:
+		return false
+	if g.tutorial_game:
+		# the lesson: the nearest free village becomes a small enemy town with no one inside
+		var foe_owner := _enemy_id()
+		var v = _free_village_near(Vector2i(f.x, f.y), 6, Vector2i(f.x, f.y))
+		if foe_owner == "" or v == null:
+			return false
+		var vid: String = v.id
+		var me: String = g.ME
+		g.patch_state(func(s):
+			var c: Dictionary = s.cities[vid]
+			var p := Rules.player(s, foe_owner)
+			var used := {}
+			for id in s.cities:
+				used[s.cities[id].name] = true
+			for n in Data.civs[p.civId].cityNames:
+				if not used.has(n):
+					c.name = n
+					break
+			Rules.set_city_owner(s, c, foe_owner)
+			_reveal(s, me, Vector2i(c.x, c.y)))
+		_target = Vector2i(v.x, v.y)
+		_guard("", _target, vid)
+		return true
+	# the first ordinary game: an enemy town close by with no one inside
+	for id in g.plan.cities:
+		var c: Dictionary = g.plan.cities[id]
+		if c.get("owner") == null or c.owner == g.ME or not Diplomacy.hostile(g.plan, g.ME, c.owner):
+			continue
+		if Rules.idist(c.x, c.y, f.x, f.y) > NEAR or Rules.unit_at(g.plan, c.x, c.y) != null or not g.sees(Vector2i(c.x, c.y)):
+			continue
+		_target = Vector2i(c.x, c.y)
+		return true
+	return false
+
+
+## The card for the fight step as things stand now (called again after each tap, order and round)
+func _render_fight() -> void:
+	_ring.visible = false
+	_stop_glow()
+	var f = _soldier()
+	if f == null:
+		_skip_fight()
+		return
+	var pick: bool = g.selected_id != _fighter
+	match _id():
+		"fight_attack":
+			if _sent:
+				_say(I18n.t("Parlayan \"Turu bitir\" düyməsinə bas."))
+				_glow_button(g._btn_end)
+				return
+			var e = g.plan.units.get(_foe)
+			if e == null:
+				_say(I18n.t("Parlayan \"Turu bitir\" düyməsinə bas."))
+				_glow_button(g._btn_end)
+				return
+			_say(I18n.t("Döyüş 2/3, Düşmən əsgərini vur") + "\n" + I18n.t("Əsgərini seç, sonra qızıl halqadakı düşmən əsgərinə toxun."),
+				I18n.t("Hücumdan əvvəl neçə zərər vuracağın və alacağın yazılır. Bu düşmən zəifdir."))
+			_point(Vector2i(f.x, f.y) if pick else Vector2i(e.x, e.y))
+		"fight_village", "fight_city":
+			var town: bool = _id() == "fight_city"
+			var head := I18n.t("Döyüş 3/3, Zəif düşmən şəhərini tut") if town else I18n.t("Döyüş 1/3, Kəndi tut")
+			if _sent:
+				_say(I18n.t("Afərin! «Turu bitir» bas, şəhər tur bitəndə sənin olacaq.") if town else I18n.t("Afərin! «Turu bitir» bas, kənd tur bitəndə sənin olacaq."))
+				_glow_button(g._btn_end)
+				return
+			var su = g.state.units.get(_fighter)
+			var stayed: bool = su != null and su.x == _target.x and su.y == _target.y and not su.get("fresh", false)
+			if stayed and f.x == _target.x and f.y == _target.y:
+				_say(head + "\n" + (I18n.t("Əsgərinə toxun və «Şəhəri tut» düyməsinə bas.") if town else I18n.t("Əsgərinə toxun və «Kəndi tut» düyməsinə bas.")))
+				_point(_target)
+			elif f.x == _target.x and f.y == _target.y:
+				_say(head + "\n" + (I18n.t("Əsgər şəhərdədir. İndi «Turu bitir» bas: bir tur orada dayanmalıdır.") if town else I18n.t("Əsgər kənddədir. İndi «Turu bitir» bas: bir tur orada dayanmalıdır.")))
+				_glow_button(g._btn_end)
+			else:
+				if town:
+					_say(head + "\n" + I18n.t("Əsgərini qızıl halqadakı düşmən şəhərinə apar."), I18n.t("Şəhəri qoruyan yoxdur. Kənddəki kimi: gir, bir tur dayan, sonra «Şəhəri tut»."))
+				else:
+					_say(head + "\n" + I18n.t("Əsgərini seç və qızıl halqadakı kəndə apar."), I18n.t("Qayda: əsgər kəndə girir, bir tur orada dayanır, növbəti tur «Kəndi tut» düyməsi çıxır."))
+				# moved this round and still on the way: the next round goes on from there
+				if f.get("moved", false) and f.x != _target.x:
+					_glow_button(g._btn_end)
+				_point(Vector2i(f.x, f.y) if pick and not f.get("moved", false) else _target)
