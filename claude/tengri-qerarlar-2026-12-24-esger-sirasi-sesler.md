@@ -47,3 +47,10 @@ Yeni testlər: `back_key.tscn`, `click_pick`-ə yeriyən əsgər və şəhər ş
 | Bina qeydi başlıqda kəsilirdi | Düymələrin altında, tam sətir | `tile_panel.gd` |
 | Yazılar oyma çərçivənin kənarına dəyirdi | Kənar boşluqları artırılıb | `yurt.gd`, `ui_kit.gd`, `tile_panel.gd` |
 | Telefonda kəndli / qoşun / gəmi kartı xırda idi | ~1,4 dəfə böyük | `game.gd` (`_pop_card_body`) |
+
+## Kompüter rəqibi oyunun əvvəlində ilişmir
+
+- **Nə idi:** ətrafında meyvə və heyvan olmayan rəqib taxtasını qışlaya, qızılını Atçılığa xərcləyirdi. İş yeri və kəndli qalmırdı, gəliri yalnız qızıl olurdu. 12×12 Pangeya, 72 dövlət, ilk 10 tur: asan / normal / xan səviyyəsində 9 dövlət heç kəndli yetişdirmirdi.
+- **İndi:** kəndlisi və iş yeri olmayan rəqib əvvəl iş yeri açan araşdırmanı edir (birinci odunçu daxması: yalnız yemək tutur), iş yerinin taxtasını və birinci kəndlinin yeməyini saxlayır, qışla və əsgər ondan sonra gəlir. Meyvəsi və ya heyvanı olan başlanğıclarda qışla yenə birinci turda tikilir. Pangeya, Arxipelaq və Quraqlıqda ilişən: 0.
+- **Çətinlik** (`difficulty.ts`, 24 oyun, "insan" qələbəsi, əvvəl → sonra): asan 7 → 10, normal 0 → 1, çətin 0 → 0. Oyun çətinləşmədi.
+- **Fayllar:** `src/game/ai.ts`, `godot/engine/ai.gd`, test `scripts/rules-test.ts`. Onlayn oyunda deploy-dan sonra işləyir.

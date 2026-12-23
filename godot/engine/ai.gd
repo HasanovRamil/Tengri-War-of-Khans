@@ -62,6 +62,31 @@ static func fork_skip(p: Dictionary, tech_id: String) -> bool:
 	return not want.has(t.id) and want.has(t.excludes)
 
 
+## A villager's first workplaces, best first: they bring wood or food (the lumber hut costs food only)
+const FIRST_JOBS := ["lumber", "hunter", "gatherer", "farm", "fishery"]
+
+
+static func _jobs_with(s: Dictionary, p: Dictionary, ids: Array) -> Array:
+	var q := p.duplicate()
+	q.techs = ids
+	var can := {}
+	for t in s.tiles:
+		if t.get("owner") == p.id:
+			for b in Rules.buildable_here(s, q, t):
+				can[b] = true
+	return FIRST_JOBS.filter(func(b): return can.has(b))
+
+
+## Neither a villager nor a workplace: no income but gold
+static func _idle(s: Dictionary, p: Dictionary) -> bool:
+	if p.villagers != 0:
+		return false
+	for t in s.tiles:
+		if t.get("owner") == p.id and t.get("building") != null and Rules.is_workplace(t.building.type):
+			return false
+	return true
+
+
 ## The computer's orders for one player this round
 static func plan(state: Dictionary, pid: String) -> Array:
 	var original_player := Rules.player(state, pid)
@@ -98,6 +123,10 @@ static func plan(state: Dictionary, pid: String) -> Array:
 	var diff: String = state.get("difficulty", "normal") if TurnOrder.is_bot(p) else "normal"
 	var lazy := func() -> bool: return diff == "easy" and rnd.call() < 0.5
 
+	# 0b. a kingdom with neither a villager nor a workplace: its first wood, food and research go to a
+	# workplace. A barracks bought first left such a rival stuck for the whole game (ai.ts)
+	var first := _idle(s, p) and _jobs_with(s, p, p.techs).is_empty()
+
 	# 1. research
 	var at_war := false
 	for o in s.players:
@@ -119,14 +148,30 @@ static func plan(state: Dictionary, pid: String) -> Array:
 		if at_war and b.id == "embassy":
 			return 1
 		return (int(a.tier) - (1 if barracks_ids.has(a.id) else 0)) - (int(b.tier) - (1 if barracks_ids.has(b.id) else 0)))
+	if first:
+		var ranks := {}
+		for t in techs:
+			var jobs := _jobs_with(s, p, p.techs + [t.id])
+			ranks[t.id] = FIRST_JOBS.find(jobs[0]) if jobs.size() else FIRST_JOBS.size()
+		JS.stable_sort(techs, func(a, b): return ranks[a.id] - ranks[b.id])
 	for t in techs:
 		if p.resources.gold - 2 >= Data.tech_cost(t, Rules.cities_of(s, pid).size(), p.civId, p.techs, s.get("diplomacyMode", "")):
 			if not lazy.call():
 				try_order.call({"kind": "research", "techId": t.id})
 			break
 
-	# 1b. one barracks per city
-	if Rules.can_afford(p.resources, Rules.building_cost(p, "barracks")):
+	# 1b. one barracks per city; the wood for a first workplace is kept back
+	var left: Dictionary = p.resources.duplicate()
+	var barracks_cost := Rules.building_cost(p, "barracks")
+	for k in barracks_cost:
+		left[k] -= barracks_cost[k]
+	var job_first := _idle(s, p)
+	if job_first:
+		for b in _jobs_with(s, p, p.techs):
+			if Rules.can_afford(left, Rules.building_cost(p, b)):
+				job_first = false
+				break
+	if not job_first and Rules.can_afford(p.resources, Rules.building_cost(p, "barracks")):
 		for c in Rules.cities_of(s, pid):
 			if Rules.city_barracks_level(s, c.id) > 0:
 				continue
@@ -156,7 +201,11 @@ static func plan(state: Dictionary, pid: String) -> Array:
 		for b in Rules.buildable_here(s, p, t):
 			if b == "road" or b == "walls" or b == "port" or b == "barracks":
 				continue
-			if Rules.can_afford(p.resources, Rules.building_cost(p, b)):
+			var cost := Rules.building_cost(p, b)
+			# before the first villager: no mines, and never the food he costs
+			if p.villagers == 0 and (not FIRST_JOBS.has(b) or p.resources.food - cost.get("food", 0) < 2):
+				break
+			if Rules.can_afford(p.resources, cost):
 				try_order.call({"kind": "build", "x": t.x, "y": t.y, "building": b})
 			break
 
@@ -460,6 +509,7 @@ static func plan(state: Dictionary, pid: String) -> Array:
 	for u in Rules.units_of(s, pid):
 		if Rules.is_naval(u.type):
 			fleet_room += Rules.cargo_room(u)
+	var hungry: bool = p.villagers == 0 # the first villager's food is not spent on soldiers
 	for c in Rules.cities_of(s, pid):
 		var can := Rules.trainable_units(s, p, c)
 		if (need_fleet or overseas.size()) and fleet_room < (4 if need_fleet else 2) and Rules.can_train_ship(s, pid):
@@ -471,6 +521,8 @@ static func plan(state: Dictionary, pid: String) -> Array:
 			continue
 		for t in pref:
 			if can.has(t) and Rules.can_afford(p.resources, Rules.unit_cost(p, t)):
+				if hungry and p.resources.food - Rules.unit_cost(p, t).get("food", 0) < 4:
+					continue
 				try_order.call({"kind": "train", "cityId": c.id, "unitType": t})
 				break
 	return orders

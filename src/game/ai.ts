@@ -38,7 +38,7 @@ import {
   unitsOf,
   visibleTiles, cityBarracksLevel, BARRACKS_TECHS } from './rules';
 import { applyOrder, clone } from './turn';
-import type { GameEvent, GameState, Order, Player, Unit, UnitType } from './types';
+import type { BuildingType, GameEvent, GameState, Order, Player, Unit, UnitType } from './types';
 
 /** Land masses: tile index -> island number (water = -1) */
 function islands(s: GameState): Int32Array {
@@ -89,6 +89,9 @@ function forkSkip(p: Player, techId: string): boolean {
   return !want.includes(t.id) && want.includes(t.excludes);
 }
 
+/** A villager's first workplaces, best first: they bring wood or food (the lumber hut costs food only) */
+const FIRST_JOBS: BuildingType[] = ['lumber', 'hunter', 'gatherer', 'farm', 'fishery'];
+
 export function planAI(state: GameState, pid: string): Order[] {
   const originalPlayer = player(state, pid);
   if (!originalPlayer.alive) return [];
@@ -122,6 +125,17 @@ export function planAI(state: GameState, pid: string): Order[] {
   // easy rivals are slower and more careful; hard ones take more risks
   const lazy = () => diff === 'easy' && rnd() < 0.5;
 
+  // 0b. a kingdom with neither a villager nor a workplace has no income but gold: its first wood, food
+  // and research go to a workplace. Some starts have no fruit or animals, and a barracks bought first
+  // left such a rival stuck for the whole game.
+  const jobsWith = (ids: string[]) => {
+    const can = new Set<BuildingType>();
+    for (const t of s.tiles) if (t.owner === pid) for (const b of buildableHere(s, { ...p, techs: ids }, t)) can.add(b);
+    return FIRST_JOBS.filter((b) => can.has(b));
+  };
+  const idle = () => p.villagers === 0 && !s.tiles.some((t) => t.owner === pid && t.building && isWorkplace(t.building.type));
+  const first = idle() && !jobsWith(p.techs).length;
+
   // 1. research the cheapest useful tech; the barracks techs (Dəmirçilik, Atçılıq, Ox atma, Mühasirə) count one tier cheaper
   const barracksIds = BARRACKS_TECHS.map((id) => civTechId(p.civId, id));
   const aiTier = (t: { id: string; tier: number }) => t.tier - (barracksIds.includes(t.id) ? 1 : 0);
@@ -131,6 +145,14 @@ export function planAI(state: GameState, pid: string): Order[] {
     .filter((id) => !forkSkip(p, id))
     .map((id) => ALL_TECHS[id])
     .sort((a, b) => (atWar && a.id === 'embassy' ? -1 : atWar && b.id === 'embassy' ? 1 : aiTier(a) - aiTier(b)));
+  if (first) {
+    const rank = (id: string) => {
+      const jobs = jobsWith([...p.techs, id]);
+      return jobs.length ? FIRST_JOBS.indexOf(jobs[0]) : FIRST_JOBS.length;
+    };
+    const ranks = new Map(techs.map((t) => [t.id, rank(t.id)]));
+    techs.sort((a, b) => ranks.get(a.id)! - ranks.get(b.id)!);
+  }
   for (const t of techs) {
     if (p.resources.gold - 2 >= techCost(t, citiesOf(s, pid).length, p.civId, p.techs, s.diplomacyMode)) {
       if (!lazy()) tryOrder({ kind: 'research', techId: t.id });
@@ -138,8 +160,11 @@ export function planAI(state: GameState, pid: string): Order[] {
     }
   }
 
-  // 1b. one barracks per city so AI can train an army
-  if (canAfford(p.resources, buildingCost(p, 'barracks')))
+  // 1b. one barracks per city so AI can train an army; the wood for a first workplace is kept back
+  const left = { ...p.resources };
+  for (const [k, v] of Object.entries(buildingCost(p, 'barracks'))) left[k as keyof typeof left] -= v ?? 0;
+  const jobFirst = idle() && !jobsWith(p.techs).some((b) => canAfford(left, buildingCost(p, b)));
+  if (!jobFirst && canAfford(p.resources, buildingCost(p, 'barracks')))
     for (const c of citiesOf(s, pid)) {
       if (cityBarracksLevel(s, c.id) > 0) continue;
       const spot = s.tiles.find((t) => t.ownerCity === c.id && buildableHere(s, p, t).includes('barracks'));
@@ -158,7 +183,10 @@ export function planAI(state: GameState, pid: string): Order[] {
     if (t.owner !== pid) continue;
     for (const b of buildableHere(s, p, t)) {
       if (b === 'road' || b === 'walls' || b === 'port' || b === 'barracks') continue;
-      if (canAfford(p.resources, buildingCost(p, b))) tryOrder({ kind: 'build', x: t.x, y: t.y, building: b });
+      const cost = buildingCost(p, b);
+      // before the first villager: no mines, and never the food he costs
+      if (p.villagers === 0 && (!FIRST_JOBS.includes(b) || p.resources.food - (cost.food ?? 0) < 2)) break;
+      if (canAfford(p.resources, cost)) tryOrder({ kind: 'build', x: t.x, y: t.y, building: b });
       break;
     }
   }
@@ -387,6 +415,7 @@ export function planAI(state: GameState, pid: string): Order[] {
     ? ['bargir', 'kipchak', 'keshik', 'cossack', 'sakaArcher', 'rider', 'horseArcher', 'warrior', 'archer', 'spearman', 'militia']
     : [...(royalUnitOf(p) && !isNaval(royalUnitOf(p)!) ? [royalUnitOf(p)!] : []), ...(p.rulerId ? [] : armyOf(p.civId).slice(0, rulerLevel(p) + 1).reverse().filter((t) => !isNaval(t))), 'samurai', 'teppo', 'grenadier', 'conquistador', 'keshik', 'cossack', 'longbowman', 'chukonu', 'legionary', 'guard', 'phalanx', 'spartan', 'berserker', 'immortal', 'sakaArcher', 'boru', 'ghulam', 'elephant', 'kipchak', 'qizilbash', 'janissary', 'lancer', 'horseArcher', 'rider', 'archer', 'zamburak', 'catapult', 'spearman', 'warrior'];
   const fleetRoom = unitsOf(s, pid).filter((u) => isNaval(u.type)).reduce((a, u) => a + cargoRoom(u), 0);
+  const hungry = p.villagers === 0; // the first villager's food is not spent on soldiers
   for (const c of citiesOf(s, pid)) {
     const can = trainableUnits(s, p, c);
     // an island empire needs transports (ships have their own room: one per port)
@@ -395,7 +424,7 @@ export function planAI(state: GameState, pid: string): Order[] {
       if (ship) tryOrder({ kind: 'train', cityId: c.id, unitType: ship });
     }
     if (!canTrainSoldier(s, pid) || lazy()) continue;
-    const pick = pref.find((t) => can.includes(t) && canAfford(p.resources, unitCost(p, t)));
+    const pick = pref.find((t) => can.includes(t) && canAfford(p.resources, unitCost(p, t)) && !(hungry && p.resources.food - (unitCost(p, t).food ?? 0) < 4));
     if (pick) tryOrder({ kind: 'train', cityId: c.id, unitType: pick });
   }
   return orders;

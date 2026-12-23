@@ -2601,5 +2601,22 @@ for (const kingMoves of [false, true]) {
   }
 }
 
+// ---------- a computer kingdom without fruit or animals still gets its first villager ----------
+for (const difficulty of ['normal', 'hard'] as const) {
+  const stuck: string[] = [];
+  for (let seed = 1; seed <= 12; seed++) {
+    let g = newGame({ seed, size: 12, mapType: 'pangea', difficulty, players: (['ottoman', 'rome', 'egypt'] as const).map((civId) => ({ civId, isAI: true })) });
+    const had = new Set<string>();
+    for (let r = 0; r < 8 && !g.over; r++) {
+      const o: Record<string, Order[]> = {};
+      for (const p of g.players) o[p.id] = planAI(g, p.id);
+      g = resolveRound(g, o);
+      for (const p of g.players) if (p.villagers > 0) had.add(p.id);
+    }
+    for (const p of g.players) if (p.alive && !had.has(p.id)) stuck.push(`${seed}${p.id}`);
+  }
+  check(!stuck.length, `every computer kingdom has a villager by round 8, ${difficulty} (${stuck.join(' ')})`);
+}
+
 console.log(failed ? `${failed} FAILED` : 'all rules ok');
 process.exit(failed ? 1 : 0);
