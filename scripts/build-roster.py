@@ -285,9 +285,56 @@ def look_of(c):
     return 'warrior'
 
 COST = {
-    'naval': {'wood': 5, 'gold': 3}, 'siege': {'wood': 4, 'stone': 2, 'gold': 3}, 'elephant': {'food': 4, 'gold': 3},
-    'cav': {'food': 3, 'gold': 3}, 'archer': {'food': 2, 'wood': 2, 'gold': 2}, 'foot': {'food': 3, 'gold': 2},
+    'naval': {'wood': 5, 'gold': 3}, 'siege': {'wood': 4, 'stone': 2, 'gold': 3}, 'elephant': {'food': 3, 'gold': 3},
+    'cav': {'food': 3, 'gold': 3}, 'archer': {'food': 2, 'wood': 2, 'gold': 2}, 'foot': {'food': 3, 'gold': 3},
 }
+
+# One standard for every ruler's own soldier (Ramil, 23 Dec 2026: all equal, only the looks differ): the same numbers
+# for its kind, no trait, and kinds of about the same worth (hp x (attack+2) x (defense+2) x reach, 288-312;
+# the pike has less health: it strikes riders twice as hard)
+STANDARD = {
+    'foot': (15, 3, 2, 1, 1), 'pike': (13, 3, 2, 1, 1), 'archer': (12, 3, 2, 1, 2), 'cav': (12, 3, 2, 2, 1), 'horseArcher': (13, 3, 1, 2, 2),
+    'elephant': (16, 4, 1, 1, 1), 'siege': (12, 3, 1, 1, 3),
+}
+
+# What the man really fights with, where the catalogue's words do not say it (a musketeer shoots, whatever his
+# regiment is called) and where two rulers lead the same soldier: he fights the same way for both.
+# 'gun' and 'archer' shoot 2 tiles, 'pike' is good against riders, 'cav' / 'horseArcher' ride, 'foot' fights hand to hand
+FIGHTS = {
+    **dict.fromkeys((
+        'france.xiv-ludovik', 'france.iii-napoleon', 'prussia.boyuk-fridrix', 'prussia.i-fridrix', 'prussia.ii-fridrix-vilhelm',
+        'prussia.iii-fridrix-vilhelm', 'russia.i-pyotr', 'russia.i-aleksandr', 'japan.meyci', 'spain.iii-karl', 'spain.iv-karl',
+        'spain.xii-alfonso', 'england.viktoriya', 'england.oliver-kromvel', 'austria.ii-iosif', 'austria.vi-karl',
+        'sweden.qustav-adolf', 'sweden.xii-karl', 'sweden.xi-karl', 'sweden.xiv-karl-yohan', 'sweden.kristina',
+        'netherlands.oranjli-moris', 'ottoman.i-ebdulhemid', 'poland.stefan-batory'), 'gun'),
+    'persia.ii-kir': 'archer', 'sassanid.i-erdesir': 'archer',          # Ölümsüzlər: the bow, as for their other rulers
+    **dict.fromkeys(('egypt.ii-ramses', 'egypt.i-ahmose', 'egypt.i-tutmos'), 'horseArcher'),  # Firon arabası: painted with a bow
+    'safavid.sah-abbas': 'cav',                                          # Qorçu: the shah's mounted guard
+    'china.yonqle': 'pike', 'china.sun-taizu': 'pike', 'zulu.dingane': 'pike',    # Od nizəçisi, İmpi
+    'aztec.tisok': 'foot', 'aztec.cimalpopoka': 'foot',                  # Qartal döyüşçüsü
+}
+LOOK = {'gun': 'grenadier', 'archer': 'archer', 'horseArcher': 'horseArcher', 'cav': 'rider', 'pike': 'spearman', 'foot': 'warrior'}
+ROLE = {'gun': 'Tüfəngçi', 'archer': 'Oxçu', 'horseArcher': 'Atlı oxçu', 'cav': 'Süvari', 'pike': 'Nizəçi', 'foot': 'Piyada'}
+CLASSES = {'foot': ('foot',), 'pike': ('foot', 'pikes'), 'archer': ('archers',), 'cav': ('cavalry', 'meleeCavalry'), 'horseArcher': ('cavalry', 'archers'), 'elephant': ('cavalry',)}
+
+def standard(units, uid, u, kind, rid):
+    said = FIGHTS.get(rid)
+    if said:
+        kind = 'archer' if said == 'gun' else said
+        units['looks'][uid], u['role'] = LOOK[said], ROLE[said]
+    elif kind in ('cav', 'foot', 'archer'):
+        rides, shoots = kind == 'cav', u['range'] >= 2
+        kind = ('horseArcher' if shoots else 'cav') if rides else 'archer' if shoots else 'pike' if uid in units['pikes'] else 'foot'
+    if kind in STANDARD:
+        for k, v in zip(('hp', 'attack', 'defense', 'move', 'range'), STANDARD[kind]):
+            units['base'][uid][k] = u[k] = v
+        units['cost'][uid] = COST[{'horseArcher': 'cav', 'pike': 'foot'}.get(kind, kind)]
+    if kind in CLASSES:
+        for t in ('cavalry', 'meleeCavalry', 'lancers', 'foot', 'archers', 'pikes'):
+            units[t] = [x for x in units[t] if x != uid]
+            if t in CLASSES[kind]:
+                units[t].append(uid)
+    units['traits'].pop(uid, None)
 
 def renamed(units, rid, uid):
     """A ruler whose 11th has a name of its own age: its figure too, and it is no longer his state's own soldier"""
@@ -313,8 +360,9 @@ def write_units(rulers):
         own = u.get('basedOn')
         if own:
             # the state's own soldier: its class, look, trait and painting (units.json "baseOf")
-            _soldier_into(units, uid, own, u)
+            kind = _soldier_into(units, uid, own, u)
             renamed(units, r['id'], uid)
+            standard(units, uid, u, kind, r['id'])
             continue
         c = classes({**u, 'name': u.get('was', u['name'])}, r['id'])
         base = {'hp': u['hp'], 'attack': u['attack'], 'defense': u['defense'], 'move': u['move'], 'range': u['range']}
@@ -340,6 +388,7 @@ def write_units(rulers):
         if c['pike']:
             units['pikes'].append(uid)
         renamed(units, r['id'], uid)
+        standard(units, uid, u, kind, r['id'])
     text = json.dumps(units, ensure_ascii=False, indent=2) + '\n'
     if '--check' in sys.argv:
         if path.read_text() != text:
@@ -427,6 +476,7 @@ def _soldier_into(units, uid, a, u):
     for t in CLASS_LISTS:
         if member[t]:
             units[t].append(uid)
+    return kind
 
 used = collections.Counter()
 REPLACED, ADDED = [], []

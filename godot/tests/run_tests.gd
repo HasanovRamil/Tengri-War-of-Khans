@@ -314,7 +314,7 @@ func _prices() -> void:
 					if sum[k] != int(c.get(k, 0)):
 						parts_ok = false
 	var h := "".join(text).sha256_text().left(16)
-	check(h == "c726384aa68a7f07", "every unit price of every state equals the TypeScript engine (%s)" % h)
+	check(h == "0010b57a2252eb1b", "every unit price of every state equals the TypeScript engine (%s)" % h)
 	check(parts_ok, "the price card's steps add up to the real price for every state and soldier")
 	check(doctrine_named, "every doctrine surcharge has its doctrine text to show")
 	var huns := {"id": "x", "civId": "greatHuns", "techs": []}
@@ -359,6 +359,6 @@ func _soldier_art() -> void:
 			bad_kind.append(t)
 	check(bad_kind.is_empty(), "soldier sets: every shared painting of a ruler's own soldier is there (%s)" % ", ".join(bad_kind))
 	I18n.lang = "az"
-	check(I18n.unit_name("catapult", "aztec", "aztec.i-montesuma") == "Sapandçı" and I18n.unit_name("catapult", "rome", "rome.neron") == "Ballista" and I18n.unit_name("catapult", "france", "france.napoleon") == "Top" and I18n.unit_name("catapult", "france", "france.filipp-avqust") == "Mancanaq" and I18n.unit_name("archer", "france", "france.napoleon") == "Tüfəngçi" and I18n.unit_name("archer", "france", "france.filipp-avqust") == "Oxçu", "soldier names: the word fits the man in the picture")
+	check(I18n.unit_name("catapult", "aztec", "aztec.i-montesuma") == "Mancanaq" and I18n.unit_name("catapult", "rome", "rome.neron") == "Ballista" and I18n.unit_name("catapult", "france", "france.napoleon") == "Top" and I18n.unit_name("catapult", "france", "france.filipp-avqust") == "Mancanaq" and I18n.unit_name("archer", "france", "france.napoleon") == "Tüfəngçi" and I18n.unit_name("archer", "france", "france.filipp-avqust") == "Oxçu", "soldier names: the word fits the man in the picture")
 	check(I18n.unit_name("royal_russia_ryurik", "russia") == "Varyaq Oxçusu", "soldier names: no Strelets for Ryurik")
 	check(SoldierArt.picture("ottoman.fatih-sultan-mehmed", "warrior") == null and SoldierArt.picture("ottoman.ii-ebdulhemid", "warrior") != null, "soldier sets: states with painted soldiers keep them")

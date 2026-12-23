@@ -101,7 +101,7 @@ def main():
     changes = []
     # 1) special soldiers, with their own stats
     for ut, st in base.items():
-        if ut in COMMON or ut in SKIP or naval(ut) or ut not in cost:
+        if ut in COMMON or ut in SKIP or naval(ut) or ut not in cost or ut.startswith('royal_'):  # royal: build-roster.py STANDARD
             continue
         new = price(ut, st, cost[ut])
         if new and new != cost[ut]:

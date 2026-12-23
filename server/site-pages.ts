@@ -145,7 +145,7 @@ ${image ? `<img src="${image}" alt="${esc(`${name} — ${k.name}, Tengri: War of
 ${other.length ? `<p class="aka">${esc(t('names', l))}: ${other.join(', ')}</p>` : ''}</div></article>
 <section><h2>${esc(t('era', l))}</h2><p><strong>${esc(lv.title)}.</strong> ${esc(lv.text)}${stop(l)}</p></section>
 <section><h2>${esc(t('unit', l))}${l === 'az' ? `: ${esc(r.unit.name)}` : ''}</h2><dl class="unit">${stats}</dl></section>
-<section><h2>${esc(t('strengths', l, { k: k.name }))}</h2><ul>${k.strengths.map((s) => `<li>${esc(s)}</li>`).join('')}</ul><p>${esc(t('weakness', l))}: ${esc(k.weakness)}${stop(l)}</p></section>
+<section><h2>${esc(t('strengths', l, { k: k.name }))}</h2><ul>${k.strengths.filter(Boolean).map((s) => `<li>${esc(s)}</li>`).join('')}</ul>${k.weakness ? `<p>${esc(t('weakness', l))}: ${esc(k.weakness)}${stop(l)}</p>` : ''}</section>
 <section><h2>${esc(t('others', l, { k: k.name }))}</h2>${rulerList(l, r.civ, r)}<p><a class="more" href="${prefix(l)}${kingPath(r.civ)}">${esc(k.name)} →</a></p></section>`;
   return layout(l, rulerPath(r), {
     title: t('rulerTitle', l, { r: name, k: k.short }), desc: t('rulerDesc', l, { r: name, k: k.name, x: lv.text }), image,
@@ -162,7 +162,7 @@ function kingdomPage(root: string, l: Lang, id: string): string {
     return `<a class="r-card" href="${prefix(l)}${rulerPath(r)}">${image ? `<img src="${image}" alt="${esc(r.names[l])}" width="320" height="320" loading="lazy">` : ''}<h3>${esc(r.names[l])}</h3><p>${esc(lv.text)}</p></a>`;
   }).join('');
   const body = `<p class="eyebrow">${esc(k.title)}</p><h1>${esc(k.name)}</h1><div class="r-cards">${cards}</div>
-<section><h2>${esc(t('strengths', l, { k: k.short }))}</h2><ul>${k.strengths.map((s) => `<li>${esc(s)}</li>`).join('')}</ul><p>${esc(t('weakness', l))}: ${esc(k.weakness)}${stop(l)}</p></section>
+<section><h2>${esc(t('strengths', l, { k: k.short }))}</h2><ul>${k.strengths.filter(Boolean).map((s) => `<li>${esc(s)}</li>`).join('')}</ul>${k.weakness ? `<p>${esc(t('weakness', l))}: ${esc(k.weakness)}${stop(l)}</p>` : ''}</section>
 <section><h2>${esc(t('allOf', l, { k: k.name }))}</h2>${rulerList(l, id)}</section>`;
   return layout(l, kingPath(id), {
     title: t('kingTitle', l, { k: k.name }), desc: t('kingDesc', l, { k: k.name, l: mains.map((r) => r.names[l]).join(', ') }), image: mains.map((r) => imageOf(root, r)).find(Boolean),

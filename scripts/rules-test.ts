@@ -2563,5 +2563,21 @@ for (const kingMoves of [false, true]) {
   check(relation(g, a.id, b.id) === 'alliance', 'team mode: the team alliance stays');
 }
 
+// ---------- every state leads the same soldiers: only the looks differ (scripts/equal-units.py, build-roster.py STANDARD) ----------
+{
+  check(Object.values(CIVS).every((c) => !Object.keys(c.units).length && !(c as { unitCost?: object }).unitCost), 'equal soldiers: no state has numbers or prices of its own');
+  const u = units as unknown as { base: Record<string, object>; cost: Record<string, object>; traits: Record<string, string>; cavalry: string[]; archers: string[]; pikes: string[]; looks: Record<string, string> };
+  const kinds: Record<string, Set<string>> = {};
+  for (const r of ROSTER) {
+    const t = r.unitType as string;
+    const kind = u.looks[t] === 'elephant' ? 'elephant' : u.looks[t] === 'catapult' ? 'siege' : (u.cavalry.includes(t) ? 'cav' : 'foot') + (u.archers.includes(t) ? 'Archer' : '') + (u.pikes.includes(t) ? 'Pike' : '');
+    (kinds[kind] ??= new Set()).add(JSON.stringify([u.base[t], u.cost[t], u.traits[t]]));
+  }
+  const shooter = /oxçu|tüfəng|arbalet|arkebuz|müşket|atıcı|yeniçəri|strelets|yager|yeger|qrenadir|mundir|sapand/i;
+  const deaf = ROSTER.filter((r) => shooter.test(r.unique.name) && (u.base[r.unitType as string] as { range: number }).range < 2).map((r) => r.unique.name);
+  check(!deaf.length, `equal soldiers: every bowman and gunner shoots (${deaf.join(', ')})`);
+  check(Object.values(kinds).every((k) => k.size === 1), `equal soldiers: rulers' own soldiers of one kind are the same at every rarity (${Object.entries(kinds).map(([k, v]) => `${k} ${v.size}`).join(', ')})`);
+}
+
 console.log(failed ? `${failed} FAILED` : 'all rules ok');
 process.exit(failed ? 1 : 0);

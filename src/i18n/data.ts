@@ -31,7 +31,7 @@ export const kingOf = (p: { civId: CivId; ruler?: number }) =>
 export const civShip = (id: CivId) => table()?.civs[id]?.[4] ?? CIVS[id].shipName;
 export function civStrengths(id: CivId): string[] {
   const r = table()?.civs[id];
-  return r ? [r[5], r[6], r[7]] : CIVS[id].strengths;
+  return (r ? [r[5], r[6], r[7]] : CIVS[id].strengths).filter(Boolean);
 }
 export const civWeakness = (id: CivId) => table()?.civs[id]?.[8] ?? CIVS[id].weakness;
 /** The civ's doctrine: [advantage, drawback] in the chosen language */
