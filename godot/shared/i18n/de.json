@@ -624,7 +624,7 @@
     "Döyüş üslubu": "Kampfstil",
     "Dövlətini seç": "Wähle deinen Staat",
     "Hər oyunçu üçün növbə ilə bir dövlət seç": "Wähle nacheinander eine Nation für jeden Spieler",
-    "Sıran": "Dein Platz",
+    "Sıran": "Zugfolge",
     "Geri al": "Zurücknehmen",
     "Əmrlər geri alındı — dəyişib yenidən göndər": "Befehle zurückgenommen — ändere sie und sende erneut",
     "Geri alındı": "Rückgängig gemacht",
@@ -1809,7 +1809,15 @@
     "{units}: Qışla {n} lazımdır": "{units}: braucht Kaserne {n}",
     "{units}: həmin səviyyəli qışla boş olmalıdır": "{units}: eine Kaserne dieser Stufe muss frei sein",
     "Tarixi mənbələrdə bu dövlətin mancanağı yoxdur. Tərəflər bərabər olsun deyə əlavə edilib.": "In der Geschichte ist für diesen Staat kein Katapult belegt. Es wurde hinzugefügt, damit alle Seiten gleich sind.",
-    "Tarixi mənbələrdə bu dövlətin belə gəmisi yoxdur. Tərəflər bərabər olsun deyə əlavə edilib.": "In der Geschichte ist für diesen Staat kein solches Schiff belegt. Es wurde hinzugefügt, damit alle Seiten gleich sind."
+    "Tarixi mənbələrdə bu dövlətin belə gəmisi yoxdur. Tərəflər bərabər olsun deyə əlavə edilib.": "In der Geschichte ist für diesen Staat kein solches Schiff belegt. Es wurde hinzugefügt, damit alle Seiten gleich sind.",
+    "cavab zərbəsindən sənin əsgərin həlak olacaq (↩ ilə geri al)": "der Gegenschlag tötet deine Einheit (mit ↩ zurücknehmen)",
+    "cavab zərbəsi: {r}": "Gegenschlag: {r}",
+    "Hökmdarın ölüb: {n} tur sonra qayıdır. O vaxta qədər yalnız hərəkət və hücum.": "Dein Herrscher ist tot: zurück in {n} Runden. Bis dahin nur ziehen und angreifen.",
+    "hücum edib": "hat angegriffen",
+    "Gəmin yoxdur: sahildə {b} tik, sonra şəhərdə gəmi hazırla.": "Keine Schiffe: Baue einen {b} an der Küste und bilde dann in der Stadt ein Schiff aus.",
+    "Əsgərin yoxdur: şəhərdə əsgər hazırla.": "Keine Soldaten: Bilde in einer Stadt einen aus.",
+    "1 oyunçu": "1 Spieler",
+    "Bütün hökmdarlar səndədir: sandıqdan yalnız Qut qayıdır, sandığın qiymətindən az.": "Du hast alle Herrscher: Eine Truhe gibt nur Qut zurück, weniger als sie kostet."
   },
   "data": {
     "civs": {

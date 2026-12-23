@@ -47,8 +47,34 @@ func _prize(rank: int, games: int) -> int:
 	return int(part.qut) if part is Dictionary and games >= int(part.minGames) else 0
 
 
+## 1st, 2nd, 3rd… in the player's language. Two keys could not carry English ("2st", "3th") nor the
+## Azerbaijani vowel harmony (6-cı, 9-cu), so those two languages are worked out here
 static func place_text(rank: int) -> String:
+	if I18n.lang == "en":
+		var tail := "th"
+		if rank % 100 < 11 or rank % 100 > 13:
+			tail = {1: "st", 2: "nd", 3: "rd"}.get(rank % 10, "th")
+		return "%d%s" % [rank, tail]
+	if I18n.lang == "az":
+		return "%d-%s" % [rank, _az_suffix(rank)]
 	return I18n.t("{n}-ci", {"n": rank}) if rank != 3 and rank != 4 else I18n.t("{n}-cü", {"n": rank})
+
+
+## The ending of an Azerbaijani ordinal follows the last spoken vowel of the number
+static func _az_suffix(n: int) -> String:
+	if n == 0:
+		return "cı"
+	var units := n % 10
+	if units != 0:
+		return ["", "ci", "ci", "cü", "cü", "ci", "cı", "ci", "ci", "cu"][units]
+	var tens := (n / 10) % 10
+	if tens != 0:
+		return ["", "cu", "ci", "cu", "cı", "ci", "cı", "ci", "ci", "cı"][tens]
+	if (n / 100) % 10 != 0:
+		return "cü" # yüz
+	if (n / 1000) % 1000 != 0:
+		return "ci" # min
+	return "cu" # milyon
 
 
 func _build() -> void:

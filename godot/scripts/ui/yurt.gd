@@ -612,8 +612,9 @@ static func tabs(items: Array, chosen: String, cb: Callable, height := 50.0) -> 
 		b.add_theme_constant_override("outline_size", 3)
 		for st in ["normal", "hover", "pressed", "focus", "hover_pressed"]:
 			var e := StyleBoxEmpty.new()
-			e.content_margin_left = height * 0.7
-			e.content_margin_right = height * 0.7
+			# three or four tabs share the row: smaller ends leave room for the word
+			e.content_margin_left = height * (0.7 if items.size() <= 2 else 0.4)
+			e.content_margin_right = height * (0.7 if items.size() <= 2 else 0.4)
 			b.add_theme_stylebox_override(st, e)
 		# the ends: the first tab points left, the last one right; the gold one has its carved ends
 		var first := i == 0

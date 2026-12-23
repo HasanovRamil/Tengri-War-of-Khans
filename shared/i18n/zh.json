@@ -624,7 +624,7 @@
     "Döyüş üslubu": "作战风格",
     "Dövlətini seç": "选择你的国家",
     "Hər oyunçu üçün növbə ilə bir dövlət seç": "依次为每位玩家选择国家",
-    "Sıran": "你的位置",
+    "Sıran": "行动顺序",
     "Geri al": "撤回",
     "Əmrlər geri alındı — dəyişib yenidən göndər": "指令已撤回——修改后重新发送",
     "Geri alındı": "已撤销",
@@ -1809,7 +1809,15 @@
     "{units}: Qışla {n} lazımdır": "{units}：需要 {n} 级兵营",
     "{units}: həmin səviyyəli qışla boş olmalıdır": "{units}：需要该等级的兵营空出来",
     "Tarixi mənbələrdə bu dövlətin mancanağı yoxdur. Tərəflər bərabər olsun deyə əlavə edilib.": "史料中没有该国使用投石机的记载。为了各方平衡而加入。",
-    "Tarixi mənbələrdə bu dövlətin belə gəmisi yoxdur. Tərəflər bərabər olsun deyə əlavə edilib.": "史料中没有该国拥有此类船只的记载。为了各方平衡而加入。"
+    "Tarixi mənbələrdə bu dövlətin belə gəmisi yoxdur. Tərəflər bərabər olsun deyə əlavə edilib.": "史料中没有该国拥有此类船只的记载。为了各方平衡而加入。",
+    "cavab zərbəsindən sənin əsgərin həlak olacaq (↩ ilə geri al)": "反击会杀死你的单位（用 ↩ 撤销）",
+    "cavab zərbəsi: {r}": "反击：{r}",
+    "Hökmdarın ölüb: {n} tur sonra qayıdır. O vaxta qədər yalnız hərəkət və hücum.": "你的统治者已阵亡：{n} 回合后归来。在此之前只能移动和攻击。",
+    "hücum edib": "已攻击",
+    "Gəmin yoxdur: sahildə {b} tik, sonra şəhərdə gəmi hazırla.": "你没有船：先在海岸建造{b}，再在城市训练船只。",
+    "Əsgərin yoxdur: şəhərdə əsgər hazırla.": "你没有士兵：在城市训练一个。",
+    "1 oyunçu": "1 名玩家",
+    "Bütün hökmdarlar səndədir: sandıqdan yalnız Qut qayıdır, sandığın qiymətindən az.": "你已拥有全部统治者：宝箱只会返还少于其价格的 Qut。"
   },
   "data": {
     "civs": {

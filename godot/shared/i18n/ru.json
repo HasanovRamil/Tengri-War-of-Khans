@@ -624,7 +624,7 @@
     "Döyüş üslubu": "Стиль боя",
     "Dövlətini seç": "Выберите державу",
     "Hər oyunçu üçün növbə ilə bir dövlət seç": "Выберите державу для каждого игрока по очереди",
-    "Sıran": "Ваше место",
+    "Sıran": "Очерёдность",
     "Geri al": "Вернуть",
     "Əmrlər geri alındı — dəyişib yenidən göndər": "Приказы возвращены — измените их и отправьте снова",
     "Geri alındı": "Отменено",
@@ -1809,7 +1809,15 @@
     "{units}: Qışla {n} lazımdır": "{units}: нужны казармы {n}",
     "{units}: həmin səviyyəli qışla boş olmalıdır": "{units}: казармы этого уровня должны быть свободны",
     "Tarixi mənbələrdə bu dövlətin mancanağı yoxdur. Tərəflər bərabər olsun deyə əlavə edilib.": "В истории у этого государства нет катапульт. Она добавлена, чтобы стороны были равны.",
-    "Tarixi mənbələrdə bu dövlətin belə gəmisi yoxdur. Tərəflər bərabər olsun deyə əlavə edilib.": "В истории у этого государства нет таких кораблей. Он добавлен, чтобы стороны были равны."
+    "Tarixi mənbələrdə bu dövlətin belə gəmisi yoxdur. Tərəflər bərabər olsun deyə əlavə edilib.": "В истории у этого государства нет таких кораблей. Он добавлен, чтобы стороны были равны.",
+    "cavab zərbəsindən sənin əsgərin həlak olacaq (↩ ilə geri al)": "ответный удар убьёт твоего воина (отмена ↩)",
+    "cavab zərbəsi: {r}": "ответный удар: {r}",
+    "Hökmdarın ölüb: {n} tur sonra qayıdır. O vaxta qədər yalnız hərəkət və hücum.": "Правитель погиб: вернётся через {n} хода. До тех пор — только ход и атака.",
+    "hücum edib": "атаковал",
+    "Gəmin yoxdur: sahildə {b} tik, sonra şəhərdə gəmi hazırla.": "Кораблей нет: построй {b} на берегу, затем создай корабль в городе.",
+    "Əsgərin yoxdur: şəhərdə əsgər hazırla.": "Воинов нет: обучи воина в городе.",
+    "1 oyunçu": "Онлайн: 1",
+    "Bütün hökmdarlar səndədir: sandıqdan yalnız Qut qayıdır, sandığın qiymətindən az.": "У тебя все правители: сундук вернёт только Кут — меньше, чем стоит."
   },
   "data": {
     "civs": {

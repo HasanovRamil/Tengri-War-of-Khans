@@ -379,7 +379,15 @@ func _plank(text: String, sub := "") -> Control:
 
 func _tab_chests() -> void:
 	var why := _chest_blocker()
-	var note := _tc(why if why != "" else I18n.t("Hər sandıqdan bir hökmdar çıxır. Səndə olan çıxsa, onun yerinə Qut alırsan."), 16.0, RED if why != "" else CREAM, true)
+	var text := why if why != "" else I18n.t("Hər sandıqdan bir hökmdar çıxır. Səndə olan çıxsa, onun yerinə Qut alırsan.")
+	# with the whole collection a chest can only give back less Qut than it cost: say so first
+	var missing := 0
+	for rid in Data.roster:
+		if not Store.owns_ruler(rid):
+			missing += 1
+	if why == "" and missing == 0 and Data.roster.size() > 0:
+		text = I18n.t("Bütün hökmdarlar səndədir: sandıqdan yalnız Qut qayıdır, sandığın qiymətindən az.")
+	var note := _tc(text, 16.0, RED if why != "" or missing == 0 else CREAM, true)
 	note.name = "ChestNote"
 	_content.add_child(note)
 	var starter = Store.wallet.get("starter")

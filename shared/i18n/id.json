@@ -624,7 +624,7 @@
     "Döyüş üslubu": "Gaya bertempur",
     "Dövlətini seç": "Pilih negaramu",
     "Hər oyunçu üçün növbə ilə bir dövlət seç": "Pilih bangsa untuk tiap pemain, satu per satu",
-    "Sıran": "Posisimu",
+    "Sıran": "Urutan giliran",
     "Geri al": "Urungkan",
     "Əmrlər geri alındı — dəyişib yenidən göndər": "Perintah ditarik — ubah lalu kirim lagi",
     "Geri alındı": "Dibatalkan",
@@ -1809,7 +1809,15 @@
     "{units}: Qışla {n} lazımdır": "{units}: perlu Barak {n}",
     "{units}: həmin səviyyəli qışla boş olmalıdır": "{units}: barak level itu harus kosong",
     "Tarixi mənbələrdə bu dövlətin mancanağı yoxdur. Tərəflər bərabər olsun deyə əlavə edilib.": "Sejarah tidak mencatat katapel pada negara ini. Ditambahkan agar semua pihak setara.",
-    "Tarixi mənbələrdə bu dövlətin belə gəmisi yoxdur. Tərəflər bərabər olsun deyə əlavə edilib.": "Sejarah tidak mencatat kapal seperti ini pada negara ini. Ditambahkan agar semua pihak setara."
+    "Tarixi mənbələrdə bu dövlətin belə gəmisi yoxdur. Tərəflər bərabər olsun deyə əlavə edilib.": "Sejarah tidak mencatat kapal seperti ini pada negara ini. Ditambahkan agar semua pihak setara.",
+    "cavab zərbəsindən sənin əsgərin həlak olacaq (↩ ilə geri al)": "serangan balik akan membunuh unitmu (batalkan dengan ↩)",
+    "cavab zərbəsi: {r}": "serangan balik: {r}",
+    "Hökmdarın ölüb: {n} tur sonra qayıdır. O vaxta qədər yalnız hərəkət və hücum.": "Penguasamu tewas: kembali dalam {n} giliran. Sampai saat itu hanya bergerak dan menyerang.",
+    "hücum edib": "sudah menyerang",
+    "Gəmin yoxdur: sahildə {b} tik, sonra şəhərdə gəmi hazırla.": "Kamu tidak punya kapal: bangun {b} di pantai, lalu latih kapal di kota.",
+    "Əsgərin yoxdur: şəhərdə əsgər hazırla.": "Kamu tidak punya prajurit: latih di kota.",
+    "1 oyunçu": "1 pemain",
+    "Bütün hökmdarlar səndədir: sandıqdan yalnız Qut qayıdır, sandığın qiymətindən az.": "Kamu punya semua penguasa: peti hanya mengembalikan Qut, lebih sedikit dari harganya."
   },
   "data": {
     "civs": {

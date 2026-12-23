@@ -82,11 +82,10 @@ static func build(civ: String, level: int, columns := 2, compact := false, real_
 		pill.add_child(pl)
 		pill.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		head.add_child(pill)
-	# the state's own techs count: the cards show the real numbers
-	var own_ids := []
-	for x in Data.tree_for(civ):
-		if x.get("unique", false):
-			own_ids.append(x.id)
+	# the techs the state starts with: the cards show the numbers of the first turn. Every own
+	# research counted as learnt made each land unit +1 defence here (Ghulam guard and the like) while
+	# the game's own army list showed the real, lower value
+	var own_ids: Array = Data.starting_techs(civ, "", level)
 	var card_s := {"players": [{"id": "_card", "civId": civ, "techs": own_ids, "ruler": level}]}
 	var grid := GridContainer.new()
 	grid.columns = maxi(1, columns)

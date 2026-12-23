@@ -624,7 +624,7 @@
     "Döyüş üslubu": "Estilo de combate",
     "Dövlətini seç": "Escolha seu estado",
     "Hər oyunçu üçün növbə ilə bir dövlət seç": "Escolha uma nação para cada jogador, um depois do outro",
-    "Sıran": "Sua posição",
+    "Sıran": "Ordem do turno",
     "Geri al": "Desfazer",
     "Əmrlər geri alındı — dəyişib yenidən göndər": "Ordens desfeitas — altere-as e envie de novo",
     "Geri alındı": "Desfeito",
@@ -1809,7 +1809,15 @@
     "{units}: Qışla {n} lazımdır": "{units}: requer Quartel {n}",
     "{units}: həmin səviyyəli qışla boş olmalıdır": "{units}: um quartel desse nível precisa estar livre",
     "Tarixi mənbələrdə bu dövlətin mancanağı yoxdur. Tərəflər bərabər olsun deyə əlavə edilib.": "A história não registra catapultas neste estado. Foi adicionada para igualar os lados.",
-    "Tarixi mənbələrdə bu dövlətin belə gəmisi yoxdur. Tərəflər bərabər olsun deyə əlavə edilib.": "A história não registra um navio assim neste estado. Foi adicionado para igualar os lados."
+    "Tarixi mənbələrdə bu dövlətin belə gəmisi yoxdur. Tərəflər bərabər olsun deyə əlavə edilib.": "A história não registra um navio assim neste estado. Foi adicionado para igualar os lados.",
+    "cavab zərbəsindən sənin əsgərin həlak olacaq (↩ ilə geri al)": "o contra-ataque vai matar sua unidade (desfaça com ↩)",
+    "cavab zərbəsi: {r}": "contra-ataque: {r}",
+    "Hökmdarın ölüb: {n} tur sonra qayıdır. O vaxta qədər yalnız hərəkət və hücum.": "Seu governante morreu: volta em {n} turnos. Até lá, só mover e atacar.",
+    "hücum edib": "atacou",
+    "Gəmin yoxdur: sahildə {b} tik, sonra şəhərdə gəmi hazırla.": "Você não tem navios: construa um {b} na costa e depois treine um navio na cidade.",
+    "Əsgərin yoxdur: şəhərdə əsgər hazırla.": "Você não tem soldados: treine um numa cidade.",
+    "1 oyunçu": "1 jogador",
+    "Bütün hökmdarlar səndədir: sandıqdan yalnız Qut qayıdır, sandığın qiymətindən az.": "Você tem todos os governantes: um baú só devolve Qut, menos do que custa."
   },
   "data": {
     "civs": {
