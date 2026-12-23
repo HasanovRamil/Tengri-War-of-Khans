@@ -624,7 +624,7 @@
     "Döyüş üslubu": "Kampfstil",
     "Dövlətini seç": "Wähle deinen Staat",
     "Hər oyunçu üçün növbə ilə bir dövlət seç": "Wähle nacheinander eine Nation für jeden Spieler",
-    "Sıran": "Dein Platz",
+    "Sıran": "Zugfolge",
     "Geri al": "Zurücknehmen",
     "Əmrlər geri alındı — dəyişib yenidən göndər": "Befehle zurückgenommen — ändere sie und sende erneut",
     "Geri alındı": "Rückgängig gemacht",
@@ -1807,7 +1807,15 @@
     "Boş kəndli yoxdur: hamısı işləyir. Şəhərdə yeni kəndli hazırla.": "Keine freien Dorfbewohner: alle arbeiten. Bilde in einer Stadt einen neuen aus.",
     "Kəndlilər üçün boş bina yoxdur: şəhər torpağında yeni bina tik.": "Keine freien Gebäude für Dorfbewohner: baue ein neues auf Stadtland.",
     "{units}: Qışla {n} lazımdır": "{units}: braucht Kaserne {n}",
-    "{units}: həmin səviyyəli qışla boş olmalıdır": "{units}: eine Kaserne dieser Stufe muss frei sein"
+    "{units}: həmin səviyyəli qışla boş olmalıdır": "{units}: eine Kaserne dieser Stufe muss frei sein",
+    "cavab zərbəsindən sənin əsgərin həlak olacaq (↩ ilə geri al)": "der Gegenschlag tötet deine Einheit (mit ↩ zurücknehmen)",
+    "cavab zərbəsi: {r}": "Gegenschlag: {r}",
+    "Hökmdarın ölüb: {n} tur sonra qayıdır. O vaxta qədər yalnız hərəkət və hücum.": "Dein Herrscher ist tot: zurück in {n} Runden. Bis dahin nur ziehen und angreifen.",
+    "hücum edib": "hat angegriffen",
+    "Gəmin yoxdur: sahildə {b} tik, sonra şəhərdə gəmi hazırla.": "Keine Schiffe: Baue einen {b} an der Küste und bilde dann in der Stadt ein Schiff aus.",
+    "Əsgərin yoxdur: şəhərdə əsgər hazırla.": "Keine Soldaten: Bilde in einer Stadt einen aus.",
+    "1 oyunçu": "1 Spieler",
+    "Bütün hökmdarlar səndədir: sandıqdan yalnız Qut qayıdır, sandığın qiymətindən az.": "Du hast alle Herrscher: Eine Truhe gibt nur Qut zurück, weniger als sie kostet."
   },
   "data": {
     "civs": {

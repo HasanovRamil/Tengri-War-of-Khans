@@ -215,10 +215,16 @@ static func research(g) -> Control:
 			box.add_child(UiKit.label("✅ " + I18n.t("Öyrənilib"), 20, UiKit.OK))
 		elif Rules.available_techs(me, mode).has(id):
 			var c: int = tech_cost.call(tech)
-			var learn := UiKit.button("%s · 🪙%d" % [I18n.t("Öyrən"), c], func(): g.order({"kind": "research", "techId": id}), "main", me.resources.gold >= c)
+			# while the ruler is dead nothing is learnt: the refusal would show behind this screen
+			var left := int(me.get("rebellion", 0))
+			var learn := UiKit.button("%s · 🪙%d" % [I18n.t("Öyrən"), c], func(): g.order({"kind": "research", "techId": id}), "main", me.resources.gold >= c and left <= 0)
 			learn.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 			learn.custom_minimum_size.x = 240
 			box.add_child(learn)
+			if left > 0:
+				box.add_child(UiKit.label("☠ " + I18n.t("Hökmdarın ölüb: {n} tur sonra qayıdır. O vaxta qədər yalnız hərəkət və hücum.", {"n": left}), 18, Color("ff9a7a")))
+			elif me.resources.gold < c:
+				box.add_child(UiKit.label("%s: 🪙%d / %d" % [I18n.t("Qızıl çatmır"), int(me.resources.gold), c], 18, UiKit.DIM))
 		else:
 			var miss = tech.get("requires")
 			var r2 = tech.get("requires2")

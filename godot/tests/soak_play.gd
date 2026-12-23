@@ -136,7 +136,10 @@ func _play_game(gi: int, cfg: Dictionary, max_rounds: int) -> void:
 				await _frames(1)
 		g.skip_replay()
 		await _frames(3)
-		if g.busy:
+		# "Sona qədər izlə": the next round starts by itself 0.8 s after the last one, so on a slow machine
+		# it may already be running here. Busy with nothing running is still an error
+		var next_runs: bool = g._watching and (g._thread != null or g._replay_final.size() > 0)
+		if g.busy and not next_runs:
 			_note("still busy after the round ended")
 		_check_state(g.state)
 		# every person lost: the defeat sheet must be up once; then watch the rest

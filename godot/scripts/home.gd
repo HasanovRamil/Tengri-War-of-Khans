@@ -425,16 +425,22 @@ func _daily_chain(r: Rect2, wide: bool) -> void:
 	b.name = "DailyChain"
 	b.tooltip_text = I18n.t("Gündəlik zəncir")
 	_nine("yt_panel_s", 43, Rect2(Vector2.ZERO, r.size), b)
-	var d: Dictionary = Store.wallet.get("daily", {}) if Net.logged_in() else {}
-	var rewards: Array = d.get("rewards", Store.data.get("qut", {}).get("daily", [10, 15, 20, 25, 35, 50, 100]))
-	var next := int(d.get("next", 1))
-	var claimed := bool(d.get("claimedToday", false))
-	var n := rewards.size()
-	# how far the chain stands: the days taken in this round of 7
-	var done := next - 1 if not claimed else next
-	if claimed and next == 1:
-		done = n
-	var today := clampi(next if not claimed else next - 1, 1, n)
+	# the server sends the chain as "streak" (count, claimedToday, next, gift); this read an old "daily"
+	# field that no longer comes, so the home screen always said day 0/7 and +10 while the store said day 4
+	var st_raw = Store.wallet.get("streak") if Net.logged_in() else null
+	var st: Dictionary = st_raw if st_raw is Dictionary else {}
+	var rewards: Array = Store.data.get("qut", {}).get("daily", [10, 15, 20, 25, 35, 50, 100])
+	var n := 7
+	var count := int(st.get("count", 0))
+	var next := int(st.get("next", 1))
+	var claimed := bool(st.get("claimedToday", false))
+	# how far the chain stands: the days taken in this round of 7 (a broken chain starts again at 1)
+	var done := 0
+	if claimed:
+		done = posmod(count - 1, 7) + 1 if count > 0 else 0
+	elif next > 1:
+		done = posmod(count, 7)
+	var today := clampi(done if claimed else done + 1, 1, n)
 	var title_w := (r.size.x - 40.0 * _u) if wide else 230.0 * _u
 	var title := outlined(I18n.upper(I18n.t("Gündəlik zəncir")), (20.0 if wide else 27.0) * _u, LABEL_GOLD, title_w, 1 if wide else 2)
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER if wide else HORIZONTAL_ALIGNMENT_LEFT
@@ -474,8 +480,11 @@ func _daily_chain(r: Rect2, wide: bool) -> void:
 			var dl := outlined(str(day), cell.y * 0.5, CREAM if day <= done or day == today else SOFT, cell.x)
 			dl.position = p + (cell - dl.size) / 2.0
 			b.add_child(dl)
-	var reward := int(rewards[clampi(today - 1, 0, n - 1)])
+	var gift: Dictionary = st.get("gift", {}) if st.get("gift") is Dictionary else {}
+	var reward := int(gift.get("qut", rewards[clampi(today - 1, 0, rewards.size() - 1)]))
 	var line := I18n.t("Bu günün mükafatı: +{n} QUT", {"n": reward}) if not claimed else I18n.t("Bu günün mükafatı alındı")
+	if not claimed and gift.has("chest"):
+		line = I18n.t("Bu günün mükafatı: {g} · {n}-ci gün", {"g": I18n.t(StoreScreen.CHEST_NAMES.get(String(gift.chest), String(gift.chest))), "n": next})
 	if not Net.logged_in():
 		line = I18n.t("Mükafat üçün hesaba daxil ol")
 	var rl := outlined(line, (15.0 if wide else 17.0) * _u, CREAM, (r.size.x - 30.0 * _u) if wide else (cell.x * 3 + gap * 2 + 64.0 * _u), 1 if wide else 2)
@@ -564,7 +573,8 @@ func _show_online() -> void:
 	_online_dot.visible = known
 	if known:
 		var fs := _online_label.get_theme_font_size("font_size")
-		_online_label.text = I18n.t("{n} oyunçu", {"n": online_players})
+		# "1 players": one player online has its own key, so languages with a plural can say it right
+		_online_label.text = I18n.t("1 oyunçu") if online_players == 1 else I18n.t("{n} oyunçu", {"n": online_players})
 		var tw: float = _online_label.get_theme_font("font").get_string_size(_online_label.text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x
 		var left := _online_label.position.x
 		if _online_label.horizontal_alignment == HORIZONTAL_ALIGNMENT_CENTER:

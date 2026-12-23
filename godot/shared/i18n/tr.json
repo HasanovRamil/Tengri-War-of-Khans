@@ -1807,7 +1807,15 @@
     "Boş kəndli yoxdur: hamısı işləyir. Şəhərdə yeni kəndli hazırla.": "Boşta köylü yok: hepsi çalışıyor. Şehirde yeni köylü yetiştir.",
     "Kəndlilər üçün boş bina yoxdur: şəhər torpağında yeni bina tik.": "Köylüler için boş bina yok: şehir toprağında yeni bina kur.",
     "{units}: Qışla {n} lazımdır": "{units}: Kışla {n} gerekir",
-    "{units}: həmin səviyyəli qışla boş olmalıdır": "{units}: o seviyede bir kışla boş olmalı"
+    "{units}: həmin səviyyəli qışla boş olmalıdır": "{units}: o seviyede bir kışla boş olmalı",
+    "cavab zərbəsindən sənin əsgərin həlak olacaq (↩ ilə geri al)": "karşı darbe birimini öldürecek (↩ ile geri al)",
+    "cavab zərbəsi: {r}": "karşı darbe: {r}",
+    "Hökmdarın ölüb: {n} tur sonra qayıdır. O vaxta qədər yalnız hərəkət və hücum.": "Hükümdarın öldü: {n} tur sonra döner. O zamana kadar yalnızca hareket ve saldırı.",
+    "hücum edib": "saldırdı",
+    "Gəmin yoxdur: sahildə {b} tik, sonra şəhərdə gəmi hazırla.": "Gemin yok: kıyıya {b} kur, sonra şehirde gemi üret.",
+    "Əsgərin yoxdur: şəhərdə əsgər hazırla.": "Askerin yok: şehirde asker üret.",
+    "1 oyunçu": "1 oyuncu",
+    "Bütün hökmdarlar səndədir: sandıqdan yalnız Qut qayıdır, sandığın qiymətindən az.": "Tüm hükümdarlar sende: sandıktan yalnızca Qut döner, sandığın fiyatından az."
   },
   "data": {
     "civs": {

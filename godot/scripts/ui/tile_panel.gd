@@ -58,9 +58,11 @@ static func _draw_module(p: Control) -> void:
 	p.draw_string(f, Vector2(r.position.x + 15, r.position.y + 13), cap, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, UiKit.GOLD)
 
 
-## The caption of the unit's part of the band: the ruler or a commander, a ship, else a soldier
+## The caption of the unit's part of the band: the ruler, a commander, a ship, else a soldier
 static func unit_caption(u: Dictionary) -> String:
-	if u.type == "king" or u.type == "commander":
+	if u.type == "king":
+		return I18n.upper(I18n.t("Hökmdar"))
+	if u.type == "commander":
 		return I18n.upper(I18n.t("Sərkərdə"))
 	if Rules.is_naval(String(u.type)):
 		return I18n.upper(I18n.t("Gəmi"))
@@ -274,10 +276,12 @@ static func build(g, c: Vector2i) -> Control:
 			for cu in sel.cargo:
 				flow.add_child(_action_btn("down", I18n.t("Düş: {u}", {"u": I18n.unit_name(cu.type, me.civId, SoldierArt.ruler_of(me))}), {}, func(): g.order({"kind": "disembark", "shipId": sel.id, "unitId": cu.id, "x": c.x, "y": c.y}), "main"))
 
+	var first_own := box.get_child_count()
 	if city != null and city.get("owner") == g.ME:
 		_city(g, box, city)
 	elif owner == g.ME:
 		_land(g, box, t)
+	_leaderless(g, box, first_own)
 	if box.name == "Side":
 		# the side column has no room for a line of notes under its buttons: they join the name's
 		# line, smaller and cut short if long (the whole text on hover)
@@ -326,6 +330,26 @@ static func _note(text: String, size: int, color: Color, inline: bool) -> Label:
 		l.autowrap_mode = TextServer.AUTOWRAP_OFF
 		l.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	return l
+
+
+## While the ruler is dead only the army obeys (move, attack): the city's and the land's buttons are
+## greyed at once and one line says why, so no tap ends in a refusal
+static func _leaderless(g, box: VBoxContainer, from: int) -> void:
+	var left := int(Rules.player(g.plan, g.ME).get("rebellion", 0))
+	if left <= 0 or box.get_child_count() <= from:
+		return
+	var found := false
+	var stack: Array = []
+	for i in range(from, box.get_child_count()):
+		stack.append(box.get_child(i))
+	while not stack.is_empty():
+		var n: Node = stack.pop_back()
+		if n is Button:
+			(n as Button).disabled = true
+			found = true
+		stack.append_array(n.get_children())
+	if found:
+		box.add_child(_note("☠ " + I18n.t("Hökmdarın ölüb: {n} tur sonra qayıdır. O vaxta qədər yalnız hərəkət və hücum.", {"n": left}), 15, Color("ff9a7a"), false))
 
 
 static func _flow(parent: Control) -> HFlowContainer:
@@ -451,16 +475,18 @@ static func _unit(g, box: VBoxContainer, u: Dictionary) -> void:
 		var delta := actual - baseline
 		var delta_color := "#65d69a" if delta > 0 else ("#ff7777" if delta < 0 else "#aab2bd")
 		var delta_text := "+" + str(delta) if delta > 0 else str(delta)
-		parts.append("%s %d [color=%s](%s)[/color]" % [I18n.t(pair[0]), actual, delta_color, delta_text])
+		# only what differs from the standard soldier: a row of "(0)" told nothing the icons above did not
+		if delta != 0:
+			parts.append("%s %d [color=%s](%s)[/color]" % [I18n.t(pair[0]), actual, delta_color, delta_text])
 	compare.text = " · ".join(parts)
 	col.add_child(compare)
 	# the band keeps it short: the comparison with the standard soldier is in the tip
-	compare.visible = not narrow
+	compare.visible = not narrow and not parts.is_empty()
 	if narrow:
 		stats_h.tooltip_text = " · ".join(parts).replace("[color=#65d69a]", "").replace("[color=#ff7777]", "").replace("[color=#aab2bd]", "").replace("[/color]", "")
 		stats_h.mouse_filter = Control.MOUSE_FILTER_PASS
 	if u.owner == g.ME and not narrow:
-		var st_lbl := UiKit.label("· " + (I18n.t("yeni hazırlanıb") if u.fresh else (I18n.t("hərəkət edib") if u.moved else I18n.t("hazırdır"))), 15, UiKit.TURQ if not u.moved and not u.fresh else UiKit.DIM)
+		var st_lbl := UiKit.label("· " + (I18n.t("yeni hazırlanıb") if u.fresh else (I18n.t("hücum edib") if u.get("attacked", false) else (I18n.t("hərəkət edib") if u.moved else I18n.t("hazırdır")))), 15, UiKit.TURQ if not u.moved and not u.fresh else UiKit.DIM)
 		st_lbl.autowrap_mode = TextServer.AUTOWRAP_OFF
 		stats_h.add_child(st_lbl)
 		var note_w := _move_note(s, u, st)
