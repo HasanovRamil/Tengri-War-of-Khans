@@ -7,7 +7,7 @@ import { unitCost } from '../src/game/rules';
 import type { CivId } from '../src/game/types';
 import units from '../shared/units.json';
 
-const WANT = '074993c5c5d63f2d';
+const WANT = '0010b57a2252eb1b';
 let text = '';
 for (const civId of Object.keys(CIVS) as CivId[]) {
   const own = (CIVS[civId] as { uniqueTechs?: Record<string, string> }).uniqueTechs?.armor;

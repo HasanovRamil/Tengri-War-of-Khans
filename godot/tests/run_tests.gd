@@ -314,7 +314,7 @@ func _prices() -> void:
 					if sum[k] != int(c.get(k, 0)):
 						parts_ok = false
 	var h := "".join(text).sha256_text().left(16)
-	check(h == "074993c5c5d63f2d", "every unit price of every state equals the TypeScript engine (%s)" % h)
+	check(h == "0010b57a2252eb1b", "every unit price of every state equals the TypeScript engine (%s)" % h)
 	check(parts_ok, "the price card's steps add up to the real price for every state and soldier")
 	check(doctrine_named, "every doctrine surcharge has its doctrine text to show")
 	var huns := {"id": "x", "civId": "greatHuns", "techs": []}
