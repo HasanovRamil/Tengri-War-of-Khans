@@ -2,7 +2,7 @@
 
 Məqsəd: yeni oyunçu ilk gün oyundan çıxmasın və ertəsi gün qayıtsın. Üç ayrı PR.
 
-## PR #PR1 — Təlimdə döyüş və ilk oyunlar asan
+## PR #126 — Təlimdə döyüş və ilk oyunlar asan
 
 **Təlim (godot/scripts/ui/tutorial.gd)**
 - "Əsgər hazırla" ilə "Təlim tamamlandı" arasına 3 addım: Kəndi tut, Düşmən əsgərini vur, Zəif düşmən şəhərini tut. Cəmi 17 addım.
