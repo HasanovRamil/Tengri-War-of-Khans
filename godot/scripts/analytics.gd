@@ -13,6 +13,9 @@ extends Node
 ## makes a new one: it is not a device id). session_id = new for each app start, and again after 30 minutes in
 ## the background. Sent device fields: platform, model, OS version, the game's build, screen size, language.
 ## No IMEI, MAC address, advertising id or anything typed by the player.
+## The friend invite (Dostlar → «Dostunu dəvət et», a code at sign-up) also sends the installation id, whatever the
+## switch, only with its own requests (X-Invite-Device): the server keeps a hash of it so that accounts made on the
+## same phone get no invite reward (server/invites.ts).
 
 const CFG := "user://install.cfg"
 const QUEUE_FILE := "user://analytics_queue.json"
@@ -171,6 +174,13 @@ func _turn_off() -> void:
 	_queue.clear()
 	if FileAccess.file_exists(QUEUE_FILE):
 		DirAccess.remove_absolute(QUEUE_FILE)
+
+
+## This installation's id for the friend invite's requests (made now if there is none yet)
+func device_id() -> String:
+	if installation_id == "":
+		_load_installation()
+	return installation_id
 
 
 func _new_session() -> void:

@@ -13,7 +13,7 @@ static var start_mode := ""
 static var start_email := ""
 
 var mode := "login" ## login, signup, signupCode, reset, resetCode
-var f := {"login": "", "username": "", "email": "", "password": "", "password2": "", "code": ""}
+var f := {"login": "", "username": "", "email": "", "password": "", "password2": "", "code": "", "invite": ""}
 var error := ""
 var info := ""
 ## the server's guess after a typo in the e-mail ("ad@gmial.com" → "ad@gmail.com"): one tap fixes it
@@ -138,6 +138,9 @@ func _build() -> void:
 			var r2 := _pair()
 			_field(r2, "password", I18n.t("Şifrə"), I18n.t("Şifrə təyin et (min. 6 simvol)"), true, "key")
 			_field(r2, "password2", I18n.t("Şifrənin təkrarı"), I18n.t("Şifrəni yenidən daxil et"), true, "lock")
+			# a friend's invite code (optional): friends at once, and a gift for both after the first online game
+			var inv := _field(outer, "invite", I18n.t("Dəvət kodu (könüllü)"), I18n.t("Dostunun kodu varsa, yaz"), false, "user")
+			inv.max_length = 9
 			outer.add_child(Age.form(age, func():
 				if error in [I18n.t(Age.NEEDS_BIRTH), I18n.t(Age.NEEDS_PARENT), Age.under_text()]:
 					_read()
@@ -256,7 +259,7 @@ func _submit() -> void:
 				return _err(I18n.t(why))
 			if not consent:
 				return _err(I18n.t(NEEDS_CONSENT))
-			var r = await _run(func(): return await Net.start_signup(f.username.strip_edges(), email, f.password, Privacy.version(), _age_body()))
+			var r = await _run(func(): return await Net.start_signup(f.username.strip_edges(), email, f.password, Privacy.version(), _age_body(), InviteSheet.norm(f.invite)))
 			if _last_fail.get("underAge", false) == true:
 				Age.block(int(_last_fail.get("minAge", 0)))
 				_build()

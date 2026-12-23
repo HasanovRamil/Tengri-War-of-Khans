@@ -219,9 +219,11 @@ func _remember(r: Dictionary) -> Dictionary:
 ## `consent` is the version of the privacy rules the player ticked «Qaydaları oxudum və qəbul edirəm» for
 ## (Privacy.version()); the server makes no account without it.
 ## age: {"birthYear", "birthMonth", "parentConsent"} from the sign-up form (only "under 18 or not" is kept)
-func start_signup(username: String, email: String, password: String, consent: int, age: Dictionary = {}) -> Dictionary:
+func start_signup(username: String, email: String, password: String, consent: int, age: Dictionary = {}, invite_code := "") -> Dictionary:
 	var body := {"username": username, "email": email, "password": password, "consentVersion": consent}
 	body.merge(age)
+	if invite_code != "":
+		body["inviteCode"] = invite_code
 	track("registration_started")
 	return await call_api("POST", "/api/auth/register", body)
 
@@ -243,10 +245,16 @@ func report(target: Dictionary, reason: String, note := "") -> Dictionary:
 
 ## Sign-up step 2: the code creates the account and logs in
 func finish_signup(email: String, code: String) -> Dictionary:
-	var r := _remember(await call_api("POST", "/api/auth/register/verify", {"email": email, "code": code}))
+	var r := _remember(await call_api("POST", "/api/auth/register/verify", {"email": email, "code": code}, invite_device()))
 	if r.ok:
 		track("registration_completed")
 	return r
+
+
+## The header the friend invite's requests carry: this installation's random id, so the server can tell
+## accounts made on the same phone (server/invites.ts keeps only a hash of it)
+func invite_device() -> Dictionary:
+	return {"X-Invite-Device": analytics.device_id()} if analytics != null else {}
 
 
 func login(login_name: String, password: String) -> Dictionary:

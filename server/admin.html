@@ -1018,8 +1018,16 @@ function kindText(k) {
   if ((m = k.match(/^leaderboard:(.+)$/))) return 'Reytinq mükafatı';
   return ({ duplicate: 'Təkrar hökmdar → QUT', ruler: 'Hökmdar alışı', promo: 'Promo kod', video: 'Video mükafatı', migrate: 'Köhnə hesabdan köçürmə',
     'streak:restore': 'Gündəlik girişi bərpa', 'online:win': 'Onlayn qələbə', 'online:loss': 'Onlayn məğlubiyyət',
+    'invite:invitee': 'Dəvət hədiyyəsi (yeni oyunçu)', 'invite:inviter': 'Dəvət hədiyyəsi (dəvət edən)',
     'admin:qut': 'Admin: QUT hədiyyəsi', 'admin:gift': 'Admin: hökmdar hədiyyəsi', 'admin:revoke': 'Admin: hədiyyə geri alındı', 'admin:adjust': 'Admin: balans düzəlişi',
     'admin:refund': 'Admin: iadə', 'admin:reset-gifts': 'Admin: hədiyyələr sıfırlandı', play: 'Google Play alışı', itch: 'itch.io alışı', refund: 'İadə' })[k] || k;
+}
+// the friend invite on a player's page: who invited them, and how many they invited (server/invites.ts)
+function inviteRows(iv) {
+  const res = (r) => ({ paid: 'hədiyyə verildi', 'invitee-only': 'hədiyyə yalnız yeni oyunçuya', 'same-device': 'eyni cihaz: hədiyyə yoxdur' })[r] || 'ilk onlayn oyunu gözlənilir';
+  const by = iv.invitedBy ? `${esc(iv.invitedBy.name)} <span class="dim small">(${when(iv.invitedBy.at)} · ${esc(res(iv.invitedBy.result))})</span>` : '—';
+  const list = iv.invited.slice(0, 10).map((x) => `${esc(x.name)} <span class="dim small">(${esc(res(x.result))})</span>`).join(', ');
+  return [['Kim dəvət edib', by], ['Neçə nəfər dəvət edib', `${num(iv.invited.length)} <span class="dim small">(hədiyyə alıb: ${num(iv.rewarded)})</span>${list ? '<br><span class="small">' + list + '</span>' : ''}`], ['Dəvət kodu', iv.code ? `<code class="small">${esc(iv.code)}</code>` : '—']];
 }
 function srcText(s) {
   return ({ 'wallet:crate': 'Sandıq', 'wallet:chest': 'Sandıq', 'wallet:weekly': 'Həftəlik sandıq', 'wallet:starter': 'Başlanğıc hədiyyəsi',
@@ -1045,6 +1053,7 @@ async function playerProfile(v, id) {
     + [['pp.id', `<code class="small">${esc(I.id)}</code>`], ['pp.username', esc(I.username ?? '—')], ...(I.email ? [['pp.email', esc(I.email)]] : []), ['pp.registered', when(I.createdAt)], ['pp.lastLogin', when(I.lastSeen)], ['pp.status', esc(I.status)],
       ['pp.platform', esc(I.platform ?? '—')], ['pp.device', esc(I.device ?? '—')], ['pp.country', esc(I.country ?? '—')], ['pp.sessions', esc(t('pp.trackedOpens', { a: num(I.sessions.accountAppOpens), b: num(I.sessions.tracked) }))],
       ...(u ? [['Girişlər (login)', num(u.usage.logins || 0)], ['Onlayn oyun', num(u.onlinePlayed)]] : []),
+      ...(u && u.invite ? inviteRows(u.invite) : []),
       ['pp.playtime', `${dur(I.playtimeSeconds.accountCounter)} <span class="dim small">(${dur(I.playtimeSeconds.tracked)} ${esc(t('tag.since'))})</span>`], ['pp.lastActivity', when(I.lastActivity)], ['pp.firstInstall', when(I.firstInstall)], ['pp.offlineGames', num(I.offlineGames)]]
       .filter(([k]) => k).map(([k, val]) => `<div>${esc(t(k))}</div><div>${val}</div>`).join('') + '</div></div>';
   h += `<div class="card pad"><h3 style="margin-top:0">${esc(t('pp.finance'))}</h3><div class="grid mini" style="grid-template-columns:repeat(auto-fill,minmax(130px,1fr))">`

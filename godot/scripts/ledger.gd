@@ -38,6 +38,7 @@ const KINDS := {
 	"admin:refund": ["Geri qaytarma", "st_coin"],
 	"admin:revoke": ["Geri alındı", "st_coin"],
 	"game": ["Oyun", "lp_i_swords"],
+	"invite": ["Dəvət hədiyyəsi", "lp_f_online"],
 }
 
 
