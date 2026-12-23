@@ -1817,7 +1817,16 @@
     "Gəmin yoxdur: sahildə {b} tik, sonra şəhərdə gəmi hazırla.": "Kamu tidak punya kapal: bangun {b} di pantai, lalu latih kapal di kota.",
     "Əsgərin yoxdur: şəhərdə əsgər hazırla.": "Kamu tidak punya prajurit: latih di kota.",
     "1 oyunçu": "1 pemain",
-    "Bütün hökmdarlar səndədir: sandıqdan yalnız Qut qayıdır, sandığın qiymətindən az.": "Kamu punya semua penguasa: peti hanya mengembalikan Qut, lebih sedikit dari harganya."
+    "Bütün hökmdarlar səndədir: sandıqdan yalnız Qut qayıdır, sandığın qiymətindən az.": "Kamu punya semua penguasa: peti hanya mengembalikan Qut, lebih sedikit dari harganya.",
+    "1 tura yetişir": "siap dalam 1 giliran",
+    "1 tur sonra sağalacaq": "Kembali dalam 1 giliran",
+    "Müharibəyə 1 tur qalıb": "Perang dimulai dalam 1 giliran",
+    "1 gün əvvəl": "1 hari lalu",
+    "1 gün ardıcıl": "1 hari berturut-turut",
+    "Hökmdarın ölüb! 1 tur sonra sağalacaq. O vaxta qədər yalnız hərəkət və hücum etmək olar.": "Penguasamu tewas! Kembali dalam 1 giliran. Sampai saat itu kamu hanya bisa bergerak dan menyerang.",
+    "{who} sülh/ittifaqı pozdu — müharibə 1 tur sonra başlayacaq.": "{who} melanggar perdamaian/aliansi — perang dimulai dalam 1 giliran.",
+    "{who} ilə müharibə 1 tur sonra başlayacaq.": "Perang dengan {who} dimulai dalam 1 giliran.",
+    "Hökmdarın ölüb: 1 tur sonra qayıdır. O vaxta qədər yalnız hərəkət və hücum.": "Penguasamu tewas: kembali dalam 1 giliran. Sampai saat itu hanya bergerak dan menyerang."
   },
   "data": {
     "civs": {

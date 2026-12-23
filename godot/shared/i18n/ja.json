@@ -1817,7 +1817,16 @@
     "Gəmin yoxdur: sahildə {b} tik, sonra şəhərdə gəmi hazırla.": "船がない：海岸に{b}を建て、都市で船を作ろう。",
     "Əsgərin yoxdur: şəhərdə əsgər hazırla.": "兵士がいない：都市で兵士を作ろう。",
     "1 oyunçu": "1人",
-    "Bütün hökmdarlar səndədir: sandıqdan yalnız Qut qayıdır, sandığın qiymətindən az.": "すべての君主を所持しています：宝箱は価格より少ない Qut を返すだけです。"
+    "Bütün hökmdarlar səndədir: sandıqdan yalnız Qut qayıdır, sandığın qiymətindən az.": "すべての君主を所持しています：宝箱は価格より少ない Qut を返すだけです。",
+    "1 tura yetişir": "あと1ターンで完成",
+    "1 tur sonra sağalacaq": "1ターン後に復帰",
+    "Müharibəyə 1 tur qalıb": "1ターン後に開戦",
+    "1 gün əvvəl": "1日前",
+    "1 gün ardıcıl": "1日連続",
+    "Hökmdarın ölüb! 1 tur sonra sağalacaq. O vaxta qədər yalnız hərəkət və hücum etmək olar.": "君主が死亡しました！1ターン後に復帰します。それまでは移動と攻撃しかできません。",
+    "{who} sülh/ittifaqı pozdu — müharibə 1 tur sonra başlayacaq.": "{who}が和平/同盟を破棄しました — 1ターン後に戦争が始まります。",
+    "{who} ilə müharibə 1 tur sonra başlayacaq.": "{who}との戦争が1ターン後に始まります。",
+    "Hökmdarın ölüb: 1 tur sonra qayıdır. O vaxta qədər yalnız hərəkət və hücum.": "君主が倒れた：1 ターン後に復帰。それまでは移動と攻撃のみ。"
   },
   "data": {
     "civs": {

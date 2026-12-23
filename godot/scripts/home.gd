@@ -487,7 +487,7 @@ func _daily_chain(r: Rect2, wide: bool) -> void:
 		line = I18n.t("Bu günün mükafatı: {g} · {n}-ci gün", {"g": I18n.t(StoreScreen.CHEST_NAMES.get(String(gift.chest), String(gift.chest))), "n": next})
 	if not Net.logged_in():
 		line = I18n.t("Mükafat üçün hesaba daxil ol")
-	var rl := outlined(line, (15.0 if wide else 17.0) * _u, CREAM, (r.size.x - 30.0 * _u) if wide else (cell.x * 3 + gap * 2 + 64.0 * _u), 1 if wide else 2)
+	var rl := outlined(line, (15.0 if wide else 17.0) * _u, CREAM, (r.size.x - 30.0 * _u) if wide else (cell.x * 3 + gap * 2 + 8.0 * _u), 1 if wide else 2)
 	if wide:
 		rl.position = Vector2(15.0 * _u, r.size.y - 14.0 * _u - rl.size.y)
 	else:

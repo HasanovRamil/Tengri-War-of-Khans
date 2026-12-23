@@ -1817,7 +1817,16 @@
     "Gəmin yoxdur: sahildə {b} tik, sonra şəhərdə gəmi hazırla.": "Кораблей нет: построй {b} на берегу, затем создай корабль в городе.",
     "Əsgərin yoxdur: şəhərdə əsgər hazırla.": "Воинов нет: обучи воина в городе.",
     "1 oyunçu": "Онлайн: 1",
-    "Bütün hökmdarlar səndədir: sandıqdan yalnız Qut qayıdır, sandığın qiymətindən az.": "У тебя все правители: сундук вернёт только Кут — меньше, чем стоит."
+    "Bütün hökmdarlar səndədir: sandıqdan yalnız Qut qayıdır, sandığın qiymətindən az.": "У тебя все правители: сундук вернёт только Кут — меньше, чем стоит.",
+    "1 tura yetişir": "созреет через 1 ход",
+    "1 tur sonra sağalacaq": "Вернётся через 1 ход",
+    "Müharibəyə 1 tur qalıb": "До начала войны: 1 ход",
+    "1 gün əvvəl": "1 день назад",
+    "1 gün ardıcıl": "1 день подряд",
+    "Hökmdarın ölüb! 1 tur sonra sağalacaq. O vaxta qədər yalnız hərəkət və hücum etmək olar.": "Ваш правитель погиб! Вернётся через 1 ход. До тех пор можно только двигаться и атаковать.",
+    "{who} sülh/ittifaqı pozdu — müharibə 1 tur sonra başlayacaq.": "{who} нарушил мир/союз — война начнётся через 1 ход.",
+    "{who} ilə müharibə 1 tur sonra başlayacaq.": "Война с {who} начнётся через 1 ход.",
+    "Hökmdarın ölüb: 1 tur sonra qayıdır. O vaxta qədər yalnız hərəkət və hücum.": "Правитель погиб: вернётся через 1 ход. До тех пор — только ход и атака."
   },
   "data": {
     "civs": {

@@ -596,7 +596,7 @@ static func _city(g, box: VBoxContainer, city: Dictionary) -> void:
 		g.explain_when_disabled(vb, {"kind": "trainVillager", "cityId": city.id})
 		flow.add_child(vb)
 	var free_tile: bool = Rules.unit_at(s, city.x, city.y) == null
-	for ut in Rules.trainable_units(s, me, city):
+	for ut in ArmyView.in_order(Rules.trainable_units(s, me, city)):
 		# the militia appears on the city tile: while someone stands there its button chooses that
 		# soldier and says to walk him off (it used to vanish, and nothing said how to get it back)
 		if String(ut) == "militia" and not free_tile:
@@ -663,7 +663,7 @@ static func _barracks_locked(s: Dictionary, me: Dictionary, city: Dictionary) ->
 		want.append(royal)
 	var need_lvl := {}
 	var busy := []
-	for ut in want:
+	for ut in ArmyView.in_order(want):
 		if can.has(ut) or Rules.is_naval(ut) or (royal != "" and army.has(ut) and ut != royal):
 			continue
 		if String(me.civId) == "persia" and ut == "horseArcher":

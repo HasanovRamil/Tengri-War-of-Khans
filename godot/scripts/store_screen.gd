@@ -1473,6 +1473,7 @@ func _fill_list(o: Control, lines: Array) -> void:
 func _overlay() -> Control:
 	var o := Control.new()
 	o.name = "Modal"
+	o.set_meta("back", _close_modal)
 	o.set_anchors_preset(Control.PRESET_FULL_RECT)
 	o.mouse_filter = Control.MOUSE_FILTER_STOP
 	var dim := ColorRect.new()

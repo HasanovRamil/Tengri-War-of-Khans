@@ -186,7 +186,7 @@ static func open(host: Control, civ: String, level: int, royal := "", roster_id 
 	g.add_theme_constant_override("v_separation", int(8 * u))
 	g.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	var st_s := _card_state(civ, level)
-	for ut in ArmyView.COMMON + ["militia"]:
+	for ut in ArmyView.ORDER:
 		g.add_child(_lp_unit(civ, ut, level, u, st_s, SoldierArt.ruler_of_royal(royal)))
 	ah.add_child(g)
 	var own := royal

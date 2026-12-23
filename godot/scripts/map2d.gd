@@ -52,6 +52,7 @@ const TOP := {
 }
 
 const CITY_ART_LEVELS := 12
+var _city_solid := {} ## town picture → BitMap of its solid pixels (town_shows)
 const CITY_TILE_FIT := 1.00 ## saray eni / xana eni (TW)
 const CITY_Y_ANCHOR := 0.42 ## sarayin alt oturusu (TH nisbeti)
 const TILE_VARIANTS := 6
@@ -172,6 +173,36 @@ func town_rect(c: Vector2i) -> Rect2:
 	# the pictures have a clear margin round the buildings: keep to their solid middle
 	var bottom := p.y + TH * CITY_Y_ANCHOR
 	return Rect2(Vector2(p.x - w * 0.4, bottom - h * 0.82), Vector2(w * 0.8, h * 0.82))
+
+
+## Does the town's picture really cover this point? Only its rectangle used to count, so the clear air
+## beside a tower took the taps meant for the tile behind the town.
+func town_shows(c: Vector2i, at: Vector2) -> bool:
+	if not town_rect(c).has_point(at):
+		return false
+	var pic := _city_picture(cities[c])
+	if pic == null:
+		return true
+	if not _city_solid.has(pic):
+		var img := pic.get_image()
+		var bits: BitMap = null
+		if img != null and not img.is_empty():
+			if img.is_compressed():
+				img.decompress()
+			bits = BitMap.new()
+			bits.create_from_image_alpha(img, 0.3)
+		_city_solid[pic] = bits
+	var solid: BitMap = _city_solid[pic]
+	if solid == null:
+		return true
+	# where _town draws it
+	var w := TW * CITY_TILE_FIT
+	var h := w * float(pic.get_height()) / maxf(1.0, float(pic.get_width()))
+	var p := to_px(c)
+	var in_pic := (at - Vector2(p.x - w * 0.5, p.y + TH * CITY_Y_ANCHOR - h)) / Vector2(w, h)
+	var n := solid.get_size()
+	var px := Vector2i(in_pic * Vector2(n))
+	return px.x >= 0 and px.y >= 0 and px.x < n.x and px.y < n.y and solid.get_bitv(px)
 
 
 func world_rect() -> Rect2:

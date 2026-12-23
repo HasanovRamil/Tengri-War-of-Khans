@@ -355,11 +355,15 @@ static func plan(state: Dictionary, pid: String) -> Array:
 		if raid.call(u, false):
 			continue
 		if u.type == "king":
-			if here.get("cityId"):
+			# never on a barracks: an occupied barracks trains nobody (he used to block his own army all game)
+			var on = here.get("building")
+			if here.get("cityId") or (on != null and on.type == "barracks"):
 				var step = null
 				for k in Rules.reachable(s, u):
 					var xy := Turn._xy(k)
-					if Rules.idist(xy[0], xy[1], u.x, u.y) == 1:
+					var to: Dictionary = s.tiles[int(xy[1]) * w + int(xy[0])]
+					var tb = to.get("building")
+					if Rules.idist(xy[0], xy[1], u.x, u.y) == 1 and not to.get("cityId") and (tb == null or tb.type != "barracks"):
 						step = xy
 						break
 				if step != null:

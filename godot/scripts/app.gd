@@ -24,6 +24,70 @@ func _ready() -> void:
 	else:
 		I18n.lang = _device_lang()
 	get_tree().node_added.connect(_on_node_added)
+	# the phone's Back key closes what is open (go_back); by default it closed the whole app
+	get_tree().quit_on_go_back = false
+
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_WM_GO_BACK_REQUEST:
+		go_back()
+
+
+## The phone's Back key: the same as tapping the ✕ or "‹" that lies on top. Those controls carry the meta
+## "back" (true on a button, or the function that closes the window). With none: the game drops its choice
+## or opens its menu, another screen goes home, and only the home screen leaves the app.
+func go_back() -> void:
+	var seen: Array[Control] = []
+	_draw_order(get_tree().root, seen)
+	var scene := get_tree().current_scene
+	var at_home := scene != null and scene.scene_file_path.ends_with("/home.tscn")
+	for i in range(seen.size() - 1, -1, -1):
+		var c := seen[i]
+		if not c.has_meta("back") or (c is BaseButton and c.disabled):
+			continue
+		# a window over it with no way back of its own (e.g. rules that must be accepted) keeps it closed
+		var mid := c.get_global_rect().get_center()
+		for j in range(i + 1, seen.size()):
+			var over := seen[j]
+			if over.mouse_filter == Control.MOUSE_FILTER_STOP and not c.is_ancestor_of(over) and over.get_global_rect().has_point(mid):
+				if at_home:
+					get_tree().quit()
+				return
+		if c is BaseButton:
+			c.pressed.emit()
+		else:
+			c.get_meta("back").call()
+		return
+	if scene != null and scene.has_method("on_back"):
+		scene.on_back()
+	elif at_home:
+		get_tree().quit()
+	elif scene != null:
+		go("home")
+
+
+## Every visible control, the ones drawn on top last (canvas layers by their number)
+func _draw_order(n: Node, out: Array[Control]) -> void:
+	var layers: Array[CanvasLayer] = []
+	_walk_layer(n, out, layers)
+	while not layers.is_empty():
+		layers.sort_custom(func(a, b): return a.layer < b.layer)
+		var next: CanvasLayer = layers.pop_front()
+		if next.visible:
+			for c in next.get_children():
+				_walk_layer(c, out, layers)
+
+
+func _walk_layer(n: Node, out: Array[Control], layers: Array[CanvasLayer]) -> void:
+	if n is CanvasLayer:
+		layers.append(n)
+		return
+	if n.is_queued_for_deletion() or (n is CanvasItem and not n.visible):
+		return
+	if n is Control:
+		out.append(n)
+	for c in n.get_children():
+		_walk_layer(c, out, layers)
 
 
 func text_factor() -> float:

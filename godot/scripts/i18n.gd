@@ -36,6 +36,11 @@ static var missing = null
 
 static func t(az: String, params := {}) -> String:
 	var tb := _table()
+	# one of something has its own text where the language needs it ("Back in 1 turn", not "1 turns")
+	if params.has("n") and tb.size() and _param(params.n) == "1":
+		var one := az.replace("{n}", "1")
+		if tb.get("ui", {}).has(one):
+			az = one
 	var out: String = tb.get("ui", {}).get(az, _table_of(fallback()).get("ui", {}).get(az, az)) if tb.size() else az
 	if missing != null and tb.size() and not tb.get("ui", {}).has(az) and az.strip_edges() != "":
 		missing[az] = true

@@ -133,6 +133,8 @@ jobs:
           timeout 240 xvfb-run -a $GODOT --path godot --rendering-driver opengl3 res://tests/tap_through.tscn
           echo "Running click_pick (a mouse click lands on the town or soldier it shows; a grey button says why)"
           timeout 240 xvfb-run -a $GODOT --path godot --rendering-driver opengl3 res://tests/click_pick.tscn
+          echo "Running back_key (the phone's Back key closes the window on top, not the app)"
+          timeout 240 xvfb-run -a $GODOT --path godot --rendering-driver opengl3 res://tests/back_key.tscn
           echo "Running setup_scroll (a choice on the set-up page keeps the page where it was scrolled)"
           timeout 240 xvfb-run -a $GODOT --path godot --rendering-driver opengl3 res://tests/setup_scroll.tscn
           echo "Running leave_mid_round (leaving the game while the computers think must not crash)"

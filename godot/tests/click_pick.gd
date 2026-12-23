@@ -51,6 +51,26 @@ func _ready() -> void:
 	# the outline under the pointer follows the same choice
 	g._update_hover(g.rig.get_canvas_transform() * (g.map.to_px(at) + Vector2(0, -20)))
 	_expect(g._hover.visible and g._hover.position == g.map.to_px(at), "the hover outline sits on the king's tile")
+	# a soldier still walking over a tile does not take the tap meant for that tile
+	var walker: UnitView2D = g.units[king.id]
+	var stand := walker.position
+	var passing: Vector2 = g.map.to_px(at) + Vector2(400, 0)
+	walker.position = passing
+	_expect(g.pick_tile(passing + Vector2(0, -20)) != at, "a tap where a walking soldier passes is not a tap on him")
+	_expect(g.pick_tile(stand + Vector2(0, -20)) == at, "a walking soldier is picked where he is going")
+	walker.position = stand
+	# the clear air beside the towers belongs to the tiles behind the town
+	var box: Rect2 = g.map.town_rect(town)
+	var solid := 0
+	var clear := 0
+	for iy in 20:
+		for ix in 20:
+			if g.map.town_shows(town, box.position + box.size * Vector2(ix + 0.5, iy + 0.5) / 20.0):
+				solid += 1
+			else:
+				clear += 1
+	print("town picture: %d solid, %d clear of 400" % [solid, clear])
+	_expect(solid > 150 and clear > 10, "only the drawn part of the town takes a tap")
 	# an empty tile far from towns and soldiers is still chosen by its diamond
 	var far := Vector2i(-1, -1)
 	for t in g.plan.tiles:

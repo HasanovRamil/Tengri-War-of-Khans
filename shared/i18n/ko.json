@@ -1817,7 +1817,16 @@
     "Gəmin yoxdur: sahildə {b} tik, sonra şəhərdə gəmi hazırla.": "배가 없습니다: 해안에 {b}을(를) 짓고 도시에서 배를 만드세요.",
     "Əsgərin yoxdur: şəhərdə əsgər hazırla.": "병사가 없습니다: 도시에서 병사를 훈련하세요.",
     "1 oyunçu": "1명",
-    "Bütün hökmdarlar səndədir: sandıqdan yalnız Qut qayıdır, sandığın qiymətindən az.": "모든 통치자를 보유했습니다: 상자는 가격보다 적은 Qut만 돌려줍니다."
+    "Bütün hökmdarlar səndədir: sandıqdan yalnız Qut qayıdır, sandığın qiymətindən az.": "모든 통치자를 보유했습니다: 상자는 가격보다 적은 Qut만 돌려줍니다.",
+    "1 tura yetişir": "1턴 후 완료",
+    "1 tur sonra sağalacaq": "1턴 후에 복귀",
+    "Müharibəyə 1 tur qalıb": "1턴 후 전쟁 시작",
+    "1 gün əvvəl": "1일 전",
+    "1 gün ardıcıl": "1일 연속",
+    "Hökmdarın ölüb! 1 tur sonra sağalacaq. O vaxta qədər yalnız hərəkət və hücum etmək olar.": "군주가 죽었습니다! 1턴 후에 돌아옵니다. 그때까지 이동과 공격만 할 수 있습니다.",
+    "{who} sülh/ittifaqı pozdu — müharibə 1 tur sonra başlayacaq.": "{who}이(가) 평화/동맹을 깼어요 — 1턴 후 전쟁이 시작돼요.",
+    "{who} ilə müharibə 1 tur sonra başlayacaq.": "{who}와(과)의 전쟁이 1턴 후 시작돼요.",
+    "Hökmdarın ölüb: 1 tur sonra qayıdır. O vaxta qədər yalnız hərəkət və hücum.": "통치자가 전사했습니다: 1턴 후 복귀. 그때까지 이동과 공격만 가능합니다."
   },
   "data": {
     "civs": {

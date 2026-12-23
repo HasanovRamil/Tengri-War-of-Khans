@@ -4,6 +4,8 @@ extends RefCounted
 ## and the ruler's own soldiers (gold), each with its numbers and trait. Used by the store and by "Oyunu qur".
 
 const COMMON := ["warrior", "spearman", "archer", "rider", "horseArcher", "catapult", "boat", "ship", "bigShip"]
+## The one order soldiers are listed in, everywhere: on foot, mounted, the catapult, then the ships
+const ORDER := ["militia", "warrior", "spearman", "archer", "rider", "horseArcher", "catapult", "boat", "ship", "bigShip"]
 const TRAITS := {
 	"openField": "Açıq çöldəki düşmənə +1 hücum",
 	"forest": "Meşədəki düşmənə +1 hücum",
@@ -29,6 +31,22 @@ static func units_of(civ: String, level: int, royal := "") -> Array:
 	var army: Array = Rules.army_of(civ)
 	for i in mini(level + 1, army.size()):
 		out.append(army[i])
+	return out
+
+
+## Soldier types in the fixed ORDER; a state's or ruler's own soldiers stand after the land ones, before the ships.
+## The rules list them in the order the techs were learnt, so the buttons changed places from game to game.
+static func in_order(types: Array) -> Array:
+	var out := []
+	for ut in ORDER:
+		if types.has(ut) and not Rules.is_naval(ut):
+			out.append(ut)
+	for ut in types:
+		if not ORDER.has(String(ut)):
+			out.append(ut)
+	for ut in ORDER:
+		if types.has(ut) and Rules.is_naval(ut):
+			out.append(ut)
 	return out
 
 
@@ -101,10 +119,7 @@ static func build(civ: String, level: int, columns := 2, compact := false, real_
 		if list.has(army[i]):
 			ordered.append(army[i])
 	if not compact:
-		for ut in COMMON:
-			ordered.append(ut)
-		if royal != "":
-			ordered.append("militia")
+		ordered.append_array(in_order(COMMON + (["militia"] if royal != "" else [])))
 	for ut in ordered:
 		var own := army.has(ut)
 		var newest := own and army.find(ut) == level

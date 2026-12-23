@@ -1817,7 +1817,16 @@
     "Gəmin yoxdur: sahildə {b} tik, sonra şəhərdə gəmi hazırla.": "Gemin yok: kıyıya {b} kur, sonra şehirde gemi üret.",
     "Əsgərin yoxdur: şəhərdə əsgər hazırla.": "Askerin yok: şehirde asker üret.",
     "1 oyunçu": "1 oyuncu",
-    "Bütün hökmdarlar səndədir: sandıqdan yalnız Qut qayıdır, sandığın qiymətindən az.": "Tüm hükümdarlar sende: sandıktan yalnızca Qut döner, sandığın fiyatından az."
+    "Bütün hökmdarlar səndədir: sandıqdan yalnız Qut qayıdır, sandığın qiymətindən az.": "Tüm hükümdarlar sende: sandıktan yalnızca Qut döner, sandığın fiyatından az.",
+    "1 tura yetişir": "1 turda olgunlaşır",
+    "1 tur sonra sağalacaq": "1 tur sonra iyileşecek",
+    "Müharibəyə 1 tur qalıb": "Savaşın başlamasına 1 tur kaldı",
+    "1 gün əvvəl": "1 gün önce",
+    "1 gün ardıcıl": "1 gün üst üste",
+    "Hökmdarın ölüb! 1 tur sonra sağalacaq. O vaxta qədər yalnız hərəkət və hücum etmək olar.": "Hükümdarın öldü! 1 tur sonra iyileşecek. O zamana kadar yalnızca hareket ve saldırı yapılabilir.",
+    "{who} sülh/ittifaqı pozdu — müharibə 1 tur sonra başlayacaq.": "{who} barışı/ittifakı bozdu — savaş 1 tur sonra başlayacak.",
+    "{who} ilə müharibə 1 tur sonra başlayacaq.": "{who} ile savaş 1 tur sonra başlayacak.",
+    "Hökmdarın ölüb: 1 tur sonra qayıdır. O vaxta qədər yalnız hərəkət və hücum.": "Hükümdarın öldü: 1 tur sonra döner. O zamana kadar yalnızca hareket ve saldırı."
   },
   "data": {
     "civs": {

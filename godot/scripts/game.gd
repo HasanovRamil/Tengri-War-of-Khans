@@ -431,6 +431,7 @@ func confirm(title: String, body: String, yes: String, cb: Callable) -> void:
 	row.add_theme_constant_override("separation", 10)
 	v.add_child(row)
 	var no := UiKit.button(I18n.t("Ləğv et"), func(): bg.queue_free())
+	no.set_meta("back", true)
 	no.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	row.add_child(no)
 	var ok := UiKit.button(yes, func(): bg.queue_free(); cb.call(), "danger")
@@ -699,8 +700,11 @@ func pick_tile(world: Vector2) -> Vector2i:
 		var v: UnitView2D = units[id]
 		if not v.visible or not map.grid.in_bounds(v.tile):
 			continue
-		if unit_rect(v).has_point(world) and v.position.y > best_y:
-			best_y = v.position.y
+		# a soldier still walking counts where he is going: his figure passing over a tile used to take
+		# a quick tap meant for that tile
+		var stand := map.to_px(v.tile)
+		if unit_rect(v).has_point(world - stand + v.position) and stand.y > best_y:
+			best_y = stand.y
 			best = v.tile
 	if best.x >= 0:
 		return best
@@ -710,8 +714,7 @@ func pick_tile(world: Vector2) -> Vector2i:
 			var c := base + Vector2i(dx, dy)
 			if not map.grid.in_bounds(c):
 				continue
-			var r := map.town_rect(c)
-			if r.has_area() and r.has_point(world) and map.to_px(c).y > best_y:
+			if map.town_shows(c, world) and map.to_px(c).y > best_y:
 				best_y = map.to_px(c).y
 				best = c
 	return best if best.x >= 0 else base
@@ -806,9 +809,10 @@ func select_tile(c: Vector2i) -> void:
 	var u = Rules.unit_at(plan, c.x, c.y) if map.grid.in_bounds(c) and sees(c) else null
 	var was := selected_id
 	selected_id = u.id if u != null and u.owner == ME else ""
-	# "Ready for orders!" is the soldiers' line (plural): not the ruler or a commander, and only while the soldier can act
+	# "Ready for orders!" is the soldiers' line (plural): not the ruler, a commander or the ruler's own soldier (the
+	# painted rider with the flag looks like the ruler), and only while the soldier can act
 	if selected_id != "" and selected_id != was and not busy and u.type != "king" and u.type != "commander" \
-			and not u.get("moved", false) and not u.get("attacked", false) and not u.get("fresh", false):
+			and not String(u.type).begins_with("royal_") and not u.get("moved", false) and not u.get("attacked", false) and not u.get("fresh", false):
 		Sfx.say_ready()
 	if map.grid.in_bounds(c):
 		selected.emit(c)
@@ -1518,6 +1522,7 @@ func _open_turn_order() -> void:
 	tl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	head.add_child(tl)
 	var close_b := UiKit.button("✕", func(): overlay.queue_free(), "second")
+	close_b.set_meta("back", true)
 	close_b.custom_minimum_size = Vector2(44, 44)
 	head.add_child(close_b)
 	v.add_child(OrderDraw.rounds_box(plan, int(plan.round), 3))
@@ -2166,7 +2171,7 @@ func _refresh_unit_bar() -> void:
 		return
 	var me := Rules.player(plan, ME)
 	var types := []
-	for ut in Rules.trainable_units(plan, me, city):
+	for ut in ArmyView.in_order(Rules.trainable_units(plan, me, city)):
 		if String(ut) != "militia":
 			types.append(String(ut))
 	# after most taps the bar says the same: then it stays. What its buttons show and allow: the prices, my
@@ -2431,15 +2436,18 @@ func _next_of(naval: bool) -> void:
 		# a tap on "0/0 Gəmi" used to do nothing at all
 		say(I18n.t("Gəmin yoxdur: sahildə {b} tik, sonra şəhərdə gəmi hazırla.", {"b": I18n.building_name("port")}) if naval else I18n.t("Əsgərin yoxdur: şəhərdə əsgər hazırla."))
 		return
-	list.sort_custom(func(a, b):
-		var ra: bool = not a.moved
-		var rb: bool = not b.moved
-		return ra if ra != rb else String(a.id) < String(b.id))
-	var at := 0
+	# the order never changes: a soldier that moved used to jump to the end of the list, and "u100" came before "u24"
+	list.sort_custom(func(a, b): return String(a.id).naturalnocasecmp_to(String(b.id)) < 0)
+	var from := 0
 	for i in list.size():
 		if list[i].id == selected_id:
-			at = (i + 1) % list.size()
-	var u: Dictionary = list[at]
+			from = i + 1
+	var u: Dictionary = list[from % list.size()]
+	for i in list.size():
+		var next: Dictionary = list[(from + i) % list.size()]
+		if not next.moved:
+			u = next
+			break
 	select_tile(Vector2i(u.x, u.y))
 	rig.focus_on(map.to_px(Vector2i(u.x, u.y)))
 
@@ -2450,7 +2458,7 @@ func _ready_units() -> Array:
 	for u in Rules.units_of(plan, ME):
 		if not u.moved and not u.fresh and not Rules.reachable(plan, u).is_empty():
 			out.append(u)
-	out.sort_custom(func(a, b): return String(a.id) < String(b.id))
+	out.sort_custom(func(a, b): return String(a.id).naturalnocasecmp_to(String(b.id)) < 0)
 	return out
 
 
@@ -2734,6 +2742,15 @@ func _end_btn(text: String, cb: Callable) -> Button:
 
 ## The gear in the top bar: one window with the settings (sound, text size, language) and, under
 ## them, back to the menu and (online) surrender
+## The phone's Back key with no window open (App.go_back): drop what is chosen, else open the menu
+func on_back() -> void:
+	if not busy and (selected_tile.x >= 0 or selected_id != "" or not unload_pick.is_empty()):
+		unload_pick = {}
+		select_tile(Vector2i(-1, -1))
+	elif not _leaving:
+		_open_menu()
+
+
 func _open_menu() -> void:
 	var actions := [[I18n.t("Əsas menyu"), "second", func(): _leave("online" if mode == "online" else "home"), "i_yurt"]]
 	# online: give up. The computer plays my empire from now on; if one person is left, they win
@@ -2922,12 +2939,13 @@ func _refresh_hud() -> void:
 		_meta_goal_icon.visible = false
 		_meta_goal.text = ""
 	_refresh_cards()
-	_act_text(_btn_end, I18n.t("Gözlə...") if busy else I18n.t("Turu bitir"))
+	# disabled first: _act_text dims the words by it (the button stayed grey after a round until the next tap)
 	_btn_end.disabled = busy or state.over
+	_act_text(_btn_end, I18n.t("Gözlə...") if busy else I18n.t("Turu bitir"))
 	_btn_undo.disabled = busy or orders.is_empty()
 	if mode == "online":
-		_act_text(_btn_end, I18n.t("Tur bitdi") if net.submitted else (I18n.t("Gözlə...") if busy else I18n.t("Turu bitir")))
 		_btn_end.disabled = busy or state.over or net.submitted or _bot_me()
+		_act_text(_btn_end, I18n.t("Tur bitdi") if net.submitted else (I18n.t("Gözlə...") if busy else I18n.t("Turu bitir")))
 		_btn_undo.disabled = busy or (orders.is_empty() and not net.submitted)
 		_refresh_net()
 	_act_text(_btn_undo, I18n.t("Geri") + (" · %d" % orders.size() if orders.size() else ""))
@@ -3335,7 +3353,9 @@ func _wait_screen(text: String) -> void:
 		_wait = UiKit.label(text, 24, UiKit.TEXT)
 		_wait.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		v.add_child(_wait)
-		v.add_child(UiKit.button(I18n.t("Geri"), func(): App.go("online")))
+		var back := UiKit.button(I18n.t("Geri"), func(): App.go("online"))
+		back.set_meta("back", true)
+		v.add_child(back)
 	_wait.text = text
 
 

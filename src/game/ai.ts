@@ -311,9 +311,13 @@ export function planAI(state: GameState, pid: string): Order[] {
     }
     if (raid(u, false)) continue;
     if (u.type === 'king') {
-      // the king guards the capital but steps off the city tile so it can train units
-      if (here.cityId) {
-        const step = [...reachable(s, u).keys()].map((k) => k.split(',').map(Number)).find(([x, y]) => dist(x, y, u.x, u.y) === 1);
+      // the king guards the capital but steps off the city tile so it can train units, and never stands on
+      // a barracks: an occupied barracks trains nobody (he used to block his own army for the whole game)
+      if (here.cityId || here.building?.type === 'barracks') {
+        const step = [...reachable(s, u).keys()].map((k) => k.split(',').map(Number)).find(([x, y]) => {
+          const t = s.tiles[y * s.width + x];
+          return dist(x, y, u.x, u.y) === 1 && !t.cityId && t.building?.type !== 'barracks';
+        });
         if (step) tryOrder({ kind: 'move', unitId: u.id, x: step[0], y: step[1] });
       }
       continue;

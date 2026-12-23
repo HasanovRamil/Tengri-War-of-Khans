@@ -91,6 +91,7 @@ static func _plank_title(text: String, size: int) -> Control:
 static func close_btn(cb: Callable, side := 52.0) -> Button:
 	var b := Button.new()
 	b.name = "Close"
+	b.set_meta("back", true)
 	b.focus_mode = Control.FOCUS_NONE
 	b.custom_minimum_size = Vector2(side, side)
 	b.size_flags_vertical = Control.SIZE_SHRINK_CENTER
@@ -729,6 +730,7 @@ static func composer(g, p: Dictionary, mode: String) -> void:
 	heading.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	head.add_child(heading)
 	var close_btn := UiKit.button("× " + I18n.t("Bağla"), func(): overlay.queue_free(), "second")
+	close_btn.set_meta("back", true)
 	close_btn.custom_minimum_size = Vector2(104, 44)
 	head.add_child(close_btn)
 	# The main diplomacy close button sits behind this modal. Tapping outside

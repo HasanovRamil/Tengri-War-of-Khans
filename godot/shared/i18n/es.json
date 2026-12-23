@@ -1817,7 +1817,16 @@
     "Gəmin yoxdur: sahildə {b} tik, sonra şəhərdə gəmi hazırla.": "No tienes barcos: construye un {b} en la costa y luego entrena un barco en la ciudad.",
     "Əsgərin yoxdur: şəhərdə əsgər hazırla.": "No tienes soldados: entrena uno en una ciudad.",
     "1 oyunçu": "1 jugador",
-    "Bütün hökmdarlar səndədir: sandıqdan yalnız Qut qayıdır, sandığın qiymətindən az.": "Tienes todos los gobernantes: un cofre solo devuelve Qut, menos de lo que cuesta."
+    "Bütün hökmdarlar səndədir: sandıqdan yalnız Qut qayıdır, sandığın qiymətindən az.": "Tienes todos los gobernantes: un cofre solo devuelve Qut, menos de lo que cuesta.",
+    "1 tura yetişir": "listo en 1 turno",
+    "1 tur sonra sağalacaq": "Volverá en 1 turno",
+    "Müharibəyə 1 tur qalıb": "La guerra empieza en 1 turno",
+    "1 gün əvvəl": "hace 1 día",
+    "1 gün ardıcıl": "1 día seguido",
+    "Hökmdarın ölüb! 1 tur sonra sağalacaq. O vaxta qədər yalnız hərəkət və hücum etmək olar.": "¡Tu gobernante ha muerto! Volverá en 1 turno. Hasta entonces solo puedes mover y atacar.",
+    "{who} sülh/ittifaqı pozdu — müharibə 1 tur sonra başlayacaq.": "{who} rompió la paz o la alianza: la guerra empieza en 1 turno.",
+    "{who} ilə müharibə 1 tur sonra başlayacaq.": "La guerra con {who} empieza en 1 turno.",
+    "Hökmdarın ölüb: 1 tur sonra qayıdır. O vaxta qədər yalnız hərəkət və hücum.": "Tu gobernante ha muerto: vuelve en 1 turno. Hasta entonces solo mover y atacar."
   },
   "data": {
     "civs": {

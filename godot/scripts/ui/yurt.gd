@@ -175,6 +175,7 @@ static func header(root: Control, vs: Vector2, wide: bool, u: float, title_text:
 	if back.is_valid():
 		var b := picture_button(root, "on_back", Rect2(Vector2(side, top), bs), back)
 		b.name = "Back"
+		b.set_meta("back", true)
 		b.tooltip_text = I18n.t("Geri")
 		x = side + bs.x * 0.78
 	var right := vs.x - side

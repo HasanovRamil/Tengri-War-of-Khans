@@ -2579,5 +2579,27 @@ for (const kingMoves of [false, true]) {
   check(Object.values(kinds).every((k) => k.size === 1), `equal soldiers: rulers' own soldiers of one kind are the same at every rarity (${Object.entries(kinds).map(([k, v]) => `${k} ${v.size}`).join(', ')})`);
 }
 
+// ---------- the computer's ruler never stands on his own barracks: an occupied one trains nobody ----------
+{
+  const g = fresh();
+  const p = g.players[1];
+  const cap = citiesOf(g, p.id)[0];
+  const king = Object.values(g.units).find((u) => u.owner === p.id && u.type === 'king')!;
+  king.x = cap.x; king.y = cap.y; king.fresh = false; king.moved = false; king.attacked = false;
+  const goal = () => planAI(g, p.id).find((o) => o.kind === 'move' && o.unitId === king.id) as { x: number; y: number } | undefined;
+  const first = goal();
+  check(!!first, 'the ruler steps off his city');
+  if (first) {
+    const t = tileAt(g, first.x, first.y)!;
+    t.building = { type: 'barracks', growIn: 0, worked: false, level: 1 };
+    const second = goal();
+    check(!!second && !(second.x === t.x && second.y === t.y), 'the ruler does not step onto the barracks');
+    king.x = t.x; king.y = t.y;
+    const off = goal();
+    const to = off && tileAt(g, off.x, off.y)!;
+    check(!!to && to.building?.type !== 'barracks' && !to.cityId, 'a ruler standing on the barracks leaves it, and not back into the city');
+  }
+}
+
 console.log(failed ? `${failed} FAILED` : 'all rules ok');
 process.exit(failed ? 1 : 0);

@@ -658,6 +658,7 @@ static func _ornament_rule() -> Control:
 ## A round ✕ (52 px, a comfortable thumb target) with a gold rim
 static func _close_button(cb: Callable) -> Button:
 	var b := Button.new()
+	b.set_meta("back", true)
 	b.focus_mode = Control.FOCUS_NONE
 	b.custom_minimum_size = Vector2(52, 52)
 	b.size_flags_vertical = Control.SIZE_SHRINK_CENTER
@@ -1124,6 +1125,8 @@ static func nav_section(root: Control) -> String:
 static func back_button(cb: Callable, size := 60.0, forward := false) -> Button:
 	var b := Button.new()
 	b.name = "Back"
+	if not forward:
+		b.set_meta("back", true)
 	b.focus_mode = Control.FOCUS_NONE
 	b.custom_minimum_size = Vector2(size * 90.0 / 69.0, size)
 	b.size_flags_vertical = Control.SIZE_SHRINK_CENTER

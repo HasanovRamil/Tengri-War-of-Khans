@@ -25,13 +25,31 @@ func _initialize() -> void:
 	_team_peace()
 	_prices()
 	_soldier_art()
+	_soldier_order()
 	# a check section that crashed never reaches its checks: treat a short run as a failure
-	const EXPECTED := 25 + 10 + 7 + 5 + 4 + 9
+	const EXPECTED := 28 + 10 + 7 + 5 + 4 + 9 + 2
 	if checks < EXPECTED:
 		print("FAIL only %d of %d checks ran (a section crashed)" % [checks, EXPECTED])
 		failed += 1
 	print("%d FAILED" % failed if failed else "all %d godot checks ok" % checks)
 	quit(1 if failed else 0)
+
+
+## The soldiers' buttons keep one order, whatever order the techs were learnt in
+func _soldier_order() -> void:
+	# loaded here: named at the top, it would be compiled before the autoloads exist
+	var view = load("res://scripts/ui/army_view.gd")
+	var a: Array = view.in_order(["militia", "warrior", "rider", "ship", "spearman", "archer", "royal_x", "boat"])
+	var b: Array = view.in_order(["boat", "royal_x", "archer", "spearman", "ship", "rider", "warrior", "militia"])
+	check(a == ["militia", "warrior", "spearman", "archer", "rider", "royal_x", "boat", "ship"], "soldiers are listed on foot, mounted, own, ships")
+	check(a == b, "the order of the research does not change the soldiers' order")
+	# one turn is not "1 turns"
+	var was := I18n.lang
+	I18n.lang = "en"
+	check(I18n.t("{n} tur sonra sağalacaq", {"n": 1}) == "Back in 1 turn", "one turn left is singular")
+	check(I18n.t("{n} tur sonra sağalacaq", {"n": 2}) == "Back in 2 turns", "two turns left are plural")
+	check(I18n.t("{who} ilə müharibə {n} tur sonra başlayacaq.", {"who": "X", "n": 1}) == "War with X begins in 1 turn.", "the other words are still filled in")
+	I18n.lang = was
 
 
 func _grid() -> void:

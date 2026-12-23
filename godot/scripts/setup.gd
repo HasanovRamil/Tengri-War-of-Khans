@@ -996,6 +996,7 @@ func _show_civ_details(id: String) -> void:
 	btns.add_theme_constant_override("separation", 10)
 	wrap.add_child(btns)
 	var close_b := UiKit.button(I18n.t("Bağla"), func(): overlay.queue_free(), "second")
+	close_b.set_meta("back", true)
 	close_b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	btns.add_child(close_b)
 	var pick_b := UiKit.button(I18n.t("Seç"), func(): overlay.queue_free(); _tap(id), "main")
