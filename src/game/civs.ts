@@ -50,6 +50,10 @@ export interface Civ {
   villageReward?: number;
   /** +2 attack against kings (Bulqar Krum: 811-də imperator Nikeforu öldürdü) */
   kingHunter?: boolean;
+  /** Soldiers history does not know here, added so that everyone leads the same army (scripts/equal-units.py) */
+  added?: UnitType[];
+  /** Rulers whose age did know the catapult: no such note for them */
+  addedNot?: string[];
 }
 
 export const CIVS = civsJson as unknown as Record<CivId, Civ>;

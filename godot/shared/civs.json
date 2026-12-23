@@ -13,32 +13,14 @@
       "archery": "compositeBow",
       "roads": "nomadMarch"
     },
-    "units": {
-      "rider": {
-        "move": 3
-      },
-      "horseArcher": {
-        "hp": 9,
-        "move": 3,
-        "range": 3
-      },
-      "ship": {
-        "hp": 6,
-        "attack": 1,
-        "move": 3
-      },
-      "catapult": {
-        "attack": 3,
-        "range": 2
-      }
-    },
+    "units": {},
     "shipName": "Çay qayığı",
     "strengths": [
-      "Sürətli atlılar (hərəkət 3)",
-      "Atlı oxçu ən uzağa vurur (məsafə 3)",
+      "",
+      "",
       "Kəndlərdən +3 qızıl"
     ],
-    "weakness": "Zəif donanma və mühasirə",
+    "weakness": "",
     "villageReward": 3,
     "cityNames": [
       "Ordugah",
@@ -79,21 +61,10 @@
       "germanAlly",
       "logadGuard"
     ],
-    "unitCost": {
-      "catapult": {
-        "wood": 4,
-        "stone": 2
-      },
-      "horseArcher": {
-        "food": 3,
-        "wood": 1,
-        "gold": 3
-      },
-      "rider": {
-        "food": 3,
-        "gold": 2
-      }
-    }
+    "added": [
+      "ship",
+      "bigShip"
+    ]
   },
   "greatHuns": {
     "id": "greatHuns",
@@ -109,28 +80,14 @@
       "armor": "decimalArmy",
       "archery": "whistlingArrow"
     },
-    "units": {
-      "rider": {
-        "hp": 11
-      },
-      "horseArcher": {
-        "attack": 3
-      },
-      "archer": {
-        "attack": 3
-      },
-      "ship": {
-        "hp": 8,
-        "attack": 1
-      }
-    },
+    "units": {},
     "shipName": "Çay gəmisi",
     "strengths": [
-      "Dözümlü atlılar (can 11)",
-      "Güclü oxçular (hücum 3)",
+      "",
+      "",
       "Onluq sistem: yanında 2 öz əsgəri olan əsgər +1 hücum, +1 müdafiə alır"
     ],
-    "weakness": "Zəif donanma",
+    "weakness": "",
     "cityNames": [
       "Lunçen",
       "Orxon",
@@ -167,18 +124,11 @@
       "chanyuGuard",
       "hunArmored"
     ],
-    "unitCost": {
-      "archer": {
-        "food": 2,
-        "wood": 2,
-        "gold": 1
-      },
-      "horseArcher": {
-        "food": 3,
-        "wood": 1,
-        "gold": 3
-      }
-    }
+    "added": [
+      "catapult",
+      "ship",
+      "bigShip"
+    ]
   },
   "ottoman": {
     "id": "ottoman",
@@ -194,25 +144,14 @@
       "smithing": "janissaryCorps",
       "gunpowder": "shahiCannon"
     },
-    "units": {
-      "ship": {
-        "hp": 14,
-        "attack": 3
-      },
-      "catapult": {
-        "range": 4
-      },
-      "horseArcher": {
-        "attack": 1
-      }
-    },
+    "units": {},
     "shipName": "Qalyon (3 top)",
     "strengths": [
-      "Ən güclü donanma (can 14, 3 top)",
-      "Top ən uzağa vurur (məsafə 4)",
+      "",
+      "",
       "Yeniçəri ocağı"
     ],
-    "weakness": "Zəif atlı oxçular",
+    "weakness": "",
     "cityNames": [
       "Edirnə",
       "Bursa",
@@ -349,18 +288,6 @@
         "ja": "バスタルダ",
         "ko": "바스타르다"
       }
-    },
-    "unitCost": {
-      "catapult": {
-        "wood": 4,
-        "stone": 2,
-        "gold": 3
-      },
-      "horseArcher": {
-        "food": 3,
-        "wood": 1,
-        "gold": 1
-      }
     }
   },
   "safavid": {
@@ -377,27 +304,12 @@
       "trade": "silkRoad",
       "horsemanship": "qizilbashOrder"
     },
-    "units": {
-      "rider": {
-        "attack": 3,
-        "hp": 11
-      },
-      "archer": {
-        "attack": 3
-      },
-      "ship": {
-        "hp": 9,
-        "move": 3
-      },
-      "catapult": {
-        "move": 2
-      }
-    },
+    "units": {},
     "shipName": "Xəzər gəmisi",
     "strengths": [
-      "Güclü atlılar (hücum 3, can 11)",
+      "",
       "İpək yolu: yolla bağlı şəhərlər +2 qızıl",
-      "Səyyar top (hərəkət 2)"
+      ""
     ],
     "weakness": "Divar gec açılır",
     "cityNames": [
@@ -436,23 +348,7 @@
       "qizilbash",
       "tufangchi",
       "qorchu"
-    ],
-    "unitCost": {
-      "archer": {
-        "food": 2,
-        "wood": 2,
-        "gold": 1
-      },
-      "catapult": {
-        "wood": 4,
-        "stone": 2,
-        "gold": 3
-      },
-      "rider": {
-        "food": 3,
-        "gold": 2
-      }
-    }
+    ]
   },
   "gokturk": {
     "id": "gokturk",
@@ -468,22 +364,14 @@
       "smithing": "ironForge",
       "armor": "orkhonOath"
     },
-    "units": {
-      "spearman": {
-        "attack": 2,
-        "hp": 12
-      },
-      "ship": {
-        "hp": 8
-      }
-    },
+    "units": {},
     "shipName": "Çay gəmisi",
     "strengths": [
-      "Dəmirçi xalq: Dəmir ocağı dərhal açıq, güclü nizəçi (hücum 2, can 12)",
+      "",
       "Börü atlısı: ən zirehli atlı",
       "Orxon andı: qəhrəmanlar +5 can"
     ],
-    "weakness": "Atlı oxçuları adi səviyyədə",
+    "weakness": "",
     "cityNames": [
       "Ötükən",
       "Suyab",
@@ -520,13 +408,10 @@
       "tarkhanArcher",
       "ironFoot"
     ],
-    "unitCost": {
-      "spearman": {
-        "food": 2,
-        "wood": 1,
-        "gold": 1
-      }
-    }
+    "added": [
+      "ship",
+      "bigShip"
+    ]
   },
   "seljuk": {
     "id": "seljuk",
@@ -542,18 +427,10 @@
       "horsemanship": "turkmenRaid",
       "armor": "ghulamGuard"
     },
-    "units": {
-      "horseArcher": {
-        "hp": 10,
-        "attack": 3
-      },
-      "ship": {
-        "hp": 9
-      }
-    },
+    "units": {},
     "shipName": "Səlcuqlu gəmisi",
     "strengths": [
-      "Güclü atlı oxçu (hücum 3)",
+      "",
       "Malazgird: düşmən torpağında +1 hücum",
       "Qulam elit mühafizəsi"
     ],
@@ -594,14 +471,7 @@
       "ghulam",
       "turkmenRaider",
       "malazgirdArcher"
-    ],
-    "unitCost": {
-      "horseArcher": {
-        "food": 3,
-        "wood": 1,
-        "gold": 3
-      }
-    }
+    ]
   },
   "timurid": {
     "id": "timurid",
@@ -617,22 +487,14 @@
       "mounted": "warElephants",
       "walls": "registan"
     },
-    "units": {
-      "catapult": {
-        "hp": 10,
-        "attack": 5
-      },
-      "ship": {
-        "hp": 9
-      }
-    },
+    "units": {},
     "shipName": "Teymuri gəmisi",
     "strengths": [
-      "Mühasirə ustası: mancanaq hücum 5",
+      "",
       "Döyüş filləri (can 16)",
       "Fəth olunan şəhərdən +5 qızıl"
     ],
-    "weakness": "Atlılar adi səviyyədə",
+    "weakness": "",
     "conquestLoot": 5,
     "cityNames": [
       "Səmərqənd",
@@ -669,14 +531,7 @@
       "elephant",
       "fireCamel",
       "tavachi"
-    ],
-    "unitCost": {
-      "catapult": {
-        "wood": 5,
-        "stone": 2,
-        "gold": 4
-      }
-    }
+    ]
   },
   "goldenHorde": {
     "id": "goldenHorde",
@@ -692,28 +547,14 @@
       "horsemanship": "kipchakHost",
       "trade": "yam"
     },
-    "units": {
-      "rider": {
-        "move": 3
-      },
-      "horseArcher": {
-        "move": 3
-      },
-      "ship": {
-        "hp": 7,
-        "attack": 1
-      },
-      "catapult": {
-        "attack": 3
-      }
-    },
+    "units": {},
     "shipName": "Volqa qayığı",
     "strengths": [
-      "Ən sürətli ordu (atlılar hərəkət 3)",
+      "",
       "Qıpçaq atlısı dərhal açıq",
       "Xərac: kənd tutanda +5 qızıl"
     ],
-    "weakness": "Zəif donanma və mühasirə",
+    "weakness": "",
     "villageReward": 5,
     "cityNames": [
       "Saray",
@@ -766,22 +607,6 @@
         "ja": "オルドの騎馬弓兵",
         "ko": "칸국 기마 궁수"
       }
-    },
-    "unitCost": {
-      "catapult": {
-        "wood": 4,
-        "stone": 2,
-        "gold": 1
-      },
-      "horseArcher": {
-        "food": 3,
-        "wood": 1,
-        "gold": 3
-      },
-      "rider": {
-        "food": 3,
-        "gold": 2
-      }
     }
   },
   "bulgar": {
@@ -798,22 +623,14 @@
       "walls": "hillForts",
       "armor": "decimalArmy"
     },
-    "units": {
-      "rider": {
-        "hp": 11,
-        "attack": 3
-      },
-      "ship": {
-        "hp": 8
-      }
-    },
+    "units": {},
     "shipName": "Tuna qayığı",
     "strengths": [
-      "Atlılar güclü (can 11, hücum 3)",
+      "",
       "Krumun zərbəsi: hökmdarlara qarşı +2 hücum",
       "Kəndlərdən +3 qızıl"
     ],
-    "weakness": "Zəif donanma",
+    "weakness": "",
     "kingHunter": true,
     "villageReward": 3,
     "cityNames": [
@@ -868,12 +685,6 @@
         "ja": "ブルガールの騎馬弓兵",
         "ko": "불가르 기마 궁수"
       }
-    },
-    "unitCost": {
-      "rider": {
-        "food": 3,
-        "gold": 2
-      }
     }
   },
   "avar": {
@@ -890,25 +701,14 @@
       "siege": "siegeEngineers",
       "roads": "nomadMarch"
     },
-    "units": {
-      "lancer": {
-        "hp": 13
-      },
-      "horseArcher": {
-        "attack": 3
-      },
-      "ship": {
-        "hp": 7,
-        "attack": 1
-      }
-    },
+    "units": {},
     "shipName": "Monoksil",
     "strengths": [
-      "Üzəngi: nizəli atlılar dözümlü (can 13)",
-      "Atlı oxçular güclü (hücum 3)",
+      "",
+      "",
       "Mühasirə ustaları: mancanaq +2 hücum"
     ],
-    "weakness": "Zəif donanma",
+    "weakness": "",
     "villageReward": 3,
     "cityNames": [
       "Hrinq",
@@ -962,13 +762,6 @@
         "ja": "アヴァールの騎馬弓兵",
         "ko": "아바르 기마 궁수"
       }
-    },
-    "unitCost": {
-      "horseArcher": {
-        "food": 3,
-        "wood": 1,
-        "gold": 3
-      }
     }
   },
   "saka": {
@@ -985,24 +778,14 @@
       "archery": "compositeBow",
       "armor": "goldenArmor"
     },
-    "units": {
-      "archer": {
-        "attack": 3
-      },
-      "horseArcher": {
-        "hp": 11
-      },
-      "ship": {
-        "hp": 8
-      }
-    },
+    "units": {},
     "shipName": "Saka qayığı",
     "strengths": [
-      "Oxçular güclü (hücum 3)",
+      "",
       "Qızıl zireh: atlılar dözümlü",
       "Kəndlərdən +3 qızıl"
     ],
-    "weakness": "Zəif donanma",
+    "weakness": "",
     "villageReward": 3,
     "cityNames": [
       "Kəng",
@@ -1039,13 +822,11 @@
       "sakaLancer",
       "goldenWarrior"
     ],
-    "unitCost": {
-      "archer": {
-        "food": 2,
-        "wood": 2,
-        "gold": 1
-      }
-    }
+    "added": [
+      "catapult",
+      "ship",
+      "bigShip"
+    ]
   },
   "persia": {
     "id": "persia",
@@ -1061,29 +842,14 @@
       "archery": "immortals",
       "trade": "royalRoad"
     },
-    "units": {
-      "archer": {
-        "hp": 11,
-        "attack": 3
-      },
-      "immortal": {
-        "hp": 13,
-        "attack": 3
-      },
-      "ship": {
-        "hp": 10
-      },
-      "rider": {
-        "hp": 9
-      }
-    },
+    "units": {},
     "shipName": "Finikiya gəmisi",
     "strengths": [
-      "Ölümsüzlər (can 13) və güclü oxçular (hücum 3)",
+      "",
       "Şah yolu: yol, yolda +1 görüş, bağlı şəhərlər üsyanda da işləyir",
       "Kəndlərdən +3 qızıl"
     ],
-    "weakness": "Atlılar zəif",
+    "weakness": "",
     "villageReward": 3,
     "cityNames": [
       "Pasarqad",
@@ -1119,18 +885,7 @@
       "immortal",
       "camelArcher",
       "achChariot"
-    ],
-    "unitCost": {
-      "archer": {
-        "food": 2,
-        "wood": 2,
-        "gold": 1
-      },
-      "immortal": {
-        "food": 3,
-        "gold": 3
-      }
-    }
+    ]
   },
   "macedon": {
     "id": "macedon",
@@ -1146,24 +901,14 @@
       "horsemanship": "companions",
       "smithing": "sarissa"
     },
-    "units": {
-      "rider": {
-        "attack": 3
-      },
-      "spearman": {
-        "defense": 3
-      },
-      "ship": {
-        "hp": 11
-      }
-    },
+    "units": {},
     "shipName": "Trirem",
     "strengths": [
       "Hetayr atlıları (hücum 3)",
       "Falanqa: uzun nizəli piyada (müdafiə 3)",
-      "Nizəçilər güclü"
+      ""
     ],
-    "weakness": "Oxçular adi səviyyədə",
+    "weakness": "",
     "cityNames": [
       "Pella",
       "Ege",
@@ -1198,13 +943,7 @@
       "phalanx",
       "hetairoi",
       "hypaspist"
-    ],
-    "unitCost": {
-      "rider": {
-        "food": 3,
-        "gold": 2
-      }
-    }
+    ]
   },
   "rome": {
     "id": "rome",
@@ -1220,28 +959,14 @@
       "roads": "romanRoads",
       "smithing": "legion"
     },
-    "units": {
-      "warrior": {
-        "hp": 11,
-        "defense": 3
-      },
-      "legionary": {
-        "attack": 3
-      },
-      "ship": {
-        "hp": 12
-      },
-      "rider": {
-        "hp": 9
-      }
-    },
+    "units": {},
     "shipName": "Trirem",
     "strengths": [
       "Legioner: dözümlü piyada (can 12, müdafiə 3)",
       "Roma yolları: yollu şəhərlər +1 qızıl",
-      "Güclü donanma (can 12)"
+      ""
     ],
-    "weakness": "Atlılar zəif",
+    "weakness": "",
     "cityNames": [
       "Roma",
       "Ravenna",
@@ -1292,31 +1017,14 @@
       "smithing": "imperialGuard",
       "gunpowder": "artilleryCorps"
     },
-    "units": {
-      "warrior": {
-        "attack": 1
-      },
-      "archer": {
-        "attack": 1
-      },
-      "rider": {
-        "hp": 11
-      },
-      "catapult": {
-        "attack": 5,
-        "range": 4
-      },
-      "ship": {
-        "hp": 11
-      }
-    },
+    "units": {},
     "shipName": "Linkor",
     "strengths": [
-      "Güclü top (hücum 5, məsafə 4)",
+      "",
       "İmperator qvardiyası: tüfəngli elit",
-      "Kirasir atlıları (can 11)"
+      ""
     ],
-    "weakness": "Erkən dövrdə zəif: piyada və oxçu hücumu 1",
+    "weakness": "",
     "cityNames": [
       "Paris",
       "Lion",
@@ -1351,18 +1059,7 @@
       "guard",
       "cuirassier",
       "horseArtillery"
-    ],
-    "unitCost": {
-      "archer": {
-        "food": 2,
-        "wood": 1
-      },
-      "catapult": {
-        "wood": 5,
-        "stone": 2,
-        "gold": 3
-      }
-    }
+    ]
   },
   "mughal": {
     "id": "mughal",
@@ -1378,18 +1075,11 @@
       "horsemanship": "mansabdari",
       "gunpowder": "mughalArtillery"
     },
-    "units": {
-      "catapult": {
-        "attack": 5
-      },
-      "ship": {
-        "hp": 9
-      }
-    },
+    "units": {},
     "shipName": "Qanq gəmisi",
     "strengths": [
       "Döyüş filləri əvvəldən açıq",
-      "Güclü top (hücum 5), Fil topları: filin yanında top +2",
+      "",
       "Teymuri nəslindən: türk-fars mədəniyyəti"
     ],
     "weakness": "Fillər yavaşdır",
@@ -1427,14 +1117,7 @@
       "elephant",
       "barqandaz",
       "mansabdarCav"
-    ],
-    "unitCost": {
-      "catapult": {
-        "wood": 4,
-        "stone": 2,
-        "gold": 3
-      }
-    }
+    ]
   },
   "maratha": {
     "id": "maratha",
@@ -1450,19 +1133,14 @@
       "horsemanship": "bargiri",
       "walls": "hillForts"
     },
-    "units": {
-      "rider": {
-        "move": 3,
-        "hp": 9
-      }
-    },
+    "units": {},
     "shipName": "Qrab gəmisi",
     "strengths": [
       "Bargir atlıları: ən sürətli yüngül süvari",
       "Dağ qalaları: divar tez açılır",
-      "Partizan müharibəsi: atlılar hərəkət 3"
+      ""
     ],
-    "weakness": "Ağır piyada zəif",
+    "weakness": "",
     "cityNames": [
       "Rayqad",
       "Pune",
@@ -1513,24 +1191,14 @@
       "horsemanship": "cossackHost",
       "sailing": "balticFleet"
     },
-    "units": {
-      "warrior": {
-        "hp": 12
-      },
-      "spearman": {
-        "hp": 12
-      },
-      "ship": {
-        "hp": 11
-      }
-    },
+    "units": {},
     "shipName": "Baltik freqatı",
     "strengths": [
       "Kazaklar əvvəldən açıq",
-      "Dözümlü piyada (can 12)",
+      "",
       "Baltik donanması: gəmilər +2 can"
     ],
-    "weakness": "Oxçular adi səviyyədə",
+    "weakness": "",
     "cityNames": [
       "Sankt-Peterburq",
       "Moskva",
@@ -1581,21 +1249,14 @@
       "smithing": "tercio",
       "sailing": "armada"
     },
-    "units": {
-      "spearman": {
-        "attack": 2
-      },
-      "ship": {
-        "hp": 12
-      }
-    },
+    "units": {},
     "shipName": "Qaleon",
     "strengths": [
       "Konkistador: tüfəngli atlı",
       "Tersio: güclü nizəçilər",
       "Armada: gəmilər +1 hücum, +1 can"
     ],
-    "weakness": "Atlı oxçular zəif",
+    "weakness": "",
     "cityNames": [
       "Madrid",
       "Toledo",
@@ -1630,14 +1291,7 @@
       "conquistador",
       "arquebusier",
       "tercio"
-    ],
-    "unitCost": {
-      "spearman": {
-        "food": 2,
-        "wood": 1,
-        "gold": 1
-      }
-    }
+    ]
   },
   "prussia": {
     "id": "prussia",
@@ -1653,21 +1307,14 @@
       "smithing": "prussianDrill",
       "armor": "obliqueOrder"
     },
-    "units": {
-      "spearman": {
-        "defense": 3
-      },
-      "catapult": {
-        "attack": 5
-      }
-    },
+    "units": {},
     "shipName": "Prussiya korveti",
     "strengths": [
       "Qrenadir: ən dözümlü tüfəngli piyada",
-      "Prussiya nizamı: nizəçilər müdafiə 3",
-      "Güclü top (hücum 5)"
+      "",
+      ""
     ],
-    "weakness": "Zəif donanma",
+    "weakness": "",
     "cityNames": [
       "Berlin",
       "Potsdam",
@@ -1702,14 +1349,7 @@
       "grenadier",
       "deathHussar",
       "prussianCuirassier"
-    ],
-    "unitCost": {
-      "catapult": {
-        "wood": 4,
-        "stone": 2,
-        "gold": 3
-      }
-    }
+    ]
   },
   "england": {
     "id": "england",
@@ -1725,21 +1365,14 @@
       "archery": "longbow",
       "sailing": "royalNavy"
     },
-    "units": {
-      "ship": {
-        "hp": 12
-      },
-      "archer": {
-        "range": 3
-      }
-    },
+    "units": {},
     "shipName": "Kral gəmisi",
     "strengths": [
       "Uzun yaylı oxçu (məsafə 3)",
       "Kral donanması: gəmilər +1 hərəkət, +1 hücum",
-      "Güclü donanma (can 12)"
+      ""
     ],
-    "weakness": "Atlılar adi səviyyədə",
+    "weakness": "",
     "cityNames": [
       "London",
       "York",
@@ -1774,14 +1407,7 @@
       "longbowman",
       "redcoat",
       "highlander"
-    ],
-    "unitCost": {
-      "archer": {
-        "food": 2,
-        "wood": 2,
-        "gold": 1
-      }
-    }
+    ]
   },
   "china": {
     "id": "china",
@@ -1797,21 +1423,14 @@
       "archery": "chukonuTech",
       "walls": "greatWall"
     },
-    "units": {
-      "archer": {
-        "hp": 11
-      },
-      "spearman": {
-        "hp": 11
-      }
-    },
+    "units": {},
     "shipName": "Cunka",
     "strengths": [
       "Çukonu: sürətli arbaletçi (hücum 3)",
       "Böyük Çin səddi: divar müdafiəsi 4 qat",
       "Güclü iqtisadiyyat"
     ],
-    "weakness": "Atlılar zəif",
+    "weakness": "",
     "cityNames": [
       "Syanyan",
       "Çanan",
@@ -1862,25 +1481,14 @@
       "horsemanship": "keshikGuard",
       "siege": "siegeEngineers"
     },
-    "units": {
-      "horseArcher": {
-        "move": 3
-      },
-      "rider": {
-        "move": 3
-      },
-      "ship": {
-        "hp": 7,
-        "attack": 1
-      }
-    },
+    "units": {},
     "shipName": "Monqol qayığı",
     "strengths": [
       "Keşik: elit atlı oxçu (hərəkət 3)",
-      "Ən sürətli ordu",
+      "",
       "Mühasirə ustaları: toplar +2 hücum"
     ],
-    "weakness": "Zəif donanma",
+    "weakness": "",
     "cityNames": [
       "Qaraqorum",
       "Avraqa",
@@ -1915,18 +1523,7 @@
       "keshik",
       "mingghan",
       "baatur"
-    ],
-    "unitCost": {
-      "horseArcher": {
-        "food": 3,
-        "wood": 1,
-        "gold": 3
-      },
-      "rider": {
-        "food": 3,
-        "gold": 2
-      }
-    }
+    ]
   },
   "japan": {
     "id": "japan",
@@ -1942,21 +1539,14 @@
       "smithing": "bushido",
       "gunpowder": "tanegashima"
     },
-    "units": {
-      "warrior": {
-        "attack": 3
-      },
-      "ship": {
-        "hp": 10
-      }
-    },
+    "units": {},
     "shipName": "Atakebune",
     "strengths": [
       "Samuray: güclü piyada (hücum 4, can 13)",
-      "Döyüşçülər hücum 3",
+      "",
       "Tanegaşima: Teppo tüfəngçisi (hücum 3, məsafə 2)"
     ],
-    "weakness": "Atlılar zəif",
+    "weakness": "",
     "cityNames": [
       "Kioto",
       "Edo",
@@ -2007,21 +1597,14 @@
       "horsemanship": "turkmenRaid",
       "walls": "hillForts"
     },
-    "units": {
-      "rider": {
-        "hp": 11
-      },
-      "horseArcher": {
-        "hp": 11
-      }
-    },
+    "units": {},
     "shipName": "Van gəmisi",
     "strengths": [
       "Türkmən axını: atlı və atlı oxçu dərhal",
-      "Dözümlü atlılar (can 11)",
+      "",
       "Dağ qalaları: şəhərlərin müdafiəsi əlavə yarım qat artır"
     ],
-    "weakness": "Zəif donanma",
+    "weakness": "",
     "cityNames": [
       "Diyarbəkir",
       "Təbriz",
@@ -2073,18 +1656,14 @@
       "horsemanship": "kipchakHost",
       "trade": "silkRoad"
     },
-    "units": {
-      "rider": {
-        "attack": 3
-      }
-    },
+    "units": {},
     "shipName": "Göyçə gəmisi",
     "strengths": [
-      "Güclü atlı hücumu (hücum 3)",
+      "",
       "Qıpçaq ordası: sürətli atlılar",
       "İpək yolu: yolla bağlı şəhərlər +2 qızıl"
     ],
-    "weakness": "Zəif mühasirə",
+    "weakness": "",
     "cityNames": [
       "Təbriz",
       "Van",
@@ -2137,12 +1716,6 @@
         "ja": "トゥルクメンの襲撃兵",
         "ko": "투르크멘 습격병"
       }
-    },
-    "unitCost": {
-      "rider": {
-        "food": 3,
-        "gold": 2
-      }
     }
   },
   "afshar": {
@@ -2160,19 +1733,14 @@
       "gunpowder": "shahiCannon",
       "siege": "zamburakCorps"
     },
-    "units": {
-      "rider": {
-        "attack": 3,
-        "hp": 11
-      }
-    },
+    "units": {},
     "shipName": "Xəzər gəmisi",
     "strengths": [
-      "Güclü atlılar (hücum 3, can 11)",
+      "",
       "Şəhər alanda +4 qızıl (Dehli xəzinəsi)",
       "Zənburək: dəvə üstündə səyyar top (hərəkət 2, vur-qaç)"
     ],
-    "weakness": "Zəif donanma",
+    "weakness": "",
     "conquestLoot": 4,
     "cityNames": [
       "Məşhəd",
@@ -2210,13 +1778,7 @@
       "zamburak",
       "jazayerchi",
       "nasaqchi"
-    ],
-    "unitCost": {
-      "rider": {
-        "food": 3,
-        "gold": 2
-      }
-    }
+    ]
   },
   "ghaznavid": {
     "id": "ghaznavid",
@@ -2232,18 +1794,14 @@
       "mounted": "warElephants",
       "armor": "ghulamGuard"
     },
-    "units": {
-      "elephant": {
-        "hp": 18
-      }
-    },
+    "units": {},
     "shipName": "Çay gəmisi",
     "strengths": [
-      "Döyüş filləri (can 18)",
+      "",
       "Qulam mühafizəsi: elit atlı",
       "Şəhər alanda +3 qızıl (Hind yürüşləri)"
     ],
-    "weakness": "Zəif donanma",
+    "weakness": "",
     "conquestLoot": 3,
     "cityNames": [
       "Qəznə",
@@ -2296,18 +1854,14 @@
       "horsemanship": "kipchakHost",
       "trade": "silkRoad"
     },
-    "units": {
-      "ship": {
-        "hp": 12
-      }
-    },
+    "units": {},
     "shipName": "İtil gəmisi",
     "strengths": [
       "İpək yolu: yolla bağlı şəhərlər +2 qızıl",
-      "Möhkəm çay gəmiləri (can 12)",
+      "",
       "Qıpçaq ordası: sürətli atlılar"
     ],
-    "weakness": "Zəif mühasirə",
+    "weakness": "",
     "cityNames": [
       "İtil",
       "Səməndər",
@@ -2388,18 +1942,14 @@
       "archery": "compositeBow",
       "trade": "silkRoad"
     },
-    "units": {
-      "horseArcher": {
-        "hp": 11
-      }
-    },
+    "units": {},
     "shipName": "Çay qayığı",
     "strengths": [
       "Kompozit yay: oxçu və atlı oxçu dərhal açıq",
       "İpək yolu: yolla bağlı şəhərlər +2 qızıl",
-      "Dözümlü atlı oxçular (can 11)"
+      ""
     ],
-    "weakness": "Zəif donanma",
+    "weakness": "",
     "cityNames": [
       "Ordubalıq",
       "Beşbalıq",
@@ -2434,6 +1984,10 @@
       "uyghurArmored",
       "khaganArchers",
       "sogdianGuard"
+    ],
+    "added": [
+      "ship",
+      "bigShip"
     ]
   },
   "karakhanid": {
@@ -2450,18 +2004,14 @@
       "horsemanship": "turkmenRaid",
       "walls": "registan"
     },
-    "units": {
-      "archer": {
-        "hp": 11
-      }
-    },
+    "units": {},
     "shipName": "Çay qayığı",
     "strengths": [
       "Türkmən axını: atlı və atlı oxçu dərhal",
       "Mədrəsələr: divar və hər şəhər +1 qızıl",
-      "Dözümlü oxçular (can 11)"
+      ""
     ],
-    "weakness": "Zəif donanma",
+    "weakness": "",
     "cityNames": [
       "Balasaqun",
       "Kaşğar",
@@ -2528,7 +2078,11 @@
         "ja": "カラハン朝の弓兵",
         "ko": "카라한 궁수"
       }
-    }
+    },
+    "added": [
+      "ship",
+      "bigShip"
+    ]
   },
   "khwarazm": {
     "id": "khwarazm",
@@ -2544,18 +2098,14 @@
       "horsemanship": "kipchakHost",
       "armor": "ghulamGuard"
     },
-    "units": {
-      "rider": {
-        "hp": 11
-      }
-    },
+    "units": {},
     "shipName": "Ceyhun gəmisi",
     "strengths": [
       "Qıpçaq ordası: sürətli atlılar",
       "Qulam mühafizəsi: elit atlı",
       "Düşmən torpağında +1 hücum (Cəlaləddin)"
     ],
-    "weakness": "Zəif donanma",
+    "weakness": "",
     "enemyLandAttack": true,
     "cityNames": [
       "Gürgənc",
@@ -2638,18 +2188,14 @@
       "archery": "compositeBow",
       "armor": "ghulamGuard"
     },
-    "units": {
-      "horseArcher": {
-        "attack": 3
-      }
-    },
+    "units": {},
     "shipName": "Nil gəmisi",
     "strengths": [
-      "Güclü atlı oxçular (hücum 3)",
+      "",
       "Hökmdarlara qarşı +2 hücum (Eyn Calut)",
       "Qulam mühafizəsi: elit atlı"
     ],
-    "weakness": "Zəif donanma",
+    "weakness": "",
     "kingHunter": true,
     "cityNames": [
       "Qahirə",
@@ -2703,13 +2249,6 @@
         "ja": "マムルークの宮廷騎兵",
         "ko": "맘루크 궁정 기병"
       }
-    },
-    "unitCost": {
-      "horseArcher": {
-        "food": 3,
-        "wood": 1,
-        "gold": 3
-      }
     }
   },
   "hephthalite": {
@@ -2726,18 +2265,14 @@
       "horsemanship": "sakaHorse",
       "armor": "decimalArmy"
     },
-    "units": {
-      "rider": {
-        "move": 3
-      }
-    },
+    "units": {},
     "shipName": "Çay qayığı",
     "strengths": [
-      "Çox sürətli atlılar (hərəkət 3)",
+      "",
       "Saka atçılığı: atlı oxçu",
       "Kəndlərdən +3 qızıl"
     ],
-    "weakness": "Zəif donanma və mühasirə",
+    "weakness": "",
     "villageReward": 3,
     "cityNames": [
       "Bədəxşan",
@@ -2791,12 +2326,10 @@
         "ko": "에프탈 궁수"
       }
     },
-    "unitCost": {
-      "rider": {
-        "food": 3,
-        "gold": 2
-      }
-    }
+    "added": [
+      "ship",
+      "bigShip"
+    ]
   },
   "eldiguzid": {
     "id": "eldiguzid",
@@ -2812,18 +2345,14 @@
       "walls": "hillForts",
       "trade": "silkRoad"
     },
-    "units": {
-      "spearman": {
-        "hp": 12
-      }
-    },
+    "units": {},
     "shipName": "Xəzər gəmisi",
     "strengths": [
       "Dağ qalaları: şəhərlərin müdafiəsi əlavə yarım qat artır",
       "İpək yolu: yolla bağlı şəhərlər +2 qızıl",
-      "Möhkəm nizəçilər (can 12)"
+      ""
     ],
-    "weakness": "Atlılar adi",
+    "weakness": "",
     "cityNames": [
       "Naxçıvan",
       "Gəncə",
@@ -2890,18 +2419,14 @@
       "archery": "compositeBow",
       "siege": "siegeEngineers"
     },
-    "units": {
-      "archer": {
-        "attack": 3
-      }
-    },
+    "units": {},
     "shipName": "Nil qayığı",
     "strengths": [
-      "Güclü oxçular (hücum 3)",
+      "",
       "Kompozit yay: döyüş arabası oxçuları",
       "Mühasirə ustaları: mancanaq +2 hücum"
     ],
-    "weakness": "Zəif atlılar",
+    "weakness": "",
     "cityNames": [
       "Memfis",
       "Fivə",
@@ -2967,13 +2492,13 @@
         "ko": "전차 궁수"
       }
     },
-    "unitCost": {
-      "archer": {
-        "food": 2,
-        "wood": 2,
-        "gold": 1
-      }
-    }
+    "added": [
+      "catapult"
+    ],
+    "addedNot": [
+      "egypt.vii-kleopatra",
+      "egypt.i-ptolemey"
+    ]
   },
   "poland": {
     "id": "poland",
@@ -2989,21 +2514,14 @@
       "horsemanship": "cossackHost",
       "walls": "hillForts"
     },
-    "units": {
-      "lancer": {
-        "attack": 4
-      },
-      "rider": {
-        "hp": 11
-      }
-    },
+    "units": {},
     "shipName": "Visla gəmisi",
     "strengths": [
-      "Qanadlı hussarlar: nizəli atlı hücum 4",
+      "",
       "Kazak qoşunu",
-      "Dözümlü atlılar (can 11)"
+      ""
     ],
-    "weakness": "Zəif donanma",
+    "weakness": "",
     "cityNames": [
       "Krakov",
       "Varşava",
@@ -3053,24 +2571,14 @@
     "uniqueTechs": {
       "walls": "hillForts"
     },
-    "units": {
-      "rider": {
-        "move": 3
-      },
-      "warrior": {
-        "hp": 11
-      },
-      "ship": {
-        "hp": 8
-      }
-    },
+    "units": {},
     "shipName": "Neman qayığı",
     "strengths": [
-      "Yüngül atlılar sürətli (hərəkət 3)",
+      "",
       "Təpə qalaları: şəhərlərin müdafiəsi əlavə yarım qat artır",
-      "Döyüşçülər dözümlü (can 11)"
+      ""
     ],
-    "weakness": "Zəif donanma",
+    "weakness": "",
     "cityNames": [
       "Vilnüs",
       "Trakay",
@@ -3122,12 +2630,6 @@
         "ja": "リプカ・タタールの弓兵",
         "ko": "립카 타타르 궁수"
       }
-    },
-    "unitCost": {
-      "rider": {
-        "food": 3,
-        "gold": 2
-      }
     }
   },
   "hungary": {
@@ -3144,18 +2646,14 @@
       "horsemanship": "turkmenRaid",
       "walls": "hillForts"
     },
-    "units": {
-      "horseArcher": {
-        "move": 3
-      }
-    },
+    "units": {},
     "shipName": "Dunay gəmisi",
     "strengths": [
       "Macar axını: atlı və atlı oxçu dərhal",
-      "Sürətli atlı oxçular (hərəkət 3)",
+      "",
       "Dağ qalaları: şəhərlərin müdafiəsi əlavə yarım qat artır"
     ],
-    "weakness": "Zəif donanma",
+    "weakness": "",
     "cityNames": [
       "Esterqom",
       "Buda",
@@ -3191,14 +2689,7 @@
       "hungarianHussar",
       "blackArmyArq",
       "blackArmyHeavy"
-    ],
-    "unitCost": {
-      "horseArcher": {
-        "food": 3,
-        "wood": 1,
-        "gold": 3
-      }
-    }
+    ]
   },
   "ayyubid": {
     "id": "ayyubid",
@@ -3214,18 +2705,14 @@
       "armor": "ghulamGuard",
       "walls": "registan"
     },
-    "units": {
-      "rider": {
-        "attack": 3
-      }
-    },
+    "units": {},
     "shipName": "Nil gəmisi",
     "strengths": [
-      "Güclü atlı hücumu (hücum 3)",
+      "",
       "Qulam mühafizəsi: elit atlı",
       "Düşmən torpağında +1 hücum (Hittin)"
     ],
-    "weakness": "Zəif donanma",
+    "weakness": "",
     "enemyLandAttack": true,
     "cityNames": [
       "Qahirə",
@@ -3262,13 +2749,7 @@
       "mamlukCav",
       "kurdishRider",
       "trebuchet"
-    ],
-    "unitCost": {
-      "rider": {
-        "food": 3,
-        "gold": 2
-      }
-    }
+    ]
   },
   "byzantium": {
     "id": "byzantium",
@@ -3284,18 +2765,14 @@
       "walls": "greatWall",
       "sailing": "armada"
     },
-    "units": {
-      "ship": {
-        "attack": 3
-      }
-    },
+    "units": {},
     "shipName": "Dromon",
     "strengths": [
       "Feodosi divarları: divar müdafiəsi 4 qat",
-      "Yunan atəşi: gəmilər hücum 3",
+      "",
       "Armada: gəmilər +1 hücum, +1 can"
     ],
-    "weakness": "Atlılar adi",
+    "weakness": "",
     "cityNames": [
       "Konstantinopol",
       "Nikeya",
@@ -3346,19 +2823,14 @@
       "archery": "immortals",
       "mounted": "warElephants"
     },
-    "units": {
-      "rider": {
-        "hp": 12,
-        "move": 1
-      }
-    },
+    "units": {},
     "shipName": "Fars gəmisi",
     "strengths": [
-      "Zirehli atlılar (can 12)",
+      "",
       "Ölümsüzlər: elit oxçu",
       "Döyüş filləri"
     ],
-    "weakness": "Ağır atlılar yavaşdır (hərəkət 1)",
+    "weakness": "",
     "cityNames": [
       "Ktesifon",
       "İstəxr",
@@ -3426,18 +2898,14 @@
       "walls": "registan",
       "trade": "silkRoad"
     },
-    "units": {
-      "spearman": {
-        "defense": 3
-      }
-    },
+    "units": {},
     "shipName": "Fərat qayığı",
     "strengths": [
       "Babil divarları: divar və hər şəhər +1 qızıl",
       "Ticarət yolu: yolla bağlı şəhərlər +2 qızıl",
-      "Möhkəm nizəçilər (müdafiə 3)"
+      ""
     ],
-    "weakness": "Zəif atlılar və donanma",
+    "weakness": "",
     "cityNames": [
       "Babil",
       "Ur",
@@ -3502,7 +2970,10 @@
         "ja": "戦車弓兵",
         "ko": "전차 궁수"
       }
-    }
+    },
+    "added": [
+      "catapult"
+    ]
   },
   "assyria": {
     "id": "assyria",
@@ -3518,18 +2989,14 @@
       "siege": "siegeEngineers",
       "armor": "decimalArmy"
     },
-    "units": {
-      "warrior": {
-        "attack": 3
-      }
-    },
+    "units": {},
     "shipName": "Dəclə qayığı",
     "strengths": [
       "Mühasirə ustaları: mancanaq +2 hücum",
-      "Güclü piyada (hücum 3)",
+      "",
       "Nizami ordu: yanında 2 öz əsgəri olan əsgər +1 hücum, +1 müdafiə alır"
     ],
-    "weakness": "Zəif donanma",
+    "weakness": "",
     "cityNames": [
       "Nineviya",
       "Aşşur",
@@ -3564,6 +3031,9 @@
       "assyrianChariot",
       "shieldArchers",
       "assyrianRam"
+    ],
+    "added": [
+      "catapult"
     ]
   },
   "hittite": {
@@ -3580,18 +3050,14 @@
       "smithing": "ironForge",
       "armor": "orkhonOath"
     },
-    "units": {
-      "rider": {
-        "attack": 3
-      }
-    },
+    "units": {},
     "shipName": "Qızılırmaq qayığı",
     "strengths": [
-      "Döyüş arabaları: atlı hücum 3",
+      "",
       "Dəmir ocağı: zirehli elit atlı",
       "Qəhrəmanlar +5 can"
     ],
-    "weakness": "Zəif donanma",
+    "weakness": "",
     "cityNames": [
       "Hattuşa",
       "Kaneş",
@@ -3671,12 +3137,9 @@
         "ko": "중전차"
       }
     },
-    "unitCost": {
-      "rider": {
-        "food": 3,
-        "gold": 2
-      }
-    }
+    "added": [
+      "catapult"
+    ]
   },
   "austria": {
     "id": "austria",
@@ -3692,18 +3155,14 @@
       "smithing": "prussianDrill",
       "walls": "hillForts"
     },
-    "units": {
-      "catapult": {
-        "hp": 10
-      }
-    },
+    "units": {},
     "shipName": "Dunay gəmisi",
     "strengths": [
       "Vyana qalası: şəhərlərin müdafiəsi əlavə yarım qat artır",
       "Qrenadirlər",
-      "Dözümlü toplar (can 10)"
+      ""
     ],
-    "weakness": "Zəif donanma",
+    "weakness": "",
     "cityNames": [
       "Vyana",
       "Qrats",
@@ -3738,14 +3197,7 @@
       "grenadier",
       "pandur",
       "habsburgCuirassier"
-    ],
-    "unitCost": {
-      "catapult": {
-        "wood": 4,
-        "stone": 2,
-        "gold": 3
-      }
-    }
+    ]
   },
   "sweden": {
     "id": "sweden",
@@ -3761,18 +3213,14 @@
       "gunpowder": "artilleryCorps",
       "sailing": "balticFleet"
     },
-    "units": {
-      "warrior": {
-        "attack": 3
-      }
-    },
+    "units": {},
     "shipName": "Vasa gəmisi",
     "strengths": [
       "Yüngül toplar: yanında top olan top +2 hücum",
       "Baltik donanması: gəmilər +2 can",
-      "Güclü piyada (hücum 3)"
+      ""
     ],
-    "weakness": "Atlılar adi",
+    "weakness": "",
     "cityNames": [
       "Stokholm",
       "Uppsala",
@@ -3823,18 +3271,14 @@
       "sailing": "royalNavy",
       "trade": "silkRoad"
     },
-    "units": {
-      "ship": {
-        "move": 3
-      }
-    },
+    "units": {},
     "shipName": "Karavella",
     "strengths": [
       "Kral donanması: gəmilər +1 hərəkət, +1 hücum",
-      "Sürətli gəmilər (hərəkət 3)",
+      "",
       "Ədviyyat yolu: yolla bağlı şəhərlər +2 qızıl"
     ],
-    "weakness": "Atlılar adi",
+    "weakness": "",
     "cityNames": [
       "Lissabon",
       "Porto",
@@ -3885,18 +3329,14 @@
       "sailing": "armada",
       "trade": "silkRoad"
     },
-    "units": {
-      "ship": {
-        "hp": 12
-      }
-    },
+    "units": {},
     "shipName": "Fleyt",
     "strengths": [
       "Armada: gəmilər +1 hücum, +1 can",
-      "Möhkəm gəmilər (can 12)",
+      "",
       "Ticarət şirkəti: yolla bağlı şəhərlər +2 qızıl"
     ],
-    "weakness": "Atlılar zəif",
+    "weakness": "",
     "cityNames": [
       "Amsterdam",
       "Rotterdam",
@@ -3947,18 +3387,14 @@
       "walls": "hillForts",
       "armor": "goldenArmor"
     },
-    "units": {
-      "warrior": {
-        "defense": 3
-      }
-    },
+    "units": {},
     "shipName": "Rion qayığı",
     "strengths": [
       "Dağ qalaları: şəhərlərin müdafiəsi əlavə yarım qat artır",
       "Qızıl zireh: atlılar +2 can",
-      "Möhkəm piyada (müdafiə 3)"
+      ""
     ],
-    "weakness": "Zəif donanma",
+    "weakness": "",
     "cityNames": [
       "Tbilisi",
       "Kutaisi",
@@ -4025,22 +3461,14 @@
       "armor": "decimalArmy",
       "smithing": "sarissa"
     },
-    "units": {
-      "warrior": {
-        "attack": 3,
-        "move": 2
-      },
-      "spearman": {
-        "attack": 2
-      }
-    },
+    "units": {},
     "shipName": "Qayıq",
     "strengths": [
-      "İmpi: sürətli piyada (hücum 3, hərəkət 2)",
+      "",
       "Camış buynuzu: yanında 2 öz əsgəri olan əsgər +1 hücum, +1 müdafiə alır",
-      "Güclü nizəçilər (hücum 2)"
+      ""
     ],
-    "weakness": "Atlı və donanma yoxdur",
+    "weakness": "",
     "cityNames": [
       "Ulundi",
       "Bulavayo",
@@ -4120,17 +3548,12 @@
         "ko": "임피"
       }
     },
-    "unitCost": {
-      "spearman": {
-        "food": 2,
-        "wood": 1,
-        "gold": 1
-      },
-      "warrior": {
-        "food": 2,
-        "gold": 1
-      }
-    }
+    "added": [
+      "catapult",
+      "boat",
+      "ship",
+      "bigShip"
+    ]
   },
   "mali": {
     "id": "mali",
@@ -4146,18 +3569,14 @@
       "walls": "registan",
       "trade": "silkRoad"
     },
-    "units": {
-      "rider": {
-        "hp": 11
-      }
-    },
+    "units": {},
     "shipName": "Niger qayığı",
     "strengths": [
       "Timbuktu mədrəsələri: divar və hər şəhər +1 qızıl",
       "Sahara karvanları: yolla bağlı şəhərlər +2 qızıl",
       "Kəndlərdən +3 qızıl"
     ],
-    "weakness": "Zəif donanma",
+    "weakness": "",
     "villageReward": 3,
     "cityNames": [
       "Niani",
@@ -4193,6 +3612,11 @@
       "tontigi",
       "desertCamel",
       "poisonArcher"
+    ],
+    "added": [
+      "catapult",
+      "ship",
+      "bigShip"
     ]
   },
   "inca": {
@@ -4209,18 +3633,14 @@
       "roads": "romanRoads",
       "walls": "hillForts"
     },
-    "units": {
-      "archer": {
-        "move": 2
-      }
-    },
+    "units": {},
     "shipName": "Qamış qayığı",
     "strengths": [
       "Kapak Nyan: yol və yolla bağlı şəhər +1 qızıl",
       "And qalaları: şəhərlərin müdafiəsi əlavə yarım qat artır",
-      "Dağ yolçuları: oxçular hərəkət 2"
+      ""
     ],
-    "weakness": "Atlı və donanma yoxdur",
+    "weakness": "",
     "cityNames": [
       "Kusko",
       "Maçu-Pikçu",
@@ -4285,7 +3705,12 @@
         "ja": "ボーラ投げ",
         "ko": "볼라 투척병"
       }
-    }
+    },
+    "added": [
+      "catapult",
+      "ship",
+      "bigShip"
+    ]
   },
   "aztec": {
     "id": "aztec",
@@ -4301,18 +3726,14 @@
       "armor": "decimalArmy",
       "archery": "whistlingArrow"
     },
-    "units": {
-      "warrior": {
-        "attack": 3
-      }
-    },
+    "units": {},
     "shipName": "Kanoe",
     "strengths": [
-      "Qartal döyüşçüləri: piyada hücum 3",
+      "",
       "Çiçək müharibələri: kəndlərdən +4 qızıl",
       "Yanında 2 öz əsgəri olan əsgər +1 hücum, +1 müdafiə alır"
     ],
-    "weakness": "Atlı və donanma yoxdur",
+    "weakness": "",
     "villageReward": 4,
     "cityNames": [
       "Tenoçtitlan",
@@ -4378,7 +3799,12 @@
         "ja": "投槍走兵",
         "ko": "투창 전령"
       }
-    }
+    },
+    "added": [
+      "catapult",
+      "ship",
+      "bigShip"
+    ]
   },
   "sparta": {
     "id": "sparta",
@@ -4393,32 +3819,14 @@
     "uniqueTechs": {
       "smithing": "agoge"
     },
-    "units": {
-      "spearman": {
-        "hp": 11,
-        "defense": 3
-      },
-      "warrior": {
-        "defense": 3
-      },
-      "ship": {
-        "hp": 8,
-        "attack": 1
-      },
-      "catapult": {
-        "attack": 3
-      },
-      "rider": {
-        "hp": 9
-      }
-    },
+    "units": {},
     "shipName": "Trirem",
     "strengths": [
       "Spartalı Hoplit: ən dözümlü piyada (can 13, müdafiə 4)",
-      "Aqoq təlimi: nizəçilər güclü (can 11, müdafiə 3)",
-      "Piyada müdafiəsi 3"
+      "",
+      ""
     ],
-    "weakness": "Zəif donanma, mühasirə və atlı",
+    "weakness": "",
     "cityNames": [
       "Sparta",
       "Amiklay",
@@ -4455,19 +3863,7 @@
       "spartan",
       "skirit",
       "hippeis"
-    ],
-    "unitCost": {
-      "catapult": {
-        "wood": 4,
-        "stone": 2,
-        "gold": 1
-      },
-      "spearman": {
-        "food": 2,
-        "wood": 1,
-        "gold": 1
-      }
-    }
+    ]
   },
   "vikings": {
     "id": "vikings",
@@ -4482,31 +3878,14 @@
     "uniqueTechs": {
       "sailing": "drakkar"
     },
-    "units": {
-      "warrior": {
-        "attack": 3
-      },
-      "boat": {
-        "move": 4
-      },
-      "ship": {
-        "hp": 12,
-        "move": 3
-      },
-      "rider": {
-        "hp": 9
-      },
-      "catapult": {
-        "attack": 3
-      }
-    },
+    "units": {},
     "shipName": "Drakkar",
     "strengths": [
-      "Drakkar: sürətli döyüş gəmisi (can 12, hərəkət 3)",
+      "",
       "Bersekr: hücumçu piyada (hücum 4, hərəkət 2)",
-      "Balta piyadası: hücum 3, kiçik qayıq hərəkət 4"
+      ""
     ],
-    "weakness": "Zəif atlı və mühasirə",
+    "weakness": "",
     "cityNames": [
       "Katteqat",
       "Uppsala",
@@ -4543,13 +3922,6 @@
       "berserker",
       "huskarl",
       "ulfhednar"
-    ],
-    "unitCost": {
-      "catapult": {
-        "wood": 4,
-        "stone": 2,
-        "gold": 1
-      }
-    }
+    ]
   }
 }

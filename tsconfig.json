@@ -24,6 +24,7 @@
     "scripts/invariants.ts",
     "scripts/turn-order-check.ts",
     "scripts/price-check.ts",
-    "scripts/stamp-website.ts"
+    "scripts/stamp-website.ts",
+    "scripts/civ-balance.ts"
   ]
 }

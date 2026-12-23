@@ -43,6 +43,19 @@ static func trait_text(type: String) -> String:
 	return I18n.t(TRAITS[tr]) if TRAITS.has(tr) else ""
 
 
+## A soldier history does not know in this state, added so that everyone leads the same army (shared/civs.json "added",
+## written by scripts/equal-units.py). "" = nothing to say
+static func side_note(civ: String, ut: String, rid := "") -> String:
+	var c: Dictionary = Data.civ(civ)
+	if not c.get("added", []).has(ut):
+		return ""
+	if ut == "catapult":
+		if c.get("addedNot", []).has(rid):
+			return ""
+		return I18n.t("Tarixi mənbələrdə bu dövlətin mancanağı yoxdur. Tərəflər bərabər olsun deyə əlavə edilib.")
+	return I18n.t("Tarixi mənbələrdə bu dövlətin belə gəmisi yoxdur. Tərəflər bərabər olsun deyə əlavə edilib.")
+
+
 ## The army as a block of cards. `columns`: 1 on a phone, 2–3 in a wide window; `compact` = the short form
 ## `real_s` / `pid`: in a game, the cards show that player's real numbers and each soldier's price
 static func build(civ: String, level: int, columns := 2, compact := false, real_s := {}, pid := "", royal := "") -> VBoxContainer:
@@ -159,6 +172,11 @@ static func _card(civ: String, ut: String, card_s: Dictionary, own: bool, newest
 	var tt := trait_text(ut)
 	if tt != "":
 		cv.add_child(UiKit.label("✦ " + tt, 13, UiKit.TURQ))
+	var note := side_note(civ, ut, SoldierArt.ruler_of(buyer) if pid != "" else rid)
+	if note != "":
+		var nl := UiKit.label(note, 13, UiKit.DIM)
+		nl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		cv.add_child(nl)
 	return card
 
 

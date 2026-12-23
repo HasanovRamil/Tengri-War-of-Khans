@@ -285,9 +285,24 @@ def look_of(c):
     return 'warrior'
 
 COST = {
-    'naval': {'wood': 5, 'gold': 3}, 'siege': {'wood': 4, 'stone': 2, 'gold': 3}, 'elephant': {'food': 4, 'gold': 3},
-    'cav': {'food': 3, 'gold': 3}, 'archer': {'food': 2, 'wood': 2, 'gold': 2}, 'foot': {'food': 3, 'gold': 2},
+    'naval': {'wood': 5, 'gold': 3}, 'siege': {'wood': 4, 'stone': 2, 'gold': 3}, 'elephant': {'food': 3, 'gold': 3},
+    'cav': {'food': 3, 'gold': 3}, 'archer': {'food': 2, 'wood': 2, 'gold': 2}, 'foot': {'food': 3, 'gold': 3},
 }
+
+# One standard for every ruler's own soldier (Ramil, 23 Dec 2026: all equal, only the looks differ): the same numbers
+# for its kind, no trait, and kinds of about the same worth (hp x (attack+2) x (defense+2) x reach, 288-312)
+STANDARD = {
+    'foot': (15, 3, 2, 1, 1), 'archer': (12, 3, 2, 1, 2), 'cav': (12, 3, 2, 2, 1), 'horseArcher': (13, 3, 1, 2, 2),
+    'elephant': (16, 4, 1, 1, 1), 'siege': (12, 3, 1, 1, 3),
+}
+
+def standard(units, uid, u, kind):
+    if kind == 'cav' and uid in units['archers']:
+        kind = 'horseArcher'
+    if kind in STANDARD:
+        for k, v in zip(('hp', 'attack', 'defense', 'move', 'range'), STANDARD[kind]):
+            units['base'][uid][k] = u[k] = v
+    units['traits'].pop(uid, None)
 
 def renamed(units, rid, uid):
     """A ruler whose 11th has a name of its own age: its figure too, and it is no longer his state's own soldier"""
@@ -339,6 +354,7 @@ def write_units(rulers):
             units['archers'].append(uid)
         if c['pike']:
             units['pikes'].append(uid)
+        standard(units, uid, u, kind)
         renamed(units, r['id'], uid)
     text = json.dumps(units, ensure_ascii=False, indent=2) + '\n'
     if '--check' in sys.argv:
@@ -427,6 +443,7 @@ def _soldier_into(units, uid, a, u):
     for t in CLASS_LISTS:
         if member[t]:
             units[t].append(uid)
+    standard(units, uid, u, kind)
 
 used = collections.Counter()
 REPLACED, ADDED = [], []

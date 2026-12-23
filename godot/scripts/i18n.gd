@@ -138,7 +138,8 @@ static func civ_name(id: String) -> String:
 
 static func civ_strengths(id: String) -> Array:
 	var r = _data("civs", id)
-	return [r[5], r[6], r[7]] if r != null else Data.civs[id].strengths
+	var all: Array = [r[5], r[6], r[7]] if r != null else Data.civs[id].strengths
+	return all.filter(func(x): return String(x) != "")
 
 
 static func civ_weakness(id: String) -> String:

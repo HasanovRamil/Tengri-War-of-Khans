@@ -58,10 +58,9 @@ SHOWN = {
     'lateottoman': {**GUNS, 'archer': 'rifleman', 'spearman': 'bayonet', 'warrior': 'warrior', 'rider': 'rider'},
     'qing': {'catapult': 'cannon'}, 'samurai': {'catapult': 'cannon'}, 'chinahan': {'archer': 'crossbow'}, 'rome': {'catapult': 'ballista'},
     'egypt': CHARIOTS, 'babylon': CHARIOTS, 'assyria': CHARIOTS, 'hittite': CHARIOTS,
-    'aztec': {'rider': 'runner', 'horseArcher': 'runnerJavelin', 'catapult': 'slinger'},
-    'inca': {'rider': 'runner', 'horseArcher': 'bola', 'catapult': 'slinger'},
-    'zulu': {'archer': 'javelin', 'rider': 'runner', 'horseArcher': 'runnerJavelin', 'catapult': 'fireSpear'},
-    'mali': {'catapult': 'fireArcher'},
+    'aztec': {'rider': 'runner', 'horseArcher': 'runnerJavelin'},
+    'inca': {'rider': 'runner', 'horseArcher': 'bola'},
+    'zulu': {'archer': 'javelin', 'rider': 'runner', 'horseArcher': 'runnerJavelin'},
     'afshar': {'catapult': 'cannon'}, 'mughal': {'catapult': 'cannon'}, 'safavid': {'catapult': 'cannon'}, 'sparta': {'catapult': 'ballista'},
 }
 
