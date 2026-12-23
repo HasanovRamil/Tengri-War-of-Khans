@@ -170,4 +170,4 @@ forgotten after 30 minutes. These counts do not depend on the collection switch 
   game finished → sign-up started → account made → came back another day.
 - **Retention**: D1 / D7 / D30 = came back on that local day after the first one; only first days old enough count.
 
-Nothing here is collected while the switch is off; the privacy policy has to describe it first (see "Not done").
+Nothing here is collected while the switch is off. The privacy rules describe it since version 4 (2026-12-24); events, sessions and installations not seen for `ANALYTICS_EVENT_RETENTION_DAYS` (395) are deleted.

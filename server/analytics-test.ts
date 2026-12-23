@@ -259,6 +259,7 @@ A.forgetUser('u1');
 check((db.prepare(`SELECT COUNT(*) AS n FROM installation_accounts WHERE user_id = 'u1'`).get() as { n: number }).n === 0 && (db.prepare(`SELECT COUNT(*) AS n FROM player_events WHERE user_id = 'u1'`).get() as { n: number }).n === 0, 'a deleted account loses its device links and events');
 check((db.prepare(`SELECT COUNT(*) AS n FROM purchases WHERE user_id = 'deleted'`).get() as { n: number }).n >= 3, 'its sales stay in the revenue, without the account id');
 check(A.prune(T0 + 400 * 86_400_000) > 0, 'events older than the retention are deleted');
+check((db.prepare('SELECT COUNT(*) AS n FROM app_sessions WHERE started_at < ?').get(T0 + 5 * 86_400_000) as { n: number }).n === 0 && (db.prepare('SELECT COUNT(*) AS n FROM installations WHERE last_seen < ?').get(T0 + 5 * 86_400_000) as { n: number }).n === 0, 'sessions and idle installations older than the retention go too (privacy rules v4: at most 13 months)');
 
 // ---------- outside sources: the AdMob report and Google's orders (with a stand-in fetch, no network) ----------
 check(admobConfig({}) === undefined && admobConfig({ ADMOB_PUBLISHER_ID: 'pub-1', ADMOB_CLIENT_ID: 'c', ADMOB_CLIENT_SECRET: 's', ADMOB_REFRESH_TOKEN: 'r' })?.publisherId === 'pub-1', 'AdMob API only with all four settings');

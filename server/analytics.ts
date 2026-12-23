@@ -545,10 +545,14 @@ export class Analytics {
     return Number(r.changes);
   }
 
-  /** Client events older than the retention are deleted (sessions and installations keep their counts) */
+  /** App usage statistics older than the retention (395 days by default) are deleted: events, sessions, idle installations */
   prune(now = Date.now()): number {
-    const r = this.db.prepare('DELETE FROM player_events WHERE received_at < ?').run(now - this.eventRetentionDays * DAY);
-    this.db.prepare('DELETE FROM app_sessions WHERE started_at < ?').run(now - 2 * 365 * DAY);
+    const cut = now - this.eventRetentionDays * DAY;
+    const r = this.db.prepare('DELETE FROM player_events WHERE received_at < ?').run(cut);
+    // the privacy rules (v4) promise app usage statistics are kept at most 13 months: sessions go after the same
+    // time, and an installation not seen for that long goes with its account links
+    this.db.prepare('DELETE FROM app_sessions WHERE started_at < ?').run(cut);
+    this.db.prepare('DELETE FROM installations WHERE last_seen < ?').run(cut);
     return Number(r.changes);
   }
 
