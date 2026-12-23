@@ -18,6 +18,8 @@ W, H = 96, 72
 
 # a banner hung in the middle of its pole: only half of it lies right of the pole
 SKIP = {'rome.septimi-sever'}
+# drawn by hand (96x72): a triangular or hanging flag that cannot be pulled straight into the soldiers' oblong cloth
+HAND = ROOT / 'scripts/king-flags'
 
 
 def flag(path):
@@ -65,7 +67,8 @@ if __name__ == '__main__':
     want = [i for ids in data['sets'].values() for i in ids]
     for i in want:
         if rulers[i]['portrait'] == i and i not in SKIP:
-            img, n = flag(ROOT / f'godot/art/kings/{i}.webp')
+            hand = HAND / f'{i}.png'
+            img, n = (Image.open(hand).convert('RGB'), 100) if hand.exists() else flag(ROOT / f'godot/art/kings/{i}.webp')
             img.save(OUT / f'{i}.webp', 'WEBP', lossless=True, quality=100, method=6)
             flags[i] = i
             if not 60 < n < 140:
