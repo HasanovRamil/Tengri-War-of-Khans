@@ -2,6 +2,7 @@
 // the leaderboard, levels, missions.
 // npx tsx wallet-test.ts
 import { revokePurchase, parseProduct, ownsLevel } from '../src/game/store';
+import units from '../shared/units.json';
 import { ROSTER, RULER_BY_ID, SHOP_CONFIG, collectionOf, onSale, ownsRuler, priceOf } from '../src/game/roster';
 import {
   QUT, addGame, buyRotation, buyRuler, chestBlocker, claimLevel, claimMission, claimStarter, claimStreak, claimVideo, collectionState,
@@ -64,9 +65,12 @@ ok(ROSTER.filter((r) => r.rarity === 'legendary').length === 22 && ROSTER.filter
 ok(ROSTER.filter((r) => r.rarity === 'legendary').every((r) => priceOf(r) >= 2 * QUT.chests.find((c) => c.id === 'legendary')!.cost), 'every Legendary costs at least 2 Legendary chests');
 ok(ROSTER.filter((r) => r.rarity === 'standard').every((r) => priceOf(r) === 500), 'a Standard ruler is 500 Qut');
 // no pay-to-win: every 11th unit in one power band, and no rarity stronger on average
+// (a pike has less health, 31: it strikes riders twice as hard, scripts/build-roster.py STANDARD)
 {
   const power = (u: { hp: number; attack: number; defense: number; move: number; range?: number }) => u.hp + 3 * u.attack + 3 * u.defense + 3 * u.move + 3 * ((u.range ?? 1) - 1);
-  ok(ROSTER.every((r) => power(r.unique) >= 32 && power(r.unique) <= 34), 'every 11th unit is within the power band 32–34');
+  const pike = (r: (typeof ROSTER)[number]) => units.pikes.includes(r.unitType as string);
+  ok(ROSTER.filter((r) => !pike(r)).every((r) => power(r.unique) >= 32 && power(r.unique) <= 34), 'every 11th unit but the pikes is within the power band 32–34');
+  ok(ROSTER.some(pike) && ROSTER.filter(pike).every((r) => power(r.unique) === 31), 'every 11th unit with a pike has power 31');
   const mean = (rar: string) => { const l = ROSTER.filter((r) => r.rarity === rar).map((r) => power(r.unique)); return l.reduce((a, b) => a + b, 0) / l.length; };
   ok(mean('epic') - mean('standard') <= 1 && mean('rare') - mean('standard') <= 1, `Epic and Rare are not stronger (${mean('standard').toFixed(1)} / ${mean('rare').toFixed(1)} / ${mean('epic').toFixed(1)})`);
   ok(new Set(ROSTER.map((r) => r.unique.name)).size === ROSTER.length, 'every 11th unit has its own name');
