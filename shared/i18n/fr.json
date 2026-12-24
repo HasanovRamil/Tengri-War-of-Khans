@@ -1810,6 +1810,8 @@
     "{units}: həmin səviyyəli qışla boş olmalıdır": "{units} : une caserne de ce niveau doit être libre",
     "Tarixi mənbələrdə bu dövlətin mancanağı yoxdur. Tərəflər bərabər olsun deyə əlavə edilib.": "L'histoire n'atteste aucune catapulte pour cet État. Elle a été ajoutée pour l'équilibre des camps.",
     "Tarixi mənbələrdə bu dövlətin belə gəmisi yoxdur. Tərəflər bərabər olsun deyə əlavə edilib.": "L'histoire n'atteste aucun navire de ce type pour cet État. Il a été ajouté pour l'équilibre des camps.",
+    "Bu hökmdarın dövründə belə əsgər, silah və ya gəmi məlum deyil. Tərəflər bərabər olsun deyə əlavə edilib.": "Aucun soldat, arme ou navire de ce type n'est connu à l'époque de ce souverain. Ajouté pour l'équilibre des camps.",
+    "Bu ad ümumidir: bu hökmdarın dövründə onun başqa növü işlənirdi. Tərəflər bərabər olsun deyə hamıda eynidir.": "C'est un nom général : un autre type était utilisé à l'époque de ce souverain. Il est identique pour tous, pour l'équilibre des camps.",
     "cavab zərbəsindən sənin əsgərin həlak olacaq (↩ ilə geri al)": "la riposte tuera ton unité (annule avec ↩)",
     "cavab zərbəsi: {r}": "riposte : {r}",
     "Hökmdarın ölüb: {n} tur sonra qayıdır. O vaxta qədər yalnız hərəkət və hücum.": "Ton souverain est mort : retour dans {n} tours. D'ici là, seulement bouger et attaquer.",

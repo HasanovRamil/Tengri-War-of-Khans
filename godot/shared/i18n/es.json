@@ -1810,6 +1810,8 @@
     "{units}: həmin səviyyəli qışla boş olmalıdır": "{units}: un cuartel de ese nivel debe estar libre",
     "Tarixi mənbələrdə bu dövlətin mancanağı yoxdur. Tərəflər bərabər olsun deyə əlavə edilib.": "La historia no registra catapultas en este estado. Se añadió para igualar los bandos.",
     "Tarixi mənbələrdə bu dövlətin belə gəmisi yoxdur. Tərəflər bərabər olsun deyə əlavə edilib.": "La historia no registra un barco así en este estado. Se añadió para igualar los bandos.",
+    "Bu hökmdarın dövründə belə əsgər, silah və ya gəmi məlum deyil. Tərəflər bərabər olsun deyə əlavə edilib.": "No se conoce un soldado, arma o barco así en la época de este gobernante. Se añadió para igualar los bandos.",
+    "Bu ad ümumidir: bu hökmdarın dövründə onun başqa növü işlənirdi. Tərəflər bərabər olsun deyə hamıda eynidir.": "Es un nombre general: en la época de este gobernante se usaba otro tipo. Todos tienen el mismo para igualar los bandos.",
     "cavab zərbəsindən sənin əsgərin həlak olacaq (↩ ilə geri al)": "el contraataque matará a tu unidad (deshaz con ↩)",
     "cavab zərbəsi: {r}": "contraataque: {r}",
     "Hökmdarın ölüb: {n} tur sonra qayıdır. O vaxta qədər yalnız hərəkət və hücum.": "Tu gobernante ha muerto: vuelve en {n} turnos. Hasta entonces solo mover y atacar.",

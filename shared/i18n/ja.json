@@ -1810,6 +1810,8 @@
     "{units}: həmin səviyyəli qışla boş olmalıdır": "{units}：その等級の兵舎を空ける必要があります",
     "Tarixi mənbələrdə bu dövlətin mancanağı yoxdur. Tərəflər bərabər olsun deyə əlavə edilib.": "この国の投石機は史料にありません。公平にするために追加しました。",
     "Tarixi mənbələrdə bu dövlətin belə gəmisi yoxdur. Tərəflər bərabər olsun deyə əlavə edilib.": "この国のこのような船は史料にありません。公平にするために追加しました。",
+    "Bu hökmdarın dövründə belə əsgər, silah və ya gəmi məlum deyil. Tərəflər bərabər olsun deyə əlavə edilib.": "この君主の時代に、このような兵士・武器・船は知られていません。公平にするために追加しました。",
+    "Bu ad ümumidir: bu hökmdarın dövründə onun başqa növü işlənirdi. Tərəflər bərabər olsun deyə hamıda eynidir.": "これは一般的な名前です。この君主の時代には別の種類が使われていました。公平にするため全員同じです。",
     "cavab zərbəsindən sənin əsgərin həlak olacaq (↩ ilə geri al)": "反撃で自軍ユニットが倒れる（↩ で取り消し）",
     "cavab zərbəsi: {r}": "反撃：{r}",
     "Hökmdarın ölüb: {n} tur sonra qayıdır. O vaxta qədər yalnız hərəkət və hücum.": "君主が倒れた：{n} ターン後に復帰。それまでは移動と攻撃のみ。",

@@ -1810,6 +1810,8 @@
     "{units}: həmin səviyyəli qışla boş olmalıdır": "{units}: a barracks of that level must be free",
     "Tarixi mənbələrdə bu dövlətin mancanağı yoxdur. Tərəflər bərabər olsun deyə əlavə edilib.": "History records no catapult for this state. It was added so that everyone is equal.",
     "Tarixi mənbələrdə bu dövlətin belə gəmisi yoxdur. Tərəflər bərabər olsun deyə əlavə edilib.": "History records no such ship for this state. It was added so that everyone is equal.",
+    "Bu hökmdarın dövründə belə əsgər, silah və ya gəmi məlum deyil. Tərəflər bərabər olsun deyə əlavə edilib.": "No such soldier, weapon or ship is known from this ruler's time. It was added so that everyone is equal.",
+    "Bu ad ümumidir: bu hökmdarın dövründə onun başqa növü işlənirdi. Tərəflər bərabər olsun deyə hamıda eynidir.": "This is a general name: another kind was used in this ruler's time. Everyone has the same one so that all sides are equal.",
     "cavab zərbəsindən sənin əsgərin həlak olacaq (↩ ilə geri al)": "the blow back will kill your unit (undo with ↩)",
     "cavab zərbəsi: {r}": "blow back: {r}",
     "Hökmdarın ölüb: {n} tur sonra qayıdır. O vaxta qədər yalnız hərəkət və hücum.": "Your ruler is dead: back in {n} turns. Until then only move and attack.",
