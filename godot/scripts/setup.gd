@@ -63,6 +63,10 @@ func _ready() -> void:
 		rivals = 0
 	if mode == "join":
 		step = 1
+	# against the computer, a new player starts on Asan (or on the difficulty they chose themselves)
+	if mode == "ai" and App.is_new_player():
+		var mine_d := App.picked_difficulty()
+		difficulty = mine_d if mine_d != "" else "easy"
 	if mode == "seat" or mode == "room":
 		_load_room()
 	_restore_resume()
@@ -394,7 +398,17 @@ func _settings() -> void:
 	_pills(nums, rivals, func(n): rivals = n)
 	if rivals > 0:
 		_section(I18n.t("Kompüterin çətinliyi"))
-		_pills(Data.game.difficulties.map(func(d): return [d.id, I18n.t(d.name)]), difficulty, func(id): difficulty = id)
+		_pills(Data.game.difficulties.map(func(d): return [d.id, I18n.t(d.name)]), difficulty, func(id):
+			difficulty = id
+			if mode == "ai" and App.is_new_player():
+				App.pick_difficulty(id))
+		if mode == "ai" and App.is_new_player():
+			for d in Data.game.difficulties:
+				if d.id == "easy":
+					var rec := UiKit.label(I18n.t(d.name) + ": " + I18n.t("Yeni oyunçu üçün tövsiyə olunur"), 16, UiKit.GOLD, true)
+					rec.name = "NewPlayerTip"
+					rec.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+					(_active_group if _active_group != null else _body).add_child(rec)
 		for d in Data.game.difficulties:
 			if d.id == difficulty:
 				_note(I18n.t(d.text))

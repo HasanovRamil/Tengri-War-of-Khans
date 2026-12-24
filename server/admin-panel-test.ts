@@ -27,7 +27,7 @@ const calls = [
   '/api/admin/promos', "/uses'", '/api/admin/complaints', '/api/admin/complaints/report', "/reply'", "/status'", '/api/admin/civs', '/api/admin/mail',
   '/api/admin/users/create', '/ban`', '/premium`', '/gift`', '/refund`', '/qut`', '/logout`', '/delete`', '/api/admin/games/', '/api/admin/reset-gifts',
   // the analytics
-  '/api/admin/analytics/me', '/api/admin/analytics/overview', '/api/admin/analytics/players', '/transactions?', '/qut-adjust`', '/api/admin/analytics/site?',
+  '/api/admin/analytics/me', '/api/admin/analytics/overview', '/api/admin/analytics/players', '/transactions?', '/qut-adjust`', '/api/admin/analytics/site?', '/api/admin/analytics/behavior?',
   '/api/admin/analytics/ads?', '/api/admin/analytics/ad-revenue/import', '/api/admin/analytics/ad-revenue/sync', '/api/admin/analytics/rulers?',
   '/api/admin/analytics/chests?', '/api/admin/analytics/economy?', '/api/admin/analytics/purchases?', '/api/admin/analytics/reports?', "&format=csv'",
   '/api/admin/analytics/audit?', '/api/admin/analytics/settings', '/api/admin/analytics/staff',

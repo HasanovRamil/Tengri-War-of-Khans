@@ -94,15 +94,70 @@ func _run() -> void:
 	await _frames(3)
 	check(t._id() == "practice_lumber", "the guided practice starts after the first round")
 	await _shot("8_practice_lumber")
-	for expected in ["practice_assign", "practice_upgrade", "practice_barracks", "practice_train", "outro"]:
+	for expected in ["practice_assign", "practice_upgrade", "practice_barracks", "practice_train", "fight_village"]:
 		t.next_step()
 		await _frames(3)
 		check(t._id() == expected, "guided lesson: %s" % expected)
-		if expected == "outro":
-			await _shot("9_outro")
+	# the fights, played like a person: a ready rider, a free village near, a weak enemy, a small enemy town
+	var rounds := 0
+	check(t._fighter != "" and t._target.x >= 0, "the lesson sets up a soldier and a village close by")
+	var cap0 = t._capital()
+	check(Rules.idist(t._target.x, t._target.y, cap0.x, cap0.y) <= 5, "the village is near the capital")
+	await _shot("9_fight_village")
+	rounds += await _walk_to(g, t, t._target)
+	check(t._id() == "fight_village", "still the village step after arriving")
+	await _shot("9b_arrived")
+	rounds += await _round(g)
+	await _shot("9c_take_village")
+	check(g.order({"kind": "capture", "unitId": t._fighter}), "Kəndi tut is ordered")
+	rounds += await _round(g)
+	check(t._id() == "fight_attack", "the village taken, the strike step comes")
+	check(t._foe != "" and g.plan.units.has(t._foe), "a weak enemy soldier stands next to my rider")
+	var pc: Dictionary = Rules.preview_combat(g.plan, g.plan.units[t._fighter], g.plan.units[t._foe])
+	check(int(pc.damage) >= int(g.plan.units[t._foe].hp) and int(pc.retaliation) == 0, "one blow takes it down and my rider takes no blow back")
+	await _shot("10_fight_attack")
+	check(g.order({"kind": "attack", "unitId": t._fighter, "targetId": t._foe}), "the strike is ordered")
+	rounds += await _round(g)
+	check(t._id() == "fight_city", "the enemy soldier is gone, the town step comes")
+	var town = Rules.city_at(g.plan, t._target.x, t._target.y)
+	check(town != null and town.get("owner") != null and town.owner != g.ME, "a small enemy town close by")
+	print("town at %d tiles from my rider" % Rules.idist(t._target.x, t._target.y, g.plan.units[t._fighter].x, g.plan.units[t._fighter].y))
+	await _shot("11_fight_city")
+	rounds += await _walk_to(g, t, t._target)
+	rounds += await _round(g)
+	check(g.order({"kind": "capture", "unitId": t._fighter}), "Şəhəri tut is ordered")
+	await _shot("11b_take_city")
+	rounds += await _round(g)
+	check(t._id() == "outro", "the town taken, the last card")
+	check(t._taken == 2, "both the village and the town were taken")
+	check(t._king() != null and g.state.units.has(t._fighter), "my ruler and my rider are alive")
+	check(Rules.player(g.state, g.ME).alive and not g.state.over, "the game goes on")
+	check(rounds <= 8, "the three fights take %d rounds" % rounds)
+	await _shot("12_outro")
 	t.next_step()
 	await _frames(3)
 	check(_tut(g) == null, "the guided lesson closes")
+	check(g.tutorial_guard.is_empty(), "the computer is free again after the lesson")
+
+	# the first ordinary game against the computer: nothing to fight near, so the fight steps pass at once
+	g.queue_free()
+	await _frames(2)
+	App.new_game({"seed": 7, "size": 16, "mapType": "pangea", "difficulty": "easy",
+		"players": [{"civId": "ottoman", "isAI": false, "name": "Sən"}, {"civId": "gokturk", "isAI": true, "ruler": 0}]}, "ai")
+	await _frames(20)
+	g = get_tree().current_scene
+	for c in g._ui.get_children():
+		if c is OrderDraw or c is Tutorial:
+			c.queue_free()
+	await _frames(2)
+	var t2 := Tutorial.make(g)
+	g._ui.add_child(t2)
+	await _frames(2)
+	t2.step = Tutorial.STEPS.map(func(x): return x.id).find("fight_village")
+	t2._show()
+	await _frames(4)
+	check(t2._id() == "outro", "first ordinary game: no soldier or target near, the fights are passed at once")
+	t2.finish()
 
 	# "Akademiya" from the home screen: the guided game on top, then the guide's chapters as lessons (mock-up 26)
 	g.queue_free()
@@ -130,6 +185,44 @@ func _run() -> void:
 	academy.queue_free()
 	print("DONE fails=%d" % fails)
 	get_tree().quit(1 if fails else 0)
+
+
+## One round played to the end (the replay skipped); returns 1
+func _round(g) -> int:
+	g.end_turn()
+	while g._thread != null or g.busy:
+		if g._replay_final.size():
+			g.skip_replay()
+		await _frames(1)
+	await _frames(3)
+	return 1
+
+
+## Walk my lesson soldier to the target, a round at a time; returns the rounds played (the last move is planned, not played)
+func _walk_to(g, t, to: Vector2i) -> int:
+	var n := 0
+	for i in 6:
+		var u: Dictionary = g.plan.units[t._fighter]
+		if u.x == to.x and u.y == to.y:
+			return n
+		g.tap_tile(Vector2i(u.x, u.y))
+		await _frames(2)
+		var best := ""
+		var bd := 999.0
+		for key in Rules.reachable(g.plan, u):
+			var xy = Turn._xy(key)
+			var d := Rules.dist(xy[0], xy[1], to.x, to.y)
+			if d < bd:
+				bd = d
+				best = key
+		var xy = Turn._xy(best)
+		g.order({"kind": "move", "unitId": t._fighter, "x": xy[0], "y": xy[1]})
+		await _frames(3)
+		u = g.plan.units[t._fighter]
+		if u.x == to.x and u.y == to.y:
+			return n
+		n += await _round(g)
+	return n
 
 
 func _all_texts(n: Node) -> Array:

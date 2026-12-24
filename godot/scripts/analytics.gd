@@ -50,6 +50,7 @@ func _ready() -> void:
 	_new_session()
 	# queued now, sent once the server says it collects (dropped if it does not)
 	track("app_open")
+	_track_scene.call_deferred()
 	_ask_server.call_deferred()
 
 
@@ -105,6 +106,7 @@ func _notification(what: int) -> void:
 				track("session_ended")
 				_new_session()
 				track("app_open")
+				_track_scene()
 			else:
 				track("app_foreground")
 		NOTIFICATION_WM_CLOSE_REQUEST:
@@ -174,6 +176,13 @@ func _turn_off() -> void:
 	_queue.clear()
 	if FileAccess.file_exists(QUEUE_FILE):
 		DirAccess.remove_absolute(QUEUE_FILE)
+
+
+## The scene on screen now (a session's first place: App.go reports the later ones)
+func _track_scene() -> void:
+	var sc := get_tree().current_scene
+	if sc != null and sc.scene_file_path != "":
+		track("screen", {"name": sc.scene_file_path.get_file().get_basename()})
 
 
 func _new_session() -> void:

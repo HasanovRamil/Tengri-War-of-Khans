@@ -19,6 +19,10 @@ let down = true;
 const google = http.createServer((req, res) => {
   const send = (status: number, body: object) => { res.writeHead(status, { 'Content-Type': 'application/json' }); res.end(JSON.stringify(body)); };
   if (req.url === '/token') return send(200, { access_token: 'fake', expires_in: 3600 });
+  // the release track (server/play-live.ts): 2436 was just sent for review, and the API already calls it completed
+  if (req.url?.endsWith('/edits') && req.method === 'POST') return send(200, { id: 'e1' });
+  if (req.url?.endsWith('/edits/e1/tracks/production')) return send(200, { track: 'production', releases: [{ status: 'completed', versionCodes: ['2436'] }] });
+  if (req.url?.endsWith('/edits/e1') && req.method === 'DELETE') return send(204, {});
   if (!req.url?.includes('/purchases/products/')) return send(404, {});
   if (down) return send(403, {});
   if (req.url.endsWith('/tok-paid')) return send(200, { purchaseState: 0, orderId: 'GPA.1111-2222-3333-45980' });
@@ -65,6 +69,10 @@ try {
 
   await start(true);
   check((await raw('GET', '/api/admin/analytics/me', boss)).json.play === true, 'the panel sees Play as connected');
+  let av: any = {};
+  for (let i = 0; i < 40 && !av.play?.checkedAt; i++) { await sleep(250); av = (await raw('GET', '/api/admin/app-version', boss)).json; }
+  check(av.play?.error === '' && av.play?.pending === 2436, 'the track is read and 2436 waits (maybe still in review)');
+  check((await raw('GET', '/api/app-version')).json.android === 0, 'players are not told about a build Play does not offer yet');
   check((await raw('POST', RECHECK, mod, {})).status === 403 && (await raw('POST', RECHECK, pl, {})).status === 403, 'only a super admin may recheck');
   const qut = (await raw('GET', '/api/me', pl)).json;
   check((await raw('POST', RECHECK, boss, {})).status === 502, 'a refusal by Google is an error, not a verdict');
