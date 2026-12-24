@@ -126,6 +126,12 @@ var _failed := {} ## unit id -> why its order of the last round was not carried 
 ## A game against the computer, for the achievements: {opts, orders: [my orders of each round]}. The server
 ## replays it from this and decides (Awards.submit). Empty for one phone, the lesson and online games.
 var record := {}
+## the lesson's game ("Təlim" on the home screen): its fight steps may set the board up (Tutorial)
+var tutorial_game := false
+## while the lesson's fight steps run: what the computer may not touch ({"me", "units", "tiles", "cities"})
+var tutorial_guard := {}
+## a game against the computer that counts toward the new player's first games (App.ai_games_done), once
+var _counts_as_ai_game := false
 ## for the admin's «Davranış» page: what this game is ("ai", "hotseat", "online", "tutorial") and whether its end was sent
 var _track_mode := ""
 var _track_ended := false
@@ -162,6 +168,7 @@ func _ready() -> void:
 		ME = sv.get("me", "p0")
 		pending_orders = sv.get("pending", {})
 		record = sv.get("record", {}) if mode == "ai" and typeof(sv.get("record")) == TYPE_DICTIONARY else {}
+		_counts_as_ai_game = not record.is_empty()
 		start(sv.state)
 		_track_start(mode, true)
 		_restore_orders(sv.get("orders", []))
@@ -173,9 +180,11 @@ func _ready() -> void:
 		var opts: Dictionary = p.opts.duplicate(true)
 		var st := MapGen.new_game(p.opts)
 		ME = _humans(st)[0]
+		tutorial_game = p.get("tutorial", false)
 		if mode == "ai" and not p.get("tutorial", false):
 			opts["seed"] = int(st.get("seed", opts.get("seed", 0)))
 			record = {"v": 1, "opts": opts, "orders": []}
+			_counts_as_ai_game = true
 		start(st)
 		_track_start("tutorial" if p.get("tutorial", false) else mode, false)
 		_save()
@@ -910,6 +919,7 @@ func end_turn() -> void:
 	if mode == "ai" and not record.is_empty():
 		record.orders.append(orders.duplicate(true))
 	var start_state := Turn.clone(state)
+	var guard := tutorial_guard.duplicate(true) if tutorial_game else {}
 	if mode == "hotseat" and _humans(state).size():
 		ME = _humans(state)[0] # the replay is shown to the first person
 	var work := func() -> Array:
@@ -917,6 +927,8 @@ func end_turn() -> void:
 		for p in start_state.players:
 			if p.alive and p.isAI:
 				all[p.id] = AI.plan(start_state, p.id)
+				if not guard.is_empty():
+					all[p.id] = guard_orders(all[p.id], guard, start_state)
 		# Seed replay frames with the immutable pre-round state; an empty array disables snapshots.
 		var frames := [{"state": start_state, "events": 0}]
 		var next := Turn.resolve_round(start_state, all, frames)
@@ -991,6 +1003,36 @@ func start_tutorial() -> void:
 	_ui.add_child(Tutorial.make(self))
 
 
+## The lesson sets the board up for its fight steps (only in the lesson's own game): the same change on the
+## round's true state and on my plan, so the orders already given this round stay
+func patch_state(edit: Callable) -> void:
+	edit.call(state)
+	edit.call(plan)
+	_redraw()
+	_save()
+
+
+## While the lesson's fights run, the computer leaves the lesson's soldiers, tiles and town alone and
+## does not strike my soldiers (the first fight must not be lost)
+static func guard_orders(list: Array, guard: Dictionary, s: Dictionary) -> Array:
+	var units: Array = guard.get("units", [])
+	var tiles: Array = guard.get("tiles", [])
+	var cities: Array = guard.get("cities", [])
+	var me: String = guard.get("me", "")
+	var out := []
+	for o in list:
+		if units.has(str(o.get("unitId", ""))) or cities.has(str(o.get("cityId", ""))):
+			continue
+		if o.kind == "attack":
+			var t = s.units.get(o.get("targetId"))
+			if t != null and t.owner == me:
+				continue
+		if o.kind in ["move", "disembark"] and o.has("x") and tiles.has("%d,%d" % [int(o.x), int(o.y)]):
+			continue
+		out.append(o)
+	return out
+
+
 ## The opening draw for the turn order (then = what comes after, e.g. the one-phone cover)
 func _show_draw(viewer: String, then := Callable()) -> void:
 	if state.get("turnDraw") == null:
@@ -1030,6 +1072,13 @@ func _show_cover(then := Callable()) -> void:
 	_ui.add_child(bg)
 
 
+## A game against the computer reached its end (won, or every person here lost): one more for App.ai_games_done
+func _count_ai_end() -> void:
+	if _counts_as_ai_game:
+		_counts_as_ai_game = false
+		App.count_ai_game_done()
+
+
 ## A game opened (new, or a save / an online game opened again) and how it ended: Net.track sends nothing unless the server collects
 func _track_start(m: String, resumed: bool) -> void:
 	_track_mode = m
@@ -1044,6 +1093,7 @@ func _track_end(won: bool) -> void:
 
 
 func _game_over() -> void:
+	_count_ai_end()
 	var w = state.get("winner")
 	var won: bool = state.get("winners", []).has(ME)
 	_track_end(won)
@@ -1064,6 +1114,7 @@ func _game_over() -> void:
 
 ## Every person here lost: the statistics, then home or watch the computers play to the end
 func _defeated() -> void:
+	_count_ai_end()
 	_track_end(false)
 	Sfx.play("defeat")
 	close_screen()
