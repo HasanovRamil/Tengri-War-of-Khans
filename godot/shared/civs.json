@@ -1996,7 +1996,7 @@
     "name": "Qaraxanilər Dövləti",
     "short": "Qaraxanilər",
     "color": "#ffb300",
-    "king": "Tamğac Buğra xan",
+    "king": "Həsən Buğra xan",
     "title": "Xan",
     "startTech": "horsemanship",
     "style": "economy",
@@ -2032,9 +2032,9 @@
       },
       {
         "level": 2,
-        "title": "Tamğac Buğra xan",
-        "hero": "Tamğac Buğra xan",
-        "text": "Səmərqənd mədrəsələri",
+        "title": "Həsən Buğra xan",
+        "hero": "Həsən Buğra xan",
+        "text": "Kaşğar, „Qutadğu Bilik“ dövrü",
         "startTech": "writing"
       },
       {

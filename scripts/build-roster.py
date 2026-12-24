@@ -26,7 +26,7 @@ civs = json.loads((ROOT / 'shared/civs.json').read_text())
 # states the PDF names that are not in the game yet
 NEW_CIVS = {'Qüds Krallığı [YENİ]': 'jerusalem'}
 # spellings that differ between the PDF and the game
-ALIASES = {'atilla': 'attila', 'mindauqas': 'mindaugas'}
+ALIASES = {'atilla': 'attila', 'mindauqas': 'mindaugas', 'tamgacbugraxan': 'hesenbugraxan'}
 
 def norm(s):
     s = s.lower().replace('ı', 'i').replace('ə', 'e')

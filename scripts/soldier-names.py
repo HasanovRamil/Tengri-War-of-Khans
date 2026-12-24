@@ -201,7 +201,7 @@ bulgar.i-simeon | | Bolyar Ağır Atlısı (I Simeon) | Boyar Heavy Horseman | �
 bulgar.omurtag | | Bolyar Ağır Atlısı (Omurtag) | Boyar Heavy Horseman | Тяжёлый всадник-болярин | Bolyar Ağır Atlısı | Schwerer Bojarenreiter | Cavalier lourd boyard | Jinete pesado boyardo | Cavaleiro pesado boiardo | Kavaleri berat Boyar | 波雅尔重骑兵 | ボリャール重騎兵 | 볼랴르 중기병
 bulgar.i-boris | | Bulqar Yüngül Süvarisi | Bulgar Light Horseman | Болгарский лёгкий всадник | Bulgar Hafif Süvarisi | Leichter bulgarischer Reiter | Cavalier léger bulgare | Jinete ligero búlgaro | Cavaleiro ligeiro búlgaro | Kavaleri ringan Bulgar | 保加尔轻骑兵 | ブルガルの軽騎兵 | 불가르 경기병
 bulgar.malamir | | Bulqar Slavyan Piyadası (Malamir) | Bulgarian Slavic Infantry | Славянская пехота болгар | Bulgar Slav Piyadesi | Slawische Infanterie der Bulgaren | Infanterie slave bulgare | Infantería eslava búlgara | Infantaria eslava búlgara | Infanteri Slavia Bulgar | 保加尔斯拉夫步兵 | ブルガルのスラヴ歩兵 | 불가르 슬라브 보병
-avar.yuqrus | | Avar Atlı Oxçusu (Yuqrus) | Avar Horse Archer | Аварский конный лучник | Avar Atlı Okçusu | Awarischer Bogenreiter | Archer monté avar | Arquero a caballo ávaro | Arqueiro a cavalo ávaro | Pemanah berkuda Avar | 阿瓦尔骑射手 | アヴァールの弓騎兵 | 아바르 궁기병
+avar.yuqrus | | Avar Atlı Oxçusu (Teodor) | Avar Horse Archer | Аварский конный лучник | Avar Atlı Okçusu | Awarischer Bogenreiter | Archer monté avar | Arquero a caballo ávaro | Arqueiro a cavalo ávaro | Pemanah berkuda Avar | 阿瓦尔骑射手 | アヴァールの弓騎兵 | 아바르 궁기병
 persia.i-kambiz | | Sparabara Piyadası | Sparabara Infantry | Пехота спарабара | Sparabara Piyadesi | Sparabara-Infanterie | Infanterie sparabara | Infantería sparabara | Infantaria sparabara | Infanteri Sparabara | 斯帕拉巴拉盾兵 | スパラバラ歩兵 | 스파라바라 보병
 persia.artakserks-i | | Ölümsüzlər (Artakserks I) | Immortals | Бессмертные | Ölümsüzler | Unsterbliche | Immortels | Inmortales | Imortais | Abadi | 不死军 | 不死隊 | 불사대
 macedon.perdikka | | Makedon Zadəgan Süvarisi | Macedonian Noble Horseman | Македонский знатный всадник | Makedon Soylu Süvarisi | Makedonischer Adelsreiter | Cavalier noble macédonien | Jinete noble macedonio | Cavaleiro nobre macedônio | Kavaleri bangsawan Makedonia | 马其顿贵族骑兵 | マケドニアの貴族騎兵 | 마케도니아 귀족 기병
@@ -337,7 +337,12 @@ for _l in _R.strip().splitlines():
     RENAME[_p[0]] = {'name': _p[2], 'look': _p[1]}
     TEXTS[_p[0]] = dict(zip(LANGS, _p[3:]))
 # rulers whose catalogue name did not say which man he is (the id stays: owners and pictures hang on it)
-RULER_NAMES = {'seljuk.i-rukneddin': 'Rüknəddin II Süleymanşah', 'china.ven-di': 'Sui Ven-di'}
+RULER_NAMES = {
+    'seljuk.i-rukneddin': 'Rüknəddin II Süleymanşah', 'china.ven-di': 'Sui Ven-di',
+    'karakhanid.tamgac-bugra-xan': 'Həsən Buğra xan',   # 1075-1103; İbrahim Tamğaç is another ruler of the list
+    # men who never ruled, or a rank taken for a name: a ruler of the same state in their place (24 Dec 2026)
+    'safavid.sam-mirze': 'II Süleyman', 'khazar.barcil': 'II Harun', 'avar.yuqrus': 'Teodor', 'mali.abu-bakr-ii': 'Məhəmməd ibn Qu',
+}
 # a common word that named a thing instead of the man, or two things at once: units.json "names"
 COMMON = {'catapult': W['catapult'], 'shieldArchers': dict(zip(['az'] + LANGS, ['Qalxanlı oxçu', 'Shielded archer', 'Лучник со щитоносцем', 'Kalkanlı okçu', 'Schildgedeckter Bogenschütze', 'Archer à pavois', 'Arquero con escudero', 'Arqueiro com escudeiro', 'Pemanah berperisai', '盾护弓手', '大盾の弓兵', '방패 궁수']))}
 COMMON['fireLance'] = dict(zip(['az'] + LANGS, ['Od nizəçisi', 'Fire lancer', 'Копейщик с огненным копьём', 'Ateş mızrakçısı', 'Feuerlanzenträger', 'Lancier de feu', 'Lancero de fuego', 'Lanceiro de fogo', 'Prajurit tombak api', '火枪长矛兵', '火槍兵', '화창병']))

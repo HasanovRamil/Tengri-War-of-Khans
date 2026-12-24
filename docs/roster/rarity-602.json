@@ -1,5 +1,5 @@
 {
- "_doc": "The 602-ruler list by rarity (\"Bütün hökmdarlar nadirliyə görə, genişləndirilmiş, yeni sıralama\", Ramil, 2026-12-20), read from its PDF. scripts/build-roster.py takes every ruler and rarity from here; the 11th units of the 353 rulers already in the game stay those of docs/roster/pdf-extract.json. new = marked YENİ in the PDF, was = the rarity the PDF says it had before.",
+ "_doc": "The 602-ruler list by rarity (\"Bütün hökmdarlar nadirliyə görə, genişləndirilmiş, yeni sıralama\", Ramil, 2026-12-20), read from its PDF. scripts/build-roster.py takes every ruler and rarity from here; the 11th units of the 353 rulers already in the game stay those of docs/roster/pdf-extract.json. new = marked YENİ in the PDF, was = the rarity the PDF says it had before. 2026-12-24 (Ramil): 31 rulers moved up, none down (25 / 70 / 178 / 329); names here stay the PDF's, the shown ones are RULER_NAMES in scripts/soldier-names.py.",
  "rulers": [
   {
    "name": "Attila",
@@ -147,8 +147,8 @@
   {
    "name": "Hammurapi",
    "state": "Babil Krallığı",
-   "rarity": "epic",
-   "was": "rare"
+   "rarity": "legendary",
+   "was": "epic"
   },
   {
    "name": "Babur",
@@ -170,7 +170,8 @@
   {
    "name": "I Yustinian",
    "state": "Bizans İmperiyası",
-   "rarity": "epic"
+   "rarity": "legendary",
+   "was": "epic"
   },
   {
    "name": "Məlikşah",
@@ -313,7 +314,8 @@
   {
    "name": "I Konstantin",
    "state": "Roma",
-   "rarity": "epic"
+   "rarity": "legendary",
+   "was": "epic"
   },
   {
    "name": "Trayan",
@@ -524,7 +526,8 @@
   {
    "name": "Bayan I",
    "state": "Avar Xaqanlığı",
-   "rarity": "rare"
+   "rarity": "epic",
+   "was": "rare"
   },
   {
    "name": "Rua",
@@ -572,7 +575,8 @@
   {
    "name": "Şəmsəddin Eldəniz",
    "state": "Azərbaycan Atabəyləri",
-   "rarity": "rare"
+   "rarity": "epic",
+   "was": "rare"
   },
   {
    "name": "Axşunvar",
@@ -613,7 +617,8 @@
   {
    "name": "II Vasili",
    "state": "Bizans İmperiyası",
-   "rarity": "rare"
+   "rarity": "epic",
+   "was": "rare"
   },
   {
    "name": "I Aleksey Komnen",
@@ -708,7 +713,8 @@
   {
    "name": "Bumın Xaqan",
    "state": "Göytürk Xaqanlığı",
-   "rarity": "rare"
+   "rarity": "epic",
+   "was": "rare"
   },
   {
    "name": "Mugan Xaqan",
@@ -806,7 +812,8 @@
   {
    "name": "Sundiata Keyta",
    "state": "Mali İmperiyası",
-   "rarity": "rare"
+   "rarity": "epic",
+   "was": "rare"
   },
   {
    "name": "Möngke",
@@ -940,7 +947,8 @@
   {
    "name": "Satuq Buğra xan",
    "state": "Qaraxanilər Dövləti",
-   "rarity": "rare"
+   "rarity": "epic",
+   "was": "rare"
   },
   {
    "name": "Tamğac Buğra xan",
@@ -1116,7 +1124,8 @@
   {
    "name": "Tomris",
    "state": "Saka Xaqanlığı",
-   "rarity": "rare"
+   "rarity": "epic",
+   "was": "rare"
   },
   {
    "name": "I Ərdəşir",
@@ -1234,7 +1243,8 @@
   {
    "name": "Toyotomi Hideyoşi",
    "state": "Yaponiya",
-   "rarity": "rare"
+   "rarity": "epic",
+   "was": "rare"
   },
   {
    "name": "Meyci",
@@ -1421,7 +1431,8 @@
   {
    "name": "Cuauhtémoc",
    "state": "Astek İmperiyası",
-   "rarity": "standard"
+   "rarity": "rare",
+   "was": "standard"
   },
   {
    "name": "Aksayakatl",
@@ -1669,24 +1680,28 @@
   {
    "name": "I Bazil",
    "state": "Bizans İmperiyası",
-   "rarity": "standard"
+   "rarity": "rare",
+   "was": "standard"
   },
   {
    "name": "XI Konstantin",
    "state": "Bizans İmperiyası",
-   "rarity": "standard"
+   "rarity": "rare",
+   "was": "standard"
   },
   {
    "name": "II Nikifor Foka",
    "state": "Bizans İmperiyası",
-   "rarity": "standard",
-   "new": true
+   "rarity": "rare",
+   "new": true,
+   "was": "standard"
   },
   {
    "name": "I İoann Tzimiskes",
    "state": "Bizans İmperiyası",
-   "rarity": "standard",
-   "new": true
+   "rarity": "rare",
+   "new": true,
+   "was": "standard"
   },
   {
    "name": "II İoann Komnen",
@@ -1790,7 +1805,8 @@
   {
    "name": "IV Henri",
    "state": "Fransa İmperiyası",
-   "rarity": "standard"
+   "rarity": "rare",
+   "was": "standard"
   },
   {
    "name": "Hugo Kapet",
@@ -1887,12 +1903,14 @@
   {
    "name": "I Hattusili",
    "state": "Hitt Krallığı",
-   "rarity": "standard"
+   "rarity": "rare",
+   "was": "standard"
   },
   {
    "name": "III Hattusili",
    "state": "Hitt Krallığı",
-   "rarity": "standard"
+   "rarity": "rare",
+   "was": "standard"
   },
   {
    "name": "Tudhaliya I",
@@ -1961,7 +1979,8 @@
   {
    "name": "Algirdas",
    "state": "Litva Böyük Knyazlığı",
-   "rarity": "standard"
+   "rarity": "rare",
+   "was": "standard"
   },
   {
    "name": "Kęstutis",
@@ -2283,8 +2302,9 @@
   {
    "name": "Əbdülməcid",
    "state": "Osmanlı İmperiyası",
-   "rarity": "standard",
-   "new": true
+   "rarity": "rare",
+   "new": true,
+   "was": "standard"
   },
   {
    "name": "Əbdüləziz",
@@ -2329,7 +2349,8 @@
   {
    "name": "Böyük Kürfürst Fridrix Vilhelm",
    "state": "Prussiya (Almaniya)",
-   "rarity": "standard"
+   "rarity": "rare",
+   "was": "standard"
   },
   {
    "name": "I Fridrix",
@@ -2560,8 +2581,9 @@
   {
    "name": "Avrelian",
    "state": "Roma",
-   "rarity": "standard",
-   "new": true
+   "rarity": "rare",
+   "new": true,
+   "was": "standard"
   },
   {
    "name": "Antonin Pius",
@@ -2577,13 +2599,15 @@
   {
    "name": "II Aleksandr",
    "state": "Rusiya İmperiyası",
-   "rarity": "standard"
+   "rarity": "rare",
+   "was": "standard"
   },
   {
    "name": "Ryurik",
    "state": "Rusiya İmperiyası",
-   "rarity": "standard",
-   "new": true
+   "rarity": "rare",
+   "new": true,
+   "was": "standard"
   },
   {
    "name": "Oleq",
@@ -2658,7 +2682,8 @@
   {
    "name": "II Xosrov Pərviz",
    "state": "Sasani İmperiyası",
-   "rarity": "standard"
+   "rarity": "rare",
+   "was": "standard"
   },
   {
    "name": "II Yezdəgird",
@@ -2668,7 +2693,8 @@
   {
    "name": "II Şapur",
    "state": "Sasani İmperiyası",
-   "rarity": "standard"
+   "rarity": "rare",
+   "was": "standard"
   },
   {
    "name": "I Kavad",
@@ -3065,7 +3091,8 @@
   {
    "name": "Ven-di",
    "state": "Çin İmperiyası",
-   "rarity": "standard"
+   "rarity": "rare",
+   "was": "standard"
   },
   {
    "name": "Yonçjen",
@@ -3099,12 +3126,14 @@
   {
    "name": "III Edvard",
    "state": "İngiltərə",
-   "rarity": "standard"
+   "rarity": "rare",
+   "was": "standard"
   },
   {
    "name": "V Henri",
    "state": "İngiltərə",
-   "rarity": "standard"
+   "rarity": "rare",
+   "was": "standard"
   },
   {
    "name": "Etelstan",
@@ -3220,7 +3249,8 @@
   {
    "name": "I Qustav Vasa",
    "state": "İsveç Krallığı",
-   "rarity": "standard"
+   "rarity": "rare",
+   "was": "standard"
   },
   {
    "name": "III Qustav",
