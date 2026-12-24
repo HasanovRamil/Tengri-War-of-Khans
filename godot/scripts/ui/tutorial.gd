@@ -227,6 +227,7 @@ func _can_research() -> bool:
 
 
 func _show() -> void:
+	Net.track("tutorial_step", {"step": _id(), "n": step})
 	_count.text = I18n.t("Addım {n} / {all}", {"n": step + 1, "all": STEPS.size()})
 	_bar.value = step + 1
 	var manual: bool = STEPS[step].get("manual", false)
@@ -369,6 +370,8 @@ func next_step() -> void:
 
 func finish() -> void:
 	g.tutorial_guard = {}
+	# done = the last step was reached; otherwise "✕" closed the lesson at this step
+	Net.track("tutorial_end", {"step": _id(), "n": step, "done": 1 if step >= STEPS.size() - 1 else 0})
 	_stop_glow()
 	if is_instance_valid(_ring):
 		_ring.queue_free()

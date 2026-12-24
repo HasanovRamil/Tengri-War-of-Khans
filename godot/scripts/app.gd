@@ -150,6 +150,7 @@ func pick_difficulty(id: String) -> void:
 
 
 func go(scene: String) -> void:
+	Net.track("screen", {"name": scene})
 	get_tree().change_scene_to_file("res://scenes/%s.tscn" % scene)
 
 

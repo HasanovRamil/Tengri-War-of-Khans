@@ -10,7 +10,7 @@ Run in CI after the Android build template is unzipped, before the AAB export:
 It finds the app build.gradle (the one with the release signing config), enables
 `minifyEnabled` in its release buildType, points it at a generated ProGuard rules file,
 and writes that rules file next to it with keeps for everything Godot, Google Play
-Billing and GMS reach by name/JNI/reflection. Idempotent; prints what it did.
+Billing, GMS and Play in-app updates reach by name/JNI/reflection. Idempotent; prints what it did.
 """
 import os
 import re
@@ -25,6 +25,8 @@ PROGUARD = """\
 -keep class org.godotengine.** { *; }
 -keep class com.android.billingclient.** { *; }
 -keep class com.google.android.gms.** { *; }
+# Play in-app updates (addons/play_update): scripts/boot.gd reaches it only by name, through JavaClassWrapper
+-keep class com.google.android.play.core.** { *; }
 -keep class com.google.android.ump.** { *; }
 -keep class com.poingstudios.godot.admob.** { *; }
 """

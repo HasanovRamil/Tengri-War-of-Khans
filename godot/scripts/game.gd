@@ -132,6 +132,9 @@ var tutorial_game := false
 var tutorial_guard := {}
 ## a game against the computer that counts toward the new player's first games (App.ai_games_done), once
 var _counts_as_ai_game := false
+## for the admin's «Davranış» page: what this game is ("ai", "hotseat", "online", "tutorial") and whether its end was sent
+var _track_mode := ""
+var _track_ended := false
 
 
 func _ready() -> void:
@@ -154,6 +157,7 @@ func _ready() -> void:
 		_server_rev = -1
 		_server_rev_game_id = game_id
 		_wait_screen(I18n.t("Yüklənir..."))
+		_track_start("online", true)
 		Net.game_changed.connect(func(id): if id == game_id: load_online())
 		Net.bot_note.connect(_on_bot_note)
 		load_online()
@@ -166,6 +170,7 @@ func _ready() -> void:
 		record = sv.get("record", {}) if mode == "ai" and typeof(sv.get("record")) == TYPE_DICTIONARY else {}
 		_counts_as_ai_game = not record.is_empty()
 		start(sv.state)
+		_track_start(mode, true)
 		_restore_orders(sv.get("orders", []))
 		if mode == "hotseat":
 			_show_cover()
@@ -181,6 +186,7 @@ func _ready() -> void:
 			record = {"v": 1, "opts": opts, "orders": []}
 			_counts_as_ai_game = true
 		start(st)
+		_track_start("tutorial" if p.get("tutorial", false) else mode, false)
 		_save()
 		# who starts is drawn by lot: shown once, with how the order turns every round
 		if mode == "hotseat":
@@ -295,6 +301,10 @@ func _enter_tree() -> void:
 
 
 func _exit_tree() -> void:
+	# left before the end (home, the back button, the app closed): the round it was left at. An online game is
+	# left and opened again all the time, so only its end is sent
+	if _track_mode not in ["", "online"] and not _track_ended and not bool(state.get("over", false)):
+		Net.track("game_leave", {"mode": _track_mode, "rounds": int(state.get("round", 0))})
 	_flush_save()
 	RenderingServer.set_default_clear_color(UiKit.BG)
 	Awards.hold_popups(false)
@@ -1069,10 +1079,24 @@ func _count_ai_end() -> void:
 		App.count_ai_game_done()
 
 
+## A game opened (new, or a save / an online game opened again) and how it ended: Net.track sends nothing unless the server collects
+func _track_start(m: String, resumed: bool) -> void:
+	_track_mode = m
+	Net.track("game_start", {"mode": m, "resumed": 1 if resumed else 0})
+
+
+func _track_end(won: bool) -> void:
+	if _track_ended or _track_mode == "":
+		return
+	_track_ended = true
+	Net.track("game_end", {"mode": _track_mode, "result": "won" if won else "lost", "rounds": int(state.get("round", 0))})
+
+
 func _game_over() -> void:
 	_count_ai_end()
 	var w = state.get("winner")
 	var won: bool = state.get("winners", []).has(ME)
+	_track_end(won)
 	Sfx.play("victory" if won else "defeat")
 	var parts := Screens.sheet(self, I18n.t("Qələbə!") if won else I18n.t("Oyun bitdi"))
 	# the statistics tabs take the whole sheet and scroll by themselves; the button stays at the bottom
@@ -1091,6 +1115,7 @@ func _game_over() -> void:
 ## Every person here lost: the statistics, then home or watch the computers play to the end
 func _defeated() -> void:
 	_count_ai_end()
+	_track_end(false)
 	Sfx.play("defeat")
 	close_screen()
 	var parts := Screens.sheet(self, I18n.t("Məğlub oldun"))
