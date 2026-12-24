@@ -10,9 +10,12 @@ extends Node
 ## A pack can only replace files. When a build changes the engine, the autoload list or the
 ## global classes, its "base" differs: then the bar offers the new installer instead.
 ##
-## Android cannot load packs: there a new build is a new APK/AAB. The game asks the server which build
-## players should have (/api/app-version) and offers "Yenilə": the Play Store page, or for the debug APK
-## (net.ocaq.tengri.godot, installed by hand) the newest APK of the android-latest release.
+## Android cannot load packs: there a new build is a new APK/AAB. The Play Store game asks Play itself
+## (in-app updates, addons/play_update) whether an update is out for this player and offers "Yenilə" (the Play
+## Store page) only then: a build still in Google's review, or not rolled out to this player, shows nothing.
+## Only when Play cannot be asked does it go by the server (/api/app-version `android`, the build that counts as
+## live on Play). The debug APK (net.ocaq.tengri.godot, installed by hand) follows every main build (`latest`)
+## and offers the newest APK of the android-latest release.
 ##
 ## Keep this script free of class_name references: those would load the old scripts before
 ## the new pack is mounted.
@@ -110,16 +113,70 @@ func _check_android() -> void:
 	var api := OS.get_environment("TENGRI_SERVER")
 	if api == "":
 		api = SERVER
+	var apk := _is_debug_apk()
+	if not apk:
+		# Play knows best: what it offers this player right now
+		var play := await _play_update()
+		if play != PLAY_UNKNOWN:
+			if play == PLAY_AVAILABLE:
+				_offer = {"kind": "update", "url": PLAY_URL}
+				_show()
+			return
 	var v = await _get_json(api + "/api/app-version?t=%d" % Time.get_unix_time_from_system())
 	if typeof(v) != TYPE_DICTIONARY:
 		return
-	var apk := _is_debug_apk()
-	# the APK follows every main build; the Play game only builds already published on Play
+	# the APK follows every main build; the Play game only builds already live on Play
 	var want := int(v.get("latest", 0)) if apk else int(v.get("android", 0))
 	if want <= build:
 		return
 	_offer = {"kind": "update", "url": APK_URL if apk else PLAY_URL}
 	_show()
+
+
+enum { PLAY_UNKNOWN, PLAY_NONE, PLAY_AVAILABLE }
+## Play Core's UpdateAvailability.UPDATE_AVAILABLE
+const _UPDATE_AVAILABLE := 2
+const PLAY_WAIT_MS := 15000
+
+
+## Asks Google Play whether it offers this player a newer build (AppUpdateManager.getAppUpdateInfo, through
+## JavaClassWrapper: the library is added to the Play build by addons/play_update). PLAY_UNKNOWN when Play cannot
+## be asked: not on Android, the library missing (an older export, the debug APK), no Play Store, no answer.
+## TENGRI_PLAY_UPDATE=available|none|unknown stands in for Play in tests.
+func _play_update() -> int:
+	match OS.get_environment("TENGRI_PLAY_UPDATE"):
+		"available":
+			return PLAY_AVAILABLE
+		"none":
+			return PLAY_NONE
+		"unknown":
+			return PLAY_UNKNOWN
+	if not OS.has_feature("android") or not Engine.has_singleton("AndroidRuntime"):
+		return PLAY_UNKNOWN
+	var activity = Engine.get_singleton("AndroidRuntime").getActivity()
+	var factory = JavaClassWrapper.wrap("com.google.android.play.core.appupdate.AppUpdateManagerFactory")
+	if activity == null or factory == null:
+		return PLAY_UNKNOWN
+	var manager = factory.create(activity)
+	if manager == null:
+		return PLAY_UNKNOWN
+	var task = manager.getAppUpdateInfo()
+	if task == null:
+		return PLAY_UNKNOWN
+	# a Play Core Task: there is no callback through JavaClassWrapper, so look until it is done
+	var until := Time.get_ticks_msec() + PLAY_WAIT_MS
+	while not task.isComplete():
+		if Time.get_ticks_msec() > until:
+			return PLAY_UNKNOWN
+		await get_tree().create_timer(0.25).timeout
+	if not task.isSuccessful():
+		return PLAY_UNKNOWN
+	var info = task.getResult()
+	if info == null:
+		return PLAY_UNKNOWN
+	if int(info.updateAvailability()) == _UPDATE_AVAILABLE and int(info.availableVersionCode()) > build:
+		return PLAY_AVAILABLE
+	return PLAY_NONE
 
 
 func server() -> String:

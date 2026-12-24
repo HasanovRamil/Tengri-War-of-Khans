@@ -31,6 +31,7 @@ import { Analytics, sha256, type CatalogPrice } from './analytics';
 import { mountAdminAnalytics, limiter, type AccountRow } from './admin-analytics';
 import { ADMIN_PAGE_HEADERS, adminPathFrom } from './admin-path';
 import { SiteCounter, isWebGameStart } from './site-counts';
+import { PlayLive, type PlayTrack } from './play-live';
 import { buildSitePages } from './site-pages';
 import { admobConfig, fetchAdmobReport, fetchPlayOrder } from './revenue-sources';
 import { QUT, ADMIN_GIFT_MAX_QUT, creditAdminGift, creditPromo, normPromo, addGame, buyRotation, buyRuler, claimLevel, claimMission, claimStarter, claimStreak, claimVideo, collectionState, completeCollection, creditOnline, creditPack, creditVideo, openChest, openWeekly, parseQutPack, payLeaderboard, refundPack, restoreStreak, rotationOf, rulerPrice, snapshot as walletSnapshot, standings, weekEnds, weekNumber, type OnlineResult, type Wallet } from '../src/game/wallet';
@@ -1543,12 +1544,22 @@ app.use(
 
 // Which build players should have. `latest`: the newest main build (godot-dist version.json, put here by
 // deploy.sh) — the debug APK from the android-latest release follows it. `android`: the newest build already
-// on Google Play: read from Google itself every few minutes (playTrackWatch below, the release track's
-// fully rolled out versionCodes), or set by hand in the admin panel when the Play API cannot be read.
-// The game asks this when it opens and shows "Yeni versiya var" (scripts/boot.gd): nobody presses anything.
+// live on Google Play: read from Google itself every few minutes (playTrackWatch below; a build counts only
+// after the track has shown it as completed for PLAY_LIVE_HOURS, because the API shows a build still in
+// review as completed too: server/play-live.ts), or confirmed by hand in the admin panel.
+// Older Play builds show "Yeni versiya var" from `android` when they open (scripts/boot.gd); newer ones ask
+// Play itself (in-app updates) and only fall back to `android` when Play cannot be asked.
 const APP_VERSION_FILE = path.join(DATA_DIR, 'app-version.json');
-/** what Google Play said last: the newest fully released versionCode on the track, or why it could not be read */
-const playAuto: { build: number; checkedAt: number; error: string; track: string } = { build: 0, checkedAt: 0, error: '', track: '' };
+const PLAY_LIVE = new PlayLive(
+  path.join(DATA_DIR, 'play-live.json'),
+  Math.max(0, Number(process.env.PLAY_LIVE_HOURS ?? 72) || 0) * 3600_000,
+  (file, text) => { fs.writeFileSync(file + '.tmp', text); fs.renameSync(file + '.tmp', file); },
+);
+/** what Google Play said last: the build that counts as live, the newest one still waiting
+ *  (maybe in review) and since when, or why the track could not be read */
+const playAuto: { build: number; pending: number; pendingSince: number; checkedAt: number; error: string; track: string } = {
+  build: PLAY_LIVE.build, pending: 0, pendingSince: 0, checkedAt: 0, error: '', track: '',
+};
 function readBuildFile(file: string): Record<string, unknown> {
   try { return JSON.parse(fs.readFileSync(file, 'utf8')) as Record<string, unknown>; } catch { return {}; }
 }
@@ -1753,19 +1764,10 @@ async function playAccessToken(): Promise<string> {
 // ---------- the newest build on Google Play (for the in-game update notice) ----------
 // Every PLAY_CHECK_MINUTES (default 10) the server opens a read-only edit, reads the release track
 // (PLAY_UPDATE_TRACK, default production) and throws the edit away. Only "completed" releases count:
-// a staged rollout or a draft would tell players about an update Play does not offer them yet.
+// a staged rollout or a draft would tell players about an update Play does not offer them yet. And a completed
+// one only after PLAY_LIVE_HOURS: until Google's review ends it is "completed" in the API but not on Play.
 const PLAY_TRACK = process.env.PLAY_UPDATE_TRACK || 'production';
 const PLAY_API = process.env.PLAY_API_BASE || 'https://androidpublisher.googleapis.com'; // a test may point it elsewhere
-
-/** the newest versionCode of the fully rolled out releases of a track (Play API tracks resource) */
-function newestCompleted(track: { releases?: { status?: string; versionCodes?: (string | number)[] }[] }): number {
-  let best = 0;
-  for (const r of track.releases ?? []) {
-    if (r.status !== 'completed') continue;
-    for (const c of r.versionCodes ?? []) best = Math.max(best, Number(c) || 0);
-  }
-  return best;
-}
 
 async function readPlayTrack(): Promise<void> {
   playAuto.track = PLAY_TRACK;
@@ -1778,9 +1780,12 @@ async function readPlayTrack(): Promise<void> {
     if (!e.ok || !edit.id) throw new Error(`edits.insert ${e.status}: ${edit.error?.message ?? ''}`);
     try {
       const t = await fetch(`${base}/${encodeURIComponent(edit.id)}/tracks/${encodeURIComponent(PLAY_TRACK)}`, { headers });
-      const track = (await t.json().catch(() => ({}))) as Parameters<typeof newestCompleted>[0] & { error?: { message?: string } };
+      const track = (await t.json().catch(() => ({}))) as PlayTrack & { error?: { message?: string } };
       if (!t.ok) throw new Error(`tracks.get ${t.status}: ${track.error?.message ?? ''}`);
-      playAuto.build = Math.max(playAuto.build, newestCompleted(track));
+      playAuto.build = PLAY_LIVE.update(track, Date.now());
+      const p = PLAY_LIVE.pending;
+      playAuto.pending = p.build;
+      playAuto.pendingSince = p.since;
       playAuto.error = '';
     } finally {
       await fetch(`${base}/${encodeURIComponent(edit.id)}`, { method: 'DELETE', headers }).catch(() => undefined);
