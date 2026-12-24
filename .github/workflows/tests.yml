@@ -135,6 +135,8 @@ jobs:
           timeout 240 xvfb-run -a $GODOT --path godot --rendering-driver opengl3 res://tests/click_pick.tscn
           echo "Running setup_scroll (a choice on the set-up page keeps the page where it was scrolled)"
           timeout 240 xvfb-run -a $GODOT --path godot --rendering-driver opengl3 res://tests/setup_scroll.tscn
+          echo "Running new_player_shots (a new player's first 2 games start on Asan; their own pick stays)"
+          timeout 240 xvfb-run -a $GODOT --path godot --rendering-driver opengl3 res://tests/new_player_shots.tscn
           echo "Running leave_mid_round (leaving the game while the computers think must not crash)"
           timeout 240 xvfb-run -a $GODOT --path godot --rendering-driver opengl3 res://tests/leave_mid_round.tscn
           echo "Running keep_orders (leaving the game by mistake keeps this round's orders)"

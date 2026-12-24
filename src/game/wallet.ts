@@ -33,6 +33,7 @@ const Q = (store as unknown as { qut: {
   };
   video: { qut: number; perDay: number }; level: { xpPerLevel: number; qut: number };
   online: { win: number; loss: number; perDay: number; perOpponentPerDay: number; minRounds: number; minMinutes: number; minOwnRoundsShare: number; surrenderMinMinutes: number };
+  invite: { qut: number; days: number; maxRewards: number };
   leaderboard: { win: number; loss: number; rewards: { from: number; to: number; qut: number }[]; participation: { minGames: number; qut: number }; show: number };
   xp: { played: number; won: number; perRound: number; maxRounds: number; perKill: number; maxKills: number };
   missions: Mission[]; missionsPerDay: number; dayOffsetHours: number;
@@ -599,7 +600,9 @@ export interface OnlineResult {
 export const surrenderCounts = (g: Pick<OnlineResult, 'surrendered' | 'surrenderMinutes'>) =>
   !g.surrendered || (g.surrenderMinutes ?? 0) >= Q.online.surrenderMinMinutes;
 
-export function onlineBlocker(w: Wallet, g: OnlineResult, now: number): string {
+/** Why this game does not count as really played ('' = it counts): another person in it, no early surrender,
+ *  long enough, played in person. The daily limits come on top of this for the game's own Qut (onlineBlocker). */
+export function gameBlocker(g: OnlineResult): string {
   const O = Q.online;
   if (g.humans < 2) return 'solo';
   if (!surrenderCounts(g)) return 'surrendered';
@@ -608,6 +611,13 @@ export function onlineBlocker(w: Wallet, g: OnlineResult, now: number): string {
   const minutes = g.surrendered ? (g.surrenderMinutes ?? 0) : g.minutes;
   if (rounds < O.minRounds || minutes < O.minMinutes) return 'short';
   if (g.ownRounds < rounds * O.minOwnRoundsShare) return 'absent';
+  return '';
+}
+
+export function onlineBlocker(w: Wallet, g: OnlineResult, now: number): string {
+  const O = Q.online;
+  const played = gameBlocker(g);
+  if (played) return played;
   const d = todayOnline(w, now);
   if (O.perDay > 0 && d.n >= O.perDay) return 'daily';
   if (g.opponents.length && g.opponents.every((o) => (d.vs[o] ?? 0) >= O.perOpponentPerDay)) return 'same-opponent';
@@ -648,6 +658,16 @@ export function creditOnline(w: Wallet, g: OnlineResult, now: number): { qut: nu
   w.qut += qut;
   log(w, now, g.won ? 'online:win' : 'online:loss', qut, g.gameId);
   return { qut, points, blocker: '' };
+}
+
+/** The friend invite's Qut (shared/store.json qut.invite): to the new player and to the one who invited them,
+ *  on the ledger as invite:invitee / invite:inviter with the other account's id. Who gets it is decided by
+ *  server/invites.ts (rewardPlan); the server pays each side once (once-only keys). */
+export function creditInvite(w: Wallet, role: 'invitee' | 'inviter', other: string, now: number): { qut: number } {
+  const qut = Q.invite.qut;
+  w.qut += qut;
+  log(w, now, `invite:${role}`, qut, other);
+  return { qut };
 }
 
 /** A promo code from the admin: its Qut, on the ledger as promo:<CODE> */

@@ -15,6 +15,8 @@ var text_size := 0
 ## What the game screen should start: {"opts": {...}, "mode": "ai"|"hotseat"}, {"save": {...}} or {"online": id}
 var pending := {}
 
+## New players: until this many games against the computer are finished, "Oyunu qur" starts on Asan
+const NEW_PLAYER_GAMES := 2
 ## phone notifications (Android only; does nothing elsewhere): scripts/reminders.gd
 var reminders: Reminders
 
@@ -24,8 +26,15 @@ func _ready() -> void:
 	if cfg.load(SETTINGS) == OK:
 		I18n.lang = cfg.get_value("app", "lang", _device_lang())
 		text_size = clampi(int(cfg.get_value("app", "text_size", 0)), -2, 2)
+		# the count of finished games came later: someone who played before it is not new
+		if not cfg.has_section_key("app", "ai_games_done"):
+			cfg.set_value("app", "ai_games_done", NEW_PLAYER_GAMES)
+			cfg.save(SETTINGS)
 	else:
 		I18n.lang = _device_lang()
+		# the very first start: a new player, counted from 0
+		cfg.set_value("app", "ai_games_done", 0)
+		cfg.save(SETTINGS)
 	get_tree().node_added.connect(_on_node_added)
 	reminders = Reminders.new()
 	reminders.name = "Reminders"
@@ -113,7 +122,40 @@ func seen_once(key: String) -> bool:
 	return false
 
 
+## Games against the computer played to the end (won or lost; not the lesson, one phone or online)
+func ai_games_done() -> int:
+	var cfg := ConfigFile.new()
+	cfg.load(SETTINGS)
+	return int(cfg.get_value("app", "ai_games_done", 0))
+
+
+func count_ai_game_done() -> void:
+	var cfg := ConfigFile.new()
+	cfg.load(SETTINGS)
+	cfg.set_value("app", "ai_games_done", int(cfg.get_value("app", "ai_games_done", 0)) + 1)
+	cfg.save(SETTINGS)
+
+
+func is_new_player() -> bool:
+	return ai_games_done() < NEW_PLAYER_GAMES
+
+
+## The difficulty a new player chose on "Oyunu qur" ("" = not chosen): kept while they are new
+func picked_difficulty() -> String:
+	var cfg := ConfigFile.new()
+	cfg.load(SETTINGS)
+	return String(cfg.get_value("app", "difficulty_pick", ""))
+
+
+func pick_difficulty(id: String) -> void:
+	var cfg := ConfigFile.new()
+	cfg.load(SETTINGS)
+	cfg.set_value("app", "difficulty_pick", id)
+	cfg.save(SETTINGS)
+
+
 func go(scene: String) -> void:
+	Net.track("screen", {"name": scene})
 	get_tree().change_scene_to_file("res://scenes/%s.tscn" % scene)
 
 

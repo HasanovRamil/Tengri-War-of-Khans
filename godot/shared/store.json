@@ -421,6 +421,8 @@
       "minOwnRoundsShare": 0.6,
       "surrenderMinMinutes": 15
     },
+    "_invite": "Dostunu dəvət et: hər hesabın qısa kodu var. qut: yeni oyunçu ilk sayılan onlayn oyununu (online qaydaları: solo, erkən təslim, qısa, yoxluq sayılmır) bitirəndə ikisinə də verilən Qut. days: kod yalnız hesab açılandan sonra bu qədər gün yazıla bilər. maxRewards: bir nəfər ən çox bu qədər dəvətə görə mükafat alır. Eyni cihazdakı hesablara mükafat yoxdur (server/invites.ts).",
+    "invite": { "qut": 500, "days": 7, "maxRewards": 10 },
     "leaderboard": {
       "_doc": "Həftəlik liderlik (Bakı vaxtı bazar ertəsi 00:00): onlayn qələbə win, məğlubiyyət loss xal (15 dəqiqədən sonra təslim = məğlubiyyət; ondan əvvəl təslim 0). Həftə bitəndə yerlərə görə Qut: 1-ci 1000, 2-ci 750, 3-cü 600, 4–10 300, 11–100 150, 101–1000 50; yer mükafatı almayan və ən az minGames oyun oynayan hər kəsə participation (20). Hamı nəsə qazanır.",
       "win": 3,

@@ -31,10 +31,12 @@ import { Analytics, sha256, type CatalogPrice } from './analytics';
 import { mountAdminAnalytics, limiter, type AccountRow } from './admin-analytics';
 import { ADMIN_PAGE_HEADERS, adminPathFrom } from './admin-path';
 import { SiteCounter, isWebGameStart } from './site-counts';
-import { buildSitePages } from './site-pages';
+import { PlayLive, type PlayTrack } from './play-live';
+import { buildSitePages, SITE as SITE_ORIGIN } from './site-pages';
 import { admobConfig, fetchAdmobReport, fetchPlayOrder } from './revenue-sources';
-import { QUT, ADMIN_GIFT_MAX_QUT, creditAdminGift, creditPromo, normPromo, addGame, buyRotation, buyRuler, claimLevel, claimMission, claimStarter, claimStreak, claimVideo, collectionState, completeCollection, creditOnline, creditPack, creditVideo, openChest, openWeekly, parseQutPack, payLeaderboard, refundPack, restoreStreak, rotationOf, rulerPrice, snapshot as walletSnapshot, standings, weekEnds, weekNumber, type OnlineResult, type Wallet } from '../src/game/wallet';
+import { QUT, ADMIN_GIFT_MAX_QUT, creditAdminGift, creditInvite, creditPromo, gameBlocker, normPromo, addGame, buyRotation, buyRuler, claimLevel, claimMission, claimStarter, claimStreak, claimVideo, collectionState, completeCollection, creditOnline, creditPack, creditVideo, openChest, openWeekly, parseQutPack, payLeaderboard, refundPack, restoreStreak, rotationOf, rulerPrice, snapshot as walletSnapshot, standings, weekEnds, weekNumber, type OnlineResult, type Wallet } from '../src/game/wallet';
 import { COLLECTIONS, ROSTER, RULER_BY_ID, ownsRuler, onSale, playable } from '../src/game/roster';
+import { INVITE, canEnterCode, invitePage, pageLang, daysLeft, deviceHash, makeCode, noteDevice, normInviteCode, redeem as redeemInvite, redeemBlocker, decideInvite, type InviteAccount } from './invites';
 import { sendMail, mailOut, readMail, claimMail, claimAllMail, deleteMail, MAIL_MAX_QUT, type Mail } from './mail';
 import { bakuDay, checkNew as checkComplaint, digestDue, digestEmail, forgetUser as forgetInComplaints, playerView as complaintsOf, prune as pruneComplaints, replyEmail, REPLY_MAX_CHARS, type Complaint, type ComplaintReply, type DigestState } from './complaints';
 import { relation, removeOffer, refundOffer } from '../src/game/diplomacy';
@@ -123,7 +125,7 @@ const validEmail = (e: string) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e) && e.l
 
 // ---------- data ----------
 
-interface User {
+interface User extends InviteAccount {
   id: string;
   name: string;
   token: string;
@@ -284,6 +286,7 @@ const byToken = new Map<string, User>();
 const games = new Map<string, Game>();
 const byEmail = new Map<string, User>();
 const byUsername = new Map<string, User>(); // lower-case username -> user
+const byInviteCode = new Map<string, User>(); // friend invite code -> user (server/invites.ts)
 
 const USERS_FILE = path.join(DATA_DIR, 'users.json');
 
@@ -375,6 +378,7 @@ function load() {
       byToken.set(u.token, u);
       if (u.email) byEmail.set(u.email, u);
       if (u.username) byUsername.set(u.username.toLowerCase(), u);
+      if (u.inviteCode) byInviteCode.set(u.inviteCode, u);
     }
   }
   for (const f of fs.readdirSync(path.join(DATA_DIR, 'games'))) {
@@ -570,6 +574,7 @@ function creditOnlineGame(g: Game, live: boolean): number {
         };
         const paid = econTx(u, { kind: 'online', once: [['online', `${g.id}:${u.id}`]] }, (w) => creditOnline(w, result, Date.now()));
         if (paid.ok) pingUser(u.id, 'wallet');
+        inviteReward(u, result);
       }
       if (r.credited) n++;
       if (r.fresh.length) changed.push(u.id);
@@ -1049,7 +1054,7 @@ function checkPassword(pw: string, stored?: string) {
 type Purpose = 'register' | 'reset' | 'email';
 const codeKey = (purpose: Purpose, email: string) => `${purpose}:${email}`;
 /** sign-ups waiting for their e-mail code, by e-mail */
-const pendingSignups = new Map<string, { username: string; passHash: string; consentVersion: number; minor: boolean; minAge: number }>();
+const pendingSignups = new Map<string, { username: string; passHash: string; consentVersion: number; minor: boolean; minAge: number; inviteCode?: string }>();
 
 /** Make, store and mail a 6-digit code. Returns an error text, or the dev code / null on success. */
 async function sendCode(purpose: Purpose, email: string): Promise<{ error?: string; status?: number; devCode?: string }> {
@@ -1178,13 +1183,17 @@ app.post('/api/auth/register', async (req, res) => {
   const v = await checkEmail(email, !DEV_SHOW_CODE);
   if (v.error) return badEmail(res, v);
   if (consentVersion < SIGNUP_MIN_VERSION) return bad(res, NEEDS_CONSENT);
+  // a friend's invite code (optional): checked now, used when the account is made
+  const rawInvite = String(req.body?.inviteCode ?? '').trim();
+  const inviteCode = rawInvite ? normInviteCode(rawInvite) : undefined;
+  if (rawInvite && (!inviteCode || !byInviteCode.get(inviteCode) || byInviteCode.get(inviteCode)!.banned)) return bad(res, 'Bu dəvət kodu tapılmadı');
   // under 13 nothing is kept and no code is mailed
   const age = ageOf(req);
   if (age.error !== undefined) return void res.status(400).json(ageRefusal(age));
   if (!codeIpOk(String(req.ip ?? ''))) return bad(res, TOO_MANY_CODES, 429);
   const r = await sendCode('register', email);
   if (r.error) return bad(res, r.error, r.status);
-  pendingSignups.set(email, { username, passHash: hashPassword(password), consentVersion, minor: age.minor, minAge: age.minAge });
+  pendingSignups.set(email, { username, passHash: hashPassword(password), consentVersion, minor: age.minor, minAge: age.minAge, ...(inviteCode ? { inviteCode } : {}) });
   res.json({ ok: true, devCode: r.devCode });
 });
 
@@ -1217,6 +1226,9 @@ app.post('/api/auth/register/verify', (req, res) => {
   byToken.set(u.token, u);
   byEmail.set(email, u);
   byUsername.set(u.username!.toLowerCase(), u);
+  // the friend's code typed at sign-up: friends at once, the reward after the first online game that counts
+  const inviter = pending.inviteCode ? byInviteCode.get(pending.inviteCode) : undefined;
+  if (inviter && !redeemBlocker(u, inviter, Date.now())) useInvite(u, inviter, inviteDeviceOf(req));
   saveUsers();
   res.json(session(u));
 });
@@ -1411,6 +1423,7 @@ function deleteUser(u: User) {
     for (const purpose of ['register', 'reset', 'email'] as const) codes.delete(codeKey(purpose, u.email));
   }
   if (u.username) byUsername.delete(u.username.toLowerCase());
+  if (u.inviteCode) byInviteCode.delete(u.inviteCode);
   forgetInReports(u.id);
   if (forgetInComplaints(complaints, u.id)) void saveComplaints();
   for (const ws of sockets.get(u.id) ?? []) ws.close(4001, 'deleted');
@@ -1457,6 +1470,7 @@ function exportOf(u: User) {
     friendRequestsIn: (u.friendIn ?? []).map(nameOf),
     friendRequestsOut: (u.friendOut ?? []).map(nameOf),
     gameInvites: (u.invites ?? []).map((x) => ({ gameId: x.gameId, from: nameOf(x.from), at: x.at })),
+    friendInvite: { code: u.inviteCode ?? null, invitedBy: u.invitedBy ? { name: nameOf(u.invitedBy.id), at: u.invitedBy.at, result: u.invitedBy.result ?? null } : null, invited: u.invitedCount ?? 0, rewarded: u.invitesRewarded ?? 0 },
     owned: u.owned ?? [],
     premium: !!u.premium,
     purchases: (u.purchases ?? []).map((x) => ({ productId: x.productId, at: x.at, store: x.store ?? 'play', verified: x.verified, refunded: x.revoked ?? null })),
@@ -1543,12 +1557,22 @@ app.use(
 
 // Which build players should have. `latest`: the newest main build (godot-dist version.json, put here by
 // deploy.sh) — the debug APK from the android-latest release follows it. `android`: the newest build already
-// on Google Play: read from Google itself every few minutes (playTrackWatch below, the release track's
-// fully rolled out versionCodes), or set by hand in the admin panel when the Play API cannot be read.
-// The game asks this when it opens and shows "Yeni versiya var" (scripts/boot.gd): nobody presses anything.
+// live on Google Play: read from Google itself every few minutes (playTrackWatch below; a build counts only
+// after the track has shown it as completed for PLAY_LIVE_HOURS, because the API shows a build still in
+// review as completed too: server/play-live.ts), or confirmed by hand in the admin panel.
+// Older Play builds show "Yeni versiya var" from `android` when they open (scripts/boot.gd); newer ones ask
+// Play itself (in-app updates) and only fall back to `android` when Play cannot be asked.
 const APP_VERSION_FILE = path.join(DATA_DIR, 'app-version.json');
-/** what Google Play said last: the newest fully released versionCode on the track, or why it could not be read */
-const playAuto: { build: number; checkedAt: number; error: string; track: string } = { build: 0, checkedAt: 0, error: '', track: '' };
+const PLAY_LIVE = new PlayLive(
+  path.join(DATA_DIR, 'play-live.json'),
+  Math.max(0, Number(process.env.PLAY_LIVE_HOURS ?? 72) || 0) * 3600_000,
+  (file, text) => { fs.writeFileSync(file + '.tmp', text); fs.renameSync(file + '.tmp', file); },
+);
+/** what Google Play said last: the build that counts as live, the newest one still waiting
+ *  (maybe in review) and since when, or why the track could not be read */
+const playAuto: { build: number; pending: number; pendingSince: number; checkedAt: number; error: string; track: string } = {
+  build: PLAY_LIVE.build, pending: 0, pendingSince: 0, checkedAt: 0, error: '', track: '',
+};
 function readBuildFile(file: string): Record<string, unknown> {
   try { return JSON.parse(fs.readFileSync(file, 'utf8')) as Record<string, unknown>; } catch { return {}; }
 }
@@ -1753,19 +1777,10 @@ async function playAccessToken(): Promise<string> {
 // ---------- the newest build on Google Play (for the in-game update notice) ----------
 // Every PLAY_CHECK_MINUTES (default 10) the server opens a read-only edit, reads the release track
 // (PLAY_UPDATE_TRACK, default production) and throws the edit away. Only "completed" releases count:
-// a staged rollout or a draft would tell players about an update Play does not offer them yet.
+// a staged rollout or a draft would tell players about an update Play does not offer them yet. And a completed
+// one only after PLAY_LIVE_HOURS: until Google's review ends it is "completed" in the API but not on Play.
 const PLAY_TRACK = process.env.PLAY_UPDATE_TRACK || 'production';
 const PLAY_API = process.env.PLAY_API_BASE || 'https://androidpublisher.googleapis.com'; // a test may point it elsewhere
-
-/** the newest versionCode of the fully rolled out releases of a track (Play API tracks resource) */
-function newestCompleted(track: { releases?: { status?: string; versionCodes?: (string | number)[] }[] }): number {
-  let best = 0;
-  for (const r of track.releases ?? []) {
-    if (r.status !== 'completed') continue;
-    for (const c of r.versionCodes ?? []) best = Math.max(best, Number(c) || 0);
-  }
-  return best;
-}
 
 async function readPlayTrack(): Promise<void> {
   playAuto.track = PLAY_TRACK;
@@ -1778,9 +1793,12 @@ async function readPlayTrack(): Promise<void> {
     if (!e.ok || !edit.id) throw new Error(`edits.insert ${e.status}: ${edit.error?.message ?? ''}`);
     try {
       const t = await fetch(`${base}/${encodeURIComponent(edit.id)}/tracks/${encodeURIComponent(PLAY_TRACK)}`, { headers });
-      const track = (await t.json().catch(() => ({}))) as Parameters<typeof newestCompleted>[0] & { error?: { message?: string } };
+      const track = (await t.json().catch(() => ({}))) as PlayTrack & { error?: { message?: string } };
       if (!t.ok) throw new Error(`tracks.get ${t.status}: ${track.error?.message ?? ''}`);
-      playAuto.build = Math.max(playAuto.build, newestCompleted(track));
+      playAuto.build = PLAY_LIVE.update(track, Date.now());
+      const p = PLAY_LIVE.pending;
+      playAuto.pending = p.build;
+      playAuto.pendingSince = p.since;
       playAuto.error = '';
     } finally {
       await fetch(`${base}/${encodeURIComponent(edit.id)}`, { method: 'DELETE', headers }).catch(() => undefined);
@@ -2492,6 +2510,115 @@ app.post('/api/friends/remove', auth, (req, res) => {
   }
   saveUsers();
   res.json({ ok: true });
+});
+
+// ---------- friend invites (server/invites.ts) ----------
+
+/** The account's invite code, made the first time it is asked for */
+function inviteCodeOf(u: User): string {
+  if (!u.inviteCode) {
+    u.inviteCode = makeCode(() => crypto.randomInt(0, 1 << 30) / (1 << 30), (c) => byInviteCode.has(c));
+    byInviteCode.set(u.inviteCode, u);
+    usersDirty = true;
+  }
+  return u.inviteCode;
+}
+/** The hash of the device the app says it is (X-Invite-Device: its random installation id), '' when none */
+const inviteDeviceOf = (req: Request) => deviceHash(req.get('X-Invite-Device'));
+/** The link a code is shared with: a page with the code and where to get the game */
+const inviteLink = (code: string) => `${SITE_ORIGIN}/invite/${code}`;
+
+/** Two accounts become friends (requests between them are done with) */
+function makeFriends(u: User, o: User) {
+  u.friendIn = without(u.friendIn, o.id);
+  u.friendOut = without(u.friendOut, o.id);
+  o.friendIn = without(o.friendIn, u.id);
+  o.friendOut = without(o.friendOut, u.id);
+  if (!u.friends?.includes(o.id)) u.friends = [...(u.friends ?? []), o.id];
+  if (!o.friends?.includes(u.id)) o.friends = [...(o.friends ?? []), u.id];
+  pingUser(u.id);
+  pingUser(o.id);
+}
+
+/** `u` typed `inviter`'s code (already checked): written down, and the two are friends */
+function useInvite(u: User, inviter: User, device: string) {
+  redeemInvite(u, inviter, device, Date.now());
+  makeFriends(u, inviter);
+  usersDirty = true;
+}
+
+/** After an online game of `u`: the first one that counts decides the invite's reward, once */
+function inviteReward(u: User, result: OnlineResult) {
+  const ib = u.invitedBy;
+  const inviter = ib ? users.get(ib.id) : undefined;
+  const now = Date.now();
+  const plan = ib ? decideInvite(u, inviter, gameBlocker(result), now) : null;
+  if (!ib || !plan) return;
+  usersDirty = true;
+  if (plan.invitee) {
+    const r = econTx(u, { kind: 'invite', once: [['invite', `${u.id}:invitee`]] }, (w) => creditInvite(w, 'invitee', ib.id, now));
+    if (r.ok && !r.replayed) {
+      sendMail(u, { kind: 'system', key: 'Dəvət hədiyyəsi: +{qut} Qut', bodyKey: 'İlk onlayn oyununu bitirdin. Səni dəvət edən {name} ilə birlikdə hədiyyə aldınız.', params: { qut: INVITE.qut, name: inviter?.name ?? '' } }, now);
+      pingUser(u.id, 'wallet');
+    }
+  }
+  if (plan.inviter && inviter) {
+    const r = econTx(inviter, { kind: 'invite', once: [['invite', `${u.id}:inviter`]] }, (w) => creditInvite(w, 'inviter', u.id, now));
+    if (r.ok && !r.replayed) {
+      inviter.invitesRewarded = (inviter.invitesRewarded ?? 0) + 1;
+      sendMail(inviter, { kind: 'system', key: 'Dəvət hədiyyəsi: +{qut} Qut', bodyKey: 'Dəvət etdiyin {name} ilk onlayn oyununu bitirdi. İkiniz də hədiyyə aldınız.', params: { qut: INVITE.qut, name: u.name } }, now);
+      pingUser(inviter.id, 'wallet');
+    }
+  }
+  void saveUsers();
+}
+
+/** For the admin's player page: who invited this account and whom it invited */
+function inviteAdmin(u: User) {
+  const invited = [...users.values()].filter((o) => o.invitedBy?.id === u.id)
+    .map((o) => ({ id: o.id, name: o.name, at: o.invitedBy!.at, result: o.invitedBy!.result ?? null }))
+    .sort((a, b) => b.at - a.at);
+  const by = u.invitedBy ? users.get(u.invitedBy.id) : undefined;
+  return {
+    code: u.inviteCode ?? null,
+    invitedBy: u.invitedBy ? { id: u.invitedBy.id, name: by?.name ?? '?', at: u.invitedBy.at, result: u.invitedBy.result ?? null } : null,
+    invited,
+    rewarded: u.invitesRewarded ?? 0,
+  };
+}
+
+// the Friends screen's «Dostunu dəvət et»: my code and link, and whether I can still type a friend's code
+app.get('/api/invite', auth, (req, res) => {
+  const u = (req as AuthedRequest).user;
+  noteDevice(u, inviteDeviceOf(req));
+  const code = inviteCodeOf(u);
+  const now = Date.now();
+  usersDirty = true;
+  res.json({
+    code, link: inviteLink(code), qut: INVITE.qut, days: INVITE.days, maxRewards: INVITE.maxRewards,
+    invited: u.invitedCount ?? 0, rewarded: u.invitesRewarded ?? 0,
+    canEnter: canEnterCode(u, now), daysLeft: daysLeft(u, now),
+    invitedBy: u.invitedBy ? { name: users.get(u.invitedBy.id)?.name ?? '', rewarded: u.invitedBy.result === 'paid' || u.invitedBy.result === 'invitee-only' } : null,
+  });
+});
+
+// a friend's code typed after sign-up (within the first days)
+// the page a shared invite link opens (the code, how to use it, where to get the game)
+app.get('/invite/:code', (req, res) => {
+  const code = normInviteCode(req.params.code);
+  if (!code || !byInviteCode.has(code)) return void res.redirect(302, '/');
+  res.set('Cache-Control', 'no-store').type('html').send(invitePage(code, pageLang(req.query.lang, req.get('accept-language')), SITE_ORIGIN));
+});
+
+app.post('/api/invite/redeem', auth, (req, res) => {
+  const u = (req as AuthedRequest).user;
+  const code = normInviteCode(req.body?.code);
+  const inviter = code ? byInviteCode.get(code) : undefined;
+  const why = redeemBlocker(u, inviter, Date.now());
+  if (why) return void res.status(400).json(why);
+  useInvite(u, inviter!, inviteDeviceOf(req));
+  void saveUsers();
+  res.json({ ok: true, friend: inviter!.name, qut: INVITE.qut });
 });
 
 app.post('/api/games/:id/invite', auth, (req, res) => {
@@ -3603,6 +3730,7 @@ app.get('/api/admin/users/:id', adminAuth, (req, res) => {
     gifts: u.gifts ?? [],
     usage: u.usage ?? {},
     onlinePlayed: gamesOf(u.id).filter((g) => g.status !== 'lobby').length,
+    invite: inviteAdmin(u),
     ...adminHistory(u),
   });
 });

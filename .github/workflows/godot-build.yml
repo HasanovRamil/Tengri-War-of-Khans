@@ -151,6 +151,8 @@ jobs:
           trap 'kill $SERVER_PID 2>/dev/null || true' EXIT
           for i in $(seq 1 40); do curl -sf http://127.0.0.1:3998/api/health && break; sleep 0.5; done
           TENGRI_SERVER=http://127.0.0.1:3998 timeout 120 xvfb-run -a $GODOT --path godot --rendering-driver opengl3 res://tests/online_shots.tscn
+          # the friend invite: the code sheet, a code at sign-up, a code typed later
+          TENGRI_SERVER=http://127.0.0.1:3998 timeout 120 xvfb-run -a $GODOT --path godot --rendering-driver opengl3 res://tests/invite_shots.tscn
 
       - name: Upload online flow screenshots
         # only when something failed: the artifact storage of a private repository is small

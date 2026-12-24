@@ -59,6 +59,7 @@ file (it ignores the new tables). At start the server also copies every purchase
 | `GET/POST …/staff` | staff.manage | give / take the moderator or super role |
 | `GET/POST …/settings` `{collect, reason}` | settings.manage | the collection switch |
 | `POST /api/site/hit?k=<key>` | public | the website's counter (visit, google_play, itch, windows, mac, web); 204, 60/min per IP |
+| `GET …/behavior?range` | analytics.view | what players do: session length, where they leave, screens, modes, the lesson, the new-player funnel, D1/D7/D30 |
 | `GET …/site?range` | analytics.view | the website: visits, platform-card clicks, browser games started, per day |
 
 `range` = `today | yesterday | last7 | last30 | this_month | prev_month | all | custom&from=YYYY-MM-DD&to=YYYY-MM-DD`
@@ -88,7 +89,11 @@ With it on:
 - `installation_id`: random, made once (`user://install.cfg`). A reinstall or cleared data makes a new one; it is not
   a device identifier. `session_id`: new per start and after 30 minutes in the background.
 - events: `app_open`, `app_background`, `app_foreground`, `heartbeat` (every 60 s in the foreground), `session_ended`,
-  `login`, `logout`, `registration_started`, `registration_completed`, `offline_game`, and the rewarded-ad steps
+  `login`, `logout`, `registration_started`, `registration_completed`, `offline_game`, `screen` (a scene opened:
+  `App.go`, and the first scene of a session), `game_start` (mode ai / hotseat / online / tutorial, `resumed` = a save or
+  an online game opened again), `game_end` (won / lost, rounds), `game_leave` (left before the end, its round; not sent
+  for online games), `tutorial_step` (the lesson's step id and number), `tutorial_end` (done, or closed with ✕ at a
+  step), and the rewarded-ad steps
   (`ad_request`, `ad_loaded`, `ad_load_failed`, `ad_impression`, `ad_rewarded_start`, `ad_rewarded_complete`,
   `ad_show_failed`, `ad_dismissed`, `ad_paid`).
 - device: platform, model, OS version, build, screen size, language. No IMEI, MAC, advertising id.
@@ -148,3 +153,21 @@ play. Code: `server/site-counts.ts`, the table `site_counts` (migration `analyti
 Only totals per Baku day are stored (`day, key, count`): no account, cookie, device id or address. Repeats from the
 same address within 30 minutes count once; the address is held only in memory, hashed with a key made at start, and
 forgotten after 30 minutes. These counts do not depend on the collection switch (they hold nothing about a person).
+
+## Player behaviour (page «Oyunçu davranışı»)
+
+`GET …/behavior?range` (`Analytics.behavior`), from the app's own events. A player is an installation.
+
+- **Sessions**: count, average and median foreground minutes (heartbeat seconds; a session killed before its first
+  heartbeat counts its first-to-last event, at most a minute), minutes and sessions per player, length buckets, per day.
+- **Where players leave**: each session keeps its last place (`app_sessions.last_screen`, migration `analytics-003`):
+  a scene, `game:<mode>`, `game_over:<mode>` or `tutorial:<step>`. The page lists the ended sessions by that place, and
+  the ones shorter than a minute apart.
+- **Screens**: opens, players and foreground time per scene (background time is left out, one stretch is capped at 30 min).
+- **Modes**: new games, continued ones, won, lost, left unfinished and the average round they were left at.
+- **The lesson**: players who reached each step, who finished, and where ✕ closed it.
+- **Funnel** of the installations first seen in the period: opened → lesson started → lesson finished → game started →
+  game finished → sign-up started → account made → came back another day.
+- **Retention**: D1 / D7 / D30 = came back on that local day after the first one; only first days old enough count.
+
+Nothing here is collected while the switch is off. The privacy rules describe it since version 4 (2026-12-24); events, sessions and installations not seen for `ANALYTICS_EVENT_RETENTION_DAYS` (395) are deleted.

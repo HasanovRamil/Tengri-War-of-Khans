@@ -110,6 +110,10 @@ func _build() -> void:
 		add.name = "Add"
 		row.add_child(add)
 		body.add_child(row)
+		# my invite code and link; a gift for both after the friend's first online game (ui/invite_sheet.gd)
+		var inv := Yurt.gold_button(I18n.upper(I18n.t("Dostunu dəvət et")), func(): InviteSheet.open(self, refresh), true, 54.0 * _u)
+		inv.name = "InviteFriend"
+		body.add_child(inv)
 	else:
 		var l := _text(I18n.t("Dəvət dostunun \"Dostlar\" səhifəsində görünəcək, o bir toxunuşla oyuna qoşula bilər."), 17, Yurt.SOFT)
 		l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
