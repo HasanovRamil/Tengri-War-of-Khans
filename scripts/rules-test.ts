@@ -2465,7 +2465,9 @@ for (const kingMoves of [false, true]) {
     return !b || b.naval || (b.range ?? 1) >= 3;
   });
   check(odd.length === 0, `no ruler's 11th is a cannon or a ship (${odd.map((r) => r.id).join(', ')})`);
-  check(U.baseOf[RULER_BY_ID.get('ottoman.fatih-sultan-mehmed')!.unitType!] === 'deli', 'Fatih leads with Dəli, not a cannon');
+  // the historian's list (24 Dec 2026): Fatih's Janissary shoots, on foot
+  const fatih = RULER_BY_ID.get('ottoman.fatih-sultan-mehmed')!;
+  check(fatih.unique.name.startsWith('Yeniçəri') && U.base[fatih.unitType!].range === 2 && !U.baseOf[fatih.unitType!], 'Fatih leads with the Janissary, not a cannon');
 }
 
 // Doctrine prices (shared/doctrines.json): each state's weak side costs exactly what its text says

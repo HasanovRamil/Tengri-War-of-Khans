@@ -51,7 +51,8 @@ static func ruler_of_royal(unit_type: String) -> String:
 ## What the picture of a common soldier shows ({az, en, …}), null when the common word is right
 static func name_of(rid: String, civ: String, type: String):
 	_ensure()
-	return _data.names.get(_set_of.get(rid, civ), {}).get(type)
+	var own = _data.names.get(rid, {}).get(type)  # this one ruler's word comes first
+	return own if own != null else _data.names.get(_set_of.get(rid, civ), {}).get(type)
 
 
 ## The picture of a ruler's own 11th soldier: painted for him, or the state's soldier of that kind ("royal" in the json)
@@ -61,7 +62,7 @@ static func royal_picture(unit_type: String) -> Texture2D:
 		return null
 	if not _made.has(unit_type):
 		var like := royal_kind(unit_type)
-		_made[unit_type] = _make(rid, like if like.begins_with("royal_") else unit_type)
+		_made[unit_type] = _make(rid, like if ResourceLoader.exists(DIR + like + ".webp") else unit_type)
 	return _made[unit_type]
 
 
@@ -80,6 +81,7 @@ static func picture(rid: String, type: String) -> Texture2D:
 		var dress: String = _set_of[rid]
 		if Rules.is_naval(type):
 			dress = _data.fleets.get(dress, dress)
+		dress = _data.wear.get(rid, {}).get(type, dress)
 		_made[key] = _make(rid, "%s_%s" % [dress, type])
 	return _made[key]
 
