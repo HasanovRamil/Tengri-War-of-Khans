@@ -164,12 +164,15 @@ func _build_wide(vs: Vector2) -> void:
 	for i in planks.size():
 		_big_tile(planks[i], Rect2(Vector2(x0 + (bw + gap) * i, o.y + 262.0 * _u), Vector2(bw, 220.0 * _u)))
 	# the four small tiles and the daily chain
+	# above the row of small buttons at the bottom left: on a 16:9 screen the store tile reached down into it
+	var row_top := vs.y - 94.0 * _u
+	var ty := minf(552.0, (row_top - 8.0 * _u - o.y) / _u - 142.0)
 	var tiles := _tile_specs()
 	var sw := 142.0 * _u
 	for i in tiles.size():
-		_tile(tiles[i], Rect2(at.call(352 + 160 * i, 552), Vector2(sw, sw)), 17.0 * _u, true)
-	_daily_chain(Rect2(at.call(1012, 552), Vector2(312, 168) * _u), true)
-	_small_buttons(Vector2(18.0 * _u, vs.y - 94.0 * _u), 48.0 * _u)
+		_tile(tiles[i], Rect2(at.call(352 + 160 * i, ty), Vector2(sw, sw)), 17.0 * _u, true)
+	_daily_chain(Rect2(at.call(1012, ty), Vector2(312, 168) * _u), true)
+	_small_buttons(Vector2(18.0 * _u, row_top), 48.0 * _u)
 	_note(vs.y - 14.0 * _u)
 
 

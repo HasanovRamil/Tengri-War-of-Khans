@@ -90,6 +90,7 @@ static func _plank_title(text: String, size: int) -> Control:
 ## The square carved close button (✕) of the screens
 static func close_btn(cb: Callable, side := 52.0) -> Button:
 	var b := Button.new()
+	b.add_to_group(UiKit.BACK_CLOSES)
 	b.name = "Close"
 	b.focus_mode = Control.FOCUS_NONE
 	b.custom_minimum_size = Vector2(side, side)
@@ -729,6 +730,7 @@ static func composer(g, p: Dictionary, mode: String) -> void:
 	heading.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	head.add_child(heading)
 	var close_btn := UiKit.button("× " + I18n.t("Bağla"), func(): overlay.queue_free(), "second")
+	close_btn.add_to_group(UiKit.BACK_CLOSES)
 	close_btn.custom_minimum_size = Vector2(104, 44)
 	head.add_child(close_btn)
 	# The main diplomacy close button sits behind this modal. Tapping outside

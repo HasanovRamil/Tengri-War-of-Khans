@@ -450,6 +450,7 @@ func confirm(title: String, body: String, yes: String, cb: Callable) -> void:
 	row.add_theme_constant_override("separation", 10)
 	v.add_child(row)
 	var no := UiKit.button(I18n.t("Ləğv et"), func(): bg.queue_free())
+	no.add_to_group(UiKit.BACK_CLOSES)
 	no.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	row.add_child(no)
 	var ok := UiKit.button(yes, func(): bg.queue_free(); cb.call(), "danger")
@@ -1605,6 +1606,7 @@ func _open_turn_order() -> void:
 	tl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	head.add_child(tl)
 	var close_b := UiKit.button("✕", func(): overlay.queue_free(), "second")
+	close_b.add_to_group(UiKit.BACK_CLOSES)
 	close_b.custom_minimum_size = Vector2(44, 44)
 	head.add_child(close_b)
 	v.add_child(OrderDraw.rounds_box(plan, int(plan.round), 3))

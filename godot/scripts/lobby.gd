@@ -176,7 +176,10 @@ func _code_row() -> Control:
 		DisplayServer.clipboard_set(str(g.code))
 		# a tick for a moment says it was copied
 		copy.text = "✓"
-		get_tree().create_timer(1.2).timeout.connect(func(): if is_instance_valid(copy): copy.text = "📋"))
+		# (the button's own tween: it goes with the button when the page is rebuilt or left)
+		var tw := copy.create_tween()
+		tw.tween_interval(1.2)
+		tw.tween_callback(func(): copy.text = "📋"))
 	copy.name = "CopyCode"
 	copy.tooltip_text = I18n.t("Kodu kopyala")
 	row.add_child(copy)

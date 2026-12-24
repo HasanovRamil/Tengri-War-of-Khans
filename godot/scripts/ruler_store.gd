@@ -418,6 +418,12 @@ func _card(civ: String) -> Control:
 	name.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	name.autowrap_mode = TextServer.AUTOWRAP_OFF
 	name.clip_text = true
+	name.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	name.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	name.size_flags_vertical = Control.SIZE_FILL
+	# a long name in a narrow card: smaller, then on two lines (it was cut at both ends)
+	name.set_meta("ts", true)
+	ribbon.resized.connect(func(): _fit_name(name, ribbon.size.x - 16.0))
 	ribbon.add_child(name)
 	layers.add_child(ribbon)
 	# the three rulers
@@ -498,6 +504,12 @@ func _slot(civ: String, lvl: int) -> Control:
 	lv.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	lv.add_theme_color_override("font_outline_color", Color("1d1712"))
 	lv.add_theme_constant_override("outline_size", 4)
+	# in a narrow card only the numbers: the whole line ran into the next ruler's
+	lv.clip_text = true
+	var long_text := lv.text
+	lv.resized.connect(func():
+		var tw := lv.get_theme_font("font").get_string_size(long_text, HORIZONTAL_ALIGNMENT_LEFT, -1, lv.get_theme_font_size("font_size")).x
+		lv.text = long_text if tw <= lv.size.x else "%d · %d ⚔" % [lvl, ArmyView.units_of(civ, lvl - 1).size()])
 	v.add_child(lv)
 	var chip_text: String
 	var chip_col: Color
@@ -530,6 +542,34 @@ static func _chip(text: String, c: Color) -> Control:
 	l.clip_text = true
 	p.add_child(l)
 	return p
+
+
+static func _fit_name(l: Label, w: float) -> void:
+	if w <= 0.0:
+		return
+	var f := l.get_theme_font("font")
+	var top := roundi(19 * App.text_factor())
+	for fs in range(top, 13, -1):
+		if f.get_string_size(l.text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x <= w - 4.0:
+			l.add_theme_font_size_override("font_size", fs)
+			return
+	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	l.max_lines_visible = 2
+	l.add_theme_constant_override("line_spacing", -4)
+	for fs in range(14, 9, -1):
+		l.add_theme_font_size_override("font_size", fs)
+		var full := f.get_multiline_string_size(l.text, HORIZONTAL_ALIGNMENT_LEFT, w - 4.0, fs).y
+		if full <= f.get_height(fs) * 2.0 + 1.0 and _widest_word(f, l.text, fs) <= w - 4.0:
+			break
+	# room for both lines (a Label only shows the lines it has the height for)
+	l.custom_minimum_size.y = ceilf(f.get_height(l.get_theme_font_size("font_size")) * 2.0)
+
+
+static func _widest_word(f: Font, text: String, fs: int) -> float:
+	var m := 0.0
+	for word in text.split(" "):
+		m = maxf(m, f.get_string_size(word, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x)
+	return m
 
 
 func _make_detail_dock() -> Control:

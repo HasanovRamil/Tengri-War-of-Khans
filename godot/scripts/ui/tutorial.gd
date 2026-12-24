@@ -286,7 +286,10 @@ func _show() -> void:
 		"practice_lumber":
 			var lumber = _practice_tile("lumber")
 			if lumber == null:
-				_skip_soon(I18n.t("Odunçu daxması tikmək üçün boş meşə xanası və ya taxta çatmır."))
+				if not Data.has_tech(_me().techs, _me().civId, "forestry"):
+					_skip_soon(I18n.t("Odunçu daxması üçün əvvəl «{t}» araşdırması lazımdır.", {"t": I18n.tech_name("forestry")}))
+				else:
+					_skip_soon(I18n.t("Odunçu daxması tikmək üçün boş meşə xanası və ya yemək çatmır."))
 				return
 			_say(I18n.t("TƏCRÜBƏ 1/5 — Odunçu daxması tik"), I18n.t("Qızıl halqalı xanaya toxun və «Odunçu daxması» seç. Tikinti əmrini verəndə bu addım bitir."))
 			_point(Vector2i(lumber.x, lumber.y))

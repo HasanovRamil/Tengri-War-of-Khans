@@ -345,7 +345,8 @@ static func _thousands(n: int) -> String:
 
 ## A section of a screen without the big panel: the smaller carved frame (profile)
 static func section_box(pad := 22.0) -> StyleBoxTexture:
-	return box_of("yt_panel_s", 43, 1.0, Vector4(pad, pad, pad, pad))
+	# wider at the sides: the carved rim is about 22 px, and a line of text began on it
+	return box_of("yt_panel_s", 43, 1.0, Vector4(pad * 1.4, pad, pad * 1.4, pad))
 
 
 ## The dark panel with carved corners over `r` (corner: how big the carved corners are drawn)

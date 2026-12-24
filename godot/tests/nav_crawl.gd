@@ -6,6 +6,8 @@ extends Node
 ## NAV_WIDE=1 uses a 1280×800 PC window. Screenshots of each screen go to <tmp>/godot_nav[_wide]/.
 ## Exit 1 when a button caused a script error.
 const Privacy := preload("res://scripts/ui/privacy.gd")
+## the server asks the age at sign-up: an adult, so no parent's consent
+const SIGNUP_AGE := {"birthYear": 1990, "birthMonth": 5, "parentConsent": false}
 
 var OUT := ""
 var errors: Array = []
@@ -61,6 +63,10 @@ func _ready() -> void:
 		["setup", func(): Setup.mode = "hotseat"],
 		["store", func(): StoreScreen.return_to_scene = "home"],
 		["account", func(): AccountScreen.return_to_scene = "online"],
+		["achievements", func(): pass],
+		["collection", func(): CollectionScreen.detail_id = ""],
+		["leaderboard", func(): pass],
+		["streak", func(): pass],
 	]
 	await _crawl(screens)
 	if OS.get_environment("TENGRI_SERVER") != "":
@@ -72,7 +78,14 @@ func _ready() -> void:
 				["friends", func(): Friends.invite_game = ""],
 				["setup", func(): Setup.mode = "create"],
 				["store", func(): StoreScreen.return_to_scene = "online"],
+				["mail", func(): pass],
+				["ledger", func(): pass],
+				["complaints", func(): pass],
+				["leaderboard", func(): pass],
+				["streak", func(): pass],
 			], "in")
+		else:
+			errors.append("sign-up :: the signed-in screens were NOT visited")
 		Net.logout()
 	print("\n===== NAV REPORT =====")
 	for r in report:
@@ -93,7 +106,7 @@ func _ready() -> void:
 
 func _login() -> bool:
 	var stamp := str(Time.get_ticks_usec() % 100000)
-	var r: Dictionary = await Net.start_signup("Nav" + stamp, "nav%s@example.com" % stamp, "parol123", Privacy.version())
+	var r: Dictionary = await Net.start_signup("Nav" + stamp, "nav%s@example.com" % stamp, "parol123", Privacy.version(), SIGNUP_AGE)
 	if not r.ok:
 		print("login failed: ", r)
 		return false

@@ -1215,6 +1215,7 @@ func _ruler_sheet(id: String) -> void:
 	o.add_child(t3)
 	var close := _picture_button(o, "on_join", Rect2(at + Vector2(110, h - 90) * _u, Vector2(180, 56) * _u), _close_modal)
 	close.name = "Close"
+	close.add_to_group(UiKit.BACK_CLOSES)
 	_label_on(close, I18n.upper(I18n.t("Bağla")), Vector2(close.get_meta("tex_w", 140.0) / 2.0, close.get_meta("tex_h", 56.0) / 2.0), 18, CREAM, 120)
 	if not mine and _direct(r):
 		var buy := _picture_button(o, "on_gold", Rect2(at + Vector2(356, h - 94) * _u, Vector2(210, 64) * _u), func():
@@ -1521,6 +1522,7 @@ func _confirm(text: String, ok_text: String, cb: Callable) -> void:
 	_label_on(ok, I18n.upper(ok_text), Vector2(105, 32), 23, CREAM, 160)
 	var no := _picture_button(o, "on_join", Rect2(at + Vector2(110, 170) * _u, Vector2(180, 56) * _u), _close_modal)
 	no.name = "Cancel"
+	no.add_to_group(UiKit.BACK_CLOSES)
 	_label_on(no, I18n.upper(I18n.t("Ləğv et")), Vector2(no.get_meta("tex_w", 140.0) / 2.0, no.get_meta("tex_h", 56.0) / 2.0), 18, CREAM, 120)
 
 

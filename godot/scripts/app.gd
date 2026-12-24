@@ -36,6 +36,8 @@ func _ready() -> void:
 		cfg.set_value("app", "ai_games_done", 0)
 		cfg.save(SETTINGS)
 	get_tree().node_added.connect(_on_node_added)
+	# Android's Back closes a window or goes one screen back (go_back); without this it closed the whole game
+	get_tree().quit_on_go_back = false
 	reminders = Reminders.new()
 	reminders.name = "Reminders"
 	add_child(reminders)
@@ -152,6 +154,49 @@ func pick_difficulty(id: String) -> void:
 	cfg.load(SETTINGS)
 	cfg.set_value("app", "difficulty_pick", id)
 	cfg.save(SETTINGS)
+
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_WM_GO_BACK_REQUEST:
+		go_back.call_deferred() # after the notification has gone through the tree
+
+
+## Android's Back button: the top window closes, else the screen's own "‹" is pressed, in a game the menu
+## opens, and on the home screen the game closes. Close buttons are in the group UiKit.BACK_CLOSES.
+func go_back() -> void:
+	if get_tree().root.has_node("PrivacyAsk") and not get_tree().root.has_node("AgeSheet"):
+		Layout.quit_game() # the rules must be answered: there is nothing to go back to
+		return
+	var closers := get_tree().get_nodes_in_group(UiKit.BACK_CLOSES)
+	closers.reverse()
+	for b in closers:
+		if b.is_visible_in_tree() and not _going(b):
+			b.pressed.emit()
+			return
+	var s := get_tree().current_scene
+	if s == null:
+		return
+	if s.scene_file_path.ends_with("/home.tscn"):
+		Layout.quit_game()
+	elif s.scene_file_path.ends_with("/game.tscn"):
+		s._open_menu()
+	elif s.get("_modal") is Node and is_instance_valid(s.get("_modal")):
+		return # a chest is opening: wait for its button
+	else:
+		var back := s.find_child("Back", true, false) as BaseButton
+		if back != null:
+			back.pressed.emit()
+		else:
+			go("home")
+
+
+## Is this node, or anything it stands in, already being removed?
+func _going(n: Node) -> bool:
+	while n != null:
+		if n.is_queued_for_deletion():
+			return true
+		n = n.get_parent()
+	return false
 
 
 func go(scene: String) -> void:
