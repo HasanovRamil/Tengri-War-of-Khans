@@ -232,6 +232,9 @@ jobs:
           N=$BUILD
           mkdir -p build/godot/web build/godot/windows build/godot/macos build/godot/dist
           sed -i "s/^application\/short_version=.*/application\/short_version=\"1.0.${N}\"/; s/^application\/version=.*/application\/version=\"1.0.${N}\"/" godot/export_presets.cfg
+          # the notification plugin copies its icons into res://android/build/res when Android exports start:
+          # keep Godot from importing them there (a .png.import in res/ breaks the Gradle build of the AAB)
+          mkdir -p godot/android/build && touch godot/android/build/.gdignore
           $GODOT --headless --path godot --export-debug "Android" ../build/godot/tengri.apk
           $GODOT --headless --path godot --export-release "Windows" ../build/godot/windows/Tengri.exe
           $GODOT --headless --path godot --export-pack "Windows" ../build/godot/dist/tengri-$N.pck
@@ -287,6 +290,8 @@ jobs:
           unzip -qo ~/.local/share/godot/export_templates/${GODOT_VERSION}.stable/android_source.zip -d godot/android/build
           echo "${GODOT_VERSION}.stable" > godot/android/.build_version
           touch godot/android/build/.gdignore
+          # Gradle takes only .png/.xml in res/: drop any .import Godot left there (notification plugin icons)
+          find godot/android/build -name '*.import' -delete
           # R8: shrink/obfuscate the Android Java/JNI shell of the signed release AAB
           python3 scripts/ci/android-r8.py godot/android/build
           # Inject release keystore settings into Android AAB preset

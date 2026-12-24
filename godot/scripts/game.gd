@@ -999,6 +999,15 @@ func _update_hover(at := Vector2(-1, -1)) -> void:
 	_hover.visible = true
 
 
+## The first finished game: ask once whether phone notifications may come (Android; scripts/reminders.gd)
+func _ask_notifications() -> void:
+	if App.reminders == null or mode == "hotseat":
+		return
+	get_tree().create_timer(1.2).timeout.connect(func():
+		if is_instance_valid(self) and is_inside_tree():
+			App.reminders.after_game(_ui))
+
+
 func start_tutorial() -> void:
 	_ui.add_child(Tutorial.make(self))
 
@@ -1094,6 +1103,7 @@ func _track_end(won: bool) -> void:
 
 func _game_over() -> void:
 	_count_ai_end()
+	_ask_notifications()
 	var w = state.get("winner")
 	var won: bool = state.get("winners", []).has(ME)
 	_track_end(won)
@@ -1116,6 +1126,7 @@ func _game_over() -> void:
 func _defeated() -> void:
 	_count_ai_end()
 	_track_end(false)
+	_ask_notifications()
 	Sfx.play("defeat")
 	close_screen()
 	var parts := Screens.sheet(self, I18n.t("Məğlub oldun"))

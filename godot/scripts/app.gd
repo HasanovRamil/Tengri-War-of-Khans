@@ -17,6 +17,8 @@ var pending := {}
 
 ## New players: until this many games against the computer are finished, "Oyunu qur" starts on Asan
 const NEW_PLAYER_GAMES := 2
+## phone notifications (Android only; does nothing elsewhere): scripts/reminders.gd
+var reminders: Reminders
 
 
 func _ready() -> void:
@@ -34,6 +36,9 @@ func _ready() -> void:
 		cfg.set_value("app", "ai_games_done", 0)
 		cfg.save(SETTINGS)
 	get_tree().node_added.connect(_on_node_added)
+	reminders = Reminders.new()
+	reminders.name = "Reminders"
+	add_child(reminders)
 
 
 func text_factor() -> float:

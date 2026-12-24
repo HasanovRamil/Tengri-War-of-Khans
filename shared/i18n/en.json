@@ -1866,7 +1866,16 @@
     "Dostun səni Tengri: War of Khans oyununa dəvət edir": "Your friend invites you to play Tengri: War of Khans",
     "Oyunu yüklə, qeydiyyatda bu dəvət kodunu yaz. İlk onlayn oyunundan sonra ikiniz də {qut} Qut alacaqsınız.": "Get the game and enter this invite code when you sign up. After your first online game you both get {qut} Qut.",
     "Google Play-dən yüklə": "Get it on Google Play",
-    "Brauzerdə oyna": "Play in the browser"
+    "Brauzerdə oyna": "Play in the browser",
+    "Xatırlatmalar": "Reminders",
+    "Gündəlik mükafat və yarımçıq oyun": "Daily reward and unfinished game",
+    "Gündəlik mükafat və yarımçıq oyun, gündə ən çox bir dəfə.": "Daily reward and unfinished game, at most once a day.",
+    "İndi yox": "Not now",
+    "İmperiyan {n}-ci turda qalıb": "Your empire is waiting in turn {n}",
+    "Bu günün mükafatı səni gözləyir": "Today's reward is waiting for you",
+    "Bildirişlər": "Notifications",
+    "Gündəlik mükafatını və yarımçıq oyununu unutmamaq üçün sənə gündə ən çox bir bildiriş göndərək?": "Shall we send you at most one notification a day so you don't miss your daily reward or unfinished game?",
+    "İcazə ver": "Allow"
   },
   "data": {
     "civs": {
