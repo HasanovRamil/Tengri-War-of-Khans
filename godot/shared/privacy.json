@@ -1,6 +1,6 @@
 {
-  "version": 3,
-  "updated": "2026-12-19",
+  "version": 4,
+  "updated": "2026-12-24",
   "owner": "Ramil Hasanov",
   "email": "ramilhasanov2000@gmail.com",
   "address": "",
@@ -46,11 +46,11 @@
   "texts": {
     "az": {
       "title": "Qaydalar: İstifadə şərtləri və Məxfilik siyasəti",
-      "updated": "Son yenilənmə: 19 dekabr 2026 · Versiya 3",
+      "updated": "Son yenilənmə: 24 dekabr 2026 · Versiya 4",
       "intro": [
         "Bu sənəd «Tengri: War of Khans» oyununun (bundan sonra «Oyun») istifadə şərtlərini və Oyunda hesab yaratdığınız zaman məlumatlarınızla nə etdiyimizi izah edir.",
         "Oyunu bütün dünyada oynayırlar, ona görə bu qaydaları ən sərt qanunlara görə yazmışıq: Avropa İttifaqının GDPR-ı, Böyük Britaniyanın UK GDPR-ı, Türkiyənin KVKK-sı (6698 saylı Qanun), Braziliyanın LGPD-si, Cənubi Koreyanın PIPA-sı, ABŞ-ın COPPA və Kaliforniyanın CCPA/CPRA qanunları, Hindistanın DPDP Qanunu, Braziliyanın Rəqəmsal ECA-sı və Azərbaycan Respublikasının «Fərdi məlumatlar haqqında» Qanunu. Hər kəs üçün eyni qoruma işləyir. 16-cı bölmədə ölkənizə aid əlavə hüquqlar var. Bir qayda ilə ölkənizin qanunu fərqlənsə, sizin üçün daha qoruyucu olan tətbiq olunur.",
-        "Hesab yaratmazdan əvvəl bu mətni diqqətlə oxuyun. Hesabsız, kompüterə qarşı və ya bir cihazda oynamaq üçün hesab lazım deyil və o oyunlar serverə göndərilmir."
+        "Hesab yaratmazdan əvvəl bu mətni diqqətlə oxuyun. Hesabsız, kompüterə qarşı və ya bir cihazda oynamaq üçün hesab lazım deyil və o oyunların gedişi serverə göndərilmir. Tətbiqdən istifadə statistikası (3-cü bölmə) isə hesab olmadan da göndərilir."
       ],
       "sections": [
         {
@@ -89,6 +89,7 @@
             "• **Qut və mükafatlar**: Qut balansınız və onun tarixçəsi (nə vaxt nə qazandınız və ya xərclədiniz), açdığınız sandıqlar və onlardan çıxanlar, səviyyəniz və XP, giriş günləri, gündəlik tapşırıqlar və həftəlik liderlik cədvəlindəki nəticələriniz.",
             "• **Mükafatlı videolar** (yalnız baxsanız): Google-un videoya baxıldığını təsdiqləyən imzalı xəbəri: hesab nömrəniz, mükafat və əməliyyat kodu.",
             "• **İstifadə sayları**: girişlərin və tətbiqi açmağın sayı, tətbiqdə keçirdiyiniz vaxt, oflayn oyunların sayı, sonuncu dəfə nə vaxt Oyunda olduğunuz.",
+            "• **Tətbiqdən istifadə statistikası** (hesabınız olsa da, olmasa da): tətbiqin bu quraşdırma üçün yaratdığı təsadüfi kod (cihaz identifikatoru deyil: tətbiqi silsəniz və ya məlumatlarını təmizləsəniz, yenisi yaranır), tətbiqi nə vaxt açıb bağladığınız və onun ekranda nə qədər açıq qaldığı, hansı ekranları açdığınız, hansı oyun rejimini başladığınız, bitirdiyiniz və ya yarımçıq qoyduğunuz (tur nömrəsi ilə), təlimin hansı addımına çatdığınız, cihazın modeli, əməliyyat sistemi, tətbiqin versiyası, ekran ölçüsü və dil. Oyundakı əmrləriniz və yazdığınız heç nə göndərilmir. Bunu yalnız öz serverimizdə, Oyunu yaxşılaşdırmaq üçün saxlayırıq.",
             "• **Şikayətlər**: göndərdiyiniz və ya sizin haqqınızda göndərilən şikayətlər və onların nəticəsi.",
             "• **Texniki məlumatlar**: girişin davam etməsi üçün giriş açarı (token) və Google Play-in tətbiqin orijinal olub-olmadığını yoxlamasının nəticəsi.",
             "• **IP ünvanı**: ölkəyə görə qiymət göstərmək və pullu sandıqların orada icazəli olub-olmadığını yoxlamaq üçün ölkəniz IP ünvanından serverin öz bazası ilə (MaxMind GeoLite2) təyin olunur, IP heç yerə göndərilmir. Sui-istifadəyə qarşı (məsələn, bir cihazdan çox kod istənməsin deyə) IP ən çox 1 saat serverin yaddaşında qalır və diskə yazılmır.",
@@ -101,7 +102,7 @@
             "• **Hesabı yaratmaq, giriş, hesabın bərpası, onlayn oyunlar, dostlar, nailiyyətlər, alınmış hökmdarları bütün cihazlarda açmaq**: sizinlə bağladığımız müqavilə (bu şərtlər) üçün zəruridir. (GDPR 6(1)(b), KVKK 5(2)(c), LGPD 7(V))",
             "• **Qut, sandıqlar, mükafatlar, tapşırıqlar və liderlik cədvəli**: sizinlə müqaviləmiz üçün zəruridir. (GDPR 6(1)(b), KVKK 5(2)(c), LGPD 7(V))",
             "• **Yaş yoxlaması, valideyn razılığı və alış qeydləri**: hüquqi öhdəliklərimiz. (GDPR 6(1)(c), KVKK 5(2)(ç), LGPD 7(II))",
-            "• **Təhlükəsizlik, saxtakarlığa və sui-istifadəyə qarşı mübarizə, şikayətlərə baxmaq, xətaları düzəltmək, ümumi saylara baxıb Oyunu yaxşılaşdırmaq**: qanuni maraqlarımız; bu maraqların sizin hüquqlarınızdan üstün olmadığını yoxlamışıq və etiraz edə bilərsiniz. (GDPR 6(1)(f), KVKK 5(2)(f), LGPD 7(IX))",
+            "• **Təhlükəsizlik, saxtakarlığa və sui-istifadəyə qarşı mübarizə, şikayətlərə baxmaq, xətaları düzəltmək, ümumi saylara və tətbiqdən istifadə statistikasına baxıb Oyunu yaxşılaşdırmaq**: qanuni maraqlarımız; bu maraqların sizin hüquqlarınızdan üstün olmadığını yoxlamışıq və etiraz edə bilərsiniz. (GDPR 6(1)(f), KVKK 5(2)(f), LGPD 7(IX))",
             "• **Məlumatların ölkədən kənara ötürülməsi** (6-cı bölmə) və qanunun razılıq tələb etdiyi başqa hallar: razılığınız. Razılığı istənilən vaxt geri götürə bilərsiniz.",
             "Məlumatlarınızı sizə reklam göstərmək, sizin haqqınızda profil yaratmaq, sizi başqa saytlarda və tətbiqlərdə izləmək və ya hüquqi nəticəsi olan avtomatik qərarlar qəbul etmək üçün **istifadə etmirik**. Mükafatlı videolardakı reklamlar heç vaxt fərdiləşdirilmir (10-cu bölmə)."
           ]
@@ -135,6 +136,7 @@
             "• **Təsdiq kodları**: 10 dəqiqə; təsdiqlənməmiş qeydiyyat yalnız serverin yaddaşında, növbəti yenidən başlamağa qədər.",
             "• **IP ünvanı**: ən çox 1 saat, yalnız yaddaşda.",
             "• **Baxılmış şikayətlər**: 1 il, sonra silinir.",
+            "• **Tətbiqdən istifadə statistikası**: ən çox 13 ay, sonra silinir. Hesabı silsəniz, hesabınıza bağlı olanlar dərhal silinir.",
             "• **Ehtiyat surətlər və texniki jurnallar** (əgər varsa): ən çox 30 gün, sonra özü silinir.",
             "Məlumat silinəndə bərpa olunmayacaq şəkildə silinir."
           ]
@@ -167,7 +169,7 @@
         {
           "title": "10. Reklam, izləmə, kukilər və məktublar",
           "paras": [
-            "• Oyunda **banner, özü açılan reklam və istəmədiyiniz reklam yoxdur**, analitika şirkətlərinin izləmə alətləri yoxdur.",
+            "• Oyunda **banner, özü açılan reklam və istəmədiyiniz reklam yoxdur**, analitika şirkətlərinin izləmə alətləri yoxdur: tətbiqdən istifadə statistikası (3-cü bölmə) yalnız öz serverimizə gedir.",
             "• **Mükafatlı videolar** (Oyun təklif edən yerdə): bir az Qut almaq üçün qısa reklama baxmağı özünüz seçə bilərsiniz. Düyməni basmasanız heç nə göstərilmir və heç vaxt basmasanız heç nə itirmirsiniz. Video **Google AdMob**-dan gəlir: onu göstərmək üçün Google cihazınızın reklam identifikatorunu, IP ünvanını və cihaz məlumatlarını öz məxfilik siyasəti ilə (policies.google.com/privacy) alır.",
             "• Google-dan hamıya **yalnız fərdiləşdirilməmiş reklam** göstərməsini istəyirik və istifadəçinin azyaşlı ola biləcəyini bildiririk. Məlumatlarınızı reklam üçün «satmırıq» və «paylaşmırıq». Avropa İttifaqında/AİZ-də, Böyük Britaniyada və İsveçrədə Google əvvəlcə cihazınızda yaddaşdan istifadə üçün icazə soruşa bilər; «yox» desəniz, məhdud reklam göstərir.",
             "• Cihazınızda reklam identifikatorunu istənilən vaxt silə və ya sıfırlaya bilərsiniz (Android: Ayarlar → Məxfilik → Reklamlar).",
@@ -258,11 +260,11 @@
     },
     "en": {
       "title": "Rules: Terms of Use and Privacy Policy",
-      "updated": "Last updated: 19 December 2026 · Version 3",
+      "updated": "Last updated: 24 December 2026 · Version 4",
       "intro": [
         "This document sets out the terms of use of «Tengri: War of Khans» (the «Game») and explains what we do with your data when you create an account in the Game.",
         "People play the Game all over the world, so we wrote these rules to the strictest laws: the EU GDPR, the UK GDPR, Turkey's KVKK (Law No. 6698), Brazil's LGPD, South Korea's PIPA, the US COPPA California's CCPA/CPRA, India's DPDP Act, Brazil's Digital ECA, and the Law of the Republic of Azerbaijan «On Personal Data». Everyone gets the same protection. Section 16 lists extra rights for your country. Where a rule here differs from your country's law, whichever protects you more applies.",
-        "Please read this text carefully before you create an account. You need no account to play without one, against the computer or on one device, and those games are not sent to the server."
+        "Please read this text carefully before you create an account. You need no account to play without one, against the computer or on one device, and the course of those games is not sent to the server. App usage statistics (section 3) are sent without an account too."
       ],
       "sections": [
         {
@@ -301,6 +303,7 @@
             "• **Qut and rewards**: your Qut balance and its history (what you got or spent, and when), chests you opened and what came out, your level and XP, sign-in days, daily missions, and your weekly leaderboard results.",
             "• **Rewarded videos** (only if you watch one): Google's signed confirmation that a video was watched, with your account number, the reward and a transaction code.",
             "• **Usage counts**: how many times you signed in and opened the app, time spent in the app, the number of offline games, and when you were last in the Game.",
+            "• **App usage statistics** (with or without an account): a random code the app makes for this installation (not a device identifier: uninstalling the app or clearing its data makes a new one), when you open and close the app and how long it is on screen, which screens you open, which game mode you start, finish or leave unfinished (with the round number), which tutorial step you reach, the device model, operating system, app version, screen size and language. Your orders in the game and anything you type are not sent. We keep this only on our own server, to improve the Game.",
             "• **Reports**: reports you send or that are sent about you, and their outcome.",
             "• **Technical data**: the sign-in key (token) that keeps you signed in, and Google Play's verdict on whether the app is genuine.",
             "• **IP address**: to show prices for your country and to check whether paid chests are allowed there, the server looks up your country from the IP in its own database (MaxMind GeoLite2); the IP is not sent anywhere. Against abuse (for example too many codes from one device) the IP stays in the server's memory for at most 1 hour and is never written to disk.",
@@ -313,7 +316,7 @@
             "• **Creating the account, signing in, recovering it, online games, friends, achievements, unlocking bought rulers on all devices**: necessary for our contract with you (these terms). (GDPR 6(1)(b), KVKK 5(2)(c), LGPD 7(V))",
             "• **Qut, chests, rewards, missions and the leaderboard**: necessary for our contract with you. (GDPR 6(1)(b), KVKK 5(2)(c), LGPD 7(V))",
             "• **Age check, parental consent and purchase records**: our legal obligations. (GDPR 6(1)(c), KVKK 5(2)(ç), LGPD 7(II))",
-            "• **Security, fighting cheating and abuse, handling reports, fixing bugs, improving the Game from overall counts**: our legitimate interests; we checked that they do not override your rights, and you can object. (GDPR 6(1)(f), KVKK 5(2)(f), LGPD 7(IX))",
+            "• **Security, fighting cheating and abuse, handling reports, fixing bugs, improving the Game from overall counts and app usage statistics**: our legitimate interests; we checked that they do not override your rights, and you can object. (GDPR 6(1)(f), KVKK 5(2)(f), LGPD 7(IX))",
             "• **Transfer of data abroad** (section 6) and any other case where the law requires consent: your consent. You can withdraw it at any time.",
             "We **do not use** your data to show you ads, to build a profile about you, to track you on other sites and apps, or for automated decisions with legal effects. The ads in rewarded videos are never personalised (section 10)."
           ]
@@ -347,6 +350,7 @@
             "• **Confirmation codes**: 10 minutes; an unconfirmed sign-up stays only in the server's memory, until its next restart at the latest.",
             "• **IP address**: at most 1 hour, in memory only.",
             "• **Closed reports**: 1 year, then deleted.",
+            "• **App usage statistics**: at most 13 months, then deleted. If you delete your account, those linked to it are deleted at once.",
             "• **Backups and technical logs** (if any): at most 30 days, then deleted automatically.",
             "Deleted data is deleted so that it cannot be recovered."
           ]
@@ -379,7 +383,7 @@
         {
           "title": "10. Ads, tracking, cookies and e-mails",
           "paras": [
-            "• The Game has **no banners, no pop-up ads and no ads you did not ask for**, and no tracking tools from analytics companies.",
+            "• The Game has **no banners, no pop-up ads and no ads you did not ask for**, and no tracking tools from analytics companies: app usage statistics (section 3) go only to our own server.",
             "• **Rewarded videos** (where the Game offers them): you may choose to watch a short ad to get a little Qut. Nothing is shown unless you press the button, and you lose nothing if you never do. The video comes from **Google AdMob**: to show it, Google receives your device's advertising ID, IP address and device data, under its own privacy policy (policies.google.com/privacy).",
             "• We ask Google to show **only non-personalised ads** to everyone, and we tell it that the user may be a minor. We do not «sell» or «share» your data for advertising. In the EU/EEA, the UK and Switzerland, Google may first ask whether it may use storage on your device; if you say no, it shows limited ads.",
             "• You can delete or reset the advertising ID on your device at any time (Android: Settings → Privacy → Ads).",
@@ -470,11 +474,11 @@
     },
     "tr": {
       "title": "Kurallar: Kullanım Koşulları ve Gizlilik Politikası",
-      "updated": "Son güncelleme: 19 Aralık 2026 · Sürüm 3",
+      "updated": "Son güncelleme: 24 Aralık 2026 · Sürüm 4",
       "intro": [
         "Bu belge «Tengri: War of Khans» oyununun (bundan sonra «Oyun») kullanım koşullarını ve Oyunda hesap oluşturduğunuzda verilerinizle ne yaptığımızı açıklar.",
         "Oyun dünyanın her yerinde oynanıyor; bu yüzden bu kuralları en katı yasalara göre yazdık: Avrupa Birliği GDPR, Birleşik Krallık UK GDPR, Türkiye KVKK (6698 sayılı Kanun), Brezilya LGPD, Güney Kore PIPA, ABD COPPA ve Kaliforniya CCPA/CPRA, Hindistan DPDP Kanunu, Brezilya Dijital ECA ile Azerbaycan Cumhuriyeti «Kişisel Veriler Hakkında» Kanunu. Herkes aynı korumayı alır. 16. bölümde ülkenize özgü ek haklar var. Buradaki bir kural ülkenizin yasasından farklıysa, sizi daha çok koruyan uygulanır.",
-        "Hesap oluşturmadan önce bu metni dikkatle okuyun. Hesapsız, bilgisayara karşı veya tek cihazda oynamak için hesap gerekmez ve bu oyunlar sunucuya gönderilmez."
+        "Hesap oluşturmadan önce bu metni dikkatle okuyun. Hesapsız, bilgisayara karşı veya tek cihazda oynamak için hesap gerekmez ve bu oyunların akışı sunucuya gönderilmez. Uygulama kullanım istatistikleri (3. bölüm) ise hesap olmadan da gönderilir."
       ],
       "sections": [
         {
@@ -513,6 +517,7 @@
             "• **Qut ve ödüller**: Qut bakiyeniz ve geçmişi (ne zaman ne kazandığınız veya harcadığınız), açtığınız sandıklar ve içinden çıkanlar, seviyeniz ve XP'niz, giriş günleri, günlük görevler ve haftalık liderlik tablosundaki sonuçlarınız.",
             "• **Ödüllü videolar** (yalnızca izlerseniz): Google'ın bir videonun izlendiğini doğrulayan imzalı bildirimi: hesap numaranız, ödül ve işlem kodu.",
             "• **Kullanım sayıları**: giriş ve uygulamayı açma sayısı, uygulamada geçirdiğiniz süre, çevrimdışı oyun sayısı, Oyunda en son ne zaman bulunduğunuz.",
+            "• **Uygulama kullanım istatistikleri** (hesabınız olsun ya da olmasın): uygulamanın bu kurulum için oluşturduğu rastgele kod (cihaz kimliği değildir: uygulamayı silerseniz veya verilerini temizlerseniz yenisi oluşur), uygulamayı ne zaman açıp kapattığınız ve ekranda ne kadar açık kaldığı, hangi ekranları açtığınız, hangi oyun modunu başlattığınız, bitirdiğiniz veya yarım bıraktığınız (tur numarasıyla), eğitimin hangi adımına ulaştığınız, cihaz modeli, işletim sistemi, uygulama sürümü, ekran boyutu ve dil. Oyundaki emirleriniz ve yazdığınız hiçbir şey gönderilmez. Bunları yalnızca kendi sunucumuzda, Oyunu geliştirmek için saklarız.",
             "• **Şikâyetler**: gönderdiğiniz veya hakkınızda gönderilen şikâyetler ve sonuçları.",
             "• **Teknik veriler**: oturumun açık kalması için giriş anahtarı (token) ve Google Play'in uygulamanın orijinal olup olmadığına dair sonucu.",
             "• **IP adresi**: ülkenize göre fiyat göstermek ve ücretli sandıkların orada izinli olup olmadığını kontrol etmek için ülkeniz IP'den sunucunun kendi veritabanıyla (MaxMind GeoLite2) belirlenir, IP hiçbir yere gönderilmez. Kötüye kullanıma karşı (örneğin bir cihazdan çok fazla kod istenmesin diye) IP en fazla 1 saat sunucunun belleğinde kalır ve diske yazılmaz.",
@@ -525,7 +530,7 @@
             "• **Hesap oluşturma, giriş, hesabı kurtarma, çevrimiçi oyunlar, arkadaşlar, başarımlar, satın alınan hükümdarları tüm cihazlarda açma**: sizinle yaptığımız sözleşmenin (bu koşullar) ifası için zorunludur. (GDPR 6(1)(b), KVKK 5(2)(c), LGPD 7(V))",
             "• **Qut, sandıklar, ödüller, görevler ve liderlik tablosu**: sizinle sözleşmemiz için zorunludur. (GDPR 6(1)(b), KVKK 5(2)(c), LGPD 7(V))",
             "• **Yaş kontrolü, ebeveyn onayı ve satın alma kayıtları**: hukuki yükümlülüklerimiz. (GDPR 6(1)(c), KVKK 5(2)(ç), LGPD 7(II))",
-            "• **Güvenlik, hile ve kötüye kullanımla mücadele, şikâyetleri inceleme, hataları düzeltme, genel sayılara bakarak Oyunu geliştirme**: meşru menfaatlerimiz; bunların haklarınızın önüne geçmediğini kontrol ettik ve itiraz edebilirsiniz. (GDPR 6(1)(f), KVKK 5(2)(f), LGPD 7(IX))",
+            "• **Güvenlik, hile ve kötüye kullanımla mücadele, şikâyetleri inceleme, hataları düzeltme, genel sayılara ve uygulama kullanım istatistiklerine bakarak Oyunu geliştirme**: meşru menfaatlerimiz; bunların haklarınızın önüne geçmediğini kontrol ettik ve itiraz edebilirsiniz. (GDPR 6(1)(f), KVKK 5(2)(f), LGPD 7(IX))",
             "• **Verilerin yurt dışına aktarılması** (6. bölüm) ve yasanın rıza istediği diğer durumlar: açık rızanız. Rızanızı istediğiniz zaman geri alabilirsiniz.",
             "Verilerinizi size reklam göstermek, hakkınızda profil oluşturmak, sizi başka site ve uygulamalarda izlemek veya hukuki sonuç doğuran otomatik kararlar için **kullanmıyoruz**. Ödüllü videolardaki reklamlar asla kişiselleştirilmez (10. bölüm)."
           ]
@@ -559,6 +564,7 @@
             "• **Doğrulama kodları**: 10 dakika; doğrulanmamış kayıt yalnızca sunucunun belleğinde, en geç bir sonraki yeniden başlatmaya kadar.",
             "• **IP adresi**: en fazla 1 saat, yalnızca bellekte.",
             "• **Sonuçlanan şikâyetler**: 1 yıl, sonra silinir.",
+            "• **Uygulama kullanım istatistikleri**: en fazla 13 ay, sonra silinir. Hesabınızı silerseniz, hesabınıza bağlı olanlar hemen silinir.",
             "• **Yedekler ve teknik kayıtlar** (varsa): en fazla 30 gün, sonra kendiliğinden silinir.",
             "Silinen veriler geri getirilemeyecek şekilde silinir."
           ]
@@ -591,7 +597,7 @@
         {
           "title": "10. Reklam, izleme, çerezler ve e-postalar",
           "paras": [
-            "• Oyunda **banner, kendiliğinden açılan reklam ve istemediğiniz reklam yoktur**; analiz şirketlerinin izleme araçları yoktur.",
+            "• Oyunda **banner, kendiliğinden açılan reklam ve istemediğiniz reklam yoktur**; analiz şirketlerinin izleme araçları yoktur: uygulama kullanım istatistikleri (3. bölüm) yalnızca kendi sunucumuza gider.",
             "• **Ödüllü videolar** (Oyunun sunduğu yerde): biraz Qut almak için kısa bir reklam izlemeyi kendiniz seçebilirsiniz. Düğmeye basmazsanız hiçbir şey gösterilmez ve hiç basmazsanız hiçbir şey kaybetmezsiniz. Video **Google AdMob**'dan gelir: göstermek için Google cihazınızın reklam kimliğini, IP adresini ve cihaz verilerini kendi gizlilik politikasıyla (policies.google.com/privacy) alır.",
             "• Google'dan herkese **yalnızca kişiselleştirilmemiş reklam** göstermesini istiyor ve kullanıcının reşit olmayabileceğini bildiriyoruz. Verilerinizi reklam için «satmıyor» ve «paylaşmıyoruz». AB/AEA, Birleşik Krallık ve İsviçre'de Google önce cihazınızda depolama kullanmak için izin isteyebilir; «hayır» derseniz sınırlı reklam gösterir.",
             "• Cihazınızdaki reklam kimliğini istediğiniz zaman silebilir veya sıfırlayabilirsiniz (Android: Ayarlar → Gizlilik → Reklamlar).",
@@ -682,11 +688,11 @@
     },
     "ru": {
       "title": "Правила: Условия использования и Политика конфиденциальности",
-      "updated": "Последнее обновление: 19 декабря 2026 · Версия 3",
+      "updated": "Последнее обновление: 24 декабря 2026 · Версия 4",
       "intro": [
         "Этот документ содержит условия использования игры «Tengri: War of Khans» (далее «Игра») и объясняет, что мы делаем с вашими данными, когда вы создаёте аккаунт в Игре.",
         "В Игру играют по всему миру, поэтому мы написали эти правила по самым строгим законам: GDPR Европейского союза, UK GDPR Великобритании, KVKK Турции (Закон № 6698), LGPD Бразилии, PIPA Южной Кореи, COPPA США и CCPA/CPRA Калифорнии, закон DPDP Индии, Цифровой ECA Бразилии, а также Закон Азербайджанской Республики «О персональных данных». Все получают одинаковую защиту. В разделе 16 — дополнительные права для вашей страны. Если правило здесь расходится с законом вашей страны, применяется то, что защищает вас сильнее.",
-        "Внимательно прочитайте этот текст до создания аккаунта. Для игры без аккаунта, против компьютера или на одном устройстве аккаунт не нужен, и такие партии не отправляются на сервер."
+        "Внимательно прочитайте этот текст до создания аккаунта. Для игры без аккаунта, против компьютера или на одном устройстве аккаунт не нужен, и ход таких партий не отправляется на сервер. Статистика использования приложения (раздел 3) отправляется и без аккаунта."
       ],
       "sections": [
         {
@@ -725,6 +731,7 @@
             "• **Qut и награды**: баланс Qut и его история (что и когда вы получили или потратили), открытые сундуки и что из них выпало, уровень и XP, дни входа, ежедневные задания и результаты в еженедельной таблице лидеров.",
             "• **Видео за награду** (только если вы его смотрите): подписанное подтверждение Google о просмотре — номер аккаунта, награда и код операции.",
             "• **Счётчики использования**: число входов и запусков приложения, время в приложении, число офлайн-партий, когда вы последний раз были в Игре.",
+            "• **Статистика использования приложения** (с аккаунтом или без): случайный код, который приложение создаёт для этой установки (это не идентификатор устройства: если удалить приложение или очистить его данные, появится новый), когда вы открываете и закрываете приложение и сколько оно открыто на экране, какие экраны вы открываете, какой режим игры начинаете, заканчиваете или бросаете (с номером хода), до какого шага обучения доходите, модель устройства, операционная система, версия приложения, размер экрана и язык. Ваши приказы в игре и всё, что вы пишете, не отправляются. Мы храним это только на своём сервере, чтобы улучшать Игру.",
             "• **Жалобы**: жалобы, которые вы отправили или которые отправили на вас, и их итог.",
             "• **Технические данные**: ключ входа (токен), чтобы вы оставались в аккаунте, и вердикт Google Play о подлинности приложения.",
             "• **IP-адрес**: чтобы показать цены для вашей страны и проверить, разрешены ли там платные сундуки, сервер определяет страну по IP по собственной базе (MaxMind GeoLite2); IP никуда не отправляется. Для защиты от злоупотреблений (например, чтобы с одного устройства не запрашивали слишком много кодов) IP хранится в памяти сервера не дольше 1 часа и не записывается на диск.",
@@ -737,7 +744,7 @@
             "• **Создание аккаунта, вход, восстановление, онлайн-партии, друзья, достижения, открытие купленных правителей на всех устройствах**: необходимо для исполнения договора с вами (этих условий). (GDPR 6(1)(b), KVKK 5(2)(c), LGPD 7(V))",
             "• **Qut, сундуки, награды, задания и таблица лидеров**: необходимо для нашего договора с вами. (GDPR 6(1)(b), KVKK 5(2)(c), LGPD 7(V))",
             "• **Проверка возраста, согласие родителя и записи о покупках**: наши юридические обязанности. (GDPR 6(1)(c), KVKK 5(2)(ç), LGPD 7(II))",
-            "• **Безопасность, борьба с читерством и злоупотреблениями, рассмотрение жалоб, исправление ошибок, улучшение Игры по общим цифрам**: наши законные интересы; мы проверили, что они не перевешивают ваши права, и вы можете возразить. (GDPR 6(1)(f), KVKK 5(2)(f), LGPD 7(IX))",
+            "• **Безопасность, борьба с читерством и злоупотреблениями, рассмотрение жалоб, исправление ошибок, улучшение Игры по общим цифрам и статистике использования приложения**: наши законные интересы; мы проверили, что они не перевешивают ваши права, и вы можете возразить. (GDPR 6(1)(f), KVKK 5(2)(f), LGPD 7(IX))",
             "• **Передача данных за границу** (раздел 6) и другие случаи, где закон требует согласия: ваше согласие. Его можно отозвать в любой момент.",
             "Мы **не используем** ваши данные, чтобы показывать вам рекламу, составлять ваш профиль, отслеживать вас на других сайтах и в приложениях или для автоматических решений с юридическими последствиями. Реклама в видео за награду никогда не персонализируется (раздел 10)."
           ]
@@ -771,6 +778,7 @@
             "• **Коды подтверждения**: 10 минут; неподтверждённая регистрация — только в памяти сервера, не дольше его следующего перезапуска.",
             "• **IP-адрес**: не дольше 1 часа, только в памяти.",
             "• **Рассмотренные жалобы**: 1 год, затем удаляются.",
+            "• **Статистика использования приложения**: не дольше 13 месяцев, затем удаляется. Если вы удалите аккаунт, связанная с ним статистика удаляется сразу.",
             "• **Резервные копии и технические журналы** (если есть): не дольше 30 дней, затем удаляются автоматически.",
             "Удалённые данные удаляются без возможности восстановления."
           ]
@@ -803,7 +811,7 @@
         {
           "title": "10. Реклама, отслеживание, cookies и письма",
           "paras": [
-            "• В Игре **нет баннеров, всплывающей рекламы и рекламы, которую вы не просили**, нет инструментов отслеживания аналитических компаний.",
+            "• В Игре **нет баннеров, всплывающей рекламы и рекламы, которую вы не просили**, нет инструментов отслеживания аналитических компаний: статистика использования приложения (раздел 3) отправляется только на наш сервер.",
             "• **Видео за награду** (где Игра их предлагает): вы можете сами решить посмотреть короткую рекламу, чтобы получить немного Qut. Без нажатия кнопки ничего не показывается, и если вы никогда её не нажмёте, вы ничего не теряете. Видео показывает **Google AdMob**: для этого Google получает рекламный идентификатор устройства, IP-адрес и данные устройства по своей политике конфиденциальности (policies.google.com/privacy).",
             "• Мы просим Google показывать всем **только неперсонализированную рекламу** и сообщаем, что пользователь может быть несовершеннолетним. Мы не «продаём» и не «передаём» ваши данные для рекламы. В ЕС/ЕЭЗ, Великобритании и Швейцарии Google может сначала спросить разрешение использовать хранилище устройства; если вы откажетесь, будет показана ограниченная реклама.",
             "• Рекламный идентификатор на устройстве можно удалить или сбросить в любой момент (Android: Настройки → Конфиденциальность → Реклама).",

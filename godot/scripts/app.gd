@@ -108,6 +108,7 @@ func seen_once(key: String) -> bool:
 
 
 func go(scene: String) -> void:
+	Net.track("screen", {"name": scene})
 	get_tree().change_scene_to_file("res://scenes/%s.tscn" % scene)
 
 
