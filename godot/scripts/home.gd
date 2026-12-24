@@ -51,6 +51,11 @@ func _ready() -> void:
 	if Net.logged_in():
 		Net.mail_changed.connect(_ask_mail)
 		_ask_mail()
+	# opened from a notification about the saved game: straight into it (the day's reward is here, on home)
+	if App.reminders != null and App.reminders.opened_kind == "game":
+		App.reminders.route.call_deferred()
+	elif App.reminders != null:
+		App.reminders.opened_kind = ""
 
 
 func _ask_mail() -> void:

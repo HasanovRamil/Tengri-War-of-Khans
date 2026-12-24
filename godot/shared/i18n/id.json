@@ -1817,7 +1817,16 @@
     "Gəmin yoxdur: sahildə {b} tik, sonra şəhərdə gəmi hazırla.": "Kamu tidak punya kapal: bangun {b} di pantai, lalu latih kapal di kota.",
     "Əsgərin yoxdur: şəhərdə əsgər hazırla.": "Kamu tidak punya prajurit: latih di kota.",
     "1 oyunçu": "1 pemain",
-    "Bütün hökmdarlar səndədir: sandıqdan yalnız Qut qayıdır, sandığın qiymətindən az.": "Kamu punya semua penguasa: peti hanya mengembalikan Qut, lebih sedikit dari harganya."
+    "Bütün hökmdarlar səndədir: sandıqdan yalnız Qut qayıdır, sandığın qiymətindən az.": "Kamu punya semua penguasa: peti hanya mengembalikan Qut, lebih sedikit dari harganya.",
+    "Xatırlatmalar": "Pengingat",
+    "Gündəlik mükafat və yarımçıq oyun": "Hadiah harian dan permainan yang belum selesai",
+    "İmperiyan {n}-ci turda qalıb": "Kekaisaranmu menunggu di giliran {n}",
+    "Bu günün mükafatı səni gözləyir": "Hadiah hari ini menunggumu",
+    "Bildirişlər": "Notifikasi",
+    "Gündəlik mükafatını və yarımçıq oyununu unutmamaq üçün sənə gündə ən çox bir bildiriş göndərək?": "Boleh kami kirim paling banyak satu notifikasi sehari agar kamu tidak lupa hadiah harian dan permainan yang belum selesai?",
+    "İcazə ver": "Izinkan",
+    "Gündəlik mükafat və yarımçıq oyun, gündə ən çox bir dəfə.": "Hadiah harian dan permainan yang belum selesai, paling banyak sekali sehari.",
+    "İndi yox": "Nanti saja"
   },
   "data": {
     "civs": {

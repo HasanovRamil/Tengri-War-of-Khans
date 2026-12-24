@@ -1817,7 +1817,16 @@
     "Gəmin yoxdur: sahildə {b} tik, sonra şəhərdə gəmi hazırla.": "Gemin yok: kıyıya {b} kur, sonra şehirde gemi üret.",
     "Əsgərin yoxdur: şəhərdə əsgər hazırla.": "Askerin yok: şehirde asker üret.",
     "1 oyunçu": "1 oyuncu",
-    "Bütün hökmdarlar səndədir: sandıqdan yalnız Qut qayıdır, sandığın qiymətindən az.": "Tüm hükümdarlar sende: sandıktan yalnızca Qut döner, sandığın fiyatından az."
+    "Bütün hökmdarlar səndədir: sandıqdan yalnız Qut qayıdır, sandığın qiymətindən az.": "Tüm hükümdarlar sende: sandıktan yalnızca Qut döner, sandığın fiyatından az.",
+    "Xatırlatmalar": "Hatırlatmalar",
+    "Gündəlik mükafat və yarımçıq oyun": "Günlük ödül ve yarım kalan oyun",
+    "İmperiyan {n}-ci turda qalıb": "İmparatorluğun {n}. turda kaldı",
+    "Bu günün mükafatı səni gözləyir": "Bugünün ödülü seni bekliyor",
+    "Bildirişlər": "Bildirimler",
+    "Gündəlik mükafatını və yarımçıq oyununu unutmamaq üçün sənə gündə ən çox bir bildiriş göndərək?": "Günlük ödülünü ve yarım kalan oyununu unutmaman için sana günde en fazla bir bildirim gönderelim mi?",
+    "İcazə ver": "İzin ver",
+    "Gündəlik mükafat və yarımçıq oyun, gündə ən çox bir dəfə.": "Günlük ödül ve yarım kalan oyun, günde en fazla bir kez.",
+    "İndi yox": "Şimdi değil"
   },
   "data": {
     "civs": {

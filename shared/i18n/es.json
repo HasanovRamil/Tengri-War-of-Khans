@@ -1817,7 +1817,16 @@
     "Gəmin yoxdur: sahildə {b} tik, sonra şəhərdə gəmi hazırla.": "No tienes barcos: construye un {b} en la costa y luego entrena un barco en la ciudad.",
     "Əsgərin yoxdur: şəhərdə əsgər hazırla.": "No tienes soldados: entrena uno en una ciudad.",
     "1 oyunçu": "1 jugador",
-    "Bütün hökmdarlar səndədir: sandıqdan yalnız Qut qayıdır, sandığın qiymətindən az.": "Tienes todos los gobernantes: un cofre solo devuelve Qut, menos de lo que cuesta."
+    "Bütün hökmdarlar səndədir: sandıqdan yalnız Qut qayıdır, sandığın qiymətindən az.": "Tienes todos los gobernantes: un cofre solo devuelve Qut, menos de lo que cuesta.",
+    "Xatırlatmalar": "Recordatorios",
+    "Gündəlik mükafat və yarımçıq oyun": "Recompensa diaria y partida sin terminar",
+    "İmperiyan {n}-ci turda qalıb": "Tu imperio te espera en el turno {n}",
+    "Bu günün mükafatı səni gözləyir": "La recompensa de hoy te espera",
+    "Bildirişlər": "Notificaciones",
+    "Gündəlik mükafatını və yarımçıq oyununu unutmamaq üçün sənə gündə ən çox bir bildiriş göndərək?": "¿Te enviamos como máximo una notificación al día para que no olvides tu recompensa diaria ni tu partida sin terminar?",
+    "İcazə ver": "Permitir",
+    "Gündəlik mükafat və yarımçıq oyun, gündə ən çox bir dəfə.": "Recompensa diaria y partida sin terminar, como máximo una vez al día.",
+    "İndi yox": "Ahora no"
   },
   "data": {
     "civs": {

@@ -1817,7 +1817,16 @@
     "Gəmin yoxdur: sahildə {b} tik, sonra şəhərdə gəmi hazırla.": "你没有船：先在海岸建造{b}，再在城市训练船只。",
     "Əsgərin yoxdur: şəhərdə əsgər hazırla.": "你没有士兵：在城市训练一个。",
     "1 oyunçu": "1 名玩家",
-    "Bütün hökmdarlar səndədir: sandıqdan yalnız Qut qayıdır, sandığın qiymətindən az.": "你已拥有全部统治者：宝箱只会返还少于其价格的 Qut。"
+    "Bütün hökmdarlar səndədir: sandıqdan yalnız Qut qayıdır, sandığın qiymətindən az.": "你已拥有全部统治者：宝箱只会返还少于其价格的 Qut。",
+    "Xatırlatmalar": "提醒",
+    "Gündəlik mükafat və yarımçıq oyun": "每日奖励和未完成的对局",
+    "İmperiyan {n}-ci turda qalıb": "你的帝国停在第 {n} 回合",
+    "Bu günün mükafatı səni gözləyir": "今日奖励在等你",
+    "Bildirişlər": "通知",
+    "Gündəlik mükafatını və yarımçıq oyununu unutmamaq üçün sənə gündə ən çox bir bildiriş göndərək?": "每天最多给你发一条通知，提醒你领取每日奖励和继续未完成的对局，好吗？",
+    "İcazə ver": "允许",
+    "Gündəlik mükafat və yarımçıq oyun, gündə ən çox bir dəfə.": "每日奖励和未完成的对局，每天最多一次。",
+    "İndi yox": "以后再说"
   },
   "data": {
     "civs": {

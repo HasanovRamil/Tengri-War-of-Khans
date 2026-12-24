@@ -480,6 +480,17 @@ static func open_settings(host: Control, on_text: Callable, actions: Array = [],
 				again.call(again)))
 			# how loud: a gold slider under the switch (0 switches the part off)
 			snd[1].add_child(_volume_row(key, I18n.t(o[1]), func(): again.call(again)))
+		# phone notifications (Android): the day's reward, a game left halfway; at most one a day
+		if Reminders.shows_switch() and App.reminders != null:
+			var nt := _card(v, I18n.t("Xatırlatmalar"), art("yt_i_mail"))
+			var ns := _switch_row(I18n.t("Bildirişlər"), art("yt_i_mail"), App.reminders.is_on(), func():
+				App.reminders.set_enabled(not App.reminders.is_on())
+				again.call(again))
+			ns.name = "NotifSwitch"
+			nt[1].add_child(ns)
+			var nd := label(I18n.t("Gündəlik mükafat və yarımçıq oyun, gündə ən çox bir dəfə."), 17, DIM)
+			nd.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+			nt[1].add_child(nd)
 		# the text size: five "A"s in a tray, the chosen one lit
 		var ts := _card(v, I18n.t("Yazı ölçüsü"), null, "Aa")
 		var tray := PanelContainer.new()

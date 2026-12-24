@@ -1817,7 +1817,16 @@
     "Gəmin yoxdur: sahildə {b} tik, sonra şəhərdə gəmi hazırla.": "You have no ships: build a {b} on the coast, then train a ship in the city.",
     "Əsgərin yoxdur: şəhərdə əsgər hazırla.": "You have no soldiers: train one in a city.",
     "1 oyunçu": "1 player",
-    "Bütün hökmdarlar səndədir: sandıqdan yalnız Qut qayıdır, sandığın qiymətindən az.": "You have every ruler: a chest only gives back Qut, less than it costs."
+    "Bütün hökmdarlar səndədir: sandıqdan yalnız Qut qayıdır, sandığın qiymətindən az.": "You have every ruler: a chest only gives back Qut, less than it costs.",
+    "Xatırlatmalar": "Reminders",
+    "Gündəlik mükafat və yarımçıq oyun": "Daily reward and unfinished game",
+    "İmperiyan {n}-ci turda qalıb": "Your empire is waiting in turn {n}",
+    "Bu günün mükafatı səni gözləyir": "Today's reward is waiting for you",
+    "Bildirişlər": "Notifications",
+    "Gündəlik mükafatını və yarımçıq oyununu unutmamaq üçün sənə gündə ən çox bir bildiriş göndərək?": "Shall we send you at most one notification a day so you don't miss your daily reward or unfinished game?",
+    "İcazə ver": "Allow",
+    "Gündəlik mükafat və yarımçıq oyun, gündə ən çox bir dəfə.": "Daily reward and unfinished game, at most once a day.",
+    "İndi yox": "Not now"
   },
   "data": {
     "civs": {

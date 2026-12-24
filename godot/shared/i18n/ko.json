@@ -1817,7 +1817,16 @@
     "Gəmin yoxdur: sahildə {b} tik, sonra şəhərdə gəmi hazırla.": "배가 없습니다: 해안에 {b}을(를) 짓고 도시에서 배를 만드세요.",
     "Əsgərin yoxdur: şəhərdə əsgər hazırla.": "병사가 없습니다: 도시에서 병사를 훈련하세요.",
     "1 oyunçu": "1명",
-    "Bütün hökmdarlar səndədir: sandıqdan yalnız Qut qayıdır, sandığın qiymətindən az.": "모든 통치자를 보유했습니다: 상자는 가격보다 적은 Qut만 돌려줍니다."
+    "Bütün hökmdarlar səndədir: sandıqdan yalnız Qut qayıdır, sandığın qiymətindən az.": "모든 통치자를 보유했습니다: 상자는 가격보다 적은 Qut만 돌려줍니다.",
+    "Xatırlatmalar": "알림 설정",
+    "Gündəlik mükafat və yarımçıq oyun": "일일 보상과 끝나지 않은 게임",
+    "İmperiyan {n}-ci turda qalıb": "당신의 제국이 {n}턴에서 기다리고 있습니다",
+    "Bu günün mükafatı səni gözləyir": "오늘의 보상이 기다리고 있습니다",
+    "Bildirişlər": "알림",
+    "Gündəlik mükafatını və yarımçıq oyununu unutmamaq üçün sənə gündə ən çox bir bildiriş göndərək?": "일일 보상과 끝나지 않은 게임을 잊지 않도록 하루에 최대 한 번 알림을 보내 드릴까요?",
+    "İcazə ver": "허용",
+    "Gündəlik mükafat və yarımçıq oyun, gündə ən çox bir dəfə.": "일일 보상과 끝나지 않은 게임, 하루 최대 한 번.",
+    "İndi yox": "나중에"
   },
   "data": {
     "civs": {

@@ -1817,7 +1817,16 @@
     "Gəmin yoxdur: sahildə {b} tik, sonra şəhərdə gəmi hazırla.": "Aucun navire : construis un {b} sur la côte, puis forme un navire en ville.",
     "Əsgərin yoxdur: şəhərdə əsgər hazırla.": "Aucun soldat : forme-en un en ville.",
     "1 oyunçu": "1 joueur",
-    "Bütün hökmdarlar səndədir: sandıqdan yalnız Qut qayıdır, sandığın qiymətindən az.": "Tu as tous les souverains : un coffre ne rend que du Qut, moins qu'il ne coûte."
+    "Bütün hökmdarlar səndədir: sandıqdan yalnız Qut qayıdır, sandığın qiymətindən az.": "Tu as tous les souverains : un coffre ne rend que du Qut, moins qu'il ne coûte.",
+    "Xatırlatmalar": "Rappels",
+    "Gündəlik mükafat və yarımçıq oyun": "Récompense du jour et partie en cours",
+    "İmperiyan {n}-ci turda qalıb": "Ton empire t'attend au tour {n}",
+    "Bu günün mükafatı səni gözləyir": "La récompense du jour t'attend",
+    "Bildirişlər": "Notifications",
+    "Gündəlik mükafatını və yarımçıq oyununu unutmamaq üçün sənə gündə ən çox bir bildiriş göndərək?": "On t'envoie au plus une notification par jour pour ne pas oublier ta récompense du jour et ta partie en cours ?",
+    "İcazə ver": "Autoriser",
+    "Gündəlik mükafat və yarımçıq oyun, gündə ən çox bir dəfə.": "Récompense du jour et partie en cours, au plus une fois par jour.",
+    "İndi yox": "Pas maintenant"
   },
   "data": {
     "civs": {

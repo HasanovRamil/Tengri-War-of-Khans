@@ -15,6 +15,9 @@ var text_size := 0
 ## What the game screen should start: {"opts": {...}, "mode": "ai"|"hotseat"}, {"save": {...}} or {"online": id}
 var pending := {}
 
+## phone notifications (Android only; does nothing elsewhere): scripts/reminders.gd
+var reminders: Reminders
+
 
 func _ready() -> void:
 	var cfg := ConfigFile.new()
@@ -24,6 +27,9 @@ func _ready() -> void:
 	else:
 		I18n.lang = _device_lang()
 	get_tree().node_added.connect(_on_node_added)
+	reminders = Reminders.new()
+	reminders.name = "Reminders"
+	add_child(reminders)
 
 
 func text_factor() -> float:
