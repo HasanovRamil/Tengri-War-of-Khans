@@ -91,6 +91,7 @@
             "• **İstifadə sayları**: girişlərin və tətbiqi açmağın sayı, tətbiqdə keçirdiyiniz vaxt, oflayn oyunların sayı, sonuncu dəfə nə vaxt Oyunda olduğunuz.",
             "• **Şikayətlər**: göndərdiyiniz və ya sizin haqqınızda göndərilən şikayətlər və onların nəticəsi.",
             "• **Texniki məlumatlar**: girişin davam etməsi üçün giriş açarı (token) və Google Play-in tətbiqin orijinal olub-olmadığını yoxlamasının nəticəsi.",
+            "• **Dost dəvəti**: dəvət kodunuz, sizi kimin dəvət etdiyi və hədiyyənin verilib-verilmədiyi. Hədiyyə bir cihazda iki dəfə alınmasın deyə, tətbiqin bu quraşdırma üçün yaratdığı təsadüfi kodun geri açılmayan izi (heş, ən çox 5 cihaz üçün) hesabınızda saxlanılır. Bu iz başqa heç nə üçün istifadə olunmur və hesabla birlikdə silinir.",
             "• **IP ünvanı**: ölkəyə görə qiymət göstərmək və pullu sandıqların orada icazəli olub-olmadığını yoxlamaq üçün ölkəniz IP ünvanından serverin öz bazası ilə (MaxMind GeoLite2) təyin olunur, IP heç yerə göndərilmir. Sui-istifadəyə qarşı (məsələn, bir cihazdan çox kod istənməsin deyə) IP ən çox 1 saat serverin yaddaşında qalır və diskə yazılmır.",
             "Əsl adınızı, telefon nömrənizi, ünvanınızı, şəxsiyyət vəsiqənizi, bank kartınızı, dəqiq yerinizi, kontaktlarınızı, şəkillərinizi və ya həssas məlumatları (sağlamlıq, din, siyasi baxış və s.) **toplamırıq**."
           ]
@@ -303,6 +304,7 @@
             "• **Usage counts**: how many times you signed in and opened the app, time spent in the app, the number of offline games, and when you were last in the Game.",
             "• **Reports**: reports you send or that are sent about you, and their outcome.",
             "• **Technical data**: the sign-in key (token) that keeps you signed in, and Google Play's verdict on whether the app is genuine.",
+            "• **Friend invites**: your invite code, who invited you and whether the gift was given. So that the gift is not taken twice on one device, a one-way trace (hash) of the random code the app made for this installation is kept with your account (for at most 5 devices). It is used for nothing else and is deleted with the account.",
             "• **IP address**: to show prices for your country and to check whether paid chests are allowed there, the server looks up your country from the IP in its own database (MaxMind GeoLite2); the IP is not sent anywhere. Against abuse (for example too many codes from one device) the IP stays in the server's memory for at most 1 hour and is never written to disk.",
             "We **do not collect** your real name, phone number, address, ID, bank card, precise location, contacts, photos or sensitive data (health, religion, political views and the like)."
           ]
@@ -515,6 +517,7 @@
             "• **Kullanım sayıları**: giriş ve uygulamayı açma sayısı, uygulamada geçirdiğiniz süre, çevrimdışı oyun sayısı, Oyunda en son ne zaman bulunduğunuz.",
             "• **Şikâyetler**: gönderdiğiniz veya hakkınızda gönderilen şikâyetler ve sonuçları.",
             "• **Teknik veriler**: oturumun açık kalması için giriş anahtarı (token) ve Google Play'in uygulamanın orijinal olup olmadığına dair sonucu.",
+            "• **Arkadaş daveti**: davet kodunuz, sizi kimin davet ettiği ve hediyenin verilip verilmediği. Hediye bir cihazda iki kez alınmasın diye, uygulamanın bu kurulum için oluşturduğu rastgele kodun geri çözülemeyen izi (hash, en fazla 5 cihaz için) hesabınızda saklanır. Bu iz başka hiçbir şey için kullanılmaz ve hesapla birlikte silinir.",
             "• **IP adresi**: ülkenize göre fiyat göstermek ve ücretli sandıkların orada izinli olup olmadığını kontrol etmek için ülkeniz IP'den sunucunun kendi veritabanıyla (MaxMind GeoLite2) belirlenir, IP hiçbir yere gönderilmez. Kötüye kullanıma karşı (örneğin bir cihazdan çok fazla kod istenmesin diye) IP en fazla 1 saat sunucunun belleğinde kalır ve diske yazılmaz.",
             "Gerçek adınızı, telefon numaranızı, adresinizi, kimlik bilgilerinizi, banka kartınızı, kesin konumunuzu, rehberinizi, fotoğraflarınızı veya özel nitelikli verileri (sağlık, din, siyasi görüş vb.) **toplamıyoruz**."
           ]
@@ -727,6 +730,7 @@
             "• **Счётчики использования**: число входов и запусков приложения, время в приложении, число офлайн-партий, когда вы последний раз были в Игре.",
             "• **Жалобы**: жалобы, которые вы отправили или которые отправили на вас, и их итог.",
             "• **Технические данные**: ключ входа (токен), чтобы вы оставались в аккаунте, и вердикт Google Play о подлинности приложения.",
+            "• **Приглашения друзей**: ваш код приглашения, кто вас пригласил и был ли выдан подарок. Чтобы подарок не получали дважды на одном устройстве, вместе с аккаунтом хранится необратимый след (хеш) случайного кода, который приложение создало для этой установки (не более чем для 5 устройств). Он ни для чего другого не используется и удаляется вместе с аккаунтом.",
             "• **IP-адрес**: чтобы показать цены для вашей страны и проверить, разрешены ли там платные сундуки, сервер определяет страну по IP по собственной базе (MaxMind GeoLite2); IP никуда не отправляется. Для защиты от злоупотреблений (например, чтобы с одного устройства не запрашивали слишком много кодов) IP хранится в памяти сервера не дольше 1 часа и не записывается на диск.",
             "Мы **не собираем** ваше настоящее имя, телефон, адрес, данные документов, банковскую карту, точное местоположение, контакты, фотографии и чувствительные данные (здоровье, религия, политические взгляды и т. п.)."
           ]

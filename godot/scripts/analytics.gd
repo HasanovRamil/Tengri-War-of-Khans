@@ -176,13 +176,6 @@ func _turn_off() -> void:
 		DirAccess.remove_absolute(QUEUE_FILE)
 
 
-## This installation's id for the friend invite's requests (made now if there is none yet)
-func device_id() -> String:
-	if installation_id == "":
-		_load_installation()
-	return installation_id
-
-
 func _new_session() -> void:
 	session_id = "s" + _rand_hex(16)
 	_since_heartbeat = 0.0
@@ -221,3 +214,10 @@ static func _rand_hex(bytes: int) -> String:
 
 static func _now_ms() -> int:
 	return int(Time.get_unix_time_from_system() * 1000.0)
+
+
+## This installation's id for the friend invite's requests (made now if there is none yet)
+func device_id() -> String:
+	if installation_id == "":
+		_load_installation()
+	return installation_id

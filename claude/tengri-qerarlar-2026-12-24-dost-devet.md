@@ -24,3 +24,10 @@
 **Testlər**: `server/invite-test.ts`, `server/invite-api.ts` (npm test-ə əlavə), `godot/tests/invite_shots.tscn` (godot-build.yml-də onlayn addımına əlavə).
 
 **Deploy lazımdır**: PR birləşəndən sonra `ssh ocaq-vps "cd ~/tengri-rise-of-khans && bash server/deploy.sh"`. Tətbiqin yeni düymələri yeni versiya ilə gəlir.
+
+## Məxfilik siyasəti (Ramil 2026-12-24 «Əlavə et» dedi)
+- `shared/privacy.json` 3-cü bölməyə 4 dildə (az, en, tr, ru) «Dost dəvəti» bəndi: dəvət kodu, kimin dəvət etdiyi,
+  hədiyyə verilib-verilmədiyi, quraşdırma kodunun heşi (ən çox 5 cihaz), başqa məqsədə yox, hesabla silinir.
+- Versiya nömrəsi (3) dəyişmədi: PR #124 onu 4 edir. #124 bu PR-dan əvvəl və ya onunla birlikdə birləşsə, oyunçular
+  yeni mətni v4 kimi görüb qəbul edir. #127 tək birləşsə, mətn dəyişir, amma köhnə qəbul edənlərdən yenidən soruşulmur.
+- `device_id()` analytics.gd faylının sonuna köçürüldü ki, PR #124 ilə toqquşmasın (yoxlandı: konflikt yoxdur).
