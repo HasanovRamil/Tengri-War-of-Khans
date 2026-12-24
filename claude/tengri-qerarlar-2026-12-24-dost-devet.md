@@ -1,6 +1,6 @@
 # Qərarlar — 2026-12-24: dostunu dəvət et
 
-## PR #PR2 — Dəvət kodu və 500 Qut hədiyyə
+## PR #127 — Dəvət kodu və 500 Qut hədiyyə
 
 **Rəqəmlər** `shared/store.json` → `qut.invite`: `qut` 500, `days` 7, `maxRewards` 10. Dəyişmək üçün yalnız bura.
 
