@@ -312,6 +312,49 @@ FIGHTS = {
     'safavid.sah-abbas': 'cav',                                          # Qorçu: the shah's mounted guard
     'china.yonqle': 'pike', 'china.sun-taizu': 'pike', 'zulu.dingane': 'pike',    # Od nizəçisi, İmpi
     'aztec.tisok': 'foot', 'aztec.cimalpopoka': 'foot',                  # Qartal döyüşçüsü
+    # the historian's list (24 Dec 2026): 'kind' or 'kind:figure on the map'
+    **dict.fromkeys((
+        'europeanHuns.ernek', 'europeanHuns.munzuq', 'greatHuns.uculyu', 'seljuk.ii-qilinc-arslan', 'goldenHorde.edige',
+        'avar.yuqrus', 'mughal.humayun', 'japan.date-masamune', 'akkoyunlu.elvend-mirze', 'karakoyunlu.heseneli',
+        'uyghur.qutluq-bilge-kul-xaqan', 'karakhanid.eli-arslan-xan', 'khwarazm.sultansah', 'hephthalite.khingila',
+        'egypt.tutanxamon', 'hungary.bela-iv', 'saka.zarina',), 'horseArcher'),
+    **dict.fromkeys((
+        'europeanHuns.oktar', 'europeanHuns.ellak', 'europeanHuns.dengizik', 'greatHuns.panu', 'greatHuns.kiyuk-laosan',
+        'greatHuns.guclu', 'greatHuns.ixsil', 'ottoman.yildirim-beyazid', 'safavid.ii-sah-ismayil', 'safavid.ii-sah-abbas',
+        'safavid.ii-tehmasib', 'safavid.sam-mirze', 'gokturk.isbara-xaqan', 'gokturk.tardu', 'seljuk.i-qilinc-arslan',
+        'seljuk.i-rukneddin', 'seljuk.i-mehemmed-teper', 'seljuk.sultan-sencer', 'timurid.ebu-seid', 'timurid.miransah',
+        'timurid.bediuzzaman-mirze', 'goldenHorde.canibey', 'bulgar.i-simeon', 'bulgar.omurtag', 'bulgar.i-boris',
+        'macedon.perdikka', 'macedon.i-arxelay', 'macedon.iii-aminta', 'mughal.sah-cahan', 'mughal.behadur-sah', 'maratha.i-sahu',
+        'maratha.balaji-visvanath', 'france.sarlman', 'russia.iii-ivan', 'russia.i-vladimir', 'akkoyunlu.qara-osman-oglu-eli-bey',
+        'akkoyunlu.murad-bey', 'karakoyunlu.bayram-xoca', 'karakoyunlu.pirbudaq', 'afshar.ibrahim-sah-efsar', 'ghaznavid.medud',
+        'ghaznavid.behram-sah', 'ghaznavid.alptekin', 'khazar.barcil', 'uyghur.moyun-cor', 'uyghur.idiqut-baurchuk',
+        'karakhanid.satuq-bugra-xan', 'karakhanid.i-ibrahim-tamgac', 'karakhanid.mahmud-bugra', 'karakhanid.semsulmulk-nesr',
+        'khwarazm.ilarslan', 'khwarazm.qutbeddin-mehemmed', 'mamluk.aybek', 'hephthalite.lakhana', 'eldiguzid.semseddin-eldeniz',
+        'eldiguzid.muzaffereddin-ozbek', 'poland.kazimir-iii-boyuk', 'lithuania.algirdas', 'lithuania.kestutis', 'hungary.ziqmund',
+        'ayyubid.el-efzel', 'ayyubid.es-salih-eyyub', 'byzantium.viii-mixail-paleoloq', 'byzantium.ii-nikifor-foka',
+        'sassanid.ii-yezdegird', 'assyria.i-tiqlatpalasar', 'georgia.i-vaqtanq-qorqasali', 'georgia.i-teymuraz', 'mali.sakura',
+        'saka.tomris', 'jerusalem.brienli-ioann',), 'cav'),
+    **dict.fromkeys((
+        'ottoman.fatih-sultan-mehmed',), 'gun:janissary'),
+    **dict.fromkeys((
+        'ottoman.i-murad', 'timurid.huseyn-bayqara', 'goldenHorde.berdibey', 'bulgar.malamir', 'spain.izabella-i', 'england.v-henri',
+        'england.etelstan', 'ghaznavid.ibrahimi-qeznevi', 'eldiguzid.nusreteddin-ebu-bekr', 'egypt.vii-kleopatra',
+        'sassanid.ii-sapur', 'sassanid.ii-xosrov-perviz', 'babylon.belsassar', 'austria.i-ferdinand', 'vikings.harald-hardrada',
+        'vikings.sumuksuz-ivar',), 'foot'),
+    **dict.fromkeys((
+        'safavid.sultan-huseyn', 'prussia.fridrix-vilhelm-i', 'austria.ii-leopold', 'sweden.xiv-karl-yohan', 'portugal.i-mariya',
+        'netherlands.oranjli-moris', 'georgia.ii-irakli',), 'gun'),
+    **dict.fromkeys((
+        'gokturk.bumin-xaqan', 'gokturk.qutluq-ilteris', 'gokturk.taspar-xaqan',), 'cav:boru'),
+    **dict.fromkeys((
+        'persia.i-kambiz', 'macedon.kassandr', 'england.iii-ricard', 'egypt.xufu', 'egypt.coser', 'hittite.i-suppiluliuma',
+        'hittite.i-mursili', 'hittite.i-hattusili', 'hittite.tudhaliya-i', 'hittite.telipinu', 'hittite.ii-suppiluliuma',
+        'portugal.i-sebastiao', 'zulu.senzangakona', 'inca.viracocha', 'sparta.iv-agis',), 'pike'),
+    **dict.fromkeys((
+        'persia.artakserks-i', 'egypt.menkaure', 'egypt.akhenaton', 'portugal.i-pedro', 'inca.atahualpa', 'inca.manko-kapak',
+        'aztec.acamapichtli',), 'archer'),
+    **dict.fromkeys((
+        'japan.tokuqava-ieyasu', 'japan.tokuqava-iemitsu',), 'foot:samurai'),
 }
 LOOK = {'gun': 'grenadier', 'archer': 'archer', 'horseArcher': 'horseArcher', 'cav': 'rider', 'pike': 'spearman', 'foot': 'warrior'}
 ROLE = {'gun': 'Tüfəngçi', 'archer': 'Oxçu', 'horseArcher': 'Atlı oxçu', 'cav': 'Süvari', 'pike': 'Nizəçi', 'foot': 'Piyada'}
@@ -320,8 +363,9 @@ CLASSES = {'foot': ('foot',), 'pike': ('foot', 'pikes'), 'archer': ('archers',),
 def standard(units, uid, u, kind, rid):
     said = FIGHTS.get(rid)
     if said:
+        said, _, look = said.partition(':')
         kind = 'archer' if said == 'gun' else said
-        units['looks'][uid], u['role'] = LOOK[said], ROLE[said]
+        units['looks'][uid], u['role'] = look or LOOK[said], ROLE[said]
     elif kind in ('cav', 'foot', 'archer'):
         rides, shoots = kind == 'cav', u['range'] >= 2
         kind = ('horseArcher' if shoots else 'cav') if rides else 'archer' if shoots else 'pike' if uid in units['pikes'] else 'foot'
@@ -548,6 +592,8 @@ twice = [n for n, k in collections.Counter(r['unique']['name'].lower() for r in 
 if twice:
     sys.exit(f'two rulers lead with the same soldier: {twice}')
 write_units(rulers)
+for r in rulers:
+    r['name'] = _names.RULER_NAMES.get(r['id'], r['name'])
 for r in rulers:
     r['unique'].pop('was', None)
 

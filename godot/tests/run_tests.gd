@@ -314,7 +314,7 @@ func _prices() -> void:
 					if sum[k] != int(c.get(k, 0)):
 						parts_ok = false
 	var h := "".join(text).sha256_text().left(16)
-	check(h == "0010b57a2252eb1b", "every unit price of every state equals the TypeScript engine (%s)" % h)
+	check(h == "743845e117dc0d79", "every unit price of every state equals the TypeScript engine (%s)" % h)
 	check(parts_ok, "the price card's steps add up to the real price for every state and soldier")
 	check(doctrine_named, "every doctrine surcharge has its doctrine text to show")
 	var huns := {"id": "x", "civId": "greatHuns", "techs": []}
@@ -355,10 +355,22 @@ func _soldier_art() -> void:
 	for t in d.royal:
 		var kind := String(d.royal[t])
 		var who := SoldierArt.ruler_of_royal(t)
-		if who == "" or not (d.cloth.has(kind) if kind.begins_with("royal_") else state_kinds.has("%s_%s" % [who.get_slice(".", 0), kind])):
+		if who == "" or not (d.cloth.has(kind) or state_kinds.has("%s_%s" % [who.get_slice(".", 0), kind])):
 			bad_kind.append(t)
 	check(bad_kind.is_empty(), "soldier sets: every shared painting of a ruler's own soldier is there (%s)" % ", ".join(bad_kind))
 	I18n.lang = "az"
 	check(I18n.unit_name("catapult", "aztec", "aztec.i-montesuma") == "Mancanaq" and I18n.unit_name("catapult", "rome", "rome.neron") == "Ballista" and I18n.unit_name("catapult", "france", "france.napoleon") == "Top" and I18n.unit_name("catapult", "france", "france.filipp-avqust") == "Mancanaq" and I18n.unit_name("archer", "france", "france.napoleon") == "Tüfəngçi" and I18n.unit_name("archer", "france", "france.filipp-avqust") == "Oxçu", "soldier names: the word fits the man in the picture")
 	check(I18n.unit_name("royal_russia_ryurik", "russia") == "Varyaq Oxçusu", "soldier names: no Strelets for Ryurik")
 	check(SoldierArt.picture("ottoman.fatih-sultan-mehmed", "warrior") == null and SoldierArt.picture("ottoman.ii-ebdulhemid", "warrior") != null, "soldier sets: states with painted soldiers keep them")
+	# loaded here, not named: a -s script compiles before the autoloads (App) exist
+	var view = load("res://scripts/ui/army_view.gd")
+	var notes: Dictionary = JS.load_json("res://shared/soldier-notes.json")
+	var wrong := []
+	for kind in ["absent", "name"]:
+		for rid in notes[kind]:
+			for ut in notes[kind][rid]:
+				var civ := String(rid).get_slice(".", 0)
+				if not Data.roster.has(rid) or not Data.units.base.has(ut) or Data.civ(civ).get("added", []).has(ut) or view.side_note(civ, ut, rid) == "":
+					wrong.append("%s %s" % [rid, ut])
+	check(wrong.is_empty(), "soldier notes: every note is for a real ruler and soldier, and shows on the card (%s)" % ", ".join(wrong))
+	check(view.side_note("ottoman", "catapult", "ottoman.osman-qazi") != "" and view.side_note("ottoman", "catapult", "ottoman.fatih-sultan-mehmed") == "" and view.side_note("egypt", "catapult", "egypt.vii-kleopatra") == "", "soldier notes: Osman Qazi had no cannon, Fatih and Kleopatra keep theirs without a note")
