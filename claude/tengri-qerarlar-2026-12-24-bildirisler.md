@@ -1,6 +1,6 @@
 # Qərarlar: telefon bildirişləri (2026-12-24)
 
-PR: telefon bildirişləri (branch `claude/telefon-bildirisleri`). Yalnız Android.
+PR #129: telefon bildirişləri (branch `claude/telefon-bildirisleri`). Yalnız Android.
 
 ## Nə edildi
 - Bildirişlər telefonun özündə planlanır, server və Firebase yoxdur.
