@@ -4,6 +4,8 @@ extends Node
 ##   TENGRI_UPDATE_TEST=android TENGRI_SERVER=http://127.0.0.1:3998 TENGRI_UPDATE_APK=1 \
 ##     xvfb-run -a godot --path godot --rendering-driver opengl3 res://tests/update_notice_shots.tscn
 ## TENGRI_UPDATE_APK=1: the debug APK (follows every main build), 0: the Play Store game.
+## TENGRI_PLAY_UPDATE=available|none|unknown stands in for Play's in-app update answer (the Play Store game goes by
+## the server only when Play cannot be asked). EXPECT_NOTICE=1|0 makes the run fail when the notice does not match.
 const OUT := "/tmp/godot_update/"
 
 
@@ -26,4 +28,9 @@ func _ready() -> void:
 	get_viewport().get_texture().get_image().save_png(OUT + "notice.png")
 	print("offer: ", boot._offer)
 	print("UPDATE NOTICE ", "SHOWN" if boot._bar != null else "NOT SHOWN")
+	var expect := OS.get_environment("EXPECT_NOTICE")
+	if expect != "" and (expect == "1") != (boot._bar != null):
+		print("UPDATE NOTICE: expected ", "SHOWN" if expect == "1" else "NOT SHOWN")
+		get_tree().quit(1)
+		return
 	get_tree().quit()

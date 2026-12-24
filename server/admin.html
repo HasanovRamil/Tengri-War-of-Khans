@@ -601,10 +601,12 @@ const VIEWS = {
     if (st) {
       h += `<div class="cols"><div><h3>${esc(t('home.app'))}</h3><div class="card pad">
         <div>Ən yeni build: <b>${av.latest || '—'}</b> · Google Play-də: <b>${av.android || '—'}</b></div>
-        <div class="dim small" style="margin:6px 0 10px">Kompüter və APK özü yenilənir. Play-dən quranlar build-i ${av.android || '—'}-dən köhnə olanda oyunu açan kimi «Yeni versiya var» görür. Server Play-dəki versiyanı hər 10 dəqiqədən bir özü yoxlayır, heç nəyə basmaq lazım deyil.</div>
-        ${av.play && !av.play.error ? `<span class="pill ok">Play (${esc(av.play.track)}) avtomatik oxunur: ${av.play.build || '—'} · ${ago(av.play.checkedAt)}</span>`
+        <div class="dim small" style="margin:6px 0 10px">Kompüter və APK özü yenilənir. Yeni Play build-ləri yeniləməni Play-in özündən soruşur. Köhnə Play build-ləri (${av.android || '—'}-dən köhnə) oyunu açan kimi «Yeni versiya var» görür. Server Play-dəki versiyanı hər 10 dəqiqədən bir özü yoxlayır. Google API-si yoxlamada olan buraxılışı da «çıxıb» göstərdiyi üçün yeni build ancaq bir neçə gün sonra sayılır.</div>
+        ${av.play && !av.play.error ? `<span class="pill ok">Play (${esc(av.play.track)}) avtomatik oxunur: ${av.play.build || '—'} · ${ago(av.play.checkedAt)}</span>
+             ${av.play.pending && av.play.pending > av.android ? `<div class="small" style="margin-top:8px">Play-də ${av.play.pending} görünür (${ago(av.play.pendingSince)}), hələ sayılmır: Google yoxlamasında ola bilər.</div>
+               <div style="margin-top:8px"><button class="btn" id="playPub" data-build="${av.play.pending}">Play-də ${av.play.pending} artıq yayımlanıb</button></div>` : ''}`
           : `<div><span class="pill bad">Play oxunmur: ${esc((av.play && av.play.error) || '—')}</span></div>
-             ${av.latest && av.latest > av.android ? `<div style="margin-top:8px"><button class="btn" id="playPub">Əl ilə: Play-də ${av.latest} yayımlandı</button></div>` : ''}`}
+             ${av.latest && av.latest > av.android ? `<div style="margin-top:8px"><button class="btn" id="playPub" data-build="${av.latest}">Əl ilə: Play-də ${av.latest} yayımlandı</button></div>` : ''}`}
         </div></div>
         <div><h3>${esc(t('home.server'))}</h3><div class="grid mini">
           ${stat('İşləmə müddəti', durAz(st.server.uptime))}${stat('Yaddaş', st.server.memoryMB + ' MB')}${stat('Node.js', esc(st.server.node))}${stat('E-poçt göndərmə', st.server.emailAuth ? '✓ Aktiv' : '✗ Yox')}
@@ -613,8 +615,8 @@ const VIEWS = {
     v.innerHTML = h;
     v.querySelectorAll('[data-go]').forEach((b) => b.onclick = () => go(b.dataset.go));
     if ($('playPub')) $('playPub').onclick = async () => {
-      const n = av.latest;
-      if (!confirm('Build ' + n + ' Google Play-də artıq yayımlanıb? Köhnə versiyası olan oyunçular oyunda «Yeni versiya var» görəcək.')) return;
+      const n = Number($('playPub').dataset.build) || av.latest;
+      if (!confirm('Build ' + n + ' Google Play-də artıq yayımlanıb (yoxlama bitib)? Köhnə versiyası olan oyunçular oyunda «Yeni versiya var» görəcək.')) return;
       try { await api('/api/admin/app-version', { method: 'POST', body: { android: n } }); load(); } catch (e) { alert(e.message); }
     };
   },
