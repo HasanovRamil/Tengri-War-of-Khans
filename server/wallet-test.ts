@@ -61,7 +61,7 @@ ok(ROSTER.filter((r) => r.legacy).length === 168, 'every old ruler has its place
   ok(Math.min(...by('legendary')) > Math.max(...by('epic')), 'every Legendary costs more than every Epic');
   ok(['epic', 'legendary'].every((rar) => new Set(by(rar)).size === 3), 'Epic and Legendary each have three prices: cheap, medium, expensive');
 }
-ok(ROSTER.filter((r) => r.rarity === 'legendary').length === 22 && ROSTER.filter((r) => r.rarity === 'epic').length === 65, '22 Legendary and 65 Epic rulers (the 602 list)');
+ok(ROSTER.filter((r) => r.rarity === 'legendary').length === 25 && ROSTER.filter((r) => r.rarity === 'epic').length === 70 && ROSTER.filter((r) => r.rarity === 'rare').length === 178, '25 Legendary, 70 Epic and 178 Rare rulers (the 602 list)');
 ok(ROSTER.filter((r) => r.rarity === 'legendary').every((r) => priceOf(r) >= 2 * QUT.chests.find((c) => c.id === 'legendary')!.cost), 'every Legendary costs at least 2 Legendary chests');
 ok(ROSTER.filter((r) => r.rarity === 'standard').every((r) => priceOf(r) === 500), 'a Standard ruler is 500 Qut');
 // no pay-to-win: every 11th unit in one power band, and no rarity stronger on average
@@ -175,9 +175,9 @@ ok(ROSTER.filter((r) => r.rarity === 'standard').every((r) => priceOf(r) === 500
   const done = completeCollection(w, e2, 'europeanHuns', st2.cost, T);
   ok(!('error' in done) && w.qut === q0 - st2.cost && collectionState(e2, 'europeanHuns', T).buyable.length === 0, 'completing a collection pays for the missing Epic rulers only');
   ok(all.length === 4, 'Avars have four rulers in the roster');
-  // the weekly sale: three Epic rulers
+  // the weekly sale: three rulers, Epic or Legendary (wallet.ts rotationOf)
   const rot = rotationOf(T);
-  ok(rot.length === 3 && rot.every((id) => RULER_BY_ID.get(id)!.rarity === 'epic'), 'three Epic rulers on sale each week');
+  ok(rot.length === 3 && rot.every((id) => ['epic', 'legendary'].includes(RULER_BY_ID.get(id)!.rarity)), 'three Epic or Legendary rulers on sale each week');
   ok(JSON.stringify(rotationOf(T + DAY)) === JSON.stringify(rot) && JSON.stringify(rotationOf(T + 7 * DAY)) !== JSON.stringify(rot), 'the same all week, new the next');
   ok('error' in buyRotation(w, e, 'europeanHuns.uldin', T), 'only this week\'s rulers are in the sale');
 }

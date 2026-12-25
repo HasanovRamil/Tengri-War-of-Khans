@@ -505,8 +505,6 @@
       "prussia.boyuk-fridrix": 1,
       "russia.ii-yekaterina": 1,
       "england.viktoriya": 1,
-      "byzantium.i-yustinian": 1,
-      "rome.i-konstantin": 1,
       "seljuk.meliksah": 1,
       "safavid.sah-abbas": 1,
       "mughal.babur": 1,
@@ -574,8 +572,11 @@
       "mughal.ekber",
       "persia.ii-kir",
       "rome.avqust",
-      "russia.i-pyotr"
+      "russia.i-pyotr",
+      "rome.i-konstantin",
+      "babylon.hammurapi",
+      "byzantium.i-yustinian"
     ],
-    "_legendary": "Əfsanəvi (4-cü nadirlik): 602-lik siyahının (2026-12-20) 22 Əfsanəvisi, scripts/build-roster.py bu siyahının docs/roster/rarity-602.json ilə eyni olmasını yoxlayır. Qiymət üç pillə (2026-12-20, 602-lik siyahıda da saxlanılıb): Əfsanəvi 15 000 / 12 500 / 10 000, Epik 8 000 / 6 500 / 5 000; pilləsi yazılmayan 3-cü pillədir. Epikə enən Leonid və Nobunaqa Epik 1-ci pillədədir. Əfsanəvi sandıq 4 000 QUT. Sandıq faizləri (2026-12-20, istifadəçinin seçimi): Standart 74/21/4.5/0.5, Nadir 15/68/15/2, Epik 5/30/58/7, Əfsanəvi 0/0/80/20 (ən azı Epik)."
+    "_legendary": "Əfsanəvi (4-cü nadirlik): 602-lik siyahının 25 Əfsanəvisi (2026-12-20: 22; 2026-12-24: I Konstantin, Hammurapi, I Yustinian əlavə olundu, 3-cü pillə), scripts/build-roster.py bu siyahının docs/roster/rarity-602.json ilə eyni olmasını yoxlayır. Qiymət üç pillə (2026-12-20, 602-lik siyahıda da saxlanılıb): Əfsanəvi 15 000 / 12 500 / 10 000, Epik 8 000 / 6 500 / 5 000; pilləsi yazılmayan 3-cü pillədir. Epikə enən Leonid və Nobunaqa Epik 1-ci pillədədir. Əfsanəvi sandıq 4 000 QUT. Sandıq faizləri (2026-12-20, istifadəçinin seçimi): Standart 74/21/4.5/0.5, Nadir 15/68/15/2, Epik 5/30/58/7, Əfsanəvi 0/0/80/20 (ən azı Epik)."
   }
 }

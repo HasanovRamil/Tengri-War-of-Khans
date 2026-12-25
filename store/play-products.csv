@@ -131,7 +131,7 @@ pack_khazar_23,"Xəzərlər: 2-ci və 3-cü hökmdar","Khazars: rulers 2 and 3",
 king_uyghur_2,"Uyğurlar: Moyun Çor","Uyghurs: Bayanchur",2,1.50,0.75,2.25
 king_uyghur_3,"Uyğurlar: Bögü Xaqan","Uyghurs: Bogu Qaghan",3,2.00,1.00,3.00
 pack_uyghur_23,"Uyğurlar: 2-ci və 3-cü hökmdar","Uyghurs: rulers 2 and 3",2+3,2.63,1.31,3.94
-king_karakhanid_2,"Qaraxanilər: Tamğac Buğra xan","Karakhanids: Tamghach Bughra Khan",2,1.50,0.75,2.25
+king_karakhanid_2,"Qaraxanilər: Həsən Buğra xan","Karakhanids: Hasan Bughra Khan",2,1.50,0.75,2.25
 king_karakhanid_3,"Qaraxanilər: Yusif Qədir xan","Karakhanids: Yusuf Qadir Khan",3,2.00,1.00,3.00
 pack_karakhanid_23,"Qaraxanilər: 2-ci və 3-cü hökmdar","Karakhanids: rulers 2 and 3",2+3,2.63,1.31,3.94
 king_khwarazm_2,"Xarəzmşahlar: Cəlaləddin Məngüberdi","Khwarazmians: Jalal ad-Din Mingburnu",2,1.50,0.75,2.25
@@ -199,8 +199,8 @@ king_netherlands_3,"Hollandiya: III Vilhelm","Netherlands: William III",3,2.00,1
 pack_netherlands_all,"Hollandiya: bütün hökmdarlar","Netherlands: all rulers",1+2+3,3.38,1.69,5.06
 pack_netherlands_23,"Hollandiya: 2-ci və 3-cü hökmdar","Netherlands: rulers 2 and 3",2+3,2.63,1.31,3.94
 king_georgia_1,"Gürcüstan: V Georgi","Georgia: George V",1,1.00,0.50,1.50
-king_georgia_2,"Gürcüstan: IV David Quruculu","Georgia: Queen Tamar",2,1.50,0.75,2.25
-king_georgia_3,"Gürcüstan: Kraliça Tamara","Georgia: David IV the Builder",3,2.00,1.00,3.00
+king_georgia_2,"Gürcüstan: IV David Quruculu","Georgia: David IV the Builder",2,1.50,0.75,2.25
+king_georgia_3,"Gürcüstan: Kraliça Tamara","Georgia: Queen Tamar",3,2.00,1.00,3.00
 pack_georgia_all,"Gürcüstan: bütün hökmdarlar","Georgia: all rulers",1+2+3,3.38,1.69,5.06
 pack_georgia_23,"Gürcüstan: 2-ci və 3-cü hökmdar","Georgia: rulers 2 and 3",2+3,2.63,1.31,3.94
 king_zulu_2,"Zulu: Setşivayo","Zulu: Cetshwayo",2,1.50,0.75,2.25

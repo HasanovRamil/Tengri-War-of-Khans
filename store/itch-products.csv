@@ -263,8 +263,8 @@ king_uyghur_3,"Uyghurs: Bogu Qaghan",2.00,world
 king_uyghur_3_high,"Uyghurs: Bogu Qaghan",3.00,high
 pack_uyghur_23,"Uyghurs: rulers 2 and 3",2.63,world
 pack_uyghur_23_high,"Uyghurs: rulers 2 and 3",3.94,high
-king_karakhanid_2,"Karakhanids: Tamghach Bughra Khan",1.50,world
-king_karakhanid_2_high,"Karakhanids: Tamghach Bughra Khan",2.25,high
+king_karakhanid_2,"Karakhanids: Hasan Bughra Khan",1.50,world
+king_karakhanid_2_high,"Karakhanids: Hasan Bughra Khan",2.25,high
 king_karakhanid_3,"Karakhanids: Yusuf Qadir Khan",2.00,world
 king_karakhanid_3_high,"Karakhanids: Yusuf Qadir Khan",3.00,high
 pack_karakhanid_23,"Karakhanids: rulers 2 and 3",2.63,world
@@ -399,10 +399,10 @@ pack_netherlands_23,"Netherlands: rulers 2 and 3",2.63,world
 pack_netherlands_23_high,"Netherlands: rulers 2 and 3",3.94,high
 king_georgia_1,"Georgia: George V",1.00,world
 king_georgia_1_high,"Georgia: George V",1.50,high
-king_georgia_2,"Georgia: Queen Tamar",1.50,world
-king_georgia_2_high,"Georgia: Queen Tamar",2.25,high
-king_georgia_3,"Georgia: David IV the Builder",2.00,world
-king_georgia_3_high,"Georgia: David IV the Builder",3.00,high
+king_georgia_2,"Georgia: David IV the Builder",1.50,world
+king_georgia_2_high,"Georgia: David IV the Builder",2.25,high
+king_georgia_3,"Georgia: Queen Tamar",2.00,world
+king_georgia_3_high,"Georgia: Queen Tamar",3.00,high
 pack_georgia_all,"Georgia: all rulers",3.38,world
 pack_georgia_all_high,"Georgia: all rulers",5.06,high
 pack_georgia_23,"Georgia: rulers 2 and 3",2.63,world

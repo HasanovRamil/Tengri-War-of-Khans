@@ -1113,7 +1113,7 @@
    "id": "ottoman.ebdulmecid",
    "civId": "ottoman",
    "name": "Əbdülməcid",
-   "rarity": "standard",
+   "rarity": "rare",
    "legacy": null,
    "portrait": "ottoman.ebdulmecid",
    "unique": {
@@ -1343,7 +1343,7 @@
   {
    "id": "safavid.sam-mirze",
    "civId": "safavid",
-   "name": "Sam Mirzə",
+   "name": "II Süleyman",
    "rarity": "standard",
    "legacy": null,
    "portrait": null,
@@ -1451,7 +1451,7 @@
    "id": "gokturk.bumin-xaqan",
    "civId": "gokturk",
    "name": "Bumın Xaqan",
-   "rarity": "rare",
+   "rarity": "epic",
    "legacy": "gokturk:1",
    "portrait": "gokturk_0",
    "unique": {
@@ -2722,7 +2722,7 @@
    "id": "avar.bayan-i",
    "civId": "avar",
    "name": "Bayan I",
-   "rarity": "rare",
+   "rarity": "epic",
    "legacy": "avar:3",
    "portrait": "avar_2",
    "unique": {
@@ -2796,12 +2796,12 @@
   {
    "id": "avar.yuqrus",
    "civId": "avar",
-   "name": "Yuqrus",
+   "name": "Teodor",
    "rarity": "standard",
    "legacy": null,
    "portrait": "avar.yuqrus",
    "unique": {
-    "name": "Avar Atlı Oxçusu (Yuqrus)",
+    "name": "Avar Atlı Oxçusu (Teodor)",
     "role": "Atlı oxçu",
     "hp": 13,
     "attack": 3,
@@ -3320,7 +3320,7 @@
    "id": "rome.i-konstantin",
    "civId": "rome",
    "name": "I Konstantin",
-   "rarity": "epic",
+   "rarity": "legendary",
    "legacy": null,
    "portrait": "rome.i-konstantin",
    "unique": {
@@ -3648,7 +3648,7 @@
    "id": "rome.avrelian",
    "civId": "rome",
    "name": "Avrelian",
-   "rarity": "standard",
+   "rarity": "rare",
    "legacy": null,
    "portrait": "rome.avrelian",
    "unique": {
@@ -4264,7 +4264,7 @@
    "id": "france.iv-henri",
    "civId": "france",
    "name": "IV Henri",
-   "rarity": "standard",
+   "rarity": "rare",
    "legacy": null,
    "portrait": "france.iv-henri",
    "unique": {
@@ -4565,7 +4565,7 @@
    "id": "prussia.boyuk-kurfurst-fridrix-vilhelm",
    "civId": "prussia",
    "name": "Böyük Kürfürst Fridrix Vilhelm",
-   "rarity": "standard",
+   "rarity": "rare",
    "legacy": null,
    "portrait": "prussia.boyuk-kurfurst-fridrix-vilhelm",
    "unique": {
@@ -4821,7 +4821,7 @@
    "id": "russia.ii-aleksandr",
    "civId": "russia",
    "name": "II Aleksandr",
-   "rarity": "standard",
+   "rarity": "rare",
    "legacy": null,
    "portrait": "russia.ii-aleksandr",
    "unique": {
@@ -4922,7 +4922,7 @@
    "id": "russia.ryurik",
    "civId": "russia",
    "name": "Ryurik",
-   "rarity": "standard",
+   "rarity": "rare",
    "legacy": null,
    "portrait": "russia.ryurik",
    "unique": {
@@ -5198,7 +5198,7 @@
    "id": "china.ven-di",
    "civId": "china",
    "name": "Sui Ven-di",
-   "rarity": "standard",
+   "rarity": "rare",
    "legacy": null,
    "portrait": "china.ven-di",
    "unique": {
@@ -5400,7 +5400,7 @@
    "id": "japan.toyotomi-hideyosi",
    "civId": "japan",
    "name": "Toyotomi Hideyoşi",
-   "rarity": "rare",
+   "rarity": "epic",
    "legacy": "japan:2",
    "portrait": "japan_1",
    "unique": {
@@ -6196,7 +6196,7 @@
    "id": "england.iii-edvard",
    "civId": "england",
    "name": "III Edvard",
-   "rarity": "standard",
+   "rarity": "rare",
    "legacy": null,
    "portrait": "england.iii-edvard",
    "unique": {
@@ -6221,7 +6221,7 @@
    "id": "england.v-henri",
    "civId": "england",
    "name": "V Henri",
-   "rarity": "standard",
+   "rarity": "rare",
    "legacy": null,
    "portrait": "england.v-henri",
    "unique": {
@@ -7224,7 +7224,7 @@
   {
    "id": "khazar.barcil",
    "civId": "khazar",
-   "name": "Barcil",
+   "name": "II Harun",
    "rarity": "standard",
    "legacy": null,
    "portrait": "khazar.barcil",
@@ -7418,7 +7418,7 @@
    "id": "karakhanid.satuq-bugra-xan",
    "civId": "karakhanid",
    "name": "Satuq Buğra xan",
-   "rarity": "rare",
+   "rarity": "epic",
    "legacy": "karakhanid:1",
    "portrait": "karakhanid_0",
    "unique": {
@@ -7442,7 +7442,7 @@
   {
    "id": "karakhanid.tamgac-bugra-xan",
    "civId": "karakhanid",
-   "name": "Tamğac Buğra xan",
+   "name": "Həsən Buğra xan",
    "rarity": "rare",
    "legacy": "karakhanid:2",
    "portrait": "karakhanid_1",
@@ -8188,7 +8188,7 @@
    "id": "eldiguzid.semseddin-eldeniz",
    "civId": "eldiguzid",
    "name": "Şəmsəddin Eldəniz",
-   "rarity": "rare",
+   "rarity": "epic",
    "legacy": "eldiguzid:2",
    "portrait": "eldiguzid_1",
    "unique": {
@@ -9012,7 +9012,7 @@
    "id": "lithuania.algirdas",
    "civId": "lithuania",
    "name": "Algirdas",
-   "rarity": "standard",
+   "rarity": "rare",
    "legacy": null,
    "portrait": "lithuania.algirdas",
    "unique": {
@@ -9566,7 +9566,7 @@
    "id": "byzantium.i-yustinian",
    "civId": "byzantium",
    "name": "I Yustinian",
-   "rarity": "epic",
+   "rarity": "legendary",
    "legacy": "byzantium:3",
    "portrait": "byzantium_2",
    "unique": {
@@ -9610,7 +9610,7 @@
    "id": "byzantium.ii-vasili",
    "civId": "byzantium",
    "name": "II Vasili",
-   "rarity": "rare",
+   "rarity": "epic",
    "legacy": "byzantium:2",
    "portrait": "byzantium_1",
    "unique": {
@@ -9628,7 +9628,7 @@
    "id": "byzantium.i-bazil",
    "civId": "byzantium",
    "name": "I Bazil",
-   "rarity": "standard",
+   "rarity": "rare",
    "legacy": null,
    "portrait": "byzantium.i-bazil",
    "unique": {
@@ -9678,7 +9678,7 @@
    "id": "byzantium.xi-konstantin",
    "civId": "byzantium",
    "name": "XI Konstantin",
-   "rarity": "standard",
+   "rarity": "rare",
    "legacy": null,
    "portrait": "byzantium.xi-konstantin",
    "unique": {
@@ -9760,7 +9760,7 @@
    "id": "byzantium.ii-nikifor-foka",
    "civId": "byzantium",
    "name": "II Nikifor Foka",
-   "rarity": "standard",
+   "rarity": "rare",
    "legacy": null,
    "portrait": "byzantium.ii-nikifor-foka",
    "unique": {
@@ -9779,7 +9779,7 @@
    "id": "byzantium.i-ioann-tzimiskes",
    "civId": "byzantium",
    "name": "I İoann Tzimiskes",
-   "rarity": "standard",
+   "rarity": "rare",
    "legacy": null,
    "portrait": null,
    "unique": {
@@ -9930,7 +9930,7 @@
    "id": "sassanid.ii-sapur",
    "civId": "sassanid",
    "name": "II Şapur",
-   "rarity": "standard",
+   "rarity": "rare",
    "legacy": null,
    "portrait": "sassanid.ii-sapur",
    "unique": {
@@ -9980,7 +9980,7 @@
    "id": "sassanid.ii-xosrov-perviz",
    "civId": "sassanid",
    "name": "II Xosrov Pərviz",
-   "rarity": "standard",
+   "rarity": "rare",
    "legacy": null,
    "portrait": "sassanid.ii-xosrov-perviz",
    "unique": {
@@ -10126,7 +10126,7 @@
    "id": "babylon.hammurapi",
    "civId": "babylon",
    "name": "Hammurapi",
-   "rarity": "epic",
+   "rarity": "legendary",
    "legacy": "babylon:2",
    "portrait": "babylon_1",
    "unique": {
@@ -10592,7 +10592,7 @@
    "id": "hittite.i-hattusili",
    "civId": "hittite",
    "name": "I Hattusili",
-   "rarity": "standard",
+   "rarity": "rare",
    "legacy": null,
    "portrait": "hittite.i-hattusili",
    "unique": {
@@ -10642,7 +10642,7 @@
    "id": "hittite.iii-hattusili",
    "civId": "hittite",
    "name": "III Hattusili",
-   "rarity": "standard",
+   "rarity": "rare",
    "legacy": null,
    "portrait": "hittite.iii-hattusili",
    "unique": {
@@ -11036,7 +11036,7 @@
    "id": "sweden.i-qustav-vasa",
    "civId": "sweden",
    "name": "I Qustav Vasa",
-   "rarity": "standard",
+   "rarity": "rare",
    "legacy": null,
    "portrait": "sweden.i-qustav-vasa",
    "unique": {
@@ -11887,7 +11887,7 @@
    "id": "mali.sundiata-keyta",
    "civId": "mali",
    "name": "Sundiata Keyta",
-   "rarity": "rare",
+   "rarity": "epic",
    "legacy": "mali:2",
    "portrait": "mali_1",
    "unique": {
@@ -11954,7 +11954,7 @@
   {
    "id": "mali.abu-bakr-ii",
    "civId": "mali",
-   "name": "Abu Bakr II",
+   "name": "Məhəmməd ibn Qu",
    "rarity": "standard",
    "legacy": null,
    "portrait": "mali.abu-bakr-ii",
@@ -12342,7 +12342,7 @@
    "id": "aztec.cuauhtemoc",
    "civId": "aztec",
    "name": "Cuauhtémoc",
-   "rarity": "standard",
+   "rarity": "rare",
    "legacy": null,
    "portrait": "aztec.cuauhtemoc",
    "unique": {
@@ -12882,7 +12882,7 @@
    "id": "saka.tomris",
    "civId": "saka",
    "name": "Tomris",
-   "rarity": "rare",
+   "rarity": "epic",
    "legacy": "saka:2",
    "portrait": "saka_1",
    "unique": {
