@@ -82,7 +82,7 @@ SHOWN = {
     'aztec': {'rider': 'runner', 'horseArcher': 'runnerJavelin'},
     'inca': {'rider': 'runner', 'horseArcher': 'bola'},
     'zulu': {'archer': 'javelin', 'rider': 'runner', 'horseArcher': 'runnerJavelin'},
-    'afshar': {'catapult': 'cannon'}, 'mughal': {'catapult': 'cannon'}, 'safavid': {'catapult': 'cannon'}, 'sparta': {'catapult': 'ballista'},
+    'afshar': {'catapult': 'cannon'}, 'mughal': {'catapult': 'cannon'}, 'safavid': {'catapult': 'cannon'}, 'safavidLegendary': {'catapult': 'cannon'}, 'sparta': {'catapult': 'ballista'},
 }
 
 # ruler | the figure on the map (units.json "looks", '' = as it was) | the name in 12 languages

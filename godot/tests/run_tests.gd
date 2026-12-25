@@ -331,6 +331,16 @@ func _soldier_art() -> void:
 	check(a != null and b != null and a.get_image().get_data() != b.get_image().get_data(), "soldier sets: two states of one set look different")
 	check(SoldierArt.picture("england.i-edvard", "ship") != null and SoldierArt.picture("rome.neron", "bigShip") != null and SoldierArt.picture("rome.neron", "boat") != null, "soldier sets: a set sails the ships of its fleet")
 	check(SoldierArt.picture("babylon.hammurapi", "catapult") != null and SoldierArt.royal_picture("royal_rome_sezar") != null and SoldierArt.royal_picture("royal_rome_kaliqula") != null, "soldier sets: the ancient stone-throwers and the rulers' own soldiers are painted")
+	var newest := []  # the kings of Chaldiran and Manzikert: seven soldiers of their own and the 11th
+	for rid in ["ottoman.yavuz-sultan-selim", "safavid.sah-ismayil", "seljuk.alp-arslan", "byzantium.iv-roman-diogen"]:
+		for t in ["warrior", "spearman", "archer", "rider", "horseArcher", "catapult", "militia"]:
+			if SoldierArt.picture(rid, t) == null:
+				newest.append(rid + " " + t)
+		if SoldierArt.royal_picture(String(Data.roster[rid].unitType)) == null:
+			newest.append(rid)
+		if load("res://scripts/unit2d.gd").soldier_art(rid.get_slice(".", 0), "bigShip", 3, rid) == null:
+			newest.append(rid + " bigShip")
+	check(newest.is_empty(), "soldier sets: the kings of Chaldiran and Manzikert have their own men, and ships (%s)" % ", ".join(newest))
 	var state_kinds := {}
 	for folder in DirAccess.get_directories_at("res://art/units"):
 		for l in 3:

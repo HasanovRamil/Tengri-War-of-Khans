@@ -27,7 +27,7 @@ MOUNTED = tuple('royal_' + x for x in (
     'macedon_boyuk_isgender france_napoleon france_sarlman mongols_cingiz_xan europeanhuns_attila egypt_ii_ramses ayyubid_selaheddin mali_mansa_musa poland_iii_yan_sobieski sassanid_i_xosrov_enusirevan '
     'ottoman_osman_qazi goldenhorde_batu_xan bulgar_krum persia_i_dara persia_kserks rome_i_konstantin maratha_i_baji_rao russia_ii_yekaterina china_tayzong_tan '
     'akkoyunlu_uzun_hesen karakoyunlu_cahan_sah ghaznavid_qezneli_mahmud khwarazm_celaleddin_menguberdi mamluk_sultan_baybars lithuania_vitovt hungary_matyas_korvin '
-    'byzantium_i_yustinian sassanid_i_sapur').split())
+    'byzantium_i_yustinian sassanid_i_sapur safavid_sah_ismayil seljuk_alp_arslan').split())
 
 
 def clear_ground(path, img):
