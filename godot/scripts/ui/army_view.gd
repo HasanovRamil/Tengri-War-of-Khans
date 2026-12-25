@@ -43,17 +43,25 @@ static func trait_text(type: String) -> String:
 	return I18n.t(TRAITS[tr]) if TRAITS.has(tr) else ""
 
 
-## A soldier history does not know in this state, added so that everyone leads the same army (shared/civs.json "added",
-## written by scripts/equal-units.py). "" = nothing to say
+## A soldier history does not know, added so that everyone leads the same army. For a whole state: shared/civs.json
+## "added" (scripts/equal-units.py). For one ruler's age: shared/soldier-notes.json. "" = nothing to say
 static func side_note(civ: String, ut: String, rid := "") -> String:
 	var c: Dictionary = Data.civ(civ)
-	if not c.get("added", []).has(ut):
-		return ""
-	if ut == "catapult":
-		if c.get("addedNot", []).has(rid):
-			return ""
-		return I18n.t("Tarixi mənbələrdə bu dövlətin mancanağı yoxdur. Tərəflər bərabər olsun deyə əlavə edilib.")
-	return I18n.t("Tarixi mənbələrdə bu dövlətin belə gəmisi yoxdur. Tərəflər bərabər olsun deyə əlavə edilib.")
+	if c.get("added", []).has(ut):
+		if ut != "catapult":
+			return I18n.t("Tarixi mənbələrdə bu dövlətin belə gəmisi yoxdur. Tərəflər bərabər olsun deyə əlavə edilib.")
+		if not c.get("addedNot", []).has(rid):
+			return I18n.t("Tarixi mənbələrdə bu dövlətin mancanağı yoxdur. Tərəflər bərabər olsun deyə əlavə edilib.")
+	if _notes.is_empty():
+		_notes = JS.load_json("res://shared/soldier-notes.json")
+	if _notes.absent.get(rid, []).has(ut):
+		return I18n.t("Bu hökmdarın dövründə belə əsgər, silah və ya gəmi məlum deyil. Tərəflər bərabər olsun deyə əlavə edilib.")
+	if _notes.name.get(rid, []).has(ut):
+		return I18n.t("Bu ad ümumidir: bu hökmdarın dövründə onun başqa növü işlənirdi. Tərəflər bərabər olsun deyə hamıda eynidir.")
+	return ""
+
+
+static var _notes := {}
 
 
 ## The army as a block of cards. `columns`: 1 on a phone, 2–3 in a wide window; `compact` = the short form
