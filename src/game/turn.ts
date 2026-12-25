@@ -70,21 +70,6 @@ import { dropFromOrder, ensureTurnOrder, isBot, turnOrder } from './order';
 import type { City, GameEvent, GameState, Order, Player, ResourceKind, Resources, Tile, Unit } from './types';
 
 
-const _CITY_PREFIXES = ['Yeni ', 'Şərqi ', 'Qərbi ', 'Yuxarı ', 'Aşağı ', 'Böyük ', 'Kiçik ', 'Qala '];
-function nextFallbackCityName(s: GameState, civCityNames: string[]): string {
-  const used = new Set(Object.values(s.cities).map((cc) => cc.name));
-  for (const nm of civCityNames) {
-    if (!used.has(nm)) return nm;
-  }
-  for (const pre of _CITY_PREFIXES) {
-    for (const nm of civCityNames) {
-      const cand = pre + nm;
-      if (!used.has(cand)) return cand;
-    }
-  }
-  return (civCityNames[0] ?? 'Şəhər') + ' ' + String(Object.keys(s.cities).length + 1);
-}
-
 export { turnOrder } from './order';
 
 export function clone(s: GameState): GameState {

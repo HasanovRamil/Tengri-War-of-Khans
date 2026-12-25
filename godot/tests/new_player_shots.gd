@@ -31,6 +31,7 @@ func _run() -> void:
 	var had_pick = cfg.get_value("app", "difficulty_pick", null)
 	_put("ai_games_done", 0)
 	_put("difficulty_pick", null)
+	App.keep_setup({}) # another test's last game is not this player's
 	Setup.mode = "ai"
 	check(App.is_new_player(), "0 finished games: a new player")
 	var s := await _open()

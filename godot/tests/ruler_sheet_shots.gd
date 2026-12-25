@@ -1,6 +1,5 @@
 extends Node
-## The ruler's full-screen sheet ("Hamısına bax"): the store's short form with the button, then the
-## sheet itself (soldiers, city guard, commanders with pictures; "?" where a picture is missing).
+## The ruler's full-screen sheet ("Hamısına bax"): opened over the set-up screen (soldiers, city guard, commanders with pictures; "?" where a picture is missing).
 ##   xvfb-run -a godot --path godot --rendering-driver opengl3 res://tests/ruler_sheet_shots.tscn
 var OUT := _tmp_dir("godot_ruler_sheet")
 var fails := 0
@@ -14,12 +13,9 @@ func _ready() -> void:
 	for size in [["wide", Vector2i(1280, 800)], ["phone", Vector2i(540, 1170)]]:
 		get_window().size = size[1]
 		await _frames(4)
-		App.go("rulers")
+		App.go("setup")
 		await _frames(15)
 		var store = get_tree().current_scene
-		store._select("ottoman", 3)
-		await _frames(10)
-		await _shot(size[0] + "_store_short")
 		RulerSheet.open(store, "ottoman", 2)
 		await _frames(10)
 		var sheet: Node = store.get_child(store.get_child_count() - 1)

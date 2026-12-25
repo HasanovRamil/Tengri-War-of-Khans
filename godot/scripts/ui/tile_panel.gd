@@ -38,7 +38,7 @@ static var _mbox: StyleBoxTexture
 
 static func _module_box() -> StyleBoxTexture:
 	if _mbox == null:
-		_mbox = Yurt.box_of("yt_panel_s", 43, 0.42)
+		_mbox = Yurt.small_box("yt_panel_s", 43, 0.42)
 	return _mbox
 
 

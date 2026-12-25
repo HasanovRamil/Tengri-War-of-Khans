@@ -90,6 +90,7 @@ static func _plank_title(text: String, size: int) -> Control:
 ## The square carved close button (✕) of the screens
 static func close_btn(cb: Callable, side := 52.0) -> Button:
 	var b := Button.new()
+	b.add_to_group(UiKit.BACK_CLOSES)
 	b.name = "Close"
 	b.focus_mode = Control.FOCUS_NONE
 	b.custom_minimum_size = Vector2(side, side)
@@ -110,18 +111,6 @@ static func close_btn(cb: Callable, side := 52.0) -> Button:
 	b.pressed.connect(UiKit._click)
 	b.pressed.connect(cb)
 	return b
-
-
-## The yurt's inside, dark and soft, behind a full-screen sheet (it ignores the pointer)
-static func _yurt_backdrop(bg: Control) -> void:
-	var t := TextureRect.new()
-	t.texture = UiKit.art("hm_bg_blur")
-	t.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	t.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
-	t.set_anchors_preset(Control.PRESET_FULL_RECT)
-	t.modulate = Color(0.32, 0.29, 0.26)
-	t.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	bg.add_child(t)
 
 
 ## Takes the scroll area out of a sheet (its content scrolls by itself); returns the sheet's column
@@ -684,13 +673,6 @@ static func _world_tag(s: Dictionary, me_id: String, p: Dictionary, o: Dictionar
 	return tag
 
 
-static func _world_relation(s: Dictionary, a: String, b: String) -> Dictionary:
-	for item in s.get("worldRelations", []):
-		if (item.a == a and item.b == b) or (item.a == b and item.b == a):
-			return item
-	return {"treaty": Diplomacy.relation(s, a, b), "warGrace": Diplomacy.war_grace_remaining(s, a, b), "embassy": false}
-
-
 ## Offer builder: "trade" (give ⇄ want), "demand" (want only — a refusal is war), "gift" (to an ally, at once)
 static func composer(g, p: Dictionary, mode: String) -> void:
 	var s: Dictionary = g.plan
@@ -729,6 +711,7 @@ static func composer(g, p: Dictionary, mode: String) -> void:
 	heading.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	head.add_child(heading)
 	var close_btn := UiKit.button("× " + I18n.t("Bağla"), func(): overlay.queue_free(), "second")
+	close_btn.add_to_group(UiKit.BACK_CLOSES)
 	close_btn.custom_minimum_size = Vector2(104, 44)
 	head.add_child(close_btn)
 	# The main diplomacy close button sits behind this modal. Tapping outside
@@ -949,7 +932,7 @@ static func game_statistics(state: Dictionary) -> Control:
 	tabs.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	tabs.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	var players: Array = state.players.duplicate()
-	players.sort_custom(func(a, b): return Rules.score(state, b.id) > Rules.score(state, a.id))
+	players.sort_custom(func(a, b): return Rules.score(state, a.id) > Rules.score(state, b.id))
 	var winners: Array = state.get("winners", [])
 	var max_values := {"score": 0, "techs": 0, "cities": 0, "peakCities": 0, "buildings": 0, "trained": 0, "killed": 0, "lost": 0}
 	var max_earned := {"food": 0, "wood": 0, "stone": 0, "gold": 0}

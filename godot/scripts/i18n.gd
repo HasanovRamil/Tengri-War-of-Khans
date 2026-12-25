@@ -1,7 +1,7 @@
 class_name I18n
 extends RefCounted
-## Texts in the chosen language, from res://shared/i18n/<lang>.json — the same tables as the app
-## (src/i18n). The key is the Azerbaijani text; Azerbaijani needs no table. Game data (civs, techs,
+## Texts in the chosen language, from res://shared/i18n/<lang>.json .
+## The key is the Azerbaijani text; Azerbaijani needs no table. Game data (civs, techs,
 ## units, buildings) come from the data part of the same files.
 
 static var lang := "az"
@@ -117,8 +117,20 @@ static func unit_name(type: String, civ := "", rid := "") -> String:
 static func roster_name(id: String, az: String) -> String:
 	if lang == "az":
 		return az
-	var r = _data("roster", id)
-	return String(r) if r != null else az
+	Data.ensure()
+	var names: Dictionary = Data.ruler_names.get(id, {})
+	# languages without their own spelling show the English one, never the Azerbaijani
+	if names.has(lang) or names.has("en"):
+		return String(names.get(lang, names.get("en")))
+	# one of a state's three first rulers: named in rulers.json
+	var r: Dictionary = Data.roster.get(id, {})
+	if r.get("legacy") is String:
+		var at := String(r.legacy).split(":")
+		var rs: Dictionary = Data.rulers.get(at[0], {})
+		var list: Array = rs.get(lang, rs.get("en", []))
+		if at.size() > 1 and int(at[1]) >= 1 and int(at[1]) <= list.size():
+			return String(list[int(at[1]) - 1])
+	return az
 
 
 static func building_name(type: String) -> String:
@@ -156,7 +168,7 @@ static func civ_doctrine(id: String) -> Array:
 	return Array(d.get(lang, d.get("az", [])))
 
 
-## The civ's ruler levels ({level, title, hero, text}) in the chosen language (src/i18n/data.ts civLevels)
+## The civ's ruler levels ({level, title, hero, text}) in the chosen language
 static func civ_levels(id: String) -> Array:
 	var r = _data("civs", id)
 	var out: Array = []

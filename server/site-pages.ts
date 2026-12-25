@@ -7,7 +7,7 @@
 // Everything is made at start from the game's own tables (shared/*.json), so a change in the game changes the site.
 // The other rulers of the catalogue have no text of their own in the game: they are listed on their kingdom's page
 // instead of getting hundreds of near-empty pages, which search engines treat as spam. Their names in English, Turkish
-// and Russian are in server/ruler-names.json; one missing there is left out, never guessed; the newer
+// and Russian are in shared/ruler-names.json; one missing there is left out, never guessed; the newer
 // languages show the English name. The texts are in server/site-texts.ts.
 import crypto from 'node:crypto';
 import fs from 'node:fs';
@@ -27,7 +27,7 @@ import tr from '../shared/i18n/tr.json';
 import zh from '../shared/i18n/zh.json';
 import roster from '../shared/roster.json';
 import rulersJson from '../shared/rulers.json';
-import extraNames from './ruler-names.json';
+import extraNames from '../shared/ruler-names.json';
 import { HREFLANG, LANGS, OWN_NAME, T, type Lang } from './site-texts';
 
 export const SITE = 'https://tengriwarofkhans.com';

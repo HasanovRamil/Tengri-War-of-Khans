@@ -32,7 +32,7 @@ The site speaks the game's twelve languages (`godot/scripts/app.gd` `LANGS`).
 `/rulers/<name>/` (the three main rulers of each kingdom), `/kingdoms/<id>/` (with every ruler of the catalogue) and the
 translated home pages `/az/`, `/tr/`, …. They are listed in `/sitemap-rulers.xml`. Their look is `pages.css`, their
 pictures `img/rulers/` (`python3 scripts/build-website.py --rulers`). Names of the other rulers in English, Turkish and
-Russian: `server/ruler-names.json`. A change there needs a server restart (`server/deploy.sh`). Test: `npx tsx
+Russian: `shared/ruler-names.json`. A change there needs a server restart (`server/deploy.sh`). Test: `npx tsx
 site-pages-test.ts` in `server/`.
 
 ## Run locally
