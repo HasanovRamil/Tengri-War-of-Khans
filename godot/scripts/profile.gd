@@ -399,12 +399,17 @@ func _collection() -> PanelContainer:
 	var owned := 0
 	var total := 0
 	var faces: Array = []
-	for civ in Data.civ_ids:
-		for lvl in 3:
-			total += 1
-			if Store.owns(civ, lvl + 1):
-				owned += 1
-				faces.append([civ, lvl])
+	# the whole roster, as on the collection page: rulers from chests count too; the rarest faces first
+	Data.ensure()
+	var order := {}
+	for id in Data.roster:
+		order[id] = total
+		total += 1
+		if Store.owns_ruler(id):
+			owned += 1
+			faces.append(Data.roster[id])
+	var rank := func(r: Dictionary) -> int: return CollectionScreen.rar_i(r) * 10000 - int(order.get(r.id, 0))
+	faces.sort_custom(func(a, b): return rank.call(a) > rank.call(b))
 	var head := HBoxContainer.new()
 	head.add_theme_constant_override("separation", int(12 * _k))
 	v.add_child(head)
@@ -414,8 +419,7 @@ func _collection() -> PanelContainer:
 	row.add_theme_constant_override("separation", int(10 * _k))
 	v.add_child(row)
 	for f in faces.slice(0, 3):
-		var ppath := "res://art/portraits/%s_%d.webp" % [f[0], f[1]]
-		row.add_child(UiKit.round_face(load(ppath) if ResourceLoader.exists(ppath) else MapArt.portrait(f[0]), 64.0 * _k))
+		row.add_child(UiKit.round_face(_face(f), 64.0 * _k))
 	if faces.is_empty():
 		var none := UiKit.label(I18n.t("Hələ hökmdar almamısan"), roundi(15 * _k), Yurt.SOFT)
 		none.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -430,6 +434,18 @@ func _collection() -> PanelContainer:
 	go.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	row.add_child(go)
 	return p
+
+
+## A roster ruler's round face: the old rulers have a head picture, the others their card
+func _face(r: Dictionary) -> Texture2D:
+	var leg = r.get("legacy")
+	if leg is String:
+		var parts := String(leg).split(":")
+		var head := "res://art/portraits/%s_%d.webp" % [parts[0], int(parts[1]) - 1]
+		if ResourceLoader.exists(head):
+			return load(head)
+	var card := CollectionScreen.portrait(r)
+	return card if card != null else MapArt.portrait(String(r.civId))
 
 
 ## Friends, achievements, account settings (name, e-mail, password, delete), log out

@@ -179,12 +179,6 @@ func world_rect() -> Rect2:
 	return Rect2(Vector2.ZERO, Vector2(n * TW * 0.5, n * TH * 0.5 + MapArt.PAD + MapArt.DEPTH))
 
 
-func terrain_at(c: Vector2i) -> String:
-	if grid == null or not grid.in_bounds(c):
-		return "ocean"
-	return tiles[grid.index(c)].terrain
-
-
 func _owner_color(owner: Variant) -> Color:
 	if owner == null or not players.has(owner):
 		return Color(0, 0, 0, 0)
@@ -263,12 +257,6 @@ func _visible_tile_bounds() -> Rect2i:
 	if hi.x < lo.x or hi.y < lo.y:
 		return Rect2i()
 	return Rect2i(lo, hi - lo + Vector2i.ONE)
-
-
-func _in_visible_bounds(t: Dictionary, bounds: Rect2i) -> bool:
-	var x := int(t.x)
-	var y := int(t.y)
-	return x >= bounds.position.x and y >= bounds.position.y and x < bounds.end.x and y < bounds.end.y
 
 
 func _draw() -> void:

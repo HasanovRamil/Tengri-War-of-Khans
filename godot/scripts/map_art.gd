@@ -1,7 +1,6 @@
 class_name MapArt
 extends RefCounted
-## The phone app's map art, baked to PNGs by scripts/bake (from src/components/MapArt.tsx), so the
-## Godot map looks the same as the phone. atlas.json gives each piece's size and where the tile centre
+## The map's pieces as finished pictures (art/map/baked). atlas.json gives each piece's size and where the tile centre
 ## (or a unit's feet) is inside it, in board pixels (a tile is TW wide).
 ##
 ## Pieces in a player's colour hold two renders: colour black (top half) and colour white (bottom half).
@@ -28,7 +27,7 @@ static func _load() -> void:
 		return
 	var f := FileAccess.open(DIR + "atlas.json", FileAccess.READ)
 	if f == null:
-		push_error("map art missing: run scripts/bake")
+		push_error("map art missing: art/map/baked/atlas.json")
 		_atlas = {"": {}}
 		return
 	var d: Dictionary = JSON.parse_string(f.get_as_text())

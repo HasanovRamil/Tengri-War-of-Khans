@@ -133,12 +133,6 @@ func logout() -> void:
 	_ws = null
 
 
-func set_server(url: String) -> void:
-	server = url.strip_edges().trim_suffix("/")
-	_legacy = false
-	_save()
-
-
 ## One request. The server answers errors in Azerbaijani; they come back translated.
 func call_api(method: String, path: String, body = null, extra_headers := {}) -> Dictionary:
 	var req := HTTPRequest.new()

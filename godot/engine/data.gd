@@ -24,6 +24,10 @@ static var roster_merged: Dictionary
 static var _trees := {}  # civId -> research tree
 
 
+## roster id -> {en, tr, ru}: the rulers' names in other languages (the website reads the same file)
+static var ruler_names: Dictionary
+
+
 static func ensure() -> void:
 	if _ready:
 		return
@@ -41,6 +45,7 @@ static func ensure() -> void:
 	for r in ros.rulers:
 		roster[r.id] = r
 	roster_merged = ros.get("merged", {})
+	ruler_names = JS.load_json("res://shared/ruler-names.json")
 	common = techs.common
 	for t in techs.common:
 		all_techs[t.id] = t

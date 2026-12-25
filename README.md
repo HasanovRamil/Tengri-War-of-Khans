@@ -1,5 +1,5 @@
 # 🐺 Tengri: War of Khans
-**Xaqanların Savaşı** — türk xaqanlıqları haqqında telefon üçün strategiya oyunu (React Native + Expo).
+**Xaqanların Savaşı** — türk xaqanlıqları haqqında strategiya oyunu (Godot 4.7: Android, Windows, macOS, Web).
 
 Polytopia kimi növbəli xanalı xəritə, Age of Empires kimi iqtisadiyyat və tarixi hökmdarlar.
 
@@ -7,11 +7,10 @@ Polytopia kimi növbəli xanalı xəritə, Age of Empires kimi iqtisadiyyat və 
 
 ```bash
 npm install
-npx expo start        # telefonda Expo Go ilə QR kodu oxut
 npm run simulate      # kompüter vs kompüter oyunlar: xəta yoxlaması və xalq balansı
 npx tsx scripts/rules-test.ts   # diplomatiya, gəmilər, şəhər böyüməsi, qələbə qaydalarının yoxlaması
 npx tsx scripts/bench.ts 32 9   # sürət ölçüsü: böyük xəritədə bir turun neçə ms çəkdiyi
-npx tsx scripts/i18n-check.ts   # bütün mətnlər en/ru/tr lüğətlərində varmı
+npx tsx scripts/godot-i18n-check.ts   # oyunun, mühərrikin və serverin bütün mətnləri 11 dildə varmı
 npx tsx scripts/difficulty.ts   # hər çətinlikdə "insan"ın qələbə faizi
 npm run typecheck
 ```
@@ -53,7 +52,7 @@ npm run typecheck
 - Xəritə vektor qrafika ilə çəkilir (3D xana blokları, ağaclar, dağlar, heyvanlar, binalar, şəhərlər, bulud dumanı, hər vahid növü üçün Polytopia tərzli fiqurlar, binalarda işləyən kəndlilər və can zolaqları); barmaqla sürüşdürmə, iki barmaqla böyütmə, ＋/－ və 🎯 (paytaxta qayıt) düymələri
 - **Qələbə:** xal limiti (3000 / 5000 / 8000 / 12000) — ilk çatan qalib; və ya **fəth** — bütün rəqib şəhərləri alan qalib. Hər iki rejimdə hamını fəth etmək və ya qalanların hamısının müttəfiq olması oyunu bitirir
 - **Kompüterin çətinliyi:** Asan (gəlir ×0.55, ehtiyatlı, tez barışır), Normal, Çətin (gəlir ×1.3, əlavə başlanğıc resursu, cəsarətli), Xaqan (gəlir ×1.5, böyük ehtiyat, aqressiv, çətin barışır). Kompüter heç vaxt dumanın arxasını görmür. Simulyasiyada normal oyunçunun 3 rəqibə qarşı qələbəsi: 54% / 13% / 8% / 0%
-- **Dillər:** Azərbaycan, Türk, İngilis, Rus — Profil → Dil (və ya qeydiyyat ekranındakı bayraqlar). Mənbə dil Azərbaycancadır: interfeys mətnləri `t('…')` ilə `src/i18n/{en,ru,tr}.ts` lüğətlərindən, xalq/araşdırma/vahid adları `src/i18n/data/` cədvəllərindən gəlir. Mühərrik dildən asılı deyil: səhv mesajlarını Azərbaycanca şablon + parametr kimi göndərir, tətbiq tərcümə edir. Sərkərdə və şəhər adları xüsusi ad kimi dəyişmir
+- **Dillər:** Azərbaycan, Türk, İngilis, Rus — Profil → Dil (və ya qeydiyyat ekranındakı bayraqlar). Mənbə dil Azərbaycancadır: interfeys mətnləri `I18n.t("…")` ilə, xalq/araşdırma/vahid adları ilə birlikdə `shared/i18n/<dil>.json` cədvəllərindən gəlir. Mühərrik dildən asılı deyil: səhv mesajlarını Azərbaycanca şablon + parametr kimi göndərir, tətbiq tərcümə edir. Sərkərdə və şəhər adları xüsusi ad kimi dəyişmir
 - **Online-da çıxan oyunçu:** 3 tur əmr göndərməyən və ya bağlantısı 1 dəqiqədən çox kəsilən oyunçu üçün digərlərində "Yerini kompüterə ver" düyməsi çıxır; xalqı kompüter oyunun çətinliyi ilə idarə edir (vahidlər, şəhərlər, resurslar, ittifaqlar qalır). Qayıdanda "İdarəni geri al"
 - **Oyun içi ayarlar (⚙️):** döyüş səsləri, əsgər cavabı, hamısını söndür — Profildəki ayarlarla eyni, oyunu dayandırmır
 - **Profil:** ad, e-poçt, online statistika (bitən oyun, qələbə, davam edən, dost), dil, çıxış, hesabı sil

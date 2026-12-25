@@ -2,6 +2,7 @@ extends Node
 ## Autoload "App": what lives across screens — the chosen language, the game being started
 ## or continued, and the one saved offline game (user://save.json).
 
+const Privacy := preload("res://scripts/ui/privacy.gd")
 const SETTINGS := "user://settings.cfg"
 const SAVE := "user://save.json"
 const LANGS := [["az", "Azərbaycanca"], ["tr", "Türkçe"], ["en", "English"], ["ru", "Русский"], ["es", "Español"], ["pt", "Português"], ["de", "Deutsch"], ["fr", "Français"], ["id", "Bahasa Indonesia"], ["zh", "简体中文"], ["ja", "日本語"], ["ko", "한국어"]]
@@ -36,6 +37,8 @@ func _ready() -> void:
 		cfg.set_value("app", "ai_games_done", 0)
 		cfg.save(SETTINGS)
 	get_tree().node_added.connect(_on_node_added)
+	# Android's Back closes a window or goes one screen back (go_back); without this it closed the whole game
+	get_tree().quit_on_go_back = false
 	reminders = Reminders.new()
 	reminders.name = "Reminders"
 	add_child(reminders)
@@ -154,13 +157,65 @@ func pick_difficulty(id: String) -> void:
 	cfg.save(SETTINGS)
 
 
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_WM_GO_BACK_REQUEST:
+		go_back.call_deferred() # after the notification has gone through the tree
+
+
+## Android's Back button: the top window closes, else the screen's own "‹" is pressed, in a game the menu
+## opens, and on the home screen the game closes. Close buttons are in the group UiKit.BACK_CLOSES.
+func go_back() -> void:
+	if get_tree().root.has_node("PrivacyAsk") and not get_tree().root.has_node("AgeSheet"):
+		Privacy.put_off(get_tree()) # the same as «Sonra»: the game against the computer needs no account
+		return
+	var closers := get_tree().get_nodes_in_group(UiKit.BACK_CLOSES)
+	closers.reverse()
+	for b in closers:
+		if b.is_visible_in_tree() and not _going(b):
+			b.pressed.emit()
+			return
+	var s := get_tree().current_scene
+	if s == null:
+		return
+	if s.scene_file_path.ends_with("/home.tscn"):
+		Layout.quit_game()
+	elif s.scene_file_path.ends_with("/game.tscn"):
+		s._open_menu()
+	elif s.get("_modal") is Node and is_instance_valid(s.get("_modal")):
+		return # a chest is opening: wait for its button
+	else:
+		var back := s.find_child("Back", true, false) as BaseButton
+		if back != null:
+			back.pressed.emit()
+		else:
+			go("home")
+
+
+## Is this node, or anything it stands in, already being removed?
+func _going(n: Node) -> bool:
+	while n != null:
+		if n.is_queued_for_deletion():
+			return true
+		n = n.get_parent()
+	return false
+
+
 func go(scene: String) -> void:
 	Net.track("screen", {"name": scene})
+	if Privacy.postponed and (scene in Privacy.ONLINE_SCENES or (scene == "game" and pending.has("online"))):
+		# «Sonra» was for the game against the computer: the account's own pages ask first
+		Privacy.postponed = false
+		Privacy.ask_again(get_tree())
 	get_tree().change_scene_to_file("res://scenes/%s.tscn" % scene)
 
 
+## Home after «Sonra» in the rules window
+func go_home_offline() -> void:
+	get_tree().change_scene_to_file("res://scenes/home.tscn")
+
+
 func new_game(opts: Dictionary, mode: String, tutorial := false) -> void:
-	_send_left_game()
+	send_left_game()
 	pending = {"opts": opts, "mode": mode, "tutorial": tutorial}
 	go("game")
 
@@ -216,13 +271,42 @@ func load_save():
 
 ## A new game takes the place of the saved one: the old game against the computer still counts for the
 ## achievements as far as it was played (the server replays it; a game left halfway is not "played")
-func _send_left_game() -> void:
+func send_left_game() -> void:
 	var old = load_save()
 	if old == null or old.get("mode") != "ai" or typeof(old.get("record")) != TYPE_DICTIONARY:
 		return
 	var awards := get_node_or_null("/root/Awards")
 	if awards != null:
 		awards.submit(old.record)
+
+
+## Before a new game takes the place of a saved one: ask, with the way back into the saved game first.
+## Without a saved game `start` runs at once.
+func ask_new_game(host: Control, start: Callable) -> void:
+	var saved = load_save()
+	if saved == null:
+		start.call()
+		return
+	var n := int(saved.state.get("round", 1))
+	UiKit.ask(host, I18n.t("Yarımçıq oyunun var"), I18n.t("Yeni oyun başlasan, {n}-ci turda qalan oyunun silinəcək.", {"n": n}), [
+		[I18n.t("Davam et") + " · " + I18n.t("Tur {n}", {"n": n}), "main", continue_game],
+		[I18n.t("Yeni oyun"), "danger", start],
+	])
+
+
+## The choices of the last game set up against the computer ("Oyunu qur" opens with them)
+func last_setup() -> Dictionary:
+	var cfg := ConfigFile.new()
+	cfg.load(SETTINGS)
+	var v = cfg.get_value("app", "last_setup", {})
+	return v if v is Dictionary else {}
+
+
+func keep_setup(d: Dictionary) -> void:
+	var cfg := ConfigFile.new()
+	cfg.load(SETTINGS)
+	cfg.set_value("app", "last_setup", d)
+	cfg.save(SETTINGS)
 
 
 func clear_save() -> void:

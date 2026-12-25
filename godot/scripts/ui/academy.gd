@@ -97,7 +97,7 @@ func _start_card(page: VBoxContainer) -> void:
 	col.add_child(_text(I18n.t("Oyunu addım-addım öyrən"), 24, Yurt.CREAM))
 	col.add_child(_text(I18n.t("Kiçik xəritədə bir rəqibə qarşı oynayırsan. Hər addımda nə etməli olduğun yazılır; onu edəndə təlim özü davam edir."), 16, Yurt.SOFT))
 	col.add_child(_text(I18n.t("{n} addım · istənilən an dayandıra bilərsən", {"n": Tutorial.STEPS.size()}), 14, Yurt.SOFT))
-	var start := Yurt.gold_button(I18n.upper(I18n.t("Başlayaq!")), func(): App.start_tutorial(), true, 58.0 * _u)
+	var start := Yurt.gold_button(I18n.upper(I18n.t("Başlayaq!")), func(): App.ask_new_game(self, App.start_tutorial), true, 58.0 * _u)
 	start.name = "Start"
 	col.add_child(start)
 
