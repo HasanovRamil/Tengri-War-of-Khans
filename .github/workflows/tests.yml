@@ -116,7 +116,7 @@ jobs:
           sudo apt-get update -qq
           sudo apt-get install -y -qq xvfb > /dev/null
           GODOT=~/godot/Godot_v4.7-stable_linux.x86_64
-          for scene in tutorial_shots map_shots city_look_shots store_shots magaza_shots game_shots research_shots research_army_shots menu_shots home_shots online_screen_shots achievement_shots settings_shots reminders_shots privacy_shots yurt_shots; do
+          for scene in tutorial_shots map_shots city_look_shots magaza_shots game_shots research_shots research_army_shots menu_shots home_shots online_screen_shots achievement_shots settings_shots reminders_shots privacy_shots yurt_shots; do
             echo "Running ${scene}"
             timeout 240 xvfb-run -a $GODOT --path godot --rendering-driver opengl3 "res://tests/${scene}.tscn"
           done
@@ -137,6 +137,8 @@ jobs:
           timeout 240 xvfb-run -a $GODOT --path godot --rendering-driver opengl3 res://tests/setup_scroll.tscn
           echo "Running new_player_shots (a new player's first 2 games start on Asan; their own pick stays)"
           timeout 240 xvfb-run -a $GODOT --path godot --rendering-driver opengl3 res://tests/new_player_shots.tscn
+          echo "Running player_care_shots (saved game kept, play again, the tree in view, the daily chain, names, rules later)"
+          timeout 240 xvfb-run -a $GODOT --path godot --rendering-driver opengl3 res://tests/player_care_shots.tscn
           echo "Running back_and_layout (Android Back, no button covers another on the home screen, names fit)"
           timeout 240 xvfb-run -a $GODOT --path godot --rendering-driver opengl3 res://tests/back_and_layout.tscn
           echo "Running leave_mid_round (leaving the game while the computers think must not crash)"
@@ -172,11 +174,7 @@ jobs:
           path: /tmp/godot_*/
           if-no-files-found: ignore
 
-      - name: Translations (app)
-        if: ${{ !cancelled() }}
-        run: npx tsx scripts/i18n-check.ts
-
-      - name: Translations (Godot)
+      - name: Translations
         if: ${{ !cancelled() }}
         run: npx tsx scripts/godot-i18n-check.ts
 

@@ -1,5 +1,18 @@
 {
   "ui": {
+    "Sonra, kompüterə qarşı oynayacağam": "나중에, 컴퓨터와 대전할게요",
+    "Yarımçıq oyunun var": "끝나지 않은 게임이 있어요",
+    "Yeni oyun başlasan, {n}-ci turda qalan oyunun silinəcək.": "새 게임을 시작하면 {n}턴에 저장된 게임이 삭제됩니다.",
+    "Dostunla oyna": "친구와 함께하기",
+    "Hamısı səndədir": "모두 보유",
+    "Yeni zəncir": "새 연속 기록",
+    "Əvvəlki zəncirin: {n} gün": "이전 연속 기록: {n}일",
+    "Qalib gəldin!": "승리했습니다!",
+    "Yerin: {a} / {b}": "내 순위: {a} / {b}",
+    "Məhv etdiyin əsgər: {k} · Tutduğun şəhər: {c} · Tikdiyin bina: {b}": "처치한 병사: {k} · 점령한 도시: {c} · 지은 건물: {b}",
+    "Qələbəyə {n} xal qalmışdı": "승리까지 {n}점 남았었습니다",
+    "Yenidən oyna": "다시 하기",
+    "Çətinlik: {d}": "난이도: {d}",
     "Münasibətlər cədvəli": "세계 관계",
     "Cədvəldə iki xalq seç": "표에서 두 민족을 선택하세요",
     "Müharibə möhləti": "전쟁 카운트다운",

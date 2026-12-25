@@ -15,7 +15,6 @@ extends Control
 
 static var return_to_scene := "home"
 static var tab := "chests"
-static var chosen_chest := "standard"
 ## Krallar: "rulers" (every ruler, a page at a time) or "collections" (every state's set)
 static var kings_mode := "rulers"
 static var roster_filter := "all"
@@ -397,7 +396,14 @@ func _tab_chests() -> void:
 	var holder: Container = _grid(4, 14) if _wide else _v(16)
 	_content.add_child(holder)
 	for i in mini(4, list.size()):
-		holder.add_child(_chest_card(list[i], i, why))
+		var card := _chest_card(list[i], i, why)
+		if why == "" and missing == 0 and Data.roster.size() > 0:
+			# every ruler is owned: opening could only lose Qut
+			var b: Button = card.find_child("Open_" + String(list[i].id), true, false)
+			b.text = I18n.t("Hamısı səndədir")
+			b.disabled = true
+			b.modulate = Color(0.65, 0.62, 0.6)
+		holder.add_child(card)
 	var dup := _dup_qut()
 	_content.add_child(_foot(I18n.t("Təkrar hökmdar düşsə Qut qaytarılır: {a} / {b} / {c} / {d}", {"a": _num(int(dup.get("standard", 250))), "b": _num(int(dup.get("rare", 600))), "c": _num(int(dup.get("epic", 1500))), "d": _num(int(dup.get("legendary", 3000)))})))
 	_content.add_child(_tc(I18n.t("* Hökmdarlar güc baxımından bərabərdir: nadirlik yalnız şöhrətdir, üstünlük vermir."), 13.0, SOFT, true))
@@ -628,10 +634,6 @@ func _tab_kings() -> void:
 		next.name = "NextPage"
 		nav.add_child(next)
 		_content.add_child(nav)
-	var go := _wood(I18n.t("Hökmdarları real pulla almaq"), _to_rulers, 50.0)
-	go.name = "ToRulers"
-	go.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-	_content.add_child(go)
 
 
 ## The Epic rulers on sale (the week's three first), or the ones the player does not have
@@ -1150,34 +1152,6 @@ func _rot() -> Dictionary:
 	return r if r is Dictionary else _rotation
 
 
-func _time_left_text() -> String:
-	var ends := float(_rot().get("ends", 0)) / 1000.0
-	var left := maxi(0, int(ends - Time.get_unix_time_from_system()))
-	var days := left / 86400
-	var hours := (left % 86400) / 3600
-	if days > 0:
-		return I18n.t("Qalan vaxt: {d} gün {h} saat", {"d": days, "h": hours})
-	return I18n.t("Qalan vaxt: {h} saat {m} dəqiqə", {"h": hours, "m": (left % 3600) / 60})
-
-
-func _roster_ids() -> Array:
-	var out := []
-	for id in Data.roster:
-		var r: Dictionary = Data.roster[id]
-		var mine := Store.owns_ruler(id)
-		if not mine and not _on_sale(r):
-			continue
-		match roster_filter:
-			"mine":
-				if not mine:
-					continue
-			"standard", "rare", "epic", "legendary":
-				if String(r.rarity) != roster_filter:
-					continue
-		out.append(id)
-	return out
-
-
 ## One ruler: the portrait (or "?"), the state, the rarity, the 11th soldier, the price
 func _ruler_sheet(id: String) -> void:
 	var r := _ruler(id)
@@ -1283,11 +1257,6 @@ func _ask_collection(c: Dictionary) -> void:
 		_show_drops(I18n.t("Kolleksiya tamamlandı!"), drops))
 
 
-func _to_rulers() -> void:
-	RulerStore.return_to_scene = "store"
-	App.go("rulers")
-
-
 # ---------- Pulsuz ----------
 
 
@@ -1359,35 +1328,6 @@ func _claim(path: String, body: Dictionary) -> void:
 		_say(r.error)
 		return
 	_say(I18n.t("+{q} Qut", {"q": int(r.result.get("qut", 0))}))
-
-
-## The week's standings: the top players, your place, the prizes
-func _leaderboard() -> void:
-	var o := _list_modal(I18n.t("Həftənin liderləri"))
-	var r: Dictionary = await Net.call_api("GET", "/api/leaderboard")
-	if not is_instance_valid(o):
-		return
-	var lines: Array = []
-	if not r.ok or not (r.data is Dictionary):
-		lines.append(I18n.t("Serverə qoşulmaq olmadı. İnterneti yoxla və bir az sonra yenidən cəhd et."))
-	else:
-		var d: Dictionary = r.data
-		if d.get("me") != null:
-			lines.append([I18n.t("Sənin yerin: {n}", {"n": int(d.me)}), LABEL_GOLD])
-		for x in d.get("rows", []):
-			var prize := _prize(d, int(x.rank), int(x.games))
-			lines.append(["%d. %s — %s%s" % [int(x.rank), String(x.name), I18n.t("{p} xal · {w}/{g} qələbə", {"p": int(x.pts), "w": int(x.wins), "g": int(x.games)}), "  ·  +%s Qut" % _num(prize) if prize > 0 else ""], TURQ if x.get("me") else CREAM])
-		if (d.get("rows", []) as Array).is_empty():
-			lines.append(I18n.t("Bu həftə hələ heç kim oynamayıb"))
-		lines.append(["", CREAM])
-		lines.append([I18n.t("Həftənin sonunda mükafatlar:"), LABEL_GOLD])
-		for p in d.get("rewards", []):
-			var place := "%d" % int(p.from) if int(p.from) == int(p.to) else "%d–%d" % [int(p.from), int(p.to)]
-			lines.append(I18n.t("{place}-ci yer: {n} Qut", {"place": place, "n": _num(int(p.qut))}))
-		var part = d.get("participation")
-		if part is Dictionary:
-			lines.append(I18n.t("Ən az {g} oyun oynayan hər kəs: {n} Qut", {"g": int(part.minGames), "n": int(part.qut)}))
-	_fill_list(o, lines)
 
 
 ## The Qut a place pays at the week's end (wallet.ts leaderboardPrize): the place's prize, else the participation one
@@ -1585,18 +1525,6 @@ func _picture(parent: Node, pic: String, r: Rect2) -> TextureRect:
 	return t
 
 
-func _picture_tex(tex: Texture2D, r: Rect2) -> TextureRect:
-	var t := TextureRect.new()
-	t.texture = tex
-	t.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	t.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	t.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	t.position = r.position
-	t.size = r.size
-	_content.add_child(t)
-	return t
-
-
 ## A picture that is a button: a little brighter under the mouse, darker while pressed
 func _picture_button(parent: Node, pic: String, r: Rect2, cb: Callable) -> TextureButton:
 	var b := TextureButton.new()
@@ -1614,33 +1542,6 @@ func _picture_button(parent: Node, pic: String, r: Rect2, cb: Callable) -> Textu
 	b.pressed.connect(UiKit._click)
 	b.pressed.connect(cb)
 	Home._press_look(b, b)
-	parent.add_child(b)
-	return b
-
-
-## An invisible button over a button that is part of a picture (the chest cards' gold buttons)
-## A button of any size: the picture stretched over it and a label in the pictures' pixels (`r` is already on screen)
-func _wide_button(parent: Node, pic: String, r: Rect2, text: String, size_px: float, cb: Callable, color := CREAM) -> Button:
-	var b := _bare(parent, r, cb)
-	var t := _picture(b, pic, Rect2(Vector2.ZERO, r.size))
-	t.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var l := Home.outlined(text, size_px * _u, color, r.size.x - 16.0 * _u)
-	l.position = r.size / 2.0 - l.size / 2.0
-	b.add_child(l)
-	return b
-
-
-func _bare(parent: Node, r: Rect2, cb: Callable) -> Button:
-	var b := Button.new()
-	b.flat = true
-	b.focus_mode = Control.FOCUS_NONE
-	b.mouse_filter = Control.MOUSE_FILTER_PASS
-	for st in ["normal", "hover", "pressed", "focus", "disabled", "hover_pressed"]:
-		b.add_theme_stylebox_override(st, StyleBoxEmpty.new())
-	b.position = r.position
-	b.size = r.size
-	b.pressed.connect(UiKit._click)
-	b.pressed.connect(cb)
 	parent.add_child(b)
 	return b
 

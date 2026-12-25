@@ -1,5 +1,18 @@
 {
   "ui": {
+    "Sonra, kompüterə qarşı oynayacağam": "Позже, сыграю против компьютера",
+    "Yarımçıq oyunun var": "У тебя есть незаконченная игра",
+    "Yeni oyun başlasan, {n}-ci turda qalan oyunun silinəcək.": "Если начать новую игру, сохранённая игра (ход {n}) будет удалена.",
+    "Dostunla oyna": "Играй с другом",
+    "Hamısı səndədir": "Всё собрано",
+    "Yeni zəncir": "Новая цепочка",
+    "Əvvəlki zəncirin: {n} gün": "Прошлая цепочка: {n} дн.",
+    "Qalib gəldin!": "Победа за тобой!",
+    "Yerin: {a} / {b}": "Твоё место: {a} / {b}",
+    "Məhv etdiyin əsgər: {k} · Tutduğun şəhər: {c} · Tikdiyin bina: {b}": "Побеждено воинов: {k} · Взято городов: {c} · Построено зданий: {b}",
+    "Qələbəyə {n} xal qalmışdı": "До победы не хватило очков: {n}",
+    "Yenidən oyna": "Играть снова",
+    "Çətinlik: {d}": "Сложность: {d}",
     "Münasibətlər cədvəli": "Отношения держав",
     "Cədvəldə iki xalq seç": "Выберите две державы в таблице",
     "Müharibə möhləti": "До начала войны",

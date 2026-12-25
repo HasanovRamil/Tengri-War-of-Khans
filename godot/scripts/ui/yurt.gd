@@ -490,11 +490,6 @@ static func field_box(pad := 14.0) -> StyleBoxTexture:
 	return box_of("yt_field", 12, 1.0, Vector4(pad, 6, pad, 6))
 
 
-## The big panel as a StyleBox (dialogs, the settings window)
-static func panel_box(pad := 40.0) -> StyleBoxTexture:
-	return box_of("yt_panel", int(PANEL_CORNER), 1.0, Vector4(pad, pad, pad, pad))
-
-
 ## A plate of three pictures: `kind`_l / _m / _r (yt_gold, yt_tab_on, yt_tab_off); flip draws it mirrored
 static func draw_plate(ci: CanvasItem, kind: String, r: Rect2, tint := Color.WHITE, flip := false) -> void:
 	var parts: Array = _parts.get(kind, [])
@@ -834,22 +829,3 @@ static func icon_in(b: Control, tex: Texture2D, part: float) -> void:
 	b.add_child(t)
 
 
-## A soft dark fade from the top (or the bottom) edge
-static func _shade(host: Control, r: Rect2, from_top: bool) -> void:
-	var g := Gradient.new()
-	g.set_color(0, Color(0, 0, 0, 0.55) if from_top else Color(0, 0, 0, 0))
-	g.set_color(1, Color(0, 0, 0, 0) if from_top else Color(0, 0, 0, 0.55))
-	var gt := GradientTexture2D.new()
-	gt.gradient = g
-	gt.fill_from = Vector2(0, 0)
-	gt.fill_to = Vector2(0, 1)
-	gt.width = 4
-	gt.height = 64
-	var t := TextureRect.new()
-	t.texture = gt
-	t.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	t.stretch_mode = TextureRect.STRETCH_SCALE
-	t.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	t.position = r.position
-	t.size = r.size
-	host.add_child(t)

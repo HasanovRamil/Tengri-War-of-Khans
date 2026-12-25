@@ -312,7 +312,8 @@ func _plank_specs() -> Array:
 	]
 	var saved = App.load_save()
 	if saved != null:
-		out.append(["Continue", "Davam et", "lp_i_map", I18n.t("Tur {n}", {"n": int(saved.state.round)}), true, App.continue_game])
+		# the game left halfway comes first: it is what most players came back for
+		out.push_front(["Continue", "Davam et", "lp_i_map", I18n.t("Tur {n}", {"n": int(saved.state.round)}), true, App.continue_game])
 	return out
 
 
@@ -495,7 +496,7 @@ func _daily_chain(r: Rect2, wide: bool) -> void:
 		line = I18n.t("Bu günün mükafatı: {g} · {n}-ci gün", {"g": I18n.t(StoreScreen.CHEST_NAMES.get(String(gift.chest), String(gift.chest))), "n": next})
 	if not Net.logged_in():
 		line = I18n.t("Mükafat üçün hesaba daxil ol")
-	var rl := outlined(line, (15.0 if wide else 17.0) * _u, CREAM, (r.size.x - 30.0 * _u) if wide else (cell.x * 3 + gap * 2 + 64.0 * _u), 1 if wide else 2)
+	var rl := outlined(line, (15.0 if wide else 17.0) * _u, CREAM, (r.size.x - 30.0 * _u) if wide else (cell.x * 3 + gap * 2 + 10.0 * _u), 1 if wide else 2)
 	if wide:
 		rl.position = Vector2(15.0 * _u, r.size.y - 14.0 * _u - rl.size.y)
 	else:
@@ -578,11 +579,14 @@ func _show_online() -> void:
 		return
 	var known := online_players >= 0
 	_online_label.visible = known
-	_online_dot.visible = known
-	if known:
+	# "1 player" (the player himself) reads as an empty game: under FEW the line invites a friend instead
+	const FEW := 5
+	_online_dot.visible = known and online_players >= FEW
+	if known and online_players < FEW:
+		_online_label.text = I18n.t("Dostunla oyna")
+	elif known:
 		var fs := _online_label.get_theme_font_size("font_size")
-		# "1 players": one player online has its own key, so languages with a plural can say it right
-		_online_label.text = I18n.t("1 oyunçu") if online_players == 1 else I18n.t("{n} oyunçu", {"n": online_players})
+		_online_label.text = I18n.t("{n} oyunçu", {"n": online_players})
 		var tw: float = _online_label.get_theme_font("font").get_string_size(_online_label.text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x
 		var left := _online_label.position.x
 		if _online_label.horizontal_alignment == HORIZONTAL_ALIGNMENT_CENTER:

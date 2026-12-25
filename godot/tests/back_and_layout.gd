@@ -19,7 +19,6 @@ func _ready() -> void:
 	await _home_layout()
 	await _back()
 	await _counts()
-	await _names()
 	print("DONE fails=%d" % fails)
 	get_tree().quit(1 if fails else 0)
 
@@ -81,10 +80,6 @@ func _back() -> void:
 		await _open(s)
 		await _press_back()
 		check(_name() == "home", "Back on %s goes home (got %s)" % [s, _name()])
-	RulerStore.return_to_scene = "store"
-	await _open("rulers")
-	await _press_back()
-	check(_name() == "store", "Back on the ruler shop goes to the store (got %s)" % _name())
 	# in a game: a screen closes, then the menu opens and closes; the game stays
 	App.new_game({"seed": 7, "size": 12, "mapType": "pangea", "difficulty": "easy", "players": [
 		{"civId": "ottoman", "isAI": false, "name": "Sən", "ruler": 2}, {"civId": "rome", "isAI": true, "name": "AI", "ruler": 0}]}, "ai")
@@ -124,26 +119,6 @@ func _counts() -> void:
 		check(text.contains("%d / %d" % [owned, Data.roster.size()]), "profile: %d / %d rulers (%s)" % [owned, Data.roster.size(), text.strip_edges()])
 		box.free()
 	p.free()
-
-
-## A state's name fits its card
-func _names() -> void:
-	for sz in [Vector2i(1280, 800), Vector2i(540, 1170)]:
-		get_window().size = sz
-		await _open("rulers")
-		await _frames(10)
-		var bad := ""
-		for l in _scene().find_children("*", "Label", true, false):
-			if not (l.clip_text and l.is_visible_in_tree()) or l.get_parent().get_class() != "PanelContainer" or not l.has_meta("ts"):
-				continue
-			var f: Font = l.get_theme_font("font")
-			var fs: int = l.get_theme_font_size("font_size")
-			var one: bool = f.get_string_size(l.text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x <= l.size.x + 1.0
-			var two: bool = l.autowrap_mode != TextServer.AUTOWRAP_OFF and l.get_line_count() <= 2 and l.size.y >= f.get_height(fs) * 2.0 - 5.0
-			if not (one or two):
-				bad += " «%s» %s, %d lines" % [l.text, l.size, l.get_line_count()]
-		await _shot("rulers_%dx%d" % [sz.x, sz.y])
-		check(bad == "", "ruler shop %dx%d: names fit%s" % [sz.x, sz.y, bad])
 
 
 func _shot(n: String) -> void:

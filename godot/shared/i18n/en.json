@@ -1,5 +1,18 @@
 {
   "ui": {
+    "Sonra, kompüterə qarşı oynayacağam": "Later, I'll play against the computer",
+    "Yarımçıq oyunun var": "You have an unfinished game",
+    "Yeni oyun başlasan, {n}-ci turda qalan oyunun silinəcək.": "If you start a new game, your saved game at turn {n} will be deleted.",
+    "Dostunla oyna": "Play with a friend",
+    "Hamısı səndədir": "All owned",
+    "Yeni zəncir": "New chain",
+    "Əvvəlki zəncirin: {n} gün": "Your last chain: {n} days",
+    "Qalib gəldin!": "You won!",
+    "Yerin: {a} / {b}": "Your place: {a} / {b}",
+    "Məhv etdiyin əsgər: {k} · Tutduğun şəhər: {c} · Tikdiyin bina: {b}": "Soldiers defeated: {k} · Cities taken: {c} · Buildings built: {b}",
+    "Qələbəyə {n} xal qalmışdı": "You were {n} points from victory",
+    "Yenidən oyna": "Play again",
+    "Çətinlik: {d}": "Difficulty: {d}",
     "Münasibətlər cədvəli": "World relations",
     "Cədvəldə iki xalq seç": "Select two peoples in the table",
     "Müharibə möhləti": "War countdown",

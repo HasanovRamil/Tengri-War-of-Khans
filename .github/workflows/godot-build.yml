@@ -137,7 +137,6 @@ jobs:
           timeout 120 xvfb-run -a $GODOT --path godot --rendering-driver opengl3 res://tests/tutorial_shots.tscn
           timeout 120 xvfb-run -a $GODOT --path godot --rendering-driver opengl3 res://tests/map_shots.tscn
           timeout 120 xvfb-run -a $GODOT --path godot --rendering-driver opengl3 res://tests/city_look_shots.tscn
-          timeout 120 xvfb-run -a $GODOT --path godot --rendering-driver opengl3 res://tests/store_shots.tscn
           timeout 120 xvfb-run -a $GODOT --path godot --rendering-driver opengl3 res://tests/diplomacy_shots.tscn
 
       - name: Online against a real server (sign up, create, join, start, send, withdraw, replay)

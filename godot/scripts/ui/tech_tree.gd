@@ -163,7 +163,7 @@ func _min_zoom() -> float:
 func _on_resized() -> void:
 	if size.x < 2:
 		return
-	if _cams.has(_cam_key) or _placed:
+	if _cams.has(_cam_key) or (_placed and picked != ""):
 		# The camera is kept: after the screen is rebuilt (after every order), and while the info panel under
 		# the tree grows and shrinks with each pick. Centring again would make the tree jump, so the top
 		# edge stays where it was and the camera moves only to keep the picked research in view.
@@ -174,7 +174,9 @@ func _on_resized() -> void:
 		if _cams.has(_cam_key):
 			_keep()
 	else:
-		# start at a readable size, centred on the ruler (not remembered until the player moves it)
+		# start at a readable size, centred on the ruler (not remembered until the player moves it). The first sizes
+		# come while the window is still being laid out: until the player touches the tree every new size centres it
+		# again (placed once at the first size, the whole tree was off the screen on a PC and half cut on a phone)
 		center(maxf(_min_zoom(), 0.8))
 		_cams.erase(_cam_key)
 	_placed = true

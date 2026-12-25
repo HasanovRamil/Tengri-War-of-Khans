@@ -1,5 +1,18 @@
 {
   "ui": {
+    "Sonra, kompüterə qarşı oynayacağam": "以后再说，先和电脑对战",
+    "Yarımçıq oyunun var": "你有一局未完成的游戏",
+    "Yeni oyun başlasan, {n}-ci turda qalan oyunun silinəcək.": "开始新游戏会删除你在第 {n} 回合保存的游戏。",
+    "Dostunla oyna": "和朋友一起玩",
+    "Hamısı səndədir": "已全部拥有",
+    "Yeni zəncir": "新的连续签到",
+    "Əvvəlki zəncirin: {n} gün": "上次连续：{n} 天",
+    "Qalib gəldin!": "你赢了！",
+    "Yerin: {a} / {b}": "你的名次：{a} / {b}",
+    "Məhv etdiyin əsgər: {k} · Tutduğun şəhər: {c} · Tikdiyin bina: {b}": "击败士兵：{k} · 占领城市：{c} · 建造建筑：{b}",
+    "Qələbəyə {n} xal qalmışdı": "距离胜利只差 {n} 分",
+    "Yenidən oyna": "再玩一局",
+    "Çətinlik: {d}": "难度：{d}",
     "Münasibətlər cədvəli": "世界关系",
     "Cədvəldə iki xalq seç": "在表格中选择两个民族",
     "Müharibə möhləti": "开战倒计时",

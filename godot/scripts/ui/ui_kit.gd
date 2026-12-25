@@ -259,6 +259,47 @@ static func button(text: String, cb: Callable, kind := "second", enabled := true
 	return b
 
 
+## A question over the screen: a title, a sentence and one button under another ([text, kind, callback], ...).
+## Android's Back and a tap outside close it without choosing. Returns the cover.
+static func ask(host: Control, title_text: String, body: String, choices: Array) -> Control:
+	var cover := ColorRect.new()
+	cover.name = "Ask"
+	cover.color = Color(0.04, 0.03, 0.02, 0.72)
+	cover.set_anchors_preset(Control.PRESET_FULL_RECT)
+	cover.gui_input.connect(func(e: InputEvent):
+		if e is InputEventMouseButton and e.pressed:
+			cover.queue_free())
+	host.add_child(cover)
+	var center := CenterContainer.new()
+	center.set_anchors_preset(Control.PRESET_FULL_RECT)
+	center.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	cover.add_child(center)
+	var panel := PanelContainer.new()
+	panel.add_theme_stylebox_override("panel", Yurt.small_box("yt_panel", int(Yurt.PANEL_CORNER), 0.62, Vector4(26, 22, 26, 24)))
+	panel.custom_minimum_size.x = minf(520.0, host.get_viewport_rect().size.x - 28.0)
+	center.add_child(panel)
+	var v := VBoxContainer.new()
+	v.add_theme_constant_override("separation", 14)
+	panel.add_child(v)
+	var head := HBoxContainer.new()
+	v.add_child(head)
+	var t := title(title_text, 26, Yurt.LABEL_GOLD)
+	t.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	head.add_child(t)
+	head.add_child(Screens.close_btn(func(): cover.queue_free(), 46.0))
+	var why := label(body, 20, TEXT)
+	why.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	v.add_child(why)
+	for c in choices:
+		var cb: Callable = c[2]
+		var b := button(c[0], func():
+			cover.queue_free()
+			cb.call(), c[1])
+		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		v.add_child(b)
+	return cover
+
+
 ## A segmented switch: [[id, text], ...] in a dark rounded tray, the chosen one lit
 static func segmented(items: Array, chosen: String, cb: Callable) -> PanelContainer:
 	var tray := PanelContainer.new()
@@ -313,42 +354,6 @@ static func picture_button(name: String, cb: Callable, size: Vector2, icon := 0.
 				b.draw_circle(r.get_center(), icon * 0.72, Color(GOLD, 0.22))
 		if tex != null:
 			b.draw_texture_rect(tex, Rect2(r.position + Vector2(0, 1.5 if down else 0.0), r.size), false, tint))
-	return b
-
-
-## A round button with a gold rim and an icon (the language globe, the in-game gear and zoom)
-static func round_icon_button(icon: Texture2D, cb: Callable, size := 64.0, tint := Color.WHITE) -> Button:
-	var b := Button.new()
-	b.focus_mode = Control.FOCUS_NONE
-	b.custom_minimum_size = Vector2(size, size)
-	b.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
-	for st in ["normal", "hover", "pressed", "focus", "disabled"]:
-		var sb := StyleBoxFlat.new()
-		sb.bg_color = Color(0.11, 0.085, 0.06, 0.92) if st != "hover" else Color(0.17, 0.13, 0.09, 0.95)
-		if st == "pressed":
-			sb.bg_color = PANEL2
-		sb.set_corner_radius_all(int(size / 2.0))
-		sb.set_border_width_all(2)
-		sb.border_color = GOLD if st != "disabled" else Color(GOLD, 0.35)
-		sb.shadow_color = Color(0, 0, 0, 0.4)
-		sb.shadow_size = 4
-		sb.shadow_offset = Vector2(0, 2)
-		b.add_theme_stylebox_override(st, sb)
-	b.pressed.connect(_click)
-	b.pressed.connect(cb)
-	var ic := TextureRect.new()
-	ic.texture = icon
-	ic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	ic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	ic.modulate = tint
-	ic.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	ic.set_anchors_preset(Control.PRESET_FULL_RECT)
-	var pad := size * 0.22
-	ic.offset_left = pad
-	ic.offset_top = pad
-	ic.offset_right = -pad
-	ic.offset_bottom = -pad
-	b.add_child(ic)
 	return b
 
 
@@ -1111,15 +1116,6 @@ static func is_wide(c: Control) -> bool:
 	return s.x > s.y and s.x >= 1100.0
 
 
-## The frame of a menu screen that draws its own header (Kolleksiya): the yurt, the gear, the panel and
-## the braided band (Yurt.frame). Returns the box in the panel the screen fills. It takes the whole window.
-static func nav_frame(root: Control, active: String) -> VBoxContainer:
-	var f := Yurt.frame(root, "", Callable(), {"scroll": false})
-	var body: VBoxContainer = f.body
-	body.add_theme_constant_override("separation", 0)
-	return body
-
-
 ## Which side-menu item a screen belongs to (lobby, setup, account → Online; setting up a game
 ## against the computer or on one device → Ana menyu)
 static func nav_section(root: Control) -> String:
@@ -1134,28 +1130,6 @@ static func nav_section(root: Control) -> String:
 	if here == "academy":
 		return "home"
 	return "online"
-
-
-## The carved "‹" cap of the mock-ups (forward: the mirrored "›", to open a screen from a card)
-static func back_button(cb: Callable, size := 60.0, forward := false) -> Button:
-	var b := Button.new()
-	b.name = "Back"
-	b.focus_mode = Control.FOCUS_NONE
-	b.custom_minimum_size = Vector2(size * 90.0 / 69.0, size)
-	b.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	b.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
-	b.tooltip_text = "" if forward else I18n.t("Geri")
-	for st in ["normal", "hover", "pressed", "focus"]:
-		var s := StyleBoxTexture.new()
-		s.texture = art("yt_fwd_cap" if forward else "on_back")
-		if st == "hover":
-			s.modulate_color = Color(1.12, 1.1, 1.05)
-		elif st == "pressed":
-			s.modulate_color = Color(0.82, 0.8, 0.78)
-		b.add_theme_stylebox_override(st, s)
-	b.pressed.connect(_click)
-	b.pressed.connect(cb)
-	return b
 
 
 ## A menu screen in the yurt frame: "‹", the title, a scrolling body and a bottom bar in the panel.
@@ -1231,40 +1205,5 @@ static func round_face(tex: Texture2D, size := 76.0) -> Control:
 	return holder
 
 
-## A small rounded picture of a map type (the real land mask of MapGen, so "Göllər" has lakes and
-## "Arxipelaq" islands); `seed` varies it per game. Cached.
-static var _map_previews := {}
 
 
-static func map_preview(map_type: String, size: int, seed: int) -> Texture2D:
-	var key := "%s_%d_%d" % [map_type, size, seed]
-	if _map_previews.has(key):
-		return _map_previews[key]
-	var s := {"seed": seed, "rngState": seed}
-	var land: Array = MapGen._land_mask(s, size, map_type, 4)
-	var k := 1
-	var img := Image.create(size * k, size * k, false, Image.FORMAT_RGBA8)
-	var dry := map_type == "drylands"
-	for y in size:
-		for x in size:
-			var on: bool = land[y * size + x]
-			var c: Color
-			if on:
-				var coast := false
-				for d in [[1, 0], [-1, 0], [0, 1], [0, -1]]:
-					var nx: int = x + d[0]
-					var ny: int = y + d[1]
-					if nx < 0 or ny < 0 or nx >= size or ny >= size or not land[ny * size + nx]:
-						coast = true
-				c = Color("c9a865") if dry else Color("4f9a45")
-				if coast:
-					c = Color("e0cf8f") if dry else Color("8fbf5a")
-			else:
-				var deep := float(mini(mini(x, size - 1 - x), mini(y, size - 1 - y))) / (size / 2.0)
-				c = Color("3d8fd1").lerp(Color("1f5e9e"), clampf(1.0 - deep, 0.0, 1.0) * 0.7)
-			img.fill_rect(Rect2i(x * k, y * k, k, k), c)
-	# soft coasts: grow the tiny picture smoothly
-	img.resize(size * 10, size * 10, Image.INTERPOLATE_CUBIC)
-	var tex := ImageTexture.create_from_image(img)
-	_map_previews[key] = tex
-	return tex

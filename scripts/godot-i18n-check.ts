@@ -1,4 +1,4 @@
-// Every Azerbaijani text the Godot client translates (I18n.t("…") in godot/scripts) must be in
+// Every Azerbaijani text the game shows (I18n.t("…") in godot/scripts, the engine's and the server's texts) must be in
 // shared/i18n/<lang>.json → ui for every language of godot/scripts/app.gd LANGS, with the same
 // {placeholders} as the English text. npx tsx scripts/godot-i18n-check.ts [--list]
 import fs from 'node:fs';
@@ -24,6 +24,19 @@ for (const f of files) {
   // const TERRAIN := {...} in i18n.gd
   if (f.endsWith('i18n.gd')) for (const m of s.matchAll(/"\w+": "([^"]+)"/g)) keys.add(m[1]);
 }
+// the engine's and the server's texts: Azerbaijani templates the client translates when it shows them
+const read = (f: string) => fs.readFileSync(path.join(root, f), 'utf8');
+const q = (s: string) => s.replace(/\\'/g, "'");
+for (const f of ['turn', 'rules', 'diplomacy']) {
+  const s = read(`src/game/${f}.ts`);
+  for (const m of s.matchAll(/fail\(ev, p, (?:naval \? )?'((?:\\.|[^'])*)'(?: : '((?:\\.|[^'])*)')?/g)) for (const k of [m[1], m[2]]) if (k) keys.add(q(k));
+  for (const m of s.matchAll(/text: '((?:\\.|[^'])*)'/g)) keys.add(q(m[1]));
+}
+for (const m of read('server/index.ts').matchAll(/(?:bad\(res, |error: )'((?:\\.|[^'])*)'/g)) keys.add(q(m[1]));
+// map sizes, map types, victory modes and difficulties: their names and texts
+const game = JSON.parse(read('shared/game.json'));
+for (const list of [game.mapSizes, game.mapTypes, game.winModes, game.difficulties]) for (const x of list) for (const k of ['name', 'text']) if (x[k]) keys.add(x[k]);
+for (const k of keys) if (!/\p{L}/u.test(k)) keys.delete(k);
 let bad = 0;
 const missing: string[] = [];
 const appGd = fs.readFileSync(path.join(root, 'godot', 'scripts', 'app.gd'), 'utf8');

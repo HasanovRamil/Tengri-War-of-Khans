@@ -114,6 +114,8 @@ var _banner_sig := "-" ## what the banner shows now (it is built again only when
 var _wait: Label
 var _wait_layer: CanvasLayer
 var _shown_over := false
+## how this game against the computer was set up: "Yenidən oyna" starts another like it
+var _again := {}
 ## every person at this phone lost all cities: shown once; _watching = the rounds go on by themselves
 var _shown_out := false
 var _watching := false
@@ -169,6 +171,7 @@ func _ready() -> void:
 		pending_orders = sv.get("pending", {})
 		record = sv.get("record", {}) if mode == "ai" and typeof(sv.get("record")) == TYPE_DICTIONARY else {}
 		_counts_as_ai_game = not record.is_empty()
+		_again = (record.get("opts", {}) as Dictionary).duplicate(true) if not record.is_empty() else {}
 		start(sv.state)
 		_track_start(mode, true)
 		_restore_orders(sv.get("orders", []))
@@ -184,6 +187,7 @@ func _ready() -> void:
 		if mode == "ai" and not p.get("tutorial", false):
 			opts["seed"] = int(st.get("seed", opts.get("seed", 0)))
 			record = {"v": 1, "opts": opts, "orders": []}
+			_again = opts.duplicate(true)
 			_counts_as_ai_game = true
 		start(st)
 		_track_start("tutorial" if p.get("tutorial", false) else mode, false)
@@ -1112,15 +1116,78 @@ func _game_over() -> void:
 	var parts := Screens.sheet(self, I18n.t("Qələbə!") if won else I18n.t("Oyun bitdi"))
 	# the statistics tabs take the whole sheet and scroll by themselves; the button stays at the bottom
 	var body := Screens.unscroll(parts[1])
-	if w != null:
+	if w != null and not won:
 		var wp := Rules.player(state, w)
 		body.add_child(UiKit.label(I18n.t("Oyun bitdi: {p} qalib gəldi", {"p": I18n.player_name(wp)}), 26, UiKit.GOLD, true))
+	body.add_child(_my_result(won))
 	body.add_child(Screens.game_statistics(state))
-	body.add_child(UiKit.button(I18n.t("Ana ekran"), func(): App.go("home"), "main"))
+	_end_buttons(body, won, func(): App.go("home"))
 	_screen = parts[0]
 	_screen_kind = "over"
 	_ui.add_child(_screen)
 	Awards.hold_popups(false) # the game is over: what was earned is shown now
+
+
+## What I did in this game, before the tables of all the peoples: my place, my deeds, and how near a lost
+## game on points was
+func _my_result(won: bool) -> Control:
+	var v := VBoxContainer.new()
+	v.name = "MyResult"
+	v.add_theme_constant_override("separation", 4)
+	var me := Rules.player(state, ME)
+	var mine := Rules.score(state, ME)
+	var place := 1
+	for p in state.players:
+		if p.id != ME and Rules.score(state, p.id) > mine:
+			place += 1
+	var st: Dictionary = me.get("stats", {})
+	var head := I18n.t("Qalib gəldin!") if won else I18n.t("Yerin: {a} / {b}", {"a": place, "b": state.players.size()})
+	v.add_child(UiKit.label(head, 26 if won else 22, UiKit.GOLD, true))
+	v.add_child(UiKit.label(I18n.t("Məhv etdiyin əsgər: {k} · Tutduğun şəhər: {c} · Tikdiyin bina: {b}", {"k": int(st.get("unitsKilled", 0)), "c": int(st.get("citiesCaptured", 0)), "b": int(st.get("buildingsBuilt", 0))}), 19, UiKit.TEXT))
+	var limit := int(state.get("scoreLimit", 0))
+	if not won and me.alive and state.get("winMode", "") == "score" and limit > 0 and mine < limit and mine >= limit * 0.6:
+		v.add_child(UiKit.label(I18n.t("Qələbəyə {n} xal qalmışdı", {"n": limit - mine}), 19, UiKit.GOLD))
+	return v
+
+
+## Another game with the same peoples on a new map, or home. After a loss an easier rival is offered, after a
+## win a harder one (one step). Without the game's settings (the lesson, one phone, online) only home.
+func _end_buttons(body: Control, won: bool, home: Callable) -> void:
+	if _again.is_empty():
+		body.add_child(UiKit.button(I18n.t("Ana ekran"), home, "main"))
+		return
+	var again := UiKit.button(I18n.t("Yenidən oyna"), func(): _play_again(""), "main")
+	again.name = "PlayAgain"
+	body.add_child(again)
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 10)
+	body.add_child(row)
+	var ids: Array = Data.game.difficulties.map(func(d): return d.id)
+	var at := ids.find(_again.get("difficulty", "normal")) + (1 if won else -1)
+	if at >= 0 and at < ids.size():
+		var other: String = ids[at]
+		var step := UiKit.button(I18n.t("Çətinlik: {d}", {"d": I18n.t(Data.game.difficulties[at].name)}), func(): _play_again(other))
+		step.name = "PlayOther"
+		step.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		row.add_child(step)
+	var hb := UiKit.button(I18n.t("Ana ekran"), home)
+	hb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	row.add_child(hb)
+
+
+func _play_again(difficulty: String) -> void:
+	var opts := _again.duplicate(true)
+	opts["seed"] = randi() % 1000000000
+	if difficulty != "":
+		opts["difficulty"] = difficulty
+		if App.is_new_player():
+			App.pick_difficulty(difficulty)
+		var kept := App.last_setup()
+		if not kept.is_empty():
+			kept["difficulty"] = difficulty
+			App.keep_setup(kept)
+	Store.count_offline_game()
+	App.new_game(opts, "ai")
 
 
 ## Every person here lost: the statistics, then home or watch the computers play to the end
@@ -1138,21 +1205,17 @@ func _defeated() -> void:
 	if by != null and Rules.find_player(state, str(by)) != null:
 		line = I18n.t("{p} son şəhərini aldı.", {"p": I18n.player_name(Rules.player(state, str(by)))})
 	body.add_child(UiKit.label(line + " " + I18n.t("Oyunun qalanını izləyə və ya ana ekrana qayıda bilərsən."), 22, UiKit.TEXT, true))
+	body.add_child(_my_result(false))
 	body.add_child(Screens.game_statistics(state))
-	var row := HBoxContainer.new()
-	row.add_theme_constant_override("separation", 10)
-	body.add_child(row)
 	var watch := UiKit.button("👁  " + I18n.t("Sona qədər izlə"), func():
 		_watching = true
 		close_screen()
 		end_turn())
-	watch.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	row.add_child(watch)
-	var home := UiKit.button(I18n.t("Ana ekran"), func():
+	body.add_child(watch)
+	_end_buttons(body, false, func():
+		App.send_left_game() # what was done in the lost game still counts for the achievements
 		App.clear_save()
-		App.go("home"), "main")
-	home.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	row.add_child(home)
+		App.go("home"))
 	_screen = parts[0]
 	_screen_kind = "over"
 	_ui.add_child(_screen)
@@ -2597,27 +2660,6 @@ func _unhandled_key_input(e: InputEvent) -> void:
 		get_viewport().set_input_as_handled()
 
 
-## Wide screens: a dark sunken frame inside the bottom band
-func _inset_box(mx := 6, my := 6) -> StyleBoxFlat:
-	var sb := UiKit.box(Color("120d09"), 10, Color(UiKit.GOLD, 0.55))
-	sb.set_border_width_all(1)
-	sb.content_margin_left = mx
-	sb.content_margin_right = mx
-	sb.content_margin_top = my
-	sb.content_margin_bottom = my
-	return sb
-
-
-## Wide screens: a thin gold upright line between the groups of the bottom band
-func _band_sep() -> Control:
-	var r := ColorRect.new()
-	r.color = Color(UiKit.GOLD, 0.35)
-	r.custom_minimum_size = Vector2(1, 0)
-	r.size_flags_vertical = Control.SIZE_FILL
-	r.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	return r
-
-
 ## The pictures of the command buttons in one colour, keeping their shading, so the row reads as one set
 static var _mono_mat: ShaderMaterial
 
@@ -2715,18 +2757,6 @@ func _art_rect(name: String, size: float) -> TextureRect:
 	r.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	r.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	return r
-
-
-## A small round button in the top bar (sound, menu)
-func _round_btn(text: String, cb: Callable) -> Button:
-	var b := UiKit.button(text, cb)
-	b.custom_minimum_size = Vector2(44, 34)
-	b.add_theme_font_size_override("font_size", 17)
-	for st in ["normal", "hover", "pressed"]:
-		var sb := UiKit.box(UiKit.BG if st != "pressed" else UiKit.PANEL2, 17, Color(0.953, 0.914, 0.824, 0.1))
-		sb.set_border_width_all(1)
-		b.add_theme_stylebox_override(st, sb)
-	return b
 
 
 ## A thin gold upright line between the groups of the top bar
@@ -2904,52 +2934,6 @@ func _rank_chip() -> Button:
 	_rank_score.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_rank_score.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	v.add_child(_rank_score)
-	return b
-
-
-## The phone's secondary action: an icon over a short label, all the same width
-func _act_btn(icon: String, text: String, cb: Callable) -> Button:
-	var b := Button.new()
-	b.focus_mode = Control.FOCUS_NONE
-	b.custom_minimum_size = Vector2(72, 62)
-	for st in ["normal", "hover", "pressed", "disabled"]:
-		var sb: StyleBoxFlat = StyleBoxFlat.new()
-		if st == "hover":
-			sb.bg_color = Color("3a2c1e")
-		elif st == "pressed":
-			sb.bg_color = Color("1c150e")
-		elif st == "disabled":
-			sb.bg_color = Color("1f1811")
-		else:
-			sb.bg_color = Color("2a2016")
-		sb.set_corner_radius_all(14)
-		sb.border_width_left = 2
-		sb.border_width_right = 2
-		sb.border_width_top = 2
-		sb.border_width_bottom = 5 if st != "pressed" else 2
-		sb.border_color = Color("d8b45c") if st != "disabled" else Color(0.5, 0.5, 0.55, 0.35)
-		sb.shadow_color = Color(0, 0, 0, 0.35)
-		sb.shadow_size = 4
-		sb.shadow_offset = Vector2(0, 2)
-		b.add_theme_stylebox_override(st, sb)
-	b.pressed.connect(UiKit._click)
-	b.pressed.connect(cb)
-	var v := VBoxContainer.new()
-	v.set_anchors_preset(Control.PRESET_FULL_RECT)
-	v.alignment = BoxContainer.ALIGNMENT_CENTER
-	v.add_theme_constant_override("separation", 3)
-	v.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	b.add_child(v)
-	var ic := _icon_rect(icon, 22, UiKit.TEXT if icon.begins_with("g-") else Color.WHITE)
-	ic.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-	v.add_child(ic)
-	var l := UiKit.label(text, 13, UiKit.DIM, true)
-	l.autowrap_mode = TextServer.AUTOWRAP_OFF
-	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	l.clip_text = true
-	l.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	l.name = "Text"
-	v.add_child(l)
 	return b
 
 

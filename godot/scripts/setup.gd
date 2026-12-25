@@ -16,7 +16,6 @@ static var room := {} ## the waiting room (Lobby's game summary) for the seat / 
 static var _resume := {}
 const RESUME_KEYS := ["step", "size_id", "map_type", "win_mode", "score_limit", "difficulty", "rivals", "sel", "picked", "ruler_pick", "roster_pick", "civ_filter", "humans", "team_size", "dip_mode", "turn_seconds", "visibility", "room_name", "same_civs"]
 
-const SHOWN_UNITS := ["warrior", "spearman", "archer", "rider", "horseArcher", "catapult", "boat", "ship", "bigShip"]
 const BRANCH_LIST := ["economy", "riding", "forest", "mining", "navy", "state"]
 
 var step := 0
@@ -52,7 +51,6 @@ const RARITY_FRAME := [Color("a8a39b"), Color("4aa3ff"), Color("b05cff"), Color(
 
 
 func _ready() -> void:
-	_seen_bottom = false
 	Data.ensure()
 	theme = UiKit.theme()
 	set_anchors_preset(Control.PRESET_FULL_RECT)
@@ -63,6 +61,8 @@ func _ready() -> void:
 		rivals = 0
 	if mode == "join":
 		step = 1
+	if mode == "ai":
+		_restore_last()
 	# against the computer, a new player starts on Asan (or on the difficulty they chose themselves)
 	if mode == "ai" and App.is_new_player():
 		var mine_d := App.picked_difficulty()
@@ -158,6 +158,27 @@ func _load_room() -> void:
 ## gifts; premium owns all). The pick screen lists only these; the rest are in the store.
 static func owned_civs() -> Array:
 	return Data.civ_ids.filter(func(c): return not Store.owned_rulers(String(c)).is_empty())
+
+
+## The last game's choices, each only while it is still a possible one
+func _restore_last() -> void:
+	var d := App.last_setup()
+	var ids := func(list: Array) -> Array: return list.map(func(x): return x.id)
+	if ids.call(Data.game.mapSizes).has(d.get("size_id")):
+		size_id = d.size_id
+	if ids.call(Data.game.mapTypes).has(d.get("map_type")):
+		map_type = d.map_type
+	if ids.call(Data.game.winModes).has(d.get("win_mode")):
+		win_mode = d.win_mode
+	if ids.call(Data.game.difficulties).has(d.get("difficulty")):
+		difficulty = d.difficulty
+	if d.get("dip_mode") in ["simple", "alliance", "noAlliance"]:
+		dip_mode = d.dip_mode
+	for n in Data.game.scoreLimits:
+		if int(n) == int(d.get("score_limit", 0)):
+			score_limit = int(n)
+	if d.has("rivals"):
+		rivals = clampi(int(d.rivals), 1, _max_ai())
 
 
 func _restore_resume() -> void:
@@ -426,9 +447,8 @@ func _settings() -> void:
 
 
 ## The settings run past the panel: a fading edge and a bobbing "Aşağı sürüşdür ▼" sit at the
-## panel's foot while there is more below (a tap scrolls a screen down), and "Davam et" opens only
-## once the player has seen the bottom (or when everything fits). Seen once, it stays open.
-static var _seen_bottom := false
+## panel's foot while there is more below (a tap scrolls a screen down). "Davam et" is always open: every
+## setting already has a good value, so nobody has to read them all before each game.
 
 
 func _scroll_gate(go: Button) -> void:
@@ -498,15 +518,7 @@ func _scroll_gate(go: Button) -> void:
 		hint.size = Vector2(r.size.x, 86.0)
 		var left := bar.max_value - bar.page - bar.value
 		var at_end := left <= 6.0 or bar.max_value <= bar.page + 1.0
-		if at_end:
-			_seen_bottom = true
 		hint.visible = not at_end
-		var shut := not _seen_bottom
-		if go.disabled != shut:
-			go.disabled = shut
-			var plate := go.get_node_or_null("Plate") as CanvasItem
-			if plate != null:
-				plate.queue_redraw()
 	bar.value_changed.connect(update)
 	bar.changed.connect(update)
 	sc.resized.connect(update)
@@ -616,26 +628,6 @@ func _states() -> void:
 	arow.add_child(al)
 	arow.add_child(RulerSheet.more_button(self, sel, lvl, royal, picked_rid))
 	bv.add_child(arow)
-	# the shop for this state: single levels in order, or the pack (25% off)
-	var offers: Array = Store.offers_for(sel)
-	if not offers.is_empty():
-		var shop := HFlowContainer.new()
-		shop.add_theme_constant_override("h_separation", 6)
-		shop.add_theme_constant_override("v_separation", 6)
-		bv.add_child(shop)
-		for p in offers:
-			var pp: Dictionary = p
-			var why: String = Store.buy_blocker(pp)
-			var what: String = I18n.t("{civ} – 3 hökmdar (səviyyə 1, 2, 3) −25%", {"civ": I18n.civ_name(sel)}) if pp.levels.size() == 3 else (I18n.t("{civ} – 2 hökmdar (səviyyə 2, 3) −25%", {"civ": I18n.civ_name(sel)}) if pp.levels.size() == 2 else I18n.t("{n}-ci hökmdar", {"n": pp.levels[0]}))
-			# the pack is lit (not gold: gold is the start button); long offers wrap instead of
-			# widening the panel past the edge of a phone screen
-			var sb := UiKit.button("🛒 %s · %s" % [what, Store.price_text(pp)], func(): Store.buy(pp), "tab_on" if pp.levels.size() > 1 else "second", why == "")
-			sb.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-			sb.custom_minimum_size = Vector2(160, 52)
-			sb.add_theme_font_size_override("font_size", 18)
-			if pp.levels.size() > 1:
-				sb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-			shop.add_child(sb)
 	_bottom.add_child(box)
 	var ok := (mode != "hotseat" or picked.size() >= 2) and not busy
 	# every human player must sit with a ruler they own
@@ -1210,6 +1202,13 @@ func _start() -> void:
 	if mode == "create" or mode == "join":
 		_start_online()
 		return
+	App.ask_new_game(self, _start_here)
+
+
+## A game on this device: against the computer or on one phone
+func _start_here() -> void:
+	if mode == "ai":
+		App.keep_setup({"size_id": size_id, "map_type": map_type, "win_mode": win_mode, "score_limit": score_limit, "difficulty": difficulty, "dip_mode": dip_mode, "rivals": rivals})
 	var people: Array = picked if mode == "hotseat" else [sel]
 	Store.count_offline_game()
 	var players := []

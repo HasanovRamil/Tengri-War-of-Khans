@@ -1,5 +1,18 @@
 {
   "ui": {
+    "Sonra, kompüterə qarşı oynayacağam": "Nanti, saya main melawan komputer",
+    "Yarımçıq oyunun var": "Kamu punya permainan yang belum selesai",
+    "Yeni oyun başlasan, {n}-ci turda qalan oyunun silinəcək.": "Jika memulai permainan baru, permainan tersimpan di giliran {n} akan dihapus.",
+    "Dostunla oyna": "Main bersama teman",
+    "Hamısı səndədir": "Semua dimiliki",
+    "Yeni zəncir": "Rantai baru",
+    "Əvvəlki zəncirin: {n} gün": "Rantai sebelumnya: {n} hari",
+    "Qalib gəldin!": "Kamu menang!",
+    "Yerin: {a} / {b}": "Peringkatmu: {a} / {b}",
+    "Məhv etdiyin əsgər: {k} · Tutduğun şəhər: {c} · Tikdiyin bina: {b}": "Prajurit dikalahkan: {k} · Kota direbut: {c} · Bangunan dibuat: {b}",
+    "Qələbəyə {n} xal qalmışdı": "Kurang {n} poin lagi untuk menang",
+    "Yenidən oyna": "Main lagi",
+    "Çətinlik: {d}": "Kesulitan: {d}",
     "Münasibətlər cədvəli": "Hubungan dunia",
     "Cədvəldə iki xalq seç": "Pilih dua bangsa di tabel",
     "Müharibə möhləti": "Hitung mundur perang",

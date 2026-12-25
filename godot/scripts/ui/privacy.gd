@@ -5,7 +5,8 @@ extends RefCounted
 ## The window opens three ways:
 ##   "read"     from Ayarlar: only «Bağla»
 ##   "signup"   from the sign-up form: «Bağla» and «Oxudum, qəbul edirəm» (that one ticks the box)
-##   "required" an account that has not accepted this version: «Oxudum, qəbul edirəm» or «Hesabdan çıx»,
+##   "required" an account that has not accepted this version: «Oxudum, qəbul edirəm», «Hesabdan çıx» or
+##              «Sonra» (only the game against the computer, which needs no account),
 ##              and a tap outside does not close it; the birth year and month are asked too (age.gd)
 ## Used through `const Privacy := preload("res://scripts/ui/privacy.gd")`: no class_name, so adding it did
 ## not change the global classes (a Windows pack update is enough, no new installer).
@@ -19,6 +20,9 @@ static var age_answer := {"year": 0, "month": 0, "parent": false}
 static var _under_warned := false
 ## the "required" window is up (sync_account runs often: one window is enough)
 static var asking := false
+## «Sonra» was pressed: no more asking on the offline pages; App.go asks again before one of ONLINE_SCENES
+static var postponed := false
+const ONLINE_SCENES := ["online", "lobby", "friends", "store", "profile", "leaderboard", "mail", "streak", "ledger", "complaints"]
 
 
 static func data() -> Dictionary:
@@ -78,7 +82,7 @@ static func _rich(bb: String, size := 19, color := UiKit.TEXT) -> RichTextLabel:
 ## Opens the window over `host`. `on_accept` runs on «Oxudum, qəbul edirəm»: it may await, and returns ""
 ## when all is well or an error to show (the window then stays open). `on_leave` runs on «Hesabdan çıx».
 ## Returns the dark cover that holds the window (tests press its buttons).
-static func open(host: Control, mode := "read", on_accept := Callable(), on_leave := Callable()) -> Control:
+static func open(host: Control, mode := "read", on_accept := Callable(), on_leave := Callable(), on_later := Callable()) -> Control:
 	var t := text()
 	var cover := ColorRect.new()
 	cover.color = Color(0.01, 0.03, 0.07, 0.8)
@@ -221,6 +225,12 @@ static func open(host: Control, mode := "read", on_accept := Callable(), on_leav
 		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		b.custom_minimum_size.y = 64
 		row.add_child(b)
+	if mode == "required" and on_later.is_valid():
+		var later := UiKit.button(I18n.t("Sonra, kompüterə qarşı oynayacağam"), func():
+			on_later.call()
+			close.call(), "link")
+		later.set_meta("privacy_button", "later")
+		fv.add_child(later)
 	if buttons.size() == 1:
 		buttons[0].set_meta("privacy_button", "close")
 
@@ -243,8 +253,26 @@ static func open(host: Control, mode := "read", on_accept := Callable(), on_leav
 static var let_pass := false
 
 
+## «Sonra» (or Android's Back): the window closes; an account page goes home, where the computer game is
+static func put_off(tree: SceneTree) -> void:
+	postponed = true
+	var layer := tree.root.get_node_or_null("PrivacyAsk")
+	if layer != null:
+		asking = false
+		layer.queue_free()
+	var scene := tree.current_scene
+	# a frame later: the page may still be opening (App.go asked and then changed the scene)
+	(func():
+		scene = tree.current_scene
+		if scene == null:
+			return
+		var name := scene.scene_file_path.get_file().get_basename()
+		if name in ONLINE_SCENES or (name == "game" and scene.get("mode") == "online"):
+			App.go_home_offline()).call_deferred()
+
+
 static func ask_again(tree: SceneTree) -> void:
-	if asking or let_pass or tree == null:
+	if asking or let_pass or postponed or tree == null:
 		return
 	asking = true
 	var layer := CanvasLayer.new()
@@ -286,7 +314,8 @@ static func ask_again(tree: SceneTree) -> void:
 		Net.logout()
 		var scene := tree.current_scene
 		if scene != null and scene.scene_file_path.get_file().get_basename() in ["online", "profile", "lobby", "friends"]:
-			App.go("home"))
+			App.go("home"),
+	func(): put_off(tree))
 	cover.tree_exited.connect(func():
 		asking = false
 		if is_instance_valid(layer):

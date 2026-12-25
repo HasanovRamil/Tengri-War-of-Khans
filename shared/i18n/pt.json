@@ -1,5 +1,18 @@
 {
   "ui": {
+    "Sonra, kompüterə qarşı oynayacağam": "Mais tarde, vou jogar contra o computador",
+    "Yarımçıq oyunun var": "Você tem um jogo inacabado",
+    "Yeni oyun başlasan, {n}-ci turda qalan oyunun silinəcək.": "Se começar um novo jogo, o jogo salvo no turno {n} será apagado.",
+    "Dostunla oyna": "Jogue com um amigo",
+    "Hamısı səndədir": "Você tem todos",
+    "Yeni zəncir": "Nova sequência",
+    "Əvvəlki zəncirin: {n} gün": "Sua sequência anterior: {n} dias",
+    "Qalib gəldin!": "Você venceu!",
+    "Yerin: {a} / {b}": "Sua posição: {a} / {b}",
+    "Məhv etdiyin əsgər: {k} · Tutduğun şəhər: {c} · Tikdiyin bina: {b}": "Soldados derrotados: {k} · Cidades tomadas: {c} · Edifícios construídos: {b}",
+    "Qələbəyə {n} xal qalmışdı": "Faltaram {n} pontos para a vitória",
+    "Yenidən oyna": "Jogar de novo",
+    "Çətinlik: {d}": "Dificuldade: {d}",
     "Münasibətlər cədvəli": "Relações mundiais",
     "Cədvəldə iki xalq seç": "Selecione dois povos na tabela",
     "Müharibə möhləti": "Contagem para a guerra",

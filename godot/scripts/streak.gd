@@ -76,6 +76,8 @@ static func gift_text(g: Dictionary) -> String:
 
 
 func _build() -> void:
+	if has_node("Ask") and not get_node("Ask").is_queued_for_deletion():
+		return # the question is open: a wallet arriving now must not wipe it
 	var parts := Yurt.frame(self, I18n.t("Gündəlik zəncir"), _back, {"no_panel": true, "qut_pill": true})
 	_u = parts.u
 	_wide = parts.wide
@@ -89,10 +91,16 @@ func _build() -> void:
 	var can_take := Net.logged_in() and not st.is_empty() and not claimed
 	var broken := int(st.get("missed", 0)) > 0
 	var restorable := broken and bool(st.get("restorable", false))
-	# "12 GÜN ARDICIL 🔥"
-	var big := Lp.tc(I18n.upper(I18n.t("{n} gün ardıcıl", {"n": count})) + " 🔥", 44.0 if not _wide else 38.0, Lp.GOLD, u)
+	# "12 GÜN ARDICIL 🔥"; after a missed day the days no longer run on: a new chain begins, and what the old
+	# one was (and how to keep it) is said right under it
+	var had := count
+	if broken:
+		count = 0
+	var big := Lp.tc(I18n.upper(I18n.t("Yeni zəncir") if broken else I18n.t("{n} gün ardıcıl", {"n": count})) + ("" if broken else " 🔥"), 44.0 if not _wide else 38.0, Lp.GOLD, u)
 	big.name = "Count"
 	body.add_child(big)
+	if broken and not restorable:
+		body.add_child(Lp.tc(I18n.t("Əvvəlki zəncirin: {n} gün", {"n": had}), 17.0, Lp.SOFT, u))
 	if not Net.logged_in():
 		body.add_child(Lp.tc(I18n.t("Mükafat üçün hesaba daxil ol"), 17.0, Lp.SOFT, u))
 	# this week's seven days: the block of seven that holds today's (or the next) day
@@ -136,7 +144,7 @@ func _build() -> void:
 		road.add_child(_stop(n, count))
 	body.add_child(road)
 	body.add_child(Lp.bar(float(count) / 365.0, u, 12.0))
-	# restoring
+	# restoring: at the foot as a note, right under the head while a chain can still be saved
 	var rp := Lp.panel(u, Color.WHITE, 18.0)
 	rp.name = "Restore"
 	var rh := Lp.h(u, 14)
@@ -146,7 +154,7 @@ func _build() -> void:
 	rv.add_child(Lp.t(I18n.t("Bərpa etmə qeydi"), 19.0, Lp.CREAM, u))
 	var why := I18n.t("Bir gün qaçırsan, {d} gün ərzində Qut ilə bərpa edə bilərsən", {"d": int(R.get("windowDays", 3))})
 	if broken and restorable:
-		why = I18n.t("Zəncir qırıldı: {m} gün buraxdın. Bərpa etsən, {n} günlük zəncir davam edir.", {"m": int(st.missed), "n": count})
+		why = I18n.t("Zəncir qırıldı: {m} gün buraxdın. Bərpa etsən, {n} günlük zəncir davam edir.", {"m": int(st.missed), "n": had})
 	elif broken:
 		why = I18n.t("Zəncir qırıldı və artıq bərpa olunmur: yenidən başla")
 	rv.add_child(Lp.t(why, 15.0, Lp.RED if broken else Lp.SOFT, u, true))
@@ -158,6 +166,8 @@ func _build() -> void:
 		rh.add_child(b)
 	rp.add_child(rh)
 	body.add_child(rp)
+	if restorable:
+		body.move_child(rp, big.get_index() + 1)
 
 
 ## One day: "Gün n", the gift, "ALINDI" when taken, "BU GÜN" + "GÖTÜR" for today; day 7 larger and gold
@@ -239,8 +249,21 @@ func _stop(n: int, count: int) -> Control:
 func _take() -> void:
 	if _busy:
 		return
+	# a broken chain that could still be saved: the server gives day 1 only when the player says "start again"
+	var st: Dictionary = Store.wallet.get("streak", {}) if Store.wallet.get("streak") is Dictionary else {}
+	if int(st.get("missed", 0)) > 0 and bool(st.get("restorable", false)):
+		var cost := int(st.get("restoreCost", 0))
+		UiKit.ask(self, I18n.t("Yenidən başla"), I18n.t("Zəncir sıfırdan başlasın? {n} günlük zəncir itəcək.", {"n": int(st.get("count", 0))}), [
+			[I18n.t("Yenidən başla"), "main", _claim.bind({"restart": true})],
+			[I18n.t("Bərpa et") + " (" + Lp.num(cost) + " QUT)", "second", _restore.bind(cost)],
+		])
+		return
+	_claim({})
+
+
+func _claim(body: Dictionary) -> void:
 	_busy = true
-	var r: Dictionary = await Store.wallet_act("daily", {})
+	var r: Dictionary = await Store.wallet_act("daily", body)
 	_busy = false
 	if not is_inside_tree():
 		return

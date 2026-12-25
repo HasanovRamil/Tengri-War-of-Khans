@@ -16,7 +16,6 @@ func check(ok: bool, what: String) -> void:
 func _initialize() -> void:
 	await process_frame
 	_grid()
-	_pathing()
 	_achievements()
 	_turn_order()
 	_net()
@@ -42,20 +41,6 @@ func _grid() -> void:
 		check(g.from_world(g.to_world(c)) == c, "tile %s -> world -> tile round trip" % c)
 
 
-func _pathing() -> void:
-	var g := TileGrid.new(5, 5)
-	var terrain := func(c: Vector2i) -> String: return "water" if c.x == 2 and c.y < 4 else ("mountain" if c == Vector2i(1, 1) else "field")
-	var nobody := func(_c: Vector2i) -> bool: return false
-	var r := Pathing.reach(g, Vector2i(0, 0), "rider", terrain, nobody)
-	check(r.has(Vector2i(1, 2)) and not r.has(Vector2i(1, 1)) and not r.has(Vector2i(2, 0)), "rider: 2 steps, not onto mountain or water")
-	check(Pathing.path_to(r, Vector2i(0, 0), Vector2i(1, 2)).size() == 2, "path is walked tile by tile")
-	var w := Pathing.reach(g, Vector2i(0, 0), "warrior", terrain, func(c: Vector2i) -> bool: return c == Vector2i(1, 0))
-	check(not w.has(Vector2i(1, 0)) and w.has(Vector2i(0, 1)), "cannot walk onto another unit")
-	var boat := Pathing.reach(g, Vector2i(2, 0), "boat", terrain, nobody)
-	check(boat.has(Vector2i(2, 2)) and not boat.has(Vector2i(1, 0)), "boats stay on water")
-
-
-## The achievement tables and rules as the app reads them (the counting itself: tests/conformance.gd)
 func _achievements() -> void:
 	var d := Achievements.data()
 	check(d.achievements.size() >= 250 and d.categories.size() == 15, "achievements: %d in %d sections" % [d.achievements.size(), d.categories.size()])

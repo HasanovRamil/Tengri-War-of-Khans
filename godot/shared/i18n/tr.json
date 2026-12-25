@@ -1,5 +1,18 @@
 {
   "ui": {
+    "Sonra, kompüterə qarşı oynayacağam": "Sonra, bilgisayara karşı oynayacağım",
+    "Yarımçıq oyunun var": "Yarım kalan oyunun var",
+    "Yeni oyun başlasan, {n}-ci turda qalan oyunun silinəcək.": "Yeni oyuna başlarsan {n}. turda kalan oyunun silinecek.",
+    "Dostunla oyna": "Arkadaşınla oyna",
+    "Hamısı səndədir": "Hepsi sende",
+    "Yeni zəncir": "Yeni zincir",
+    "Əvvəlki zəncirin: {n} gün": "Önceki zincirin: {n} gün",
+    "Qalib gəldin!": "Kazandın!",
+    "Yerin: {a} / {b}": "Sıran: {a} / {b}",
+    "Məhv etdiyin əsgər: {k} · Tutduğun şəhər: {c} · Tikdiyin bina: {b}": "Yendiğin asker: {k} · Aldığın şehir: {c} · Kurduğun bina: {b}",
+    "Qələbəyə {n} xal qalmışdı": "Zafere {n} puan kalmıştı",
+    "Yenidən oyna": "Tekrar oyna",
+    "Çətinlik: {d}": "Zorluk: {d}",
     "Münasibətlər cədvəli": "Dünya ilişkileri",
     "Cədvəldə iki xalq seç": "Tabloda iki devlet seç",
     "Müharibə möhləti": "Savaşa kalan süre",

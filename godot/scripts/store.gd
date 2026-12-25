@@ -179,53 +179,6 @@ func parse(id: String) -> Dictionary:
 	return {}
 
 
-## Why it can't be bought now ("" = it can)
-func buy_blocker(p: Dictionary) -> String:
-	var civ: String = p.civ
-	var levels: Array = p.levels
-	var all_owned := true
-	for l in levels:
-		if not owns(civ, l):
-			all_owned = false
-	if all_owned:
-		return "Bu artıq səndədir"
-	if sale_hold().has(civ):
-		return "Satış müvəqqəti dayandırılıb"
-	if levels.size() == 1:
-		var l: int = levels[0]
-		if l > 1 and not owns(civ, l - 1):
-			return I18n.t("Əvvəl {n}-ci səviyyəni al", {"n": l - 1})
-		return ""
-	if levels.has(1):
-		# Full kingdom pack is offered only when none of its three rulers is owned.
-		for level in levels:
-			if owns(civ, int(level)):
-				return "Krallıq təklifi artıq əlçatan deyil"
-		return ""
-	if not owns(civ, 1):
-		return "Əvvəl 1-ci səviyyəni al"
-	# The 2-ruler kingdom pack is available only while both levels 2 and 3 are unowned.
-	if owns(civ, 2) or owns(civ, 3):
-		return "Qalan səviyyəni ayrıca al"
-	return ""
-
-
-## Products shown for a state: individual rulers plus exactly one eligible 25% kingdom bundle.
-func offers_for(civ: String) -> Array:
-	var out := []
-	for l in [1, 2, 3]:
-		if not owns(civ, l):
-			out.append(parse(product_id("king", civ, str(l))))
-	var bundle := {}
-	if not owns(civ, 1) and not data.get("freeLevel1", []).has(civ):
-		bundle = parse(product_id("pack", civ, "all"))
-	elif owns(civ, 1) and not owns(civ, 2) and not owns(civ, 3):
-		bundle = parse(product_id("pack", civ, "23"))
-	if not bundle.is_empty() and buy_blocker(bundle) == "":
-		out.append(bundle)
-	return out
-
-
 ## Price market. Android (Google Play), from the phone's country: AZ 50%, high-wage developed countries
 ## +50%, the rest standard; Play shows its real price once loaded. Computer / web (itch.io), from the
 ## server: the Turkic states (Azerbaijan included) standard, every other country +50%.
@@ -242,30 +195,6 @@ func market() -> String:
 		if (m.get(k, []) as Array).has(country):
 			return k
 	return "world"
-
-
-func price_text(p: Dictionary) -> String:
-	if prices.has(p.id):
-		return prices[p.id]
-	var table: Array = data.prices.get(market(), data.prices.world)
-	var sum := 0.0
-	for l in p.levels:
-		sum += float(table[l - 1])
-	if p.levels.size() > 1:
-		sum = round(sum * (1.0 - float(data.bundleDiscount)) * 100.0) / 100.0
-	return "$%.2f" % sum
-
-
-func all_product_ids() -> Array:
-	var out := qut_pack_ids()
-	for c in Data.civs:
-		for part in ["1", "2", "3"]:
-			if not is_free(c, int(part)):
-				out.append(product_id("king", c, part))
-		if not data.get("freeLevel1", []).has(c):
-			out.append(product_id("pack", c, "all"))
-		out.append(product_id("pack", c, "23"))
-	return out
 
 
 func _grant(p: Dictionary) -> void:
@@ -346,10 +275,6 @@ func count_offline_game() -> void:
 # ---------- Google Play ----------
 
 
-func can_buy_here() -> bool:
-	return _billing != null
-
-
 func _start_billing() -> void:
 	if not Engine.has_singleton("GodotGooglePlayBilling") or not ResourceLoader.exists(BILLING_SCRIPT):
 		return
@@ -372,7 +297,7 @@ func _reconnect_later() -> void:
 
 
 func _on_connected() -> void:
-	_billing.query_product_details(all_product_ids(), INAPP)
+	_billing.query_product_details(qut_pack_ids(), INAPP)
 	_billing.query_purchases(INAPP)
 
 
@@ -437,15 +362,11 @@ func _on_purchases(res: Dictionary, full := false) -> void:
 			changed.emit()
 
 
-## Start the Google Play purchase screen (a ruler product, or a Qut pack from qut_pack())
+## Start the Google Play purchase screen (a Qut pack from qut_pack(); rulers are sold for Qut only)
 func buy(p: Dictionary) -> void:
 	if not Net.logged_in():
-		message.emit(I18n.t("Hökmdar almaq üçün əvvəlcə hesab aç. Hesabın varsa, «Daxil ol»-a keç." if not p.has("qut") else "Qut almaq üçün əvvəlcə hesab aç. Hesabın varsa, «Daxil ol»-a keç."))
+		message.emit(I18n.t("Qut almaq üçün əvvəlcə hesab aç. Hesabın varsa, «Daxil ol»-a keç."))
 		login_required.emit()
-		return
-	var why := buy_blocker(p) if not p.has("qut") else ""
-	if why != "":
-		message.emit(I18n.t(why))
 		return
 	if _billing == null:
 		_buy_itch(p)
@@ -504,7 +425,7 @@ func _buy_itch(p: Dictionary) -> void:
 	if not _open_url(url):
 		message.emit(I18n.t("Brauzer yeni pəncərəni blokladı — düyməni bir də bas"))
 		return
-	message.emit(I18n.t("itch.io-da ödə, sonra oyuna qayıt — hökmdar özü açılacaq" if not p.has("qut") else "itch.io-da ödə, sonra oyuna qayıt — Qut özü əlavə olunacaq"))
+	message.emit(I18n.t("itch.io-da ödə, sonra oyuna qayıt — Qut özü əlavə olunacaq"))
 	_itch_wait_until = Time.get_ticks_msec() + 15 * 60 * 1000.0
 	_poll_itch()
 

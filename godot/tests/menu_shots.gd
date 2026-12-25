@@ -75,6 +75,7 @@ func _run() -> void:
 	st._build()
 	await _frames(8)
 	await _shot("6_hotseat_states")
+	App.clear_save() # with a saved game "Yeni oyun" asks first (tests/player_care_shots.gd)
 	st._start()
 	await _frames(20)
 	g = _scene()
