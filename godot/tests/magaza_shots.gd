@@ -87,7 +87,7 @@ func _run() -> void:
 				"kings":
 					for c in ["ottoman.fatih-sultan-mehmed", "europeanHuns.attila", "seljuk.alp-arslan"]:
 						_present(st, "BuyKing_" + c.replace(".", "_"), "%s kings" % sz[0])
-					for id in ["ToRulers", "Filter_all", "Filter_missing", "Mode_collections", "NextPage"]:
+					for id in ["Filter_all", "Filter_missing", "Mode_collections", "NextPage"]:
 						_present(st, id, "%s kings" % sz[0])
 				"free":
 					for id in ["DailyRow", "LevelRow", "Mission_play1", "OnlineRow", "LeaderboardRow", "LedgerRow", "StarterFree", "PromoRow", "PromoEdit", "PromoGo"]:
@@ -216,16 +216,11 @@ func _run() -> void:
 	await _frames(4)
 	_check(s.find_child("RestoreStreak", true, false) != null and s.find_child("RestartStreak", true, false) != null, "a broken chain offers restore and restart")
 	await _shot("ref_free_broken")
-	# the rulers list for real money
+	# rulers are sold for Qut only: no way from here to the old list with real prices
 	StoreScreen.tab = "kings"
 	s._build()
 	await _frames(4)
-	(s.find_child("ToRulers", true, false) as BaseButton).pressed.emit()
-	await _frames(12)
-	_check(get_tree().current_scene is RulerStore, "Bax opens every ruler for real money")
-	get_tree().current_scene._back()
-	await _frames(12)
-	_check(get_tree().current_scene is StoreScreen, "back from the rulers comes to the store")
+	_check(s.find_child("ToRulers", true, false) == null, "no ruler is sold for real money")
 
 	# signed out: the pill asks to sign in, the tabs still show
 	Net.token = ""

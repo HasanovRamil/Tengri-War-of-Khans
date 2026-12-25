@@ -19,7 +19,7 @@ func _ready() -> void:
 
 
 func _menus() -> void:
-	for scene in ["setup", "store", "rulers"]:
+	for scene in ["setup", "store"]:
 		if not ResourceLoader.exists("res://scenes/%s.tscn" % scene):
 			continue
 		var s: Node = load("res://scenes/%s.tscn" % scene).instantiate()

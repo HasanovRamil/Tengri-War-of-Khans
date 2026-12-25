@@ -345,7 +345,8 @@ static func _thousands(n: int) -> String:
 
 ## A section of a screen without the big panel: the smaller carved frame (profile)
 static func section_box(pad := 22.0) -> StyleBoxTexture:
-	return box_of("yt_panel_s", 43, 1.0, Vector4(pad, pad, pad, pad))
+	# wider at the sides: the carved rim is about 22 px, and a line of text began on it
+	return box_of("yt_panel_s", 43, 1.0, Vector4(pad * 1.4, pad, pad * 1.4, pad))
 
 
 ## The dark panel with carved corners over `r` (corner: how big the carved corners are drawn)
@@ -487,11 +488,6 @@ static func style_option(ob: OptionButton, u := 1.0, rows := 9) -> void:
 ## The text field's frame
 static func field_box(pad := 14.0) -> StyleBoxTexture:
 	return box_of("yt_field", 12, 1.0, Vector4(pad, 6, pad, 6))
-
-
-## The big panel as a StyleBox (dialogs, the settings window)
-static func panel_box(pad := 40.0) -> StyleBoxTexture:
-	return box_of("yt_panel", int(PANEL_CORNER), 1.0, Vector4(pad, pad, pad, pad))
 
 
 ## A plate of three pictures: `kind`_l / _m / _r (yt_gold, yt_tab_on, yt_tab_off); flip draws it mirrored
@@ -833,22 +829,3 @@ static func icon_in(b: Control, tex: Texture2D, part: float) -> void:
 	b.add_child(t)
 
 
-## A soft dark fade from the top (or the bottom) edge
-static func _shade(host: Control, r: Rect2, from_top: bool) -> void:
-	var g := Gradient.new()
-	g.set_color(0, Color(0, 0, 0, 0.55) if from_top else Color(0, 0, 0, 0))
-	g.set_color(1, Color(0, 0, 0, 0) if from_top else Color(0, 0, 0, 0.55))
-	var gt := GradientTexture2D.new()
-	gt.gradient = g
-	gt.fill_from = Vector2(0, 0)
-	gt.fill_to = Vector2(0, 1)
-	gt.width = 4
-	gt.height = 64
-	var t := TextureRect.new()
-	t.texture = gt
-	t.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	t.stretch_mode = TextureRect.STRETCH_SCALE
-	t.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	t.position = r.position
-	t.size = r.size
-	host.add_child(t)

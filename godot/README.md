@@ -4,9 +4,7 @@
 low blocks, and the phone's own pictures (forests, mountains, animals, buildings by level, towns, unit
 figures with the rulers' faces). 3D is on hold until decided otherwise.
 
-- The pictures are not drawn twice: `scripts/bake` renders the phone's art (`src/components/MapArt.tsx`)
-  and icons (`src/components/icons.ts`) to PNGs in `art/map/baked/` and `art/icons/`. After changing the
-  phone's art: `cd scripts/bake && npm ci && npm run bake`.
+- `art/map/baked/` and `art/icons/` hold the map's pieces and the icons as finished pictures.
 - Pieces in a player's colour are baked twice (colour black / colour white, in one PNG); `MapArt.material()`
   mixes them with any colour in a shader.
 - `scripts/map2d.gd` (map), `map_art.gd` (the baked pieces), `unit2d.gd` (units), `map_labels.gd` (town
@@ -14,24 +12,14 @@ figures with the rulers' faces). 3D is on hold until decided otherwise.
 - The game screen's bars (resource chips, round, population and ranking cards, "Sıran", the action row)
   follow the phone's `src/app/game.tsx`.
 - `tests/map_shots.tscn`: the map close up (`TENGRI_WIDE=1` for a PC window).
-- The 3D prototype files below (`game_map.gd`, `map_decor.gd`, `fx_pool.gd`) are kept only for later; no
-  screen uses them. Its camera, unit and scene files (`camera_rig.gd`, `unit_view.gd`, `main.gd`) are gone.
 
 The 3D version of the game, built with **Godot 4.7 + GDScript** and the **Compatibility** renderer
 (OpenGL ES 3 / WebGL 2), so one code path runs on weak Android phones, Windows and the web.
-The React Native app in the repo root keeps working unchanged; this folder is separate.
 
 ## What is here (stage 0 + camera + walking)
 
 | File | What it does |
 | --- | --- |
-| `scripts/grid.gd` | All grid maths. Square tiles, 8 neighbours — the same rules as `src/game` (Polytopia-like). A hex map later only swaps this class |
-| `scripts/game_map.gd` | Draws a map made by the TypeScript engine. Each kind of object is one MultiMesh (tiles, trees, peaks, towns) → a few draw calls for the whole map |
-| `scripts/fx_pool.gd` | Fixed pool of particle bursts (dust per terrain, later smoke/sparks). Nothing is created during play; live effects are capped per quality level |
-| `scripts/settings.gd` | Quality Low / Medium / High (shadows, effect limit, 3D resolution). Web starts Low, phones Medium |
-| `scripts/pathing.gd` | Reachable tiles + paths. **Simplified** movement rules for the prototype; the full rules come with the engine port |
-| `data/sample_map.json` | A real map from the TS engine: `npx tsx scripts/export-map.ts 7 18 continents > godot/data/sample_map.json` |
-| `art/reference_tile.glb` | 1×1 m tile + 0.5 m soldier + 0.9 m footprint for the 3D artist (made by `tools/make_reference_tile.gd`) |
 
 ## The game engine (engine/*.gd)
 
@@ -157,7 +145,6 @@ clouds where nobody has been, dim where nobody of yours looks now).
 | `scripts/game.gd` | the screen: plan of the round (orders tried on a copy, like the app), taps, "↶" undo, end of round on a worker thread, replay of what you could see ("Keç" skips) |
 | `scripts/ui/tile_panel.gd` | sheet for the tapped tile: land, unit, town, building and every order there (move/attack hints, capture, burn/kill villager, board/land ships, train, villagers, build, upgrade, repair, market) |
 | `scripts/ui/screens.gd` | research tree (branches, prices, forks, the civ's own techs ★) and diplomacy (offers to answer, peace / alliance / war) |
-| `scripts/map_decor.gd` | buildings by level, markets growing with their caravan partners, roads, resources, walls, town names |
 | `scripts/state_view.gd` | engine state → what the map draws, for one player's eyes |
 | `scripts/ui/ui_kit.gd`, `scripts/i18n.gd` | Tengri look (claude/tengri-dizayn.md) and texts from `shared/i18n` (same tables as the app) |
 

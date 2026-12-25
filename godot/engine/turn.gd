@@ -1753,17 +1753,3 @@ static func _respawn_king(s: Dictionary, p: Dictionary, ev: Array) -> void:
 	ev.append({"kind": "kingReturns", "playerId": p.id, "cityId": cap.id})
 
 
-static func _next_fallback_city_name(s: Dictionary, civ_city_names: Array) -> String:
-	var used := {}
-	for cc in s.cities.values():
-		used[str(cc.get("name", ""))] = true
-	for nm in civ_city_names:
-		if not used.has(str(nm)):
-			return str(nm)
-	for pre in ["Yeni ", "Şərqi ", "Qərbi ", "Yuxarı ", "Aşağı ", "Böyük ", "Kiçik ", "Qala "]:
-		for nm in civ_city_names:
-			var cand: String = pre + str(nm)
-			if not used.has(cand):
-				return cand
-	var base: String = str(civ_city_names[0]) if civ_city_names.size() > 0 else "Şəhər"
-	return "%s %d" % [base, s.cities.size() + 1]
