@@ -6,7 +6,7 @@ Writes <set>_<type>.webp (256 px, transparent), for the sets that several countr
 <set>_<type>.tint.webp (alpha = how much of the pixel is the coat, red = its light), and the outline of the
 flag cloth of every picture into shared/soldier-art.json ("cloth"). The game puts the ruler's own flag on
 that cloth and dyes the coat in the country's colour (godot/scripts/soldier_art.gd)."""
-import importlib.util, json, sys
+import importlib.util, json, sys, tempfile
 from multiprocessing import Pool
 from pathlib import Path
 import cv2
@@ -27,7 +27,32 @@ MOUNTED = tuple('royal_' + x for x in (
     'macedon_boyuk_isgender france_napoleon france_sarlman mongols_cingiz_xan europeanhuns_attila egypt_ii_ramses ayyubid_selaheddin mali_mansa_musa poland_iii_yan_sobieski sassanid_i_xosrov_enusirevan '
     'ottoman_osman_qazi goldenhorde_batu_xan bulgar_krum persia_i_dara persia_kserks rome_i_konstantin maratha_i_baji_rao russia_ii_yekaterina china_tayzong_tan '
     'akkoyunlu_uzun_hesen karakoyunlu_cahan_sah ghaznavid_qezneli_mahmud khwarazm_celaleddin_menguberdi mamluk_sultan_baybars lithuania_vitovt hungary_matyas_korvin '
-    'byzantium_i_yustinian sassanid_i_sapur safavid_sah_ismayil seljuk_alp_arslan').split())
+    'byzantium_i_yustinian sassanid_i_sapur safavid_sah_ismayil seljuk_alp_arslan greathuns_mete_xan').split())
+
+
+def flatten(path, folder):
+    """A studio with a strong gradient or a bright spot behind the man: divide it out, so the cut-out meets one even colour"""
+    im = np.asarray(Image.open(path).convert('RGB')).astype(np.float64)
+    h, w, _ = im.shape
+    y, x = np.mgrid[0:h, 0:w] / h * 2 - 1
+    basis = np.stack([x ** i * y ** j for i in range(7) for j in range(7 - i)], -1)
+    # the backdrop is smooth: no edges near, pale and a little blue
+    blur = cv2.GaussianBlur(im, (0, 0), 2)
+    edge = np.abs(cv2.Laplacian(blur, cv2.CV_64F)).max(2)
+    m = (edge < .8) & (im.min(2) > 165) & (im.max(2) - im.min(2) < 40) & (im[..., 2] > im[..., 0] - 2)
+    m = cv2.erode(m.astype(np.uint8), np.ones((9, 9), np.uint8)) > 0
+    for _ in range(4):
+        ys, xs = np.where(m)
+        pick = np.random.default_rng(0).choice(len(ys), min(40000, len(ys)), replace=False)
+        k = np.linalg.lstsq(basis[ys[pick], xs[pick]], im[ys[pick], xs[pick]], rcond=None)[0]
+        bg = basis @ k
+        m &= np.abs(im - bg).max(2) < 9
+    # outside of what was measured the surface must not run away
+    bg = np.clip(bg, im[m].min(0), im[m].max(0))
+    out = np.clip(im * (np.array([195, 206, 214]) / bg), 0, 255).astype(np.uint8)
+    path = Path(folder) / f'{path.stem}.png'
+    Image.fromarray(out).save(path)
+    return path
 
 
 def clear_ground(path, img):
@@ -127,14 +152,16 @@ def write(data):
 
 
 def one(job):
-    path, tint = job
+    path, tint, folder = job
+    path = flatten(path, folder)
     img = king.cutout(path)
     # a drawn sword is as grey as the floor, so men on foot are left as the first cut made them
     if path.stem in MOUNTED or path.stem.split('_')[1] in ('rider', 'horseArcher', 'catapult', 'boat', 'ship', 'bigShip') or path.stem in ('persia_archer', 'persia_spearman'):
         img = clear_ground(path, img)
     img = king.fit(img, SIZE)
     alpha = np.asarray(img)[..., 3] > 110
-    if path.stem.split('_')[1] in ('boat', 'ship', 'bigShip'):
+    # on the Hun stone-thrower the man hides the lower pole, so its flag is found from the top like a ship's
+    if path.stem.split('_')[1] in ('boat', 'ship', 'bigShip') or path.stem == 'greatHunsLegendary_catapult':
         x0 = 0
         l, r, top, bot = masthead_cloth(alpha)
     else:
@@ -166,7 +193,8 @@ if __name__ == '__main__':
     OUT.mkdir(parents=True, exist_ok=True)
     data = json.loads(DATA.read_text())
     shared = {k.split('.')[0] for k in data['coats']}
-    jobs = [(p, p.stem.split('_')[0] in shared) for p in sorted(Path(sys.argv[1]).iterdir()) if p.suffix in ('.webp', '.png')]
+    tmp = tempfile.mkdtemp()
+    jobs = [(p, p.stem.split('_')[0] in shared, tmp) for p in sorted(Path(sys.argv[1]).iterdir()) if p.suffix in ('.webp', '.png')]
     with Pool(2) as pool:
         for name, c in pool.map(one, jobs):
             data['cloth'][name] = c
