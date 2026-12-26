@@ -4962,7 +4962,7 @@
    "name": "Boris Qodunov",
    "rarity": "standard",
    "legacy": null,
-   "portrait": null,
+   "portrait": "russia.boris-qodunov",
    "unique": {
     "name": "Kazak (Boris Qodunov)",
     "role": "Süvari",
@@ -6651,7 +6651,7 @@
    "name": "Göde Əhməd",
    "rarity": "standard",
    "legacy": null,
-   "portrait": null,
+   "portrait": "akkoyunlu.gode-ehmed",
    "unique": {
     "name": "Türkmən atlısı (Göde Əhməd)",
     "role": "Süvari",
@@ -6670,7 +6670,7 @@
    "name": "Qasım bəy",
    "rarity": "standard",
    "legacy": null,
-   "portrait": null,
+   "portrait": "akkoyunlu.qasim-bey",
    "unique": {
     "name": "Bəy oğlanları (Qasım bəy)",
     "role": "Piyada",
