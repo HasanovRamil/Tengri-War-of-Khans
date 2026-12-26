@@ -18,6 +18,7 @@ import nodemailer from 'nodemailer';
 import geoip from 'geoip-country';
 import { WebSocket, WebSocketServer } from 'ws';
 import { checkEmail, ipLimiter, type EmailVerdict } from './email-check';
+import { checkPassword, hashPassword } from './passwords';
 import privacy from '../shared/privacy.json';
 
 import { planAI } from '../src/game/ai';
@@ -469,9 +470,11 @@ async function flushGame(g: Game): Promise<void> {
     if (!gameSaveTimers.has(g.id) && pendingGameObjects.get(g.id) === g) pendingGameObjects.delete(g.id);
   }
 }
-function saveGame(g: Game, immediate = false): void {
+/** quiet: something only its own player sees changed (a draft). It is saved, but `rev` stays: a new rev makes
+ *  everybody in the game download the whole state again */
+function saveGame(g: Game, immediate = false, quiet = false): void {
   pendingGameObjects.set(g.id, g);
-  g.rev = (g.rev ?? 0) + 1;
+  if (!quiet) g.rev = (g.rev ?? 0) + 1;
   g.lastActivity = Date.now();
   if (g.status === 'over') g.endedAt ??= g.lastActivity;
   indexGame(g);
@@ -1039,17 +1042,8 @@ app.get('/api/health', (_req, res) => void res.json({ ok: true, name: 'Tengri: W
 const validUsername = (n: string) => /^[\p{L}\p{N}_.]{3,20}$/u.test(n);
 const PASS_MIN = 6;
 
-function hashPassword(pw: string) {
-  const salt = crypto.randomBytes(16).toString('base64url');
-  return `scrypt$${salt}$${crypto.scryptSync(pw, salt, 32).toString('base64url')}`;
-}
-function checkPassword(pw: string, stored?: string) {
-  const [kind, salt, hash] = (stored ?? '').split('$');
-  if (kind !== 'scrypt' || !salt || !hash) return false;
-  const a = crypto.scryptSync(pw, salt, 32);
-  const b = Buffer.from(hash, 'base64url');
-  return a.length === b.length && crypto.timingSafeEqual(a, b);
-}
+/** An async route: an error inside answers 500 like in a plain route (express 4 would leave it unhandled) */
+const later = (fn: (req: Request, res: Response) => Promise<unknown>) => (req: Request, res: Response, next: NextFunction) => void fn(req, res).catch(next);
 
 type Purpose = 'register' | 'reset' | 'email';
 const codeKey = (purpose: Purpose, email: string) => `${purpose}:${email}`;
@@ -1166,7 +1160,7 @@ function setAge(u: User, minor: boolean, minAge: number) {
 const session = (u: User) => ({ token: u.token, user: { id: u.id, name: u.name, email: u.email, ...consentOf(u) } });
 
 // Sign-up step 1: username, e-mail, password -> a code is mailed
-app.post('/api/auth/register', async (req, res) => {
+app.post('/api/auth/register', later(async (req, res) => {
   const username = String(req.body?.username ?? '').trim();
   const email = normEmail(req.body?.email);
   const password = String(req.body?.password ?? '');
@@ -1193,9 +1187,9 @@ app.post('/api/auth/register', async (req, res) => {
   if (!codeIpOk(String(req.ip ?? ''))) return bad(res, TOO_MANY_CODES, 429);
   const r = await sendCode('register', email);
   if (r.error) return bad(res, r.error, r.status);
-  pendingSignups.set(email, { username, passHash: hashPassword(password), consentVersion, minor: age.minor, minAge: age.minAge, ...(inviteCode ? { inviteCode } : {}) });
+  pendingSignups.set(email, { username, passHash: await hashPassword(password), consentVersion, minor: age.minor, minAge: age.minAge, ...(inviteCode ? { inviteCode } : {}) });
   res.json({ ok: true, devCode: r.devCode });
-});
+}));
 
 // Sign-up step 2: the code from the e-mail creates the account
 app.post('/api/auth/register/verify', (req, res) => {
@@ -1236,28 +1230,29 @@ app.post('/api/auth/register/verify', (req, res) => {
 // Login with username or e-mail + password; too many misses lock the login for 15 minutes
 const loginFails = new Map<string, { n: number; until: number }>();
 /** The account for a username / e-mail + password, or the error to answer (the same lock as the app's sign-in) */
-function passwordLogin(body: Record<string, unknown> | undefined): User | { error: string; status: number } {
+async function passwordLogin(body: Record<string, unknown> | undefined): Promise<User | { error: string; status: number }> {
   const login = String(body?.login ?? '').trim().toLowerCase();
   const password = String(body?.password ?? '');
   const f = loginFails.get(login);
   if (f && f.until > Date.now()) return { error: 'Çox səhv cəhd oldu. 15 dəqiqə sonra yenidən yoxla və ya şifrəni yenilə', status: 429 };
+  // the try counts before the password is checked: many tries sent at once must not all get in under the lock
+  const n = (f?.n ?? 0) + 1;
+  loginFails.set(login, { n: n >= 8 ? 0 : n, until: n >= 8 ? Date.now() + 15 * 60_000 : 0 });
   const u = login.includes('@') ? byEmail.get(login) : byUsername.get(login);
-  if (!u || !checkPassword(password, u.passHash)) {
-    const n = (f?.n ?? 0) + 1;
-    loginFails.set(login, { n: n >= 8 ? 0 : n, until: n >= 8 ? Date.now() + 15 * 60_000 : 0 });
-    return { error: 'İstifadəçi adı / e-poçt və ya şifrə səhvdir', status: 401 };
-  }
+  const stored = u?.passHash;
+  // the account may be deleted or get a new password while this one is being checked
+  if (!u || !(await checkPassword(password, stored)) || users.get(u.id) !== u || u.passHash !== stored) return { error: 'İstifadəçi adı / e-poçt və ya şifrə səhvdir', status: 401 };
   loginFails.delete(login);
   return u;
 }
-app.post('/api/auth/login', (req, res) => {
-  const u = passwordLogin(req.body);
+app.post('/api/auth/login', later(async (req, res) => {
+  const u = await passwordLogin(req.body);
   if ('error' in u) return bad(res, u.error, u.status);
   if (u.banned) return bad(res, 'Hesabın bloklanıb', 403);
   touch(u);
   (u.usage ??= {}).logins = (u.usage.logins ?? 0) + 1;
   res.json(session(u));
-});
+}));
 
 // Forgotten password: a code to the account's e-mail, then a new password
 app.post('/api/auth/reset', async (req, res) => {
@@ -1270,7 +1265,7 @@ app.post('/api/auth/reset', async (req, res) => {
   res.json({ ok: true, devCode: r.devCode });
 });
 
-app.post('/api/auth/reset/verify', (req, res) => {
+app.post('/api/auth/reset/verify', later(async (req, res) => {
   const email = normEmail(req.body?.email);
   const password = String(req.body?.password ?? '');
   const u = byEmail.get(email);
@@ -1278,16 +1273,18 @@ app.post('/api/auth/reset/verify', (req, res) => {
   if (password.length < PASS_MIN) return bad(res, `Şifrə ən azı ${PASS_MIN} simvol olmalıdır`);
   const err = useCode('reset', email, String(req.body?.code ?? '').trim());
   if (err) return bad(res, err);
+  const passHash = await hashPassword(password);
+  if (users.get(u.id) !== u) return bad(res, 'Bu e-poçtla hesab yoxdur', 404); // deleted meanwhile
   // a new password also signs out every other device
   byToken.delete(u.token);
   u.token = crypto.randomBytes(24).toString('base64url');
-  u.passHash = hashPassword(password);
+  u.passHash = passHash;
   byToken.set(u.token, u);
   loginFails.delete(email);
   if (u.username) loginFails.delete(u.username.toLowerCase());
   saveUsers();
   res.json(session(u));
-});
+}));
 
 // ---------- changing the username or the e-mail (Profil) ----------
 
@@ -1328,10 +1325,10 @@ function renameUser(u: User, username: string) {
 const pendingEmails = new Map<string, string>();
 
 // E-mail change step 1: the password and the new address -> a code goes to the new address
-app.post('/api/me/email', auth, async (req, res) => {
+app.post('/api/me/email', auth, later(async (req, res) => {
   const u = (req as AuthedRequest).user;
   const email = normEmail(req.body?.email);
-  if (!checkPassword(String(req.body?.password ?? ''), u.passHash)) return bad(res, 'Şifrə səhvdir', 403);
+  if (!(await checkPassword(String(req.body?.password ?? ''), u.passHash))) return bad(res, 'Şifrə səhvdir', 403);
   if (!validEmail(email)) return bad(res, 'E-poçt ünvanı düzgün deyil');
   if (email === u.email) return bad(res, 'Bu, onsuz da sənin e-poçtundur');
   if (byEmail.has(email)) return bad(res, 'Bu e-poçtla artıq hesab var', 409);
@@ -1342,7 +1339,7 @@ app.post('/api/me/email', auth, async (req, res) => {
   if (r.error) return bad(res, r.error, r.status);
   pendingEmails.set(u.id, email);
   res.json({ ok: true, devCode: r.devCode });
-});
+}));
 
 // E-mail change step 2: the code from the new address switches the account over to it
 app.post('/api/me/email/verify', auth, (req, res) => {
@@ -1432,20 +1429,20 @@ function deleteUser(u: User) {
 }
 
 // from the app: signed in, confirm with the password
-app.post('/api/me/delete', auth, (req, res) => {
+app.post('/api/me/delete', auth, later(async (req, res) => {
   const u = (req as AuthedRequest).user;
-  if (!checkPassword(String(req.body?.password ?? ''), u.passHash)) return bad(res, 'Şifrə səhvdir', 401);
-  deleteUser(u);
+  if (!(await checkPassword(String(req.body?.password ?? ''), u.passHash))) return bad(res, 'Şifrə səhvdir', 401);
+  if (users.get(u.id) === u) deleteUser(u); // not twice when the button was pressed twice
   res.json({ ok: true });
-});
+}));
 
 // from the web page: username / e-mail + password
-app.post('/api/auth/delete', (req, res) => {
-  const u = passwordLogin(req.body);
+app.post('/api/auth/delete', later(async (req, res) => {
+  const u = await passwordLogin(req.body);
   if ('error' in u) return bad(res, u.error, u.status);
   deleteUser(u);
   res.json({ ok: true });
-});
+}));
 
 // ---------- a copy of the player's data (GDPR art. 15 and 20, CCPA "right to know", KVKK m.11, LGPD art. 18) ----------
 
@@ -1494,11 +1491,11 @@ const sendExport = (res: Response, u: User) => {
 };
 app.get('/api/me/export', auth, (req, res) => sendExport(res, (req as AuthedRequest).user));
 // from the web page /my-data: username / e-mail + password
-app.post('/api/auth/export', (req, res) => {
-  const u = passwordLogin(req.body);
+app.post('/api/auth/export', later(async (req, res) => {
+  const u = await passwordLogin(req.body);
   if ('error' in u) return bad(res, u.error, u.status);
   sendExport(res, u);
-});
+}));
 
 const PAGE = (title: string, body: string) => `<!doctype html><html lang="az"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${title}</title>
 <style>body{font-family:system-ui,sans-serif;background:#1b1410;color:#f4e9d8;max-width:720px;margin:0 auto;padding:24px;line-height:1.6}h1,h2{color:#e8b64c}a{color:#e8b64c}input,button{font:inherit;padding:10px;border-radius:8px;border:1px solid #5b4a3c;width:100%;box-sizing:border-box;margin:6px 0}button{background:#c0392b;color:#fff;border:0;cursor:pointer}#msg{margin-top:12px}</style></head><body>${body}</body></html>`;
@@ -2723,16 +2720,20 @@ function roomPassword(raw: unknown): string | undefined | false {
   return p.length >= 4 && p.length <= 32 ? p : false;
 }
 
-/** Set or drop a room's password: a public room has none; a hidden one keeps the old one unless a new one is given */
-function applyRoomPassword(g: Game, raw: unknown): string | undefined {
+/** The hash of a room password from a request (undefined = none given). Made before a route looks at the room:
+ *  everything after it runs in one go, so nobody can start or leave the room in between */
+async function roomPassHash(raw: unknown): Promise<string | undefined | false> {
   const pw = roomPassword(raw);
-  if (pw === false) return ROOM_PASS_BAD;
-  if (g.settings.visibility === 'public') delete g.passHash;
-  else if (pw) g.passHash = hashPassword(pw);
-  return undefined;
+  return pw ? hashPassword(pw) : pw;
 }
 
-app.post('/api/games', auth, (req, res) => {
+/** Set or drop a room's password: a public room has none; a hidden one keeps the old one unless a new one is given */
+function applyRoomPassword(g: Game, passHash: string | undefined) {
+  if (g.settings.visibility === 'public') delete g.passHash;
+  else if (passHash) g.passHash = passHash;
+}
+
+app.post('/api/games', auth, later(async (req, res) => {
   const u = (req as AuthedRequest).user;
   const { civId } = req.body ?? {};
   if (!canPlayOnline(u)) return bad(res, ONLINE_LOCKED, 402);
@@ -2741,6 +2742,8 @@ app.post('/api/games', auth, (req, res) => {
   if (pick === undefined) return bad(res, 'Bu hökmdar səndə yoxdur — mağazadan al');
   const settings = settingsFrom(req.body);
   if (typeof settings === 'string') return bad(res, settings);
+  const passHash = await roomPassHash(req.body?.password);
+  if (passHash === false) return bad(res, ROOM_PASS_BAD);
   const g: Game = {
     id: newId(),
     code: newCode(),
@@ -2751,12 +2754,11 @@ app.post('/api/games', auth, (req, res) => {
     seats: [{ userId: u.id, name: u.name, civId, ...pick }],
     orders: {},
   };
-  const pwErr = applyRoomPassword(g, req.body?.password);
-  if (pwErr) return bad(res, pwErr);
+  applyRoomPassword(g, passHash);
   games.set(g.id, g);
   saveGame(g, true);
   res.json(summary(g, u.id));
-});
+}));
 
 app.post('/api/games/join', auth, (req, res) => {
   const u = (req as AuthedRequest).user;
@@ -2800,25 +2802,26 @@ app.post('/api/games/:id/seat', auth, (req, res) => {
 });
 
 // lobby: the host changes the room's settings
-app.post('/api/games/:id/settings', auth, (req, res) => {
+app.post('/api/games/:id/settings', auth, later(async (req, res) => {
   const u = (req as AuthedRequest).user;
+  const passHash = await roomPassHash(req.body?.password);
   const g = getGame(String(req.params.id));
   if (!g) return bad(res, 'Oyun tapılmadı', 404);
   if (g.status !== 'lobby') return bad(res, 'Oyun artıq başlayıb');
   if (g.hostId !== u.id) return bad(res, 'Ayarları yalnız otağı quran dəyişə bilər', 403);
   const settings = settingsFrom({ ...g.settings, ...(req.body ?? {}) }, g.seats.length);
   if (typeof settings === 'string') return bad(res, settings);
-  if (roomPassword(req.body?.password) === false) return bad(res, ROOM_PASS_BAD);
+  if (passHash === false) return bad(res, ROOM_PASS_BAD);
   // each state once again: not while two players already sit with one
   if (!settings.sameCivs && new Set(g.seats.map((x) => x.civId)).size < g.seats.length) return bad(res, 'Otaqda iki oyunçu eyni dövlətlə oturub: əvvəl biri dövlətini dəyişsin');
   // a new alliance size deals everyone in again
   if (settings.teamSize !== g.settings.teamSize) for (const x of g.seats) delete x.team;
   g.settings = settings;
-  applyRoomPassword(g, req.body?.password);
+  applyRoomPassword(g, passHash);
   saveGame(g);
   ping(g);
   res.json(summary(g, u.id));
-});
+}));
 
 // lobby: leave the room (a host leaving hands the room to the next player, or closes it)
 app.post('/api/games/:id/leave', auth, (req, res) => {
@@ -2949,7 +2952,7 @@ const ROOM_TRIES = 8;
 const ROOM_LOCK_MS = 10 * 60_000;
 
 // A hidden room from the list: the right password answers the room's code (then the usual join)
-app.post('/api/rooms/:id/unlock', auth, (req, res) => {
+app.post('/api/rooms/:id/unlock', auth, later(async (req, res) => {
   const u = (req as AuthedRequest).user;
   const g = getGame(String(req.params.id));
   if (!g || g.status !== 'lobby') return bad(res, 'Bu otaq artıq gözləmir', 404);
@@ -2958,16 +2961,16 @@ app.post('/api/rooms/:id/unlock', auth, (req, res) => {
   const now = Date.now();
   const m = roomMisses.get(key);
   if (m && m.until > now) return void res.status(429).json({ error: 'Çox səhv şifrə: {m} dəqiqə sonra yenə yoxla', params: { m: Math.ceil((m.until - now) / 60_000) } });
-  if (!checkPassword(String(req.body?.password ?? ''), g.passHash)) {
-    // a lock that ran out starts the count again
-    const n = (m && !m.until ? m.n : 0) + 1;
-    if (roomMisses.size > 10_000) roomMisses.clear();
-    roomMisses.set(key, n >= ROOM_TRIES ? { n: 0, until: now + ROOM_LOCK_MS } : { n, until: 0 });
-    return bad(res, 'Otaq şifrəsi səhvdir', 403);
-  }
+  // the try counts before the password is checked (see passwordLogin); a lock that ran out starts the count again
+  const n = (m && !m.until ? m.n : 0) + 1;
+  if (roomMisses.size > 10_000) roomMisses.clear();
+  roomMisses.set(key, n >= ROOM_TRIES ? { n: 0, until: now + ROOM_LOCK_MS } : { n, until: 0 });
+  const stored = g.passHash;
+  if (!(await checkPassword(String(req.body?.password ?? ''), stored)) || (g.passHash && g.passHash !== stored)) return bad(res, 'Otaq şifrəsi səhvdir', 403);
   roomMisses.delete(key);
+  if (games.get(g.id) !== g || g.status !== 'lobby') return bad(res, 'Bu otaq artıq gözləmir', 404);
   res.json({ id: g.id, code: g.code });
-});
+}));
 
 app.get('/api/games/:id', auth, (req, res) => {
   const u = (req as AuthedRequest).user;
@@ -3076,7 +3079,7 @@ app.post('/api/games/:id/orders/draft', auth, (req, res) => {
   const orders = Array.isArray(req.body?.orders) ? (req.body.orders as Order[]).slice(0, 300) : [];
   g.drafts ??= {};
   g.drafts[pid] = orders;
-  saveGame(g);
+  saveGame(g, false, true);
   res.json({ ok: true, round: g.state.round });
 });
 
@@ -3636,7 +3639,7 @@ app.get('/api/admin/users', adminAuth, (_req, res) => {
   );
 });
 
-app.post('/api/admin/users/create', adminAuth, (req, res) => {
+app.post('/api/admin/users/create', adminAuth, later(async (req, res) => {
   const name = String(req.body?.name ?? '').trim();
   const username = String(req.body?.username ?? '').trim();
   const email = normEmail(req.body?.email);
@@ -3649,6 +3652,7 @@ app.post('/api/admin/users/create', adminAuth, (req, res) => {
   if (password.length < PASS_MIN || password.length > 128) {
     return bad(res, 'Şifrə 6–128 simvol olmalıdır');
   }
+  const passHash = await hashPassword(password);
   if (byEmail.has(email)) return bad(res, 'Bu e-poçt artıq istifadə olunur', 409);
   if (byUsername.has(username.toLowerCase())) {
     return bad(res, 'Bu username artıq tutulub', 409);
@@ -3659,7 +3663,7 @@ app.post('/api/admin/users/create', adminAuth, (req, res) => {
     name,
     username,
     email,
-    passHash: hashPassword(password),
+    passHash,
     token: crypto.randomBytes(24).toString('base64url'),
     createdAt: Date.now(),
     premium,
@@ -3682,7 +3686,7 @@ app.post('/api/admin/users/create', adminAuth, (req, res) => {
       premium: hasPremium(u),
     },
   });
-});
+}));
 
 /** The account's rulers and economy history for the admin panel: each ruler once, by name, with where and when it
  *  came (the inventory keeps a ruler's roster id and its old "civ:level" id side by side), and the ledger rows
