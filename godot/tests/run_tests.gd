@@ -332,7 +332,8 @@ func _soldier_art() -> void:
 	check(SoldierArt.picture("england.i-edvard", "ship") != null and SoldierArt.picture("rome.neron", "bigShip") != null and SoldierArt.picture("rome.neron", "boat") != null, "soldier sets: a set sails the ships of its fleet")
 	check(SoldierArt.picture("babylon.hammurapi", "catapult") != null and SoldierArt.royal_picture("royal_rome_sezar") != null and SoldierArt.royal_picture("royal_rome_kaliqula") != null, "soldier sets: the ancient stone-throwers and the rulers' own soldiers are painted")
 	var newest := []  # the kings of Chaldiran and Manzikert: seven soldiers of their own and the 11th
-	for rid in ["ottoman.yavuz-sultan-selim", "safavid.sah-ismayil", "seljuk.alp-arslan", "byzantium.iv-roman-diogen"]:
+	for rid in ["ottoman.yavuz-sultan-selim", "safavid.sah-ismayil", "seljuk.alp-arslan", "byzantium.iv-roman-diogen", "greatHuns.mete-xan", "china.liu-banq",
+			"europeanHuns.attila", "europeanHuns.bleda", "europeanHuns.karaton", "greatHuns.teoman", "greatHuns.cici", "ottoman.fatih-sultan-mehmed", "ottoman.iv-murad", "ottoman.genc-osman", "ottoman.osman-qazi", "ottoman.yildirim-beyazid"]:
 		for t in ["warrior", "spearman", "archer", "rider", "horseArcher", "catapult", "militia"]:
 			if SoldierArt.picture(rid, t) == null:
 				newest.append(rid + " " + t)
@@ -340,7 +341,7 @@ func _soldier_art() -> void:
 			newest.append(rid)
 		if load("res://scripts/unit2d.gd").soldier_art(rid.get_slice(".", 0), "bigShip", 3, rid) == null:
 			newest.append(rid + " bigShip")
-	check(newest.is_empty(), "soldier sets: the kings of Chaldiran and Manzikert have their own men, and ships (%s)" % ", ".join(newest))
+	check(newest.is_empty(), "soldier sets: the kings painted in the newest style have their own men, and ships (%s)" % ", ".join(newest))
 	var state_kinds := {}
 	for folder in DirAccess.get_directories_at("res://art/units"):
 		for l in 3:
@@ -356,7 +357,7 @@ func _soldier_art() -> void:
 	I18n.lang = "az"
 	check(I18n.unit_name("catapult", "aztec", "aztec.i-montesuma") == "Mancanaq" and I18n.unit_name("catapult", "rome", "rome.neron") == "Ballista" and I18n.unit_name("catapult", "france", "france.napoleon") == "Top" and I18n.unit_name("catapult", "france", "france.filipp-avqust") == "Mancanaq" and I18n.unit_name("archer", "france", "france.napoleon") == "Tüfəngçi" and I18n.unit_name("archer", "france", "france.filipp-avqust") == "Oxçu", "soldier names: the word fits the man in the picture")
 	check(I18n.unit_name("royal_russia_ryurik", "russia") == "Varyaq Oxçusu", "soldier names: no Strelets for Ryurik")
-	check(SoldierArt.picture("ottoman.fatih-sultan-mehmed", "warrior") == null and SoldierArt.picture("ottoman.ii-ebdulhemid", "warrior") != null, "soldier sets: states with painted soldiers keep them")
+	check(SoldierArt.picture("mongols.cingiz-xan", "warrior") == null and SoldierArt.picture("ottoman.ii-ebdulhemid", "warrior") != null, "soldier sets: states with painted soldiers keep them")
 	# loaded here, not named: a -s script compiles before the autoloads (App) exist
 	var view = load("res://scripts/ui/army_view.gd")
 	var notes: Dictionary = JS.load_json("res://shared/soldier-notes.json")

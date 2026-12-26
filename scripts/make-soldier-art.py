@@ -27,7 +27,8 @@ MOUNTED = tuple('royal_' + x for x in (
     'macedon_boyuk_isgender france_napoleon france_sarlman mongols_cingiz_xan europeanhuns_attila egypt_ii_ramses ayyubid_selaheddin mali_mansa_musa poland_iii_yan_sobieski sassanid_i_xosrov_enusirevan '
     'ottoman_osman_qazi goldenhorde_batu_xan bulgar_krum persia_i_dara persia_kserks rome_i_konstantin maratha_i_baji_rao russia_ii_yekaterina china_tayzong_tan '
     'akkoyunlu_uzun_hesen karakoyunlu_cahan_sah ghaznavid_qezneli_mahmud khwarazm_celaleddin_menguberdi mamluk_sultan_baybars lithuania_vitovt hungary_matyas_korvin '
-    'byzantium_i_yustinian sassanid_i_sapur safavid_sah_ismayil seljuk_alp_arslan greathuns_mete_xan').split())
+    'byzantium_i_yustinian sassanid_i_sapur safavid_sah_ismayil seljuk_alp_arslan greathuns_mete_xan '
+    'europeanhuns_rua europeanhuns_ernek europeanhuns_uldin europeanhuns_oktar europeanhuns_ellak europeanhuns_dengizik europeanhuns_karaton greathuns_panu greathuns_kiyuk_laosan greathuns_uculyu greathuns_juncen ottoman_qanuni_sultan_suleyman ottoman_iv_murad ottoman_ii_beyazid ottoman_ii_selim ottoman_iii_mehmed ottoman_yildirim_beyazid').split())
 
 
 def flatten(path, folder):
@@ -160,8 +161,8 @@ def one(job):
         img = clear_ground(path, img)
     img = king.fit(img, SIZE)
     alpha = np.asarray(img)[..., 3] > 110
-    # on the Hun stone-thrower the man hides the lower pole, so its flag is found from the top like a ship's
-    if path.stem.split('_')[1] in ('boat', 'ship', 'bigShip') or path.stem == 'greatHunsLegendary_catapult':
+    # on these three the man or the machine hides the lower pole, so its flag is found from the top like a ship's
+    if path.stem.split('_')[1] in ('boat', 'ship', 'bigShip') or path.stem in ('greatHunsLegendary_catapult', 'europeanHunsLegendary_catapult', 'ottomanRare_catapult'):
         x0 = 0
         l, r, top, bot = masthead_cloth(alpha)
     else:
