@@ -67,11 +67,11 @@ Doldur:
 
 ```
 PORT=1313
-SMTP_HOST=smtp.gmail.com
-SMTP_PORT=465
-SMTP_USER=ramilhasanov.web@gmail.com
-SMTP_PASS=<YENİ Gmail tətbiq parolu>
-MAIL_FROM=ramilhasanov.web@gmail.com
+SMTP_HOST=smtp-relay.brevo.com
+SMTP_PORT=587
+SMTP_USER=<Brevo → SMTP & API → Login>
+SMTP_PASS=<Brevo SMTP açarı>
+MAIL_FROM=Tengri War of Khans <info@tengriwarofkhans.com>
 ```
 
 Yadda saxla: `Ctrl+O`, `Enter`, çıx: `Ctrl+X`.

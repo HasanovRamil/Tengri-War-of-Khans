@@ -91,7 +91,7 @@ const ANALYTICS = new Analytics(ECONOMY.db, {
 });
 
 // ---------- e-mail (verification codes) ----------
-// Gmail SMTP: port 587 uses STARTTLS; port 465 uses implicit TLS.
+// SMTP (Brevo): port 587 uses STARTTLS; port 465 uses implicit TLS.
 
 const SMTP_HOST = process.env.SMTP_HOST ?? 'smtp.gmail.com';
 const SMTP_PORT = Number(process.env.SMTP_PORT ?? 587);
