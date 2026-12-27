@@ -1069,6 +1069,7 @@ async function sendCode(purpose: Purpose, email: string): Promise<{ error?: stri
   try {
     await mailer!.sendMail({
       from: MAIL_FROM,
+      replyTo: privacy.email,
       to: email,
       subject: `Tengri — ${what}: ${code}`,
       text: `${what}: ${code}. Kod 10 dəqiqə ərzində etibarlıdır.`,
@@ -2129,7 +2130,7 @@ app.get('/api/store/itch-redeem', (req, res) => {
   const p = verifyJwt(String(req.query.jwt ?? ''), ITCH_SECRET);
   if (!p || !p.purchase_id) {
     console.error('itch redeem: JWT rejected', ITCH_SECRET ? '(check ITCH_SECRET)' : '(ITCH_SECRET is empty)');
-    return void res.status(400).send(itchPage('Xəta', 'Alış təsdiqlənmədi. Bizə yaz: ramilhasanov2000@gmail.com'));
+    return void res.status(400).send(itchPage('Xəta', 'Alış təsdiqlənmədi. Bizə yaz: info@tengriwarofkhans.com'));
   }
   let meta = p.metadata;
   if (typeof meta === 'string') meta = verifyJwt(meta, ITCH_SECRET);
@@ -2140,13 +2141,13 @@ app.get('/api/store/itch-redeem', (req, res) => {
   const prod = bought?.product;
   if (!u || !prod) {
     console.error('itch redeem: no account or product', { purchase: p.purchase_id, external_id: p.external_id, uid: meta?.uid });
-    return void res.status(400).send(itchPage('Xəta', 'Hesab və ya məhsul tapılmadı. Bizə yaz: ramilhasanov2000@gmail.com'));
+    return void res.status(400).send(itchPage('Xəta', 'Hesab və ya məhsul tapılmadı. Bizə yaz: info@tengriwarofkhans.com'));
   }
   // the link was made for one market; a cheaper sub-product bought instead (edited link) gets nothing
   const due = parseItchExternalId(String(meta?.ext ?? ''));
   if (!due || due.product.id !== prod.id || !itchPaidEnough(bought.market, due.market)) {
     console.error('itch redeem: wrong sub-product', { purchase: p.purchase_id, bought: p.external_id, due: meta?.ext, uid: u.id });
-    return void res.status(400).send(itchPage('Xəta', 'Bu alış sənin hesabın üçün verilən linklə uyğun gəlmir. Bizə yaz: ramilhasanov2000@gmail.com'));
+    return void res.status(400).send(itchPage('Xəta', 'Bu alış sənin hesabın üçün verilən linklə uyğun gəlmir. Bizə yaz: info@tengriwarofkhans.com'));
   }
   // itch sends the buyer's browser here right after paying: check the country again, so a cheaper
   // market's link opened from another country (shared link, VPN only for the link) is not granted.
@@ -2154,7 +2155,7 @@ app.get('/api/store/itch-redeem', (req, res) => {
   const nowCountry = countryOf(req);
   if (nowCountry && !itchPaidEnough(bought.market, itchMarketOf(nowCountry))) {
     console.error('itch redeem: country changed', { purchase: p.purchase_id, bought: p.external_id, country: nowCountry, uid: u.id });
-    return void res.status(400).send(itchPage('Xəta', `Bu qiymət sənin ölkən (${nowCountry}) üçün deyil, ona görə hökmdar açılmadı. VPN istifadə edirsənsə, söndür və bu səhifəni yenilə. Kömək lazımdırsa, bizə yaz: ramilhasanov2000@gmail.com`));
+    return void res.status(400).send(itchPage('Xəta', `Bu qiymət sənin ölkən (${nowCountry}) üçün deyil, ona görə hökmdar açılmadı. VPN istifadə edirsənsə, söndür və bu səhifəni yenilə. Kömək lazımdırsa, bizə yaz: info@tengriwarofkhans.com`));
   }
   const token = `itch:${p.purchase_id}`;
   // each itch payment is claimed once
@@ -2175,12 +2176,12 @@ function redeemItchQut(req: Request, res: Response, u: User, p: Record<string, a
   const due = parseItchQut(String(meta?.ext ?? ''));
   if (!due || due.id !== bought.id || !itchPaidEnough(bought.market, due.market)) {
     console.error('itch redeem: wrong Qut sub-product', { purchase: p.purchase_id, bought: p.external_id, due: meta?.ext, uid: u.id });
-    return void res.status(400).send(itchPage('Xəta', 'Bu alış sənin hesabın üçün verilən linklə uyğun gəlmir. Bizə yaz: ramilhasanov2000@gmail.com'));
+    return void res.status(400).send(itchPage('Xəta', 'Bu alış sənin hesabın üçün verilən linklə uyğun gəlmir. Bizə yaz: info@tengriwarofkhans.com'));
   }
   const nowCountry = countryOf(req);
   if (nowCountry && !itchPaidEnough(bought.market, itchMarketOf(nowCountry))) {
     console.error('itch redeem: country changed', { purchase: p.purchase_id, bought: p.external_id, country: nowCountry, uid: u.id });
-    return void res.status(400).send(itchPage('Xəta', `Bu qiymət sənin ölkən (${nowCountry}) üçün deyil, ona görə Qut əlavə olunmadı. VPN istifadə edirsənsə, söndür və bu səhifəni yenilə. Kömək lazımdırsa, bizə yaz: ramilhasanov2000@gmail.com`));
+    return void res.status(400).send(itchPage('Xəta', `Bu qiymət sənin ölkən (${nowCountry}) üçün deyil, ona görə Qut əlavə olunmadı. VPN istifadə edirsənsə, söndür və bu səhifəni yenilə. Kömək lazımdırsa, bizə yaz: info@tengriwarofkhans.com`));
   }
   const token = `itch:${p.purchase_id}`;
   if ([...users.values()].some((o) => (o.purchases ?? []).some((x) => x.token === token))) {
@@ -3952,7 +3953,7 @@ async function deliverMail(m: { to: string | string[]; subject: string; text: st
     return 'sent';
   }
   if (!mailer) return 'off';
-  try { await mailer.sendMail({ from: MAIL_FROM, ...m }); return 'sent'; } catch (e) { console.error('complaint mail', e); return 'failed'; }
+  try { await mailer.sendMail({ from: MAIL_FROM, replyTo: privacy.email, ...m }); return 'sent'; } catch (e) { console.error('complaint mail', e); return 'failed'; }
 }
 
 app.get('/api/complaints', auth, (req, res) => {
