@@ -124,6 +124,13 @@ try {
   check(ovMod.finance === null && ovMod.players.registered === 4, 'a moderator sees players, not money');
 
   // ---------- players ----------
+  // time in the app: the account's own counter, with collection on or off
+  await call('POST', '/api/me/ping', pl2.token, { seconds: 60 });
+  await call('POST', '/api/me/ping', pl2.token, { seconds: 60 });
+  const byTime = await call('GET', '/api/admin/analytics/players?sort=playtime', boss.token);
+  check(byTime.rows[0].id === pl2.id && byTime.rows[0].playtimeSeconds === 120 && byTime.rows[1].playtimeSeconds === 0, 'the players list shows the time in the app and sorts by it');
+  const ovTime = (await call('GET', '/api/admin/analytics/overview', boss.token)).players;
+  check(ovTime.accountPlaytimeSeconds === 120 && ovTime.accountsWithPlaytime === 1, 'the overview adds up the time in the app');
   const list = await call('GET', '/api/admin/analytics/players?q=oyuncu&sort=qut', boss.token);
   check(list.total === 2 && list.rows[0].email && list.rows.some((x: any) => x.adsWatched === 2), 'player search, sort and ads watched');
   const listMod = await call('GET', '/api/admin/analytics/players?q=oyuncu', mod.token);
