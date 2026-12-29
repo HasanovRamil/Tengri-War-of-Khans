@@ -12,6 +12,7 @@ extends Node
 
 signal changed
 
+const Tg := preload("res://scripts/ui/tg.gd")
 const CACHE := "user://achievements.json"
 const OUTBOX := "user://achievements-outbox.json"
 ## the server takes at most 5 games of one account at a time; older ones are dropped
@@ -208,7 +209,8 @@ func _next_popup() -> void:
 		_next_popup()
 		return
 	var vw := card.get_viewport_rect().size.x
-	var w := minf(560.0, vw - 32.0)
+	var u := Tg.unit(card.get_viewport_rect().size)
+	var w := minf(420.0 * u, vw - 24.0 * u)
 	# its labels do not wrap, so the card is only as tall as its one row (a wrapping label measured
 	# before it had a width made the card as tall as the screen)
 	card.custom_minimum_size = Vector2(w, 0.0)
@@ -231,38 +233,28 @@ func _next_popup() -> void:
 
 ## The popup's card ("+3" = that many more). Also used by the tests.
 func popup_card(item: String) -> PanelContainer:
-	var card := PanelContainer.new()
-	card.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var lang := I18n.lang
 	var a := Achievements.by_id(item)
-	var color := rarity_color(String(a.get("rarity", "gold")))
-	var sb := UiKit.box(Color("0b0a0d", 0.96), 18, color)
-	sb.set_border_width_all(2)
-	sb.shadow_color = Color(color, 0.35)
-	sb.shadow_size = 14
-	for k in ["left", "right"]:
-		sb.set("content_margin_" + k, 18)
-	for k in ["top", "bottom"]:
-		sb.set("content_margin_" + k, 12)
-	card.add_theme_stylebox_override("panel", sb)
+	var u := Tg.unit(get_viewport().get_visible_rect().size) if is_inside_tree() else 1.0
+	var card := Tg.plate(Tg.PANEL, Vector2(14, 11) * u)
+	card.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	card.draw.connect(func(): Tg.gold_line(card, card.size.x, 0.0, u))
 	var row := HBoxContainer.new()
-	row.add_theme_constant_override("separation", 14)
+	row.add_theme_constant_override("separation", roundi(12 * u))
 	card.add_child(row)
 	if a.is_empty():
-		var more := _one_line(UiKit.label(I18n.t("+{n} nailiyyət daha", {"n": item.substr(1)}), 20, GOLD, true))
+		var more := _one_line(Tg.words(I18n.t("+{n} nailiyyət daha", {"n": item.substr(1)}), 18 * u, Tg.LIGHT_GOLD, false, Tg.HEAVY))
 		more.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		more.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		row.add_child(more)
 		return card
-	row.add_child(medal(a, 64, true))
+	row.add_child(medal(a, roundi(62 * u), true))
 	var v := VBoxContainer.new()
 	v.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	v.alignment = BoxContainer.ALIGNMENT_CENTER
-	v.add_theme_constant_override("separation", 2)
+	v.add_theme_constant_override("separation", 0)
 	row.add_child(v)
-	v.add_child(_one_line(UiKit.label(I18n.upper(I18n.t("Nailiyyət açıldı")), 14, GOLD, true)))
-	v.add_child(_one_line(UiKit.title(Achievements.text(a.name, lang), 26, UiKit.TEXT)))
-	v.add_child(_one_line(UiKit.label(rarity_name(String(a.rarity)) + "  ·  " + Achievements.describe(a, lang), 15, color)))
+	v.add_child(_one_line(Tg.words(I18n.t("Nailiyyət açıldı"), 15 * u, Tg.LIGHT_GOLD, false, Tg.HEAVY)))
+	v.add_child(_one_line(Tg.words(Achievements.text(a.name, I18n.lang), 22 * u, Tg.TEXT, false, Tg.TITLE)))
+	v.add_child(_one_line(Tg.words(rarity_name(String(a.rarity)) + "  ·  " + Achievements.describe(a, I18n.lang), 15 * u, Tg.MUTED, false, Tg.BODY)))
 	return card
 
 
@@ -299,27 +291,37 @@ func category(id: String) -> Dictionary:
 	return {}
 
 
-## A round medal: the category's sign on the rarity's colour (grey and dim while locked)
+## The section's sign in the game's own gold
+const CAT_ART := {"military": "swords", "conquest": "castle", "rule": "crown", "economy": "coin", "build": "hammer", "science": "book",
+	"army": "helmet", "siege": "siege", "naval": "ship", "diplomacy": "scroll", "factions": "flag", "explore": "compass",
+	"multiplayer": "people", "challenge": "star", "legend": "trophy"}
+
+
+func cat_icon(id: String) -> Texture2D:
+	return UiKit.art("tg_i_" + String(CAT_ART.get(id, "star")))
+
+
+## A medal: the section's sign on a dark stone in a rim of the rarity's metal (dim, or a lock, while closed)
 func medal(a: Dictionary, size: int, open: bool) -> Control:
 	var color := rarity_color(String(a.get("rarity", "bronze")))
-	var p := PanelContainer.new()
-	p.custom_minimum_size = Vector2(size, size)
-	p.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	p.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-	p.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var fill := Color(color.darkened(0.55), 1.0) if open else Color("16151b")
-	var disc := UiKit.disc(fill, size, color if open else Color(0.55, 0.55, 0.6, 0.4))
-	disc.set_border_width_all(maxi(2, roundi(size / 22.0)))
-	p.add_theme_stylebox_override("panel", disc)
-	var icon := String(category(String(a.get("cat", ""))).get("icon", "★"))
-	if not open and a.get("hidden", false):
-		icon = "?"
-	var l := UiKit.title(icon, roundi(size * 0.46), color if open else Color(0.6, 0.6, 0.65, 0.7))
-	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	l.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	p.add_child(l)
-	return p
+	var c := Control.new()
+	c.custom_minimum_size = Vector2(size, size)
+	c.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	c.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	c.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	c.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+	var rim := color if open else Color("4a6066")
+	var tex := UiKit.art("tg_i_lock") if not open and a.get("hidden", false) else cat_icon(String(a.get("cat", "")))
+	c.draw.connect(func():
+		var m := c.size / 2.0
+		var r := size * 0.49
+		Tg.poly(c, Tg.diamond(m, r), rim.darkened(0.42))
+		Tg.poly(c, Tg.diamond(m, r * 0.88), rim)
+		Tg.poly(c, Tg.diamond(m, r * 0.67), Tg.TILE)
+		if tex != null:
+			var k := size * 0.36
+			c.draw_texture_rect(tex, Rect2(m - Vector2(k, k) / 2.0, Vector2(k, k)), false, Color.WHITE if open else Color(0.62, 0.68, 0.7, 0.8)))
+	return c
 
 
 # ---------- files ----------
