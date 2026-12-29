@@ -395,19 +395,23 @@ func _fill() -> void:
 		_grid_box.add_child(nav)
 
 
-## One card: the picture, the name and the flames; an Əfsanəvi one has the red carpet under its name; a ruler the
-## player does not have is dark with a lock
 func _card(id: String) -> Control:
-	var r: Dictionary = Data.roster[id]
-	var k := rar_i(r)
-	var mine := Store.owns_ruler(id)
-	var sz := Vector2(116, 155) * _u
-	var ph := 92.0 * _u
-	var b := Tg.tap(null, Rect2(Vector2.ZERO, sz), func():
+	var b := king_card(id, _u, Store.owns_ruler(id), func():
 		detail_id = id
 		_from_grid = true
 		_build())
 	b.name = "Card_" + id.replace(".", "_")
+	return b
+
+
+## One card: the picture, the name and the flames; an Əfsanəvi one has the red carpet under its name; a ruler the
+## player does not have is dark with a lock
+static func king_card(id: String, _u: float, mine: bool, cb: Callable) -> Button:
+	var r: Dictionary = Data.roster[id]
+	var k := rar_i(r)
+	var sz := Vector2(116, 155) * _u
+	var ph := 92.0 * _u
+	var b := Tg.tap(null, Rect2(Vector2.ZERO, sz), cb)
 	b.mouse_filter = Control.MOUSE_FILTER_PASS
 	b.custom_minimum_size = sz
 	b.tooltip_text = rname(r) + " · " + I18n.t(RARITY_NAMES[k])
@@ -435,7 +439,7 @@ func _card(id: String) -> Control:
 	var wd := sz.x - 10.0 * _u
 	var nm := Tg.label(full, 16.0 * _u, CREAM if mine else SOFT, wd, Tg.HEAVY, HORIZONTAL_ALIGNMENT_CENTER)
 	if nm.get_theme_font_size("font_size") < 14.0 * _u and full.contains(" "):
-		nm = _tc(full, 13.5, CREAM if mine else SOFT, true, Tg.HEAVY)
+		nm = Tg.words(full, 13.5 * _u, CREAM if mine else SOFT, true, Tg.HEAVY, HORIZONTAL_ALIGNMENT_CENTER)
 		nm.set_meta("ts", true)
 		nm.size = Vector2(wd, 32.0 * _u)
 	nm.position = Vector2(5.0 * _u, ph + 20.0 * _u - nm.size.y / 2.0)

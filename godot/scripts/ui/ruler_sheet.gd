@@ -212,3 +212,60 @@ static func _special(civ: String, ut: String, level: int, u: float, st_s: Dictio
 	if tt != "":
 		v.add_child(Tg.words(tt, 15.0 * u, Tg.MUTED, true, Tg.BODY))
 	return p
+
+
+## A soldier on the state's page ("Özəlliklər"): the picture, the numbers, the price and why it differs from the
+## usual one, the trait and what history says
+static func detail_card(civ: String, ut: String, level: int, u: float, own: bool, rid := "") -> Control:
+	var p := Tg.plate(Tg.TILE, Vector2(10, 8) * u)
+	p.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	var h := HBoxContainer.new()
+	h.add_theme_constant_override("separation", roundi(10.0 * u))
+	p.add_child(h)
+	var tex := art(civ, ut, level + 1, 0, rid)
+	var face: Control = Tg.pic(tex, Vector2(78, 78) * u) if tex != null else ArmyView.unit_picture(civ, ut, level, Color(String(Data.civ(civ).get("color", "#e9b949"))), 78.0 * u, rid)
+	face.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
+	h.add_child(face)
+	var v := VBoxContainer.new()
+	v.add_theme_constant_override("separation", roundi(3.0 * u))
+	v.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	v.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	h.add_child(v)
+	v.add_child(Tg.words(I18n.unit_name(ut, civ, rid), 17.0 * u, Tg.LIGHT_GOLD if own else Tg.TEXT, true, Tg.HEAVY))
+	var card_s := {"players": [{"id": "_card", "civId": civ, "techs": Data.starting_techs(civ, "", level), "ruler": level}]}
+	var nums := Tg.stats(_numbers(Rules.unit_stats(card_s, {"type": ut, "owner": "_card"})), u, 15.0)
+	nums.alignment = FlowContainer.ALIGNMENT_BEGIN
+	nums.add_theme_constant_override("h_separation", roundi(8.0 * u))
+	v.add_child(nums)
+	if Data.units.cost.has(ut):
+		var buyer := {"id": "_card", "civId": civ, "techs": []}
+		var info: Dictionary = Rules.unit_cost_parts(buyer, ut)
+		v.add_child(_price(I18n.t("Qiymət"), info.cost, u, Tg.TEXT))
+		if not info.parts.is_empty():
+			v.add_child(_price(I18n.t("Adi qiymət"), info.base, u, Tg.MUTED))
+			var why := ArmyView.price_reasons(buyer, ut, info.parts)
+			for i in why.size():
+				var line := HBoxContainer.new()
+				line.add_theme_constant_override("separation", roundi(6.0 * u))
+				var c := Tg.cost(info.parts[i].delta, u, 14.0, true)
+				c.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
+				line.add_child(c)
+				var t := Tg.words(String(why[i][0]).split(" · ", true, 1)[1], 14.0 * u, Tg.MUTED, true)
+				t.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+				line.add_child(t)
+				v.add_child(line)
+	var tt := ArmyView.trait_text(ut)
+	if tt != "":
+		v.add_child(Tg.words(tt, 15.0 * u, Tg.TEXT, true, Tg.BODY))
+	var note := ArmyView.side_note(civ, ut, rid)
+	if note != "":
+		v.add_child(Tg.words(note, 14.0 * u, Tg.MUTED, true, Tg.BODY))
+	return p
+
+
+static func _price(name: String, price: Dictionary, u: float, color: Color) -> Control:
+	var h := HBoxContainer.new()
+	h.add_theme_constant_override("separation", roundi(6.0 * u))
+	h.add_child(Tg.words(name + ":", 15.0 * u, color, false, Tg.BODY))
+	h.add_child(Tg.cost(price, u, 15.0))
+	return h

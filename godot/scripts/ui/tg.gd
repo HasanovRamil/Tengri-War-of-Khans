@@ -837,3 +837,133 @@ static func banner(ci: CanvasItem, r: Rect2, color: Color, u: float) -> void:
 		poly(ci, diamond(Vector2(r.position.x + 14.0 * u + i * (r.size.x - 28.0 * u) / 4.0, r.end.y - 8.5 * u), 5.0 * u), Color("e0ae58"))
 	ci.draw_rect(Rect2(r.position.x - 6.0 * u, top - 4.0 * u, r.size.x + 12.0 * u, 5.0 * u), GOLD_HI)
 	ci.draw_rect(Rect2(r.position.x - 6.0 * u, top + u, r.size.x + 12.0 * u, 3.0 * u), GOLD_LOW)
+
+
+# ---------- choices, a footer, a password ----------
+
+
+## Choices as a grid of plates, the chosen one lit: items [[id, text], …]. As many in a row as their words
+## leave room for, rows of the same length
+static func choices(items: Array, current, cb: Callable, u: float, w: float, off: Array = []) -> GridContainer:
+	var gap := 5.0
+	var f := UiKit.font(HEAVY)
+	var need := 0.0
+	var two := false
+	for it in items:
+		for line in String(it[1]).split("\n"):
+			need = maxf(need, f.get_string_size(line, HORIZONTAL_ALIGNMENT_LEFT, -1, 100).x / 100.0)
+		two = two or "\n" in String(it[1])
+	var px := 17.0
+	var cols := 1
+	for size_px in ([16.0, 15.0, 14.0] if two else [17.0, 16.0, 15.0]):
+		px = size_px
+		cols = clampi(int((w + gap) / (need * px + (3.0 if two else 12.0) + gap)), 1, items.size())
+		if cols == items.size():
+			break
+	if cols < items.size():
+		px = 17.0
+		cols = clampi(int((w + gap) / (need * px + 12.0 + gap)), 1, items.size())
+		cols = ceili(float(items.size()) / ceili(float(items.size()) / cols))
+	var g := GridContainer.new()
+	g.columns = cols
+	g.mouse_filter = Control.MOUSE_FILTER_PASS
+	g.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	g.add_theme_constant_override("h_separation", roundi(gap * u))
+	g.add_theme_constant_override("v_separation", roundi(gap * u))
+	for it in items:
+		var on: bool = typeof(it[0]) == typeof(current) and it[0] == current
+		var b := _tab([str(it[0]), String(it[1])], on, func(_id: String): cb.call(it[0]), 0.0, (50.0 if two else 44.0) * u, u, PANEL, Color("1f626a"), "Pick_")
+		b.text = String(it[1])
+		b.mouse_filter = Control.MOUSE_FILTER_PASS
+		b.custom_minimum_size.x = floorf((w - gap * (cols - 1)) / cols * u)
+		b.clip_text = true
+		b.add_theme_font_size_override("font_size", roundi(px * u))
+		b.add_theme_font_override("font", tight(HEAVY if on else BOLD, roundi(px * u)))
+		b.add_theme_constant_override("line_spacing", roundi(px * (0.12 if I18n.lang in ["ja", "zh", "ko"] else 0.45) * u))
+		if off.has(it[0]):
+			b.disabled = true
+			b.modulate.a = 0.4
+			b.add_theme_color_override("font_disabled_color", MUTED)
+			b.add_theme_stylebox_override("disabled", b.get_theme_stylebox("normal"))
+		g.add_child(b)
+	return g
+
+
+## A bar at the foot of a page made with {"bar": false}: what it holds makes its height, the page above it shrinks
+static func footer(root: Control, color: Color, u: float, wide: bool, notch := true) -> VBoxContainer:
+	var vs := root.size if root.size.x > 0.0 and root.size.y > 0.0 else root.get_viewport_rect().size
+	var cw := minf(vs.x, (880.0 if wide else 390.0) * u)
+	var bar := ColorRect.new()
+	bar.name = "Footer"
+	bar.color = color
+	bar.mouse_filter = Control.MOUSE_FILTER_STOP
+	bar.draw.connect(func(): gold_line(bar, bar.size.x, 0.0, u, bar.size.x / 2.0 if notch else -1.0))
+	root.add_child(bar)
+	var v := VBoxContainer.new()
+	v.add_theme_constant_override("separation", roundi(8.0 * u))
+	v.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	bar.add_child(v)
+	var fit := func():
+		if not is_instance_valid(bar) or not is_instance_valid(v):
+			return
+		v.position = Vector2((vs.x - cw) / 2.0 + 16.0 * u, 12.0 * u)
+		v.size = Vector2(cw - 32.0 * u, 0)
+		var h := v.get_combined_minimum_size().y + 22.0 * u
+		bar.size = Vector2(vs.x, h)
+		bar.position = Vector2(0, vs.y - h)
+		var sc := root.find_child("PageScroll", true, false) as ScrollContainer
+		if sc != null:
+			sc.size.y = bar.position.y - sc.position.y - 2.0 * u
+	v.minimum_size_changed.connect(func(): fit.call_deferred())
+	fit.call()
+	fit.call_deferred()
+	return v
+
+
+## A field with its name over it; a secret one has an eye that shows the words. Returns [box, field]
+static func named_field(title: String, hint: String, text: String, u: float, secret := false) -> Array:
+	var v := VBoxContainer.new()
+	v.add_theme_constant_override("separation", roundi(4.0 * u))
+	v.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	v.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	v.add_child(words(title, 16.0 * u, MUTED, true))
+	var e := field(u, hint)
+	e.text = text
+	e.secret = secret
+	v.add_child(e)
+	if secret:
+		for st in ["normal", "focus", "read_only"]:
+			e.get_theme_stylebox(st).content_margin_right = 50.0 * u
+		var eye := tap(e, Rect2(), func(): pass)
+		eye.name = "Eye"
+		eye.tooltip_text = I18n.t("Şifrəni göstər")
+		eye.set_anchors_and_offsets_preset(Control.PRESET_RIGHT_WIDE)
+		eye.offset_left = -46.0 * u
+		eye.draw.connect(func():
+			var c := eye.size / 2.0
+			var a := PackedVector2Array()
+			for i in 13:
+				a.append(c + Vector2(-12.0 + i * 2.0, -7.0 * sin(PI * i / 12.0)) * u)
+			for i in range(11, 0, -1):
+				a.append(c + Vector2(-12.0 + i * 2.0, 7.0 * sin(PI * i / 12.0)) * u)
+			a.append(a[0])
+			eye.draw_polyline(a, LIGHT_GOLD if not e.secret else MUTED, 2.0 * u, true)
+			eye.draw_circle(c, 3.6 * u, LIGHT_GOLD if not e.secret else MUTED, true, -1.0, true))
+		eye.pressed.connect(func():
+			e.secret = not e.secret
+			eye.queue_redraw())
+	return [v, e]
+
+
+## A price: each resource's picture and its number; `sign` writes + before what is added
+static func cost(price: Dictionary, u: float, size_px := 16.0, sign := false) -> HBoxContainer:
+	var h := HBoxContainer.new()
+	h.add_theme_constant_override("separation", roundi(3.0 * u))
+	h.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	for k in ["food", "wood", "stone", "gold"]:
+		var n := int(price.get(k, 0))
+		if n == 0:
+			continue
+		h.add_child(pic(UiKit.art("r_" + k), Vector2(size_px, size_px) * 1.2 * u))
+		h.add_child(words(("+%d" if sign and n > 0 else "%d") % n, size_px * u, TEXT, false, HEAVY))
+	return h
