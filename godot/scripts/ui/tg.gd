@@ -228,7 +228,7 @@ static func is_wide(vs: Vector2) -> bool:
 
 ## A page: the camp under the sky with "‹", the title and the Qut pill; a row of tabs; the scrolled body; the four
 ## sections at the bottom. opts: page (the key the scroll place is kept by), tabs [[id, name], …], tab, on_tab,
-## section (which of the four is this page, -1 = none), qut (true). Returns body, u, wide, column (its Rect2)
+## section (which of the four is this page, -1 = none), qut (true), band (a taller scene, in units). Returns body, u, wide, column (its Rect2)
 static func page(root: Control, title: String, back: Callable, opts := {}) -> Dictionary:
 	var keep := UiKit._scroll_of(root, str(opts.get("page", title)))
 	UiKit.clear(root)
@@ -244,7 +244,8 @@ static func page(root: Control, title: String, back: Callable, opts := {}) -> Di
 	ground.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	root.add_child(ground)
 	# the scene in its strip
-	var bh := (92.0 if wide else 130.0) * u
+	var tall := float(opts.get("band", 0.0))
+	var bh := (tall if tall > 0.0 else 92.0 if wide else 130.0) * u
 	var strip := Control.new()
 	strip.name = "Backdrop"
 	strip.clip_contents = true
@@ -253,7 +254,7 @@ static func page(root: Control, title: String, back: Callable, opts := {}) -> Di
 	root.add_child(strip)
 	var tex := UiKit.art("tg_scene_pc")
 	if tex != null:
-		var k := maxf(vs.x / 985.0, (0.62 if wide else 0.785) * u)
+		var k := maxf(maxf(vs.x / 985.0, bh / 380.0), (0.62 if wide else 0.785) * u)
 		var pic := TextureRect.new()
 		pic.texture = tex
 		pic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
@@ -264,8 +265,8 @@ static func page(root: Control, title: String, back: Callable, opts := {}) -> Di
 		strip.add_child(pic)
 	canvas(strip, Rect2(0, 0, vs.x, bh), func(c: Control):
 		var a := Color("123840", 0.85)
-		var z := Color("123840", 0.5 if wide else 0.0)
-		var h := bh if wide else 70.0 * u
+		var z := Color("123840", 0.5 if wide and tall == 0.0 else 0.0)
+		var h := bh if wide and tall == 0.0 else 70.0 * u
 		c.draw_polygon(PackedVector2Array([Vector2.ZERO, Vector2(c.size.x, 0), Vector2(c.size.x, h), Vector2(0, h)]), PackedColorArray([a, a, z, z])))
 	canvas(root, Rect2(0, bh, vs.x, 8.0 * u), func(c: Control): gold_line(c, c.size.x, 0.0, u))
 	# "‹", the title, the pill
@@ -818,3 +819,21 @@ static func option(ob: OptionButton, u: float) -> void:
 	for i in ob.item_count:
 		pm.set_item_as_radio_checkable(i, false)
 	pm.max_size.y = roundi(ob.get_viewport_rect().size.y * 0.7) if ob.is_inside_tree() else roundi(560.0 * u)
+
+
+## A banner of honour hung from its gold bar: a spearhead, the field with a gold border, diamonds and a fringe
+static func banner(ci: CanvasItem, r: Rect2, color: Color, u: float) -> void:
+	var cx := r.position.x + r.size.x / 2.0
+	var top := r.position.y
+	ci.draw_rect(Rect2(cx - 2.5 * u, top - 28.0 * u, 5.0 * u, 28.0 * u), Color("6b4325"))
+	var tip := Vector2(cx, top - 37.0 * u)
+	poly(ci, PackedVector2Array([tip + Vector2(0, -13) * u, tip + Vector2(10, 0) * u, tip + Vector2(0, 13) * u, tip + Vector2(-10, 0) * u]), GOLD)
+	poly(ci, PackedVector2Array([tip + Vector2(0, -13) * u, tip + Vector2(0, 0) * u, tip + Vector2(-10, 0) * u]), Color("fbedc0"))
+	for i in 15:
+		ci.draw_rect(Rect2(r.position.x + 4.0 * u + i * (r.size.x - 8.0 * u) / 14.0 - 1.2 * u, r.end.y - u, 2.4 * u, 9.0 * u), Color("e9d9ae"))
+	ci.draw_rect(r, color)
+	ci.draw_rect(Rect2(r.position + Vector2(4, 8) * u, r.size - Vector2(8, 26) * u), Color("e0ae58"), false, 1.6 * u)
+	for i in 5:
+		poly(ci, diamond(Vector2(r.position.x + 14.0 * u + i * (r.size.x - 28.0 * u) / 4.0, r.end.y - 8.5 * u), 5.0 * u), Color("e0ae58"))
+	ci.draw_rect(Rect2(r.position.x - 6.0 * u, top - 4.0 * u, r.size.x + 12.0 * u, 5.0 * u), GOLD_HI)
+	ci.draw_rect(Rect2(r.position.x - 6.0 * u, top + u, r.size.x + 12.0 * u, 3.0 * u), GOLD_LOW)
