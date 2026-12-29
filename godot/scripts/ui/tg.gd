@@ -190,7 +190,8 @@ static func tap(parent: Node, r: Rect2, cb: Callable) -> Button:
 	b.mouse_exited.connect(func(): b.modulate = Color.WHITE)
 	b.button_down.connect(func(): b.modulate = Color(0.84, 0.82, 0.8))
 	b.button_up.connect(func(): b.modulate = Color.WHITE)
-	parent.add_child(b)
+	if parent != null:
+		parent.add_child(b)
 	return b
 
 
@@ -744,3 +745,76 @@ static func field(u: float, hint: String) -> LineEdit:
 		sb.content_margin_right = 12.0 * u
 		e.add_theme_stylebox_override(st, sb)
 	return e
+
+
+# ---------- rulers and soldiers ----------
+
+
+## A picture kept whole in its box
+static func pic(tex: Texture2D, sz: Vector2) -> TextureRect:
+	var t := TextureRect.new()
+	t.texture = tex
+	t.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	t.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	t.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+	t.custom_minimum_size = sz
+	t.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	return t
+
+
+## A soldier's numbers, each with its icon: [[icon, value], …]
+static func stats(list: Array, u: float, size_px := 17.0) -> HFlowContainer:
+	var h := HFlowContainer.new()
+	h.alignment = FlowContainer.ALIGNMENT_CENTER
+	h.add_theme_constant_override("h_separation", roundi(12.0 * u))
+	h.add_theme_constant_override("v_separation", roundi(4.0 * u))
+	h.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	for x in list:
+		var one := HBoxContainer.new()
+		one.add_theme_constant_override("separation", roundi(4.0 * u))
+		one.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		one.add_child(pic(UiKit.art(x[0]), Vector2(size_px, size_px) * 1.15 * u))
+		one.add_child(words(str(x[1]), size_px * u, TEXT, false, HEAVY))
+		h.add_child(one)
+	return h
+
+
+## A list to choose from, in the look of a field
+static func option(ob: OptionButton, u: float) -> void:
+	ob.set_meta("ts", true)
+	ob.focus_mode = Control.FOCUS_NONE
+	ob.clip_text = true
+	ob.custom_minimum_size.y = 46.0 * u
+	ob.add_theme_font_override("font", UiKit.font(BOLD))
+	ob.add_theme_font_size_override("font_size", roundi(16.0 * u))
+	ob.add_theme_constant_override("outline_size", 0)
+	ob.add_theme_constant_override("arrow_margin", roundi(10.0 * u))
+	for c in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color", "font_hover_pressed_color"]:
+		ob.add_theme_color_override(c, TEXT)
+	for st in ["normal", "hover", "pressed", "focus", "disabled", "hover_pressed"]:
+		var sb := StyleBoxFlat.new()
+		sb.bg_color = TILE
+		sb.border_color = Color("a9c6c4")
+		sb.set_border_width_all(maxi(1, roundi(1.5 * u)))
+		sb.content_margin_left = 12.0 * u
+		sb.content_margin_right = 28.0 * u
+		ob.add_theme_stylebox_override(st, sb)
+	var pm := ob.get_popup()
+	var board := StyleBoxFlat.new()
+	board.bg_color = PANEL
+	board.border_color = RIM
+	board.border_width_top = roundi(3.0 * u)
+	board.set_content_margin_all(6.0 * u)
+	pm.add_theme_stylebox_override("panel", board)
+	var hover := StyleBoxFlat.new()
+	hover.bg_color = Color("1f626a")
+	pm.add_theme_stylebox_override("hover", hover)
+	pm.add_theme_font_override("font", UiKit.font(BOLD))
+	pm.add_theme_font_size_override("font_size", roundi(17.0 * u))
+	pm.add_theme_color_override("font_color", TEXT)
+	pm.add_theme_color_override("font_hover_color", LIGHT_GOLD)
+	pm.add_theme_constant_override("outline_size", 0)
+	pm.add_theme_constant_override("v_separation", roundi(14.0 * u))
+	for i in ob.item_count:
+		pm.set_item_as_radio_checkable(i, false)
+	pm.max_size.y = roundi(ob.get_viewport_rect().size.y * 0.7) if ob.is_inside_tree() else roundi(560.0 * u)
