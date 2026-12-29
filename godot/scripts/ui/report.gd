@@ -7,53 +7,40 @@ extends RefCounted
 const REASONS := [["name", "Təhqiramiz və ya yersiz ad"], ["cheat", "Saxtakarlıq, bot və ya xəta istifadəsi"], ["abuse", "Təhqir, təhdid və ya aldatma"], ["other", "Başqa səbəb"]]
 
 
-## The 🚩 button for a row; target is {"userId": …} or {"gameId": …, "seat": …}
-static func button(host: Control, target: Dictionary, name: String) -> Button:
-	var b := UiKit.button("🚩", func(): open(host, target, name), "second")
+const Tg := preload("res://scripts/ui/tg.gd")
+
+
+## The flag for a row; target is {"userId": …} or {"gameId": …, "seat": …}; u = the page's unit
+static func button(host: Control, target: Dictionary, name: String, u := 0.0) -> Button:
+	if u <= 0.0:
+		u = Tg.unit(host.get_viewport_rect().size)
+	var b := Tg.tap(null, Rect2(), func(): open(host, target, name))
 	b.tooltip_text = I18n.t("Şikayət et")
-	b.custom_minimum_size = Vector2(56, 52)
+	b.custom_minimum_size = Vector2(44, 46) * u
+	b.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	b.mouse_filter = Control.MOUSE_FILTER_PASS
+	Tg.icon(b, "tg_i_flag", Rect2(12.0 * u, 13.0 * u, 20.0 * u, 20.0 * u))
 	b.set_meta("report_button", true)
 	return b
 
 
 static func open(host: Control, target: Dictionary, name: String) -> Control:
-	var cover := ColorRect.new()
-	cover.color = Color(0.01, 0.03, 0.07, 0.8)
-	cover.set_anchors_preset(Control.PRESET_FULL_RECT)
-	cover.mouse_filter = Control.MOUSE_FILTER_STOP
+	var u := Tg.unit(host.get_viewport_rect().size)
+	var cover := Tg.veil(host)
 	cover.set_meta("report", true)
 	var close := func():
 		if is_instance_valid(cover):
 			cover.queue_free()
-	cover.gui_input.connect(func(e: InputEvent):
-		if (e is InputEventMouseButton or e is InputEventScreenTouch) and e.pressed:
-			close.call())
-	host.add_child(cover)
-	var view := host.get_viewport_rect().size
-	var center := CenterContainer.new()
-	center.set_anchors_preset(Control.PRESET_FULL_RECT)
-	center.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	cover.add_child(center)
-	var panel := PanelContainer.new()
-	var ps := UiKit.box(UiKit.PANEL, 24, UiKit.GOLD)
-	ps.set_border_width_all(2)
-	ps.set_content_margin_all(20)
-	panel.add_theme_stylebox_override("panel", ps)
-	panel.custom_minimum_size.x = minf(560.0, view.x - 28.0)
-	panel.gui_input.connect(func(_e: InputEvent): panel.accept_event())
-	center.add_child(panel)
-	var v := VBoxContainer.new()
-	v.add_theme_constant_override("separation", 10)
-	panel.add_child(v)
-	var hr := HBoxContainer.new()
-	v.add_child(hr)
-	var title := UiKit.title(I18n.t("Şikayət et"), 28)
-	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	hr.add_child(title)
-	hr.add_child(UiKit._close_button(close))
-	v.add_child(UiKit.label(I18n.t("{name} haqqında. Nə baş verib?", {"name": name}), 19, UiKit.DIM))
+	var v := Tg.window(cover, u, 358.0)
+	var title := Tg.words(I18n.t("Şikayət et"), 26 * u, Tg.TEXT, true, Tg.TITLE)
+	v.add_child(title)
+	v.add_child(Tg.words(I18n.t("{name} haqqında. Nə baş verib?", {"name": name}), 17 * u, Tg.MUTED, true))
 	var st := {"reason": ""}
-	var send := UiKit.button(I18n.t("Göndər"), func(): pass, "main", false)
+	var send := Tg.button(I18n.t("Göndər"), func(): pass, true, u, 56.0, true, "", 20.0)
+	var arm := func(on: bool):
+		send.disabled = not on
+		send.modulate = Color.WHITE if on else Color(1, 1, 1, 0.5)
+	arm.call(false)
 	var picks: Array[Button] = []
 	for r in REASONS:
 		var id: String = r[0]
@@ -63,15 +50,23 @@ static func open(host: Control, target: Dictionary, name: String) -> Control:
 		b.text = I18n.t(r[1])
 		b.alignment = HORIZONTAL_ALIGNMENT_LEFT
 		b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		b.custom_minimum_size.y = 54
-		b.add_theme_font_size_override("font_size", 19)
+		b.custom_minimum_size.y = 46.0 * u
+		b.add_theme_font_override("font", UiKit.font(Tg.BOLD))
+		b.add_theme_font_size_override("font_size", roundi(17 * u))
+		b.add_theme_constant_override("outline_size", 0)
 		b.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+		for c in ["font_color", "font_hover_color", "font_pressed_color", "font_hover_pressed_color", "font_focus_color"]:
+			b.add_theme_color_override(c, Tg.TEXT)
 		for s in ["normal", "hover", "pressed", "hover_pressed", "focus"]:
 			var on: bool = s in ["pressed", "hover_pressed"]
-			var sb := UiKit.box(Color(UiKit.GOLD, 0.18) if on else UiKit.PANEL2, 12, UiKit.GOLD if on else UiKit.LINE)
-			sb.set_border_width_all(2)
-			sb.content_margin_left = 14
-			sb.content_margin_right = 14
+			var sb := StyleBoxFlat.new()
+			sb.bg_color = Color("1f626a") if on else Tg.TILE
+			sb.border_color = Tg.RIM
+			sb.border_width_left = roundi(4.0 * u) if on else 0
+			sb.content_margin_left = 14.0 * u
+			sb.content_margin_right = 14.0 * u
+			sb.content_margin_top = 6.0 * u
+			sb.content_margin_bottom = 6.0 * u
 			b.add_theme_stylebox_override(s, sb if s != "focus" else StyleBoxEmpty.new())
 		b.set_meta("report_reason", id)
 		picks.append(b)
@@ -81,27 +76,27 @@ static func open(host: Control, target: Dictionary, name: String) -> Control:
 			st.reason = String(b.get_meta("report_reason"))
 			for o in picks:
 				o.set_pressed_no_signal(o == b)
-			send.disabled = false)
-	var note := UiKit.input(I18n.t("Qısa izah (istəyə görə)"))
+			arm.call(true))
+	var note := Tg.field(u, I18n.t("Qısa izah (istəyə görə)"))
 	note.max_length = 300
 	v.add_child(note)
-	v.add_child(UiKit.label(I18n.t("Hər şikayətə insan baxır, adətən 48 saat ərzində. Qaydalar pozulubsa, adı dəyişirik və ya hesabı bloklayırıq."), 16, UiKit.DIM))
-	var msg := UiKit.label("", 18, Color("ff8a80"), true)
+	v.add_child(Tg.words(I18n.t("Hər şikayətə insan baxır, adətən 48 saat ərzində. Qaydalar pozulubsa, adı dəyişirik və ya hesabı bloklayırıq."), 15 * u, Tg.MUTED, true, Tg.BODY))
+	var msg := Tg.words("", 16 * u, Color("ffa08c"), true)
 	msg.visible = false
 	v.add_child(msg)
 	var row := HBoxContainer.new()
-	row.add_theme_constant_override("separation", 10)
+	row.add_theme_constant_override("separation", roundi(8 * u))
 	v.add_child(row)
-	var cancel := UiKit.button(I18n.t("Bağla"), close, "second")
+	var cancel := Tg.button(I18n.t("Bağla"), close, false, u, 56.0, true, "", 20.0)
+	cancel.add_to_group(UiKit.BACK_CLOSES)
 	for b in [cancel, send]:
 		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		b.custom_minimum_size.y = 60
 		row.add_child(b)
 	send.set_meta("report_send", true)
 	send.pressed.connect(func():
 		if send.disabled or st.reason == "":
 			return
-		send.disabled = true
+		arm.call(false)
 		msg.visible = false
 		var r: Dictionary = await Net.report(target, st.reason, note.text.strip_edges())
 		if not is_instance_valid(cover):
@@ -109,16 +104,16 @@ static func open(host: Control, target: Dictionary, name: String) -> Control:
 		if not r.ok:
 			msg.text = r.error
 			msg.visible = true
-			send.disabled = false
+			arm.call(true)
 			return
 		# done: the same window says thanks, one button closes it
 		for c in v.get_children():
-			if c != hr:
+			if c != title:
 				c.queue_free()
-		var ok := UiKit.label(I18n.t("Şikayətin göndərildi. Təşəkkür edirik, baxıb lazım olanı edəcəyik."), 20, UiKit.TURQ, true)
+		var ok := Tg.words(I18n.t("Şikayətin göndərildi. Təşəkkür edirik, baxıb lazım olanı edəcəyik."), 18 * u, Tg.ONLINE, true)
 		ok.set_meta("report_done", true)
 		v.add_child(ok)
-		var done := UiKit.button(I18n.t("Bağla"), close, "main")
-		done.custom_minimum_size.y = 60
+		var done := Tg.button(I18n.t("Bağla"), close, true, u, 56.0, true, "", 20.0)
+		done.add_to_group(UiKit.BACK_CLOSES)
 		v.add_child(done))
 	return cover

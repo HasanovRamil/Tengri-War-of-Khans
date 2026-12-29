@@ -76,6 +76,9 @@ static func diamond(c: Vector2, r: float) -> PackedVector2Array:
 
 ## A hexagonal button of cut metal: gold (the one main button of a screen) or turquoise in a bronze rim
 static func bevel(ci: CanvasItem, r: Rect2, gold: bool, u: float) -> void:
+	# not laid out yet
+	if r.size.x < r.size.y * 0.8 or r.size.y < 8.0 * u:
+		return
 	var drop := (6.0 if r.size.y > 56.0 * u else 4.0) * u
 	var w := r.size.x
 	var h := r.size.y - drop
@@ -934,24 +937,15 @@ static func named_field(title: String, hint: String, text: String, u: float, sec
 	if secret:
 		for st in ["normal", "focus", "read_only"]:
 			e.get_theme_stylebox(st).content_margin_right = 50.0 * u
-		var eye := tap(e, Rect2(), func(): pass)
-		eye.name = "Eye"
-		eye.tooltip_text = I18n.t("Şifrəni göstər")
-		eye.set_anchors_and_offsets_preset(Control.PRESET_RIGHT_WIDE)
-		eye.offset_left = -46.0 * u
-		eye.draw.connect(func():
-			var c := eye.size / 2.0
-			var a := PackedVector2Array()
-			for i in 13:
-				a.append(c + Vector2(-12.0 + i * 2.0, -7.0 * sin(PI * i / 12.0)) * u)
-			for i in range(11, 0, -1):
-				a.append(c + Vector2(-12.0 + i * 2.0, 7.0 * sin(PI * i / 12.0)) * u)
-			a.append(a[0])
-			eye.draw_polyline(a, LIGHT_GOLD if not e.secret else MUTED, 2.0 * u, true)
-			eye.draw_circle(c, 3.6 * u, LIGHT_GOLD if not e.secret else MUTED, true, -1.0, true))
-		eye.pressed.connect(func():
+		var eye_b := tap(e, Rect2(), func(): pass)
+		eye_b.name = "Eye"
+		eye_b.tooltip_text = I18n.t("Şifrəni göstər")
+		eye_b.set_anchors_and_offsets_preset(Control.PRESET_RIGHT_WIDE)
+		eye_b.offset_left = -46.0 * u
+		eye_b.draw.connect(func(): eye(eye_b, eye_b.size / 2.0, MUTED if e.secret else LIGHT_GOLD, u, e.secret))
+		eye_b.pressed.connect(func():
 			e.secret = not e.secret
-			eye.queue_redraw())
+			eye_b.queue_redraw())
 	return [v, e]
 
 
@@ -1037,3 +1031,17 @@ static func progress(part: float, u: float) -> Control:
 		bar.draw_rect(Rect2(Vector2.ZERO, bar.size), TILE)
 		bar.draw_rect(Rect2(0, 0, bar.size.x * clampf(part, 0.0, 1.0), bar.size.y), RIM))
 	return bar
+
+
+## An eye: open, or struck through when what it guards is hidden
+static func eye(ci: CanvasItem, c: Vector2, color: Color, u: float, shut := false) -> void:
+	var a := PackedVector2Array()
+	for i in 13:
+		a.append(c + Vector2(-12.0 + i * 2.0, -7.0 * sin(PI * i / 12.0)) * u)
+	for i in range(11, 0, -1):
+		a.append(c + Vector2(-12.0 + i * 2.0, 7.0 * sin(PI * i / 12.0)) * u)
+	a.append(a[0])
+	ci.draw_polyline(a, color, 2.0 * u, true)
+	ci.draw_circle(c, 3.6 * u, color, true, -1.0, true)
+	if shut:
+		ci.draw_line(c + Vector2(-10, 9) * u, c + Vector2(10, -9) * u, color, 2.2 * u, true)
