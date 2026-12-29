@@ -18,6 +18,16 @@ W, H = 96, 72
 
 # a banner hung in the middle of its pole: only half of it lies right of the pole
 SKIP = {'rome.septimi-sever'}
+# rulers with an older picture name (rulers.json "portrait") whose flag is not the one of their state
+OWN = set('''china.qin-si-huanq china.han-vudi england.viktoriya england.boyuk-alfred england.etelstan france.napoleon
+    france.sarlman france.xlodviq georgia.ii-irakli georgia.i-teymuraz japan.toyotomi-hideyosi japan.tokuqava-ieyasu
+    mongols.hulaku-xan mongols.qazan-xan ottoman.fatih-sultan-mehmed ottoman.ii-beyazid ottoman.osman-qazi
+    ottoman.orxan-qazi ottoman.i-murad ottoman.yildirim-beyazid ottoman.i-mehmed-celebi ottoman.ii-murad
+    ottoman.iii-selim poland.iii-yan-sobieski russia.i-pyotr russia.ii-yekaterina russia.iv-ivan russia.ryurik
+    russia.oleq spain.izabella-i'''.split())
+# the flag of these states is the one in the portraits of their rulers, and drawn better: only the rulers in OWN,
+# and those who had a flag of their own already, get another one
+STATE = set('avar europeanHuns gokturk goldenHorde greatHuns ottoman safavid seljuk sparta timurid vikings'.split())
 # drawn by hand (96x72): a triangular or hanging flag that cannot be pulled straight into the soldiers' oblong cloth
 HAND = ROOT / 'scripts/king-flags'
 
@@ -65,17 +75,21 @@ if __name__ == '__main__':
     rulers = {r['id']: r for r in json.loads((ROOT / 'shared/roster.json').read_text())['rulers']}
     flags = {}
     want = [i for ids in data['sets'].values() for i in ids]
+    want += sorted(OWN - set(want))
+    had = data.get('flags', {})
     for i in want:
-        if rulers[i]['portrait'] == i and i not in SKIP:
+        if rulers[i]['civId'] in STATE and i not in OWN and had.get(i) != i:
+            continue
+        if (rulers[i]['portrait'] == i or i in OWN) and i not in SKIP:
             hand = HAND / f'{i}.png'
-            img, n = (Image.open(hand).convert('RGB'), 100) if hand.exists() else flag(ROOT / f'godot/art/kings/{i}.webp')
+            img, n = (Image.open(hand).convert('RGB'), 100) if hand.exists() else flag(ROOT / f"godot/art/kings/{rulers[i]['portrait']}.webp")
             img.save(OUT / f'{i}.webp', 'WEBP', lossless=True, quality=100, method=6)
             flags[i] = i
             if not 60 < n < 140:
                 print('look at the flag of', i, n)
     for ids in data['sets'].values():
         for i in ids:
-            if i not in flags and not rulers[i]['legacy']:
+            if i not in flags and not rulers[i]['legacy'] and rulers[i]['civId'] not in STATE:
                 near = [j for j in ids if flags.get(j) == j and rulers[j]['civId'] == rulers[i]['civId']]
                 if near:
                     flags[i] = min(near, key=lambda j: abs(ids.index(j) - ids.index(i)))
