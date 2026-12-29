@@ -719,6 +719,9 @@ export class Analytics {
         activeSessions: one('SELECT COUNT(*) AS n FROM app_sessions WHERE ended_at IS NULL AND last_seen >= ?', now - SESSION_TIMEOUT_MS),
         trackedSessions: one('SELECT COUNT(*) AS n FROM app_sessions'),
         accountAppOpens: reg.reduce((s, a) => s + (a.usage?.sessions ?? 0), 0),
+        // time in the app, counted per account from the start (/api/me/ping); needs no analytics collection
+        accountPlaytimeSeconds: reg.reduce((s, a) => s + (a.usage?.seconds ?? 0), 0),
+        accountsWithPlaytime: reg.filter((a) => (a.usage?.seconds ?? 0) > 0).length,
         platforms,
       },
       finance: {
@@ -927,9 +930,9 @@ export class Analytics {
     const spend = new Map((this.db.prepare(`SELECT user_id AS u, COUNT(*) AS n, COALESCE(SUM(list_usd_micros), 0) AS usd FROM purchases WHERE status = 'completed' AND verification = 'verified' GROUP BY user_id`).all() as Row[]).map((r) => [r.u as string, { n: Number(r.n), usd: Number(r.usd) / 1e6 }]));
     const plat = new Map<string, string[]>();
     for (const r of this.db.prepare(`SELECT DISTINCT a.user_id AS u, COALESCE(i.platform, '?') AS p FROM installation_accounts a JOIN installations i USING (installation_id)`).all() as Row[]) (plat.get(r.u) ?? plat.set(r.u, []).get(r.u)!).push(r.p);
-    const rows = list.map((a) => ({ id: a.id, name: a.name, username: a.username, email: f.showEmail ? a.email : undefined, createdAt: a.createdAt, lastSeen: a.lastSeen ?? null, banned: !!a.banned, qut: a.qut, adsWatched: ads.get(a.id) ?? 0, purchases: spend.get(a.id)?.n ?? 0, spentUsd: round2(spend.get(a.id)?.usd ?? 0), platforms: plat.get(a.id) ?? [] }));
+    const rows = list.map((a) => ({ id: a.id, name: a.name, username: a.username, email: f.showEmail ? a.email : undefined, createdAt: a.createdAt, lastSeen: a.lastSeen ?? null, banned: !!a.banned, qut: a.qut, playtimeSeconds: a.usage?.seconds ?? 0, adsWatched: ads.get(a.id) ?? 0, purchases: spend.get(a.id)?.n ?? 0, spentUsd: round2(spend.get(a.id)?.usd ?? 0), platforms: plat.get(a.id) ?? [] }));
     const key = f.sort ?? 'lastSeen';
-    const sorters: Record<string, (r: (typeof rows)[number]) => number> = { lastSeen: (r) => r.lastSeen ?? 0, createdAt: (r) => r.createdAt, qut: (r) => r.qut, ads: (r) => r.adsWatched, spent: (r) => r.spentUsd };
+    const sorters: Record<string, (r: (typeof rows)[number]) => number> = { lastSeen: (r) => r.lastSeen ?? 0, createdAt: (r) => r.createdAt, qut: (r) => r.qut, playtime: (r) => r.playtimeSeconds, ads: (r) => r.adsWatched, spent: (r) => r.spentUsd };
     const by = sorters[key] ?? sorters.lastSeen;
     rows.sort((a, b) => by(b) - by(a) || a.name.localeCompare(b.name));
     const size = int(f.size, 5, 100, 25);
