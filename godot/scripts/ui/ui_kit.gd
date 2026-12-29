@@ -32,7 +32,7 @@ static func font(name: String) -> FontFile:
 		if not name.begins_with("Noto"):
 			f.fallbacks = _fallbacks(name)
 		# Alegreya draws old-style figures by default ("0" like a small "o", "(0)" → "(o)"): use lining figures
-		if name.begins_with("Alegreya"):
+		if name.begins_with("Alegreya") or name.begins_with("Piazzolla"):
 			var ts := TextServerManager.get_primary_interface()
 			f.opentype_feature_overrides = {ts.name_to_tag("lnum"): 1, ts.name_to_tag("onum"): 0}
 		_fonts[name] = f
@@ -40,7 +40,8 @@ static func font(name: String) -> FontFile:
 
 
 ## The weight the Chinese/Japanese/Korean letters take next to each of the game's fonts
-const CJK_WEIGHT := {"Commissioner_500Medium": 500, "Commissioner_700Bold": 700, "Alegreya_800ExtraBold": 800}
+const CJK_WEIGHT := {"Commissioner_500Medium": 500, "Commissioner_700Bold": 700, "Alegreya_800ExtraBold": 800,
+	"Piazzolla_600SemiBold": 600, "Piazzolla_700Bold": 700, "AlegreyaSans_500Medium": 500, "AlegreyaSans_700Bold": 700, "AlegreyaSans_800ExtraBold": 800}
 static var _cjk := {}
 static var _cjk_first := ""
 
