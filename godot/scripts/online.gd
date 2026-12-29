@@ -1,18 +1,14 @@
 extends Control
-## The online screen of the low-poly mock-ups (tengri-yurd/lowpoly/02_online): inside the yurt.
-## The header ("‹", the title on its plank, the Qut pill, the gear), how many play now and who is
-## logged in; three wooden cards: "Sürətli oyun" (join the fullest open game, or create an open one
-## when there is none), "Otaq yarat" (the setup screen) and "Kodla qoşul" (a 6-digit room code);
-## then one games list: my games and every room others can see (open, hidden with a lock and a
-## password, full, being played), a search by the room's or the host's name and the filters
-## Hamısı / Açıq / Gizli (finished games are on the profile); the friends who are online (an invitation creates a
-## room and invites them to it) and the day's missions from the account.
-## A PC window: the three cards side by side with the friends at the right, the list under them.
+## The online screen, in the look of ui/tg.gd: how many play now, the friends and who is logged in; "Sürətli
+## oyun" (join the fullest open game, or create an open one when there is none), "Otaq qur" (the setup screen)
+## and "Kodla qoşul" (a 6-digit room code); then one games list: my games and every room others can see (open,
+## hidden with a lock and a password, full, being played), a search by the room's or the host's name and the
+## filters Hamısı / Açıq / Gizli (finished games are on the profile); the friends who are online (an invitation
+## creates a room and invites them to it) and the day's missions from the account.
+## A PC window: the three cards side by side, under them the list and, at its right, the friends and the missions.
 
-const CREAM := Color("f6ead0")
-const LABEL_GOLD := Color("f7d78b")
-const SOFT := Color("cfc3a6")
-const GREEN := Color("5fd35f")
+const Tg := preload("res://scripts/ui/tg.gd")
+const RED := Color("ffa08c")
 
 var games: Array = [] ## my games (/api/games)
 var rooms: Array = [] ## the rooms others can see (/api/rooms): open, hidden (locked), full, being played
@@ -124,188 +120,198 @@ func _build() -> void:
 	_search_edit = null
 	_pass_edit = null
 	_list_box = null
-	var parts := Yurt.frame(self, I18n.t("Onlayn oyun"), func(): App.go("home"), {"no_panel": true, "qut_pill": true})
+	var parts := Tg.page(self, I18n.t("Onlayn oyun"), func(): App.go("home"), {"bar": false, "page": "online"})
 	_built_for = size
 	_u = parts.u
 	_wide = parts.wide
 	var body: VBoxContainer = parts.body
-	body.add_theme_constant_override("separation", int(16 * _u))
 	body.add_child(_status_row())
 	var can := Store.can_play_online()
+	var cards := _cards(can)
 	if _wide:
-		var top := HBoxContainer.new()
-		top.add_theme_constant_override("separation", int(16 * _u))
-		for c in _cards(can):
+		var top := _h(8)
+		for c in cards:
 			c.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 			top.add_child(c)
-		var fb := _friends_box()
-		fb.custom_minimum_size.x = 330.0 * _u
-		top.add_child(fb)
 		body.add_child(top)
-		body.add_child(_games_box())
 	else:
-		for c in _cards(can):
-			body.add_child(c)
-		body.add_child(_games_box())
-		body.add_child(_friends_box())
-	var m := _missions()
-	if m != null:
-		body.add_child(m)
+		body.add_child(cards[0])
+		var two := _h(8)
+		for c in [cards[1], cards[2]]:
+			c.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+			two.add_child(c)
+		body.add_child(two)
 	if error != "":
-		var el := _text(error, 18, Color("ff8a80"))
+		var el := _t(error, 17, RED)
 		el.name = "Error"
 		el.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		body.add_child(el)
+	var main := body
+	var side := body
+	if _wide:
+		var row := _h(16)
+		body.add_child(row)
+		main = _v(8)
+		main.size_flags_stretch_ratio = 1.7
+		side = _v(8)
+		row.add_child(main)
+		row.add_child(side)
+	main.add_child(_games_box())
+	side.add_child(_friends_box())
+	var m := _missions()
+	if m != null:
+		side.add_child(m)
 
 
 # ---------- the parts ----------
 
 
-## "● 12 oyunçu onlayn" at the left; the friends (with how many invitations and requests wait) and
-## who is logged in (the profile) at the right
-func _status_row() -> Control:
+func _t(text: String, px: float, color := Tg.TEXT, wrap := true, font := Tg.BOLD) -> Label:
+	var l := Tg.words(text, px * _u, color, wrap, font)
+	l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	if not wrap:
+		l.clip_text = true
+		l.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	return l
+
+
+func _v(sep := 6.0) -> VBoxContainer:
+	var v := VBoxContainer.new()
+	v.add_theme_constant_override("separation", int(sep * _u))
+	v.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	v.mouse_filter = Control.MOUSE_FILTER_PASS
+	return v
+
+
+func _h(sep := 8.0) -> HBoxContainer:
 	var h := HBoxContainer.new()
-	h.add_theme_constant_override("separation", int(10 * _u))
-	var dot := Control.new()
-	dot.custom_minimum_size = Vector2(14, 14) * _u
-	dot.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	dot.draw.connect(func(): dot.draw_circle(dot.size / 2.0, dot.size.x / 2.0, GREEN))
-	h.add_child(dot)
-	var n := Home.online_players
-	var count := _text(I18n.t("{n} oyunçu onlayn", {"n": n}) if n >= 0 else I18n.t("Onlayn"), 19, CREAM)
-	count.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	h.add_child(count)
-	var bell := Yurt.plate_button(I18n.t("Dostlar") + (" (%d)" % alerts if alerts > 0 else ""), func(): App.go("friends"), null, true, 48.0 * _u)
-	bell.name = "Bell"
-	bell.tooltip_text = I18n.t("Dostlar")
-	bell.autowrap_mode = TextServer.AUTOWRAP_OFF
-	bell.add_theme_font_size_override("font_size", int(18 * _u))
-	if alerts > 0:
-		for st in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color"]:
-			bell.add_theme_color_override(st, LABEL_GOLD)
-	h.add_child(bell)
-	var st := Yurt.plate_button(Net.user_name if Net.user_name != "" else I18n.t("Profil"), func():
-		Profile.return_to_scene = "online"
-		App.go("profile"), Profile.face_texture(), true, 48.0 * _u)
-	st.name = "Status"
-	st.tooltip_text = I18n.t("Profil")
-	st.autowrap_mode = TextServer.AUTOWRAP_OFF
-	st.add_theme_font_size_override("font_size", int(18 * _u))
-	h.add_child(st)
+	h.add_theme_constant_override("separation", int(sep * _u))
+	h.mouse_filter = Control.MOUSE_FILTER_PASS
 	return h
 
 
-## The three cards: Sürətli oyun, Otaq yarat, Kodla qoşul
+## "● 12 oyunçu onlayn" at the left; the friends (with how many invitations and requests wait) and
+## who is logged in (the profile) at the right
+func _status_row() -> Control:
+	var h := _h(6)
+	var dot := Control.new()
+	dot.custom_minimum_size = Vector2(10, 10) * _u
+	dot.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	dot.draw.connect(func(): dot.draw_circle(dot.size / 2.0, dot.size.x / 2.0, Color("8fe05a"), true, -1.0, true))
+	h.add_child(dot)
+	var n := Home.online_players
+	h.add_child(_t(I18n.t("{n} oyunçu onlayn", {"n": n}) if n >= 0 else I18n.t("Onlayn"), 16, Tg.ONLINE))
+	var bell := Tg.flat(I18n.t("Dostlar") + (" (%d)" % alerts if alerts > 0 else ""), "", func(): App.go("friends"), _u)
+	bell.name = "Bell"
+	bell.tooltip_text = I18n.t("Dostlar")
+	if alerts > 0:
+		for st in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color"]:
+			bell.add_theme_color_override(st, Tg.LIGHT_GOLD)
+	h.add_child(bell)
+	var who := Tg.flat(Net.user_name if Net.user_name != "" else I18n.t("Profil"), "tg_i_user", func():
+		Profile.return_to_scene = "online"
+		App.go("profile"), _u)
+	who.name = "Status"
+	who.tooltip_text = I18n.t("Profil")
+	# a long name ends in "…", so the row stays on the screen
+	var most := (200.0 if _wide else 132.0) * _u
+	if who.get_combined_minimum_size().x > most:
+		who.clip_text = true
+		who.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+		who.custom_minimum_size.x = most
+	h.add_child(who)
+	return h
+
+
+## The three cards: Sürətli oyun (its button is the page's gold one), Otaq qur, Kodla qoşul
 func _cards(can: bool) -> Array:
 	var quick_text := "Oyun axtar" if not open_games.is_empty() else "Açıq oyun yarat"
 	var quick_sub := "Açıq oyunlardan birinə dərhal qoşul" if not open_games.is_empty() else "Açıq oyun yoxdur: öz açıq oyununu yarat, başqaları qoşulsun"
 	if not can:
 		quick_text = "Hökmdarlara bax"
 		quick_sub = "Onlayn oynamaq üçün ən azı bir hökmdar al"
-	var quick := Yurt.gold_button(I18n.upper(I18n.t(quick_text)), _quick if can else _to_store, true, 58.0 * _u)
+	var quick := Tg.fit(Tg.button(I18n.t(quick_text), _quick if can else _to_store, true, _u, 60.0, true, "", 22.0), 138.0, _u)
 	quick.name = "QuickGame"
-	var create := Yurt.gold_button(I18n.upper(I18n.t("Yarat")), func(): Setup.mode = "create"; App.go("setup"), can, 58.0 * _u)
+	quick.custom_minimum_size.x = 172.0 * _u
+	quick.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	var create := Tg.button(I18n.t("Qur"), func(): Setup.mode = "create"; App.go("setup"), false, _u, 46.0, can, "", 19.0)
 	create.name = "CreateRoom"
-	var join := Yurt.gold_button(I18n.upper(I18n.t("Qoşul")), _join, can, 58.0 * _u)
-	join.name = "JoinRoom"
-	_code_edit = LineEdit.new()
+	create.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_code_edit = Tg.field(_u, "000000")
 	_code_edit.name = "CodeEdit"
-	_code_edit.placeholder_text = I18n.t("Otaq kodunu daxil et…")
+	_code_edit.tooltip_text = I18n.t("Otaq kodunu daxil et…")
+	_code_edit.alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_code_edit.text = code
 	_code_edit.max_length = 6
-	_code_edit.custom_minimum_size = Vector2(0, 52.0 * _u)
-	_code_edit.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	_code_edit.virtual_keyboard_enabled = true
 	_code_edit.virtual_keyboard_type = LineEdit.KEYBOARD_TYPE_NUMBER
-	_code_edit.set("virtual_keyboard_show_on_focus", true)
-	_code_edit.add_theme_font_size_override("font_size", int(17 * _u))
-	_code_edit.add_theme_color_override("font_color", CREAM)
-	_code_edit.add_theme_color_override("font_placeholder_color", Color(SOFT, 0.6))
-	for st in ["normal", "focus", "read_only"]:
-		_code_edit.add_theme_stylebox_override(st, Yurt.field_box(14))
-	_code_edit.text_submitted.connect(func(_t): _join())
-	return [
-		_card("Sürətli oyun", "lp_i_swords", quick_sub, [quick]),
-		_card("Otaq yarat", "lp_i_yurt", "Öz otağını qur və dostlarını dəvət et", [create]),
-		_card("Kodla qoşul", "lp_i_key", "Dostunun otağına onun kodu ilə qoşul", [_code_edit, join]),
-	]
+	_code_edit.text_submitted.connect(func(_x): _join())
+	var join := Tg.metal(null, Rect2(0, 0, 58.0 * _u, 46.0 * _u), false, _u, _join)
+	join.name = "JoinRoom"
+	join.custom_minimum_size = Vector2(58, 46) * _u
+	join.tooltip_text = I18n.t("Qoşul")
+	var arrow := Tg.sign_of("arrow", 20.0, Tg.TEXT, _u)
+	arrow.position = Vector2(19, 11) * _u
+	arrow.size = arrow.custom_minimum_size
+	join.add_child(arrow)
+	if not can:
+		join.disabled = true
+		join.modulate = Color(1, 1, 1, 0.5)
+	return [_card("Sürətli oyun", quick_sub, [quick], not _wide), _card("Otaq qur", "Öz otağını qur və dostlarını dəvət et", [create]),
+		_card("Kodla qoşul", "Dostunun otağına onun kodu ilə qoşul", [_code_edit, join])]
 
 
-## One card: a phone has the icon at the left and the words and the controls at the right; a PC
-## stands it up (the title, the icon, the line, the controls)
-func _card(title: String, icon: String, sub: String, controls: Array) -> PanelContainer:
-	var p := PanelContainer.new()
-	p.add_theme_stylebox_override("panel", Yurt.box_of("yt_panel_s", 43, 1.0, Vector4(22, 18, 22, 20) * _u))
-	var ic := TextureRect.new()
-	ic.texture = UiKit.art(icon)
-	ic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	ic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	ic.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var t := _text(I18n.upper(I18n.t(title)), 27, LABEL_GOLD)
-	var l := _text(I18n.t(sub), 16, SOFT)
-	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	if _wide:
-		var v := VBoxContainer.new()
-		v.add_theme_constant_override("separation", int(10 * _u))
-		t.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		ic.custom_minimum_size = Vector2(0, 120) * _u
-		v.add_child(t)
-		v.add_child(ic)
-		l.size_flags_vertical = Control.SIZE_EXPAND_FILL
-		v.add_child(l)
-		for c in controls:
-			v.add_child(c)
-		p.add_child(v)
+## One card: the title, a line, the controls under them (or, side = true, at their right)
+func _card(title: String, sub: String, controls: Array, side := false) -> PanelContainer:
+	var p := Tg.plate(Tg.PANEL, Vector2(14, 10) * _u)
+	var words := _v(2)
+	words.add_child(_t(I18n.t(title), 22 if side else 20, Tg.TEXT, true, Tg.TITLE))
+	var l := _t(I18n.t(sub), 15, Tg.MUTED, true, Tg.BODY)
+	words.add_child(l)
+	if side:
+		var h := _h(10)
+		words.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		h.add_child(words)
+		h.add_child(controls[0])
+		p.add_child(h)
 		return p
-	var h := HBoxContainer.new()
-	h.add_theme_constant_override("separation", int(16 * _u))
-	ic.custom_minimum_size = Vector2(130, 110) * _u
-	h.add_child(ic)
-	var v := VBoxContainer.new()
-	v.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	v.add_theme_constant_override("separation", int(8 * _u))
-	v.add_child(t)
-	if controls.size() > 1:
-		var row := HBoxContainer.new()
-		row.add_theme_constant_override("separation", int(10 * _u))
-		for c in controls:
-			row.add_child(c)
-		controls[controls.size() - 1].custom_minimum_size.x = 150.0 * _u
-		v.add_child(row)
-	else:
-		v.add_child(controls[0])
-	v.add_child(l)
-	h.add_child(v)
-	p.add_child(h)
+	var v := _v(8)
+	p.add_child(v)
+	l.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	l.vertical_alignment = VERTICAL_ALIGNMENT_TOP
+	words.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	v.add_child(words)
+	var row := _h(6)
+	for c in controls:
+		row.add_child(c)
+		if controls.size() == 1:
+			c.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	v.add_child(row)
 	return p
 
 
-## A section: its title between the lines, then the rows in the carved box
-func _section(title: String, extra: Control = null) -> Array:
-	var p := PanelContainer.new()
-	p.add_theme_stylebox_override("panel", Yurt.box_of("yt_panel_s", 43, 1.0, Vector4(20, 16, 20, 18) * _u))
-	var v := VBoxContainer.new()
-	v.add_theme_constant_override("separation", int(10 * _u))
-	var head := Yurt.section(title, 21.0 * _u)
+## A section: its title, then the rows
+func _section(title: String, extra: Control = null) -> VBoxContainer:
+	var v := _v(8)
+	var head := _h(8)
+	head.custom_minimum_size.y = 40.0 * _u
+	head.add_child(_t(title, 21, Tg.TEXT, true, Tg.TITLE))
 	if extra != null:
 		head.add_child(extra)
 	v.add_child(head)
-	p.add_child(v)
-	return [p, v]
+	return v
 
 
 ## The games list: the search, the filters, then the rows (mine first, then the rooms of others)
 func _games_box() -> Control:
-	var refresh_b := Yurt.plate_button("", func(): refresh(); _build(), UiKit.art("on_refresh"), true, 40.0 * _u)
-	refresh_b.custom_minimum_size.x = 48.0 * _u
-	refresh_b.name = "Refresh"
-	refresh_b.tooltip_text = I18n.t("Yenilə")
-	var s := _section(I18n.t("Oyunlar"), refresh_b)
-	s[0].name = "GamesBox"
-	var v: VBoxContainer = s[1]
-	var sf := Yurt.field("", I18n.t("Otaq adı və ya oyunçu axtar…"), search, "", false, 50.0 * _u)
-	_search_edit = sf[1]
+	var again := Tg.tap(null, Rect2(), func(): refresh(); _build())
+	again.name = "Refresh"
+	again.tooltip_text = I18n.t("Yenilə")
+	again.custom_minimum_size = Vector2(44, 44) * _u
+	Tg.icon(again, "tg_i_refresh", Rect2(11.0 * _u, 11.0 * _u, 22.0 * _u, 22.0 * _u))
+	var v := _section(I18n.t("Oyunlar"), again)
+	v.name = "GamesBox"
+	_search_edit = Tg.field(_u, I18n.t("Otaq adı və ya oyunçu axtar…"))
+	_search_edit.text = search
 	_search_edit.name = "SearchEdit"
 	_search_edit.max_length = 24
 	_search_edit.clear_button_enabled = true
@@ -313,38 +319,25 @@ func _games_box() -> Control:
 		search = t
 		_shown = PAGE
 		_fill_list())
-	v.add_child(sf[0])
+	v.add_child(_search_edit)
 	if not game_filter in ["all", "open", "hidden"]:
 		game_filter = "all"
-	var counts := {}
-	for f in ["all", "open", "hidden"]:
-		counts[f] = _entries(f, "").size()
 	var items: Array = []
 	for spec in [["all", "Hamısı"], ["open", "Açıq"], ["hidden", "Gizli"]]:
-		var n := int(counts[spec[0]])
+		var n := _entries(spec[0], "").size()
 		items.append([spec[0], I18n.t(spec[1]) + (" %d" % n if n > 0 and spec[0] != "all" else "")])
-	var tabs := Yurt.tabs(items, game_filter, func(id):
+	var tabs := Tg.pills(items, game_filter, func(id):
 		game_filter = id
 		_shown = PAGE
 		unlock_id = ""
-		_build(), 44.0 * _u)
+		_build(), _u)
 	tabs.name = "Filters"
-	tabs.add_theme_constant_override("separation", int(6 * _u))
-	for b in tabs.get_children():
-		b.add_theme_font_size_override("font_size", int((14 if not _wide else 15) * _u))
-		b.clip_text = false
-		b.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
-		for st in ["normal", "hover", "pressed", "focus", "hover_pressed"]:
-			var e: StyleBox = b.get_theme_stylebox(st)
-			e.content_margin_left = 8.0 * _u
-			e.content_margin_right = 8.0 * _u
 	v.add_child(tabs)
-	_list_box = VBoxContainer.new()
+	_list_box = _v(5)
 	_list_box.name = "GameList"
-	_list_box.add_theme_constant_override("separation", int(10 * _u))
 	v.add_child(_list_box)
 	_fill_list()
-	return s[0]
+	return v
 
 
 ## The rows of the chosen filter that match the search; a search keeps the keyboard open (only the rows change)
@@ -356,10 +349,9 @@ func _fill_list() -> void:
 		c.queue_free()
 	var list := _entries(game_filter, search)
 	if list.is_empty():
-		var msg: String = "Yüklənir…" if loading and games.is_empty() and rooms.is_empty() else ("Bu adla otaq tapılmadı." if search.strip_edges() != "" else {"all": "Hal-hazırda oyun yoxdur: öz otağını yarat.", "open": "Hal-hazırda açıq oyun yoxdur.", "hidden": "Gizli otaq yoxdur."}.get(game_filter, "Bu bölmədə hələ oyun yoxdur."))
-		var none := _text(I18n.t(msg), 17, SOFT)
+		var msg: String = "Yüklənir…" if loading and games.is_empty() and rooms.is_empty() else ("Bu adla otaq tapılmadı." if search.strip_edges() != "" else {"all": "Hal-hazırda oyun yoxdur: öz otağını qur.", "open": "Hal-hazırda açıq oyun yoxdur.", "hidden": "Gizli otaq yoxdur."}.get(game_filter, "Bu bölmədə hələ oyun yoxdur."))
+		var none := _t(I18n.t(msg), 17, Tg.MUTED, true, Tg.BODY)
 		none.name = "NoGames"
-		none.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		_list_box.add_child(none)
 		return
 	var i := 0
@@ -371,11 +363,10 @@ func _fill_list() -> void:
 			_list_box.add_child(_unlock_row(e.g))
 		i += 1
 	if list.size() > _shown:
-		var more := Yurt.plate_button(I18n.t("Daha çox göstər ({n})", {"n": list.size() - _shown}), func():
+		var more := Tg.button(I18n.t("Daha çox göstər ({n})", {"n": list.size() - _shown}), func():
 			_shown += PAGE
-			_fill_list(), null, true, 46.0 * _u)
+			_fill_list(), false, _u, 46.0, true, "", 17.0)
 		more.name = "ShowMore"
-		more.add_theme_font_size_override("font_size", int(16 * _u))
 		_list_box.add_child(more)
 
 
@@ -476,149 +467,98 @@ func _entry_row(e: Dictionary) -> PanelContainer:
 		"playing":
 			bits = [I18n.t("Tur {n} · davam edir", {"n": g.get("round", 1)}), map_line]
 			action = "Başlayıb"
-	var active := cb.is_valid()
-	if not active:
-		cb = func(): pass
-	var row := _row(_room_title(g), " · ".join(PackedStringArray(bits.filter(func(x): return str(x) != ""))), g, action, cb, main)
-	if not active:
-		var b := row.find_child("Action", true, false) as Button
-		if b != null:
-			b.disabled = true
-			b.modulate = Color(1, 1, 1, 0.55)
-	if bool(g.get("locked", false)):
-		var h := row.get_child(0) as HBoxContainer
-		var lock := TextureRect.new()
-		lock.name = "Lock"
-		lock.texture = UiKit.art("yt_i_lock")
-		lock.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-		lock.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-		lock.custom_minimum_size = Vector2(22, 28) * _u
-		lock.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-		lock.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		lock.tooltip_text = I18n.t("Şifrəli otaq")
-		h.add_child(lock)
-		h.move_child(lock, 0)
-	return row
+	return _row(_room_title(g), " · ".join(PackedStringArray(bits.filter(func(x): return str(x) != ""))), g, action, cb, main)
 
 
 ## Under a hidden room: its password and "Aç" (the right password gives the room's code, then the usual join)
 func _unlock_row(g: Dictionary) -> Control:
 	var p := PanelContainer.new()
 	p.name = "UnlockRow"
-	p.add_theme_stylebox_override("panel", Yurt.plate_box(12.0 * _u))
-	var v := VBoxContainer.new()
-	v.add_theme_constant_override("separation", int(6 * _u))
-	var h := HBoxContainer.new()
-	h.add_theme_constant_override("separation", int(10 * _u))
-	var pf := Yurt.field("", I18n.t("Otaq şifrəsi"), "", "lock", true, 50.0 * _u)
-	pf[0].size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	var sb := StyleBoxFlat.new()
+	sb.bg_color = Tg.TILE
+	sb.border_color = Color("2c5e68")
+	sb.set_border_width_all(maxi(1, roundi(1.5 * _u)))
+	sb.set_content_margin_all(9.0 * _u)
+	p.add_theme_stylebox_override("panel", sb)
+	var v := _v(6)
+	p.add_child(v)
+	var h := _h(8)
+	v.add_child(h)
+	var pf := Tg.named_field("", I18n.t("Otaq şifrəsi"), "", _u, true)
+	pf[0].get_child(0).hide()
 	_pass_edit = pf[1]
 	_pass_edit.name = "RoomPassword"
 	_pass_edit.max_length = 32
 	var gid := str(g.get("id", ""))
-	_pass_edit.text_submitted.connect(func(_t): _unlock(gid))
+	_pass_edit.text_submitted.connect(func(_x): _unlock(gid))
 	h.add_child(pf[0])
-	var go := Yurt.gold_button(I18n.upper(I18n.t("Aç")), func(): _unlock(gid), true, 50.0 * _u)
+	var go := Tg.button(I18n.t("Aç"), func(): _unlock(gid), false, _u, 46.0, true, "", 18.0)
 	go.name = "Unlock"
-	go.custom_minimum_size.x = 120.0 * _u
+	go.custom_minimum_size.x = 96.0 * _u
 	h.add_child(go)
-	v.add_child(h)
 	if unlock_error != "":
-		var el := _text(unlock_error, 16, Color("ff8a80"))
+		var el := _t(unlock_error, 16, RED)
 		el.name = "UnlockError"
-		el.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		v.add_child(el)
-	p.add_child(v)
 	return p
 
 
-## One row on the dark plate: the title and a line, the seats and a button (gold on the player's turn)
+## One row: the title and a line, the seats and a button; the player's turn is lit, a room nobody can enter dim
 func _row(title: String, line: String, g: Dictionary, action: String, cb: Callable, main: bool) -> PanelContainer:
-	var p := PanelContainer.new()
-	p.add_theme_stylebox_override("panel", Yurt.plate_box(14.0 * _u))
-	var h := HBoxContainer.new()
-	h.add_theme_constant_override("separation", int(10 * _u))
-	var v := VBoxContainer.new()
-	v.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	v.add_theme_constant_override("separation", 0)
-	var t := _text(title, 19, LABEL_GOLD if main else CREAM)
-	t.clip_text = true
-	v.add_child(t)
-	var l := _text(line, 15, SOFT)
-	l.clip_text = true
-	v.add_child(l)
+	var p := Tg.plate(Color("1f626a") if main else Tg.PANEL, Vector2(12, 6) * _u)
+	p.custom_minimum_size.y = 64.0 * _u
+	var h := _h(9)
+	p.add_child(h)
+	if bool(g.get("locked", false)):
+		var lock := Tg.pic(UiKit.art("tg_i_lock"), Vector2(20, 22) * _u)
+		lock.name = "Lock"
+		lock.tooltip_text = I18n.t("Şifrəli otaq")
+		h.add_child(lock)
+	var v := _v(0)
+	v.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	v.add_child(_t(title, 18, Tg.LIGHT_GOLD if main else Tg.TEXT, false, Tg.HEAVY))
+	v.add_child(_t(line, 15, Tg.TEXT if main else Tg.MUTED, true, Tg.BODY))
 	h.add_child(v)
-	var settings: Dictionary = g.get("settings", {})
-	var seats := _text("%d / %d" % [_seat_count(g), int(settings.get("maxHumans", 0))], 17, CREAM)
-	seats.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	h.add_child(seats)
-	var b: Button
-	if main:
-		b = Yurt.gold_button(I18n.upper(I18n.t(action)), cb, true, 46.0 * _u)
-	else:
-		b = Yurt.plate_button(I18n.t(action), cb, null, true, 46.0 * _u)
-		b.autowrap_mode = TextServer.AUTOWRAP_OFF
-		b.add_theme_font_size_override("font_size", int(16 * _u))
+	h.add_child(Tg.words("%d/%d" % [_seat_count(g), int(g.get("settings", {}).get("maxHumans", 0))], 17 * _u, Tg.TEXT, false, Tg.HEAVY))
+	var b := Tg.fit(Tg.button(I18n.t(action), cb if cb.is_valid() else func(): pass, false, _u, 46.0, cb.is_valid(), "", 17.0), 76.0, _u)
 	b.name = "Action"
 	b.tooltip_text = I18n.t(action)
-	b.custom_minimum_size.x = 140.0 * _u
+	b.custom_minimum_size.x = 106.0 * _u
 	b.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	h.add_child(b)
-	p.add_child(h)
 	return p
 
 
 ## The friends who are online; "Dəvət et" creates a room and invites them to it
 func _friends_box() -> Control:
-	var s := _section(I18n.t("Onlayn dostlar"))
-	var v: VBoxContainer = s[1]
+	var v := _section(I18n.t("Onlayn dostlar"))
 	var on: Array = friends.filter(func(f): return bool(f.get("online", false)))
 	if on.is_empty():
-		var none := _text(I18n.t("İndi onlayn dost yoxdur") if not friends.is_empty() else I18n.t("Hələ dostun yoxdur"), 16, SOFT)
+		var none := _t(I18n.t("İndi onlayn dost yoxdur") if not friends.is_empty() else I18n.t("Hələ dostun yoxdur"), 17, Tg.MUTED, true, Tg.BODY)
 		none.name = "NoFriendsOnline"
 		v.add_child(none)
 	for f in on.slice(0, 6):
-		var p := PanelContainer.new()
-		p.add_theme_stylebox_override("panel", Yurt.plate_box(12.0 * _u))
-		var h := HBoxContainer.new()
-		h.add_theme_constant_override("separation", int(10 * _u))
-		h.add_child(_unknown_face(44.0 * _u))
-		var nv := VBoxContainer.new()
-		nv.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		nv.add_theme_constant_override("separation", 0)
-		var nl := _text(str(f.get("name", "?")), 18, CREAM)
-		nl.clip_text = true
-		nv.add_child(nl)
-		nv.add_child(_text("● " + I18n.t("Onlayn"), 14, GREEN))
+		var p := Tg.plate(Tg.PANEL, Vector2(8, 7) * _u)
+		var h := _h(10)
+		p.add_child(h)
+		# a friend has no picture of their own
+		var face := Tg.plate(Color("1f626a"), Vector2(9, 9) * _u)
+		face.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		face.add_child(Tg.pic(UiKit.art("tg_i_user"), Vector2(26, 26) * _u))
+		h.add_child(face)
+		var nv := _v(0)
+		nv.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		nv.add_child(_t(str(f.get("name", "?")), 18, Tg.TEXT, false, Tg.HEAVY))
+		nv.add_child(_t(I18n.t("Onlayn"), 15, Tg.ONLINE, false))
 		h.add_child(nv)
 		var fid := str(f.get("id", ""))
-		var inv := Yurt.plate_button(I18n.t("Dəvət et"), func(): _invite(fid), null, Store.can_play_online(), 42.0 * _u)
+		var inv := Tg.fit(Tg.button(I18n.t("Dəvət et"), func(): _invite(fid), false, _u, 46.0, Store.can_play_online(), "", 17.0), 84.0, _u)
 		inv.name = "Invite"
-		inv.autowrap_mode = TextServer.AUTOWRAP_OFF
-		inv.add_theme_font_size_override("font_size", int(15 * _u))
+		inv.custom_minimum_size.x = 112.0 * _u
 		inv.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		h.add_child(inv)
-		p.add_child(h)
 		v.add_child(p)
-	return s[0]
-
-
-## A friend has no picture of their own: the "?" in the small frame
-func _unknown_face(d: float) -> Control:
-	var c := Control.new()
-	c.custom_minimum_size = Vector2(d, d)
-	c.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var n := NinePatchRect.new()
-	n.texture = UiKit.art("lp_sq_dark")
-	for side in ["left", "right", "top", "bottom"]:
-		n.set("patch_margin_" + side, 12)
-	n.set_anchors_preset(Control.PRESET_FULL_RECT)
-	n.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	c.add_child(n)
-	var q := Home.outlined("?", d * 0.6, LABEL_GOLD, d)
-	c.add_child(q)
-	q.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	return c
+	return v
 
 
 ## The day's missions of the account (the server's): the words, how far, the Qut; done ones can be taken
@@ -626,32 +566,36 @@ func _missions() -> Control:
 	var list: Array = Store.wallet.get("missions", [])
 	if list.is_empty():
 		return null
-	var s := _section(I18n.t("Gündəlik tapşırıqlar"))
-	s[0].name = "Missions"
-	var v: VBoxContainer = s[1]
+	var v := _section(I18n.t("Gündəlik tapşırıqlar"))
+	v.name = "Missions"
 	for m in list:
-		var h := HBoxContainer.new()
-		h.add_theme_constant_override("separation", int(12 * _u))
-		var mv := VBoxContainer.new()
-		mv.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		var p := Tg.plate(Tg.PANEL, Vector2(12, 7) * _u)
+		p.custom_minimum_size.y = 60.0 * _u
+		var h := _h(12)
+		p.add_child(h)
+		var mv := _v(5)
+		mv.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		h.add_child(mv)
 		var target := maxi(1, int(m.get("target", 1)))
 		var prog := mini(target, int(m.get("progress", 0)))
-		mv.add_child(_text("%s  %d / %d" % [I18n.t(str(m.get("text", ""))), prog, target], 17, CREAM))
-		var bar := UiKit.thin_bar(float(target))
-		bar.value = prog
-		bar.custom_minimum_size.y = 10.0 * _u
-		mv.add_child(bar)
-		h.add_child(mv)
+		var line := _h(8)
+		line.add_child(_t(I18n.t(str(m.get("text", ""))), 16))
+		line.add_child(Tg.words("%d/%d" % [prog, target], 16 * _u, Tg.TEXT, false, Tg.HEAVY))
+		mv.add_child(line)
+		mv.add_child(Tg.progress(float(prog) / target, _u))
 		var claimed := bool(m.get("claimed", false))
 		var mid := str(m.get("id", ""))
 		if prog >= target and not claimed:
-			var take := Yurt.gold_button(I18n.upper(I18n.t("Götür")) + "  +%d" % int(m.get("qut", 0)), func(): _claim_mission(mid), true, 44.0 * _u)
+			var take := Tg.button(I18n.t("Götür") + " +%d" % int(m.get("qut", 0)), func(): _claim_mission(mid), false, _u, 46.0, true, "", 17.0)
 			take.name = "Mission_" + mid
+			take.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 			h.add_child(take)
+		elif claimed:
+			h.add_child(Tg.sign_of("check", 22.0, Tg.ONLINE, _u))
 		else:
-			h.add_child(_text("✓" if claimed else "+%d QUT" % int(m.get("qut", 0)), 17, LABEL_GOLD))
-		v.add_child(h)
-	return s[0]
+			h.add_child(Tg.words("+%d Qut" % int(m.get("qut", 0)), 17 * _u, Tg.LIGHT_GOLD, false, Tg.HEAVY))
+		v.add_child(p)
+	return v
 
 
 func _claim_mission(id: String) -> void:
@@ -665,15 +609,6 @@ func _invite(friend_id: String) -> void:
 	Setup.mode = "create"
 	Setup.invite_after = [friend_id]
 	App.go("setup")
-
-
-func _text(text: String, size_px: float, color: Color) -> Label:
-	var l := UiKit.label(text, int(size_px * _u), color, true)
-	l.set_meta("ts", true)
-	l.autowrap_mode = TextServer.AUTOWRAP_OFF
-	l.add_theme_color_override("font_outline_color", Yurt.OUTLINE)
-	l.add_theme_constant_override("outline_size", maxi(2, roundi(size_px * 0.16 * _u)))
-	return l
 
 
 # ---------- the lists' words ----------

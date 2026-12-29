@@ -967,3 +967,73 @@ static func cost(price: Dictionary, u: float, size_px := 16.0, sign := false) ->
 		h.add_child(pic(UiKit.art("r_" + k), Vector2(size_px, size_px) * 1.2 * u))
 		h.add_child(words(("+%d" if sign and n > 0 else "%d") % n, size_px * u, TEXT, false, HEAVY))
 	return h
+
+
+## A flat plate to tap with an icon before its words (a small second action)
+static func flat(text: String, icon_name: String, cb: Callable, u: float, h := 44.0) -> Button:
+	var b := Button.new()
+	b.set_meta("ts", true)
+	b.focus_mode = Control.FOCUS_NONE
+	b.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	b.mouse_filter = Control.MOUSE_FILTER_PASS
+	b.text = text
+	b.icon = UiKit.art(icon_name) if icon_name != "" else null
+	b.expand_icon = false
+	b.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+	b.add_theme_constant_override("icon_max_width", roundi(20.0 * u))
+	b.add_theme_constant_override("h_separation", roundi(7.0 * u))
+	b.custom_minimum_size = Vector2(h, h) * u
+	b.add_theme_font_override("font", UiKit.font(HEAVY))
+	b.add_theme_font_size_override("font_size", roundi(16.0 * u))
+	b.add_theme_constant_override("outline_size", 0)
+	for st in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color", "font_hover_pressed_color"]:
+		b.add_theme_color_override(st, TEXT)
+	for st in ["normal", "hover", "pressed", "focus", "disabled", "hover_pressed"]:
+		var sb := StyleBoxFlat.new()
+		sb.bg_color = Color("1f626a") if st in ["hover", "pressed", "hover_pressed"] else PANEL
+		sb.content_margin_left = 12.0 * u
+		sb.content_margin_right = 12.0 * u
+		b.add_theme_stylebox_override(st, sb)
+	if text == "":
+		b.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	b.pressed.connect(UiKit._click)
+	b.pressed.connect(cb)
+	return b
+
+
+## Smaller words on a button until they fit a width (in units, the cut ends apart)
+static func fit(b: Button, w: float, u: float) -> Button:
+	var f := b.get_theme_font("font")
+	var px := b.get_theme_font_size("font_size")
+	var one := f.get_string_size(b.text, HORIZONTAL_ALIGNMENT_LEFT, -1, 100).x / 100.0
+	while px > roundi(11.0 * u) and one * px > w * u:
+		px -= 1
+	b.add_theme_font_size_override("font_size", px)
+	return b
+
+
+## A small sign drawn in a container: "check" (done) or "arrow" (forward)
+static func sign_of(kind: String, size_px: float, color: Color, u: float) -> Control:
+	var c := Control.new()
+	c.custom_minimum_size = Vector2(size_px, size_px) * u
+	c.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	c.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	c.draw.connect(func():
+		var k := c.size.x
+		var pts := [[Vector2(0.12, 0.52), Vector2(0.4, 0.8), Vector2(0.9, 0.2)]]
+		if kind == "arrow":
+			pts = [[Vector2(0.08, 0.5), Vector2(0.9, 0.5)], [Vector2(0.55, 0.15), Vector2(0.9, 0.5), Vector2(0.55, 0.85)]]
+		for p in pts:
+			c.draw_polyline(PackedVector2Array(p.map(func(v): return v * k)), color, 0.15 * k, true))
+	return c
+
+
+## How far a task is: a thin bar
+static func progress(part: float, u: float) -> Control:
+	var bar := Control.new()
+	bar.custom_minimum_size.y = 7.0 * u
+	bar.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	bar.draw.connect(func():
+		bar.draw_rect(Rect2(Vector2.ZERO, bar.size), TILE)
+		bar.draw_rect(Rect2(0, 0, bar.size.x * clampf(part, 0.0, 1.0), bar.size.y), RIM))
+	return bar
