@@ -803,6 +803,7 @@ func _promo_card() -> Control:
 	var e := Tg.field(_u, I18n.t("Kodu yaz…"))
 	e.name = "PromoEdit"
 	e.max_length = 32
+	Tg.paste_sign(e, _u)
 	e.text_changed.connect(func(t: String):
 		var up := _promo_up(t)
 		if up != t:

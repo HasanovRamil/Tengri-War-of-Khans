@@ -240,40 +240,25 @@ func after_game(host: Control) -> void:
 
 
 func ask(host: Control) -> Control:
-	var cover := ColorRect.new()
+	var tg = load("res://scripts/ui/tg.gd")
+	var u: float = tg.unit(host.get_viewport_rect().size)
+	var cover: ColorRect = tg.veil(host, false)
 	cover.name = "NotifAsk"
-	cover.color = Color(0.04, 0.03, 0.02, 0.72)
-	cover.set_anchors_preset(Control.PRESET_FULL_RECT)
-	host.add_child(cover)
-	var center := CenterContainer.new()
-	center.set_anchors_preset(Control.PRESET_FULL_RECT)
-	center.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	cover.add_child(center)
-	var panel := PanelContainer.new()
-	panel.add_theme_stylebox_override("panel", Yurt.small_box("yt_panel", int(Yurt.PANEL_CORNER), 0.62, Vector4(26, 22, 26, 24)))
-	panel.custom_minimum_size.x = minf(520.0, host.get_viewport_rect().size.x - 28.0)
-	center.add_child(panel)
-	var v := VBoxContainer.new()
-	v.add_theme_constant_override("separation", 16)
-	panel.add_child(v)
-	var t := UiKit.title(I18n.upper(I18n.t("Bildirişlər")), 26, Yurt.LABEL_GOLD)
-	v.add_child(t)
-	var why := UiKit.label(I18n.t("Gündəlik mükafatını və yarımçıq oyununu unutmamaq üçün sənə gündə ən çox bir bildiriş göndərək?"), 19, UiKit.TEXT)
-	why.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	v.add_child(why)
-	var row := HBoxContainer.new()
-	row.add_theme_constant_override("separation", 10)
+	var v: VBoxContainer = tg.window(cover, u)
+	tg.window_head(v, I18n.t("Bildirişlər"), u, Callable())
+	v.add_child(tg.para(I18n.t("Gündəlik mükafatını və yarımçıq oyununu unutmamaq üçün sənə gündə ən çox bir bildiriş göndərək?"), 17.0, u, tg.TEXT, true, tg.BODY))
+	var row: HBoxContainer = tg.row(u, 8.0)
 	v.add_child(row)
-	var no := Yurt.plate_button(I18n.t("İndi yox"), func():
+	var no: Button = tg.button(I18n.t("İndi yox"), func():
 		set_enabled(false)
-		cover.queue_free(), null, true, 56.0)
+		cover.queue_free(), false, u, 56.0, true, "", 19.0)
 	no.name = "NotifNo"
-	no.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	row.add_child(no)
-	var yes := Yurt.gold_button(I18n.upper(I18n.t("İcazə ver")), func():
+	var yes: Button = tg.button(I18n.t("İcazə ver"), func():
 		cover.queue_free()
-		set_enabled(true), true, 56.0)
+		set_enabled(true), true, u, 56.0, true, "", 19.0)
 	yes.name = "NotifYes"
-	yes.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	row.add_child(yes)
+	for b in [no, yes]:
+		tg.fit(b, 112.0, u)
+		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		row.add_child(b)
 	return cover

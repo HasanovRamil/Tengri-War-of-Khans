@@ -4,6 +4,9 @@ extends Control
 ## taken with "Götür" (or all at once), a letter without a reward to take can be deleted. Players
 ## never write letters: they come from the game (by an i18n key) or from an admin (as written).
 
+const Tg := preload("res://scripts/ui/tg.gd")
+const RED := Color("ffa08c")
+
 ## what the server sent: {mail: [...], unread, rewards}
 var data := {}
 var error := ""
@@ -105,217 +108,132 @@ static func waiting(m: Dictionary) -> bool:
 
 
 func _build() -> void:
-	var parts := Yurt.frame(self, I18n.t("Mesajlar"), func(): App.go("home"), {"no_panel": true, "qut_pill": true})
+	var parts := Tg.page(self, I18n.t("Mesajlar"), func(): App.go("home"), {"bar": false, "page": "mail",
+		"tabs": [["all", "Hamısı"], ["reward", "Mükafatlar"], ["system", "Sistem"]], "tab": tab, "on_tab": func(id: String): tab = id; _build()})
 	_u = parts.u
 	_wide = parts.wide
+	var u := _u
 	var body: VBoxContainer = parts.body
-	body.add_theme_constant_override("separation", int(14 * _u))
 	if data.is_empty():
-		var l := _text(error if error != "" else I18n.t("Yüklənir…"), 18, Color("ff8a80") if error != "" else Yurt.SOFT)
-		l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		body.add_child(l)
+		body.add_child(Tg.mid(error if error != "" else I18n.t("Yüklənir…"), 17.0, u, RED if error != "" else Tg.MUTED))
 		return
 	var list: Array = data.get("mail", [])
-	# the tabs, and "Hamısını götür" while any reward waits
-	var top := HBoxContainer.new()
-	top.add_theme_constant_override("separation", int(10 * _u))
-	body.add_child(top)
-	var tabs := Yurt.tabs([["all", I18n.t("Hamısı")], ["reward", I18n.t("Mükafatlar")], ["system", I18n.t("Sistem")]], tab, func(id: String): tab = id; _build(), 50.0 * _u)
-	tabs.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	top.add_child(tabs)
-	var write := Yurt.plate_button(I18n.upper(I18n.t("Şikayətlər")), func():
-		load("res://scripts/complaints.gd").return_to = "mail"
-		App.go("complaints"), null, true, 50.0 * _u)
-	write.name = "Complaints"
-	write.autowrap_mode = TextServer.AUTOWRAP_OFF
-	write.custom_minimum_size.x = 190.0 * _u
-	if _wide:
-		top.add_child(write)
-	if int(data.get("rewards", 0)) > 0:
-		var all := Yurt.gold_button(I18n.upper(I18n.t("Hamısını götür")), func(): _act("/api/mail/claim-all"), not busy, 50.0 * _u)
-		all.name = "ClaimAll"
-		if _wide:
-			top.add_child(all)
-		else:
-			body.add_child(all)
-	if not _wide:
-		body.add_child(write)
-	if error != "":
-		var el := _text(error, 17, Color("ff8a80"))
-		el.name = "Error"
-		body.add_child(el)
-	var shown := list.filter(func(m): return tab == "all" or m.get("kind") == tab)
 	var opened := {}
 	for m in list:
 		if String(m.id) == open_id:
 			opened = m
-	var letters := _section()
-	var lv: VBoxContainer = letters[1]
+	# "Hamısını götür" while any reward waits, and the way to my complaints
+	var top := Tg.row(u, 8.0)
+	body.add_child(top)
+	if int(data.get("rewards", 0)) > 0:
+		# the open letter's own "Götür" is the gold one then
+		var all := Tg.fit(Tg.button(I18n.t("Hamısını götür"), func(): _act("/api/mail/claim-all"), opened.is_empty() or not waiting(opened), u, 48.0, not busy, "", 18.0), 132.0, u)
+		all.name = "ClaimAll"
+		all.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		top.add_child(all)
+	var write := Tg.fit(Tg.button(I18n.t("Şikayətlər"), func():
+		load("res://scripts/complaints.gd").return_to = "mail"
+		App.go("complaints"), false, u, 48.0, true, "", 18.0), 132.0, u)
+	write.name = "Complaints"
+	write.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	top.add_child(write)
+	if error != "":
+		var el := Tg.para(error, 17.0, u, RED)
+		el.name = "Error"
+		body.add_child(el)
+	var shown := list.filter(func(m): return tab == "all" or m.get("kind") == tab)
+	var lv := Tg.col(u, 5.0)
 	lv.name = "Letters"
 	if shown.is_empty():
-		var none := _text(I18n.t("Hələ məktub yoxdur"), 17, Yurt.SOFT)
-		none.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		lv.add_child(none)
+		lv.add_child(Tg.mid(I18n.t("Hələ məktub yoxdur"), 17.0, u, Tg.MUTED, Tg.BODY))
+	var placed := false
 	for m in shown:
 		lv.add_child(_row(m, String(m.id) == open_id))
-	var detail: Control = _detail(opened) if not opened.is_empty() else null
-	if _wide:
-		var row := HBoxContainer.new()
-		row.add_theme_constant_override("separation", int(16 * _u))
-		letters[0].size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		row.add_child(letters[0])
-		if detail == null:
-			detail = _text(I18n.t("Oxumaq üçün məktub seç"), 17, Yurt.SOFT)
-			detail.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		detail.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		row.add_child(detail)
-		body.add_child(row)
-	else:
-		body.add_child(letters[0])
-		if detail != null:
-			body.add_child(detail)
+		# a phone opens the letter right under its row
+		if not _wide and String(m.id) == open_id:
+			lv.add_child(_detail(m))
+			placed = true
+	if not _wide:
+		body.add_child(lv)
+		if not opened.is_empty() and not placed:
+			body.add_child(_detail(opened))
+		return
+	var row := Tg.row(u, 16.0)
+	body.add_child(row)
+	row.add_child(lv)
+	var side := Tg.col(u)
+	side.add_child(_detail(opened) if not opened.is_empty() else Tg.mid(I18n.t("Oxumaq üçün məktub seç"), 17.0, u, Tg.MUTED, Tg.BODY))
+	row.add_child(side)
 
 
-## One letter in the list: the scroll with its seal, the title, when; a red dot while unread
+## One letter in the list: a chest or an envelope, the title, when; a red stone while unread
 func _row(m: Dictionary, on: bool) -> Control:
-	var b := Button.new()
-	b.name = "Mail_" + String(m.id)
-	b.focus_mode = Control.FOCUS_NONE
-	b.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
-	b.custom_minimum_size.y = 76.0 * _u
-	var sb := Yurt.box_of("lp_wood", 18, 1.0, Vector4.ZERO)
-	if on:
-		sb.modulate_color = Color(1.3, 1.15, 0.85)
-	var hv: StyleBoxTexture = sb.duplicate()
-	hv.modulate_color = sb.modulate_color * Color(1.1, 1.08, 1.04)
-	for st in ["normal", "pressed", "focus"]:
-		b.add_theme_stylebox_override(st, sb)
-	b.add_theme_stylebox_override("hover", hv)
-	b.pressed.connect(UiKit._click)
-	b.pressed.connect(func(): _open(m))
-	var h := HBoxContainer.new()
-	h.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	h.offset_left = 14 * _u
-	h.offset_right = -14 * _u
-	h.add_theme_constant_override("separation", int(12 * _u))
-	h.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	b.add_child(h)
-	var ic := TextureRect.new()
-	ic.texture = UiKit.art("lp_i_chest" if m.get("kind") == "reward" else "yt_i_mail")
-	ic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	ic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	ic.custom_minimum_size = Vector2(48, 48) * _u
-	ic.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	ic.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	h.add_child(ic)
-	var v := VBoxContainer.new()
-	v.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	v.alignment = BoxContainer.ALIGNMENT_CENTER
-	v.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var u := _u
+	var p := Tg.plate(Color("1f626a") if on else Tg.PANEL, Vector2(12, 7) * u)
+	p.custom_minimum_size.y = 62.0 * u
+	var h := Tg.row(u, 12.0)
+	p.add_child(h)
+	h.add_child(Tg.pic(UiKit.art("tg_i_chest" if m.get("kind") == "reward" else "tg_i_mail"), Vector2(30, 30) * u))
+	var v := Tg.col(u, 0.0)
+	v.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	h.add_child(v)
-	var t := _text(title_of(m) + ("  +%d QUT" % int(m.qut) if waiting(m) else ""), 18, Yurt.CREAM)
-	t.clip_text = true
-	t.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
-	t.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	v.add_child(t)
-	var w := _text(when(float(m.get("at", 0))), 14, Yurt.SOFT)
-	w.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	v.add_child(w)
+	v.add_child(Tg.para(title_of(m), 17.0, u, Tg.TEXT, true, Tg.HEAVY if not m.get("read", false) else Tg.BOLD))
+	v.add_child(Tg.para(when(float(m.get("at", 0))), 15.0, u, Tg.TEXT if on else Tg.MUTED, true, Tg.BODY))
+	if waiting(m):
+		h.add_child(Tg.words("+%d Qut" % int(m.qut), 17.0 * u, Tg.LIGHT_GOLD, false, Tg.HEAVY))
 	if not m.get("read", false):
-		var dot := ColorRect.new()
+		var dot := Control.new()
 		dot.name = "Unread"
-		dot.color = Color("e04a3a")
-		dot.custom_minimum_size = Vector2(12, 12) * _u
+		dot.custom_minimum_size = Vector2(14, 14) * u
 		dot.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		dot.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		dot.draw.connect(func(): Tg.poly(dot, Tg.diamond(dot.size / 2.0, 7.0 * u), Color("e04a3a")))
 		h.add_child(dot)
-	return b
-
-
-## The open letter on parchment: the title, when, the words, the reward, Götür / Sil
-func _detail(m: Dictionary) -> Control:
-	var p := PanelContainer.new()
-	p.name = "Letter"
-	var sb := UiKit.box(Color("e9d8b4"), 6, Color("6b4526"))
-	sb.set_border_width_all(3)
-	sb.content_margin_left = 22 * _u
-	sb.content_margin_right = 22 * _u
-	sb.content_margin_top = 18 * _u
-	sb.content_margin_bottom = 18 * _u
-	sb.shadow_color = Color(0, 0, 0, 0.4)
-	sb.shadow_size = 6
-	p.add_theme_stylebox_override("panel", sb)
-	var v := VBoxContainer.new()
-	v.add_theme_constant_override("separation", int(8 * _u))
-	p.add_child(v)
-	var ink := Color("3a2410")
-	var t := UiKit.title(I18n.upper(title_of(m)), int(22 * _u), ink)
-	t.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	v.add_child(t)
-	v.add_child(UiKit.label(when(float(m.get("at", 0))), int(14 * _u), Color("7a5a3a")))
-	var words := body_of(m)
-	if words != "":
-		var bl := UiKit.label(words, int(17 * _u), ink)
-		bl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		v.add_child(bl)
-	if m.get("kind") == "reward" and int(m.get("qut", 0)) > 0:
-		var gift := PanelContainer.new()
-		var gb := UiKit.box(Color(0, 0, 0, 0.08), 6, Color("b89a6a"))
-		gb.set_border_width_all(1)
-		gb.set_content_margin_all(10 * _u)
-		gift.add_theme_stylebox_override("panel", gb)
-		v.add_child(gift)
-		var gh := HBoxContainer.new()
-		gh.add_theme_constant_override("separation", int(10 * _u))
-		gift.add_child(gh)
-		var coin := TextureRect.new()
-		coin.texture = UiKit.art("lp_i_chest")
-		coin.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-		coin.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-		coin.custom_minimum_size = Vector2(40, 40) * _u
-		gh.add_child(coin)
-		var amount := UiKit.title("+%d QUT" % int(m.qut), int(22 * _u), ink)
-		amount.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		gh.add_child(amount)
-		if m.get("claimed", false):
-			gh.add_child(UiKit.label("✓ " + I18n.t("Götürüldü"), int(15 * _u), Color("3f7a2c"), true))
-	var acts := HBoxContainer.new()
-	acts.add_theme_constant_override("separation", int(10 * _u))
-	v.add_child(acts)
-	var id := String(m.id)
-	if waiting(m):
-		var take := Yurt.gold_button(I18n.upper(I18n.t("Götür")), func(): _act("/api/mail/claim", {"id": id}), not busy, 54.0 * _u)
-		take.name = "Claim"
-		take.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		acts.add_child(take)
-	else:
-		var del := Yurt.plate_button(I18n.upper(I18n.t("Sil")), func():
-			open_id = ""
-			_act("/api/mail/delete", {"id": id}), null, not busy, 54.0 * _u)
-		del.name = "Delete"
-		del.autowrap_mode = TextServer.AUTOWRAP_OFF
-		del.custom_minimum_size.x = 150.0 * _u
-		for st in ["normal", "hover", "pressed", "hover_pressed"]:
-			var rb := Yurt.wood_box(16, true)
-			rb.modulate_color = {"normal": Color.WHITE, "hover": Color(1.12, 1.08, 1.04), "pressed": Color(0.82, 0.8, 0.78), "hover_pressed": Color(0.82, 0.8, 0.78)}[st]
-			del.add_theme_stylebox_override(st, rb)
-		acts.add_child(del)
+	var b := Tg.tap(null, Rect2(), func(): _open(m))
+	b.name = "Mail_" + String(m.id)
+	b.mouse_filter = Control.MOUSE_FILTER_PASS
+	b.tooltip_text = title_of(m)
+	p.add_child(b)
 	return p
 
 
-func _section() -> Array:
-	var p := PanelContainer.new()
-	p.add_theme_stylebox_override("panel", Yurt.box_of("yt_panel_s", 43, 1.0, Vector4(18, 16, 18, 18) * _u))
-	var v := VBoxContainer.new()
-	v.add_theme_constant_override("separation", int(8 * _u))
+## The open letter: the title, when, the words, the reward on the red carpet, Götür / Sil
+func _detail(m: Dictionary) -> Control:
+	var u := _u
+	var p := Tg.plate(Tg.PANEL, Vector2(16, 13) * u)
+	p.name = "Letter"
+	var v := Tg.col(u, 8.0)
 	p.add_child(v)
-	return [p, v]
-
-
-func _text(text: String, size_px: float, color: Color) -> Label:
-	var l := UiKit.label(text, int(size_px * _u), color, true)
-	l.set_meta("ts", true)
-	l.autowrap_mode = TextServer.AUTOWRAP_OFF
-	l.add_theme_color_override("font_outline_color", Yurt.OUTLINE)
-	l.add_theme_constant_override("outline_size", maxi(2, roundi(size_px * 0.16 * _u)))
-	return l
+	var head := Tg.row(u, 6.0)
+	head.add_child(Tg.para(title_of(m), 21.0, u, Tg.TEXT, true, Tg.TITLE))
+	# a code or a link in a letter can be taken along
+	head.add_child(Tg.copy_sign((title_of(m) + "\n" + body_of(m)).strip_edges() if body_of(m) == "" else body_of(m), u))
+	v.add_child(head)
+	v.add_child(Tg.para(when(float(m.get("at", 0))), 15.0, u, Tg.MUTED, true, Tg.BODY))
+	var words := body_of(m)
+	if words != "":
+		v.add_child(Tg.para(words, 17.0, u, Tg.TEXT, true, Tg.BODY))
+	if m.get("kind") == "reward" and int(m.get("qut", 0)) > 0:
+		var gift := Tg.carpet_box(u, Vector2(26, 12))
+		v.add_child(gift)
+		var gh := Tg.row(u, 10.0)
+		gift.add_child(gh)
+		gh.add_child(Tg.pic(UiKit.art("tg_i_chest"), Vector2(32, 32) * u))
+		gh.add_child(Tg.para("+%d Qut" % int(m.qut), 22.0, u, Tg.LIGHT_GOLD, true, Tg.HEAVY))
+		if m.get("claimed", false):
+			gh.add_child(Tg.words(I18n.t("Götürüldü"), 16.0 * u, Tg.ONLINE, false, Tg.HEAVY))
+			gh.add_child(Tg.sign_of("check", 18.0, Tg.ONLINE, u))
+	var id := String(m.id)
+	if waiting(m):
+		var take := Tg.button(I18n.t("Götür"), func(): _act("/api/mail/claim", {"id": id}), true, u, 56.0, not busy, "", 21.0)
+		take.name = "Claim"
+		v.add_child(take)
+	else:
+		var del := Tg.button(I18n.t("Sil"), func():
+			open_id = ""
+			_act("/api/mail/delete", {"id": id}), false, u, 46.0, not busy, "", 18.0)
+		del.name = "Delete"
+		del.custom_minimum_size.x = 130.0 * u
+		del.size_flags_horizontal = Control.SIZE_SHRINK_END
+		v.add_child(del)
+	return p

@@ -452,6 +452,10 @@ func _scroll_hint() -> void:
 		tw.tween_property(sc, "scroll_vertical", sc.scroll_vertical + int(sc.size.y * 0.8), 0.35).set_trans(Tween.TRANS_SINE))
 	more.name = "ScrollMore"
 	more.tooltip_text = I18n.t("Aşağı sürüşdür")
+	# a finger that starts on the arrow still drags the page
+	more.gui_input.connect(func(e: InputEvent):
+		if e is InputEventScreenDrag and is_instance_valid(sc):
+			sc.scroll_vertical -= roundi(e.relative.y))
 	more.draw.connect(func():
 		var m := more.size / 2.0
 		Tg.poly(more, Tg.diamond(m, 19.0 * u), Tg.GOLD_LOW)

@@ -265,39 +265,18 @@ static func button(text: String, cb: Callable, kind := "second", enabled := true
 ## A question over the screen: a title, a sentence and one button under another ([text, kind, callback], ...).
 ## Android's Back and a tap outside close it without choosing. Returns the cover.
 static func ask(host: Control, title_text: String, body: String, choices: Array) -> Control:
-	var cover := ColorRect.new()
+	var tg = load("res://scripts/ui/tg.gd")
+	var u: float = tg.unit(host.get_viewport_rect().size)
+	var cover: ColorRect = tg.veil(host)
 	cover.name = "Ask"
-	cover.color = Color(0.04, 0.03, 0.02, 0.72)
-	cover.set_anchors_preset(Control.PRESET_FULL_RECT)
-	cover.gui_input.connect(func(e: InputEvent):
-		if e is InputEventMouseButton and e.pressed:
-			cover.queue_free())
-	host.add_child(cover)
-	var center := CenterContainer.new()
-	center.set_anchors_preset(Control.PRESET_FULL_RECT)
-	center.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	cover.add_child(center)
-	var panel := PanelContainer.new()
-	panel.add_theme_stylebox_override("panel", Yurt.small_box("yt_panel", int(Yurt.PANEL_CORNER), 0.62, Vector4(26, 22, 26, 24)))
-	panel.custom_minimum_size.x = minf(520.0, host.get_viewport_rect().size.x - 28.0)
-	center.add_child(panel)
-	var v := VBoxContainer.new()
-	v.add_theme_constant_override("separation", 14)
-	panel.add_child(v)
-	var head := HBoxContainer.new()
-	v.add_child(head)
-	var t := title(title_text, 26, Yurt.LABEL_GOLD)
-	t.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	head.add_child(t)
-	head.add_child(Screens.close_btn(func(): cover.queue_free(), 46.0))
-	var why := label(body, 20, TEXT)
-	why.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	v.add_child(why)
+	var v: VBoxContainer = tg.window(cover, u)
+	tg.window_head(v, title_text, u, func(): cover.queue_free())
+	v.add_child(tg.para(body, 17.0, u, tg.TEXT, true, tg.BODY))
 	for c in choices:
 		var cb: Callable = c[2]
-		var b := button(c[0], func():
+		var b: Button = tg.fit(tg.button(c[0], func():
 			cover.queue_free()
-			cb.call(), c[1])
+			cb.call(), c[1] == "main", u, 56.0, true, "", 20.0), 260.0, u)
 		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		v.add_child(b)
 	return cover

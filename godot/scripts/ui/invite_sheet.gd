@@ -6,6 +6,10 @@ extends RefCounted
 ## The reward: qut.invite.qut Qut for both once the new player finishes their first online game that counts.
 ## The server decides everything (server/invites.ts: GET /api/invite, POST /api/invite/redeem).
 
+const Tg := preload("res://scripts/ui/tg.gd")
+const RED := Color("ffa08c")
+
+
 ## A code as typed: spaces and dashes out, capitals (a Turkish "i" reads as I)
 static func norm(s: String) -> String:
 	return s.strip_edges().replace(" ", "").replace("-", "").replace("İ", "I").replace("ı", "I").to_upper()
@@ -17,163 +21,120 @@ static func share_text(d: Dictionary) -> String:
 
 
 static func open(host: Control, on_friend := Callable()) -> Control:
-	var cover := ColorRect.new()
+	var u := Tg.unit(host.get_viewport_rect().size)
+	var cover := Tg.veil(host)
 	cover.name = "InviteSheet"
-	cover.color = Color(0.04, 0.03, 0.02, 0.72)
-	cover.set_anchors_preset(Control.PRESET_FULL_RECT)
-	cover.gui_input.connect(func(e: InputEvent):
-		if (e is InputEventMouseButton or e is InputEventScreenTouch) and e.pressed:
-			cover.queue_free())
-	host.add_child(cover)
-	var center := CenterContainer.new()
-	center.set_anchors_preset(Control.PRESET_FULL_RECT)
-	center.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	cover.add_child(center)
-	var panel := PanelContainer.new()
-	panel.add_theme_stylebox_override("panel", Yurt.small_box("yt_panel", int(Yurt.PANEL_CORNER), 0.62, Vector4(26, 22, 26, 24)))
-	panel.custom_minimum_size.x = minf(560.0, host.get_viewport_rect().size.x - 28.0)
-	panel.gui_input.connect(func(_e: InputEvent): panel.accept_event())
-	center.add_child(panel)
-	var v := VBoxContainer.new()
-	v.add_theme_constant_override("separation", 12)
-	panel.add_child(v)
-	var hr := HBoxContainer.new()
-	hr.add_theme_constant_override("separation", 12)
-	v.add_child(hr)
-	var t := UiKit.title(I18n.upper(I18n.t("Dostunu dəvət et")), 26, Yurt.LABEL_GOLD)
-	t.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	t.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	t.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	hr.add_child(t)
-	hr.add_child(Screens.close_btn(func(): cover.queue_free()))
-	var body := VBoxContainer.new()
-	body.add_theme_constant_override("separation", 12)
+	var v := Tg.sheet(cover, I18n.t("Dostunu dəvət et"), u)
+	var body := Tg.col(u, 9.0)
 	v.add_child(body)
-	body.add_child(UiKit.label(I18n.t("Yüklənir…"), 18, UiKit.DIM))
-	_load(body, on_friend)
+	body.add_child(Tg.mid(I18n.t("Yüklənir…"), 17.0, u, Tg.MUTED))
+	_load(body, on_friend, u)
 	return cover
 
 
-static func _load(body: VBoxContainer, on_friend: Callable) -> void:
+static func _load(body: VBoxContainer, on_friend: Callable, u: float) -> void:
 	var r: Dictionary = await Net.call_api("GET", "/api/invite", null, Net.invite_device())
 	if not is_instance_valid(body):
 		return
 	for c in body.get_children():
 		c.queue_free()
 	if not r.ok:
-		body.add_child(UiKit.label(r.error, 18, UiKit.DANGER, true))
+		body.add_child(Tg.para(r.error, 17.0, u, RED))
 		return
-	_fill(body, r.data, on_friend)
+	_fill(body, r.data, on_friend, u)
 
 
-static func _fill(body: VBoxContainer, d: Dictionary, on_friend: Callable) -> void:
+static func _fill(body: VBoxContainer, d: Dictionary, on_friend: Callable, u: float) -> void:
 	var qut := int(d.get("qut", 500))
-	var lead := UiKit.label(I18n.t("Dostun qeydiyyatda sənin kodunu yazsın. O, ilk onlayn oyununu bitirəndə ikiniz də {qut} Qut alacaqsınız.", {"qut": qut}), 17, UiKit.TEXT, true)
-	lead.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	body.add_child(lead)
-	# the code, large, and the link under it
-	var code_box := PanelContainer.new()
-	code_box.add_theme_stylebox_override("panel", UiKit.box(Color(UiKit.BG, 0.85), 14, UiKit.GOLD))
-	var cv := VBoxContainer.new()
-	cv.add_theme_constant_override("separation", 2)
+	body.add_child(Tg.para(I18n.t("Dostun qeydiyyatda sənin kodunu yazsın. O, ilk onlayn oyununu bitirəndə ikiniz də {qut} Qut alacaqsınız.", {"qut": qut}), 16.0, u, Tg.TEXT, true, Tg.BODY))
+	# the code, large, and the link under it: a gift, so on the red carpet
+	var code_box := Tg.carpet_box(u)
+	var cv := Tg.col(u, 1.0)
 	code_box.add_child(cv)
-	var cap := UiKit.label(I18n.t("Sənin dəvət kodun"), 15, UiKit.DIM)
-	cap.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	cv.add_child(cap)
-	var code := UiKit.title(String(d.get("code", "")), 40, Yurt.LABEL_GOLD)
+	cv.add_child(Tg.mid(I18n.t("Sənin dəvət kodun"), 15.0, u))
+	var ch := Tg.row(u, 4.0)
+	ch.alignment = BoxContainer.ALIGNMENT_CENTER
+	var code := Tg.words(String(d.get("code", "")), 34.0 * u, Tg.LIGHT_GOLD, false, Tg.HEAVY)
 	code.name = "InviteCode"
-	code.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	cv.add_child(code)
-	var link := UiKit.label(String(d.get("link", "")), 14, UiKit.DIM)
-	link.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	ch.add_child(code)
+	ch.add_child(Tg.copy_sign(String(d.get("code", "")), u, I18n.t("Kodu kopyala")))
+	cv.add_child(ch)
+	var link := Tg.mid(String(d.get("link", "")), 14.0, u, Tg.TEXT, Tg.BODY)
 	link.autowrap_mode = TextServer.AUTOWRAP_ARBITRARY
 	cv.add_child(link)
 	body.add_child(code_box)
-	var said := UiKit.label("", 16, Color("7fd6c9"))
-	said.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	var said := Tg.mid("", 16.0, u, Tg.ONLINE)
+	said.hide()
 	var msg := share_text(d)
-	var row := HBoxContainer.new()
-	row.add_theme_constant_override("separation", 8)
-	var copy := Yurt.gold_button(I18n.upper(I18n.t("Kopyala")), func():
+	var copy := Tg.button(I18n.t("Kopyala"), func():
 		DisplayServer.clipboard_set(msg)
-		said.text = I18n.t("Kopyalandı: dostuna göndər"), true, 50.0)
+		said.text = I18n.t("Kopyalandı: dostuna göndər")
+		said.show(), true, u, 56.0, true, "", 21.0)
 	copy.name = "CopyInvite"
-	row.add_child(copy)
-	var wa := Yurt.plate_button("WhatsApp", func(): OS.shell_open("https://wa.me/?text=" + msg.uri_encode()), null, true, 50.0)
-	wa.name = "ShareWhatsApp"
-	row.add_child(wa)
-	var tg := Yurt.plate_button("Telegram", func(): OS.shell_open("https://t.me/share/url?url=%s&text=%s" % [String(d.get("link", "")).uri_encode(), msg.uri_encode()]), null, true, 50.0)
-	tg.name = "ShareTelegram"
-	row.add_child(tg)
-	# three equal buttons on one row: a word each, never broken over two lines
-	for b in [copy, wa, tg]:
-		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		b.custom_minimum_size.x = 0
-		b.autowrap_mode = TextServer.AUTOWRAP_OFF
-		b.clip_text = true
-		b.add_theme_font_size_override("font_size", 16)
-	copy.size_flags_stretch_ratio = 1.4
-	body.add_child(row)
+	body.add_child(copy)
 	body.add_child(said)
-	var stats := UiKit.label(I18n.t("Dəvət etdiklərin: {n} · Hədiyyə: {m} / {max}", {"n": int(d.get("invited", 0)), "m": int(d.get("rewarded", 0)), "max": int(d.get("maxRewards", 10))}), 16, UiKit.DIM)
+	var row := Tg.row(u, 8.0)
+	var wa := Tg.button("WhatsApp", func(): OS.shell_open("https://wa.me/?text=" + msg.uri_encode()), false, u, 48.0, true, "", 18.0)
+	wa.name = "ShareWhatsApp"
+	var tg := Tg.button("Telegram", func(): OS.shell_open("https://t.me/share/url?url=%s&text=%s" % [String(d.get("link", "")).uri_encode(), msg.uri_encode()]), false, u, 48.0, true, "", 18.0)
+	tg.name = "ShareTelegram"
+	for b in [wa, tg]:
+		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		row.add_child(b)
+	body.add_child(row)
+	var stats := Tg.mid(I18n.t("Dəvət etdiklərin: {n} · Hədiyyə: {m} / {max}", {"n": int(d.get("invited", 0)), "m": int(d.get("rewarded", 0)), "max": int(d.get("maxRewards", 10))}), 16.0, u, Tg.MUTED)
 	stats.name = "InviteStats"
-	stats.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	body.add_child(stats)
 	var by = d.get("invitedBy")
 	if by is Dictionary:
-		var who := UiKit.label(I18n.t("Səni {name} dəvət edib.", {"name": by.get("name", "")}), 16, UiKit.DIM)
-		who.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		body.add_child(who)
+		body.add_child(Tg.mid(I18n.t("Səni {name} dəvət edib.", {"name": by.get("name", "")}), 16.0, u, Tg.MUTED))
 	if d.get("canEnter", false):
-		_enter_box(body, d, on_friend)
+		_enter_box(body, d, on_friend, u)
 
 
 ## A friend's code, while my account is new
-static func _enter_box(body: VBoxContainer, d: Dictionary, on_friend: Callable) -> void:
-	body.add_child(HSeparator.new())
-	var head := UiKit.label(I18n.t("Dostunun kodu var?"), 18, UiKit.TEXT, true)
-	body.add_child(head)
-	var when := UiKit.label(I18n.t("Hesab açılandan sonra {days} gün ərzində yaza bilərsən. Qalıb: {n} gün.", {"days": int(d.get("days", 7)), "n": int(d.get("daysLeft", 0))}), 15, UiKit.DIM)
-	when.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	body.add_child(when)
-	var h := HBoxContainer.new()
-	h.add_theme_constant_override("separation", 8)
-	body.add_child(h)
-	var e := LineEdit.new()
+static func _enter_box(body: VBoxContainer, d: Dictionary, on_friend: Callable, u: float) -> void:
+	var p := Tg.plate(Tg.TILE, Vector2(12, 10) * u)
+	body.add_child(p)
+	var v := Tg.col(u, 6.0)
+	p.add_child(v)
+	v.add_child(Tg.para(I18n.t("Dostunun kodu var?"), 18.0, u, Tg.TEXT, true, Tg.TITLE))
+	v.add_child(Tg.para(I18n.t("Hesab açılandan sonra {days} gün ərzində yaza bilərsən. Qalıb: {n} gün.", {"days": int(d.get("days", 7)), "n": int(d.get("daysLeft", 0))}), 15.0, u, Tg.MUTED, true, Tg.BODY))
+	var h := Tg.row(u, 8.0)
+	v.add_child(h)
+	var e := Tg.field(u, I18n.t("Dəvət kodu"))
 	e.name = "FriendCode"
-	e.placeholder_text = I18n.t("Dəvət kodu")
-	e.custom_minimum_size = Vector2(0, 54)
-	e.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	e.max_length = 9
-	e.add_theme_font_override("font", UiKit.font("Commissioner_700Bold"))
-	e.add_theme_font_size_override("font_size", 22)
+	Tg.paste_sign(e, u, "[A-Za-z0-9]{4}-[A-Za-z0-9]{4}")
 	e.alignment = HORIZONTAL_ALIGNMENT_CENTER
 	h.add_child(e)
-	var say := UiKit.label("", 16, UiKit.DIM, true)
-	say.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	var say := Tg.para("", 16.0, u, Tg.MUTED)
+	say.hide()
 	var busy := [false]
 	var send := func():
 		var c := norm(e.text)
 		if c == "" or busy[0]:
 			return
 		busy[0] = true
+		say.show()
 		say.text = I18n.t("Yoxlanılır…")
-		say.add_theme_color_override("font_color", UiKit.DIM)
+		say.add_theme_color_override("font_color", Tg.MUTED)
 		var r: Dictionary = await Net.call_api("POST", "/api/invite/redeem", {"code": c}, Net.invite_device())
 		busy[0] = false
 		if not is_instance_valid(say):
 			return
 		if r.ok:
 			say.text = I18n.t("{name} ilə dost oldunuz. İlk onlayn oyunundan sonra ikiniz də {qut} Qut alacaqsınız.", {"name": r.data.get("friend", ""), "qut": int(r.data.get("qut", 500))})
-			say.add_theme_color_override("font_color", Color("7fd6c9"))
+			say.add_theme_color_override("font_color", Tg.ONLINE)
 			e.editable = false
 			if on_friend.is_valid():
 				on_friend.call()
 		else:
 			say.text = r.error
-			say.add_theme_color_override("font_color", UiKit.DANGER)
+			say.add_theme_color_override("font_color", RED)
 	e.text_submitted.connect(func(_t): send.call())
-	var go := Yurt.gold_button(I18n.upper(I18n.t("Yaz")), send, true, 54.0)
+	var go := Tg.button(I18n.t("Yaz"), send, false, u, 46.0, true, "", 18.0)
 	go.name = "SendFriendCode"
+	go.custom_minimum_size.x = 96.0 * u
 	h.add_child(go)
-	body.add_child(say)
+	v.add_child(say)

@@ -115,6 +115,7 @@ static func open_coupon(host: Control, u: float) -> void:
 	var e := Tg.field(u, I18n.t("Kupon kodu"))
 	e.name = "CouponEdit"
 	e.max_length = 32
+	Tg.paste_sign(e, u)
 	e.alignment = HORIZONTAL_ALIGNMENT_CENTER
 	e.text_changed.connect(func(x: String):
 		var up := x.replace("İ", "I").replace("ı", "I").to_upper()

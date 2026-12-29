@@ -245,12 +245,19 @@ func _cards(can: bool) -> Array:
 	_code_edit.max_length = 6
 	_code_edit.virtual_keyboard_type = LineEdit.KEYBOARD_TYPE_NUMBER
 	_code_edit.text_submitted.connect(func(_x): _join())
-	var join := Tg.metal(null, Rect2(0, 0, 58.0 * _u, 46.0 * _u), false, _u, _join)
+	if not _wide:
+		# room for the paste sign in the narrow field
+		_code_edit.alignment = HORIZONTAL_ALIGNMENT_LEFT
+		for st in ["normal", "focus", "read_only"]:
+			_code_edit.get_theme_stylebox(st).content_margin_left = 9.0 * _u
+			_code_edit.get_theme_stylebox(st).content_margin_right = 6.0 * _u
+	Tg.paste_sign(_code_edit, _u, "\\d{6}", 32.0)
+	var join := Tg.metal(null, Rect2(0, 0, 50.0 * _u, 46.0 * _u), false, _u, _join)
 	join.name = "JoinRoom"
-	join.custom_minimum_size = Vector2(58, 46) * _u
+	join.custom_minimum_size = Vector2(50, 46) * _u
 	join.tooltip_text = I18n.t("Qoşul")
 	var arrow := Tg.sign_of("arrow", 20.0, Tg.TEXT, _u)
-	arrow.position = Vector2(19, 11) * _u
+	arrow.position = Vector2(15, 11) * _u
 	arrow.size = arrow.custom_minimum_size
 	join.add_child(arrow)
 	if not can:

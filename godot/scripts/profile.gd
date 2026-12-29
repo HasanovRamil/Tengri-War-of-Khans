@@ -179,10 +179,15 @@ func _hero() -> PanelContainer:
 	id.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	hr.add_child(id)
 	var full := str(me.get("name", Net.user_name))
-	var nm := Tg.label(full, 25.0 * _u, Tg.TEXT, (205.0 if not _wide else 225.0) * _u, Tg.TITLE)
+	var nm := Tg.label(full, 25.0 * _u, Tg.TEXT, (168.0 if not _wide else 188.0) * _u, Tg.TITLE)
 	nm.name = "Name"
 	nm.custom_minimum_size.y = nm.size.y
-	id.add_child(nm)
+	var nr := _h(2)
+	nr.add_child(nm)
+	nm.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	# a friend is added by this name
+	nr.add_child(Tg.copy_sign(full, _u, "", 36.0))
+	id.add_child(nr)
 	var w: Dictionary = Store.wallet
 	if w.has("level"):
 		var line := _h(8)
@@ -504,6 +509,7 @@ func _build_edit_form(v: VBoxContainer) -> void:
 			v.add_child(_t(I18n.t("E-poçtu təsdiqlə"), 20, Tg.TEXT, true, Tg.TITLE))
 			var c: LineEdit = add_input.call("code", I18n.t("6 rəqəmli kod"), "000000", "")
 			c.max_length = 6
+			Tg.paste_sign(c, _u, "\\d{6}")
 			c.virtual_keyboard_type = LineEdit.KEYBOARD_TYPE_NUMBER
 	if edit_info != "":
 		v.add_child(_t(edit_info, 16, Tg.LIGHT_GOLD))

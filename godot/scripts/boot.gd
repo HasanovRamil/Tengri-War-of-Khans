@@ -295,52 +295,60 @@ func _show() -> void:
 	_bar = CanvasLayer.new()
 	_bar.layer = 100
 	add_child(_bar)
+	# the look of ui/tg.gd, written out: this script names no other script of the game
+	var vs := get_viewport().get_visible_rect().size
+	var u := vs.y / 620.0 if vs.x > vs.y * 1.15 else minf(vs.x / 390.0, vs.y / 640.0)
 	var row := PanelContainer.new()
-	row.set_anchors_and_offsets_preset(Control.PRESET_CENTER_TOP, Control.PRESET_MODE_MINSIZE, 12)
+	row.set_anchors_and_offsets_preset(Control.PRESET_CENTER_TOP, Control.PRESET_MODE_MINSIZE, int(10 * u))
 	row.grow_horizontal = Control.GROW_DIRECTION_BOTH
 	var sb := StyleBoxFlat.new()
-	sb.bg_color = Color(0.11, 0.085, 0.06, 0.96)
-	sb.border_color = Color("6c5c4f")
-	sb.set_border_width_all(1)
-	sb.set_corner_radius_all(14)
-	sb.content_margin_left = 18
-	sb.content_margin_right = 8
-	sb.content_margin_top = 8
-	sb.content_margin_bottom = 8
-	sb.shadow_color = Color(0, 0, 0, 0.45)
-	sb.shadow_size = 10
+	sb.bg_color = Color("0f3540")
+	sb.border_color = Color("ebc470")
+	sb.border_width_top = roundi(3 * u)
+	sb.content_margin_left = 14 * u
+	sb.content_margin_right = 4 * u
+	sb.content_margin_top = 7 * u
+	sb.content_margin_bottom = 7 * u
 	row.add_theme_stylebox_override("panel", sb)
 	_bar.add_child(row)
 	var h := HBoxContainer.new()
-	h.add_theme_constant_override("separation", 12)
+	h.add_theme_constant_override("separation", int(9 * u))
 	row.add_child(h)
+	var heavy: Font = load("res://fonts/AlegreyaSans_800ExtraBold.ttf") if ResourceLoader.exists("res://fonts/AlegreyaSans_800ExtraBold.ttf") else null
 	var msg := Label.new()
-	msg.text = "✨ " + str(w[kind])
-	msg.add_theme_color_override("font_color", Color("f3e9d2"))
-	msg.add_theme_font_size_override("font_size", 20)
+	msg.text = str(w[kind])
+	msg.add_theme_color_override("font_color", Color("f7eacb"))
+	msg.add_theme_font_size_override("font_size", roundi(17 * u))
 	msg.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	h.add_child(msg)
 	var btn := Button.new()
 	btn.text = str(w[kind + "_btn"])
-	btn.add_theme_font_size_override("font_size", 20)
-	btn.add_theme_color_override("font_color", Color("2d2620"))
-	btn.add_theme_color_override("font_hover_color", Color("2d2620"))
-	btn.add_theme_color_override("font_pressed_color", Color("2d2620"))
+	btn.custom_minimum_size.y = 44 * u
+	btn.add_theme_font_size_override("font_size", roundi(17 * u))
+	for c in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color"]:
+		btn.add_theme_color_override(c, Color("2b1608"))
 	for st in ["normal", "hover", "pressed", "focus"]:
 		var b := StyleBoxFlat.new()
-		b.bg_color = Color("e9b949") if st != "hover" else Color("f2c862")
-		b.set_corner_radius_all(10)
-		b.content_margin_left = 16
-		b.content_margin_right = 16
-		b.content_margin_top = 6
-		b.content_margin_bottom = 6
+		b.bg_color = Color("e5ae48") if st != "hover" else Color("f7d179")
+		b.border_color = Color("8f5718")
+		b.border_width_bottom = roundi(4 * u)
+		b.content_margin_left = 14 * u
+		b.content_margin_right = 14 * u
 		btn.add_theme_stylebox_override(st, b)
 	btn.pressed.connect(_act)
 	h.add_child(btn)
+	for x in [msg, btn]:
+		x.add_theme_constant_override("outline_size", 0)
+		if heavy != null:
+			x.add_theme_font_override("font", heavy)
 	var close := Button.new()
-	close.text = "✕"
 	close.flat = true
-	close.add_theme_color_override("font_color", Color("a3a8c6"))
+	close.custom_minimum_size = Vector2(44, 44) * u
+	close.draw.connect(func():
+		var m := close.size / 2.0
+		var d := 7.0 * u
+		close.draw_line(m - Vector2(d, d), m + Vector2(d, d), Color("a9c6c4"), 3.0 * u, true)
+		close.draw_line(m + Vector2(-d, d), m + Vector2(d, -d), Color("a9c6c4"), 3.0 * u, true))
 	close.pressed.connect(func(): _bar.queue_free(); _bar = null)
 	h.add_child(close)
 

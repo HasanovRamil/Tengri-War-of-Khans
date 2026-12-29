@@ -748,7 +748,205 @@ static func field(u: float, hint: String) -> LineEdit:
 		sb.content_margin_left = 12.0 * u
 		sb.content_margin_right = 12.0 * u
 		e.add_theme_stylebox_override(st, sb)
+	clip_ready(e, u)
+	_web_prompt(e)
 	return e
+
+
+## A phone's browser gives the game no keyboard of its own: the browser's box asks for the words (pasting works there)
+static func _web_prompt(e: LineEdit) -> void:
+	if not (OS.has_feature("web") and DisplayServer.is_touchscreen_available()):
+		return
+	e.set_meta("_last_prompt", 0)
+	e.gui_input.connect(func(ev: InputEvent):
+		var tapped: bool = (ev is InputEventScreenTouch and ev.pressed) or (ev is InputEventMouseButton and ev.pressed and ev.button_index == MOUSE_BUTTON_LEFT)
+		var now := Time.get_ticks_msec()
+		if not tapped or now - int(e.get_meta("_last_prompt", 0)) < 450:
+			return
+		e.set_meta("_last_prompt", now)
+		var res = JavaScriptBridge.eval("window.prompt(%s, %s)" % [JSON.stringify(e.placeholder_text), JSON.stringify("" if e.secret else e.text)])
+		if res != null:
+			e.text = str(res)
+			e.text_changed.emit(e.text))
+
+
+# ---------- copy and paste ----------
+
+
+## What the clipboard holds, given to cb(text). A browser hands it over only later, after its own question
+static func clip_get(cb: Callable) -> void:
+	if not OS.has_feature("web"):
+		cb.call(DisplayServer.clipboard_get())
+		return
+	var nav = JavaScriptBridge.get_interface("navigator")
+	if nav == null or nav.clipboard == null:
+		cb.call(DisplayServer.clipboard_get())
+		return
+	_web_clip = JavaScriptBridge.create_callback(func(args): cb.call(str(args[0]) if args.size() > 0 else ""))
+	nav.clipboard.readText().then(_web_clip)
+
+
+## (kept while the browser answers)
+static var _web_clip = null
+
+
+## Pastes into a field. `pick` (a pattern) takes only the code out of a whole copied message
+static func paste_into(e: Control, pick := "") -> void:
+	clip_get(func(got: String):
+		if not is_instance_valid(e) or got == "" or not e.get("editable"):
+			return
+		if e is TextEdit:
+			e.insert_text_at_caret(got)
+			return
+		var line := " ".join(got.replace("\r", "").split("\n", false)).strip_edges()
+		if pick != "":
+			var found := RegEx.create_from_string(pick).search(line)
+			if found != null:
+				line = found.get_string()
+			e.text = ""
+		elif e.has_selection():
+			e.delete_text(e.get_selection_from_column(), e.get_selection_to_column())
+			e.deselect()
+		e.insert_text_at_caret(line)
+		e.text_changed.emit(e.text))
+
+
+static func copy_from(e: Control, cut := false) -> void:
+	var some: bool = e.has_selection()
+	var text: String = e.get_selected_text() if some else e.text
+	if text == "":
+		return
+	DisplayServer.clipboard_set(text)
+	if not cut:
+		return
+	if e is TextEdit:
+		if some:
+			e.delete_selection()
+		else:
+			e.text = ""
+			e.text_changed.emit()
+		return
+	if some:
+		e.delete_text(e.get_selection_from_column(), e.get_selection_to_column())
+		e.deselect()
+	else:
+		e.text = ""
+	e.text_changed.emit(e.text)
+
+
+const HOLD_SECONDS := 0.45
+
+
+## A field answers a long press (a phone) or a right click (a computer) with «Yapışdır · Kopyala · Kəs».
+## Godot's own menu came only on a right click, so on a phone nothing could be pasted
+static func clip_ready(e: Control, u: float) -> void:
+	e.set("context_menu_enabled", false)
+	var held := {"n": 0, "at": Vector2.ZERO}
+	e.gui_input.connect(func(ev: InputEvent):
+		if ev is InputEventMouseButton and ev.button_index == MOUSE_BUTTON_RIGHT and ev.pressed:
+			e.grab_focus()
+			clip_menu(e, ev.global_position, u)
+		elif ev is InputEventMouseButton and ev.button_index == MOUSE_BUTTON_LEFT:
+			held.n += 1
+			if not ev.pressed:
+				return
+			held.at = ev.global_position
+			var mine: int = held.n
+			e.get_tree().create_timer(HOLD_SECONDS).timeout.connect(func():
+				if is_instance_valid(e) and held.n == mine:
+					clip_menu(e, held.at, u))
+		elif ev is InputEventMouseMotion and (ev.global_position - held.at).length() > 10.0 * u:
+			held.n += 1)
+
+
+static func clip_menu(e: Control, at: Vector2, u: float) -> Control:
+	var layer := CanvasLayer.new()
+	layer.name = "ClipMenu"
+	layer.layer = 110
+	e.get_tree().root.add_child(layer)
+	var cover := Control.new()
+	cover.set_anchors_preset(Control.PRESET_FULL_RECT)
+	cover.mouse_filter = Control.MOUSE_FILTER_STOP
+	layer.add_child(cover)
+	var close := func():
+		if is_instance_valid(layer):
+			layer.queue_free()
+	cover.gui_input.connect(func(ev: InputEvent):
+		if ev is InputEventMouseButton and ev.pressed:
+			close.call())
+	e.tree_exiting.connect(close, CONNECT_ONE_SHOT)
+	var p := plate(PANEL, Vector2(3, 5) * u)
+	p.mouse_filter = Control.MOUSE_FILTER_STOP
+	p.draw.connect(func(): gold_line(p, p.size.x, 0.0, u))
+	cover.add_child(p)
+	var h := row(u, 0.0)
+	p.add_child(h)
+	var items := [["Paste", "Yapışdır", func(): paste_into(e, str(e.get_meta("paste_pick", "")))]]
+	# a hidden password is not copied
+	if e.get("text") != "" and e.get("secret") != true:
+		items.append(["Copy", "Kopyala", func(): copy_from(e)])
+		items.append(["Cut", "Kəs", func(): copy_from(e, true)])
+	for it in items:
+		var b := flat(I18n.t(it[1]), "", func():
+			it[2].call()
+			close.call(), u)
+		b.name = it[0]
+		h.add_child(b)
+	var sz := p.get_combined_minimum_size()
+	var vs := e.get_viewport_rect().size
+	p.size = sz
+	p.position = Vector2(clampf(at.x - sz.x / 2.0, 6.0 * u, maxf(6.0 * u, vs.x - sz.x - 6.0 * u)), at.y - sz.y - 22.0 * u)
+	if p.position.y < 6.0 * u:
+		p.position.y = at.y + 26.0 * u
+	return p
+
+
+## The paste sign at the right end of an empty field (codes, coupons): one tap and the code is in
+static func paste_sign(e: LineEdit, u: float, pick := "", w := 40.0) -> Button:
+	e.set_meta("paste_pick", pick)
+	var b := tap(e, Rect2(), func(): paste_into(e, pick))
+	b.name = "Paste"
+	b.tooltip_text = I18n.t("Yapışdır")
+	b.set_anchors_and_offsets_preset(Control.PRESET_RIGHT_WIDE)
+	b.offset_left = -w * u
+	if w >= 40.0:
+		for st in ["normal", "focus", "read_only"]:
+			e.get_theme_stylebox(st).content_margin_right = w * u
+	var t := icon(b, "tg_i_paste", Rect2())
+	t.set_anchors_preset(Control.PRESET_CENTER)
+	t.offset_left = -10.0 * u
+	t.offset_right = 10.0 * u
+	t.offset_top = -10.0 * u
+	t.offset_bottom = 10.0 * u
+	b.visible = e.text == ""
+	e.text_changed.connect(func(x: String): b.visible = x == "")
+	return b
+
+
+## A square that copies a text; a tick for a moment says it did
+static func copy_sign(text: String, u: float, tip := "", sz := 44.0) -> Button:
+	var b := tap(null, Rect2(), func(): DisplayServer.clipboard_set(text))
+	b.name = "Copy"
+	b.custom_minimum_size = Vector2(sz, sz) * u
+	b.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	b.mouse_filter = Control.MOUSE_FILTER_PASS
+	b.tooltip_text = tip if tip != "" else I18n.t("Kopyala")
+	var at := (sz - 20.0) / 2.0
+	var sheet_ := icon(b, "tg_i_copy", Rect2(at * u, at * u, 20.0 * u, 20.0 * u))
+	var tick := sign_of("check", 20.0, ONLINE, u)
+	tick.position = Vector2(at, at) * u
+	tick.size = tick.custom_minimum_size
+	tick.hide()
+	b.add_child(tick)
+	b.pressed.connect(func():
+		tick.show()
+		sheet_.hide()
+		var tw := b.create_tween()
+		tw.tween_interval(1.2)
+		tw.tween_callback(func():
+			tick.hide()
+			sheet_.show()))
+	return b
 
 
 # ---------- rulers and soldiers ----------
@@ -803,6 +1001,11 @@ static func option(ob: OptionButton, u: float) -> void:
 		sb.content_margin_left = 12.0 * u
 		sb.content_margin_right = 28.0 * u
 		ob.add_theme_stylebox_override(st, sb)
+	# the arrow of the fields, not Godot's own small one
+	ob.add_theme_icon_override("arrow", ImageTexture.create_from_image(Image.create_empty(1, 1, false, Image.FORMAT_RGBA8)))
+	ob.draw.connect(func():
+		var m := Vector2(ob.size.x - 19.0 * u, ob.size.y / 2.0)
+		ob.draw_polyline(PackedVector2Array([m + Vector2(-6, -3) * u, m + Vector2(0, 3.5) * u, m + Vector2(6, -3) * u]), RIM, 2.8 * u, true))
 	var pm := ob.get_popup()
 	var board := StyleBoxFlat.new()
 	board.bg_color = PANEL
@@ -933,6 +1136,8 @@ static func named_field(title: String, hint: String, text: String, u: float, sec
 	var e := field(u, hint)
 	e.text = text
 	e.secret = secret
+	if secret:
+		e.virtual_keyboard_type = LineEdit.KEYBOARD_TYPE_PASSWORD
 	v.add_child(e)
 	if secret:
 		for st in ["normal", "focus", "read_only"]:
@@ -1023,12 +1228,12 @@ static func sign_of(kind: String, size_px: float, color: Color, u: float) -> Con
 
 
 ## How far a task is: a thin bar
-static func progress(part: float, u: float) -> Control:
+static func progress(part: float, u: float, groove := TILE) -> Control:
 	var bar := Control.new()
 	bar.custom_minimum_size.y = 7.0 * u
 	bar.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	bar.draw.connect(func():
-		bar.draw_rect(Rect2(Vector2.ZERO, bar.size), TILE)
+		bar.draw_rect(Rect2(Vector2.ZERO, bar.size), groove)
 		bar.draw_rect(Rect2(0, 0, bar.size.x * clampf(part, 0.0, 1.0), bar.size.y), RIM))
 	return bar
 
@@ -1045,3 +1250,75 @@ static func eye(ci: CanvasItem, c: Vector2, color: Color, u: float, shut := fals
 	ci.draw_circle(c, 3.6 * u, color, true, -1.0, true)
 	if shut:
 		ci.draw_line(c + Vector2(-10, 9) * u, c + Vector2(10, -9) * u, color, 2.2 * u, true)
+
+
+# ---------- small builders ----------
+
+
+static func col(u: float, sep := 6.0) -> VBoxContainer:
+	var v := VBoxContainer.new()
+	v.add_theme_constant_override("separation", roundi(sep * u))
+	v.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	v.mouse_filter = Control.MOUSE_FILTER_PASS
+	return v
+
+
+static func row(u: float, sep := 8.0) -> HBoxContainer:
+	var h := HBoxContainer.new()
+	h.add_theme_constant_override("separation", roundi(sep * u))
+	h.mouse_filter = Control.MOUSE_FILTER_PASS
+	return h
+
+
+## Words that fill their row: they wrap, or (wrap = false) end in "…"
+static func para(text: String, px: float, u: float, color := TEXT, wrap := true, font := BOLD) -> Label:
+	var l := words(text, px * u, color, wrap, font)
+	l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	if not wrap:
+		l.clip_text = true
+		l.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	return l
+
+
+## The same in the middle
+static func mid(text: String, px: float, u: float, color := TEXT, font := BOLD) -> Label:
+	var l := para(text, px, u, color, true, font)
+	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	return l
+
+
+## A ✕ for a row of a list
+static func cross(u: float, cb: Callable, tip := "", color := MUTED) -> Button:
+	var b := tap(null, Rect2(), cb)
+	b.custom_minimum_size = Vector2(44, 46) * u
+	b.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	b.mouse_filter = Control.MOUSE_FILTER_PASS
+	b.tooltip_text = tip
+	b.draw.connect(func():
+		var c := b.size / 2.0
+		var d := 7.0 * u
+		b.draw_line(c - Vector2(d, d), c + Vector2(d, d), color, 3.0 * u, true)
+		b.draw_line(c + Vector2(-d, d), c + Vector2(d, -d), color, 3.0 * u, true))
+	return b
+
+
+## The box of a tick: empty, or gold with its tick
+static func tick_box(ci: CanvasItem, r: Rect2, on: bool, u: float) -> void:
+	ci.draw_rect(r, GOLD_HI if on else TILE)
+	ci.draw_rect(r, RIM if on else Color("a9c6c4"), false, 1.5 * u)
+	if on:
+		var c := r.get_center()
+		ci.draw_polyline(PackedVector2Array([c + Vector2(-7, 0) * u, c + Vector2(-2, 5) * u, c + Vector2(7.5, -5.5) * u]), INK, 3.0 * u, true)
+
+
+## The head of a window: its title and the ✕
+static func window_head(v: VBoxContainer, title: String, u: float, close: Callable) -> void:
+	var h := row(u, 8.0)
+	h.add_child(para(title, 25.0, u, TEXT, true, TITLE))
+	if close.is_valid():
+		var x := cross(u, close, I18n.t("Bağla"), TEXT)
+		x.name = "Close"
+		x.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
+		x.add_to_group(UiKit.BACK_CLOSES)
+		h.add_child(x)
+	v.add_child(h)

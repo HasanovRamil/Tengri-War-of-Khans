@@ -3,6 +3,9 @@ extends Control
 ## The Qut history (mock-up 16): every Qut earned and spent, newest first, by day (Bu gün, Dünən, the date),
 ## with the balance at the top; all / earned / spent. GET /api/wallet/ledger (the server's ledger, server/economy.ts).
 
+const Tg := preload("res://scripts/ui/tg.gd")
+const RED := Color("ffa08c")
+
 static var return_to_scene := "profile"
 
 var _u := 1.0
@@ -16,29 +19,29 @@ var _busy := false
 
 ## the ledger's kinds (server/index.ts econTx and walletAction) -> the line and the picture
 const KINDS := {
-	"wallet:daily": ["Gündəlik zəncir", "lp_f_daily"],
-	"wallet:restore": ["Zənciri bərpa etdin", "lp_f_daily"],
-	"wallet:starter": ["Başlanğıc hədiyyəsi", "lp_chest_standard"],
-	"wallet:level": ["Səviyyə mükafatı", "st_badge"],
-	"wallet:mission": ["Günlük tapşırıq", "lp_i_swords"],
-	"wallet:crate": ["Sandıq açdın", "lp_chest_standard"],
-	"wallet:chest": ["Sandıq açdın", "lp_chest_standard"],
-	"wallet:weekly": ["Həftəlik sandıq açdın", "lp_weekly"],
-	"wallet:ruler": ["Hökmdar aldın", "lp_i_helmet"],
-	"wallet:rotation": ["Hökmdar aldın", "lp_i_helmet"],
-	"wallet:complete": ["Kolleksiya tamamlandı", "lp_i_collection"],
-	"video": ["Video izlədin", "lp_f_video"],
-	"online": ["Onlayn oyun", "lp_f_online"],
-	"leaderboard": ["Həftəlik liderlik mükafatı", "lp_f_trophy"],
-	"itch": ["Qut paketi alındı", "lp_pack1"],
-	"play": ["Qut paketi alındı", "lp_pack1"],
-	"refund": ["Geri qaytarma", "st_coin"],
-	"mail": ["Məktub mükafatı", "yt_i_mail"],
-	"admin:gift": ["Hədiyyə", "st_coin"],
-	"admin:refund": ["Geri qaytarma", "st_coin"],
-	"admin:revoke": ["Geri alındı", "st_coin"],
-	"game": ["Oyun", "lp_i_swords"],
-	"invite": ["Dəvət hədiyyəsi", "lp_f_online"],
+	"wallet:daily": ["Gündəlik zəncir", "tg_i_flame"],
+	"wallet:restore": ["Zənciri bərpa etdin", "tg_i_flame"],
+	"wallet:starter": ["Başlanğıc hədiyyəsi", "tg_i_chest"],
+	"wallet:level": ["Səviyyə mükafatı", "tg_i_star"],
+	"wallet:mission": ["Günlük tapşırıq", "tg_i_swords"],
+	"wallet:crate": ["Sandıq açdın", "tg_i_chest"],
+	"wallet:chest": ["Sandıq açdın", "tg_i_chest"],
+	"wallet:weekly": ["Həftəlik sandıq açdın", "tg_i_chest"],
+	"wallet:ruler": ["Hökmdar aldın", "tg_i_helmet"],
+	"wallet:rotation": ["Hökmdar aldın", "tg_i_helmet"],
+	"wallet:complete": ["Kolleksiya tamamlandı", "tg_i_helmet"],
+	"video": ["Video izlədin", "tg_i_video"],
+	"online": ["Onlayn oyun", "tg_i_people"],
+	"leaderboard": ["Həftəlik liderlik mükafatı", "tg_i_trophy"],
+	"itch": ["Qut paketi alındı", "tg_i_coin"],
+	"play": ["Qut paketi alındı", "tg_i_coin"],
+	"refund": ["Geri qaytarma", "tg_i_coin"],
+	"mail": ["Məktub mükafatı", "tg_i_mail"],
+	"admin:gift": ["Hədiyyə", "tg_i_coin"],
+	"admin:refund": ["Geri qaytarma", "tg_i_coin"],
+	"admin:revoke": ["Geri alındı", "tg_i_coin"],
+	"game": ["Oyun", "tg_i_swords"],
+	"invite": ["Dəvət hədiyyəsi", "tg_i_people"],
 }
 
 
@@ -87,7 +90,7 @@ static func kind_of(kind: String) -> Array:
 	var head := kind.get_slice(":", 0)
 	if KINDS.has(head):
 		return KINDS[head]
-	return [kind, "st_coin"]
+	return [kind, "tg_i_coin"]
 
 
 ## "Bu gün", "Dünən" or "17 Dekabr" in Baku time
@@ -106,60 +109,49 @@ static func day_head(at_ms: float) -> String:
 
 
 func _build() -> void:
-	var parts := Yurt.frame(self, I18n.t("Qut tarixçəsi"), _back, {"no_panel": true, "qut_pill": true})
+	var parts := Tg.page(self, I18n.t("Qut tarixçəsi"), _back, {"bar": false, "page": "ledger", "tabs": [["all", "Hamısı"], ["in", "Qazanılan"], ["out", "Xərclənən"]],
+		"tab": filter, "on_tab": func(id: String): filter = id; _build()})
 	_u = parts.u
 	_wide = parts.wide
 	var u := _u
 	var body: VBoxContainer = parts.body
-	body.add_theme_constant_override("separation", int(12 * u))
-	var t := Lp.tabs([["all", I18n.t("Hamısı")], ["in", I18n.t("Qazanılan")], ["out", I18n.t("Xərclənən")]], filter, func(id: String): filter = id; _build(), u, 50.0)
-	t.name = "Filter"
-	body.add_child(t)
 	if not loaded or error != "":
-		body.add_child(Lp.tc(error if error != "" else "⟳  " + I18n.t("Yüklənir…"), 17.0, Lp.RED if error != "" else Lp.SOFT, u, true))
+		body.add_child(Tg.mid(error if error != "" else I18n.t("Yüklənir…"), 17.0, u, RED if error != "" else Tg.MUTED))
 		return
 	var shown := rows.filter(func(x): return int(x.delta) != 0 and (filter == "all" or (filter == "in" and int(x.delta) > 0) or (filter == "out" and int(x.delta) < 0)))
-	var box := Lp.panel(u, Color.WHITE, 18.0)
-	box.name = "List"
-	if _wide:
-		box.custom_minimum_size.x = 860.0 * u
-		box.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-	var v := Lp.v(u, 8)
-	box.add_child(v)
+	var v := Tg.col(u, 4.0)
+	v.name = "List"
+	body.add_child(v)
 	var last := ""
 	for x in shown:
 		var head := day_head(float(x.at))
 		if head != last:
 			last = head
-			v.add_child(Lp.t(I18n.upper(head), 17.0, Lp.CREAM, u))
+			v.add_child(Tg.para(head, 19.0, u, Tg.TEXT, true, Tg.TITLE))
 		v.add_child(_row(x))
 	if shown.is_empty():
-		v.add_child(Lp.tc(I18n.t("Hələ heç nə yoxdur"), 17.0, Lp.SOFT, u))
+		v.add_child(Tg.mid(I18n.t("Hələ heç nə yoxdur"), 17.0, u, Tg.MUTED, Tg.BODY))
 	if _more and not rows.is_empty():
-		var more := Lp.wood(I18n.t("Daha çox"), func(): _load(int(rows[rows.size() - 1].id)), u, 46.0, not _busy)
+		var more := Tg.button(I18n.t("Daha çox"), func(): _load(int(rows[rows.size() - 1].id)), false, u, 48.0, not _busy, "", 18.0)
 		more.name = "More"
+		more.custom_minimum_size.x = 180.0 * u
 		more.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 		v.add_child(more)
-	body.add_child(box)
 
 
 func _row(x: Dictionary) -> Control:
 	var u := _u
 	var k := kind_of(String(x.kind))
 	var delta := int(x.delta)
-	var p := Lp.plate(u, Color.WHITE, 14.0)
+	var p := Tg.plate(Tg.PANEL, Vector2(12, 6) * u)
 	p.name = "Row_%s" % str(x.get("id", ""))
-	var h := Lp.h(u, 12)
-	h.add_child(Lp.img(k[1], Vector2(40, 36), u))
+	p.custom_minimum_size.y = 52.0 * u
+	var h := Tg.row(u, 12.0)
+	p.add_child(h)
+	h.add_child(Tg.pic(UiKit.art(k[1]), Vector2(26, 26) * u))
 	var when := Time.get_datetime_string_from_unix_time(int(float(x.at) / 1000.0) + 4 * 3600, true).substr(11, 5)
-	var l := Lp.t(I18n.t(k[0]) + "  ·  " + when, 17.0, Lp.CREAM, u)
-	l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	l.clip_text = true
-	l.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
-	h.add_child(l)
-	var d := Lp.t("%s%s QUT" % ["+" if delta > 0 else "−", Lp.num(absi(delta))], 18.0, Lp.GREEN if delta > 0 else Lp.RED, u)
+	h.add_child(Tg.para(I18n.t(k[0]) + "  ·  " + when, 17.0, u))
+	var d := Tg.words("%s%s Qut" % ["+" if delta > 0 else "−", StoreScreen._num(absi(delta))], 17.0 * u, Tg.ONLINE if delta > 0 else RED, false, Tg.HEAVY)
 	d.name = "Delta"
 	h.add_child(d)
-	h.add_child(Lp.img("st_coin", Vector2(28, 28), u))
-	p.add_child(h)
 	return p

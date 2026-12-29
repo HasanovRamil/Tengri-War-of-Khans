@@ -11,6 +11,8 @@ const NEEDS_BIRTH := "Doğum ilini və ayını seç"
 const NEEDS_PARENT := "18 yaşın tamam deyilsə, valideyninin və ya qanuni nümayəndənin razılığı lazımdır"
 const PARENT_BOX := "Valideynim və ya qanuni nümayəndəm razıdır"
 const FILE := "user://age_gate.cfg"
+const Tg := preload("res://scripts/ui/tg.gd")
+const RED := Color("ffa08c")
 static var _limits := {}
 ## the minimum age the server named for this player (it also knows the IP's country); 0 = not asked yet
 static var server_min := 0
@@ -120,11 +122,15 @@ static func under_text(age := 0) -> String:
 	return I18n.t(UNDER, {"age": age if age > 0 else min_age()})
 
 
+static func _u() -> float:
+	return Tg.unit((Engine.get_main_loop() as SceneTree).root.get_visible_rect().size)
+
+
 ## The whole age part of a form: the picker, the parent's box when the answer is under 18, and the reason when
 ## it is under the minimum age. `st` holds {"year", "month", "parent"} and is changed in place; the part rebuilds itself.
 static func form(st: Dictionary, on_change := Callable()) -> VBoxContainer:
 	var box := VBoxContainer.new()
-	box.add_theme_constant_override("separation", 8)
+	box.add_theme_constant_override("separation", roundi(8 * _u()))
 	box.set_meta("age_form", true)
 	_fill(box, st, on_change)
 	return box
@@ -155,7 +161,7 @@ static func _fill(box: VBoxContainer, st: Dictionary, on_change: Callable) -> vo
 			t.set_meta("age_parent", true)
 			box.add_child(t)
 		"under":
-			box.add_child(UiKit.label(under_text(), 18, Color("ff8a80"), true))
+			box.add_child(Tg.para(under_text(), 17.0, _u(), RED))
 
 
 ## «Doğum ilin və ayın: [İl ▾] [Ay ▾]». on_change(year, month) after each pick.
@@ -163,11 +169,11 @@ static func _fill(box: VBoxContainer, st: Dictionary, on_change: Callable) -> vo
 ## follow the finger (a drag picked a row or did nothing), and the 100 years were 9 thin rows at a time.
 static func picker(year: int, month: int, on_change: Callable) -> Control:
 	var box := VBoxContainer.new()
-	box.add_theme_constant_override("separation", 6)
+	var u := _u()
+	box.add_theme_constant_override("separation", roundi(4 * u))
 	box.set_meta("age_picker", true)
-	box.add_child(UiKit.label(I18n.t("Doğum ilin və ayın"), 19, UiKit.DIM))
-	var row := HBoxContainer.new()
-	row.add_theme_constant_override("separation", 10)
+	box.add_child(Tg.para(I18n.t("Doğum ilin və ayın"), 16.0, u, Tg.MUTED))
+	var row := Tg.row(u, 8.0)
 	box.add_child(row)
 	var now_year := int(Time.get_date_dict_from_system(true).year)
 	var years: Array = []
@@ -187,36 +193,44 @@ static func picker(year: int, month: int, on_change: Callable) -> Control:
 	m.set_meta("age_month", true)
 	row.add_child(y)
 	row.add_child(m)
-	box.add_child(UiKit.label(I18n.t("Doğum tarixini saxlamırıq: yalnız 18 yaşdan kiçik olub-olmadığını qeyd edirik."), 15, UiKit.DIM))
+	box.add_child(Tg.para(I18n.t("Doğum tarixini saxlamırıq: yalnız 18 yaşdan kiçik olub-olmadığını qeyd edirik."), 15.0, u, Tg.MUTED, true, Tg.BODY))
 	return box
 
 
 const MONTHS := ["Yanvar", "Fevral", "Mart", "Aprel", "May", "İyun", "İyul", "Avqust", "Sentyabr", "Oktyabr", "Noyabr", "Dekabr"]
 
 
-## The wood plank that shows the choice (or «İl» / «Ay» before one) and opens the list. items: [[text, value]]
+## The field that shows the choice (or «İl» / «Ay» before one) and opens the list. items: [[text, value]]
 static func _plank(placeholder: String, items: Array, value: int, cols: int, title: String, on_pick: Callable) -> Button:
+	var u := _u()
 	var b := Button.new()
 	b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	b.custom_minimum_size.y = 52
+	b.custom_minimum_size.y = 46.0 * u
 	b.focus_mode = Control.FOCUS_NONE
 	b.alignment = HORIZONTAL_ALIGNMENT_LEFT
-	b.icon_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	b.clip_text = true
-	b.add_theme_font_size_override("font_size", 19)
+	b.set_meta("ts", true)
+	b.add_theme_font_override("font", UiKit.font(Tg.BOLD))
+	b.add_theme_font_size_override("font_size", roundi(17 * u))
+	b.add_theme_constant_override("outline_size", 0)
 	for k in ["normal", "hover", "pressed", "focus", "disabled", "hover_pressed"]:
-		b.add_theme_stylebox_override(k, Yurt.wood_box(16.0))
+		var sb := StyleBoxFlat.new()
+		sb.bg_color = Tg.TILE
+		sb.border_color = Color("a9c6c4")
+		sb.set_border_width_all(maxi(1, roundi(1.5 * u)))
+		sb.content_margin_left = 12.0 * u
+		sb.content_margin_right = 34.0 * u
+		b.add_theme_stylebox_override(k, sb)
 	for c in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color", "font_hover_pressed_color"]:
-		b.add_theme_color_override(c, Yurt.CREAM)
-	b.add_theme_color_override("font_outline_color", Yurt.OUTLINE)
-	b.add_theme_constant_override("outline_size", 3)
+		b.add_theme_color_override(c, Tg.TEXT)
+	b.draw.connect(func():
+		var m := Vector2(b.size.x - 19.0 * u, b.size.y / 2.0)
+		b.draw_polyline(PackedVector2Array([m + Vector2(-6, -3) * u, m + Vector2(0, 3.5) * u, m + Vector2(6, -3) * u]), Tg.RIM, 2.8 * u, true))
 	b.text = placeholder
 	for it in items:
 		if int(it[1]) == value:
 			b.text = String(it[0])
 	b.set_meta("age_value", value if b.text != placeholder else 0)
-	# the drop-down's own arrow, so the plank looks as it did
-	b.ready.connect(func(): b.icon = b.get_theme_icon("arrow", "OptionButton"))
 	b.pressed.connect(func():
 		sheet(b, title, items, int(b.get_meta("age_value", 0)), cols, func(v: int):
 			b.set_meta("age_value", v)
@@ -236,55 +250,32 @@ static func sheet(from: Control, title: String, items: Array, value: int, cols: 
 	layer.layer = 95
 	layer.name = "AgeSheet"
 	tree.root.add_child(layer)
-	var cover := ColorRect.new()
-	cover.color = Color(0.01, 0.03, 0.07, 0.72)
-	cover.set_anchors_preset(Control.PRESET_FULL_RECT)
-	cover.mouse_filter = Control.MOUSE_FILTER_STOP
-	cover.theme = UiKit.theme()
-	cover.set_meta("age_sheet", true)
-	layer.add_child(cover)
+	var u := _u()
+	var host := Control.new()
+	host.set_anchors_preset(Control.PRESET_FULL_RECT)
+	host.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	host.theme = UiKit.theme()
+	layer.add_child(host)
 	var close := func():
 		if is_instance_valid(layer):
 			layer.queue_free()
+	var cover := Tg.veil(host, false)
+	cover.set_meta("age_sheet", true)
 	cover.gui_input.connect(func(e: InputEvent):
 		if (e is InputEventMouseButton or e is InputEventScreenTouch) and e.pressed:
 			close.call())
 	var view := cover.get_viewport_rect().size
-	var center := CenterContainer.new()
-	center.set_anchors_preset(Control.PRESET_FULL_RECT)
-	center.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	cover.add_child(center)
-	var panel := PanelContainer.new()
-	var ps := UiKit.box(UiKit.PANEL, 22, UiKit.GOLD)
-	ps.set_border_width_all(2)
-	ps.set_content_margin_all(16)
-	ps.shadow_color = Color(0, 0, 0, 0.55)
-	ps.shadow_size = 18
-	panel.add_theme_stylebox_override("panel", ps)
-	var w := minf(560.0, view.x - 28.0)
-	panel.custom_minimum_size.x = w
-	panel.gui_input.connect(func(_e: InputEvent): panel.accept_event())
-	center.add_child(panel)
-	var v := VBoxContainer.new()
-	v.add_theme_constant_override("separation", 12)
-	panel.add_child(v)
-	var hr := HBoxContainer.new()
-	hr.add_theme_constant_override("separation", 10)
-	v.add_child(hr)
-	var t := UiKit.title(title, 26)
-	t.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	t.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	hr.add_child(t)
-	hr.add_child(UiKit._close_button(close))
+	var v := Tg.window(cover, u)
+	Tg.window_head(v, title, u, close)
 	var grid := GridContainer.new()
 	grid.columns = cols
 	grid.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	grid.add_theme_constant_override("h_separation", 10)
-	grid.add_theme_constant_override("v_separation", 10)
-	var row_h := 62.0
+	grid.add_theme_constant_override("h_separation", roundi(5 * u))
+	grid.add_theme_constant_override("v_separation", roundi(5 * u))
+	var row_h := 48.0 * u
 	var rows := ceili(items.size() / float(cols))
-	var full := rows * row_h + (rows - 1) * 10.0
-	var room := maxf(240.0, view.y * 0.62)
+	var full := rows * row_h + (rows - 1) * 5.0 * u
+	var room := maxf(240.0 * u, view.y * 0.62)
 	var sc: ScrollContainer = null
 	if full > room:
 		sc = ScrollContainer.new()
@@ -308,15 +299,20 @@ static func sheet(from: Control, title: String, items: Array, value: int, cols: 
 		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		b.focus_mode = Control.FOCUS_NONE
 		b.clip_text = true
-		b.add_theme_font_size_override("font_size", 21)
+		b.set_meta("ts", true)
+		b.add_theme_font_override("font", UiKit.font(Tg.BOLD))
+		b.add_theme_font_size_override("font_size", roundi(17 * u))
+		b.add_theme_constant_override("outline_size", 0)
+		b.mouse_filter = Control.MOUSE_FILTER_PASS
 		for k in ["normal", "hover", "pressed", "hover_pressed", "focus"]:
-			var sb := UiKit.box(UiKit.GOLD if on else UiKit.PANEL2, 12, UiKit.GOLD if on else Color(UiKit.GOLD, 0.45))
-			sb.set_border_width_all(2)
-			if k in ["pressed", "hover_pressed"] and not on:
-				sb.bg_color = Color(UiKit.GOLD, 0.35)
+			var sb := StyleBoxFlat.new()
+			sb.bg_color = Color("1f626a") if on or k in ["pressed", "hover_pressed"] else Tg.TILE
+			if on:
+				sb.border_width_bottom = roundi(4 * u)
+				sb.border_color = Tg.RIM
 			b.add_theme_stylebox_override(k, sb)
 		for c in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color", "font_hover_pressed_color"]:
-			b.add_theme_color_override(c, UiKit.ON_GOLD if on else UiKit.TEXT)
+			b.add_theme_color_override(c, Tg.TEXT)
 		b.set_meta("age_choice", val)
 		b.button_down.connect(func(): down.at = sc.scroll_vertical if sc != null else 0)
 		b.pressed.connect(func():
@@ -344,33 +340,25 @@ static func tick_row(text: String, on: bool, cb: Callable) -> Button:
 	b.toggle_mode = true
 	b.button_pressed = on
 	b.focus_mode = Control.FOCUS_NONE
-	b.custom_minimum_size = Vector2(0, 58)
+	var u := _u()
+	b.custom_minimum_size = Vector2(0, 44) * u
 	b.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	b.mouse_filter = Control.MOUSE_FILTER_PASS
 	for st in ["normal", "hover", "pressed", "hover_pressed", "focus"]:
 		b.add_theme_stylebox_override(st, StyleBoxEmpty.new())
-	var row := HBoxContainer.new()
+	var row := Tg.row(u, 11.0)
 	row.set_anchors_preset(Control.PRESET_FULL_RECT)
-	row.add_theme_constant_override("separation", 12)
 	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	b.add_child(row)
-	var tick := Panel.new()
-	tick.custom_minimum_size = Vector2(52, 52)
+	var tick := Control.new()
+	tick.custom_minimum_size = Vector2(30, 30) * u
 	tick.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	tick.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var sb := UiKit.box(UiKit.GOLD if on else UiKit.PANEL2, 10, UiKit.GOLD if on else Color(UiKit.GOLD, 0.6))
-	sb.set_border_width_all(2)
-	tick.add_theme_stylebox_override("panel", sb)
-	tick.draw.connect(func():
-		if on:
-			var c := tick.size / 2.0
-			tick.draw_polyline(PackedVector2Array([c + Vector2(-11, 0), c + Vector2(-3, 8), c + Vector2(12, -9)]), UiKit.ON_GOLD, 4.0, true))
+	tick.draw.connect(func(): Tg.tick_box(tick, Rect2(Vector2(1, 1) * u, tick.size - Vector2(2, 2) * u), on, u))
 	row.add_child(tick)
-	var l := UiKit.label(text, 19, UiKit.TEXT, true)
-	l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	l.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var l := Tg.para(text, 17.0, u)
 	row.add_child(l)
 	b.toggled.connect(func(v: bool): cb.call_deferred(v))
 	# the row grows with the words on a narrow screen
-	l.resized.connect(func(): b.custom_minimum_size.y = maxf(58.0, l.size.y + 8.0))
+	l.resized.connect(func(): b.custom_minimum_size.y = maxf(44.0 * u, l.get_combined_minimum_size().y + 8.0 * u))
 	return b

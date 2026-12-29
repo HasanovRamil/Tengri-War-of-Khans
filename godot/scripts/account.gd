@@ -5,6 +5,8 @@ extends Control
 ## password is reset the same way. Same server and accounts as the phone app.
 const Privacy := preload("res://scripts/ui/privacy.gd")
 const Age := preload("res://scripts/ui/age.gd")
+const Tg := preload("res://scripts/ui/tg.gd")
+const RED := Color("ffa08c")
 
 static var return_to_scene := "online"
 static var login_notice := ""
@@ -72,14 +74,13 @@ func _read() -> void:
 			f[k] = _inputs[k].text
 
 
-## A field of the form: gold label, the framed box with its icon (and the eye on a password)
-func _field(into: Container, key: String, label: String, placeholder := "", secret := false, icon := "") -> LineEdit:
-	var parts := Yurt.field(label, placeholder, f[key], icon, secret, 54.0 * _k)
+## A field of the form with its name over it (and the eye on a password)
+func _field(into: Container, key: String, label: String, placeholder := "", secret := false) -> LineEdit:
+	var parts := Tg.named_field(label, placeholder, f[key], _u, secret)
 	var e: LineEdit = parts[1]
 	e.name = "Field_" + key
 	e.text_submitted.connect(func(_t): _submit())
 	_inputs[key] = e
-	(parts[0] as Control).size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	into.add_child(parts[0])
 	return e
 
@@ -87,60 +88,67 @@ func _field(into: Container, key: String, label: String, placeholder := "", secr
 ## Two fields side by side on a PC (one under the other on a phone)
 func _pair() -> Container:
 	if _wide:
-		var h := HBoxContainer.new()
-		h.add_theme_constant_override("separation", int(24 * _k))
+		var h := Tg.row(_u, 16.0)
 		_form.add_child(h)
 		return h
 	return _form
 
 
-## The login and sign-up form drawn like the mock-ups: the yurt, the title between two wings, the panel
-## with the two tabs (Giriş / Qeydiyyat), the fields with their icons, the gold button, "VƏ YA" and
-## "Qonaq kimi oyna" (play without an account: back to the home screen), and the line that switches
-## to the other tab. The code and reset steps use the same panel without the tabs.
+## The login and sign-up form, in the look of ui/tg.gd: the fields, the gold button, "Və ya" and "Qonaq kimi
+## oyna" (play without an account: back to the home screen), and the line that switches between the two. The code
+## and reset steps are the same page with their own fields.
 var _wide := false
-var _k := 1.0
+var _u := 1.0
 var _form: VBoxContainer
 
 
 func _build() -> void:
 	_inputs = {}
 	var titles := {"login": "Hesaba giriş", "signup": "Qeydiyyat", "signupCode": "E-poçtu təsdiqlə", "reset": "Şifrəni yenilə", "resetCode": "Şifrəni yenilə"}
-	_wide = Yurt.is_wide(self)
-	var on_logo := mode in ["login", "signup"]
-	var fr := Yurt.frame(self, "" if on_logo else I18n.t(titles[mode]), _back, {"title_logo": on_logo, "panel_title": I18n.t("Giriş" if mode == "login" else "Qeydiyyat")} if on_logo else {})
-	_k = clampf(fr.u * (1.0 if _wide else 1.22), 0.8, 1.7)
+	var fr := Tg.page(self, I18n.t(titles[mode]), _back, {"bar": false, "qut": false, "page": "account:" + mode})
+	_u = fr.u
+	_wide = fr.wide
+	var u := _u
 	var outer: VBoxContainer = fr.body
-	outer.add_theme_constant_override("separation", int((10 if _wide else 14) * _k))
+	if _wide:
+		# a PC window: the form in the middle, not over the whole width
+		outer = Tg.col(u, 9.0)
+		outer.custom_minimum_size.x = 620.0 * u
+		outer.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+		fr.body.add_child(outer)
+	outer.add_theme_constant_override("separation", int(9 * u))
 	_form = outer
 	var leads := {"signupCode": "E-poçtuna göndərdiyimiz 6 rəqəmli kodu yaz.", "reset": "Hesabının e-poçtunu yaz, şifrəni yeniləmək üçün kod göndərək.", "resetCode": "E-poçtuna gələn kodu və yeni şifrəni yaz."}
 	if leads.has(mode):
-		outer.add_child(UiKit.label(I18n.t(leads[mode]), roundi(18 * _k), Yurt.SOFT))
+		outer.add_child(Tg.para(I18n.t(leads[mode]), 17.0, u, Tg.TEXT, true, Tg.BODY))
 	match mode:
 		"login":
+			if info != "":
+				outer.add_child(Tg.para(info, 17.0, u, Tg.LIGHT_GOLD))
 			var row := _pair()
-			_field(row, "login", I18n.t("İstifadəçi adı / e-poçt"), I18n.t("İstifadəçi adı və ya e-poçt daxil et"), false, "user")
-			_field(row, "password", I18n.t("Şifrə"), "", true, "key")
-			var forgot := UiKit.button(I18n.t("Şifrəni unutmusan?"), func(): _go("reset"), "link")
+			_field(row, "login", I18n.t("İstifadəçi adı / e-poçt"), I18n.t("İstifadəçi adı və ya e-poçt daxil et"))
+			_field(row, "password", I18n.t("Şifrə"), "", true)
+			var forgot := _link(I18n.t("Şifrəni unutmusan?"), func(): _go("reset"))
 			forgot.name = "Forgot"
-			forgot.custom_minimum_size.y = 34 * _k
-			forgot.add_theme_font_size_override("font_size", roundi(17 * _k))
 			forgot.size_flags_horizontal = Control.SIZE_SHRINK_END
 			outer.add_child(forgot)
 		"signup" when Age.blocked():
-			outer.add_child(UiKit.label(Age.under_text(Age.blocked_age()), 21, Color("ff8a80"), true))
-			outer.add_child(UiKit.label(I18n.t("Hesabsız oynamaq olar: kompüterə qarşı və bir cihazda dostlarla."), 18, Yurt.SOFT))
+			outer.add_child(Tg.para(Age.under_text(Age.blocked_age()), 19.0, u, RED))
+			outer.add_child(Tg.para(I18n.t("Hesabsız oynamaq olar: kompüterə qarşı və bir cihazda dostlarla."), 17.0, u, Tg.TEXT, true, Tg.BODY))
 		"signup":
+			if info != "":
+				outer.add_child(Tg.para(info, 17.0, u, Tg.LIGHT_GOLD))
 			var r1 := _pair()
-			_field(r1, "username", I18n.t("İstifadəçi adı"), I18n.t("İstifadəçi adını daxil et"), false, "user")
-			_field(r1, "email", I18n.t("E-poçt ünvanı"), I18n.t("E-poçt ünvanını daxil et"), false, "mail")
-			outer.add_child(UiKit.label("⚠  " + I18n.t("Öz işlək e-poçtunu yaz: təsdiq kodu ora gələcək. Uydurma ünvanla qeydiyyat bitmir, şifrəni də bərpa edə bilməzsən."), roundi(15 * _k), LABEL_WARN))
+			_field(r1, "username", I18n.t("İstifadəçi adı"), I18n.t("İstifadəçi adını daxil et"))
+			_field(r1, "email", I18n.t("E-poçt ünvanı"), I18n.t("E-poçt ünvanını daxil et"))
+			outer.add_child(Tg.para(I18n.t("Öz işlək e-poçtunu yaz: təsdiq kodu ora gələcək. Uydurma ünvanla qeydiyyat bitmir, şifrəni də bərpa edə bilməzsən."), 15.0, u, Tg.LIGHT_GOLD, true, Tg.BODY))
 			var r2 := _pair()
-			_field(r2, "password", I18n.t("Şifrə"), I18n.t("Şifrə təyin et (min. 6 simvol)"), true, "key")
-			_field(r2, "password2", I18n.t("Şifrənin təkrarı"), I18n.t("Şifrəni yenidən daxil et"), true, "lock")
+			_field(r2, "password", I18n.t("Şifrə"), I18n.t("Şifrə təyin et (min. 6 simvol)"), true)
+			_field(r2, "password2", I18n.t("Şifrənin təkrarı"), I18n.t("Şifrəni yenidən daxil et"), true)
 			# a friend's invite code (optional): friends at once, and a gift for both after the first online game
-			var inv := _field(outer, "invite", I18n.t("Dəvət kodu (könüllü)"), I18n.t("Dostunun kodu varsa, yaz"), false, "user")
+			var inv := _field(outer, "invite", I18n.t("Dəvət kodu (könüllü)"), I18n.t("Dostunun kodu varsa, yaz"))
 			inv.max_length = 9
+			Tg.paste_sign(inv, u, "[A-Za-z0-9]{4}-[A-Za-z0-9]{4}")
 			outer.add_child(Age.form(age, func():
 				if error in [I18n.t(Age.NEEDS_BIRTH), I18n.t(Age.NEEDS_PARENT), Age.under_text()]:
 					_read()
@@ -148,71 +156,89 @@ func _build() -> void:
 					_build.call_deferred()))
 			_consent_row(outer)
 		"signupCode", "resetCode":
-			_field(outer, "code", I18n.t("6 rəqəmli kod"), "123456", false, "mail")
+			_field(outer, "code", I18n.t("6 rəqəmli kod"), "123456")
 			_inputs.code.max_length = 6
+			Tg.paste_sign(_inputs.code, u, "\\d{6}")
 			_inputs.code.virtual_keyboard_type = LineEdit.KEYBOARD_TYPE_NUMBER
 			if mode == "resetCode":
 				var r3 := _pair()
-				_field(r3, "password", I18n.t("Yeni şifrə"), "", true, "key")
-				_field(r3, "password2", I18n.t("Şifrənin təkrarı"), "", true, "lock")
+				_field(r3, "password", I18n.t("Yeni şifrə"), "", true)
+				_field(r3, "password2", I18n.t("Şifrənin təkrarı"), "", true)
 		"reset":
-			_field(outer, "email", I18n.t("E-poçt ünvanı"), I18n.t("E-poçt ünvanını daxil et"), false, "mail")
+			_field(outer, "email", I18n.t("E-poçt ünvanı"), I18n.t("E-poçt ünvanını daxil et"))
 	if _inputs.has("email"):
 		_inputs.email.virtual_keyboard_type = LineEdit.KEYBOARD_TYPE_EMAIL_ADDRESS
-	if info != "":
-		outer.add_child(UiKit.label(info, roundi(19 * _k), Yurt.LABEL_GOLD, true))
+	if info != "" and not mode in ["login", "signup"]:
+		outer.add_child(Tg.para(info, 17.0, u, Tg.LIGHT_GOLD))
 	if error != "":
-		outer.add_child(UiKit.label(error, roundi(19 * _k), Color("ff8a80"), true))
+		var el := Tg.para(error, 17.0, u, RED)
+		el.name = "Error"
+		outer.add_child(el)
 	if suggestion != "" and _inputs.has("email"):
 		var fix := suggestion
-		outer.add_child(UiKit.button(I18n.t("Bəli, {email} yaz", {"email": fix}), func():
+		outer.add_child(Tg.fit(Tg.button(I18n.t("Bəli, {email} yaz", {"email": fix}), func():
 			_inputs.email.text = fix
 			suggestion = ""
-			_submit(), "second"))
+			_submit(), false, u, 48.0, true, "", 18.0), 300.0, u))
 	var texts := {"login": "Hesaba giriş et", "signup": "Hesab yarat", "signupCode": "Təsdiqlə", "reset": "Kodu göndər", "resetCode": "Şifrəni yenilə"}
-	var main := Yurt.gold_button(I18n.upper(I18n.t("Gözlə…") if busy else I18n.t(texts[mode])), _submit, not busy and not (mode == "signup" and Age.blocked()), 62.0 * _k)
+	var main := Tg.fit(Tg.button(I18n.t("Gözlə…") if busy else I18n.t(texts[mode]), _submit, true, u, 60.0, not busy and not (mode == "signup" and Age.blocked()), "", 24.0), 285.0, u)
 	main.name = "Submit"
 	# no account without the rules: the button looks off until the box is ticked (a tap says why)
 	if mode == "signup" and not consent:
 		main.modulate = Color(1, 1, 1, 0.45)
 		main.set_meta("needs_consent", true)
-	var mw := CenterContainer.new()
-	main.custom_minimum_size.x = minf(fr.rect.size.x - 80.0 * _k, 420.0 * _k)
-	mw.add_child(main)
-	outer.add_child(mw)
+	main.custom_minimum_size.x = 340.0 * u
+	main.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	outer.add_child(main)
 	if mode in ["signupCode", "resetCode"]:
-		outer.add_child(UiKit.button(I18n.t("Kodu yenidən göndər"), _resend, "link"))
+		outer.add_child(_link(I18n.t("Kodu yenidən göndər"), _resend))
 	if mode == "signupCode":
-		outer.add_child(UiKit.button(I18n.t("Kod gəlmir? E-poçtu düzəlt"), func(): _go("signup"), "link"))
+		outer.add_child(_link(I18n.t("Kod gəlmir? E-poçtu düzəlt"), func(): _go("signup")))
 	if mode == "login" or mode == "signup":
-		# "VƏ YA" and playing without an account (against the computer, on one device)
-		outer.add_child(Yurt.or_line(I18n.t("Və ya"), 24.0 * _k))
-		var guest := Yurt.plate_button(I18n.upper(I18n.t("Qonaq kimi oyna")), _play_as_guest, UiKit.art("yt_i_rider"), true, 58.0 * _k)
+		# "Və ya" and playing without an account (against the computer, on one device)
+		outer.add_child(_or_line())
+		var guest := Tg.fit(Tg.button(I18n.t("Qonaq kimi oyna"), _play_as_guest, false, u, 52.0, true, "", 20.0), 230.0, u)
 		guest.name = "Guest"
 		guest.tooltip_text = I18n.t("Hesabsız oynamaq olar: kompüterə qarşı və bir cihazda dostlarla.")
-		var gw := CenterContainer.new()
-		guest.custom_minimum_size.x = minf(fr.rect.size.x - 80.0 * _k, 300.0 * _k)
-		gw.add_child(guest)
-		outer.add_child(gw)
+		guest.custom_minimum_size.x = 280.0 * u
+		guest.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+		outer.add_child(guest)
 		# "Hesabın yoxdur? Qeydiyyatdan keç" / "Artıq hesabın var? Giriş et"
-		var line := HBoxContainer.new()
-		line.alignment = BoxContainer.ALIGNMENT_CENTER
-		line.add_theme_constant_override("separation", 6)
-		var q := UiKit.label(I18n.t("Hesabın yoxdur?") if mode == "login" else I18n.t("Artıq hesabın var?"), roundi(17 * _k), Yurt.SOFT)
-		q.autowrap_mode = TextServer.AUTOWRAP_OFF
-		q.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+		var line := HFlowContainer.new()
+		line.alignment = FlowContainer.ALIGNMENT_CENTER
+		line.add_theme_constant_override("h_separation", int(2 * u))
+		var q := Tg.words(I18n.t("Hesabın yoxdur?") if mode == "login" else I18n.t("Artıq hesabın var?"), 16.0 * u, Tg.MUTED)
+		q.custom_minimum_size.y = 44.0 * u
 		line.add_child(q)
-		var sw := UiKit.button(I18n.t("Qeydiyyatdan keç") if mode == "login" else I18n.t("Giriş et"), func(): _go("signup" if mode == "login" else "login"), "link")
+		var sw := _link(I18n.t("Qeydiyyatdan keç") if mode == "login" else I18n.t("Giriş et"), func(): _go("signup" if mode == "login" else "login"))
 		sw.name = "SwitchTab"
-		sw.custom_minimum_size.y = 34 * _k
-		sw.add_theme_font_size_override("font_size", roundi(17 * _k))
-		for st in ["font_color", "font_hover_color", "font_pressed_color"]:
-			sw.add_theme_color_override(st, Yurt.LABEL_GOLD)
 		line.add_child(sw)
 		outer.add_child(line)
 
 
-const LABEL_WARN := Color("e9c27a")
+## Gold words to tap
+func _link(text: String, cb: Callable) -> Button:
+	var b := Tg.flat(text, "", cb, _u)
+	for st in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color"]:
+		b.add_theme_color_override(st, Tg.LIGHT_GOLD)
+	for st in ["normal", "hover", "pressed", "focus", "hover_pressed"]:
+		(b.get_theme_stylebox(st) as StyleBoxFlat).bg_color = Color(Tg.PANEL, 0.0)
+	return b
+
+
+## "— Və ya —"
+func _or_line() -> Control:
+	var h := Tg.row(_u, 12.0)
+	for i in 3:
+		if i == 1:
+			h.add_child(Tg.words(I18n.t("Və ya"), 16.0 * _u, Tg.MUTED))
+			continue
+		var l := Control.new()
+		l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		l.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		l.draw.connect(func(): l.draw_rect(Rect2(0, l.size.y / 2.0, l.size.x, 1.5 * _u), Tg.RIM_LOW))
+		h.add_child(l)
+	return h
 
 
 ## Play without an account: the home screen (against the computer, on one device)
@@ -338,21 +364,21 @@ func _resend() -> void:
 ## «☐ Qaydaları oxudum və qəbul edirəm». A tap on the box or on the words ticks it; the underlined
 ## «Qaydaları» opens the rules, and «Oxudum, qəbul edirəm» there ticks the box too.
 func _consent_row(body: VBoxContainer) -> void:
-	var row := HBoxContainer.new()
-	row.add_theme_constant_override("separation", 12)
+	var u := _u
+	var row := Tg.row(u, 11.0)
 	row.set_meta("consent_row", true)
 	body.add_child(row)
 	var tick := Button.new()
 	tick.toggle_mode = true
 	tick.button_pressed = consent
 	tick.focus_mode = Control.FOCUS_NONE
-	tick.custom_minimum_size = Vector2(44, 44)
+	tick.custom_minimum_size = Vector2(44, 44) * u
 	tick.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	tick.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 	tick.tooltip_text = I18n.t("Qaydaları oxudum və qəbul edirəm")
 	tick.set_meta("consent_box", true)
-	tick.icon = UiKit.art("yt_check_on" if consent else "yt_check_off")
-	tick.expand_icon = true
+	var on_now := consent
+	tick.draw.connect(func(): Tg.tick_box(tick, Rect2(Vector2(1, 7) * u, Vector2(30, 30) * u), on_now, u))
 	for st in ["normal", "hover", "pressed", "hover_pressed", "focus"]:
 		tick.add_theme_stylebox_override(st, StyleBoxEmpty.new())
 	tick.toggled.connect(func(on: bool): _set_consent.call_deferred(on))
@@ -365,12 +391,12 @@ func _consent_row(body: VBoxContainer) -> void:
 	words.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	words.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	words.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
-	words.add_theme_font_override("normal_font", UiKit.font("Commissioner_700Bold"))
-	words.add_theme_font_size_override("normal_font_size", roundi(18 * _k))
-	words.add_theme_color_override("default_color", Yurt.CREAM)
+	words.add_theme_font_override("normal_font", UiKit.font(Tg.BOLD))
+	words.add_theme_font_size_override("normal_font_size", roundi(17 * u))
+	words.add_theme_color_override("default_color", Tg.TEXT)
 	# the translation keeps [url]…[/url] around the word for "rules", wherever it stands in the sentence
 	var line := I18n.t("[url]Qaydaları[/url] oxudum və qəbul edirəm")
-	words.text = line.replace("[url]", "[url=rules][color=#%s]" % Yurt.LABEL_GOLD.to_html(false)).replace("[/url]", "[/color][/url]")
+	words.text = line.replace("[url]", "[url=rules][color=#%s]" % Tg.LIGHT_GOLD.to_html(false)).replace("[/url]", "[/color][/url]")
 	words.set_meta("consent_words", true)
 	words.meta_clicked.connect(func(_m):
 		_meta_hit = true
