@@ -170,7 +170,7 @@ func _run() -> void:
 	var listed := 0
 	for lesson in AcademyScreen.LESSONS:
 		var chapter: String = I18n.t(lesson[0]).split(" — ")[0]
-		if chapter in shown:
+		if shown.any(func(x): return I18n.upper(String(x)) == I18n.upper(chapter)):
 			listed += 1
 	check(listed == AcademyScreen.LESSONS.size(), "every guide chapter is listed as a lesson (%d shown)" % listed)
 	var go_text := I18n.t("Başlayaq!")
@@ -180,7 +180,7 @@ func _run() -> void:
 	academy._selected = 0
 	academy._build()
 	await _frames(3)
-	check(I18n.upper(I18n.t("Növbəti")) in _all_texts(academy), "a guide chapter can be read")
+	check(I18n.t("Növbəti") in _all_texts(academy), "a guide chapter can be read")
 	await _shot("11_guide")
 	academy.queue_free()
 	print("DONE fails=%d" % fails)
