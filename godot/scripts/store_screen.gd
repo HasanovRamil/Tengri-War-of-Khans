@@ -1,17 +1,17 @@
 class_name StoreScreen
 extends Control
-## The store, drawn like Ramil's four pictures (756×1344): the yurt, "‹ MAĞAZA", the Qut pill and the
-## daily badge, four tabs, the band with the sound switches at the bottom.
-##   Sandıqlar: Standart / Nadir / Epik crates for Qut (one roster ruler each, a duplicate pays Qut), the odds
-##              of the chosen crate, the starter crate once per account, the week's crate (30 rulers, each once)
+## The store: the page of the new look (ui/tg.gd) with four tabs.
+##   Sandıqlar: four crates for Qut (one roster ruler each, a duplicate pays Qut) with their odds, the starter
+##              crate once per account, the week's crate (30 rulers, each once) on the red carpet
 ##   Qut al:    six Qut packs (Google Play consumables, itch.io sub-products)
 ##   Krallar:   the week's three Epic rulers, every ruler of the roster (filters, "?" where there is no
 ##              portrait yet, the ruler's 11th soldier) and every state's collection
 ##   Pulsuz:    the login chain (365 days, restore with Qut), level and missions, videos, online games,
 ##              the week's leaderboard and the Qut history
 ## The rules and the balance are on the server (src/game/wallet.ts); this screen shows Store.wallet and
-## asks the server (Store.wallet_act). The pictures (art/ui/st_*.webp) are cut from the pictures and laid
-## out in their own pixels; a wide window shows the same tall screen in the middle.
+## asks the server (Store.wallet_act).
+
+const Tg := preload("res://scripts/ui/tg.gd")
 
 static var return_to_scene := "home"
 static var tab := "chests"
@@ -21,16 +21,12 @@ static var roster_filter := "all"
 static var roster_page := 0
 const PAGE := 8
 
-const REF := Vector2(756.0, 1344.0)
-const CREAM := Color("f6ead0")
-const LABEL_GOLD := Color("f7d78b")
-const SOFT := Color("cfc3a6")
-const TURQ := Color("8fe6dc")
-const RED := Color("ff8a80")
-const TABS := [["chests", "Sandıqlar"], ["weekly", "Həftəlik"], ["kings", "Hökmdarlar"], ["qut", "Qut al"], ["free", "Pulsuz"]]
-## the chest cards' tint: the Standard one plain wood, the Rare one blue, the Epic one gold-red
-const CHEST_TINT := [Color(1, 1, 1), Color(0.72, 0.88, 1.25), Color(1.3, 0.95, 0.75), Color(1.45, 1.05, 0.55)]
-const RARITY_COLORS := [Color("e2b48a"), Color("9fd0ff"), Color("e3b3ff"), Color("ffb347")]
+const CREAM := Tg.TEXT
+const LABEL_GOLD := Tg.LIGHT_GOLD
+const SOFT := Tg.MUTED
+const TURQ := Tg.ONLINE
+const RED := Color("ffa08c")
+const TABS := [["chests", "Sandıqlar"], ["qut", "Qut al"], ["kings", "Hökmdarlar"], ["free", "Pulsuz"]]
 
 var _built_for := Vector2.ZERO
 var _wide := false
@@ -38,7 +34,7 @@ var _body: VBoxContainer
 var _built_tab := ""
 var _sx := 0.0
 var _sw := 0.0
-var _u := 1.0
+var _u := 1.0 ## a unit of the page (ui/tg.gd)
 var _content: Control
 var _modal: Control
 var _dirty := false
@@ -86,7 +82,7 @@ func _process(delta: float) -> void:
 		if _toast_left <= 0.0:
 			_toast.visible = false
 	if _timer_label != null and is_instance_valid(_timer_label) and Engine.get_process_frames() % 30 == 0:
-		_timer_label.text = "⌛ " + _week_left_text()
+		_timer_label.text = _week_left_text()
 
 
 func _rebuild() -> void:
@@ -114,10 +110,11 @@ func set_tab(t: String) -> void:
 # ---------- the frame ----------
 
 
-## The low-poly store (mock-ups 6–10): "‹ MAĞAZA", the Qut pill and the gear, five tabs, the tab's page
-## in a scroll, the round buttons at the bottom
+## The page (ui/tg.gd): the camp, "‹ Mağaza", the Qut pill, four tabs, the tab's page in a scroll, the four
+## sections at the bottom. The week's chest is opened from the red carpet on the chests' page.
 func _build() -> void:
-	var parts := Yurt.frame(self, I18n.t("Mağaza"), _back, {"no_panel": true, "qut_pill": true, "page": "store:" + tab})
+	var parts := Tg.page(self, I18n.t("Mağaza"), _back, {"page": "store:" + tab, "section": 0,
+		"tabs": TABS, "tab": "chests" if tab == "weekly" else tab, "on_tab": func(id: String): set_tab(id)})
 	_timer_label = null
 	_modal = null
 	_built_for = size
@@ -125,30 +122,14 @@ func _build() -> void:
 	_u = parts.u
 	_wide = parts.wide
 	var vs := size if size.x > 0.0 and size.y > 0.0 else get_viewport_rect().size
-	_sw = minf(vs.x, Yurt.PHONE.x * _u)
+	_sw = minf(vs.x, 390.0 * _u)
 	_sx = (vs.x - _sw) / 2.0
-	# the tabs stand above the scroll
-	var panel: VBoxContainer = parts.panel
-	var tabs := Yurt.tabs(TABS.map(func(t): return [t[0], I18n.t(t[1])]), tab, func(id: String): set_tab(id), (50.0 if _wide else 54.0) * _u)
-	tabs.name = "Tabs"
-	if _wide:
-		tabs.custom_minimum_size.x = 980.0 * _u
-		tabs.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-	for b in tabs.get_children():
-		(b as Button).add_theme_font_size_override("font_size", roundi((17.0 if _wide else 15.0) * _u))
-		(b as Button).add_theme_constant_override("outline_size", 3)
-		for st in ["normal", "hover", "pressed", "focus", "hover_pressed"]:
-			var e: StyleBoxEmpty = (b as Button).get_theme_stylebox(st)
-			e.content_margin_left = 10.0 * _u
-			e.content_margin_right = 10.0 * _u
-	panel.add_child(tabs)
-	panel.move_child(tabs, 1)
 	_body = parts.body
-	_body.add_theme_constant_override("separation", int(14 * _u))
 	_content = VBoxContainer.new()
 	_content.name = "Page_" + tab
-	_content.add_theme_constant_override("separation", int(16 * _u))
+	_content.add_theme_constant_override("separation", int(8 * _u))
 	_content.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_content.mouse_filter = Control.MOUSE_FILTER_PASS
 	_body.add_child(_content)
 	match tab:
 		"weekly":
@@ -161,8 +142,14 @@ func _build() -> void:
 			_tab_free()
 		_:
 			_tab_chests()
-	_toast = Home.outlined("", 17.0 * _u, CREAM, _sw - 40.0 * _u, 2)
+	_toast = Tg.words("", 17.0 * _u, Tg.TEXT, true, Tg.BOLD, HORIZONTAL_ALIGNMENT_CENTER)
 	_toast.name = "Toast"
+	var tb := StyleBoxFlat.new()
+	tb.bg_color = Tg.MENU
+	tb.border_color = Tg.RIM
+	tb.border_width_top = roundi(2.0 * _u)
+	tb.set_content_margin_all(12.0 * _u)
+	_toast.add_theme_stylebox_override("normal", tb)
 	_toast.visible = false
 	add_child(_toast)
 
@@ -170,57 +157,39 @@ func _build() -> void:
 # ---------- pieces ----------
 
 
-## A label with the dark outline; wrap: the width it wraps in (0 = one line)
-func _t(text: String, px: float, color: Color, wrap := false) -> Label:
-	var l := UiKit.label(text, int(px * _u), color, true)
-	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART if wrap else TextServer.AUTOWRAP_OFF
-	l.add_theme_color_override("font_outline_color", Yurt.OUTLINE)
-	l.add_theme_constant_override("outline_size", maxi(2, roundi(px * 0.16 * _u)))
-	l.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	return l
+func _t(text: String, px: float, color: Color, wrap := false, font := Tg.BOLD) -> Label:
+	return Tg.words(text, px * _u, color, wrap, font)
 
 
-func _tc(text: String, px: float, color: Color, wrap := false) -> Label:
-	var l := _t(text, px, color, wrap)
-	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	return l
+func _tc(text: String, px: float, color: Color, wrap := false, font := Tg.BOLD) -> Label:
+	return Tg.words(text, px * _u, color, wrap, font, HORIZONTAL_ALIGNMENT_CENTER)
 
 
-## A framed wooden card (the mock-ups' carved frame); tint colours the whole card
-func _card(tint := Color.WHITE, pad := 18.0) -> PanelContainer:
-	var p := PanelContainer.new()
-	var sb := Yurt.small_box("yt_panel_s", 43, 0.6, Vector4(pad, pad * 0.9, pad, pad) * _u)
-	sb.modulate_color = tint
-	p.add_theme_stylebox_override("panel", sb)
-	p.mouse_filter = Control.MOUSE_FILTER_PASS
-	return p
+## A title on one line, made smaller until it fits `width` units
+func _title(text: String, px: float, width: float, align := HORIZONTAL_ALIGNMENT_CENTER, font := Tg.TITLE) -> Label:
+	var f := UiKit.font(font)
+	var fs := roundi(px * _u)
+	while fs > 8 and f.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x > width * _u:
+		fs -= 1
+	return Tg.words(text, fs, CREAM, false, font, align)
 
 
-## A small dark plate (the price pill, the notes at the bottom)
-func _plate(pad := 12.0) -> PanelContainer:
-	var p := PanelContainer.new()
-	p.add_theme_stylebox_override("panel", Yurt.small_box("yt_plate", 17, 0.7, Vector4(pad, pad * 0.45, pad, pad * 0.45) * _u))
-	p.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	return p
+func _card(pad := 10.0) -> PanelContainer:
+	return Tg.plate(Tg.PANEL, Vector2(pad, pad) * _u)
 
 
-func _v(sep := 8.0) -> VBoxContainer:
+func _v(sep := 4.0) -> VBoxContainer:
 	var v := VBoxContainer.new()
 	v.add_theme_constant_override("separation", int(sep * _u))
 	v.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	return v
 
 
-func _h(sep := 10.0) -> HBoxContainer:
+func _h(sep := 6.0) -> HBoxContainer:
 	var h := HBoxContainer.new()
 	h.add_theme_constant_override("separation", int(sep * _u))
 	h.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	return h
-
-
-## A chest's picture (art/ui/lp_chest_<id>: standard, rare, epic, legendary)
-func _chest_img(id: String, sz: Vector2) -> TextureRect:
-	return _img("lp_chest_" + id, sz)
 
 
 ## A percentage as the odds are written: 75, 4.5, 0.5
@@ -233,77 +202,44 @@ func _img(pic: String, sz: Vector2) -> TextureRect:
 	r.texture = UiKit.art(pic)
 	r.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	r.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	r.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 	r.custom_minimum_size = sz * _u
 	r.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	return r
 
 
-## The coin and "1,200 QUT" on a dark plate
-func _price_pill(n: int, px := 20.0) -> PanelContainer:
-	var p := _plate(14.0)
-	p.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-	var h := _h(8)
-	var coin := _img("st_coin", Vector2(px * 1.3, px * 1.3))
-	h.add_child(coin)
-	var l := _t(_num(n) + " QUT", px, CREAM)
-	l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	h.add_child(l)
-	p.add_child(h)
-	return p
+## The gold button: the one main action of a page
+func _gold(text: String, cb: Callable, h := 50.0, enabled := true) -> Button:
+	return Tg.button(text, cb, true, _u, h, enabled)
 
 
-## The gold button (the main action), its text on one line
-func _gold(text: String, cb: Callable, h := 54.0, enabled := true) -> Button:
-	var b := Yurt.gold_button(I18n.upper(text), cb, enabled, h * _u)
-	b.autowrap_mode = TextServer.AUTOWRAP_OFF
-	b.add_theme_font_size_override("font_size", roundi(h * 0.38 * _u))
-	for st in ["normal", "hover", "pressed", "focus", "disabled", "hover_pressed"]:
-		var e: StyleBoxEmpty = b.get_theme_stylebox(st)
-		e.content_margin_left = h * 0.55 * _u
-		e.content_margin_right = h * 0.55 * _u
+## The turquoise button; pic: an icon before the words
+func _teal(text: String, cb: Callable, h := 48.0, enabled := true, pic := "") -> Button:
+	return Tg.button(text, cb, false, _u, h, enabled, pic)
+
+
+## A button with a price: the coin and the number in the plain font
+func _price_button(n: int, cb: Callable, h := 48.0, gold := false) -> Button:
+	var b := Tg.button(_num(n), cb, gold, _u, h, true, "tg_i_coin", 19.0)
+	b.add_theme_font_override("font", UiKit.font(Tg.HEAVY))
 	return b
 
 
-## The wooden button (the second actions)
-func _wood(text: String, cb: Callable, h := 48.0, enabled := true) -> Button:
-	var b := Yurt.plate_button(I18n.upper(text), cb, null, enabled, h * _u)
-	b.autowrap_mode = TextServer.AUTOWRAP_OFF
-	b.add_theme_font_size_override("font_size", roundi(h * 0.36 * _u))
-	return b
-
-
-## A gold bar in a dark groove; segments > 0 draws that many parts (the daily chain)
-func _bar(frac: float, h := 14.0, segments := 0) -> Control:
+## A thin gold bar in a dark groove
+func _bar(frac: float, h := 6.0) -> Control:
 	var c := Control.new()
 	c.custom_minimum_size = Vector2(0, h * _u)
 	c.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	c.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	c.draw.connect(func():
-		var r := Rect2(Vector2.ZERO, c.size)
-		c.draw_rect(r, Color("2a1a0e"))
-		c.draw_rect(r, Color("8a6a3c"), false, maxf(1.0, 2.0 * _u))
-		var inner := r.grow(-3.0 * _u)
-		if segments > 0:
-			var gap := 3.0 * _u
-			var w := (inner.size.x - gap * (segments - 1)) / segments
-			for i in segments:
-				if float(i) < frac * segments - 0.001:
-					c.draw_rect(Rect2(inner.position + Vector2((w + gap) * i, 0), Vector2(w, inner.size.y)), Color("e8b64c"))
-		else:
-			c.draw_rect(Rect2(inner.position, Vector2(inner.size.x * clampf(frac, 0.0, 1.0), inner.size.y)), Color("e8b64c")))
+		c.draw_rect(Rect2(Vector2.ZERO, c.size), Tg.TILE)
+		c.draw_rect(Rect2(0, 0, c.size.x * clampf(frac, 0.0, 1.0), c.size.y), Tg.RIM))
 	return c
 
 
-## A ruler's square portrait in the low-poly tile frame (a "?" where there is no picture yet); the frame
-## is tinted by rarity, and a Legendary one gets the gold edge; dim: faded (opened from the week's chest)
-func _face(r: Dictionary, sz: float, rarity_tint := true) -> PanelContainer:
-	var frame := PanelContainer.new()
-	var sb: StyleBoxTexture
-	if rarity_tint:
-		sb = CollectionScreen.rarity_box(_rar_i(r), sz * _u, 4.0 * _u, false, CHEST_TINT[_rar_i(r)], sz * _u)
-	else:
-		sb = Yurt.small_box("lp_tile", 17, clampf(sz / 90.0, 0.4, 1.0), Vector4(4, 4, 4, 4) * _u)
-	frame.add_theme_stylebox_override("panel", sb)
+## A ruler's picture (the ruler and the state's flag) on a turquoise ground; "?" where there is none yet
+func _face(r: Dictionary, sz: float) -> PanelContainer:
+	var frame := Tg.plate(Color("1f626a"), Vector2(2, 2) * _u)
 	frame.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	frame.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var tex := _portrait(r)
@@ -311,24 +247,20 @@ func _face(r: Dictionary, sz: float, rarity_tint := true) -> PanelContainer:
 		var t := TextureRect.new()
 		t.texture = tex
 		t.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-		t.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
-		t.custom_minimum_size = Vector2(sz - 8, sz - 8) * _u
-		t.clip_contents = true
+		t.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		t.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+		t.custom_minimum_size = Vector2(sz - 4, sz - 4) * _u
 		t.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		frame.add_child(t)
 	else:
-		var q := _tc("?", sz * 0.5, LABEL_GOLD)
-		q.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-		q.custom_minimum_size = Vector2(sz - 8, sz - 8) * _u
+		var q := _tc("?", sz * 0.5, LABEL_GOLD, false, Tg.TITLE)
+		q.custom_minimum_size = Vector2(sz - 4, sz - 4) * _u
 		frame.add_child(q)
-	# Əfsanəvi: the gold rim with a glow and corner gems, as on the collection and setup cards
-	if _rar_i(r) == 3 and not (rarity_tint and CollectionScreen.has_frame_art(3)):
-		CollectionScreen.legend_edge(frame, _u * clampf(sz / 160.0, 0.55, 1.0), 0.0, 8.0)
 	return frame
 
 
-## A row of cards that wraps: n per line
-func _grid(n: int, sep := 14.0) -> GridContainer:
+## A row of cards that wraps: n per line, all as wide as each other
+func _grid(n: int, sep := 8.0) -> GridContainer:
 	var g := GridContainer.new()
 	g.columns = n
 	g.add_theme_constant_override("h_separation", int(sep * _u))
@@ -338,42 +270,26 @@ func _grid(n: int, sep := 14.0) -> GridContainer:
 	return g
 
 
-## A note on a plate at the page's foot
-func _foot(text: String, id := "") -> PanelContainer:
-	var p := _plate(18.0)
-	p.size_flags_horizontal = Control.SIZE_SHRINK_CENTER if _wide else Control.SIZE_FILL
-	var l := _tc(text, 15.0, SOFT, true)
-	if _wide:
-		l.custom_minimum_size.x = 720.0 * _u
+## A quiet line at the page's foot
+func _foot(text: String, id := "") -> Label:
+	var l := _tc(text, 15.0, SOFT, true, Tg.BODY)
 	if id != "":
 		l.name = id
-	p.add_child(l)
-	return p
+	return l
 
 
-## The page's title on a plank (the weekly chest's "BU HƏFTƏNİN SANDIĞI"), a line under it
+## A heading, a line under it
 func _plank(text: String, sub := "") -> Control:
-	var v := _v(2)
-	v.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-	var plank := PanelContainer.new()
-	var e := StyleBoxEmpty.new()
-	e.content_margin_left = 46.0 * _u
-	e.content_margin_right = 46.0 * _u
-	e.content_margin_top = 10.0 * _u
-	e.content_margin_bottom = 10.0 * _u
-	plank.add_theme_stylebox_override("panel", e)
-	plank.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	plank.draw.connect(func(): Yurt.draw_plate(plank, "lp_plank", Rect2(Vector2.ZERO, plank.size)))
-	plank.add_child(_tc(I18n.upper(text), 24.0, CREAM))
-	v.add_child(plank)
+	var v := _v(1)
+	v.add_child(_title(text, 25.0, 340.0))
 	if sub != "":
-		var s := _tc(sub, 15.0, SOFT)
+		var s := _tc(sub, 16.0, LABEL_GOLD, false, Tg.HEAVY)
 		s.name = "Sub"
 		v.add_child(s)
 	return v
 
 
-# ---------- Sandıqlar (mock-up 6) ----------
+# ---------- Sandıqlar ----------
 
 
 func _tab_chests() -> void:
@@ -384,94 +300,136 @@ func _tab_chests() -> void:
 	for rid in Data.roster:
 		if not Store.owns_ruler(rid):
 			missing += 1
-	if why == "" and missing == 0 and Data.roster.size() > 0:
+	var all_mine := why == "" and missing == 0 and Data.roster.size() > 0
+	if all_mine:
 		text = I18n.t("Bütün hökmdarlar səndədir: sandıqdan yalnız Qut qayıdır, sandığın qiymətindən az.")
-	var note := _tc(text, 16.0, RED if why != "" or missing == 0 else CREAM, true)
+	var note := _tc(text, 15.0, RED if why != "" or all_mine else SOFT, true, Tg.BOLD if why != "" or all_mine else Tg.BODY)
 	note.name = "ChestNote"
-	_content.add_child(note)
+	if why != "" or all_mine:
+		_content.add_child(note)
 	var starter = Store.wallet.get("starter")
 	if starter is Dictionary and bool(starter.get("available", false)):
-		_content.add_child(_free_row("lp_chest_standard", I18n.t("Başlanğıc hədiyyəsi"), I18n.t("Pulsuz Standart sandıq"), 1.0, I18n.t("Götür"), true, _claim_starter, "StarterRow", "1 / 1"))
+		_content.add_child(_free_row("tg_chest_standard", I18n.t("Başlanğıc hədiyyəsi"), I18n.t("Pulsuz Standart sandıq"), -1.0, I18n.t("Götür"), true, _claim_starter, "StarterRow"))
+	_content.add_child(_weekly_carpet())
 	var list := _chests()
-	var holder: Container = _grid(4, 14) if _wide else _v(16)
+	var holder := _grid(4 if _wide else 2)
 	_content.add_child(holder)
 	for i in mini(4, list.size()):
-		var card := _chest_card(list[i], i, why)
-		if why == "" and missing == 0 and Data.roster.size() > 0:
-			# every ruler is owned: opening could only lose Qut
-			var b: Button = card.find_child("Open_" + String(list[i].id), true, false)
-			b.text = I18n.t("Hamısı səndədir")
-			b.disabled = true
-			b.modulate = Color(0.65, 0.62, 0.6)
-		holder.add_child(card)
+		holder.add_child(_chest_card(list[i], why, all_mine))
+	if why == "" and not all_mine:
+		_content.add_child(note)
 	var dup := _dup_qut()
 	_content.add_child(_foot(I18n.t("Təkrar hökmdar düşsə Qut qaytarılır: {a} / {b} / {c} / {d}", {"a": _num(int(dup.get("standard", 250))), "b": _num(int(dup.get("rare", 600))), "c": _num(int(dup.get("epic", 1500))), "d": _num(int(dup.get("legendary", 3000)))})))
-	_content.add_child(_tc(I18n.t("* Hökmdarlar güc baxımından bərabərdir: nadirlik yalnız şöhrətdir, üstünlük vermir."), 13.0, SOFT, true))
+	_content.add_child(_foot(I18n.t("* Hökmdarlar güc baxımından bərabərdir: nadirlik yalnız şöhrətdir, üstünlük vermir.")))
 
 
-## One chest: the picture, its name, the price, the odds, "AÇ" (a column on a PC, a row on a phone)
-func _chest_card(c: Dictionary, i: int, why: String) -> Control:
+## The week's chest on the red carpet: three of its most famous rulers, the time left, "Bax"
+func _weekly_carpet() -> Control:
+	var box := Tg.carpet_box(_u, Vector2(20, 10))
+	box.name = "WeeklyCarpet"
+	var row := _h(12)
+	var wk = Store.wallet.get("weekly")
+	var pool: Array = (wk.get("pool", []) if wk is Dictionary else []).duplicate()
+	pool.sort_custom(func(a, b): return _rar_i(_ruler(String(a))) > _rar_i(_ruler(String(b))))
+	pool = pool.filter(func(id): return _portrait(_ruler(String(id))) != null)
+	if pool.size() >= 3:
+		var faces := _h(2)
+		faces.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		for k in 3:
+			# the ruler alone: the left part of the picture, without the flag
+			var at := AtlasTexture.new()
+			at.atlas = _portrait(_ruler(String(pool[k])))
+			at.region = Rect2(0, 0, 138, 256)
+			var t := TextureRect.new()
+			t.texture = at
+			t.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+			t.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+			t.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+			t.custom_minimum_size = Vector2(46, 92) * _u
+			t.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			var ground := Tg.plate(Color("1f626a"), Vector2.ZERO)
+			ground.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			ground.add_child(t)
+			faces.add_child(ground)
+		row.add_child(faces)
+	else:
+		row.add_child(_img("tg_chest_legendary", Vector2(110, 82)))
+	var v := _v(2)
+	v.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	v.alignment = BoxContainer.ALIGNMENT_CENTER
+	v.add_child(_title(I18n.t("Həftəlik sandıq"), 21.0, 158.0, HORIZONTAL_ALIGNMENT_LEFT))
+	_timer_label = _title(_week_left_text(), 16.0, 158.0, HORIZONTAL_ALIGNMENT_LEFT, Tg.HEAVY)
+	_timer_label.add_theme_color_override("font_color", LABEL_GOLD)
+	v.add_child(_timer_label)
+	var b := _gold(I18n.t("Bax"), func(): set_tab("weekly"), 48.0)
+	b.name = "SeeWeekly"
+	row.add_child(v)
+	if _wide:
+		b.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		b.custom_minimum_size.x = 200.0 * _u
+		row.add_child(b)
+	else:
+		v.add_child(b)
+	box.add_child(row)
+	return box
+
+
+## One chest: the picture, its name, the odds, the price on its button
+func _chest_card(c: Dictionary, why: String, all_mine: bool) -> Control:
 	var id := String(c.id)
-	var card := _card(CHEST_TINT[i], 20.0)
+	var card := _card(10.0)
 	card.name = "Chest_" + id
 	card.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	var odds: Array = c.get("odds", [0, 0, 0, 0])
-	var info := _v(8)
-	info.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	var name_l := _t(I18n.upper(I18n.t(CHEST_NAMES.get(id, id))), 24.0, CREAM)
-	info.add_child(name_l)
-	var pill := _price_pill(int(c.cost), 19.0)
-	info.add_child(pill)
-	var parts := []
+	var v := _v(3)
+	v.add_child(_img("tg_chest_" + id, Vector2(90, 66)))
+	v.add_child(_title(I18n.t(CHEST_NAMES.get(id, id)), 18.0, 150.0))
+	var box := _v(0)
+	box.name = "Odds_" + id
 	for k in mini(RARITIES.size(), odds.size()):
-		if float(odds[k]) > 0.0:
-			parts.append([I18n.t(RARITY_NAMES[k]), float(odds[k]), k])
-	var buy := _gold(I18n.t("Aç") if why == "" else I18n.t("Bağlıdır"), func(): _ask_chest(id), 54.0, true)
+		if float(odds[k]) <= 0.0:
+			continue
+		var row := _h(4)
+		var a := _t(I18n.t(RARITY_NAMES[k]), 15.0, SOFT)
+		a.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		row.add_child(a)
+		row.add_child(_t(_pct(float(odds[k])) + "%", 15.0, CREAM))
+		box.add_child(row)
+	var pad := MarginContainer.new()
+	pad.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	for side in ["left", "right"]:
+		pad.add_theme_constant_override("margin_" + side, int(8 * _u))
+	pad.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	pad.add_child(box)
+	v.add_child(pad)
+	var buy: Button
+	if all_mine:
+		# every ruler is owned: opening could only lose Qut
+		buy = _teal(I18n.t("Hamısı səndədir"), func(): pass, 48.0, false)
+	elif why != "":
+		buy = _teal(I18n.t("Bağlıdır"), func(): _ask_chest(id), 48.0)
+		buy.modulate = Color(1, 1, 1, 0.55)
+	else:
+		buy = _price_button(int(c.cost), func(): _ask_chest(id))
 	buy.name = "Open_" + id
-	if why != "":
-		buy.modulate = Color(0.65, 0.62, 0.6)
-	if _wide:
-		# the PC mock-up: the name and price on top, the chest, the odds as a small table, "AÇ"
-		name_l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		info.add_child(_chest_img(id, Vector2(200, 150)))
-		var odds_box := _v(2)
-		odds_box.name = "Odds_" + id
-		odds_box.add_child(_t(I18n.t("Şans:"), 17.0, CREAM))
-		for x in parts:
-			var row := _h(6)
-			var a := _t(x[0], 17.0, RARITY_COLORS[x[2]])
-			a.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-			row.add_child(a)
-			row.add_child(_t(_pct(x[1]) + "%", 17.0, CREAM))
-			odds_box.add_child(row)
-		for k in RARITIES.size() - parts.size():
-			odds_box.add_child(_t(" ", 17.0, CREAM))
-		var pad := MarginContainer.new()
-		for side in ["left", "right"]:
-			pad.add_theme_constant_override("margin_" + side, int(26 * _u))
-		pad.add_child(odds_box)
-		info.add_child(pad)
-		buy.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-		buy.custom_minimum_size.x = 190.0 * _u
-		info.add_child(buy)
-		card.add_child(info)
-		return card
-	var row := _h(14)
-	row.add_child(_chest_img(id, Vector2(220, 170)))
-	var line := ", ".join(parts.map(func(x): return "%s %s%%" % [x[0], _pct(x[1])]))
-	var ol := _t(I18n.t("Şans: {list}", {"list": line}), 15.0, SOFT, true)
-	ol.name = "Odds_" + id
-	info.add_child(ol)
-	buy.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
-	buy.custom_minimum_size.x = 190.0 * _u
-	info.add_child(buy)
-	info.alignment = BoxContainer.ALIGNMENT_CENTER
-	row.add_child(info)
-	card.add_child(row)
+	buy.tooltip_text = I18n.t("Aç")
+	_shrink(buy, 138.0)
+	v.add_child(buy)
+	card.add_child(v)
 	return card
 
 
-# ---------- Həftəlik (mock-up 7) ----------
+## A button's words made smaller until they fit a button `w` units wide
+func _shrink(b: Button, w: float) -> void:
+	var f := b.get_theme_font("font")
+	var fs := b.get_theme_font_size("font_size")
+	var room := w * _u - (b.get_theme_stylebox("normal").content_margin_left + b.get_theme_stylebox("normal").content_margin_right) - 4.0 * _u
+	while fs > 8 and f.get_string_size(b.text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x > room:
+		fs -= 1
+	b.add_theme_font_size_override("font_size", fs)
+
+
+# ---------- Həftəlik ----------
 
 
 ## When this week ends: Monday 00:00 in Baku (UTC+4), as the server's week turns
@@ -491,101 +449,92 @@ func _tab_weekly() -> void:
 	var wk = Store.wallet.get("weekly")
 	var cfg: Dictionary = Store.data.get("qut", {}).get("weeklyChest", {})
 	var cost := int(wk.get("cost", cfg.get("cost", 1000))) if wk is Dictionary else int(cfg.get("cost", 1000))
-	var head := _plank(I18n.t("Bu həftənin sandığı"), "⌛ " + _week_left_text())
-	_timer_label = head.get_node("Sub")
-	_content.add_child(head)
 	var pool: Array = wk.get("pool", []) if wk is Dictionary else []
 	var opened: Array = wk.get("opened", []) if wk is Dictionary else []
 	var still: Array = (wk.get("left", []) if wk is Dictionary and wk.get("left") is Array else pool.filter(func(x): return not opened.has(x)))
-	# the chest
-	var card := _card(Color(1.2, 0.92, 0.85), 22.0)
+	# the chest on the carpet
+	var card := Tg.carpet_box(_u, Vector2(22, 12))
 	card.name = "WeeklyChest"
-	card.size_flags_horizontal = Control.SIZE_SHRINK_CENTER if _wide else Control.SIZE_FILL
-	if _wide:
-		card.custom_minimum_size.x = 640.0 * _u
-	var row := _h(18)
+	var row := _h(12)
 	row.alignment = BoxContainer.ALIGNMENT_CENTER
-	row.add_child(_img("lp_weekly", Vector2(230, 170)))
-	var info := _v(10)
+	row.add_child(_img("tg_chest_legendary", Vector2(116, 88)))
+	var info := _v(3)
 	info.alignment = BoxContainer.ALIGNMENT_CENTER
-	info.add_child(_t(I18n.upper(I18n.t("Həftəlik sandıq")), 24.0, CREAM))
-	info.add_child(_price_pill(cost, 19.0))
-	var b := _gold(I18n.t("Aç"), _ask_weekly, 56.0, true)
+	info.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN if _wide else Control.SIZE_EXPAND_FILL
+	info.add_child(_title(I18n.t("Bu həftənin sandığı"), 21.0, 176.0, HORIZONTAL_ALIGNMENT_LEFT))
+	_timer_label = _title(_week_left_text(), 16.0, 176.0, HORIZONTAL_ALIGNMENT_LEFT, Tg.HEAVY)
+	_timer_label.add_theme_color_override("font_color", LABEL_GOLD)
+	info.add_child(_timer_label)
+	var b := _price_button(cost, _ask_weekly, 52.0, true)
 	b.name = "OpenWeekly"
-	b.custom_minimum_size.x = 200.0 * _u
+	b.text = I18n.t("Aç") + "  " + _num(cost)
+	b.custom_minimum_size.x = 176.0 * _u
 	b.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 	if not pool.is_empty() and still.is_empty():
-		b.modulate = Color(0.62, 0.6, 0.58)
+		b.modulate = Color(1, 1, 1, 0.5)
 	info.add_child(b)
 	row.add_child(info)
 	card.add_child(row)
 	_content.add_child(card)
-	var odds := _tc(_weekly_odds_line(wk), 14.0, CREAM, true)
+	var odds := _tc(_weekly_odds_line(wk), 15.0, CREAM, true)
 	odds.name = "WeeklyOdds"
 	_content.add_child(odds)
-	# the week's 30 rulers: the Legendary and the Epics on top, then the Rare and the Standard ones; opened ones say "ÇIXIB"
-	var sec := _card(Color.WHITE, 20.0)
-	sec.name = "WeeklyRulers"
-	var v := _v(12)
-	v.add_child(_plank(I18n.t("Hökmdarlar")))
+	# how many are left, and the rule
+	var foot := _card(12.0)
+	var fv := _v(5)
+	var n_left := still.size()
+	var lt := _t(I18n.t("Qalan: {a} / {b}", {"a": n_left, "b": pool.size()}), 18.0, CREAM, false, Tg.HEAVY)
+	lt.name = "WeeklyLeft"
+	fv.add_child(lt)
+	fv.add_child(_bar(float(n_left) / maxf(1.0, float(pool.size()))))
+	var epics := 0
+	for id in pool:
+		if _rar_i(_ruler(String(id))) >= 2:
+			epics += 1
+	fv.add_child(_t(I18n.t("Çıxan hökmdar bir daha düşmür. Hamısını açan {n} Epik və Əfsanəvini mütləq alır.", {"n": epics}), 15.0, SOFT, true, Tg.BODY))
+	foot.add_child(fv)
+	_content.add_child(foot)
+	# the week's 30 rulers by fame, the Legendary first; the opened ones are dark and say "Çıxıb"
+	var v := _v(8)
+	v.name = "WeeklyRulers"
 	if pool.is_empty():
-		v.add_child(_tc(I18n.t("Həftəlik sandığı görmək üçün hesaba daxil ol") if not Net.logged_in() else "⟳  " + I18n.t("Yüklənir…"), 17.0, SOFT, true))
+		v.add_child(_tc(I18n.t("Həftəlik sandığı görmək üçün hesaba daxil ol") if not Net.logged_in() else I18n.t("Yüklənir…"), 17.0, SOFT, true))
 	else:
 		var by := [[], [], [], []]
 		for id in pool:
 			by[_rar_i(_ruler(String(id)))].append(String(id))
-		var cols := 10 if _wide else 7
-		var sz := 74.0 if _wide else 80.0
+		var cols := 10 if _wide else 5
+		var sz := 76.0 if _wide else 66.0
 		for k in [3, 2, 1, 0]:
 			if (by[k] as Array).is_empty():
 				continue
-			var g := _grid(mini(cols, (by[k] as Array).size()), 8)
-			g.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+			var head := _h(8)
+			head.add_child(_t(I18n.t(RARITY_NAMES[k]), 18.0, CREAM, false, Tg.TITLE))
+			head.add_child(Tg.flames(k + 1, _u, 18.0))
+			v.add_child(head)
+			var g := _grid(cols, 7)
+			g.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 			for id in by[k]:
 				var f := _face(_ruler(id), sz)
 				f.name = "Weekly_" + id.replace(".", "_")
 				f.tooltip_text = _rname(_ruler(id))
 				f.mouse_filter = Control.MOUSE_FILTER_PASS
 				if not still.has(id):
-					f.modulate = Color(0.5, 0.48, 0.46)
-					var stamp := _t(I18n.upper(I18n.t("Çıxıb")), 13.0, CREAM)
-					stamp.rotation = -0.3
-					stamp.position = Vector2(4, sz * 0.42) * _u
-					f.add_child(stamp)
-					f.get_child(0).modulate.a = 0.5
+					f.get_child(0).modulate = Color(0.32, 0.32, 0.34)
+					f.self_modulate = Color(0.4, 0.45, 0.45)
+					f.add_child(_tc(I18n.t("Çıxıb"), 15.0, LABEL_GOLD, false, Tg.HEAVY))
 				g.add_child(f)
 			v.add_child(g)
-	sec.add_child(v)
-	_content.add_child(sec)
-	# how many are left, and the rule
-	var foot := _plate(20.0)
-	var fv := _v(6)
-	var n_left := still.size()
-	var lt := _tc(I18n.t("Qalan: {a} / {b}", {"a": n_left, "b": pool.size()}), 17.0, CREAM)
-	lt.name = "WeeklyLeft"
-	fv.add_child(lt)
-	var bar := _bar(float(n_left) / maxf(1.0, float(pool.size())), 12.0)
-	fv.add_child(bar)
-	var epics := 0
-	for id in pool:
-		if _rar_i(_ruler(String(id))) >= 2:
-			epics += 1
-	fv.add_child(_tc(I18n.t("Çıxan hökmdar bir daha düşmür. Hamısını açan {n} Epik və Əfsanəvini mütləq alır.", {"n": epics}), 15.0, SOFT, true))
-	foot.add_child(fv)
-	_content.add_child(foot)
+	_content.add_child(v)
 
 
-# ---------- Hökmdarlar (mock-up 8) ----------
+# ---------- Hökmdarlar ----------
 
 
 func _tab_kings() -> void:
-	_content.add_child(_foot(I18n.t("Burada Epik və Əfsanəvi hökmdarlar satılır")))
-	var row := _h(8)
-	row.alignment = BoxContainer.ALIGNMENT_CENTER
-	row.add_child(_t(I18n.upper(I18n.t("Süzgəc")) + ":", 16.0, CREAM))
 	var modes := [["all", "Hamısı"], ["missing", "Səndə olmayanlar"], ["collections", "Kolleksiyalar"]]
 	var chosen := "collections" if kings_mode == "collections" else ("missing" if roster_filter == "missing" else "all")
-	var t := Yurt.tabs(modes.map(func(m): return [m[0], I18n.t(m[1])]), chosen, func(id: String):
+	var t := Tg.pills(modes, chosen, func(id: String):
 		roster_page = 0
 		if id == "collections":
 			kings_mode = "collections"
@@ -593,25 +542,16 @@ func _tab_kings() -> void:
 		else:
 			kings_mode = "rulers"
 			roster_filter = id
-		_build(), 44.0 * _u)
-	for b in t.get_children():
-		(b as Button).name = "Mode_collections" if b.name == "Tab_collections" else "Filter_" + String(b.name).trim_prefix("Tab_")
-		(b as Button).add_theme_font_size_override("font_size", roundi(15.0 * _u))
-		for st in ["normal", "hover", "pressed", "focus", "hover_pressed"]:
-			var e: StyleBoxEmpty = (b as Button).get_theme_stylebox(st)
-			e.content_margin_left = 22.0 * _u
-			e.content_margin_right = 22.0 * _u
-		(b as Button).size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-		(b as Button).clip_text = false
-	row.add_child(t)
-	_content.add_child(row)
+		_build(), _u, "Filter_")
+	t.get_node("Filter_collections").name = "Mode_collections"
+	_content.add_child(t)
 	if kings_mode == "collections":
 		_collections_list()
 		return
 	var ids := _epic_ids()
 	var pages := maxi(1, ceili(float(ids.size()) / PAGE))
 	roster_page = clampi(roster_page, 0, pages - 1)
-	var g := _grid(4 if _wide else 2, 16)
+	var g := _grid(4 if _wide else 2)
 	for k in range(roster_page * PAGE, mini(ids.size(), (roster_page + 1) * PAGE)):
 		g.add_child(_king_card(String(ids[k])))
 	_content.add_child(g)
@@ -620,20 +560,21 @@ func _tab_kings() -> void:
 	if pages > 1:
 		var nav := _h(14)
 		nav.alignment = BoxContainer.ALIGNMENT_CENTER
-		var prev := _wood("‹ " + I18n.t("Geri"), func():
+		var prev := _teal("‹ " + I18n.t("Geri"), func():
 			if roster_page > 0:
 				roster_page -= 1
-				_build(), 46.0, roster_page > 0)
+				_build(), 48.0, roster_page > 0)
 		prev.name = "PrevPage"
 		nav.add_child(prev)
-		nav.add_child(_t("%d / %d" % [roster_page + 1, pages], 17.0, CREAM))
-		var next := _wood(I18n.t("İrəli") + " ›", func():
+		nav.add_child(_t("%d / %d" % [roster_page + 1, pages], 18.0, CREAM, false, Tg.HEAVY))
+		var next := _teal(I18n.t("İrəli") + " ›", func():
 			if roster_page < pages - 1:
 				roster_page += 1
-				_build(), 46.0, roster_page < pages - 1)
+				_build(), 48.0, roster_page < pages - 1)
 		next.name = "NextPage"
 		nav.add_child(next)
 		_content.add_child(nav)
+	_content.add_child(_foot(I18n.t("Burada Epik və Əfsanəvi hökmdarlar satılır")))
 
 
 ## The Epic rulers on sale (the week's three first), or the ones the player does not have
@@ -651,66 +592,102 @@ func _epic_ids() -> Array:
 	return out
 
 
-## One Epic ruler: the portrait, the name, the state, the price and "AL" (or "SƏNDƏ VAR")
+## One ruler on sale: the picture, the fame in flames, the name, the state, the 11th soldier, the price
 func _king_card(id: String) -> Control:
 	var r := _ruler(id)
-	var card := _card(Color.WHITE, 16.0)
+	var card := _card(0.0)
 	card.name = "King_" + id.replace(".", "_")
 	card.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	var v := _v(6)
+	var v := _v(1)
 	var face := Button.new()
 	face.flat = true
 	face.focus_mode = Control.FOCUS_NONE
+	face.mouse_filter = Control.MOUSE_FILTER_PASS
+	face.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 	face.name = "Portrait_" + id.replace(".", "_")
-	face.custom_minimum_size = Vector2(0, (180.0 if _wide else 230.0) * _u)
+	face.custom_minimum_size = Vector2(0, 126.0 * _u)
+	for st in ["normal", "hover", "pressed", "focus", "hover_pressed"]:
+		var sb := StyleBoxFlat.new()
+		sb.bg_color = Color("1f626a")
+		face.add_theme_stylebox_override(st, sb)
 	face.pressed.connect(func(): _ruler_sheet(id))
-	var f := _face(r, 170.0 if _wide else 220.0, false)
-	f.set_anchors_and_offsets_preset(Control.PRESET_CENTER)
-	face.add_child(f)
-	f.set_anchors_and_offsets_preset(Control.PRESET_CENTER)
+	var tex := _portrait(r)
+	var pic: Control
+	if tex != null:
+		var tr := TextureRect.new()
+		tr.texture = tex
+		tr.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		tr.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		tr.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+		pic = tr
+	else:
+		pic = _tc("?", 64.0, LABEL_GOLD, false, Tg.TITLE)
+	pic.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	pic.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT, Control.PRESET_MODE_MINSIZE, int(4 * _u))
+	face.add_child(pic)
 	v.add_child(face)
 	var in_week := false
 	for x in _rot().get("rulers", []):
 		if String(x.id) == id:
 			in_week = true
-	# the line is there on every card, so the cards of a row stay level
-	v.add_child(_tc(I18n.upper(I18n.t("Həftənin seçimi")) if in_week else " ", 13.0, LABEL_GOLD))
-	var nm := _tc(I18n.upper(_rname(r)), 20.0, CREAM)
-	nm.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
-	nm.clip_text = true
-	v.add_child(nm)
-	v.add_child(_tc(_civ_name(String(r.civId)), 14.0, SOFT))
-	var u := _tc(I18n.t("11-ci birlik:") + " " + I18n.unit_name(String(r.get("unitType", ""))), 13.0, SOFT)
-	u.clip_text = true
-	u.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	if in_week:
+		var ribbon := Tg.plate(Tg.CARPET, Vector2(7, 1) * _u)
+		ribbon.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		ribbon.add_child(_t(I18n.t("Həftənin seçimi"), 14.0, LABEL_GOLD, false, Tg.HEAVY))
+		face.add_child(ribbon)
+	var fl := Tg.flames(_rar_i(r) + 1, _u, 17.0)
+	fl.custom_minimum_size.y = 21.0 * _u
+	v.add_child(fl)
+	v.add_child(_title(_rname(r), 17.0, 163.0, HORIZONTAL_ALIGNMENT_CENTER, Tg.HEAVY))
+	var cv := _title(_civ_name(String(r.civId)), 15.0, 163.0, HORIZONTAL_ALIGNMENT_CENTER, Tg.BODY)
+	cv.add_theme_color_override("font_color", SOFT)
+	v.add_child(cv)
+	var u := _title(I18n.unit_name(String(r.get("unitType", ""))), 15.0, 163.0, HORIZONTAL_ALIGNMENT_CENTER, Tg.BOLD)
+	u.add_theme_color_override("font_color", LABEL_GOLD)
+	u.tooltip_text = I18n.t("11-ci birlik:")
 	v.add_child(u)
-	var mine := Store.owns_ruler(id)
-	var buy_row := _h(8)
-	buy_row.alignment = BoxContainer.ALIGNMENT_CENTER
-	if mine:
-		var b := _wood(I18n.t("Səndə var"), func(): _ruler_sheet(id), 46.0)
-		b.name = "BuyKing_" + id.replace(".", "_")
-		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		buy_row.add_child(b)
+	var pad := MarginContainer.new()
+	pad.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	for side in ["left", "right"]:
+		pad.add_theme_constant_override("margin_" + side, int(14 * _u))
+	pad.add_theme_constant_override("margin_top", int(4 * _u))
+	pad.add_theme_constant_override("margin_bottom", int(6 * _u))
+	var b: Button
+	if Store.owns_ruler(id):
+		b = Button.new()
+		b.set_meta("ts", true)
+		b.text = I18n.t("Səndə var")
+		b.focus_mode = Control.FOCUS_NONE
+		b.mouse_filter = Control.MOUSE_FILTER_PASS
+		b.custom_minimum_size = Vector2(0, 48.0 * _u)
+		b.add_theme_font_override("font", UiKit.font(Tg.HEAVY))
+		b.add_theme_font_size_override("font_size", roundi(17.0 * _u))
+		for st in ["font_color", "font_hover_color", "font_pressed_color"]:
+			b.add_theme_color_override(st, Tg.ONLINE)
+		for st in ["normal", "hover", "pressed", "focus", "hover_pressed"]:
+			var sb := StyleBoxFlat.new()
+			sb.bg_color = Tg.TILE
+			b.add_theme_stylebox_override(st, sb)
+		b.pressed.connect(UiKit._click)
+		b.pressed.connect(func(): _ruler_sheet(id))
 	else:
-		buy_row.add_child(_t(_num(_price(id)) + " QUT", 17.0, CREAM))
-		var b := _gold(I18n.t("Al"), func(): _ask_ruler(id), 46.0)
-		b.name = "BuyKing_" + id.replace(".", "_")
-		buy_row.add_child(b)
-	v.add_child(buy_row)
+		b = _price_button(_price(id), func(): _ask_ruler(id))
+	b.name = "BuyKing_" + id.replace(".", "_")
+	pad.add_child(b)
+	v.add_child(pad)
 	card.add_child(v)
 	return card
 
 
 func _collections_list() -> void:
-	_content.add_child(_tc(I18n.t("Bir dövlətin bütün hökmdarlarını topla. Çatmayan Epik və Əfsanəviləri bir düymə ilə al, Standart və Nadirlər sandıqdan çıxır."), 15.0, CREAM, true))
+	_content.add_child(_foot(I18n.t("Bir dövlətin bütün hökmdarlarını topla. Çatmayan Epik və Əfsanəviləri bir düymə ilə al, Standart və Nadirlər sandıqdan çıxır.")))
 	if not Net.logged_in():
 		_content.add_child(_tc(I18n.t("Kolleksiyanı görmək üçün hesaba daxil ol"), 17.0, LABEL_GOLD, true))
 		return
 	if _collections.is_empty():
-		_content.add_child(_tc("⟳  " + I18n.t("Yüklənir…"), 17.0, SOFT))
+		_content.add_child(_tc(I18n.t("Yüklənir…"), 17.0, SOFT))
 		return
-	var g := _grid(2 if _wide else 1, 12)
+	var g := _grid(2 if _wide else 1)
 	for c in _collections:
 		var civ := String(c.civId)
 		var total := int(c.total)
@@ -719,130 +696,113 @@ func _collections_list() -> void:
 		var done := have >= total
 		var can := not done and cost > 0 and (c.get("buyable", []) as Array).size() > 0
 		var label := I18n.t("Tamamdır") if done else (I18n.t("Al") if can else "—")
-		var sub := I18n.t("{a} / {b} hökmdar", {"a": have, "b": total}) + ("  ·  " + _num(cost) + " QUT" if can else "")
-		g.add_child(_free_row("lp_i_collection", _civ_name(civ), sub, float(have) / maxf(1.0, float(total)), label, can, func(): _ask_collection(c), "Collection_" + civ))
+		var sub := I18n.t("{a} / {b} hökmdar", {"a": have, "b": total}) + ("  ·  " + _num(cost) + " Qut" if can else "")
+		g.add_child(_free_row("res://art/flags/%s.webp" % civ, _civ_name(civ), sub, float(have) / maxf(1.0, float(total)), label, can, func(): _ask_collection(c), "Collection_" + civ))
 	_content.add_child(g)
 
 
-# ---------- Qut al (mock-up 9) ----------
+# ---------- Qut al ----------
 
 
 func _tab_qut() -> void:
 	var packs: Array = Store.data.get("qut", {}).get("packs", [])
-	var g := _grid(3 if _wide else 2, 18)
+	var g := _grid(3 if _wide else 2)
 	for i in packs.size():
 		var p: Dictionary = packs[i]
-		var card := _card(Color.WHITE, 16.0)
+		var card := _card(0.0)
 		card.name = "Pack_" + String(p.id)
 		card.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		var v := _v(8)
+		var v := _v(2)
 		var tag := ""
-		var tag_col := Color("8e2a1e")
 		if bool(p.get("best", false)):
 			tag = I18n.t("Ən sərfəli")
-			tag_col = Color("2c6e6a")
 		elif bool(p.get("popular", false)):
 			tag = I18n.t("Ən populyar")
-		var rib := PanelContainer.new()
-		rib.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+		var rib := Tg.plate(Tg.CARPET if tag != "" else Color(0, 0, 0, 0), Vector2(6, 2) * _u)
 		rib.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		var sb := UiKit.box(tag_col, 4, Color("d9b061"), 2)
-		sb.content_margin_left = 14 * _u
-		sb.content_margin_right = 14 * _u
-		sb.content_margin_top = 2 * _u
-		sb.content_margin_bottom = 2 * _u
-		rib.add_theme_stylebox_override("panel", sb)
-		rib.add_child(_tc(I18n.upper(tag) if tag != "" else " ", 13.0, CREAM))
-		if tag == "":
-			rib.self_modulate.a = 0.0
-		else:
+		rib.add_child(_tc(tag if tag != "" else " ", 15.0, LABEL_GOLD, false, Tg.HEAVY))
+		if tag != "":
 			rib.name = "Popular_" + String(p.id)
 		v.add_child(rib)
-		var amount := _tc(_num(int(p.qut)) + " QUT", 24.0, CREAM)
-		v.add_child(amount)
+		v.add_child(_img("tg_pack%d" % mini(i, 5), Vector2(150, 78)))
+		v.add_child(_tc(_num(int(p.qut)) + " Qut", 20.0, CREAM, false, Tg.HEAVY))
 		if int(p.get("bonus", 0)) > 0:
-			v.add_child(_tc(I18n.t("+{n} bonus", {"n": _num(int(p.bonus))}), 14.0, TURQ))
-		v.add_child(_img("lp_pack%d" % mini(i, 5), Vector2(200, 130 if _wide else 140)))
-		var b := _gold(Store.qut_price_text(p), func(): Store.buy(p), 50.0)
+			v.add_child(_tc(I18n.t("+{n} bonus", {"n": _num(int(p.bonus))}), 15.0, TURQ))
+		var pad := MarginContainer.new()
+		pad.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		for side in ["left", "right"]:
+			pad.add_theme_constant_override("margin_" + side, int(16 * _u))
+		pad.add_theme_constant_override("margin_bottom", int(6 * _u))
+		var b := Tg.button(Store.qut_price_text(p), func(): Store.buy(p), bool(p.get("popular", false)), _u, 48.0, true, "", 19.0)
+		b.add_theme_font_override("font", UiKit.font(Tg.HEAVY))
 		b.name = "Buy_" + String(p.id)
-		b.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-		b.custom_minimum_size.x = 170.0 * _u
-		v.add_child(b)
+		_shrink(b, 143.0)
+		pad.add_child(b)
+		v.add_child(pad)
 		card.add_child(v)
 		g.add_child(card)
 	_content.add_child(g)
 	_content.add_child(_foot(I18n.t("Ödəniş Google Play və ya itch.io vasitəsilə")))
 
 
-# ---------- Pulsuz (mock-up 10) ----------
+# ---------- Pulsuz ----------
 
 
-## A card of the free tab: the picture, the title, the line under it, the bar, the count, the button
-func _free_row(pic: String, title: String, sub: String, frac: float, button: String, can: bool, cb: Callable, id: String, count := "", always := false, segments := 0) -> Control:
-	var card := _card(Color.WHITE, 18.0)
+## A row: the picture, the title, the line under it, the bar (frac < 0 = none), the button. A button that has
+## nothing to give yet is faded; `always` keeps it working
+func _free_row(pic: String, title: String, sub: String, frac: float, button: String, can: bool, cb: Callable, id: String, count := "", always := false) -> Control:
+	var card := _card(10.0)
 	card.name = id
 	card.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	var row := _h(14)
-	row.add_child(_img(pic, Vector2(96, 96)))
-	var v := _v(4)
+	var row := _h(10)
+	var ic := _img("" if pic.begins_with("res://") else pic, Vector2(44, 44))
+	if pic.begins_with("res://"):
+		ic.texture = load(pic) if ResourceLoader.exists(pic) else null
+	ic.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	row.add_child(ic)
+	var v := _v(1)
 	v.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	v.alignment = BoxContainer.ALIGNMENT_CENTER
-	v.add_child(_t(I18n.upper(title), 21.0, CREAM))
-	if sub != "":
-		var s := _t(sub, 14.0, SOFT, true)
+	v.add_child(_t(title, 18.0, CREAM, true, Tg.HEAVY))
+	if sub != "" or count != "":
+		var s := _t(sub + (" · " if sub != "" and count != "" else "") + count, 15.0, SOFT, true, Tg.BODY)
 		s.name = "Sub"
 		v.add_child(s)
-	var br := _h(10)
-	var bar := _bar(frac, 16.0, segments)
-	bar.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	br.add_child(bar)
-	if button != "":
-		var b: Button
-		if can:
-			b = _gold(button, cb, 46.0)
-		else:
-			b = _wood(button, func():
-				if always:
-					cb.call()
-				elif not Net.logged_in():
-					Store.login_required.emit(), 44.0)
-		b.name = "Take"
-		b.custom_minimum_size.x = 130.0 * _u
-		br.add_child(b)
-	v.add_child(br)
-	if count != "":
-		v.add_child(_t(count, 13.0, SOFT))
+	if frac >= 0.0:
+		var gap := Control.new()
+		gap.custom_minimum_size.y = 3.0 * _u
+		gap.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		v.add_child(gap)
+		v.add_child(_bar(frac))
 	row.add_child(v)
+	if button != "":
+		var b := _teal(button, cb if can or always else func():
+			if not Net.logged_in():
+				Store.login_required.emit(), 48.0)
+		b.name = "Take"
+		b.custom_minimum_size.x = 88.0 * _u
+		b.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		if not can and not always:
+			b.modulate = Color(1, 1, 1, 0.5)
+			for c in b.mouse_exited.get_connections() + b.button_up.get_connections():
+				c.signal.disconnect(c.callable)
+		row.add_child(b)
 	card.add_child(row)
 	return card
 
 
 ## The coupon field: type a code from a post, get its Qut (the server checks it, once per account)
 func _promo_card() -> Control:
-	var card := _card(Color.WHITE, 18.0)
+	var card := _card(12.0)
 	card.name = "PromoRow"
 	card.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	var row := _h(14)
-	row.add_child(_img("lp_i_key", Vector2(96, 96)))
-	var v := _v(6)
-	v.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	v.alignment = BoxContainer.ALIGNMENT_CENTER
-	v.add_child(_t(I18n.upper(I18n.t("Kupon kodu")), 21.0, CREAM))
-	v.add_child(_t(I18n.t("Sosial şəbəkələrdə paylaşılan kodu yaz, Qut qazan"), 14.0, SOFT, true))
-	var h := _h(10)
-	var e := LineEdit.new()
+	var v := _v(4)
+	v.add_child(_t(I18n.t("Kupon kodu"), 19.0, CREAM, false, Tg.TITLE))
+	v.add_child(_t(I18n.t("Sosial şəbəkələrdə paylaşılan kodu yaz, Qut qazan"), 15.0, SOFT, true, Tg.BODY))
+	var h := _h(8)
+	var e := Tg.field(_u, I18n.t("Kodu yaz…"))
 	e.name = "PromoEdit"
-	e.placeholder_text = I18n.t("Kodu yaz…")
 	e.max_length = 32
-	e.custom_minimum_size = Vector2(0, 46.0 * _u)
-	e.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	e.virtual_keyboard_enabled = true
-	e.set("virtual_keyboard_show_on_focus", true)
-	e.add_theme_font_size_override("font_size", int(17 * _u))
-	e.add_theme_color_override("font_color", CREAM)
-	e.add_theme_color_override("font_placeholder_color", Color(SOFT, 0.6))
-	for st in ["normal", "focus", "read_only"]:
-		e.add_theme_stylebox_override(st, Yurt.field_box(14))
 	e.text_changed.connect(func(t: String):
 		var up := _promo_up(t)
 		if up != t:
@@ -850,14 +810,12 @@ func _promo_card() -> Control:
 			e.text = up
 			e.caret_column = col)
 	h.add_child(e)
-	var b := _gold(I18n.t("Təsdiqlə"), func(): _redeem_promo(e), 46.0)
+	var b := _teal(I18n.t("Təsdiqlə"), func(): _redeem_promo(e), 50.0)
 	b.name = "PromoGo"
-	b.custom_minimum_size.x = 130.0 * _u
 	h.add_child(b)
 	e.text_submitted.connect(func(_t): _redeem_promo(e))
 	v.add_child(h)
-	row.add_child(v)
-	card.add_child(row)
+	card.add_child(v)
 	return card
 
 
@@ -887,22 +845,53 @@ func _redeem_promo(e: LineEdit) -> void:
 	_say(I18n.t("Kupon qəbul olundu: +{q} Qut", {"q": int(r.result.get("qut", 0))}))
 
 
+## The daily chain on the red carpet: today's gift and the seven days
+func _daily_card(sub: String, today: bool) -> Control:
+	var box := Tg.carpet_box(_u, Vector2(24, 12))
+	box.name = "DailyRow"
+	box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	var v := _v(2)
+	var row := _h(8)
+	var t := _v(1)
+	t.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	t.add_child(_title(I18n.t("Gündəlik zəncir"), 21.0, 185.0, HORIZONTAL_ALIGNMENT_LEFT))
+	var s := _t(sub, 15.0, LABEL_GOLD, true, Tg.HEAVY)
+	s.name = "Sub"
+	t.add_child(s)
+	row.add_child(t)
+	var b: Button
+	if today:
+		b = _gold(I18n.t("Götür"), func(): _claim_daily(true, false), 50.0)
+	else:
+		b = _teal(I18n.t("Bax"), func(): StreakScreen.return_to_scene = "store"; App.go("streak"), 50.0)
+	b.name = "Take"
+	b.custom_minimum_size.x = 120.0 * _u
+	b.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	row.add_child(b)
+	v.add_child(row)
+	var strip := Control.new()
+	strip.custom_minimum_size = Vector2(300, 54) * _u
+	strip.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	Tg.chain(strip, Vector2(24, 28) * _u, 258.0 * _u, _u)
+	v.add_child(strip)
+	box.add_child(v)
+	return box
+
+
 func _tab_free() -> void:
 	var w: Dictionary = Store.wallet
-	var g := _grid(2 if _wide else 1, 14)
+	var g := _grid(2 if _wide else 1)
 	_content.add_child(g)
-	# a promo code (from Instagram and the like): its Qut, once per account; first, so it is found
-	g.add_child(_promo_card())
 	# a video: +10 Qut (phone apps only: the PC and itch.io builds have no ads)
 	var v: Dictionary = w.get("video", {}) if w.get("video") is Dictionary else {}
 	var vn := int(v.get("n", 0))
 	var vmax := int(v.get("perDay", 10))
 	if Layout.has_ads():
-		g.add_child(_free_row("lp_f_video", I18n.t("Video izlə"), I18n.t("+{q} Qut · Bu gün {a} / {b}", {"q": int(v.get("qut", 10)), "a": vn, "b": vmax}), float(vn) / maxf(1.0, float(vmax)), I18n.t("İzlə"), false, _watch_video, "VideoRow", "%d / %d" % [vn, vmax], true))
+		g.add_child(_free_row("tg_i_video", I18n.t("Video izlə"), I18n.t("+{q} Qut · Bu gün {a} / {b}", {"q": int(v.get("qut", 10)), "a": vn, "b": vmax}), float(vn) / maxf(1.0, float(vmax)), I18n.t("İzlə"), false, _watch_video, "VideoRow", "%d / %d" % [vn, vmax], true))
 	# the starter gift: once per account
 	var starter = w.get("starter")
 	if starter is Dictionary and bool(starter.get("available", false)):
-		g.add_child(_free_row("lp_chest_standard", I18n.t("Başlanğıc hədiyyəsi"), I18n.t("Pulsuz Standart sandıq"), 1.0, I18n.t("Götür"), true, _claim_starter, "StarterFree", "1 / 1"))
+		g.add_child(_free_row("tg_chest_standard", I18n.t("Başlanğıc hədiyyəsi"), I18n.t("Pulsuz Standart sandıq"), -1.0, I18n.t("Götür"), true, _claim_starter, "StarterFree"))
 	# the daily chain: today's gift, the week's seven days
 	var st: Dictionary = w.get("streak", {}) if w.get("streak") is Dictionary else {}
 	var up: Array = st.get("upcoming", [])
@@ -911,24 +900,23 @@ func _tab_free() -> void:
 	var gift := _gift_text(up[0]) if not up.is_empty() else ""
 	var in_week := posmod(int(st.get("count", 0)), 7)
 	var sub := I18n.t("Bu günün mükafatı: {g} · {n}-ci gün", {"g": gift, "n": day}) if today else I18n.t("Zəncir: {n} gün ard-arda · 365 günə qədər", {"n": int(st.get("count", 0))})
-	var daily := _free_row("lp_f_daily", I18n.t("Gündəlik zəncir"), sub, float(in_week) / 7.0, I18n.t("Götür") if today else I18n.t("Bax"), today, func(): _claim_daily(true, false), "DailyRow", "%d / 7" % in_week, false, 7)
-	if not today:
-		var tb: Button = daily.find_child("Take", true, false)
-		for c in tb.pressed.get_connections():
-			tb.pressed.disconnect(c.callable)
-		tb.pressed.connect(UiKit._click)
-		tb.pressed.connect(func(): StreakScreen.return_to_scene = "store"; App.go("streak"))
+	var daily := _daily_card(sub, today)
 	g.add_child(daily)
+	g.move_child(daily, 0)
+	# a promo code (from Instagram and the like): its Qut, once per account; near the top, so it is found
+	var promo := _promo_card()
+	g.add_child(promo)
+	g.move_child(promo, 1)
 	if int(st.get("missed", 0)) > 0 and bool(st.get("restorable", false)):
 		var cost := int(st.get("restoreCost", 0))
-		var bv := _v(8)
+		var bv := _v(5)
 		bv.add_child(_tc(I18n.t("Zəncir qırıldı: {m} gün buraxdın. Bərpa etsən, {n} günlük zəncir davam edir.", {"m": int(st.missed), "n": int(st.count)}), 15.0, RED, true))
-		var bh := _h(12)
+		var bh := _h(8)
 		bh.alignment = BoxContainer.ALIGNMENT_CENTER
-		var keep := _gold(I18n.t("Bərpa et") + " · " + _num(cost) + " QUT", func(): _restore_streak(cost), 46.0)
+		var keep := _teal(I18n.t("Bərpa et") + " · " + _num(cost) + " Qut", func(): _restore_streak(cost), 48.0)
 		keep.name = "RestoreStreak"
 		bh.add_child(keep)
-		var again := _wood(I18n.t("Yenidən başla"), func(): _claim_daily(true, true), 46.0)
+		var again := _teal(I18n.t("Yenidən başla"), func(): _claim_daily(true, true), 48.0)
 		again.name = "RestartStreak"
 		bh.add_child(again)
 		bv.add_child(bh)
@@ -941,22 +929,22 @@ func _tab_free() -> void:
 	var won := {"w": int(on.get("win", 25)), "l": int(on.get("loss", 5)), "a": onn, "b": onmax}
 	var onsub := I18n.t("Qələbə +{w} Qut, məğlubiyyət +{l} Qut · Bu gün {a} / {b}", won) if onmax > 0 else I18n.t("Qələbə +{w} Qut, məğlubiyyət +{l} Qut", won)
 	var oncount := I18n.t("{a} / {b} oyun", won) if onmax > 0 else I18n.t("Bu gün: {n} oyun", {"n": onn})
-	g.add_child(_free_row("lp_f_online", I18n.t("Onlayn oyna"), onsub, float(onn) / maxf(1.0, float(onmax)) if onmax > 0 else 0.0, I18n.t("Oyna"), true, func(): App.go("online"), "OnlineRow", oncount))
+	g.add_child(_free_row("tg_i_flag", I18n.t("Onlayn oyna"), onsub, float(onn) / maxf(1.0, float(onmax)) if onmax > 0 else -1.0, I18n.t("Oyna"), true, func(): App.go("online"), "OnlineRow", oncount))
 	# the week's leaderboard
 	var lb: Dictionary = w.get("leaderboard", {}) if w.get("leaderboard") is Dictionary else {}
-	g.add_child(_free_row("lp_f_trophy", I18n.t("Həftəlik liderlik"), I18n.t("{p} xal · {g} oyun", {"p": int(lb.get("pts", 0)), "g": int(lb.get("games", 0))}) + " · " + _week_left_text(), 0.0, I18n.t("Bax"), true, func(): LeaderboardScreen.return_to_scene = "store"; App.go("leaderboard"), "LeaderboardRow"))
+	g.add_child(_free_row("tg_i_trophy", I18n.t("Həftəlik liderlik"), I18n.t("{p} xal · {g} oyun", {"p": int(lb.get("pts", 0)), "g": int(lb.get("games", 0))}) + " · " + _week_left_text(), -1.0, I18n.t("Bax"), true, func(): LeaderboardScreen.return_to_scene = "store"; App.go("leaderboard"), "LeaderboardRow"))
 	# the level and the day's missions
 	var level := int(w.get("level", 1))
 	var pending := int(w.get("levelPending", 0))
 	var lt := I18n.t("Səviyyə artımı (Lv. {a} → {b}): +{q} Qut", {"a": level, "b": level + 1, "q": int(w.get("levelReward", 50))})
 	if pending > 0:
 		lt = I18n.t("Səviyyə {n} mükafatı: +{q} Qut", {"n": level - pending + 1, "q": int(w.get("levelReward", 50))})
-	g.add_child(_free_row("st_badge", I18n.t("Səviyyə {n}", {"n": level}), lt, float(w.get("xpIn", 0)) / maxf(1.0, float(w.get("xpNeed", 100))), I18n.t("Al"), pending > 0, func(): _claim("level", {}), "LevelRow", "XP: %s / %s" % [_num(int(w.get("xpIn", 0))), _num(int(w.get("xpNeed", 100)))]))
+	g.add_child(_free_row("tg_i_star", I18n.t("Səviyyə {n}", {"n": level}), lt, float(w.get("xpIn", 0)) / maxf(1.0, float(w.get("xpNeed", 100))), I18n.t("Al"), pending > 0, func(): _claim("level", {}), "LevelRow", "XP: %s / %s" % [_num(int(w.get("xpIn", 0))), _num(int(w.get("xpNeed", 100)))]))
 	for m in w.get("missions", []):
 		var mid := String(m.id)
 		var can := not bool(m.claimed) and int(m.progress) >= int(m.target)
-		g.add_child(_free_row("lp_i_swords", I18n.t("Günlük tapşırıq"), "%s (+%d Qut)" % [I18n.t(String(m.text)), int(m.qut)], float(m.progress) / maxf(1.0, float(m.target)), I18n.t("Alındı") if bool(m.claimed) else I18n.t("Al"), can, func(): _claim("mission", {"id": mid}), "Mission_" + mid, "%d / %d" % [int(m.progress), int(m.target)]))
-	g.add_child(_free_row("st_coin", I18n.t("Qut tarixçəsi"), I18n.t("Qut tarixçəsi: hər qazanc və xərc"), 0.0, I18n.t("Bax"), Net.logged_in(), func(): LedgerScreen.return_to_scene = "store"; App.go("ledger"), "LedgerRow"))
+		g.add_child(_free_row("tg_i_swords", I18n.t("Günlük tapşırıq"), "%s (+%d Qut)" % [I18n.t(String(m.text)), int(m.qut)], float(m.progress) / maxf(1.0, float(m.target)), I18n.t("Alındı") if bool(m.claimed) else I18n.t("Al"), can, func(): _claim("mission", {"id": mid}), "Mission_" + mid, "%d / %d" % [int(m.progress), int(m.target)]))
+	g.add_child(_free_row("tg_i_coin", I18n.t("Qut tarixçəsi"), I18n.t("Qut tarixçəsi: hər qazanc və xərc"), -1.0, I18n.t("Bax"), Net.logged_in(), func(): LedgerScreen.return_to_scene = "store"; App.go("ledger"), "LedgerRow"))
 	if not Net.logged_in():
 		_content.add_child(_tc(I18n.t("Mükafatları almaq üçün hesaba daxil ol"), 17.0, LABEL_GOLD, true))
 	_content.add_child(_foot(I18n.t("Pulsuz mükafatlar hər gün Bakı vaxtı ilə 00:00-da yenilənir")))
@@ -999,15 +987,6 @@ func _portrait(r: Dictionary) -> Texture2D:
 		if ResourceLoader.exists(kp):
 			return load(kp)
 	return null
-
-
-## A square portrait, or a big "?" where the catalogue has none yet
-func _portrait_at(parent: Control, r: Dictionary, rect: Rect2) -> void:
-	var pic := RulerSheet.picture(_portrait(r), rect.size.x)
-	pic.position = rect.position
-	pic.size = rect.size
-	pic.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	parent.add_child(pic)
 
 
 func _unit_line(r: Dictionary) -> String:
@@ -1152,51 +1131,51 @@ func _rot() -> Dictionary:
 	return r if r is Dictionary else _rotation
 
 
-## One ruler: the portrait (or "?"), the state, the rarity, the 11th soldier, the price
+## One ruler: the picture, the state, the fame, the 11th soldier, the price
 func _ruler_sheet(id: String) -> void:
 	var r := _ruler(id)
 	if r.is_empty():
 		return
 	var ri := _rar_i(r)
-	var o := _overlay()
-	var h := 520.0
-	var at := _modal_panel(o, h)
-	var pic := Control.new()
-	pic.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	pic.position = at + Vector2(40, 46) * _u
-	pic.size = Vector2(180, 180) * _u
-	o.add_child(pic)
-	_portrait_at(pic, r, Rect2(Vector2.ZERO, pic.size))
-	var lines := [[_rname(r), 26.0, LABEL_GOLD], [_civ_name(String(r.civId)), 17.0, CREAM], [I18n.upper(I18n.t(RARITY_NAMES[ri])), 16.0, RARITY_COLORS[ri]]]
-	var ly := 70.0
-	for ln in lines:
-		var l := Home.outlined(String(ln[0]), float(ln[1]) * _u, ln[2], 400.0 * _u, 2)
-		l.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
-		l.position = at + Vector2(244 * _u, ly * _u - l.size.y / 2.0)
-		o.add_child(l)
-		ly += 46.0
+	var v := Tg.window(_overlay(), _u)
+	var top := _h(14)
+	top.add_child(_face(r, 132.0))
+	var side := _v(3)
+	side.alignment = BoxContainer.ALIGNMENT_CENTER
+	side.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	side.add_child(_t(_rname(r), 23.0, CREAM, true, Tg.TITLE))
+	side.add_child(_t(_civ_name(String(r.civId)), 17.0, SOFT, true))
+	var fame := _h(6)
+	fame.add_child(Tg.flames(ri + 1, _u, 20.0))
+	fame.add_child(_t(I18n.t(RARITY_NAMES[ri]), 17.0, LABEL_GOLD, false, Tg.HEAVY))
+	side.add_child(fame)
+	top.add_child(side)
+	v.add_child(top)
 	var u: Dictionary = r.get("unique", {})
-	var t1 := Home.outlined(I18n.t("11-ci birlik:") + " " + I18n.unit_name(String(r.get("unitType", ""))) + (" (" + String(u.get("role", "")) + ")" if I18n.lang == "az" and String(u.get("role", "")) != "" else ""), 17.0 * _u, CREAM, 600.0 * _u, 2)
-	t1.position = at + Vector2(338 * _u - t1.size.x / 2.0, 270 * _u)
-	o.add_child(t1)
-	var t2 := Home.outlined(_unit_line(r).get_slice(" — ", 1), 15.0 * _u, SOFT, 600.0 * _u, 2)
-	t2.position = at + Vector2(338 * _u - t2.size.x / 2.0, 330 * _u)
-	o.add_child(t2)
+	var unit := _card(12.0)
+	(unit.get_theme_stylebox("panel") as StyleBoxFlat).bg_color = Tg.TILE
+	var uv := _v(3)
+	uv.add_child(_t(I18n.t("11-ci birlik:") + " " + I18n.unit_name(String(r.get("unitType", ""))) + (" (" + String(u.get("role", "")) + ")" if I18n.lang == "az" and String(u.get("role", "")) != "" else ""), 17.0, CREAM, true, Tg.HEAVY))
+	uv.add_child(_t(_unit_line(r).get_slice(" — ", 1), 16.0, SOFT, true))
+	unit.add_child(uv)
+	v.add_child(unit)
 	var mine := Store.owns_ruler(id)
 	var note := I18n.t("Bu hökmdar səndədir: oyuna başlayanda onu seç.") if mine else (I18n.t("Qiymət: {n} Qut", {"n": _num(_price(id))}) if _direct(r) else (I18n.t("Bu hökmdar yalnız sandıqdan çıxır") if _on_sale(r) else I18n.t("Bu hökmdar hələ satışda deyil")))
-	var t3 := Home.outlined(note, 17.0 * _u, TURQ if mine else LABEL_GOLD, 600.0 * _u, 2)
-	t3.position = at + Vector2(338 * _u - t3.size.x / 2.0, 384 * _u)
-	o.add_child(t3)
-	var close := _picture_button(o, "on_join", Rect2(at + Vector2(110, h - 90) * _u, Vector2(180, 56) * _u), _close_modal)
+	v.add_child(_tc(note, 17.0, TURQ if mine else LABEL_GOLD, true, Tg.HEAVY))
+	var row := _h(10)
+	v.add_child(row)
+	var close := _teal(I18n.t("Bağla"), _close_modal, 54.0)
 	close.name = "Close"
 	close.add_to_group(UiKit.BACK_CLOSES)
-	_label_on(close, I18n.upper(I18n.t("Bağla")), Vector2(close.get_meta("tex_w", 140.0) / 2.0, close.get_meta("tex_h", 56.0) / 2.0), 18, CREAM, 120)
+	close.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	row.add_child(close)
 	if not mine and _direct(r):
-		var buy := _picture_button(o, "on_gold", Rect2(at + Vector2(356, h - 94) * _u, Vector2(210, 64) * _u), func():
+		var buy := _gold(I18n.t("Al"), func():
 			_close_modal()
-			_ask_ruler(id))
+			_ask_ruler(id), 54.0)
 		buy.name = "BuyRuler"
-		_label_on(buy, I18n.upper(I18n.t("Al")) + " · " + _num(_price(id)), Vector2(105, 32), 20, CREAM, 180)
+		buy.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		row.add_child(buy)
 
 
 func _ask_ruler(id: String) -> void:
@@ -1340,74 +1319,6 @@ func _prize(d: Dictionary, rank: int, games: int) -> int:
 
 
 ## The account's Qut history, newest first (GET /api/wallet/ledger)
-func _ledger() -> void:
-	var o := _list_modal(I18n.t("Qut tarixçəsi"))
-	var r: Dictionary = await Net.call_api("GET", "/api/wallet/ledger?limit=100")
-	if not is_instance_valid(o):
-		return
-	var lines: Array = []
-	if not r.ok or not (r.data is Dictionary):
-		lines.append(I18n.t("Serverə qoşulmaq olmadı. İnterneti yoxla və bir az sonra yenidən cəhd et."))
-	else:
-		for x in r.data.get("rows", []):
-			var when := Time.get_datetime_string_from_unix_time(int(float(x.at) / 1000.0 + 4 * 3600), true).substr(0, 16)
-			var delta := int(x.delta)
-			if delta == 0:
-				continue
-			lines.append(["%s   %s%s Qut   %s" % [when, "+" if delta > 0 else "", _num(delta), _ledger_kind(String(x.kind))], TURQ if delta > 0 else CREAM])
-		if lines.is_empty():
-			lines.append(I18n.t("Hələ heç nə yoxdur"))
-	_fill_list(o, lines)
-
-
-const LEDGER_KINDS := {"streak": "Günlük giriş", "video": "Video", "online": "Onlayn oyun", "leaderboard": "Liderlər cədvəli", "level": "Səviyyə", "mission": "Tapşırıq", "chest": "Sandıq", "weekly": "Həftəlik sandıq", "ruler": "Hökmdar", "collection": "Kolleksiya", "pack": "Qut paketi", "refund": "Geri qaytarma", "admin": "Hədiyyə", "starter": "Başlanğıc sandığı", "dup": "Dublikat"}
-
-
-func _ledger_kind(kind: String) -> String:
-	var head := kind.get_slice(":", 0)
-	for k in LEDGER_KINDS:
-		if head.begins_with(k):
-			return I18n.t(LEDGER_KINDS[k])
-	return head
-
-
-func _list_modal(title: String) -> Control:
-	var o := _overlay()
-	var h := 900.0
-	var at := _modal_panel(o, h)
-	var t := Home.outlined(I18n.upper(title), 24.0 * _u, LABEL_GOLD, 600.0 * _u)
-	t.position = at + Vector2(338 * _u - t.size.x / 2.0, 46 * _u - t.size.y / 2.0)
-	o.add_child(t)
-	var sc := ScrollContainer.new()
-	sc.name = "List"
-	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	sc.position = at + Vector2(40, 86) * _u
-	sc.size = Vector2(596, h - 200) * _u
-	o.add_child(sc)
-	var box := VBoxContainer.new()
-	box.custom_minimum_size = Vector2(580 * _u, 0)
-	box.add_theme_constant_override("separation", int(6 * _u))
-	sc.add_child(box)
-	box.add_child(Home.outlined("⟳  " + I18n.t("Yüklənir…"), 16.0 * _u, SOFT, 580.0 * _u))
-	var ok := _picture_button(o, "on_gold", Rect2(at + Vector2(233, h - 90) * _u, Vector2(210, 64) * _u), _close_modal)
-	ok.name = "Done"
-	_label_on(ok, I18n.upper(I18n.t("Oldu")), Vector2(105, 32), 23, CREAM, 160)
-	return o
-
-
-func _fill_list(o: Control, lines: Array) -> void:
-	var box: VBoxContainer = o.get_node("List").get_child(0)
-	for c in box.get_children():
-		c.queue_free()
-	for ln in lines:
-		var text: String = ln[0] if ln is Array else String(ln)
-		var color: Color = ln[1] if ln is Array else CREAM
-		var l := Home.outlined(text, 15.0 * _u, color, 580.0 * _u, 2)
-		l.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
-		l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		box.add_child(l)
-
-
 # ---------- dialogs ----------
 
 
@@ -1417,7 +1328,7 @@ func _overlay() -> Control:
 	o.set_anchors_preset(Control.PRESET_FULL_RECT)
 	o.mouse_filter = Control.MOUSE_FILTER_STOP
 	var dim := ColorRect.new()
-	dim.color = Color(0, 0, 0, 0.62)
+	dim.color = Tg.VEIL
 	dim.set_anchors_preset(Control.PRESET_FULL_RECT)
 	o.add_child(dim)
 	add_child(o)
@@ -1434,36 +1345,21 @@ func _close_modal() -> void:
 		_build.call_deferred()
 
 
-func _modal_panel(o: Control, h: float) -> Vector2:
-	var vs := size if size.x > 0.0 else get_viewport_rect().size
-	var top := vs.y / 2.0 - h * _u / 2.0
-	var p := NinePatchRect.new()
-	p.texture = UiKit.art("st_panel")
-	for k in ["left", "right", "top", "bottom"]:
-		p.set("patch_margin_" + k, 40)
-	p.mouse_filter = Control.MOUSE_FILTER_STOP
-	p.position = Vector2(_sx + 40 * _u, top)
-	p.size = Vector2(676, h)
-	p.scale = Vector2(_u, _u)
-	o.add_child(p)
-	return Vector2(_sx + 40 * _u, top)
-
-
 func _confirm(text: String, ok_text: String, cb: Callable) -> void:
-	var o := _overlay()
-	var at := _modal_panel(o, 260.0)
-	var l := Home.outlined(text, 21.0 * _u, CREAM, 580.0 * _u, 3)
-	l.position = at + Vector2(338 * _u - l.size.x / 2.0, 92 * _u - l.size.y / 2.0)
-	o.add_child(l)
-	var ok := _picture_button(o, "on_gold", Rect2(at + Vector2(356, 166) * _u, Vector2(210, 64) * _u), func():
-		_close_modal()
-		cb.call())
-	ok.name = "Confirm"
-	_label_on(ok, I18n.upper(ok_text), Vector2(105, 32), 23, CREAM, 160)
-	var no := _picture_button(o, "on_join", Rect2(at + Vector2(110, 170) * _u, Vector2(180, 56) * _u), _close_modal)
+	var v := Tg.window(_overlay(), _u)
+	v.add_child(_tc(text, 19.0, CREAM, true))
+	var row := _h(10)
+	v.add_child(row)
+	var no := _teal(I18n.t("Ləğv et"), _close_modal, 54.0)
 	no.name = "Cancel"
 	no.add_to_group(UiKit.BACK_CLOSES)
-	_label_on(no, I18n.upper(I18n.t("Ləğv et")), Vector2(no.get_meta("tex_w", 140.0) / 2.0, no.get_meta("tex_h", 56.0) / 2.0), 18, CREAM, 120)
+	var ok := _gold(ok_text, func():
+		_close_modal()
+		cb.call(), 54.0)
+	ok.name = "Confirm"
+	for b in [no, ok]:
+		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		row.add_child(b)
 
 
 ## A new account's first ruler: offered once when the store opens and the starter crate is still closed
@@ -1480,13 +1376,12 @@ func _offer_starter() -> void:
 func _say(text: String) -> void:
 	if _toast == null or not is_instance_valid(_toast) or text == "":
 		return
-	var l := Home.outlined(text, 17.0 * _u, CREAM, _sw - 40.0 * _u, 2)
-	_toast.text = l.text
-	_toast.add_theme_font_size_override("font_size", l.get_theme_font_size("font_size"))
-	_toast.size = l.size
-	l.free()
 	var vs := size if size.x > 0.0 else get_viewport_rect().size
-	_toast.position = Vector2(vs.x / 2.0 - _toast.size.x / 2.0, vs.y - 150.0 * _u - _toast.size.y / 2.0)
+	_toast.text = text
+	_toast.size = Vector2(_sw - 32.0 * _u, 0)
+	_toast.reset_size()
+	_toast.size.x = _sw - 32.0 * _u
+	_toast.position = Vector2(_sx + 16.0 * _u, vs.y - 96.0 * _u - _toast.get_combined_minimum_size().y)
 	_toast.visible = true
 	_toast_left = 3.5
 	move_child(_toast, get_child_count() - 1)
@@ -1505,65 +1400,6 @@ static func _num(n: int) -> String:
 	return ("-" if n < 0 else "") + s + out
 
 
-## A label over a control, centred on `at` (in the pictures' pixels from the control's corner)
-func _label_on(host: Control, text: String, at: Vector2, size_px: float, color: Color, width: float) -> void:
-	var k := host.size.x / float(host.get_meta("tex_w", host.size.x / _u)) if host.has_meta("tex_w") else _u
-	var l := Home.outlined(text, size_px * k, color, width * k)
-	l.position = at * k - l.size / 2.0
-	host.add_child(l)
-
-
-func _picture(parent: Node, pic: String, r: Rect2) -> TextureRect:
-	var t := TextureRect.new()
-	t.texture = UiKit.art(pic)
-	t.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	t.stretch_mode = TextureRect.STRETCH_SCALE
-	t.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	t.position = r.position
-	t.size = r.size
-	parent.add_child(t)
-	return t
-
-
-## A picture that is a button: a little brighter under the mouse, darker while pressed
-func _picture_button(parent: Node, pic: String, r: Rect2, cb: Callable) -> TextureButton:
-	var b := TextureButton.new()
-	if pic != "":
-		b.texture_normal = UiKit.art(pic)
-	b.ignore_texture_size = true
-	b.stretch_mode = TextureButton.STRETCH_SCALE
-	b.focus_mode = Control.FOCUS_NONE
-	b.mouse_filter = Control.MOUSE_FILTER_PASS
-	if b.texture_normal != null:
-		b.set_meta("tex_w", float(b.texture_normal.get_width()))
-		b.set_meta("tex_h", float(b.texture_normal.get_height()))
-	b.position = r.position
-	b.size = r.size
-	b.pressed.connect(UiKit._click)
-	b.pressed.connect(cb)
-	Home._press_look(b, b)
-	parent.add_child(b)
-	return b
-
-
-func _icon_in(b: Control, tex: Texture2D, part: float, at := Rect2()) -> void:
-	if tex == null:
-		return
-	var t := TextureRect.new()
-	t.texture = tex
-	t.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	t.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	t.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	if at.size != Vector2.ZERO:
-		t.position = at.position
-		t.size = at.size
-	else:
-		t.size = b.size * part
-		t.position = (b.size - t.size) / 2.0
-	b.add_child(t)
-
-
-
 # ---------- a chest opens (mock-up 11) ----------
 
 
@@ -1574,17 +1410,17 @@ const OPENING := {"standard": "Standart sandıq açılır…", "rare": "Nadir sa
 func _stage() -> VBoxContainer:
 	var o := _overlay()
 	var vs := size if size.x > 0.0 else get_viewport_rect().size
-	var bg := Yurt.picture(o, "lp_bg_pc" if _wide else "lp_bg", Rect2(Vector2.ZERO, vs))
+	var bg := Yurt.picture(o, "tg_scene_pc" if _wide else "tg_scene", Rect2(Vector2.ZERO, vs))
 	bg.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
-	bg.modulate = Color(0.85, 0.8, 0.76)
-	var v := _v(18)
+	bg.modulate = Color(0.45, 0.5, 0.52)
+	var v := _v(10)
 	v.name = "Stage"
 	v.alignment = BoxContainer.ALIGNMENT_CENTER
 	v.set_anchors_preset(Control.PRESET_FULL_RECT)
-	v.offset_left = 20 * _u
-	v.offset_right = -20 * _u
-	v.offset_top = 30 * _u
-	v.offset_bottom = -30 * _u
+	v.offset_left = 12 * _u
+	v.offset_right = -12 * _u
+	v.offset_top = 16 * _u
+	v.offset_bottom = -16 * _u
 	v.mouse_filter = Control.MOUSE_FILTER_PASS
 	o.add_child(v)
 	return v
@@ -1598,13 +1434,13 @@ func _show_drops(title: String, drops: Array, chest := "") -> void:
 		return
 	var v := _stage()
 	v.add_child(_plank(I18n.t(OPENING.get(chest, "Sandıq açılır…"))))
-	var pic := _img("lp_weekly", Vector2(420, 330) if not _wide else Vector2(380, 290)) if chest == "weekly" else _chest_img(chest if chest in RARITIES else "standard", Vector2(420, 330) if not _wide else Vector2(380, 290))
+	var pic := _img("tg_chest_" + (chest if chest in RARITIES else ("legendary" if chest == "weekly" else "standard")), Vector2(236, 176))
 	pic.name = "Chest"
 	pic.pivot_offset = pic.custom_minimum_size / 2.0
 	v.add_child(pic)
-	var tap := _plate(30.0)
+	var tap := Tg.plate(Tg.PANEL, Vector2(20, 8) * _u)
 	tap.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-	tap.add_child(_tc(I18n.t("Açılmaq üçün toxun…"), 22.0, CREAM))
+	tap.add_child(_tc(I18n.t("Açılmaq üçün toxun…"), 19.0, CREAM))
 	v.add_child(tap)
 	# the chest breathes, a tap shakes it open
 	var tw := pic.create_tween().set_loops()
@@ -1652,32 +1488,30 @@ func _reveal(title: String, drops: Array, chest: String) -> void:
 	v.add_child(_plank(head))
 	if drops.is_empty():
 		v.add_child(_tc(I18n.t("Hökmdar qalmadı"), 18.0, TURQ))
-	var row := _h(16)
+	var row := _h(8)
 	row.alignment = BoxContainer.ALIGNMENT_CENTER
 	var big := drops.size() == 1
 	for dr in drops:
 		var r := _ruler(String(dr.get("rulerId", "")))
 		var ri := maxi(0, RARITIES.find(String(dr.get("rarity", r.get("rarity", "standard")))))
-		var card := _card(CHEST_TINT[ri], 16.0)
+		var card := _card(10.0)
 		card.name = "Drop_" + String(dr.get("rulerId", "")).replace(".", "_")
-		var cv := _v(6)
-		var sz := (300.0 if big else 150.0) if not _wide else (230.0 if big else 140.0)
-		cv.add_child(_face(r, sz, false))
-		var nm := _tc(I18n.upper(_rname(r)) if not r.is_empty() else "?", 24.0 if big else 16.0, CREAM)
+		var cv := _v(3)
+		var sz := 190.0 if big else 132.0
+		cv.add_child(_face(r, sz))
+		var nm := _tc((_rname(r)) if not r.is_empty() else "?", 21.0 if big else 17.0, CREAM, false, Tg.HEAVY)
 		nm.custom_minimum_size.x = sz * _u
 		nm.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		cv.add_child(nm)
-		cv.add_child(_tc(_civ_name(String(dr.get("civId", r.get("civId", "")))), 16.0 if big else 13.0, SOFT))
-		var chip := _plate(14.0)
-		chip.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-		chip.add_child(_tc(I18n.upper(I18n.t(RARITY_NAMES[ri])), 15.0, RARITY_COLORS[ri]))
-		cv.add_child(chip)
+		cv.add_child(_tc(_civ_name(String(dr.get("civId", r.get("civId", "")))), 16.0 if big else 15.0, SOFT))
+		cv.add_child(Tg.flames(ri + 1, _u, 22.0))
+		cv.add_child(_tc(I18n.t(RARITY_NAMES[ri]), 16.0, CREAM))
 		if bool(dr.get("duplicate", false)):
-			var dup := _plate(12.0)
+			var dup := Tg.plate(Tg.CARPET, Vector2(10, 4) * _u)
 			dup.name = "Duplicate"
 			dup.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 			var dv := _v(2)
-			dv.add_child(_tc(I18n.upper(I18n.t("Təkrar hökmdar")) + ":", 13.0, SOFT))
+			dv.add_child(_tc((I18n.t("Təkrar hökmdar")) + ":", 15.0, CREAM))
 			dv.add_child(_tc(I18n.t("+{n} Qut qaytarıldı", {"n": _num(int(dr.get("qut", 0)))}), 16.0, LABEL_GOLD))
 			dup.add_child(dv)
 			cv.add_child(dup)
@@ -1693,12 +1527,12 @@ func _reveal(title: String, drops: Array, chest: String) -> void:
 	scroll.add_child(center)
 	scroll.custom_minimum_size.y = row.get_combined_minimum_size().y
 	v.add_child(scroll)
-	var btns := _h(16)
+	var btns := _h(8)
 	btns.alignment = BoxContainer.ALIGNMENT_CENTER
-	var coll := _wood(I18n.t("Kolleksiyaya bax"), func():
+	var coll := _teal(I18n.t("Kolleksiyaya bax"), func():
 		_close_modal()
 		CollectionScreen.return_to_scene = "store"
-		App.go("collection"), 56.0)
+		App.go("collection"), 54.0)
 	coll.name = "ToCollection"
 	btns.add_child(coll)
 	var cost := 0
@@ -1708,16 +1542,16 @@ func _reveal(title: String, drops: Array, chest: String) -> void:
 		var wk = Store.wallet.get("weekly")
 		cost = int(wk.get("cost", 1000)) if wk is Dictionary else 1000
 	if cost > 0:
-		var again := _gold(I18n.t("Yenə aç") + " (" + _num(cost) + " QUT)", func():
+		var again := _gold(I18n.t("Yenə aç") + " (" + _num(cost) + " Qut)", func():
 			_close_modal()
 			if chest == "weekly":
 				_ask_weekly()
 			else:
-				_ask_chest(chest), 56.0)
+				_ask_chest(chest), 54.0)
 		again.name = "OpenAgain"
 		btns.add_child(again)
 	else:
-		var ok := _gold(I18n.t("Oldu"), _close_modal, 56.0)
+		var ok := _gold(I18n.t("Oldu"), _close_modal, 54.0)
 		ok.name = "Done"
 		btns.add_child(ok)
 	v.add_child(btns)

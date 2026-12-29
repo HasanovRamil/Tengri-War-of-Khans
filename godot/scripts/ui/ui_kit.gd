@@ -4,6 +4,8 @@ extends RefCounted
 ## imperial gold, parchment text and restrained shadows. Shared tokens keep every screen consistent;
 ## the menu screens' frame, panels, buttons and fields are drawn by Yurt (scripts/ui/yurt.gd).
 const Privacy := preload("res://scripts/ui/privacy.gd")
+const Tg := preload("res://scripts/ui/tg.gd")
+const SettingsSheet := preload("res://scripts/ui/settings_sheet.gd")
 
 const BG := Color("140e0a")
 const PANEL := Color("201913")
@@ -364,6 +366,10 @@ static func picture_button(name: String, cb: Callable, size: Vector2, icon := 0.
 ## under the cards ([text, kind, callable], e.g. back to the menu, surrender); with them, the gold
 ## button at the bottom goes back to the game, without them it closes the window.
 static func open_settings(host: Control, on_text: Callable, actions: Array = [], on_complain := Callable()) -> void:
+	# outside a game: the panel of the new look; the game's own menu keeps this window until the game screen gets it
+	if actions.is_empty():
+		SettingsSheet.open_more(host, Tg.unit(host.get_viewport_rect().size), on_text)
+		return
 	var cover := ColorRect.new()
 	cover.color = Color(0.04, 0.03, 0.02, 0.72)
 	cover.set_anchors_preset(Control.PRESET_FULL_RECT)
@@ -947,90 +953,7 @@ static func _knob(d: int, c: Color) -> Texture2D:
 
 ## The coupon window: type a code from a post, the server gives its Qut once per account
 static func open_coupon(host: Control) -> void:
-	if not Net.logged_in():
-		App.go("account")
-		return
-	var cover := ColorRect.new()
-	cover.color = Color(0.04, 0.03, 0.02, 0.72)
-	cover.set_anchors_preset(Control.PRESET_FULL_RECT)
-	cover.set_meta("coupon", true)
-	cover.gui_input.connect(func(e: InputEvent):
-		if (e is InputEventMouseButton or e is InputEventScreenTouch) and e.pressed:
-			cover.queue_free())
-	host.add_child(cover)
-	var center := CenterContainer.new()
-	center.set_anchors_preset(Control.PRESET_FULL_RECT)
-	center.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	cover.add_child(center)
-	var panel := PanelContainer.new()
-	panel.add_theme_stylebox_override("panel", Yurt.small_box("yt_panel", int(Yurt.PANEL_CORNER), 0.62, Vector4(26, 22, 26, 24)))
-	panel.custom_minimum_size.x = minf(560.0, host.get_viewport_rect().size.x - 28.0)
-	panel.gui_input.connect(func(e: InputEvent): panel.accept_event())
-	center.add_child(panel)
-	var v := VBoxContainer.new()
-	v.add_theme_constant_override("separation", 14)
-	panel.add_child(v)
-	var hr := HBoxContainer.new()
-	hr.add_theme_constant_override("separation", 12)
-	v.add_child(hr)
-	var ic := TextureRect.new()
-	ic.texture = art("i_coupon")
-	ic.custom_minimum_size = Vector2(44, 44)
-	ic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	ic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	hr.add_child(ic)
-	var t := title(I18n.upper(I18n.t("Kupon kodu")), 28, Yurt.LABEL_GOLD)
-	t.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	t.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	hr.add_child(t)
-	hr.add_child(Screens.close_btn(func(): cover.queue_free()))
-	v.add_child(label(I18n.t("Instagram və başqa yerlərdə paylaşdığımız kodu yaz, Qut qazan. Hər kod bir hesaba bir dəfə keçir."), 17, DIM, true))
-	var e := LineEdit.new()
-	e.name = "CouponEdit"
-	e.placeholder_text = I18n.t("Kupon kodu")
-	e.custom_minimum_size.y = 58
-	e.max_length = 32
-	e.add_theme_font_override("font", font("Commissioner_700Bold"))
-	e.add_theme_font_size_override("font_size", 24)
-	e.alignment = HORIZONTAL_ALIGNMENT_CENTER
-	e.text_changed.connect(func(x: String):
-		var up := x.replace("İ", "I").replace("ı", "I").to_upper()
-		if up != x:
-			var col := e.caret_column
-			e.text = up
-			e.caret_column = col)
-	v.add_child(e)
-	var say := label("", 17, DIM, true)
-	say.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	v.add_child(say)
-	var busy := [false]
-	var go := func():
-		var code := e.text.strip_edges().replace("İ", "I").replace("ı", "I").to_upper()
-		if code == "":
-			say.text = I18n.t("Kupon kodunu yaz")
-			say.add_theme_color_override("font_color", DANGER)
-			return
-		if busy[0]:
-			return
-		busy[0] = true
-		say.text = I18n.t("Yoxlanılır…")
-		say.add_theme_color_override("font_color", DIM)
-		var r: Dictionary = await Store.wallet_act("promo", {"code": code})
-		busy[0] = false
-		if not is_instance_valid(say):
-			return
-		if not r.ok:
-			say.text = String(r.get("error", ""))
-			say.add_theme_color_override("font_color", DANGER)
-			return
-		e.text = ""
-		say.text = I18n.t("Kupon qəbul olundu: +{q} Qut", {"q": int(r.result.get("qut", 0))})
-		say.add_theme_color_override("font_color", OK)
-	var ok_b := Yurt.gold_button(I18n.upper(I18n.t("Təsdiqlə")), go, true, 60.0)
-	ok_b.name = "CouponGo"
-	v.add_child(ok_b)
-	e.text_submitted.connect(func(_x): go.call())
-	e.grab_focus.call_deferred()
+	SettingsSheet.open_coupon(host, Tg.unit(host.get_viewport_rect().size))
 
 
 ## The complaints page (or the account page first); it comes back to the home screen

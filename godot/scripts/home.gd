@@ -6,6 +6,9 @@ extends Control
 ## achievements, the guide, complaints). A PC window (16:10 to 2:1) has the buttons beside the logo.
 ## The colours, fonts and shapes are in ui/tg.gd; sizes are in units, a phone is 390 units wide.
 
+const Tg := preload("res://scripts/ui/tg.gd")
+const SettingsSheet := preload("res://scripts/ui/settings_sheet.gd")
+
 const PHONE_W := 390.0
 ## on a lower screen (a tablet) the column gets narrower than the screen
 const PHONE_MIN_H := 690.0
@@ -122,7 +125,7 @@ func _build_tall(vs: Vector2) -> void:
 	_logo(Rect2(_sx + _sw / 2.0 - lh * 0.4757 * _u, (64.0 + room * 0.022) * _u, lh * 0.9514 * _u, lh * _u))
 	_buttons(Vector2(_sx + 16.0 * _u, gold_y * _u), saved)
 	_daily_chain(Rect2(_sx + 16.0 * _u, (h - 210.0) * _u, 358.0 * _u, 114.0 * _u))
-	_sections(vs, _sx + 8.0 * _u, 374.0 * _u)
+	Tg.sections(self, vs, _u, 84.0 * _u)
 
 
 ## A PC window and a phone on its side: the logo in the sky at the left, the buttons and the chain at the right
@@ -136,7 +139,7 @@ func _build_wide(vs: Vector2) -> void:
 	var x := minf(w * 0.72 - 179.0, w - 400.0)
 	_buttons(Vector2(x, 104.0) * _u, saved)
 	_daily_chain(Rect2(Vector2(x, 286.0) * _u, Vector2(358.0, 114.0) * _u))
-	_sections(vs, vs.x / 2.0 - 280.0 * _u, 560.0 * _u)
+	Tg.sections(self, vs, _u, 84.0 * _u)
 
 
 # ---------- the parts ----------
@@ -216,35 +219,7 @@ func _top_right(right: float, top: float, column: bool) -> float:
 			var n := Tg.label(str(mini(mail_unread, 99)), 13.0 * _u, Color.WHITE, 18.0 * _u, Tg.HEAVY, HORIZONTAL_ALIGNMENT_CENTER)
 			n.position.y = (badge.size.y - n.size.y) / 2.0
 			badge.add_child(n)
-	return _qut_pill(right - (48.0 * _u if column else bs * 3.0 + 6.0 * _u), top + 23.0 * _u)
-
-
-## The Qut of the account in a dark pill with a gold plus; a tap opens the store. Gives its left edge
-func _qut_pill(right: float, cy: float) -> float:
-	var qut := int(Store.wallet.get("qut", 0))
-	var text := "…" if Store.wallet.is_empty() else Yurt.short_num(qut)
-	if not Net.logged_in():
-		text = I18n.t("Daxil ol")
-	var l := Tg.label(text, 18.0 * _u, Tg.TEXT, 96.0 * _u, Tg.HEAVY)
-	l.name = "Balance"
-	var tw := Tg.text_width(l)
-	var w := tw + 45.0 * _u
-	var b := Tg.tap(self, Rect2(right - w, cy - 22.0 * _u, w, 44.0 * _u), func():
-		StoreScreen.return_to_scene = "home"
-		App.go("store"))
-	b.name = "QutPill"
-	b.tooltip_text = I18n.t("Mağaza")
-	Tg.canvas(b, Rect2(0, 4.0 * _u, w, 36.0 * _u), func(c: Control):
-		var sb := UiKit.box(Color("14323a"), roundi(18 * _u), Color("c99a4a"))
-		sb.set_border_width_all(maxi(1, roundi(1.5 * _u)))
-		c.draw_style_box(sb, Rect2(Vector2.ZERO, c.size))
-		var p := Vector2(c.size.x - 18.0 * _u, c.size.y / 2.0)
-		c.draw_circle(p, 11.0 * _u, Tg.GOLD, true, -1.0, true)
-		c.draw_rect(Rect2(p - Vector2(5.5, 1.6) * _u, Vector2(11.0, 3.2) * _u), Tg.INK)
-		c.draw_rect(Rect2(p - Vector2(1.6, 5.5) * _u, Vector2(3.2, 11.0) * _u), Tg.INK))
-	l.position = Vector2(11.0 * _u, 22.0 * _u - l.size.y / 2.0)
-	b.add_child(l)
-	return right - w
+	return Tg.qut_pill(self, right - (48.0 * _u if column else bs * 3.0 + 6.0 * _u), top + 23.0 * _u, _u, "home")
 
 
 func _logo(r: Rect2) -> void:
@@ -324,78 +299,18 @@ func _half(r: Rect2, id: String, title: String, pic: String, cb: Callable, onlin
 	_show_online()
 
 
-## [id, title, icon, callback]
-func _tile_specs() -> Array:
-	return [
-		["Store", "Mağaza", "tg_i_chest", func(): StoreScreen.return_to_scene = "home"; StoreScreen.tab = "chests"; App.go("store")],
-		["Collection", "Kolleksiya", "tg_i_helmet", func(): CollectionScreen.return_to_scene = "home"; App.go("collection")],
-		["Leaderboard", "Liderlik", "tg_i_trophy", func(): LeaderboardScreen.return_to_scene = "home"; App.go("leaderboard")],
-		["Academy", "Akademiya", "tg_i_book", func(): App.go("academy")],
-	]
-
-
-## The dark bar at the bottom with the four sections
-func _sections(vs: Vector2, x: float, w: float) -> void:
-	var top := vs.y - 84.0 * _u
-	Tg.canvas(self, Rect2(0, top, vs.x, 84.0 * _u), func(c: Control):
-		c.draw_rect(Rect2(Vector2.ZERO, c.size), Tg.MENU)
-		Tg.gold_line(c, c.size.x, 0.0, _u, x + w / 2.0))
-	var specs := _tile_specs()
-	var cw := w / specs.size()
-	for i in specs.size():
-		var b := Tg.tap(self, Rect2(x + cw * i, top + 4.0 * _u, cw, 74.0 * _u), specs[i][3])
-		b.name = specs[i][0]
-		b.tooltip_text = I18n.t(specs[i][1])
-		Tg.icon(b, specs[i][2], Rect2((cw - 34.0 * _u) / 2.0, 6.0 * _u, 34.0 * _u, 34.0 * _u))
-		var l := Tg.label(I18n.t(specs[i][1]), 16.0 * _u, Tg.TEXT, cw - 4.0 * _u, Tg.BOLD, HORIZONTAL_ALIGNMENT_CENTER)
-		l.position = Vector2(2.0 * _u, 53.0 * _u - l.size.y / 2.0)
-		b.add_child(l)
-
-
 ## The daily chain on the red carpet: the account's 7-day login calendar (the server's rewards)
 func _daily_chain(r: Rect2) -> void:
 	var b := Tg.tap(self, r, func(): StreakScreen.return_to_scene = "home"; App.go("streak"))
 	b.name = "DailyChain"
 	b.tooltip_text = I18n.t("Gündəlik zəncir")
-	# the server sends the chain as "streak" (count, claimedToday, next, gift); this read an old "daily"
-	# field that no longer comes, so the home screen always said day 0/7 and +10 while the store said day 4
-	var st_raw = Store.wallet.get("streak") if Net.logged_in() else null
-	var st: Dictionary = st_raw if st_raw is Dictionary else {}
+	var state := Tg.chain_state()
+	var st: Dictionary = state.st
+	var today: int = state.today
+	var claimed: bool = state.claimed
 	var rewards: Array = Store.data.get("qut", {}).get("daily", [10, 15, 20, 25, 35, 50, 100])
-	var n := 7
-	var count := int(st.get("count", 0))
-	var next := int(st.get("next", 1))
-	var claimed := bool(st.get("claimedToday", false))
-	# how far the chain stands: the days taken in this round of 7 (a broken chain starts again at 1)
-	var done := 0
-	if claimed:
-		done = posmod(count - 1, 7) + 1 if count > 0 else 0
-	elif next > 1:
-		done = posmod(count, 7)
-	var today := clampi(done if claimed else done + 1, 1, n)
-	var kind_of := func(day: int) -> String:
-		if day == today and not claimed:
-			return "today"
-		if day <= done:
-			return "taken"
-		return "chest" if day == n else "later"
-	var at := func(day: int) -> Vector2: return Vector2([46.5, 95.5, 138.1, 180.7, 223.3, 265.9, 311.5][day - 1], 77.0) * _u
-	Tg.canvas(b, Rect2(Vector2.ZERO, r.size), func(c: Control):
-		Tg.carpet(c, Rect2(Vector2.ZERO, c.size), _u)
-		c.draw_line(at.call(1), at.call(n), Color("d9a24a"), 2.0 * _u)
-		for day in range(1, n + 1):
-			if day != today:
-				Tg.day_stone(c, at.call(day), kind_of.call(day), _u)
-		Tg.day_stone(c, at.call(today), kind_of.call(today), _u))
-	for day in range(1, n + 1):
-		var c: Vector2 = at.call(day)
-		if day == n:
-			Tg.icon(b, "tg_i_chest", Rect2(c - Vector2(12.5, 12.5) * _u, Vector2(25, 25) * _u))
-			continue
-		var gold: bool = kind_of.call(day) != "later"
-		var dl := Tg.label(str(day), 18.0 * _u, Tg.INK if gold else Tg.TEXT, 30.0 * _u, Tg.HEAVY, HORIZONTAL_ALIGNMENT_CENTER)
-		dl.position = c - dl.size / 2.0
-		b.add_child(dl)
+	Tg.canvas(b, Rect2(Vector2.ZERO, r.size), func(c: Control): Tg.carpet(c, Rect2(Vector2.ZERO, c.size), _u))
+	Tg.chain(b, Vector2(46.5, 77.0) * _u, 265.0 * _u, _u)
 	var gift: Dictionary = st.get("gift", {}) if st.get("gift") is Dictionary else {}
 	var reward := int(gift.get("qut", rewards[clampi(today - 1, 0, rewards.size() - 1)]))
 	var line := I18n.t("Bu gün") + " +%d Qut" % reward if not claimed else I18n.t("Bu günün mükafatı alındı")

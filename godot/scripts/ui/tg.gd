@@ -1,7 +1,8 @@
-class_name Tg
+extends RefCounted
 ## The look of the game's screens (30 December 2026): the sky of Tengri, cut metal buttons, dark turquoise
 ## panels under a thin gold line, a red carpet for the rewards. The colours, the fonts and every shared part
 ## are here; a screen only places them. Sizes are in units (`u` = screen px per unit, a phone is 390 wide).
+## Used through `const Tg := preload(…)`: no class_name, so a Windows pack update is enough (see ui/privacy.gd).
 
 const GOLD_HI := Color("f7d179")
 const GOLD := Color("e5ae48")
@@ -210,3 +211,536 @@ static func switch(parent: Node, r: Rect2, on: bool, u: float, cb: Callable) -> 
 		c.draw_style_box(sb, Rect2(0, (c.size.y - h) / 2.0, c.size.x, h))
 		c.draw_circle(Vector2(c.size.x - 15 * u if on else 15 * u, c.size.y / 2.0), 11 * u, TEXT, true, -1.0, true))
 	return b
+
+
+# ---------- a page (every screen but the game and the home screen) ----------
+
+
+## The units of a page: a phone is 390 wide; a tablet has the same column in its middle; a PC window is 620 high
+static func unit(vs: Vector2) -> float:
+	return vs.y / 620.0 if is_wide(vs) else minf(vs.x / 390.0, vs.y / 640.0)
+
+
+static func is_wide(vs: Vector2) -> bool:
+	return vs.x > vs.y * 1.15
+
+
+## A page: the camp under the sky with "‹", the title and the Qut pill; a row of tabs; the scrolled body; the four
+## sections at the bottom. opts: page (the key the scroll place is kept by), tabs [[id, name], …], tab, on_tab,
+## section (which of the four is this page, -1 = none), qut (true). Returns body, u, wide, column (its Rect2)
+static func page(root: Control, title: String, back: Callable, opts := {}) -> Dictionary:
+	var keep := UiKit._scroll_of(root, str(opts.get("page", title)))
+	UiKit.clear(root)
+	root.set_meta("full_width", true)
+	var vs := root.size if root.size.x > 0.0 and root.size.y > 0.0 else root.get_viewport_rect().size
+	var u := unit(vs)
+	var wide := is_wide(vs)
+	var cw := minf(vs.x, (880.0 if wide else 390.0) * u)
+	var x0 := (vs.x - cw) / 2.0
+	var ground := ColorRect.new()
+	ground.color = TILE
+	ground.set_anchors_preset(Control.PRESET_FULL_RECT)
+	ground.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	root.add_child(ground)
+	# the scene in its strip
+	var bh := (92.0 if wide else 130.0) * u
+	var strip := Control.new()
+	strip.name = "Backdrop"
+	strip.clip_contents = true
+	strip.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	strip.size = Vector2(vs.x, bh)
+	root.add_child(strip)
+	var tex := UiKit.art("tg_scene_pc")
+	if tex != null:
+		var k := maxf(vs.x / 985.0, (0.62 if wide else 0.785) * u)
+		var pic := TextureRect.new()
+		pic.texture = tex
+		pic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		pic.stretch_mode = TextureRect.STRETCH_SCALE
+		pic.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		pic.size = Vector2(985.0, 985.0 * tex.get_height() / tex.get_width()) * k
+		pic.position = Vector2((vs.x - pic.size.x) / 2.0, bh - 386.0 * k)
+		strip.add_child(pic)
+	canvas(strip, Rect2(0, 0, vs.x, bh), func(c: Control):
+		var a := Color("123840", 0.85)
+		var z := Color("123840", 0.5 if wide else 0.0)
+		var h := bh if wide else 70.0 * u
+		c.draw_polygon(PackedVector2Array([Vector2.ZERO, Vector2(c.size.x, 0), Vector2(c.size.x, h), Vector2(0, h)]), PackedColorArray([a, a, z, z])))
+	canvas(root, Rect2(0, bh, vs.x, 8.0 * u), func(c: Control): gold_line(c, c.size.x, 0.0, u))
+	# "‹", the title, the pill
+	var tx := x0 + 16.0 * u
+	if back.is_valid():
+		var b := tap(root, Rect2(x0 + 6.0 * u, 10.0 * u, 44.0 * u, 44.0 * u), back)
+		b.name = "Back"
+		b.tooltip_text = I18n.t("Geri")
+		canvas(b, Rect2(Vector2.ZERO, b.size), func(c: Control):
+			c.draw_polyline(PackedVector2Array([Vector2(27, 12) * u, Vector2(17, 22) * u, Vector2(27, 32) * u]), TEXT, 3.6 * u, true))
+		tx = x0 + 54.0 * u
+	var right := x0 + cw - 12.0 * u
+	if opts.get("qut", true):
+		right = qut_pill(root, right, 32.0 * u, u, root.scene_file_path.get_file().get_basename()) - 10.0 * u
+	var t := label(title, 30.0 * u, TEXT, right - tx, TITLE)
+	t.name = "Title"
+	t.position = Vector2(tx, 31.0 * u - t.size.y / 2.0)
+	root.add_child(t)
+	var top := bh + 4.0 * u
+	# the tabs
+	var tabs: Array = opts.get("tabs", [])
+	if not tabs.is_empty():
+		var row := tab_row(tabs, String(opts.get("tab", "")), opts.get("on_tab", Callable()), cw, u)
+		row.position = Vector2(x0, top)
+		root.add_child(row)
+		top += 45.0 * u
+	# the sections
+	var bottom := vs.y
+	if opts.get("bar", true):
+		var bar_h := (66.0 if wide else 84.0) * u
+		bottom = vs.y - bar_h
+		sections(root, vs, u, bar_h, int(opts.get("section", -1)))
+	# the body
+	var sc := ScrollContainer.new()
+	sc.name = "PageScroll"
+	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	sc.scroll_deadzone = 12
+	sc.position = Vector2(x0, top)
+	sc.size = Vector2(cw, bottom - top - 2.0 * u)
+	root.add_child(sc)
+	root.move_child(sc, strip.get_index() + 1)
+	var m := MarginContainer.new()
+	m.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	m.mouse_filter = Control.MOUSE_FILTER_PASS
+	for s in ["left", "right"]:
+		m.add_theme_constant_override("margin_" + s, roundi(16.0 * u))
+	m.add_theme_constant_override("margin_top", roundi(8.0 * u))
+	m.add_theme_constant_override("margin_bottom", roundi(16.0 * u))
+	sc.add_child(m)
+	var body := VBoxContainer.new()
+	body.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	body.mouse_filter = Control.MOUSE_FILTER_PASS
+	body.add_theme_constant_override("separation", roundi(8.0 * u))
+	m.add_child(body)
+	if keep > 0:
+		UiKit._restore_scroll(sc, keep)
+	return {"body": body, "u": u, "wide": wide, "column": Rect2(x0, top, cw, bottom - top)}
+
+
+## The Qut of the account in a dark pill with a gold plus; a tap opens the store. Gives its left edge
+static func qut_pill(root: Control, right: float, cy: float, u: float, here: String) -> float:
+	var qut := int(Store.wallet.get("qut", 0))
+	var text := "…" if Store.wallet.is_empty() else Yurt.short_num(qut)
+	if not Net.logged_in():
+		text = I18n.t("Daxil ol")
+	var l := label(text, 18.0 * u, TEXT, 96.0 * u, HEAVY)
+	l.name = "Balance"
+	var w := text_width(l) + 45.0 * u
+	var b := tap(root, Rect2(right - w, cy - 22.0 * u, w, 44.0 * u), func():
+		StoreScreen.return_to_scene = here
+		if here == "store":
+			StoreScreen.return_to_scene = "home"
+			StoreScreen.tab = "qut"
+		App.go("store" if Net.logged_in() or here != "store" else "account"))
+	b.name = "QutPill"
+	b.tooltip_text = I18n.t("Mağaza") + ("" if Store.wallet.is_empty() else " · %s Qut" % StoreScreen._num(qut))
+	canvas(b, Rect2(0, 4.0 * u, w, 36.0 * u), func(c: Control):
+		var sb := UiKit.box(Color("14323a"), roundi(18 * u), Color("c99a4a"))
+		sb.set_border_width_all(maxi(1, roundi(1.5 * u)))
+		c.draw_style_box(sb, Rect2(Vector2.ZERO, c.size))
+		var p := Vector2(c.size.x - 18.0 * u, c.size.y / 2.0)
+		c.draw_circle(p, 11.0 * u, GOLD, true, -1.0, true)
+		c.draw_rect(Rect2(p - Vector2(5.5, 1.6) * u, Vector2(11.0, 3.2) * u), INK)
+		c.draw_rect(Rect2(p - Vector2(1.6, 5.5) * u, Vector2(3.2, 11.0) * u), INK))
+	l.position = Vector2(11.0 * u, 22.0 * u - l.size.y / 2.0)
+	b.add_child(l)
+	if Store.wallet.is_empty() and Net.logged_in():
+		Store.load_wallet()
+	return right - w
+
+
+const SECTIONS := [["Store", "Mağaza", "tg_i_chest", "store"], ["Collection", "Kolleksiya", "tg_i_helmet", "collection"],
+	["Leaderboard", "Liderlik", "tg_i_trophy", "leaderboard"], ["Academy", "Akademiya", "tg_i_book", "academy"]]
+
+
+## The dark bar at the bottom with the four sections; the small roof of its gold line stands over the open one
+static func sections(root: Control, vs: Vector2, u: float, h: float, active := -1) -> void:
+	var w := minf(vs.x, (374.0 if vs.x < vs.y * 1.15 else 560.0) * u)
+	var x := (vs.x - w) / 2.0
+	var top := vs.y - h
+	var cw := w / SECTIONS.size()
+	canvas(root, Rect2(0, top, vs.x, h), func(c: Control):
+		c.draw_rect(Rect2(Vector2.ZERO, c.size), MENU)
+		gold_line(c, c.size.x, 0.0, u, x + (w / 2.0 if active < 0 else cw * (active + 0.5))))
+	var small := h < 80.0 * u
+	for i in SECTIONS.size():
+		var s: Array = SECTIONS[i]
+		var b := tap(root, Rect2(x + cw * i, top + 4.0 * u, cw, h - 10.0 * u), func():
+			if i == active:
+				return
+			match String(s[3]):
+				"store":
+					StoreScreen.return_to_scene = "home"
+					StoreScreen.tab = "chests"
+				"collection":
+					CollectionScreen.return_to_scene = "home"
+				"leaderboard":
+					LeaderboardScreen.return_to_scene = "home"
+			App.go(s[3]))
+		b.name = s[0]
+		b.tooltip_text = I18n.t(s[1])
+		var ic := (26.0 if small else 34.0) * u
+		icon(b, s[2], Rect2((cw - ic) / 2.0, (3.0 if small else 6.0) * u, ic, ic))
+		var l := label(I18n.t(s[1]), (14.0 if small else 16.0) * u, LIGHT_GOLD if i == active else TEXT, cw - 4.0 * u, BOLD, HORIZONTAL_ALIGNMENT_CENTER)
+		l.position = Vector2(2.0 * u, (41.0 if small else 53.0) * u - l.size.y / 2.0)
+		b.add_child(l)
+
+
+## The tabs under the title: the open one in light gold with a gold line under it
+static func tab_row(items: Array, chosen: String, cb: Callable, w: float, u: float) -> HBoxContainer:
+	var h := HBoxContainer.new()
+	h.name = "Tabs"
+	h.add_theme_constant_override("separation", 0)
+	h.size = Vector2(w, 45.0 * u)
+	for it in items:
+		h.add_child(_tab(it, String(it[0]) == chosen, cb, w / items.size(), 45.0 * u, u, MENU, PANEL, "Tab_"))
+	return h
+
+
+## Choices beside each other inside a page (a filter)
+static func pills(items: Array, chosen: String, cb: Callable, u: float, prefix := "Tab_") -> HBoxContainer:
+	var h := HBoxContainer.new()
+	h.add_theme_constant_override("separation", roundi(5.0 * u))
+	h.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	for it in items:
+		h.add_child(_tab(it, String(it[0]) == chosen, cb, 0.0, 44.0 * u, u, PANEL, Color("1f626a"), prefix))
+	return h
+
+
+static func _tab(it: Array, on: bool, cb: Callable, w: float, h: float, u: float, off_bg: Color, on_bg: Color, prefix: String) -> Button:
+	var b := Button.new()
+	b.name = prefix + String(it[0])
+	b.focus_mode = Control.FOCUS_NONE
+	b.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	b.set_meta("ts", true)
+	b.text = I18n.t(it[1])
+	var f := UiKit.font(HEAVY if on else BOLD)
+	var fs := roundi(17.0 * u)
+	if w > 0.0:
+		while fs > 8 and f.get_string_size(b.text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x > w - 8.0 * u:
+			fs -= 1
+	else:
+		fs = roundi(16.0 * u)
+		b.clip_text = true
+		b.size_flags_stretch_ratio = maxf(3.0, f.get_string_size(b.text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x / u + 14.0)
+	b.add_theme_font_override("font", f)
+	b.add_theme_font_size_override("font_size", fs)
+	b.custom_minimum_size = Vector2(w, h)
+	b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	var col := (LIGHT_GOLD if w > 0.0 else TEXT) if on else MUTED
+	for st in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color", "font_hover_pressed_color"]:
+		b.add_theme_color_override(st, col)
+	b.add_theme_constant_override("outline_size", 0)
+	for st in ["normal", "hover", "pressed", "focus", "hover_pressed"]:
+		var sb := StyleBoxFlat.new()
+		sb.bg_color = on_bg if on else off_bg
+		if on:
+			sb.border_width_bottom = roundi(4.0 * u)
+			sb.border_color = RIM
+		sb.content_margin_bottom = 0.0
+		sb.content_margin_top = 0.0
+		b.add_theme_stylebox_override(st, sb)
+	b.pressed.connect(UiKit._click)
+	b.pressed.connect(func(): cb.call(String(it[0])))
+	return b
+
+
+## A metal button for a container: its words are the button's own text, `pic` an icon before them
+static func button(text: String, cb: Callable, gold: bool, u: float, h := 48.0, enabled := true, pic := "", size_px := 0.0) -> Button:
+	var b := Button.new()
+	b.set_meta("ts", true)
+	b.focus_mode = Control.FOCUS_NONE
+	b.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	b.mouse_filter = Control.MOUSE_FILTER_PASS
+	b.text = text
+	b.disabled = not enabled
+	var drop := 6.0 if h > 56.0 else 4.0
+	var side := (h - drop) * 0.256 + 6.0
+	for st in ["normal", "hover", "pressed", "focus", "disabled", "hover_pressed"]:
+		var e := StyleBoxEmpty.new()
+		e.content_margin_left = side * u
+		e.content_margin_right = side * u
+		e.content_margin_bottom = drop * u
+		b.add_theme_stylebox_override(st, e)
+	b.add_theme_font_override("font", UiKit.font(TITLE))
+	b.add_theme_font_size_override("font_size", roundi((size_px if size_px > 0.0 else h * 0.4) * u))
+	for st in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color", "font_disabled_color", "font_hover_pressed_color"]:
+		b.add_theme_color_override(st, INK if gold else TEXT)
+	b.add_theme_constant_override("outline_size", 0)
+	b.custom_minimum_size = Vector2(0, h * u)
+	var ic := UiKit.art(pic) if pic != "" else null
+	if ic != null:
+		# the icon stands right before the words, the two together in the middle
+		b.set_meta("icon", 24.0 * u)
+		for st in ["normal", "hover", "pressed", "focus", "disabled", "hover_pressed"]:
+			(b.get_theme_stylebox(st) as StyleBoxEmpty).content_margin_left += 24.0 * u
+	var under := Control.new()
+	under.show_behind_parent = true
+	under.set_anchors_preset(Control.PRESET_FULL_RECT)
+	under.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	under.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+	under.draw.connect(func():
+		bevel(under, Rect2(Vector2.ZERO, under.size), gold, u)
+		if ic != null:
+			var tw := b.get_theme_font("font").get_string_size(b.text, HORIZONTAL_ALIGNMENT_LEFT, -1, b.get_theme_font_size("font_size")).x
+			var x := (under.size.x + 24.0 * u - tw) / 2.0 - 24.0 * u
+			under.draw_texture_rect(ic, Rect2(x, (under.size.y - drop * u - 18.0 * u) / 2.0, 18.0 * u, 18.0 * u), false))
+	b.add_child(under)
+	if not enabled:
+		b.modulate = Color(1, 1, 1, 0.5)
+	else:
+		b.mouse_entered.connect(func(): b.modulate = Color(1.08, 1.07, 1.04))
+		b.mouse_exited.connect(func(): b.modulate = Color.WHITE)
+		b.button_down.connect(func(): b.modulate = Color(0.84, 0.82, 0.8))
+		b.button_up.connect(func(): b.modulate = Color.WHITE)
+	b.pressed.connect(UiKit._click)
+	b.pressed.connect(cb)
+	return b
+
+
+## Words in a container; wrap: they break into lines at the container's width
+static func words(text: String, size_px: float, color: Color, wrap := false, font := BOLD, align := HORIZONTAL_ALIGNMENT_LEFT) -> Label:
+	var l := Label.new()
+	# running text follows the player's text size; one-line words keep theirs
+	if not wrap:
+		l.set_meta("ts", true)
+	l.text = text
+	l.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	l.horizontal_alignment = align
+	l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART if wrap else TextServer.AUTOWRAP_OFF
+	var fs := maxi(8, roundi(size_px))
+	l.add_theme_font_override("font", tight(font, fs))
+	l.add_theme_font_size_override("font_size", fs)
+	l.add_theme_color_override("font_color", color)
+	l.add_theme_constant_override("outline_size", 0)
+	l.add_theme_constant_override("line_spacing", 0)
+	return l
+
+
+static var _tight := {}
+
+
+## A font with its own line height at a size: the fallback fonts (symbols, Chinese…) are much taller and pushed
+## the lines of a text apart
+static func tight(font: String, fs: int) -> Font:
+	var key := "%s_%d_%s" % [font, fs, I18n.lang]
+	if not _tight.has(key):
+		var f := UiKit.font(font)
+		var v := FontVariation.new()
+		v.base_font = f
+		v.set_spacing(TextServer.SPACING_TOP, mini(0, roundi(fs * 0.92 - f.get_ascent(fs))))
+		v.set_spacing(TextServer.SPACING_BOTTOM, mini(0, roundi(fs * 0.3 - f.get_descent(fs))))
+		_tight[key] = v
+	return _tight[key]
+
+
+## A flat plate for a container
+static func plate(color: Color, pad: Vector2) -> PanelContainer:
+	var p := PanelContainer.new()
+	var sb := StyleBoxFlat.new()
+	sb.bg_color = color
+	sb.content_margin_left = pad.x
+	sb.content_margin_right = pad.x
+	sb.content_margin_top = pad.y
+	sb.content_margin_bottom = pad.y
+	p.add_theme_stylebox_override("panel", sb)
+	p.mouse_filter = Control.MOUSE_FILTER_PASS
+	return p
+
+
+## The red carpet as a container
+static func carpet_box(u: float, pad := Vector2(22, 13)) -> PanelContainer:
+	var p := PanelContainer.new()
+	var sb := StyleBoxEmpty.new()
+	sb.content_margin_left = pad.x * u
+	sb.content_margin_right = pad.x * u
+	sb.content_margin_top = pad.y * u
+	sb.content_margin_bottom = pad.y * u
+	p.add_theme_stylebox_override("panel", sb)
+	p.mouse_filter = Control.MOUSE_FILTER_PASS
+	p.draw.connect(func(): carpet(p, Rect2(Vector2.ZERO, p.size), u))
+	return p
+
+
+## The fame of a ruler in flames: Standart 1, Nadir 2, Epik 3, Əfsanəvi 4
+static func flames(n: int, u: float, size_px := 18.0) -> HBoxContainer:
+	var h := HBoxContainer.new()
+	h.name = "Flames"
+	h.alignment = BoxContainer.ALIGNMENT_CENTER
+	h.add_theme_constant_override("separation", 0)
+	h.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	for i in n:
+		var t := TextureRect.new()
+		t.texture = UiKit.art("tg_i_flame")
+		t.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		t.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		t.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+		t.custom_minimum_size = Vector2(size_px, size_px) * u
+		t.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		h.add_child(t)
+	return h
+
+
+# ---------- the daily chain ----------
+
+
+## Where the account's 7-day chain stands: done (days taken in this round), today, claimed
+static func chain_state() -> Dictionary:
+	# the server sends the chain as "streak" (count, claimedToday, next, gift); this read an old "daily"
+	# field that no longer comes, so the home screen always said day 0/7 and +10 while the store said day 4
+	var st_raw = Store.wallet.get("streak") if Net.logged_in() else null
+	var st: Dictionary = st_raw if st_raw is Dictionary else {}
+	var count := int(st.get("count", 0))
+	var claimed := bool(st.get("claimedToday", false))
+	# a broken chain starts again at 1
+	var done := 0
+	if claimed:
+		done = posmod(count - 1, 7) + 1 if count > 0 else 0
+	elif int(st.get("next", 1)) > 1:
+		done = posmod(count, 7)
+	return {"st": st, "done": done, "claimed": claimed, "today": clampi(done if claimed else done + 1, 1, 7)}
+
+
+## The seven stones on their line, `at` = the first one's centre
+static func chain(parent: Node, at: Vector2, w: float, u: float) -> void:
+	var s := chain_state()
+	var kind_of := func(day: int) -> String:
+		if day == s.today and not s.claimed:
+			return "today"
+		if day <= s.done:
+			return "taken"
+		return "chest" if day == 7 else "later"
+	var xs := [0.0, 49.0, 91.6, 134.2, 176.8, 219.4, 265.0]
+	var pos := func(day: int) -> Vector2: return Vector2(34.0 * u + xs[day - 1] / 265.0 * w, 34.0 * u)
+	canvas(parent, Rect2(at - Vector2(34, 34) * u, Vector2(w + 68.0 * u, 68.0 * u)), func(c: Control):
+		c.draw_line(pos.call(1), pos.call(7), Color("d9a24a"), 2.0 * u)
+		for day in range(1, 8):
+			if day != s.today:
+				day_stone(c, pos.call(day), kind_of.call(day), u)
+		day_stone(c, pos.call(s.today), kind_of.call(s.today), u))
+	for day in range(1, 8):
+		var p: Vector2 = at - Vector2(34, 34) * u + pos.call(day)
+		if day == 7:
+			icon(parent, "tg_i_chest", Rect2(p - Vector2(12.5, 12.5) * u, Vector2(25, 25) * u))
+			continue
+		var l := label(str(day), 18.0 * u, INK if kind_of.call(day) != "later" else TEXT, 30.0 * u, HEAVY, HORIZONTAL_ALIGNMENT_CENTER)
+		l.position = p - l.size / 2.0
+		parent.add_child(l)
+
+
+# ---------- windows ----------
+
+
+## The veil under a window; a tap on it closes the window when `easy`
+static func veil(host: Control, easy := true) -> ColorRect:
+	var cover := ColorRect.new()
+	cover.color = VEIL
+	cover.size = host.get_viewport_rect().size
+	cover.mouse_filter = Control.MOUSE_FILTER_STOP
+	if easy:
+		cover.gui_input.connect(func(e: InputEvent):
+			if (e is InputEventMouseButton or e is InputEventScreenTouch) and e.pressed:
+				cover.queue_free())
+	host.add_child(cover)
+	return cover
+
+
+## A window in the middle: a panel under the gold line, as tall as what is put in the returned column
+static func window(cover: Control, u: float, w := 350.0) -> VBoxContainer:
+	var center := CenterContainer.new()
+	center.size = cover.get_viewport_rect().size
+	center.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	cover.add_child(center)
+	var p := plate(PANEL, Vector2(20, 22) * u)
+	p.name = "Panel"
+	p.mouse_filter = Control.MOUSE_FILTER_STOP
+	p.gui_input.connect(func(_e: InputEvent): p.accept_event())
+	p.custom_minimum_size.x = minf(w * u, center.size.x - 16.0 * u)
+	p.draw.connect(func(): gold_line(p, p.size.x, 0.0, u, p.size.x / 2.0))
+	center.add_child(p)
+	var v := VBoxContainer.new()
+	v.add_theme_constant_override("separation", roundi(10.0 * u))
+	v.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	p.add_child(v)
+	return v
+
+
+## A panel that rises from the bottom with its title and "✕"; what does not fit is scrolled. Returns the column
+static func sheet(cover: Control, title: String, u: float, w := 390.0) -> VBoxContainer:
+	var vs := cover.get_viewport_rect().size
+	var pw := minf(vs.x, w * u)
+	var p := Control.new()
+	p.name = "Panel"
+	p.mouse_filter = Control.MOUSE_FILTER_STOP
+	p.gui_input.connect(func(_e: InputEvent): p.accept_event())
+	cover.add_child(p)
+	canvas(p, Rect2(0, 0, pw, vs.y), func(c: Control):
+		c.draw_rect(Rect2(Vector2.ZERO, c.size), PANEL)
+		gold_line(c, c.size.x, 0.0, u, c.size.x / 2.0))
+	var t := label(title, 28.0 * u, TEXT, pw - 90.0 * u, TITLE_BOLD)
+	t.position = Vector2(20.0 * u, 42.0 * u - t.size.y / 2.0)
+	p.add_child(t)
+	var x := close_x(p, Vector2(pw - 54.0 * u, 20.0 * u), u, func(): cover.queue_free())
+	x.name = "Close"
+	x.add_to_group(UiKit.BACK_CLOSES)
+	var sc := ScrollContainer.new()
+	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	sc.position = Vector2(20.0 * u, 70.0 * u)
+	p.add_child(sc)
+	var v := VBoxContainer.new()
+	v.custom_minimum_size.x = pw - 40.0 * u
+	v.add_theme_constant_override("separation", roundi(8.0 * u))
+	sc.add_child(v)
+	var fit := func():
+		if not is_instance_valid(p):
+			return
+		var h := minf(v.get_combined_minimum_size().y + 90.0 * u, vs.y - 24.0 * u)
+		p.size = Vector2(pw, h)
+		p.position = Vector2((vs.x - pw) / 2.0, vs.y - h)
+		sc.size = Vector2(pw - 40.0 * u, h - 86.0 * u)
+	v.minimum_size_changed.connect(func(): fit.call_deferred())
+	fit.call_deferred()
+	return v
+
+
+static func close_x(parent: Node, at: Vector2, u: float, cb: Callable) -> Button:
+	var b := tap(parent, Rect2(at, Vector2(44, 44) * u), cb)
+	b.tooltip_text = I18n.t("Bağla")
+	canvas(b, Rect2(Vector2.ZERO, b.size), func(c: Control):
+		var a := Vector2(14.0, 14.0) * u
+		var z := Vector2(30.0, 30.0) * u
+		c.draw_line(a, z, TEXT, 3.2 * u, true)
+		c.draw_line(Vector2(z.x, a.y), Vector2(a.x, z.y), TEXT, 3.2 * u, true))
+	return b
+
+
+## A line to type in
+static func field(u: float, hint: String) -> LineEdit:
+	var e := LineEdit.new()
+	e.set_meta("ts", true)
+	e.placeholder_text = hint
+	e.custom_minimum_size = Vector2(0, 46.0 * u)
+	e.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	e.virtual_keyboard_enabled = true
+	e.set("virtual_keyboard_show_on_focus", true)
+	e.add_theme_font_override("font", UiKit.font(BOLD))
+	e.add_theme_font_size_override("font_size", roundi(17.0 * u))
+	e.add_theme_color_override("font_color", TEXT)
+	e.add_theme_color_override("font_placeholder_color", Color(MUTED, 0.75))
+	for st in ["normal", "focus", "read_only"]:
+		var sb := StyleBoxFlat.new()
+		sb.bg_color = TILE
+		sb.border_color = RIM if st == "focus" else Color("a9c6c4")
+		sb.set_border_width_all(maxi(1, roundi(1.5 * u)))
+		sb.content_margin_left = 12.0 * u
+		sb.content_margin_right = 12.0 * u
+		e.add_theme_stylebox_override(st, sb)
+	return e
