@@ -32,6 +32,7 @@ MOUNTED = tuple('royal_' + x for x in (
     'seljuk_i_rukneddin seljuk_ii_qilinc_arslan seljuk_i_mehemmed_teper seljuk_berkyaruq seljuk_i_qiyaseddin_keyxosrov timurid_emir_teymur timurid_ulug_bey timurid_sahrux bulgar_i_simeon bulgar_ii_ivan_asen bulgar_i_boris bulgar_kaloyan bulgar_i_petar avar_bayan_i '
     'spain_ferdinand_araqonlu '
     'goldenhorde_batu_xan goldenhorde_toxtamis goldenhorde_berke goldenhorde_ehmed_xan goldenhorde_canibey goldenhorde_edige goldenhorde_mongke_teymur goldenhorde_tudamengu goldenhorde_uruz_xan '
+    'georgia_i_vaqtanq_qorqasali georgia_i_teymuraz russia_i_pavel '
     'europeanhuns_rua europeanhuns_ernek europeanhuns_uldin europeanhuns_oktar europeanhuns_ellak europeanhuns_dengizik europeanhuns_karaton greathuns_panu greathuns_kiyuk_laosan greathuns_uculyu greathuns_juncen ottoman_qanuni_sultan_suleyman ottoman_iv_murad ottoman_ii_beyazid ottoman_ii_selim ottoman_iii_mehmed ottoman_yildirim_beyazid').split())
 
 
@@ -167,7 +168,9 @@ def one(job):
     alpha = np.asarray(img)[..., 3] > 110
     # on these the man or the machine hides the lower pole, so its flag is found from the top like a ship's
     if path.stem.split('_')[1] in ('boat', 'ship', 'bigShip') or path.stem in ('greatHunsLegendary_catapult', 'europeanHunsLegendary_catapult', 'ottomanRare_catapult',
-                                                                                 'ottomanLateRare_catapult', 'ottomanLateStandard_catapult', 'safavidEpic_catapult', 'safavidRare_catapult', 'safavidStandard_catapult', 'gokturkRare_catapult', 'spain18Standard_catapult'):
+                                                                                 'ottomanLateRare_catapult', 'ottomanLateStandard_catapult', 'safavidEpic_catapult', 'safavidRare_catapult', 'safavidStandard_catapult', 'gokturkRare_catapult', 'spain18Standard_catapult',
+                'georgiaLateRare_catapult', 'georgiaLateStandard_catapult', 'chinaQinLegendary_catapult', 'chinaHanEpic_catapult',
+                'zuluEpic_catapult'):
         x0 = 0
         l, r, top, bot = masthead_cloth(alpha)
     else:
