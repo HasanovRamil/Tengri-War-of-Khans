@@ -256,6 +256,7 @@ func _face(r: Dictionary, sz: float) -> PanelContainer:
 		var q := _tc("?", sz * 0.5, LABEL_GOLD, false, Tg.TITLE)
 		q.custom_minimum_size = Vector2(sz - 4, sz - 4) * _u
 		frame.add_child(q)
+	Tg.fame_plate(frame, _rar_i(r), _u)
 	return frame
 
 
@@ -625,6 +626,7 @@ func _king_card(id: String) -> Control:
 	pic.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	pic.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT, Control.PRESET_MODE_MINSIZE, int(4 * _u))
 	face.add_child(pic)
+	Tg.fame_plate(face, _rar_i(r), _u)
 	v.add_child(face)
 	var in_week := false
 	for x in _rot().get("rulers", []):

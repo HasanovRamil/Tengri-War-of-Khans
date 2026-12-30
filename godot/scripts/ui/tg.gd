@@ -229,6 +229,105 @@ static func is_wide(vs: Vector2) -> bool:
 	return vs.x > vs.y * 1.15
 
 
+## The fame of a ruler behind his picture: Standart plain, Nadir soft rays, Epik deep rays and a gold ring,
+## Əfsanəvi the red carpet with the sun. `r` = where the picture stands, its corners cut by `cut`
+static func fame_back(ci: CanvasItem, r: Rect2, fame: int, u: float, cut := 0.0) -> void:
+	var ground := cut_rect(r, cut)
+	ci.draw_colored_polygon(ground, [Color("17525b"), Color("1f626a"), Color("14323f"), CARPET][clampi(fame, 0, 3)])
+	if fame <= 0:
+		return
+	var m := r.get_center() - Vector2(0, r.size.y * 0.03)
+	var n: int = [0, 14, 18, 20][fame]
+	var far := r.size.length()
+	var col: Color = [Color.WHITE, Color("2c7780", 0.55), Color("1f6e78", 0.75), Color("c98528", 0.5)][fame]
+	for i in n:
+		var a := TAU * i / n
+		var d := PI / n * 0.48
+		var ray := PackedVector2Array([m, m + Vector2.from_angle(a - d) * far, m + Vector2.from_angle(a + d) * far])
+		for part in Geometry2D.intersect_polygons(ray, ground):
+			if part.size() > 2:
+				ci.draw_colored_polygon(part, col)
+	var big := minf(r.size.x, r.size.y)
+	if fame == 2:
+		ci.draw_arc(m, big * 0.34, 0, TAU, 48, Color(RIM, 0.8), maxf(1.0, 1.6 * u), true)
+		ci.draw_arc(m, big * 0.375, 0, TAU, 48, Color(RIM, 0.55), maxf(1.0, 0.8 * u), true)
+	elif fame == 3:
+		ci.draw_circle(m, big * 0.36, GOLD, true, -1.0, true)
+		ci.draw_circle(m, big * 0.325, GOLD_HI, true, -1.0, true)
+
+
+## The fame round a ruler's card or picture: a thin line, silver, gold with turquoise stones, gold with the
+## crown and red stones
+static func fame_frame(ci: CanvasItem, r: Rect2, fame: int, u: float, cut := 0.0) -> void:
+	if fame <= 0:
+		var line := cut_rect(r.grow(-0.7 * u), cut)
+		line.append(line[0])
+		ci.draw_polyline(line, Color("2c5e68"), 1.4 * u, true)
+		return
+	var t: float = [0.0, 3.0, 3.8, 4.6][fame] * u
+	var o := cut_rect(r, cut)
+	var i := cut_rect(r.grow(-t), maxf(0.0, cut - t * 0.58))
+	var c: Array = [[], ["edf3f2", "a9bdbe", "5f7678"], ["fff0bf", "d99a3a", "7e4c15"], ["fff0bf", "e5ae48", "8f5718"]][fame]
+	for k in o.size():
+		var q := (k + 1) % o.size()
+		var out := (o[q] - o[k]).orthogonal()
+		# light falls from the top left
+		var way := out.normalized().dot(Vector2(-0.6, -0.8)) if out.length() > 0.01 else 0.0
+		var shade: String = c[0] if way > 0.55 else (c[2] if way < -0.55 else c[1])
+		if (o[q] - o[k]).length() > 0.01:
+			poly(ci, PackedVector2Array([o[k], o[q], i[q], i[k]]), Color(shade))
+	var stone := func(at: Vector2, s: float, col: Color):
+		poly(ci, diamond(at, s + 1.3 * u), Color("7e4c15"))
+		poly(ci, diamond(at, s), col)
+		ci.draw_colored_polygon(PackedVector2Array([at + Vector2(0, -s), at + Vector2(s * 0.5, -s * 0.5), at, at + Vector2(-s * 0.5, -s * 0.5)]), Color(1, 1, 1, 0.45))
+	var top := Vector2(r.get_center().x, r.position.y + t * 0.5)
+	if fame == 2:
+		var col := Color("3fa7a8")
+		stone.call(top, 4.0 * u, col)
+		stone.call(Vector2(r.position.x + t * 0.5, r.position.y + r.size.y * 0.42), 4.0 * u, col)
+		stone.call(Vector2(r.end.x - t * 0.5, r.position.y + r.size.y * 0.42), 4.0 * u, col)
+	elif fame == 3:
+		var red := Color("c2352a")
+		for x in [r.position.x + t * 0.5, r.end.x - t * 0.5]:
+			stone.call(Vector2(x, r.end.y - t * 0.5), 3.6 * u, red)
+		# the crown on the upper edge
+		var w := 13.0 * u
+		var y := top.y + 6.0 * u
+		var crown := PackedVector2Array([Vector2(-1, -0.95), Vector2(-0.5, -0.45), Vector2(0, -1.35), Vector2(0.5, -0.45), Vector2(1, -0.95), Vector2(0.84, 0.3), Vector2(-0.84, 0.3)])
+		var big := PackedVector2Array()
+		var small := PackedVector2Array()
+		for p in crown:
+			big.append(Vector2(top.x, y) + p * w)
+			small.append(Vector2(top.x, y - 1.4 * u) + p * (w - 2.4 * u))
+		poly(ci, big, Color("7e4c15"))
+		poly(ci, small, GOLD_HI)
+		poly(ci, diamond(Vector2(top.x, y - 2.0 * u), 2.6 * u), red)
+
+
+## A rectangle with its corners cut
+static func cut_rect(r: Rect2, c: float) -> PackedVector2Array:
+	var a := r.position
+	var b := r.end
+	if c <= 0.0:
+		return PackedVector2Array([a, Vector2(b.x, a.y), b, Vector2(a.x, b.y)])
+	return PackedVector2Array([a + Vector2(c, 0), Vector2(b.x - c, a.y), Vector2(b.x, a.y + c), Vector2(b.x, b.y - c), Vector2(b.x - c, b.y), Vector2(a.x + c, b.y), Vector2(a.x, b.y - c), Vector2(a.x, a.y + c)])
+
+
+## A picture's plate (a PanelContainer or a Button) gets the fame behind the picture and round it.
+## Call it after the picture is in the plate, so the frame lies over it
+static func fame_plate(plate: Control, fame: int, u: float, mine := true) -> void:
+	plate.draw.connect(func(): fame_back(plate, Rect2(Vector2.ZERO, plate.size), fame, u))
+	var e := Control.new()
+	e.name = "Fame"
+	e.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	e.set_anchors_preset(Control.PRESET_FULL_RECT)
+	if not mine:
+		e.modulate = Color(0.6, 0.62, 0.64)
+	e.draw.connect(func(): fame_frame(e, Rect2(-e.position, plate.size), fame, u))
+	plate.resized.connect(e.queue_redraw)
+	plate.add_child(e)
+
+
 ## The camp under the sky, its ground on the strip's lower edge, darker at the top for the title
 static func scene_strip(strip: Control, vs: Vector2, bh: float, u: float, wide: bool, tall := false) -> void:
 	var tex := UiKit.art("tg_scene_pc")

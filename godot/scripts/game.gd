@@ -3203,17 +3203,10 @@ func _refresh_rail() -> void:
 	flags.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	col.add_child(flags)
 	for i in mini(4, _rail_ids.size()):
-		# mine stands in a gold edge
-		var edge := PanelContainer.new()
-		var eb := UiKit.box(UiKit.GOLD if _rail_ids[i] == ME else Color(0, 0, 0, 0), 0)
-		eb.set_content_margin_all(roundi(3 * k))
-		edge.add_theme_stylebox_override("panel", eb)
-		edge.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		edge.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-		var f := Home._flag(String(Rules.player(plan, _rail_ids[i]).civId), 42.0 * k)
+		var f := Home._flag(String(Rules.player(plan, _rail_ids[i]).civId), 44.0 * k)
 		f.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		edge.add_child(f)
-		flags.add_child(edge)
+		f.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		flags.add_child(f)
 	if _rail_ids.size() > 4:
 		flags.add_child(_rail_label("+%d" % (_rail_ids.size() - 4), 14 if _wide else 25, UiKit.DIM, true))
 	_rail.reset_size()

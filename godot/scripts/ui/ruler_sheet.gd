@@ -100,6 +100,8 @@ static func open(host: Control, civ: String, level: int, royal := "", roster_id 
 	face.name = "Portrait"
 	face.custom_minimum_size = Vector2(150, 150) * u
 	ground.add_child(face)
+	if not r.is_empty():
+		Tg.fame_plate(ground, CollectionScreen.rar_i(r), u)
 	top.add_child(ground)
 	var hv := VBoxContainer.new()
 	hv.add_theme_constant_override("separation", roundi(4.0 * u))

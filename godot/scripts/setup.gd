@@ -608,7 +608,9 @@ func _ruler_card(civ_id: String, rid: String) -> Control:
 		var u := _u
 		var at := Vector2(20, 90) * u
 		Tg.canvas(b, Rect2(Vector2.ZERO, b.custom_minimum_size), func(c: Control):
-			c.draw_rect(Rect2(Vector2(2, 2) * u, c.size - Vector2(4, 4) * u), Tg.GOLD_HI, false, 4.0 * u)
+			var ring := Tg.cut_rect(Rect2(Vector2.ZERO, c.size).grow(2.0 * u), 9.0 * u)
+			ring.append(ring[0])
+			c.draw_polyline(ring, Tg.TEXT, 3.4 * u, true)
 			Tg.poly(c, Tg.diamond(at, 16.0 * u), Tg.GOLD_LOW)
 			Tg.poly(c, Tg.diamond(at, 13.5 * u), Tg.GOLD_HI)
 			if mode != "hotseat":

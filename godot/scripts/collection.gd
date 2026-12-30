@@ -67,106 +67,6 @@ static func rar_i(r: Dictionary) -> int:
 	return maxi(0, RARITIES.find(String(r.get("rarity", "standard"))))
 
 
-## Each rarity's own card frame, drawn in Gemini (art/ui/lp_card_<rarity>.webp, made by
-## scripts/make-card-frames.py): grey stone Standart, blue-silver Nadir, purple crystal Epik, winged gold
-## Əfsanəvi. The art is CARD_ART_W px wide; the corners (CARD_ART_CORNER) hold the ornament and stay whole,
-## the straight sides and the dark inside stretch. CARD_ART_INSET: where the inside window starts in each
-## art. The richer frames are wider, so half of the extra width spills outside the card and half eats into
-## it: every card keeps nearly the same room for its portrait, and the neighbours in a grid do not overlap.
-const CARD_ART_W := 512
-const CARD_ART_CORNER := 200
-const CARD_ART_INSET := [56, 79, 92, 115]
-
-
-static func has_frame_art(k: int) -> bool:
-	return ResourceLoader.exists("res://art/ui/lp_card_%s.webp" % RARITIES[clampi(k, 0, 3)])
-
-
-## The art's scale for a card w x h px (h <= 0: as tall as wide), and how far the frame spills outside it
-static func _frame_fit(k: int, w: float, h: float) -> Vector2:
-	var sc := clampf(minf(w, h if h > 0.0 else w) / CARD_ART_W, 0.05, 2.0)
-	var extra: float = CARD_ART_INSET[k] - CARD_ART_INSET[0]
-	return Vector2(sc, extra * 0.5 * sc)
-
-
-## The frame art as the back of a card that draws its content itself (the setup screen's ruler cards,
-## which still glow around it when chosen): the first child, so the content stays on top. null when that
-## rarity has no art yet.
-static func frame_overlay(parent: Control, k: int) -> Control:
-	k = clampi(k, 0, 3)
-	if not has_frame_art(k):
-		return null
-	var holder := Control.new()
-	holder.name = "RarityFrame"
-	holder.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	holder.set_anchors_preset(Control.PRESET_FULL_RECT)
-	var tex := UiKit.art("lp_card_" + RARITIES[k])
-	holder.draw.connect(func():
-		# a little finer than on a portrait card: these cards hold a name and a state row near the edge
-		var f := _frame_fit(k, parent.size.x * 0.8, parent.size.y * 0.8)
-		var sb := StyleBoxTexture.new()
-		sb.texture = tex
-		var m := CARD_ART_CORNER
-		sb.texture_margin_left = m
-		sb.texture_margin_right = m
-		sb.texture_margin_top = m
-		sb.texture_margin_bottom = m
-		# drawn at the art's own size, then scaled down, so the corners keep their detail
-		var r := Rect2(-holder.position, parent.size).grow(f.y)
-		holder.draw_set_transform(r.position, 0.0, Vector2(f.x, f.x))
-		holder.draw_style_box(sb, Rect2(Vector2.ZERO, r.size / f.x))
-		holder.draw_set_transform(Vector2.ZERO))
-	parent.resized.connect(holder.queue_redraw)
-	parent.add_child(holder)
-	parent.move_child(holder, 0)
-	return holder
-
-
-## The Legendary edge, on top of a card's own rarity frame: a soft orange glow outside, a thick gold
-## rim, a thin light line just inside it and a gold gem on each corner, so the top rarity stands out
-## from Epik at a glance. It draws over its parent's whole rect (a PanelContainer or a Button alike);
-## inset pulls it in by that many px (before the scale u), radius rounds its corners, dim fades it for a
-## card the player does not have yet.
-static func legend_edge(parent: Control, u := 1.0, inset := 0.0, radius := 14.0, dim := false) -> Control:
-	var e := Control.new()
-	e.name = "LegendEdge"
-	e.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	e.set_anchors_preset(Control.PRESET_FULL_RECT)
-	if dim:
-		e.modulate = Color(1, 1, 1, 0.6)
-	var flat := func(col: Color, w: float, rad: float) -> StyleBoxFlat:
-		var sb := StyleBoxFlat.new()
-		sb.draw_center = false
-		sb.border_color = col
-		sb.set_border_width_all(maxi(1, roundi(w)))
-		sb.set_corner_radius_all(maxi(0, roundi(rad)))
-		sb.anti_aliasing = true
-		return sb
-	e.draw.connect(func():
-		# the parent's rect in this node's space, whatever box the parent gave it
-		var r := Rect2(-e.position, parent.size).grow(-inset * u)
-		var rad := radius * u
-		# the glow: rings fading outward
-		for i in 4:
-			var g: float = (i + 1) * 2.5 * u
-			e.draw_style_box(flat.call(Color(1.0, 0.55, 0.1, 0.30 * (1.0 - i / 4.0)), 2.5 * u, rad + g), r.grow(g))
-		# the gold rim and the light line inside it
-		e.draw_style_box(flat.call(Color("ffb21f"), 4.0 * u, rad), r)
-		e.draw_style_box(flat.call(Color(1.0, 0.95, 0.72, 0.9), 1.0 * u, maxf(0.0, rad - 6.0 * u)), r.grow(-6.0 * u))
-		# a gem on each corner
-		var s := 7.0 * u
-		var c0 := r.grow(-3.0 * u)
-		for p in [c0.position, Vector2(c0.end.x, c0.position.y), c0.end, Vector2(c0.position.x, c0.end.y)]:
-			var gem := PackedVector2Array([p + Vector2(0, -s), p + Vector2(s, 0), p + Vector2(0, s), p + Vector2(-s, 0)])
-			e.draw_colored_polygon(gem, Color("ffe08a"))
-			gem.append(gem[0])
-			e.draw_polyline(gem, Color("7a3d00"), maxf(1.0, 1.5 * u), true)
-			e.draw_circle(p, s * 0.28, Color("fff8dc")))
-	parent.resized.connect(e.queue_redraw)
-	parent.add_child(e)
-	return e
-
-
 static func portrait(r: Dictionary) -> Texture2D:
 	var p = r.get("portrait")
 	if p is String:
@@ -415,11 +315,19 @@ static func king_card(id: String, _u: float, mine: bool, cb: Callable) -> Button
 	b.mouse_filter = Control.MOUSE_FILTER_PASS
 	b.custom_minimum_size = sz
 	b.tooltip_text = rname(r) + " · " + I18n.t(RARITY_NAMES[k])
+	var cut := 8.0 * _u
 	Tg.canvas(b, Rect2(Vector2.ZERO, sz), func(c: Control):
-		c.draw_rect(Rect2(0, 0, sz.x, ph), Color("1f626a") if mine else Color("12222a"))
-		c.draw_rect(Rect2(0, ph, sz.x, sz.y - ph), Tg.CARPET if k == 3 else Tg.PANEL)
-		if k == 3:
-			c.draw_rect(Rect2(3.0 * _u, ph + 3.0 * _u, sz.x - 6.0 * _u, sz.y - ph - 6.0 * _u), Color("e0ae58"), false, 1.6 * _u))
+		c.draw_colored_polygon(Tg.cut_rect(Rect2(Vector2.ZERO, sz), cut), Tg.CARPET if k == 3 else Tg.PANEL))
+	var back := Tg.canvas(b, Rect2(Vector2.ZERO, sz), func(c: Control):
+		# the picture's part: its upper corners are the card's
+		c.draw_set_transform(Vector2.ZERO)
+		Tg.fame_back(c, Rect2(0, 0, sz.x, ph), k, _u, cut)
+		var low: Color = [Color("17525b"), Color("1f626a"), Color("14323f"), Tg.CARPET][k]
+		if k != 3:
+			for x in [0.0, sz.x - cut]:
+				c.draw_colored_polygon(PackedVector2Array([Vector2(x, ph - cut), Vector2(x + cut, ph - cut), Vector2(x + cut, ph), Vector2(x, ph)]), low))
+	if not mine:
+		back.modulate = Color(0.45, 0.5, 0.53)
 	var tex := portrait(r)
 	if tex != null:
 		var t := Tg.pic(tex, Vector2.ZERO)
@@ -432,20 +340,30 @@ static func king_card(id: String, _u: float, mine: bool, cb: Callable) -> Button
 		var q := Tg.label("?", 48.0 * _u, LABEL_GOLD if mine else SOFT, sz.x, Tg.TITLE, HORIZONTAL_ALIGNMENT_CENTER)
 		q.position.y = (ph - q.size.y) / 2.0
 		b.add_child(q)
+	if k == 3:
+		# the name stands on a ribbon of the red carpet
+		Tg.canvas(b, Rect2(Vector2.ZERO, sz), func(c: Control):
+			c.draw_rect(Rect2(0, ph, sz.x, 38.0 * _u), Tg.CARPET)
+			c.draw_rect(Rect2(8.0 * _u, ph + 3.0 * _u, sz.x - 16.0 * _u, 33.0 * _u), Color("e0ae58"), false, 1.4 * _u)
+			c.draw_colored_polygon(PackedVector2Array([Vector2(0, ph + 38.0 * _u), Vector2(sz.x, ph + 38.0 * _u), Vector2(sz.x, sz.y - cut), Vector2(sz.x - cut, sz.y), Vector2(cut, sz.y), Vector2(0, sz.y - cut)]), Tg.PANEL))
+	var frame := Tg.canvas(b, Rect2(Vector2.ZERO, sz), func(c: Control): Tg.fame_frame(c, Rect2(Vector2.ZERO, sz), k, _u, cut))
+	frame.name = "Fame"
+	if not mine:
+		frame.modulate = Color(0.6, 0.62, 0.64)
 	if not mine:
 		Tg.icon(b, "tg_i_lock", Rect2((sz.x - 28.0 * _u) / 2.0, (ph - 28.0 * _u) / 2.0, 28.0 * _u, 28.0 * _u))
 	# one line, or two when a long name would get too small to read
 	var full := rname(r)
-	var wd := sz.x - 10.0 * _u
+	var wd := sz.x - (18.0 if k == 3 else 12.0) * _u
 	var nm := Tg.label(full, 16.0 * _u, CREAM if mine else SOFT, wd, Tg.HEAVY, HORIZONTAL_ALIGNMENT_CENTER)
 	if nm.get_theme_font_size("font_size") < 14.0 * _u and full.contains(" "):
 		nm = Tg.words(full, 13.5 * _u, CREAM if mine else SOFT, true, Tg.HEAVY, HORIZONTAL_ALIGNMENT_CENTER)
 		nm.set_meta("ts", true)
 		nm.size = Vector2(wd, 32.0 * _u)
-	nm.position = Vector2(5.0 * _u, ph + 20.0 * _u - nm.size.y / 2.0)
+	nm.position = Vector2((sz.x - wd) / 2.0, ph + 19.5 * _u - nm.size.y / 2.0)
 	b.add_child(nm)
 	var fl := Tg.flames(k + 1, _u, 19.0)
-	fl.position = Vector2(0, ph + 37.0 * _u)
+	fl.position = Vector2(0, ph + 38.0 * _u)
 	fl.size = Vector2(sz.x, 21.0 * _u)
 	if not mine:
 		fl.modulate.a = 0.5
@@ -479,6 +397,7 @@ func _build_detail() -> void:
 		var q := _tc("?", sz * 0.45, LABEL_GOLD, false, Tg.TITLE)
 		q.custom_minimum_size = Vector2(sz, sz) * _u
 		face.add_child(q)
+	Tg.fame_plate(face, k, _u, true)
 	var fv := _v(0)
 	fv.add_child(face)
 	var cap := Tg.plate(Tg.CARPET if k == 3 else Tg.PANEL, Vector2(12, 10) * _u)
