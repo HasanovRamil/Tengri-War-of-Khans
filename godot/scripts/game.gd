@@ -197,7 +197,9 @@ func _ready() -> void:
 			_show_draw("", func(): _show_cover())
 		else:
 			# the lesson: asked for ("Təlim" on the home screen) or the very first game against the computer
-			var teach: bool = p.get("tutorial", false) or not App.seen_once("first_ai_game")
+			# (not again for a player who went through the whole lesson)
+			var first := not App.seen_once("first_ai_game")
+			var teach: bool = p.get("tutorial", false) or (first and not App.has_seen("tutorial_full"))
 			_show_draw(ME, start_tutorial if teach else Callable())
 		return
 	var opts := {

@@ -8,6 +8,8 @@ extends Control
 
 const Tg := preload("res://scripts/ui/tg.gd")
 const SettingsSheet := preload("res://scripts/ui/settings_sheet.gd")
+const HomeTour := preload("res://scripts/ui/home_tour.gd")
+const Welcome := preload("res://scripts/ui/welcome.gd")
 
 const PHONE_W := 390.0
 ## on a lower screen (a tablet) the column gets narrower than the screen
@@ -35,6 +37,10 @@ var _online_mid := 0.0
 
 
 func _ready() -> void:
+	Welcome.active = false
+	Welcome.offered = false
+	HomeTour.step = -1
+	Welcome.gift = false
 	Data.ensure()
 	theme = UiKit.theme()
 	set_anchors_preset(Control.PRESET_FULL_RECT)
@@ -52,8 +58,20 @@ func _ready() -> void:
 	# opened from a notification about the saved game: straight into it (the day's reward is here, on home)
 	if App.reminders != null and App.reminders.opened_kind == "game":
 		App.reminders.route.call_deferred()
+		return
 	elif App.reminders != null:
 		App.reminders.opened_kind = ""
+	_greet.call_deferred()
+
+
+## What a new player needs first: the gift (ui/welcome.gd), later the short look round (ui/home_tour.gd)
+func _greet() -> void:
+	if not is_inside_tree():
+		return
+	if HomeTour.wanted():
+		HomeTour.start(self, _u)
+	else:
+		Welcome.greet(self, _u)
 
 
 func _ask_mail() -> void:
@@ -74,6 +92,7 @@ func _on_fullscreen_changed() -> void:
 func _on_wallet() -> void:
 	if is_inside_tree():
 		_build()
+		_greet()
 
 
 ## A landscape screen from 16:10 up (a PC window, a phone turned on its side, 19.5:9 and wider too)
@@ -105,6 +124,11 @@ func _build() -> void:
 		_sx = (vs.x - _sw) / 2.0
 		_build_tall(vs)
 	_ask_online()
+	# what lay over the page comes back after it was built anew
+	if HomeTour.step >= 0:
+		HomeTour.start.call_deferred(self, _u)
+	elif Welcome.offered:
+		Welcome.offer.call_deferred(self, _u)
 
 
 # ---------- the layout ----------
@@ -330,6 +354,8 @@ func _daily_chain(r: Rect2) -> void:
 
 
 func _online() -> void:
+	if Welcome.begin(self, _u, "online"):
+		return
 	App.go("online" if Net.logged_in() else "account")
 
 
@@ -459,6 +485,8 @@ static func _portrait(p: Dictionary) -> Texture2D:
 
 
 func _setup(mode: String) -> void:
+	if mode == "ai" and Welcome.begin(self, _u, "setup"):
+		return
 	Setup.mode = mode
 	App.go("setup")
 

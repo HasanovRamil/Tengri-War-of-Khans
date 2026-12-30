@@ -7,6 +7,7 @@ const Privacy := preload("res://scripts/ui/privacy.gd")
 const Age := preload("res://scripts/ui/age.gd")
 const Tg := preload("res://scripts/ui/tg.gd")
 const RED := Color("ffa08c")
+const Welcome := preload("res://scripts/ui/welcome.gd")
 
 static var return_to_scene := "online"
 static var login_notice := ""
@@ -40,7 +41,7 @@ static func open_for_store() -> void:
 
 
 func _ready() -> void:
-	info = login_notice
+	info = I18n.t(login_notice) if login_notice != "" else ""
 	login_notice = ""
 	if start_mode != "":
 		mode = start_mode
@@ -257,7 +258,7 @@ func _back() -> void:
 			var destination := return_to_scene
 			return_to_scene = "online"
 			# the online screen sends a signed-out player straight back here: go home instead
-			if destination == "online" and not Net.logged_in():
+			if (destination == "online" or Welcome.active) and not Net.logged_in():
 				destination = "home"
 			App.go(destination)
 

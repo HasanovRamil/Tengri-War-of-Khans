@@ -1,5 +1,18 @@
 {
   "ui": {
+    "Götürmədiyin kupon var: {codes}. «Kuponu götür» düyməsinə bas və ya kodu Kupon bölməsində yaz.": "Kamu punya kupon yang belum dipakai: {codes}. Ketuk “Pakai kupon” atau ketik kodenya di bagian Kupon.",
+    "Kuponu götür": "Pakai kupon",
+    "Dostunla və ya başqa oyunçularla oyna.": "Bermain dengan teman atau pemain lain.",
+    "Hər gün gir, mükafatını götür.": "Masuk setiap hari dan ambil hadiahmu.",
+    "Qut ilə sandıq aç, yeni hökmdarlar topla.": "Buka peti dengan Qut dan kumpulkan penguasa baru.",
+    "Səs, dil və kupon buradadır. Kupon kodu ilə pulsuz hədiyyə alırsan.": "Suara, bahasa, dan kupon ada di sini. Kode kupon memberimu hadiah gratis.",
+    "Nəyisə unutsan, qaydalar burada qısa yazılıb.": "Lupa sesuatu? Aturannya diringkas di sini.",
+    "Başlanğıc hədiyyən hazırdır!": "Hadiah pemulamu sudah siap!",
+    "Hesab aç və hədiyyəni götür. Sonra qısa təlimdə oynamağı öyrənəcəksən.": "Buat akun dan ambil hadiahmu. Setelah itu, tutorial singkat mengajarimu cara bermain.",
+    "Hədiyyəni götür": "Ambil hadiah",
+    "Sonra": "Nanti",
+    "Oynamağı öyrən": "Belajar bermain",
+    "Hədiyyəni götürmək üçün hesab aç. Hesabın varsa, «Daxil ol»-a keç.": "Buat akun untuk mengambil hadiahmu. Sudah punya? Beralih ke “Masuk”.",
     "Sonra, kompüterə qarşı oynayacağam": "Nanti, saya main melawan komputer",
     "Yarımçıq oyunun var": "Kamu punya permainan yang belum selesai",
     "Yeni oyun başlasan, {n}-ci turda qalan oyunun silinəcək.": "Jika memulai permainan baru, permainan tersimpan di giliran {n} akan dihapus.",

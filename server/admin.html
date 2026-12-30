@@ -717,7 +717,8 @@ const VIEWS = {
         <label class="f">Qeyd<input name="note" maxlength="200" placeholder="Instagram, 20 dekabr"></label>
         <button class="btn gold" type="submit">Yadda saxla</button>
         <span id="promoErr" class="dim"></span>
-      </form>`
+      </form>
+      <p><button class="btn" id="promoRemind">✉ İşlətməyənlərə məktub göndər</button> <span class="dim">Hər oyunçuya yalnız öz götürmədiyi kuponlar yazılır, eyni məktub iki dəfə getmir.</span></p>`
       + table(['Kod', 'Qut', 'İşlədilib', 'Tarix', 'Qeyd', 'Status', ''], promos.map((p, i) => `
         <tr>${td(`<b>${esc(p.code)}</b>`)}${td(p.qut)}${td(p.uses + (p.maxUses ? ' / ' + p.maxUses : ''))}${td((p.starts ? date(p.starts) : '—') + ' → ' + (p.ends ? date(p.ends) : '—'), 'dim')}${td(esc(p.note || ''), 'dim')}${td(promoStatus(p))}
           <td><button class="btn sm" data-pe="${i}">Dəyiş</button> <button class="btn sm" data-pt="${i}">${p.disabled ? 'Aç' : 'Söndür'}</button> <button class="btn sm" data-pu="${i}">Kimlər işlədib</button></td></tr>`));
@@ -727,6 +728,15 @@ const VIEWS = {
       const tm = (x) => (x ? new Date(x).getTime() : undefined);
       const ok = await savePromo({ code: f.code.value.trim().toUpperCase(), qut: Number(f.qut.value), maxUses: f.maxUses.value ? Number(f.maxUses.value) : undefined, starts: tm(f.starts.value), ends: tm(f.ends.value), note: f.note.value.trim() || undefined, disabled: f.dataset.disabled === '1' });
       if (ok) load(true);
+    };
+    $('promoRemind').onclick = async () => {
+      try {
+        const n = await api('/api/admin/promos/remind', { method: 'POST', body: { dry: true } });
+        if (!n.sent) return alert('Göndəriləcək oyunçu yoxdur');
+        if (!confirm(`${n.sent} oyunçuya məktub göndərilsin? Aktiv kuponlar: ${n.codes.join(', ')}`)) return;
+        const r = await api('/api/admin/promos/remind', { method: 'POST', body: {} });
+        alert('Göndərildi: ' + r.sent);
+      } catch (e) { alert(e.message); }
     };
     v.querySelectorAll('[data-pe]').forEach((b) => b.onclick = () => editPromo(Number(b.dataset.pe)));
     v.querySelectorAll('[data-pt]').forEach((b) => b.onclick = async () => { const p = promos[Number(b.dataset.pt)]; if (await savePromo({ ...p, disabled: !p.disabled })) load(true); });

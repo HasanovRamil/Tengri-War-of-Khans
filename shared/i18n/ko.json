@@ -1,5 +1,18 @@
 {
   "ui": {
+    "Götürmədiyin kupon var: {codes}. «Kuponu götür» düyməsinə bas və ya kodu Kupon bölməsində yaz.": "사용하지 않은 쿠폰이 있습니다: {codes}. “쿠폰 받기”를 누르거나 쿠폰 메뉴에 코드를 입력하세요.",
+    "Kuponu götür": "쿠폰 받기",
+    "Dostunla və ya başqa oyunçularla oyna.": "친구나 다른 플레이어와 함께 플레이하세요.",
+    "Hər gün gir, mükafatını götür.": "매일 접속해서 보상을 받으세요.",
+    "Qut ilə sandıq aç, yeni hökmdarlar topla.": "Qut으로 상자를 열고 새 통치자를 모으세요.",
+    "Səs, dil və kupon buradadır. Kupon kodu ilə pulsuz hədiyyə alırsan.": "소리, 언어, 쿠폰이 여기에 있습니다. 쿠폰 코드로 무료 선물을 받으세요.",
+    "Nəyisə unutsan, qaydalar burada qısa yazılıb.": "잊은 것이 있나요? 규칙이 여기에 짧게 정리되어 있습니다.",
+    "Başlanğıc hədiyyən hazırdır!": "시작 선물이 준비되었습니다!",
+    "Hesab aç və hədiyyəni götür. Sonra qısa təlimdə oynamağı öyrənəcəksən.": "계정을 만들고 선물을 받으세요. 그다음 짧은 튜토리얼에서 게임 방법을 배웁니다.",
+    "Hədiyyəni götür": "선물 받기",
+    "Sonra": "나중에",
+    "Oynamağı öyrən": "게임 배우기",
+    "Hədiyyəni götürmək üçün hesab aç. Hesabın varsa, «Daxil ol»-a keç.": "선물을 받으려면 계정을 만드세요. 이미 계정이 있나요? “로그인”으로 전환하세요.",
     "Sonra, kompüterə qarşı oynayacağam": "나중에, 컴퓨터와 대전할게요",
     "Yarımçıq oyunun var": "끝나지 않은 게임이 있어요",
     "Yeni oyun başlasan, {n}-ci turda qalan oyunun silinəcək.": "새 게임을 시작하면 {n}턴에 저장된 게임이 삭제됩니다.",

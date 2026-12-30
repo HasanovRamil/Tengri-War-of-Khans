@@ -1,5 +1,18 @@
 {
   "ui": {
+    "Götürmədiyin kupon var: {codes}. «Kuponu götür» düyməsinə bas və ya kodu Kupon bölməsində yaz.": "Almadığın kupon var: {codes}. «Kuponu al» düğmesine bas veya kodu Kupon bölümüne yaz.",
+    "Kuponu götür": "Kuponu al",
+    "Dostunla və ya başqa oyunçularla oyna.": "Arkadaşınla veya diğer oyuncularla oyna.",
+    "Hər gün gir, mükafatını götür.": "Her gün gir, ödülünü al.",
+    "Qut ilə sandıq aç, yeni hökmdarlar topla.": "Kut ile sandık aç, yeni hükümdarlar topla.",
+    "Səs, dil və kupon buradadır. Kupon kodu ilə pulsuz hədiyyə alırsan.": "Ses, dil ve kupon burada. Kupon koduyla ücretsiz hediye alırsın.",
+    "Nəyisə unutsan, qaydalar burada qısa yazılıb.": "Bir şeyi unutursan kurallar burada kısaca yazıyor.",
+    "Başlanğıc hədiyyən hazırdır!": "Başlangıç hediyen hazır!",
+    "Hesab aç və hədiyyəni götür. Sonra qısa təlimdə oynamağı öyrənəcəksən.": "Hesap aç ve hediyeni al. Sonra kısa eğitimde oynamayı öğreneceksin.",
+    "Hədiyyəni götür": "Hediyeyi al",
+    "Sonra": "Sonra",
+    "Oynamağı öyrən": "Oynamayı öğren",
+    "Hədiyyəni götürmək üçün hesab aç. Hesabın varsa, «Daxil ol»-a keç.": "Hediyeyi almak için hesap aç. Hesabın varsa «Giriş yap»a geç.",
     "Sonra, kompüterə qarşı oynayacağam": "Sonra, bilgisayara karşı oynayacağım",
     "Yarımçıq oyunun var": "Yarım kalan oyunun var",
     "Yeni oyun başlasan, {n}-ci turda qalan oyunun silinəcək.": "Yeni oyuna başlarsan {n}. turda kalan oyunun silinecek.",

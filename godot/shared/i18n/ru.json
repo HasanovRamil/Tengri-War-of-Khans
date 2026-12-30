@@ -1,5 +1,18 @@
 {
   "ui": {
+    "Götürmədiyin kupon var: {codes}. «Kuponu götür» düyməsinə bas və ya kodu Kupon bölməsində yaz.": "У вас есть неиспользованные купоны: {codes}. Нажмите «Забрать купон» или введите код в разделе «Купон».",
+    "Kuponu götür": "Забрать купон",
+    "Dostunla və ya başqa oyunçularla oyna.": "Играйте с другом или с другими игроками.",
+    "Hər gün gir, mükafatını götür.": "Заходите каждый день и забирайте награду.",
+    "Qut ilə sandıq aç, yeni hökmdarlar topla.": "Открывайте сундуки за Кут и собирайте новых правителей.",
+    "Səs, dil və kupon buradadır. Kupon kodu ilə pulsuz hədiyyə alırsan.": "Здесь звук, язык и купоны. По коду купона вы получите бесплатный подарок.",
+    "Nəyisə unutsan, qaydalar burada qısa yazılıb.": "Если что-то забудете, правила кратко записаны здесь.",
+    "Başlanğıc hədiyyən hazırdır!": "Ваш стартовый подарок готов!",
+    "Hesab aç və hədiyyəni götür. Sonra qısa təlimdə oynamağı öyrənəcəksən.": "Создайте аккаунт и заберите подарок. Затем короткое обучение покажет, как играть.",
+    "Hədiyyəni götür": "Забрать подарок",
+    "Sonra": "Позже",
+    "Oynamağı öyrən": "Научиться играть",
+    "Hədiyyəni götürmək üçün hesab aç. Hesabın varsa, «Daxil ol»-a keç.": "Чтобы забрать подарок, создайте аккаунт. Если он уже есть, перейдите во «Вход».",
     "Sonra, kompüterə qarşı oynayacağam": "Позже, сыграю против компьютера",
     "Yarımçıq oyunun var": "У тебя есть незаконченная игра",
     "Yeni oyun başlasan, {n}-ci turda qalan oyunun silinəcək.": "Если начать новую игру, сохранённая игра (ход {n}) будет удалена.",

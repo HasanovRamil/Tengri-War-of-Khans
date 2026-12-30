@@ -1,5 +1,18 @@
 {
   "ui": {
+    "Götürmədiyin kupon var: {codes}. «Kuponu götür» düyməsinə bas və ya kodu Kupon bölməsində yaz.": "Du hast ungenutzte Gutscheine: {codes}. Tippe auf „Gutschein einlösen“ oder gib den Code unter Gutschein ein.",
+    "Kuponu götür": "Gutschein einlösen",
+    "Dostunla və ya başqa oyunçularla oyna.": "Spiele mit einem Freund oder mit anderen Spielern.",
+    "Hər gün gir, mükafatını götür.": "Komm jeden Tag vorbei und hol dir deine Belohnung.",
+    "Qut ilə sandıq aç, yeni hökmdarlar topla.": "Öffne Truhen mit Qut und sammle neue Herrscher.",
+    "Səs, dil və kupon buradadır. Kupon kodu ilə pulsuz hədiyyə alırsan.": "Hier findest du Ton, Sprache und Gutscheine. Mit einem Gutscheincode bekommst du ein kostenloses Geschenk.",
+    "Nəyisə unutsan, qaydalar burada qısa yazılıb.": "Etwas vergessen? Hier stehen die Regeln in Kürze.",
+    "Başlanğıc hədiyyən hazırdır!": "Dein Startgeschenk ist bereit!",
+    "Hesab aç və hədiyyəni götür. Sonra qısa təlimdə oynamağı öyrənəcəksən.": "Erstelle ein Konto und hol dir dein Geschenk. Danach zeigt dir ein kurzes Tutorial, wie man spielt.",
+    "Hədiyyəni götür": "Geschenk abholen",
+    "Sonra": "Später",
+    "Oynamağı öyrən": "Spielen lernen",
+    "Hədiyyəni götürmək üçün hesab aç. Hesabın varsa, «Daxil ol»-a keç.": "Erstelle ein Konto, um dein Geschenk abzuholen. Hast du schon eins? Wechsle zu „Anmelden“.",
     "Sonra, kompüterə qarşı oynayacağam": "Später, ich spiele gegen den Computer",
     "Yarımçıq oyunun var": "Du hast ein offenes Spiel",
     "Yeni oyun başlasan, {n}-ci turda qalan oyunun silinəcək.": "Wenn du ein neues Spiel startest, wird dein Spielstand in Runde {n} gelöscht.",

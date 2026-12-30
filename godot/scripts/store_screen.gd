@@ -21,6 +21,9 @@ static var roster_filter := "all"
 static var roster_page := 0
 const PAGE := 8
 
+const Welcome := preload("res://scripts/ui/welcome.gd")
+const ChestShow := preload("res://scripts/ui/chest_show.gd")
+
 const CREAM := Tg.TEXT
 const LABEL_GOLD := Tg.LIGHT_GOLD
 const SOFT := Tg.MUTED
@@ -44,6 +47,7 @@ var _toast_left := 0.0
 var _rotation := {} ## the week's rulers for a signed-out visitor (GET /api/store/rotation)
 var _collections: Array = [] ## every state's collection (GET /api/collections)
 var _starter_offered := false
+var _gift_qut := 0 ## what the starter gift paid where chests are closed
 
 
 func _back() -> void:
@@ -66,8 +70,11 @@ func _ready() -> void:
 	_load_rotation()
 	if tab == "kings" and kings_mode == "collections":
 		_load_collections()
+	_starter_offered = Welcome.active or Welcome.gift
 	Store.wallet_changed.connect(_offer_starter)
 	_build()
+	if Welcome.active or Welcome.gift:
+		_welcome()
 	resized.connect(func():
 		if absf(size.x - _built_for.x) > 1.0 or absf(size.y - _built_for.y) > 1.0:
 			_build())
@@ -1118,12 +1125,32 @@ func _ask_weekly() -> void:
 		_show_drops(I18n.t("Sandıq açıldı!"), [drop] if drop is Dictionary else [], "weekly"))
 
 
+## The starter gift stands on the screen at once, on the way to the lesson or not (ui/welcome.gd)
+func _welcome() -> void:
+	while Store.wallet_loading:
+		await get_tree().process_frame
+		if not is_inside_tree():
+			return
+	if Welcome.gift_ready():
+		_claim_starter()
+
+
+## The chest first; the tap on it opens the gift on the server
 func _claim_starter() -> void:
-	var r: Dictionary = await Store.wallet_act("starter", {})
-	if not r.ok:
-		_say(r.error)
-		return
-	_show_drops(I18n.t("İlk hökmdarın!"), r.result.get("drops", []), "starter")
+	_show_drops(I18n.t("İlk hökmdarın!"), [], "starter", func():
+		var r: Dictionary = await Store.wallet_act("starter", {})
+		if not is_inside_tree():
+			return null
+		if not r.ok:
+			_close_modal()
+			if Welcome.active:
+				Welcome.lesson()
+			else:
+				Welcome.gift = false
+				_say(r.error)
+			return null
+		_gift_qut = int(r.result.get("qut", 0))
+		return r.result.get("drops", []))
 
 
 # ---------- Qut al ----------
@@ -1365,7 +1392,7 @@ func _confirm(text: String, ok_text: String, cb: Callable) -> void:
 		row.add_child(b)
 
 
-## A new account's first ruler: offered once when the store opens and the starter crate is still closed
+## A new account's first rulers: the chest stands on the screen when the store opens and it is still closed
 func _offer_starter() -> void:
 	if _starter_offered or not is_inside_tree() or (_modal != null and is_instance_valid(_modal)):
 		return
@@ -1373,7 +1400,7 @@ func _offer_starter() -> void:
 	if not (starter is Dictionary and bool(starter.get("available", false))):
 		return
 	_starter_offered = true
-	_confirm(I18n.t("Başlanğıc sandığın hazırdır! Aç və ilk hökmdarınla oyna."), I18n.t("Aç"), _claim_starter)
+	_claim_starter()
 
 
 func _say(text: String) -> void:
@@ -1431,39 +1458,51 @@ func _stage() -> VBoxContainer:
 
 ## What came out. chest: the kind that was opened ("standard", "weekly", …): first the closed chest
 ## ("… açılır", tap to open), then the rulers; without it the rulers at once (a ruler bought, a collection)
-func _show_drops(title: String, drops: Array, chest := "") -> void:
+func _show_drops(title: String, drops: Array, chest := "", fetch := Callable()) -> void:
 	if chest == "":
 		_reveal(title, drops, chest)
 		return
 	var v := _stage()
+	var show := ChestShow.over(v.get_parent(), _u)
+	show.heart = get_viewport_rect().size / 2.0
+	v.move_to_front()
 	v.add_child(_plank(I18n.t(OPENING.get(chest, "Sandıq açılır…"))))
-	var pic := _img("tg_chest_" + (chest if chest in RARITIES else ("legendary" if chest == "weekly" else "standard")), Vector2(236, 176))
-	pic.name = "Chest"
-	pic.pivot_offset = pic.custom_minimum_size / 2.0
+	var pic: Control = ChestShow.chest(UiKit.art("tg_chest_" + (chest if chest in RARITIES else ("legendary" if chest == "weekly" else "standard"))), Vector2(236, 176) * _u)
 	v.add_child(pic)
 	var tap := Tg.plate(Tg.PANEL, Vector2(20, 8) * _u)
 	tap.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	tap.add_child(_tc(I18n.t("Açılmaq üçün toxun…"), 19.0, CREAM))
 	v.add_child(tap)
-	# the chest breathes, a tap shakes it open
-	var tw := pic.create_tween().set_loops()
-	tw.tween_property(pic, "scale", Vector2(1.05, 1.05), 0.6).set_trans(Tween.TRANS_SINE)
-	tw.tween_property(pic, "scale", Vector2.ONE, 0.6).set_trans(Tween.TRANS_SINE)
+	var place := func(): show.heart = pic.get_global_rect().get_center() - show.global_position
+	pic.resized.connect(place)
+	v.sort_children.connect(place, CONNECT_DEFERRED)
+	place.call_deferred()
+	var idle: Tween = show.arrive(pic)
 	var opened := [false]
 	var go := func():
 		if opened[0]:
 			return
 		opened[0] = true
-		tw.kill()
-		var sh := pic.create_tween()
-		for i in 4:
-			sh.tween_property(pic, "rotation", 0.06 if i % 2 == 0 else -0.06, 0.06)
-		sh.tween_property(pic, "rotation", 0.0, 0.05)
-		sh.tween_property(pic, "modulate", Color(2.2, 2.0, 1.4, 0.0), 0.25)
-		await sh.finished
+		idle.kill()
+		tap.modulate.a = 0.0
+		pic.modulate.a = 1.0
+		var out := drops
+		# the starter gift: the server opens it on the tap
+		if fetch.is_valid():
+			var got = await fetch.call()
+			if not is_instance_valid(v) or not got is Array:
+				return
+			out = got
+		var best := 0
+		for d in out:
+			best = maxi(best, RARITIES.find(String(d.get("rarity", "standard"))))
+		await show.shake(pic, best)
+		if not is_instance_valid(v):
+			return
+		await show.open(pic)
 		if is_instance_valid(v):
 			_close_modal_now()
-			_reveal(title, drops, chest)
+			_reveal(title, out, chest)
 	var hit := Button.new()
 	hit.name = "TapToOpen"
 	hit.flat = true
@@ -1480,16 +1519,38 @@ func _close_modal_now() -> void:
 	_modal = null
 
 
+## Once the cards have their places: they turn over in the light
+func _deal(show: Control, row: Control, cards: Array, fames: Array, btns: Control) -> void:
+	btns.modulate.a = 0.0
+	row.modulate.a = 0.0
+	await get_tree().process_frame
+	await get_tree().process_frame
+	if not is_instance_valid(row) or not is_instance_valid(show) or not show.is_inside_tree():
+		return
+	row.modulate.a = 1.0
+	show.heart = row.get_global_rect().get_center() - show.global_position
+	show.power = 0.9
+	show.burst(show.heart, 24)
+	show.deal(cards, fames, btns)
+
+
 ## "YENİ HÖKMDAR!": each ruler's card (portrait or "?", name, state, rarity); a duplicate says the Qut it paid;
 ## "Kolleksiyaya bax" and, after a chest, "Yenə aç" at the price of the chest just opened
 func _reveal(title: String, drops: Array, chest: String) -> void:
 	var v := _stage()
+	var show := ChestShow.over(v.get_parent(), _u)
+	show.heart = get_viewport_rect().size / 2.0 # until the cards have their places
+	v.move_to_front()
+	var cards := []
+	var fames := []
 	var all_dup := not drops.is_empty() and drops.all(func(d): return bool(d.get("duplicate", false)))
 	var head := title
 	if chest != "" and not drops.is_empty():
 		head = I18n.t("Təkrar hökmdar!") if all_dup else (I18n.t("Yeni hökmdar!") if drops.size() == 1 else I18n.t("Yeni hökmdarlar!"))
 	v.add_child(_plank(head))
-	if drops.is_empty():
+	if drops.is_empty() and chest == "starter" and _gift_qut > 0:
+		v.add_child(_tc(I18n.t("+{q} Qut", {"q": _num(_gift_qut)}), 26.0, LABEL_GOLD, false, Tg.HEAVY))
+	elif drops.is_empty():
 		v.add_child(_tc(I18n.t("Hökmdar qalmadı"), 18.0, TURQ))
 	var row := _h(8)
 	row.alignment = BoxContainer.ALIGNMENT_CENTER
@@ -1500,7 +1561,8 @@ func _reveal(title: String, drops: Array, chest: String) -> void:
 		var card := _card(10.0)
 		card.name = "Drop_" + String(dr.get("rulerId", "")).replace(".", "_")
 		var cv := _v(3)
-		var sz := 190.0 if big else 132.0
+		# three cards (the starter gift) stand beside each other on a phone
+		var sz := 190.0 if big else (132.0 if drops.size() == 2 or _wide else 94.0)
 		cv.add_child(_face(r, sz))
 		var nm := _tc((_rname(r)) if not r.is_empty() else "?", 21.0 if big else 17.0, CREAM, false, Tg.HEAVY)
 		nm.custom_minimum_size.x = sz * _u
@@ -1520,7 +1582,11 @@ func _reveal(title: String, drops: Array, chest: String) -> void:
 			cv.add_child(dup)
 		card.add_child(cv)
 		row.add_child(card)
+		cards.append(card)
+		fames.append(ri)
+		show.fame = maxi(show.fame, ri)
 	var scroll := ScrollContainer.new()
+	scroll.clip_contents = drops.size() > 3 # the cards grow a little as they turn over
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_AUTO
 	scroll.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	scroll.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -1532,6 +1598,20 @@ func _reveal(title: String, drops: Array, chest: String) -> void:
 	v.add_child(scroll)
 	var btns := _h(8)
 	btns.alignment = BoxContainer.ALIGNMENT_CENTER
+	_deal.call_deferred(show, row, cards, fames, btns)
+	if Welcome.active and chest == "starter":
+		var learn := _gold(I18n.t("Oynamağı öyrən"), Welcome.lesson, 58.0)
+		learn.name = "Learn"
+		btns.add_child(learn)
+		v.add_child(btns)
+		return
+	if Welcome.gift and chest == "starter":
+		Welcome.gift = false
+		var home := _gold(I18n.t("Oldu"), func(): App.go("home"), 58.0)
+		home.name = "Done"
+		btns.add_child(home)
+		v.add_child(btns)
+		return
 	var coll := _teal(I18n.t("Kolleksiyaya bax"), func():
 		_close_modal()
 		CollectionScreen.return_to_scene = "store"

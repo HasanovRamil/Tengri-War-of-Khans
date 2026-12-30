@@ -1,5 +1,18 @@
 {
   "ui": {
+    "Götürmədiyin kupon var: {codes}. «Kuponu götür» düyməsinə bas və ya kodu Kupon bölməsində yaz.": "未使用のクーポンがあります：{codes}。「クーポンを使う」をタップするか、クーポン欄にコードを入力してください。",
+    "Kuponu götür": "クーポンを使う",
+    "Dostunla və ya başqa oyunçularla oyna.": "友達やほかのプレイヤーと遊べます。",
+    "Hər gün gir, mükafatını götür.": "毎日ログインして報酬を受け取りましょう。",
+    "Qut ilə sandıq aç, yeni hökmdarlar topla.": "Qutで宝箱を開けて、新しい君主を集めましょう。",
+    "Səs, dil və kupon buradadır. Kupon kodu ilə pulsuz hədiyyə alırsan.": "サウンド、言語、クーポンはここです。クーポンコードで無料ギフトがもらえます。",
+    "Nəyisə unutsan, qaydalar burada qısa yazılıb.": "忘れたことがあれば、ここでルールを簡単に確認できます。",
+    "Başlanğıc hədiyyən hazırdır!": "スターターギフトの準備ができました！",
+    "Hesab aç və hədiyyəni götür. Sonra qısa təlimdə oynamağı öyrənəcəksən.": "アカウントを作成してギフトを受け取りましょう。その後、短いチュートリアルで遊び方を学べます。",
+    "Hədiyyəni götür": "ギフトを受け取る",
+    "Sonra": "あとで",
+    "Oynamağı öyrən": "遊び方を学ぶ",
+    "Hədiyyəni götürmək üçün hesab aç. Hesabın varsa, «Daxil ol»-a keç.": "ギフトを受け取るにはアカウントを作成してください。お持ちの方は「ログイン」に切り替えてください。",
     "Sonra, kompüterə qarşı oynayacağam": "あとで。コンピューターと対戦する",
     "Yarımçıq oyunun var": "途中のゲームがあります",
     "Yeni oyun başlasan, {n}-ci turda qalan oyunun silinəcək.": "新しいゲームを始めると、ターン{n}のセーブは削除されます。",

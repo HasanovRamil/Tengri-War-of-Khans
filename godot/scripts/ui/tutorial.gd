@@ -379,6 +379,8 @@ func finish() -> void:
 	if is_instance_valid(_ring):
 		_ring.queue_free()
 	App.seen_once("tutorial_done")
+	if step >= STEPS.size() - 1:
+		App.seen_once("tutorial_full")
 	queue_free()
 
 
