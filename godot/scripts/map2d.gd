@@ -497,7 +497,7 @@ func _decor(t: Dictionary, p: Vector2) -> void:
 	var bt: String = String(b.type) if b != null else ""
 	var res = t.get("resource")
 	if t.terrain == "forest":
-		MapArt.piece(self, "forest_lumber" if bt == "lumber" else "forest", p)
+		MapArt.piece(self, "forest_lumber" if bt in ["lumber", "hunter"] or (res == "animal" and b == null) else "forest", p)  # room for the hut or the deer
 	if t.terrain == "mountain":
 		MapArt.piece(self, "mountain_gold" if res == "gold" else "mountain", p)
 	if res == "fruit" and b == null:

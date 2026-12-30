@@ -216,19 +216,6 @@ def one(job):
     return name, {'x': l, 'top': top, 'bottom': bot}
 
 
-READY = {'galley': 'sparta/T3/sparta', 'junk': 'mongols/T3/mongols', 'longship': 'vikings/T3/vikings'}
-
-
-def ready_ships():
-    """Ships that were painted earlier for one state and serve other sets too: only their flag is new"""
-    for name, src in READY.items():
-        for kind in ('ship', 'bigShip'):
-            img = Image.open(ROOT / f'godot/art/units/{src}_{kind}_L3.webp').convert('RGBA')
-            l, r, top, bot = masthead_cloth(np.asarray(img)[..., 3] > 127)
-            img.save(OUT / f'{name}_{kind}.webp', 'WEBP', lossless=True, quality=100, method=6)
-            yield f'{name}_{kind}', {'x': l, 'top': top, 'bottom': bot}
-
-
 if __name__ == '__main__':
     OUT.mkdir(parents=True, exist_ok=True)
     data = json.loads(DATA.read_text())
@@ -240,7 +227,6 @@ if __name__ == '__main__':
             data['cloth'][name] = c
             if not (25 < len(c['top']) < 130):
                 print('look at the flag of', name, len(c['top']))
-    data['cloth'].update(ready_ships())
     data['cloth'] = dict(sorted(data['cloth'].items()))
     write(data)
     print(len(jobs), 'pictures')
