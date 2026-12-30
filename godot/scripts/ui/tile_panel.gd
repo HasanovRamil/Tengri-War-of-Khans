@@ -807,6 +807,8 @@ static func _land(g, box: VBoxContainer, t: Dictionary) -> void:
 				flow.add_child(_action_btn("up", I18n.t("Yüksəlt"), cost, func(): g.order({"kind": "upgrade", "x": t.x, "y": t.y}), "second", Rules.can_afford(me.resources, cost), me.resources))
 			elif lvl < Rules.max_level():
 				box.add_child(UiKit.label(_clear_upgrade_hint(b, lvl, why), 15, UiKit.GOLD))
+		if b.type == "barracks" or b.type == "port":
+			_train_here(g, box, flow, t)
 		if t.get("owner") == g.ME:
 			var dcost: Dictionary = Rules.demolish_cost(b)
 			flow.add_child(_action_btn("trash", I18n.t("Dağıt"), dcost, func(): g.ask_demolish(t), "danger", Rules.can_afford(me.resources, dcost), me.resources))
@@ -829,6 +831,51 @@ static func _land(g, box: VBoxContainer, t: Dictionary) -> void:
 	if Rules.can_clear_forest(me, t):
 		var fcost := Rules.clear_forest_cost()
 		flow.add_child(_action_btn(_building_icon_name("lumber"), I18n.t("Meşəni qır"), fcost, func(): g.ask_clear_forest(t), "danger", Rules.can_afford(me.resources, fcost), me.resources))
+
+
+## The soldiers this barracks (or the ships this port) can bring out on its own tile
+static func trainable_here(s: Dictionary, me: Dictionary, t: Dictionary) -> Array:
+	var b = t.get("building")
+	var city = s.cities.get(t.ownerCity) if t.get("ownerCity") else null
+	if b == null or city == null or city.get("owner") != me.id or not (b.type == "barracks" or b.type == "port"):
+		return []
+	var out := []
+	for ut in Rules.trainable_units(s, me, city):
+		if String(ut) == "militia" or Rules.is_naval(ut) != (b.type == "port"):
+			continue
+		var at := [t.x, t.y]
+		var spot = Rules.free_port(s, city, int(Data.units.shipPortLevel.get(ut, 1)), at) if b.type == "port" else Rules.free_barracks(s, city, Rules.unit_barracks_level(String(ut), String(me.civId), me.get("ruler")), at)
+		if spot != null:
+			out.append(String(ut))
+	return out
+
+
+## Buttons that train right here: the soldier comes out of the barracks (the ship out of the port) the
+## player tapped, not out of whichever one of the city was built first
+static func _train_here(g, box: VBoxContainer, flow: HFlowContainer, t: Dictionary) -> void:
+	var s: Dictionary = g.plan
+	var me: Dictionary = Rules.player(s, g.ME)
+	var port: bool = t.building.type == "port"
+	if Rules.unit_at(s, t.x, t.y) != null:
+		box.add_child(UiKit.label(I18n.t("Liman doludur: oradakı gəmini çək, sonra burada yeni gəmi çıxar") if port else I18n.t("Qışla doludur: oradakı əsgəri çək, sonra burada yeni əsgər çıxar"), 15, UiKit.GOLD))
+		return
+	var can := trainable_here(s, me, t)
+	if can.is_empty():
+		return
+	box.add_child(UiKit.label(I18n.t("Gəmi bu limanda çıxacaq") if port else I18n.t("Əsgər bu qışlada çıxacaq"), 15, UiKit.TURQ))
+	if g._wide:
+		return # the band's QOŞUN part holds the buttons
+	for ut in can:
+		var cost: Dictionary = Rules.unit_cost(me, ut)
+		var ok: bool = Rules.can_afford(me.resources, cost) and (Rules.can_train_ship(s, g.ME) if port else Rules.can_train_soldier(s, g.ME))
+		var o := {"kind": "train", "cityId": t.ownerCity, "unitType": ut, "x": int(t.x), "y": int(t.y)}
+		var tb := _action_btn(_unit_icon_name(ut), I18n.unit_name(ut, me.civId, SoldierArt.ruler_of(me)), cost, func(): g.order(o), "second", ok, me.resources)
+		tb.name = "Train_" + ut
+		g.explain_when_disabled(tb, o)
+		var reasons := ArmyView.price_reasons(me, ut, Rules.unit_cost_parts(me, ut).parts)
+		if not reasons.is_empty():
+			tb.tooltip_text = "\n".join(PackedStringArray(reasons.map(func(r): return String(r[0]))))
+		flow.add_child(tb)
 
 
 ## One short line: what the building gives at its level now and what the next level gives

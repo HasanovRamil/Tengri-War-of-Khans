@@ -541,9 +541,11 @@ export function cityBarracksLevel(s: GameState, cityId: string): number {
   return lvl;
 }
 
-export function freeBarracks(s: GameState, city: City, minLevel = 1): Tile | undefined {
+/** A barracks of the city nobody stands on; `at` = only the one on that tile */
+export function freeBarracks(s: GameState, city: City, minLevel = 1, at?: { x: number; y: number }): Tile | undefined {
   return s.tiles.find(
     (t) =>
+      (!at || (t.x === at.x && t.y === at.y)) &&
       t.ownerCity === city.id &&
       t.building?.type === 'barracks' &&
       Math.min(MAX_BUILDING_LEVEL, t.building.level ?? 1) >= minLevel &&
@@ -714,9 +716,9 @@ export function raidTargets(s: GameState, u: Unit, x: number, y: number): RaidTa
   return out;
 }
 
-/** An undamaged port tile of this city, of at least this level, with nobody standing on it */
-export function freePort(s: GameState, city: City, level = 1): Tile | undefined {
-  return s.tiles.find((t) => t.ownerCity === city.id && portLevel(t) >= level && t.building!.hp === undefined && !unitAt(s, t.x, t.y));
+/** An undamaged port tile of this city, of at least this level, with nobody standing on it; `at` = only the one on that tile */
+export function freePort(s: GameState, city: City, level = 1, at?: { x: number; y: number }): Tile | undefined {
+  return s.tiles.find((t) => (!at || (t.x === at.x && t.y === at.y)) && t.ownerCity === city.id && portLevel(t) >= level && t.building!.hp === undefined && !unitAt(s, t.x, t.y));
 }
 
 export function buildableHere(s: GameState, p: Player, t: Tile): BuildingType[] {

@@ -724,13 +724,15 @@ function applyOrderInner(s: GameState, p: Player, o: Order, ev: GameEvent[]): vo
       const c = s.cities[o.cityId];
       if (!c || c.owner !== p.id) return fail(ev, p, 'Şəhər sənin deyil');
       const naval = isNaval(o.unitType);
-      const port = naval ? freePort(s, c, SHIP_PORT_LEVEL[o.unitType] ?? 1) : undefined;
+      // the barracks or the port the player tapped; without one, the first free one of the city
+      const at = o.x !== undefined && o.y !== undefined ? { x: o.x, y: o.y } : undefined;
+      const port = naval ? freePort(s, c, SHIP_PORT_LEVEL[o.unitType] ?? 1, at) : undefined;
       if (naval && !port)
         return (SHIP_PORT_LEVEL[o.unitType] ?? 1) > 1
           ? fail(ev, p, '{city}: bu gəmi üçün liman {n}-ci səviyyədə olmalıdır', { city: c.name, n: String(SHIP_PORT_LEVEL[o.unitType]) })
           : fail(ev, p, '{city}: boş liman yoxdur — dəniz kənarında liman tik', { city: c.name });
       const isMilitia = o.unitType === 'militia';
-      const bar = !naval && !isMilitia ? freeBarracks(s, c, unitBarracksLevel(o.unitType, p.civId, p.ruler)) : undefined;
+      const bar = !naval && !isMilitia ? freeBarracks(s, c, unitBarracksLevel(o.unitType, p.civId, p.ruler), at) : undefined;
       if (!naval && isMilitia && unitAt(s, c.x, c.y)) return fail(ev, p, '{city}: şəhər xanası doludur', { city: c.name });
       if (!naval && !isMilitia) {
         const bLvl = cityBarracksLevel(s, c.id);

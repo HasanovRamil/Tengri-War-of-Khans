@@ -300,6 +300,40 @@ const withBarracks = (s: GameState, city: City, level = 3) => {
   const trainedId = trainedEvent && trainedEvent.kind === 'train' ? trainedEvent.unitId : '';
   check(!!trainedId && afterTrain.lastEvents.some(e => e.kind === 'attack' && (e.unitId === attacker.id || e.targetId === trainedId)), 'a freshly trained barracks unit can defend against a phase-2 attack');
 
+  // two barracks: the soldier comes out of the one the player chose, not the one found first
+  {
+    const g = fresh();
+    const p = g.players[0];
+    const home = citiesOf(g, p.id)[0];
+    for (const id of Object.keys(g.units)) delete g.units[id];
+    const [b1, b2] = g.tiles.filter((t) => t.ownerCity === home.id && !t.cityId);
+    for (const b of [b1, b2]) { b.terrain = 'field'; delete b.resource; b.building = { type: 'barracks', growIn: 0, worked: false }; }
+    p.resources = { food: 50, wood: 50, stone: 50, gold: 50 };
+    const at = (s: typeof g) => Object.values(s.units).filter((u) => u.owner === p.id).map((u) => `${u.x},${u.y}`).join(' ');
+    const train = { kind: 'train', cityId: home.id, unitType: 'warrior' } as const;
+    check(at(round(g, { [p.id]: [{ ...train, x: b2.x, y: b2.y }] })) === `${b2.x},${b2.y}`, 'a soldier comes out of the chosen barracks');
+    check(at(round(g, { [p.id]: [train] })) === `${b1.x},${b1.y}`, 'without a choice: the first free barracks, as before');
+    const busy = spawnUnit(g, p, 'warrior', b2.x, b2.y);
+    busy.fresh = false; busy.moved = false;
+    check(Object.values(round(g, { [p.id]: [{ ...train, x: b2.x, y: b2.y }] }).units).filter((u) => u.owner === p.id).length === 1, 'a busy chosen barracks trains nobody (and not somewhere else)');
+    const other = g.tiles.find((t) => t.ownerCity !== home.id && t.terrain === 'field')!;
+    check(Object.values(round(g, { [p.id]: [{ ...train, x: other.x, y: other.y }] }).units).filter((u) => u.owner === p.id).length === 1, 'a tile that is no barracks of the city trains nobody');
+  }
+  // the same for ships and ports
+  {
+    const g = fresh();
+    const p = g.players[0];
+    const home = citiesOf(g, p.id)[0];
+    for (const id of Object.keys(g.units)) delete g.units[id];
+    const [w1, w2] = g.tiles.filter((t) => t.ownerCity === home.id && !t.cityId);
+    for (const w of [w1, w2]) { w.terrain = 'water'; delete w.resource; w.building = { type: 'port', growIn: 0, worked: false }; }
+    p.techs.push('fishing');
+    p.resources = { food: 50, wood: 50, stone: 50, gold: 50 };
+    const out = round(g, { [p.id]: [{ kind: 'train', cityId: home.id, unitType: 'boat', x: w2.x, y: w2.y }] });
+    const ship = Object.values(out.units).find((u) => u.owner === p.id);
+    check(ship?.x === w2.x && ship?.y === w2.y, 'a ship comes out of the chosen port');
+  }
+
   // The barracks unit appears in phase 1; a raider sent from two tiles away marches up and strikes.
   // If the blow does not kill, the raider stays beside the enemy instead of going back where it set out.
   {

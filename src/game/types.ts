@@ -419,7 +419,8 @@ export type Order =
    *  when the armies set out). Whichever enemy stands there when this ruler's turn comes is hit. */
   | { kind: 'attack'; unitId: string; targetId: string; x?: number; y?: number }
   | { kind: 'capture'; unitId: string }
-  | { kind: 'train'; cityId: string; unitType: UnitType }
+  /** x, y = the barracks or the port the player chose (left out: any free one of the city) */
+  | { kind: 'train'; cityId: string; unitType: UnitType; x?: number; y?: number }
   | { kind: 'trainVillager'; cityId: string }
   | { kind: 'build'; x: number; y: number; building: BuildingType }
   | { kind: 'research'; techId: string }

@@ -2300,6 +2300,10 @@ func _band_city():
 	return cities[0]
 
 
+## the barracks or port tile the QOŞUN part trains on ({} = any free one of the city)
+var _band_spot := {}
+
+
 ## Wide screens: the QOŞUN part, one button per soldier type the city can train (the guard has its
 ## own button in the city's part), a page at a time; it shows for my city or with nothing chosen, and
 ## steps aside for a field or a unit away from my cities, so the map keeps its room
@@ -2309,21 +2313,31 @@ func _refresh_unit_bar() -> void:
 	var city = _band_city()
 	var chosen := map.grid.in_bounds(selected_tile)
 	var on_city = Rules.city_at(plan, selected_tile.x, selected_tile.y) if chosen else null
-	var show: bool = city != null and not busy and (not chosen or (on_city != null and on_city.get("owner") == ME))
+	var me := Rules.player(plan, ME)
+	# my own barracks or port chosen: its soldiers or ships, and they come out right there
+	_band_spot = {}
+	var here := []
+	if chosen and on_city == null:
+		var ct: Dictionary = Rules.tile_at(plan, selected_tile.x, selected_tile.y)
+		here = TilePanel.trainable_here(plan, me, ct)
+		if not here.is_empty():
+			_band_spot = {"x": selected_tile.x, "y": selected_tile.y}
+			city = plan.cities[ct.ownerCity]
+	var show: bool = city != null and not busy and (not chosen or not here.is_empty() or (on_city != null and on_city.get("owner") == ME))
 	if _army_mod != null:
 		_army_mod.visible = show
 	if not show:
 		UiKit.clear(_unit_bar)
 		_unit_bar_sig = ""
 		return
-	var me := Rules.player(plan, ME)
-	var types := []
-	for ut in Rules.trainable_units(plan, me, city):
-		if String(ut) != "militia":
-			types.append(String(ut))
+	var types := here
+	if here.is_empty():
+		for ut in Rules.trainable_units(plan, me, city):
+			if String(ut) != "militia":
+				types.append(String(ut))
 	# after most taps the bar says the same: then it stays. What its buttons show and allow: the prices, my
 	# resources, the room for soldiers and ships and the free barracks.
-	var sig := str([city.id, me.rebellion, _army_page, int(plan.round), get_viewport_rect().size.x >= 1500, me.resources, me.techs.size(), Rules.can_train_soldier(plan, ME), Rules.can_train_ship(plan, ME),
+	var sig := str([city.id, _band_spot, me.rebellion, _army_page, int(plan.round), get_viewport_rect().size.x >= 1500, me.resources, me.techs.size(), Rules.can_train_soldier(plan, ME), Rules.can_train_ship(plan, ME),
 		types.map(func(ut): return [ut, Rules.unit_cost(me, ut), Rules.free_barracks(plan, city, Rules.unit_barracks_level(ut, String(me.civId), me.get("ruler"))) != null])])
 	if sig == _unit_bar_sig:
 		return
@@ -2508,14 +2522,15 @@ func _unit_type_btn(me: Dictionary, city: Dictionary, ut: String, small := false
 	var naval := Rules.is_naval(ut)
 	var spot = Rules.free_barracks(plan, city, Rules.unit_barracks_level(ut, String(me.civId), me.get("ruler")))
 	var ok: bool = not busy and me.rebellion == 0 and Rules.can_afford(me.resources, cost) and (Rules.can_train_ship(plan, ME) if naval else (Rules.can_train_soldier(plan, ME) and spot != null))
-	var cid: String = city.id
+	var what := {"kind": "train", "cityId": String(city.id), "unitType": ut}
+	what.merge(_band_spot)
 	var name := I18n.unit_name(ut, me.civId, SoldierArt.ruler_of(me))
 	var tip := name + " · " + UiKit.cost_text(cost)
 	for line in ArmyView.price_reasons(me, ut, Rules.unit_cost_parts(me, ut).parts):
 		tip += "\n" + String(line[0])
-	var b := _cmd_btn("swords", name, func(): order({"kind": "train", "cityId": cid, "unitType": ut}), tip)
+	var b := _cmd_btn("swords", name, func(): order(what), tip)
 	b.disabled = not ok
-	explain_when_disabled(b, {"kind": "train", "cityId": cid, "unitType": ut})
+	explain_when_disabled(b, what)
 	var pic: Texture2D = UnitView2D.soldier_art(String(me.civId), ut, int(me.get("ruler", 2)) + 1, SoldierArt.ruler_of(me))
 	var face := TextureRect.new()
 	face.name = "Pic"
