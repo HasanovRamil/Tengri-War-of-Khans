@@ -1,5 +1,11 @@
 {
   "ui": {
+    "Başlanğıc hədiyyən hazırdır!": "시작 선물이 준비되었습니다!",
+    "Hesab aç və hədiyyəni götür. Sonra qısa təlimdə oynamağı öyrənəcəksən.": "계정을 만들고 선물을 받으세요. 그다음 짧은 튜토리얼에서 게임 방법을 배웁니다.",
+    "Hədiyyəni götür": "선물 받기",
+    "Sonra": "나중에",
+    "Oynamağı öyrən": "게임 배우기",
+    "Hədiyyəni götürmək üçün hesab aç. Hesabın varsa, «Daxil ol»-a keç.": "선물을 받으려면 계정을 만드세요. 이미 계정이 있나요? “로그인”으로 전환하세요.",
     "Sonra, kompüterə qarşı oynayacağam": "나중에, 컴퓨터와 대전할게요",
     "Yarımçıq oyunun var": "끝나지 않은 게임이 있어요",
     "Yeni oyun başlasan, {n}-ci turda qalan oyunun silinəcək.": "새 게임을 시작하면 {n}턴에 저장된 게임이 삭제됩니다.",

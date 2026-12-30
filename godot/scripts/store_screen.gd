@@ -21,6 +21,8 @@ static var roster_filter := "all"
 static var roster_page := 0
 const PAGE := 8
 
+const Welcome := preload("res://scripts/ui/welcome.gd")
+
 const CREAM := Tg.TEXT
 const LABEL_GOLD := Tg.LIGHT_GOLD
 const SOFT := Tg.MUTED
@@ -44,6 +46,7 @@ var _toast_left := 0.0
 var _rotation := {} ## the week's rulers for a signed-out visitor (GET /api/store/rotation)
 var _collections: Array = [] ## every state's collection (GET /api/collections)
 var _starter_offered := false
+var _gift_qut := 0 ## what the starter gift paid where chests are closed
 
 
 func _back() -> void:
@@ -66,8 +69,11 @@ func _ready() -> void:
 	_load_rotation()
 	if tab == "kings" and kings_mode == "collections":
 		_load_collections()
+	_starter_offered = Welcome.active
 	Store.wallet_changed.connect(_offer_starter)
 	_build()
+	if Welcome.active:
+		_welcome()
 	resized.connect(func():
 		if absf(size.x - _built_for.x) > 1.0 or absf(size.y - _built_for.y) > 1.0:
 			_build())
@@ -1118,11 +1124,27 @@ func _ask_weekly() -> void:
 		_show_drops(I18n.t("Sandıq açıldı!"), [drop] if drop is Dictionary else [], "weekly"))
 
 
+## A new player on the way to the lesson: the gift opens by itself (ui/welcome.gd)
+func _welcome() -> void:
+	while Store.wallet_loading:
+		await get_tree().process_frame
+		if not is_inside_tree():
+			return
+	if Welcome.gift_ready():
+		_claim_starter()
+
+
 func _claim_starter() -> void:
 	var r: Dictionary = await Store.wallet_act("starter", {})
+	if not is_inside_tree():
+		return
+	if not r.ok and Welcome.active:
+		Welcome.lesson()
+		return
 	if not r.ok:
 		_say(r.error)
 		return
+	_gift_qut = int(r.result.get("qut", 0))
 	_show_drops(I18n.t("İlk hökmdarın!"), r.result.get("drops", []), "starter")
 
 
@@ -1489,7 +1511,9 @@ func _reveal(title: String, drops: Array, chest: String) -> void:
 	if chest != "" and not drops.is_empty():
 		head = I18n.t("Təkrar hökmdar!") if all_dup else (I18n.t("Yeni hökmdar!") if drops.size() == 1 else I18n.t("Yeni hökmdarlar!"))
 	v.add_child(_plank(head))
-	if drops.is_empty():
+	if drops.is_empty() and chest == "starter" and _gift_qut > 0:
+		v.add_child(_tc(I18n.t("+{q} Qut", {"q": _num(_gift_qut)}), 26.0, LABEL_GOLD, false, Tg.HEAVY))
+	elif drops.is_empty():
 		v.add_child(_tc(I18n.t("Hökmdar qalmadı"), 18.0, TURQ))
 	var row := _h(8)
 	row.alignment = BoxContainer.ALIGNMENT_CENTER
@@ -1500,7 +1524,8 @@ func _reveal(title: String, drops: Array, chest: String) -> void:
 		var card := _card(10.0)
 		card.name = "Drop_" + String(dr.get("rulerId", "")).replace(".", "_")
 		var cv := _v(3)
-		var sz := 190.0 if big else 132.0
+		# three cards (the starter gift) stand beside each other on a phone
+		var sz := 190.0 if big else (132.0 if drops.size() == 2 or _wide else 94.0)
 		cv.add_child(_face(r, sz))
 		var nm := _tc((_rname(r)) if not r.is_empty() else "?", 21.0 if big else 17.0, CREAM, false, Tg.HEAVY)
 		nm.custom_minimum_size.x = sz * _u
@@ -1532,6 +1557,12 @@ func _reveal(title: String, drops: Array, chest: String) -> void:
 	v.add_child(scroll)
 	var btns := _h(8)
 	btns.alignment = BoxContainer.ALIGNMENT_CENTER
+	if Welcome.active and chest == "starter":
+		var learn := _gold(I18n.t("Oynamağı öyrən"), Welcome.lesson, 58.0)
+		learn.name = "Learn"
+		btns.add_child(learn)
+		v.add_child(btns)
+		return
 	var coll := _teal(I18n.t("Kolleksiyaya bax"), func():
 		_close_modal()
 		CollectionScreen.return_to_scene = "store"

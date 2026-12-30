@@ -1,5 +1,11 @@
 {
   "ui": {
+    "Başlanğıc hədiyyən hazırdır!": "你的新手礼物已准备好！",
+    "Hesab aç və hədiyyəni götür. Sonra qısa təlimdə oynamağı öyrənəcəksən.": "创建账号领取礼物，然后通过简短教程学习玩法。",
+    "Hədiyyəni götür": "领取礼物",
+    "Sonra": "稍后",
+    "Oynamağı öyrən": "学习玩法",
+    "Hədiyyəni götürmək üçün hesab aç. Hesabın varsa, «Daxil ol»-a keç.": "创建账号即可领取礼物。已有账号？切换到“登录”。",
     "Sonra, kompüterə qarşı oynayacağam": "以后再说，先和电脑对战",
     "Yarımçıq oyunun var": "你有一局未完成的游戏",
     "Yeni oyun başlasan, {n}-ci turda qalan oyunun silinəcək.": "开始新游戏会删除你在第 {n} 回合保存的游戏。",

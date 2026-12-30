@@ -1,5 +1,11 @@
 {
   "ui": {
+    "Başlanğıc hədiyyən hazırdır!": "スターターギフトの準備ができました！",
+    "Hesab aç və hədiyyəni götür. Sonra qısa təlimdə oynamağı öyrənəcəksən.": "アカウントを作成してギフトを受け取りましょう。その後、短いチュートリアルで遊び方を学べます。",
+    "Hədiyyəni götür": "ギフトを受け取る",
+    "Sonra": "あとで",
+    "Oynamağı öyrən": "遊び方を学ぶ",
+    "Hədiyyəni götürmək üçün hesab aç. Hesabın varsa, «Daxil ol»-a keç.": "ギフトを受け取るにはアカウントを作成してください。お持ちの方は「ログイン」に切り替えてください。",
     "Sonra, kompüterə qarşı oynayacağam": "あとで。コンピューターと対戦する",
     "Yarımçıq oyunun var": "途中のゲームがあります",
     "Yeni oyun başlasan, {n}-ci turda qalan oyunun silinəcək.": "新しいゲームを始めると、ターン{n}のセーブは削除されます。",

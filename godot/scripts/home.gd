@@ -8,6 +8,7 @@ extends Control
 
 const Tg := preload("res://scripts/ui/tg.gd")
 const SettingsSheet := preload("res://scripts/ui/settings_sheet.gd")
+const Welcome := preload("res://scripts/ui/welcome.gd")
 
 const PHONE_W := 390.0
 ## on a lower screen (a tablet) the column gets narrower than the screen
@@ -35,6 +36,7 @@ var _online_mid := 0.0
 
 
 func _ready() -> void:
+	Welcome.active = false
 	Data.ensure()
 	theme = UiKit.theme()
 	set_anchors_preset(Control.PRESET_FULL_RECT)
@@ -330,6 +332,8 @@ func _daily_chain(r: Rect2) -> void:
 
 
 func _online() -> void:
+	if Welcome.begin(self, _u, "online"):
+		return
 	App.go("online" if Net.logged_in() else "account")
 
 
@@ -459,6 +463,8 @@ static func _portrait(p: Dictionary) -> Texture2D:
 
 
 func _setup(mode: String) -> void:
+	if mode == "ai" and Welcome.begin(self, _u, "setup"):
+		return
 	Setup.mode = mode
 	App.go("setup")
 

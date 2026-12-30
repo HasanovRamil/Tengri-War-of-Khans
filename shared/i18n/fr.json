@@ -1,5 +1,11 @@
 {
   "ui": {
+    "Başlanğıc hədiyyən hazırdır!": "Votre cadeau de bienvenue est prêt !",
+    "Hesab aç və hədiyyəni götür. Sonra qısa təlimdə oynamağı öyrənəcəksən.": "Créez un compte et récupérez votre cadeau. Un court tutoriel vous apprendra ensuite à jouer.",
+    "Hədiyyəni götür": "Récupérer le cadeau",
+    "Sonra": "Plus tard",
+    "Oynamağı öyrən": "Apprendre à jouer",
+    "Hədiyyəni götürmək üçün hesab aç. Hesabın varsa, «Daxil ol»-a keç.": "Créez un compte pour récupérer votre cadeau. Vous en avez déjà un ? Passez à « Se connecter ».",
     "Sonra, kompüterə qarşı oynayacağam": "Plus tard, je joue contre l'ordinateur",
     "Yarımçıq oyunun var": "Tu as une partie en cours",
     "Yeni oyun başlasan, {n}-ci turda qalan oyunun silinəcək.": "Si tu commences une nouvelle partie, celle sauvegardée au tour {n} sera supprimée.",

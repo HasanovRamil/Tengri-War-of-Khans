@@ -125,6 +125,13 @@ func seen_once(key: String) -> bool:
 	return false
 
 
+## Was this seen before on this device? (does not mark it)
+func has_seen(key: String) -> bool:
+	var cfg := ConfigFile.new()
+	cfg.load(SETTINGS)
+	return bool(cfg.get_value("seen", key, false))
+
+
 ## Games against the computer played to the end (won or lost; not the lesson, one phone or online)
 func ai_games_done() -> int:
 	var cfg := ConfigFile.new()

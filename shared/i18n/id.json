@@ -1,5 +1,11 @@
 {
   "ui": {
+    "Başlanğıc hədiyyən hazırdır!": "Hadiah pemulamu sudah siap!",
+    "Hesab aç və hədiyyəni götür. Sonra qısa təlimdə oynamağı öyrənəcəksən.": "Buat akun dan ambil hadiahmu. Setelah itu, tutorial singkat mengajarimu cara bermain.",
+    "Hədiyyəni götür": "Ambil hadiah",
+    "Sonra": "Nanti",
+    "Oynamağı öyrən": "Belajar bermain",
+    "Hədiyyəni götürmək üçün hesab aç. Hesabın varsa, «Daxil ol»-a keç.": "Buat akun untuk mengambil hadiahmu. Sudah punya? Beralih ke “Masuk”.",
     "Sonra, kompüterə qarşı oynayacağam": "Nanti, saya main melawan komputer",
     "Yarımçıq oyunun var": "Kamu punya permainan yang belum selesai",
     "Yeni oyun başlasan, {n}-ci turda qalan oyunun silinəcək.": "Jika memulai permainan baru, permainan tersimpan di giliran {n} akan dihapus.",

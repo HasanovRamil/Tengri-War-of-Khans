@@ -1,5 +1,11 @@
 {
   "ui": {
+    "Başlanğıc hədiyyən hazırdır!": "Ваш стартовый подарок готов!",
+    "Hesab aç və hədiyyəni götür. Sonra qısa təlimdə oynamağı öyrənəcəksən.": "Создайте аккаунт и заберите подарок. Затем короткое обучение покажет, как играть.",
+    "Hədiyyəni götür": "Забрать подарок",
+    "Sonra": "Позже",
+    "Oynamağı öyrən": "Научиться играть",
+    "Hədiyyəni götürmək üçün hesab aç. Hesabın varsa, «Daxil ol»-a keç.": "Чтобы забрать подарок, создайте аккаунт. Если он уже есть, перейдите во «Вход».",
     "Sonra, kompüterə qarşı oynayacağam": "Позже, сыграю против компьютера",
     "Yarımçıq oyunun var": "У тебя есть незаконченная игра",
     "Yeni oyun başlasan, {n}-ci turda qalan oyunun silinəcək.": "Если начать новую игру, сохранённая игра (ход {n}) будет удалена.",
