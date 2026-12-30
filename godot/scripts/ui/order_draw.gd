@@ -33,14 +33,14 @@ static func make(s: Dictionary, viewer: String) -> OrderDraw:
 
 func _ready() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	add_theme_stylebox_override("panel", UiKit.box(Color("1d140c"), 0))
-	# the inside of the yurt (mock-up 21), dimmed a little so the cards stand out
+	add_theme_stylebox_override("panel", UiKit.box(UiKit.BG, 0))
+	# the camp of the menus, dimmed so the cards stand out
 	var wide := get_viewport_rect().size.x > get_viewport_rect().size.y
 	var back := TextureRect.new()
-	back.texture = UiKit.art("lp_bg_pc" if wide else "lp_bg")
+	back.texture = UiKit.art("tg_scene_pc" if wide else "tg_scene")
 	back.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	back.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
-	back.modulate = Color(0.62, 0.58, 0.54)
+	back.modulate = Color(0.5, 0.56, 0.58)
 	back.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(back)
 	var order: Array = state.get("turnOrder", [])
@@ -66,7 +66,7 @@ func _ready() -> void:
 	var bv := VBoxContainer.new()
 	bv.add_theme_constant_override("separation", 4)
 	board.add_child(bv)
-	var tl := Yurt.outlined(I18n.upper(I18n.t("Sıra püşklə təyin olunur")), 30, Yurt.LABEL_GOLD, 640.0)
+	var tl := Yurt.outlined(I18n.t("Sıra püşklə təyin olunur"), 30, Yurt.LABEL_GOLD, 640.0)
 	tl.custom_minimum_size.y = 40
 	bv.add_child(tl)
 	_hint = UiKit.label(I18n.t("Hər hökmdar 1-dən {n}-ə qədər bir rəqəm çəkir. 1 birinci oynayır.", {"n": state.players.size()}), 18, Yurt.SOFT)
@@ -145,7 +145,7 @@ func _rows() -> void:
 		var fl := Home._flag(p.civId, roundi(face * 0.3))
 		fl.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
 		top.add_child(fl)
-		var nm := Yurt.outlined(I18n.upper(I18n.t("Sən") if mine else I18n.ruler_name(p)), 17 if cols <= 2 else 14, Yurt.CREAM, face * 1.9, 2)
+		var nm := Yurt.outlined((I18n.t("Sən") if mine else I18n.ruler_name(p)), 17 if cols <= 2 else 14, Yurt.CREAM, face * 1.9, 2)
 		nm.custom_minimum_size.y = nm.size.y
 		cv.add_child(nm)
 		var civ := UiKit.label("(" + I18n.civ_short(p.civId) + ")", 13, Yurt.SOFT, true)
@@ -165,7 +165,7 @@ func _rows() -> void:
 		num.name = "Number"
 		num.custom_minimum_size.y = num.size.y
 		pv.add_child(num)
-		var word := UiKit.label(I18n.upper(I18n.t("növbə")), 11, Yurt.SOFT, true)
+		var word := UiKit.label(I18n.t("növbə"), 11, Yurt.SOFT, true)
 		word.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		word.autowrap_mode = TextServer.AUTOWRAP_OFF
 		pv.add_child(word)
@@ -228,7 +228,7 @@ func _finish() -> void:
 	var rb := rounds_box(state, int(state.get("round", 1)), 3)
 	_box.add_child(rb)
 	_box.move_child(rb, _drum_box.get_index())
-	var how := UiKit.label(I18n.t("Hərəkət, hücum və zəbt bu sıra ilə baş verir. Hücum əsgərə yox, xanaya edilir: sıran çatanda orada hansı düşmən varsa, o vurulur."), 18, UiKit.DIM)
+	var how := UiKit.label(I18n.t("Hərəkət, hücum və zəbt bu sıra ilə baş verir. Hücum əsgərə yox, xanaya edilir: sıran çatanda orada hansı düşmən varsa, o vurulur."), 18, UiKit.TEXT)
 	how.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_box.add_child(how)
 	_box.move_child(how, rb.get_index() + 1)

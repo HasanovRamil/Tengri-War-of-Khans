@@ -59,7 +59,7 @@ static func make(game) -> Tutorial:
 
 
 func _ready() -> void:
-	add_theme_stylebox_override("panel", UiKit.box(Color(UiKit.PANEL2, 0.97), 16, UiKit.GOLD))
+	add_theme_stylebox_override("panel", UiKit.box(UiKit.PANEL, 0, UiKit.Tg.GOLD))
 	set_anchors_and_offsets_preset(Control.PRESET_TOP_WIDE)
 	offset_left = 10
 	offset_right = -10

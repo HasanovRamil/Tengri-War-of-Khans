@@ -164,23 +164,41 @@ static func open_coupon(host: Control, u: float) -> void:
 
 
 ## The second panel: how loud each sound is, the reminders, the text size, the language, the privacy rules
-static func open_more(host: Control, u: float, on_text: Callable) -> void:
+## `actions`: in a game its own lines come first ([text, icon, callable]: the menu, surrender), `on_complain` saves
+## the game before the complaint page, and a gold button goes back to the game
+static func open_more(host: Control, u: float, on_text: Callable, actions := [], on_complain := Callable()) -> void:
 	var cover := Tg.veil(host)
 	cover.name = "SettingsMore"
 	cover.set_meta("settings", true)
-	_fill_more(host, cover, u, on_text)
+	_fill_more(host, cover, u, on_text, actions, on_complain)
 
 
-static func _fill_more(host: Control, cover: ColorRect, u: float, on_text: Callable) -> void:
+static func _fill_more(host: Control, cover: ColorRect, u: float, on_text: Callable, actions := [], on_complain := Callable()) -> void:
 	for c in cover.get_children():
 		cover.remove_child(c)
 		c.queue_free()
 	var v := Tg.sheet(cover, I18n.t("Ayarlar"), u, 390.0 if cover.size.x < cover.size.y else 420.0)
-	var again := func(): _fill_more(host, cover, u, on_text)
+	var again := func(): _fill_more(host, cover, u, on_text, actions, on_complain)
+	var complain: Callable = func(): cover.queue_free(); on_complain.call()
+	if not on_complain.is_valid():
+		complain = UiKit.open_complaints
+	if not actions.is_empty():
+		var go := HBoxContainer.new()
+		go.name = "GameActions"
+		go.add_theme_constant_override("separation", roundi(8.0 * u))
+		v.add_child(go)
+		for a in actions:
+			var b := Tg.button(a[0], a[2], false, u, 50.0, true, a[1], 18.0)
+			b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+			go.add_child(b)
 	# the sounds, each with its switch and its slider
 	var opts := [["sfx", "Effektlər"], ["music", "Musiqi"], ["voice", "Səs cavabı"]]
 	if not Sfx.has_voice():
 		opts.pop_back()
+	# one switch for all the sound, then each part
+	v.add_child(_line(I18n.t("Səs"), Sfx.all_on(), u, "Switch_all", func():
+		Sfx.set_all(not Sfx.all_on())
+		again.call()))
 	for o in opts:
 		var key: String = o[0]
 		v.add_child(_line(I18n.t(o[1]), Sfx.get(key), u, "Switch_" + key, func():
@@ -239,10 +257,12 @@ static func _fill_more(host: Control, cover: ColorRect, u: float, on_text: Calla
 			["Əlaqə", "privacy_contact", func(): OS.shell_open(Net.base_url() + "/contact")],
 			["Məlumatlarımı yüklə", "privacy_my_data", func(): OS.shell_open(Net.base_url() + "/my-data")],
 			["Kupon", "coupon_open", func(): cover.queue_free(); open_coupon(host, u)],
-			["Şikayət", "complaints_open", UiKit.open_complaints]]:
+			["Şikayət", "complaints_open", complain]]:
 		var b := _choice(I18n.t(x[0]), false, u, x[2])
 		b.set_meta(x[1], true)
 		links.add_child(b)
+	if not actions.is_empty():
+		v.add_child(Tg.button(I18n.t("Davam et"), func(): cover.queue_free(), true, u, 58.0))
 
 
 static func _head(text: String, right: String, u: float) -> HBoxContainer:
@@ -288,7 +308,7 @@ static func _slider(key: String, what: String, u: float, done: Callable) -> HBox
 	sl.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 	sl.tooltip_text = I18n.t("{what}: səs səviyyəsi", {"what": what})
 	for st in [["slider", Tg.TILE], ["grabber_area", Tg.GOLD_LOW], ["grabber_area_highlight", Tg.GOLD]]:
-		var sb := UiKit.box(st[1], roundi(4.0 * u))
+		var sb := UiKit.pill(st[1], roundi(4.0 * u))
 		sb.content_margin_top = 4.0 * u
 		sb.content_margin_bottom = 4.0 * u
 		sl.add_theme_stylebox_override(st[0], sb)

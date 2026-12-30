@@ -7,9 +7,9 @@ extends Node2D
 
 const K := 3.0
 ## one look for every town: see-through grey, white name, a faint light rim
-const PLATE_BG := Color(0.24, 0.26, 0.30, 0.62)
-const PLATE_RIM := Color(1, 1, 1, 0.28)
-const NAME_COL := Color.WHITE
+const PLATE_BG := Color("0f4350")
+const PLATE_RIM := Color("ebc470", 0.55)
+const NAME_COL := Color("f7eacb")
 
 var map: GameMap2D
 var _font: Font
@@ -72,7 +72,6 @@ func _plate(c: Dictionary) -> void:
 	var r := Rect2(p.x - total * 0.5, p.y + MapArt.TH * 0.5 - 2.0, total, 14.0)
 	var box := StyleBoxFlat.new()
 	box.bg_color = PLATE_BG
-	box.set_corner_radius_all(6)
 	box.set_border_width_all(1)
 	box.border_color = PLATE_RIM
 	box.anti_aliasing = true
@@ -80,7 +79,7 @@ func _plate(c: Dictionary) -> void:
 	var x := r.position.x + 5.0
 	var base := r.position.y + 10.5
 	if star != "":
-		_text(Vector2(x, base), star, 9, Color("ffe082"))
+		_text(Vector2(x, base), star, 9, Color("ebc470"))
 		x += sw
 	_text(Vector2(x, base), name, 9, NAME_COL, true)
 	x += w + 3.0
@@ -91,9 +90,9 @@ func _plate(c: Dictionary) -> void:
 		x += kw
 	if lvl != "":
 		var lb := StyleBoxFlat.new()
-		lb.bg_color = Color("ffe082")
+		lb.bg_color = Color("ebc470")
 		lb.set_corner_radius_all(5)
 		lb.anti_aliasing = true
 		var lr := Rect2(x - 3.0 + 3.0, r.position.y + 2.0, _text_w(lvl, 8) + 6.0, 10.0)
 		draw_style_box(lb, lr)
-		_text(Vector2(lr.position.x + 3.0, r.position.y + 9.8), lvl, 8, Color("1b1410"))
+		_text(Vector2(lr.position.x + 3.0, r.position.y + 9.8), lvl, 8, Color("2b1608"))

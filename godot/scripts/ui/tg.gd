@@ -209,7 +209,7 @@ static func metal(parent: Node, r: Rect2, gold: bool, u: float, cb: Callable) ->
 static func switch(parent: Node, r: Rect2, on: bool, u: float, cb: Callable) -> Button:
 	var b := tap(parent, r, cb)
 	canvas(b, Rect2(Vector2.ZERO, r.size), func(c: Control):
-		var sb := UiKit.box(GOLD_LOW if on else TILE, roundi(15 * u), Color("a9c6c4"))
+		var sb := UiKit.pill(GOLD_LOW if on else TILE, roundi(15 * u), Color("a9c6c4"))
 		sb.set_border_width_all(maxi(1, roundi(1.5 * u)))
 		var h := 30.0 * u
 		c.draw_style_box(sb, Rect2(0, (c.size.y - h) / 2.0, c.size.x, h))
@@ -227,6 +227,26 @@ static func unit(vs: Vector2) -> float:
 
 static func is_wide(vs: Vector2) -> bool:
 	return vs.x > vs.y * 1.15
+
+
+## The camp under the sky, its ground on the strip's lower edge, darker at the top for the title
+static func scene_strip(strip: Control, vs: Vector2, bh: float, u: float, wide: bool, tall := false) -> void:
+	var tex := UiKit.art("tg_scene_pc")
+	if tex != null:
+		var k := maxf(maxf(vs.x / 985.0, bh / 380.0), (0.62 if wide else 0.785) * u)
+		var pic := TextureRect.new()
+		pic.texture = tex
+		pic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		pic.stretch_mode = TextureRect.STRETCH_SCALE
+		pic.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		pic.size = Vector2(985.0, 985.0 * tex.get_height() / tex.get_width()) * k
+		pic.position = Vector2((vs.x - pic.size.x) / 2.0, bh - 386.0 * k)
+		strip.add_child(pic)
+	canvas(strip, Rect2(0, 0, vs.x, bh), func(c: Control):
+		var a := Color("123840", 0.85)
+		var z := Color("123840", 0.5 if wide and not tall else 0.0)
+		var h := bh if wide and not tall else 70.0 * u
+		c.draw_polygon(PackedVector2Array([Vector2.ZERO, Vector2(c.size.x, 0), Vector2(c.size.x, h), Vector2(0, h)]), PackedColorArray([a, a, z, z])))
 
 
 ## A page: the camp under the sky with "‹", the title and the Qut pill; a row of tabs; the scrolled body; the four
@@ -255,22 +275,7 @@ static func page(root: Control, title: String, back: Callable, opts := {}) -> Di
 	strip.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	strip.size = Vector2(vs.x, bh)
 	root.add_child(strip)
-	var tex := UiKit.art("tg_scene_pc")
-	if tex != null:
-		var k := maxf(maxf(vs.x / 985.0, bh / 380.0), (0.62 if wide else 0.785) * u)
-		var pic := TextureRect.new()
-		pic.texture = tex
-		pic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-		pic.stretch_mode = TextureRect.STRETCH_SCALE
-		pic.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		pic.size = Vector2(985.0, 985.0 * tex.get_height() / tex.get_width()) * k
-		pic.position = Vector2((vs.x - pic.size.x) / 2.0, bh - 386.0 * k)
-		strip.add_child(pic)
-	canvas(strip, Rect2(0, 0, vs.x, bh), func(c: Control):
-		var a := Color("123840", 0.85)
-		var z := Color("123840", 0.5 if wide and tall == 0.0 else 0.0)
-		var h := bh if wide and tall == 0.0 else 70.0 * u
-		c.draw_polygon(PackedVector2Array([Vector2.ZERO, Vector2(c.size.x, 0), Vector2(c.size.x, h), Vector2(0, h)]), PackedColorArray([a, a, z, z])))
+	scene_strip(strip, vs, bh, u, wide, tall > 0.0)
 	canvas(root, Rect2(0, bh, vs.x, 8.0 * u), func(c: Control): gold_line(c, c.size.x, 0.0, u))
 	# "‹", the title, the pill
 	var tx := x0 + 16.0 * u
@@ -347,7 +352,7 @@ static func qut_pill(root: Control, right: float, cy: float, u: float, here: Str
 	b.name = "QutPill"
 	b.tooltip_text = I18n.t("Mağaza") + ("" if Store.wallet.is_empty() else " · %s Qut" % StoreScreen._num(qut))
 	canvas(b, Rect2(0, 4.0 * u, w, 36.0 * u), func(c: Control):
-		var sb := UiKit.box(Color("14323a"), roundi(18 * u), Color("c99a4a"))
+		var sb := UiKit.pill(Color("14323a"), roundi(18 * u), Color("c99a4a"))
 		sb.set_border_width_all(maxi(1, roundi(1.5 * u)))
 		c.draw_style_box(sb, Rect2(Vector2.ZERO, c.size))
 		var p := Vector2(c.size.x - 18.0 * u, c.size.y / 2.0)

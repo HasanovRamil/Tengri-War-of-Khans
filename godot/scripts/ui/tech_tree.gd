@@ -5,19 +5,16 @@ extends Control
 ## mouse wheel / two fingers / the buttons to zoom, tap a research to see it and learn it.
 ## Drawn in _draw (one control, no node per research), in screen pixels so text stays sharp.
 
+const Tg := preload("res://scripts/ui/tg.gd")
 const RING := 150.0 # distance between rings
 const NODE := 100.0 # research circle
 const CORE := 130.0 # the ruler in the centre
 const PAD := 60.0
 const BRANCH_GAP := 1
 const MAX_ZOOM := 2.5
-const SKY := Color("120d09")
-const LOCKED_LINE := Color("6b5a44")
+const SKY := Color("0a252d")
+const LOCKED_LINE := Color("2c5e68")
 
-const BRANCH_COLOR := {
-	"economy": Color("e0b83a"), "riding": Color("d47b2a"), "forest": Color("3ea846"),
-	"mining": Color("9aa8ab"), "navy": Color("2fa0f5"), "state": Color("b05cd6"),
-}
 const BRANCH_ICON_NAME := {
 	"economy": "wheat", "riding": "horse", "forest": "tree",
 	"mining": "pickaxe", "navy": "anchor", "state": "crown",
@@ -39,7 +36,6 @@ var cost: Callable
 var _nodes: Array = [] # {tech, pos, parent, parent2}
 var _size := 0.0
 var _stars: Array = []
-var _yurt: Texture2D
 var _cam := Vector2.ZERO
 var _zoom := 1.0
 var _portrait: Texture2D
@@ -331,18 +327,11 @@ static func _edge(a: Vector2, b: Vector2, r: float) -> Vector2:
 
 func _draw() -> void:
 	draw_rect(Rect2(Vector2.ZERO, size), SKY)
-	# inside the yurt (the menus' backdrop, dimmed so the tree reads), it covers the whole view
-	if _yurt == null:
-		_yurt = UiKit.art("hm_bg_blur")
-	if _yurt != null:
-		var ts := _yurt.get_size()
-		var k := maxf(size.x / ts.x, size.y / ts.y)
-		draw_texture_rect(_yurt, Rect2((size - ts * k) / 2.0, ts * k), false, Color(0.42, 0.38, 0.34))
 	var z := _zoom
 	# lines: dashed for a second parent, solid for the main one; coloured once learned
 	for n in _nodes:
 		var done: bool = known.has(n.tech.id)
-		var col: Color = BRANCH_COLOR.get(n.tech.branch, UiKit.GOLD) if done else LOCKED_LINE
+		var col: Color = Tg.RIM if done else LOCKED_LINE
 		if n.parent2 != null:
 			var a := _edge(n.parent2, n.pos, NODE / 2)
 			var b := _edge(n.pos, n.parent2, NODE / 2)
@@ -370,52 +359,51 @@ func _draw_node(n: Dictionary, font: Font) -> void:
 		return
 	var done: bool = known.has(t.id)
 	var open: bool = available.has(t.id)
-	var col: Color = BRANCH_COLOR.get(t.branch, UiKit.GOLD)
 	var ex = t.get("excludes")
 	var forked: bool = not done and ex != null and known.has(ex)
 	# Bright, crisp readability even on locked nodes (no muddy 0.45 fade)
-	var ring_alpha := 1.0 if done or open else 0.78
 	var icon_alpha := 1.0 if done or open else 0.86
 	var text_alpha := 1.0 if done or open else 0.84
 	if t.id == picked:
 		r *= 1.08
-	if open:
-		# a warm gold glow around what can be learned now
-		draw_circle(p, r + 9 * z, Color(UiKit.GOLD, 0.42))
-	draw_circle(p, r, col if done else Color(UiKit.PANEL2 if open else UiKit.PANEL, 0.96))
-	var ring := Color.WHITE if t.id == picked else Color(col, ring_alpha)
-	draw_arc(p, r, 0, TAU, 48, ring, (6.0 if open else 4.0) * z, true)
-	var text_col := Color(UiKit.TEXT, text_alpha)
-	# Each research has its own full-colour picture (art/techs/<id>.webp); the branch's icon is the
-	# fallback for one that has none. The old SVG emblems there are dark pixel badges, not drawn.
+	# a cut stone: turquoise in a gold edge once learned, a gold edge when it can be learned, a dim one before
+	var body := Vector2(0, -r * 0.16)
+	var d := r * 0.98
+	var rim: Color = Color.WHITE if t.id == picked else (Tg.RIM if done else (Tg.GOLD if open else LOCKED_LINE))
+	Tg.poly(self, Tg.diamond(p + body, d), rim)
+	Tg.poly(self, Tg.diamond(p + body, d - (6.0 if done or open else 4.0) * z), Tg.TURQ_HI if done else (Tg.PANEL if open else SKY.lerp(Tg.PANEL, 0.6)))
+	var text_col := Color(UiKit.TEXT if done or open or t.id == picked else UiKit.DIM, text_alpha)
+	# Each research has its own picture (art/techs/<id>.webp); the branch's icon is the fallback
 	var icon_tex := MapArt.tech_icon(t.id)
 	if icon_tex == null:
 		var icon_name: String = "star" if t.get("unique", false) else BRANCH_ICON_NAME.get(t.branch, "star")
 		icon_tex = MapArt.icon(icon_name)
-	var fs_name := int(14 * z)
-	var w := r * 1.8
-	if icon_tex != null and r >= 16.0:
-		var isz := r * 0.62
-		draw_texture_rect(icon_tex, Rect2(p + Vector2(-isz * 0.5, -r * 0.74), Vector2(isz, isz)), false, Color(1, 1, 1, icon_alpha))
+	if icon_tex != null and r >= 12.0:
+		var isz := r * 1.0
+		draw_texture_rect(icon_tex, Rect2(p + body - Vector2(isz, isz) / 2.0, Vector2(isz, isz)), false, Color(1, 1, 1, icon_alpha * (1.0 if done or open else 0.6)))
+	var fs_name := int(17 * z)
+	var w := r * 2.3
 	if fs_name >= 6:
-		# a long word ("Horsemanship") shrinks until it fits the circle instead of being cut
+		# the name on a small dark plate over the stone's lower point; a long one shrinks until it fits
 		var name := I18n.tech_name(t.id)
-		var longest := 0.0
-		for word in name.split(" "):
-			longest = maxf(longest, font.get_string_size(word, HORIZONTAL_ALIGNMENT_LEFT, -1, fs_name).x)
-		if longest > w * 0.92:
-			fs_name = maxi(6, int(fs_name * w * 0.92 / longest))
-		draw_multiline_string(font, p + Vector2(-w / 2, fs_name * 0.65), name, HORIZONTAL_ALIGNMENT_CENTER, w, fs_name, 2, text_col)
-	if open and int(15 * z) >= 6:
+		var nw := font.get_string_size(name, HORIZONTAL_ALIGNMENT_LEFT, -1, fs_name).x
+		if nw > w:
+			fs_name = maxi(6, int(fs_name * w / nw))
+			nw = font.get_string_size(name, HORIZONTAL_ALIGNMENT_LEFT, -1, fs_name).x
+		var ny := p.y + r * 0.62
+		draw_rect(Rect2(p.x - nw / 2.0 - 5.0 * z, ny, nw + 10.0 * z, fs_name * 1.3), Color("061418", 0.92))
+		draw_string(font, Vector2(p.x - nw / 2.0, ny + fs_name * 1.0), name, HORIZONTAL_ALIGNMENT_LEFT, -1, fs_name, text_col)
+	if open and int(16 * z) >= 6:
 		var ctext := str(cost.call(t))
 		var gold_tex := MapArt.icon("gold")
-		var cfs := int(15 * z)
-		var csz := 16.0 * z
+		var cfs := int(17 * z)
+		var csz := 19.0 * z
 		var tw := font.get_string_size(ctext, HORIZONTAL_ALIGNMENT_LEFT, -1, cfs).x
-		var start_x := p.x - (csz + 3.0 * z + tw) * 0.5
+		var at := p + Vector2(r * 0.52, -r * 0.86)
+		draw_rect(Rect2(at.x - 3.0 * z, at.y - 1.0 * z, csz + tw + 9.0 * z, csz + 2.0 * z), Tg.MENU)
 		if gold_tex != null:
-			draw_texture_rect(gold_tex, Rect2(Vector2(start_x, p.y + r * 0.54), Vector2(csz, csz)), false)
-		draw_string(font, Vector2(start_x + csz + 3.0 * z, p.y + r * 0.80), ctext, HORIZONTAL_ALIGNMENT_LEFT, -1, cfs, UiKit.GOLD)
+			draw_texture_rect(gold_tex, Rect2(at, Vector2(csz, csz)), false)
+		draw_string(font, at + Vector2(csz + 3.0 * z, csz * 0.82), ctext, HORIZONTAL_ALIGNMENT_LEFT, -1, cfs, UiKit.GOLD)
 	if t.get("unique", false):
 		# the state's own research: a gold star, still seen when the whole tree is zoomed out
 		_draw_star_badge(p + Vector2(-r * 0.70, -r * 0.70), maxf(15.0 * z, 9.0))

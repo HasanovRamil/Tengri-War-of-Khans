@@ -73,19 +73,22 @@ static func build(civ: String, level: int, columns := 2, compact := false, real_
 	var head := HBoxContainer.new()
 	head.add_theme_constant_override("separation", 10)
 	v.add_child(head)
-	var t := UiKit.title("⚔  " + count_text(civ, level, royal), 22, UiKit.GOLD)
+	var t := UiKit.title(count_text(civ, level, royal), 22, UiKit.GOLD)
 	t.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	head.add_child(t)
 	# the three rulers side by side: 10 · 11 · 12, the chosen one lit (a roster ruler: one army, 10+1)
 	for i in (0 if royal != "" else 3):
 		var pill := PanelContainer.new()
-		var ps := UiKit.box(UiKit.GOLD if i == level else UiKit.PANEL2, 12)
+		var ps := UiKit.box(UiKit.PANEL2 if i == level else UiKit.PANEL, 0)
+		if i == level:
+			ps.border_color = UiKit.Tg.RIM
+			ps.border_width_bottom = 4
 		ps.content_margin_left = 10
 		ps.content_margin_right = 10
 		ps.content_margin_top = 2
 		ps.content_margin_bottom = 2
 		pill.add_theme_stylebox_override("panel", ps)
-		var pl := UiKit.label(str(10 + i), 15, UiKit.ON_GOLD if i == level else UiKit.DIM, true)
+		var pl := UiKit.label(str(10 + i), 15, UiKit.GOLD if i == level else UiKit.DIM, true)
 		pl.autowrap_mode = TextServer.AUTOWRAP_OFF
 		pill.add_child(pl)
 		pill.size_flags_vertical = Control.SIZE_SHRINK_CENTER
@@ -126,9 +129,7 @@ static func build(civ: String, level: int, columns := 2, compact := false, real_
 static func _card(civ: String, ut: String, card_s: Dictionary, own: bool, newest: bool, slot: int, pid := "", rid := "") -> Control:
 	var card := PanelContainer.new()
 	card.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	var sb := UiKit.box(Color("3f342b") if own else UiKit.PANEL, 12, UiKit.GOLD if own else UiKit.LINE)
-	if newest:
-		sb.set_border_width_all(2)
+	var sb := UiKit.box(UiKit.PANEL2 if own else UiKit.PANEL, 0)
 	sb.content_margin_left = 12
 	sb.content_margin_right = 12
 	sb.content_margin_top = 8
@@ -141,7 +142,7 @@ static func _card(civ: String, ut: String, card_s: Dictionary, own: bool, newest
 	var ruler := int(Rules.ruler_level(Rules.player(card_s, pid if pid != "" else "_card")))
 	var col_hex = Rules.player(card_s, pid).get("color") if pid != "" else null
 	var team := Color(String(col_hex)) if col_hex != null else Color(String(Data.civ(civ).get("color", "#e9b949")))
-	row.add_child(unit_picture(civ, ut, ruler, team, 64.0, rid))
+	row.add_child(unit_picture(civ, ut, ruler, team, 64.0 if UiKit.small_k < 1.3 else 124.0, rid, own))
 	var cv := VBoxContainer.new()
 	cv.add_theme_constant_override("separation", 4)
 	cv.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -224,7 +225,7 @@ static func price_reasons(buyer: Dictionary, ut: String, parts: Array) -> Array:
 				why = I18n.t("Armada: böyük gəmi 2 taxta ucuz")
 			"camp":
 				why = I18n.t("{tech} araşdırması: 1 ət ucuz", {"tech": I18n.tech_name("camp")})
-		out.append(["%s · %s" % [delta, why], Color("ff8a80") if up else Color("7ddc7d")])
+		out.append(["%s · %s" % [delta, why], UiKit.DANGER if up else UiKit.OK])
 	return out
 
 
@@ -240,7 +241,7 @@ static func delta_text(delta: Dictionary) -> String:
 
 ## A soldier's picture in a square of `sz`: the painted one of this state and ruler (art/units), or,
 ## for a state without painted soldiers, the map's own little figure in the player's colour
-static func unit_picture(civ: String, ut: String, ruler: int, team: Color, sz := 64.0, rid := "") -> Control:
+static func unit_picture(civ: String, ut: String, ruler: int, team: Color, sz := 64.0, rid := "", on_light := false) -> Control:
 	var pic := Control.new()
 	pic.custom_minimum_size = Vector2(sz, sz)
 	pic.size_flags_vertical = Control.SIZE_SHRINK_CENTER
@@ -249,7 +250,7 @@ static func unit_picture(civ: String, ut: String, ruler: int, team: Color, sz :=
 	if art == null:
 		pic.material = MapArt.material()
 	pic.draw.connect(func():
-		pic.draw_circle(Vector2(sz, sz) / 2, sz / 2, Color(UiKit.PANEL2, 0.9))
+		pic.draw_rect(Rect2(0, 0, sz, sz), UiKit.Tg.TURQ_LOW if on_light else UiKit.PANEL2)
 		if art != null:
 			pic.draw_texture_rect(art, Rect2(Vector2(sz * 0.04, sz * 0.02), Vector2(sz * 0.92, sz * 0.92)), false)
 		else:

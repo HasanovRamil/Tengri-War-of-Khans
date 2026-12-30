@@ -10,9 +10,9 @@ extends RefCounted
 ## A phone is laid out in the home screen's pixels (756 wide); a PC window (wider than tall) in the
 ## PC mock-up's pixels (1344×756), its yurt backdrop covering the window.
 
-const CREAM := Color("f6ead0")
-const LABEL_GOLD := Color("f7d78b")
-const SOFT := Color("cfc3a6")
+const CREAM := Color("f7eacb")
+const LABEL_GOLD := Color("f7d179")
+const SOFT := Color("b9cfcb")
 const OUTLINE := Color("1b1006")
 const LINK := Color("f2c76e")
 const PHONE := Vector2(756.0, 1344.0)
@@ -491,40 +491,41 @@ static func field_box(pad := 14.0) -> StyleBoxTexture:
 
 
 ## A plate of three pictures: `kind`_l / _m / _r (yt_gold, yt_tab_on, yt_tab_off); flip draws it mirrored
-static func draw_plate(ci: CanvasItem, kind: String, r: Rect2, tint := Color.WHITE, flip := false) -> void:
-	var parts: Array = _parts.get(kind, [])
-	if parts.is_empty():
-		parts = UiKit.plate_parts(kind)
-		_parts[kind] = parts
-	if parts.size() < 3 or parts[0] == null:
-		return
-	if not flip:
-		UiKit.draw_plate(ci, parts, r, tint)
-		return
-	ci.draw_set_transform(Vector2(r.position.x * 2.0 + r.size.x, 0), 0.0, Vector2(-1, 1))
-	UiKit.draw_plate(ci, parts, r, tint)
-	ci.draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
+static func draw_plate(ci: CanvasItem, kind: String, r: Rect2, tint := Color.WHITE, _flip := false) -> void:
+	match kind:
+		"yt_gold":
+			cut_plate(ci, r, true)
+		"yt_tab_on", "yt_tab_off":
+			var on := kind == "yt_tab_on"
+			ci.draw_rect(r, UiKit.PANEL2 if on else UiKit.PANEL)
+			if on:
+				ci.draw_rect(Rect2(r.position.x, r.end.y - 5.0, r.size.x, 5.0), UiKit.GOLD)
+		_:
+			var parts := UiKit.plate_parts(kind)
+			UiKit.draw_plate(ci, parts, r, tint)
 
 
 ## The gold button with the diamond ends (the main action). Its height comes from custom_minimum_size.
 static func gold_button(text: String, cb: Callable, enabled := true, height := 64.0) -> Button:
-	_load_plates()
+	return _cut(text, cb, true, enabled, height)
+
+
+## A hexagon of cut metal (Tg.bevel) that also takes children and any width: the game screen's button
+static func _cut(text: String, cb: Callable, gold: bool, enabled: bool, height: float) -> Button:
 	var b := Button.new()
 	b.focus_mode = Control.FOCUS_NONE
 	b.custom_minimum_size = Vector2(0, height)
 	b.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 	b.text = text
-	b.add_theme_font_override("font", UiKit.font("Commissioner_700Bold"))
-	b.add_theme_font_size_override("font_size", roundi(height * 0.36))
-	for st in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color"]:
-		b.add_theme_color_override(st, CREAM)
-	b.add_theme_color_override("font_disabled_color", Color(CREAM, 0.6))
-	b.add_theme_color_override("font_outline_color", Color("3a2206"))
-	b.add_theme_constant_override("outline_size", maxi(3, roundi(height * 0.08)))
+	b.add_theme_font_override("font", UiKit.font("Piazzolla_600SemiBold"))
+	b.add_theme_font_size_override("font_size", roundi(height * (0.4 if gold else 0.36)))
+	for st in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color", "font_hover_pressed_color", "font_disabled_color"]:
+		b.add_theme_color_override(st, UiKit.ON_GOLD if gold else CREAM)
 	for st in ["normal", "hover", "pressed", "focus", "disabled", "hover_pressed"]:
 		var e := StyleBoxEmpty.new()
-		e.content_margin_left = height * 0.75
-		e.content_margin_right = height * 0.75
+		e.content_margin_left = height * 0.42
+		e.content_margin_right = height * 0.42
+		e.content_margin_bottom = 6
 		b.add_theme_stylebox_override(st, e)
 	var under := Control.new()
 	under.name = "Plate"
@@ -533,52 +534,39 @@ static func gold_button(text: String, cb: Callable, enabled := true, height := 6
 	under.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	under.draw.connect(func():
 		var mode := b.get_draw_mode()
-		var tint := Color(1.1, 1.08, 1.04) if mode == BaseButton.DRAW_HOVER else (Color(0.85, 0.82, 0.8) if mode in [BaseButton.DRAW_PRESSED, BaseButton.DRAW_HOVER_PRESSED] else Color.WHITE)
-		if b.disabled:
-			tint = Color(0.55, 0.52, 0.5)
-		draw_plate(under, "yt_gold", Rect2(Vector2.ZERO, under.size), tint))
+		cut_plate(under, Rect2(Vector2.ZERO, under.size), gold))
 	b.add_child(under)
 	for sig in ["mouse_entered", "mouse_exited", "button_down", "button_up"]:
-		b.connect(sig, under.queue_redraw)
+		b.connect(sig, func():
+			var mode := b.get_draw_mode()
+			under.modulate = Color(1.1, 1.08, 1.04) if mode == BaseButton.DRAW_HOVER else (Color(0.84, 0.82, 0.8) if mode in [BaseButton.DRAW_PRESSED, BaseButton.DRAW_HOVER_PRESSED] else Color.WHITE))
 	b.disabled = not enabled
+	if not enabled:
+		b.modulate = Color(1, 1, 1, 0.5)
 	b.pressed.connect(UiKit._click)
 	b.pressed.connect(cb)
 	return b
 
 
+## The cut metal at any size: the rim keeps the thickness it has on the phone's 48-unit button
+static func cut_plate(ci: CanvasItem, r: Rect2, gold: bool) -> void:
+	var u := clampf(r.size.y / 48.0, 0.6, 1.9)
+	if r.size.x < r.size.y * 0.8:
+		# too narrow for the points: a plain square in the same metal
+		ci.draw_rect(r, UiKit.Tg.RIM_LOW)
+		ci.draw_rect(r.grow(-2.0 * u), UiKit.Tg.GOLD if gold else UiKit.Tg.TURQ_HI)
+		return
+	UiKit.Tg.bevel(ci, r, gold, u)
+
+
 ## A dark framed button (the second actions; Google / guest in the mock-up), with an optional icon
 static func plate_button(text: String, cb: Callable, icon: Texture2D = null, enabled := true, height := 60.0) -> Button:
-	var b := Button.new()
-	b.focus_mode = Control.FOCUS_NONE
-	b.custom_minimum_size = Vector2(0, height)
-	b.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
-	b.text = text
+	var b := _cut(text, cb, false, enabled, height)
 	b.icon = icon
 	b.expand_icon = false
-	b.add_theme_constant_override("icon_max_width", roundi(height * 0.55))
-	b.add_theme_constant_override("h_separation", 12)
+	b.add_theme_constant_override("icon_max_width", roundi(height * 0.5))
+	b.add_theme_constant_override("h_separation", 10)
 	b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	b.add_theme_font_override("font", UiKit.font("Commissioner_700Bold"))
-	b.add_theme_font_size_override("font_size", roundi(height * 0.31))
-	for st in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color"]:
-		b.add_theme_color_override(st, CREAM)
-	b.add_theme_color_override("font_disabled_color", Color(CREAM, 0.45))
-	var normal := wood_box(16)
-	var hover := wood_box(16)
-	hover.modulate_color = Color(1.12, 1.08, 1.04)
-	var down := wood_box(16)
-	down.modulate_color = Color(0.82, 0.8, 0.78)
-	var off := wood_box(16)
-	off.modulate_color = Color(0.6, 0.58, 0.56)
-	b.add_theme_stylebox_override("normal", normal)
-	b.add_theme_stylebox_override("hover", hover)
-	b.add_theme_stylebox_override("pressed", down)
-	b.add_theme_stylebox_override("hover_pressed", down)
-	b.add_theme_stylebox_override("disabled", off)
-	b.add_theme_stylebox_override("focus", StyleBoxEmpty.new())
-	b.disabled = not enabled
-	b.pressed.connect(UiKit._click)
-	b.pressed.connect(cb)
 	return b
 
 
@@ -594,18 +582,18 @@ static func tabs(items: Array, chosen: String, cb: Callable, height := 50.0) -> 
 		var b := Button.new()
 		b.name = "Tab_" + id
 		b.focus_mode = Control.FOCUS_NONE
-		b.text = I18n.upper(items[i][1])
+		b.text = items[i][1]
 		b.clip_text = true
 		b.custom_minimum_size = Vector2(0, height)
 		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		b.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 		b.add_theme_font_override("font", UiKit.font("Commissioner_700Bold"))
 		b.add_theme_font_size_override("font_size", roundi(height * 0.38))
-		var col := CREAM if on else SOFT
+		var col := LABEL_GOLD if on else SOFT
 		for st in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color"]:
 			b.add_theme_color_override(st, col if st != "font_hover_color" or on else CREAM)
 		b.add_theme_color_override("font_outline_color", Color("3a2206") if on else OUTLINE)
-		b.add_theme_constant_override("outline_size", 3)
+		b.add_theme_constant_override("outline_size", 0)
 		for st in ["normal", "hover", "pressed", "focus", "hover_pressed"]:
 			var e := StyleBoxEmpty.new()
 			# three or four tabs share the row: smaller ends leave room for the word
@@ -756,28 +744,13 @@ static func or_line(text: String, height := 26.0) -> HBoxContainer:
 	return h
 
 
-## A section title inside a panel: gold capitals between two small wings
+## A section title inside a panel
 static func section(text: String, size := 22.0) -> HBoxContainer:
 	var h := HBoxContainer.new()
-	h.alignment = BoxContainer.ALIGNMENT_CENTER
-	h.add_theme_constant_override("separation", 10)
-	var wl := TextureRect.new()
-	wl.texture = UiKit.art("yt_wing_l")
-	wl.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	wl.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	wl.custom_minimum_size = Vector2(size * 2.6, size)
-	h.add_child(wl)
-	var l := UiKit.label(I18n.upper(text), roundi(size), LABEL_GOLD, true)
-	l.autowrap_mode = TextServer.AUTOWRAP_OFF
-	l.add_theme_color_override("font_outline_color", OUTLINE)
-	l.add_theme_constant_override("outline_size", 4)
+	var l := UiKit.title(text, roundi(size * 1.2), CREAM)
+	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	h.add_child(l)
-	var wr := TextureRect.new()
-	wr.texture = UiKit.art("yt_wing_r")
-	wr.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	wr.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	wr.custom_minimum_size = Vector2(size * 2.85, size)
-	h.add_child(wr)
 	return h
 
 
@@ -785,7 +758,10 @@ static func section(text: String, size := 22.0) -> HBoxContainer:
 
 
 static func outlined(text: String, size_px: float, color: Color, width: float, lines := 1) -> Label:
-	return Home.outlined(text, size_px, color, width, lines)
+	var l := Home.outlined(text, size_px, color, width, lines)
+	l.add_theme_constant_override("outline_size", 0)
+	l.add_theme_color_override("font_shadow_color", Color(0, 0, 0, 0))
+	return l
 
 
 static func picture(host: Control, pic: String, r: Rect2) -> TextureRect:

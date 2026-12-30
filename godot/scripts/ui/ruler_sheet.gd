@@ -38,7 +38,7 @@ static func art(civ: String, type: String, level: int, variant := 0, rid := "") 
 ## A square picture, or a big "?" where there is none yet
 static func picture(tex: Texture2D, size := 112.0) -> Control:
 	var frame := PanelContainer.new()
-	var fs := UiKit.box(Color("201913"), 12, UiKit.LINE)
+	var fs := UiKit.box(UiKit.PANEL2, 0)
 	fs.content_margin_left = 4
 	fs.content_margin_right = 4
 	fs.content_margin_top = 4
