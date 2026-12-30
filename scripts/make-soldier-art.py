@@ -31,9 +31,15 @@ MOUNTED = tuple('royal_' + x for x in (
     'ottoman_ii_ebdulhemid safavid_sah_abbas safavid_ii_sah_abbas safavid_ii_sah_ismayil safavid_sam_mirze safavid_mehemmed_xudabende safavid_iii_abbas gokturk_bilge_xaqan gokturk_bumin_xaqan gokturk_mugan_xaqan gokturk_qutluq_ilteris gokturk_qapagan_xaqan gokturk_isbara_xaqan gokturk_taspar_xaqan gokturk_illig_xaqan seljuk_meliksah seljuk_togrul_bey seljuk_i_qilinc_arslan seljuk_cagri_bey seljuk_selcuq_bey seljuk_sultan_sencer '
     'seljuk_i_rukneddin seljuk_ii_qilinc_arslan seljuk_i_mehemmed_teper seljuk_berkyaruq seljuk_i_qiyaseddin_keyxosrov timurid_emir_teymur timurid_ulug_bey timurid_sahrux bulgar_i_simeon bulgar_ii_ivan_asen bulgar_i_boris bulgar_kaloyan bulgar_i_petar avar_bayan_i '
     'spain_ferdinand_araqonlu '
+    'france_hugo_kapet france_xi_ludovik egypt_i_ptolemey poland_i_ziqmund_qoca assyria_i_tiqlatpalasar hittite_iii_hattusili '
     'goldenhorde_batu_xan goldenhorde_toxtamis goldenhorde_berke goldenhorde_ehmed_xan goldenhorde_canibey goldenhorde_edige goldenhorde_mongke_teymur goldenhorde_tudamengu goldenhorde_uruz_xan '
     'georgia_i_vaqtanq_qorqasali georgia_i_teymuraz russia_i_pavel '
     'europeanhuns_rua europeanhuns_ernek europeanhuns_uldin europeanhuns_oktar europeanhuns_ellak europeanhuns_dengizik europeanhuns_karaton greathuns_panu greathuns_kiyuk_laosan greathuns_uculyu greathuns_juncen ottoman_qanuni_sultan_suleyman ottoman_iv_murad ottoman_ii_beyazid ottoman_ii_selim ottoman_iii_mehmed ottoman_yildirim_beyazid').split())
+
+
+# a man standing on a wide patch of sand
+SAND = ('france19Standard_catapult',)
+STEEL = ('france15Standard_militia', 'france15Standard_spearman', 'france15Standard_warrior', 'france19Standard_archer', 'polandHusarStandard_archer')
 
 
 def flatten(path, folder):
@@ -71,6 +77,8 @@ def clear_ground(path, img):
     m[:int(len(m) * .66)] = False
     # sand under the feet
     floor = (spread < .16) & (light > .7) & (np.arange(len(m))[:, None] > len(m) * .9)
+    if path.stem in SAND:
+        floor |= (spread < .3) & (light > .62) & (im[..., 0] > im[..., 2]) & (np.arange(len(m))[:, None] > len(m) * .82)
     m |= floor
     m = cv2.morphologyEx((m & (a[..., 3] > 0)).astype(np.uint8), cv2.MORPH_OPEN, np.ones((3, 3), np.uint8))
     n, lab, st, _ = cv2.connectedComponentsWithStats(m)
@@ -84,6 +92,28 @@ def clear_ground(path, img):
     small = np.zeros(n, bool)
     small[1:] = st[1:, cv2.CC_STAT_AREA] < 700
     a[..., 3] = np.where(small[lab], 0, a[..., 3])
+    return Image.fromarray(a, 'RGBA')
+
+
+def clear_holes(path, img):
+    """The studio still seen through closed gaps (between pole and flag, spokes, bow and arm): flat patches of its own colour"""
+    im = np.asarray(Image.open(path).convert('RGB')).astype(np.int16)
+    a = np.asarray(img).copy()
+    dist = np.abs(im - np.array([195, 206, 214])).max(2)
+    n, lab, st, _ = cv2.connectedComponentsWithStats(((dist < 22) & (a[..., 3] > 0)).astype(np.uint8), connectivity=4)
+    gone = np.zeros(dist.shape, bool)
+    for c in range(1, n):
+        if st[c, cv2.CC_STAT_AREA] >= 60:
+            m = lab == c
+            r, _, b = im[m].mean(0)
+            # polished steel can be as pale as the studio: on armoured men only the gap at the flag is opened
+            if path.stem in STEEL and st[c, cv2.CC_STAT_HEIGHT] < 3 * st[c, cv2.CC_STAT_WIDTH]:
+                continue
+            if dist[m].mean() < 11.5 and b - r > 6 and im[m].std(0).max() < 8.5:
+                gone |= m
+    for _ in range(3):
+        gone |= (cv2.dilate(gone.astype(np.uint8), np.ones((3, 3), np.uint8)) > 0) & (dist < 45)
+    a[..., 3] = np.where(gone, 0, a[..., 3])
     return Image.fromarray(a, 'RGBA')
 
 
@@ -164,6 +194,7 @@ def one(job):
     # a drawn sword is as grey as the floor, so men on foot are left as the first cut made them
     if path.stem in MOUNTED or path.stem.split('_')[1] in ('rider', 'horseArcher', 'catapult', 'boat', 'ship', 'bigShip') or path.stem in ('persia_archer', 'persia_spearman'):
         img = clear_ground(path, img)
+    img = clear_holes(path, img)
     img = king.fit(img, SIZE)
     alpha = np.asarray(img)[..., 3] > 110
     # on these the man or the machine hides the lower pole, so its flag is found from the top like a ship's

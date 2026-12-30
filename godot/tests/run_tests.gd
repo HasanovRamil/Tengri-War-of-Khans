@@ -333,7 +333,9 @@ func _soldier_art() -> void:
 	check(SoldierArt.picture("babylon.hammurapi", "catapult") != null and SoldierArt.royal_picture("royal_rome_sezar") != null and SoldierArt.royal_picture("royal_rome_kaliqula") != null, "soldier sets: the ancient stone-throwers and the rulers' own soldiers are painted")
 	var newest := []  # the kings of Chaldiran and Manzikert: seven soldiers of their own and the 11th
 	for rid in ["ottoman.yavuz-sultan-selim", "safavid.sah-ismayil", "seljuk.alp-arslan", "byzantium.iv-roman-diogen", "greatHuns.mete-xan", "china.liu-banq",
-			"europeanHuns.attila", "europeanHuns.bleda", "europeanHuns.karaton", "greatHuns.teoman", "greatHuns.cici", "ottoman.fatih-sultan-mehmed", "ottoman.iv-murad", "ottoman.genc-osman", "ottoman.osman-qazi", "ottoman.yildirim-beyazid"]:
+			"europeanHuns.attila", "europeanHuns.bleda", "europeanHuns.karaton", "greatHuns.teoman", "greatHuns.cici", "ottoman.fatih-sultan-mehmed", "ottoman.iv-murad", "ottoman.genc-osman", "ottoman.osman-qazi", "ottoman.yildirim-beyazid",
+			"france.lui-filipp", "france.xlodviq", "france.hugo-kapet", "france.xi-ludovik", "egypt.i-ptolemey", "poland.iii-yan-sobieski", "poland.stefan-batory", "poland.iv-vladislav-vaza",
+			"assyria.i-tukulti-ninurta", "assyria.ii-assur-ubalit", "hittite.i-suppiluliuma", "hittite.iii-hattusili", "hittite.i-labarna", "hittite.telipinu"]:
 		for t in ["warrior", "spearman", "archer", "rider", "horseArcher", "catapult", "militia"]:
 			if SoldierArt.picture(rid, t) == null:
 				newest.append(rid + " " + t)
