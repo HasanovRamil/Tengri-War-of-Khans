@@ -170,7 +170,7 @@ func _notification(what: int) -> void:
 
 
 ## Android's Back button: the top window closes, else the screen's own "‹" is pressed, in a game the menu
-## opens, and on the home screen the game closes. Close buttons are in the group UiKit.BACK_CLOSES.
+## opens, and on the home screen the game goes to the background. Close buttons are in the group UiKit.BACK_CLOSES.
 func go_back() -> void:
 	if get_tree().root.has_node("PrivacyAsk") and not get_tree().root.has_node("AgeSheet"):
 		Privacy.put_off(get_tree()) # the same as «Sonra»: the game against the computer needs no account
