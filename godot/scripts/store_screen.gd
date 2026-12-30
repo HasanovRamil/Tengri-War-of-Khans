@@ -1464,6 +1464,7 @@ func _show_drops(title: String, drops: Array, chest := "", fetch := Callable()) 
 		return
 	var v := _stage()
 	var show := ChestShow.over(v.get_parent(), _u)
+	show.heart = get_viewport_rect().size / 2.0
 	v.move_to_front()
 	v.add_child(_plank(I18n.t(OPENING.get(chest, "Sandıq açılır…"))))
 	var pic: Control = ChestShow.chest(UiKit.art("tg_chest_" + (chest if chest in RARITIES else ("legendary" if chest == "weekly" else "standard"))), Vector2(236, 176) * _u)
@@ -1538,6 +1539,7 @@ func _deal(show: Control, row: Control, cards: Array, fames: Array, btns: Contro
 func _reveal(title: String, drops: Array, chest: String) -> void:
 	var v := _stage()
 	var show := ChestShow.over(v.get_parent(), _u)
+	show.heart = get_viewport_rect().size / 2.0 # until the cards have their places
 	v.move_to_front()
 	var cards := []
 	var fames := []
