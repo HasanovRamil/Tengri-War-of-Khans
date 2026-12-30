@@ -1,11 +1,12 @@
 class_name Screens
 extends RefCounted
 ## Full-screen overlays over the map: the research tree and diplomacy.
+const Tg := preload("res://scripts/ui/tg.gd")
 
 
 ## A full-screen sheet with a title, a close button and a scrolling body; returns [sheet, body]
-static func sheet(g, title: String) -> Array:
-	var w := window(g, title)
+static func sheet(g, title: String, hero := {}) -> Array:
+	var w := window(g, title, hero)
 	var v: VBoxContainer = w[1]
 	var sc := ScrollContainer.new()
 	sc.size_flags_vertical = Control.SIZE_EXPAND_FILL
@@ -18,96 +19,97 @@ static func sheet(g, title: String) -> Array:
 	return [w[0], body]
 
 
-## The low-poly window of the game's screens (mock-ups 19-20): the map dimmed behind, the carved
-## frame, the title on a plank across its top edge and a square close button at its top right.
-## Returns [root, column, head]: the column takes the content, `head` (an HBox right of the title)
-## takes extra controls such as the gold count.
-static func window(g, title: String) -> Array:
+## A screen of the game in the pages' look: the camp under the sky, "‹" and the title on it, the content under
+## it. Returns [root, column, head]: the column takes the content, `head` (an HBox at the band's right) takes
+## extra things such as the gold count.
+static func window(g, title: String, hero := {}) -> Array:
 	var bg := PanelContainer.new()
 	bg.set_anchors_preset(Control.PRESET_FULL_RECT)
-	var dim := StyleBoxFlat.new()
-	dim.bg_color = Color(0.05, 0.035, 0.02, 0.72)
-	bg.add_theme_stylebox_override("panel", dim)
+	var ground := StyleBoxFlat.new()
+	ground.bg_color = UiKit.BG
+	bg.add_theme_stylebox_override("panel", ground)
 	bg.mouse_filter = Control.MOUSE_FILTER_STOP
 	var vs: Vector2 = g.get_viewport().get_visible_rect().size if g != null and g.is_inside_tree() else Vector2(1280, 800)
 	var wide := vs.x > vs.y
-	var outer := MarginContainer.new()
-	var mx := 16 if not wide else int(clampf(vs.x * 0.03, 16, 60))
-	outer.add_theme_constant_override("margin_left", mx)
-	outer.add_theme_constant_override("margin_right", mx)
-	outer.add_theme_constant_override("margin_top", 12)
-	outer.add_theme_constant_override("margin_bottom", 12)
-	bg.add_child(outer)
-	var frame := PanelContainer.new()
-	frame.add_theme_stylebox_override("panel", Yurt.small_box("yt_panel", int(Yurt.PANEL_CORNER), 0.62 if wide else 0.55, Vector4(22, 16, 22, 20)))
-	outer.add_child(frame)
-	var v := VBoxContainer.new()
-	v.add_theme_constant_override("separation", 10)
-	frame.add_child(v)
-	var head := HBoxContainer.new()
-	head.add_theme_constant_override("separation", 10)
-	v.add_child(head)
+	var u: float = Tg.unit(vs)
+	var all := VBoxContainer.new()
+	all.add_theme_constant_override("separation", 0)
+	bg.add_child(all)
+	# the camp under the sky with "‹", the title and what the screen counts, as on every page
+	# (the end of a game: a taller one with the ruler himself standing in the camp)
+	var end := not hero.is_empty()
+	var bh := ((190.0 if wide else 250.0) if end else (70.0 if wide else 118.0)) * u
+	var band := Control.new()
+	band.name = "Backdrop"
+	band.custom_minimum_size.y = bh + 4.0 * u
+	band.clip_contents = true
+	all.add_child(band)
+	Tg.scene_strip(band, vs, bh, u, wide, end)
+	if end:
+		var rid := String(hero.get("rulerId", "")) if hero.get("rulerId") is String else ""
+		if rid == "":
+			rid = SoldierArt.legacy_ruler(String(hero.civId), Rules.ruler_level(hero) + 1)
+		var king: Texture2D = CollectionScreen.portrait(Data.roster[rid]) if Data.roster.has(rid) else null
+		if king != null:
+			var kh := (128.0 if wide else 178.0) * u
+			var kp := Tg.pic(king, Vector2(kh, kh))
+			kp.position = Vector2((vs.x - kh) / 2.0, bh - kh + 2.0 * u)
+			band.add_child(kp)
+	Tg.canvas(band, Rect2(0, bh, vs.x, 4.0 * u), func(c: Control): Tg.gold_line(c, c.size.x, 0.0, u))
+	var side := (24.0 if wide else 6.0) * u
+	var top := (8.0 if wide else 10.0) * u
+	var back := close_btn(func(): g.close_screen(), 44.0 * u)
+	back.position = Vector2(side, top)
+	band.add_child(back)
 	var extra := HBoxContainer.new()
 	extra.add_theme_constant_override("separation", 8)
-	extra.custom_minimum_size.x = 56
-	head.add_child(extra)
-	var plank := _plank_title(title, 26 if wide else 22)
-	plank.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	head.add_child(plank)
-	var right := HBoxContainer.new()
-	right.custom_minimum_size.x = 56
-	right.alignment = BoxContainer.ALIGNMENT_END
-	head.add_child(right)
-	right.add_child(close_btn(func(): g.close_screen()))
-	# the two sides weigh the same, so the title stays in the middle
-	var even := func():
-		var w := maxf(extra.get_combined_minimum_size().x, 56.0)
-		extra.custom_minimum_size.x = w
-		right.custom_minimum_size.x = w
-	extra.resized.connect(even)
+	extra.alignment = BoxContainer.ALIGNMENT_END
+	extra.position = Vector2(side + 48.0 * u, top)
+	extra.size = Vector2(vs.x - side - 64.0 * u, 44.0 * u)
+	var name := Tg.label(title, 29.0 * u, UiKit.TEXT, vs.x - side - 60.0 * u, Tg.TITLE)
+	name.name = "Title"
+	name.position = Vector2(side + 48.0 * u, top + 22.0 * u - name.size.y / 2.0)
+	band.add_child(name)
+	band.add_child(extra)
+	# a count at the right (the gold) takes its width from the title
+	extra.sort_children.connect(func():
+		var w := 0.0
+		for c in extra.get_children():
+			w += (c as Control).get_combined_minimum_size().x + 8.0
+		if w > 0.0 and is_instance_valid(name):
+			name.size.x = extra.size.x - w)
+	var pad := MarginContainer.new()
+	pad.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	var mx := roundi(maxf(16.0 * u, (vs.x - 1240.0 * u) / 2.0)) if not wide else roundi(24.0 * u)
+	pad.add_theme_constant_override("margin_left", mx)
+	pad.add_theme_constant_override("margin_right", mx)
+	pad.add_theme_constant_override("margin_top", roundi(10.0 * u))
+	pad.add_theme_constant_override("margin_bottom", roundi(12.0 * u))
+	all.add_child(pad)
+	var v := VBoxContainer.new()
+	v.add_theme_constant_override("separation", 10)
+	pad.add_child(v)
 	return [bg, v, extra]
 
 
-## The title on the plank of the menus (three pictures), shrunk to its words
-static func _plank_title(text: String, size: int) -> Control:
-	var c := CenterContainer.new()
-	c.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var l := Yurt.outlined(I18n.upper(text), size, Yurt.LABEL_GOLD, 560.0)
-	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	var host := MarginContainer.new()
-	host.add_theme_constant_override("margin_left", size * 2)
-	host.add_theme_constant_override("margin_right", size * 2)
-	host.add_theme_constant_override("margin_top", 6)
-	host.add_theme_constant_override("margin_bottom", 8)
-	host.custom_minimum_size.y = size * 2.3
-	host.draw.connect(func(): Yurt.draw_plate(host, "lp_plank", Rect2(Vector2.ZERO, host.size)))
-	host.add_child(l)
-	c.add_child(host)
-	return c
-
-
-## The square carved close button (✕) of the screens
+## "‹": back to the map (Android's Back presses it too)
 static func close_btn(cb: Callable, side := 52.0) -> Button:
 	var b := Button.new()
 	b.add_to_group(UiKit.BACK_CLOSES)
 	b.name = "Close"
+	b.flat = true
 	b.focus_mode = Control.FOCUS_NONE
 	b.custom_minimum_size = Vector2(side, side)
+	b.size = Vector2(side, side)
 	b.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	b.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 	b.tooltip_text = I18n.t("Bağla")
 	for st in ["normal", "hover", "pressed", "focus"]:
-		var sb := Yurt.small_box("lp_wood", 18, side / 42.0, Vector4.ZERO)
-		sb.modulate_color = {"normal": Color.WHITE, "hover": Color(1.15, 1.12, 1.06), "pressed": Color(0.82, 0.8, 0.78), "focus": Color.WHITE}[st]
-		b.add_theme_stylebox_override(st, sb)
-	b.text = "✕"
-	b.add_theme_font_override("font", UiKit.font("Commissioner_700Bold"))
-	b.add_theme_font_size_override("font_size", roundi(side * 0.5))
-	for st in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color"]:
-		b.add_theme_color_override(st, Yurt.CREAM)
-	b.add_theme_color_override("font_outline_color", Yurt.OUTLINE)
-	b.add_theme_constant_override("outline_size", 4)
+		b.add_theme_stylebox_override(st, StyleBoxEmpty.new())
+	b.draw.connect(func():
+		var m := b.size / 2.0
+		var k := b.size.y / 44.0
+		b.draw_polyline(PackedVector2Array([m + Vector2(5, -10) * k, m + Vector2(-5, 0) * k, m + Vector2(5, 10) * k]), UiKit.TEXT, 3.6 * k, true))
 	b.pressed.connect(UiKit._click)
 	b.pressed.connect(cb)
 	return b
@@ -392,7 +394,7 @@ static func _dip_treaty(s: Dictionary, a: String, b: String) -> Array:
 	var rel := Diplomacy.relation(s, a, b)
 	var grace := Diplomacy.war_grace_remaining(s, a, b)
 	if grace > 0:
-		return [I18n.t("Müharibəyə {n} tur qalıb", {"n": grace}), Color("ff9b42"), "⏳"]
+		return [I18n.t("Müharibəyə {n} tur qalıb", {"n": grace}), Color("ffc46b"), "⏳"]
 	return {
 		"war": [I18n.t("Müharibə"), UiKit.DANGER, "⚔"],
 		"peace": [I18n.t("Sülh"), UiKit.TURQ, "🕊"],
@@ -500,7 +502,7 @@ static func _dip_people_card(g, s: Dictionary, me: Dictionary, p: Dictionary, no
 	var stats := UiKit.label("%s %d   ·   %s %d   ·   %s %d" % [I18n.t("Xal"), Rules.score(s, p.id), I18n.t("Güc"), theirs, I18n.t("sənin gücün"), mine], 15, UiKit.DIM)
 	v.add_child(stats)
 	if rel != "war" and _embassy(me) and _embassy(p):
-		v.add_child(UiKit.label("● " + I18n.t("Hər ikinizdə elçilik var: ticarət açıqdır"), 14, Color("b77aff")))
+		v.add_child(UiKit.label("● " + I18n.t("Hər ikinizdə elçilik var: ticarət açıqdır"), 14, UiKit.TURQ))
 	if not p.alive or no_ally:
 		return parts[0]
 	var row := HFlowContainer.new()
@@ -513,7 +515,7 @@ static func _dip_people_card(g, s: Dictionary, me: Dictionary, p: Dictionary, no
 	if rel == "war":
 		if can_talk:
 			row.add_child(UiKit.button("🕊 " + I18n.t("Sülh təklif et"), func(): g.order({"kind": "offer", "to": p.id, "give": {}, "want": {}, "treaty": "peace"}), "main", room))
-			row.add_child(UiKit.button("🪙5 + 🕊", func(): g.order({"kind": "offer", "to": p.id, "give": {"gold": 5}, "want": {}, "treaty": "peace"}), "second", room and me.resources.gold >= 5))
+			row.add_child(UiKit.button("🪙5 + " + I18n.t("sülh"), func(): g.order({"kind": "offer", "to": p.id, "give": {"gold": 5}, "want": {}, "treaty": "peace"}), "second", room and me.resources.gold >= 5))
 	elif rel == "peace":
 		row.add_child(UiKit.button("🤝 " + I18n.t("İttifaq təklif et"), func(): g.order({"kind": "offer", "to": p.id, "give": {}, "want": {}, "treaty": "alliance"}), "second", can_ally and room and not s.get("teamMode", false)))
 	else:
@@ -522,7 +524,7 @@ static func _dip_people_card(g, s: Dictionary, me: Dictionary, p: Dictionary, no
 		row.add_child(UiKit.button("📜 " + I18n.t("Təklif hazırla"), func(): composer(g, p, "trade"), "second", room))
 	var strong: bool = mine >= theirs * Diplomacy.DEMAND_RATIO
 	if rel != "alliance" and can_talk:
-		row.add_child(UiKit.button("✊ " + I18n.t("Tələb et"), func(): composer(g, p, "demand"), "danger", room and strong))
+		row.add_child(UiKit.button(I18n.t("Tələb et"), func(): composer(g, p, "demand"), "danger", room and strong))
 	if rel != "war":
 		row.add_child(UiKit.button("⚔ " + I18n.t("Müharibə elan et"), func(): g.order({"kind": "declareWar", "target": p.id}), "danger"))
 	if rel != "alliance" and not strong and can_talk:
@@ -679,10 +681,11 @@ static func composer(g, p: Dictionary, mode: String) -> void:
 	var me := Rules.player(s, g.ME)
 	var st := {"give": {}, "want": {}, "giveCities": [], "wantCities": []}
 	var viewport_size: Vector2 = g.get_viewport_rect().size
-	var panel_w := minf(620.0, maxf(300.0, viewport_size.x - 24.0))
-	var panel_h := minf(700.0, maxf(280.0, viewport_size.y - 32.0))
+	var panel_w := minf(700.0, maxf(300.0, viewport_size.x - 24.0))
+	var wide_view := viewport_size.x > viewport_size.y
+	var panel_h := minf(700.0 if wide_view else 900.0, maxf(280.0, viewport_size.y - 32.0))
 	var overlay := ColorRect.new()
-	overlay.color = Color(0, 0, 0, 0.68)
+	overlay.color = Tg.VEIL
 	overlay.set_anchors_preset(Control.PRESET_FULL_RECT)
 	overlay.mouse_filter = Control.MOUSE_FILTER_STOP
 	overlay.z_index = 100
@@ -707,13 +710,12 @@ static func composer(g, p: Dictionary, mode: String) -> void:
 	head.add_theme_constant_override("separation", 8)
 	shell.add_child(head)
 	var title: String = {"trade": I18n.t("Təklif"), "demand": I18n.t("Tələb"), "gift": I18n.t("Hədiyyə")}[mode]
-	var heading := UiKit.label("%s → %s" % [title, I18n.player_name(p)], 21, UiKit.GOLD, true)
+	var heading := UiKit.title("%s: %s" % [title, I18n.player_name(p)], 24, UiKit.TEXT)
 	heading.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	head.add_child(heading)
-	var close_btn := UiKit.button("× " + I18n.t("Bağla"), func(): overlay.queue_free(), "second")
-	close_btn.add_to_group(UiKit.BACK_CLOSES)
-	close_btn.custom_minimum_size = Vector2(104, 44)
-	head.add_child(close_btn)
+	var x := Tg.cross(1.0 if wide_view else 1.8, func(): overlay.queue_free(), I18n.t("Bağla"), UiKit.TEXT)
+	x.add_to_group(UiKit.BACK_CLOSES)
+	head.add_child(x)
 	# The main diplomacy close button sits behind this modal. Tapping outside
 	# the dialog closes the composer so the diplomacy page can be closed normally.
 	overlay.gui_input.connect(func(event):
@@ -756,15 +758,22 @@ static func composer(g, p: Dictionary, mode: String) -> void:
 				var cap: int = int(owner_res[k])
 				var lbl := UiKit.label("%s %d / %d" % [Diplomacy.RES_ICON[k], n, cap], 18)
 				lbl.custom_minimum_size.x = 150
+				lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 				h.add_child(lbl)
 				for step in [-5, -1, 1, 5]:
 					var kk: String = k
 					var sd: String = side
 					var stp: int = step
 					var ok: bool = (n + step >= 0) and (n + step <= cap)
-					h.add_child(UiKit.button(("%+d" % step), func():
+					var sb := UiKit.button(("%+d" % step), func():
 						st[sd][kk] = clampi(int(st[sd].get(kk, 0)) + stp, 0, cap)
-						ui.rebuild.call(), "second", ok))
+						ui.rebuild.call(), "tab", ok)
+					sb.custom_minimum_size = Vector2(64, 56) if wide_view else Vector2(84, 80)
+					sb.add_theme_stylebox_override("normal", UiKit.box(UiKit.PANEL2, 0))
+					sb.add_theme_stylebox_override("disabled", UiKit.box(UiKit.BG, 0))
+					sb.add_theme_color_override("font_color", UiKit.TEXT)
+					sb.add_theme_font_size_override("font_size", 20 if wide_view else 30)
+					h.add_child(sb)
 			# towns (never a capital)
 			var towns := []
 			for c in Rules.cities_of(s, g.ME if side == "give" else p.id):
@@ -792,7 +801,7 @@ static func composer(g, p: Dictionary, mode: String) -> void:
 		if not st.wantCities.is_empty():
 			preview_want.cities = st.wantCities.duplicate()
 		var preview := PanelContainer.new()
-		preview.add_theme_stylebox_override("panel", UiKit.box(UiKit.PANEL2, 12, UiKit.GOLD))
+		preview.add_theme_stylebox_override("panel", UiKit.box(UiKit.BG, 0))
 		var preview_col := VBoxContainer.new()
 		preview_col.add_theme_constant_override("separation", 4)
 		preview.add_child(preview_col)

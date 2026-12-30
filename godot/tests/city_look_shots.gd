@@ -100,9 +100,8 @@ func _checks() -> void:
 	var cap_right: float = cap.top.x + 1.0 + cap.size.x - g.map.to_px(Vector2i.ZERO).x
 	check(inside and cap_right <= MapArt.TW * 0.35, "flags stay over their tile, not out at its edge (capital cloth ends %.1f px right of the middle)" % cap_right)
 	check(g.map.flags.cloth.material == MapFlags.wave_material() and MapFlags.wave_material().shader.code.contains("TIME"), "the cloth is moved by a shader")
-	var bg := MapLabels.PLATE_BG
-	check(absf(bg.r - bg.g) < 0.06 and absf(bg.g - bg.b) < 0.08 and bg.a > 0.4 and bg.a < 0.8, "name plates: see-through grey")
-	check(MapLabels.NAME_COL == Color.WHITE and not FileAccess.get_file_as_string("res://scripts/map_labels.gd").contains("SIDE_COLORS"), "names in one colour for every town (no green / red by side)")
+	check(MapLabels.PLATE_BG.is_equal_approx(UiKit.Tg.TURQ_LOW), "name plates: the turquoise of the panels")
+	check(MapLabels.NAME_COL.is_equal_approx(UiKit.TEXT) and not FileAccess.get_file_as_string("res://scripts/map_labels.gd").contains("SIDE_COLORS"), "names in one colour for every town (no green / red by side)")
 
 
 func _frames(n: int) -> void:

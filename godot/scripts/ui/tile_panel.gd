@@ -20,11 +20,12 @@ static func _icon(name: String, sz := 20.0) -> TextureRect:
 ## Wide screens: one part of the bottom band, a dark panel with its name in a small gold tab on the
 ## top edge ("QOŞUN", "ŞƏHƏR"...). The panel is drawn below the tab, so nothing clips the tab.
 static func module(caption: String) -> PanelContainer:
+	var caption_shown := UiKit.small_k < 1.3 # wide screens only
 	var p := PanelContainer.new()
 	var e := StyleBoxEmpty.new()
 	e.content_margin_left = 10
 	e.content_margin_right = 10
-	e.content_margin_top = 18
+	e.content_margin_top = 18 if caption_shown else 2
 	e.content_margin_bottom = 6
 	p.add_theme_stylebox_override("panel", e)
 	p.set_meta("caption", caption)
@@ -33,29 +34,16 @@ static func module(caption: String) -> PanelContainer:
 	return p
 
 
-static var _mbox: StyleBoxTexture
-
-
-static func _module_box() -> StyleBoxTexture:
-	if _mbox == null:
-		_mbox = Yurt.small_box("yt_panel_s", 43, 0.42)
-	return _mbox
-
-
 static func _draw_module(p: Control) -> void:
-	# the carved yurt box of the menus, its corners drawn small to fit the low band
-	p.draw_style_box(_module_box(), Rect2(Vector2(0, 8), p.size - Vector2(0, 8)))
+	# a plain part of the panel; on a wide screen it stands on its own ground with its caption over it
+	if not UiKit.is_wide(p):
+		return
+	p.draw_rect(Rect2(Vector2.ZERO, p.size), UiKit.PANEL)
 	var cap := String(p.get_meta("caption", ""))
 	if cap == "":
 		return
 	var f := UiKit.font("Commissioner_700Bold")
-	var fs := 12
-	var w := f.get_string_size(cap, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x + 30.0
-	var r := Rect2(Vector2(roundf((p.size.x - w) / 2.0), 0), Vector2(w, 17))
-	var tab := UiKit.box(Color("31271e"), 8, UiKit.GOLD)
-	tab.set_border_width_all(1)
-	p.draw_style_box(tab, r)
-	p.draw_string(f, Vector2(r.position.x + 15, r.position.y + 13), cap, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, UiKit.GOLD)
+	p.draw_string(f, Vector2(10, 14), cap, HORIZONTAL_ALIGNMENT_LEFT, p.size.x - 20.0, 13, UiKit.DIM)
 
 
 ## The caption of the unit's part of the band: the ruler, a commander, a ship, else a soldier
@@ -110,16 +98,171 @@ static func _building_icon_name(bt: String) -> String:
 static var btn_h := 52
 
 
+## Phones: a soldier (villager, ship) to train as a card, his picture over his name and price
+static func _train_card(pic: Texture2D, icon_name: String, label_text: String, cost: Dictionary, cb: Callable, enabled := true, have := {}) -> Button:
+	var b := Button.new()
+	b.focus_mode = Control.FOCUS_NONE
+	b.custom_minimum_size = Vector2(140, 184)
+	b.mouse_filter = Control.MOUSE_FILTER_PASS # a finger on a card drags the row
+	b.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	for st in ["normal", "hover", "pressed", "disabled", "focus"]:
+		b.add_theme_stylebox_override(st, UiKit.box(UiKit.PANEL2 if st in ["hover", "pressed"] else UiKit.BG, 0))
+	b.disabled = not enabled
+	b.modulate.a = 1.0 if enabled else 0.55
+	b.pressed.connect(UiKit._click)
+	b.pressed.connect(cb)
+	var tex: Texture2D = pic if pic != null else MapArt.icon(icon_name)
+	b.draw.connect(func():
+		b.draw_rect(Rect2(0, 0, b.size.x, 108), UiKit.PANEL2)
+		if tex != null:
+			var side := 104.0 if pic != null else 74.0
+			b.draw_texture_rect(tex, Rect2((b.size.x - side) / 2.0, (108.0 - side) / 2.0, side, side), false))
+	var v := VBoxContainer.new()
+	v.set_anchors_preset(Control.PRESET_FULL_RECT)
+	v.offset_top = 108
+	v.offset_left = 4
+	v.offset_right = -4
+	v.alignment = BoxContainer.ALIGNMENT_CENTER
+	v.add_theme_constant_override("separation", -9)
+	v.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	b.add_child(v)
+	var l := UiKit.label(label_text, 25, UiKit.TEXT, true)
+	l.autowrap_mode = TextServer.AUTOWRAP_OFF
+	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	l.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	# a long name shrinks to the card
+	var f := l.get_theme_font("font")
+	var fs := 24
+	while fs > 14 and f.get_string_size(label_text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x > 130.0:
+		fs -= 1
+	l.add_theme_font_size_override("font_size", fs)
+	v.add_child(l)
+	var h := HBoxContainer.new()
+	h.alignment = BoxContainer.ALIGNMENT_CENTER
+	h.add_theme_constant_override("separation", 3)
+	h.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	v.add_child(h)
+	for k in RES:
+		var n := int(cost.get(k, 0))
+		if n > 0:
+			h.add_child(_icon(k, 25))
+			var cv := UiKit.label(str(n), 25, UiKit.DANGER if not have.is_empty() and n > int(have.get(k, 0)) else UiKit.TEXT, true)
+			cv.autowrap_mode = TextServer.AUTOWRAP_OFF
+			cv.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			h.add_child(cv)
+	return b
+
+
+## Phones: the cards in one row that slides left and right. That there are more is told three ways: the row
+## cuts the last card in half, a gold arrow stands over the edge where more wait (a tap slides there), and a
+## thin bar under the row shows the place. Returns the row; `key` keeps its place when the panel is rebuilt.
+static var _strip_at := {}
+
+
+static func _card_row(parent: Control, key: String) -> HBoxContainer:
+	var box := VBoxContainer.new()
+	box.name = "Cards"
+	box.add_theme_constant_override("separation", 8)
+	parent.add_child(box)
+	var view := Control.new()
+	view.custom_minimum_size.y = 184
+	view.mouse_filter = Control.MOUSE_FILTER_PASS
+	box.add_child(view)
+	var sc := ScrollContainer.new()
+	sc.name = "CardScroll"
+	sc.set_anchors_preset(Control.PRESET_FULL_RECT)
+	sc.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_SHOW_NEVER
+	sc.scroll_deadzone = 12
+	view.add_child(sc)
+	var row := HBoxContainer.new()
+	row.mouse_filter = Control.MOUSE_FILTER_PASS
+	row.add_theme_constant_override("separation", 8)
+	sc.add_child(row)
+	var bar := sc.get_h_scroll_bar()
+	var place := Control.new()
+	place.custom_minimum_size.y = 6
+	place.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	place.draw.connect(func():
+		if bar.max_value <= bar.page + 1.0:
+			return
+		place.draw_rect(Rect2(Vector2.ZERO, place.size), UiKit.BG)
+		place.draw_rect(Rect2(place.size.x * bar.value / bar.max_value, 0, place.size.x * bar.page / bar.max_value, place.size.y), UiKit.Tg.RIM))
+	box.add_child(place)
+	var arrows := []
+	for dir in [-1, 1]:
+		var a := Button.new()
+		a.name = "CardsLeft" if dir < 0 else "CardsRight"
+		a.flat = true
+		a.focus_mode = Control.FOCUS_NONE
+		a.mouse_filter = Control.MOUSE_FILTER_PASS
+		a.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+		for st in ["normal", "hover", "pressed", "focus"]:
+			a.add_theme_stylebox_override(st, StyleBoxEmpty.new())
+		a.set_anchors_and_offsets_preset(Control.PRESET_LEFT_WIDE if dir < 0 else Control.PRESET_RIGHT_WIDE)
+		if dir < 0:
+			a.offset_right = 84
+		else:
+			a.offset_left = -84
+		a.draw.connect(func():
+			var dark := Color(UiKit.PANEL, 0.96)
+			var clear := Color(UiKit.PANEL, 0.0)
+			var l := dark if dir < 0 else clear
+			var rr := clear if dir < 0 else dark
+			a.draw_polygon(PackedVector2Array([Vector2.ZERO, Vector2(a.size.x, 0), a.size, Vector2(0, a.size.y)]), PackedColorArray([l, rr, rr, l]))
+			var m := Vector2(28 if dir < 0 else a.size.x - 28, a.size.y / 2.0)
+			UiKit.Tg.poly(a, UiKit.Tg.diamond(m, 27), UiKit.Tg.GOLD_LOW)
+			UiKit.Tg.poly(a, UiKit.Tg.diamond(m, 23), UiKit.Tg.GOLD_HI)
+			a.draw_polyline(PackedVector2Array([m + Vector2(-4 * dir, -9), m + Vector2(5 * dir, 0), m + Vector2(-4 * dir, 9)]), UiKit.ON_GOLD, 5.0, true))
+		a.pressed.connect(UiKit._click)
+		a.pressed.connect(func():
+			var tw := sc.create_tween()
+			tw.tween_property(sc, "scroll_horizontal", sc.scroll_horizontal + int(dir * sc.size.x * 0.75), 0.3).set_trans(Tween.TRANS_SINE))
+		view.add_child(a)
+		arrows.append(a)
+	var update := func(_x = 0.0):
+		if not is_instance_valid(place) or not is_instance_valid(arrows[0]):
+			return
+		arrows[0].visible = bar.value > 6.0
+		arrows[1].visible = bar.max_value - bar.page - bar.value > 6.0
+		place.queue_redraw()
+	bar.changed.connect(update)
+	bar.value_changed.connect(func(x: float):
+		update.call()
+		if sc.has_meta("placed"):
+			_strip_at = {key: int(x)}) # only the row being looked at
+	update.call()
+	sc.ready.connect(func():
+		var tree := sc.get_tree()
+		await tree.process_frame
+		await tree.process_frame
+		if is_instance_valid(sc):
+			sc.scroll_horizontal = int(_strip_at.get(key, 0))
+			sc.set_meta("placed", true))
+	return row
+
+
+## The button that trains `ut`: a card on a phone, a low button on a wide screen
+static func _train_btn(g, me: Dictionary, ut: String, cost: Dictionary, cb: Callable, enabled := true, warn := false) -> Button:
+	var rid := SoldierArt.ruler_of(me)
+	var name := I18n.t("Kəndli") if ut == "villager" else I18n.unit_name(ut, me.civId, rid)
+	if g._wide:
+		return _action_btn("villager" if ut == "villager" else _unit_icon_name(ut), ("⚠ " if warn else "") + name, cost, cb, "second", enabled, me.resources)
+	var pic: Texture2D = null if ut == "villager" else UnitView2D.soldier_art(String(me.civId), ut, int(me.get("ruler", 2)) + 1, rid)
+	return _train_card(pic, "villager" if ut == "villager" else _unit_icon_name(ut), name, cost, cb, enabled, me.resources)
+
+
 static func _action_btn(icon_name: String, label_text: String, cost: Dictionary, cb: Callable, kind := "second", enabled := true, have := {}) -> Button:
 	var b := UiKit.button("", cb, kind, enabled)
 	var bh := btn_h
 	b.custom_minimum_size = Vector2(0, bh)
 	var m := MarginContainer.new()
 	m.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	m.add_theme_constant_override("margin_left", 10)
-	m.add_theme_constant_override("margin_right", 10)
+	m.set_anchors_preset(Control.PRESET_FULL_RECT)
+	m.add_theme_constant_override("margin_left", 14 if bh < 60 else 24)
+	m.add_theme_constant_override("margin_right", 14 if bh < 60 else 24)
 	m.add_theme_constant_override("margin_top", 4 if bh < 52 else 6)
-	m.add_theme_constant_override("margin_bottom", 4 if bh < 52 else 6)
+	m.add_theme_constant_override("margin_bottom", 8 if bh < 60 else 14)
 	b.add_child(m)
 	var h := HBoxContainer.new()
 	h.add_theme_constant_override("separation", 6)
@@ -127,7 +270,7 @@ static func _action_btn(icon_name: String, label_text: String, cost: Dictionary,
 	h.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	m.add_child(h)
 	if icon_name != "":
-		h.add_child(_icon(icon_name, 24))
+		h.add_child(_icon(icon_name, 24 if btn_h < 60 else 36))
 	var fg := UiKit.ON_GOLD if kind == "main" else UiKit.TEXT
 	if not enabled:
 		fg = fg.darkened(0.35)
@@ -145,7 +288,7 @@ static func _action_btn(icon_name: String, label_text: String, cost: Dictionary,
 			var v := int(cost.get(k, 0))
 			if v > 0:
 				any_cost = true
-				h.add_child(_icon(k, 18))
+				h.add_child(_icon(k, 18 if btn_h < 60 else 28))
 				var short: bool = not have.is_empty() and v > int(have.get(k, 0))
 				var cv := UiKit.label(str(v), 16, Color("ff8a80") if short else fg, true)
 				cv.autowrap_mode = TextServer.AUTOWRAP_OFF
@@ -158,6 +301,7 @@ static func _action_btn(icon_name: String, label_text: String, cost: Dictionary,
 			h.add_child(fr)
 	m.resized.connect(func(): b.custom_minimum_size = Vector2(m.get_combined_minimum_size().x + 4, bh))
 	b.custom_minimum_size = Vector2(m.get_combined_minimum_size().x + 28, bh)
+	b.size_flags_vertical = Control.SIZE_SHRINK_CENTER # beside the taller cards
 	return b
 
 
@@ -178,7 +322,7 @@ static func build(g, c: Vector2i) -> Control:
 	var unit_here = u
 	var city = Rules.city_at(s, c.x, c.y)
 	var outer: Control = box
-	btn_h = 44 if g._wide else 52
+	btn_h = 44 if g._wide else 84
 	if true:
 		# each thing in its own captioned part: the unit standing here (its health and strength) and
 		# the city, building or land under it; side by side on a wide screen, one over the other on
@@ -234,7 +378,7 @@ static func build(g, c: Vector2i) -> Control:
 	if city != null and city.get("owner") != null:
 		# "Edirnə – Səviyyə 2", as one name
 		head = I18n.city_name(String(city.name)) + " – " + I18n.t("Səviyyə {n}", {"n": city.level})
-	var head_lbl := UiKit.title(head, 23 if u == null else 20, UiKit.GOLD if u == null else UiKit.TEXT)
+	var head_lbl := UiKit.title(head, 38 if not g._wide else 23, UiKit.TEXT)
 	# wide screen: the name and its short notes share one line, so the buttons fit the bottom band
 	var sub: Container = box
 	if g._wide and u == null:
@@ -354,7 +498,7 @@ static func _leaderless(g, box: VBoxContainer, from: int) -> void:
 
 static func _flow(parent: Control) -> HFlowContainer:
 	var f := HFlowContainer.new()
-	f.add_theme_constant_override("h_separation", 10)
+	f.add_theme_constant_override("h_separation", 10 if btn_h < 60 else 8)
 	f.add_theme_constant_override("v_separation", 10)
 	parent.add_child(f)
 	return f
@@ -400,9 +544,9 @@ static func _unit(g, box: VBoxContainer, u: Dictionary) -> void:
 	# in its part of the wide band the unit is short: a smaller picture, the name alone on one line
 	var narrow: bool = box.name == "UnitSide"
 	if u.type == "king":
-		row.add_child(_portrait(p, 64.0 if narrow else 88.0))
+		row.add_child(_portrait(p, 64.0 if narrow else 132.0))
 	else:
-		row.add_child(_unit_face(p, u, 60.0 if narrow else 76.0))
+		row.add_child(_unit_face(p, u, 60.0 if narrow else 132.0))
 	var col := VBoxContainer.new()
 	col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	col.add_theme_constant_override("separation", 3 if narrow else 5)
@@ -417,8 +561,8 @@ static func _unit(g, box: VBoxContainer, u: Dictionary) -> void:
 	title.fit_content = true
 	title.scroll_active = false
 	title.add_theme_font_override("normal_font", UiKit.font("Alegreya_800ExtraBold"))
-	title.add_theme_font_size_override("normal_font_size", 18 if narrow else 23)
-	title.add_theme_color_override("default_color", UiKit.GOLD)
+	title.add_theme_font_size_override("normal_font_size", 20 if narrow else 36)
+	title.add_theme_color_override("default_color", UiKit.TEXT)
 	title.text = "%s [color=#%s](%s)[/color]" % [name, Color(p.color).lightened(0.25).to_html(false), I18n.player_name(p)]
 	if narrow and u.owner == g.ME:
 		# ready or not, small beside the name, so the band keeps to one line of numbers
@@ -432,7 +576,7 @@ static func _unit(g, box: VBoxContainer, u: Dictionary) -> void:
 
 	# health as a bar, green to red, so a wounded unit shows at a glance
 	var hp_bar := UiKit.thin_bar(maxf(1.0, float(st.hp)))
-	hp_bar.custom_minimum_size = Vector2(0, 7)
+	hp_bar.custom_minimum_size = Vector2(0, 7 if narrow else 10)
 	hp_bar.value = float(u.hp)
 	var frac := clampf(float(u.hp) / maxf(1.0, float(st.hp)), 0.0, 1.0)
 	var hp_fill := UiKit.box(UiKit.DANGER.lerp(UiKit.OK, frac), 3)
@@ -441,7 +585,7 @@ static func _unit(g, box: VBoxContainer, u: Dictionary) -> void:
 	col.add_child(hp_bar)
 	# wraps onto a second line in the narrow side column of wide screens
 	var stats_h := HFlowContainer.new()
-	stats_h.add_theme_constant_override("h_separation", 10)
+	stats_h.add_theme_constant_override("h_separation", 10 if narrow else 20)
 	stats_h.add_theme_constant_override("v_separation", 2)
 	col.add_child(stats_h)
 	for pair in [
@@ -453,7 +597,7 @@ static func _unit(g, box: VBoxContainer, u: Dictionary) -> void:
 	]:
 		var sh := HBoxContainer.new()
 		sh.add_theme_constant_override("separation", 3)
-		sh.add_child(_icon(pair[0], 17))
+		sh.add_child(_icon(pair[0], 17 if narrow else 28))
 		var sl := UiKit.label(pair[1], 16, UiKit.TEXT, true)
 		sl.autowrap_mode = TextServer.AUTOWRAP_OFF
 		sh.add_child(sl)
@@ -464,7 +608,7 @@ static func _unit(g, box: VBoxContainer, u: Dictionary) -> void:
 	compare.bbcode_enabled = true
 	compare.fit_content = true
 	compare.scroll_active = false
-	compare.add_theme_font_size_override("normal_font_size", 12 if narrow else 14)
+	compare.add_theme_font_size_override("normal_font_size", 12 if narrow else 22)
 	if narrow:
 		compare.autowrap_mode = TextServer.AUTOWRAP_OFF
 	var parts := PackedStringArray()
@@ -587,22 +731,27 @@ static func _city(g, box: VBoxContainer, city: Dictionary) -> void:
 	row.add_child(bar)
 
 	var flow := _flow(box)
+	# phones: villagers and soldiers slide in one row, over the city's other buttons
+	var units: Container = flow
+	if not g._wide:
+		units = _card_row(box, String(city.id))
+		box.move_child(units.get_parent().get_parent().get_parent(), flow.get_index())
 	# beside a soldier (wide screen) the city keeps only its own buildings: villagers and soldiers
 	# are trained from the bottom bar, so the column stays short
 	var side: bool = box.name == "Side"
 	var vc: Dictionary = Data.units.villagerCost
 	if true:
-		var vb := _action_btn("villager", I18n.t("Kəndli"), vc, func(): g.train_villager(city.id), "second", Rules.can_train_villager(s, g.ME) and Rules.can_afford(me.resources, vc), me.resources)
+		var vb := _train_btn(g, me, "villager", vc, func(): g.train_villager(city.id), Rules.can_train_villager(s, g.ME) and Rules.can_afford(me.resources, vc))
 		g.explain_when_disabled(vb, {"kind": "trainVillager", "cityId": city.id})
-		flow.add_child(vb)
+		units.add_child(vb)
 	var free_tile: bool = Rules.unit_at(s, city.x, city.y) == null
 	for ut in Rules.trainable_units(s, me, city):
 		# the militia appears on the city tile: while someone stands there its button chooses that
 		# soldier and says to walk him off (it used to vanish, and nothing said how to get it back)
 		if String(ut) == "militia" and not free_tile:
-			var gb := _action_btn(_unit_icon_name("militia"), "⚠ " + I18n.unit_name("militia", me.civId), Rules.unit_cost(me, "militia"), func(): g.guard_blocked(city), "second", true, me.resources)
+			var gb := _train_btn(g, me, "militia", Rules.unit_cost(me, "militia"), func(): g.guard_blocked(city), true, true)
 			gb.tooltip_text = I18n.t("Mühafizəçi şəhərin öz torpağında çıxır: əvvəlcə oradakı əsgəri çək")
-			flow.add_child(gb)
+			units.add_child(gb)
 			continue
 		# wide screens train the other soldiers from the band's QOŞUN part, at the left
 		if side and String(ut) != "militia":
@@ -611,19 +760,20 @@ static func _city(g, box: VBoxContainer, city: Dictionary) -> void:
 		var naval := Rules.is_naval(ut)
 		var has_spot: bool = free_tile if String(ut) == "militia" else (Rules.free_barracks(s, city, Rules.unit_barracks_level(String(ut), String(me.civId), me.get("ruler"))) != null)
 		var ok: bool = Rules.can_afford(me.resources, cost) and (Rules.can_train_ship(s, g.ME) if naval else (Rules.can_train_soldier(s, g.ME) and has_spot))
-		var train_btn: Control = _action_btn(_unit_icon_name(String(ut)), I18n.unit_name(ut, me.civId, SoldierArt.ruler_of(me)), cost, func(): g.order({"kind": "train", "cityId": city.id, "unitType": ut}), "second", ok, me.resources)
+		var train_btn: Control = _train_btn(g, me, String(ut), cost, func(): g.order({"kind": "train", "cityId": city.id, "unitType": ut}), ok)
 		g.explain_when_disabled(train_btn, {"kind": "train", "cityId": city.id, "unitType": ut})
 		# why the price differs from the usual one (the full list is on the soldier cards: Ordu)
 		var reasons := ArmyView.price_reasons(me, String(ut), Rules.unit_cost_parts(me, String(ut)).parts)
 		if not reasons.is_empty():
 			train_btn.tooltip_text = "\n".join(PackedStringArray(reasons.map(func(r): return String(r[0]))))
-		flow.add_child(train_btn)
+		units.add_child(train_btn)
 	var t: Dictionary = Rules.tile_at(s, city.x, city.y)
 	for b in Rules.buildable_here(s, me, t):
 		var cost: Dictionary = Rules.building_cost(me, b)
 		var bb := _action_btn(_building_icon_name(String(b)), I18n.building_name(b), cost, func(): g.order({"kind": "build", "x": city.x, "y": city.y, "building": b}), "second", Rules.can_afford(me.resources, cost), me.resources)
 		g.explain_when_disabled(bb, {"kind": "build", "x": city.x, "y": city.y, "building": b})
 		flow.add_child(bb)
+	flow.visible = flow.get_child_count() > 0
 	# at most one short hint, the most useful one
 	var hint := ""
 	var hint_col := UiKit.GOLD
@@ -807,6 +957,8 @@ static func _land(g, box: VBoxContainer, t: Dictionary) -> void:
 				flow.add_child(_action_btn("up", I18n.t("Yüksəlt"), cost, func(): g.order({"kind": "upgrade", "x": t.x, "y": t.y}), "second", Rules.can_afford(me.resources, cost), me.resources))
 			elif lvl < Rules.max_level():
 				box.add_child(UiKit.label(_clear_upgrade_hint(b, lvl, why), 15, UiKit.GOLD))
+		if b.type == "barracks" or b.type == "port":
+			_train_here(g, box, flow, t)
 		if t.get("owner") == g.ME:
 			var dcost: Dictionary = Rules.demolish_cost(b)
 			flow.add_child(_action_btn("trash", I18n.t("Dağıt"), dcost, func(): g.ask_demolish(t), "danger", Rules.can_afford(me.resources, dcost), me.resources))
@@ -829,6 +981,54 @@ static func _land(g, box: VBoxContainer, t: Dictionary) -> void:
 	if Rules.can_clear_forest(me, t):
 		var fcost := Rules.clear_forest_cost()
 		flow.add_child(_action_btn(_building_icon_name("lumber"), I18n.t("Meşəni qır"), fcost, func(): g.ask_clear_forest(t), "danger", Rules.can_afford(me.resources, fcost), me.resources))
+
+
+## The soldiers this barracks (or the ships this port) can bring out on its own tile
+static func trainable_here(s: Dictionary, me: Dictionary, t: Dictionary) -> Array:
+	var b = t.get("building")
+	var city = s.cities.get(t.ownerCity) if t.get("ownerCity") else null
+	if b == null or city == null or city.get("owner") != me.id or not (b.type == "barracks" or b.type == "port"):
+		return []
+	var out := []
+	for ut in Rules.trainable_units(s, me, city):
+		if String(ut) == "militia" or Rules.is_naval(ut) != (b.type == "port"):
+			continue
+		var at := [t.x, t.y]
+		var spot = Rules.free_port(s, city, int(Data.units.shipPortLevel.get(ut, 1)), at) if b.type == "port" else Rules.free_barracks(s, city, Rules.unit_barracks_level(String(ut), String(me.civId), me.get("ruler")), at)
+		if spot != null:
+			out.append(String(ut))
+	return out
+
+
+## Buttons that train right here: the soldier comes out of the barracks (the ship out of the port) the
+## player tapped, not out of whichever one of the city was built first
+static func _train_here(g, box: VBoxContainer, flow: HFlowContainer, t: Dictionary) -> void:
+	var s: Dictionary = g.plan
+	var me: Dictionary = Rules.player(s, g.ME)
+	var port: bool = t.building.type == "port"
+	if Rules.unit_at(s, t.x, t.y) != null:
+		box.add_child(UiKit.label(I18n.t("Liman doludur: oradakı gəmini çək, sonra burada yeni gəmi çıxar") if port else I18n.t("Qışla doludur: oradakı əsgəri çək, sonra burada yeni əsgər çıxar"), 15, UiKit.GOLD))
+		return
+	var can := trainable_here(s, me, t)
+	if can.is_empty():
+		return
+	box.add_child(UiKit.label(I18n.t("Gəmi bu limanda çıxacaq") if port else I18n.t("Əsgər bu qışlada çıxacaq"), 15, UiKit.TURQ))
+	if g._wide:
+		return # the band's QOŞUN part holds the buttons
+	# the cards slide in their own row over the building's other buttons
+	var cards := _card_row(box, "%d,%d" % [t.x, t.y])
+	box.move_child(cards.get_parent().get_parent().get_parent(), flow.get_index())
+	for ut in can:
+		var cost: Dictionary = Rules.unit_cost(me, ut)
+		var ok: bool = Rules.can_afford(me.resources, cost) and (Rules.can_train_ship(s, g.ME) if port else Rules.can_train_soldier(s, g.ME))
+		var o := {"kind": "train", "cityId": t.ownerCity, "unitType": ut, "x": int(t.x), "y": int(t.y)}
+		var tb := _train_btn(g, me, ut, cost, func(): g.order(o), ok)
+		tb.name = "Train_" + ut
+		g.explain_when_disabled(tb, o)
+		var reasons := ArmyView.price_reasons(me, ut, Rules.unit_cost_parts(me, ut).parts)
+		if not reasons.is_empty():
+			tb.tooltip_text = "\n".join(PackedStringArray(reasons.map(func(r): return String(r[0]))))
+		cards.add_child(tb)
 
 
 ## One short line: what the building gives at its level now and what the next level gives
@@ -911,7 +1111,7 @@ static func _portrait(p: Dictionary, sz := 88.0) -> Control:
 	c.draw.connect(func():
 		var mid := Vector2(rr, rr)
 		c.draw_circle(mid, rr, col)
-		c.draw_circle(mid, rr - 3.5, Color("fdf6e3"))
+		c.draw_circle(mid, rr - 3.5, UiKit.Tg.TURQ_LOW)
 		if pic != null:
 			MapArt.disc(c, pic, mid, rr - 3.5, Rect2(0.04, 0.0, 0.92, 0.92)))
 	return c

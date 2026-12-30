@@ -691,8 +691,11 @@ static func city_barracks_level(s: Dictionary, city_id: String) -> int:
 	return lvl
 
 
-static func free_barracks(s: Dictionary, city: Dictionary, min_level := 1):
+## A barracks of the city nobody stands on; `at` ([x, y]) = only the one on that tile
+static func free_barracks(s: Dictionary, city: Dictionary, min_level := 1, at := []):
 	for t in s.tiles:
+		if at.size() == 2 and (t.x != at[0] or t.y != at[1]):
+			continue
 		var b = t.get("building")
 		if t.get("ownerCity") == city.id and b != null and b.type == "barracks" and clampi(int(b.get("level", 1)), 1, max_level()) >= min_level and unit_at(s, t.x, t.y) == null:
 			return t
@@ -889,8 +892,10 @@ static func raid_targets(s: Dictionary, u: Dictionary, x: int, y: int) -> Array:
 	return out
 
 
-static func free_port(s: Dictionary, city: Dictionary, level := 1):
+static func free_port(s: Dictionary, city: Dictionary, level := 1, at := []):
 	for t in s.tiles:
+		if at.size() == 2 and (t.x != at[0] or t.y != at[1]):
+			continue
 		if t.get("ownerCity") == city.id and port_level(t) >= level and t.building.get("hp") == null and unit_at(s, t.x, t.y) == null:
 			return t
 	return null

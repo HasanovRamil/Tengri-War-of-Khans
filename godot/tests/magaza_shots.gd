@@ -72,11 +72,11 @@ func _run() -> void:
 			st._build()
 			await _frames(6)
 			_check(st.find_child("Page_" + t, true, false) != null, "%s %s: the tab's page is there" % [sz[0], t])
-			for id in ["Back", "QutPill", "Settings", "Tab_chests", "Tab_weekly", "Tab_qut", "Tab_kings", "Tab_free", "Home"]:
+			for id in ["Back", "QutPill", "Tab_chests", "Tab_qut", "Tab_kings", "Tab_free", "Store", "Collection", "Leaderboard", "Academy"]:
 				_on_screen(st, id, "%s %s" % [sz[0], t])
 			match t:
 				"chests":
-					for id in ["Open_standard", "Open_rare", "Open_epic", "Open_legendary", "Odds_standard", "Odds_epic", "Odds_legendary", "StarterRow", "ChestNote"]:
+					for id in ["Open_standard", "Open_rare", "Open_epic", "Open_legendary", "Odds_standard", "Odds_epic", "Odds_legendary", "StarterRow", "ChestNote", "SeeWeekly"]:
 						_present(st, id, "%s chests" % sz[0])
 				"weekly":
 					for id in ["OpenWeekly", "WeeklyOdds", "WeeklyLeft", "WeeklyRulers"]:
@@ -117,7 +117,7 @@ func _run() -> void:
 	for sz in [["phone", Vector2i(390, 844)], ["pc", Vector2i(1280, 800)]]:
 		get_window().size = sz[1]
 		await _frames(4)
-		for q in [[9999, "9,999 Qut"], [12500, "12.5k Qut"], [1250000, "1.2m Qut"]]:
+		for q in [[9999, "9,999"], [12500, "12.5k"], [1250000, "1.2m"]]:
 			Store.wallet = _wallet(int(q[0]))
 			for scene in ["store", "home"]:
 				StoreScreen.tab = "chests"
@@ -128,6 +128,14 @@ func _run() -> void:
 				_check(bal != null and bal.text == String(q[1]), "%s %s: the pill says %s (got %s)" % [sz[0], scene, q[1], bal.text if bal != null else "none"])
 				_on_screen(cs, "QutPill", "%s %s big Qut" % [sz[0], scene])
 				await _shot("big_qut_%s_%s_%d" % [sz[0], scene, int(q[0])])
+
+	# the red carpet opens the week's chest
+	StoreScreen.tab = "chests"
+	App.go("store")
+	await _frames(12)
+	(get_tree().current_scene.find_child("SeeWeekly", true, false) as BaseButton).pressed.emit()
+	await _frames(4)
+	_check(StoreScreen.tab == "weekly" and get_tree().current_scene.find_child("OpenWeekly", true, false) != null, "Bax opens the week's chest")
 
 	# the chest asks before it spends Qut
 	get_window().size = Vector2i(756, 1344)

@@ -305,6 +305,8 @@ func _enter_tree() -> void:
 
 
 func _exit_tree() -> void:
+	UiKit.small_k = 1.0
+	UiKit.retheme()
 	# left before the end (home, the back button, the app closed): the round it was left at. An online game is
 	# left and opened again all the time, so only its end is sent
 	if _track_mode not in ["", "online"] and not _track_ended and not bool(state.get("over", false)):
@@ -436,10 +438,10 @@ func ask_clear_forest(t: Dictionary) -> void:
 ## A yes / no question over the map
 func confirm(title: String, body: String, yes: String, cb: Callable) -> void:
 	var bg := ColorRect.new()
-	bg.color = Color(0, 0, 0, 0.55)
+	bg.color = UiKit.Tg.VEIL
 	bg.set_anchors_preset(Control.PRESET_FULL_RECT)
 	var box := PanelContainer.new()
-	box.add_theme_stylebox_override("panel", UiKit.box(UiKit.PANEL, 18, UiKit.DANGER))
+	box.add_theme_stylebox_override("panel", UiKit.box(UiKit.PANEL, 18, UiKit.Tg.GOLD))
 	box.set_anchors_preset(Control.PRESET_CENTER)
 	box.custom_minimum_size = Vector2(560, 0)
 	box.grow_horizontal = Control.GROW_DIRECTION_BOTH
@@ -1113,7 +1115,7 @@ func _game_over() -> void:
 	var won: bool = state.get("winners", []).has(ME)
 	_track_end(won)
 	Sfx.play("victory" if won else "defeat")
-	var parts := Screens.sheet(self, I18n.t("Qələbə!") if won else I18n.t("Oyun bitdi"))
+	var parts := Screens.sheet(self, I18n.t("Qələbə!") if won else I18n.t("Oyun bitdi"), Rules.player(state, ME))
 	# the statistics tabs take the whole sheet and scroll by themselves; the button stays at the bottom
 	var body := Screens.unscroll(parts[1])
 	if w != null and not won:
@@ -1143,7 +1145,19 @@ func _my_result(won: bool) -> Control:
 	var st: Dictionary = me.get("stats", {})
 	var head := I18n.t("Qalib gəldin!") if won else I18n.t("Yerin: {a} / {b}", {"a": place, "b": state.players.size()})
 	v.add_child(UiKit.label(head, 26 if won else 22, UiKit.GOLD, true))
-	v.add_child(UiKit.label(I18n.t("Məhv etdiyin əsgər: {k} · Tutduğun şəhər: {c} · Tikdiyin bina: {b}", {"k": int(st.get("unitsKilled", 0)), "c": int(st.get("citiesCaptured", 0)), "b": int(st.get("buildingsBuilt", 0))}), 19, UiKit.TEXT))
+	# my deeds on the red carpet
+	var u: float = UiKit.Tg.unit(get_viewport_rect().size)
+	var carpet: PanelContainer = UiKit.Tg.carpet_box(u, Vector2(22, 9))
+	v.add_child(carpet)
+	var deeds := HBoxContainer.new()
+	carpet.add_child(deeds)
+	for d in [["unitsKilled", "Məhv edilən əsgər"], ["citiesCaptured", "Tutulan şəhər"], ["buildingsBuilt", "Tikilən bina"]]:
+		var dv := VBoxContainer.new()
+		dv.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		dv.add_theme_constant_override("separation", 0)
+		deeds.add_child(dv)
+		dv.add_child(UiKit.Tg.words(str(int(st.get(d[0], 0))), 27.0 * u, UiKit.GOLD, false, UiKit.Tg.HEAVY, HORIZONTAL_ALIGNMENT_CENTER))
+		dv.add_child(UiKit.Tg.words(I18n.t(d[1]), 14.0 * u, UiKit.TEXT, true, UiKit.Tg.BOLD, HORIZONTAL_ALIGNMENT_CENTER))
 	var limit := int(state.get("scoreLimit", 0))
 	if not won and me.alive and state.get("winMode", "") == "score" and limit > 0 and mine < limit and mine >= limit * 0.6:
 		v.add_child(UiKit.label(I18n.t("Qələbəyə {n} xal qalmışdı", {"n": limit - mine}), 19, UiKit.GOLD))
@@ -1197,7 +1211,7 @@ func _defeated() -> void:
 	_ask_notifications()
 	Sfx.play("defeat")
 	close_screen()
-	var parts := Screens.sheet(self, I18n.t("Məğlub oldun"))
+	var parts := Screens.sheet(self, I18n.t("Məğlub oldun"), Rules.player(state, ME))
 	var body := Screens.unscroll(parts[1])
 	var lost := Rules.player(state, ME)
 	var by = lost.get("eliminatedBy")
@@ -1207,7 +1221,7 @@ func _defeated() -> void:
 	body.add_child(UiKit.label(line + " " + I18n.t("Oyunun qalanını izləyə və ya ana ekrana qayıda bilərsən."), 22, UiKit.TEXT, true))
 	body.add_child(_my_result(false))
 	body.add_child(Screens.game_statistics(state))
-	var watch := UiKit.button("👁  " + I18n.t("Sona qədər izlə"), func():
+	var watch := UiKit.button(I18n.t("Sona qədər izlə"), func():
 		_watching = true
 		close_screen()
 		end_turn())
@@ -1640,7 +1654,7 @@ func _open_turn_order() -> void:
 	if plan.is_empty():
 		return
 	var overlay := ColorRect.new()
-	overlay.color = Color(0.06, 0.045, 0.03, 0.72)
+	overlay.color = UiKit.Tg.VEIL
 	overlay.set_anchors_preset(Control.PRESET_FULL_RECT)
 	overlay.gui_input.connect(func(e):
 		if e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT:
@@ -1651,7 +1665,7 @@ func _open_turn_order() -> void:
 	center.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	overlay.add_child(center)
 	var panel := PanelContainer.new()
-	panel.custom_minimum_size = Vector2(460, 0)
+	panel.custom_minimum_size = Vector2(500 if _wide else 660, 0)
 	var sb := UiKit.box(UiKit.PANEL, 18, UiKit.LINE)
 	sb.content_margin_left = 18
 	sb.content_margin_right = 18
@@ -1668,9 +1682,8 @@ func _open_turn_order() -> void:
 	var tl := UiKit.title(I18n.t("Oyun sırası"), 26)
 	tl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	head.add_child(tl)
-	var close_b := UiKit.button("✕", func(): overlay.queue_free(), "second")
+	var close_b: Button = UiKit.Tg.cross(1.0 if _wide else 1.8, func(): overlay.queue_free(), I18n.t("Bağla"), UiKit.TEXT)
 	close_b.add_to_group(UiKit.BACK_CLOSES)
-	close_b.custom_minimum_size = Vector2(44, 44)
 	head.add_child(close_b)
 	v.add_child(OrderDraw.rounds_box(plan, int(plan.round), 3))
 	v.add_child(UiKit.label(I18n.t("Hər tur sıra bir addım dəyişir: birinci olan axıra keçir. Hərəkət, hücum və zəbt bu sıra ilə baş verir."), 15, UiKit.DIM))
@@ -1724,21 +1737,26 @@ func _hud() -> void:
 	_ui = Control.new()
 	_ui.set_anchors_preset(Control.PRESET_FULL_RECT)
 	_ui.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_ui.theme = UiKit.theme()
 	layer.add_child(_ui)
 	# Desktop / landscape tablet: a classic strategy layout (resources and population across the top,
 	# mini map, selection and commands along the bottom). Portrait phones keep their own layout.
 	_wide = get_viewport_rect().size.x > get_viewport_rect().size.y
+	UiKit.small_k = 1.1 if _wide else 1.4
+	UiKit.retheme()
+	_ui.theme = UiKit.theme()
 
 	# --- top bar (home-screen mock-up): the four resources with their income, the round and the goal,
 	# the ranking badge; a gold rule with small diamonds underneath ---
 	var top := PanelContainer.new()
 	top.set_anchors_preset(Control.PRESET_TOP_WIDE)
 	# the carved low-poly frame of the menus, its corners drawn small to fit the bar
-	var tb := Yurt.small_box("yt_panel_s", 43, 0.42 if _wide else 0.5, Vector4(14, 7, 14, 4))
-	tb.content_margin_top = 7 if _wide else 10
-	tb.content_margin_bottom = 6 if _wide else 8
+	var tb := UiKit.box(UiKit.Tg.MENU, 0)
+	tb.content_margin_left = 14
+	tb.content_margin_right = 8
+	tb.content_margin_top = 6 if _wide else 8
+	tb.content_margin_bottom = 12 if _wide else 14
 	top.add_theme_stylebox_override("panel", tb)
+	top.draw.connect(func(): UiKit.Tg.gold_line(top, top.size.x, top.size.y - 7.0, 1.6))
 	_ui.add_child(top)
 	var tv := VBoxContainer.new()
 	tv.add_theme_constant_override("separation", 2 if _wide else 6)
@@ -1756,7 +1774,7 @@ func _hud() -> void:
 		if _wide:
 			# a dark pill with a thin gold edge: the picture, the amount and the income
 			var pill := PanelContainer.new()
-			var pb := Yurt.small_box("yt_plate", 17, 0.7, Vector4(8, 3, 12, 3))
+			var pb := StyleBoxEmpty.new()
 			pill.add_theme_stylebox_override("panel", pb)
 			pill.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 			pill.mouse_filter = Control.MOUSE_FILTER_PASS
@@ -1771,28 +1789,28 @@ func _hud() -> void:
 			h.mouse_filter = Control.MOUSE_FILTER_IGNORE
 			h.custom_minimum_size.x = 96
 			h.add_child(_art_rect("r_" + k, 28))
-			var val := UiKit.label("", 20, UiKit.TEXT, true)
+			var val := UiKit.label("", 22, UiKit.TEXT, true)
 			val.autowrap_mode = TextServer.AUTOWRAP_OFF
 			val.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 			h.add_child(val)
-			var inc := UiKit.label("", 15, UiKit.TURQ, true)
+			var inc := UiKit.label("", 17, UiKit.OK, true)
 			inc.autowrap_mode = TextServer.AUTOWRAP_OFF
 			inc.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 			h.add_child(inc)
 			_res_labels[k] = [val, inc]
 			continue
 		h.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		h.add_child(_art_rect("r_" + k, 38))
+		h.add_child(_art_rect("r_" + k, 42))
 		var cv := VBoxContainer.new()
-		cv.add_theme_constant_override("separation", -4)
+		cv.add_theme_constant_override("separation", -9)
 		cv.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		h.add_child(cv)
-		var inc := UiKit.label("", 14, UiKit.TURQ, true)
+		var inc := UiKit.label("", 15, UiKit.OK, true)
 		inc.autowrap_mode = TextServer.AUTOWRAP_OFF
-		cv.add_child(inc)
-		var val := UiKit.label("", 21, UiKit.TEXT, true)
+		var val := UiKit.label("", 30, UiKit.TEXT, true)
 		val.autowrap_mode = TextServer.AUTOWRAP_OFF
 		cv.add_child(val)
+		cv.add_child(inc)
 		_res_labels[k] = [val, inc]
 	if not _wide:
 		chips.add_child(_bar_sep())
@@ -1815,8 +1833,7 @@ func _hud() -> void:
 	meta.add_theme_constant_override("separation", -2)
 	meta.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	chips.add_child(meta)
-	_meta_round = UiKit.label("", 19, UiKit.TEXT, true)
-	_meta_round.add_theme_font_override("font", UiKit.font("Alegreya_800ExtraBold"))
+	_meta_round = UiKit.label("", 20 if _wide else 27, UiKit.TEXT, true)
 	_meta_round.autowrap_mode = TextServer.AUTOWRAP_OFF
 	_meta_round.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	meta.add_child(_meta_round)
@@ -1834,7 +1851,7 @@ func _hud() -> void:
 		_goal_bar.add_theme_stylebox_override("fill", gf)
 		meta.add_child(_goal_bar)
 		meta.move_child(_goal_bar, 1)
-	_meta_goal_icon = _icon_rect("castle", 16)
+	_meta_goal_icon = _icon_rect("castle", 18 if _wide else 24)
 	goal.add_child(_meta_goal_icon)
 	_meta_goal = RichTextLabel.new()
 	_meta_goal.bbcode_enabled = true
@@ -1844,8 +1861,8 @@ func _hud() -> void:
 	_meta_goal.custom_minimum_size.x = 10
 	_meta_goal.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	_meta_goal.add_theme_font_override("normal_font", UiKit.font("Commissioner_500Medium"))
-	_meta_goal.add_theme_font_size_override("normal_font_size", 14)
-	_meta_goal.add_theme_color_override("default_color", UiKit.TEXT)
+	_meta_goal.add_theme_font_size_override("normal_font_size", 16 if _wide else 21)
+	_meta_goal.add_theme_color_override("default_color", UiKit.GOLD)
 	goal.add_child(_meta_goal)
 	chips.add_child(_bar_sep())
 	# the ranking badge: your place in a gold ring; tap for the list
@@ -1857,13 +1874,13 @@ func _hud() -> void:
 		# the gear sits in the bar on every layout, at the very top right
 		var gear_bar: Button
 		if _wide:
-			gear_bar = UiKit.picture_button("yt_gear_cap", _open_menu, Vector2(44, 44))
+			gear_bar = UiKit.picture_button("yt_gear_cap", _open_menu, Vector2(44, 44), 34.0)
 			gear_bar.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		else:
 			# phone: a 46 px gear in a touch area as tall as the row and 64 px wide, which reaches on
 			# up to the screen's top edge, right to its side and down over the runic band (about
 			# 80 × 95 px, so at least 48 dp on a phone); a thumb no longer misses it
-			gear_bar = UiKit.picture_button("yt_gear_cap", _open_menu, Vector2(64, 0), 48.0)
+			gear_bar = UiKit.picture_button("yt_gear_cap", _open_menu, Vector2(64, 0), 46.0)
 			gear_bar.size_flags_vertical = Control.SIZE_FILL
 			gear_bar.touch_pad = PackedFloat32Array([3, tb.content_margin_top, tb.content_margin_right, 6 + 20])
 		gear_bar.tooltip_text = I18n.t("Ayarlar")
@@ -1906,12 +1923,10 @@ func _hud() -> void:
 	bottom.add_theme_constant_override("separation", 8)
 	bottom.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_ui.add_child(bottom)
-	_toast = UiKit.label("", 16, UiKit.TEXT, true)
-	var toast_box := UiKit.box(Color(0.09, 0.07, 0.05, 0.94), 12, UiKit.GOLD)
-	toast_box.content_margin_left = 12
-	toast_box.content_margin_right = 12
-	toast_box.content_margin_top = 5
-	toast_box.content_margin_bottom = 5
+	_toast = UiKit.label("", 18 if _wide else 26, UiKit.TEXT, true)
+	var toast_box := UiKit.box(UiKit.PANEL, 0, UiKit.Tg.GOLD)
+	toast_box.content_margin_top = 8
+	toast_box.content_margin_bottom = 8
 	_toast.add_theme_stylebox_override("normal", toast_box)
 	_toast.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_toast.visible = false
@@ -1921,7 +1936,7 @@ func _hud() -> void:
 	_banner.add_theme_stylebox_override("panel", UiKit.box(UiKit.PANEL2, 16, UiKit.GOLD))
 	_banner.visible = false
 	bottom.add_child(_banner)
-	_skip = UiKit.button(I18n.t("Keç") + " ⏩", skip_replay)
+	_skip = UiKit.button(I18n.t("Keç"), skip_replay)
 	_skip.visible = false
 	bottom.add_child(_skip)
 	var wide_layout := _wide
@@ -1935,16 +1950,24 @@ func _hud() -> void:
 	# the left, the selection in the middle, commands and End turn on the right); it never grows
 	var band_h := 106.0
 	if wide_layout:
-		var bk := Yurt.small_box("yt_panel_s", 43, 0.42, Vector4(10, 8, 10, 8))
+		var bk := UiKit.box(UiKit.Tg.MENU, 0)
+		bk.set_content_margin_all(8)
+		bk.content_margin_top = 12
 		dock.add_theme_stylebox_override("panel", bk)
 		dock.mouse_filter = Control.MOUSE_FILTER_STOP
 		bottom.offset_left = 0
 		bottom.offset_right = 0
 		bottom.offset_bottom = 0
 	else:
-		var dk := Yurt.small_box("yt_panel_s", 43, 0.5, Vector4(16, 14, 16, 12))
+		var dk := UiKit.box(UiKit.PANEL, 0)
+		dk.content_margin_left = 14
+		dk.content_margin_right = 14
+		dk.content_margin_top = 20
+		dk.content_margin_bottom = 8
 		dock.add_theme_stylebox_override("panel", dk)
 	bottom.add_child(dock)
+	# the gold line along its top edge, on a phone with the small roof of the panels
+	dock.draw.connect(func(): UiKit.Tg.gold_line(dock, dock.size.x, 2.0, 1.6, -1.0 if _wide else dock.size.x / 2.0))
 	var dv: BoxContainer
 	var content_host: VBoxContainer
 	var action_host: Control
@@ -2005,7 +2028,7 @@ func _hud() -> void:
 		dock.add_child(dv)
 		content_host = dv
 		action_host = dv
-	_hint = UiKit.label(I18n.t("Vahidə və ya şəhərə kliklə. Xəritəni siçanla sürüşdür.") if Layout.is_pc() else I18n.t("Vahidə və ya şəhərə toxun. Xəritəni barmaqla sürüşdür."), 17, UiKit.DIM)
+	_hint = UiKit.label(I18n.t("Vahidə və ya şəhərə kliklə. Xəritəni siçanla sürüşdür.") if Layout.is_pc() else I18n.t("Vahidə və ya şəhərə toxun. Xəritəni barmaqla sürüşdür."), 17 if _wide else 26, UiKit.TEXT)
 	content_host.add_child(_hint)
 	_hint.visible = not wide_layout
 	# wide screens: the line of what is still open this round says more than the general hint
@@ -2095,7 +2118,7 @@ func _hud() -> void:
 	_dip_badge.add_theme_color_override("font_color", Color.WHITE)
 	_dip_badge.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_dip_badge.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	var db := UiKit.box(UiKit.DANGER, 13, UiKit.PANEL)
+	var db := UiKit.disc(Color("b3342a"), 26, UiKit.PANEL)
 	db.set_border_width_all(2)
 	db.content_margin_left = 6
 	db.content_margin_right = 6
@@ -2179,7 +2202,7 @@ func _hud() -> void:
 	_pop_card.minimum_size_changed.connect(lift)
 	if true:
 		# a small card at the top right of the map, so the bottom of the map stays clear
-		_pop_card.custom_minimum_size.x = 140
+		_pop_card.custom_minimum_size.x = 292
 		# phone: at the top right of the map (the gear moved up into the bar), across from the order
 		_pop_card.set_anchors_and_offsets_preset(Control.PRESET_TOP_RIGHT, Control.PRESET_MODE_MINSIZE, 10)
 		_pop_card.grow_horizontal = Control.GROW_DIRECTION_BEGIN
@@ -2300,6 +2323,10 @@ func _band_city():
 	return cities[0]
 
 
+## the barracks or port tile the QOŞUN part trains on ({} = any free one of the city)
+var _band_spot := {}
+
+
 ## Wide screens: the QOŞUN part, one button per soldier type the city can train (the guard has its
 ## own button in the city's part), a page at a time; it shows for my city or with nothing chosen, and
 ## steps aside for a field or a unit away from my cities, so the map keeps its room
@@ -2309,21 +2336,31 @@ func _refresh_unit_bar() -> void:
 	var city = _band_city()
 	var chosen := map.grid.in_bounds(selected_tile)
 	var on_city = Rules.city_at(plan, selected_tile.x, selected_tile.y) if chosen else null
-	var show: bool = city != null and not busy and (not chosen or (on_city != null and on_city.get("owner") == ME))
+	var me := Rules.player(plan, ME)
+	# my own barracks or port chosen: its soldiers or ships, and they come out right there
+	_band_spot = {}
+	var here := []
+	if chosen and on_city == null:
+		var ct: Dictionary = Rules.tile_at(plan, selected_tile.x, selected_tile.y)
+		here = TilePanel.trainable_here(plan, me, ct)
+		if not here.is_empty():
+			_band_spot = {"x": selected_tile.x, "y": selected_tile.y}
+			city = plan.cities[ct.ownerCity]
+	var show: bool = city != null and not busy and (not chosen or not here.is_empty() or (on_city != null and on_city.get("owner") == ME))
 	if _army_mod != null:
 		_army_mod.visible = show
 	if not show:
 		UiKit.clear(_unit_bar)
 		_unit_bar_sig = ""
 		return
-	var me := Rules.player(plan, ME)
-	var types := []
-	for ut in Rules.trainable_units(plan, me, city):
-		if String(ut) != "militia":
-			types.append(String(ut))
+	var types := here
+	if here.is_empty():
+		for ut in Rules.trainable_units(plan, me, city):
+			if String(ut) != "militia":
+				types.append(String(ut))
 	# after most taps the bar says the same: then it stays. What its buttons show and allow: the prices, my
 	# resources, the room for soldiers and ships and the free barracks.
-	var sig := str([city.id, me.rebellion, _army_page, int(plan.round), get_viewport_rect().size.x >= 1500, me.resources, me.techs.size(), Rules.can_train_soldier(plan, ME), Rules.can_train_ship(plan, ME),
+	var sig := str([city.id, _band_spot, me.rebellion, _army_page, int(plan.round), get_viewport_rect().size.x >= 1500, me.resources, me.techs.size(), Rules.can_train_soldier(plan, ME), Rules.can_train_ship(plan, ME),
 		types.map(func(ut): return [ut, Rules.unit_cost(me, ut), Rules.free_barracks(plan, city, Rules.unit_barracks_level(ut, String(me.civId), me.get("ruler"))) != null])])
 	if sig == _unit_bar_sig:
 		return
@@ -2370,7 +2407,7 @@ func _page_btn(text: String, step: int) -> Button:
 	b.add_theme_color_override("font_color", UiKit.GOLD)
 	b.add_theme_color_override("font_disabled_color", Color(UiKit.GOLD, 0.25))
 	for st in ["normal", "hover", "pressed", "disabled", "focus"]:
-		var sb := UiKit.box(Color("3a2c1e") if st == "hover" else Color("1e1710"), 8, Color(UiKit.GOLD, 0.3 if st != "disabled" else 0.1))
+		var sb := UiKit.box(UiKit.PANEL2 if st == "hover" else UiKit.PANEL, 8, Color(UiKit.GOLD, 0.3 if st != "disabled" else 0.1))
 		sb.set_border_width_all(1)
 		b.add_theme_stylebox_override(st, sb)
 	b.pressed.connect(UiKit._click)
@@ -2430,7 +2467,7 @@ func _open_ruler_sheet() -> void:
 ## in the tip; a click goes to the next of them
 func _count_chip(key: String, art: String, cb: Callable) -> PanelContainer:
 	var pill := PanelContainer.new()
-	var pb := UiKit.box(Color("1a130d"), 16, Color(UiKit.GOLD, 0.45))
+	var pb := UiKit.box(UiKit.PANEL, 0, UiKit.LINE)
 	pb.set_border_width_all(1)
 	pb.content_margin_left = 6
 	pb.content_margin_right = 10
@@ -2469,7 +2506,7 @@ func _count_chip(key: String, art: String, cb: Callable) -> PanelContainer:
 ## Wide screens: "Boş işçi: 2" in the top bar; a click goes to the next building with no villager
 func _idle_chip() -> PanelContainer:
 	var pill := PanelContainer.new()
-	var pb := UiKit.box(Color("1a130d"), 16, Color(UiKit.GOLD, 0.45))
+	var pb := UiKit.box(UiKit.PANEL, 0, UiKit.LINE)
 	pb.set_border_width_all(1)
 	pb.content_margin_left = 8
 	pb.content_margin_right = 12
@@ -2508,14 +2545,15 @@ func _unit_type_btn(me: Dictionary, city: Dictionary, ut: String, small := false
 	var naval := Rules.is_naval(ut)
 	var spot = Rules.free_barracks(plan, city, Rules.unit_barracks_level(ut, String(me.civId), me.get("ruler")))
 	var ok: bool = not busy and me.rebellion == 0 and Rules.can_afford(me.resources, cost) and (Rules.can_train_ship(plan, ME) if naval else (Rules.can_train_soldier(plan, ME) and spot != null))
-	var cid: String = city.id
+	var what := {"kind": "train", "cityId": String(city.id), "unitType": ut}
+	what.merge(_band_spot)
 	var name := I18n.unit_name(ut, me.civId, SoldierArt.ruler_of(me))
 	var tip := name + " · " + UiKit.cost_text(cost)
 	for line in ArmyView.price_reasons(me, ut, Rules.unit_cost_parts(me, ut).parts):
 		tip += "\n" + String(line[0])
-	var b := _cmd_btn("swords", name, func(): order({"kind": "train", "cityId": cid, "unitType": ut}), tip)
+	var b := _cmd_btn("swords", name, func(): order(what), tip)
 	b.disabled = not ok
-	explain_when_disabled(b, {"kind": "train", "cityId": cid, "unitType": ut})
+	explain_when_disabled(b, what)
 	var pic: Texture2D = UnitView2D.soldier_art(String(me.civId), ut, int(me.get("ruler", 2)) + 1, SoldierArt.ruler_of(me))
 	var face := TextureRect.new()
 	face.name = "Pic"
@@ -2562,7 +2600,7 @@ func _help_btn() -> Button:
 	q.add_theme_color_override("font_color", UiKit.GOLD)
 	q.add_theme_color_override("font_hover_color", UiKit.ON_GOLD)
 	for st in ["normal", "hover", "pressed"]:
-		var sb := UiKit.box(UiKit.GOLD if st != "normal" else Color("2a2016"), 13, UiKit.GOLD)
+		var sb := UiKit.box(UiKit.GOLD if st != "normal" else UiKit.PANEL, 0, UiKit.GOLD)
 		sb.set_border_width_all(1)
 		q.add_theme_stylebox_override(st, sb)
 	q.add_theme_stylebox_override("focus", StyleBoxEmpty.new())
@@ -2691,8 +2729,8 @@ func _cmd_btn(icon: String, text: String, cb: Callable, tip: String) -> Button:
 	b.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 	# the bronze plate of the menus (yurt look): brighter under the pointer, dim when it can't be used
 	for st in ["normal", "hover", "pressed", "disabled"]:
-		var sb := Yurt.plate_box(6)
-		sb.modulate_color = {"normal": Color.WHITE, "hover": Color(1.18, 1.14, 1.08), "pressed": Color(0.82, 0.8, 0.78), "disabled": Color(0.5, 0.48, 0.46)}[st]
+		var sb := UiKit.box({"normal": UiKit.PANEL, "hover": UiKit.PANEL2, "pressed": UiKit.BG, "disabled": UiKit.PANEL}[st], 0)
+		sb.set_content_margin_all(6)
 		b.add_theme_stylebox_override(st, sb)
 	b.add_theme_stylebox_override("focus", StyleBoxEmpty.new())
 	b.pressed.connect(UiKit._click)
@@ -2703,12 +2741,11 @@ func _cmd_btn(icon: String, text: String, cb: Callable, tip: String) -> Button:
 	v.add_theme_constant_override("separation", 6)
 	v.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	b.add_child(v)
-	var ic: TextureRect = _icon_rect(icon, 34, UiKit.TEXT)
+	var ic: TextureRect = _icon_rect(icon, 38)
 	ic.name = "Pic"
-	ic.material = _mono()
 	ic.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	v.add_child(ic)
-	var l := UiKit.label(text, 13, UiKit.DIM, true)
+	var l := UiKit.label(text, 15, UiKit.TEXT, true)
 	l.name = "Text"
 	l.visible = text != ""
 	l.autowrap_mode = TextServer.AUTOWRAP_OFF
@@ -2716,21 +2753,6 @@ func _cmd_btn(icon: String, text: String, cb: Callable, tip: String) -> Button:
 	l.clip_text = true
 	l.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	v.add_child(l)
-	# under the pointer the one-colour picture and its label turn gold. The picture is looked up each
-	# time: a soldier button swaps its "Pic" for the soldier's painted picture (which keeps its colours),
-	# and the freed icon broke the hover with an error
-	b.mouse_entered.connect(func():
-		var pic := b.find_child("Pic", true, false) as CanvasItem
-		if not b.disabled and pic != null and pic.material != null:
-			pic.modulate = UiKit.GOLD
-		if not b.disabled and is_instance_valid(l):
-			l.add_theme_color_override("font_color", UiKit.TEXT))
-	b.mouse_exited.connect(func():
-		var pic := b.find_child("Pic", true, false) as CanvasItem
-		if pic != null and pic.material != null:
-			pic.modulate = UiKit.TEXT
-		if is_instance_valid(l):
-			l.add_theme_color_override("font_color", UiKit.DIM))
 	return b
 
 
@@ -2762,8 +2784,8 @@ func _art_rect(name: String, size: float) -> TextureRect:
 ## A thin gold upright line between the groups of the top bar
 func _bar_sep() -> ColorRect:
 	var r := ColorRect.new()
-	r.color = Color(UiKit.GOLD, 0.55)
-	r.custom_minimum_size = Vector2(2, 40)
+	r.color = UiKit.GOLD_DEEP
+	r.custom_minimum_size = Vector2(2, 40 if _wide else 56)
 	r.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	r.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	return r
@@ -2774,43 +2796,27 @@ func _ring_btn(icon: String, text: String, cb: Callable) -> Button:
 	var b := Button.new()
 	b.focus_mode = Control.FOCUS_NONE
 	b.flat = true
-	b.custom_minimum_size = Vector2(108, 120)
+	b.custom_minimum_size = Vector2(116, 104)
 	b.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 	for st in ["normal", "hover", "pressed", "disabled", "focus"]:
 		b.add_theme_stylebox_override(st, StyleBoxEmpty.new())
 	b.pressed.connect(UiKit._click)
 	b.pressed.connect(cb)
-	var r := 40.0
-	# the carved square of the low-poly menus; the label sits under it
-	var cap: Texture2D = UiKit.art("hm_round")
-	b.draw.connect(func():
-		var mode := b.get_draw_mode()
-		var down := mode == BaseButton.DRAW_PRESSED or mode == BaseButton.DRAW_HOVER_PRESSED
-		var side := r * 2.0 + 4.0
-		var at := Rect2(Vector2(b.size.x / 2.0 - side / 2.0, 1.0 + (2.0 if down else 0.0)), Vector2(side, side))
-		var tint := Color(0.5, 0.48, 0.46) if b.disabled else (Color(1.15, 1.12, 1.06) if mode == BaseButton.DRAW_HOVER else Color.WHITE)
-		if cap != null:
-			b.draw_texture_rect(cap, at, false, tint)
-		else:
-			b.draw_rect(at, Color("2b2015")))
-	var pic := UiKit.art(icon)
-	var ic: TextureRect = _icon_rect(icon, 40, UiKit.TEXT if icon.begins_with("g-") else Color.WHITE) if pic == null else _art_rect(icon, 52)
+	var r := 34.0
+	var ic: TextureRect = _icon_rect(icon, 54) if UiKit.art(icon) == null else _art_rect(icon, 54)
+	ic.name = "Pic"
 	b.add_child(ic)
 	var place := func(dy: float): ic.position = Vector2(b.size.x / 2.0 - ic.custom_minimum_size.x / 2.0, r + 3.0 - ic.custom_minimum_size.y / 2.0 + dy)
 	b.resized.connect(func(): place.call(0.0))
 	b.button_down.connect(func(): place.call(2.0))
 	b.button_up.connect(func(): place.call(0.0))
-	var l := UiKit.label(text, 14, UiKit.TEXT, true)
+	var l := UiKit.label(text, 16, UiKit.TEXT)
 	l.name = "Text"
-	l.add_theme_font_override("font", UiKit.font("Alegreya_800ExtraBold"))
-	l.add_theme_font_size_override("font_size", 18)
 	l.autowrap_mode = TextServer.AUTOWRAP_OFF
 	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	l.add_theme_color_override("font_outline_color", Color("120d08"))
-	l.add_theme_constant_override("outline_size", 4)
 	l.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	l.set_anchors_preset(Control.PRESET_BOTTOM_WIDE)
-	l.offset_top = -28
+	l.offset_top = -34
 	l.offset_left = -6
 	l.offset_right = 6
 	b.add_child(l)
@@ -2821,32 +2827,30 @@ func _ring_btn(icon: String, text: String, cb: Callable) -> Button:
 func _end_btn(text: String, cb: Callable) -> Button:
 	var b := Button.new()
 	b.focus_mode = Control.FOCUS_NONE
-	b.custom_minimum_size = Vector2(204, 88)
+	b.custom_minimum_size = Vector2(300, 104)
+	b.size_flags_horizontal = Control.SIZE_EXPAND_FILL if not _wide else Control.SIZE_FILL
 	b.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	b.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 	for st in ["normal", "hover", "pressed", "focus", "disabled"]:
 		b.add_theme_stylebox_override(st, StyleBoxEmpty.new())
-	var parts := UiKit.plate_parts("yt_gold")
 	b.draw.connect(func():
+		Yurt.cut_plate(b, Rect2(Vector2.ZERO, b.size), true)
 		var mode := b.get_draw_mode()
-		var down := mode == BaseButton.DRAW_PRESSED or mode == BaseButton.DRAW_HOVER_PRESSED
-		var tint := Color(0.45, 0.42, 0.4) if b.disabled else (Color(1.08, 1.08, 1.08) if mode == BaseButton.DRAW_HOVER else Color.WHITE)
-		UiKit.draw_plate(b, parts, Rect2(Vector2(0, 2.0 if down else 0.0), b.size), tint))
+		b.self_modulate = Color(0.55, 0.55, 0.55) if b.disabled else (Color(0.84, 0.82, 0.8) if mode in [BaseButton.DRAW_PRESSED, BaseButton.DRAW_HOVER_PRESSED] else (Color(1.08, 1.07, 1.04) if mode == BaseButton.DRAW_HOVER else Color.WHITE)))
 	b.pressed.connect(UiKit._click)
 	b.pressed.connect(cb)
-	var l := UiKit.label(text, 32, Yurt.CREAM)
+	var l := UiKit.label(text, 42, UiKit.ON_GOLD)
 	l.name = "Text"
 	l.add_theme_font_override("font", UiKit.font("Alegreya_800ExtraBold"))
-	l.add_theme_color_override("font_outline_color", Color("3a2206"))
-	l.add_theme_constant_override("outline_size", 7)
 	l.autowrap_mode = TextServer.AUTOWRAP_OFF
 	l.clip_text = true
 	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	l.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	l.set_anchors_preset(Control.PRESET_FULL_RECT)
-	l.offset_left = 10
-	l.offset_right = -10
+	l.offset_left = 16
+	l.offset_right = -16
+	l.offset_bottom = -6
 	b.add_child(l)
 	return b
 
@@ -2854,14 +2858,14 @@ func _end_btn(text: String, cb: Callable) -> Button:
 ## The gear in the top bar: one window with the settings (sound, text size, language) and, under
 ## them, back to the menu and (online) surrender
 func _open_menu() -> void:
-	var actions := [[I18n.t("Əsas menyu"), "second", func(): _leave("online" if mode == "online" else "home"), "i_yurt"]]
+	var actions := [[I18n.t("Əsas menyu"), "tg_i_exit", func(): _leave("online" if mode == "online" else "home")]]
 	# online: give up. The computer plays my empire from now on; if one person is left, they win
 	if _can_surrender():
-		actions.append([I18n.t("Təslim ol"), "danger", func():
+		actions.append([I18n.t("Təslim ol"), "tg_i_flag", func():
 			for c in _ui.get_children():
 				if c.has_meta("settings"):
 					c.queue_free()
-			_ask_surrender(), "i_flag"])
+			_ask_surrender()])
 	# a complaint: the game is saved, the page opens; «Davam et» brings the player back
 	var complain := func():
 		load("res://scripts/complaints.gd").return_to = "online" if mode == "online" else "home"
@@ -2903,7 +2907,7 @@ func _rank_chip() -> Button:
 	var b := Button.new()
 	b.focus_mode = Control.FOCUS_NONE
 	b.flat = true
-	b.custom_minimum_size = Vector2(78, 61)
+	b.custom_minimum_size = Vector2(88, 80)
 	b.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	b.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 	for st in ["normal", "hover", "pressed", "focus"]:
@@ -2915,21 +2919,22 @@ func _rank_chip() -> Button:
 	var badge := UiKit.art("rank_badge")
 	b.draw.connect(func():
 		if badge != null:
-			b.draw_texture_rect(badge, Rect2(Vector2.ZERO, b.size), false))
+			var side := minf(b.size.x, b.size.y * 1.12)
+			b.draw_texture_rect(badge, Rect2((b.size.x - side) / 2.0, (b.size.y - side) / 2.0 + 2.0, side, side), false))
 	var v := VBoxContainer.new()
-	v.add_theme_constant_override("separation", -9)
+	v.add_theme_constant_override("separation", -9 if _wide else -17)
 	v.alignment = BoxContainer.ALIGNMENT_CENTER
 	v.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	v.set_anchors_preset(Control.PRESET_FULL_RECT)
-	v.offset_bottom = -14
+	v.offset_bottom = -9 if _wide else -14
 	b.add_child(v)
-	_rank_place = UiKit.label("", 22, UiKit.GOLD)
-	_rank_place.add_theme_font_override("font", UiKit.font("Alegreya_800ExtraBold"))
+	_rank_place = UiKit.label("", 20 if _wide else 32, UiKit.GOLD, true)
 	_rank_place.autowrap_mode = TextServer.AUTOWRAP_OFF
 	_rank_place.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_rank_place.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	v.add_child(_rank_place)
-	_rank_score = UiKit.label("", 10, UiKit.DIM, true)
+	_rank_score = UiKit.label("", 11 if _wide else 14, UiKit.TEXT, true)
+	_rank_score.add_theme_constant_override("line_spacing", 0)
 	_rank_score.autowrap_mode = TextServer.AUTOWRAP_OFF
 	_rank_score.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_rank_score.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -3065,10 +3070,10 @@ func _pop_card_body(vil: int, cap: int, free: int, army: int, acap: int, ships: 
 	var v := VBoxContainer.new()
 	v.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	v.add_theme_constant_override("separation", 3)
-	var fsw := (" [color=#e9b949][font_size=11]" + I18n.t("{n} boş", {"n": free}) + "[/font_size][/color]") if free > 0 else ""
-	var lines := [["villager", vil, cap, " [color=#a8b5c2][font_size=12]" + I18n.t("Kəndli") + "[/font_size][/color]" + fsw, next_free_workplace, I18n.t("Kəndlilər: {w} işləyir · {f} boş", {"w": vil - free, "f": free})],
-		["swords", army, acap, " [color=#a8b5c2][font_size=12]" + I18n.t("Qoşun") + "[/font_size][/color]", func(): _next_of(false), I18n.t("Ordu: {n} / {c}", {"n": army, "c": acap})],
-		["ship", ships, scap, " [color=#a8b5c2][font_size=12]" + I18n.t("Gəmi") + "[/font_size][/color]", func(): _next_of(true), I18n.t("Gəmilər: {n} / {c}", {"n": ships, "c": scap})]]
+	var fsw := "  [bgcolor=#e5ae48][color=#2b1608][font_size=22] " + I18n.t("{n} boş", {"n": free}) + " [/font_size][/color][/bgcolor]" if free > 0 else ""
+	var lines := [["villager", vil, cap, " [color=#b9cfcb][font_size=22]" + I18n.t("Kəndli") + "[/font_size][/color]" + fsw, next_free_workplace, I18n.t("Kəndlilər: {w} işləyir · {f} boş", {"w": vil - free, "f": free})],
+		["swords", army, acap, " [color=#b9cfcb][font_size=22]" + I18n.t("Qoşun") + "[/font_size][/color]", func(): _next_of(false), I18n.t("Ordu: {n} / {c}", {"n": army, "c": acap})],
+		["ship", ships, scap, " [color=#b9cfcb][font_size=22]" + I18n.t("Gəmi") + "[/font_size][/color]", func(): _next_of(true), I18n.t("Gəmilər: {n} / {c}", {"n": ships, "c": scap})]]
 	for ln in lines:
 		var row := _card_line(ln[0], ln[1], ln[2], true)
 		var rt: RichTextLabel = row.get_child(1)
@@ -3082,12 +3087,12 @@ func _pop_card_body(vil: int, cap: int, free: int, army: int, acap: int, ships: 
 				cb.call())
 		v.add_child(row)
 		var bar := _card_bar(ln[1], ln[2])
-		bar.custom_minimum_size.y = 3
+		bar.custom_minimum_size.y = 7
 		v.add_child(bar)
 	# the phone has no "?" over the soldiers: the army's details open from here
-	var army_info := UiKit.button("⚔ " + I18n.t("Ordu məlumatı"), func(): open_screen("army"), "second")
-	army_info.custom_minimum_size = Vector2(0, 30)
-	army_info.add_theme_font_size_override("font_size", 13)
+	var army_info := UiKit.button(I18n.t("Ordu məlumatı"), func(): open_screen("army"), "second")
+	army_info.custom_minimum_size = Vector2(0, 80)
+	army_info.add_theme_font_size_override("font_size", 28)
 	v.add_child(army_info)
 	return v
 
@@ -3104,7 +3109,7 @@ func _refresh_rank() -> void:
 			mine = i + 1
 	if _rank_place != null:
 		_rank_place.text = str(mine)
-		_rank_score.text = "/ %d" % rows.size()
+		_rank_score.text = "/%d" % rows.size()
 		_btn_rank.tooltip_text = I18n.t("{n} xal", {"n": Rules.score(plan, ME)})
 	_rank_card.visible = _rank_open
 	UiKit.clear(_rank_card)
@@ -3139,7 +3144,7 @@ func _refresh_rank() -> void:
 			place.mouse_filter = Control.MOUSE_FILTER_IGNORE
 			h.add_child(place)
 			var dot := ColorRect.new()
-			dot.color = Color(pl.color) if known else Color("7a6a55")
+			dot.color = Color(pl.color) if known else UiKit.Tg.LINE
 			dot.custom_minimum_size = Vector2(10, 10)
 			dot.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 			dot.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -3177,20 +3182,33 @@ func _refresh_rail() -> void:
 		return
 	_rail_sig = sig
 	UiKit.clear(_rail)
-	# Keep the turn order unobtrusive on the map. Tapping this compact chip opens
-	# the full order, including the round rotation explanation.
+	# Small on the map: my place, then the flags of the first four who act. A tap opens the full order with
+	# the round rotation explained.
+	var k := 0.62 if _wide else 1.0
+	var col := VBoxContainer.new()
+	col.add_theme_constant_override("separation", roundi(6 * k))
+	col.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_rail.add_child(col)
 	var h := HBoxContainer.new()
-	h.add_theme_constant_override("separation", 7)
+	h.add_theme_constant_override("separation", roundi(18 * k))
 	h.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_rail.add_child(h)
+	col.add_child(h)
 	var mine := _rail_ids.find(ME)
-	var icon := _rail_label("☷", 17, UiKit.GOLD, true)
-	h.add_child(icon)
-	var label := _rail_label("%s %s/%d" % [I18n.t("Sıran"), str(mine + 1) if mine >= 0 else "-", _rail_ids.size()], 14, UiKit.TEXT, true)
+	var label := _rail_label(I18n.t("Tur sırası"), 16 if _wide else 26, UiKit.TEXT, true)
+	label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	h.add_child(label)
-	var arrow := _rail_label("⌄", 16, UiKit.DIM, true)
-	h.add_child(arrow)
-	_rail.custom_minimum_size = Vector2(104, 38)
+	h.add_child(_rail_label("%s/%d" % [str(mine + 1) if mine >= 0 else "-", _rail_ids.size()], 16 if _wide else 26, UiKit.GOLD, true))
+	var flags := HBoxContainer.new()
+	flags.add_theme_constant_override("separation", roundi(9 * k))
+	flags.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	col.add_child(flags)
+	for i in mini(4, _rail_ids.size()):
+		var f := Home._flag(String(Rules.player(plan, _rail_ids[i]).civId), 44.0 * k)
+		f.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		f.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		flags.add_child(f)
+	if _rail_ids.size() > 4:
+		flags.add_child(_rail_label("+%d" % (_rail_ids.size() - 4), 14 if _wide else 25, UiKit.DIM, true))
 	_rail.reset_size()
 
 
@@ -3251,7 +3269,7 @@ func _card_line(icon: String, n: int, cap: int, small := false) -> Control:
 	var h := HBoxContainer.new()
 	h.add_theme_constant_override("separation", 6)
 	h.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	h.add_child(_icon_rect(icon, 16 if small else 24))
+	h.add_child(_icon_rect(icon, 34 if small else 24))
 	var t := RichTextLabel.new()
 	t.bbcode_enabled = true
 	t.fit_content = true
@@ -3261,9 +3279,9 @@ func _card_line(icon: String, n: int, cap: int, small := false) -> Control:
 	t.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	t.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	t.add_theme_font_override("normal_font", UiKit.font("Commissioner_700Bold"))
-	t.add_theme_font_size_override("normal_font_size", 14 if small else 20)
+	t.add_theme_font_size_override("normal_font_size", 28 if small else 20)
 	t.add_theme_color_override("default_color", UiKit.TEXT)
-	t.text = "%d[color=#a3a8c6][font_size=%d]/%d[/font_size][/color]" % [n, 11 if small else 16, cap]
+	t.text = "%d[color=#b9cfcb][font_size=%d]/%d[/font_size][/color]" % [n, 22 if small else 16, cap]
 	h.add_child(t)
 	return h
 
@@ -3271,10 +3289,10 @@ func _card_line(icon: String, n: int, cap: int, small := false) -> Control:
 func _card_bar(n: int, cap: int) -> Control:
 	var bg := Panel.new()
 	bg.custom_minimum_size = Vector2(0, 5)
-	bg.add_theme_stylebox_override("panel", UiKit.box(UiKit.PANEL2, 3))
+	bg.add_theme_stylebox_override("panel", UiKit.box(UiKit.BG, 0))
 	bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var f := Panel.new()
-	f.add_theme_stylebox_override("panel", UiKit.box(UiKit.DANGER if n >= cap else UiKit.OK, 3))
+	f.add_theme_stylebox_override("panel", UiKit.box(UiKit.DANGER if n >= cap and cap > 0 else UiKit.Tg.RIM, 0))
 	f.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	f.anchor_bottom = 1.0
 	f.anchor_right = clampf(float(n) / cap, 0.0, 1.0) if cap > 0 else 0.0
@@ -3379,7 +3397,7 @@ func _ask_surrender() -> void:
 			body += "\n\n⚠ " + I18n.t("İndi çıxsanız Qut qazanmayacaqsınız. Təslim olmaq {m} dəqiqədən sonra məğlubiyyət kimi sayılır (daha {n} dəqiqə).", {"m": int(c.get("minMinutes", 15)), "n": int(c.get("minutesLeft", 0))})
 	if not is_inside_tree() or not _can_surrender():
 		return
-	confirm(I18n.t("Təslim olursan?"), body, "🏳 " + I18n.t("Bəli, təslim ol"), _surrender)
+	confirm(I18n.t("Təslim olursan?"), body, I18n.t("Bəli, təslim ol"), _surrender)
 
 
 func _surrender() -> void:

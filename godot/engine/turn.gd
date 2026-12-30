@@ -791,13 +791,15 @@ static func _apply_inner(s: Dictionary, p: Dictionary, o: Dictionary, ev: Array)
 				return _fail(ev, p, "Şəhər sənin deyil")
 			var naval := Rules.is_naval(o.unitType)
 			var need: int = Data.units.shipPortLevel.get(o.unitType, 1)
-			var port = Rules.free_port(s, c, need) if naval else null
+			# the barracks or the port the player tapped; without one, the first free one of the city
+			var at := [o.x, o.y] if o.get("x") != null and o.get("y") != null else []
+			var port = Rules.free_port(s, c, need, at) if naval else null
 			if naval and port == null:
 				if need > 1:
 					return _fail(ev, p, "{city}: bu gəmi üçün liman {n}-ci səviyyədə olmalıdır", {"city": c.name, "n": str(need)})
 				return _fail(ev, p, "{city}: boş liman yoxdur — dəniz kənarında liman tik", {"city": c.name})
 			var is_militia: bool = o.unitType == "militia"
-			var bar = Rules.free_barracks(s, c, Rules.unit_barracks_level(o.unitType, p.civId, p.get("ruler"))) if (not naval and not is_militia) else null
+			var bar = Rules.free_barracks(s, c, Rules.unit_barracks_level(o.unitType, p.civId, p.get("ruler")), at) if (not naval and not is_militia) else null
 			if not naval and is_militia and Rules.unit_at(s, c.x, c.y) != null:
 				return _fail(ev, p, "{city}: şəhər xanası doludur", {"city": c.name})
 			if not naval and not is_militia:

@@ -1,38 +1,46 @@
 class_name UiKit
 extends RefCounted
-## Unified Tengri look, as in the yurt mock-ups: dark leather brown panels with bronze frames, warm
-## imperial gold, parchment text and restrained shadows. Shared tokens keep every screen consistent;
-## the menu screens' frame, panels, buttons and fields are drawn by Yurt (scripts/ui/yurt.gd).
+## The game screen's building blocks (labels, boxes, buttons) in the one Tengri look: dark turquoise
+## panels, cut gold, cream text. The colours and the shapes come from Tg (scripts/ui/tg.gd).
 const Privacy := preload("res://scripts/ui/privacy.gd")
+const Tg := preload("res://scripts/ui/tg.gd")
+const SettingsSheet := preload("res://scripts/ui/settings_sheet.gd")
 
-const BG := Color("140e0a")
-const PANEL := Color("201913")
-const PANEL2 := Color("2e241a")
-const GOLD := Color("e9aa32")
-const GOLD_DEEP := Color("a96d1d")
-const ON_GOLD := Color("241707")
-const TURQ := Color("45c6bc")
-const TEXT := Color("f4e8cc")
-const DIM := Color("bcae92")
-const DANGER := Color("cf5145")
-const OK := Color("65b66a")
-const LINE := Color(0.80, 0.62, 0.38, 0.45)
+const BG := Color("0a252d")
+const PANEL := Color("0f3540")
+const PANEL2 := Color("1f626a")
+const GOLD := Color("f7d179")
+const GOLD_DEEP := Color("8f5718")
+const ON_GOLD := Color("2b1608")
+const TURQ := Color("a5e0dc")
+const TEXT := Color("f7eacb")
+const DIM := Color("b9cfcb")
+const DANGER := Color("ff9e86")
+const OK := Color("b8ee8e")
+const LINE := Color(0.788, 0.604, 0.29, 0.55)
 
 const HitButton := preload("res://scripts/ui/hit_button.gd")
 
 static var _fonts := {}
+## The game screen on a phone writes its small lines larger (game.gd sets it, 1.0 anywhere else)
+static var small_k := 1.0
 static var _theme: Theme
 
 
+## The old names of the game screen and the fonts of the one look they mean now
+const NOW := {"Commissioner_500Medium": "AlegreyaSans_700Bold", "Commissioner_700Bold": "AlegreyaSans_800ExtraBold", "Alegreya_800ExtraBold": "Piazzolla_600SemiBold"}
+
+
 static func font(name: String) -> FontFile:
+	name = NOW.get(name, name)
 	if not _fonts.has(name):
 		# load() and not load_dynamic_font(): in an exported game only the imported font is packed
 		var f: FontFile = load("res://fonts/%s.ttf" % name)
 		# emoji, symbols and Chinese/Japanese/Korean come from bundled fonts: the web build has no system fonts
-		if not name.begins_with("Noto"):
+		if not name.begins_with("Noto") and name != "TengriSigns":
 			f.fallbacks = _fallbacks(name)
 		# Alegreya draws old-style figures by default ("0" like a small "o", "(0)" → "(o)"): use lining figures
-		if name.begins_with("Alegreya"):
+		if name.begins_with("Alegreya") or name.begins_with("Piazzolla"):
 			var ts := TextServerManager.get_primary_interface()
 			f.opentype_feature_overrides = {ts.name_to_tag("lnum"): 1, ts.name_to_tag("onum"): 0}
 		_fonts[name] = f
@@ -40,13 +48,15 @@ static func font(name: String) -> FontFile:
 
 
 ## The weight the Chinese/Japanese/Korean letters take next to each of the game's fonts
-const CJK_WEIGHT := {"Commissioner_500Medium": 500, "Commissioner_700Bold": 700, "Alegreya_800ExtraBold": 800}
+const CJK_WEIGHT := {"Commissioner_500Medium": 500, "Commissioner_700Bold": 700, "Alegreya_800ExtraBold": 800,
+	"Piazzolla_600SemiBold": 600, "Piazzolla_700Bold": 700, "AlegreyaSans_500Medium": 500, "AlegreyaSans_700Bold": 700, "AlegreyaSans_800ExtraBold": 800}
 static var _cjk := {}
 static var _cjk_first := ""
 
 
 static func _fallbacks(name: String) -> Array[Font]:
-	var out: Array[Font] = [font("NotoEmoji"), font("NotoSansSymbols2"), font("NotoSansMath")]
+	# the game's own signs (food, swords, flag…) in gold come first, any other emoji from Noto
+	var out: Array[Font] = [font("TengriSigns"), font("NotoEmoji"), font("NotoSansSymbols2"), font("NotoSansMath")]
 	for c in cjk_order():
 		out.append(_cjk_font(c, int(CJK_WEIGHT.get(name, 500))))
 	return out
@@ -79,7 +89,7 @@ static func refresh_fallbacks() -> void:
 		return
 	_cjk_first = first
 	for name in _fonts:
-		if not String(name).begins_with("Noto"):
+		if not String(name).begins_with("Noto") and name != "TengriSigns":
 			_fonts[name].fallbacks = _fallbacks(name)
 
 
@@ -100,7 +110,10 @@ static func theme() -> Theme:
 	# tabs (diplomacy, end-of-game statistics) in the look of the segmented switch, no grey plate
 	for st in ["tab_selected", "tab_unselected", "tab_hovered", "tab_disabled"]:
 		var on: bool = st == "tab_selected"
-		var tab := box(PANEL2.lerp(GOLD, 0.16) if on else (PANEL2 if st == "tab_hovered" else PANEL), 12, GOLD if on else LINE)
+		var tab := box(PANEL2 if on or st == "tab_hovered" else PANEL, 0)
+		if on:
+			tab.border_color = GOLD
+			tab.border_width_bottom = 5
 		t.set_stylebox(st, "TabContainer", tab)
 	t.set_stylebox("tab_focus", "TabContainer", StyleBoxEmpty.new())
 	t.set_stylebox("tabbar_background", "TabContainer", StyleBoxEmpty.new())
@@ -111,9 +124,9 @@ static func theme() -> Theme:
 	t.set_color("font_unselected_color", "TabContainer", DIM)
 	t.set_color("font_hovered_color", "TabContainer", TEXT)
 	t.set_font("font", "TabContainer", font("Commissioner_700Bold"))
-	t.set_font_size("font_size", "TabContainer", 19)
+	t.set_font_size("font_size", "TabContainer", roundi(20 * small_k))
 	t.set_constant("side_margin", "TabContainer", 0)
-	t.set_constant("tab_separation", "TabContainer", 8)
+	t.set_constant("tab_separation", "TabContainer", 4)
 	# tooltips (resources, command buttons, the mini map on wide screens) in the panel look
 	var tip := box(PANEL, 10, GOLD)
 	tip.set_border_width_all(1)
@@ -138,7 +151,8 @@ static func retheme() -> void:
 static func box(c: Color, radius := 14, border := Color(0, 0, 0, 0), bottom := 0) -> StyleBoxFlat:
 	var sb := StyleBoxFlat.new()
 	sb.bg_color = c
-	sb.set_corner_radius_all(radius)
+	# cut straight, as every panel of the look; only a disc is round
+	sb.set_corner_radius_all(0)
 	sb.content_margin_left = 16
 	sb.content_margin_right = 16
 	sb.content_margin_top = 10
@@ -146,18 +160,23 @@ static func box(c: Color, radius := 14, border := Color(0, 0, 0, 0), bottom := 0
 	if border.a > 0:
 		sb.border_color = border
 		sb.set_border_width_all(1)
-		sb.shadow_color = Color(0, 0, 0, 0.34)
-		sb.shadow_size = 5
-		sb.shadow_offset = Vector2(0, 2)
 	if bottom > 0:
 		sb.border_color = GOLD_DEEP
 		sb.border_width_bottom = bottom
 	return sb
 
 
+## A box with round ends (a switch, a count)
+static func pill(c: Color, radius: int, border := Color(0, 0, 0, 0)) -> StyleBoxFlat:
+	var sb := box(c, radius, border)
+	sb.set_corner_radius_all(radius)
+	return sb
+
+
 ## A round plate `d` px wide for a number, a letter or an icon: no side padding, so it stays a circle
 static func disc(c: Color, d: int, border := Color(0, 0, 0, 0), pad := 0) -> StyleBoxFlat:
 	var sb := box(c, d / 2, border)
+	sb.set_corner_radius_all(d / 2)
 	sb.set_content_margin_all(pad)
 	return sb
 
@@ -179,7 +198,7 @@ static func thin_bar(max_value: float, track := Color(0, 0, 0, 0.35)) -> Progres
 static func label(text: String, size := 22, color := TEXT, bold := false) -> Label:
 	var l := Label.new()
 	l.text = text
-	l.add_theme_font_size_override("font_size", size)
+	l.add_theme_font_size_override("font_size", roundi(size * small_k) if size <= 24 else size)
 	l.add_theme_color_override("font_color", color)
 	if bold:
 		l.add_theme_font_override("font", font("Commissioner_700Bold"))
@@ -199,17 +218,14 @@ static func title(text: String, size := 30, color := GOLD) -> Label:
 ## kind: "main" (gold), "second" (navy), "danger", "link" (turquoise text, no plate),
 ## "tab" / "tab_on" (one part of a segmented switch: the chosen one is navy with gold text and rim)
 static func button(text: String, cb: Callable, kind := "second", enabled := true) -> Button:
-	# the yurt plates: gold with diamond ends (main), the dark framed plate (second, danger)
-	if kind == "main":
-		return Yurt.gold_button(text, cb, enabled)
-	if kind in ["second", "danger"]:
-		var pb := Yurt.plate_button(text, cb, null, enabled, 60.0)
-		pb.autowrap_mode = TextServer.AUTOWRAP_OFF
-		pb.add_theme_font_size_override("font_size", 21)
+	# cut metal: gold (main), turquoise in a bronze rim (second), the same with warm letters (danger)
+	if kind in ["main", "second", "danger"]:
+		var mb: Button = Yurt.gold_button(text, cb, enabled) if kind == "main" else Yurt.plate_button(text, cb, null, enabled, 60.0)
+		mb.autowrap_mode = TextServer.AUTOWRAP_OFF
 		if kind == "danger":
 			for st in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color"]:
-				pb.add_theme_color_override(st, Color("ff8a7a"))
-		return pb
+				mb.add_theme_color_override(st, Color("ffc0ae"))
+		return mb
 	var b := Button.new()
 	b.text = text
 	b.focus_mode = Control.FOCUS_NONE
@@ -262,39 +278,18 @@ static func button(text: String, cb: Callable, kind := "second", enabled := true
 ## A question over the screen: a title, a sentence and one button under another ([text, kind, callback], ...).
 ## Android's Back and a tap outside close it without choosing. Returns the cover.
 static func ask(host: Control, title_text: String, body: String, choices: Array) -> Control:
-	var cover := ColorRect.new()
+	var tg = load("res://scripts/ui/tg.gd")
+	var u: float = tg.unit(host.get_viewport_rect().size)
+	var cover: ColorRect = tg.veil(host)
 	cover.name = "Ask"
-	cover.color = Color(0.04, 0.03, 0.02, 0.72)
-	cover.set_anchors_preset(Control.PRESET_FULL_RECT)
-	cover.gui_input.connect(func(e: InputEvent):
-		if e is InputEventMouseButton and e.pressed:
-			cover.queue_free())
-	host.add_child(cover)
-	var center := CenterContainer.new()
-	center.set_anchors_preset(Control.PRESET_FULL_RECT)
-	center.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	cover.add_child(center)
-	var panel := PanelContainer.new()
-	panel.add_theme_stylebox_override("panel", Yurt.small_box("yt_panel", int(Yurt.PANEL_CORNER), 0.62, Vector4(26, 22, 26, 24)))
-	panel.custom_minimum_size.x = minf(520.0, host.get_viewport_rect().size.x - 28.0)
-	center.add_child(panel)
-	var v := VBoxContainer.new()
-	v.add_theme_constant_override("separation", 14)
-	panel.add_child(v)
-	var head := HBoxContainer.new()
-	v.add_child(head)
-	var t := title(title_text, 26, Yurt.LABEL_GOLD)
-	t.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	head.add_child(t)
-	head.add_child(Screens.close_btn(func(): cover.queue_free(), 46.0))
-	var why := label(body, 20, TEXT)
-	why.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	v.add_child(why)
+	var v: VBoxContainer = tg.window(cover, u)
+	tg.window_head(v, title_text, u, func(): cover.queue_free())
+	v.add_child(tg.para(body, 17.0, u, tg.TEXT, true, tg.BODY))
 	for c in choices:
 		var cb: Callable = c[2]
-		var b := button(c[0], func():
+		var b: Button = tg.fit(tg.button(c[0], func():
 			cover.queue_free()
-			cb.call(), c[1])
+			cb.call(), c[1] == "main", u, 56.0, true, "", 20.0), 260.0, u)
 		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		v.add_child(b)
 	return cover
@@ -357,248 +352,10 @@ static func picture_button(name: String, cb: Callable, size: Vector2, icon := 0.
 	return b
 
 
-## Settings: the sound (one switch for all and one for each part), the text size in five steps (the
-## middle is the default), the language and the privacy rules, each in its own card. `on_text` runs
-## after the text size or the language changed (the screen rebuilds itself with them). `actions` are the game's own lines
-## under the cards ([text, kind, callable], e.g. back to the menu, surrender); with them, the gold
-## button at the bottom goes back to the game, without them it closes the window.
+## Settings (scripts/ui/settings_sheet.gd). `on_text` runs after the text size or the language changed (the screen
+## rebuilds itself with them). `actions` are the game's own lines ([text, icon, callable], e.g. back to the menu).
 static func open_settings(host: Control, on_text: Callable, actions: Array = [], on_complain := Callable()) -> void:
-	var cover := ColorRect.new()
-	cover.color = Color(0.04, 0.03, 0.02, 0.72)
-	cover.set_anchors_preset(Control.PRESET_FULL_RECT)
-	cover.gui_input.connect(func(e: InputEvent):
-		if (e is InputEventMouseButton or e is InputEventScreenTouch) and e.pressed:
-			cover.queue_free())
-	cover.set_meta("settings", true)
-	host.add_child(cover)
-	var close := func(): cover.queue_free()
-	var view := host.get_viewport_rect().size
-	var center := CenterContainer.new()
-	center.set_anchors_preset(Control.PRESET_FULL_RECT)
-	center.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	cover.add_child(center)
-	var panel := PanelContainer.new()
-	# the carved low-poly frame of the menus (mock-up 25)
-	var ps := Yurt.small_box("yt_panel", int(Yurt.PANEL_CORNER), 0.62, Vector4(10, 10, 10, 10))
-	panel.add_theme_stylebox_override("panel", ps)
-	panel.custom_minimum_size.x = minf(600.0, view.x - 28.0)
-	panel.gui_input.connect(func(e: InputEvent): panel.accept_event())
-	center.add_child(panel)
-	# the inner gold line a few px inside the rim, as on the plates of the menus
-	var ins := StyleBoxFlat.new()
-	ins.bg_color = Color(0, 0, 0, 0)
-	ins.border_color = Color(GOLD, 0.22)
-	ins.set_border_width_all(1)
-	ins.set_corner_radius_all(19)
-	var outer := VBoxContainer.new()
-	outer.add_theme_constant_override("separation", 0)
-	panel.add_child(outer)
-	# --- the head: a gear in a gold ring, the title, a round ✕; a gold rule with a diamond under it
-	var head := MarginContainer.new()
-	for k in ["left", "right"]:
-		head.add_theme_constant_override("margin_" + k, 18)
-	head.add_theme_constant_override("margin_top", 16)
-	head.add_theme_constant_override("margin_bottom", 4)
-	outer.add_child(head)
-	var hr := HBoxContainer.new()
-	hr.add_theme_constant_override("separation", 12)
-	head.add_child(hr)
-	var emblem := PanelContainer.new()
-	emblem.add_theme_stylebox_override("panel", StyleBoxEmpty.new())
-	emblem.custom_minimum_size = Vector2(52, 52)
-	emblem.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	var ge := TextureRect.new()
-	ge.texture = art("yt_gear_cap")
-	ge.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	ge.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	emblem.add_child(ge)
-	hr.add_child(emblem)
-	var t := title(I18n.upper(I18n.t("Ayarlar")), 30, Yurt.LABEL_GOLD)
-	t.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	t.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	hr.add_child(t)
-	var x := Screens.close_btn(close)
-	hr.add_child(x)
-	outer.add_child(_ornament_rule())
-	# a scroll inside: with large text on a low PC window the window is taller than the screen
-	var sc := ScrollContainer.new()
-	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	outer.add_child(sc)
-	var m := MarginContainer.new()
-	m.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	for k in ["left", "right"]:
-		m.add_theme_constant_override("margin_" + k, 18)
-	m.add_theme_constant_override("margin_top", 6)
-	m.add_theme_constant_override("margin_bottom", 4)
-	sc.add_child(m)
-	var v := VBoxContainer.new()
-	v.add_theme_constant_override("separation", 14)
-	m.add_child(v)
-	# the gold button stays at the bottom, outside the scroll
-	var foot := MarginContainer.new()
-	for k in ["left", "right"]:
-		foot.add_theme_constant_override("margin_" + k, 18)
-	foot.add_theme_constant_override("margin_top", 12)
-	foot.add_theme_constant_override("margin_bottom", 18)
-	outer.add_child(foot)
-	var done := Yurt.gold_button(I18n.upper(I18n.t("Davam et") if actions.size() else I18n.t("Bağla")), close, true, 62.0)
-	foot.add_child(done)
-	var fit := func():
-		if is_instance_valid(sc):
-			var room := host.get_viewport_rect().size.y - 40.0 - head.get_combined_minimum_size().y - foot.get_combined_minimum_size().y - 20.0
-			sc.custom_minimum_size.y = minf(m.get_combined_minimum_size().y, room)
-	m.minimum_size_changed.connect(fit)
-
-	# --- the cards; a switch only redraws them, the window stays open
-	var build := func(again: Callable):
-		for c in v.get_children():
-			c.queue_free()
-		# sound: one switch for all on the card's head, one line for each part
-		var snd := _card(v, I18n.t("Səs"), art("speaker"))
-		var all_on: bool = Sfx.all_on()
-		var master := Button.new()
-		master.flat = true
-		master.focus_mode = Control.FOCUS_NONE
-		master.custom_minimum_size = Vector2(80, 48)
-		master.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
-		master.tooltip_text = I18n.t("Səs")
-		for st in ["normal", "hover", "pressed", "focus"]:
-			master.add_theme_stylebox_override(st, StyleBoxEmpty.new())
-		var msw := _switch(all_on)
-		msw.set_anchors_preset(Control.PRESET_FULL_RECT)
-		master.add_child(msw)
-		master.pressed.connect(_click)
-		master.pressed.connect(func():
-			Sfx.set_all(not Sfx.all_on())
-			again.call(again))
-		snd[0].add_child(master)
-		var opts := [["sfx", "Effektlər", "speaker"], ["music", "Musiqi", "note"], ["voice", "Səs cavabı", "i_voice"]]
-		if not Sfx.has_voice():
-			opts.pop_back()
-		for i in opts.size():
-			var o: Array = opts[i]
-			var key: String = o[0]
-			if i > 0:
-				snd[1].add_child(_hair())
-			snd[1].add_child(_switch_row(I18n.t(o[1]), art(o[2]), Sfx.get(key), func():
-				Sfx.set_option(key, not Sfx.get(key))
-				again.call(again)))
-			# how loud: a gold slider under the switch (0 switches the part off)
-			snd[1].add_child(_volume_row(key, I18n.t(o[1]), func(): again.call(again)))
-		# phone notifications (Android): the day's reward, a game left halfway; at most one a day
-		if Reminders.shows_switch() and App.reminders != null:
-			var nt := _card(v, I18n.t("Xatırlatmalar"), art("yt_i_mail"))
-			var ns := _switch_row(I18n.t("Bildirişlər"), art("yt_i_mail"), App.reminders.is_on(), func():
-				App.reminders.set_enabled(not App.reminders.is_on())
-				again.call(again))
-			ns.name = "NotifSwitch"
-			nt[1].add_child(ns)
-			var nd := label(I18n.t("Gündəlik mükafat və yarımçıq oyun, gündə ən çox bir dəfə."), 17, DIM)
-			nd.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-			nt[1].add_child(nd)
-		# the text size: five "A"s in a tray, the chosen one lit
-		var ts := _card(v, I18n.t("Yazı ölçüsü"), null, "Aa")
-		var tray := PanelContainer.new()
-		var tsb := box(Color(0, 0, 0, 0.3), 14, LINE)
-		tsb.set_content_margin_all(4)
-		tray.add_theme_stylebox_override("panel", tsb)
-		ts[1].add_child(tray)
-		var row := HBoxContainer.new()
-		row.add_theme_constant_override("separation", 4)
-		tray.add_child(row)
-		for i in 5:
-			var n := i - 2
-			var b := button("A", func():
-				if n == App.text_size:
-					return
-				App.set_text_size(n)
-				cover.queue_free()
-				on_text.call(), "tab_on" if n == App.text_size else "tab")
-			b.add_theme_font_override("font", font("Alegreya_800ExtraBold"))
-			b.add_theme_font_size_override("font_size", 16 + i * 6)
-			b.set_meta("ts", true)  # the five "A"s keep their own sizes
-			b.custom_minimum_size = Vector2(0, 60)
-			b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-			row.add_child(b)
-		var names := ["Çox kiçik", "Kiçik", "Orta", "Böyük", "Çox böyük"]
-		var cur := label(I18n.t(names[App.text_size + 2]), 18, DIM)
-		cur.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		ts[1].add_child(cur)
-		# the language
-		var lg := _card(v, I18n.t("Dil"), art("i_globe"))
-		lg[1].add_child(lang_grid(2, func(): cover.queue_free(); retheme(); on_text.call(), 56.0))
-		# the privacy rules: the same text the player accepted at sign-up (scripts/ui/privacy.gd)
-		var pv := _card(v, I18n.t("Məxfilik siyasəti"), art("b_scroll"))
-		var read := button(I18n.t("Qaydaları oxu"), func(): Privacy.open(host, "read"), "second")
-		read.set_meta("privacy_open", true)
-		pv[1].add_child(read)
-		# the contact page and «download my data» are web pages of the server (the latter asks for the password)
-		var links := HBoxContainer.new()
-		links.add_theme_constant_override("separation", 10)
-		pv[1].add_child(links)
-		for l in [["Əlaqə", "/contact", "privacy_contact"], ["Məlumatlarımı yüklə", "/my-data", "privacy_my_data"]]:
-			var page: String = l[1]
-			var lb := button(I18n.t(l[0]), func(): OS.shell_open(Net.base_url() + page), "second")
-			lb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-			lb.set_meta(l[2], true)
-			links.add_child(lb)
-		# a coupon code (from a post): typed here, the server gives its Qut once per account
-		var cc := _card(v, I18n.t("Kupon kodu"), art("i_coupon"))
-		var coupon := button(I18n.t("Kupon kodunu daxil et"), func(): open_coupon(host), "second")
-		coupon.icon = art("i_coupon")
-		coupon.add_theme_constant_override("icon_max_width", 40)
-		coupon.set_meta("coupon_open", true)
-		cc[1].add_child(coupon)
-		# complaints about the game (scripts/complaints.gd); in a game the button saves it and leaves
-		var cp := _card(v, I18n.t("Şikayətlər"), art("i_complaint"))
-		cp[1].add_child(label(I18n.t("Oyunda nəsə düz işləmir? Bizə yaz, oxuyub cavab verəcəyik."), 17, DIM))
-		if not actions.is_empty() and on_complain.is_valid():
-			cp[1].add_child(label(I18n.t("Oyun yadda qalır, şikayətdən sonra ona qayıda bilərsən."), 15, DIM))
-		var write := button(I18n.t("Şikayət yaz"), func():
-			cover.queue_free()
-			if on_complain.is_valid():
-				on_complain.call()
-			else:
-				open_complaints(), "second")
-		write.icon = art("i_complaint")
-		write.add_theme_constant_override("icon_max_width", 40)
-		write.set_meta("complaints_open", true)
-		if actions.is_empty() or on_complain.is_valid():
-			cp[1].add_child(write)
-		else:
-			cp[0].get_parent().get_parent().queue_free()
-		fit.call_deferred()
-	# the game's own lines (back to the menu, surrender) side by side in the foot, over the gold
-	# button, so they are always in sight however long the cards are
-	if actions.size():
-		var foot_v := VBoxContainer.new()
-		foot_v.add_theme_constant_override("separation", 10)
-		foot.remove_child(done)
-		foot.add_child(foot_v)
-		var ar := HBoxContainer.new()
-		ar.name = "GameActions"
-		ar.add_theme_constant_override("separation", 10)
-		foot_v.add_child(ar)
-		foot_v.add_child(done)
-		for a in actions:
-			var ab := button(a[0], a[2], a[1])
-			if a.size() > 3:
-				ab.icon = art(a[3])
-				ab.expand_icon = false
-				ab.add_theme_constant_override("icon_max_width", 40)
-			ab.custom_minimum_size = Vector2(0, 60)
-			ab.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-			ab.add_theme_font_size_override("font_size", 20)
-			ar.add_child(ab)
-	build.call(build)
-	# open with a short fade and grow, so the window does not just snap in
-	panel.modulate.a = 0.0
-	panel.pivot_offset = Vector2(panel.custom_minimum_size.x / 2.0, 300)
-	panel.scale = Vector2(0.94, 0.94)
-	var tw := panel.create_tween().set_parallel().set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
-	tw.tween_property(panel, "modulate:a", 1.0, 0.16)
-	tw.tween_property(panel, "scale", Vector2.ONE, 0.2)
-	panel.resized.connect(func(): panel.pivot_offset = panel.size / 2.0)
+	SettingsSheet.open_more(host, Tg.unit(host.get_viewport_rect().size), on_text, actions, on_complain)
 
 
 ## A card of the settings: a darker plate with a thin gold rim, its head (icon or a short glyph and
@@ -641,280 +398,9 @@ static func _card(into: Control, text: String, icon: Texture2D, glyph := "") -> 
 	return [h, body]
 
 
-## A hairline between the lines of a card
-static func _hair() -> ColorRect:
-	var r := ColorRect.new()
-	r.color = Color(GOLD, 0.14)
-	r.custom_minimum_size.y = 1
-	r.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	return r
-
-
-## A thin gold rule with a small diamond in the middle, fading out to both sides
-static func _ornament_rule() -> Control:
-	var c := Control.new()
-	c.custom_minimum_size = Vector2(0, 22)
-	c.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	c.draw.connect(func():
-		var y := c.size.y / 2.0
-		var mid := c.size.x / 2.0
-		var reach := c.size.x / 2.0 - 30.0
-		for i in 24:
-			var f0 := float(i) / 24.0
-			var f1 := float(i + 1) / 24.0
-			var col := Color(GOLD, 0.75 * (1.0 - f0))
-			c.draw_line(Vector2(mid + 14 + reach * f0, y), Vector2(mid + 14 + reach * f1, y), col, 1.5)
-			c.draw_line(Vector2(mid - 14 - reach * f0, y), Vector2(mid - 14 - reach * f1, y), col, 1.5)
-		c.draw_colored_polygon(PackedVector2Array([Vector2(mid, y - 6), Vector2(mid + 6, y), Vector2(mid, y + 6), Vector2(mid - 6, y)]), GOLD)
-		c.draw_circle(Vector2(mid - 14, y), 2.0, GOLD)
-		c.draw_circle(Vector2(mid + 14, y), 2.0, GOLD))
-	return c
-
-
 ## A round ✕ (52 px, a comfortable thumb target) with a gold rim
 ## buttons that close a window: Android's Back presses the top one (App.go_back)
 const BACK_CLOSES := "back_closes"
-
-
-static func _close_button(cb: Callable) -> Button:
-	var b := Button.new()
-	b.add_to_group(BACK_CLOSES)
-	b.focus_mode = Control.FOCUS_NONE
-	b.custom_minimum_size = Vector2(52, 52)
-	b.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	b.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
-	b.tooltip_text = I18n.t("Bağla")
-	for st in ["normal", "hover", "pressed", "focus"]:
-		var sb := disc(PANEL2 if st != "hover" else PANEL2.lightened(0.08), 52, Color(GOLD, 0.6))
-		if st == "pressed":
-			sb.bg_color = PANEL2.darkened(0.2)
-		if st == "focus":
-			sb = disc(Color(0, 0, 0, 0), 52)
-		b.add_theme_stylebox_override(st, sb)
-	b.pressed.connect(_click)
-	b.pressed.connect(cb)
-	var cross := Control.new()
-	cross.set_anchors_preset(Control.PRESET_FULL_RECT)
-	cross.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	cross.draw.connect(func():
-		var c := cross.size / 2.0
-		var d := 9.0
-		cross.draw_line(c + Vector2(-d, -d), c + Vector2(d, d), GOLD, 3.0, true)
-		cross.draw_line(c + Vector2(d, -d), c + Vector2(-d, d), GOLD, 3.0, true))
-	b.add_child(cross)
-	return b
-
-
-## One language of App.LANGS as a row: a round code badge ("AZ"), the language's own name and a tick
-## on the chosen one (a gold rim too). The home language window, the profile and the settings use it.
-static func lang_button(code: String, name: String, on: bool, cb: Callable, height := 56.0) -> Button:
-	var b := Button.new()
-	b.focus_mode = Control.FOCUS_NONE
-	b.custom_minimum_size = Vector2(0, height)
-	b.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
-	b.tooltip_text = name
-	var fill := PANEL2.lerp(GOLD, 0.16) if on else PANEL2
-	for st in ["normal", "hover", "pressed", "focus"]:
-		var f := fill
-		if st == "hover":
-			f = fill.lightened(0.06)
-		elif st == "pressed":
-			f = fill.darkened(0.15)
-		var sb := box(f, 14, GOLD if on else LINE)
-		if on:
-			sb.set_border_width_all(2)
-		if st == "focus":
-			sb = box(Color(0, 0, 0, 0), 14)
-		b.add_theme_stylebox_override(st, sb)
-	b.pressed.connect(_click)
-	b.pressed.connect(cb)
-	var row := HBoxContainer.new()
-	row.set_anchors_preset(Control.PRESET_FULL_RECT)
-	row.offset_left = 10
-	row.offset_right = -14
-	row.add_theme_constant_override("separation", 12)
-	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	b.add_child(row)
-	var badge := Label.new()
-	badge.text = code.to_upper()
-	badge.custom_minimum_size = Vector2(height - 18.0, height - 18.0)
-	badge.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	badge.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	badge.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	badge.add_theme_stylebox_override("normal", disc(GOLD if on else Color("201913"), int(height - 18.0), Color(0, 0, 0, 0) if on else LINE))
-	badge.add_theme_font_override("font", font("Commissioner_700Bold"))
-	badge.add_theme_font_size_override("font_size", 14)
-	badge.add_theme_color_override("font_color", ON_GOLD if on else DIM)
-	badge.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	row.add_child(badge)
-	# a long own name ("Bahasa Indonesia") was cut to "Bahasa Indo…" on a phone: smaller letters for it
-	var l := label(name, 20 if name.length() <= 12 else 16, GOLD if on else TEXT, true)
-	l.autowrap_mode = TextServer.AUTOWRAP_OFF
-	l.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
-	l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	l.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	row.add_child(l)
-	var tick := label("✓" if on else "", 22, GOLD, true)
-	tick.custom_minimum_size.x = 22 if on else 0
-	tick.visible = on
-	tick.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	tick.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	row.add_child(tick)
-	return b
-
-
-## All the languages of App.LANGS in a grid; `on_pick` runs after the language was saved
-static func lang_grid(columns: int, on_pick: Callable, height := 56.0) -> GridContainer:
-	var g := GridContainer.new()
-	g.columns = columns
-	g.add_theme_constant_override("h_separation", 8)
-	g.add_theme_constant_override("v_separation", 8)
-	var tree := Engine.get_main_loop() as SceneTree
-	var app = tree.root.get_node_or_null("App") if tree != null else null
-	var langs: Array = app.LANGS if app != null else [["az", "Azərbaycanca"]]
-	for l in langs:
-		var code: String = l[0]
-		var b := lang_button(code, l[1], I18n.lang == code, func():
-			if app != null:
-				app.set_lang(code)
-			else:
-				I18n.lang = code
-			on_pick.call(), height)
-		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		g.add_child(b)
-	return g
-
-
-## One on/off line of the settings: icon, name and a switch on the right (the whole line is the button).
-## Flat, so the lines sit inside one card with hairlines between them.
-static func _switch_row(text: String, icon: Texture2D, on: bool, cb: Callable) -> Button:
-	var b := Button.new()
-	b.focus_mode = Control.FOCUS_NONE
-	b.custom_minimum_size = Vector2(0, 58)
-	b.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
-	for st in ["normal", "hover", "pressed", "focus"]:
-		var sb := box(Color(1, 1, 1, 0.04) if st == "hover" else (Color(1, 1, 1, 0.07) if st == "pressed" else Color(0, 0, 0, 0)), 12)
-		b.add_theme_stylebox_override(st, sb)
-	b.pressed.connect(_click)
-	b.pressed.connect(cb)
-	var row := HBoxContainer.new()
-	row.set_anchors_preset(Control.PRESET_FULL_RECT)
-	row.offset_left = 4
-	row.offset_right = -2
-	row.add_theme_constant_override("separation", 14)
-	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	b.add_child(row)
-	if icon != null:
-		var plate := PanelContainer.new()
-		plate.add_theme_stylebox_override("panel", disc(PANEL2 if on else Color("201913"), 40, Color(GOLD, 0.35) if on else LINE, 7))
-		plate.custom_minimum_size = Vector2(40, 40)
-		plate.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-		plate.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		var ic := TextureRect.new()
-		ic.texture = icon
-		ic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-		ic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-		ic.modulate = Color.WHITE if on else Color(1, 1, 1, 0.4)
-		ic.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		plate.add_child(ic)
-		row.add_child(plate)
-	var l := label(text, 21, TEXT if on else DIM, true)
-	l.autowrap_mode = TextServer.AUTOWRAP_OFF
-	l.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
-	l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	l.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	row.add_child(l)
-	var sw := _switch(on)
-	row.add_child(sw)
-	return b
-
-
-## An on/off switch: a gold track with a dark knob on the right when on, a dark one on the left when off
-static func _switch(on: bool) -> Control:
-	var sw := Control.new()
-	sw.custom_minimum_size = Vector2(62, 34)
-	sw.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	sw.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	sw.draw.connect(func():
-		var r := Rect2(Vector2(sw.size.x - 62.0, (sw.size.y - 34.0) / 2.0), Vector2(62, 34))
-		var track := StyleBoxFlat.new()
-		track.bg_color = GOLD if on else Color("201913")
-		track.border_color = GOLD_DEEP if on else Color(DIM, 0.45)
-		track.set_border_width_all(2)
-		track.set_corner_radius_all(17)
-		sw.draw_style_box(track, r)
-		var d := r.size.y - 8.0
-		var x := r.position.x + (r.size.x - d - 4.0 if on else 4.0)
-		var c := Vector2(x + d / 2.0, r.position.y + r.size.y / 2.0)
-		sw.draw_circle(c + Vector2(0, 1.5), d / 2.0, Color(0, 0, 0, 0.3))
-		sw.draw_circle(c, d / 2.0, ON_GOLD if on else DIM))
-	return sw
-
-
-## The level of one sound part under its switch: a gold slider and the percent. Dragging changes the
-## sound at once; letting go saves it and redraws the cards (`done`), as a level of 0 switches the part off.
-static func _volume_row(key: String, what: String, done: Callable) -> HBoxContainer:
-	var row := HBoxContainer.new()
-	row.add_theme_constant_override("separation", 12)
-	row.custom_minimum_size.y = 44
-	var pad := Control.new()
-	pad.custom_minimum_size.x = 58
-	pad.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	row.add_child(pad)
-	var sl := volume_slider(Sfx.level(key) if Sfx.get(key) else 0.0)
-	sl.name = "Volume_" + key
-	sl.tooltip_text = I18n.t("{what}: səs səviyyəsi", {"what": what})
-	row.add_child(sl)
-	var pc := label("%d%%" % roundi(sl.value * 100.0), 18, DIM)
-	pc.custom_minimum_size.x = 62
-	pc.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-	pc.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	row.add_child(pc)
-	sl.value_changed.connect(func(x: float):
-		pc.text = "%d%%" % roundi(x * 100.0)
-		Sfx.set_level(key, x, false))
-	var finish := func():
-		Sfx.set_level(key, sl.value, true)
-		if key == "sfx":
-			Sfx.click()
-		done.call_deferred()
-	sl.drag_ended.connect(func(_changed: bool): finish.call())
-	sl.gui_input.connect(func(e: InputEvent):
-		if e is InputEventMouseButton and not e.pressed and e.button_index == MOUSE_BUTTON_LEFT and not sl.has_meta("dragging"):
-			finish.call())
-	sl.drag_started.connect(func(): sl.set_meta("dragging", true))
-	return row
-
-
-## A gold slider 0..1 on a dark track, with a round gold knob (big enough for a thumb)
-static func volume_slider(v: float) -> HSlider:
-	var sl := HSlider.new()
-	sl.min_value = 0.0
-	sl.max_value = 1.0
-	sl.step = 0.05
-	sl.value = v
-	sl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	sl.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	sl.custom_minimum_size = Vector2(120, 40)
-	sl.focus_mode = Control.FOCUS_NONE
-	sl.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
-	var track := box(Color("201913"), 6, Color(DIM, 0.45))
-	track.set_border_width_all(1)
-	track.content_margin_top = 5
-	track.content_margin_bottom = 5
-	var fill := box(GOLD, 6, GOLD_DEEP)
-	fill.set_border_width_all(1)
-	fill.content_margin_top = 5
-	fill.content_margin_bottom = 5
-	sl.add_theme_stylebox_override("slider", track)
-	sl.add_theme_stylebox_override("grabber_area", fill)
-	sl.add_theme_stylebox_override("grabber_area_highlight", fill)
-	sl.add_theme_icon_override("grabber", _knob(30, GOLD))
-	sl.add_theme_icon_override("grabber_highlight", _knob(30, GOLD.lightened(0.18)))
-	sl.add_theme_icon_override("grabber_disabled", _knob(30, DIM))
-	return sl
 
 
 static var _knobs := {}
@@ -946,90 +432,7 @@ static func _knob(d: int, c: Color) -> Texture2D:
 
 ## The coupon window: type a code from a post, the server gives its Qut once per account
 static func open_coupon(host: Control) -> void:
-	if not Net.logged_in():
-		App.go("account")
-		return
-	var cover := ColorRect.new()
-	cover.color = Color(0.04, 0.03, 0.02, 0.72)
-	cover.set_anchors_preset(Control.PRESET_FULL_RECT)
-	cover.set_meta("coupon", true)
-	cover.gui_input.connect(func(e: InputEvent):
-		if (e is InputEventMouseButton or e is InputEventScreenTouch) and e.pressed:
-			cover.queue_free())
-	host.add_child(cover)
-	var center := CenterContainer.new()
-	center.set_anchors_preset(Control.PRESET_FULL_RECT)
-	center.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	cover.add_child(center)
-	var panel := PanelContainer.new()
-	panel.add_theme_stylebox_override("panel", Yurt.small_box("yt_panel", int(Yurt.PANEL_CORNER), 0.62, Vector4(26, 22, 26, 24)))
-	panel.custom_minimum_size.x = minf(560.0, host.get_viewport_rect().size.x - 28.0)
-	panel.gui_input.connect(func(e: InputEvent): panel.accept_event())
-	center.add_child(panel)
-	var v := VBoxContainer.new()
-	v.add_theme_constant_override("separation", 14)
-	panel.add_child(v)
-	var hr := HBoxContainer.new()
-	hr.add_theme_constant_override("separation", 12)
-	v.add_child(hr)
-	var ic := TextureRect.new()
-	ic.texture = art("i_coupon")
-	ic.custom_minimum_size = Vector2(44, 44)
-	ic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	ic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	hr.add_child(ic)
-	var t := title(I18n.upper(I18n.t("Kupon kodu")), 28, Yurt.LABEL_GOLD)
-	t.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	t.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	hr.add_child(t)
-	hr.add_child(Screens.close_btn(func(): cover.queue_free()))
-	v.add_child(label(I18n.t("Instagram və başqa yerlərdə paylaşdığımız kodu yaz, Qut qazan. Hər kod bir hesaba bir dəfə keçir."), 17, DIM, true))
-	var e := LineEdit.new()
-	e.name = "CouponEdit"
-	e.placeholder_text = I18n.t("Kupon kodu")
-	e.custom_minimum_size.y = 58
-	e.max_length = 32
-	e.add_theme_font_override("font", font("Commissioner_700Bold"))
-	e.add_theme_font_size_override("font_size", 24)
-	e.alignment = HORIZONTAL_ALIGNMENT_CENTER
-	e.text_changed.connect(func(x: String):
-		var up := x.replace("İ", "I").replace("ı", "I").to_upper()
-		if up != x:
-			var col := e.caret_column
-			e.text = up
-			e.caret_column = col)
-	v.add_child(e)
-	var say := label("", 17, DIM, true)
-	say.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	v.add_child(say)
-	var busy := [false]
-	var go := func():
-		var code := e.text.strip_edges().replace("İ", "I").replace("ı", "I").to_upper()
-		if code == "":
-			say.text = I18n.t("Kupon kodunu yaz")
-			say.add_theme_color_override("font_color", DANGER)
-			return
-		if busy[0]:
-			return
-		busy[0] = true
-		say.text = I18n.t("Yoxlanılır…")
-		say.add_theme_color_override("font_color", DIM)
-		var r: Dictionary = await Store.wallet_act("promo", {"code": code})
-		busy[0] = false
-		if not is_instance_valid(say):
-			return
-		if not r.ok:
-			say.text = String(r.get("error", ""))
-			say.add_theme_color_override("font_color", DANGER)
-			return
-		e.text = ""
-		say.text = I18n.t("Kupon qəbul olundu: +{q} Qut", {"q": int(r.result.get("qut", 0))})
-		say.add_theme_color_override("font_color", OK)
-	var ok_b := Yurt.gold_button(I18n.upper(I18n.t("Təsdiqlə")), go, true, 60.0)
-	ok_b.name = "CouponGo"
-	v.add_child(ok_b)
-	e.text_submitted.connect(func(_x): go.call())
-	e.grab_focus.call_deferred()
+	SettingsSheet.open_coupon(host, Tg.unit(host.get_viewport_rect().size))
 
 
 ## The complaints page (or the account page first); it comes back to the home screen
@@ -1116,22 +519,6 @@ static func is_wide(c: Control) -> bool:
 	return s.x > s.y and s.x >= 1100.0
 
 
-## Which side-menu item a screen belongs to (lobby, setup, account → Online; setting up a game
-## against the computer or on one device → Ana menyu)
-static func nav_section(root: Control) -> String:
-	var here := root.scene_file_path.get_file().get_basename()
-	if here in ["online", "profile", "store", "home"]:
-		return here
-	if here == "achievements":
-		return "profile"
-	if here == "setup":
-		var m = root.get("mode")
-		return "online" if m in ["create", "join", "seat", "room"] else "home"
-	if here == "academy":
-		return "home"
-	return "online"
-
-
 ## A menu screen in the yurt frame: "‹", the title, a scrolling body and a bottom bar in the panel.
 ## Returns [body: VBoxContainer, bottom: VBoxContainer, header: HBoxContainer (room for buttons on the right)]
 static func nav_page(root: Control, active: String, title_text: String, back: Callable, opts := {}) -> Array:
@@ -1173,37 +560,5 @@ static func _restore_scroll(sc: ScrollContainer, y: int) -> void:
 static func page(root: Control, title_text: String, back: Callable) -> Array:
 	var f := Yurt.frame(root, title_text, back)
 	return [f.body, f.bottom]
-
-
-## A portrait in a gold ring (the face is clipped to the circle)
-static func round_face(tex: Texture2D, size := 76.0) -> Control:
-	var holder := Panel.new()
-	holder.custom_minimum_size = Vector2(size, size)
-	holder.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	holder.clip_children = CanvasItem.CLIP_CHILDREN_AND_DRAW
-	var bg := StyleBoxFlat.new()
-	bg.bg_color = PANEL2
-	bg.set_corner_radius_all(int(size / 2.0))
-	holder.add_theme_stylebox_override("panel", bg)
-	var face := TextureRect.new()
-	face.texture = tex
-	face.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	face.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
-	face.set_anchors_preset(Control.PRESET_FULL_RECT)
-	face.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	holder.add_child(face)
-	var ring := Panel.new()
-	ring.set_anchors_preset(Control.PRESET_FULL_RECT)
-	ring.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var rs := StyleBoxFlat.new()
-	rs.bg_color = Color(0, 0, 0, 0)
-	rs.set_corner_radius_all(int(size / 2.0))
-	rs.set_border_width_all(maxi(2, roundi(size / 28.0)))
-	rs.border_color = GOLD
-	ring.add_theme_stylebox_override("panel", rs)
-	holder.add_child(ring)
-	return holder
-
-
 
 

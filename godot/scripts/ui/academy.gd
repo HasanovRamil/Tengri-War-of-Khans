@@ -1,8 +1,10 @@
 class_name AcademyScreen
 extends Control
 
-## "Təlim": one card for the guided first game (nothing else on the way in), and a short rule guide
+## "Akademiya", in the look of ui/tg.gd: one card for the guided first game (nothing else on the way in), and a short rule guide
 ## behind its own button that is read chapter by chapter (no list of chapters).
+
+const Tg := preload("res://scripts/ui/tg.gd")
 
 const LESSONS := [
 	["RESURSLAR — nə nəyə lazımdır", "Oyunda 4 resurs var. Ət kəndli və əsgər hazırlamağa, taxta və daş bina tikməyə, qızıl araşdırmaya və güclü əsgərlərə gedir. Hər şəhər hər tur 1 qızıl, hər 2 səviyyəsinə görə daha 1 qızıl verir: 5-ci səviyyəli şəhər 3 qızıl gətirir. Nə qədər resursun olduğunu və hər tur nə qədər gələcəyini ekranın yuxarısında görürsən."],
@@ -24,6 +26,27 @@ const LESSONS := [
 ]
 
 
+## The pictures over a chapter, from the game's own art (in the order of LESSONS)
+const PICTURES := [
+	["ui/r_food", "ui/r_wood", "ui/r_stone", "ui/r_gold"],
+	["buildings/farm_1", "buildings/gatherer_1", "buildings/fishery_1"],
+	["buildings/lumber_1", "buildings/lumber_3", "buildings/hunter_3"],
+	["map/city_3d/capital_01", "map/city_3d/capital_05"],
+	["buildings/barracks_1", "buildings/barracks_2", "buildings/barracks_3"],
+	["soldiers/ottomanEpic_spearman", "soldiers/ottomanEpic_archer", "soldiers/ottomanEpic_rider"],
+	["kings/greatHuns_2", "map/city_3d/capital_04"],
+	["techs/farming", "techs/horsemanship", "techs/forestry", "techs/mining", "techs/sailing"],
+	["soldiers/ottomanEpic_warrior", "soldiers/ottomanEpic_horseArcher"],
+	["soldiers/ottomanEpic_warrior", "ui/tg_i_swords", "soldiers/byzantium_warrior"],
+	["soldiers/ottomanEpic_spearman", "map/city_3d/capital_02"],
+	["buildings/port_1", "buildings/port_3"],
+	["ui/r_wood", "buildings/market", "ui/r_gold"],
+	["kings/seljuk_1", "techs/embassy", "kings/byzantium_1"],
+	["soldiers/ottomanEpic_catapult", "ui/tg_i_flame", "buildings/farm_3"],
+	["kings/ottoman_1", "ui/tg_i_trophy", "kings/europeanHuns_2"]
+]
+
+
 ## -1 = the start card; 0… = the guide's chapter being read
 var _selected := -1
 ## set before App.go("academy") to open the rule guide at once (the home screen's "i" button)
@@ -41,176 +64,204 @@ func _ready() -> void:
 
 
 func _build() -> void:
-	# the yurt frame: "‹" (back to the lessons, or home), the title, the panel
-	var fr := Yurt.frame(self, I18n.t("Oyun bələdçisi") if _selected >= 0 else I18n.t("Akademiya"), func():
-		if _selected < 0:
+	var reading := _selected >= 0
+	var parts := Tg.page(self, I18n.t("Oyun bələdçisi") if reading else I18n.t("Akademiya"), func():
+		if not reading:
 			App.go("home")
 		else:
 			_selected = -1
-			_build(), {"scroll": _selected < 0, "no_panel": _selected < 0})
-	_u = fr.u
-	_wide = fr.wide
-	var page: VBoxContainer = fr.body
-	page.add_theme_constant_override("separation", int(14 * _u))
-
-	if _selected < 0:
+			_build(), {"section": 3, "page": "guide:%d" % _selected if reading else "academy"})
+	_u = parts.u
+	_wide = parts.wide
+	var page: VBoxContainer = parts.body
+	page.add_theme_constant_override("separation", int(8 * _u))
+	if reading:
+		_chapter(page)
+	else:
 		_start_card(page)
 		_lessons(page)
-	else:
-		_chapter(page)
 
 
 var _u := 1.0
 var _wide := false
 
 
-func _text(text: String, size_px: float, color: Color) -> Label:
-	var l := UiKit.label(text, int(size_px * _u), color, true)
-	l.set_meta("ts", true)
-	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	l.add_theme_color_override("font_outline_color", Yurt.OUTLINE)
-	l.add_theme_constant_override("outline_size", maxi(2, roundi(size_px * 0.16 * _u)))
+func _t(text: String, px: float, color: Color, wrap := true, font := Tg.BOLD) -> Label:
+	var l := Tg.words(text, px * _u, color, wrap, font)
+	l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	return l
 
 
-## The way in: the guided first game, in a carved box with the gold "Başlayaq!"
-func _start_card(page: VBoxContainer) -> void:
-	var panel := PanelContainer.new()
-	panel.name = "TutorialCard"
-	panel.add_theme_stylebox_override("panel", Yurt.box_of("yt_panel_s", 43, 1.0, Vector4(22, 18, 22, 20) * _u))
-	page.add_child(panel)
-	var h := HBoxContainer.new()
-	h.add_theme_constant_override("separation", int(16 * _u))
-	panel.add_child(h)
-	var icon := TextureRect.new()
-	icon.texture = UiKit.art("m_compass")
-	icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	icon.custom_minimum_size = Vector2(96, 96) * _u
-	icon.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	h.add_child(icon)
-	var col := VBoxContainer.new()
-	col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	col.add_theme_constant_override("separation", int(6 * _u))
-	h.add_child(col)
-	col.add_child(_text(I18n.upper(I18n.t("Rəhbərli ilk oyun")), 14, Yurt.LABEL_GOLD))
-	col.add_child(_text(I18n.t("Oyunu addım-addım öyrən"), 24, Yurt.CREAM))
-	col.add_child(_text(I18n.t("Kiçik xəritədə bir rəqibə qarşı oynayırsan. Hər addımda nə etməli olduğun yazılır; onu edəndə təlim özü davam edir."), 16, Yurt.SOFT))
-	col.add_child(_text(I18n.t("{n} addım · istənilən an dayandıra bilərsən", {"n": Tutorial.STEPS.size()}), 14, Yurt.SOFT))
-	var start := Yurt.gold_button(I18n.upper(I18n.t("Başlayaq!")), func(): App.ask_new_game(self, App.start_tutorial), true, 58.0 * _u)
-	start.name = "Start"
-	col.add_child(start)
-
-
-## "TƏLİM DƏRSLƏRİ": the guide's chapters as wooden cards, each opens at its own page
-func _lessons(page: VBoxContainer) -> void:
-	var box := PanelContainer.new()
-	box.name = "Lessons"
-	box.add_theme_stylebox_override("panel", Yurt.box_of("yt_panel_s", 43, 1.0, Vector4(18, 16, 18, 18) * _u))
-	page.add_child(box)
+func _v(sep := 4.0) -> VBoxContainer:
 	var v := VBoxContainer.new()
-	v.add_theme_constant_override("separation", int(10 * _u))
-	box.add_child(v)
-	v.add_child(Yurt.section(I18n.t("Təlim dərsləri"), 21.0 * _u))
+	v.add_theme_constant_override("separation", int(sep * _u))
+	v.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	v.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	return v
+
+
+func _h(sep := 12.0) -> HBoxContainer:
+	var h := HBoxContainer.new()
+	h.add_theme_constant_override("separation", int(sep * _u))
+	h.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	return h
+
+
+## "RESURSLAR — nə nəyə lazımdır": the part before the dash is the chapter, the rest its title
+func _names(i: int) -> Array:
+	var parts := I18n.t(LESSONS[i][0]).split(" — ", true, 1)
+	var chapter: String = parts[0]
+	# written in capitals; here like every other name, "Resurslar"
+	if chapter == I18n.upper(chapter):
+		var rest := chapter.substr(1)
+		if I18n.lang in ["az", "tr"]:
+			rest = rest.replace("İ", "i").replace("I", "ı")
+		chapter = chapter.left(1) + rest.to_lower()
+	var name: String = parts[1] if parts.size() > 1 else ""
+	return [chapter, name.left(1).to_upper() + name.substr(1)]
+
+
+## The lesson's number on a cut gold stone
+func _stone(i: int, sz: float) -> Control:
+	var c := Control.new()
+	c.custom_minimum_size = Vector2(sz, sz) * _u
+	c.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	c.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	c.draw.connect(func():
+		Tg.poly(c, Tg.diamond(c.size / 2.0, sz * 0.48 * _u), Tg.GOLD_LOW)
+		Tg.poly(c, Tg.diamond(c.size / 2.0, sz * 0.42 * _u), Tg.GOLD_HI))
+	var l := Tg.label(str(i + 1), sz * 0.4 * _u, Tg.INK, sz * _u, Tg.TITLE_BOLD, HORIZONTAL_ALIGNMENT_CENTER)
+	l.position.y = (sz * _u - l.size.y) / 2.0
+	c.add_child(l)
+	return c
+
+
+## The way in: the guided first game with the gold "Başlayaq!"
+func _start_card(page: VBoxContainer) -> void:
+	var panel := Tg.plate(Tg.PANEL, Vector2(14, 12) * _u)
+	panel.name = "TutorialCard"
+	page.add_child(panel)
+	var v := _v(8)
+	panel.add_child(v)
+	var h := _h(12)
+	v.add_child(h)
+	var col := _v(3)
+	col.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	h.add_child(col)
+	col.add_child(_t(I18n.t("Rəhbərli ilk oyun"), 16, Tg.LIGHT_GOLD, true, Tg.HEAVY))
+	col.add_child(_t(I18n.t("Oyunu addım-addım öyrən"), 24, Tg.TEXT, true, Tg.TITLE))
+	col.add_child(_t(I18n.t("{n} addım · istənilən an dayandıra bilərsən", {"n": Tutorial.STEPS.size()}), 15, Tg.MUTED))
+	var ground := Tg.plate(Color("1f626a"), Vector2(3, 3) * _u)
+	ground.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
+	ground.add_child(Tg.pic(load("res://art/kings/greatHuns_2.webp"), Vector2(116, 116) * _u))
+	h.add_child(ground)
+	v.add_child(_t(I18n.t("Kiçik xəritədə bir rəqibə qarşı oynayırsan. Hər addımda nə etməli olduğun yazılır; onu edəndə təlim özü davam edir."), 16, Tg.TEXT, true, Tg.BODY))
+	var start := Tg.button(I18n.t("Başlayaq!"), func(): App.ask_new_game(self, App.start_tutorial), true, _u, 60.0)
+	start.name = "Start"
+	if _wide:
+		start.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+		start.custom_minimum_size.x = 360.0 * _u
+	v.add_child(start)
+
+
+## The guide's chapters, a row each; a tap anywhere on the row opens it
+func _lessons(page: VBoxContainer) -> void:
+	var head := _h(8)
+	head.add_child(_t(I18n.t("Təlim dərsləri"), 20, Tg.TEXT, false, Tg.TITLE))
+	head.add_child(Tg.words(str(LESSONS.size()), 17 * _u, Tg.LIGHT_GOLD, false, Tg.HEAVY))
+	page.add_child(head)
 	var grid := GridContainer.new()
+	grid.name = "Lessons"
 	grid.columns = 2 if _wide else 1
-	grid.add_theme_constant_override("h_separation", int(10 * _u))
-	grid.add_theme_constant_override("v_separation", int(10 * _u))
-	v.add_child(grid)
+	grid.add_theme_constant_override("h_separation", int(6 * _u))
+	grid.add_theme_constant_override("v_separation", int(5 * _u))
+	page.add_child(grid)
 	for i in LESSONS.size():
-		var parts := I18n.t(LESSONS[i][0]).split(" — ", true, 1)
-		var chapter: String = parts[0]
-		var name: String = parts[1] if parts.size() > 1 else ""
-		if name != "":
-			name = name.left(1).to_upper() + name.substr(1)
-		var card := PanelContainer.new()
+		var names := _names(i)
+		var card := Tg.plate(Tg.PANEL, Vector2(10, 6) * _u)
 		card.name = "Lesson%d" % i
 		card.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		card.add_theme_stylebox_override("panel", Yurt.box_of("lp_wood", 18, 1.0, Vector4(12, 10, 12, 10) * _u))
+		card.custom_minimum_size.y = 56.0 * _u
 		grid.add_child(card)
-		var h := HBoxContainer.new()
-		h.add_theme_constant_override("separation", int(12 * _u))
+		var h := _h(12)
 		card.add_child(h)
-		# the lesson's number on a dark carved square
-		var num := PanelContainer.new()
-		num.add_theme_stylebox_override("panel", Yurt.small_box("lp_sq_dark", 12, 1.6, Vector4.ZERO))
-		num.custom_minimum_size = Vector2(56, 56) * _u
-		num.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-		var nl := _text(str(i + 1), 24, Yurt.LABEL_GOLD)
-		nl.autowrap_mode = TextServer.AUTOWRAP_OFF
-		nl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		nl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-		num.add_child(nl)
-		h.add_child(num)
-		var tv := VBoxContainer.new()
-		tv.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		h.add_child(_stone(i, 44.0))
+		var tv := _v(0)
 		tv.alignment = BoxContainer.ALIGNMENT_CENTER
-		tv.add_theme_constant_override("separation", int(2 * _u))
 		h.add_child(tv)
-		tv.add_child(_text(chapter, 18, Yurt.CREAM))
-		if name != "":
-			tv.add_child(_text(name, 14, Yurt.SOFT))
-		var open := Yurt.plate_button(I18n.upper(I18n.t("Aç")), func(): _selected = i; _build(), null, true, 42.0 * _u)
-		open.autowrap_mode = TextServer.AUTOWRAP_OFF
-		open.custom_minimum_size.x = 84.0 * _u
-		open.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-		h.add_child(open)
+		tv.add_child(_t(names[0], 18, Tg.TEXT, true, Tg.HEAVY))
+		if names[1] != "":
+			tv.add_child(_t(names[1], 16, Tg.MUTED, true, Tg.BODY))
+		var arrow := Control.new()
+		arrow.custom_minimum_size = Vector2(16, 20) * _u
+		arrow.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		arrow.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		arrow.draw.connect(func(): arrow.draw_polyline(PackedVector2Array([Vector2(4, 3) * _u, Vector2(12, 10) * _u, Vector2(4, 17) * _u]), Tg.RIM, 3.0 * _u, true))
+		h.add_child(arrow)
+		var open := Tg.tap(null, Rect2(), func():
+			_selected = i
+			_build())
+		open.name = "Open"
+		open.mouse_filter = Control.MOUSE_FILTER_PASS
+		open.tooltip_text = names[0]
+		card.add_child(open)
 
 
-## One chapter of the guide, on a parchment-coloured plate, with the way to the one before and after
+## One chapter of the guide: its pictures, the name, the text, and the way to the one before and after
 func _chapter(page: VBoxContainer) -> void:
-	var lesson: Array = LESSONS[_selected]
-	# "RESURSLAR — nə nəyə lazımdır": the part before the dash is the chapter, the rest its title
-	var parts := I18n.t(lesson[0]).split(" — ", true, 1)
-	var chapter: String = parts[0]
-	var name: String = parts[1] if parts.size() > 1 else ""
-	if name != "":
-		name = name.left(1).to_upper() + name.substr(1)
+	var names := _names(_selected)
+	var whole := _v(0)
+	page.add_child(whole)
+	var show := Tg.plate(Color("1f626a"), Vector2(8, 8) * _u)
+	show.name = "Pictures"
+	whole.add_child(show)
+	var row := _h(6)
+	row.alignment = BoxContainer.ALIGNMENT_CENTER
+	show.add_child(row)
+	var list: Array = PICTURES[_selected]
+	var room := (640.0 if _wide else 330.0) / list.size() - 6.0
+	# a short phone keeps "Növbəti" in sight
+	var tall := 130.0 if size.y / _u > 760.0 or _wide else 78.0
+	for name in list:
+		var path := "res://art/%s.webp" % name
+		if not ResourceLoader.exists(path):
+			continue
+		# the small icons stay small beside the big pictures
+		var small: bool = String(name).begins_with("ui/") or String(name).begins_with("techs/")
+		var w := minf(room, 66.0 if small else 150.0)
+		row.add_child(Tg.pic(load(path), Vector2(w, tall) * _u))
+	var panel := Tg.plate(Tg.PANEL, Vector2(16, 14) * _u)
+	whole.add_child(panel)
+	var v := _v(12)
+	panel.add_child(v)
+	var h := _h(12)
+	v.add_child(h)
+	h.add_child(_stone(_selected, 50.0))
+	var tv := _v(0)
+	tv.alignment = BoxContainer.ALIGNMENT_CENTER
+	h.add_child(tv)
+	tv.add_child(_t(names[0], 26, Tg.TEXT, true, Tg.TITLE))
+	if names[1] != "":
+		tv.add_child(_t(names[1], 17, Tg.LIGHT_GOLD))
+	var text := _t(I18n.t(LESSONS[_selected][1]), 19, Tg.TEXT, true, Tg.BODY)
+	text.add_theme_constant_override("line_spacing", roundi(5 * _u))
+	v.add_child(text)
 
-	var over := _text("%d. %s" % [_selected + 1, chapter], 24, Yurt.LABEL_GOLD)
-	over.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	page.add_child(over)
-	if name != "":
-		var head := _text(name, 18, Yurt.CREAM)
-		head.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		page.add_child(head)
-
-	var scroll := ScrollContainer.new()
-	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	scroll.scroll_deadzone = 12
-	page.add_child(scroll)
-	var panel := PanelContainer.new()
-	panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	# the parchment of the mock-up: the wooden plate, lightened
-	var sb := UiKit.box(Color("e9d8b4"), 6, Color("6b4526"))
-	sb.set_border_width_all(3)
-	sb.content_margin_left = 22 * _u
-	sb.content_margin_right = 22 * _u
-	sb.content_margin_top = 18 * _u
-	sb.content_margin_bottom = 18 * _u
-	sb.shadow_color = Color(0, 0, 0, 0.4)
-	sb.shadow_size = 6
-	panel.add_theme_stylebox_override("panel", sb)
-	scroll.add_child(panel)
-	var description := UiKit.label(I18n.t(lesson[1]), int(19 * _u), Color("3a2410"))
-	description.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	panel.add_child(description)
-
-	var actions := HBoxContainer.new()
-	actions.add_theme_constant_override("separation", int(10 * _u))
+	var actions := _h(10)
 	page.add_child(actions)
-	var prev := Yurt.plate_button(I18n.t("Əvvəlki"), func(): _selected -= 1; _build(), null, _selected > 0, 54.0 * _u)
-	prev.custom_minimum_size.x = 150.0 * _u
-	actions.add_child(prev)
-	var step := _text("%d / %d" % [_selected + 1, LESSONS.size()], 18, Yurt.SOFT)
-	step.autowrap_mode = TextServer.AUTOWRAP_OFF
-	step.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	step.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	actions.add_child(step)
 	var last := _selected + 1 >= LESSONS.size()
-	var next := Yurt.gold_button(I18n.upper(I18n.t("Bitir") if last else I18n.t("Növbəti")), func():
+	var prev := Tg.button(I18n.t("Əvvəlki"), func():
+		_selected -= 1
+		_build(), false, _u, 54.0, _selected > 0, "", 20.0)
+	prev.name = "Prev"
+	prev.custom_minimum_size.x = 130.0 * _u
+	actions.add_child(prev)
+	var step := _t("%d / %d" % [_selected + 1, LESSONS.size()], 18, Tg.TEXT, false, Tg.HEAVY)
+	step.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	actions.add_child(step)
+	var next := Tg.button(I18n.t("Bitir") if last else I18n.t("Növbəti"), func():
 		_selected = -1 if last else _selected + 1
-		_build(), true, 54.0 * _u)
-	next.custom_minimum_size.x = 150.0 * _u
+		_build(), true, _u, 54.0, true, "", 20.0)
+	next.name = "Next"
+	next.custom_minimum_size.x = 130.0 * _u
 	actions.add_child(next)

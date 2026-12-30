@@ -79,7 +79,7 @@ func _run() -> void:
 		var scr := get_tree().current_scene
 		await _fill(scr, _games(), _open())
 		var view := (scr as Control).get_viewport_rect()
-		for n in ["Back", "Bell", "Status", "QuickGame", "CreateRoom", "JoinRoom", "CodeEdit", "Home"]:
+		for n in ["Back", "Bell", "Status", "QuickGame", "CreateRoom", "JoinRoom", "CodeEdit"]:
 			var b := scr.find_child(n, true, false) as Control
 			_check(b != null, "%s: %s is there" % [s[0], n])
 			if b != null:
@@ -120,7 +120,7 @@ func _run() -> void:
 	_check(_now() == "store", "locked: the big button opens the store (got %s)" % _now())
 	Store.premium = true
 	# the taps go where they should
-	for t in [["Back", "home"], ["Home", "home"], ["Bell", "friends"], ["Status", "profile"], ["CreateRoom", "setup"], ["QuickGame", "setup"]]:
+	for t in [["Back", "home"], ["Bell", "friends"], ["Status", "profile"], ["CreateRoom", "setup"], ["QuickGame", "setup"]]:
 		App.go("online")
 		await _frames(4)
 		await _fill(get_tree().current_scene, _games(), _open())

@@ -36,19 +36,19 @@ const EYE_POINTS := [
 ]
 
 const TERRAIN := {
-	"field": Color("a5cf5e"),
-	"forest": Color("8fbf55"),
-	"mountain": Color("b9ad97"),
-	"water": Color("5cb8e8"),
-	"ocean": Color("2c6fae"),
+	"field": Color("9db05a"),
+	"forest": Color("839a47"),
+	"mountain": Color("93a650"),
+	"water": Color("4e98ae"),
+	"ocean": Color("34748c"),
 }
-const SEA := Color("2c6fae")
+const SEA := Color("0a252d") ## beyond the map
 const TOP := {
-	"field": Color("a5cf5e"),
-	"forest": Color("8fbf55"),
-	"mountain": Color("b9ad97"),
-	"water": Color("5cb8e8"),
-	"ocean": Color("3f92d6"),
+	"field": Color("9db05a"),
+	"forest": Color("839a47"),
+	"mountain": Color("93a650"),
+	"water": Color("4e98ae"),
+	"ocean": Color("34748c"),
 }
 
 const CITY_ART_LEVELS := 12
@@ -459,7 +459,7 @@ func _block(t: Dictionary, p: Vector2) -> void:
 		else:
 			_wave(q + Vector2(-6, -4), 6.0, -2.0, MapArt.tint(top, 0.25), 1.2)
 		return
-	var soil := Color("8a7d69") if t.terrain == "mountain" else Color("9a6b3f")
+	var soil := Color("7d5030")
 	var hw := TW * 0.5
 	var hh := TH * 0.5
 	var dp := MapArt.DEPTH
@@ -471,8 +471,17 @@ func _block(t: Dictionary, p: Vector2) -> void:
 	if pic != null:
 		_paint_tile(pic, p)
 	else:
-		draw_colored_polygon(diamond(p), top)
+		# fields in two greens, so the ground does not read as one flat sheet
+		draw_colored_polygon(diamond(p), Color("93a650") if t.terrain == "field" and (c_even(t)) else top)
+		if t.terrain == "field" and posmod(int(t.x) * 5 + int(t.y) * 3, 7) == 0 and t.get("building") == null and t.get("city") == null:
+			var g := Color("7c9040")
+			for blade in [[Vector2(-2.6, 2), Vector2(-4.2, -2.4)], [Vector2(0, 2), Vector2(0, -3.2)], [Vector2(2.6, 2), Vector2(4.2, -1.6)]]:
+				draw_line(p + blade[0], p + blade[1], g, 1.5, true)
 		draw_polyline(PackedVector2Array([p + Vector2(-hw, 0), p + Vector2(0, -hh), p + Vector2(hw, 0)]), MapArt.tint(top, 0.25), 1.0, true)
+
+
+static func c_even(t: Dictionary) -> bool:
+	return (int(t.x) + int(t.y)) % 2 == 0
 
 
 func _wave(from: Vector2, w: float, lift: float, col: Color, width: float) -> void:
@@ -615,12 +624,12 @@ func _borders(t: Dictionary) -> void:
 		if not n.is_empty() and n.get("owner") == own:
 			continue
 		if is_me:
-			var sh := Color(0.06, 0.08, 0.10, 0.50)
-			var wcol := Color(0.99, 0.99, 0.96, 0.96)
-			draw_line(a, b, sh, 4.6, true)
-			draw_line(a, b, wcol, 2.6, true)
-			draw_circle(a, 1.4, wcol)
-			draw_circle(b, 1.4, wcol)
+			# my land: a rope of cream stitches on dark leather
+			draw_line(a, b, Color("4f2f1a"), 4.4, true)
+			draw_circle(a, 2.2, Color("4f2f1a"))
+			draw_circle(b, 2.2, Color("4f2f1a"))
+			for k in 4:
+				draw_line(a.lerp(b, (k + 0.2) / 4.0), a.lerp(b, (k + 0.8) / 4.0), Color("fff1d2"), 2.2, true)
 		else:
 			var ocol := Color(0.95, 0.90, 0.72, 0.62)
 			var _p1: Vector2 = a.lerp(b, 0.08)
@@ -640,10 +649,11 @@ func _eye(p: Vector2) -> void:
 
 
 func _cloud(p: Vector2) -> void:
-	draw_colored_polygon(diamond(p + Vector2(0, -2)), Color("f4f1ea"))
-	draw_circle(p + Vector2(-14, -2), 10.0, Color("fbfaf6"))
-	draw_circle(p + Vector2(2, -8), 13.0, Color("ffffff"))
-	draw_circle(p + Vector2(16, -1), 9.0, Color("f8f6f0"))
+	# land nobody has seen: the night-turquoise of the panels with a stitched grid
+	var d := diamond(p)
+	draw_colored_polygon(d, Color("0d2d36"))
+	for e in [[d[0], d[1]], [d[1], d[2]]]:
+		draw_dashed_line(e[0], e[1], Color("1e4c57"), 1.4, 4.5, true, false)
 
 
 var viewer_id: String = ""

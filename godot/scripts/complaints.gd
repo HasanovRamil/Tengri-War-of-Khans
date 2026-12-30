@@ -6,6 +6,9 @@ extends Control
 ## No class_name (a new global class would make installed PC games download the installer, not a pack):
 ## other screens set `load("res://scripts/complaints.gd").return_to` and then App.go("complaints").
 
+const Tg := preload("res://scripts/ui/tg.gd")
+const RED := Color("ffa08c")
+
 ## where "‹" goes back to
 static var return_to := "home"
 
@@ -101,65 +104,57 @@ static func status_text(s: String) -> String:
 
 
 func _build() -> void:
-	var parts := Yurt.frame(self, I18n.t("Şikayətlər"), func(): App.go(return_to), {"no_panel": true, "qut_pill": true})
+	var parts := Tg.page(self, I18n.t("Şikayətlər"), func(): App.go(return_to), {"bar": false, "page": "complaints"})
 	_u = parts.u
 	_wide = parts.wide
 	var body: VBoxContainer = parts.body
-	body.add_theme_constant_override("separation", int(14 * _u))
-	var form := _form()
-	var mine := _mine()
 	if _wide:
-		var row := HBoxContainer.new()
-		row.add_theme_constant_override("separation", int(16 * _u))
-		for c in [form, mine]:
-			c.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-			row.add_child(c)
+		var row := Tg.row(_u, 16.0)
+		row.add_child(_form())
+		row.add_child(_mine())
 		body.add_child(row)
 	else:
-		body.add_child(form)
-		body.add_child(mine)
+		body.add_child(_form())
+		body.add_child(_mine())
 
 
 ## A new complaint: the kind, the words, Göndər
 func _form() -> Control:
-	var sec := _section()
-	var v: VBoxContainer = sec[1]
+	var u := _u
+	var v := Tg.col(u, 8.0)
 	v.name = "Form"
-	v.add_child(_text(I18n.t("Yeni şikayət"), 22, Yurt.LABEL_GOLD))
-	var hint := _text(I18n.t("Nə problem var? Hər şikayəti oxuyuruq və cavab yazırıq."), 16, Yurt.SOFT)
-	hint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	v.add_child(hint)
-	var tabs := Yurt.tabs(CATEGORIES.map(func(c): return [c[0], I18n.t(c[1])]), category, func(id: String):
+	v.add_child(Tg.para(I18n.t("Yeni şikayət"), 21.0, u, Tg.TEXT, true, Tg.TITLE))
+	v.add_child(Tg.para(I18n.t("Nə problem var? Hər şikayəti oxuyuruq və cavab yazırıq."), 16.0, u, Tg.MUTED, true, Tg.BODY))
+	var tabs := Tg.pills(CATEGORIES, category, func(id: String):
 		category = id
 		error = ""
-		_build(), 48.0 * _u)
+		_build(), u)
 	tabs.name = "Kinds"
-	# four tabs in a narrow column: less room at the ends, so the words are not cut
-	for t in tabs.get_children():
-		if t is Button:
-			for st in ["normal", "hover", "pressed", "focus", "hover_pressed"]:
-				var e: StyleBox = t.get_theme_stylebox(st)
-				e.content_margin_left = 12.0 * _u
-				e.content_margin_right = 12.0 * _u
 	v.add_child(tabs)
 	var te := TextEdit.new()
 	te.name = "Words"
+	te.set_meta("ts", true)
 	te.text = draft
 	te.placeholder_text = I18n.t("Nə baş verdiyini yaz: harada, nə vaxt, nə gözləyirdin")
 	te.wrap_mode = TextEdit.LINE_WRAPPING_BOUNDARY
-	te.custom_minimum_size = Vector2(0, 190.0 * _u)
-	te.add_theme_font_size_override("font_size", int(19 * _u))
-	te.add_theme_color_override("font_color", UiKit.TEXT)
-	te.add_theme_color_override("font_placeholder_color", UiKit.DIM.darkened(0.2))
-	te.add_theme_color_override("caret_color", UiKit.GOLD)
-	var nb := Yurt.field_box(16)
-	var fb := Yurt.field_box(16)
-	fb.modulate_color = Color(1.25, 1.18, 1.05)
-	te.add_theme_stylebox_override("normal", nb)
-	te.add_theme_stylebox_override("focus", fb)
+	te.custom_minimum_size = Vector2(0, 150.0 * u)
+	te.add_theme_font_override("font", UiKit.font(Tg.BODY))
+	te.add_theme_font_size_override("font_size", roundi(17 * u))
+	te.add_theme_color_override("font_color", Tg.TEXT)
+	te.add_theme_color_override("font_readonly_color", Tg.MUTED)
+	te.add_theme_color_override("font_placeholder_color", Color(Tg.MUTED, 0.75))
+	te.add_theme_color_override("caret_color", Tg.LIGHT_GOLD)
+	for st in ["normal", "focus", "read_only"]:
+		var sb := StyleBoxFlat.new()
+		sb.bg_color = Tg.TILE
+		sb.border_color = Tg.RIM if st == "focus" else Color("a9c6c4")
+		sb.set_border_width_all(maxi(1, roundi(1.5 * u)))
+		sb.set_content_margin_all(11.0 * u)
+		te.add_theme_stylebox_override(st, sb)
 	te.editable = not busy
+	Tg.clip_ready(te, u)
 	v.add_child(te)
-	var count := _text("%d / %d" % [draft.length(), MAX_CHARS], 14, Yurt.SOFT)
+	var count := Tg.para("%d / %d" % [draft.length(), MAX_CHARS], 14.0, u, Tg.MUTED, true, Tg.BODY)
 	count.name = "Count"
 	count.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	v.add_child(count)
@@ -171,99 +166,66 @@ func _form() -> Control:
 		draft = te.text
 		count.text = "%d / %d" % [draft.length(), MAX_CHARS])
 	if error != "":
-		var el := _text(error, 17, Color("ff8a80"))
+		var el := Tg.para(error, 17.0, u, RED)
 		el.name = "Error"
-		el.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		v.add_child(el)
 	if notice != "":
-		var nl := _text(notice, 17, UiKit.TURQ)
+		var nl := Tg.para(notice, 17.0, u, Tg.ONLINE)
 		nl.name = "Notice"
-		nl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		v.add_child(nl)
-	var go := Yurt.gold_button(I18n.upper(I18n.t("Göndər")), send, not busy, 58.0 * _u)
+	var go := Tg.button(I18n.t("Göndər"), send, true, u, 60.0, not busy)
 	go.name = "Send"
 	v.add_child(go)
-	return sec[0]
+	return v
 
 
 ## My complaints, newest first, each with its answers
 func _mine() -> Control:
-	var sec := _section()
-	var v: VBoxContainer = sec[1]
+	var u := _u
+	var v := Tg.col(u, 6.0)
 	v.name = "Mine"
-	v.add_child(_text(I18n.t("Şikayətlərim"), 22, Yurt.LABEL_GOLD))
+	v.add_child(Tg.para(I18n.t("Şikayətlərim"), 21.0, u, Tg.TEXT, true, Tg.TITLE))
 	if not loaded:
-		v.add_child(_text(I18n.t("Yüklənir…"), 17, Yurt.SOFT))
-		return sec[0]
-	if list.is_empty():
-		var none := _text(I18n.t("Hələ şikayət göndərməmisən"), 17, Yurt.SOFT)
-		none.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		v.add_child(none)
-		return sec[0]
-	for c in list:
+		v.add_child(Tg.para(I18n.t("Yüklənir…"), 17.0, u, Tg.MUTED))
+	elif list.is_empty():
+		v.add_child(Tg.para(I18n.t("Hələ şikayət göndərməmisən"), 17.0, u, Tg.MUTED, true, Tg.BODY))
+	for c in list if loaded else []:
 		v.add_child(_entry(c))
-	return sec[0]
+	return v
 
 
-## One complaint on parchment: kind · when · state, the words, then each answer (and its gift)
+## One complaint: kind · when · state, the words, then each answer (and its gift)
 func _entry(c: Dictionary) -> Control:
-	var p := PanelContainer.new()
+	var u := _u
+	var p := Tg.plate(Tg.PANEL, Vector2(14, 11) * u)
 	p.name = "Complaint_" + str(c.get("id", ""))
-	var sb := UiKit.box(Color("e9d8b4"), 6, Color("6b4526"))
-	sb.set_border_width_all(2)
-	sb.set_content_margin_all(14 * _u)
-	p.add_theme_stylebox_override("panel", sb)
-	var v := VBoxContainer.new()
-	v.add_theme_constant_override("separation", int(6 * _u))
+	var v := Tg.col(u, 6.0)
 	p.add_child(v)
-	var ink := Color("3a2410")
-	var head := HBoxContainer.new()
+	var head := Tg.row(u, 8.0)
 	v.add_child(head)
-	var what := UiKit.label(category_name(str(c.get("category", ""))) + " · " + MailScreen.when(float(c.get("at", 0))), int(15 * _u), Color("7a5a3a"), true)
-	what.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	head.add_child(what)
+	head.add_child(Tg.para(category_name(str(c.get("category", ""))) + " · " + MailScreen.when(float(c.get("at", 0))), 15.0, u, Tg.MUTED))
 	var st := str(c.get("status", "open"))
-	var sl := UiKit.label(status_text(st), int(15 * _u), Color("3f7a2c") if st == "answered" else Color("7a5a3a"), true)
+	var sl := Tg.words(status_text(st), 15.0 * u, Tg.ONLINE if st == "answered" else Tg.LIGHT_GOLD, false, Tg.HEAVY)
 	sl.name = "Status"
-	sl.autowrap_mode = TextServer.AUTOWRAP_OFF
 	head.add_child(sl)
-	var words := UiKit.label(str(c.get("text", "")), int(17 * _u), ink)
-	words.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	v.add_child(words)
+	v.add_child(Tg.para(str(c.get("text", "")), 17.0, u, Tg.TEXT, true, Tg.BODY))
 	for r in c.get("replies", []):
-		var box := PanelContainer.new()
+		# our answer: a darker plate with a gold line at its left
+		var box := Tg.plate(Tg.TILE, Vector2(12, 9) * u)
 		box.name = "Answer"
-		var rb := UiKit.box(Color("f6ecd3"), 6, Color("b89a6a"))
-		rb.set_border_width_all(1)
-		rb.set_content_margin_all(10 * _u)
-		box.add_theme_stylebox_override("panel", rb)
+		var sb: StyleBoxFlat = box.get_theme_stylebox("panel")
+		sb.border_width_left = roundi(3 * u)
+		sb.border_color = Tg.RIM
 		v.add_child(box)
-		var rv := VBoxContainer.new()
-		rv.add_theme_constant_override("separation", int(4 * _u))
+		var rv := Tg.col(u, 3.0)
 		box.add_child(rv)
-		rv.add_child(UiKit.label(I18n.t("Cavabımız") + " · " + MailScreen.when(float(r.get("at", 0))), int(14 * _u), Color("7a5a3a"), true))
+		var rh := Tg.row(u, 6.0)
+		rh.add_child(Tg.para(I18n.t("Cavabımız") + " · " + MailScreen.when(float(r.get("at", 0))), 15.0, u, Tg.LIGHT_GOLD))
 		if str(r.get("text", "")) != "":
-			var t := UiKit.label(str(r.text), int(17 * _u), ink)
-			t.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-			rv.add_child(t)
+			rh.add_child(Tg.copy_sign(str(r.text), u))
+		rv.add_child(rh)
+		if str(r.get("text", "")) != "":
+			rv.add_child(Tg.para(str(r.text), 17.0, u, Tg.TEXT, true, Tg.BODY))
 		if int(r.get("qut", 0)) > 0:
-			rv.add_child(UiKit.label(I18n.t("Hədiyyə: {qut} Qut — «Mesajlar»dan götür", {"qut": int(r.qut)}), int(15 * _u), Color("3f7a2c"), true))
+			rv.add_child(Tg.para(I18n.t("Hədiyyə: {qut} Qut — «Mesajlar»dan götür", {"qut": int(r.qut)}), 15.0, u, Tg.ONLINE))
 	return p
-
-
-func _section() -> Array:
-	var p := PanelContainer.new()
-	p.add_theme_stylebox_override("panel", Yurt.box_of("yt_panel_s", 43, 1.0, Vector4(18, 16, 18, 18) * _u))
-	var v := VBoxContainer.new()
-	v.add_theme_constant_override("separation", int(10 * _u))
-	p.add_child(v)
-	return [p, v]
-
-
-func _text(text: String, size_px: float, color: Color) -> Label:
-	var l := UiKit.label(text, int(size_px * _u), color, true)
-	l.set_meta("ts", true)
-	l.autowrap_mode = TextServer.AUTOWRAP_OFF
-	l.add_theme_color_override("font_outline_color", Yurt.OUTLINE)
-	l.add_theme_constant_override("outline_size", maxi(2, roundi(size_px * 0.16 * _u)))
-	return l

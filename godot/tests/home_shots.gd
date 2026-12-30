@@ -4,6 +4,8 @@ extends Node
 ## xvfb-run -a godot --path godot --rendering-driver opengl3 res://tests/home_shots.tscn
 var OUT := _tmp_dir("godot_home")
 const SIZES := [["phone", Vector2i(720, 1280)], ["tall", Vector2i(540, 1170)], ["tablet", Vector2i(900, 1200)], ["pc", Vector2i(1280, 800)], ["phone_side", Vector2i(1560, 720)]]
+## the parts of the settings panel (the gear)
+const SHEET := ["Coupon", "Achievements", "Guide", "Complaints"]
 var fails := 0
 
 
@@ -48,9 +50,11 @@ func _run() -> void:
 	App.set_lang("az")
 	# the taps go where they should
 	get_window().size = Vector2i(720, 1280)
-	for t in [["NewGame", "setup"], ["Academy", "academy"], ["Store", "store"], ["QutPill", "store"], ["Collection", "collection"], ["Leaderboard", "leaderboard"], ["DailyChain", "streak"], ["Achievements", "achievements"], ["Mail", "account"], ["Guide", "academy"], ["Continue", "game"]]:
+	for t in [["NewGame", "setup"], ["Academy", "academy"], ["Store", "store"], ["QutPill", "store"], ["Collection", "collection"], ["Leaderboard", "leaderboard"], ["DailyChain", "streak"], ["Achievements", "achievements"], ["Mail", "account"], ["Friends", "account"], ["Guide", "academy"], ["Continue", "game"]]:
 		App.go("home")
 		await _frames(8)
+		if t[0] in SHEET:
+			await _open_sheet()
 		var b := get_tree().current_scene.find_child(t[0], true, false) as BaseButton
 		b.pressed.emit()
 		await _frames(12)
@@ -59,6 +63,7 @@ func _run() -> void:
 	App.go("home")
 	await _frames(8)
 	# the "i" opens the rule guide itself, not the Təlim card
+	await _open_sheet()
 	get_tree().current_scene.find_child("Guide", true, false).pressed.emit()
 	await _frames(10)
 	_check(get_tree().current_scene.get("_selected") == 0, "the i button opens the rule guide")
@@ -83,7 +88,7 @@ func _sizes(tag: String, want: Array, not_want: Array) -> void:
 		await _frames(12)
 		var home := get_tree().current_scene as Control
 		var view := home.get_viewport_rect()
-		for n in want + ["Store", "Collection", "Leaderboard", "Academy", "DailyChain", "PlayerCard", "QutPill", "Mail", "Settings", "Sound", "Music", "Achievements", "Guide"]:
+		for n in want + ["Store", "Collection", "Leaderboard", "Academy", "DailyChain", "PlayerCard", "QutPill", "Mail", "Friends", "Settings"]:
 			var b := home.find_child(n, true, false) as Control
 			_check(b != null, "%s %s: %s is there" % [tag, s[0], n])
 			if b != null:
@@ -99,8 +104,30 @@ func _sizes(tag: String, want: Array, not_want: Array) -> void:
 			if m != null:
 				var r := m.get_global_rect()
 				_check(r.end.y <= tiles.position.y + 2, "%s %s: %s stays above the tiles" % [tag, s[0], n])
-				_check(r.position.y >= logo.end.y - logo.size.y * 0.12, "%s %s: %s stays under the logo" % [tag, s[0], n])
+				_check(r.position.x >= logo.end.x or r.position.y >= logo.end.y - logo.size.y * 0.12, "%s %s: %s stays under the logo" % [tag, s[0], n])
 		await _shot("%s_%s" % [tag, s[0]])
+		# the settings: every part on the screen, a switch keeps the panel open, the tap beside it closes it
+		await _open_sheet()
+		for n in SHEET + ["Sound", "Music", "MoreSettings", "Close"]:
+			var b := home.find_child(n, true, false) as Control
+			_check(b != null and view.grow(2).encloses(b.get_global_rect()), "%s %s: %s is in the settings" % [tag, s[0], n])
+			if b != null:
+				_check(b.size.y >= 43.9 * home._u, "%s %s: %s is large enough to tap" % [tag, s[0], n])
+		await _shot("%s_%s_settings" % [tag, s[0]])
+		var was: bool = Sfx.music
+		(home.find_child("Music", true, false) as BaseButton).pressed.emit()
+		await _frames(3)
+		_check(Sfx.music != was and home.find_child("Music", true, false) != null, "%s %s: the music switch works" % [tag, s[0]])
+		(home.find_child("Music", true, false) as BaseButton).pressed.emit()
+		await _frames(3)
+		(home.find_child("Close", true, false) as BaseButton).pressed.emit()
+		await _frames(3)
+		_check(home.find_child("SettingsSheet", true, false) == null, "%s %s: the settings close" % [tag, s[0]])
+
+
+func _open_sheet() -> void:
+	(get_tree().current_scene.find_child("Settings", true, false) as BaseButton).pressed.emit()
+	await _frames(4)
 
 
 func _check(ok: bool, what: String) -> void:
