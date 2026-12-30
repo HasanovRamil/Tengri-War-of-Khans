@@ -1,5 +1,12 @@
 {
   "ui": {
+    "Götürmədiyin kupon var: {codes}. «Kuponu götür» düyməsinə bas və ya kodu Kupon bölməsində yaz.": "你有未使用的优惠码：{codes}。点击“领取优惠”，或在优惠码页面输入。",
+    "Kuponu götür": "领取优惠",
+    "Dostunla və ya başqa oyunçularla oyna.": "与好友或其他玩家对战。",
+    "Hər gün gir, mükafatını götür.": "每天登录，领取奖励。",
+    "Qut ilə sandıq aç, yeni hökmdarlar topla.": "用 Qut 开启宝箱，收集新君主。",
+    "Səs, dil və kupon buradadır. Kupon kodu ilə pulsuz hədiyyə alırsan.": "声音、语言和优惠码都在这里。输入优惠码可获得免费礼物。",
+    "Nəyisə unutsan, qaydalar burada qısa yazılıb.": "忘了什么？这里有简要规则。",
     "Başlanğıc hədiyyən hazırdır!": "你的新手礼物已准备好！",
     "Hesab aç və hədiyyəni götür. Sonra qısa təlimdə oynamağı öyrənəcəksən.": "创建账号领取礼物，然后通过简短教程学习玩法。",
     "Hədiyyəni götür": "领取礼物",

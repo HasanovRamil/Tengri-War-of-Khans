@@ -9,6 +9,12 @@ const Tg := preload("res://scripts/ui/tg.gd")
 
 ## the way gift → lesson is on (the store opens the chest by itself, the sign-up form leads to the store)
 static var active := false
+## only the gift, no lesson after it: an account that has played before but never opened its starter chest
+static var gift := false
+## the gift was put on the screen by itself once in this run
+static var _shown := false
+## the offer lies over the home screen
+static var offered := false
 ## where the tap wanted to go: "setup" or "online"
 static var then := "setup"
 
@@ -41,11 +47,33 @@ static func begin(home: Control, u: float, target: String) -> bool:
 	elif target == "online":
 		_sign_up()
 	else:
-		_offer(home, u)
+		offer(home, u)
 	return true
 
 
+## The home screen opened: an account with its starter chest still closed gets it on the screen at once, and
+## someone new without an account sees the offer. Once per run; not over the rules window
+static func greet(home: Control, u: float) -> void:
+	if _shown or not home.is_inside_tree() or home.get_tree().root.has_node("PrivacyAsk") or home.has_node("WelcomeGift"):
+		return
+	if Net.logged_in():
+		if not _gift_waits():
+			return
+		_shown = true
+		active = fresh()
+		gift = not active
+		then = "setup"
+		StoreScreen.return_to_scene = "home"
+		App.go("store")
+	elif fresh():
+		_shown = true
+		active = true
+		then = "setup"
+		offer(home, u)
+
+
 static func _sign_up() -> void:
+	offered = false
 	StoreScreen.return_to_scene = "home"
 	AccountScreen.return_to_scene = "store"
 	AccountScreen.login_notice = "Hədiyyəni götürmək üçün hesab aç. Hesabın varsa, «Daxil ol»-a keç."
@@ -54,7 +82,10 @@ static func _sign_up() -> void:
 
 
 ## Signed out, against the computer: the gift with an account, or the lesson at once
-static func _offer(home: Control, u: float) -> void:
+static func offer(home: Control, u: float) -> void:
+	if not home.is_inside_tree() or home.has_node("WelcomeGift"):
+		return
+	offered = true
 	var cover := Tg.veil(home, false)
 	cover.name = "WelcomeGift"
 	var v := Tg.window(cover, u)
@@ -74,6 +105,7 @@ static func _offer(home: Control, u: float) -> void:
 	# Android's Back closes the window and stays on the home screen
 	var x := Tg.close_x(cover, Vector2(cover.size.x - 54.0 * u, 10.0 * u), u, func():
 		active = false
+		offered = false
 		cover.queue_free())
 	x.name = "Close"
 	if not x.is_in_group(UiKit.BACK_CLOSES):
@@ -85,6 +117,9 @@ static func _offer(home: Control, u: float) -> void:
 static func gift_ready() -> bool:
 	if _gift_waits():
 		return true
+	if gift:
+		gift = false
+		return false
 	if _veteran():
 		active = false
 		App.seen_once("welcome")
@@ -97,6 +132,8 @@ static func gift_ready() -> bool:
 
 
 static func lesson() -> void:
+	offered = false
+	gift = false
 	active = false
 	App.seen_once("welcome")
 	App.start_tutorial()

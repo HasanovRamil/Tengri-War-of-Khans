@@ -3884,6 +3884,30 @@ app.post('/api/admin/promos', adminAuth, (req, res) => {
   res.json(ECONOMY.promoSave({ code, qut, maxUses, starts, ends, disabled: !!b.disabled, note }, (req as AuthedRequest).user.email ?? ''));
 });
 
+// A letter about the codes a player has not used yet, to every account that still has one: only codes that work
+// now (on, in their dates, with uses left), each account its own list. The letter's button takes them
+// (godot/scripts/mail.gd). A second click does not write the same list to anyone again. { dry: true } only counts.
+const PROMO_LETTER = 'Götürmədiyin kupon var: {codes}. «Kuponu götür» düyməsinə bas və ya kodu Kupon bölməsində yaz.';
+app.post('/api/admin/promos/remind', adminAuth, (req, res) => {
+  const now = Date.now();
+  const open = ECONOMY.promoList().filter((p) => !p.disabled && !(p.starts && now < p.starts) && !(p.ends && now > p.ends) && !(p.maxUses && p.uses >= p.maxUses));
+  const used = new Map(open.map((p) => [p.code, new Set(ECONOMY.promoRedeemers(p.code).map((r) => r.userId))]));
+  const dry = req.body?.dry === true;
+  let sent = 0;
+  for (const u of users.values()) {
+    if (u.banned) continue;
+    const left = open.filter((p) => !used.get(p.code)!.has(u.id));
+    const codes = left.map((p) => p.code).sort().join(', ');
+    if (!codes || (u.mail ?? []).some((m) => m.bodyKey === PROMO_LETTER && m.params?.codes === codes)) continue;
+    sent++;
+    if (dry) continue;
+    sendMail(u, { kind: 'system', key: 'Kupon kodu', bodyKey: PROMO_LETTER, params: { codes, qut: left.reduce((a, p) => a + p.qut, 0) } }, now);
+    pingUser(u.id, 'mail');
+  }
+  if (sent && !dry) saveUsers();
+  res.json({ ok: true, sent, codes: open.map((p) => p.code), dry });
+});
+
 // ---------- reports in the admin panel ----------
 app.get('/api/admin/reports', adminAuth, (_req, res) => {
   res.json([...reports].sort((a, b) => (a.status === b.status ? b.at - a.at : a.status === 'open' ? -1 : 1)).map((r) => {

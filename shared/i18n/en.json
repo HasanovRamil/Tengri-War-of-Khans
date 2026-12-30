@@ -1,5 +1,12 @@
 {
   "ui": {
+    "Götürmədiyin kupon var: {codes}. «Kuponu götür» düyməsinə bas və ya kodu Kupon bölməsində yaz.": "You have unused coupons: {codes}. Tap “Take the coupon” or type the code in the Coupon section.",
+    "Kuponu götür": "Take the coupon",
+    "Dostunla və ya başqa oyunçularla oyna.": "Play with a friend or with other players.",
+    "Hər gün gir, mükafatını götür.": "Come back every day and take your reward.",
+    "Qut ilə sandıq aç, yeni hökmdarlar topla.": "Open chests with Qut and collect new rulers.",
+    "Səs, dil və kupon buradadır. Kupon kodu ilə pulsuz hədiyyə alırsan.": "Sound, language and coupons are here. A coupon code gives you a free gift.",
+    "Nəyisə unutsan, qaydalar burada qısa yazılıb.": "Forgot something? The rules are here in short.",
     "Başlanğıc hədiyyən hazırdır!": "Your starter gift is ready!",
     "Hesab aç və hədiyyəni götür. Sonra qısa təlimdə oynamağı öyrənəcəksən.": "Create an account and take your gift. Then a short tutorial teaches you how to play.",
     "Hədiyyəni götür": "Take the gift",

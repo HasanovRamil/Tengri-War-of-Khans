@@ -14,6 +14,7 @@ var busy := false
 ## "all" / "reward" / "system"
 var tab := "all"
 ## the open letter's id ("" = none)
+var _coupons := {} ## letter id -> what its coupons gave
 var open_id := ""
 
 var _u := 1.0
@@ -102,6 +103,31 @@ static func when(ms: float) -> String:
 
 static func waiting(m: Dictionary) -> bool:
 	return m.get("kind") == "reward" and not m.get("claimed", false) and int(m.get("qut", 0)) > 0
+
+
+## Every code of the letter, one after the other; what came of them stands in the letter's place of the button
+func _take_coupons(id: String, codes: String) -> void:
+	if busy:
+		return
+	busy = true
+	_build()
+	var got := 0
+	var why := ""
+	for c in codes.split(", ", false):
+		var r: Dictionary = await Store.wallet_act("promo", {"code": c})
+		if r.ok:
+			got += int(r.result.get("qut", 0))
+		else:
+			why = String(r.error)
+	if not is_inside_tree():
+		return
+	busy = false
+	if got > 0:
+		_coupons[id] = I18n.t("Kupon qəbul olundu: +{q} Qut", {"q": got})
+		Sfx.play("levelup", 0.7)
+	else:
+		_coupons[id] = why
+	_build()
 
 
 # ---------- the page ----------
@@ -224,6 +250,15 @@ func _detail(m: Dictionary) -> Control:
 			gh.add_child(Tg.words(I18n.t("Götürüldü"), 16.0 * u, Tg.ONLINE, false, Tg.HEAVY))
 			gh.add_child(Tg.sign_of("check", 18.0, Tg.ONLINE, u))
 	var id := String(m.id)
+	# the letter about unused coupons (server/index.ts, promos/remind): one tap takes them all
+	var codes := String(_params(m).get("codes", ""))
+	if codes != "" and m.get("title") == null:
+		if _coupons.has(id):
+			v.add_child(Tg.mid(String(_coupons[id]), 19.0, u, Tg.ONLINE, Tg.HEAVY))
+		else:
+			var use := Tg.button(I18n.t("Kuponu götür"), func(): _take_coupons(id, codes), true, u, 56.0, not busy, "", 21.0)
+			use.name = "TakeCoupons"
+			v.add_child(use)
 	if waiting(m):
 		var take := Tg.button(I18n.t("Götür"), func(): _act("/api/mail/claim", {"id": id}), true, u, 56.0, not busy, "", 21.0)
 		take.name = "Claim"

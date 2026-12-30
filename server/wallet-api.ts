@@ -166,6 +166,16 @@ try {
   check((await raw('GET', '/api/admin/promos/INSTA100/uses', T)).status === 403 && (await raw('GET', '/api/admin/promos/NOPE/uses', A)).status === 404, 'only an admin, only a code that exists');
   const led2 = await call('GET', '/api/wallet/ledger', T);
   check(led2.rows.some((r: any) => r.kind === 'promo' && r.delta === 100 && r.note === 'INSTA100'), 'the promo is on the Qut history');
+  // the letter about unused codes: only codes that work now, only to who has not used them, once
+  await call('POST', '/api/admin/promos', A, { code: 'FRESH', qut: 70 });
+  await call('POST', '/api/wallet/promo', T, { code: 'FRESH' }, AZ);
+  check((await raw('POST', '/api/admin/promos/remind', T, {})).status === 403, 'only an admin sends the coupon letter');
+  const dry = await call('POST', '/api/admin/promos/remind', A, { dry: true });
+  const letters = async (t: string) => (await call('GET', '/api/mail', t)).mail.filter((m: any) => String(m.bodyKey).includes('{codes}'));
+  check(dry.codes.join() === 'FRESH' && dry.sent >= 1 && (await letters(U2)).length === 0, 'the count alone sends nothing and names only the open codes');
+  check((await call('POST', '/api/admin/promos/remind', A, {})).sent === dry.sent, 'the letter goes to those counted');
+  check((await letters(U2)).length === 1 && (await letters(U2))[0].params.codes === 'FRESH' && (await letters(U2))[0].params.qut === 70 && (await letters(T)).length === 0, 'who has used every code gets no letter');
+  check((await call('POST', '/api/admin/promos/remind', A, {})).sent === 0, 'the same letter is not sent twice');
   for (let i = 0; i < 9; i++) await raw('POST', '/api/wallet/promo', U2, { code: `GUESS${i}` }, AZ);
   check((await raw('POST', '/api/wallet/promo', U2, { code: 'GUESSX' }, AZ)).status === 429, 'ten wrong codes an hour at most');
   // an admin gives any amount of Qut straight to one player: no letter to take, a double click pays once
