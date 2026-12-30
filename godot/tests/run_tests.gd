@@ -344,22 +344,32 @@ func _soldier_art() -> void:
 		if load("res://scripts/unit2d.gd").soldier_art(rid.get_slice(".", 0), "bigShip", 3, rid) == null:
 			newest.append(rid + " bigShip")
 	check(newest.is_empty(), "soldier sets: the kings painted in the newest style have their own men, and ships (%s)" % ", ".join(newest))
-	var state_kinds := {}
-	for folder in DirAccess.get_directories_at("res://art/units"):
-		for l in 3:
-			for f in ResourceLoader.list_directory("res://art/units/%s/T%d" % [folder, l + 1]):
-				state_kinds[f.get_slice("_L", 0)] = true
 	var bad_kind := []
 	for t in d.royal:
 		var kind := String(d.royal[t])
 		var who := SoldierArt.ruler_of_royal(t)
-		if who == "" or not (d.cloth.has(kind) or state_kinds.has("%s_%s" % [who.get_slice(".", 0), kind])):
+		if who == "" or not (d.cloth.has(kind) or Data.units.base.has(kind)):
 			bad_kind.append(t)
 	check(bad_kind.is_empty(), "soldier sets: every shared painting of a ruler's own soldier is there (%s)" % ", ".join(bad_kind))
 	I18n.lang = "az"
 	check(I18n.unit_name("catapult", "aztec", "aztec.i-montesuma") == "Mancanaq" and I18n.unit_name("catapult", "rome", "rome.neron") == "Ballista" and I18n.unit_name("catapult", "france", "france.napoleon") == "Top" and I18n.unit_name("catapult", "france", "france.filipp-avqust") == "Mancanaq" and I18n.unit_name("archer", "france", "france.napoleon") == "Tüfəngçi" and I18n.unit_name("archer", "france", "france.filipp-avqust") == "Oxçu", "soldier names: the word fits the man in the picture")
 	check(I18n.unit_name("royal_russia_ryurik", "russia") == "Varyaq Oxçusu", "soldier names: no Strelets for Ryurik")
-	check(SoldierArt.picture("mongols.cingiz-xan", "warrior") == null and SoldierArt.picture("ottoman.ii-ebdulhemid", "warrior") != null, "soldier sets: states with painted soldiers keep them")
+	var unit2d = load("res://scripts/unit2d.gd")
+	var bare := []  # no ruler falls back to the flat little figures: his own set, a borrowed one, or the nearest arm
+	for rid in Data.roster:
+		var civ := String(Data.roster[rid].civId)
+		if not Data.civs.has(civ):
+			continue
+		var men: Array = ["warrior", "spearman", "archer", "rider", "horseArcher", "catapult", "militia", "boat", "ship", "bigShip", String(Data.roster[rid].get("unitType", "warrior"))]
+		for t in men + Array(Data.civ(civ).get("army", [])):
+			if unit2d.soldier_art(civ, String(t), 3, rid) == null:
+				bare.append("%s %s" % [rid, t])
+		SoldierArt.forget()
+	check(bare.is_empty(), "soldier sets: every soldier of every ruler is painted (%d missing: %s)" % [bare.size(), ", ".join(bare.slice(0, 12))])
+	for k in d.kinds:
+		if not d.cloth.has(d.kinds[k]):
+			bad_kind.append(k)
+	check(bad_kind.is_empty(), "soldier sets: every borrowed painting is there (%s)" % ", ".join(bad_kind))
 	# loaded here, not named: a -s script compiles before the autoloads (App) exist
 	var view = load("res://scripts/ui/army_view.gd")
 	var notes: Dictionary = JS.load_json("res://shared/soldier-notes.json")

@@ -31,18 +31,6 @@ var _t := 0.0
 var _font: Font
 
 static var _king_art := {}
-static var _soldier_art := {}
-
-## Painted soldiers: res://art/units/<folder>/T<level>/<civ>_<type>_L<level>.webp, level = the ruler
-## the player picked (ruler 0/1/2 -> L1/L2/L3). A type a level has no picture for (Dəli has no L1)
-## falls back to the nearest level that has one; with none at all the little figure is drawn.
-const SOLDIER_ART_FOLDER := {
-	"ottoman": "ottoman", "europeanHuns": "european_huns",
-	"afshar": "afshar", "timurid": "timurid", "safavid": "safavid",
-	"greatHuns": "great_huns", "sparta": "sparta", "mongols": "mongols",
-	"vikings": "vikings", "mughal": "mughal",
-	"seljuk": "seljuk", "gokturk": "gokturk",
-}
 const SOLDIER_ART_H := 48.0 ## drawn size of a painted foot soldier (square picture; a tile is 72 wide)
 ## The tile is 1⅓ times bigger than the soldiers who stand on it (a 96×48 tile for these soldiers, where
 ## the board's own tile is 72×36): the whole unit, its light, flag and bars included, is drawn at 3/4.
@@ -94,25 +82,7 @@ static func soldier_art(civ_id: String, type: String, level: int, rid := "") -> 
 		var royal := SoldierArt.royal_picture(type)
 		if royal != null:
 			return royal
-	if not SOLDIER_ART_FOLDER.has(civ_id) or type == "king" or type == "commander":
-		return null
-	# a ruler's 11th that is one of the state's own soldiers (units.json "baseOf": Fatih → Dəli) wears its picture
-	Data.ensure()
-	var kind := SoldierArt.royal_kind(type)
-	type = kind if kind != "" and not kind.begins_with("royal_") else String(Data.units.get("baseOf", {}).get(type, type))
-	var key := "%s|%s|%d" % [civ_id, type, level]
-	if not _soldier_art.has(key):
-		var tex: Texture2D = null
-		var order := [level, level + 1, level - 1, level + 2, level - 2]
-		for l in order:
-			if l < 1 or l > 3:
-				continue
-			var p := "res://art/units/%s/T%d/%s_%s_L%d.webp" % [SOLDIER_ART_FOLDER[civ_id], l, civ_id, type, l]
-			if ResourceLoader.exists(p):
-				tex = load(p)
-				break
-		_soldier_art[key] = tex
-	return _soldier_art[key]
+	return SoldierArt.stand_in(rid if rid != "" else SoldierArt.legacy_ruler(civ_id, level), type)
 
 
 ## The painted king of a nation, or null when there is none

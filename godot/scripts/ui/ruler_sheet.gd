@@ -26,13 +26,8 @@ static func more_button(host: Control, civ: String, level: int, royal := "", ros
 static func art(civ: String, type: String, level: int, variant := 0, rid := "") -> Texture2D:
 	if type != "commander":
 		return UnitView2D.soldier_art(civ, type, level, rid)
-	if not UnitView2D.SOLDIER_ART_FOLDER.has(civ):
-		return null
-	var folder: String = UnitView2D.SOLDIER_ART_FOLDER[civ]
-	if type == "commander":
-		var p := "res://art/units/%s/T%d/%s_commander_L%d_%d.webp" % [folder, level, civ, level, variant]
-		return load(p) if ResourceLoader.exists(p) else null
-	return null
+	var p := "res://art/units/%s/T%d/%s_commander_L%d_%d.webp" % [civ, level, civ, level, variant]
+	return load(p) if ResourceLoader.exists(p) else null
 
 
 ## A square picture, or a big "?" where there is none yet

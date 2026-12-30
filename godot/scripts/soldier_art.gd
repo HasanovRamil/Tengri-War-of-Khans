@@ -62,7 +62,11 @@ static func royal_picture(unit_type: String) -> Texture2D:
 		return null
 	if not _made.has(unit_type):
 		var like := royal_kind(unit_type)
-		_made[unit_type] = _make(rid, like if ResourceLoader.exists(DIR + like + ".webp") else unit_type)
+		var own := _make(rid, like if ResourceLoader.exists(DIR + like + ".webp") else unit_type)
+		if own == null:  # one of the state's own soldiers (units.json "baseOf": Fatih → Dəli), or not painted yet
+			Data.ensure()
+			own = stand_in(rid, like if like != "" else String(Data.units.get("baseOf", {}).get(unit_type, unit_type)))
+		_made[unit_type] = own
 	return _made[unit_type]
 
 
@@ -71,14 +75,58 @@ static func royal_kind(unit_type: String) -> String:
 	return String(_data.royal.get(unit_type, ""))
 
 
+## A soldier with no painting of his own: the painting of his kind ("kinds" in the json) or, without one, the common
+## soldier of his arm in this ruler's dress. A special soldier's flag has a gold hem, so he is told from the common one.
+static func stand_in(rid: String, type: String) -> Texture2D:
+	_ensure()
+	if not Data.roster.has(rid) or type == "king" or type == "commander":
+		return null
+	var key := rid + "|~" + type
+	if not _made.has(key):
+		var civ := String(Data.roster[rid].civId)
+		var name: String = _data.kinds.get(civ + "." + type, _data.kinds.get(type, ""))
+		var tex: Texture2D = _make(rid, name, true) if name != "" else null
+		if tex == null:
+			var dress := dress_of(rid)
+			if Rules.is_naval(type):
+				dress = _data.fleets.get(dress, dress)
+			for arm in ([type, "ship"] if Rules.is_naval(type) else [type, _arm(type), "warrior"]):
+				tex = _make(rid, "%s_%s" % [dress, arm], arm != type)
+				if tex != null:
+					break
+		_made[key] = tex
+	return _made[key]
+
+
+## The common soldier who fights like this one
+static func _arm(type: String) -> String:
+	Data.ensure()
+	var u: Dictionary = Data.units
+	if type == "zamburak" or String(u.get("looks", {}).get(type, "")) == "catapult":
+		return "catapult"
+	var shoots: bool = u.archers.has(type)
+	if Rules.cavalry().has(type):
+		return "horseArcher" if shoots else "rider"
+	return "archer" if shoots else ("spearman" if u.pikes.has(type) else "warrior")
+
+
+## The set a ruler's men wear: their own, or the nearest one until theirs is painted ("borrow" in the json)
+static func dress_of(rid: String) -> String:
+	_ensure()
+	if _set_of.has(rid):
+		return _set_of[rid]
+	var civ := String(Data.roster[rid].civId) if Data.roster.has(rid) else ""
+	return String(_data.borrow.get(rid, _data.borrow.get(civ, "")))
+
+
 ## The picture of a common soldier of this ruler, null when his set has none
 static func picture(rid: String, type: String) -> Texture2D:
 	_ensure()
-	if not _set_of.has(rid):
+	if dress_of(rid) == "":
 		return null
 	var key := rid + "|" + type
 	if not _made.has(key):
-		var dress: String = _set_of[rid]
+		var dress := dress_of(rid)
 		if Rules.is_naval(type):
 			dress = _data.fleets.get(dress, dress)
 		dress = _data.wear.get(rid, {}).get(type, dress)
@@ -86,21 +134,31 @@ static func picture(rid: String, type: String) -> Texture2D:
 	return _made[key]
 
 
-static func _make(rid: String, name: String) -> Texture2D:
+static func _make(rid: String, name: String, hem := false) -> Texture2D:
 	if not ResourceLoader.exists(DIR + name + ".webp"):
 		return null
 	var img := _image(DIR + name + ".webp")
 	var civ := String(Data.roster[rid].civId)
 	# a colour for the ruler himself comes before the one of his state ("" = the coat stays blue)
-	var dress := String(_set_of.get(rid, ""))
+	var dress := dress_of(rid)
 	var coat: String = _data.coats.get("%s.%s" % [dress, rid], _data.coats.get("%s.%s" % [dress, civ], ""))
 	if coat != "" and ResourceLoader.exists(DIR + name + ".tint.webp"):
 		_dye(img, _image(DIR + name + ".tint.webp"), Color(coat))
 	var flag := flag_of(rid)
 	if flag != null and _data.cloth.has(name):
-		_hang(img, flag, _data.cloth[name])
+		_hang(img, _hemmed(flag) if hem else flag, _data.cloth[name])
 	img.generate_mipmaps()
 	return ImageTexture.create_from_image(img)
+
+
+## The flag with a gold hem and a dark thread inside it
+static func _hemmed(flag: Image) -> Image:
+	var img := Image.create_empty(FLAG_SIZE.x, FLAG_SIZE.y, false, Image.FORMAT_RGBA8)
+	img.fill(Color("f0c04a"))
+	img.fill_rect(Rect2i(8, 8, FLAG_SIZE.x - 16, FLAG_SIZE.y - 16), Color("6b3d14"))
+	var inner := Rect2i(10, 10, FLAG_SIZE.x - 20, FLAG_SIZE.y - 20)
+	img.blit_rect(flag, inner, inner.position)
+	return img
 
 
 ## The flag of a ruler: cut from his own portrait (art/king_flags), or the flag of his state
@@ -116,6 +174,11 @@ static func flag_of(rid: String) -> Image:
 				img.resize(FLAG_SIZE.x, FLAG_SIZE.y, Image.INTERPOLATE_LANCZOS)
 		_flags[path] = img
 	return _flags[path]
+
+
+## Let go of the pictures made so far (tests go through all rulers)
+static func forget() -> void:
+	_made.clear()
 
 
 static func _image(path: String) -> Image:

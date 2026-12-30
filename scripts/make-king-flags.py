@@ -17,7 +17,8 @@ W, H = 96, 72
 
 
 # a banner hung in the middle of its pole: only half of it lies right of the pole
-SKIP = {'rome.septimi-sever'}
+# the Mughals' pennant and Ibrahim's tricolour do not fit the oblong cloth: their men carry the flag of the state
+SKIP = {'rome.septimi-sever', 'afshar.ibrahim-sah-efsar', 'macedon.i-antiqon-birgoz'}
 # rulers with an older picture name (rulers.json "portrait") whose flag is not the one of their state
 OWN = set('''china.qin-si-huanq china.han-vudi england.viktoriya england.boyuk-alfred england.etelstan france.napoleon
     france.sarlman france.xlodviq georgia.ii-irakli georgia.i-teymuraz japan.toyotomi-hideyosi japan.tokuqava-ieyasu
@@ -27,7 +28,7 @@ OWN = set('''china.qin-si-huanq china.han-vudi england.viktoriya england.boyuk-a
     russia.oleq spain.izabella-i'''.split())
 # the flag of these states is the one in the portraits of their rulers, and drawn better: only the rulers in OWN,
 # and those who had a flag of their own already, get another one
-STATE = set('avar europeanHuns gokturk goldenHorde greatHuns ottoman safavid seljuk sparta timurid vikings'.split())
+STATE = set('avar europeanHuns gokturk goldenHorde greatHuns ottoman safavid seljuk sparta timurid vikings mughal maratha'.split())
 # drawn by hand (96x72): a triangular or hanging flag that cannot be pulled straight into the soldiers' oblong cloth
 HAND = ROOT / 'scripts/king-flags'
 
@@ -75,6 +76,8 @@ if __name__ == '__main__':
     rulers = {r['id']: r for r in json.loads((ROOT / 'shared/roster.json').read_text())['rulers']}
     flags = {}
     want = [i for ids in data['sets'].values() for i in ids]
+    # rulers whose men wear a borrowed set carry their own flag too
+    want += [i for i, r in rulers.items() if i not in set(want) and (i in data['borrow'] or r['civId'] in data['borrow'])]
     want += sorted(OWN - set(want))
     had = data.get('flags', {})
     for i in want:
