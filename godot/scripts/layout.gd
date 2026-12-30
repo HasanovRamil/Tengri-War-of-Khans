@@ -126,8 +126,23 @@ func toggle_fullscreen() -> void:
 
 
 func quit_game() -> void:
+	if _to_background():
+		return
 	get_tree().root.propagate_notification(NOTIFICATION_WM_CLOSE_REQUEST)
 	get_tree().quit()
+
+
+## Android: the game goes to the background, like the Home button, and the system closes it when it needs the memory.
+## Quitting the engine there can crash: its render thread may still draw while the process is being taken down (SIGABRT,
+## "destroyed mutex", in Play's crash reports up to build 2436). The save, the reminders and the analytics are written
+## by NOTIFICATION_APPLICATION_PAUSED, which follows. False = not on Android, or Android refused: quit as before.
+func _to_background() -> bool:
+	if not OS.has_feature("android") or not Engine.has_singleton("AndroidRuntime"):
+		return false
+	var activity = Engine.get_singleton("AndroidRuntime").getActivity()
+	if activity == null:
+		return false
+	return activity.moveTaskToBack(true) == true
 
 
 # ---------- the window on a PC ----------
