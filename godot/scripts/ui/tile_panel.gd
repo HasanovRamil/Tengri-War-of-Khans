@@ -102,7 +102,8 @@ static var btn_h := 52
 static func _train_card(pic: Texture2D, icon_name: String, label_text: String, cost: Dictionary, cb: Callable, enabled := true, have := {}) -> Button:
 	var b := Button.new()
 	b.focus_mode = Control.FOCUS_NONE
-	b.custom_minimum_size = Vector2(126, 176)
+	b.custom_minimum_size = Vector2(140, 184)
+	b.mouse_filter = Control.MOUSE_FILTER_PASS # a finger on a card drags the row
 	b.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 	for st in ["normal", "hover", "pressed", "disabled", "focus"]:
 		b.add_theme_stylebox_override(st, UiKit.box(UiKit.PANEL2 if st in ["hover", "pressed"] else UiKit.BG, 0))
@@ -112,13 +113,13 @@ static func _train_card(pic: Texture2D, icon_name: String, label_text: String, c
 	b.pressed.connect(cb)
 	var tex: Texture2D = pic if pic != null else MapArt.icon(icon_name)
 	b.draw.connect(func():
-		b.draw_rect(Rect2(0, 0, b.size.x, 100), UiKit.PANEL2)
+		b.draw_rect(Rect2(0, 0, b.size.x, 108), UiKit.PANEL2)
 		if tex != null:
-			var side := 96.0 if pic != null else 68.0
-			b.draw_texture_rect(tex, Rect2((b.size.x - side) / 2.0, (98.0 - side) / 2.0, side, side), false))
+			var side := 104.0 if pic != null else 74.0
+			b.draw_texture_rect(tex, Rect2((b.size.x - side) / 2.0, (108.0 - side) / 2.0, side, side), false))
 	var v := VBoxContainer.new()
 	v.set_anchors_preset(Control.PRESET_FULL_RECT)
-	v.offset_top = 100
+	v.offset_top = 108
 	v.offset_left = 4
 	v.offset_right = -4
 	v.alignment = BoxContainer.ALIGNMENT_CENTER
@@ -132,7 +133,7 @@ static func _train_card(pic: Texture2D, icon_name: String, label_text: String, c
 	# a long name shrinks to the card
 	var f := l.get_theme_font("font")
 	var fs := 24
-	while fs > 14 and f.get_string_size(label_text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x > 116.0:
+	while fs > 14 and f.get_string_size(label_text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x > 130.0:
 		fs -= 1
 	l.add_theme_font_size_override("font_size", fs)
 	v.add_child(l)
@@ -150,6 +151,95 @@ static func _train_card(pic: Texture2D, icon_name: String, label_text: String, c
 			cv.mouse_filter = Control.MOUSE_FILTER_IGNORE
 			h.add_child(cv)
 	return b
+
+
+## Phones: the cards in one row that slides left and right. That there are more is told three ways: the row
+## cuts the last card in half, a gold arrow stands over the edge where more wait (a tap slides there), and a
+## thin bar under the row shows the place. Returns the row; `key` keeps its place when the panel is rebuilt.
+static var _strip_at := {}
+
+
+static func _card_row(parent: Control, key: String) -> HBoxContainer:
+	var box := VBoxContainer.new()
+	box.name = "Cards"
+	box.add_theme_constant_override("separation", 8)
+	parent.add_child(box)
+	var view := Control.new()
+	view.custom_minimum_size.y = 184
+	view.mouse_filter = Control.MOUSE_FILTER_PASS
+	box.add_child(view)
+	var sc := ScrollContainer.new()
+	sc.name = "CardScroll"
+	sc.set_anchors_preset(Control.PRESET_FULL_RECT)
+	sc.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_SHOW_NEVER
+	sc.scroll_deadzone = 12
+	view.add_child(sc)
+	var row := HBoxContainer.new()
+	row.mouse_filter = Control.MOUSE_FILTER_PASS
+	row.add_theme_constant_override("separation", 8)
+	sc.add_child(row)
+	var bar := sc.get_h_scroll_bar()
+	var place := Control.new()
+	place.custom_minimum_size.y = 6
+	place.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	place.draw.connect(func():
+		if bar.max_value <= bar.page + 1.0:
+			return
+		place.draw_rect(Rect2(Vector2.ZERO, place.size), UiKit.BG)
+		place.draw_rect(Rect2(place.size.x * bar.value / bar.max_value, 0, place.size.x * bar.page / bar.max_value, place.size.y), UiKit.Tg.RIM))
+	box.add_child(place)
+	var arrows := []
+	for dir in [-1, 1]:
+		var a := Button.new()
+		a.name = "CardsLeft" if dir < 0 else "CardsRight"
+		a.flat = true
+		a.focus_mode = Control.FOCUS_NONE
+		a.mouse_filter = Control.MOUSE_FILTER_PASS
+		a.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+		for st in ["normal", "hover", "pressed", "focus"]:
+			a.add_theme_stylebox_override(st, StyleBoxEmpty.new())
+		a.set_anchors_and_offsets_preset(Control.PRESET_LEFT_WIDE if dir < 0 else Control.PRESET_RIGHT_WIDE)
+		if dir < 0:
+			a.offset_right = 84
+		else:
+			a.offset_left = -84
+		a.draw.connect(func():
+			var dark := Color(UiKit.PANEL, 0.96)
+			var clear := Color(UiKit.PANEL, 0.0)
+			var l := dark if dir < 0 else clear
+			var rr := clear if dir < 0 else dark
+			a.draw_polygon(PackedVector2Array([Vector2.ZERO, Vector2(a.size.x, 0), a.size, Vector2(0, a.size.y)]), PackedColorArray([l, rr, rr, l]))
+			var m := Vector2(28 if dir < 0 else a.size.x - 28, a.size.y / 2.0)
+			UiKit.Tg.poly(a, UiKit.Tg.diamond(m, 27), UiKit.Tg.GOLD_LOW)
+			UiKit.Tg.poly(a, UiKit.Tg.diamond(m, 23), UiKit.Tg.GOLD_HI)
+			a.draw_polyline(PackedVector2Array([m + Vector2(-4 * dir, -9), m + Vector2(5 * dir, 0), m + Vector2(-4 * dir, 9)]), UiKit.ON_GOLD, 5.0, true))
+		a.pressed.connect(UiKit._click)
+		a.pressed.connect(func():
+			var tw := sc.create_tween()
+			tw.tween_property(sc, "scroll_horizontal", sc.scroll_horizontal + int(dir * sc.size.x * 0.75), 0.3).set_trans(Tween.TRANS_SINE))
+		view.add_child(a)
+		arrows.append(a)
+	var update := func(_x = 0.0):
+		if not is_instance_valid(place) or not is_instance_valid(arrows[0]):
+			return
+		arrows[0].visible = bar.value > 6.0
+		arrows[1].visible = bar.max_value - bar.page - bar.value > 6.0
+		place.queue_redraw()
+	bar.changed.connect(update)
+	bar.value_changed.connect(func(x: float):
+		update.call()
+		if sc.has_meta("placed"):
+			_strip_at = {key: int(x)}) # only the row being looked at
+	update.call()
+	sc.ready.connect(func():
+		var tree := sc.get_tree()
+		await tree.process_frame
+		await tree.process_frame
+		if is_instance_valid(sc):
+			sc.scroll_horizontal = int(_strip_at.get(key, 0))
+			sc.set_meta("placed", true))
+	return row
 
 
 ## The button that trains `ut`: a card on a phone, a low button on a wide screen
@@ -641,6 +731,11 @@ static func _city(g, box: VBoxContainer, city: Dictionary) -> void:
 	row.add_child(bar)
 
 	var flow := _flow(box)
+	# phones: villagers and soldiers slide in one row, over the city's other buttons
+	var units: Container = flow
+	if not g._wide:
+		units = _card_row(box, String(city.id))
+		box.move_child(units.get_parent().get_parent().get_parent(), flow.get_index())
 	# beside a soldier (wide screen) the city keeps only its own buildings: villagers and soldiers
 	# are trained from the bottom bar, so the column stays short
 	var side: bool = box.name == "Side"
@@ -648,7 +743,7 @@ static func _city(g, box: VBoxContainer, city: Dictionary) -> void:
 	if true:
 		var vb := _train_btn(g, me, "villager", vc, func(): g.train_villager(city.id), Rules.can_train_villager(s, g.ME) and Rules.can_afford(me.resources, vc))
 		g.explain_when_disabled(vb, {"kind": "trainVillager", "cityId": city.id})
-		flow.add_child(vb)
+		units.add_child(vb)
 	var free_tile: bool = Rules.unit_at(s, city.x, city.y) == null
 	for ut in Rules.trainable_units(s, me, city):
 		# the militia appears on the city tile: while someone stands there its button chooses that
@@ -656,7 +751,7 @@ static func _city(g, box: VBoxContainer, city: Dictionary) -> void:
 		if String(ut) == "militia" and not free_tile:
 			var gb := _train_btn(g, me, "militia", Rules.unit_cost(me, "militia"), func(): g.guard_blocked(city), true, true)
 			gb.tooltip_text = I18n.t("Mühafizəçi şəhərin öz torpağında çıxır: əvvəlcə oradakı əsgəri çək")
-			flow.add_child(gb)
+			units.add_child(gb)
 			continue
 		# wide screens train the other soldiers from the band's QOŞUN part, at the left
 		if side and String(ut) != "militia":
@@ -671,13 +766,14 @@ static func _city(g, box: VBoxContainer, city: Dictionary) -> void:
 		var reasons := ArmyView.price_reasons(me, String(ut), Rules.unit_cost_parts(me, String(ut)).parts)
 		if not reasons.is_empty():
 			train_btn.tooltip_text = "\n".join(PackedStringArray(reasons.map(func(r): return String(r[0]))))
-		flow.add_child(train_btn)
+		units.add_child(train_btn)
 	var t: Dictionary = Rules.tile_at(s, city.x, city.y)
 	for b in Rules.buildable_here(s, me, t):
 		var cost: Dictionary = Rules.building_cost(me, b)
 		var bb := _action_btn(_building_icon_name(String(b)), I18n.building_name(b), cost, func(): g.order({"kind": "build", "x": city.x, "y": city.y, "building": b}), "second", Rules.can_afford(me.resources, cost), me.resources)
 		g.explain_when_disabled(bb, {"kind": "build", "x": city.x, "y": city.y, "building": b})
 		flow.add_child(bb)
+	flow.visible = flow.get_child_count() > 0
 	# at most one short hint, the most useful one
 	var hint := ""
 	var hint_col := UiKit.GOLD
@@ -919,9 +1015,9 @@ static func _train_here(g, box: VBoxContainer, flow: HFlowContainer, t: Dictiona
 	box.add_child(UiKit.label(I18n.t("Gəmi bu limanda çıxacaq") if port else I18n.t("Əsgər bu qışlada çıxacaq"), 15, UiKit.TURQ))
 	if g._wide:
 		return # the band's QOŞUN part holds the buttons
-	# the cards stand in their own row over the building's other buttons
-	var cards := _flow(box)
-	box.move_child(cards, flow.get_index())
+	# the cards slide in their own row over the building's other buttons
+	var cards := _card_row(box, "%d,%d" % [t.x, t.y])
+	box.move_child(cards.get_parent().get_parent().get_parent(), flow.get_index())
 	for ut in can:
 		var cost: Dictionary = Rules.unit_cost(me, ut)
 		var ok: bool = Rules.can_afford(me.resources, cost) and (Rules.can_train_ship(s, g.ME) if port else Rules.can_train_soldier(s, g.ME))
