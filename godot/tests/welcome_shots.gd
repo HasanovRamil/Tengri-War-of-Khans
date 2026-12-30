@@ -19,6 +19,8 @@ func _ready() -> void:
 	DirAccess.make_dir_recursive_absolute(OUT)
 	get_window().size = Vector2i(540, 1170)
 	Net.logout()
+	if OS.get_environment("TENGRI_SERVER") == "":
+		Net.server = "http://127.0.0.1:9" # nobody answers: the real server is not asked
 	get_parent().remove_child.call_deferred(self)
 	get_tree().root.add_child.call_deferred(self)
 	await get_tree().process_frame
@@ -95,6 +97,12 @@ func _run() -> void:
 		await _with_server()
 	_forget()
 	Net.logout()
+	# leave from a quiet page: a request still on its way at the exit crashed the engine on CI
+	App.seen_once("welcome")
+	App.seen_once("home_tour")
+	await _open("home")
+	await get_tree().create_timer(1.5).timeout
+	_forget()
 	print("DONE fails=%d" % fails)
 	get_tree().quit(1 if fails else 0)
 
