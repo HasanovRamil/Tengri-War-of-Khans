@@ -751,7 +751,9 @@ func _tab_qut() -> void:
 		card.add_child(v)
 		g.add_child(card)
 	_content.add_child(g)
-	_content.add_child(_foot(I18n.t("Ödəniş Google Play və ya itch.io vasitəsilə")))
+	# Google Play's payments policy: the Android app may not point to another way to pay
+	_content.add_child(_foot(I18n.t("Ödəniş Google Play vasitəsilə") if OS.get_name() == "Android"
+		else I18n.t("Ödəniş Google Play və ya itch.io vasitəsilə")))
 
 
 # ---------- Pulsuz ----------
