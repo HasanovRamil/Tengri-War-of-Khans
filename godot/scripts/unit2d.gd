@@ -321,10 +321,10 @@ func _draw_unit_flag(ut: String, cid: String, fallback_col: Color) -> void:
 		# Serkerde: kralin tutdugu kimi kvadrat/duzbucaqli qizili cerciveli bayraq
 		var rect := Rect2(top_pos + Vector2(1.0, 0.0), Vector2(flag_w, flag_h))
 		if tex != null:
-			draw_texture_rect(tex, rect, false)
+			draw_texture_rect(tex, rect, false) # a pennant is clear around: no frame
 		else:
 			draw_rect(rect, fallback_col)
-		draw_rect(rect, Color("e6c15a"), false, 1.1)
+			draw_rect(rect, Color("e6c15a"), false, 1.1)
 	else:
 		# Butun diger esgerler ve gemiler: kicik duzbucaqli bayraq (ucbucaq yox, Ramil 2026-12-22)
 		var small := Rect2(top_pos + Vector2(1.0, 0.0), Vector2(flag_w, flag_h))
@@ -332,7 +332,7 @@ func _draw_unit_flag(ut: String, cid: String, fallback_col: Color) -> void:
 			draw_texture_rect(tex, small, false)
 		else:
 			draw_rect(small, fallback_col)
-		draw_rect(small, Color(0.15, 0.12, 0.08, 0.55), false, 0.8)
+			draw_rect(small, Color(0.15, 0.12, 0.08, 0.55), false, 0.8)
 
 
 static var _king_3d_cache := {}

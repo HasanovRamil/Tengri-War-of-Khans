@@ -145,7 +145,7 @@ class _Cloth:
 		for f in owner_layer.poles():
 			var size: Vector2 = f.size
 			var at: Vector2 = f.top + Vector2(1.0, 0.0)
-			var tex := m._flag_picture(m._civ_of_owner(f.owner))
+			var tex := m._flag_of(f.owner)
 			var col := Color.WHITE
 			if tex == null:
 				col = m._owner_color(f.owner)

@@ -666,6 +666,14 @@ func _civ_of_owner(owner: Variant) -> String:
 	return str(players[owner].get("civ", players[owner].get("civId", "")))
 
 
+## The flag of the ruler who leads this owner (the soldiers carry the same one), or the flag of his state
+func _flag_of(owner: Variant) -> Texture2D:
+	if owner == null or not players.has(owner):
+		return null
+	var tex := SoldierArt.flag_texture(SoldierArt.ruler_of(players[owner]))
+	return tex if tex != null else _flag_picture(_civ_of_owner(owner))
+
+
 func _flag_picture(civ_id: String) -> Texture2D:
 	if civ_id == "":
 		return null
@@ -675,33 +683,19 @@ func _flag_picture(civ_id: String) -> Texture2D:
 	return _flag_tex[civ_id]
 
 
-## Draw a crisp civ flag on a wooden flagpole (falls back to clean banner if PNG not yet placed)
-func _draw_civ_flag(base_pos: Vector2, owner: Variant, pole_h := 22.0, flag_w := 14.0, flag_h := 9.0, triangular := true) -> void:
+## Draw the owner's flag in its own shape on a wooden flagpole (falls back to clean banner if PNG not yet placed)
+func _draw_civ_flag(base_pos: Vector2, owner: Variant, pole_h := 22.0, flag_w := 14.0, flag_h := 9.0) -> void:
 	if owner == null:
 		return
-	var civ_id := _civ_of_owner(owner)
 	var col := _owner_color(owner)
 	if col.a < 0.1:
 		col = Color("c94a38")
 	var top_pos := base_pos + Vector2(0, -pole_h)
 	draw_line(base_pos, top_pos, Color("5a391e"), 1.8, true)
 	draw_circle(top_pos + Vector2(0, -1), 1.6, Color("d8b24c"))
-	var tex := _flag_picture(civ_id)
-	if triangular:
-		var pts := PackedVector2Array([
-			top_pos + Vector2(1, 0),
-			top_pos + Vector2(1 + flag_w, flag_h * 0.5),
-			top_pos + Vector2(1, flag_h),
-		])
-		if tex != null:
-			var uvs := PackedVector2Array([Vector2(0.0, 0.0), Vector2(1.0, 0.5), Vector2(0.0, 1.0)])
-			draw_polygon(pts, PackedColorArray([Color.WHITE, Color.WHITE, Color.WHITE]), uvs, tex)
-		else:
-			draw_colored_polygon(pts, col)
-		draw_polyline(PackedVector2Array([pts[0], pts[1], pts[2], pts[0]]), Color(0.15, 0.12, 0.1, 0.55), 0.8, true)
-	elif tex != null:
+	var tex := _flag_of(owner)
+	if tex != null:
 		draw_texture_rect(tex, Rect2(top_pos + Vector2(1, 0), Vector2(flag_w, flag_h)), false)
-		draw_rect(Rect2(top_pos + Vector2(1, 0), Vector2(flag_w, flag_h)), Color(0.15, 0.12, 0.1, 0.45), false, 0.8)
 	else:
 		draw_colored_polygon(PackedVector2Array([
 			top_pos + Vector2(1, 0),
@@ -777,7 +771,7 @@ func _barracks(p: Vector2, lv: int, owner: Variant) -> void:
 		draw_colored_polygon(PackedVector2Array([
 			p + Vector2(-8, 4), p + Vector2(-3, 6), p + Vector2(-3, -1), p + Vector2(-8, -3)
 		]), door)
-		_draw_civ_flag(p + Vector2(12, -2), owner, 20.0, 12.0, 7.5, true)
+		_draw_civ_flag(p + Vector2(12, -2), owner, 20.0, 12.0, 9.0)
 
 	elif lv == 2:
 		# Level 2: Fortified stone bastion + timber upper barracks + terracotta tiled roof
@@ -811,7 +805,7 @@ func _barracks(p: Vector2, lv: int, owner: Variant) -> void:
 		]), gate)
 		draw_circle(p + Vector2(7, 2), 2.8, Color("c49b3b"))
 		draw_circle(p + Vector2(13, -1), 2.8, Color("c49b3b"))
-		_draw_civ_flag(p + Vector2(15, -4), owner, 20.0, 14.0, 8.5, true)
+		_draw_civ_flag(p + Vector2(15, -4), owner, 20.0, 14.0, 10.0)
 
 	else:
 		# Level 3: Grand stone citadel-barracks with twin watchtowers, battlements & royal banner
@@ -858,7 +852,7 @@ func _barracks(p: Vector2, lv: int, owner: Variant) -> void:
 		]), Color("252930"))
 		draw_line(p + Vector2(-7, 7), p + Vector2(-7, -1), Color("68707d"), 1.2, true)
 		draw_circle(p + Vector2(-7, -5), 2.2, gold)
-		_draw_civ_flag(p + Vector2(0, -31), owner, 16.0, 14.0, 8.5, true)
+		_draw_civ_flag(p + Vector2(0, -31), owner, 16.0, 14.0, 10.0)
 
 var _b3d_tex := {}
 
