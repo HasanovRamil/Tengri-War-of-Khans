@@ -312,6 +312,7 @@ jobs:
           $GODOT --headless --path godot --export-release "Android AAB" ../build/godot/tengri.aab
           ls -lh build/godot/tengri.aab
           npx -y tsx scripts/check-pack.ts build/godot/tengri.aab
+          python3 scripts/ci/check-aab-push.py build/godot/tengri.aab
           echo "built=true" >> "$GITHUB_OUTPUT"
 
       # Files go from job to job through the Actions cache, not through artifacts: the artifact storage
