@@ -34,6 +34,7 @@ MOUNTED = tuple('royal_' + x for x in (
     'france_hugo_kapet france_xi_ludovik egypt_i_ptolemey poland_i_ziqmund_qoca assyria_i_tiqlatpalasar hittite_iii_hattusili '
     'goldenhorde_batu_xan goldenhorde_toxtamis goldenhorde_berke goldenhorde_ehmed_xan goldenhorde_canibey goldenhorde_edige goldenhorde_mongke_teymur goldenhorde_tudamengu goldenhorde_uruz_xan '
     'georgia_i_vaqtanq_qorqasali georgia_i_teymuraz russia_i_pavel '
+    'bulgar_asparux bulgar_omurtag macedon_perdikka macedon_i_demetri_poliorket mughal_babur mughal_sah_cahan mughal_cehangir mughal_humayun mughal_behadur_sah mughal_ferruxsiyer maratha_sambhaji maratha_madhavrao_i maratha_i_sahu '
     'europeanhuns_rua europeanhuns_ernek europeanhuns_uldin europeanhuns_oktar europeanhuns_ellak europeanhuns_dengizik europeanhuns_karaton greathuns_panu greathuns_kiyuk_laosan greathuns_uculyu greathuns_juncen ottoman_qanuni_sultan_suleyman ottoman_iv_murad ottoman_ii_beyazid ottoman_ii_selim ottoman_iii_mehmed ottoman_yildirim_beyazid').split())
 
 
