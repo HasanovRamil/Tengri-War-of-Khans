@@ -718,7 +718,13 @@ const VIEWS = {
         <button class="btn gold" type="submit">Yadda saxla</button>
         <span id="promoErr" class="dim"></span>
       </form>
-      <p><button class="btn" id="promoRemind">✉ İşlətməyənlərə məktub göndər</button> <span class="dim">Hər oyunçuya yalnız öz götürmədiyi kuponlar yazılır, eyni məktub iki dəfə getmir.</span></p>`
+      <p><button class="btn" id="promoRemind">✉ İşlətməyənlərə məktub göndər</button> <span class="dim">Hər oyunçuya yalnız öz götürmədiyi kuponlar yazılır, eyni məktub iki dəfə getmir.</span></p>
+      <form id="pushForm" class="card pad" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;align-items:end;margin-bottom:12px">
+        <label class="f">Bildirişin başlığı<input name="title" maxlength="60" required value="Tengri: War of Khans"></label>
+        <label class="f" style="grid-column:1/-1">Mətn<input name="body" maxlength="180" required placeholder="Yeni kupon: TENGRI2027"></label>
+        <button class="btn gold" type="submit">Hamıya bildiriş göndər</button>
+        <span class="dim" id="pushInfo">…</span>
+      </form>`
       + table(['Kod', 'Qut', 'İşlədilib', 'Tarix', 'Qeyd', 'Status', ''], promos.map((p, i) => `
         <tr>${td(`<b>${esc(p.code)}</b>`)}${td(p.qut)}${td(p.uses + (p.maxUses ? ' / ' + p.maxUses : ''))}${td((p.starts ? date(p.starts) : '—') + ' → ' + (p.ends ? date(p.ends) : '—'), 'dim')}${td(esc(p.note || ''), 'dim')}${td(promoStatus(p))}
           <td><button class="btn sm" data-pe="${i}">Dəyiş</button> <button class="btn sm" data-pt="${i}">${p.disabled ? 'Aç' : 'Söndür'}</button> <button class="btn sm" data-pu="${i}">Kimlər işlədib</button></td></tr>`));
@@ -728,6 +734,19 @@ const VIEWS = {
       const tm = (x) => (x ? new Date(x).getTime() : undefined);
       const ok = await savePromo({ code: f.code.value.trim().toUpperCase(), qut: Number(f.qut.value), maxUses: f.maxUses.value ? Number(f.maxUses.value) : undefined, starts: tm(f.starts.value), ends: tm(f.ends.value), note: f.note.value.trim() || undefined, disabled: f.dataset.disabled === '1' });
       if (ok) load(true);
+    };
+    const pf = $('pushForm');
+    api('/api/admin/push', { method: 'POST', body: { dry: true } }).then((n) => { $('pushInfo').textContent = n.on ? `«Kupon və xəbərlər»i açan ${n.players} oyunçu, ${n.phones} telefon` : 'Serverdə qurulmayıb'; }).catch((e) => { $('pushInfo').textContent = e.message; });
+    pf.onsubmit = async (e) => {
+      e.preventDefault();
+      try {
+        const n = await api('/api/admin/push', { method: 'POST', body: { dry: true } });
+        if (!n.phones) return alert('Göndəriləcək telefon yoxdur');
+        if (!confirm(`${n.players} oyunçuya bildiriş göndərilsin?\n\n${pf.title.value}\n${pf.body.value}`)) return;
+        const r = await api('/api/admin/push', { method: 'POST', body: { title: pf.title.value, body: pf.body.value } });
+        $('pushInfo').textContent = `Göndərildi: ${r.sent} / ${r.phones}${r.error ? ' · ' + r.error : ''}`;
+        pf.body.value = '';
+      } catch (err) { alert(err.message); }
     };
     $('promoRemind').onclick = async () => {
       try {

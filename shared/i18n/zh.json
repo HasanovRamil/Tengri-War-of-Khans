@@ -1,5 +1,10 @@
 {
   "ui": {
+    "Növbə səndədir: {n}-ci tur səni gözləyir": "轮到你了：第 {n} 回合在等你",
+    "Götürmədiyin kupon var: {n} Qut səni gözləyir": "你有未领取的优惠券：{n} Qut 在等你",
+    "Onlayn oyunda növbəm çatanda": "在线游戏轮到我时",
+    "Kupon və xəbərlər": "优惠券和新闻",
+    "Günün mükafatı, yarımçıq oyunun, onlayn oyunda növbən və yeni kuponlar haqqında telefonuna bildiriş göndərək? Hər birini Ayarlarda söndürə bilərsən.": "可以向你的手机发送关于每日奖励、未完成的游戏、在线回合和新优惠券的通知吗？你可以在设置中分别关闭。",
     "Götürmədiyin kupon var: {codes}. «Kuponu götür» düyməsinə bas və ya kodu Kupon bölməsində yaz.": "你有未使用的优惠码：{codes}。点击“领取优惠”，或在优惠码页面输入。",
     "Kuponu götür": "领取优惠",
     "Dostunla və ya başqa oyunçularla oyna.": "与好友或其他玩家对战。",

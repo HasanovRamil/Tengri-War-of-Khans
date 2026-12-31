@@ -27,6 +27,8 @@ PROGUARD = """\
 -keep class com.google.android.gms.** { *; }
 # Play in-app updates (addons/play_update): scripts/boot.gd reaches it only by name, through JavaClassWrapper
 -keep class com.google.android.play.core.** { *; }
+# Firebase Cloud Messaging (addons/tengri_push): scripts/push.gd reaches it only by name, through JavaClassWrapper
+-keep class com.google.firebase.** { *; }
 -keep class com.google.android.ump.** { *; }
 -keep class com.poingstudios.godot.admob.** { *; }
 """

@@ -101,6 +101,11 @@ func _on_ready_plugin() -> void:
 	var ch = load(CHANNEL_SCRIPT).new()
 	ch.set_id(CHANNEL).set_name(I18n.t("Xatırlatmalar")).set_description(I18n.t("Gündəlik mükafat və yarımçıq oyun"))
 	_sched.create_notification_channel(ch)
+	# the channels of what the server sends (scripts/push.gd)
+	for c in [[PushDevice.CH_TURN, "Onlayn oyun", "Onlayn oyunda növbəm çatanda"], [PushDevice.CH_NEWS, "Kupon və xəbərlər", "Kupon və xəbərlər"]]:
+		var x = load(CHANNEL_SCRIPT).new()
+		x.set_id(c[0]).set_name(I18n.t(c[1])).set_description(I18n.t(c[2]))
+		_sched.create_notification_channel(x)
 	# the app was started by a tap on one of ours
 	opened_kind = kind_of(_sched.get_notification_id(-1))
 	cancel_all()
@@ -217,13 +222,16 @@ func is_on() -> bool:
 func asked() -> bool:
 	var cfg := ConfigFile.new()
 	cfg.load(CFG)
-	return bool(cfg.get_value("notif", "asked", false))
+	# the question names online turns and coupons since the server can send them: who said yes to the older one
+	# is asked once more; an "İndi yox" stays a no
+	return bool(cfg.get_value("notif", "asked_push", false)) or (bool(cfg.get_value("notif", "asked", false)) and not bool(cfg.get_value("notif", "enabled", true)))
 
 
 func _mark_asked() -> void:
 	var cfg := ConfigFile.new()
 	cfg.load(CFG)
 	cfg.set_value("notif", "asked", true)
+	cfg.set_value("notif", "asked_push", true)
 	cfg.save(CFG)
 
 
@@ -231,9 +239,6 @@ func _mark_asked() -> void:
 ## off and is not asked again; Ayarlar → Bildirişlər turns them on
 func after_game(host: Control) -> void:
 	if not shows_switch() or asked():
-		return
-	if _ready_plugin and _sched.has_post_notifications_permission():
-		_mark_asked()
 		return
 	_mark_asked()
 	ask(host)
@@ -246,7 +251,7 @@ func ask(host: Control) -> Control:
 	cover.name = "NotifAsk"
 	var v: VBoxContainer = tg.window(cover, u)
 	tg.window_head(v, I18n.t("Bildirişlər"), u, Callable())
-	v.add_child(tg.para(I18n.t("Gündəlik mükafatını və yarımçıq oyununu unutmamaq üçün sənə gündə ən çox bir bildiriş göndərək?"), 17.0, u, tg.TEXT, true, tg.BODY))
+	v.add_child(tg.para(I18n.t("Günün mükafatı, yarımçıq oyunun, onlayn oyunda növbən və yeni kuponlar haqqında telefonuna bildiriş göndərək? Hər birini Ayarlarda söndürə bilərsən."), 17.0, u, tg.TEXT, true, tg.BODY))
 	var row: HBoxContainer = tg.row(u, 8.0)
 	v.add_child(row)
 	var no: Button = tg.button(I18n.t("İndi yox"), func():
@@ -255,7 +260,10 @@ func ask(host: Control) -> Control:
 	no.name = "NotifNo"
 	var yes: Button = tg.button(I18n.t("İcazə ver"), func():
 		cover.queue_free()
-		set_enabled(true), true, u, 56.0, true, "", 19.0)
+		# the question named the coupons and news too
+		PushDevice.set_wants("news", true)
+		set_enabled(true)
+		App.push.sync(), true, u, 56.0, true, "", 19.0)
 	yes.name = "NotifYes"
 	for b in [no, yes]:
 		tg.fit(b, 112.0, u)

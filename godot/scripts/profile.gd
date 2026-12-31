@@ -400,8 +400,14 @@ func _actions() -> Control:
 			_build_edit_form(bv)
 		if deleting:
 			_build_delete_form(bv)
-	v.add_child(_row("Logout", "Çıxış", "tg_i_exit", func(): Net.logout(); App.go("home"), 0))
+	v.add_child(_row("Logout", "Çıxış", "tg_i_exit", _sign_out, 0))
 	return v
+
+
+func _sign_out() -> void:
+	App.push.forget()
+	Net.logout()
+	App.go("home")
 
 
 ## A row to tap: the icon, the words and an arrow (0 none, 1 right, 2 down)
