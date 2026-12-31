@@ -1,5 +1,10 @@
 {
   "ui": {
+    "Növbə səndədir: {n}-ci tur səni gözləyir": "Giliranmu: ronde {n} menunggumu",
+    "Götürmədiyin kupon var: {n} Qut səni gözləyir": "Ada kupon yang belum kamu ambil: {n} Qut menunggumu",
+    "Onlayn oyunda növbəm çatanda": "Saat giliranku di game online",
+    "Kupon və xəbərlər": "Kupon dan berita",
+    "Günün mükafatı, yarımçıq oyunun, onlayn oyunda növbən və yeni kuponlar haqqında telefonuna bildiriş göndərək? Hər birini Ayarlarda söndürə bilərsən.": "Bolehkah kami mengirim notifikasi tentang hadiah harian, game yang belum selesai, giliranmu online, dan kupon baru? Semuanya bisa dimatikan di Pengaturan.",
     "Götürmədiyin kupon var: {codes}. «Kuponu götür» düyməsinə bas və ya kodu Kupon bölməsində yaz.": "Kamu punya kupon yang belum dipakai: {codes}. Ketuk “Pakai kupon” atau ketik kodenya di bagian Kupon.",
     "Kuponu götür": "Pakai kupon",
     "Dostunla və ya başqa oyunçularla oyna.": "Bermain dengan teman atau pemain lain.",

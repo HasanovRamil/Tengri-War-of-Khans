@@ -20,6 +20,8 @@ var pending := {}
 const NEW_PLAYER_GAMES := 2
 ## phone notifications (Android only; does nothing elsewhere): scripts/reminders.gd
 var reminders: Reminders
+## notifications from the server (Android, the Play build): scripts/push.gd
+var push: PushDevice
 
 
 func _ready() -> void:
@@ -42,6 +44,9 @@ func _ready() -> void:
 	reminders = Reminders.new()
 	reminders.name = "Reminders"
 	add_child(reminders)
+	push = PushDevice.new()
+	push.name = "Push"
+	add_child(push)
 
 
 func text_factor() -> float:

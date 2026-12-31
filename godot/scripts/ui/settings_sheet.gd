@@ -209,8 +209,17 @@ static func _fill_more(host: Control, cover: ColorRect, u: float, on_text: Calla
 	if Reminders.shows_switch() and App.reminders != null:
 		v.add_child(_line(I18n.t("Bildirişlər"), App.reminders.is_on(), u, "NotifSwitch", func():
 			App.reminders.set_enabled(not App.reminders.is_on())
+			App.push.sync()
 			again.call()))
 		v.add_child(Tg.words(I18n.t("Gündəlik mükafat və yarımçıq oyun, gündə ən çox bir dəfə."), 15.0 * u, Tg.MUTED, true, Tg.BODY))
+		# what the server may send (scripts/push.gd): shown while the notifications are on
+		if App.reminders.is_on():
+			for k in [["turn", "Onlayn oyunda növbəm çatanda", "PushTurn"], ["news", "Kupon və xəbərlər", "PushNews"]]:
+				var kind: String = k[0]
+				v.add_child(_line(I18n.t(k[1]), PushDevice.wants(kind), u, k[2], func():
+					PushDevice.set_wants(kind, not PushDevice.wants(kind))
+					App.push.sync()
+					again.call()))
 	# the text size: five "A"s
 	var names := ["Çox kiçik", "Kiçik", "Orta", "Böyük", "Çox böyük"]
 	v.add_child(_head(I18n.t("Yazı ölçüsü"), I18n.t(names[App.text_size + 2]), u))

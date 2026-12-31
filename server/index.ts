@@ -39,6 +39,7 @@ import { QUT, ADMIN_GIFT_MAX_QUT, creditAdminGift, creditInvite, creditPromo, ga
 import { COLLECTIONS, ROSTER, RULER_BY_ID, ownsRuler, onSale, playable } from '../src/game/roster';
 import { INVITE, canEnterCode, invitePage, pageLang, daysLeft, deviceHash, makeCode, noteDevice, normInviteCode, redeem as redeemInvite, redeemBlocker, decideInvite, type InviteAccount } from './invites';
 import { sendMail, mailOut, readMail, claimMail, claimAllMail, deleteMail, MAIL_MAX_QUT, type Mail } from './mail';
+import { Nudges, Push, couponText, deviceFrom, devicesFor, forget as forgetPhone, register as registerPhone, turnText, type PushDevice } from './push';
 import { bakuDay, checkNew as checkComplaint, digestDue, digestEmail, forgetUser as forgetInComplaints, playerView as complaintsOf, prune as pruneComplaints, replyEmail, REPLY_MAX_CHARS, type Complaint, type ComplaintReply, type DigestState } from './complaints';
 import { relation, removeOffer, refundOffer } from '../src/game/diplomacy';
 import { ensureTurnOrder, isBot, turnOrder } from '../src/game/order';
@@ -179,6 +180,8 @@ interface User extends InviteAccount {
   wallet?: Wallet;
   /** the mailbox: rewards to take and notes from the game (server/mail.ts) */
   mail?: Mail[];
+  /** phones that get notifications, with what each one wants (server/push.ts) */
+  push?: PushDevice[];
 }
 
 interface Seat {
@@ -704,6 +707,7 @@ function startGame(g: Game) {
   g.drafts = {};
   rememberAll(g);
   armDeadline(g);
+  setTimeout(() => nudgeTurn(g), 3000); // whoever left the waiting room open and closed the app
 }
 
 /** Humans who still have to send orders this round */
@@ -867,6 +871,7 @@ function resolve(g: Game) {
   if (lastStandingWins(g)) return;
   if (closeAbandoned(g)) return;
   ping(g);
+  nudgeTurn(g);
   // every human is gone: nobody can send orders, keep the game moving
   if (g.status === 'playing' && waitingFor(g).length === 0) setTimeout(() => maybeResolve(g), 1500);
 }
@@ -1477,6 +1482,7 @@ function exportOf(u: User) {
     integrityCheck: u.integrity ?? null,
     achievements: u.ach ?? null,
     qut: u.wallet ?? null,
+    notificationPhones: (u.push ?? []).map((d) => ({ token: d.token, language: d.lang, turn: d.turn, news: d.news, at: d.at })),
     mail: (u.mail ?? []).map((m) => ({ at: m.at, kind: m.kind, title: m.title ?? m.key, qut: m.qut ?? 0, read: !!m.read, claimed: !!m.claimed })),
     qutLedger: ECONOMY.ledgerAll(u.id).map((r) => ({ at: r.at, kind: r.kind, delta: r.delta, balance: r.balance, note: r.note })),
     // installations this account used, its app sessions and app events (only while analytics collection is on)
@@ -1751,15 +1757,18 @@ app.post('/api/me/offline-game', auth, (req, res) => {
 // marked verified: false (the admin panel shows it).
 const PLAY_PACKAGE = process.env.GOOGLE_PLAY_PACKAGE ?? '';
 const PLAY_SA_FILE = process.env.GOOGLE_SERVICE_ACCOUNT_FILE ?? '';
-let playToken: { value: string; until: number } | undefined;
+const googleTokens = new Map<string, { value: string; until: number }>();
+const PLAY_SCOPE = 'https://www.googleapis.com/auth/androidpublisher https://www.googleapis.com/auth/playintegrity';
 
-async function playAccessToken(): Promise<string> {
-  if (playToken && playToken.until > Date.now() + 60_000) return playToken.value;
+const playAccessToken = () => googleAccessToken(PLAY_SCOPE);
+async function googleAccessToken(scope: string): Promise<string> {
+  const kept = googleTokens.get(scope);
+  if (kept && kept.until > Date.now() + 60_000) return kept.value;
   const sa = JSON.parse(fs.readFileSync(PLAY_SA_FILE, 'utf8')) as { client_email: string; private_key: string; token_uri?: string };
   const now = Math.floor(Date.now() / 1000);
   const b64 = (o: unknown) => Buffer.from(JSON.stringify(o)).toString('base64url');
   const head = b64({ alg: 'RS256', typ: 'JWT' });
-  const claim = b64({ iss: sa.client_email, scope: 'https://www.googleapis.com/auth/androidpublisher https://www.googleapis.com/auth/playintegrity', aud: sa.token_uri ?? 'https://oauth2.googleapis.com/token', iat: now, exp: now + 3600 });
+  const claim = b64({ iss: sa.client_email, scope, aud: sa.token_uri ?? 'https://oauth2.googleapis.com/token', iat: now, exp: now + 3600 });
   const sig = crypto.createSign('RSA-SHA256').update(`${head}.${claim}`).sign(sa.private_key).toString('base64url');
   const r = await fetch(sa.token_uri ?? 'https://oauth2.googleapis.com/token', {
     method: 'POST',
@@ -1768,9 +1777,46 @@ async function playAccessToken(): Promise<string> {
   });
   const j = (await r.json()) as { access_token?: string; expires_in?: number };
   if (!j.access_token) throw new Error('Google token');
-  playToken = { value: j.access_token, until: Date.now() + (j.expires_in ?? 3600) * 1000 };
-  return playToken.value;
+  googleTokens.set(scope, { value: j.access_token, until: Date.now() + (j.expires_in ?? 3600) * 1000 });
+  return j.access_token;
 }
+
+// ---------- phone notifications (server/push.ts) ----------
+// Firebase Cloud Messaging of the Firebase project "tengri-war-of-khans". The Play service account may send through
+// it (role "Firebase Cloud Messaging API Admin" there). FCM_PROJECT_ID="" switches the notifications off.
+// FCM_TEST_BASE: tests send to their own address, without Google.
+const FCM_TEST_BASE = process.env.FCM_TEST_BASE ?? '';
+const PUSH = new Push({
+  project: PLAY_SA_FILE || FCM_TEST_BASE ? process.env.FCM_PROJECT_ID ?? 'tengri-war-of-khans' : '',
+  accessToken: () => (FCM_TEST_BASE ? Promise.resolve('test') : googleAccessToken('https://www.googleapis.com/auth/firebase.messaging')),
+  base: FCM_TEST_BASE || undefined,
+  onDropped: () => saveUsers(),
+});
+const NUDGES = new Nudges();
+/** Tell the players this round waits for, when their app is closed: once per game until they open it again */
+function nudgeTurn(g: Game) {
+  if (!PUSH.on || g.status !== 'playing' || !g.state) return;
+  const round = g.state.round;
+  for (const pid of waitingFor(g)) {
+    const u = users.get(g.seats[Number(pid.slice(1))]?.userId ?? '');
+    if (!u || online(u.id) || !devicesFor(u, 'turn').length || !NUDGES.first(u.id, g.id)) continue;
+    void PUSH.send(u, 'turn', turnText(round), { game: g.id }, `turn-${g.id}`);
+  }
+}
+// the app after the player allowed notifications (and when the language or a switch changes)
+app.post('/api/push/device', auth, (req, res) => {
+  const u = (req as AuthedRequest).user;
+  const d = deviceFrom(req.body, Date.now());
+  if (!d) return bad(res, 'Əməliyyat səhvdir');
+  registerPhone(users.values(), u, d);
+  saveUsers();
+  res.json({ ok: true });
+});
+// signing out, or notifications switched off
+app.post('/api/push/forget', auth, (req, res) => {
+  if (forgetPhone((req as AuthedRequest).user, String(req.body?.token ?? ''))) saveUsers();
+  res.json({ ok: true });
+});
 
 // ---------- the newest build on Google Play (for the in-game update notice) ----------
 // Every PLAY_CHECK_MINUTES (default 10) the server opens a read-only edit, reads the release track
@@ -3765,6 +3811,19 @@ app.post('/api/admin/mail', adminAuth, (req, res) => {
   res.json({ ok: true, sent: list.length });
 });
 
+// a notification to every phone that takes news (coupons, a new version, an event). {dry:true} only counts
+app.post('/api/admin/push', adminAuth, later(async (req, res) => {
+  const title = String(req.body?.title ?? '').trim().slice(0, 60);
+  const body = String(req.body?.body ?? '').trim().slice(0, 180);
+  const list = [...users.values()].filter((x) => devicesFor(x, 'news').length);
+  const phones = list.reduce((a, x) => a + devicesFor(x, 'news').length, 0);
+  if (req.body?.dry === true) return void res.json({ ok: true, on: PUSH.on, players: list.length, phones, dry: true });
+  if (!title || !body) return bad(res, 'Başlıq lazımdır');
+  let sent = 0;
+  for (const x of list) sent += await PUSH.send(x, 'news', () => ({ title, body }));
+  res.json({ ok: true, players: list.length, phones, sent, error: sent < phones ? PUSH.lastError : '' });
+}));
+
 app.post('/api/admin/users/:id/premium', adminAuth, (req, res) => {
   const u = users.get(String(req.params.id));
   if (!u) return bad(res, 'Tapılmadı', 404);
@@ -3903,6 +3962,7 @@ app.post('/api/admin/promos/remind', adminAuth, (req, res) => {
     if (dry) continue;
     sendMail(u, { kind: 'system', key: 'Kupon kodu', bodyKey: PROMO_LETTER, params: { codes, qut: left.reduce((a, p) => a + p.qut, 0) } }, now);
     pingUser(u.id, 'mail');
+    if (!online(u.id)) void PUSH.send(u, 'news', couponText(left.reduce((a, p) => a + p.qut, 0)));
   }
   if (sent && !dry) saveUsers();
   res.json({ ok: true, sent, codes: open.map((p) => p.code), dry });
@@ -4129,6 +4189,7 @@ app.post('/api/admin/users/:id/logout', adminAuth, (req, res) => {
   u.token = crypto.randomBytes(24).toString('base64url');
   byToken.set(u.token, u);
   for (const w of sockets.get(u.id) ?? []) w.close(4001, 'logout');
+  delete u.push;
   saveUsers();
   res.json({ ok: true });
 });
@@ -4234,6 +4295,7 @@ wss.on('connection', (ws, req) => {
   if (!u || !u.email || u.banned) return ws.close(4001, 'auth');
   if (!sockets.has(u.id)) sockets.set(u.id, new Set());
   sockets.get(u.id)!.add(ws);
+  NUDGES.seen(u.id);
   // Reconnecting players automatically reclaim any empire currently controlled by the bot.
   for (const g of gamesOf(u.id)) {
     if (g.status === 'over') continue;

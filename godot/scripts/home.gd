@@ -55,6 +55,13 @@ func _ready() -> void:
 	if Net.logged_in():
 		Net.mail_changed.connect(_ask_mail)
 		_ask_mail()
+	# opened from a notification of the server: the online game that waits, or the mailbox
+	if App.push != null:
+		var o: Dictionary = App.push.take_opened()
+		if not o.is_empty() and Net.logged_in():
+			App.push.route.call_deferred(o)
+			return
+		App.push.sync()
 	# opened from a notification about the saved game: straight into it (the day's reward is here, on home)
 	if App.reminders != null and App.reminders.opened_kind == "game":
 		App.reminders.route.call_deferred()

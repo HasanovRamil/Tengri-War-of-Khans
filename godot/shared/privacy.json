@@ -1,6 +1,6 @@
 {
-  "version": 6,
-  "updated": "2026-12-28",
+  "version": 7,
+  "updated": "2026-12-31",
   "owner": "Ramil Hasanov",
   "email": "info@tengriwarofkhans.com",
   "address": "",
@@ -93,6 +93,7 @@
             "• **Şikayətlər**: göndərdiyiniz və ya sizin haqqınızda göndərilən şikayətlər və onların nəticəsi.",
             "• **Texniki məlumatlar**: girişin davam etməsi üçün giriş açarı (token) və Google Play-in tətbiqin orijinal olub-olmadığını yoxlamasının nəticəsi.",
             "• **Dost dəvəti**: dəvət kodunuz, sizi kimin dəvət etdiyi və hədiyyənin verilib-verilmədiyi. Hədiyyə bir cihazda iki dəfə alınmasın deyə, tətbiqin bu quraşdırma üçün yaratdığı təsadüfi kodun geri açılmayan izi (heş, ən çox 5 cihaz üçün) hesabınızda saxlanılır. Bu iz başqa heç nə üçün istifadə olunmur və hesabla birlikdə silinir.",
+            "• **Telefon bildirişləri** (yalnız icazə versəniz): Google-un tətbiqin bu quraşdırmasına verdiyi bildiriş ünvanı (token), dil və hansı bildirişləri seçdiyiniz (onlayn oyunda növbəniz; kupon və xəbərlər). Bildirişləri söndürəndə və ya hesabdan çıxanda serverdən silinir.",
             "• **IP ünvanı**: ölkəyə görə qiymət göstərmək və pullu sandıqların orada icazəli olub-olmadığını yoxlamaq üçün ölkəniz IP ünvanından serverin öz bazası ilə (MaxMind GeoLite2) təyin olunur, IP heç yerə göndərilmir. Sui-istifadəyə qarşı (məsələn, bir cihazdan çox kod istənməsin deyə) IP ən çox 1 saat serverin yaddaşında qalır və diskə yazılmır.",
             "Əsl adınızı, telefon nömrənizi, ünvanınızı, şəxsiyyət vəsiqənizi, bank kartınızı, dəqiq yerinizi, kontaktlarınızı, şəkillərinizi və ya həssas məlumatları (sağlamlıq, din, siyasi baxış və s.) **toplamırıq**."
           ]
@@ -103,6 +104,7 @@
             "• **Hesabı yaratmaq, giriş, hesabın bərpası, onlayn oyunlar, dostlar, nailiyyətlər, alınmış hökmdarları bütün cihazlarda açmaq**: sizinlə bağladığımız müqavilə (bu şərtlər) üçün zəruridir. (GDPR 6(1)(b), KVKK 5(2)(c), LGPD 7(V))",
             "• **Qut, sandıqlar, mükafatlar, tapşırıqlar və liderlik cədvəli**: sizinlə müqaviləmiz üçün zəruridir. (GDPR 6(1)(b), KVKK 5(2)(c), LGPD 7(V))",
             "• **Yaş yoxlaması, valideyn razılığı və alış qeydləri**: hüquqi öhdəliklərimiz. (GDPR 6(1)(c), KVKK 5(2)(ç), LGPD 7(II))",
+            "• **Kupon və xəbər bildirişləri**: razılığınız. Bunu Ayarlarda istənilən vaxt söndürə bilərsiniz. 18 yaşdan kiçiklərə göndərilmir. (GDPR 6(1)(a), KVKK 5(1), LGPD 7(I))",
             "• **Təhlükəsizlik, saxtakarlığa və sui-istifadəyə qarşı mübarizə, şikayətlərə baxmaq, xətaları düzəltmək, ümumi saylara və tətbiqdən istifadə statistikasına baxıb Oyunu yaxşılaşdırmaq**: qanuni maraqlarımız; bu maraqların sizin hüquqlarınızdan üstün olmadığını yoxlamışıq və etiraz edə bilərsiniz. (GDPR 6(1)(f), KVKK 5(2)(f), LGPD 7(IX))",
             "• **Məlumatların ölkədən kənara ötürülməsi** (6-cı bölmə) və qanunun razılıq tələb etdiyi başqa hallar: razılığınız. Razılığı istənilən vaxt geri götürə bilərsiniz.",
             "Məlumatlarınızı sizə reklam göstərmək, sizin haqqınızda profil yaratmaq, sizi başqa saytlarda və tətbiqlərdə izləmək və ya hüquqi nəticəsi olan avtomatik qərarlar qəbul etmək üçün **istifadə etmirik**. Mükafatlı videolardakı reklamlar heç vaxt fərdiləşdirilmir (10-cu bölmə)."
@@ -116,6 +118,7 @@
             "• **Hostinq provayderi və HTTPS proksi**: Oyunun serveri onların avadanlığında işləyir.",
             "• **Brevo** (Fransa): təsdiq və şifrə bərpası kodlarını və şikayətlərə cavabları e-poçtunuza çatdırır. Göndərmə jurnalını (e-poçt ünvanı, vaxt, çatıb-çatmadığı) ən çox 1 ay saxlayır. Məktubun açılması yalnız ümumi sayda görünür, sizə bağlanmır.",
             "• **Google Play və itch.io**: alışlar onların ödəniş sistemi ilə edilir və ödəniş zamanı onların öz məxfilik siyasəti tətbiq olunur. Google Play həm də tətbiqin orijinallığını yoxlayır.",
+            "• **Google Firebase Cloud Messaging**: icazə verdiyiniz bildirişləri telefonunuza çatdırır. Ora bildiriş ünvanı və bildirişin mətni (məsələn, tur nömrəsi) göndərilir; adınız və e-poçtunuz göndərilmir. Firebase-in analitikası söndürülüb.",
             "• **Google AdMob**: yalnız özünüz mükafatlı videoya baxmağı seçəndə videonu göstərir (10-cu bölmə).",
             "Məlumatı yalnız qanunun tələb etdiyi halda, səlahiyyətli dövlət orqanının və ya məhkəmənin qanuni tələbi ilə verə bilərik. Oyun başqa sahibə keçsə, bunu əvvəlcədən bildirəcəyik və hesabınızı silmək imkanınız olacaq.",
             "Digər oyunçular yalnız istifadəçi adınızı, seçdiyiniz dövləti, oyundakı nəticələrinizi və dostlarınız onlayn olub-olmadığınızı görür. Həftəlik liderlik cədvəlində hamı istifadəçi adınızı, yerinizi və xallarınızı görə bilər. E-poçtunuzu heç kim görmür."
@@ -308,6 +311,7 @@
             "• **Reports**: reports you send or that are sent about you, and their outcome.",
             "• **Technical data**: the sign-in key (token) that keeps you signed in, and Google Play's verdict on whether the app is genuine.",
             "• **Friend invites**: your invite code, who invited you and whether the gift was given. So that the gift is not taken twice on one device, a one-way trace (hash) of the random code the app made for this installation is kept with your account (for at most 5 devices). It is used for nothing else and is deleted with the account.",
+            "• **Phone notifications** (only if you allow them): the notification address (token) Google gives this installation of the app, your language and which notifications you chose (your turn online; coupons and news). It is deleted from the server when you turn them off or sign out.",
             "• **IP address**: to show prices for your country and to check whether paid chests are allowed there, the server looks up your country from the IP in its own database (MaxMind GeoLite2); the IP is not sent anywhere. Against abuse (for example too many codes from one device) the IP stays in the server's memory for at most 1 hour and is never written to disk.",
             "We **do not collect** your real name, phone number, address, ID, bank card, precise location, contacts, photos or sensitive data (health, religion, political views and the like)."
           ]
@@ -318,6 +322,7 @@
             "• **Creating the account, signing in, recovering it, online games, friends, achievements, unlocking bought rulers on all devices**: necessary for our contract with you (these terms). (GDPR 6(1)(b), KVKK 5(2)(c), LGPD 7(V))",
             "• **Qut, chests, rewards, missions and the leaderboard**: necessary for our contract with you. (GDPR 6(1)(b), KVKK 5(2)(c), LGPD 7(V))",
             "• **Age check, parental consent and purchase records**: our legal obligations. (GDPR 6(1)(c), KVKK 5(2)(ç), LGPD 7(II))",
+            "• **Notifications about coupons and news**: your consent. You can turn them off in Settings at any time. They are not sent to players under 18. (GDPR 6(1)(a), KVKK 5(1), LGPD 7(I))",
             "• **Security, fighting cheating and abuse, handling reports, fixing bugs, improving the Game from overall counts and app usage statistics**: our legitimate interests; we checked that they do not override your rights, and you can object. (GDPR 6(1)(f), KVKK 5(2)(f), LGPD 7(IX))",
             "• **Transfer of data abroad** (section 6) and any other case where the law requires consent: your consent. You can withdraw it at any time.",
             "We **do not use** your data to show you ads, to build a profile about you, to track you on other sites and apps, or for automated decisions with legal effects. The ads in rewarded videos are never personalised (section 10)."
@@ -331,6 +336,7 @@
             "• **Hosting provider and HTTPS proxy**: the Game's server runs on their hardware.",
             "• **Brevo** (France): delivers confirmation and password reset codes and answers to reports to your e-mail. It keeps a delivery log (e-mail address, time, whether it arrived) for at most 1 month. Opening a letter is only counted in totals and is not linked to you.",
             "• **Google Play and itch.io**: purchases are made through their payment systems, and their own privacy policies apply when you pay. Google Play also checks that the app is genuine.",
+            "• **Google Firebase Cloud Messaging**: delivers the notifications you allowed to your phone. It receives the notification address and the text of the notification (for example, the round number), not your name or e-mail. Firebase's analytics is turned off.",
             "• **Google AdMob**: only when you choose to watch a rewarded video, it shows the video (section 10).",
             "We may give data only where the law requires it, on a lawful request from a competent authority or court. If the Game passes to a new owner, we will tell you in advance and you will be able to delete your account.",
             "Other players see only your username, the state you chose, your results in games and, for your friends, whether you are online. On the weekly leaderboard everyone can see your username, your place and your points. Nobody sees your e-mail."
@@ -523,6 +529,7 @@
             "• **Şikâyetler**: gönderdiğiniz veya hakkınızda gönderilen şikâyetler ve sonuçları.",
             "• **Teknik veriler**: oturumun açık kalması için giriş anahtarı (token) ve Google Play'in uygulamanın orijinal olup olmadığına dair sonucu.",
             "• **Arkadaş daveti**: davet kodunuz, sizi kimin davet ettiği ve hediyenin verilip verilmediği. Hediye bir cihazda iki kez alınmasın diye, uygulamanın bu kurulum için oluşturduğu rastgele kodun geri çözülemeyen izi (hash, en fazla 5 cihaz için) hesabınızda saklanır. Bu iz başka hiçbir şey için kullanılmaz ve hesapla birlikte silinir.",
+            "• **Telefon bildirimleri** (yalnızca izin verirseniz): Google'ın uygulamanın bu kurulumuna verdiği bildirim adresi (token), diliniz ve hangi bildirimleri seçtiğiniz (çevrimiçi oyunda sıranız; kupon ve haberler). Bildirimleri kapattığınızda veya hesaptan çıktığınızda sunucudan silinir.",
             "• **IP adresi**: ülkenize göre fiyat göstermek ve ücretli sandıkların orada izinli olup olmadığını kontrol etmek için ülkeniz IP'den sunucunun kendi veritabanıyla (MaxMind GeoLite2) belirlenir, IP hiçbir yere gönderilmez. Kötüye kullanıma karşı (örneğin bir cihazdan çok fazla kod istenmesin diye) IP en fazla 1 saat sunucunun belleğinde kalır ve diske yazılmaz.",
             "Gerçek adınızı, telefon numaranızı, adresinizi, kimlik bilgilerinizi, banka kartınızı, kesin konumunuzu, rehberinizi, fotoğraflarınızı veya özel nitelikli verileri (sağlık, din, siyasi görüş vb.) **toplamıyoruz**."
           ]
@@ -533,6 +540,7 @@
             "• **Hesap oluşturma, giriş, hesabı kurtarma, çevrimiçi oyunlar, arkadaşlar, başarımlar, satın alınan hükümdarları tüm cihazlarda açma**: sizinle yaptığımız sözleşmenin (bu koşullar) ifası için zorunludur. (GDPR 6(1)(b), KVKK 5(2)(c), LGPD 7(V))",
             "• **Qut, sandıklar, ödüller, görevler ve liderlik tablosu**: sizinle sözleşmemiz için zorunludur. (GDPR 6(1)(b), KVKK 5(2)(c), LGPD 7(V))",
             "• **Yaş kontrolü, ebeveyn onayı ve satın alma kayıtları**: hukuki yükümlülüklerimiz. (GDPR 6(1)(c), KVKK 5(2)(ç), LGPD 7(II))",
+            "• **Kupon ve haber bildirimleri**: açık rızanız. Ayarlar'dan istediğiniz zaman kapatabilirsiniz. 18 yaşından küçüklere gönderilmez. (GDPR 6(1)(a), KVKK 5(1), LGPD 7(I))",
             "• **Güvenlik, hile ve kötüye kullanımla mücadele, şikâyetleri inceleme, hataları düzeltme, genel sayılara ve uygulama kullanım istatistiklerine bakarak Oyunu geliştirme**: meşru menfaatlerimiz; bunların haklarınızın önüne geçmediğini kontrol ettik ve itiraz edebilirsiniz. (GDPR 6(1)(f), KVKK 5(2)(f), LGPD 7(IX))",
             "• **Verilerin yurt dışına aktarılması** (6. bölüm) ve yasanın rıza istediği diğer durumlar: açık rızanız. Rızanızı istediğiniz zaman geri alabilirsiniz.",
             "Verilerinizi size reklam göstermek, hakkınızda profil oluşturmak, sizi başka site ve uygulamalarda izlemek veya hukuki sonuç doğuran otomatik kararlar için **kullanmıyoruz**. Ödüllü videolardaki reklamlar asla kişiselleştirilmez (10. bölüm)."
@@ -546,6 +554,7 @@
             "• **Barındırma sağlayıcısı ve HTTPS vekil sunucusu**: Oyunun sunucusu onların donanımında çalışır.",
             "• **Brevo** (Fransa): doğrulama ve şifre sıfırlama kodlarını ve şikâyetlere verilen yanıtları e-postanıza iletir. Gönderim kaydını (e-posta adresi, zaman, ulaşıp ulaşmadığı) en fazla 1 ay saklar. E-postanın açılması yalnızca toplam sayıda görünür, sizinle ilişkilendirilmez.",
             "• **Google Play ve itch.io**: satın almalar onların ödeme sistemiyle yapılır ve ödeme sırasında kendi gizlilik politikaları uygulanır. Google Play ayrıca uygulamanın orijinalliğini doğrular.",
+            "• **Google Firebase Cloud Messaging**: izin verdiğiniz bildirimleri telefonunuza iletir. Bildirim adresi ve bildirimin metni (örneğin tur numarası) gönderilir; adınız ve e-postanız gönderilmez. Firebase'in analitiği kapalıdır.",
             "• **Google AdMob**: yalnızca siz ödüllü video izlemeyi seçtiğinizde videoyu gösterir (10. bölüm).",
             "Verileri yalnızca yasanın gerektirdiği durumlarda, yetkili makam veya mahkemenin hukuka uygun talebiyle verebiliriz. Oyun başka bir sahibe geçerse bunu önceden bildiririz ve hesabınızı silme imkânınız olur.",
             "Diğer oyuncular yalnızca kullanıcı adınızı, seçtiğiniz devleti, oyunlardaki sonuçlarınızı ve arkadaşlarınız çevrimiçi olup olmadığınızı görür. Haftalık liderlik tablosunda herkes kullanıcı adınızı, sıranızı ve puanınızı görebilir. E-postanızı kimse görmez."
@@ -738,6 +747,7 @@
             "• **Жалобы**: жалобы, которые вы отправили или которые отправили на вас, и их итог.",
             "• **Технические данные**: ключ входа (токен), чтобы вы оставались в аккаунте, и вердикт Google Play о подлинности приложения.",
             "• **Приглашения друзей**: ваш код приглашения, кто вас пригласил и был ли выдан подарок. Чтобы подарок не получали дважды на одном устройстве, вместе с аккаунтом хранится необратимый след (хеш) случайного кода, который приложение создало для этой установки (не более чем для 5 устройств). Он ни для чего другого не используется и удаляется вместе с аккаунтом.",
+            "• **Уведомления на телефон** (только если вы их разрешили): адрес для уведомлений (токен), который Google выдаёт этой установке приложения, язык и выбранные вами уведомления (ваш ход в онлайн-игре; купоны и новости). Он удаляется с сервера, когда вы отключаете уведомления или выходите из аккаунта.",
             "• **IP-адрес**: чтобы показать цены для вашей страны и проверить, разрешены ли там платные сундуки, сервер определяет страну по IP по собственной базе (MaxMind GeoLite2); IP никуда не отправляется. Для защиты от злоупотреблений (например, чтобы с одного устройства не запрашивали слишком много кодов) IP хранится в памяти сервера не дольше 1 часа и не записывается на диск.",
             "Мы **не собираем** ваше настоящее имя, телефон, адрес, данные документов, банковскую карту, точное местоположение, контакты, фотографии и чувствительные данные (здоровье, религия, политические взгляды и т. п.)."
           ]
@@ -748,6 +758,7 @@
             "• **Создание аккаунта, вход, восстановление, онлайн-партии, друзья, достижения, открытие купленных правителей на всех устройствах**: необходимо для исполнения договора с вами (этих условий). (GDPR 6(1)(b), KVKK 5(2)(c), LGPD 7(V))",
             "• **Qut, сундуки, награды, задания и таблица лидеров**: необходимо для нашего договора с вами. (GDPR 6(1)(b), KVKK 5(2)(c), LGPD 7(V))",
             "• **Проверка возраста, согласие родителя и записи о покупках**: наши юридические обязанности. (GDPR 6(1)(c), KVKK 5(2)(ç), LGPD 7(II))",
+            "• **Уведомления о купонах и новостях**: ваше согласие. Их можно в любой момент отключить в настройках. Игрокам младше 18 лет они не отправляются. (GDPR 6(1)(a), KVKK 5(1), LGPD 7(I))",
             "• **Безопасность, борьба с читерством и злоупотреблениями, рассмотрение жалоб, исправление ошибок, улучшение Игры по общим цифрам и статистике использования приложения**: наши законные интересы; мы проверили, что они не перевешивают ваши права, и вы можете возразить. (GDPR 6(1)(f), KVKK 5(2)(f), LGPD 7(IX))",
             "• **Передача данных за границу** (раздел 6) и другие случаи, где закон требует согласия: ваше согласие. Его можно отозвать в любой момент.",
             "Мы **не используем** ваши данные, чтобы показывать вам рекламу, составлять ваш профиль, отслеживать вас на других сайтах и в приложениях или для автоматических решений с юридическими последствиями. Реклама в видео за награду никогда не персонализируется (раздел 10)."
@@ -761,6 +772,7 @@
             "• **Хостинг-провайдер и HTTPS-прокси**: сервер Игры работает на их оборудовании.",
             "• **Brevo** (Франция): доставляет на вашу почту коды подтверждения и сброса пароля и ответы на жалобы. Журнал отправки (адрес почты, время, доставлено ли письмо) хранится не более 1 месяца. Открытие письма учитывается только в общей статистике и не связывается с вами.",
             "• **Google Play и itch.io**: покупки проходят через их платёжные системы, и при оплате действуют их политики конфиденциальности. Google Play также проверяет подлинность приложения.",
+            "• **Google Firebase Cloud Messaging**: доставляет на ваш телефон разрешённые вами уведомления. Туда передаются адрес для уведомлений и текст (например, номер раунда), но не ваше имя и не эл. почта. Аналитика Firebase отключена.",
             "• **Google AdMob**: только когда вы сами решили посмотреть видео за награду, показывает это видео (раздел 10).",
             "Мы можем передать данные только когда этого требует закон, по законному запросу уполномоченного органа или суда. Если Игра перейдёт к новому владельцу, мы заранее сообщим об этом, и вы сможете удалить аккаунт.",
             "Другие игроки видят только ваше имя пользователя, выбранное государство, результаты в партиях, а друзья — в сети ли вы. В еженедельной таблице лидеров все могут видеть ваше имя, место и очки. Вашу почту не видит никто."

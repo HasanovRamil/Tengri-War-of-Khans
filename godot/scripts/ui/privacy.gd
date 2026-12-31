@@ -251,6 +251,7 @@ static func ask_again(tree: SceneTree) -> void:
 			let_pass = true
 		return "",
 	func():
+		App.push.forget()
 		Net.logout()
 		var scene := tree.current_scene
 		if scene != null and scene.scene_file_path.get_file().get_basename() in ["online", "profile", "lobby", "friends"]:

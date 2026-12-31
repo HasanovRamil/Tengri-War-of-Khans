@@ -294,6 +294,8 @@ jobs:
           find godot/android/build -name '*.import' -delete
           # R8: shrink/obfuscate the Android Java/JNI shell of the signed release AAB
           python3 scripts/ci/android-r8.py godot/android/build
+          # the game's Firebase identifiers (notifications from the server: godot/scripts/push.gd)
+          python3 scripts/ci/android-firebase.py godot/android/build
           # Inject release keystore settings into Android AAB preset
           python3 - <<'PY'
           import os, re
