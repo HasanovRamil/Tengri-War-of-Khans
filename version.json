@@ -1,0 +1,13 @@
+{
+  "build": 2551,
+  "base": "55087fa3d01a9fd5",
+  "pck": "tengri-2551.pck",
+  "pck_url": "https://github.com/HasanovRamil/Tengri-War-of-Khans/releases/download/windows-latest/tengri-2551.pck",
+  "sha256": "5fbf5cd97cbc281e2aa554cbd6bfe33076c748e10eb563a00f227e46798e4020",
+  "web_pck_url": "https://github.com/HasanovRamil/Tengri-War-of-Khans/releases/download/windows-latest/web-2551.pck",
+  "web_sha256": "238f3dd0626a6223caed4e4c8a6859f5d39243f2516375ff82ca365e5bb072a3",
+  "installer": "https://github.com/HasanovRamil/Tengri-War-of-Khans/releases/download/windows-latest/Tengri-Setup.exe",
+  "mac": "https://github.com/HasanovRamil/Tengri-War-of-Khans/releases/download/mac-latest/Tengri-macOS.zip",
+  "commit": "dc49bf1",
+  "date": "2027-01-01T20:55:37Z"
+}
