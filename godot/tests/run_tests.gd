@@ -329,6 +329,16 @@ func _soldier_art() -> void:
 	var a := SoldierArt.picture("england.i-edvard", "warrior")
 	var b := SoldierArt.picture("france.filipp-avqust", "warrior")
 	check(a != null and b != null and a.get_image().get_data() != b.get_image().get_data(), "soldier sets: two states of one set look different")
+	# a flag keeps the shape of the ruler's own picture: the Afshar pennant is a triangle, not an oblong cloth
+	for w in [["afshar.nadir-sah", 0.9, 0.12], ["afshar.adil-sah", 0.9, 0.12], ["mughal.babur", 0.9, 0.12], ["china.yonqle", 0.9, 0.12], ["ottoman.fatih-sultan-mehmed", 0.92, 0.1],
+			["maratha.sivaji", 0.93, 0.5], ["mamluk.aybek", 0.9, 0.5], ["vikings.boyuk-knud", 0.93, 0.93]]:
+		var fl := SoldierArt.flag_of(w[0])
+		check(SoldierArt.is_shaped(fl) and fl.get_pixel(int(fl.get_width() * w[1]), int(fl.get_height() * w[2])).a < 0.1 and fl.get_pixel(int(fl.get_width() * 0.3), int(fl.get_height() * 0.5)).a > 0.9, "soldier flags: %s keeps the shape of his flag" % w[0])
+	var pen := SoldierArt.picture("afshar.nadir-sah", "warrior").get_image()
+	var c0: Dictionary = d.cloth[SoldierArt.dress_of("afshar.nadir-sah") + "_warrior"]
+	var cn := (c0.top as Array).size()
+	check(pen.get_pixel(int(c0.x) + cn - 12, int(c0.top[cn - 12]) + 6).a < 0.1 and pen.get_pixel(int(c0.x) + 8, int(c0.top[8]) + 20).a > 0.9, "soldier flags: Nadir's men carry the triangle")
+	check(not SoldierArt.is_shaped(SoldierArt.flag_of("gokturk.bilge-xaqan")) and SoldierArt.flag_texture("afshar.nadir-sah") != null, "soldier flags: oblong flags stay oblong, and the map has the pennant too")
 	check(SoldierArt.picture("england.i-edvard", "ship") != null and SoldierArt.picture("rome.neron", "bigShip") != null and SoldierArt.picture("rome.neron", "boat") != null, "soldier sets: a set sails the ships of its fleet")
 	check(SoldierArt.picture("babylon.hammurapi", "catapult") != null and SoldierArt.royal_picture("royal_rome_sezar") != null and SoldierArt.royal_picture("royal_rome_kaliqula") != null, "soldier sets: the ancient stone-throwers and the rulers' own soldiers are painted")
 	var newest := []  # the kings of Chaldiran and Manzikert: seven soldiers of their own and the 11th

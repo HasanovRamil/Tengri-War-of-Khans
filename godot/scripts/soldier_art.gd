@@ -151,14 +151,56 @@ static func _make(rid: String, name: String, hem := false) -> Texture2D:
 	return ImageTexture.create_from_image(img)
 
 
-## The flag with a gold hem and a dark thread inside it
+## The flag with a gold hem and a dark thread inside it; a pennant gets them along its own edge
 static func _hemmed(flag: Image) -> Image:
+	if is_shaped(flag):
+		var out: Image = flag.duplicate()
+		var w := flag.get_width()
+		var h := flag.get_height()
+		for y in h:
+			for x in w:
+				if flag.get_pixel(x, y).a < 0.5:
+					continue
+				var near := 9
+				for d: Vector2i in [Vector2i(1, 0), Vector2i(-1, 0), Vector2i(0, 1), Vector2i(0, -1), Vector2i(1, 1), Vector2i(-1, 1), Vector2i(1, -1), Vector2i(-1, -1)]:
+					for r: int in [2, 5, 6]:
+						var q: Vector2i = Vector2i(x, y) + d * r
+						if r < near and (q.x < 0 or q.y < 0 or q.x >= w or q.y >= h or flag.get_pixelv(q).a < 0.5):
+							near = r
+				if near == 5:
+					out.set_pixel(x, y, Color("f0c04a"))
+				elif near == 6:
+					out.set_pixel(x, y, Color("6b3d14"))
+		return out
 	var img := Image.create_empty(FLAG_SIZE.x, FLAG_SIZE.y, false, Image.FORMAT_RGBA8)
 	img.fill(Color("f0c04a"))
 	img.fill_rect(Rect2i(8, 8, FLAG_SIZE.x - 16, FLAG_SIZE.y - 16), Color("6b3d14"))
 	var inner := Rect2i(10, 10, FLAG_SIZE.x - 20, FLAG_SIZE.y - 20)
 	img.blit_rect(flag, inner, inner.position)
 	return img
+
+
+## A pennant, two points, a raven banner, a vexillum: cut out along its own edge, in its own size
+static func is_shaped(flag: Image) -> bool:
+	return flag.get_size() != FLAG_SIZE
+
+
+## The flag of a ruler for the buildings on the map: a pennant keeps its shape, the rest of the picture is clear
+static func flag_texture(rid: String) -> Texture2D:
+	var key := "flag:" + rid
+	if not _made.has(key):
+		var img: Image = flag_of(rid) if Data.roster.has(rid) else null
+		if img != null:
+			img = img.duplicate()
+			if is_shaped(img):
+				var k := minf(float(FLAG_SIZE.x) / img.get_width(), float(FLAG_SIZE.y) / img.get_height())
+				img.resize(int(img.get_width() * k), int(img.get_height() * k), Image.INTERPOLATE_LANCZOS)
+				var all := Image.create_empty(FLAG_SIZE.x, FLAG_SIZE.y, false, Image.FORMAT_RGBA8)
+				all.blit_rect(img, Rect2i(Vector2i.ZERO, img.get_size()), Vector2i.ZERO)
+				img = all
+			img.generate_mipmaps()
+		_made[key] = ImageTexture.create_from_image(img) if img != null else null
+	return _made[key]
 
 
 ## The flag of a ruler: cut from his own portrait (art/king_flags), or the flag of his state
@@ -170,7 +212,8 @@ static func flag_of(rid: String) -> Image:
 		var img: Image = null
 		if ResourceLoader.exists(path):
 			img = _image(path)
-			if img.get_size() != FLAG_SIZE:
+			# the state flags are bigger; a ruler's own flag of another size is one with a shape
+			if img.get_size() != FLAG_SIZE and from == "":
 				img.resize(FLAG_SIZE.x, FLAG_SIZE.y, Image.INTERPOLATE_LANCZOS)
 		_flags[path] = img
 	return _flags[path]
@@ -209,6 +252,9 @@ static func _hang(img: Image, flag: Image, cloth: Dictionary) -> void:
 	var top: Array = cloth.top
 	var bottom: Array = cloth.bottom
 	var n := top.size()
+	if is_shaped(flag):
+		_fly(img, flag, x0, top, bottom)
+		return
 	for i in range(1, n - 1):
 		var a := int(top[i]) + 1
 		var b := int(bottom[i]) - 1
@@ -221,3 +267,20 @@ static func _hang(img: Image, flag: Image, cloth: Dictionary) -> void:
 			var f := flag.get_pixel(fx, int(v * (FLAG_SIZE.y - 1)))
 			var fold := 0.9 + 0.1 * sin(u * 11.0 + v * 2.5)
 			img.set_pixel(x0 + i, y, Color(f.r * fold, f.g * fold, f.b * fold, img.get_pixel(x0 + i, y).a))
+
+
+## A flag with a shape: the painted cloth goes, and the flag flies from the same place on the pole
+static func _fly(img: Image, flag: Image, x0: int, top: Array, bottom: Array) -> void:
+	var n := top.size()
+	var high := 0
+	for i in n + 4:
+		var j := mini(i, n - 1)
+		high = maxi(high, int(bottom[j]) - int(top[j]))
+		for y in range(maxi(0, int(top[j]) - 3), mini(img.get_height(), int(bottom[j]) + 4)):
+			if x0 + i < img.get_width():
+				img.set_pixel(x0 + i, y, Color(0, 0, 0, 0))
+	# as wide as the cloth was; a banner that hangs down may be longer than it
+	var k := minf(float(n + 1) / flag.get_width(), 1.45 * high / flag.get_height())
+	var f: Image = flag.duplicate()
+	f.resize(maxi(4, int(flag.get_width() * k)), maxi(4, int(flag.get_height() * k)), Image.INTERPOLATE_LANCZOS)
+	img.blend_rect(f, Rect2i(Vector2i.ZERO, f.get_size()), Vector2i(x0 - 1, int(top[0])))
