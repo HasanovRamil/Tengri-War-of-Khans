@@ -44,9 +44,9 @@ func _ready() -> void:
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(Age.FILE))
 	var Y := int(Time.get_date_dict_from_system(true).year)
 	_check(int(d.ageByCountry.DE) == 16 and int(d.ageByCountry.KR) == 14 and int(d.ageByCountry.FR) == 15 and not d.ageByCountry.has("AZ"), "the table: Germany 16, France 15, Korea 14, Azerbaijan the default 13")
-	_check(Age.status(Y - 30, 5) == "adult" and Age.status(Y - 15, 1) == "minor" and Age.status(Y - 5, 1) == "under" and Age.status(0, 0) == "", "the age answers: adult, minor, under, none")
-	Age.server_min = 16
-	_check(Age.min_age() == 16 and Age.status(Y - 15, 1) == "under", "the server's stricter age (16) wins over the device's")
+	_check(Age.status(Y - 30, 5) == "adult" and Age.status(Y - 17, 1) == "minor" and Age.status(Y - 15, 1) == "under" and Age.status(Y - 5, 1) == "under" and Age.status(0, 0) == "", "the age answers: adult, minor, under, none")
+	Age.server_min = 17
+	_check(Age.min_age() == 17 and Age.status(Y - 17, 1) == "under", "the server's stricter age wins over the device's")
 	Age.server_min = 0
 
 	# --- the sign-up form
@@ -73,7 +73,7 @@ func _ready() -> void:
 	_check(ys != null, "«İl» opens the window of years")
 	var ysc: ScrollContainer = _find_meta(ys, "age_scroll") if ys != null else null
 	_check(ysc != null and ysc.get_v_scroll_bar().max_value > ysc.size.y + 200, "the 100 years scroll inside the window")
-	_check(ys != null and _choice(ys, Y - 14) != null and _choice(ys, Y - 99) != null, "every year from this one back 99 years is a button")
+	_check(ys != null and _choice(ys, Y - 17) != null and _choice(ys, Y - 99) != null, "every year from this one back 99 years is a button")
 	await _shot("1a_age_years")
 	# a press that ends after the list moved is a drag, not a pick
 	var drag_b := _choice(ys, Y - 3)
@@ -85,10 +85,10 @@ func _ready() -> void:
 	ysc.scroll_vertical = int(ysc.get_v_scroll_bar().max_value)
 	await _frames(3)
 	await _shot("1a2_age_years_bottom")
-	_choice(ys, Y - 14).pressed.emit()
+	_choice(ys, Y - 17).pressed.emit()
 	await _frames(4)
-	_check(_find_meta(get_tree().root, "age_sheet") == null and acc.age.year == Y - 14, "a tap on a year picks it and closes the window")
-	_check((_find_meta(acc, "age_year") as Button).text == str(Y - 14), "the plank shows the year")
+	_check(_find_meta(get_tree().root, "age_sheet") == null and acc.age.year == Y - 17, "a tap on a year picks it and closes the window")
+	_check((_find_meta(acc, "age_year") as Button).text == str(Y - 17), "the plank shows the year")
 	# the month: 12 buttons, no scroll
 	(_find_meta(acc, "age_month") as Button).pressed.emit()
 	await _frames(4)
@@ -102,7 +102,7 @@ func _ready() -> void:
 	await _frames(6)
 	ys = _find_meta(get_tree().root, "age_sheet")
 	ysc = _find_meta(ys, "age_scroll")
-	var picked := _choice(ys, Y - 14)
+	var picked := _choice(ys, Y - 17)
 	_check(picked != null and ysc.scroll_vertical <= picked.position.y and picked.position.y < ysc.scroll_vertical + ysc.size.y, "opened again, the years start at the chosen one")
 	# a tap outside closes it and changes nothing
 	var away := InputEventMouseButton.new()
@@ -110,8 +110,8 @@ func _ready() -> void:
 	away.pressed = true
 	(ys as Control).gui_input.emit(away)
 	await _frames(3)
-	_check(_find_meta(get_tree().root, "age_sheet") == null and acc.age.year == Y - 14, "a tap outside closes the years and keeps the answer")
-	_check(acc.age.year == Y - 14 and acc.age.month == 1 and _find_meta(acc, "age_parent") != null, "a player under 18 sees the parent's box")
+	_check(_find_meta(get_tree().root, "age_sheet") == null and acc.age.year == Y - 17, "a tap outside closes the years and keeps the answer")
+	_check(acc.age.year == Y - 17 and acc.age.month == 1 and _find_meta(acc, "age_parent") != null, "a player under 18 sees the parent's box")
 	await _shot("1b_signup_minor")
 	acc._submit()
 	await _frames(3)

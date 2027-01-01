@@ -1114,14 +1114,16 @@ const NEEDS_CONSENT = 'Davam etmək üçün qaydaları qəbul et. Oyunun köhnə
 const consentOf = (u: User) => ({ consentVersion: u.consentVersion ?? 0, consentAt: u.consentAt ?? null, privacyVersion: PRIVACY_VERSION, minAge: MIN_AGE });
 
 /**
- * The age check. The minimum age for an account is the one the player's country sets (privacy.ageByCountry, e.g.
- * 16 in Germany, 14 in Korea; 13 elsewhere: privacy.minAge). The country is the stricter of the IP's country
+ * The age check. A new account needs privacy.accountAge (16) in every country. An account that already exists keeps
+ * the minimum age of its country (privacy.ageByCountry, e.g. 16 in Germany, 14 in Korea; 13 elsewhere:
+ * privacy.minAge): accepting the rules again never deletes a player who was old enough at sign-up. The country is the stricter of the IP's country
  * (local GeoLite2) and the device's region the app sends; when neither is known, privacy.unknownCountryAge (16).
  * Under 18 (privacy.adultAge) a parent or legal guardian must agree. The app asks the birth year and month on a
  * neutral picker; the server works out the age and keeps only the answer (minor or not) and which minimum age
  * applied, never the date or the country. The day is not asked, so the birth month itself counts as "not yet".
  */
 const MIN_AGE: number = privacy.minAge;
+const ACCOUNT_AGE: number = privacy.accountAge;
 const UNKNOWN_COUNTRY_AGE: number = privacy.unknownCountryAge;
 const AGE_BY_COUNTRY: Record<string, number> = privacy.ageByCountry;
 const ADULT_AGE: number = privacy.adultAge;
@@ -1129,16 +1131,21 @@ const UNDER_MIN_AGE = 'Hesab yalnız {age} yaşdan yuxarı oyunçular üçündü
 const NEEDS_BIRTH = 'Doğum ilini və ayını seç';
 const NEEDS_PARENT = '18 yaşın tamam deyilsə, valideyninin və ya qanuni nümayəndənin razılığı lazımdır';
 const isCountry = (c: string) => /^[A-Z]{2}$/.test(c) && c !== 'XX' && c !== 'T1' && c !== 'ZZ';
-/** the minimum age for this request: the strictest of the IP's country and the device's region */
-function minAgeFor(req: Request): number {
+/** the minimum age for this request: accountAge for a new account; for an account that exists, the strictest of the
+ *  IP's country and the device's region */
+function minAgeFor(req: Request, existing: boolean): number {
+  if (!existing) return Math.max(ACCOUNT_AGE, countryAge(req));
+  return countryAge(req);
+}
+function countryAge(req: Request): number {
   const known = [countryOf(req), String(req.body?.country ?? '').toUpperCase()].filter(isCountry);
   if (!known.length) return UNKNOWN_COUNTRY_AGE;
   return Math.max(...known.map((c) => AGE_BY_COUNTRY[c] ?? MIN_AGE));
 }
 type AgeAnswer = { error: string; under?: boolean; minAge: number; minor?: undefined } | { error?: undefined; minor: boolean; minAge: number };
-function ageOf(req: Request, now = new Date()): AgeAnswer {
+function ageOf(req: Request, existing = false, now = new Date()): AgeAnswer {
   const body = req.body as Record<string, unknown> | undefined;
-  const minAge = minAgeFor(req);
+  const minAge = minAgeFor(req, existing);
   const y = Math.floor(Number(body?.birthYear));
   const m = Math.floor(Number(body?.birthMonth));
   const year = now.getUTCFullYear();
@@ -1153,7 +1160,8 @@ const ageRefusal = (a: { error: string; under?: boolean; minAge: number }) => ({
 // The minimum age that applies to this player (the app asks first, so its form and warnings name the same age)
 app.get('/api/age', (req, res) => {
   req.body = { country: String(req.query.country ?? '') };
-  res.json({ minAge: minAgeFor(req), adultAge: ADULT_AGE });
+  const token = String(req.headers.authorization ?? '').replace(/^Bearer /, '');
+  res.json({ minAge: minAgeFor(req, token !== '' && byToken.has(token)), adultAge: ADULT_AGE });
 });
 /** the answer of the age check, written on the account */
 function setAge(u: User, minor: boolean, minAge: number) {
@@ -1187,7 +1195,7 @@ app.post('/api/auth/register', later(async (req, res) => {
   const rawInvite = String(req.body?.inviteCode ?? '').trim();
   const inviteCode = rawInvite ? normInviteCode(rawInvite) : undefined;
   if (rawInvite && (!inviteCode || !byInviteCode.get(inviteCode) || byInviteCode.get(inviteCode)!.banned)) return bad(res, 'Bu dəvət kodu tapılmadı');
-  // under 13 nothing is kept and no code is mailed
+  // under the minimum age nothing is kept and no code is mailed
   const age = ageOf(req);
   if (age.error !== undefined) return void res.status(400).json(ageRefusal(age));
   if (!codeIpOk(String(req.ip ?? ''))) return bad(res, TOO_MANY_CODES, 429);
@@ -1681,7 +1689,7 @@ app.get('/api/me', auth, (req, res) => {
 });
 
 // The player accepted the privacy rules again (a new version, or an account made before the rules existed)
-// From version 2 the rules ask the age too: an account under 13 is deleted (no data is kept about a child under
+// From version 2 the rules ask the age too: an account under its country's minimum age is deleted (no data is kept about a child under
 // the minimum age); the app warns before it sends such a date.
 // An older app sends the older version it showed: that is recorded as it is (never lowering a newer acceptance),
 // so the player keeps playing and the newer app asks for the new text after an update. Version 1 had no age check,
@@ -1690,7 +1698,7 @@ app.post('/api/me/consent', auth, (req, res) => {
   const u = (req as AuthedRequest).user;
   const version = acceptedVersion(req.body?.version);
   if (version >= 2) {
-    const age = ageOf(req);
+    const age = ageOf(req, true);
     if (age.error !== undefined) {
       if (!age.under) return void res.status(400).json(ageRefusal(age));
       deleteUser(u);

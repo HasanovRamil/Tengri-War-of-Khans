@@ -84,8 +84,8 @@ Tengri: War of Khans is a turn-based strategy game about the Turkic khaganates a
 5. **Test:** Play Console → License testing-ə öz Gmail-ini əlavə et, internal testing trekinə yüklə — test alışları pulsuzdur.
 
 ## Digər formalar
-- **Content rating (IARC):** Zorakılıq → "fantastik/cizgi zorakılığı" (fiqurlar döyüşür, qan yoxdur). Rəqəmsal alışlar → **bəli, təsadüfi əşyalar daxil** (sandıqlar): Play-də «In-Game Purchases (Includes Random Items)» yazılmalıdır. İstifadəçilər bir-biri ilə ünsiyyət qurur? → online oyunda yalnız adlar görünür, söhbət yoxdur.
-- **Target audience:** 13+ (uşaqlar üçün olmasa, Families siyasəti tətbiq olunmur)
+- **Content rating (IARC):** Zorakılıq → insanlara qarşı, tarixi müharibə, qan yoxdur; üslub «childlike» seçilməsin. Rəqəmsal alışlar → **bəli, təsadüfi əşyalar daxil** (sandıqlar): Play-də «In-Game Purchases (Includes Random Items)» yazılmalıdır. İstifadəçilər bir-biri ilə ünsiyyət qurur? → online oyunda yalnız adlar görünür, söhbət yoxdur.
+- **Target audience:** 16–17 və 18+ (2 yanvar 2027: 13+ Google tərəfindən rədd edildi, «Inaccurate Target Audience»). Yeni hesab da oyunda 16 yaşdandır (`shared/privacy.json` → `accountAge`).
 - **Ads:** AdMob qoşulana qədər «Yox», qoşulan buildlə «Bəli».
 - **App access:** online hissə hesab tələb edir → test hesabının istifadəçi adı və şifrəsini Google-a ver
 
