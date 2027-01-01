@@ -1,6 +1,7 @@
 extends RefCounted
 ## The age question on sign-up and when the rules are accepted again (shared/privacy.json ageByCountry /
-## adultAge): the minimum age is the one the player's country sets (16 in Germany, 14 in Korea, 13 elsewhere).
+## adultAge): a new account needs accountAge (16) in every country; an account that exists keeps the age its
+## country sets (16 in Germany, 14 in Korea, 13 elsewhere).
 ## Neutral: no year or month is chosen in advance, and the picker does not say which answer lets the player in.
 ## The server keeps only "under 18 or not"; the birth date itself is never stored. A player under that age gets no
 ## account, and this device remembers that answer for a day so the form cannot be retried with another year.
@@ -36,21 +37,25 @@ static func country() -> String:
 	return ""
 
 
-## The minimum age for an account in the player's country (shared/privacy.json ageByCountry; 13 elsewhere).
-## With no region on the device the server decides (it knows the IP's country), so the form starts from 13.
+## The minimum age: accountAge (16) on sign-up; signed in, the one of the player's country (ageByCountry; 13 elsewhere).
+## With no region on the device the server decides (it knows the IP's country), so a signed-in player's form starts from 13.
 static func min_age() -> int:
 	var table: Dictionary = _limit("ageByCountry", {})
 	var c := country()
 	var local := int(table.get(c, _limit("minAge", 13))) if c != "" else int(_limit("minAge", 13))
+	if Net.token == "":
+		local = maxi(local, int(_limit("accountAge", 16)))
 	return maxi(local, server_min)
 
 
 ## Asks the server which minimum age applies (the stricter of the IP's and the device's country). Call when a
 ## form with the age opens; on_done runs after the answer when the age changed.
 static func refresh(on_done := Callable()) -> void:
+	var before := min_age()
+	# the last answer may be of a sign-up (16) and this one of an account that exists, or the other way round
+	server_min = 0
 	var r: Dictionary = await Net.call_api("GET", "/api/age?country=" + country())
 	if r.ok and r.data is Dictionary and int(r.data.get("minAge", 0)) > 0:
-		var before := min_age()
 		server_min = int(r.data.minAge)
 		if min_age() != before and on_done.is_valid():
 			on_done.call()

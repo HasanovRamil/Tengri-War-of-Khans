@@ -59,18 +59,18 @@ try {
   const noBirth = await reg('Yassiz', {});
   check(noBirth.status === 400 && String(noBirth.json.error).includes('Doğum') && !noBirth.json.devCode, 'sign-up without a birth year and month is refused');
   const kid = await reg('Usaq', { birthYear: Y - 10, birthMonth: 1, country: 'AZ' });
-  check(kid.status === 400 && kid.json.underAge === true && kid.json.minAge === 13 && !kid.json.devCode, 'a player under 13 gets no account');
-  // the minimum age is the country's: 16 in Germany, 14 in Korea, 13 in Azerbaijan; unknown country: 16
+  check(kid.status === 400 && kid.json.underAge === true && kid.json.minAge === 16 && !kid.json.devCode, 'a player under 16 gets no account');
+  // a new account needs 16 in every country, known or not
   const de = await reg('Alman', { birthYear: Y - 15, birthMonth: 1, country: 'DE', parentConsent: true });
   check(de.status === 400 && de.json.underAge === true && de.json.minAge === 16 && de.json.params?.age === 16, 'Germany: 15 is under the minimum age 16');
   const kr = await reg('Koreli', { birthYear: Y - 13, birthMonth: 1, country: 'KR', parentConsent: true });
-  check(kr.status === 400 && kr.json.minAge === 14, 'Korea: 13 is under the minimum age 14');
-  check((await call('GET', '/api/age?country=NL')).minAge === 16 && (await call('GET', '/api/age?country=TR')).minAge === 13, '/api/age names the minimum age for a country');
+  check(kr.status === 400 && kr.json.minAge === 16, 'Korea: 13 is under the minimum age 16');
+  check((await call('GET', '/api/age?country=NL')).minAge === 16 && (await call('GET', '/api/age?country=TR')).minAge === 16, '/api/age names 16 for a new account');
   const nowhere = await reg('Bilinmez', { birthYear: Y - 15, birthMonth: 1, parentConsent: true });
   check(nowhere.status === 400 && nowhere.json.minAge === privacy.unknownCountryAge, 'an unknown country takes the strictest age (16)');
-  const teenNo = await reg('Yeniyetme', { birthYear: Y - 15, birthMonth: 1, country: 'AZ' });
+  const teenNo = await reg('Yeniyetme', { birthYear: Y - 17, birthMonth: 1, country: 'AZ' });
   check(teenNo.status === 400 && String(teenNo.json.error).includes('valideyn') && !teenNo.json.underAge, 'a player under 18 needs a parent\'s consent');
-  const teenSt = await call('POST', '/api/auth/register', undefined, { username: 'Yeniyetme', email: 'yeniyetme@example.com', password: 'parol123', consentVersion: V, birthYear: Y - 15, birthMonth: 1, parentConsent: true, country: 'AZ' });
+  const teenSt = await call('POST', '/api/auth/register', undefined, { username: 'Yeniyetme', email: 'yeniyetme@example.com', password: 'parol123', consentVersion: V, birthYear: Y - 17, birthMonth: 1, parentConsent: true, country: 'AZ' });
   const teen = await call('POST', '/api/auth/register/verify', undefined, { email: 'yeniyetme@example.com', code: teenSt.devCode });
   check(!!teen.token, 'a player under 18 with a parent\'s consent gets an account');
 
@@ -112,7 +112,7 @@ try {
   check(saved?.consentVersion === V && typeof saved.consentAt === 'number', 'the consent is written to users.json');
   check(saved?.minor === false && typeof saved.ageCheckedAt === 'number' && !JSON.stringify(list).includes(String(Y - 30)), 'only the age check is kept, not the birth year');
   const savedTeen = list.find((u) => u.id === teen.user.id) as Record<string, unknown> | undefined;
-  check(savedTeen?.minor === true && typeof savedTeen.parentConsentAt === 'number' && savedTeen.minAgeApplied === 13, 'a minor keeps when the parent agreed and which minimum age applied');
+  check(savedTeen?.minor === true && typeof savedTeen.parentConsentAt === 'number' && savedTeen.minAgeApplied === 16, 'a minor keeps when the parent agreed and which minimum age applied');
   check(!JSON.stringify(list).includes('"AZ"') && !JSON.stringify(list).includes('"DE"'), 'the country is not kept');
   for (const u of list) if (u.id === k.user.id) { delete u.consentAt; delete u.consentVersion; }
   fs.writeFileSync(file, JSON.stringify(list));
@@ -165,6 +165,15 @@ try {
   check(gone.status === 401 && gone.json.underAge === true && gone.json.deleted === true && gone.json.signedOut === true, 'an account of a player under 13 is deleted');
   const after = await raw('POST', '/api/auth/login', undefined, { login: 'kicik', password: 'parol123' });
   check(after.status >= 400, 'the deleted account cannot sign in');
+
+  // an account made before the 16+ rule keeps its country's age: a 14-year-old in Azerbaijan is not deleted
+  const old14 = { birthYear: Y - 14, birthMonth: 1, parentConsent: true, country: 'AZ' };
+  const st4 = await call('POST', '/api/auth/register', undefined, { username: 'KohneHesab', email: 'kohnehesab@example.com', password: 'parol123', consentVersion: V, ...ADULT });
+  const oh = await call('POST', '/api/auth/register/verify', undefined, { email: 'kohnehesab@example.com', code: st4.devCode });
+  const asked = await call('GET', '/api/age?country=AZ', oh.token);
+  check(asked.minAge === 13, '/api/age names the country\'s age for an account that exists');
+  const kept = await raw('POST', '/api/me/consent', oh.token, { version: V, ...old14, birthYear: Y - 15 });
+  check(kept.status === 200, 'an account that exists keeps its country\'s minimum age and is not deleted');
 
   // reports: about a player the reporter knows; an admin renames the reported name
   await call('POST', '/api/friends/request', teen.token, { name: 'Razi' });

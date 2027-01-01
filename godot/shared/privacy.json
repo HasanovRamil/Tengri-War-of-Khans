@@ -1,9 +1,10 @@
 {
   "version": 7,
-  "updated": "2026-12-31",
+  "updated": "2027-01-02",
   "owner": "Ramil Hasanov",
   "email": "info@tengriwarofkhans.com",
   "address": "",
+  "accountAge": 16,
   "minAge": 13,
   "unknownCountryAge": 16,
   "ageByCountry": {
@@ -46,7 +47,7 @@
   "texts": {
     "az": {
       "title": "Qaydalar: İstifadə şərtləri və Məxfilik siyasəti",
-      "updated": "Son yenilənmə: 28 dekabr 2026 · Versiya 6",
+      "updated": "Son yenilənmə: 2 yanvar 2027 · Versiya 7",
       "intro": [
         "Bu sənəd «Tengri: War of Khans» oyununun (bundan sonra «Oyun») istifadə şərtlərini və Oyunda hesab yaratdığınız zaman məlumatlarınızla nə etdiyimizi izah edir.",
         "Oyunu bütün dünyada oynayırlar, ona görə bu qaydaları ən sərt qanunlara görə yazmışıq: Avropa İttifaqının GDPR-ı, Böyük Britaniyanın UK GDPR-ı, Türkiyənin KVKK-sı (6698 saylı Qanun), Braziliyanın LGPD-si, Cənubi Koreyanın PIPA-sı, ABŞ-ın COPPA və Kaliforniyanın CCPA/CPRA qanunları, Hindistanın DPDP Qanunu, Braziliyanın Rəqəmsal ECA-sı və Azərbaycan Respublikasının «Fərdi məlumatlar haqqında» Qanunu. Hər kəs üçün eyni qoruma işləyir. 16-cı bölmədə ölkənizə aid əlavə hüquqlar var. Bir qayda ilə ölkənizin qanunu fərqlənsə, sizin üçün daha qoruyucu olan tətbiq olunur.",
@@ -64,14 +65,14 @@
         {
           "title": "2. Kim oynaya bilər",
           "paras": [
-            "Oyunu hesabsız hər kəs oynaya bilər. **Hesab yaratmaq və onlayn oynamaq üçün ölkənizin qanununun tələb etdiyi minimum yaşınız tamam olmalıdır.** Minimum yaşlar:",
+            "Oyun 16 yaş və yuxarı oyunçular üçün hazırlanıb, uşaqlar üçün deyil. **Yeni hesab yaratmaq və onlayn oynamaq üçün bütün ölkələrdə 16 yaşınız tamam olmalıdır.** Hesabsız oynamaq üçün yaş soruşulmur. 2 yanvar 2027-dən əvvəl yaradılmış hesablar o vaxtkı minimum yaşla qalır:",
             "• **16 yaş**: Almaniya, Xorvatiya, Macarıstan, İrlandiya, Lüksemburq, Niderland, Polşa, Rumıniya, Slovakiya, Lixtenşteyn, San-Marino, Aruba, Kurasao, Sint-Marten, Karib Niderlandı.",
             "• **15 yaş**: Fransa, Çexiya, Yunanıstan, Sloveniya, Serbiya, Vyetnam.",
             "• **14 yaş**: Avstriya, Bolqarıstan, Kipr, İspaniya, İtaliya, Litva, Cənubi Koreya, Çin, Kanada, Çili, Kolumbiya, Peru, Venesuela.",
             "• **13 yaş**: qalan bütün ölkələr (məsələn, Azərbaycan, Türkiyə, ABŞ, Böyük Britaniya, Braziliya).",
-            "Ölkəni IP ünvanına görə (öz serverimizdəki bazadan) və cihazınızın region ayarına görə müəyyən edirik və ikisindən daha sərt olanı tətbiq edirik. Ölkə bilinməsə, 16 yaş tətbiq olunur. Ölkənin özünü saxlamırıq.",
+            "Ölkəni IP ünvanına görə (öz serverimizdəki bazadan) və cihazınızın region ayarına görə müəyyən edirik və ikisindən daha sərt olanı tətbiq edirik. Bu, yalnız köhnə hesablara aiddir; ölkə bilinməsə, 16 yaş tətbiq olunur. Ölkənin özünü saxlamırıq.",
             "• Qeydiyyatda doğum ilinizi və ayınızı soruşuruq. Tarixin özünü saxlamırıq: yalnız yoxlamanın nəticəsini (18 yaşdan kiçik idinizmi), hansı minimum yaşın tətbiq olunduğunu və yoxlamanın tarixini saxlayırıq.",
-            "• Ölkənizin minimum yaşından kiçiklər üçün hesab açılmır və onların heç bir məlumatı saxlanılmır.",
+            "• Minimum yaşdan kiçiklər üçün hesab açılmır və onların heç bir məlumatı saxlanılmır.",
             "• 18 yaşı tamam olmayan oyunçular (minimum yaşdan yuxarı olsalar da) hesabı yalnız valideyninin və ya qanuni nümayəndəsinin razılığı ilə yarada bilər.",
             "• Minimum yaşdan kiçik birinin hesabı olduğunu öyrənsək, hesabı və bütün məlumatlarını dərhal silirik."
           ]
@@ -236,9 +237,9 @@
             "**ABŞ.** Oyun 13 yaşdan kiçik uşaqlar üçün nəzərdə tutulmayıb və biz bilərəkdən onlardan məlumat toplamırıq (COPPA). Valideynsinizsə və uşağınızın hesabı olduğunu düşünürsünüzsə, bizə yazın, hesabı silək. **Kaliforniya (CCPA/CPRA) və digər ştatlar** (Virciniya, Kolorado, Konnektikut, Texas və s.): son 12 ayda bu kateqoriyaları topladıq: identifikatorlar (e-poçt, istifadəçi adı, hesab nömrəsi), kommersiya məlumatı (alışlar), internet fəaliyyəti (Oyundakı istifadə sayları). Mənbə: siz və tətbiq. Məqsəd və saxlama: 4-cü və 7-ci bölmələr. Məlumatı satmırıq və paylaşmırıq, həssas məlumat toplamırıq, 16 yaşdan kiçiklərin məlumatını satmırıq. Öyrənmək, silmək, düzəltmək və rədd cavabına etiraz etmək hüququnuz var; müvəkkiliniz də müraciət edə bilər. Global Privacy Control siqnalına ehtiyac yoxdur, çünki onsuz da heç nə satmırıq.",
             "**Türkiyə (KVKK).** Bu sənəd 6698 saylı Qanunun 10-cu maddəsi üzrə aydınlatma mətnidir. Məlumatlar elektron yolla, tətbiq vasitəsilə, 4-cü bölmədəki hüquqi səbəblərlə toplanır. 11-ci maddədəki bütün hüquqlarınız var: məlumatın emal edilib-edilmədiyini öyrənmək, məlumat istəmək, məqsədi öyrənmək, kimə ötürüldüyünü öyrənmək, düzəltmək, silmək, bu əməliyyatların ötürülən şəxslərə bildirilməsini istəmək, avtomatik təhlilin nəticəsinə etiraz etmək və zərərin ödənilməsini tələb etmək. Müraciətə 30 gündən gec olmayaraq (adətən 10 gün ərzində) pulsuz cavab veririk. Cavabdan razı deyilsinizsə, Fərdi Məlumatları Qoruma Quruluna (kvkk.gov.tr) şikayət edə bilərsiniz. Xaricə ötürmə 9-cu maddəyə görə edilir. Alışlar «Mesafeli Sözleşmeler Yönetmeliği»nin 15-ci maddəsinə görə dərhal təqdim olunan rəqəmsal məzmundur.",
             "**Braziliya (LGPD).** 18-ci maddədəki hüquqlarınız var: emalın təsdiqi, giriş, düzəltmə, anonimləşdirmə, bloklama və ya silmə, daşınma, paylaşılan qurumlar haqqında məlumat, razılığı geri götürmək və razılıq verməməyin nəticələri haqqında məlumat. Tam cavabı 15 gün ərzində veririk. ANPD-yə (gov.br/anpd) şikayət edə bilərsiniz. Rəqəmsal ECA-ya (15.211/2025 saylı Qanun) görə pullu sandıqlar 18 yaşdan kiçiklər üçün bağlıdır, uşaq və yeniyetmələrin məlumatları heç vaxt profil yaratmaq və ya reklam üçün istifadə olunmur.",
-            "**Cənubi Koreya (PIPA).** Toplanan məlumatlar, məqsəd və saxlama müddəti 3, 4 və 7-ci bölmələrdədir. Üçüncü şəxsə vermirik. Emalı həvalə etdiyimiz xidmətlər 5-ci bölmədədir. Xaricə ötürmə: hesab, oyun və alış məlumatları Oyunu istifadə etdiyiniz zaman şəbəkə ilə serverin yerləşdiyi ölkəyə və Google-a (ABŞ), məktub göndəriləndə isə e-poçt ünvanınız Brevo-ya (Fransa) ötürülür və 7-ci bölmədəki müddətdə saxlanılır; buna razı deyilsinizsə, hesab yaratmayın və ya onu silin, hesabsız oynamaq mümkündür. Silinən elektron fayllar bərpa olunmayacaq şəkildə silinir. Cənubi Koreyada hesab üçün minimum yaş 14-dür; 18 yaşdan kiçiklər üçün qanuni nümayəndənin razılığı lazımdır. Məxfilik məsulu: Ramil Hasanov, **info@tengriwarofkhans.com**. Kömək üçün: Fərdi Məlumatlar Mübahisələri üzrə Vasitəçilik Komitəsi (kopico.go.kr, 1833-6972), KISA Fərdi Məlumat Pozuntuları Mərkəzi (privacy.kisa.or.kr, 118). Oyun Sənayesinin İnkişafı Qanununa görə hər sandığın ehtimalları açmadan əvvəl Oyunda göstərilir. Mülki Məcəlləyə görə 19 yaşdan kiçiyin qanuni nümayəndənin razılığı olmadan etdiyi alış ləğv edilə bilər; bizə yazın.",
+            "**Cənubi Koreya (PIPA).** Toplanan məlumatlar, məqsəd və saxlama müddəti 3, 4 və 7-ci bölmələrdədir. Üçüncü şəxsə vermirik. Emalı həvalə etdiyimiz xidmətlər 5-ci bölmədədir. Xaricə ötürmə: hesab, oyun və alış məlumatları Oyunu istifadə etdiyiniz zaman şəbəkə ilə serverin yerləşdiyi ölkəyə və Google-a (ABŞ), məktub göndəriləndə isə e-poçt ünvanınız Brevo-ya (Fransa) ötürülür və 7-ci bölmədəki müddətdə saxlanılır; buna razı deyilsinizsə, hesab yaratmayın və ya onu silin, hesabsız oynamaq mümkündür. Silinən elektron fayllar bərpa olunmayacaq şəkildə silinir. Yeni hesab üçün minimum yaş 16-dır; 18 yaşdan kiçiklər üçün qanuni nümayəndənin razılığı lazımdır. Məxfilik məsulu: Ramil Hasanov, **info@tengriwarofkhans.com**. Kömək üçün: Fərdi Məlumatlar Mübahisələri üzrə Vasitəçilik Komitəsi (kopico.go.kr, 1833-6972), KISA Fərdi Məlumat Pozuntuları Mərkəzi (privacy.kisa.or.kr, 118). Oyun Sənayesinin İnkişafı Qanununa görə hər sandığın ehtimalları açmadan əvvəl Oyunda göstərilir. Mülki Məcəlləyə görə 19 yaşdan kiçiyin qanuni nümayəndənin razılığı olmadan etdiyi alış ləğv edilə bilər; bizə yazın.",
             "**Hindistan (DPDP Qanunu, 2023).** 18 yaşdan kiçik hər kəsə valideynin və ya qəyyumun razılığı lazımdır; uşaqları izləmirik və onlara hədəfli reklam göstərmirik. Şikayətlər: 1-ci bölmədəki e-poçt (30 gün ərzində cavab veririk); sonra Hindistanın Məlumatların Qorunması Şurasına (Data Protection Board of India) müraciət edə bilərsiniz.",
-            "**Çili (21.719 saylı Qanun, 1 dekabr 2026-dan qüvvədədir).** Minimum yaş 14-dür. Giriş, düzəliş, silmə, etiraz, ötürmə və bloklama hüquqlarınız var, Fərdi Məlumatların Qorunması Agentliyinə şikayət edə bilərsiniz.",
+            "**Çili (21.719 saylı Qanun, 1 dekabr 2026-dan qüvvədədir).** Yeni hesab üçün minimum yaş 16-dır. Giriş, düzəliş, silmə, etiraz, ötürmə və bloklama hüquqlarınız var, Fərdi Məlumatların Qorunması Agentliyinə şikayət edə bilərsiniz.",
             "**Yaponiya (APPI), Çin (PIPL), Vyetnam, Kanada (PIPEDA, Kvebekin 25 saylı Qanunu) və Avstraliya (1988 Məxfilik Qanunu).** 8-ci bölmədəki hüquqlar sizindir. Məxfilik üzrə məsul şəxs 1-ci bölmədəki şəxsdir. Ölkənizin orqanına şikayət edə bilərsiniz (məsələn, Yaponiyada PPC, Kanadada OPC, Kvebekdə CAI, Avstraliyada OAIC).",
             "**Azərbaycan.** Məlumatlar Azərbaycan Respublikasının «Fərdi məlumatlar haqqında» Qanununa uyğun işlənir. Hüquqlarınız pozulduqda səlahiyyətli dövlət orqanına və ya məhkəməyə müraciət edə bilərsiniz.",
             "**Digər ölkələr.** Ölkənizin qanunu sizə əlavə hüquq verirsə, ondan istifadə etmək üçün bizə yazın; həmin hüquqa hörmət edəcəyik."
@@ -255,7 +256,7 @@
           "paras": [
             "«Qaydaları oxudum və qəbul edirəm» qutusunu işarələməklə və hesab yaratmaqla təsdiq edirəm ki:",
             "• bu istifadə şərtlərini qəbul edirəm və məxfilik siyasətini oxumuşam;",
-            "• ölkəm üçün tələb olunan minimum yaşım tamamdır (bölmə 2); 18 yaşım tamam deyilsə, valideynim və ya qanuni nümayəndəm razıdır;",
+            "• tələb olunan minimum yaşım tamamdır (bölmə 2); 18 yaşım tamam deyilsə, valideynim və ya qanuni nümayəndəm razıdır;",
             "• e-poçtumun və oyun məlumatlarımın yuxarıda yazılan məqsədlər üçün işlənməsinə və 6-cı bölmədəki ötürməyə könüllü razılıq verirəm;",
             "• bu razılığı istənilən vaxt geri götürə biləcəyimi bilirəm."
           ]
@@ -264,7 +265,7 @@
     },
     "en": {
       "title": "Rules: Terms of Use and Privacy Policy",
-      "updated": "Last updated: 28 December 2026 · Version 6",
+      "updated": "Last updated: 2 January 2027 · Version 7",
       "intro": [
         "This document sets out the terms of use of «Tengri: War of Khans» (the «Game») and explains what we do with your data when you create an account in the Game.",
         "People play the Game all over the world, so we wrote these rules to the strictest laws: the EU GDPR, the UK GDPR, Turkey's KVKK (Law No. 6698), Brazil's LGPD, South Korea's PIPA, the US COPPA California's CCPA/CPRA, India's DPDP Act, Brazil's Digital ECA, and the Law of the Republic of Azerbaijan «On Personal Data». Everyone gets the same protection. Section 16 lists extra rights for your country. Where a rule here differs from your country's law, whichever protects you more applies.",
@@ -282,14 +283,14 @@
         {
           "title": "2. Who can play",
           "paras": [
-            "Anyone can play the Game without an account. **To create an account and play online, you must have reached the minimum age that the law of your country sets.** The minimum ages:",
+            "The Game is made for players aged 16 and over and is not directed to children. **To create a new account and play online you must be at least 16, in every country.** Playing without an account asks no age. Accounts made before 2 January 2027 keep the minimum age of that time:",
             "• **16**: Germany, Croatia, Hungary, Ireland, Luxembourg, the Netherlands, Poland, Romania, Slovakia, Liechtenstein, San Marino, Aruba, Curaçao, Sint Maarten, the Caribbean Netherlands.",
             "• **15**: France, Czechia, Greece, Slovenia, Serbia, Vietnam.",
             "• **14**: Austria, Bulgaria, Cyprus, Spain, Italy, Lithuania, South Korea, China, Canada, Chile, Colombia, Peru, Venezuela.",
             "• **13**: every other country (for example Azerbaijan, Turkey, the USA, the UK, Brazil).",
-            "We work out the country from your IP address (with a database on our own server) and from your device's region setting, and apply the stricter of the two. If the country is unknown, 16 applies. We do not keep the country.",
+            "We work out the country from your IP address (with a database on our own server) and from your device's region setting, and apply the stricter of the two. This concerns older accounts only; if the country is unknown, 16 applies. We do not keep the country.",
             "• At sign-up we ask your year and month of birth. We do not keep the date itself: only the result of the check (whether you were under 18), which minimum age applied and when the check was made.",
-            "• No account is opened for anyone under their country's minimum age, and none of their data is kept.",
+            "• No account is opened for anyone under the minimum age, and none of their data is kept.",
             "• Players under 18 (even above the minimum age) may create an account only with the consent of a parent or legal guardian.",
             "• If we learn that someone under the minimum age has an account, we delete the account and all its data at once."
           ]
@@ -454,9 +455,9 @@
             "**United States.** The Game is not directed to children under 13 and we do not knowingly collect data from them (COPPA). If you are a parent and think your child has an account, write to us and we will delete it. **California (CCPA/CPRA) and other states** (Virginia, Colorado, Connecticut, Texas and others): in the last 12 months we collected these categories: identifiers (e-mail, username, account number), commercial information (purchases), internet activity (usage counts in the Game). Source: you and the app. Purpose and retention: sections 4 and 7. We do not sell or share data, collect no sensitive data and do not sell data of anyone under 16. You have the right to know, delete, correct and appeal a refusal; an authorised agent may also make a request. There is no need for a Global Privacy Control signal, as we sell nothing anyway.",
             "**Turkey (KVKK).** This document is the information notice under Article 10 of Law No. 6698. Data is collected electronically, through the app, on the legal grounds in section 4. You have all the rights in Article 11: to learn whether your data is processed, to request information about it, to learn the purpose, to learn who it is transferred to, to correct it, to have it deleted, to have these actions notified to recipients, to object to the result of automated analysis, and to claim compensation for damage. We answer free of charge within 30 days at the latest (usually within 10 days). If you are not satisfied with the answer, you can complain to the Personal Data Protection Board (kvkk.gov.tr). Transfers abroad follow Article 9. Purchases are digital content supplied immediately under Article 15 of the Distance Contracts Regulation.",
             "**Brazil (LGPD).** You have the rights in Article 18: confirmation of processing, access, correction, anonymisation, blocking or deletion, portability, information about entities data is shared with, withdrawal of consent and information about the consequences of not consenting. We give a full answer within 15 days. You can complain to the ANPD (gov.br/anpd). Under the Digital ECA (Law No. 15.211/2025), paid chests are closed to anyone under 18 and the data of children and teenagers is never used for profiling or ads.",
-            "**South Korea (PIPA).** The data collected, the purposes and retention periods are in sections 3, 4 and 7. We provide no data to third parties. The services we entrust processing to are in section 5. Transfer abroad: account, game and purchase data are sent over the network, when you use the Game, to the country where the server is and to Google (USA), and when we send you a letter your e-mail address is sent to Brevo (France), and kept for the periods in section 7; if you do not agree, do not create an account or delete it — you can still play without one. Deleted electronic files are deleted so they cannot be recovered. In South Korea the minimum age for an account is 14; players under 18 need the consent of a legal representative. Privacy officer: Ramil Hasanov, **info@tengriwarofkhans.com**. For help: Personal Information Dispute Mediation Committee (kopico.go.kr, 1833-6972), KISA Personal Information Infringement Report Center (privacy.kisa.or.kr, 118). Under the Game Industry Promotion Act, the probability of every chest is shown in the Game before you open it. A purchase made by a minor under 19 without a legal representative's consent can be cancelled under the Civil Act; write to us.",
+            "**South Korea (PIPA).** The data collected, the purposes and retention periods are in sections 3, 4 and 7. We provide no data to third parties. The services we entrust processing to are in section 5. Transfer abroad: account, game and purchase data are sent over the network, when you use the Game, to the country where the server is and to Google (USA), and when we send you a letter your e-mail address is sent to Brevo (France), and kept for the periods in section 7; if you do not agree, do not create an account or delete it — you can still play without one. Deleted electronic files are deleted so they cannot be recovered. The minimum age for a new account is 16; players under 18 need the consent of a legal representative. Privacy officer: Ramil Hasanov, **info@tengriwarofkhans.com**. For help: Personal Information Dispute Mediation Committee (kopico.go.kr, 1833-6972), KISA Personal Information Infringement Report Center (privacy.kisa.or.kr, 118). Under the Game Industry Promotion Act, the probability of every chest is shown in the Game before you open it. A purchase made by a minor under 19 without a legal representative's consent can be cancelled under the Civil Act; write to us.",
             "**India (DPDP Act 2023).** Anyone under 18 needs a parent's or guardian's consent; we do not track children or show them targeted ads. Grievances: the e-mail in section 1 (we answer within 30 days); you can then go to the Data Protection Board of India.",
-            "**Chile (Law No. 21.719, in force since 1 December 2026).** The minimum age is 14. You have the rights of access, rectification, erasure, objection, portability and blocking, and can complain to the Personal Data Protection Agency.",
+            "**Chile (Law No. 21.719, in force since 1 December 2026).** The minimum age for a new account is 16. You have the rights of access, rectification, erasure, objection, portability and blocking, and can complain to the Personal Data Protection Agency.",
             "**Japan (APPI), China (PIPL), Vietnam, Canada (PIPEDA, Quebec Law 25) and Australia (Privacy Act 1988).** You have the rights in section 8. The privacy officer is the person in section 1. You can complain to your country's authority (for example the PPC in Japan, the OPC in Canada, the CAI in Quebec, the OAIC in Australia).",
             "**Azerbaijan.** Data is processed in line with the Law of the Republic of Azerbaijan «On Personal Data». If your rights are violated, you can apply to the competent state authority or a court.",
             "**Other countries.** If your country's law gives you more rights, write to us to use them; we will respect them."
@@ -473,7 +474,7 @@
           "paras": [
             "By ticking the box «I have read and accept the rules» and creating an account, I confirm that:",
             "• I accept these terms of use and have read the privacy policy;",
-            "• I have reached the minimum age for my country (part 2); if I am under 18, my parent or legal guardian agrees;",
+            "• I have reached the required minimum age (part 2); if I am under 18, my parent or legal guardian agrees;",
             "• I freely consent to my e-mail and game data being processed for the purposes above and to the transfer in section 6;",
             "• I know I can withdraw this consent at any time."
           ]
@@ -482,7 +483,7 @@
     },
     "tr": {
       "title": "Kurallar: Kullanım Koşulları ve Gizlilik Politikası",
-      "updated": "Son güncelleme: 28 Aralık 2026 · Sürüm 6",
+      "updated": "Son güncelleme: 2 Ocak 2027 · Sürüm 7",
       "intro": [
         "Bu belge «Tengri: War of Khans» oyununun (bundan sonra «Oyun») kullanım koşullarını ve Oyunda hesap oluşturduğunuzda verilerinizle ne yaptığımızı açıklar.",
         "Oyun dünyanın her yerinde oynanıyor; bu yüzden bu kuralları en katı yasalara göre yazdık: Avrupa Birliği GDPR, Birleşik Krallık UK GDPR, Türkiye KVKK (6698 sayılı Kanun), Brezilya LGPD, Güney Kore PIPA, ABD COPPA ve Kaliforniya CCPA/CPRA, Hindistan DPDP Kanunu, Brezilya Dijital ECA ile Azerbaycan Cumhuriyeti «Kişisel Veriler Hakkında» Kanunu. Herkes aynı korumayı alır. 16. bölümde ülkenize özgü ek haklar var. Buradaki bir kural ülkenizin yasasından farklıysa, sizi daha çok koruyan uygulanır.",
@@ -500,14 +501,14 @@
         {
           "title": "2. Kimler oynayabilir",
           "paras": [
-            "Oyunu hesapsız herkes oynayabilir. **Hesap oluşturmak ve çevrimiçi oynamak için ülkenizin yasasının öngördüğü asgari yaşı doldurmuş olmalısınız.** Asgari yaşlar:",
+            "Oyun 16 yaş ve üzeri oyuncular için hazırlanmıştır, çocuklara yönelik değildir. **Yeni hesap oluşturmak ve çevrimiçi oynamak için bütün ülkelerde 16 yaşını doldurmuş olmalısınız.** Hesapsız oynamak için yaş sorulmaz. 2 Ocak 2027'den önce oluşturulan hesaplar o zamanki asgari yaşla kalır:",
             "• **16 yaş**: Almanya, Hırvatistan, Macaristan, İrlanda, Lüksemburg, Hollanda, Polonya, Romanya, Slovakya, Lihtenştayn, San Marino, Aruba, Curaçao, Sint Maarten, Karayip Hollandası.",
             "• **15 yaş**: Fransa, Çekya, Yunanistan, Slovenya, Sırbistan, Vietnam.",
             "• **14 yaş**: Avusturya, Bulgaristan, Kıbrıs, İspanya, İtalya, Litvanya, Güney Kore, Çin, Kanada, Şili, Kolombiya, Peru, Venezuela.",
             "• **13 yaş**: diğer tüm ülkeler (örneğin Azerbaycan, Türkiye, ABD, Birleşik Krallık, Brezilya).",
-            "Ülkeyi IP adresinizden (kendi sunucumuzdaki bir veritabanıyla) ve cihazınızın bölge ayarından belirler, ikisinden daha katı olanı uygularız. Ülke bilinmiyorsa 16 yaş uygulanır. Ülkenin kendisini saklamayız.",
+            "Ülkeyi IP adresinizden (kendi sunucumuzdaki bir veritabanıyla) ve cihazınızın bölge ayarından belirler, ikisinden daha katı olanı uygularız. Bu yalnızca eski hesaplar içindir; ülke bilinmiyorsa 16 yaş uygulanır. Ülkenin kendisini saklamayız.",
             "• Kayıtta doğum yılınızı ve ayınızı sorarız. Tarihin kendisini saklamayız: yalnızca kontrolün sonucunu (18 yaşından küçük müydünüz), hangi asgari yaşın uygulandığını ve kontrolün tarihini saklarız.",
-            "• Ülkesinin asgari yaşından küçükler için hesap açılmaz ve hiçbir verileri saklanmaz.",
+            "• Asgari yaştan küçükler için hesap açılmaz ve hiçbir verileri saklanmaz.",
             "• 18 yaşını doldurmamış oyuncular (asgari yaşın üzerinde olsalar bile) hesabı yalnızca ebeveynlerinin veya yasal temsilcilerinin onayıyla oluşturabilir.",
             "• Asgari yaştan küçük birinin hesabı olduğunu öğrenirsek, hesabı ve tüm verilerini hemen sileriz."
           ]
@@ -672,9 +673,9 @@
             "**ABD.** Oyun 13 yaşından küçük çocuklara yönelik değildir ve onlardan bilerek veri toplamayız (COPPA). Ebeveynseniz ve çocuğunuzun hesabı olduğunu düşünüyorsanız bize yazın, hesabı silelim. **Kaliforniya (CCPA/CPRA) ve diğer eyaletler** (Virginia, Colorado, Connecticut, Teksas vb.): son 12 ayda şu kategorileri topladık: tanımlayıcılar (e-posta, kullanıcı adı, hesap numarası), ticari bilgiler (satın almalar), internet etkinliği (Oyundaki kullanım sayıları). Kaynak: siz ve uygulama. Amaç ve saklama: 4. ve 7. bölümler. Veri satmıyor ve paylaşmıyoruz, hassas veri toplamıyoruz, 16 yaşından küçüklerin verilerini satmıyoruz. Bilgi edinme, silme, düzeltme ve ret yanıtına itiraz hakkınız var; yetkili temsilciniz de başvurabilir. Hiçbir şey satmadığımız için Global Privacy Control sinyaline gerek yoktur.",
             "**Türkiye (KVKK).** Bu belge 6698 sayılı Kanun'un 10. maddesi kapsamında aydınlatma metnidir. Kişisel veriler elektronik ortamda, uygulama aracılığıyla, 4. bölümdeki hukuki sebeplerle toplanır. 11. maddedeki tüm haklarınız vardır: kişisel verinizin işlenip işlenmediğini öğrenme, bilgi talep etme, işlenme amacını öğrenme, aktarıldığı kişileri bilme, düzeltilmesini ve silinmesini isteme, bu işlemlerin aktarılan kişilere bildirilmesini isteme, otomatik analiz sonucuna itiraz etme ve zararın giderilmesini talep etme. Başvurunuzu en geç 30 gün içinde (genellikle 10 gün içinde) ücretsiz yanıtlarız. Yanıttan memnun değilseniz Kişisel Verileri Koruma Kurulu'na (kvkk.gov.tr) şikâyette bulunabilirsiniz. Yurt dışına aktarım 9. maddeye göre yapılır. Satın almalar Mesafeli Sözleşmeler Yönetmeliği'nin 15. maddesi kapsamında anında teslim edilen dijital içeriktir.",
             "**Brezilya (LGPD).** 18. maddedeki haklarınız vardır: işlemenin teyidi, erişim, düzeltme, anonimleştirme, engelleme veya silme, taşınabilirlik, verilerin paylaşıldığı kuruluşlar hakkında bilgi, rızayı geri alma ve rıza vermemenin sonuçları hakkında bilgi. Tam yanıtı 15 gün içinde veririz. ANPD'ye (gov.br/anpd) şikâyette bulunabilirsiniz. Dijital ECA'ya (15.211/2025 sayılı Kanun) göre ücretli sandıklar 18 yaşından küçüklere kapalıdır; çocuk ve ergenlerin verileri asla profil oluşturmak veya reklam için kullanılmaz.",
-            "**Güney Kore (PIPA).** Toplanan veriler, amaçlar ve saklama süreleri 3, 4 ve 7. bölümlerdedir. Üçüncü kişilere veri vermeyiz. İşlemeyi devrettiğimiz hizmetler 5. bölümdedir. Yurt dışına aktarım: hesap, oyun ve satın alma verileri Oyunu kullandığınızda ağ üzerinden sunucunun bulunduğu ülkeye ve Google'a (ABD), size e-posta gönderildiğinde ise e-posta adresiniz Brevo'ya (Fransa) gönderilir ve 7. bölümdeki sürelerle saklanır; kabul etmiyorsanız hesap oluşturmayın veya silin, hesapsız oynamak mümkündür. Silinen elektronik dosyalar geri getirilemeyecek şekilde silinir. Güney Kore'de hesap için asgari yaş 14'tür; 18 yaşından küçükler için yasal temsilci onayı gerekir. Gizlilik sorumlusu: Ramil Hasanov, **info@tengriwarofkhans.com**. Yardım için: Kişisel Bilgi Uyuşmazlıkları Arabuluculuk Komitesi (kopico.go.kr, 1833-6972), KISA Kişisel Bilgi İhlali Bildirim Merkezi (privacy.kisa.or.kr, 118). Oyun Endüstrisini Teşvik Kanunu uyarınca her sandığın olasılıkları açmadan önce Oyunda gösterilir. Medeni Kanun uyarınca 19 yaşından küçüğün yasal temsilcinin onayı olmadan yaptığı satın alma iptal edilebilir; bize yazın.",
+            "**Güney Kore (PIPA).** Toplanan veriler, amaçlar ve saklama süreleri 3, 4 ve 7. bölümlerdedir. Üçüncü kişilere veri vermeyiz. İşlemeyi devrettiğimiz hizmetler 5. bölümdedir. Yurt dışına aktarım: hesap, oyun ve satın alma verileri Oyunu kullandığınızda ağ üzerinden sunucunun bulunduğu ülkeye ve Google'a (ABD), size e-posta gönderildiğinde ise e-posta adresiniz Brevo'ya (Fransa) gönderilir ve 7. bölümdeki sürelerle saklanır; kabul etmiyorsanız hesap oluşturmayın veya silin, hesapsız oynamak mümkündür. Silinen elektronik dosyalar geri getirilemeyecek şekilde silinir. Yeni hesap için asgari yaş 16'dır; 18 yaşından küçükler için yasal temsilci onayı gerekir. Gizlilik sorumlusu: Ramil Hasanov, **info@tengriwarofkhans.com**. Yardım için: Kişisel Bilgi Uyuşmazlıkları Arabuluculuk Komitesi (kopico.go.kr, 1833-6972), KISA Kişisel Bilgi İhlali Bildirim Merkezi (privacy.kisa.or.kr, 118). Oyun Endüstrisini Teşvik Kanunu uyarınca her sandığın olasılıkları açmadan önce Oyunda gösterilir. Medeni Kanun uyarınca 19 yaşından küçüğün yasal temsilcinin onayı olmadan yaptığı satın alma iptal edilebilir; bize yazın.",
             "**Hindistan (DPDP Kanunu, 2023).** 18 yaşından küçük herkes için ebeveyn veya vasi onayı gerekir; çocukları izlemiyor ve onlara hedefli reklam göstermiyoruz. Şikâyetler: 1. bölümdeki e-posta (30 gün içinde yanıtlarız); ardından Hindistan Veri Koruma Kurulu'na (Data Protection Board of India) başvurabilirsiniz.",
-            "**Şili (21.719 sayılı Kanun, 1 Aralık 2026'dan beri yürürlükte).** Asgari yaş 14'tür. Erişim, düzeltme, silme, itiraz, taşınabilirlik ve engelleme haklarınız vardır; Kişisel Verileri Koruma Ajansı'na şikâyette bulunabilirsiniz.",
+            "**Şili (21.719 sayılı Kanun, 1 Aralık 2026'dan beri yürürlükte).** Yeni hesap için asgari yaş 16'dır. Erişim, düzeltme, silme, itiraz, taşınabilirlik ve engelleme haklarınız vardır; Kişisel Verileri Koruma Ajansı'na şikâyette bulunabilirsiniz.",
             "**Japonya (APPI), Çin (PIPL), Vietnam, Kanada (PIPEDA, Quebec 25 sayılı Kanun) ve Avustralya (1988 Gizlilik Kanunu).** 8. bölümdeki haklar sizindir. Gizlilik sorumlusu 1. bölümdeki kişidir. Ülkenizin kurumuna şikâyette bulunabilirsiniz (örneğin Japonya'da PPC, Kanada'da OPC, Quebec'te CAI, Avustralya'da OAIC).",
             "**Azerbaycan.** Veriler Azerbaycan Cumhuriyeti «Kişisel Veriler Hakkında» Kanunu'na uygun işlenir. Haklarınız ihlal edilirse yetkili devlet kurumuna veya mahkemeye başvurabilirsiniz.",
             "**Diğer ülkeler.** Ülkenizin yasası size ek haklar tanıyorsa, kullanmak için bize yazın; bu haklara saygı gösteririz."
@@ -691,7 +692,7 @@
           "paras": [
             "«Kuralları okudum ve kabul ediyorum» kutusunu işaretleyerek ve hesap oluşturarak şunları onaylıyorum:",
             "• bu kullanım koşullarını kabul ediyorum ve gizlilik politikasını (aydınlatma metnini) okudum;",
-            "• ülkem için gereken asgari yaşı doldurdum (bölüm 2); 18 yaşından küçüksem ebeveynim veya yasal temsilcim onaylıyor;",
+            "• gereken asgari yaşı doldurdum (bölüm 2); 18 yaşından küçüksem ebeveynim veya yasal temsilcim onaylıyor;",
             "• e-postamın ve oyun verilerimin yukarıdaki amaçlarla işlenmesine ve 6. bölümdeki aktarıma özgür irademle açık rıza veriyorum;",
             "• bu rızayı istediğim zaman geri alabileceğimi biliyorum."
           ]
@@ -700,7 +701,7 @@
     },
     "ru": {
       "title": "Правила: Условия использования и Политика конфиденциальности",
-      "updated": "Последнее обновление: 28 декабря 2026 · Версия 6",
+      "updated": "Последнее обновление: 2 января 2027 · Версия 7",
       "intro": [
         "Этот документ содержит условия использования игры «Tengri: War of Khans» (далее «Игра») и объясняет, что мы делаем с вашими данными, когда вы создаёте аккаунт в Игре.",
         "В Игру играют по всему миру, поэтому мы написали эти правила по самым строгим законам: GDPR Европейского союза, UK GDPR Великобритании, KVKK Турции (Закон № 6698), LGPD Бразилии, PIPA Южной Кореи, COPPA США и CCPA/CPRA Калифорнии, закон DPDP Индии, Цифровой ECA Бразилии, а также Закон Азербайджанской Республики «О персональных данных». Все получают одинаковую защиту. В разделе 16 — дополнительные права для вашей страны. Если правило здесь расходится с законом вашей страны, применяется то, что защищает вас сильнее.",
@@ -718,14 +719,14 @@
         {
           "title": "2. Кто может играть",
           "paras": [
-            "Без аккаунта играть может любой. **Чтобы создать аккаунт и играть онлайн, вам должно исполниться столько лет, сколько требует закон вашей страны.** Минимальный возраст:",
+            "Игра создана для игроков от 16 лет и не предназначена для детей. **Чтобы создать новый аккаунт и играть онлайн, вам должно быть не меньше 16 лет в любой стране.** При игре без аккаунта возраст не спрашивается. Для аккаунтов, созданных до 2 января 2027 года, действует прежний минимальный возраст:",
             "• **16 лет**: Германия, Хорватия, Венгрия, Ирландия, Люксембург, Нидерланды, Польша, Румыния, Словакия, Лихтенштейн, Сан-Марино, Аруба, Кюрасао, Синт-Мартен, Карибские Нидерланды.",
             "• **15 лет**: Франция, Чехия, Греция, Словения, Сербия, Вьетнам.",
             "• **14 лет**: Австрия, Болгария, Кипр, Испания, Италия, Литва, Южная Корея, Китай, Канада, Чили, Колумбия, Перу, Венесуэла.",
             "• **13 лет**: все остальные страны (например, Азербайджан, Турция, США, Великобритания, Бразилия).",
-            "Страну мы определяем по IP-адресу (по базе на нашем собственном сервере) и по региону в настройках устройства и применяем более строгий из двух вариантов. Если страна неизвестна, применяется 16 лет. Саму страну мы не храним.",
+            "Страну мы определяем по IP-адресу (по базе на нашем собственном сервере) и по региону в настройках устройства и применяем более строгий из двух вариантов. Это касается только старых аккаунтов; если страна неизвестна, применяется 16 лет. Саму страну мы не храним.",
             "• При регистрации мы спрашиваем год и месяц рождения. Саму дату мы не храним: только результат проверки (были ли вы младше 18), какой минимальный возраст применялся и когда проведена проверка.",
-            "• Для тех, кто младше минимального возраста своей страны, аккаунт не создаётся, и никакие их данные не хранятся.",
+            "• Для тех, кто младше минимального возраста, аккаунт не создаётся, и никакие их данные не хранятся.",
             "• Игроки младше 18 лет (даже старше минимального возраста) могут создать аккаунт только с согласия родителя или законного представителя.",
             "• Если мы узнаем, что аккаунт есть у человека младше минимального возраста, мы сразу удалим аккаунт и все его данные."
           ]
@@ -890,9 +891,9 @@
             "**США.** Игра не предназначена для детей младше 13 лет, и мы сознательно не собираем их данные (COPPA). Если вы родитель и думаете, что у ребёнка есть аккаунт, напишите нам — мы его удалим. **Калифорния (CCPA/CPRA) и другие штаты** (Вирджиния, Колорадо, Коннектикут, Техас и др.): за последние 12 месяцев мы собирали категории: идентификаторы (почта, имя пользователя, номер аккаунта), коммерческая информация (покупки), интернет-активность (счётчики использования в Игре). Источник: вы и приложение. Цели и сроки: разделы 4 и 7. Мы не продаём и не передаём данные, не собираем чувствительные данные и не продаём данные лиц младше 16 лет. У вас есть право знать, удалить, исправить и обжаловать отказ; запрос может подать и ваш уполномоченный представитель. Сигнал Global Privacy Control не нужен: мы и так ничего не продаём.",
             "**Турция (KVKK).** Этот документ — уведомление по статье 10 Закона № 6698. Данные собираются электронно, через приложение, по правовым основаниям из раздела 4. У вас есть все права по статье 11: узнать, обрабатываются ли данные, запросить сведения, узнать цель, узнать получателей, исправить, удалить, потребовать уведомить получателей об этом, возразить против результата автоматического анализа и потребовать возмещения ущерба. Мы отвечаем бесплатно не позднее 30 дней (обычно в течение 10 дней). Если ответ вас не устроит, можно пожаловаться в Совет по защите персональных данных (kvkk.gov.tr). Передача за границу — по статье 9. Покупки — цифровой контент, предоставляемый сразу, по статье 15 Положения о дистанционных договорах.",
             "**Бразилия (LGPD).** У вас есть права по статье 18: подтверждение обработки, доступ, исправление, анонимизация, блокировка или удаление, переносимость, сведения о получателях данных, отзыв согласия и сведения о последствиях отказа от согласия. Полный ответ — в течение 15 дней. Жалобу можно подать в ANPD (gov.br/anpd). По Цифровому ECA (Закон № 15.211/2025) платные сундуки закрыты для всех младше 18 лет, а данные детей и подростков никогда не используются для профилирования или рекламы.",
-            "**Южная Корея (PIPA).** Собираемые данные, цели и сроки хранения — в разделах 3, 4 и 7. Третьим лицам данные не предоставляются. Сервисы, которым поручена обработка, — в разделе 5. Передача за границу: данные аккаунта, партий и покупок при использовании Игры передаются по сети в страну, где находится сервер, и в Google (США), а при отправке письма адрес вашей почты — в Brevo (Франция), и хранятся в сроки из раздела 7; если вы не согласны, не создавайте аккаунт или удалите его — играть можно и без аккаунта. Удаляемые электронные файлы удаляются без возможности восстановления. В Южной Корее минимальный возраст для аккаунта — 14 лет; игрокам младше 18 нужно согласие законного представителя. Ответственный за конфиденциальность: Рамиль Гасанов, **info@tengriwarofkhans.com**. Помощь: Комитет по урегулированию споров о персональной информации (kopico.go.kr, 1833-6972), центр KISA по нарушениям персональной информации (privacy.kisa.or.kr, 118). По Закону о развитии игровой индустрии вероятности каждого сундука показываются в Игре до открытия. По Гражданскому кодексу покупку несовершеннолетнего младше 19 лет без согласия законного представителя можно отменить; напишите нам.",
+            "**Южная Корея (PIPA).** Собираемые данные, цели и сроки хранения — в разделах 3, 4 и 7. Третьим лицам данные не предоставляются. Сервисы, которым поручена обработка, — в разделе 5. Передача за границу: данные аккаунта, партий и покупок при использовании Игры передаются по сети в страну, где находится сервер, и в Google (США), а при отправке письма адрес вашей почты — в Brevo (Франция), и хранятся в сроки из раздела 7; если вы не согласны, не создавайте аккаунт или удалите его — играть можно и без аккаунта. Удаляемые электронные файлы удаляются без возможности восстановления. Минимальный возраст для нового аккаунта — 16 лет; игрокам младше 18 нужно согласие законного представителя. Ответственный за конфиденциальность: Рамиль Гасанов, **info@tengriwarofkhans.com**. Помощь: Комитет по урегулированию споров о персональной информации (kopico.go.kr, 1833-6972), центр KISA по нарушениям персональной информации (privacy.kisa.or.kr, 118). По Закону о развитии игровой индустрии вероятности каждого сундука показываются в Игре до открытия. По Гражданскому кодексу покупку несовершеннолетнего младше 19 лет без согласия законного представителя можно отменить; напишите нам.",
             "**Индия (закон DPDP 2023 г.).** Всем младше 18 лет нужно согласие родителя или опекуна; мы не отслеживаем детей и не показываем им таргетированную рекламу. Жалобы: почта из раздела 1 (ответ в течение 30 дней); затем можно обратиться в Совет по защите данных Индии (Data Protection Board of India).",
-            "**Чили (Закон № 21.719, действует с 1 декабря 2026 г.).** Минимальный возраст — 14 лет. У вас есть права на доступ, исправление, удаление, возражение, переносимость и блокировку; жалобу можно подать в Агентство по защите персональных данных.",
+            "**Чили (Закон № 21.719, действует с 1 декабря 2026 г.).** Минимальный возраст для нового аккаунта — 16 лет. У вас есть права на доступ, исправление, удаление, возражение, переносимость и блокировку; жалобу можно подать в Агентство по защите персональных данных.",
             "**Япония (APPI), Китай (PIPL), Вьетнам, Канада (PIPEDA, Закон 25 Квебека) и Австралия (Закон о конфиденциальности 1988 г.).** У вас есть права из раздела 8. Ответственный за конфиденциальность — лицо из раздела 1. Жалобу можно подать в орган вашей страны (например, PPC в Японии, OPC в Канаде, CAI в Квебеке, OAIC в Австралии).",
             "**Азербайджан.** Данные обрабатываются в соответствии с Законом Азербайджанской Республики «О персональных данных». При нарушении прав можно обратиться в уполномоченный государственный орган или суд.",
             "**Другие страны.** Если закон вашей страны даёт вам больше прав, напишите нам, чтобы ими воспользоваться; мы их соблюдём."
@@ -909,7 +910,7 @@
           "paras": [
             "Отмечая «Я прочитал(а) и принимаю правила» и создавая аккаунт, я подтверждаю, что:",
             "• принимаю эти условия использования и прочитал(а) политику конфиденциальности;",
-            "• мне исполнилось столько лет, сколько требуется в моей стране (раздел 2); если мне нет 18, мой родитель или законный представитель согласен;",
+            "• мне исполнился требуемый минимальный возраст (раздел 2); если мне нет 18, мой родитель или законный представитель согласен;",
             "• добровольно соглашаюсь на обработку моей почты и игровых данных в указанных целях и на передачу из раздела 6;",
             "• знаю, что могу отозвать это согласие в любой момент."
           ]
